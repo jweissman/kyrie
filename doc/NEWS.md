@@ -253,6 +253,9 @@ unchanged: would a player willingly make a fifth expedition?
   stand at the left. A foe whose blow falls next says so on its own card, where a thin bar fills as its turn comes, and
   the page no longer names its clock (DR-482, OR-12541, OR-12542, OR-12543). In the Spectrum the creatures are drawn from
   their plates at six times their old size.
+- **The title is the game's name and the ways in,** and nothing else but the three marks at its corner, in both dresses.
+  The wizard, his rays, Vol. 1 and Iss. 1 are the cover of an issue now, and the studio's stab ends on it: the seal is
+  struck about him and goes, and the cover comes about him where he stands (DR-484, OR-12571, OR-12572).
 
 ## Next to land
 

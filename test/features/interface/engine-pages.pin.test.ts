@@ -29,16 +29,17 @@ describe('Interface › Pages the engine draws', () => {
     expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin']);
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
-    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'plate' });
+    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'name' });
     // And its rail (OR-4850, DR-393): the serial, Options and the encyclopedia, the engine's rows with their own acts.
     expect(page.rail).toEqual([SerialPage.mark, OpeningPages.tools, OpeningPages.book]);
-    // Its line, the engine's words (OR-529), and its edition, in the plate its name stands under (OR-11138).
+    // The page is its name and its ways in: what the game is (OR-529) is the engine's to say, and a client that draws
+    // the name says nothing else (OR-12571).
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
-    expect(drawn).toContain(`<p class="title-line">${Identity.line}</p>`);
-    expect(page.edition).toEqual(Identity.edition);
-    expect([...drawn.matchAll(/<text class="edition"[^>]*>([^<]*)</g)].map(m => m[1])).toEqual([...Identity.edition]);
-    expect(drawn).toMatch(/<\/svg><h1 class="mark"/);
+    const said = drawn.slice(drawn.indexOf('<nav class="title-menu simple"')).split('</nav>')[0]!;
+    expect(said.replace(/<[^>]*>/g, '|').split('|').filter(Boolean))
+      .toEqual([`${Identity.game.toLowerCase()}.`, ...page.rows.map(r => r.label)]);
+    expect(drawn).not.toContain(Identity.line);
     expect(OpeningPages.begin().rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.

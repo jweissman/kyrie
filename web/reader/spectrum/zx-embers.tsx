@@ -30,8 +30,9 @@ export class ZxEmbers {
   // Every spark at a tick: each rises from the row above the console line to the row under the status line, a cell a
   // tick, then waits its turn below and rises again from another column; a drift of a column now and then, as the air
   // moves it. Only the rows between the status line and the console line.
-  static at(grid: Pick<ZxGrid, 'cols' | 'rows'>, tick: number): ZxSpark[] {
-    const top = 1, bottom = grid.rows - 2, rise = bottom - top + 1, sparks: ZxSpark[] = [];
+  // low: they go out at two fifths of the way up, under a page that is its name and its rows (ZxParts.named).
+  static at(grid: Pick<ZxGrid, 'cols' | 'rows'>, tick: number, low = false): ZxSpark[] {
+    const top = low ? Math.ceil(grid.rows * .62) : 1, bottom = grid.rows - 2, rise = bottom - top + 1, sparks: ZxSpark[] = [];
     if (rise < 2 || grid.cols < 2) { return sparks; }
     for (let id = 0; id < ZxEmbers.count(grid); id++) {
       const life = rise + (ZxEmbers.hash(id, 1) % rise), phase = ZxEmbers.hash(id, 2) % life, t = tick + phase;
@@ -75,8 +76,8 @@ export class ZxEmbers {
   }
   // The field, under everything else of the screen, on a canvas of the machine's pixels (never a colour of the page's
   // sheets: the embers are an instrument's, as the paintings are): each spark its fleck in its cell, in its ink.
-  static View({ grid }: { grid: ZxGrid }) {
-    const tick = ZxEmbers.useTick(), canvas = useRef<HTMLCanvasElement>(null), sparks = ZxEmbers.at(grid, tick);
+  static View({ grid, low = false }: { grid: ZxGrid; low?: boolean }) {
+    const tick = ZxEmbers.useTick(), canvas = useRef<HTMLCanvasElement>(null), sparks = ZxEmbers.at(grid, tick, low);
     useEffect(() => { if (canvas.current) { ZxEmbers.draw(canvas.current, sparks); } });
     return <canvas ref={canvas} className="zx-embers" data-region="embers" data-sparks={sparks.length} aria-hidden="true"
       width={grid.cols * ZxEmbers.px} height={grid.rows * ZxEmbers.px} />;

@@ -3,7 +3,6 @@ import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
 import { Identity } from '../../src/presentation/identity';
 import { Ident } from './ident';
-import { TitlePlate } from './title-plate';
 import { createPortal } from 'react-dom';
 import { ChoiceRow } from './stage/choice-row';
 import { PageFrame } from './page-frame';
@@ -22,10 +21,10 @@ type Beat = 'ident' | 'reveal' | 'ready';
 // its rows and its rail never one before another and never faded up (the owner's play, 30 November, night: "I saw
 // options before the rest of the UI faded in … animation should be sparing and transparency double so — fine to fade
 // the painting from black"; OR-4852), and only the embers come up out of the dark behind it. The title is the engine's
-// page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, in the frame's
-// menu column the game's plate and name (TitlePlate) over its two rows, New Game and Continue where a kept game can be
-// taken up (OR-4850: "New and Continue should be the stars of the show"), each a row of the game's own (see ChoiceRow),
-// lit at once by its mark when the hand or the keys are on it; a kept game that could not be opened said under them in
+// page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, low on the page, and
+// on the screen's middle the game's name over its two rows, New Game and Continue where a kept game can be taken up
+// (OR-4850: "New and Continue should be the stars of the show"), in words with no box about them, lit at once by its
+// mark when the hand or the keys are on it; a kept game that could not be opened said under them in
 // a plain line; and on the rail at the corner, where a player's book sits in play, the engine's two quiet marks, Options
 // (a hammer) and the encyclopedia (a book). Any key or touch skips the stab straight to the way in.
 // One who asks for less motion is shown the title at once. Nothing here says how a country is made; a save brought
@@ -53,11 +52,11 @@ export class TitlePage {
       body="title-main" hidden={beat === 'ident'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
       background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />}
-      // The game's plate (TitlePlate, OR-11138), its name under it, and the ways in a rack of the plate's own width (the
-      // owner, 17 December: "a 'heroic' version of the menu action item rack that's extra large and centered"). How a
-      // new game begins asks in its place (BeginMenu), the name not kept over it.
-      menu={over ? <BeginMenu.View app={app} /> : <nav className="title-menu plated" aria-label={page.ask}>
-        {page.hints.heading === 'plate' && <TitlePlate.View game={named.game} line={page.line} edition={page.edition} />}
+      // The game's name, and the ways in under it, in words: nothing else (the owner, 27 December: "a very simple layout,
+      // it's currently too noisy and chaotic"; OR-12571). How a new game begins asks in its place (BeginMenu), the name
+      // not kept over it.
+      menu={over ? <BeginMenu.View app={app} /> : <nav className="title-menu simple" aria-label={page.ask}>
+        {page.hints.heading === 'name' && <TitlePage.Name game={named.game} />}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
       </nav>}
@@ -66,6 +65,12 @@ export class TitlePage {
         {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
+  }
+  // The game's name as the title sets it: in lower case with its stop, in the serif, and a name longer than the game's
+  // (?name=) set smaller, so that none runs past the window.
+  static Name({ game }: { game: string }) {
+    const name = `${game.toLowerCase()}.`, size = Math.floor(Math.min(1, Identity.game.length / game.length) * 100);
+    return <h1 className="mark" aria-label={Identity.spoken(game)}><span style={{ fontSize: `${size}%` }}>{name}</span></h1>;
   }
   // A row of the title's page as the engine gives it, a way in, sending its act (PageActs); what it does said to a
   // pointer and a reader only, never a line of its own.

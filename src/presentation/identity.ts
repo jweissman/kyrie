@@ -12,7 +12,7 @@ export class Identity {
   // The line set with the game's name on the title, small, under it: what the game is (the owner, 25 November, OR-529:
   // "some real text there again: 'A History of Emprise' or similar").
   static readonly line = 'A History of Emprise';
-  // The edition its plate bears (TitlePlate; the owner, 28 December: "an edition of a pulp serial of some kind"): the
+  // The edition its cover bears (IssueCover; the owner, 28 December: "an edition of a pulp serial of some kind"): the
   // volume, this first telling of Imbar, and the issue, the beta's.
   static readonly edition: readonly [string, string] = ['Vol. 1', 'Iss. 1'];
   // The books' own name, wherever they are read (the owner, 5 December: "The Imbarion Cyclopaedia"; 21 December: "a

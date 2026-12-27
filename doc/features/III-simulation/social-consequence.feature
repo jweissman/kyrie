@@ -8,3 +8,23 @@ Feature: Words that change bonds, chances and what is going on
     Spec: test/small/missing-bell.test.ts
     In: the missing bell
     Test: left unsaid, has the tinker turned from the door
+
+  @OR-12576 @P2 @direction
+  Scenario: A beaten band belonged to something larger, which comes
+    Wanted: "a group that you defeated turns out to have a larger institution around it and they come to attack you". A
+      band drawn may be of an institution that stands somewhere in the country. Whoever got away, or a day with no word
+      from them, tells it. It comes by the roads, is seen on them, and can be met, paid, lied to or fought. Acceptance:
+      in a drawn country the company learns whose the band was before or as they come, and a band with nobody behind it
+      brings nobody | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    When: M22-gamma, Game
+
+  @OR-12577 @P2 @direction
+  Scenario: A royal messenger at the safe-house, with an invitation to lecture at the college at Dun Ri
+    Wanted: "a royal messenger that can be sent to your safe-house once your reach level five and invites you to come to
+      the college at Dun Ri as a lecturer". The first of a kind of trigger: what the company has become is heard of
+      somewhere, and somebody is sent. Acceptance: once somebody of the company is of the fifth level the messenger sets
+      out, arrives where the company sleeps, says who sent them and why, waits for an answer, and the college knows the
+      company when it comes | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    When: M22-gamma, World

@@ -24,15 +24,14 @@ export class ZxPages {
   static plain(text: string): string {
     return Typography.plain(text).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
   }
-  // The title: the game's name small over its line, its two ways in (OR-4850), and its rail's two marks in the console
-  // line by the diamond: Options and the encyclopedia, each the engine's row sending its act.
+  // The title: the game's name and its ways in under it (OR-4850), nothing else said (the owner, 27 December: "a very
+  // simple layout"; OR-12571), and its rail's marks in the console line, each the engine's row sending its act.
   static title(app: ReaderApp): ZxParts {
     const page = OpeningPages.title(app.opening.kept()), named = Identity.named(app.props.query);
     const rows: ZxRow[] = page.rows.map(row => ({ id: row.id, label: row.label, ...row.said ? { say: row.said } : {},
       go: PageActs.take(app, row) }));
-    return { kind: 'page', id: 'title', title: named.game, lines: [{ text: page.line ?? '', kind: 'line' },
-      ...page.told ? [{ text: page.told, kind: 'told' }] : []], rows, lit: 0,
-      head: [Identity.spoken(named.studio)], ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
+    return { kind: 'page', id: 'title', title: named.game, ...page.hints.heading === 'name' ? { named: true } : {},
+      lines: page.told ? [{ text: page.told, kind: 'told' }] : [], rows, lit: 0, ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
       rail: (page.rail ?? []).map(row => ZxPages.mark(app, row)) };
   }
   // A mark of the title's rail (OpeningPages.rail): the engine's row as the console line draws it, by its emblem.

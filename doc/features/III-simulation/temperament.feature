@@ -104,3 +104,34 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Status: open (7 Dec, register-1207)
     How: two Deem tables read by the persona's response; held for the next sprint
     When: M23, World
+
+  @OR-12573 @P2 @direction
+  Scenario: Each person has an idea of the company that is of something it did
+    Wanted: "a specific idea about you that depended on your actions". What somebody saw the company do, or was told of,
+      kept as the act, its hour and who told it, and read by what they say, ask, offer and refuse. Acceptance: two people
+      of one town who saw two different acts greet the same company differently, each for a reason that can be asked for,
+      and the one who saw neither greets it as before | the owner, 27 December
+      (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    How: the witness's knowledge that exists (what was seen, and by whom) with the regard that exists (standingWith) as
+      its sum, never a second store
+    When: M22-gamma, Game
+
+  @OR-12574 @P2 @requirement
+  Scenario: An act done in front of somebody is answered by them, by who they are
+    Wanted: "If I break something in front of you, it could be intimidating, or make you annoyed at me". Something broken,
+      forced, taken or mended while somebody stands by is answered in the same turn by what they do, read from their
+      nature, their trade and whose the thing was. Acceptance: one door broken before three people is answered three
+      ways, the page's next rows among them changed by it, and none of them is written for that door | the owner,
+      27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    When: M22-beta, Game
+
+  @OR-12575 @P3 @direction
+  Scenario: A disposition beside the temperament
+    Wanted: How somebody is inclined toward the company before it has done anything, from their trade, their people and
+      what they have heard, apart from their temperament, which says how they act on it. Acceptance: two of one
+      temperament and different dispositions meet a stranger differently, and what the company then does can move the
+      one and not the other | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    When: M22-gamma, Game

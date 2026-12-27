@@ -51,6 +51,9 @@ export interface ZxParts {
   picture?: ZxPicture;
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
+  // The page is its title and its rows alone, on the screen's middle, the title in the machine's letters several times
+  // their size (PageHints.heading 'name', the game's own; OR-12571): no line that says the lit row, and no keys.
+  named?: true;
   // Lines read from their end, the newest at the foot and the older scrolled back to (the log), as a telling's are.
   newest?: true;
   // What a grave act chosen once asks before it is done: the newest of what is told, whole, its row saying only that it
@@ -131,7 +134,7 @@ export class ZxScreen {
     const vars = { '--zx-font': `${8 * grid.k}px`, '--zx-cell': `${grid.cell}px`, '--zx-sx': `${grid.sx ?? 0}px`,
       '--zx-sy': `${grid.sy ?? 0}px`,
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
-    return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${grid.phone ? ' phone' : ''}`} id="page"
+    return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${parts.named ? ' named' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
       {parts.picture && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
         {...ink ? { ink } : {}}
@@ -139,7 +142,7 @@ export class ZxScreen {
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
-      {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} />}
+      {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} low={!!parts.named} />}
       {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}
       {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
@@ -149,7 +152,7 @@ export class ZxScreen {
       </header>}
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
-        : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}
+        : <ZxScreen.Box grid={grid} pictured={!!parts.picture} {...parts.named ? { named: parts.title ?? '' } : {}}>{text}
           {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}
           <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
@@ -241,17 +244,19 @@ export class ZxScreen {
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
       </ol>
       {parts.under}
-      <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />
-      {!grid.phone && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
+      {!parts.named && <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />}
+      {!grid.phone && !parts.named && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
         .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>}
     </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as
   // they are laid out, before they are painted), no more than the grid allows, but what the last press was answered by
   // is never cut for the painting's sake (need: ZxTold); its words scroll inside it past that.
-  private static Box({ grid, pictured, children }: { grid: ZxGrid; pictured: boolean; children: ReactNode }) {
+  // A page that is its name and its rows (named) has the box on the screen's middle, as wide as the name.
+  private static Box({ grid, pictured, named, children }: { grid: ZxGrid; pictured: boolean; named?: string;
+    children: ReactNode }) {
     const inner = useRef<HTMLDivElement>(null), [cells, size] = useState(3), [need, needs] = useState(0);
-    const place = ZxGrids.place(grid, pictured, cells, need);
+    const place = named === undefined ? ZxGrids.place(grid, pictured, cells, need) : ZxGrids.middle(grid, named, cells);
     const measure = useCallback(() => {
       const el = inner.current;
       if (!el) { return; }
@@ -268,7 +273,8 @@ export class ZxScreen {
     useLayoutEffect(measure);
     const h = Math.min(cells, place.most);
     return <section className="zx-box" data-region="box" style={{ left: `${place.left * grid.cell}px`,
-      top: `${place.top * grid.cell}px`, width: `${place.width * grid.cell}px`, height: `${h * grid.cell}px` }}>
+      top: `${place.top * grid.cell}px`, width: `${place.width * grid.cell}px`, height: `${h * grid.cell}px`,
+      ...named === undefined ? {} : { '--zx-name': String(ZxGrids.named(grid, named)) } } as CSSProperties}>
       <div className="zx-inner" ref={inner} style={{ maxHeight: `${place.most * grid.cell}px` }}>{children}</div>
     </section>;
   }

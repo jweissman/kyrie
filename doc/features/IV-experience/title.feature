@@ -129,31 +129,31 @@ Feature: The title and Play
 
   Scenario: is played only while the engine is starting, once a session, never to less motion
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
+    In: Interface › The studio's stab, a seal and then a cover
     Test: is played only while the engine is starting, once a session, never to less motion
 
   Scenario: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
+    In: Interface › The studio's stab, a seal and then a cover
     Test: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
 
   @OR-4851 @P1 @requirement
   Scenario: draws the mage's figure in one ink, the studio's name and the game's in a ring about him
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
+    In: Interface › The studio's stab, a seal and then a cover
     Test: draws the mage's figure in one ink, the studio's name and the game's in a ring about him
     Status: closed (30 Nov, title-1130): the owner, 30 November ("The wizard is aces; we should make that the entire
       studio stab (Westernesse guy, maybe some juice around some of it)"): one stab for both clients. Made again 28
       December (OR-11139): the prism he was drawn in gone, a ring struck about him
 
-  Scenario: strikes the ring once he has come up, and leaves him alone where the title's plate has him
+  Scenario: strikes the seal about the wizard, puts it out, and has him the figure of the cover
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
-    Test: strikes the ring once he has come up, and leaves him alone where the title's plate has him
+    In: Interface › The studio's stab, a seal and then a cover
+    Test: strikes the seal about the wizard, puts it out, and has him the figure of the cover
 
   Scenario: moves every part by its opacity and transform alone, which no script beneath it can hold
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
+    In: Interface › The studio's stab, a seal and then a cover
     Test: moves every part by its opacity and transform alone, which no script beneath it can hold
 
   Scenario: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
@@ -567,20 +567,21 @@ Feature: The title and Play
       several compositions side by side at 1280 and 390, one kept | the owner, 28 December
       (asks/2026-12-24-title-as-an-edition.md, DR-399)
     Spec: test/title-restraint-browser.test.ts
-    In: the title, heroic and composed
-    Test: keeps its plate, its name and its rack one column at ${w}×${h}, its line down the side
+    In: the title, its name and its ways in
+    Test: has its name over its ways in and nothing else at ${w}×${h}
     Status: closed (28 Dec): eleven studies at both sizes (a line beside the old name, a masthead, stamps with and without
       their teeth); kept, after the owner's "maybe we lose the corrugated stamp guttering": an engraved plate straight to
       its edge, the game's wizard in the middle of its rays, Vol. 1 and Iss. 1 in its corners (Identity.edition), the name
-      under it as wide as the plate and the ways in under both (TitlePlate); the tower's sigil gone
+      under it as wide as the plate and the ways in under both; the tower's sigil gone. Superseded (27 Dec, OR-12571):
+      the title is its name and its ways in, and the plate became the cover of the studio's stab (OR-12572)
 
   @OR-11139 @P2 @direction
   Scenario: The studio's stab made again
     Wanted: The stab before the title made new ("the studio stabs too which seem a bit tired to me now"), of a piece with
       the title it goes out into | the owner, 28 December (asks/2026-12-24-title-as-an-edition.md, DR-399)
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the wizard and his ring
-    Test: strikes the ring once he has come up, and leaves him alone where the title's plate has him
+    In: Interface › The studio's stab, a seal and then a cover
+    Test: strikes the seal about the wizard, puts it out, and has him the figure of the cover
     Status: closed (28 Dec): the wizard in one ivory, where he stands in the title's plate; the studio's name and the
       game's in a ring turning to rest about him; the ring goes, and the plate is cut to about him. The embers begun on
       the stab stay OR-7765's, the field before the identity OR-9684's
@@ -589,3 +590,25 @@ Feature: The title and Play
     Spec: test/features/interface/way-out.pin.test.ts
     In: Interface › The way out of play
     Test: leaves the keys to an entry of the encyclopedia open over the Spectrum, which Escape puts away
+
+  @OR-12571 @P2 @requirement
+  Scenario: The title is the game's name and the ways in
+    Wanted: "go back to very simple layout, it's currently too noisy and chaotic". The name, New Game and Continue under
+      it, the rail's marks at the corner, and the embers under the words, in both dresses | the owner, 27 December
+      (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Spec: test/title-restraint-browser.test.ts
+    In: the title, its name and its ways in
+    Test: has its name over its ways in and nothing else at ${w}×${h}
+    Status: closed (27 Dec, title-1227): the plate, the line down its side and the edition are off the page; the name and
+      the ways in under it, in words with no box, about the middle of the screen, in the painted page and the Spectrum
+      alike; the embers in the page's lower part alone
+
+  @OR-12572 @P2 @requirement
+  Scenario: The cover and its rays are a sequence of the studio's stab
+    Wanted: "Some of those elements (rays, 'cover' styling) could go into a sequence for the studio stab though" | the
+      owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab, a seal and then a cover
+    Test: strikes the seal about the wizard, puts it out, and has him the figure of the cover
+    Status: closed (27 Dec, title-1227): the seal about the wizard, the seal gone, then the cover of an issue about him
+      where he stands, its rays opening, its name, number and line struck on it (IssueCover), in the 3.7 s the stab had

@@ -2028,6 +2028,8 @@ Source: asks/2026-12-24-arch-crit-crossing-twice.md. Adds to: DR-384, DR-385, DR
 
 ### DR-399 · The title as an edition, its line down the side; the lookbook kept live · 2026-12-24 · active
 
+(The title's plate, its line and its edition are superseded by DR-484: they are the stab's.)
+
 "Just wanted to give permission to explore the title a bit and try to revamp it (and maybe the studio stabs too which seem a bit tired to me now)": the line set "vertical-rl" to the left of the name, the name "a 'royal stamp' or even … an edition of a pulp serial of some kind". The lead's calls, which can be taken back. The lookbook comes first, kept live from the checkout, since a title is found by eye and by many small changes. Then eleven titles side by side at both sizes, one kept, with the owner's word on them ("those look interesting as designs -- maybe we lose the corrugated stamp guttering"): an engraved plate straight to its edge, the game's wizard in the middle of its rays, the volume and the issue in its corners, the name under it at the plate's width, the line down its left side; the tower's sigil and the wizard's prism are gone. The stab is that title begun: the same wizard where he stands in the plate, the studio's name and the game's in a ring about him. The field of embers through both stays open (OR-7765, OR-9684). What stands holds: no light behind the title (DR-047), nothing that flashes, no Atlas colour as ornament.
 Source: asks/2026-12-24-title-as-an-edition.md. Adds to: DR-047, DR-389. Capability: IV-experience/title.feature, IV-experience/paintings.feature. Rows: OR-11137, OR-11138, OR-11139, OR-7765, OR-9684.
 
@@ -2849,6 +2851,22 @@ From a review the owner passed on "if it's helpful for sequencing". The fight's 
 No stronger direction is added to the page by any of this. The lead's calls, which can be taken back: the order, and that the study comes before any building of the passage.
 
 Source: asks/2026-12-27-guidance-the-runtime-owns.md. Adds to: DR-470, DR-475, DR-408. Capability: VI-platform/incremental.feature. Rows: OR-12640, OR-12641, OR-11332, OR-8751, OR-12124, OR-11006.
+
+### DR-484 · The title is the game's name and the ways in; the cover belongs to the studio's stab · 2026-12-27 · active
+
+"I think we need to go back to very simple layout, it's currently too noisy and chaotic. Some of those elements (rays, 'cover' styling) could go into a sequence for the studio stab though." The lead's calls, which can be taken back: nothing stands on the title but the name, New Game and Continue in words with no box about them, and the rail's three marks, in both dresses; the embers keep to the page's foot, under the words; what the game is and its edition are said on the cover alone. The stab is a sequence of three within its old length: the seal about the wizard, the seal gone, and he on the cover of an issue.
+
+Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Supersedes: DR-399, of the title's plate, line and edition. Capability: IV-experience/title.feature. Rows: OR-12571, OR-12572.
+
+### DR-485 · A person has an idea of the company, of something it did, and acts on it · 2026-12-27 · active
+
+"The world should in general be much more reactive/responsive to you, there should be many more legal actions you can take. We should think in a simulationist way, but also design custom triggers." And: "it would be nice if people had a disposition in addition to a temperament, and a specific idea about you that depended on your actions. If I break something in front of you, it could be intimidating, or make you annoyed at me." The lead's calls:
+
+- **The simulation first, the trigger on top of it.** An idea is the act somebody saw or was told of, by whom and when. How they take it is read from who they are. A messenger or a reprisal is an ordinary arrival whose cause the world holds.
+- **No psychology.** No mood that drifts, no meter shown. A page shows what somebody does and says about it, and the reason can be asked for.
+- **One small slice in the beta, if it is felt in play:** what is done in front of somebody is answered by them. The rest is gamma's, in the order of the rows.
+
+Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Adds to: DR-045. Capability: III-simulation/temperament.feature, III-simulation/witnesses.feature. Rows: OR-12573, OR-12574, OR-12575, OR-12576, OR-12577, OR-12578.
 
 ## Done
 

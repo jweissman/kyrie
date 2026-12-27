@@ -220,3 +220,12 @@ Feature: Acts offered in a scene
     How: as a way or a talk opened by the right spell is one press already (OR-11101): the steps composed by the engine,
       and offered by a reading of the world ahead that the aim followed is met by it, never by a list
     When: M22-gamma, Game
+
+  @OR-12578 @P2 @requirement
+  Scenario: What could be done in a room and is not offered is counted
+    Wanted: "there should be many more legal actions you can take". For each thing and person in a drawn place, the acts
+      whose rules would answer and that no page offers, and the acts a player would try that no rule answers, counted
+      over the seeds as the other censuses are. Acceptance: the two counts for ten seeds, and the ten acts that would
+      open the most, taken from the count | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
+    Status: open (27 Dec)
+    When: M22-gamma, Game

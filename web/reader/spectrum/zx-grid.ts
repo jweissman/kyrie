@@ -83,6 +83,20 @@ export class ZxGrids {
     const most = grid.rows - 4, h = Math.min(rows, most), width = ZxGrids.column(grid);
     return { left: cols - width - 1, width, most, top: grid.rows - 2 - h };
   }
+  // The place of a page that is its name and its rows (ZxParts.named): on the screen's middle, wide enough for the name
+  // at its size; a little over the middle, where the eye has it.
+  static middle(grid: ZxGrid, name: string, rows: number): ZxPlace {
+    const top = Math.max(1, Math.floor((grid.rows - rows) * .44)), most = grid.rows - 3;
+    if (grid.phone) { return { left: 0, width: grid.cols, most, top }; }
+    const width = Math.min(grid.cols, Math.ceil(name.length * ZxGrids.named(grid, name) / 2) + 2);
+    return { left: Math.floor((grid.cols - width) / 2), width, most, top };
+  }
+  // How many times the machine's letter such a name is set: whole, so that every pixel of it stands on the grid, as
+  // large as the line holds, and no more than four.
+  static named(grid: ZxGrid, name: string): number {
+    const across = Math.floor((grid.cols * 2 - 2) / Math.max(1, name.length));
+    return Math.max(1, Math.min(4, across, Math.floor(grid.rows / 4)));
+  }
   // The menu's column at a desk: its width in cells, the same on every page: about nine twentieths of the screen,
   // twenty cells at the least where the screen leaves the fight's foes ten beside it.
   static column(grid: ZxGrid): number {

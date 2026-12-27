@@ -17,7 +17,7 @@ const frame = readFileSync('web/reader/frame.css', 'utf8');
 const rules = [...ColourCensus.rules(frame)];
 describe('Interface › The first five seconds', () => {
   it('cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another', () => {
-    const title = rules.filter(r => /title-(menu|main|rail|page)|\.mark\b|title-line/.test(r.selector)
+    const title = rules.filter(r => /title-(menu|main|rail|page)|\.mark\b/.test(r.selector)
       && !/@keyframes/.test(r.selector));
     expect(title.filter(r => /animation(-delay)?:(?!\s*none)/.test(r.body)).map(r => r.selector)).toEqual([]);
     // The frame's arrival fade is not the title's (it had faded the whole page up as it came, and back from Options).

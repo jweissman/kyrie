@@ -57,6 +57,17 @@
 .zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-text::-webkit-scrollbar { display: none; }
 .zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
+/* A page that is its name and its ways in (ZxParts.named, the title; OR-12571): the name in the machine's letters a
+   whole number of times their size, on the screen's middle, the rows under it as wide as their words; the console
+   line its marks alone. */
+.zx.named .zx-box { overflow: visible; }
+.zx.named .zx-inner { gap: calc(var(--zx-cell) * 1.5); }
+.zx.named .zx-text { overflow: visible; text-align: center; }
+.zx.named .zx-title { margin: 0; font-size: calc(var(--zx-font) * var(--zx-name)); line-height: 1; white-space: nowrap; }
+.zx.named .zx-rows { width: 18ch; margin-inline: auto !important; gap: .5em; }
+/* Its words on the row's middle: a cell each side of them, the bar's and one to answer it. */
+.zx.named .zx-rows .zx-row { padding-right: 2ch; text-align: center; }
+.zx.named .zx-console-line { visibility: hidden; }
 .zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
 .zx-line:last-child { margin-bottom: 0; }
 /* What the last press was answered by, held together (ZxTold). */

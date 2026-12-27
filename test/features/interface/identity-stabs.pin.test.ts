@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Ident } from '../../../web/reader/ident';
-import { TitlePlate } from '../../../web/reader/title-plate';
+import { IssueCover } from '../../../web/reader/issue-cover';
 import { Identity } from '../../../src/presentation/identity';
 import { OpeningPages, type Starting } from '../../../src/creation/opening-pages';
 import { SiteBuild } from '../../../src/cli/site-build';
@@ -11,17 +11,18 @@ import { EngineClient } from '../../../web/reader/engine-client';
 import { Creation } from '../../../web/engine/creation';
 import { Figures } from '../../../web/reader/creation/figures';
 
-// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The studio's stab, the wizard and his
-// ring (the owner, 28 November, evening: "we should really only show the studio stab if there's some useful
+// Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The studio's stab, a seal and then a
+// cover (the owner, 28 November, evening: "we should really only show the studio stab if there's some useful
 // precomputation we can do"; 30 November, night: "The wizard is aces; we should make that the entire studio stab"; 28
-// December: "maybe the studio stabs too which seem a bit tired to me now"; OR-2252, OR-4851, OR-11139): the figure of
-// the title's plate, in the page's one ivory where the plate has him, the studio's name and the game's struck in a ring
-// about him.
+// December: "maybe the studio stabs too which seem a bit tired to me now"; 27 December, of the title: "some of those
+// elements (rays, 'cover' styling) could go into a sequence for the studio stab"; OR-2252, OR-4851, OR-11139,
+// OR-12572): the wizard in the page's one ivory, the studio's name and the game's struck in a ring about him; then he
+// is the figure on the cover of an issue.
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 const html = renderToStaticMarkup(createElement(Ident.View, {}));
 // Each keyframes' body in the sheet, by its name.
 const keyframes = new Map([...frame.matchAll(/@keyframes ([\w-]+) \{([\s\S]*?\})\s*\}/g)].map(m => [m[1]!, m[2]!]));
-describe('Interface › The studio\'s stab, the wizard and his ring', () => {
+describe('Interface › The studio\'s stab, a seal and then a cover', () => {
   it('is played only while the engine is starting, once a session, never to less motion', () => {
     const at = (o: Partial<Starting>): boolean => OpeningPages.stabbed({ starting: true, seen: false, asked: false,
       still: false, automation: false, ...o });
@@ -49,17 +50,37 @@ describe('Interface › The studio\'s stab, the wizard and his ring', () => {
     // The studio's name over the top, whatever the names' lengths.
     expect(Ident.lean('ABCDEF', 'ABCDEF')).toBeCloseTo(90 - 360 * 3 / 18, 1);
   });
-  it('strikes the ring once he has come up, and leaves him alone where the title\'s plate has him', () => {
-    const { figure, ring, gone } = Ident.at;
+  it('strikes the seal about the wizard, puts it out, and has him the figure of the cover', () => {
+    const { figure, ring, gone, cover, words } = Ident.at;
     expect(figure).toBeLessThan(ring);
     expect(ring).toBeLessThan(figure + Ident.rising);
-    // Out before its end, he alone held under it; its ground cut away, never faded (ident-out holds to its last step).
-    expect(gone + Ident.going + 300).toBeLessThanOrEqual(Ident.length);
+    // The seal is out as the cover comes, its words after its paper, and the cover held a second at the least; the
+    // whole no longer than it was; its ground cut away, never faded (ident-out holds to its last step).
+    expect(gone + Ident.going).toBeLessThanOrEqual(cover);
+    expect(cover).toBeLessThan(words);
+    expect(Ident.length - words).toBeGreaterThanOrEqual(1000);
+    expect(Ident.length).toBeLessThanOrEqual(3700);
     expect(keyframes.get('ident-out')).toMatch(/99\.9% \{ opacity: 1; \}/);
-    // His place and size by the plate's own numbers (TitlePlate), as shares of its width.
-    const { w, y, figure: side } = TitlePlate.plate, share = (n: number) => String(+(n / w).toFixed(6)).replace(/^0/, '');
-    expect(frame).toContain(`.ident .stab { position: absolute; left: 50%; top: calc(var(--title-top) + var(--title-w) * ${share(y - 2)});`);
-    expect(frame).toContain(`.ident .game-figure { position: absolute; width: calc(var(--title-w) * ${share(side)});`);
+    // He does not move as it comes: his place and size are the cover's own numbers (IssueCover), as shares of its
+    // sheet.
+    const { w, h, x, y, figure: side } = IssueCover.sheet;
+    const share = (n: number) => String(+n.toFixed(6)).replace(/^0/, '');
+    expect(x / w).toBe(1 / 2);
+    const low = share((y - h / 2) / w);
+    expect(frame).toContain(`.ident .stab { position: absolute; left: 50%; top: calc(50% + var(--issue-w) * ${low});`);
+    expect(frame).toContain(`.ident .game-figure { position: absolute; width: calc(var(--issue-w) * ${share(side / w)});`);
+    expect(frame).toContain(`translate: -50% -${+(y / h * 100).toFixed(4)}%;`);
+  });
+  it('sets the cover as an issue: its number, its name, the wizard in the clear of his rays, and what the game is', () => {
+    const cover = html.slice(html.indexOf('class="issue"'));
+    const words = [...cover.matchAll(/<text[^>]*>([^<]*)</g)].map(m => m[1]);
+    expect(words).toEqual([...Identity.edition, `${Identity.game.toLowerCase()}.`, Identity.line]);
+    expect(cover).toContain(IssueCover.rays().slice(0, 40));
+    // No ray comes nearer to him than the clear middle, and a longer name is set smaller, never off the sheet.
+    const { figure, clear, name, sheet } = { ...IssueCover.sheet, sheet: IssueCover.sheet };
+    expect(clear).toBeGreaterThan(figure / 2);
+    expect(IssueCover.size(`${'x'.repeat(Identity.game.length * 2)}.`)).toBe(Math.floor(name / 2));
+    expect(sheet.w / sheet.h).toBe(3 / 4);
   });
   it('moves every part by its opacity and transform alone, which no script beneath it can hold', () => {
     const used = [...frame.matchAll(/^\.ident[^{]*\{[^}]*?animation: ([\w-]+)/gm)].map(m => m[1]!);

@@ -36,10 +36,18 @@ describe('Interface › The Spectrum\'s embers', () => {
       expect(drawn(parts)).not.toContain('zx-embers');
     }
     expect(drawn(ZxPages.options(app('options')))).not.toContain('zx-embers');
-    // Under the status line, the box of words and the console line: drawn before them.
+    // Under the box of words and the console line: drawn before them.
     const html = drawn(title);
-    expect(html.indexOf('zx-embers')).toBeLessThan(html.indexOf('zx-head'));
-    expect(html.indexOf('zx-embers')).toBeLessThan(html.indexOf('zx-box'));
+    for (const over of ['zx-box', 'zx-console']) { expect(html.indexOf('zx-embers')).toBeLessThan(html.indexOf(over)); }
+  });
+  it('keeps low on the title, under its name and its ways in, and goes the whole way up elsewhere (OR-12571)', () => {
+    for (const grid of [ZxGrids.of(1280, 800, 1), ZxGrids.of(390, 844, 3)]) {
+      const highest = (low: boolean) => Math.min(...Array.from({ length: 200 }, (_, t) =>
+        ZxEmbers.at(grid, t, low).map(s => s.row)).flat());
+      const rows = 9, box = ZxGrids.middle(grid, 'Westernesse', rows);
+      expect(highest(true)).toBeGreaterThanOrEqual(box.top + rows);
+      expect(highest(false)).toBe(1);
+    }
   });
   it('rises a whole cell a tick, slowly, between the status line and the console line, never on the words\' lines', () => {
     for (const grid of [ZxGrids.of(1366, 650, 1), ZxGrids.of(390, 844, 3)]) {
