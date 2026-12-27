@@ -5,7 +5,8 @@ import { Delta, EntityIndex, Spatial, type Changed, type WorldDelta } from 'kyr-
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
-import type { GlancePage } from './glance-page'; import { AimLeading } from './aim-lead';
+import type { GlancePage } from './glance-page';
+import { AimLeading } from './aim-lead'; import { AimWaits } from './aim-waits';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
 
@@ -63,14 +64,17 @@ export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' 
 // toward: the aim as the last page shown had it; bore: how much has borne on each aim while it was followed; named: how
 // many changes of the story have named each person or thing, but for what a talk led did of whom it was with; comings:
 // how many times the company has come to each place.
+// waited: how many waits the page led to toward the hour the aim followed waits for (Shown.till) have been made.
 // ticks: the measures that move by themselves, seen to while the company only walked or waited (LedAgain.ticks).
-interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
-  ticks: Set<string>; toward: Toward; bore: Map<string, number>; named: Map<string, number>;
+interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; waited: number;
+  at: Map<string, string>; ticks: Set<string>; toward: Toward; bore: Map<string, number>; named: Map<string, number>;
   comings: Map<string, number>; done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>;
   stepped?: Stepped; gold?: Gold; stops: Map<string, Stop & { bore: number; times: number }> }
 // ends: where each aim followed since the last command was shown to stop here (taking up another is no command: the
 // page of the one taken up had stood for both, and s7's commoner was led back in to where the first had stopped).
-interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward }
+// till: the hour the aim followed waited for (AimWaits.till).
+interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward;
+  till?: number }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   // What the page led with before each command, by the command's place in the log: each act and its reasons, and the
@@ -111,7 +115,7 @@ export class LedAgain {
     const aim = this.following(campaign), ends = by.get(log.length)?.ends ?? new Map<string, Stop>();
     const toward = AimLeading.heading(campaign, here);
     if (stop) { ends.set(aim, { ...stop, to: toward.to }); } else { ends.delete(aim); }
-    by.set(log.length, { aim, ends, toward,
+    by.set(log.length, { aim, ends, toward, ...AimWaits.till(campaign),
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
   }
@@ -123,8 +127,9 @@ export class LedAgain {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, mark: 0, at: new Map(), ticks: new Set(), done: new Map(), seen: new Set(), came: new Map(),
-        stops: new Map(), toward: LeadBears.none, bore: new Map(), named: new Map(), comings: new Map() };
+      r = { actor, read: 0, mark: 0, waited: 0, at: new Map(), ticks: new Set(), done: new Map(), seen: new Set(),
+        came: new Map(), stops: new Map(), toward: LeadBears.none, bore: new Map(), named: new Map(),
+        comings: new Map() };
       this.logs.set(log, r);
     }
     Beginnings.into(r.at, campaign.module);
@@ -135,13 +140,16 @@ export class LedAgain {
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
         whom: CompanyRecall.whom(campaign, event), eased: CompanyRecall.eased(campaign, event),
         led: leads?.get(r.read)?.acts,
-        aim: leads?.get(r.read)?.aim ?? '', ends: leads?.get(r.read)?.ends });
+        aim: leads?.get(r.read)?.aim ?? '', ends: leads?.get(r.read)?.ends,
+        till: leads?.get(r.read)?.till });
     }
     r.last = log[r.read - 1];
     return new LedAgain(r, campaign, this.following(campaign));
   }
-  // How much of the story has happened: the commands that changed something.
-  get mark(): number { return this.r.mark; }
+  // How much of the story has happened: the commands that changed something, and each wait the page led to toward the
+  // hour its aim waits for, which it brings nearer: seven days sat out are no round. Such a wait is no reason to lead
+  // again what has been led and done here (again), so it is counted apart.
+  get mark(): number { return this.r.mark + this.r.waited; }
   // Whether this was led and done here twice, come off or not, with nothing happened since, and no reason to lead it
   // now that it was not led for then.
   // A way, once, where the page led the company back here (see the mark), unless it was the aim's: once round is
@@ -300,7 +308,7 @@ export class LedAgain {
   }
   private static take(r: Read, event: CampaignEvent,
     at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string; eased: boolean;
-      led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop> }) {
+      led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop>; till?: number }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
     const grown = this.stronger(delta, at.company) ? [...r.stops.values()].filter(stop => stop.held) : [];
@@ -316,8 +324,10 @@ export class LedAgain {
     const fresh = delta.changes.filter(c => !ticks.has(c)).map(c => [Delta.line(c), c] as const)
       .filter(([key, c]) => !r.seen.has(key) && this.story(c, passed, at.company));
     for (const [key] of fresh) { r.seen.add(key); }
-    if (fresh.length) { r.mark++; }
-    const bears = this.bore(r, fresh.map(([, c]) => c), { ...at, action: event.action });
+    // Its hour come is news to an aim that waited for it: the hall gone into days too soon is led to again.
+    const due = at.till !== undefined && event.elapsed >= at.till;
+    if (fresh.length || due) { r.mark++; }
+    const bears = this.bore(r, fresh.map(([, c]) => c), { ...at, eased: at.eased || due, action: event.action });
     // The act as it was led: by its command; a talk led for nothing in it, by whatever was said to them in it (b2's
     // Honoria asked how the larder stands again and again, the talk led each time); or a journey led about the town
     // or across the country (travel:) whose first leg this is.
@@ -326,6 +336,7 @@ export class LedAgain {
       : undefined;
     const as = led.find(([c]) => CompanyRecall.same(c, event.action))
       ?? (who ? led.find(([c]) => c === `talk_to(${who})`) : undefined) ?? journey;
+    if (as && at.till !== undefined && this.idle.test(event.action)) { r.waited++; }
     // A try that failed is done as one that came off: led again with nothing changed, it would only fail again (OR-482:
     // "Tell the man with the black candle the town knows what he has done", failed, led a second and a third time).
     // Where the company now stands, come to by a step the page led, as the story stood then.

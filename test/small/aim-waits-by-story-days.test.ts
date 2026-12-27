@@ -45,9 +45,9 @@ describe('an aim that waits for a day its story counts', () => {
     const t = await start(`Action ring(actor: group, site: place) "Ring the cracked bell" {
       Requires able(actor) and at(actor, site) and at(actor, cross). On success { Assert mended(city). } }`);
     const rows = () => t.glance.acts.map(a => `${a.label}${a.continues ? ' gold' : ''}`);
-    expect(rows()).toEqual(['Ring the cracked bell', 'To the lane', 'Wait until dark']);
+    expect(rows()).toEqual(['Ring the cracked bell', 'To the lane']);
     await t.play('To the lane', 'To the market cross');
-    expect(rows()).toEqual(['Ring the cracked bell', 'Wait until dark']);
+    expect(rows()).toEqual(['Ring the cracked bell']);
   }, 30000);
   // Another story's days are not run to find this one's (OR-11799): a fair that shows wherever the company stands, and
   // a coach that carries it off, had come in by the one word that the captain's rule asks where the company is.
