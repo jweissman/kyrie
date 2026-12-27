@@ -10,12 +10,17 @@ import { Promotion, type Candidate } from './promotion';
 // the company slept. Till then the answers are no row of the page's own away from where they were asked (Leaves).
 // One whose own words ask a fight again, that could be lost, is led first and plain: the gold never carries one, nor
 // goes to the refusal in its stead (Thea asked along to an aim's hands, and what followed her up the road to be faced).
+// lasts: how long an act takes, by its command. A talk led for the bed within it takes the night, though its own row
+// says no time: sent to a shrine's pallet, three led lives of three had buried whoever they took on (OR-12170). One
+// that ends on the very hour is too late: what is asked is over at it (bonds.kyr's favourDue).
 export class AimAsked {
   static before<T extends { acts: Promoted[]; continuance?: Continuance }>(
-    asks: ReadonlyMap<string, Asking> | undefined, cands: readonly Candidate[], led: T): T {
-    const first = led.acts.find(a => a.continues) ?? led.acts[0], takes = cands.find(c => c.choice === first?.choice);
-    const late = !asks?.size || !takes?.minutes ? []
-      : cands.filter(c => !c.barred && (asks.get(c.command ?? '')?.left ?? Infinity) < takes.minutes!);
+    asks: ReadonlyMap<string, Asking> | undefined, cands: readonly Candidate[], led: T,
+    lasts?: (command: string) => number | undefined): T {
+    const first = led.acts.find(a => a.continues) ?? led.acts[0];
+    if (!asks?.size || !first) { return led; }
+    const minutes = lasts?.(first.for ?? first.command ?? '') ?? cands.find(c => c.choice === first.choice)?.minutes ?? 0;
+    const late = cands.filter(c => !c.barred && (asks.get(c.command ?? '')?.left ?? Infinity) <= minutes);
     if (!late.length) { return led; }
     const rest = AimBesides.of(led.acts).filter(a => !late.some(c => c.choice === a.choice));
     const [answer, ...others] = late, plain = others.map(c => AimBesides.plain(Promotion.gild(c)));
