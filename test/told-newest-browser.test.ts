@@ -14,12 +14,14 @@ import { MonoBrowser } from './support/mono-browser';
 // whole, and what it cut was the newest. Now a column that holds more than it shows is brought to its end as it comes
 // (Scrolled.useEnd), never less tall than its last paragraph: what was told last stands whole, above the rows and
 // inside the page, the rows still in view, and what came before it is what is cut, at its head, faded and said
-// (data-above). At a desk and on a phone, at the weir's first page and coming back into the gate-yard by the cold
-// plays' own lines. Opt in with KYRIE_BROWSER=1.
+// (data-above). At a desk and on a phone, coming back into the gate-yard by the cold plays' own lines. A life's
+// first page, and a place come to for the first time, open at their own first line, the sign at their foot
+// (OR-12349). Opt in with KYRIE_BROWSER=1.
 // And in either dress (OR-11203, the careful reader's phone and the wanderer's desk of 24 December, in the Spectrum):
 // asked for news, Myriil's six lines were laid out under the rows and drawn nowhere, the older lines whole over their
 // place; and what came of an act that led to a new place ("You lift the latch. Nobody calls out.") stood under the
-// place's own lines, past the foot of the column, on either page. After every press, its answer is whole in view.
+// place's own lines, past the foot of the column, on either page. After every press, its answer is whole in view,
+// but where the press leads to a place never seen (above).
 class Newest {
   static readonly weir = { campaign: 'world', seed: 'iscoed', origin: 'weir',
     party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', backgroundId: 'scholar' }], opening: 'none' };
@@ -48,7 +50,7 @@ class Newest {
         ? parseFloat(col.style.getPropertyValue(side)) || 0 : 0;
       const head = box.top + cut('--cut-head', 'data-above'), foot = box.bottom - cut('--cut-foot', 'data-more');
       const lines = [...now.matches('p') ? [now] : now.querySelectorAll('p')].map(p => ({ words: p.innerText, at: p.getBoundingClientRect() }));
-      return { words: lines.map(l => l.words).join(' '),
+      return { words: lines.map(l => l.words).join(' '), head: col.scrollTop < 1, more: col.hasAttribute('data-more'),
         lost: lines.filter(l => l.at.top < head - 1 || l.at.bottom > foot + 1).map(l => l.words) };
     });
   }
@@ -102,7 +104,8 @@ class Newest {
       }
       // All that is told, or three tenths of the screen, on a phone.
       const room = !col || innerWidth > 899 || !cut || col.clientHeight >= innerHeight * 0.3 - 1;
-      return { half, room, last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
+      return { half, room, head: !!col && col.scrollTop < 1,
+        last: last ? { whole: !clipped(last), words: last.innerText.slice(0, 60) } : undefined,
         row: !!row && !clipped(row, false),
         said: !cut || col.hasAttribute('data-above') || col.hasAttribute('data-more') };
     });
@@ -130,8 +133,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the newest telling, whole', () => {
       await Newest.play(page, weir.slice(0, 12));
       const back = await Newest.read(page);
       expect(first.last?.words).toMatch(/Tegwen|Nest|weir|tide/);
+      // A life's first page is all of it news, and is read from its own first line (OR-12349).
+      expect(first.head).toBe(true);
+      expect(back.last?.whole).toBe(true);
       for (const read of [first, back]) {
-        expect(read.last?.whole).toBe(true);
         expect(read.said).toBe(true);
         expect(read.row).toBe(true);
         expect(read.half).toEqual([]);
@@ -148,14 +153,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the newest telling, whole', () => {
         { site, query: `?render=${render}` });
       await Newest.begin(page, Newest.mill);
       const met: string[] = [], lost: string[] = [];
+      let came: Awaited<ReturnType<typeof Newest.answer>>;
       for (const act of ['talk_to(oubliette__wenna)', 'oubliette__wenna_who', 'oubliette__wenna_morrow',
         'take_leave(oubliette__wenna)', 'oubliette__turn_your_back_to_the_draught', 'oubliette__strike_a_match_three_left',
         'oubliette__captain_silence', 'oubliette__captain_no', 'oubliette__swim_the_drain(region__member_party_1)']) {
         await Newest.play(page, [act]);
         const read = await Newest.answer(page);
-        met.push(read?.words ?? ''); lost.push(...read?.lost ?? []);
+        met.push(read?.words ?? '');
+        // Out by the drain the place is new, and is read from its own first line: on a phone's shorter window the last
+        // of what came of it (another aim) is a line under the foot, and the sign there says so (OR-12349).
+        if (act.includes('swim_the_drain')) { came = read; } else { lost.push(...read?.lost ?? []); }
       }
       expect(met.at(-1)).toContain('You go under.');
+      expect(came?.head).toBe(true);
+      expect(!came?.lost.length || came.more).toBe(true);
       expect(lost).toEqual([]);
       expect(errors).toEqual([]);
     }, 400000);

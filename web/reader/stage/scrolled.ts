@@ -150,11 +150,12 @@ export class Scrolled {
   // (useNewest).
   // on: whether what the column holds is told at all (a page of settings is read from its head). Before it is painted,
   // so that no frame shows the older lines and then jumps.
-  static useEnd(at: RefObject<HTMLElement | null>, key: unknown, on = true) {
+  // head: a place just come to for the first time, all of it news, which is read from its own first line (OR-12349).
+  static useEnd(at: RefObject<HTMLElement | null>, key: unknown, on = true, head = false) {
     useLayoutEffect(() => {
       const el = at.current;
       if (!el || !on) { return undefined; }
-      const state = { read: false };
+      const state = { read: false, head };
       const end = Scrolled.end.bind(Scrolled, el, state), reading = Scrolled.reading.bind(Scrolled, state);
       end();
       const seen = new ResizeObserver(end);
@@ -162,7 +163,7 @@ export class Scrolled {
       for (const child of el.children) { seen.observe(child); }
       for (const kind of Scrolled.reads) { el.addEventListener(kind, reading, { passive: true }); }
       return Scrolled.unend.bind(Scrolled, el, seen, reading);
-    }, [at, key, on]);
+    }, [at, key, on, head]);
   }
   // What came of the last press, in each dress: the painted page's part, and the Spectrum's lines (ZxTold).
   static readonly answer = '.happened, .zx-now';
@@ -173,7 +174,7 @@ export class Scrolled {
     seen.disconnect();
     for (const kind of Scrolled.reads) { el.removeEventListener(kind, reading); }
   }
-  private static end(el: HTMLElement, state: { read: boolean }) {
+  private static end(el: HTMLElement, state: { read: boolean; head: boolean }) {
     Scrolled.newest(el);
     if (!state.read && el.scrollHeight > el.clientHeight + 1) {
       // The rows can change height after useNewest ran. Keep the answer in sight through that resize, until
@@ -181,8 +182,10 @@ export class Scrolled {
       // the place, and had been left under the column's foot, the place's own lines over it (OR-11203: "You lift the
       // latch. Nobody calls out.", the end of the mill's story, on no phone).
       // What an act asks before it is done is the newest of all, and last (SceneTold.asking).
-      const answer = el.querySelector('[data-id="asked"]') ? null : el.querySelector<HTMLElement>(Scrolled.answer);
-      if (!answer) { el.scrollTop = el.scrollHeight; } else { Scrolled.reveal(answer); }
+      const asked = !!el.querySelector('[data-id="asked"]');
+      const answer = asked ? null : el.querySelector<HTMLElement>(Scrolled.answer);
+      if (state.head && !asked) { el.scrollTop = 0; }
+      else if (!answer) { el.scrollTop = el.scrollHeight; } else { Scrolled.reveal(answer); }
     }
     Scrolled.mark(el);
   }

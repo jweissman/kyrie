@@ -24,6 +24,7 @@ import { Told } from './told';
 import { NextPull } from './next-pull';
 import { SceneSurface } from './scene-surface';
 import { SceneModel } from '../../../src/presentation/scene';
+import { SceneTold } from '../../../src/frame/scene-told';
 import { Pastime } from './pastime';
 import { LensHeld } from './lens-held';
 import { Wayfinder } from './wayfinder';
@@ -132,7 +133,7 @@ export class GlanceStage {
     const s = app.state, screen = s.frame!.screen, ready = Moments.ready(screen), brief = LensHeld.brief(app);
     const col = useRef<HTMLDivElement>(null);
     Scrolled.useCue(col, s.frame);
-    Scrolled.useEnd(col, s.frame);
+    Scrolled.useEnd(col, s.frame, true, SceneTold.fresh(g));
     HeldPlace.use(col, !!s.pending);
     // While an act is answered its words stand in the telling's place, held at its height (HeldPlace), as the other
     // stages draw it (at hand, a thing, a pastime): set over the telling they had pushed it under the rows.
