@@ -116,7 +116,7 @@ export class AimLed {
         : AimAside.frontier(c.campaign, c.here, c.lead, tried),
       { stop: { held: false, ...bar ? { bar } : {} } });
     if (bar) { return bar.works ? told : AimMeanwhile.barred(c, told); }
-    return { ...told, acts: AimMeanwhile.passing(c, told.acts) };
+    return AimMeanwhile.nowhere(c, told) ?? { ...told, acts: AimMeanwhile.passing(c, told.acts) };
   }
   // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
   // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the

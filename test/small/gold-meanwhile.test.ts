@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
+import { AimAside } from '../../src/presentation/aim-aside';
 import { AimGrown } from '../../src/presentation/aim-grown';
 
 // Told that what the aim goes to is beyond the company as it stands, "more hands, or more seasoning, first", the page
@@ -203,5 +204,17 @@ describe('an aim beyond the company as it stands', () => {
   it('knows nowhere to look for them once what it was told is so no longer', async () => {
     const t = await at(`${told} Initially Assert stale(work). ${ask}`);
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
+  }, 30000);
+  // An aim followed as far as this country goes: the dragon's, come to the march-stone. A warrior at a country fair had
+  // no lead for twenty pages, the vault she set aside for it still wanting a fourth (OR-12237).
+  it('takes up again what was set aside, though it wants more hands, where nothing known bears on the aim', async () => {
+    const t = await at('Entity slain: fact "The dragon is slain.". Objective dragon when true until knows(party, slain) "Slay it, beyond the march.".');
+    await t.follow('dragon').play('To the yard');
+    expect(t.glance.continuance?.said).toBe(`${AimAside.unfound} There is other work in hand meanwhile.`);
+    expect(gold(t)).toEqual(['Resolve to go down into the barrow']);
+    // Which is followed then, and says what it wants; never the dragon's again, that leads nowhere still.
+    await t.follow('delve').play('To the smithy');
+    expect(t.glance.continuance?.said).toContain(AimGrown.more);
+    expect(gold(t)).toEqual([]);
   }, 30000);
 });
