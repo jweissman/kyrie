@@ -318,7 +318,7 @@
   Objective {t}_stake_aim when {t}_stood(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
   Objective {t}_stake_lift when {t}_found(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) toward {lost} "Get {lostname} up, and bring him out.".
   Objective {t}_stake_home when following({lost}, party) and not {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
-  Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname}, from a niche in the wall. 'My leg is broken. The others went on to {farname}.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
+  Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname} from a niche. 'My leg is broken. The others went on to {farname}.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
   // Left past his time, another party of the Company brings him up: the matter is theirs, and so is his thanks.
   Rule {t}_too_late when {t}_stake(party) and watch(clock) >= {t}_stake_by(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) { Assert {t}_fetched(party). Retract acceptsEscort({lost}, party). Assert at({lost}, {house}). }
   Topic {t}_fetched_ask with {keeper} "Ask {{keeper}} after {{lost}}" when {t}_fetched(actor) once {
@@ -386,7 +386,7 @@
   // Whoever is at the foot of the stair lets him be; and the dead there let the blessed by as he is found, said as one.
   Initially Assert tolerates({b}, {lost}).
 --- returnfootdead
-  Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname}, from a niche in the wall. 'My leg is broken.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). Assert {t}_let_by({b}). }
+  Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname} from a niche. 'My leg is broken.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). Assert {t}_let_by({b}). }
 // Whoever comes in on the first level while the company is up (the deep's first newcomers): rumoured when the
 // Company's offer is asked, as seen on the hills; told in the town once they have gone in, before the company goes down
 // again, by the shrine's keeper or the board's where it is with them, else as the town has it. Told, the company is

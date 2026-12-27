@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { Likeness } from '../src/paintings/likeness';
 
 // How you present and your name, as creation asks them (the owner, 2026-10-30 and 17 November; PA-03, PA-04): a woman,
 // a man or neither, each with the words the world will speak of you in; then a hand of up to six of your people's
@@ -109,8 +110,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the name and how you present', () =
     await d.mode('c');
     // Called, where the world places them in a family, as it is (PA-03: Bartle of the Sedges).
     expect(await page.textContent('.character h2.who')).toMatch(new RegExp(`^${chosen}( |$)`));
-    // A man's portrait, of his people and calling (its sheet named after it: 054da1117).
-    expect(await page.getAttribute('.character .head-of .sat', 'src')).toMatch(/-man(-[a-z]+(-[a-z]+)*)?\.webp$/);
+    // A man's portrait: one of the owner's sitters (DR-487), a man.
+    const sat = /^paintings\/(sitting-[a-z-]+)\.webp$/.exec(await page.getAttribute('.character .head-of .sat', 'src') ?? '');
+    expect(Likeness.sitter(sat?.[1] ?? '')?.sex).toBe('man');
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);

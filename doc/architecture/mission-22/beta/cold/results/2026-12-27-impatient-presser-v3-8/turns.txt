@@ -1,0 +1,185 @@
+> look
+> look
+> press Westernesse
+> shot
+> press New Game
+> press A new life
+> press Go on
+> shot
+> press Go on
+> press Take an end
+> press Go on
+> press Resolve
+> press To the overflow culvert
+> shot
+> press Search here
+> press Collect
+> press Into the old cisterns
+> press Light a torch
+> press To the reading-room
+> press Attack the bats
+> shot
+> press Engage
+> press Strike
+> press Bat 1
+> press Fight on
+> press Go on
+> press A box
+> press To the gate-hall
+> press Face the eels
+> press Attack the eels
+> press Attack the eels
+> press Engage
+> press Fight on
+> look
+> press Go on
+> press To the doorway
+> press Back to the gate-hall
+> press Push the switch
+> press To the master sluice
+> press Gather up
+> press Swing the master
+> press Back to the gate-hall
+> press Collect a tiny
+> press The coffer
+> press Unstrap
+> press Down to the pipe gallery
+> press Down to the pipe gallery
+> press Engage
+> shot
+> press Fight on
+> press Fight on
+> key Enter
+> shot
+> press Light a candle
+> press Push the switch
+> press Read the tally-board
+> press To a warden
+> press More ways
+> press To the foot
+> press To the foot
+> press Engage
+> press Fight on
+> look
+> look
+> press Press on
+> look
+> look
+> press Go on
+> shot
+> press Begin again
+> press SET OUT NOW
+> press Go on
+> press Go on
+> press Tend his leg
+> press Go on
+> press Resolve
+> press Time
+> press Back
+> press To the bailey
+> press Ways, things
+> press Next page
+> press Next page
+> press Back
+> press Back
+> press To Alarion
+> press Ask whether
+> press Ask Aelric to join
+> press Take your leave
+> press Ask about your sister
+> press Take your leave
+> press Talk to the woodcutter
+> press Ask the woodcutter to join
+> press Take your leave
+> press To the overflow culvert
+> press Search here
+> press Walk in front
+> press Collect
+> press Into the old cisterns
+> look
+> press Light a torch
+> press To the reading-room
+> press Attack the bats
+> press Engage
+> press Company, strike
+> look
+> shot
+> press Fight on
+> press Fight on
+> look
+> press Company, strike
+> look
+> press Go on
+> press Cast Cure
+> press To the gate-hall
+> press Face the eels
+> press Attack the eels
+> press Attack the eels
+> press Engage
+> press Company, strike
+> look
+> press Defend
+> look
+> press Go on
+> press More ways
+> press Down to the pipe
+> press Down to the pipe
+> press Engage
+> press Company, strike
+> press Fight on
+> look
+> press Strike
+> press Go on
+> press Ways, people
+> press Ways
+> press People
+> press Time
+> key Escape
+> look
+> shot
+> key Escape
+> press #7
+> press Back
+> press Back
+> press Back
+> press Back
+> press To the foot
+> press To the foot
+> press Engage
+> press Company, hold
+> look
+> press Defend
+> look
+> press Strike
+> look
+> press Go on
+> press Light a candle
+> press Things and time
+> press Things ›
+> press #5
+> press #5
+> press Stand your ground
+> press Stand your ground
+> press Engage
+> press Company, strike
+> press Defend
+> look
+> press More
+> press More
+> press Back
+> look
+> press Fight on
+> look
+> press Company, strike
+> look
+> press Strike
+> look
+> press Company, strike
+> look
+> press Company, hold
+> look
+> press Go on
+> press Aelric: light
+> press Tend yourself
+> press Bind the wounds
+> press Ask Colin

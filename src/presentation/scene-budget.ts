@@ -135,7 +135,7 @@ export class SceneBudget {
         ? { ...l, kind: 'change' } : l);
   }
   // First, since the first is told whatever, what somebody there says that gives the company something to take up
-  // (noted: an aim it is offered): "'Here,' says Payn Sallow, from a niche in the wall. 'My leg is broken'" had been
+  // (noted: an aim it is offered): "'Here,' says Payn Sallow from a niche. 'My leg is broken'" had been
   // held behind the ground scuffed on the way on, and the page asked him along, of whom it had told nothing (OR-12441).
   // After the act's own words, which say what was done (the climb out past Kell).
   private static first(lines: readonly ExchangeLine[], noted?: readonly Note[]): readonly ExchangeLine[] {
