@@ -74,7 +74,7 @@ export class AimBarred {
   // the company has: that said, and other work in hand leads, or a way not yet taken (OR-12180, OR-12552).
   static dear(c: AimCase): Answer | undefined {
     const acts = c.bearing.some(x => !x.exit && x.kind !== 'travel');
-    const said = AimMeans.dear(c.campaign, c.lead) ?? (acts ? undefined : SupplySought.dear(c.campaign));
+    const said = AimMeans.dear(c.campaign, c.lead) ?? (acts ? undefined : SupplySought.dear(c));
     const told = said && AimInstead.said(c, said);
     return told ? AimMeanwhile.barred(c, { ...told, acts: AimMeanwhile.passing(c, told.acts) }) : undefined;
   }

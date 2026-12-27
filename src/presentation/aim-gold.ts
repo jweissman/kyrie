@@ -29,7 +29,7 @@ export class AimGold {
     if (!gold || this.wrong(c)) { return undefined; }
     const walk = AimStride.of(screen, stand.ways, { step: gold, cands: c.eligible, grave: AimAnswer.grave });
     // By another way than the one it was warned off, why (KeptOff).
-    const said = c.back ? KeptOff.round(c.campaign, c.here, c.lead.next) : undefined;
+    const said = c.back ? KeptOff.round(c, c.here, c.lead.next) : undefined;
     if (walk) { return AimAnswer.gold(c.acts.filter(a => a !== gold), walk, said); }
     return { acts: c.acts, continuance: { kind: 'step', witness: gold.choice, ...said ? { said, need: true } : {} } };
   }
