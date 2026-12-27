@@ -178,7 +178,7 @@ Use one dialect for a session.
 | World design | `draw_country`, `start_session` | Generated worlds only. `country` names `terrain`, `people` and `faith` from `capabilities.design.country`; `draw_country` previews the country and its origins, read only; `origin` chooses where a life begins; `opening` is none unless named (DR-473); `adventures` names up to four scenarios from `capabilities.design.adventures`, placed first where the country can hold them (DR-475). CLI: `--country terrain=marsh,people=dwarf,faith=death`. |
 | Situation setup | `draw_situation`, `start_session`, `inspect` | DM only. Seed and situation with id merrow_relief, pressure lean or indebted, optional need bread or wages and deadline ten or noon. Read back with view situation. |
 | Off-menu request | `propose_adjudication`, `adjudicate` | DM only. sessionId, expectedRevision, actor party, target longman__folk, form stand_surety, intent and reason. Add returned proposalId and requestId to commit. |
-| Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, optional `later` (hours 1–72, on success, failure or either, says, effects 1–4: kept once by the world when due, DR-475), success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
+| Ruling an attempt | `propose_ruling`, `rule` | DM only. sessionId, expectedRevision, actor party, label, intent, reason, minutes, optional skill and difficulty (together), optional `with` someone present and `standing`, optional `by` and `help` (company members), `hindrance` (why, in words), `against` a group present with `resists` (in place of difficulty), `strong` and `badly` (says, effects: beating it by five, missing by five or more, DR-477), optional `later` (hours 1–72, on success, failure or either, says, effects 1–4: kept once by the world when due, DR-475), success effects (1–6) and failure effects (0–4) as Mercy phrases or single Kyr changes, result and otherwise. Read terms.effects, then add proposalId and requestId to commit. See "Ruling an attempt". |
 | The narrator's desk | `note`, `close_session` | DM only. Note takes sessionId and optional text (to 600; without it, a read): the narrator's private notes, the last 40 returned with each, never read by play. Close takes sessionId and confirm true: the room is put aside, no longer listed, resumed or counted (DR-475). |
 | Pursuit | `pursue` | sessionId, expectedRevision, requestId and a plan of one to eight offered action ids. Commits them in order. Stops before one no longer offered and after a discovery, expense, risk, conversation, harm, condition, setback, growth, fight or ending, and says why. |
 | Autoplay lab | `autoplay` | DM only. sessionId, expectedRevision, requestId, any lab temper but gold, steps 1–24, optional stopAt fight or moment. A walker chooses among the offered actions and commits each move. Use a test room. Stops for manual combat, or with moment wherever pursue would. |
@@ -194,6 +194,23 @@ they will be written. `rule`, with the same terms, the proposalId and a requestI
 `adjudicated` receipt, its consequences the world's delta. `capabilities.adjudication` lists the phrases, the refused
 ones with why, the shared relations open to a ruling and the caps. `with` names someone by id or name who must be
 present for the act to be offered.
+
+A check can be made more particular (DR-477). `by` names who of the company tries: their own skill, not the company's
+best; `help` names another of the company, present and awake, for two dice with the higher kept; `hindrance` says what
+stands against it, for two with the lower kept (help and hindrance cancel). `against` names a group present (with
+`resists`, the skill they resist with, else the same one): the difficulty is then 10 and their best bonus, and
+`difficulty` is not given. `strong` and `badly` add words and effects when the roll beats the difficulty by five or
+misses it by five or more, each vetted as its side's. `terms.check` says the maker, helper, opponent, number to beat,
+edge and odds; the receipt's check says who rolled and, with an edge, both dice.
+
+```json
+{"sessionId":"s","expectedRevision":6,"actor":"party","label":"Talk Hob down on the flour",
+ "intent":"Bran haggles with Hob while Elen vouches for us","reason":"Hob prizes a steady customer","minutes":20,
+ "skill":"persuasion","by":"Bran","help":"Elen","against":"Hob","resists":"insight",
+ "success":["+1 gold"],"strong":{"says":"Hob throws in a sack for nothing.","effects":["+2 gold"]},
+ "badly":{"says":"Hob will not hear the name Bran again today."},
+ "result":"Hob grumbles and knocks a coin off.","otherwise":"Hob holds his price."}
+```
 
 A save another build made is listed `resumable: false` and holds no room's place; a DM may try it on this build with
 `resume_session` and `acrossBuilds: true`, after which it is saved under this build (no save-compatibility promise,

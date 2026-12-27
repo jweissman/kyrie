@@ -7,7 +7,7 @@ import type { Attribute, Creature } from '../creature';
 import type { CombatEvent } from '../model';
 import { Traits } from '../ports/traits';
 import { Conditions } from '../ports/conditions';
-import { ModuleWriter, type Call } from 'kyr-lang';
+import { ModuleWriter, type Call, type World } from 'kyr-lang';
 
 export type Check = Extract<CombatEvent, { type: 'check' }>;
 // What a difficulty of the world's own is read from (see Checks.measured).
@@ -128,7 +128,7 @@ export class Checks {
   }
   // How it looks before it is tried, to the one who would try it.
   static odds(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
-    { difficulty, rests }: { difficulty: number; rests?: Attribute }): Odds {
+    { difficulty, rests, edge = 0 }: { difficulty: number; rests?: Attribute; edge?: number }): Odds {
     const c = this.maker(catalog, creatures, skill, { rests, difficulty });
     if (!c) { return 'beyond'; }
     if (this.automatic(c, skill)) { return 'sure'; }
@@ -137,7 +137,8 @@ export class Checks {
     if (1 + add >= difficulty) { return 'sure'; }
     if (skill === 'mathematics' && 20 + add < difficulty) { return 'unlikely'; }
     if (20 + add < difficulty) { return 'beyond'; }
-    const chance = (21 + add - difficulty) / 20;
+    const once = (21 + add - difficulty) / 20;
+    const chance = edge > 0 ? 1 - (1 - once) ** 2 : edge < 0 ? once ** 2 : once;
     return chance >= 0.65 ? 'likely' : chance >= 0.4 ? 'even' : 'unlikely';
   }
   // The roll turns on who makes it and on what is tried (asking the goblins is not asking their chief). A test may
@@ -145,7 +146,7 @@ export class Checks {
   // been a search over seeds, pinned to the steps before it (Quittance's friction 7, QTC-07).
   static make(catalog: ItemCatalog, creatures: readonly Creature[],
     at: { skill: string; difficulty: string | number; seed: string; about?: string;
-    forced?: 'pass' | 'fail'; rests?: Attribute }): CombatEvent[] {
+    forced?: 'pass' | 'fail'; rests?: Attribute; edge?: number }): CombatEvent[] {
     const skill = this.skill(at.skill);
     const raw = typeof at.difficulty === 'number' ? at.difficulty : this.difficulty(at.difficulty);
     const c = this.maker(catalog, creatures, skill, { rests: at.rests, difficulty: raw });
@@ -166,12 +167,41 @@ export class Checks {
       return [{ type: 'check', turn: 0, actor: c.id, skill, rolled: sure ? 1 + add : 20 + add, difficulty,
         success: sure, unrolled: true, ...parts }];
     }
-    const thrown = new Expressions(RandomStreams.key(at.seed, 'check', skill, c.id, at.about ?? '')).number('1d20');
-    // A natural 1 thrown again by one whose luck rerolls it (Modifiers.rerollNaturalOnes), from a stream of its own.
-    const die = thrown === 1 && this.lucky(c)
-      ? new Expressions(RandomStreams.key(at.seed, 'check', skill, c.id, at.about ?? '', 'again')).number('1d20') : thrown;
+    const key = [at.seed, 'check', skill, c.id, at.about ?? ''], first = this.thrown(c, key);
+    // An edge (see edged): a second die from a stream of its own, the higher kept, or the lower.
+    const second = at.edge ? this.thrown(c, [...key, 'edge']) : undefined;
+    const die = second === undefined ? first : at.edge! > 0 ? Math.max(first, second) : Math.min(first, second);
     return [{ type: 'check', turn: 0, actor: c.id, skill, rolled: die + add, die, difficulty,
-      success: die + add >= difficulty || (skill === 'mathematics' && die === 20), ...parts }];
+      success: die + add >= difficulty || (skill === 'mathematics' && die === 20), ...parts,
+      ...second === undefined ? {} : { edge: Math.sign(at.edge!), dice: [first, second] } }];
+  }
+  // A natural 1 thrown again by one whose luck rerolls it (Modifiers.rerollNaturalOnes), from a stream of its own.
+  private static thrown(c: Creature, [seed, domain, ...identity]: string[]): number {
+    const key = [seed!, domain!, ...identity] as const;
+    const thrown = new Expressions(RandomStreams.key(...key)).number('1d20');
+    return thrown === 1 && this.lucky(c) ? new Expressions(RandomStreams.key(...key, 'again')).number('1d20') : thrown;
+  }
+  // What a difficulty of a module's own says of how its check is made, as the world keeps it (core.kyr): an edge
+  // (above zero, the higher of two dice; below, the lower); and whether how far it was beaten is kept, as its margin.
+  static edged(world: { measures(name: string): boolean; number(call: Call): number }, difficulty: string): number {
+    return world.measures('edge') ? world.number(ModuleWriter.call('edge', difficulty)) : 0;
+  }
+  // How a check is made, as the world keeps it: by one member alone where it names one (their creature), on what it
+  // rests, and with what edge.
+  static framed(world: World, check: Call): { one?: string; rests?: Attribute; edge: number } {
+    const one = world.module.entities.find(e => e.id === check.args[0] && e.type === 'member')?.creatureId;
+    const rests = this.rests(world, check.args[1]!);
+    return { ...one ? { one } : {}, ...rests ? { rests } : {}, edge: this.edged(world, check.args[2]!) };
+  }
+  // How far a check beat its difficulty (below zero, how far it fell short), kept as the difficulty's margin where it
+  // keeps one (keptMargin), before the act's changes are read, for their guards and its words to read: a strong
+  // success, a failure by five or more (the SRD's).
+  static margin(world: World, resolve: Call | undefined, events: readonly CombatEvent[]): World {
+    const check = events.find((e): e is Check => e.type === 'check'), d = resolve?.args[2];
+    if (resolve?.name !== 'check' || !check || !d || !world.relates('keptMargin')
+      || !world.test(ModuleWriter.call('keptMargin', d))) { return world; }
+    return world.apply([{ kind: 'set', call: ModuleWriter.call('margin', d),
+      value: ModuleWriter.number(check.rolled - check.difficulty) }]);
   }
   // Whether a command that turns on a check came through it.
   static passed(events: CombatEvent[]): boolean {

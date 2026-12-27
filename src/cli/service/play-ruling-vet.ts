@@ -23,12 +23,19 @@ export class RulingVet {
 
   // later: what comes due of it (PlayRuling's Later), read as the side it comes due on, under the same caps; on
   // either side, as a failure: a gain is never what comes of losing.
+  // What is under a guard is a degree (PlayRuling's Degree): a strong success's, as a success; a bad failure's, as a
+  // failure; every side under the one tally.
   static vet(action: Operator, at: Vetting, later?: { effects: Change[]; won: boolean })
-    : { success: string[]; failure: string[]; later?: string[] } {
+    : { success: string[]; failure: string[]; later?: string[]; strong?: string[]; badly?: string[] } {
     const tally: Tally = { gold: 0, items: 0, standing: new Map() };
-    const read = this.read.bind(this);
-    return { success: read(action.success, true, at, tally), failure: read(action.failure, false, at, tally),
-      ...later ? { later: read(later.effects, later.won, at, tally) } : {} };
+    const [won, lost] = [action.success, action.failure].map(cs => this.split(cs));
+    const strong = this.read(won!.guarded, true, at, tally), badly = this.read(lost!.guarded, false, at, tally);
+    return { success: this.read(won!.plain, true, at, tally), failure: this.read(lost!.plain, false, at, tally),
+      ...strong.length ? { strong } : {}, ...badly.length ? { badly } : {},
+      ...later ? { later: this.read(later.effects, later.won, at, tally) } : {} };
+  }
+  private static split(changes: Change[]): { plain: Change[]; guarded: Change[] } {
+    return { plain: changes.filter(c => !c.when), guarded: changes.filter(c => c.when) };
   }
   private static read(changes: Change[], won: boolean, at: Vetting, tally: Tally): string[] {
     return changes.flatMap(c => {

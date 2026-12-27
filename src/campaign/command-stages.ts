@@ -56,6 +56,9 @@ export class CommandStages {
     const combat = battle?.events ?? [];
     // Its guarded changes read once, as its consequence begins, before any of them is made (Guards.settled).
     campaign.settle(given, battle, combat);
+    // How far its check went either way, for its guarded changes and words to read (Checks.margin).
+    const kept = Checks.margin(campaign.world, given.resolve, combat);
+    if (kept !== campaign.world) { campaign.commitWorld(kept); }
     const action = Guards.settled(campaign.world, given), before = campaign.world;
     const comes = (!battle || Engagement.held(battle)) && Checks.passed(combat) && this.survived(campaign, action);
     const leg = comes ? Journey.of(before, action, campaign.playerActor, ActionTime.of(action, before)) : undefined;

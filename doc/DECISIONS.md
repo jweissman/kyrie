@@ -2762,6 +2762,20 @@ The lead's calls, which can be taken back (doc/design/hosted-table.md, "Trying i
 
 Source: asks/2026-12-26-fly-trial.md. Adds to: DR-474. Capability: V-language/three-interfaces.feature.
 
+### DR-477 · A ruling's check is made by one of the company, helped or hindered, against a difficulty or a person, and comes out by degrees · 2026-12-26 · active
+
+"Let's think carefully about adjudication even further, and make sure it's as powerful and useful and general as possible".
+
+The lead's calls, which can be taken back (doc/design/dm-reach.md, "Making a ruling more real"):
+
+- **The engine's, not the ruling layer's.** `check`'s first argument may be a member, who makes it alone; a difficulty may carry an `edge` (the higher of two dice, or the lower, each from a stream of its own) and keep its `margin` (`keptMargin`, core.kyr) before the act's changes are read. Authors have all three as a ruling does.
+- **Advantage is earned at the table, never granted.** A ruling's edge is a helper's (one of the company, awake and present) less a hindrance the narrator names with why; it is never more than one die either way.
+- **A contest is a passive defence.** Against someone present, the difficulty is 10 and the best of their group's skill (the SRD's passive check), so the roll stays one keyed throw, replayable.
+- **Degrees at five.** A strong success (beating the difficulty by five) and a bad failure (missing by five or more, the SRD's) add effects and words under guards of the margin, vetted as their side's and under the one tally.
+- **Still refused:** a ruling makes no person, no death and no fight, and never touches a fall or system shock (DR-469).
+
+Source: asks/2026-12-26-deeper-adjudication.md (its later two). Adds to: DR-472, DR-475. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

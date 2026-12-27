@@ -125,13 +125,16 @@ export class FieldResolver {
     if (call.name === 'douse') { return Items.douse(creatures, call.args[0]!); }
     if (call.name === 'realize') { return this.realize(call, host); }
     if (call.name === 'check') {
-      const members = host.actors.find(a => a.id === call.args[0])?.members ?? [];
+      // A band's best, or one member alone (Resolve check(maker, …), maker: member).
+      // (a member is named to the host by their creature).
+      const one = creatures.live.find(c => c.id === call.args[0])?.id;
+      const members = one ? [one] : host.actors.find(a => a.id === call.args[0])?.members ?? [];
       // A difficulty of the world's own, or a band's watch (see Checks.watch).
       const difficulty = Checks.difficulty(call.args[2]!, id => Checks.measured(id,
         { world: host.world, catalog: creatures.catalog, creatures: creatures.live, actors: host.actors }));
       return Checks.make(creatures.catalog, creatures.live.filter(c => members.includes(c.id)),
         { skill: call.args[1]!, difficulty, seed, about: action.id, forced: host.forced,
-          rests: Checks.rests(host.world, call.args[1]!) });
+          rests: Checks.rests(host.world, call.args[1]!), edge: Checks.edged(host.world, call.args[2]!) });
     }
     throw new Error(`Unsupported resolver ${call.name}`);
   }

@@ -4,6 +4,7 @@ import { MercyPhrases, type PhraseMatch } from 'kyr-lang';
 import { SceneTexts } from '../scene-texts';
 import { NodeBundleSource } from '../../campaign/node-bundle-source';
 import type { Entity } from 'kyr-lang';
+import type { CheckTerms } from './play-ruling-check';
 
 // What a narrator may rule, on a player's explicit attempt the world does not offer (DR-471): a one-action extension
 // of the place's own module, its effects the authors' Mercy phrases (data/rules/scene.mercy) or single Kyr changes of
@@ -14,14 +15,20 @@ const statement = /^(Assert|Retract|Increase|Decrease|Give|Spend|Set) [\w ,()+-]
 
 export interface RulingTerms {
   form: 'ruling'; label: string; intent: string; reason: string; actionId: string; key: string; host: string;
-  at: string; with?: string; minutes: number; check?: { skill: string; difficulty: string }; standing: boolean;
+  at: string; with?: string; minutes: number; check?: CheckTerms; standing: boolean;
   success: string[]; failure: string[]; result: string; otherwise?: string; later?: Later;
-  effects?: { success: string[]; failure: string[]; later?: string[] };
+  strong?: Degree; badly?: Degree;
+  effects?: { success: string[]; failure: string[]; later?: string[]; strong?: string[]; badly?: string[] };
 }
+// What a check beaten by five or more adds to its success (strong), or what one missed by five or more adds to its
+// failure (badly: the SRD's own line), and its words in place of the plain ones (DR-477).
+export interface Degree { says: string; effects: string[] }
 // What comes due of a ruling, so many hours after it went one way (or either): kept by the world from the moment it
 // is ruled (DR-045), and happening wherever the company is then, its words heard only where it was ruled.
 export interface Later { hours: number; on: 'success' | 'failure' | 'either'; says: string; effects: string[] }
-export interface RulingPlace { host: string; hostName: string; here: string; entities: readonly Entity[] }
+export interface RulingPlace {
+  host: string; hostName: string; here: string; entities: readonly Entity[]; check?: CheckTerms | undefined;
+}
 type Proposed = z.infer<typeof PlayRuling.proposal>;
 interface Read { statements: string[]; needs?: string }
 
@@ -37,7 +44,14 @@ export class PlayRuling {
     reason: this.prose(300).describe('Why it is plausible here'),
     with: z.string().trim().min(1).max(80).optional().describe('Someone who must be here for it: an id or a name'),
     skill: z.enum(skills).optional().describe('Omit only for an attempt that can cost or tell, never gain'),
-    difficulty: z.enum(['dc_easy', 'dc_fair', 'dc_hard', 'dc_formidable']).optional(),
+    difficulty: z.enum(['dc_easy', 'dc_fair', 'dc_hard', 'dc_formidable']).optional()
+      .describe('10, 13, 16 or 19 to beat; or name who resists it instead (against)'),
+    by: z.string().trim().min(1).max(80).optional().describe('Who of the company tries, by name: else their best'),
+    help: z.string().trim().min(1).max(80).optional().describe('Who of the company helps: two dice, the higher kept'),
+    hindrance: this.prose(160).optional().describe('What stands against it here: two dice, the lower kept'),
+    against: z.string().trim().min(1).max(80).optional()
+      .describe('Someone here who resists, in place of a difficulty: ten and their best at it to beat'),
+    resists: z.enum([...skills, 'perception']).optional().describe('What they resist with: else the same skill'),
     minutes: z.number().int().min(1).max(240),
     standing: z.boolean().optional().describe('Teach the world this act: offered again here, once a day'),
     success: this.effects(1, 6).describe('Mercy phrases ("Hob liked that", "pay Nell 2 gold") or Kyr '
@@ -47,6 +61,10 @@ export class PlayRuling {
     later: z.object({ hours: z.number().int().min(1).max(72), on: z.enum(['success', 'failure', 'either']),
       says: this.prose(240), effects: this.effects(1, 4) }).strict().optional()
       .describe('What comes due hours later: a promise kept, a debt called, word that gets round'),
+    strong: z.object({ says: this.prose(240), effects: this.effects(0, 4).optional() }).strict().optional()
+      .describe('Beaten by five or more: its words in place of result, and what it adds to success'),
+    badly: z.object({ says: this.prose(240), effects: this.effects(0, 3).optional() }).strict().optional()
+      .describe('Missed by five or more: its words in place of otherwise, and what it adds to failure'),
   }).strict();
   static readonly resolution = this.proposal.extend({
     requestId: z.string().min(1).max(100), proposalId: z.string().length(64),
@@ -64,8 +82,9 @@ export class PlayRuling {
 
   // The terms and the module's Kyr, or a refusal that says which rule refused it.
   static write(proposal: Proposed, place: RulingPlace, library: MercyPhrases) {
-    const { skill, difficulty, failure = [], otherwise } = proposal;
-    if (!skill !== !difficulty) { throw new Error('Name skill and difficulty together, or neither'); }
+    const { skill, failure = [], otherwise } = proposal;
+    if (!skill !== !place.check) { throw new Error('A check is read before it is written'); }
+    if (!skill && (proposal.strong || proposal.badly)) { throw new Error('Without a check there are no degrees'); }
     if (!skill && (failure.length || otherwise)) { throw new Error('Without a check there is no failure to rule'); }
     if (skill && !otherwise) { throw new Error('A check needs its otherwise line'); }
     if (proposal.later && proposal.later.on !== 'success' && !skill) {
@@ -73,37 +92,74 @@ export class PlayRuling {
     }
     const won = proposal.success.map(p => this.read(p, place, library));
     const lost = failure.map(p => this.read(p, place, library));
-    const present = proposal.with === undefined ? undefined : this.entity(proposal.with, place);
-    if (proposal.with !== undefined && !present) { throw new Error(`No one here is called "${proposal.with}"`); }
+    // Who resists it must be here for it, as whoever it is with.
+    const said = proposal.with ?? place.check?.against?.id;
+    const present = said === undefined ? undefined : this.entity(said, place);
+    if (said !== undefined && !present) { throw new Error(`No one here is called "${said}"`); }
+    if (place.check?.against && present !== place.check.against.id) {
+      throw new Error('Who resists it is who it is with: name them once, as against');
+    }
     const key = createHash('sha256').update(proposal.intent.toLowerCase().replace(/\W+/g, ' ').trim()).digest('hex')
       .slice(0, 12);
     const at = `${place.host}__${place.here}`;
     const terms: RulingTerms = { form: 'ruling', label: this.clean(proposal.label), intent: proposal.intent,
       reason: proposal.reason, key, host: place.host, at, ...present ? { with: `${place.host}__${present}` } : {},
       actionId: `${place.host}__ruling_${key}(party,${at})`, minutes: proposal.minutes,
-      ...skill ? { check: { skill, difficulty: difficulty! } } : {}, standing: !!proposal.standing,
+      ...place.check ? { check: place.check } : {}, standing: !!proposal.standing,
       success: proposal.success, failure, result: this.clean(proposal.result),
       ...otherwise ? { otherwise: this.clean(otherwise) } : {},
-      ...proposal.later ? { later: { ...proposal.later, says: this.clean(proposal.later.says) } } : {} };
+      ...proposal.later ? { later: { ...proposal.later, says: this.clean(proposal.later.says) } } : {},
+      ...this.degrees(proposal) };
     const due = proposal.later?.effects.map(p => this.read(p, place, library));
-    return { terms, kyr: this.kyr(terms, place, { won, lost, present, ...due ? { due } : {} }) };
+    const degrees = { strong: terms.strong?.effects.map(p => this.read(p, place, library)) ?? [],
+      badly: terms.badly?.effects.map(p => this.read(p, place, library)) ?? [] };
+    return { terms, kyr: this.kyr(terms, place, { won, lost, present, degrees, ...due ? { due } : {} }) };
+  }
+  private static degrees({ strong, badly }: Proposed): Pick<RulingTerms, 'strong' | 'badly'> {
+    return { ...strong ? { strong: this.kept(strong) } : {}, ...badly ? { badly: this.kept(badly) } : {} };
+  }
+  private static kept(d: { says: string; effects?: string[] | undefined }): Degree {
+    return { says: this.clean(d.says), effects: d.effects ?? [] };
   }
   // One action, latched: once ever, or (standing) once a day, either way it goes.
-  private static kyr(terms: RulingTerms, place: RulingPlace,
-    { won, lost, present, due }: { won: Read[]; lost: Read[]; present?: string; due?: Read[] }): string {
-    const k = terms.key, needs = [...won, ...lost].flatMap(r => r.needs ? [r.needs] : []);
+  private static kyr(terms: RulingTerms, place: RulingPlace, { won, lost, present, due, degrees }: { won: Read[];
+    lost: Read[]; present?: string; due?: Read[]; degrees: { strong: Read[]; badly: Read[] } }): string {
+    const k = terms.key, needs = [...won, ...lost, ...degrees.strong, ...degrees.badly]
+      .flatMap(r => r.needs ? [r.needs] : []);
     const latch = terms.standing ? [`Measure ruledNext_${k}(group).`, `day(clock) >= ruledNext_${k}(actor)`,
       `Set ruledNext_${k}(actor) to day(clock) + 1.`] : [`Relation ruled_${k}(group).`, `not ruled_${k}(actor)`,
       `Assert ruled_${k}(actor).`];
     const later = terms.later && due ? this.due(terms.later, k, place.here, due) : undefined;
     const sides = later ? [later.on.includes('success') ? latch[2] + ' ' + later.set : latch[2]!,
       later.on.includes('failure') ? latch[2] + ' ' + later.set : latch[2]!] : [latch[2]!, latch[2]!];
+    const check = terms.check && this.check(terms.check, k, place.host);
+    const success = [this.body(sides[0]!, won), ...this.guarded(degrees.strong, `margin(dc_${k}) >= 5`)].join(' ');
+    const failure = [this.body(sides[1]!, lost), ...this.guarded(degrees.badly, `margin(dc_${k}) + 5 <= 0`)].join(' ');
     return [`Module ${place.host} "${this.clean(place.hostName)}" {`, `  ${latch[0]}`, ...later ? later.lines : [],
+      ...check?.lines ?? [],
       `  Action ruling_${k} "${terms.label}" at ${place.here}${present ? ` with ${present}` : ''} {`,
-      `    Requires ${[latch[1], ...needs].join(' and ')}.`, `    Time ${terms.minutes} minutes.`,
-      ...terms.check ? [`    Resolve check(actor, ${terms.check.skill}, ${terms.check.difficulty}).`] : [],
-      `    On success { ${this.body(sides[0]!, won)} }`, ...terms.check ? [`    On failure { ${this.body(sides[1]!, lost)} }`] : [],
-      `    Result "${terms.result}".`, ...terms.otherwise ? [`    Otherwise "${terms.otherwise}".`] : [], '  }', '}'].join('\n');
+      `    Requires ${[latch[1], ...check?.requires ?? [], ...needs].join(' and ')}.`, `    Time ${terms.minutes} minutes.`,
+      ...check ? [`    Resolve check(${check.maker}, ${terms.check!.skill}, dc_${k}).`] : [],
+      `    On success { ${success} }`, ...check ? [`    On failure { ${failure} }`] : [],
+      ...terms.strong ? [`    Result "${terms.strong.says}" when margin(dc_${k}) >= 5.`] : [],
+      `    Result "${terms.result}".`,
+      ...terms.badly ? [`    Otherwise "${terms.badly.says}" when margin(dc_${k}) + 5 <= 0.`] : [],
+      ...terms.otherwise ? [`    Otherwise "${terms.otherwise}".`] : [], '  }', '}'].join('\n');
+  }
+  private static guarded(side: Read[], when: string): string[] {
+    return side.length ? [`If ${when} { ${this.body('', side).trim()} }`] : [];
+  }
+  // The ruling's own difficulty: as hard as it was read to be, with its edge, its margin kept (core.kyr); and who
+  // makes it, standing to, where it is one of them.
+  private static check(check: CheckTerms, k: string, host: string) {
+    const d = `dc_${k}`, edge = check.edge ? [`  Initially Set edge(${d}) to ${check.edge > 0 ? '1' : '0 - 1'}.`] : [];
+    return { maker: check.by ? this.local(check.by.id, host) : 'actor',
+      requires: [check.by, check.help].flatMap(m => m ? [`awake(${this.local(m.id, host)})`] : []),
+      lines: [`  Entity ${d}: difficulty "how hard".`, `  Initially Set toBeat(${d}) to ${check.toBeat}.`, ...edge,
+        `  Initially Assert keptMargin(${d}).`] };
+  }
+  private static local(id: string, host: string): string {
+    return id.startsWith(`${host}__`) ? id.slice(host.length + 2) : id;
   }
   // A measure set to the watch it falls due (a watch is ten minutes), and the rule that keeps it then, once.
   private static due(later: Later, k: string, here: string, due: Read[]) {
