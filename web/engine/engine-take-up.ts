@@ -43,8 +43,10 @@ export class EngineTakeUp {
     const asked = ++this.asked;
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
-      if (asked !== this.asked || this.taking) { return; }
-      void this.ready(session, asked).then(ready => ready && !this.taking && this.run(session))
+      // After anything being taken up now. Dropped for it, nothing had armed this again, and the stories come near were
+      // left for the next press to make (OR-12321).
+      void this.settled().then(() => this.ready(session, asked))
+        .then(ready => ready && !this.taking && this.run(session))
         .then(took => took ? this.again() : this.checked(session, asked));
     }, EngineTakeUp.grace);
   }

@@ -69,6 +69,25 @@ describe('what the next page reads, worked out ahead', () => {
       expect(done).toEqual(['one']);
     } finally { EngineTakeUp.grace = grace; cast.mockRestore(); }
   });
+  // Asked while something is still being taken up, it goes on once that is done (OR-12321). It had been dropped, and
+  // nothing asked it again before the next press: half a minute's reading, and that press then made what was near.
+  it('a while after a page, waits for what is being taken up and then goes on', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), { grace } = EngineTakeUp, session = taken(t.session);
+    const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
+    const run = spyOn(up, 'run').mockImplementation(() => Promise.resolve(false));
+    const { promise, resolve } = Promise.withResolvers<void>();
+    session.soon = () => promise;
+    EngineTakeUp.grace = 0;
+    try {
+      const taking = up.soon(session);
+      up.at(session);
+      await new Promise(r => { setTimeout(r, 20); });
+      expect(run.mock.calls.length).toBe(0);
+      resolve(); await taking;
+      await new Promise(r => { setTimeout(r, 50); });
+      expect(run.mock.calls.length).toBe(1);
+    } finally { EngineTakeUp.grace = grace; }
+  });
   // And each way on nobody has walked is asked as if the company stood where it leads (OR-5350): once for each place,
   // and what is offered there when it comes is what a cold grounding gives, none of it held from the step supposed.
   it('asks once what is offered where each way not yet walked leads, and the step finds it as it is', async () => {
