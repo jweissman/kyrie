@@ -63,8 +63,7 @@
   Entity {t}_rec_c: fact "A dues-receipt at {cname} is sealed with a wheel and no wing.".
   // What proves it, at the Hall or, where there is one, the posting-house.
   Observe {t}_seal_proof_a at {t}_manor_muniments when state({t}_manor_deed, read) and knows(party, {t}_rec_a) "The grant of the road is sealed with a wheel *and a wing*. The receipts at {town} are a wheel only. The bailiff's seal is forged." teaches {t}_forged.
-  Observe {t}_seal_proof_b at {t}_manor_muniments when state({t}_manor_deed, read) and knows(party, {t}_rec_b) "The wheel on the grant's seal has a wing. The bailiff's has none: it is forged." teaches {t}_forged.
-  Observe {t}_seal_proof_c at {t}_manor_muniments when state({t}_manor_deed, read) and knows(party, {t}_rec_c) "The wheel on the grant's seal has a wing. The bailiff's has none: it is forged." teaches {t}_forged.
+  Observe {t}_seal_proof_b at {t}_manor_muniments when state({t}_manor_deed, read) and (knows(party, {t}_rec_b) or knows(party, {t}_rec_c)) "The wheel on the grant's seal has a wing. The bailiff's has none: it is forged." teaches {t}_forged.
   Entity {t}_forged: fact "The Empire's seal on the grant of the road is a wheel with a wing; the seal on the bailiff's receipts is a wheel only: it is forged.".
   // The clock: what she does when no one stops her.
   Observe {t}_dues_up at {t}_green when watch(clock) >= 48 and watch(clock) < 120 and not {t}_rooke_end(party) "The bailiff's men have been round again. Every house must pay five crowns now.".

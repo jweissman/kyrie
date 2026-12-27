@@ -305,7 +305,6 @@ Module lab "The undercroft at Lowmouth" {
   }
   Kind raiser_book "a book of the dead" is document teaching low_u_dead_read worth 6 weighing 1 described "A small fat book in a scraped calf binding, copied out by several hands over a long time. It holds rites for the dead. In the margins, in a newer hand, is how they might be called back up. Someone has drawn the chalk ring on the last page and got it wrong.".
   Entity low_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
-  Entity low_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Item low_u_raiser_book "a book of the dead" is raiser_book at low_u_ossuary hidden until low_u_book_left.
   Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "The man with the black candle has left his book on the bones." teaches low_u_book_left { }
   Entity low_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
@@ -320,8 +319,7 @@ Module lab "The undercroft at Lowmouth" {
     On success { Assert state(low_u_candle, snuffed). Retract state(low_u_candle, alight). Retract at(low_u_raiser, low_u_ossuary). Assert low_u_done(low_u_raiser). }
     Result "His finger finds the gap in the chalk. His hand shakes as he pinches out the candle. He runs, out of Lowmouth before morning. His book lies on the bones.".
   }
-  Rule low_u_dead_masterless when not at(low_u_raiser, low_u_ossuary) and state(low_u_candle, alight) and tolerates(low_u_dead, party) says "With no one to hold them, the dead turn their heads toward the living." { Retract tolerates(low_u_dead, party). }
-  Rule low_u_dead_masterless_fallen when not able(low_u_raiser) and state(low_u_candle, alight) and tolerates(low_u_dead, party) says "With no one to hold them, the dead turn their heads toward the living." { Retract tolerates(low_u_dead, party). }
+  Rule low_u_dead_masterless when (not at(low_u_raiser, low_u_ossuary) or not able(low_u_raiser)) and state(low_u_candle, alight) and tolerates(low_u_dead, party) says "With no one to hold them, the dead turn their heads toward the living." { Retract tolerates(low_u_dead, party). }
   Rule low_u_dead_lie when state(low_u_candle, snuffed) and at(low_u_dead, low_u_ossuary) and able(low_u_dead) says "With the candle out, the dead fold down into the bone-heaps like coats let fall, and are only bones again." { Retract at(low_u_dead, low_u_ossuary). Assert low_u_done(low_u_dead_job). }
   Rule low_u_dead_cleared when not able(low_u_dead) and not low_u_done(low_u_dead_job) { Assert low_u_done(low_u_dead_job). }
   Rule low_u_raiser_ended when not able(low_u_raiser) and not low_u_done(low_u_raiser) { Assert low_u_done(low_u_raiser). }
@@ -360,6 +358,7 @@ Module lab "The undercroft at Lowmouth" {
   Observe low_u_shamblers_folding near low_u_shamblers as sign when able(low_u_shamblers) "The dead in the passage are folding the brown cloth from the empty shelves. They do it slowly, and over again.".
   Rule low_u_charnel_lie when state(low_u_candle, snuffed) and at(low_u_shamblers, low_u_charnel) and able(low_u_shamblers) says "In the charnel passage behind the bone-heaps, the dead fall down too." { Retract at(low_u_shamblers, low_u_charnel). }
   Observe low_u_keeper_page at low_u_vault as sign when holding(party, raiser_book) and able(low_u_keeper) and not knows(party, low_u_keeper_rite) "The book of the dead falls open at a drawing of this chair. The raiser never marked the page. It is a rite for a keeper set at a door." teaches low_u_keeper_rite.
+  Entity low_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Place low_u_brood "the brood-chamber" is room within low underground 1 down.
   Observe low_u_adit_scene at low_u_adit as fixture when true "The old quarry's adit runs straight into the hill, its walls bitten by picks. Grey threads of web cross it at the height of a face.".
   Observe low_u_gallery_scene at low_u_gallery as fixture when true "A gallery cut square out of the rock, wider than it is high, where the stone was taken out in blocks. The roof is thick with web, and the web is thick with husks.".
