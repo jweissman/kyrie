@@ -51,6 +51,9 @@ describe('the hunter\'s career in a world', () => {
     const march = toward('career__dragon')![0]!.replace(/^region__/, '');
     GeneratedWorld.put(j.session, march);
     await Played.leg(j.session, 'wait');
+    // Led on, and not seen through: the dragon lives (OR-12234).
+    expect((j.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended, c.by]] : []))
+      .toEqual([['career__dragon', 'led-on', 'career__dragon_beyond']]);
     GeneratedWorld.put(j.session, 's1_green');
     const held = (PlayerView.observe(j.campaign).objectives ?? []).filter(o => /^career__dragon/.test(o.id));
     expect(held.map(o => o.id)).toEqual(['career__dragon_beyond']);

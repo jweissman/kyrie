@@ -13,7 +13,7 @@ Module career "The Rì's commission" {
   // country lies beyond, in a country not yet drawn (OR-9581: led back out to the march from the green each time,
   // thorn's company had gone back and forth a dozen times).
   Rule marched_out when been(party, hunt) and not marched(party) { Assert marched(party). }
-  Objective dragon_beyond when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and marched(party) "Slay {name}, beyond the march.".
+  Objective dragon_beyond when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and marched(party) until knows(party, slain) "Slay {name}, beyond the march.".
 --- commission city 1 if city
   Place city "the march" is room.
 --- commission facts
@@ -36,7 +36,9 @@ Module career "The Rì's commission" {
   }
   // The aim, toward the first step the company knows of each half of it (MT-12): the march on the dragon's side until
   // it is slain, then the march toward Dun Rìerdan; the lair and the warden are in countries not yet drawn.
-  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and not marched(party){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
+  // Its end is the dragon's, on either side of the march: come to there, the one aim is led on to the other, and not
+  // seen through (OR-12234).
+  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and not marched(party) until knows(party, slain){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Objective dragon_told when knows(party, slain) and not knows(party, paid){!cityward} "{name} is dead. Bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Goal false.
 }

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Quantity, type Baseline } from '../../scripts/quantity/quantity';
 import { QuantityMeasures, type Readings } from '../../scripts/quantity/measures';
 import { Reckon } from '../../scripts/quantity/reckon';
-import { QuantityWalks, type Walked } from '../../scripts/quantity/walks';
+import { QuantityWalks, type AimRead, type Walked } from '../../scripts/quantity/walks';
 import { QuantityCountry, type Read } from '../../scripts/quantity/country';
 import { QuantityLeads, type Led } from '../../scripts/quantity/leads';
 import { QuantityLadder, type Ladder } from '../../scripts/quantity/ladder';
@@ -212,5 +212,22 @@ describe('the quantity gate', () => {
     expect([read('owed').value, read('owed').note]).toEqual([100, 's 21 → 58']);
     expect(read('purse').value).toBe(44);
     expect(Reckon.earned(fixed).value).toBeNull();
+  });
+});
+describe('an aim the walk ended', () => {
+  it('reads an aim past doing as never seen through, and one led on as the first part of the next (OR-12234)', () => {
+    const aim = (id: string, travelled: number): AimRead =>
+      ({ id, key: id, kind: 'tell', text: '', travelled, done: false, arrived: false });
+    const of = (ended?: 'met' | 'lapsed' | 'led-on') => {
+      const slay = aim('slay', 490), beyond = aim('beyond', 10), aims = new Map([slay, beyond].map(a => [a.id, a]));
+      QuantityWalks.close(slay, aims, true, ended && { ended, by: 'beyond' });
+      return [slay.done, slay.arrived, slay.travelled, beyond.done, beyond.travelled];
+    };
+    expect(of('met')).toEqual([true, true, 490, false, 10]);
+    // Its author having said nothing of what it is for, and the record nothing of its end: as it was read before.
+    expect(of()).toEqual([true, true, 490, false, 10]);
+    expect(of('lapsed')).toEqual([false, false, 490, false, 10]);
+    // No minute of it is lost: the next one's own seeing through carries them.
+    expect(of('led-on')).toEqual([false, false, 0, false, 500]);
   });
 });

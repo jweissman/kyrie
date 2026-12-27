@@ -18,6 +18,7 @@ import { NoviceCountry } from '../novice-country';
 import { QuantityPlaces, type Grounds } from './places';
 import { QuantityDays, type Lived } from './days';
 import type { CampaignEvent } from '../../src/record/command-event';
+import type { ActConsequence } from '../../src/record/act-consequence';
 import { Processes } from '../../src/process';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects
@@ -45,6 +46,8 @@ export interface Walked {
   // Its presses as a life's days are read (QuantityDays): the colours offered and taken, the words new at each.
   days?: Lived;
 }
+// How an aim ended, and by what, as an act's record has it (ActConsequence).
+export type Ending = Pick<Extract<ActConsequence, { kind: 'aim' }>, 'ended' | 'by'>;
 interface State { s: PlaySession; w: Walked; aims: Map<string, AimRead>; from: number; start: Set<string>;
   town?: string; seen: Set<string>; shown?: Said }
 
@@ -94,17 +97,27 @@ export class QuantityWalks {
     const events = c.history.slice(b.history), held = Undertakings.held(c), now = new Set(held.map(o => o.id));
     if (moved && b.followed) { st.aims.get(b.followed)!.travelled += took; }
     const arrivedOnly = moved && events.every(e => /^(go|travel|enter|leave|wait|ascend|descend)\b/.test(e.action));
-    const finished: AimRead[] = [];
-    for (const id of b.held) {
-      const a = st.aims.get(id)!;
-      if (!now.has(id) && !a.done) { a.done = true; a.arrived = arrivedOnly; finished.push(a); }
-    }
+    const finished = [...b.held].filter(id => !now.has(id)).map(id => st.aims.get(id)!).filter(a => !a.done);
     this.hold(st, held, events, finished);
+    for (const a of finished) { this.close(a, st.aims, arrivedOnly, this.ending(events, a.id)); }
     QuantityPlaces.turn(c, st.w.grounds!, { from: b.at, to: BoredomCensus.here(st.s), minutes: took, events,
       gold: this.coin(st) - b.gold });
     st.w.turns.push(this.turned(r, said));
     QuantityDays.press(st.w.days!, st.seen, { ...st.shown ? { prev: st.shown } : {}, events, now: said });
     st.shown = said;
+  }
+  // How an aim the turn ended came to its end, as the act's own record has it (AimsConcluded).
+  private static ending(events: readonly CampaignEvent[], aim: string): Ending | undefined {
+    return events.flatMap(e => e.consequences ?? []).flatMap(c => c.kind === 'aim' && c.aim === aim ? [c] : []).at(-1);
+  }
+  // Seen through, but where the record says otherwise: past doing (lapsed), it never was; and led on, it is the first
+  // part of the one held for the same end, which its minutes go to. a1's dragon had been read as slain by a company
+  // that had crossed a march-stone on the way to it, 490 minutes, and by arriving alone (OR-12234).
+  static close(a: AimRead, aims: ReadonlyMap<string, AimRead>, arrived: boolean, end?: Ending) {
+    const next = end?.ended === 'led-on' ? aims.get(end.by) : undefined;
+    if (next) { next.travelled += a.travelled; a.travelled = 0; }
+    if (end && end.ended !== 'met') { return; }
+    a.done = true; a.arrived = arrived;
   }
   private static coin(st: State): number {
     const c = st.s.campaign;
