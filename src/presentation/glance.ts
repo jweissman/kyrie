@@ -53,7 +53,8 @@ export class Glance {
       // In a hand of cards the page has the hand's moves alone, and says nothing of whether the aim goes on from here:
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room
       // over it, of an aim that was to ask Aiden for work (OR-12607).
-      () => { LedAgain.led(page, acts, cands, WaysOfAim.met(campaign, page.here, screen.engaged ? undefined : leads.stop));
+      () => { const stop = screen.engaged ? undefined : leads.stop;
+        LedAgain.led(page, acts, cands, WaysOfAim.met(campaign, page.here, stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.

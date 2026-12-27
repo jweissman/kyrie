@@ -99,6 +99,8 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.led(t.look())).toEqual(['Attack the wolves', 'To the mine', ...asked]);
   }, 20_000);
   // Hob had asked for his lamp as Thea was to be asked along (s0's warrior): the aim's own step too, and it leads.
+});
+describe('a favour asked, and its answers', () => {
   it('is ranked after every step an aim has to take, help to be asked among them, and before another aim', () => {
     const at = (w: keyof typeof Promotion.tiers) => Promotion.tiers[w][0] * 10 + Promotion.tiers[w][1];
     const steps = ['advance', 'bound', 'kin', 'help', 'about', 'named', 'toward'] as const;

@@ -124,6 +124,10 @@ export class TalkQuestion {
     if (!talk) { return undefined; }
     return talk.leave.command ? talk : { ...talk, leave: { ...talk.leave, command: 'focus:place' } };
   }
+  private static fronted(salient: Choice[], care: Choice[], bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
+    const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c) && bearing(c) === b));
+    return [...care, ...coloured!, 'trade', ...plain!];
+  }
   private static asked(frame: Pick<Frame, 'screen' | 'leaf'>,
     focus: Extract<Focus, { kind: 'talk' }>,
     context: { talk: Talk; conversation?: Conversation; campaign?: CampaignView }): TalkAsked {
@@ -168,10 +172,8 @@ export class TalkQuestion {
     const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
-    const front = (c: Choice): boolean => care.includes(c) || bearing(c);
     const order = this.after(past, asked, leads && bears
-      ? [...care, ...salient.filter(c => bearing(c) && !care.includes(c)), 'trade', ...salient.filter(c => !front(c)),
-        ...focused.more]
+      ? [...this.fronted(salient, care, bearing), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside

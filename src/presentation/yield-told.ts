@@ -1,3 +1,4 @@
+import { FightEnd } from '../fight-end';
 import type { CombatEvent } from '../model';
 
 // One beaten in a bout is told of once (OR-12601): they fall, get up beaten, and the fight ends of it, three events of
@@ -9,9 +10,10 @@ export class YieldTold {
     return events.filter(e => !(e.type === 'death' && beaten.has(e.actor))
       && !(beaten.size && e.type === 'end' && e.outcome === 'fighters' && e.reason === 'yielded'));
   }
-  // A side that yields, by the one of it where it is one.
-  static ended(beaten: readonly string[] = []): string {
-    const [one] = beaten;
+  // A fight the company has won: a side that yields, by the one of it where it is one; else as FightEnd tells it.
+  static won(end: Extract<CombatEvent, { type: 'end' }>): string {
+    const beaten = end.beaten ?? [], [one] = beaten;
+    if (end.reason !== 'yielded') { return FightEnd.won(end); }
     return one && beaten.length === 1 ? `${one.charAt(0).toUpperCase()}${one.slice(1)} yields.` : 'They yield.';
   }
 }
