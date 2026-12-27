@@ -20,10 +20,10 @@ export class Sellers {
   // Of those it knows to keep shop somewhere (known). dear: the cheapest of those that are too dear for it, at the
   // price it knows.
   static of({ world: w, playerActor = 'party' }: Pick<CampaignView, 'world' | 'playerActor'>, wares: readonly Ware[],
-    { dealing }: { dealing(ware: Ware): Dealing | undefined }): { known: Known[]; may: Known[]; dear?: Priced } {
+    by: { dealing(ware: Ware): Dealing | undefined }): { known: Known[]; may: Known[]; dear?: Priced } {
     const purse = w.measures('quantity') ? Companions.purse(w, playerActor) : Infinity;
     const known = wares.flatMap(ware => {
-      const deal = dealing(ware);
+      const deal = by.dealing(ware);
       return deal ? [{ ...ware, ...deal }] : [];
     });
     const deals = known.filter(d => !d.refused);

@@ -10,6 +10,7 @@ import { Guarded } from './guarded';
 import { HeldActs } from './held-acts';
 import { Processes } from '../process';
 import { Promotion } from './promotion';
+import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -18,9 +19,9 @@ export class AimBarred {
   // Come to where its own foe stands, and that foe beyond the company or a fight one of them could fall in: said there
   // as from the next place on, and led on from alike. Two in the hollow of the wolf they had been hired to kill were
   // told that nothing there was known to hold what the aim waited on, and that the woods were still to be explored
-  // (OR-12556).
+  // (OR-12556). Where the lead is here, the act on it is led, at a risk (AimLed.grave).
   static foe(c: AimCase): Answer | undefined {
-    const { campaign, here } = c, foe = c.going ? Guarded.keeper(campaign, here) : undefined;
+    const { campaign, here } = c, foe = c.going && c.lead.source === 'deeper' ? Guarded.keeper(campaign, here) : undefined;
     const { about, waitsOn } = Processes.of(campaign, Undertakings.followed(campaign)!);
     if (!foe || !(about.has(foe) || waitsOn.calls.some(w => w.args.includes(foe)))) { return undefined; }
     const met = Guarded.at(campaign, { room: here, here }, Guarded.named(campaign, foe));
@@ -69,10 +70,12 @@ export class AimBarred {
     const shut = c.going || c.lead.source !== 'deeper' ? c.stand.shut : undefined;
     return shut ? AimInstead.said(c, shut) : undefined;
   }
-  // Whoever sells what the way in wants asks more than the company has: that said, and other work in hand leads, or a
-  // way not yet taken (OR-12180).
+  // Whoever sells what the way in wants, or what somebody the aim waits on is to have (SupplySought), asks more than
+  // the company has: that said, and other work in hand leads, or a way not yet taken (OR-12180, OR-12552).
   static dear(c: AimCase): Answer | undefined {
-    const said = AimMeans.dear(c.campaign, c.lead), told = said && AimInstead.said(c, said);
+    const acts = c.bearing.some(x => !x.exit && x.kind !== 'travel');
+    const said = AimMeans.dear(c.campaign, c.lead) ?? (acts ? undefined : SupplySought.dear(c.campaign));
+    const told = said && AimInstead.said(c, said);
     return told ? AimMeanwhile.barred(c, { ...told, acts: AimMeanwhile.passing(c, told.acts) }) : undefined;
   }
   // Nothing of the site the aim goes to left open to the company (SiteRest): no way into it, nor further in, is

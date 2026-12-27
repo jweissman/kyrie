@@ -48,4 +48,58 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
     await t.play('three coin for the last one');
     expect(steps().some(c => /^buy_item\(/.test(c))).toBe(true);
   });
+  // Another shop sells them dearer, and there is other work: with one coin each shop had been led to once, and then the
+  // green said that nothing that would further the aim could be done there, and no page said herbs, or the price
+  // (OR-12552).
+  const town = (coin: number, more = '') => fever.replace('gold) to 10', `gold) to ${coin}`).replace('for 1 coin from', 'for 2 coin from')
+    .replace('Goal false.', `Place store "the store" is room within hythe indoors.
+  Place mill "the mill" is room within hythe indoors.
+  Passage store_door "the store door" is door between green and store.
+  Passage mill_door "the mill door" is door between green and mill.
+  Person storeman "Garret" at store { Role "a storeman". Peaceable. Pronouns he. Sells herbs for 3 coin from 2. }
+  Relation milled(group). Objective grist when not milled(party) toward mill "Go up to {mill}.".
+  Place fell "the hills" is room outdoors.
+  Passage hill_path "the hill path" is path between green and fell taking 20 minutes.
+  Thing bed "the herb bed" at fell is scenery { State thick "Herbs grow thick under the rocks.". }
+  Initially Assert grows(bed). Item sprig "some healing herbs" is herbs in bed. Initially Assert crop(sprig, bed).
+  Item spray "more healing herbs" is herbs in bed. Initially Assert crop(spray, bed). ${more}
+  Goal false.`);
+  const horizon = ['belongings', 'services', 'growing'];
+  const page = (t: Tiny) => [t.gold.map(a => a.label), t.glance.continuance?.said];
+  it('says what is wanted, who sells it and the price, once the purse is too short for any', async () => {
+    const t = (await start(town(1), { horizon })).follow('fever'), read = [page(t)];
+    for (const s of ['shop_door,t__shop', 'shop_door,t__green', 'store_door,t__store', 'store_door,t__green']) {
+      await t.perform(`go(t__${s})`);
+      read.push(page(t));
+    }
+    const dear = [['Resolve to go up to the mill'], 'Your aim wants healing herbs, which Falkor, a herbalist, sells at 2 coin: '
+      + 'more than the company has. There is other work in hand meanwhile.'];
+    expect(read).toEqual([[['To the herb-shop'], undefined], [['To the green at Hythe'], undefined],
+      [['To the store'], undefined], dear, dear]);
+    // With the coin for them, the shop is the way again, and buying them the step.
+    t.journey.coin(2); t.look();
+    expect(page(t)).toEqual([['To the herb-shop'], undefined]);
+    await t.play('To the herb-shop');
+    expect(t.gold[0]?.for).toMatch(/^buy_item\(/);
+  });
+  it('says so of the shop itself, where there is no coin at all, and leads to neither', async () => {
+    const t = (await start(town(0), { horizon })).follow('fever');
+    expect(page(t)).toEqual([['Resolve to go up to the mill'], 'Your aim wants healing herbs, sold at the herb-shop, and the '
+      + 'company has no coin for it. There is other work in hand meanwhile.']);
+  });
+  it('leads first to where they grow, once the company has been told, or has been there', async () => {
+    const word = `Entity word: fact "Herbs grow in the hills". Initially Assert leadsTo(word, fell).
+  Initially Assert established(word). Initially Assert knows(party, word).`;
+    const told = (await start(town(1, word), { horizon })).follow('fever');
+    const seen = await start(town(1), { horizon });
+    for (const s of ['fell', 'green']) { await seen.perform(`go(t__hill_path,t__${s})`); }
+    for (const t of [told, seen.follow('fever')]) {
+      expect(page(t)).toEqual([['To the hills'], undefined]);
+      await t.play('To the hills');
+      expect(t.gold[0]?.for).toMatch(/^gather\(/);
+      await t.perform(t.gold[0]!.for!);
+      // One in hand, no more are gathered: they are brought to her.
+      expect(t.gold.map(a => a.label)).toEqual(['To the green at Hythe']);
+    }
+  });
 });

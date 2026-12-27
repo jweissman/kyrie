@@ -1551,7 +1551,7 @@
     "test/small/fee-said.test.ts": 2327,
     "test/small/fell-on-unheralded.test.ts": 2830,
     "test/small/ferry-told.test.ts": 1250,
-    "test/small/fever-shop.test.ts": 702,
+    "test/small/fever-shop.test.ts": 1800,
     "test/small/fewer-questions.test.ts": 888,
     "test/small/fight-after.test.ts": 990,
     "test/small/fight-asked-whole.test.ts": 2476,
@@ -2586,7 +2586,7 @@
     "test/small/encyclopedia-kinds.test.ts": 1457,
     "test/small/encyclopedia-reading.test.ts": 1521,
     "test/small/features-merge.test.ts": 526,
-    "test/small/gold-site-rest.test.ts": 4700,
+    "test/small/gold-site-rest.test.ts": 5200,
     "test/small/gold-unfollowed-said.test.ts": 1392,
     "test/small/hurt-rest.test.ts": 410,
     "test/small/instrument-commands.test.ts": 414,
@@ -2869,7 +2869,7 @@
     "test/small/deep-variety.test.ts": 1400,
     "test/small/deep-worlds-apart.test.ts": 1200,
     "test/small/led-beside-danger.test.ts": 800,
-    "test/small/site-rest-led.test.ts": 1000,
+    "test/small/site-rest-led.test.ts": 2700,
     "test/small/foe-calls.test.ts": 1700,
     "test/small/foe-guards.test.ts": 1450,
     "test/small/alike-foes.test.ts": 1228,
@@ -3044,6 +3044,7 @@
     "test/small/things-kept-shut.test.ts": 1900,
     "test/small/one-demand.test.ts": 2000,
     "test/small/one-light.test.ts": 3300,
-    "test/small/one-unread.test.ts": 1300
+    "test/small/one-unread.test.ts": 1300,
+    "test/small/kept-off.test.ts": 2300
   }
 }

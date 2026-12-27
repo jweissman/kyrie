@@ -6,6 +6,7 @@ import { AimStride } from './aim-stride';
 import { CompanyRecall } from './company-recall';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
+import { KeptOff } from './kept-off';
 import { Undertakings } from './undertakings';
 
 // Whether the row the glance's own reading made gold is the aim's step, each a rule of the aim's order (AimOrder).
@@ -27,8 +28,10 @@ export class AimGold {
     const { gold, screen, stand } = c;
     if (!gold || this.wrong(c)) { return undefined; }
     const walk = AimStride.of(screen, stand.ways, { step: gold, cands: c.eligible, grave: AimAnswer.grave });
-    return walk ? AimAnswer.gold(c.acts.filter(a => a !== gold), walk)
-      : { acts: c.acts, continuance: { kind: 'step', witness: gold.choice } };
+    // By another way than the one it was warned off, why (KeptOff).
+    const said = c.back ? KeptOff.round(c.campaign, c.here, c.lead.next) : undefined;
+    if (walk) { return AimAnswer.gold(c.acts.filter(a => a !== gold), walk, said); }
+    return { acts: c.acts, continuance: { kind: 'step', witness: gold.choice, ...said ? { said, need: true } : {} } };
   }
   // Gold on what is no step of the aim's: taken off, with what its way comes to said (AimStops).
   static misplaced(c: AimCase): Answer | undefined { return c.gold ? this.off(c, c.stops.of(c.gold)) : undefined; }
@@ -94,10 +97,12 @@ export class AimGold {
   // glance reads and the lead may not (a1's cross under the door-stone, outside the site gone into past it:
   // test/gold-thread; a hold's rooms each to be been in, in the glance's order: test/small/aim-lead's survey).
   // And where one the aim names stands (the rats of a job to clear them, back in their runs: test/small/idle-aim).
+  // Never on to one held by what could end the company, nor toward it: the page there leads back (OR-12558).
   private static sought({ campaign, screen, lead, here }: AimCase, to: string): boolean {
     const named = campaign.module.objectives?.find(o => o.id === lead.aim)?.toward ?? [];
     const waits = Undertakings.waits(campaign), there = new Set([...waits.searched, ...AimAdvances.taughtAt(campaign),
-      ...waits.reached, ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]);
+      ...waits.reached, ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]
+      .filter(id => !Guarded.hostile(campaign, id)));
     return there.has(to) || (there.size > 0
       && Guarded.step(campaign, here, id => there.has(id), { able: true }) === to);
   }
