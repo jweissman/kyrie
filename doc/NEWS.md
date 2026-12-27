@@ -240,6 +240,8 @@ unchanged: would a player willingly make a fifth expedition?
   what they owe (OR-2016). Somebody who knew you says so, whoever you spoke to first.
 - **How many verbs a page asks of the player** is now held page by page, ten at most and six at the median; over four first
   hours together they are only counted (DR-481).
+- **Whoever has something new to say** is on the place's first page until spoken to: the boy whose hero had been given his
+  name back stood seven presses away, and is now the landing's second row (OR-12411).
 
 ## Next to land
 

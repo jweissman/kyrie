@@ -147,9 +147,9 @@ export class ScreenModel {
   // How someone here stands to the company: with it, one it has a stake in, one with something to be asked now (not
   // only written: the hobs' Gaffer, whose terms wait on a parley, had been led "Talk to the Gaffer" onto nothing to
   // say, M21's PL-20), one with something for it now (see Owed).
-  private static marks(id: string, sets: Record<'companion' | 'lame' | 'stake' | 'owed' | 'asked' | 'gives', Set<string>>) {
-    return Object.fromEntries(Object.entries(sets).filter(([, of]) => of.has(id)).map(([mark]) => [mark, true])) as
-      Pick<TargetRow, 'companion' | 'lame' | 'stake' | 'asked' | 'owed' | 'gives'>;
+  private static marks<K extends keyof TargetRow>(id: string, sets: Record<K, Set<string>>): Pick<TargetRow, K> {
+    return Object.fromEntries((Object.entries(sets) as [K, Set<string>][]).filter(([, of]) => of.has(id))
+      .map(([mark]) => [mark, true])) as Pick<TargetRow, K>;
   }
   // Whoever travels with the company is with it, not met where it is.
   // Who is with the company: whoever has joined it, and whoever follows it (one in custody, a child brought home),

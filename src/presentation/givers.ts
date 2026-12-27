@@ -1,4 +1,5 @@
 import { Processes } from '../process';
+import { Anew } from './anew';
 import type { PlayerFrame } from './player-frame';
 
 // Whoever here has an undertaking to give (OR-11795): a question open to them now, whose answer would have the company
@@ -11,10 +12,12 @@ export class Givers {
       && Processes.opened(frame.campaign, frame.knowing.taught(r.action)).length > 0)
       .map(r => [r.choice.id, r.action.speaker!])));
   }
-  // Who has something to be asked now, of the revision's one offer (OR-7964), never the campaign asked again; and who
-  // an undertaking to give. A word of the rules said to them (OR-9500: asking them to join) is nothing to ask them.
-  static marks(frame: PlayerFrame): Record<'asked' | 'gives', Set<string>> {
+  // Who has something to be asked now, of the revision's one offer (OR-7964), never the campaign asked again; who an
+  // undertaking to give; and who, met before, words of their own for what has changed since (Anew, OR-12411). A word of
+  // the rules said to them (OR-9500: asking them to join) is nothing to ask them.
+  static marks(frame: PlayerFrame): Record<'asked' | 'gives' | 'anew', Set<string>> {
+    const words = [...Anew.of(frame)].flatMap(([who, news]) => news.words ? [who] : []);
     return { asked: new Set(frame.offered.flatMap(a => a.speaker && !a.addressee ? [a.speaker] : [])),
-      gives: new Set(this.of(frame).values()) };
+      gives: new Set(this.of(frame).values()), anew: new Set(words) };
   }
 }

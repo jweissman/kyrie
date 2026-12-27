@@ -1,4 +1,5 @@
-import { type Call, type Change, type Module, type Operator, type Predicate, World, WorldMemo, type WorldRule } from 'kyr-lang';
+import { type Call, type Change, type Changed, Delta, type Module, ModuleWriter, type Operator, type Predicate, Reads,
+  World, type WorldDelta, WorldMemo, type WorldRule } from 'kyr-lang';
 import { Beliefs } from '../narrative/beliefs';
 import { Outcome, type Foreseeing } from './outcome';
 
@@ -19,6 +20,9 @@ export interface Moved {
   // The facts the telling's legality reads that the company knows, the act told, who hears it, and the rule it wakes.
   evidence: string[]; telling: string; listener: string; act: string;
 }
+// What has changed since the company last spoke with someone, a command at a time, and who that is of; the world put
+// back as it was then in what has been asked of so far (was), and the relations and measures put back in it (back).
+export interface Since { deltas: readonly WorldDelta[]; about: ReadonlySet<string>; was?: World; back: Set<string> }
 export class Telling {
   private static readonly waiting = new WeakMap<Module, Map<string, WorldRule[]>>();
   // Read once for each world, act and teller, what it read noted again wherever it is used again (WorldMemo): kept
@@ -99,6 +103,28 @@ export class Telling {
   private static held(world: World, p: Predicate): Call[] {
     return p.kind === 'call' ? [p] : p.kind === 'and' ? [...this.held(world, p.left), ...this.held(world, p.right)]
       : p.kind === 'or' ? [p.left, p.right].filter(x => world.test(x)).flatMap(x => this.held(world, x)) : [];
+  }
+  // Whether something that holds now did not before what has changed since (Anew, OR-12411): the world put back as it
+  // was then in whatever the condition reads, by the first change there was of each fact, and asked. One world for all
+  // that is asked of it, only what they read put back: the rest was three parts in four of the reading's cost. The hour
+  // is as it is now, and so is where the company stands, and whoever it is of (about): that is no news of theirs.
+  static newly(world: World, when: Predicate, since: Since): boolean {
+    const names = Reads.names(world.module, [when]).filter(n => !since.back.has(n));
+    for (const n of names) { since.back.add(n); }
+    since.was = (since.was ?? world).apply(names.flatMap(n => this.undone(since, n)));
+    return since.was !== world && !since.was.test(when);
+  }
+  private static undone({ deltas, about }: Since, name: string): Change[] {
+    const first = new Map<string, Changed>();
+    for (const c of deltas.flatMap(d => Delta.named(d, name))) {
+      const key = c.args.join(',');
+      if (!first.has(key) && !(name === 'at' && about.has(c.args[0]!))) { first.set(key, c); }
+    }
+    return [...first.values()].map(({ sign, args, value }) => {
+      const call = ModuleWriter.call(name, ...args);
+      return value === undefined ? { kind: sign === '+' ? 'retract' : 'assert', call }
+        : { kind: 'set', call, value: ModuleWriter.number(sign === '-' ? value : 0) };
+    });
   }
   private static calls(p: Predicate): Call[] {
     return p.kind === 'call' ? [p] : p.kind === 'not' ? this.calls(p.value)

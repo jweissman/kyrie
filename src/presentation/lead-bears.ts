@@ -14,7 +14,7 @@ export interface Toward { aim: string; to: string; terms: ReadonlySet<string> }
 export class LeadBears {
   static readonly none: Toward = { aim: '', to: '', terms: new Set() };
   // Somebody led to for what they have to say, and for nothing the company needs of them nor its aim wants.
-  static readonly theirs: ReadonlySet<Why> = new Set<Why>(['talking', 'asked', 'life', 'keeper', 'owed']);
+  static readonly theirs: ReadonlySet<Why> = new Set<Why>(['talking', 'asked', 'anew', 'life', 'keeper', 'owed']);
   // Of those, the ones that are there for as long as there is another question to ask.
   private static readonly standing: ReadonlySet<Why> = new Set<Why>(['talking', 'asked', 'life', 'keeper']);
   // Whether one change of the story bears on the aim: it is of something the aim is about or waits on, or of a fact it

@@ -8,7 +8,7 @@ import { Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
-import { Telling, type Moved } from './telling';
+import { Telling, type Moved, type Since } from './telling';
 import { PlayerView, type PlayerSnapshot } from './player-view';
 import { PlayerRevision } from './player-revision';
 
@@ -168,6 +168,8 @@ export class Knowing {
   // What a telling would move whoever hears it to do, as the company could foresee it (see Telling: CL-31).
   moved(action: Operator): Moved | undefined { return Telling.moved(this.world, action, this); }
   sways(action: Operator): boolean { return !!this.moved(action); }
+  // Whether what holds now did not before what has changed since the company last spoke with someone (Telling.newly).
+  newly(when: Predicate, since: Since): boolean { return Telling.newly(this.world, when, since); }
   // News an act brings whoever it is said to: something the company knows, that they are told and have not heard.
   brings(action: Operator): boolean { return Beliefs.news(this.world, action).some(f => this.knows(f)); }
   // Both, as the screen's grouping reads them (ChoiceGrouping: Choice.teaches, Choice.sways).
