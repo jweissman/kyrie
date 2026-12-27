@@ -2569,8 +2569,8 @@
    "name": "the Nanthaver country",
    "topic": "Nanthaver, where whoever comes in off the road is King until the dusk bell",
    "terrain": "hills",
-   "rumour": "'South in the hills there is Nanthaver,' says {keeper}. 'They bake a bean in a cake, and the slice goes to whoever comes in off the road, and that is their King until the dusk bell. The whole parish does three things the King says.' {keeper} shrugs. 'Marged Hesp bakes it. The succession is open at Dun Rì, and they have sent to ask her for a loaf.'",
-   "heard": "South in the hills lies Nanthaver, a village that makes a King of a stranger for one day after harvest, ties its year's troubles to the King's cloak, and does three things the King says. The Rì's succession is open, and Dun Rì has sent to Nanthaver's baker for a loaf.",
+   "rumour": "'South in the hills there is Nanthaver,' says {keeper}. 'They bake a bean in a cake, and the slice goes to whoever comes in off the road, and that is their King until the dusk bell. The whole parish does three things the King says.' {keeper} shrugs. 'Marged Hesp bakes it. The succession is open at Dun Rì, and they have sent to ask her for a loaf. The Ash has sent her a sack of flour.'",
+   "heard": "South in the hills lies Nanthaver, a village that makes a King of a stranger for one day after harvest, ties its year's troubles to the King's cloak, and does three things the King says. The Rì's succession is open, and Dun Rì has sent to Nanthaver's baker for a loaf, and the Ash has sent her a sack of flour.",
    "skyline": "a long street hung with ribbon, a stack of furze on a green, and a chair bound with straw that everybody is walking round",
    "far": "a village makes a King of whoever comes in off the road, and does three things the King says",
    "after": {
@@ -2587,7 +2587,7 @@
      },
      "given": {
       "talk": "The carters in from Nanthaver say nothing was burned there this year. There is a handful of straw in every house, and people have begun to ask one another about it.",
-      "told": "{keeper} hears you out about the knots. 'You gave them back?' {keeper} asks. You say that it took a long time to untie them. {keeper} does not ask whose was the worst."
+      "told": "{keeper} hears you out about the knots. 'You gave them back?' {keeper} asks. You say that it took a long time, by lantern-light. {keeper} does not ask whose was the worst."
      },
      "taken": {
       "talk": "The carters in from Nanthaver say a sergeant went home from there with somebody. They do not say who until they are asked.",
@@ -2596,10 +2596,10 @@
     }
    },
    "lead": {
-    "seen": "Somebody has left a straw crown on {heart}, with a loop hanging open at the front. A card is tied to it. A KING IS WANTED AT NANTHAVER, it says, FOR ONE DAY. IT MUST BE A STRANGER.",
+    "seen": "Somebody has left a straw crown on {heart}, with a loop hanging open at the front. A card is tied to it: A KING IS WANTED AT NANTHAVER FOR ONE DAY, AND MUST BE A STRANGER.",
     "ask": "priest",
     "about": "the straw crown",
-    "says": "'That is Nanthaver, in the south hills,' says {who}. 'Whoever comes in off the road gets the slice with the bean in it, and is King until the dusk bell. They do three things the King says. They have never crowned a neighbour, and they will tell you why, if you ask the baker.'"
+    "says": "'That is Nanthaver, in the south hills,' says {who}. 'A stranger off the road is King there for a day, until the dusk bell. They do three things the King says, and they have never crowned a neighbour.'"
    }
   }
  ]

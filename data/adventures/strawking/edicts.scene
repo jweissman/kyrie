@@ -92,9 +92,12 @@ SITUATION sit-out at chair
 > [id sit_noon] [when reignOn() and mareYear() and not efaCame(party) and watch(clock) < noonAt(party)] Sit in the Straw Chair until noon
 *You sit. Nanthaver goes round you as a beck goes round a stone, and brings you, at intervals, a bun.*
 (Time until hour 12.)
+(satOut)
 > [id sit_bell] [when reignOn() and (not mareYear() or efaCame(party) or watch(clock) >= noonAt(party)) and not bellLate(party)] Sit in the Straw Chair until the dusk bell
 *You sit in state. Children come and look at you, and are taken away, and come back. The light goes along the roofs and off the end of them.*
 (Time until hour 18.)
+(satOut)
 > [id sit_late] [when reignOn() and (not mareYear() or efaCame(party) or watch(clock) >= noonAt(party)) and bellLate(party)] Sit in the Straw Chair until the bell, two hours late
 *You sit in state. At six o'clock the whole of Nanthaver looks up at the tower, and nothing happens, and it is seen to enjoy itself.*
 (Time until hour 20.)
+(satOut)

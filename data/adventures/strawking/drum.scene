@@ -40,9 +40,11 @@ ISMAY. Sir. Majesty. I don't know which.
 SCENE ismay-talk with ismay when reignOn()
 > [id i_mill] [once] Ask Ismay Skene how the mill does
 ISMAY. It does. Four stones, one race, thirty years. My father made me promise I'd never let it be sold to the Reeve. I'd have promised him anything; I was nine.
+(learn mill_promise)
 > [id i_loft] [once] [unless ismayTrusts] Ask what is up the ladder
 ISMAY. Sacks.
 *She says it very evenly, and does not turn to look at the ladder, which is the sort of thing a person does when it is not sacks.*
+(learn loft_guarded)
 > [id i_drum] [once] [if you know drum_heard] [unless ismayTrusts] Tell her you heard a drum on a sack
 *The sweeping stops. She puts the broom down, standing it against the wall as carefully as if it might wake somebody.*
 ISMAY. He's nineteen. He's my brother, by my mother's second. He had a drum, and they took it off him and gave him a pike, and he walked home forty miles in a day and a night. Go and tell her, then. She's at the inn.
@@ -59,6 +61,7 @@ ISMAY. Marged has forty masks, and there's a hare in there that nobody's worn si
 *She hears it with her arms folded. When you finish she unfolds them, and holds them in front of her, as if for something to put in them.*
 ISMAY. A drum.
 ISMAY (slowly). He'd go. He'd go for that, if nobody was going to hang him.
+(learn kit_wants)
 ---
 // ── Kit Yelland, the drummer in the loft ────────────────────────────────────────────────────────────────────────────
 PERSON kit: Kit Yelland, nowhere
@@ -80,6 +83,7 @@ KIT. I put it down and walked. Nobody stopped me. That's the part I think about.
 KIT. To walk out into the yard in the daytime. That's all. I've been up here nine days and I know every knot in the roof.
 *His fingers go on the sack.*
 KIT. And I'd like my drum.
+(learn kit_wants)
 > [id k_hear] [once] [if you know sergeant_needs] [unless kitWilling] Tell Kit the sergeant has lost three drummers in a month
 KIT (very slowly). Three.
 *He looks at his sticks. He turns one over, as if it might have the other side to it.*
@@ -127,12 +131,14 @@ THACKWRAY. On the green, in the day, in the matter of masks and pies: gladly. I 
 THACKWRAY. A letter.
 YOU. Whose?
 THACKWRAY. I do not discuss letters. It is a rule I have. It has kept me alive.
+(learn letter_sent)
 > [id t_a_letter] [once] [if asHead] Ask who wrote to her
 *The head nods, solemnly, on its own weight. Thackwray's mouth moves, and she hears what she says.*
 THACKWRAY. The Reeve of Nanthaver. His clerk wrote it and he put his thumb to it. My clerk said he cried a little at the thumb.
 (learn reeve_wrote)
 > [id t_a_rope] [once] [if asHead] [when not kitFate()] Ask what she will do with him when she finds him
 THACKWRAY. Take him back. If the colonel is awake, hang him. If not, flog him. I have seen it both ways and I do not want to see it a third time.
+(learn rope_known)
 > [id t_a_why] [once] [if asHead] Ask why one drummer matters so much
 THACKWRAY. Because I have lost three in a month. A column that cannot hear its drum breaks step, and a column that breaks step breaks. I do not need a hanging. I need a boy who can keep time.
 (learn sergeant_needs)
@@ -140,6 +146,7 @@ THACKWRAY. Because I have lost three in a month. A column that cannot hear its d
 THACKWRAY. In a minute.
 *She stops. The head, which was nodding, is still.*
 THACKWRAY. I could not write it. A thing like that has to be said somewhere that is kept. I know nowhere it would be kept.
+(learn oath_kept)
 ---
 SITUATION thackwray-acts with thackwray
 > [id name_kit] [if you know kit_known] [when reignOn() and not kitFate()] [grave: She will take him, and hang him if the colonel is awake.] Tell the sergeant where the drummer is
@@ -159,6 +166,7 @@ THACKWRAY (quietly, to you). I would have been a better sergeant if I had been m
 SCENE thackwray-feast with thackwray when sayingOn() and asHead(party)
 > [id t_f_head] [once] Ask her how it is, to say true things in a donkey's head
 THACKWRAY. It is the first time since I joined that nobody has asked me to say a thing I did not mean. I find I dislike it exactly as much as I expected, and I would like another day.
+(Assert grateful(thackwray, party).)
 ---
 // ── Osric Sallender, Reeve ──────────────────────────────────────────────────────────────────────────────────────────
 PERSON sallender: Osric Sallender, nowhere
@@ -184,6 +192,7 @@ SALLENDER. Seating by custom. The King at the head, the Mistress of the Straw at
 SALLENDER. Harrowgates by the door; Veseys do not come into it.
 YOU. Why not?
 SALLENDER. We do not discuss the Veseys.
+(learn veseys_unspoken)
 > [id s_serving] [once] [if served] Ask the Reeve, with a tray in his hands, why the sergeant is here
 *He opens his mouth to say nothing, and finds he has pies in both hands and no dignity to put down.*
 SALLENDER. Because I told her. There. I sent to the Ash about the deserter, and I put my thumb to the letter, and I have not slept since.
