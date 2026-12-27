@@ -28,7 +28,13 @@ describe('a calling\'s own way in the first town', () => {
     await warrior.step('To the market street');
     expect(warrior.offers('pick the corn-store padlock')).toBe(false);
     // Torn out, not opened: the hasp hangs by one bolt, and the store's owner will know (Mission 20).
-    expect(await warrior.step('Wrench the padlock')).toMatch(/hasp hangs out of the corn-store door/);
+    const wrenched = await warrior.step('Wrench the padlock');
+    expect(wrenched).toMatch(/hasp hangs out of the corn-store door/);
+    // Whose store it is has heard it a door away, and says so (OR-12574): nothing more of theirs until it is paid for.
+    // Picked, nobody heard.
+    const refuses = (j: typeof warrior) => j.campaign.world.related('refusesService').map(r => r.args[0]);
+    expect(wrenched).toMatch(/comes to look at the corn-store padlock/);
+    expect([refuses(warrior), refuses(thief)]).toEqual([['region__s1_merchant'], []]);
   }, 120000);
   it('lets a cleric lay the dead by the rite, and a mage end it by what the ring says', async () => {
     const cleric = await start('cleric');

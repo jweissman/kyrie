@@ -59,6 +59,7 @@ Module lab "The undercroft at Lowmouth" {
   Relation low_u_hasp_noted(entity).
   Relation low_u_hasp_found(entity).
   Rule low_u_hasp_looked when state(low_u_store_lock, torn) and at(party, low_green) and been(party, low_u_store) and not low_u_hasp_found(low_u_store_lock) and not low_u_hasp_noted(low_u_store_lock)
+    and not knowsForced(low_merchant, party, low_u_store_lock)
     says "{low_merchant} is out at the corn-store door, turning the torn hasp over. A look round, and back inside." {
     Assert low_u_hasp_found(low_u_store_lock).
   }
@@ -122,6 +123,8 @@ Module lab "The undercroft at Lowmouth" {
   }
   Place low_u_gallery "the cut gallery" is room within low underground 1 down.
   Passage low_u_gallery_way "the old cutting" is passage between low_u_adit and low_u_gallery taking 2 minutes.
+  Initially Assert keyholder(low_merchant, low_u_store_lock). Initially Assert keyholder(low_priest, low_u_crypt_lock).
+  Initially Assert keyholder(low_innkeeper, low_u_adit_lock).
   Initially Assert unlit(low_u_cellar). Initially Assert unlit(low_u_warren). Initially Assert unlit(low_u_crypt).
   Initially Assert unlit(low_u_ossuary). Initially Assert unlit(low_u_adit). Initially Assert unlit(low_u_gallery).
   Initially Assert unlit(low_u_nest).
@@ -211,10 +214,12 @@ Module lab "The undercroft at Lowmouth" {
   Objective low_u_rats_job_owed when low_u_given(low_u_rats_job) and low_u_done(low_u_rats_job) and low_u_nest_cleared(low_u_rats_job) and low_u_halved(low_u_rats_job) and not low_u_paid(low_u_rats_job) toward low_merchant "Tell {low_merchant} at {low_shop} that the rats and their nest are dealt with. The rest of the pay is yours, and a lantern.".
   Objective low_u_rats_job_owed_whole when low_u_given(low_u_rats_job) and low_u_done(low_u_rats_job) and low_u_nest_cleared(low_u_rats_job) and not low_u_halved(low_u_rats_job) and not low_u_paid(low_u_rats_job) toward low_merchant "Tell {low_merchant} at {low_shop} that the rats and their nest are dealt with. Ten coin are yours, and a lantern.".
   Rule low_u_rats_onward when (low_u_paid(low_u_rats_job) or (low_u_done(low_u_rats_job) and not low_u_given(low_u_rats_job))) and not low_u_done(low_u_onward) { Assert low_u_done(low_u_onward). Assert low_u_onward_by(low_u_warren). }
+  Query low_u_door_unpaid(m: group, c: group) means not knowsForced(m, c, low_u_store_lock) or soured(m, c).
   Relation low_u_docked(entity). Relation low_u_mended(entity). Relation low_u_bait_told(entity).
   Rule low_u_door_docked when low_u_paid(low_u_rats_job) and state(low_u_store_lock, torn) and together(low_merchant, party) and not low_u_docked(low_u_store_lock)
+    and low_u_door_unpaid(low_merchant, party)
     says "{low_merchant} takes two of the coins back off the counter. 'For my door.'" {
-    Decrease quantity(party, gold) by 2. Assert low_u_docked(low_u_store_lock).
+    Decrease quantity(party, gold) by 2. Assert low_u_docked(low_u_store_lock). If soured(low_merchant, party), Assert sweetened(low_merchant, party).
   }
   Rule low_u_bait_smelt when low_u_paid(low_u_rats_job) and low_u_baited(low_u_rats) and together(low_merchant, party) and not low_u_bait_told(low_u_rats)
     says "{low_merchant} sniffs at your sleeve. 'Ratsbane. Cheaper than a sword, and no blood on the sacks.'" {
@@ -226,9 +231,9 @@ Module lab "The undercroft at Lowmouth" {
     On discuss { Give candle to actor. Give lamp_oil to actor. }
   }
   Objective low_u_door_owed when low_u_hasp_noted(low_u_store_lock) until not state(low_u_store_lock, torn) or low_u_docked(low_u_store_lock) toward low_u_store "{low_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
-  Rule low_u_door_mended when low_u_hasp_noted(low_u_store_lock) and state(low_u_store_lock, open) and together(low_merchant, party) and not low_u_mended(low_u_store_lock)
+  Rule low_u_door_mended when (low_u_hasp_noted(low_u_store_lock) or knowsForced(low_merchant, party, low_u_store_lock) and soured(low_merchant, party)) and state(low_u_store_lock, open) and together(low_merchant, party) and not low_u_mended(low_u_store_lock)
     says "{low_merchant} has been to look at the corn-store door. 'New bolts,' {low_merchant} says, and nods once." {
-    Assert low_u_mended(low_u_store_lock).
+    Assert low_u_mended(low_u_store_lock). If soured(low_merchant, party), Assert sweetened(low_merchant, party).
   }
   Discovery low_u_cellar_box "Under the gnawed sacks, a little iron strongbox, its corner chewed through." {
     Found by searching low_u_cellar "Under the gnawed sacks in the corner, the edge of an iron box.".

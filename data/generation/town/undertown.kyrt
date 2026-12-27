@@ -51,9 +51,10 @@
   // the hasp out without asking for the key, and was paid for the rats as if nothing had been done (Mission 20, D).
   Relation {t}_u_hasp_noted(entity).
   // What the merchant does is seen first (M21's FF-05): out at the door, turning the torn hasp over, before any word of
-  // it to the company.
+  // it to the company. One who heard it done, or was told, has said so already (roles.kyr, OR-12574).
   Relation {t}_u_hasp_found(entity).
   Rule {t}_u_hasp_looked when state({t}_u_store_lock, torn) and at(party, {t}_green) and been(party, {t}_u_store) and not {t}_u_hasp_found({t}_u_store_lock) and not {t}_u_hasp_noted({t}_u_store_lock)
+    and not knowsForced({t}_merchant, party, {t}_u_store_lock)
     says "{{t}_merchant} is out at the corn-store door, turning the torn hasp over. A look round, and back inside." {
     Assert {t}_u_hasp_found({t}_u_store_lock).
   }
@@ -130,6 +131,9 @@
   Place {t}_u_gallery "the cut gallery" is room within {t} underground 1 down.
   Passage {t}_u_gallery_way "the old cutting" is passage between {t}_u_adit and {t}_u_gallery taking 2 minutes.
   // Behind the gallery, where the boy saw the big one: the spiders' mother and her eggs.
+  // Whose each lock is, who answers for it where it is forced within their hearing or told them (roles.kyr, OR-12574).
+  Initially Assert keyholder({t}_merchant, {t}_u_store_lock). Initially Assert keyholder({t}_priest, {t}_u_crypt_lock).
+  Initially Assert keyholder({t}_innkeeper, {t}_u_adit_lock).
   Initially Assert unlit({t}_u_cellar). Initially Assert unlit({t}_u_warren). Initially Assert unlit({t}_u_crypt).
   Initially Assert unlit({t}_u_ossuary). Initially Assert unlit({t}_u_adit). Initially Assert unlit({t}_u_gallery).
   Initially Assert unlit({t}_u_nest).
@@ -477,10 +481,14 @@
   Rule {t}_u_rats_onward when ({t}_u_paid({t}_u_rats_job) or ({t}_u_done({t}_u_rats_job) and not {t}_u_given({t}_u_rats_job))) and not {t}_u_done({t}_u_onward) { Assert {t}_u_done({t}_u_onward). Assert {t}_u_onward_by({t}_u_warren). }
   // By force or by craft, the job is paid, and the merchant remembers which (M21's FF-04). A door torn open is docked
   // from the pay, unless it was mended first; rats laid by ratsbane are smelt on the one who laid it.
+  // So is one who has heard of it already and will not deal with the company (roles.kyr's soured, OR-12574): docked, or
+  // with the door set back, they are brought round; and one paid for it already takes no more.
+  Query {t}_u_door_unpaid(m: group, c: group) means not knowsForced(m, c, {t}_u_store_lock) or soured(m, c).
   Relation {t}_u_docked(entity). Relation {t}_u_mended(entity). Relation {t}_u_bait_told(entity).
   Rule {t}_u_door_docked when {t}_u_paid({t}_u_rats_job) and state({t}_u_store_lock, torn) and together({t}_merchant, party) and not {t}_u_docked({t}_u_store_lock)
+    and {t}_u_door_unpaid({t}_merchant, party)
     says "{{t}_merchant} takes two of the coins back off the counter. 'For my door.'" {
-    Decrease quantity(party, gold) by 2. Assert {t}_u_docked({t}_u_store_lock).
+    Decrease quantity(party, gold) by 2. Assert {t}_u_docked({t}_u_store_lock). If soured({t}_merchant, party), Assert sweetened({t}_merchant, party).
   }
   Rule {t}_u_bait_smelt when {t}_u_paid({t}_u_rats_job) and {t}_u_baited({t}_u_rats) and together({t}_merchant, party) and not {t}_u_bait_told({t}_u_rats)
     says "{{t}_merchant} sniffs at your sleeve. 'Ratsbane. Cheaper than a sword, and no blood on the sacks.'" {
@@ -495,9 +503,9 @@
   }
   // The torn door is the next thing asked, in the merchant's own words (FF-06): set back, it is forgiven.
   Objective {t}_u_door_owed when {t}_u_hasp_noted({t}_u_store_lock) until not state({t}_u_store_lock, torn) or {t}_u_docked({t}_u_store_lock) toward {t}_u_store "{{t}_merchant} will know you by the splinters. Set the corn-store's hasp back, or be docked for the door.".
-  Rule {t}_u_door_mended when {t}_u_hasp_noted({t}_u_store_lock) and state({t}_u_store_lock, open) and together({t}_merchant, party) and not {t}_u_mended({t}_u_store_lock)
+  Rule {t}_u_door_mended when ({t}_u_hasp_noted({t}_u_store_lock) or knowsForced({t}_merchant, party, {t}_u_store_lock) and soured({t}_merchant, party)) and state({t}_u_store_lock, open) and together({t}_merchant, party) and not {t}_u_mended({t}_u_store_lock)
     says "{{t}_merchant} has been to look at the corn-store door. 'New bolts,' {{t}_merchant} says, and nods once." {
-    Assert {t}_u_mended({t}_u_store_lock).
+    Assert {t}_u_mended({t}_u_store_lock). If soured({t}_merchant, party), Assert sweetened({t}_merchant, party).
   }
   // What the rats found first under the sacks: a strongbox someone hid down here, its corner gnawed. Not the
   // merchant's, who says whose it was when asked: a room with something in it that sends the company back up (the owner, 19 November: rooms with nothing in them, and quests that do not circle back).

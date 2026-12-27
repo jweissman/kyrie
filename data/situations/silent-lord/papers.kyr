@@ -197,4 +197,5 @@ Module silent_lord "The silent lord" {
     Change pick "Pick the press's lock" from locked to open needing lockwork.
     Change force "Break the press's doors with a crowbar" from locked to open needing crowbar.
   }
+  Initially Assert keyholder(clerk, muniment_press).
 }

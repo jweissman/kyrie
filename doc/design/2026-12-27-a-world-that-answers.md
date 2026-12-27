@@ -1,6 +1,6 @@
 # A world that answers: what the engine holds, and what never comes up
 
-Study of 27 December, for OR-12573 to OR-12578. Counts are of the drawn countries a1 and s0 at the world's start.
+Study of 27 December, for OR-12573 to OR-12578. Counts are of drawn countries a1 and s0 at the world's start, unless said.
 
 **In short.** The engine already keeps the onlookers of every attack, the last hand on a thing, a keeper's refusal and
 three ways to mend it, a bed on the house, kinder prices, a skill lent for a day, and a standing that rises. Almost no
@@ -30,37 +30,39 @@ act leads to them. The occasion is missing more than the answer.
 One forced door is answered today, by hand, for one merchant: the corn-store hasp (`town/undertown.kyrt:40-60`,
 `:481-500`), noticed later, docked two coin, or mended.
 
-**The occasion.** In s0's first town nothing can be forced in front of anybody. In a1's first town three locks can be
-(corn-store, crypt, adit), with nobody by. With people by, it is the adventures: a shrine's slab, a keep's presses, a
-raiders' chest. An answer to a broken door will be rare in towns until rooms hold things that can be broken.
+**The occasion.** Over a day in a1, s0, s1 and s4, 19 to 27 shut things in each country can be forced, and 7 to 9 ever
+have somebody beside them: all in the adventures or underground, none in a town. s0's first town has nothing to force at
+all. a1's has three locks (corn-store, crypt, adit) and nobody ever beside them; but 11 to 22 people are within a
+minute's walk of the corn-store at any hour, and 6 to 17 of the crypt. The page already says of a hasp wrenched out that
+it "makes a noise anyone near will hear". Nobody hears it. That is the cheapest occasion there is.
 
 ## The six rows
 
-**OR-12574, an act before somebody.** *Smallest:* the engine marks a change that forced a thing, and its onlookers; one
-of them answers, chosen by ownership, the stronger side, manner and trade, through the refusal, the bed and the lent
-skill above. *Missing:* the two marks, and about four rules. *Cost:* small. Built next.
+**OR-12574, an act before somebody.** *Smallest:* the rules mark a change that forced a thing, its onlookers and those
+in earshot; one of them answers, chosen by ownership, the stronger side, manner and trade, through the refusal, the bed
+and the lent skill above. *Missing:* the two marks, and about four rules. *Cost:* small. Built next.
 
 **OR-12573, an idea of something it did.** *Smallest:* the mark above, kept, is the idea; a topic reads it back ("You
 broke that lock"), and rumour carries it as it carries deeds. *Missing:* one topic and one rumour rule. *Cost:* small
 once 12574 is in. Beside it is the cheapest win: read `witnessedAttack`, written already.
 
-**OR-12575, disposition beside temperament.** *Smallest:* give everybody a manner as a fact (the page hashes one for
-the third who have none), and natures to every town, not the first. *Missing:* a drawing step; no new concept. *Cost:*
-small in code; it changes every drawn world, so traces move. No third word beside manner and nature.
+**OR-12575, disposition beside temperament.** *Smallest:* give everybody a manner as a fact (the page hashes one for the
+third who have none), and natures to every town, not the first. *Missing:* a drawing step; no new concept. *Cost:* small
+in code; it changes every drawn world, so traces move. No third word beside manner and nature.
 
 **OR-12576, a band belonged to something.** *Smallest:* a drawn band `serves` the country's rival head; when it is
 routed or felled, the rival's next stage is a party sent to the company's town, a day or more on. *Missing:* the tie
 between the two, and an attack as a stage. *Cost:* medium. Survivors carry the word (`routed`); none, no word.
 
 **OR-12577, the messenger.** *Smallest:* at fifth level, somebody of the college stands at the company's loft, or at its
-inn if it owns none, and speaks first (Comers); accepting gives a road and a room there. *Missing:* the
-messenger, and somebody at the far end. *Cost:* small for the visit; medium for a lectureship worth the walk, since the
-college is an empty building outside one going-on. The visit without the far end would be a promise not kept.
+inn if it owns none, and speaks first (Comers); accepting gives a road and a room there. *Missing:* the messenger, and
+somebody at the far end. *Cost:* small for the visit; medium for a lectureship worth the walk, since the college is an
+empty building outside one going-on. The visit without the far end would be a promise not kept.
 
 **OR-12578, acts that could be offered and are not.** *Smallest:* a census over drawn rooms: for each thing and person,
-the acts whose needs are met and which the page leaves out, and the things with no act at all. *Missing:* the script;
-a refused act is grounded again already (`src/process/refusal-reasons.ts`). *Cost:* small, and it should come before
-more acts are written.
+the acts whose needs are met and which the page leaves out, and the things with no act at all. *Missing:* the script; a
+refused act is grounded again already (`src/process/refusal-reasons.ts`). *Cost:* small, and it should come before more
+acts are written.
 
 ## In what order
 
