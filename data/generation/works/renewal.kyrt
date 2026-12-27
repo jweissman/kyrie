@@ -17,11 +17,10 @@
 // it is an aim from the moment they offer for it, before the next work told of (OR-12187); `next` is
 // each of the two works nearest ({next}, {nextwhere}), spoken of where the company has yet to see it ({open}), which
 // the telling makes known ({known}). Been to and come away from short of its far room, nobody at home had said a word
-// of it (OR-12185): the innkeeper reads it off the company, the first time in the country ({w}_short).
+// of it (OR-12185): whoever keeps the next inn reads it off the company (bonds.kyr's outing_named).
 --- region
   Relation emptied(place) private. Measure nightsEmpty(place) private. Relation cleared(place).
   Place elsewhere "somewhere else" is room.
-  Relation cameShort().
 --- work
   Person {comers} {!name} at elsewhere {
     Role "{role}, moved into {site} while it stood empty". Species {species}. Numbers {count}. Level {level}. Temperament territorial. Lair {lair}.
@@ -47,7 +46,9 @@
   Relation {w}_answered().
   Relation {w}_onward().
   Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {hearerat} "Take word of {{w}} to {{hearer}}.".
-  Rule {w}_short heard at {keeperat} when been(party, {w}) and not been(party, {far}) and at(party, {keeperat}) and at({keeper}, {keeperat}) and not cameShort() says "'{{w}}, by your boots,' says {{keeper}}. 'And not the far end of it, by your face.'" said by {keeper} { Assert cameShort(). }
+  Initially Assert peril({w}_site).
+  // Been to its far end, it is answered by the words written for that ({w}_home and its fellows), never told twice.
+  Rule {w}_through when been(party, {far}) and not heardDeed({hearer}, {w}_site) { Assert outingNamed(party, {w}_site). Assert heardOuting({hearer}, {w}_site). Assert heardDeed({hearer}, {w}_site). }
 --- told unless dweller
   Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
     Says "'To the far end of it?' {{hearer}} has it from you room by room.".

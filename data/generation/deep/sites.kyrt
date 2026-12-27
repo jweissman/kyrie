@@ -13,6 +13,7 @@
   Kind {kind} {!name} like {base} described {!text}{!grants}{!worn}.
 --- site
   Place {site}_site {!name} is site within {land}.
+  Initially Assert peril({site}_site).
   Observe {site}_outside at {site} when true {!outside} teaches {site}_named.
 --- marks
   // The makers' marks at the way in, read with lore: what they did and held, which is their history.

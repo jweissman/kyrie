@@ -3009,6 +3009,7 @@
     "test/small/first-hour-lines.test.ts": 490,
     "test/mint-rooms.test.ts": 6970,
     "test/small/fetched-out-of-a-box.test.ts": 1660,
-    "test/small/town-by-two-ways.test.ts": 1038
+    "test/small/town-by-two-ways.test.ts": 1038,
+    "test/small/home-told.test.ts": 2900
   }
 }

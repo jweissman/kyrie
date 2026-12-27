@@ -165,7 +165,7 @@ export class TalkQuestion {
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
-    const salient = [...first, ...care, ...own, ...wanted, ...news];
+    const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
     const order = this.after(past, asked, leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
@@ -178,7 +178,7 @@ export class TalkQuestion {
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const spread = this.spread(order, room, hues,
-      c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
+      c => c !== 'trade' && TalkFocus.kept(c, screen.paying ?? []));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
     const waits = owed.length > 0 && room === 1 && later.length > 1;

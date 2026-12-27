@@ -87,9 +87,10 @@ export class TownReturn {
     // The far room of the second level: where the way on down goes from, else its last.
     const on = at.layout.links.find(l => l.between && second.rooms.some(r => r.id === l.a) && l.b !== link.a);
     const far = on?.a ?? second.rooms.at(-1)!.id;
-    return { t: at.t, far, keeper: at.keeper, keepername: at.keeperName, house: at.house, priest: at.priest,
-      priestname: at.priestName, co: at.co, fromroom: link.a, fromname: this.room(at, link.a), stair: link.name,
-      foot: link.b, footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
+    return { t: at.t, deep: at.layout.site, far, keeper: at.keeper, keepername: at.keeperName, house: at.house,
+      priest: at.priest, priestname: at.priestName, co: at.co, fromroom: link.a,
+      fromname: this.room(at, link.a), stair: link.name, foot: link.b,
+      footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
       lost: `${at.t}_overdue`, lostname: at.overdue, hand: `${at.t}_cohand`, handname: at.hand,
       handcalling: at.calling, folk: at.folk, witness: at.witness ?? 'A charcoal-burner' };
   }

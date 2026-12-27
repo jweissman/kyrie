@@ -26,7 +26,7 @@ export class IntentCatalogue {
       'greater_teleport_travel', 'word_of_recall'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',
-      'show_wrong', 'pay_last', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by'],
+      'show_wrong', 'pay_last', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing'],
     manipulation: ['take_item', 'take_pile', 'take_from', 'take_out', 'put_item', 'put_in', 'give', 'give_back', 'give_valuable',
       'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'rouse', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],
