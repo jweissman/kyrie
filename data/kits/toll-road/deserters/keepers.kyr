@@ -17,6 +17,7 @@ Module toll_deserters "Deserters on the road" {
   }
   Initially Assert serves(keepers, chief). Initially Assert holds(chief, post). Initially Assert posts(keepers, chief).
   Initially Assert tolls(keepers, post). Initially Assert credit(chief, provider).
+  Initially Assert robs(chief). Initially Assert robs(keepers).
   Initially Set quantity(chief, rations) to 3.
 
   // The toll: four coin for the company, paid at the post, good there and back until the day is out (six for every

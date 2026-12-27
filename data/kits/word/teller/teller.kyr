@@ -1,5 +1,6 @@
 Module kit_teller "One who tells of a placement" {
-  Description "Whoever keeps the inn where a placement is talked of, or the nearest inn to it, tells it when asked. The composer installs this once for each who tells it, with the topic asked about (see KitWord).".
+  // Whoever keeps the inn where a placement is talked of, or the nearest inn to it, tells it when asked. The
+  // composer installs this once for each who tells it, with the topic asked about (see KitWord).
   Entity party: group "Your company".
   Entity word: fact "What people say of it".
   Entity teller: group "Who tells it".

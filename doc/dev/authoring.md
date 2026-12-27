@@ -152,6 +152,9 @@ tells of a hand at it: so say what was found in the state's words.
 Say whose a lock is, `Initially Assert keyholder(clerk, muniment_press).`: opened by force within their hearing, or picked
 under their eyes, it is answered by them, or by somebody who goes and tells them (`data/rules/roles.kyr`, OR-12574).
 Write no rule for it. With no keyholder it is nobody's, and nobody answers.
+A fight seen is answered the same way (OR-12681). Say whom somebody answers to, `serves(doorward, castellan)`, and that a
+band lives off whoever comes by, `robs(chief)`, and write no rule for whoever was there. A company that was set upon
+(`assails`) is not held to have attacked.
 Someone hurt whom the company may tend says so, `Initially Assert suits(brother, treating).`, taken back once they are
 tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
 `capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).

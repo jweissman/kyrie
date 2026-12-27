@@ -4,6 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
 import { Processes } from '../process';
+import { Manners } from '../manners';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';
 import type { Happening } from './happening';
@@ -12,7 +13,7 @@ import type { Happening } from './happening';
 // one who plays (bond), their manner and the words they are spoken of in, what kind of creature they are, the hour,
 // the shelter, whether it has happened with them before, what brought it about, and whether they are many.
 export class VoiceContext {
-  static readonly manners = ['proud', 'grim', 'cheerful', 'acerbic', 'compassionate', 'stoic', 'jovial'];
+  static readonly manners = Manners.all;
   // Domestic kinds a local species may be like ("the hall dog", like dog): it is spoken of as its kind is.
   static readonly kinds = ['dog', 'cat', 'horse', 'goat', 'sheep', 'hen', 'pig', 'cow', 'pony', 'ram'];
   // pairs: each kind of happening already told of each actor ("pet:o__bolt").
@@ -179,21 +180,17 @@ export class VoiceContext {
     shackled: 'troubled', caged: 'troubled',
     grieving: 'grieving', mourning: 'grieving', weeping: 'grieving', angry: 'angry', bitter: 'angry',
     brooding: 'angry' };
-  // Nor is whoever will not deal with the company pleased to be spoken to (roles.kyr's soured): Mik, his padlock torn
-  // off a minute before, had told whoever did it to see to that buckle (OR-12574).
+  // Nor is whoever will not deal with the company pleased to be spoken to (refusesService): Mik, his padlock torn off a
+  // minute before, had told whoever did it to see to that buckle (OR-12574).
   private static mood(campaign: CampaignView, actor: string): { mood?: string } {
     const state = this.given(campaign, 'state', actor);
     const mood = state && this.moods[state];
-    return mood ? { mood } : this.holds(campaign, 'soured', actor, campaign.playerActor ?? 'party') ? { mood: 'angry' }
-      : {};
+    return mood ? { mood } : this.holds(campaign, 'refusesService', actor, campaign.playerActor ?? 'party')
+      ? { mood: 'angry' } : {};
   }
   // Their manner as the world says it; or one of Orsino's seven, the same one each time for the same person.
   static manner(campaign: CampaignView, actor: string): string {
-    const given = campaign.world.one('manner', actor)?.replace(/^manner_/, '');
-    if (given) { return given; }
-    let hash = 0;
-    for (const c of actor.replace(/^.*__/, '')) { hash = (hash * 31 + c.charCodeAt(0)) >>> 0; }
-    return this.manners[hash % this.manners.length]!;
+    return campaign.world.one('manner', actor)?.replace(/^manner_/, '') ?? Manners.drawn(actor);
   }
   // The words someone is spoken of in: their own, as the world says them; else they, for a group of more than one or
   // a person, and it. The company's own are those of the one who came alone, as creation chose (CompanyChoices): with

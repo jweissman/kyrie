@@ -83,7 +83,8 @@ export class GlanceReading {
     const alternatives = Alternatives.of(rows), touches = new Map(rows.map(r => [r.choice.id,
       new Set((r.action.success ?? []).flatMap(c => c.call?.args ?? []))]));
     return { schema, args, touches, ...alternatives.size ? { alternatives } : {},
-      ...AimMeans.kit(campaign, screen, rows, args), authored: Leaves.authored(rows, this.changes, screen),
+      ...AimMeans.kit(campaign, screen, rows, args), authored: Leaves.authored(rows.filter(r =>
+        !Knowing.keptShut(campaign, r.action.bindings?.thing)), this.changes, screen),
       serves: Undertakings.serving(campaign, rows), gives: new Set(Givers.of(PlayerFrame.of(campaign)).keys()),
       anew: Anew.of(PlayerFrame.of(campaign)),
       ...RowSets.of(campaign, rows),

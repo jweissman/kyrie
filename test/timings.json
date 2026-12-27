@@ -3039,6 +3039,8 @@
     "test/small/place-told.test.ts": 1280,
     "test/small/riddle-gold.test.ts": 1420,
     "test/small/one-of-a-band.test.ts": 1380,
-    "test/small/finds-in-sentences.test.ts": 550
+    "test/small/finds-in-sentences.test.ts": 550,
+    "test/small/fight-before-somebody.test.ts": 2780,
+    "test/small/things-kept-shut.test.ts": 1900
   }
 }

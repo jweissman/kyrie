@@ -100,3 +100,15 @@ Feature: Voices and dialogue
     Wanted: The language's mouthfeel: harsh and flat, heavy, without sonority or radiance (the owner: "interminably, insufferably dull"); the owner's running sample begins "Then stand where the ladder lands." | the owner, 21 December (asks/2026-12-16-dialogue-and-review2.md)
     Status: open (21 Dec): direction (editorial): a rewrite of the dialogue waits on dialogue modelled as conversation (OR-9500); the sample kept on this row
     When: M22-beta, World
+
+  @OR-12683 @P2 @requirement
+  Scenario: A first town's keepers have not the same manners in every world
+    Wanted: A person nobody has given a manner has one by their id alone (src/manners.ts), and a first town's three keepers
+      have the same three ids everywhere: its innkeeper is stoic, its merchant compassionate and its priest cheerful in
+      every world, greeted and answered in it. Acceptance: over ten countries the first innkeeper has four manners or
+      more, drawn by the country, and the page's voice and the rules (roles.kyr's forcedTell) read the same one | the
+      builder's reading of who answers for a thing forced, 27 December
+    Status: open (27 Dec)
+    How: RegionShut says each keeper's manner as a fact already; draw it by the country there, and re-read the specs that
+      quote a keeper's greeting
+    When: M22-gamma, World
