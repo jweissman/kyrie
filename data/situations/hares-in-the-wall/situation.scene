@@ -36,6 +36,10 @@ SCENE THE ANSWER with asker
     *{asker} scratches a hare beside his, badly, and comes on.*
     (you have gone by) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about {their asker} father
+ASKER. He went for salt, and came home without any. My mother never asked him about the salt.
+---
 EVENT heard when it is new
 ({asker} wants it within 5 hours)
 ---

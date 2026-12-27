@@ -36,6 +36,10 @@ SCENE THE ANSWER with asker
     *{asker} takes off a pair of very good shoes, leaves them on a milestone, and walks faster than anybody.*
     (you walk on) ({asker} likes you)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about who is waiting
+ASKER. Somebody kind. We have met twice, and both times there were cousins in the room.
+---
 EVENT heard when it is new
 ({asker} wants it within 3 hours)
 ---

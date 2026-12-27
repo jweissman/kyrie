@@ -38,6 +38,10 @@ SCENE THE ANSWER with asker
     *{asker} puts the glove back on, with {their asker} teeth.*
     (the glove stays on) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about the bite
+ASKER. There was a hole in a wall, and I thought I saw a coin in it. It shut.
+---
 EVENT heard when it is new
 ({asker} wants it within 8 hours)
 ---

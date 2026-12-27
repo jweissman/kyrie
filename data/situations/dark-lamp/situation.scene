@@ -54,6 +54,10 @@ SCENE THE ANSWER with asker
     *{asker} puts the wicks away.*
     (the lamp stays dark) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about {their asker} uncle
+ASKER. He lit every lamp in this town once. He still looks up at each one as he goes by.
+---
 EVENT heard when it is new
 ({asker} wants it within 4 hours)
 ---

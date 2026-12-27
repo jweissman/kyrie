@@ -36,6 +36,10 @@ SCENE THE ANSWER with asker
     *'Yes,' says {asker}, and walks behind you anyway.*
     (it is nonsense) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about the woman at the fair
+ASKER. She told my brother he would drown. He keeps goats now, on a hill, and will not wash.
+---
 EVENT heard when it is new
 ({asker} wants it within 5 hours)
 ---

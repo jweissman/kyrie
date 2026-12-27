@@ -41,6 +41,10 @@ SCENE THE ANSWER with asker
     *{asker} nods, carefully.*
     (the tooth stays in) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about the smith
+ASKER. He shoes horses. He says they complain less.
+---
 EVENT heard when it is new
 ({asker} wants it within 6 hours)
 ---
