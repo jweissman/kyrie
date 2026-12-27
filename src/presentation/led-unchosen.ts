@@ -25,10 +25,12 @@ import { Undertakings } from './undertakings';
 interface Row { for?: string; command?: string; choice: string }
 // Before one command: the rows led in the four (or given way by this rule), and every row drawn; owed: the
 // word a talk of the four's is owed, by its act, drawn as a row of its own ("Promise Maudlin that Edric's name …").
+// talks: whom the four's talks are with, whatever each opens on.
 // before: the page an aim was taken up from at the same place in the log (aim: the one followed on this page): chosen
 // from the four as a command is, though it is none (OR-10853: "Resolve to ask at Finnan's house about the unravelled
 // cloth" taken up at the shrine, and the way to the woods in the four an eighth turn).
 interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
+  talks: Set<string>;
   aim?: string | undefined; before?: Drawn | undefined }
 export class LedUnchosen {
   static readonly after = 6;
@@ -142,9 +144,12 @@ export class LedUnchosen {
     const log = campaign.history, by = this.logs.get(log) ?? this.logs.set(log, new Map()).get(log)!;
     const shown = new Set(four.map(a => this.key(a)));
     const led = [...shown, ...cands.filter(c => c.passed).map(c => this.key(c))];
-    const owed = new Set(cands.flatMap(c => shown.has(this.key(c)) ? c.leaves?.owed ?? [] : []));
+    const held = cands.filter(c => shown.has(this.key(c)));
+    const owed = new Set(held.flatMap(c => c.leaves?.owed ?? []));
+    const talks = new Set(held.flatMap(c => c.kind === 'talk' ? c.subject ?? [] : []));
     const aim = Undertakings.followed(campaign)?.id, was = by.get(log.length);
-    by.set(log.length, { here, shown, owed, led: new Set(led), aim, before: aim && was?.aim !== aim ? was : was?.before,
+    by.set(log.length, { here, shown, owed, talks, led: new Set(led), aim,
+      before: aim && was?.aim !== aim ? was : was?.before,
       drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
   }
   // The page remembered for the next command: the last one shown (LedPages), none where none was since the last.
@@ -190,11 +195,13 @@ export class LedUnchosen {
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
   // The first word to someone the four led with, or one owed them, or an act with them that was a row of the four
   // itself (Finnan's lesson to one after another of the company, on s0, had passed over the way to the woods three
-  // turns uncounted: OR-10830); never what else is said to the same one.
+  // turns uncounted: OR-10830); never what else is said to the same one. A talk gone on with opens on a word of its
+  // own, and is with whom it is with all the same: Finnan's, come back to after a notice and a word with Thea, had
+  // gone uncounted, and an aim to take up stood an eighth turn (the repetition census).
   private static turned(log: readonly CampaignEvent[], i: number, at: Drawn | undefined): boolean {
     const who = log[i]!.speaker, act = log[i]!.action;
     if (who && at && [...at.shown].some(k => CompanyRecall.same(k, act))) { return true; }
-    if (!who || !at?.shown.has(`talk_to(${who})`)) { return false; }
+    if (!who || !at?.talks.has(who)) { return false; }
     return log[i - 1]?.speaker !== who || at.owed.has(log[i]!.action.replace(/\(.*$/, ''));
   }
   // Whether a command was this row's: the act itself, or a way taken to where it leads.
