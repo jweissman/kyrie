@@ -607,3 +607,8 @@ Feature: Belongings with a history
     In: the things of the catalog, defined to integrated
     Test: counts a room tier as placement without inventing a story or a use
     Sources: OR-11430, OR-9864
+
+  Scenario: offers a card in no tier where it would do nothing
+    Spec: test/features/character/the-book-tiers.pin.test.ts
+    In: Character › A card in the book
+    Test: offers a card in no tier where it would do nothing
