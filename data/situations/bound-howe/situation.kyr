@@ -148,7 +148,7 @@ Module bound_howe "The Bound Howe" {
   Initially Set encounterXp(riders) to 300.
 
   Person watchers "the salvagers' watch" at lookout {
-    Role "two of the Spade-Company, on the hill's knuckle". Ancestry human. Calling warrior. Level 3. Numbers 2. Temperament territorial. Lair lookout.
+    Role "two of the Spade-Company, on the hill's knuckle". Carries light_crossbow. Ancestry human. Calling warrior. Level 3. Numbers 2. Temperament territorial. Lair lookout.
     Warns "Two people in patched leather rise from behind the lookout wall, one with a crossbow resting on the stones and one with a horn at her belt.", "'That's far enough,' says the one with the horn. 'You're on the Spade-Company's hill. Say what you've come for, or get down off it.'" said by watchers.
   }
   Initially Set encounterXp(watchers) to 100.

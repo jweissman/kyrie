@@ -33,7 +33,7 @@ Module hob_folk "Hobs" {
     State fled "Two hobs crouch among the rocks with their hands over their ears, ready to run again.".
   }
   Person raiders "the raiding party" at hall {
-    Role "hobs who go out on the roads at night". Ancestry goblin. Calling thief. Level 1. Numbers 3.
+    Role "hobs who go out on the roads at night". Carries club. Ancestry goblin. Calling thief. Level 1. Numbers 3.
     Called "Nettle", "Gristle", "Old Burdock".
     Uses go, assail. Plans 6 steps.
     State idle "Three hobs sharpen cudgels by the fire and argue about whose turn it is to carry the sack.".

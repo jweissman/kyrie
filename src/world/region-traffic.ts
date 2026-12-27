@@ -14,6 +14,7 @@ import type { Region, Settlement } from './region-writer';
 import tables from '../../data/generation/scenes/traffic.json';
 import folk from '../../data/generation/scenes/folk.json';
 import { RegionKey } from './region-key';
+import { Held } from './held';
 import { ReferenceSettlement } from './reference-settlement';
 import { KyrTemplates } from './kyr-template';
 import text from '../../data/generation/scenes/traffic.kyrt' with { type: 'text' };
@@ -71,6 +72,7 @@ export class RegionTraffic {
     const sells = (k.sells ?? []).map(([what, fee, n]) => ` Sells ${what} for ${fee} coin from ${n}.`).join('');
     return this.group('person', { t: t.id, name: q(t.name), rest: this.inn(region, from, t.road.way), role: q(k.role),
       ancestry: from.folk ?? region.ancestry, background: k.background, likeness, pronoun: t.pronoun,
+      carries: Held.carried(...k.road, ...k.rest, k.morning ?? ''),
       manner: t.draw.pick(['cheerful', 'grim', 'stoic', 'jovial', 'acerbic', 'compassionate']), sells,
       to: t.road.to.id });
   }

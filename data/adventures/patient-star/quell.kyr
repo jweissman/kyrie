@@ -80,7 +80,7 @@ Module season "Hold One Season" {
     Greets "Ness Oakum is oiling a pole that is already oiled, long end across her knees, and talks to it. 'You have the look of folk who will want to go and look,' she says. 'Everyone does. Looking is free. It is the second step that is dear.'".
   }
   Person crew "Dagny's crew" at mutual_yard {
-    Role "two cutters of the Mutual, felted, with poles and a sledge". Ancestry human. Numbers 2. Peaceable. Plans 14 steps. Uses go, change_thing.
+    Role "two cutters of the Mutual, felted, with poles and a sledge". Carries pole. Ancestry human. Numbers 2. Peaceable. Plans 14 steps. Uses go, change_thing.
   }
   Person grit "Grit" at mutual_yard {
     Role "the Mutual's yard dog, grey about the muzzle". Species dog. Pronouns she.

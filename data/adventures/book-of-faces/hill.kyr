@@ -160,7 +160,7 @@ Module ombra "The Book of Faces" {
   Relation wr_promised(group).
   // ── The Fourteen: Lord Vesper and Lady Corm ───────────────────────────────────────────────────────────────────────
   Person hl_vesper "Lord Hadrian Vesper" at offstage {
-    Role "of the Old Names, stiff as a hall-stand, with a stick". Ancestry human. Peaceable. Pronouns he. Manner grim.
+    Role "of the Old Names, stiff as a hall-stand, with a stick". Carries club. Ancestry human. Peaceable. Pronouns he. Manner grim.
     Greets "An old man with a stick and a back like a rule stands on the Terrace facing the water, and does not look round. 'I am Vesper,' he says, to the Cuff. 'It is seen that you are not. State your business, and do not stand behind me.'".
     Greets again "'Not behind me,' says Lord Vesper, without turning.".
   }

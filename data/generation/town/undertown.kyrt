@@ -705,7 +705,7 @@
   }
   Initially Set encounterXp({t}_u_pickers_young) to 90.
   Person {t}_u_sexton "Job Dunstall" at {t}_u_yard {
-    Role "the sexton, a long man with a spade, who keeps the churchyard and the keys of the bone-house". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns he.
+    Role "the sexton, a long man with a spade, who keeps the churchyard and the keys of the bone-house". Carries shovel. Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns he.
   }
   Kind grave_goods "a sack of grave-goods" is treasure worth 8 weighing 4 described "Bronze pins, lead plates and a few silver rings, wrapped in the cloth they were cut from.".
   Kind sexton_book "the sexton's book" is document described "The book of the bone-house, kept by every sexton in turn. It says who lies on which shelf, with the old rites for the place. The oldest pages are in another hand.".
@@ -1149,7 +1149,7 @@
   // someone recruitable; the first choices, companions or alone). Its own draw (keyed), so no other draw moves. Each
   // is someone, named for the town ({handhe}, {handshe}: RegionUndertown.hand), not a description (OR-304).
   Person {t}_u_hand "{handshe}" at {t}_green {
-    Role "a sellsword between masters, sitting on the well-kerb with a notched blade across her knees". Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
+    Role "a sellsword between masters, sitting on the well-kerb with a notched blade across her knees". Carries longsword. Ancestry human. Calling warrior. Level 1. Peaceable. Manner grim. Pronouns she.
   }
   Entity {t}_u_hand_horizon: fact "The sellsword says the Black Pike garrison once offered contracts. Her torn copy is evidence of the claim. She cannot name a paymaster or show a route there.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the sellsword what work she is after" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {

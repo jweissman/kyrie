@@ -107,7 +107,7 @@
   Entity {t}_th_wolves_known: fact "A wolf is back in a hollow off the old woods, and Garrick Thorne cannot face it.".
   Observe {t}_th_play at {t}_green as sign when not dark() and not reasoned({t}_th_wat, {t}_th_hero) "Children in the lane fight with sticks. One is the wolf; the rest are Garrick Thorne." teaches {t}_th_legend.
   Person {t}_th_garrick "Garrick Thorne" at {t}_taproom {
-    Role "a grey, broad old man with a famous sword he no longer draws". Ancestry human. Level 1. Peaceable. Manner proud. Pronouns he.
+    Role "a grey, broad old man with a famous sword he no longer draws". Carries longsword. Ancestry human. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'Garrick Thorne, bane of the Blackwater wolf!' says the grey man, and lifts his cup. 'Sit. Never mind the shaking.'".
     Greets "'They still come calling,' says Garrick Thorne. 'I let them.'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
     Greets "'You told them,' says Garrick Thorne. 'Twenty years, and you told them in an afternoon. Sit, then.'" when reasoned({t}_th_wat, {t}_th_hero) and not {t}_th_owned({t}_th_garrick).
@@ -165,7 +165,7 @@
     Says "'I'm Garrick, and Tom's the wolf,' says Wat. 'The real Garrick's going up to kill the hollow wolf soon. He promised!'".
   }
   Person {t}_th_wat "Wat" at {t}_green {
-    Role "a boy of eight with a stick for a sword". Ancestry human. Level 1. Peaceable. Manner jovial. Pronouns he.
+    Role "a boy of eight with a stick for a sword". Carries club. Ancestry human. Level 1. Peaceable. Manner jovial. Pronouns he.
     Greets "'Stand back, wolf!' shouts Wat, and waves his stick. 'I'm Garrick Thorne, and I've killed a hundred of you!'".
     Greets "'Did you see him? He killed another!' shouts Wat. 'Garrick Thorne!'" when conviction({t}_th_wat, {t}_th_hero) >= 3.
     Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned({t}_th_garrick).
@@ -324,7 +324,7 @@
   Entity {t}_gt_lost: fact "Elspie's goat has strayed out into {wild}, and Elspie is asking after her at every door.".
   Entity {t}_gt_way: fact "Elspie's goat went out after a bell, toward the old fold in {wild}.".
   Person {t}_gt_nell "Elspie" at {t}_green {
-    Role "a girl of ten with a crook taller than she is". Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
+    Role "a girl of ten with a crook taller than she is". Carries staff. Ancestry human. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "'Have you seen my goat?' says Elspie. 'She's brown, with one horn.'".
     Greets "'She's on the thatch again,' says Elspie. 'Isn't she wonderful?'" when state({t}_gt_goat, fetched).
   }

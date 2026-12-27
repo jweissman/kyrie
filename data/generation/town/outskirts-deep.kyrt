@@ -238,7 +238,7 @@
 --- keeper
 >> comes ranger
   Person {t}_manor_keeper "Wystan Hale" at {t}_manor_front {
-    Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
+    Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Carries shortbow. Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
     Seen when hour(clock) >= 6 and hour(clock) < 20.
     Greets "Wystan Hale does not move from the end of the chain. 'Not today,' he says, not unkindly. 'Tell the reeve it's not today. Tell him it's not been today for six years.'".
     Joins "Wystan Hale unhooks the chain, coils it, hangs it on the nearest post and shoulders his bow. 'Seven years,' he says. 'I never once wanted to be this man. Where are we going?'".

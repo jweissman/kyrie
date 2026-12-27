@@ -323,7 +323,7 @@ Module gate "The last sea-gate" {
   Relation turnedBack(group). Relation ifanHeard(group). Relation ifanMet(group). Relation ifanAsked(group). Relation ifanSaid(group).
   // Who he is where he is (OR-251: "mending a trap at his door" while he poled a boat under the gatehouse floor).
   Person ifan "Ifan Rhys" at hamletgreen { Role "an eel-man of {hamlet}, mending a trap at his door" when not at(ifan, gatehouse).
-    Role "an eel-man of {hamlet}, at the pole of a flat-bottomed boat under the gatehouse floor" when at(ifan, gatehouse). Pronouns he.
+    Role "an eel-man of {hamlet}, at the pole of a flat-bottomed boat under the gatehouse floor" when at(ifan, gatehouse). Carries pole. Pronouns he.
     Peaceable. Manner acerbic. }
   Topic ifan_gate with ifan "Ask Ifan about the sea-gate" when not mended(party) and not flooded(party) once {
     Says "'Open a month,' says Ifan, and does not look up from the trap. 'The eels come up with the sea. Best run since my father's time.' He pulls a withy tight with his teeth. 'Not everyone wants it shut, whatever the reeve's paper says.'".

@@ -31,7 +31,7 @@ Module sennet "The Grand Tour" {
   Relation admitted(group). Relation ateWith(group). Relation admittanceLaughed(group). Relation admittanceTrusts(group).
   Relation whelmWarned(group). Relation whelmHostile(group). Relation blessed(group). Relation waterGiven(group).
   Person guard "the Admittance's guard" at drowned_street {
-    Role "two merfolk with eel-spears, at the foot of the Guildhall steps". Ancestry undine. Numbers 2. Calling cleric. Trait oceanist. Level 2. Peaceable. Pronouns they.
+    Role "two merfolk with eel-spears, at the foot of the Guildhall steps". Carries spear. Ancestry undine. Numbers 2. Calling cleric. Trait oceanist. Level 2. Peaceable. Pronouns they.
     State posted blocking "Two merfolk with eel-spears keep the Guildhall steps, floating, watching who comes.".
     Guards guild_way.
   }

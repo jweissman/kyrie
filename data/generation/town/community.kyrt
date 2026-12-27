@@ -37,9 +37,9 @@
   Observe {v}_seen at {w} as sign when state({v}, above) {!seen}.
   Rule {v}_down when state({v}, above) and not at(party, {w}) { Assert state({v}, below). }
 --- resident person if profession
-  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Profession {background}.{!calling}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
+  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Profession {background}.{!calling}{!carries}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
 --- resident person unless profession
-  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Background {background}.{!calling}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
+  Person {r} "{name}" at {work} { Role "{role}". Ancestry {ancestry}. Background {background}.{!calling}{!carries}{!likeness}{!sells} Peaceable. Pronouns {pronoun}. Manner {manner}. }
 --- resident seen
   Observe {r}_seen near {r} of {r} when at({r}, {work}) "{seen}".
 --- resident tavern if tavern

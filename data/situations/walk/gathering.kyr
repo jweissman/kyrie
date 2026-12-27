@@ -10,7 +10,7 @@ Module walk "The Walk of the Milestones" {
     Lair station_b.
   }
   Person staves "the Stave-Brethren" nowhere {
-    Role "three of the Brethren, in sacking, with staves of ash shod in iron". Calling warrior. Numbers 3. Level 2. Temperament defensive. Manner grim.
+    Role "three of the Brethren, in sacking, with staves of ash shod in iron". Carries staff. Calling warrior. Numbers 3. Level 2. Temperament defensive. Manner grim.
     Lair station_b.
   }
   Initially Set encounterXp(gaunt) to 400.
@@ -24,7 +24,7 @@ Module walk "The Walk of the Milestones" {
     Lair green_b.
   }
   Person riders "the Marcher's riders" nowhere {
-    Role "three riders in dark leather, mounted, with short spears". Calling warrior. Numbers 3. Level 3. Temperament territorial. Manner stoic.
+    Role "three riders in dark leather, mounted, with short spears". Carries spear. Calling warrior. Numbers 3. Level 3. Temperament territorial. Manner stoic.
     Lair green_b.
   }
   Initially Set encounterXp(hask) to 500.

@@ -21,9 +21,9 @@ export interface PlaceDeclared { is: 'place'; id: string; name: string; within: 
 export interface WayDeclared { is: 'way'; id: string; name: string; between: [string, string]; minutes: Numeral }
 // What is seen at a place whenever it is looked at: a fixture of it, or a feature.
 export interface SightDeclared { is: 'sight'; id: string; place: string; as: string; text: string }
-// Somebody peaceable who lives at a place.
+// Somebody peaceable who lives at a place, and what they carry.
 export interface PersonDeclared { is: 'person'; id: string; name: string; at: string; role: string; folk: string;
-  background: string; pronouns: string; manner: string }
+  background: string; carries?: string[]; pronouns: string; manner: string }
 // What somebody is asked, once, and answers: always, or while something is so (when).
 export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string; when?: object }
 // What can be heard of an element; the place it leads to, on the map of whoever has heard it (id: the fact's own); who

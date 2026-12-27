@@ -15,7 +15,7 @@
   Relation renowned(group) private.
   Rule renown when grateful(?someone, party) and not renowned(party) { Assert renowned(party). }
 --- person
-  Person {t} {!name} at {rest} { Role {!role}. Ancestry {ancestry}. Background {background}.{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}.{!sells} }
+  Person {t} {!name} at {rest} { Role {!role}. Ancestry {ancestry}. Background {background}.{!carries}{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}.{!sells} }
   Initially Assert journeysTo({t}, {to}_green).
 --- out
   Rule {t}_out when hour(clock) >= 9 and hour(clock) < 15 and not at({t}, {way}) and {!free} { Assert at({t}, {way}). }
