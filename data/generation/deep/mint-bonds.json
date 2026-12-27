@@ -29,7 +29,7 @@
       "species": "lich",
       "node": 9,
       "column": "spears",
-      "trace": "A calfskin ledger lies open by the road. It lists every sale {person} makes in {town}, and the dead soldier {boss} buys with her share of it.",
+      "trace": "A calfskin ledger lies open by the road. Each sale {person} makes in {town} buys {boss} a dead soldier.",
       "question": "Ask about the calfskin ledger",
       "reply": "‘{boss} pays the Black Spears out of my till. I’ve opened you the bullion chute, down from the Court. Drain the bowl of her accounts, press my half seal into the mud, and they can’t march.’",
       "work": "Press the merchant’s half of the seal into the mud",

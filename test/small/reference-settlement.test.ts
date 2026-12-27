@@ -39,6 +39,8 @@ describe('the reference game\'s settlement', () => {
     expect(text).toContain(`Topic mint_carrier with ${t}_innkeeper`);
     expect(text).toContain(`Topic mint_advice with ${t}_priest`);
     expect(text.match(/Place mint_\d+ "/g)).toHaveLength(41);
+    // No sight tells of a thing that comes by the hour and never does: a dog of bones had, by the Mint (OR-12145).
+    expect(text).not.toMatch(/\b(once an|every) hour\b/i);
     // (Its road's travellers are the road's, s1_s4_way_t: not the town's.)
     // Nor whoever is come on by exploring the wild beside it (RegionExplore, OR-8560).
     const own = people.filter(p => !new RegExp(`^${t}_(wood_|wx_|ud|s\\d+_way)`).test(p));
