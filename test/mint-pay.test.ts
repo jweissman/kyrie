@@ -39,7 +39,7 @@ describe('the false pay office', () => {
     expect(t.screen.items.some(i => i.kind === 'wand_of_ice_storm')).toBe(true);
   });
   it('shatters the glass trip bar at the cost of the wand and leaves the press usable', async () => {
-    const t = await start('mint_office', '', body, true);
+    const t = await start('mint_office', '', body, 'mage');
     const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['t__party_1']);
     try {
       lease.creatures[0]!.state.learnedAbilities.push('shatter');

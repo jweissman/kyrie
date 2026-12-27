@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { at, offered, play, start } from './support/mint';
+import { at, body, offered, play, start } from './support/mint';
 import type { Tiny } from './support/tiny';
 
 const told = (t: Tiny) => [t.glance.sight?.text, t.glance.life?.text, ...t.glance.changed,
@@ -34,5 +34,28 @@ describe('Senn and the dead carter', () => {
     await play(t, 'bury');
     expect(at(t, 'senn')).toBe('t__town_taproom');
     expect(at(t, 'hire')).toBe('t__mint_stone');
+  });
+  const aims = (t: Tiny) => (t.screen.aims ?? []).map(a => a.id).filter(a => a.startsWith('t__mint_'));
+  it('are an aim from the telling to the grave, each step with its end', async () => {
+    const t = await start('town_taproom', near, body, 10);
+    expect(aims(t)).toEqual(['t__mint_to_cart']);
+    await play(t, 'go(t__mint_road');
+    expect(aims(t)).toEqual(['t__mint_to_penny']);
+    await play(t, 'go(t__mint_enter', '1_try0');
+    expect(aims(t)).toEqual(['t__mint_to_king']);
+    await play(t, 'go(t__deep', '6_try1', 'erase');
+    expect(aims(t)).toEqual(['t__mint_to_grave']);
+    await play(t, 'go(t__deep', 'go(t__mint_enter', 'bury');
+    expect(aims(t)).toEqual([]);
+  });
+  // A novice is told of him all the same, and is led no further than the cart: an aim's own way in is led, warded or
+  // not (Guarded.warded).
+  it('wait, for a company the signpost turns back, and lead it into nothing', async () => {
+    const t = await start('mint_stone', near);
+    expect(aims(t)).toEqual(['t__mint_waits']);
+    const into = () => t.follow('mint_waits').glance.acts.filter(a => a.command?.startsWith('go(t__mint_enter'));
+    expect(into()).toEqual([]);
+    await play(t, 'wages_due');
+    expect(into()).toEqual([]);
   });
 });
