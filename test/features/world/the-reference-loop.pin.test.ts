@@ -214,8 +214,9 @@ describe('World › The reference loop', () => {
     await act(`^Out to ${heart}`);
     // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
     await to('shrine'); await act(rest);
-    await talk(priest); await act('what lies past the halls');
-    expect(s.scene.lines.join(' ')).toMatch(/\bTake \w+/);
+    // Whoever has something new to say is led to for it (OR-12411): told on being spoken to, or else asked.
+    const past = () => /\bTake \w+/.test(s.scene.lines.join(' '));
+    await talk(priest); if (!past()) { await act('what lies past the halls'); } expect(past()).toBe(true);
     // The third trip: through the halls to the king's door, and down into the third level.
     // The rope first, the purse all but empty (the halls bring nothing home to sell): the other pole pays for it, the
     // rune long sprung, and Thea's scale mail is hers to fight in.
