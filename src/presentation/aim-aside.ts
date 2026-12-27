@@ -365,7 +365,10 @@ export class AimAside {
     if (Undertakings.waits(campaign).searched.includes(next)) { return undefined; }
     // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
+    // From within it, a step to its outside goes out of it, not into it: under the fallen stones, the stair their aim
+    // named beside them, the page had said that nothing more of the woods was open, and led off into them (OR-12452).
+    const out = SiteOutsides.of(this.world(campaign), byId).get(next), mine = SiteOutsides.siteOf(byId, stand.here);
+    const site = SiteOutsides.siteOf(byId, next) ?? (out !== mine ? out : undefined);
     return site && SiteRest.goneInto({ campaign }, site) ? site : undefined;
   }
   // Whether what is left of that site lies only past a fight the one who plays could fall in (SiteRest.risked).

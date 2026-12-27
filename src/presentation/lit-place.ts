@@ -34,8 +34,10 @@ export class LitPlace {
     const seen = this.seen(at, lines), scene = seen.find(s => this.scene(s.def, at.here));
     if (!scene || at.recall.saw(scene.def.id)) { return lines; }
     const others = seen.filter(s => s !== scene);
-    // A trap set harms as it stands, and a band's leavings warn of it: said, as a clue is.
-    const whole = others.filter(s => this.bears(at, s) || at.warns(s.def)
+    // A trap set harms as it stands, and a band's leavings warn of it: said, as a clue is. And a sound is not shown by
+    // the light: one first heard now is somebody's words, as the bitten hand's, whose rows had stood here with no word
+    // of a hand (OR-12450).
+    const whole = others.filter(s => this.bears(at, s) || at.warns(s.def) || s.def.aspect === 'sound'
       || (!!s.def.about && at.traps.get(s.def.about)));
     // So is anything that came of it besides (a hall beheld), and the place then by its first sentence.
     const news = lines.filter(l => !l.update && l.kind !== 'telling' && !seen.some(s => s.line === l));

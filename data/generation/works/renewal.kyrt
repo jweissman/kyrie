@@ -40,7 +40,7 @@
 --- told
   Relation {w}_answered().
   Relation {w}_onward().
-  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Bring {{hearer}} word of {{w}}.".
+  Objective {w}_word when knows(party, {w}_named) and been(party, {far}) and not {w}_answered() toward {hearer} by {town}_green "Take word of {{w}} to {{hearer}}.".
   Rule {w}_short heard at {keeperat} when been(party, {w}) and not been(party, {far}) and at(party, {keeperat}) and at({keeper}, {keeperat}) and not cameShort() says "'{{w}}, by your boots,' says {{keeper}}. 'And not the far end of it, by your face.'" said by {keeper} { Assert cameShort(). }
 --- told unless dweller
   Topic {w}_home with {hearer} "Tell {{hearer}} you have been through {{w}}" when been(actor, {far}) and not {w}_answered() once {
