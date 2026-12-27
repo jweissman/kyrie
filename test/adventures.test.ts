@@ -47,10 +47,10 @@ class AdventureShards {
   }
 }
 
-const sets = AdventureShards.chosen(AdventureSpecLint.sets(), process.env);
+const sets = AdventureShards.chosen(AdventureSpecLint.sets(process.cwd()), process.env);
 describe('the adventures\' own specs', () => {
   it('are found and chosen for this run', () => {
-    expect(AdventureSpecLint.sets().length).toBeGreaterThan(0);
+    expect(AdventureSpecLint.sets(process.cwd()).length).toBeGreaterThan(0);
   });
 });
 for (const set of sets) {

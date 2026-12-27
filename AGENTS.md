@@ -83,7 +83,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **No "partly."** A row is open, closed, duplicate, deferred or reference; close on the proving spec and split the
   remainder. Archive what is solved; keep directions apart from defects; name the row that blocks a defect.
 - **Burn down before adding surface** (DR-002): prefer work that closes a row, with its test and evidence.
-- **Adventure branches** (DR-003, DR-034): their friction.md is checked against main, deduplicated and filed; their
+- **Adventure branches** (DR-003, DR-034, DR-480): integrated the day they are seen; their friction.md is tried on main
+  line by line and mended at once where it is small, a workable other way written where it is not, a row for the rest; their
   dead ends mended on integration by something later play reads; material is integrated continuously and decomposed
   into reusable situations, never deleted.
 - **Three streams** (DR-004): Game (the lead), World (content), Instruments (Kyr, Deem, testing, foundations; it lands

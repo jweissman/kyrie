@@ -55,4 +55,20 @@ describe('the names of the adventures one world holds', () => {
     try { expect(AdventureNames.main(['Pickersgill', 'Mirelow'])).toBe(1); } finally { console.log = log; }
     expect(said.join('\n')).toMatch(/^Pickersgill: taken by .*\(.*\)\nMirelow: taken by Gert Mirelow \(latethunder\)$/);
   });
+  // The Bumping at Fendley's friction: its own village read as taken, and an Undler beside an Undley went unsaid.
+  it('says which are the adventure\'s own, and which of its surnames are a letter apart', () => {
+    const said: string[] = [], log = console.log;
+    console.log = (line: string) => { said.push(line); };
+    try {
+      expect([AdventureNames.main(['Coyle', '--in', 'let-one-remember']), AdventureNames.main(['Coyle'])]).toEqual([0, 1]);
+    } finally { console.log = log; }
+    expect(said[0]).toMatch(/^Coyle: yours/);
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-alike-'));
+    try {
+      mkdirSync(join(root, 'fendley'));
+      writeFileSync(join(root, 'fendley', 'people.kyr'), `Module fendley "F" {\n${['Bram Undley', 'Mabyn Undler',
+        'Tib Undley', 'Joan Marsh'].map((who, i) => `  Person p${i} "${who}" at here { Role "a carter". }\n`).join('')}}\n`);
+      expect(AdventureNames.alike('fendley', root)).toEqual(['Bram Undley, Mabyn Undler', 'Mabyn Undler, Tib Undley']);
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
 });

@@ -1310,6 +1310,7 @@
     "test/small/atlas-perception.test.ts": 1960,
     "test/small/atlas-words-neutral.test.ts": 9,
     "test/small/attention-ready.test.ts": 2151,
+    "test/small/author-refusals.test.ts": 2630,
     "test/small/author-serve.test.ts": 793,
     "test/small/backgrounds-commissioned.test.ts": 3098,
     "test/small/ball-act-timed.test.ts": 1610,

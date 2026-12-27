@@ -1488,3 +1488,35 @@ Feature: Authoring forms and their lint
     Wanted: A sentence of a declared verb is dearer to read than its grammar alternative was: the generic verb phrase (`VerbCall = ident VerbWord*`) matches Deal's and Heal's 138 catalog sentences in 33–37 ms where their alternatives took 25 (the least of 41 passes, 28 November), and the 329 census sentences parse in 102–111 ms where they took 92–101; the binding itself (VerbIndex.match) is 0.2 ms for 157 clauses. Neither a lexical phrase (`verbText`) nor trying the declared verbs before the grammar's words moved it. Wanted, the design's indexed head (typed-vocabulary.md, "Parse cost"): a verb's head looked up once and its phrase template compiled, so that compilation does not regress as verbs move | verbs-1128, OR-1332's parse cost measured before and after each verb
     Status: open (28 Nov): measured with the census's own sentences, warm, in process; the world's start is not measured
     When: M22-beta, Instruments
+
+  @OR-12280 @P2 @requirement
+  Scenario: A bracket's condition is written after when, if or unless, in Kyr or in the glossary's words
+    Spec: test/small/scene-script.test.ts
+    In: the scene script
+    Test: reads either kind of condition after when, if and unless alike
+    Wanted: `[when …]` took Kyr alone, `[if …]` and `[unless …]` a phrase alone, and the refusal did not say so | The Bumping at Fendley's friction (adventure/bounds, 26 December)
+    Status: closed (26 Dec, friction-1226): each of when, if and unless takes Kyr or a phrase of the glossary (SceneHeads.guard)
+    When: M22-beta, Instruments
+
+  @OR-12281 @P2 @requirement
+  Scenario: A Route is several people's, each leg from an hour of the day
+    Spec: test/small/clock-routes.test.ts
+    In: a Route
+    Test: is several people's who go together, each leg from an hour of the day as the clock says it
+    Wanted: a Route moved one person, its legs counted in watches from the start: a procession of three was nine events, and "from one in the afternoon" a sum done by hand | The Bumping at Fendley's friction (adventure/bounds, 26 December)
+    Status: closed (26 Dec, friction-1226): `Route walk for vicar, clerk and child { … from hour 13 … from day 2 hour 9 }`; the first day begins at eight
+    When: M22-beta, Instruments
+
+  @OR-12287 @P2 @requirement
+  Scenario: A country's days are counted from the company's coming, by no rule of its author's
+    Wanted: a day counted from when the company comes, said once in the shared rules. Crowle, Drumble, Gaddow, Longline and Quiet in the Sky each write `Rule comes when within(party, country) and not come(party)` and a sum of their own beside it | The Bumping at Fendley's friction (adventure/bounds, 26 December)
+    Status: open (26 Dec)
+    How: a measure that is a difference (`stay(party, country)`), as ClockShift moves a module's own `day(clock)` and no
+      shared measure's
+    When: M22-beta, Instruments
+
+  @OR-12289 @P3 @requirement
+  Scenario: A mark is placed by what people remember of it
+    Wanted: where a thing stands settled by which of several people's memories the company has put together, the memories disagreeing | The Bumping at Fendley's friction (adventure/bounds, 26 December)
+    Status: deferred (26 Dec): one adventure asks for it, and there is a way that works: an Inference over the memories found, and a drawn die for which is true. Taken up when a second asks
+    When: M22-beta, Instruments

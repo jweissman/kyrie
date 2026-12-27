@@ -112,8 +112,6 @@ Module sennet "The Grand Tour" {
     Change pick "Pick the lock of the cellar door" from locked to open needing lockwork.
   }
   Initially Assert keyholder(imogen, cellar_lock).
-  Discovery keel_ladder_searched "Behind the last rack of the wine cellar, in the rock, iron rungs go down into the dark.".
-  Rule ladder_found_searching when knows(party, keel_ladder_searched) and not knows(party, keel_ladder_known) says "Behind the last rack of the wine cellar, in the rock, iron rungs go down." teaches keel_ladder_known { }
   // ── The letting-down ──────────────────────────────────────────────────────────────────────────────────────────────
   // At noon on the third day the empty coffin goes off the Balustrade on ropes into the cloud, and is let go.
   Query funeralHour() means day(clock) == 3 and hour(clock) >= 11 and hour(clock) < 13 and (rectorFree() or not perrinUp(party)).

@@ -7,7 +7,7 @@
 //   bin/kyrie inspect --dependents <campaign.json> | --world <seed> <symbol>   (see WhyDependents: nothing is played)
 //   bin/kyrie inspect --why people <campaign.json> | --world <seed>   (the ledger's people: see WhyPlacement.people)
 //   bin/kyrie inspect --why process <campaign.json> | --world <seed> <name> [step ...]   (a Route, Promise, Occasion)
-//   bin/kyrie inspect --why command <campaign.json> | --world <seed> - [step ...]   (each command's lineage)
+//   bin/kyrie inspect --why command <campaign.json> | --world <seed> [step ...]   (each command's lineage)
 import { PlayTool } from './play-tool';
 import type { Journey } from '../session/journey';
 import { WhyFact } from './why-fact';
@@ -22,7 +22,9 @@ export class WhyTool {
     + ' "<fact>" | <id>'
     + ' [--seed s] [--steps steps.json] [step ...]; kyrie inspect --dependents <campaign.json> | --world <seed> <symbol>';
   static async main(args: string[], print: (line: string) => void = console.log): Promise<number> {
-    const [kind, ...rest] = args, o = PlayTool.parse(rest), [what, ...steps] = o.steps;
+    const [kind, ...rest] = args, o = PlayTool.parse(rest);
+    // A command has no name to ask for: every step is a step, a `-` where the name stands allowed (OR-10364).
+    const [what, ...steps] = kind === 'command' && o.steps[0] !== '-' ? ['-', ...o.steps] : o.steps;
     const asked = kind === 'fact' && what ? WhyFact.parse(what) : undefined;
     const placed = kind === 'placement' || kind === 'dependents' || kind === 'process' || kind === 'command';
     const people = kind === 'people', world = o.campaign || o.world || o.part;
@@ -36,8 +38,8 @@ export class WhyTool {
     }
     const all = [...started.lead, ...await PlayTool.steps(o.file), ...steps];
     if (kind === 'process') { return this.process(j, all, what, print); }
-    if (kind === 'command') { for (const line of await WhyCommand.play(j, all, sources)) { print(line); } return 0; }
     try {
+      if (kind === 'command') { for (const line of await WhyCommand.play(j, all, sources)) { print(line); } return 0; }
       const fact = asked && WhyFact.resolved(j.campaign.world, asked);
       const played = fact ? await WhyFact.play(j, all, fact) : undefined;
       if (!asked) { for (const step of all) { await j.step(step); } }

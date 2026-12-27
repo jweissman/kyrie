@@ -36,17 +36,14 @@ export class Adventures {
   // A part written out: its Kyr in a file of its own, and its test.
   static part(home: Home, id: string, d: Drafted): Part {
     return { source: `${id}.kyr`, next: d.next, steps: d.steps, told: d.told, files: { [`${home.dir}/${id}.kyr`]: d.kyr,
-      [`test/${home.adventure}-${id}.test.ts`]: this.test(home, { id, what: d.what, steps: d.steps, told: d.told }) } };
+      [`${home.dir}/specs/${id}.kyr`]: this.test(home, { id, what: d.what, steps: d.steps, told: d.told }) } };
   }
-  // A test of the part: the adventure's campaign played to it, and the steps that do what it is for.
+  // A spec of the part, in the adventure's own folder: its campaign played to it, and the steps that do what it is for.
   static test(home: Home, t: { id: string; what: string; steps: string[]; told: string }): string {
     const q = JSON.stringify, { id, what, steps, told } = t;
-    return [`import { describe, expect, it } from 'bun:test';`, `import { Journey } from '../src/session/journey';`, '',
-      `// ${what} (bin/kyrie new wrote it: write over it as the part grows).`,
-      `describe(${q(`${home.title}: ${id}`)}, () => {`,
-      `  it(${q(`is played: ${steps.at(-1)}`)}, async () => {`,
-      `    const j = await Journey.start('data/campaigns/${home.adventure}.campaign.json', ${q(id)});`,
-      `    await j.play(${steps.map(s => q(s)).join(', ')});`,
-      `    expect(j.page).toContain(${q(told)});`, '  }, 60000);', '});', ''].join('\n');
+    return [`// ${what} (bin/kyrie new wrote it: write over it as the part grows).`,
+      `Module ${home.module}_${id}_spec ${q(`${home.title}: ${id}`)} {`,
+      `  Spec ${id} ${q(`${id} is played: ${steps.at(-1)}`)} seed ${id} {`,
+      `    Play ${steps.map(s => q(s)).join(', ')}.`, `    Expect told ${q(told)}.`, '  }', '}', ''].join('\n');
   }
 }

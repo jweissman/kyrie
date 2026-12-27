@@ -114,7 +114,6 @@ Module calamy "A Parliament of Books" {
   Topic students_heron with students "Ask the students about the heron with the brass ring" when knows(actor, heron_home) once {
     Says "The student sits up guiltily. 'Aristotle's ours; Pim ringed him, broken-winged, at the bridge foot. Bunce cut our commons, so Pim trained him to fetch us an eel every morning.' He swallows. 'From a fishwife at the Hithe. We thought she wouldn't miss one eel.'".
   }
-  Discovery buttery_gossip "The buttery almanack says the Provost comes down nightly at a quarter to twelve with a candle and a cheese-knife.".
   Topic buttery_almanack with almanack "Ask the almanack in the buttery who takes the cheese" when at(actor, buttery) and knows(actor, cheese_lost) once {
     Says "The almanack by the hatch sniggers papery. 'Quarter to twelve. Slippers, candle, cheese-knife, very good velvet gown. I shouldn't say, but he once wiped his knife on me.'".
     On discuss { Assert knows(actor, cheese_thief). }

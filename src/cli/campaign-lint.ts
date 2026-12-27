@@ -270,8 +270,11 @@ export class CampaignLint {
       && this.area(a) === this.area(b) && this.under(a) === this.under(b) && this.depth(a) === this.depth(b)) {
       this.add('warning', 'passage', `${way} is a ${kind.slice(4)} but does not change level`);
     }
-    if (['way_road', 'way_path', 'way_track', 'way_ford'].includes(kind) && (this.indoors(a) || this.indoors(b))) {
-      this.add('warning', 'passage', `${way} is a ${kind.slice(4)} but ends indoors`);
+    // One end under a roof is a lane that comes to a door, twenty minutes and then the kitchen: refused, it had made an
+    // author write a yard to end it in (The Bumping at Fendley's friction).
+    if (['way_road', 'way_path', 'way_track', 'way_ford'].includes(kind) && this.indoors(a) && this.indoors(b)) {
+      this.add('warning', 'passage', `${way} is a ${kind.slice(4)} with both ends indoors: within a house it is a door,`
+        + ' a stair or a passage');
     }
   }
   level(id: string) { return Spatial.ancestry(this.entities, id).find(e => e.space?.kind === 'level')?.id; }

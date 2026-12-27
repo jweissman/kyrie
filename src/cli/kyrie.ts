@@ -51,7 +51,7 @@ import { JourneyRead } from './journey-read';
 import { ReviewTool } from './review-tool';
 import { DeemWorkbench } from './deem-workbench';
 import { StatsTool } from './stats-tool';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 export class KyrieCli {
   static readonly usage = [
@@ -65,7 +65,7 @@ export class KyrieCli {
     '           bin/kyrie serve [--http] | remote [--mcp] <operation|tools> [JSON] | info <symbol> [sessionId]',
     '           bin/kyrie campaign <campaign.json> [seed] | replay <transcript.json>',
     'Author:    bin/kyrie new <id> ["Title"] | new scene|item|chapter|character <id> --in <adventure> | new site <id>',
-    '           bin/kyrie lint [campaign.json] [--world seed] [--errors] [--inventory] [--exports] | compile <module.kyr> | names <surname ...>',
+    '           bin/kyrie lint [campaign.json] [--world seed] [--errors] [--inventory] [--exports] | compile <module.kyr> | names <surname ...> [--in <adventure>]',
     '           bin/kyrie suggest names [--kind given|family|place] [--people p] [--like <adventure>] | suggest paintings',
     '           bin/kyrie preview <campaign.json> [--port 8080]',
     '           bin/kyrie world <seed> [--terrain forest|marsh|mountain|frost] [--json] | playtext <seed> [steps]',
@@ -95,7 +95,7 @@ export class KyrieCli {
     '                packages/kyr-lang/src/examples/door.kyr; packages/kyr-lang/doc/reference/semantics.md)',
     'Check:     bin/kyrie verify <adventure> [--steps n] [--played "who, when"]  (before handing in: compiled, lint, names,',
     '                repeats, tests, traces, reach, and what no play reached; doc/authoring/checklist.md)',
-    '           bin/kyrie test [bun test arguments] | validate',
+    '           bin/kyrie test <adventure> (its own specs) | test [bun test arguments] | validate',
     '           bin/kyrie orsino check|report|generate|catalog|world|inventory',
     'Look up:   bin/kyrie ancestries | species | classes | abilities | batch [count]'].join('\n');
   static async main(args: string[]): Promise<number> {
@@ -244,10 +244,13 @@ export class KyrieCli {
     try { console.log(JSON.stringify(ModuleParser.parseWithin(CanonVocabulary.context(), await readFile(path, 'utf8')), null, 1)); return 0; }
     catch (error) { console.error(`${path}: ${error instanceof Error ? error.message : String(error)}`); return 1; }
   }
-  // The suite, as bun runs it, with whatever arguments are given (a file, a pattern, --changed).
+  // The suite, as bun runs it, with whatever arguments are given (a file, a pattern, --changed); or one adventure's own
+  // specs, by its name.
   private static test(args: string[]): number {
-    const run = Bun.spawnSync(['bun', 'test', ...args.length ? args : ['--parallel']],
-      { stdio: ['inherit', 'inherit', 'inherit'] });
+    const own = args[0] && existsSync(`data/adventures/${args[0]}`) ? args[0] : undefined;
+    const given = own ? ['test/adventures.test.ts', ...args.slice(1)] : args.length ? args : ['--parallel'];
+    const run = Bun.spawnSync(['bun', 'test', ...given], { stdio: ['inherit', 'inherit', 'inherit'],
+      env: { ...process.env, ...own ? { KYRIE_ADVENTURE: own } : {} } });
     return run.exitCode ?? 1;
   }
   // A transcript played again from its start, and the game it comes to; a generated world is drawn again first, from

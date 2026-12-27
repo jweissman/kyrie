@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { CanonicalNames } from './canonical-names';
 
@@ -64,20 +64,42 @@ export class AdventureNames {
     return names;
   }
   // `kyrie names Pargeter Tench …`: whether each name is free, or which adventure has it, before a page is written with
-  // it (Quittance's friction 1: nine of the first twenty surnames were taken, found one at a time by the lint).
-  static main(words: string[]): number {
+  // it (Quittance's friction 1: nine of the first twenty surnames were taken, found one at a time by the lint). --in an
+  // adventure: its own names are its own ("yours"), and any two of its surnames a letter apart are said (Fendley's
+  // friction: its author read "taken by Fendley (bounds)" of their own village, and had an Undler and an Undley).
+  static main(args: string[]): number {
+    const i = args.indexOf('--in'), own = i < 0 ? undefined : args[i + 1];
+    const words = i < 0 ? args : [...args.slice(0, i), ...args.slice(i + 2)];
     const names = [...this.read(this.root, true)], given = this.firsts(this.root, true), lines = words.map(w => {
-      const by = names.filter(([n]) => n.replace(/^\w+: /, '').toLowerCase() === w.toLowerCase())
-        .flatMap(([, m]) => [...m].map(([a, said]) => `${said} (${a})`));
+      const all = names.filter(([n]) => n.replace(/^\w+: /, '').toLowerCase() === w.toLowerCase()).flatMap(([, m]) => [...m]);
+      const by = all.filter(([a]) => a !== own).map(([a, said]) => `${said} (${a})`);
       const firsts = [...given.get(w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) ?? []]
         .map(([a, said]) => `${said} (${a})`);
       const also = firsts.length ? `; as a first name, given by ${firsts.join(', ')} (advisory)` : '';
       // A name the canon gives a relation, measure or query, said too (AU-35).
       const canon = CanonicalNames.said(w);
-      return `${w}: ${by.length ? `taken by ${by.join(', ')}` : 'free'}${also}${canon ? `\n${canon}` : ''}`;
+      return `${w}: ${by.length ? `taken by ${by.join(', ')}` : all.length ? 'yours' : 'free'}${also}${canon ? `\n${canon}` : ''}`;
     });
-    console.log(lines.join('\n'));
+    console.log([...lines, ...own ? this.alike(own).map(a => `nearly alike: ${a}`) : []].join('\n'));
     return lines.some(l => l.includes(': taken by ') || l.includes("not for an adventure's own")) ? 1 : 0;
+  }
+  // Two people of one adventure whose surnames are a letter apart, and so read as one or as kin: "Bram Undley, Mabyn
+  // Undler".
+  static alike(adventure: string, root = this.root): string[] {
+    const dir = join(root, adventure);
+    const people = !existsSync(dir) ? [] : this.given(dir, true).filter(([kind]) => kind === 'Person')
+      .flatMap(([kind, , name]) => this.of(kind, name).map(n => [n, name] as const));
+    const said = people.flatMap(([a, one], i) => people.slice(i + 1).filter(([b]) => this.near(a, b))
+      .map(([, two]) => [one, two].sort().join(', ')));
+    return [...new Set(said)].sort();
+  }
+  // One letter changed, added or left out, in a name of five letters or more.
+  private static near(a: string, b: string): boolean {
+    if (a === b || Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) { return false; }
+    let i = 0, j = 0;
+    while (i < a.length && a[i] === b[i]) { i++; }
+    while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) { j++; }
+    return Math.max(a.length, b.length) - i - j <= 1;
   }
   // "Person: Coyle: Agnes Coyle (low-water), Dennet Coyle (the-patient-star)".
   static clashes(root?: string): string[] {

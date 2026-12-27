@@ -226,6 +226,10 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   told each time, or in the words it has for `again`.
   A watch asks the rules in the order they stand, a manifest's files in its order, and events with them: what follows
   on from another is written after it, and is told in the same breath. Written before it, it waits ten minutes.
+- **The clock.** A story begins at eight in the morning of its day 1: `hour(clock)` is 8, `watch(clock)` 0, and there
+  are six watches to the hour. In a world, a country's days are counted from the first morning after it is reached, and
+  its hour is the world's. An ending waits for the company to have come there, without being told to. People who keep
+  hours, one or a procession, are a `Route` (`Route walk for rector, mabyn priority 5 { ford "…" at ford from hour 13. }`).
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). For someone
@@ -305,8 +309,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    cellar)`, with their people, calling, level, pronouns, temper and lines below; one who begins as someone's captive
    says whose (`held by Morrow`).
 6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`: the page stands while that is so. `SCENE THE ANSWER with
-   hob`, at no place, stands where Hob is, or wherever he goes with the company. On a page: `*told lines*`, `[when …]` conditions,
-   `NAME. speech`, `[teaches fact]`.
+   hob`, at no place, stands where Hob is, or wherever he goes with the company. On a page: `*told lines*`,
+   `NAME. speech`, `[teaches fact]`, and conditions: `[when …]`, `[if …]` and `[unless …]` each take a phrase (`you know
+   ledger`) or a condition of the world's (`at(party, green)`).
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
    `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A link changes nothing a
    page asks: that the pit is lit is said by the choice that lights it, `(the pit is lit) -> the pit, lit`, and the
@@ -420,7 +425,7 @@ Situation ditched "A cart in the ditch" at road {
 
 **What the tools show.** `bin/kyrie inspect --why process <campaign> <situation> [step …]` tells its record: where it
 is written, who takes part, its phases, `cart waits on horse`, `cart served by heave`, the phase now, and each step
-that advanced it. `bin/kyrie inspect --why command <campaign> - [step …]` (note the `-`) tells each command played:
+that advanced it. `bin/kyrie inspect --why command <campaign> [step …]` tells each command played:
 the act and the line it is written at, who it bound, the incidents it served and resolved, the phases it moved, every
 fact it changed, and what was told. From the walk-through in §11:
 
@@ -770,7 +775,7 @@ bin/kyrie play test/fixtures/ditch/probe.campaign.json "Hold the horse's head" "
 bin/kyrie inspect --why process test/fixtures/ditch/probe.campaign.json ditched "Hold the horse's head"
 #   cart waits on horse / cart served by heave / horse served by soothe
 #   advanced: "Hold the horse's head" (watch 1): horse -> cart
-bin/kyrie inspect --why command test/fixtures/ditch/probe.campaign.json - "Hold the horse's head" "Put your shoulder to the wheel"
+bin/kyrie inspect --why command test/fixtures/ditch/probe.campaign.json "Hold the horse's head" "Put your shoulder to the wheel"
 ```
 
 **5. Give the carter words, in a scene.** Add `carter.scene` to the module's `source`:
@@ -822,6 +827,17 @@ Land the module and its probe spec first, and the library entry separately, with
 situation should appear only in the reference town, a template group in `data/generation/` moves less.
 
 ## When the language is not enough
+
+Look here first. Each of these was asked for by an author, and was there:
+
+| Wanted | Is |
+|---|---|
+| People who go from place to place by the hour | `Route` (§3, "The clock") |
+| Three clues that make a fourth thing known | `Inference` (§6, "What is put together") |
+| A detail that differs from world to world | a die drawn as the world is made (§6, "What differs from world to world") |
+| The names a `Profession`, `Background`, `Calling` or `Ancestry` may have | `bin/kyrie list professions`, `callings`, `ancestries`; the refusal says the nearest |
+| Whether a surname is free | `bin/kyrie names … --in <adventure>`, and `bin/kyrie suggest names` for free ones |
+| An adventure's own specs, by the module's short names | `data/adventures/<id>/specs/*.kyr`, run by `bin/kyrie test <id>` |
 
 If a story needs something Kyr cannot say, do not write a hand-made flag. Look in
 [forms.md](../../packages/kyr-lang/doc/reference/forms.md) first. Then write it as a wanted scenario in the feature file

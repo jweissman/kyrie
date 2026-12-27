@@ -35,7 +35,6 @@ Module goingbank "The Going Bank" {
   Discovery cairns_known "The cairns that were set on one line from church to bridge are each a little further east, the oldest a hundred paces. The ground is going east, not the cairns.".
   Observe hide_looked near hide when tried(hide, looking) "You hold the lamp up to the east wall. The ribs rise, slowly, the height of a house, and fall. Warm water drips from the overhang. The wall shifts one thumb's width, left to right." teaches walker_known.
   Discovery walker_known "The east bank is the back of a living thing. It breathes, and it is going somewhere.".
-  Discovery bank_going "The east bank is going east, a little further every year. The Plait comes out short because the ground is leaving it.".
   Discovery cord_known "Sabra Yarrow has kept a knotted cord forty years: one knot for each pace the Plait came out long on the west side. The knots run ten, twelve, fifty.".
   Discovery drum_known "Meggan Lorrimer's drum-stone answers: the bank, struck, answers back, and the answer says how it feels.".
   Discovery sea_known "The thing under Ketter is going to the sea, as it has before, every ninety years or so.".

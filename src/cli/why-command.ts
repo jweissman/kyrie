@@ -9,7 +9,7 @@ import type { WhySources } from './why-sources';
 // `kyrie inspect --why command`: each command played, read back from its history (OR-9742): the act, where it was
 // authored, who it bound, the incidents it served and resolved and the phases it moved (its lineage, kept by stable
 // identities and resolved here against the installed module and its sources), what it changed and what was told.
-//   bin/kyrie inspect --why command <campaign.json> | --world <seed> - [step ...]
+//   bin/kyrie inspect --why command <campaign.json> | --world <seed> [step ...]
 export class WhyCommand {
   static async play(j: Journey, steps: string[], sources?: WhySources): Promise<string[]> {
     const from = j.campaign.history.length;

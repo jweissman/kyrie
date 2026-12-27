@@ -12,7 +12,9 @@ see it in context.
 | Say a rule's words only where it happens | `Rule x heard at place when … says "…" { … }` | Its effects happen wherever the company is; its words are heard only there. `Rule x at place when …` anchors both. Without either, the words are told wherever the company is (M19-126); `kyrie lint` advises (`unheard`) where such a rule waits on someone in a room and asks nothing of the company (NP-02). |
 | Say something only near someone | `Observe x near party when … "…"` (or `near person`) | Told where the company is, when the condition holds. |
 | End the game when the company falls | an ending `when not able(party)` | `able(party)` is the company still standing. |
-| Count time | `watch(clock)` | A watch is ten minutes: 6 an hour, 144 a day. |
+| Count time | `watch(clock)` | A watch is ten minutes: 6 an hour, 144 a day. A story begins at eight in the morning of day 1, its watch 0: `hour(clock)` is 8 there and `day(clock)` 1. |
+| Have people keep hours | `Route walk for rector, osmund, mabyn priority 5 { ford "going down to the ford" at ford from hour 13. }` | A leg for each place, `from hour 13`, `from day 2 hour 9` or `from watch 30`. They walk there, and are met on the way. |
+| Put clues together | `Inference meant from tea, trunk and hands "Put the three together" says "…".` | Offered once each is known. What it comes to is a `Discovery` of the same name. |
 | A check's failure told | `Otherwise "…"` after `Result "…"` | `On failure { … }` for its effects. A failed check is offered again unless you latch it (M19-124). |
 | Read a world event (a fall of a house, a war) | `befell(event)` in a condition, with the event's id listed in the module manifest's `"canon"` | Without the listing the compiler refuses it as an invalid argument (M19-175). |
 | Ask a companion's calling | `memberOf(?m, party) and hasCalling(?m, calling_mage)` for one in the company (recruited ones are members); `travelsWith(?h, party) and memberOf(?m, ?h) and hasCalling(?m, calling_mage)` for an escort who only travels with it | Callings are on the member, not the person's own name (M19-183; `test/hired-calling.test.ts`). |

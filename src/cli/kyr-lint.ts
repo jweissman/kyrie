@@ -21,6 +21,7 @@ import { CrossingLint } from './crossing-lint';
 import { FictionLint } from './fiction-lint';
 import { LightLint } from './light-lint';
 import { ClaimLint } from './claim-lint';
+import { ClueLint } from './clue-lint';
 import { EffectStringLint } from './effect-string-lint';
 import { SiteKindLint } from './site-kind-lint'; import { TemplateLint } from './template-lint';
 import { CompoundKindLint } from './compound-kind-lint';
@@ -155,6 +156,8 @@ export class KyrLint {
     // A light told burning where the world holds the dark (NP-19).
     LightLint.run(lint);
     AuthorLint.run(lint);
+    // A thing to be learned that nothing teaches.
+    ClueLint.run(lint);
     // An act that would put the company in another hex, which the engine never offers (TR-20).
     CrossingLint.run(lint);
     // Fiction standing in for the rules: a blow, a wound, a defeat or a spell told with nothing of it done (OR-147).

@@ -7,6 +7,7 @@ import type { CompiledBackground } from './rules/background-catalog';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './item-traits';
 import { PartyCapabilities } from './rules/party-capabilities';
+import { NearestNames } from './nearest-names';
 import type { Attribute, Creature } from './creature';
 import type { CreatureGenerationContext } from './content';
 
@@ -62,14 +63,20 @@ export class Overlays {
   // A coin for every ten of Orsino's gold pieces (the setting's coinage, as Canon.coins reckons it).
   static get coinScale(): number { return Coinage.given.scale(); }
   static coins(o: Overlay): number { return Math.round(o.gold / this.coinScale); }
+  // Each there is, and of the kind it is given as.
+  static named(context: { backgroundId?: string; professionId?: string }, who: string) {
+    for (const [field, role] of [['backgroundId', 'background'], ['professionId', 'profession']] as const) {
+      const id = context[field], is = id && this.catalog[id]?.role;
+      if (is && is !== role) {
+        throw new Error(`${who}: ${id} is a ${is}, not a ${role}: write ${is === 'background' ? 'Background' : 'Profession'} ${id}.`);
+      }
+      if (id && !is) { throw new Error(`${who}: ${this.unknown(role, id)}`); }
+    }
+  }
   // Conflicts are errors: wrong role, a class requirement the character lacks, unknown gear.
   static validate(context: { classId?: string; backgroundId?: string; professionId?: string }, who: string,
     catalog: ItemCatalog) {
-    for (const [field, role] of [['backgroundId', 'background'], ['professionId', 'profession']] as const) {
-      const id = context[field];
-      if (id && this.catalog[id] && this.catalog[id].role !== role) { throw new Error(`${who}: ${id} is a ${this.catalog[id].role}, not a ${role}`); }
-      if (field === 'professionId' && id && !this.has(id, 'profession')) { throw new Error(`${who}: unknown profession ${id}`); }
-    }
+    this.named(context, who);
     for (const [id, o] of this.of(context)) {
       const cls = context.classId ?? '';
       if (o.requiredClass && cls !== o.requiredClass && !cls.includes(o.requiredClass)) {
@@ -77,6 +84,12 @@ export class Overlays {
       }
       for (const kind of o.gear ?? []) { catalog.get(kind); }
     }
+  }
+  // Few trades are a profession's (what somebody offers and is found by); any other is what they come from.
+  private static unknown(role: Overlay['role'], id: string): string {
+    const names = Object.keys(this.catalog).filter(k => this.catalog[k]!.role === role);
+    return NearestNames.unknown(role, id, names, 'professions')
+      + (role === 'profession' ? '; any other trade is a Background, or only what their Role says' : '');
   }
   // A life whose purse the wealth chart sets (charted: Wealth) keeps none of its trade's coin besides.
   static apply(creature: Creature, charted?: boolean) {

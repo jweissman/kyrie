@@ -5,13 +5,13 @@ This is one path, in the order to take it. `bin/kyrie new` prints it after scaff
 
 | # | Command | Answers |
 |---|---|---|
-| 1 | `bin/kyrie names <Surname> <Place> …` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |
-| 2 | `bin/kyrie lint data/campaigns/<id>.campaign.json` | Does it load, and lint clean? An error fails it. A warning fails a campaign the game offers. |
+| 1 | `bin/kyrie names <Surname> <Place> … --in <id>` | Is each name free? One world holds every adventure, so a surname or a place's name is one adventure's own. Ask before you write it, or draw free ones with `bin/kyrie suggest names`. |
+| 2 | `bin/kyrie lint data/campaigns/<id>.campaign.json` | Does it load, and lint clean? An error fails it, and so does a warning; advice does not. |
 | 3 | `bin/kyrie play data/campaigns/<id>.campaign.json --choices` | Does it play as you meant, by your own hand? |
 | 4 | `bin/kyrie inspect --why fact <campaign> "<fact>"` | Why is something so, or not so? Use it when a step does not do what you expected. |
 | 5 | `bin/kyrie reach data/campaigns/<id>.campaign.json --detail` | What does a curious player never reach: rooms, people, topics, acts, observations, endings, milestones? |
 | 6 | `bin/kyrie voice repeats data/adventures/<id>` | Which of your own phrases come again and again? |
-| 7 | `bun test test/<id>.test.ts` (and `test/<id>-*.test.ts`) | Do its principal journeys play as written? |
+| 7 | `bin/kyrie test <id>` | Do its specs (`data/adventures/<id>/specs/*.kyr`) play as written? |
 | 8 | `bin/kyrie verify <id> [--played "who, when, how far"]` | All of it at once, before you hand it in. |
 
 `verify` runs these checks in order: compiled, lint, names, repeats, tests, traces and reach. It ends with the

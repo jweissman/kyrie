@@ -30,7 +30,8 @@ export class Repeats {
   }
   private static files(path: string): string[] {
     if (!statSync(path).isDirectory()) { return path.endsWith('.kyr') ? [path] : []; }
-    return readdirSync(path).sort().flatMap(f => this.files(join(path, f)));
+    // An adventure's specs are no words of its story's.
+    return readdirSync(path).filter(f => f !== 'specs').sort().flatMap(f => this.files(join(path, f)));
   }
   // The phrases of three to six words said more than once, each as long as it runs (a shorter one inside a longer said
   // as often is the longer's), most often first.

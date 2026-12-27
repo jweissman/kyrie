@@ -26,6 +26,7 @@ import { Generation } from './ports/generation';
 import { CreatureVariants } from './creature-variants';
 import { SkyGifts } from './rules/sky-gifts';
 import { Persona } from './ports/persona';
+import { NearestNames } from './nearest-names';
 
 type Setting = ReturnType<typeof buildSetting>;
 export type ClassId = string;
@@ -191,10 +192,16 @@ export class Content {
     const own = catalog.isBody(raceId) ? catalog.creature(raceId).variations ?? [] : [];
     return own.length ? { ...context, variations: [...new Set([...own, ...context.variations ?? []])] } : context;
   }
+  // Asked to be a people or a background there is none of, said with the nearest there are; or anything else amiss.
+  private static check(catalog: ItemCatalog, context: CreatureGenerationContext, id: string) {
+    if (context.raceId !== undefined && !Content.race(catalog, context.raceId)) {
+      throw new Error(`${id}: ${NearestNames.unknown('people or creature', context.raceId, Content.playableRaces, 'ancestries')}`);
+    }
+    Overlays.named({ ...context.backgroundId ? { backgroundId: context.backgroundId } : {} }, id);
+    if (Content.invalid(catalog, context)) { throw new Error(`Invalid creature generation context for ${id}`); }
+  }
   private static invalid(catalog: ItemCatalog, context: CreatureGenerationContext): boolean {
-    return (context.backgroundId !== undefined && !Overlays.has(context.backgroundId))
-      || Object.keys(context).some(key => key.endsWith('Score'))
-      || (context.raceId !== undefined && !Content.race(catalog, context.raceId))
+    return Object.keys(context).some(key => key.endsWith('Score'))
       || (context.classId !== undefined && !Creation.classOf(context.classId))
       || (context.population !== undefined && !Object.hasOwn(Content.groups('creaturePopulation'), context.population))
       || CreatureSchema.attributes.some(key => context[key] !== undefined
@@ -215,7 +222,7 @@ export class Content {
   private created(catalog: ItemCatalog, id: string, asked: CreatureGenerationContext, random: string): Creature {
     // A kind by a name it was once known by (organisms.json's grey wolf is the wolf: data/catalog/aliases.json).
     const context = asked.raceId ? { ...asked, raceId: Bestiary.resolve(asked.raceId) as RaceId } : asked;
-    if (Content.invalid(catalog, context)) { throw new Error(`Invalid creature generation context for ${id}`); }
+    Content.check(catalog, context, id);
     const speciesFamily = context.raceId && catalog.isBody(context.raceId)
       ? context.raceId : undefined;
     if (speciesFamily && context.classId !== undefined) {

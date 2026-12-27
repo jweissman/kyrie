@@ -2754,6 +2754,17 @@ Source: asks/2026-12-26-first-frame-demand.md. Adds to: DR-471, DR-470. Capabili
 "Remember you should try to keep 4-5 agents going most of the time if you can -- they can be derisking upcoming stories or similar, they don't have to compete with landing queue". One or two build what lands next, each on its own branch and capability; the rest read ahead, measure, audit, or prove the riskiest part of a story not yet begun, and may build a small mend they are sure of. The lead alone lands, one batch at a time; the queue's heavy runs go first. What DR-343 guarded against, four builders turning main red in a day, is guarded by the queue and its full CI run.
 Source: asks/2026-12-26-helpers-ahead.md. Amends: DR-343 (one builder at a time), DR-352.
 
+### DR-480 · An adventure is integrated at once, and what its author stumbled on is mended before the next author comes · 2026-12-26 · active
+
+"our ritual with the adventures should be integrating them as quickly as possible; and also addressing any feedback and fixing them quickly so the next author runs into fewer problems." Two streams run on the day a branch is seen: one integrates the adventure, and one takes its friction.md line by line, tried on main. Each line comes out one of four ways:
+
+- **Mended,** with a spec, where the wish is reasonable and small. This is what most lines should come to.
+- **There already, and not found.** Then the finding is mended: the guide's table of what to look for first, or the refusal itself, which names what was probably meant and where the list is.
+- **Another way that works,** written where the author would have looked, when the thing asked for is not given.
+- **A row,** for the larger ones, with what has to be proved first. A row is never the answer to a small one.
+
+Source: asks/2026-12-26-adventure-friction-first.md. Adds to: DR-003, DR-034. Capability: V-language/authored-patterns.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
