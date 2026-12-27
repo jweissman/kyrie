@@ -81,7 +81,7 @@ describe('the hex at a glance', () => {
     expect(aside({ surfaces: ['the_map'], dark: true }).hex!.opens).toBeUndefined();
   });
   const words = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  it('is told in the engine\'s words where it cannot be drawn, its name first', () => {
+  it('is told in the engine\'s words where it is not drawn, its name first', () => {
     const line = 'Known hereabouts: Hythe (you are here); the long mound (your aim); the mill';
     expect(aside().hex!.said).toBe(line);
     const at = { app, hex: aside().hex!, told: false, words: (s: string) => s };
