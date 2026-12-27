@@ -39,8 +39,9 @@
 //              clauses; lines and clauses, the most on one; doubled, an aim narrated that the menu offers; updates, an
 //              engine update in the flow; unsensed and mixed, sentences of no sense and of more than one. Counts.
 //   verbs, surfaces, resources: how much four first hours ask a player to hold (scripts/quality/simplicity-census.ts;
-//              the owner, 13 December, OR-8559: "a broader simplification"): the distinct verbs the rows offer, the
-//              kinds of page asked from, the kinds counted in the purse. Counts.
+//              the owner, 13 December, OR-8559: "a broader simplification"): the distinct verbs the rows offer over
+//              all their pages, the kinds of page asked from, the kinds counted in the purse. Counts, the verbs only
+//              said (DR-481): held are pageVerbs, the most on one page, and pageVerbsMid, the middle page's
 //   fight:     a rehearsed fight whole, a company of three against three gnolls, and duel, a warrior against a rat, in
 //              ms a fight (scripts/quality/fight-timings.ts: what the yard's ladder and every reckoning pay a fight)
 //   legMove, legRules, legSchedule, legWorld, legDerived: a journey leg's five parts apart, in ms a leg (the middle

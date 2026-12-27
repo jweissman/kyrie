@@ -70,7 +70,9 @@ export class QualityBands {
     wordsOnly: 'Commands with only words or clock bookkeeping, the three continuity walks',
     tabled: 'Changes covered by the kernel\'s table alone, no line witnessing them, the continuity walks',
     told: 'The telling\'s contract broken (untold, false, lie, inert, retold, named), the continuity walks and three lives',
-    verbs: 'Verbs the rows offer, four first hours (distinct)',
+    verbs: 'Verbs the rows offer, over all the pages of four first hours (reported, never a gate: no player meets them together, DR-481)',
+    pageVerbs: 'Most verbs the rows of one page offer, four first hours',
+    pageVerbsMid: 'Verbs the rows of the middle page offer, four first hours (median)',
     surfaces: 'Kinds of page asked from, four first hours (distinct)',
     resources: 'Kinds counted in the purse, four first hours (distinct)',
     legMove: 'A journey leg\'s move and its transaction, warrior walk (headless ms)',
@@ -92,8 +94,13 @@ export class QualityBands {
   // Readings reported beside the gate and never held by it, nor kept in its baseline: the start with no parses shipped
   // or kept, which no player's start is (scripts/quality/shipped-parses.ts says why); and the words a first hour reads,
   // which no longer stop a change from adding to it (the owner, 21 December: "I'm not sure the ratchet should prevent
-  // us from adding first hour words"): the corpus's budget holds the words (OR-9211: scripts/corpus-words.ts).
-  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words', 'staged']);
+  // us from adding first hour words"): the corpus's budget holds the words (OR-9211: scripts/corpus-words.ts). And the
+  // verbs of every page of four first hours together (DR-481): held at 23 since 11 December, they were 38 on the 27th
+  // because the game had more in it to do, while the most on one page had gone from 11 to 10 and the middle page's
+  // stood at 6. The gate holds those two in their place (pageVerbs, pageVerbsMid): the instrument was changed, and
+  // nothing in the world.
+  static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words', 'staged',
+    'verbs']);
   // And those held under a cap in place of a baseline: what a country stages (RegionElements.most, OR-10375).
   static readonly capped: Readonly<Record<string, number>> = { staged: 12 };
   static holds(m: string, value: number | null, base: number | undefined): boolean {

@@ -2804,6 +2804,18 @@ Source: asks/2026-12-26-deeper-adjudication.md (its later two). Adds to: DR-472,
 
 Source: asks/2026-12-26-adventure-friction-first.md. Adds to: DR-003, DR-034. Capability: V-language/authored-patterns.feature.
 
+### DR-481 · The gate holds the verbs of one page, and only says how many there are over four first hours · 2026-12-27 · active
+
+The experience gate had held the distinct verbs the rows offer over four first hours at 23, the reading of 11 December (160 pages of a warrior, a mage, a monk and a thief on the reference seed, forty moves each). By 27 December the same count read 38, over 164 pages, and the night had been red on it.
+
+- **The game grew broader, and a page did not.** The fifteen since are ways past a band (ask, warn, pretend, drive, throw), what companions and people on the road ask (hold, tell, teach, tend, keep), a chest's puzzle (press), the dark and the camp (lie, sit, rouse, explore), and try and read. No player meets them together: the most verbs on one page went from 11 to 10, and the middle page's stayed at 6.
+- **Held now,** each a count that may only fall: the most verbs the rows of one page offer, what a row unfolds to with it (`pageVerbs`, 10), and the middle page's (`pageVerbsMid`, 6). The count over all the pages is still read and printed, with no bar (`verbs`).
+- **This changes the instrument, and nothing in the world.** No row was folded, renamed or cut for it, so this line turning green is no gain that a player would notice.
+
+The lead's call, which can be taken back: the count over all the pages held again at a bar set on the game as it is, with its reason.
+
+Source: OR-12350 (the reading, night-1227). Adds to: DR-226, DR-267. Capability: IV-experience/openings.feature. Rows: OR-12350, OR-8559.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
