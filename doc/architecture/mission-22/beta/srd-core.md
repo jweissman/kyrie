@@ -17,7 +17,7 @@ ordinary DC comparison, damage application, damage type vocabulary, healing cap,
 and slot-free cantrips. That is a conservative reading of those mechanics. It says nothing
 about every exception, every creature or the percentage of the entire rulebook implemented.
 
-## Critical path for the 39 missing wizard spells
+## Critical path for the 38 missing wizard spells
 
 The smallest useful change in combat is to let a fighter make an individual skill check.
 The largest remaining group of missing high spells needs a spell that stays at a place.
@@ -60,13 +60,13 @@ An image already dispersed must stay dispersed. A second caster's effects must s
 ### Remaining spells grouped by first dependency
 
 Take the Sor/Wiz titles at levels 7–9 with no corresponding value in
-[the spell concordance](../../../../data/sources/srd35/concordance.json). This gives 39 at
+[the spell concordance](../../../../data/sources/srd35/concordance.json). This gives 38 at
 this revision. Each title appears once under the first behavior I would test. This is a
 planning judgment. Several will require additional rules before they are playable.
 
 | First dependency | Count | Titles |
 | --- | ---: | --- |
-| A spell anchored at a place | 10 | Antipathy, Sympathy, Dimensional Lock, Teleportation Circle, Screen, Prismatic Wall, Prismatic Sphere, Mage’s Magnificent Mansion, Phase Door, Control Weather |
+| A spell anchored at a place | 9 | Antipathy, Sympathy, Teleportation Circle, Screen, Prismatic Wall, Prismatic Sphere, Mage’s Magnificent Mansion, Phase Door, Control Weather |
 | Observe or address a distant subject | 7 | Greater Arcane Sight, Discern Location, Demand, Project Image, Greater Prying Eyes, Greater Scrying, Vision |
 | Suspend or transform a particular subject and restore it | 7 | Binding, Sequester, Statue, Polymorph Any Object, Imprisonment, Temporal Stasis, Trap the Soul |
 | Preserve individual identity through creation, calling or death | 6 | Clone, Create Greater Undead, Simulacrum, Soul Bind, Astral Projection, Greater Planar Binding |
@@ -74,19 +74,25 @@ planning judgment. Several will require additional rules before they are playabl
 | Decide whether a body can cross a boundary | 3 | Reverse Gravity, Forcecage, Telekinetic Sphere |
 | Resolve an existing spell under a disbelief rule | 3 | Shades, Greater Shadow Conjuration, Greater Shadow Evocation |
 
-**Next proof for high magic — Dimensional Lock.** A spell placed at one known location
-must still apply after departure, save and reload. Keep the location, caster, source cast
-and expiry. Consult the same travel rule at origin and destination in the offered choices
-and the executed act. Check an unrelated destination, expiry, dispelling and two overlapping
-locks. A place is a coarse approximation of the spell's radius. Make that limitation explicit.
+**Prototype — [Dimensional Lock](https://www.d20srd.org/srd/spells/dimensionalLock.htm).**
+[The shared rules](../../../../data/rules/canon.kyr) keep one active spell per place,
+caster and lesson. A separate measure holds its expiry in watches. The campaign already
+saves these records, ticks rules at empty places and rechecks action requirements before
+execution. A stale Gate command therefore faces the same test as a new offer. Plane Shift,
+both Gates, both Greater Teleports and Word of Recall check the departure and arrival places.
 
-[SpellAreas](../../../../src/spell-areas.ts) already tracks battle zones and entry.
-[PlaneLaws](../../../../src/campaign/plane-laws.ts) reads laws at the company's location.
-[FieldUse](../../../../src/campaign/field-use.ts) pays for travel and advances creature
-conditions. The missing connection is a player-created effect whose clock belongs to a
-place even when nobody is there. After the lock, use the same record for a Teleportation
-Circle and a symbol that triggers on arrival. Keep voluntary movement distinct from a change
-of formation when someone falls.
+[The field tests](../../../../test/field-magic.test.ts) cover both books, walking away,
+an unrelated destination, expiry and independent wards. A [targeted dispel](https://www.d20srd.org/srd/spells/dispelMagic.htm)
+by the original caster spends a spell and removes only that caster’s ward. A second cast of
+the same lesson by the same member here waits until the first ends. Independent copies by
+one caster would need a cast identifier. Dispersing another caster’s spell needs a check.
+
+This prototype uses the current place for a 20-foot emanation and character level for
+duration. Individual spell resistance, battle movement and calling through Gate remain
+outside this rule. The next proof is Teleportation Circle. Add a destination to the same
+key, check both ends on entry and guard against a second crossing on the same arrival.
+A symbol can then share that entry event. [SpellAreas](../../../../src/spell-areas.ts)
+already handles battle zones separately.
 
 A full tactical map can wait. Of the 94 high titles, 50 have Close, Medium or Long range
 and 35 mention feet in their target text. These sets overlap. Range to the point of aim and

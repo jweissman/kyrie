@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A ward closes both ends of a magical journey until its time runs out
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: keeps Dimensional Lock at the place through a save and expires it while the caster is away
+
+  Scenario: Dispelling one ward leaves a second caster’s spell in place
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: dispels only the caster’s own lock and keeps the other caster’s ward in force
+
   Scenario: An entangled caster can lose the spell before the cloud forms
     Spec: test/entangle.test.ts
     In: Entangle, by the SRD's numbers

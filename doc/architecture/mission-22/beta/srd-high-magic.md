@@ -3,8 +3,10 @@
 The [engine audit](srd-core.md) traces shared rules that change spell outcomes,
 including the corrected fourth collateral save against Meteor Swarm.
 
-The [critical path for the 39 remaining titles](srd-core.md#critical-path-for-the-39-missing-wizard-spells)
-groups them by the first shared rule to test, starting with spells left at a place.
+The [critical path for the 38 remaining titles](srd-core.md#critical-path-for-the-38-missing-wizard-spells)
+groups them by the first shared rule to test. Since the second pass below, the Dimensional Lock
+prototype has brought coverage to 56 of 94 wizard titles and 29 of 46 cleric titles.
+Its field travel restriction is an adaptation. The table preserves the earlier audit.
 
 ## Second implementation pass
 

@@ -322,6 +322,7 @@ describe('SRD durations and resolution grades', () => {
       'insanity', 'symbol_of_insanity', 'symbol_of_insanity_divine', 'mind_blank', 'mind_blank_divine',
       'symbol_of_death', 'symbol_of_death_divine', 'symbol_of_stunning', 'symbol_of_stunning_divine', 'symbol_of_weakness', 'symbol_of_weakness_divine', 'limited_wish', 'wish',
       'ethereal_jaunt', 'ethereal_jaunt_divine', 'etherealness', 'etherealness_divine',
+      'dimensional_lock', 'dimensional_lock_divine',
       'banishment', 'banishment_divine', 'planar_gate', 'planar_gate_divine', 'mass_invisibility', 'plane_shift',
       'scintillating_pattern', 'moment_of_prescience', 'animal_growth', 'rage', 'hypnotic_pattern', 'rainbow_pattern', 'solid_fog', 'stinking_cloud',
       'greater_magic_weapon', 'greater_magic_weapon_divine', 'greater_teleport', 'greater_teleport_travel',

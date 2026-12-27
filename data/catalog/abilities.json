@@ -102,6 +102,16 @@
       "spell": {"tradition": "arcane", "level": 7, "school": "abjuration", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:banishment", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Timed summons stand for extraplanar visitors. No opposed objects or permanent residents. A successful save still spends the creature’s share."}
     },
+    "dimensional_lock": {
+      "name": "Dimensional Lock",
+      "kind": "spell",
+      "description": "Block field spells that carry a company to or from this place for one day per level. Roads remain open.",
+      "effects": [],
+      "world": true,
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "abjuration", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:dimensional-lock", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The current place stands for the 20-foot emanation. Only field journeys check the ward. No individual spell resistance, combat movement or dispelling another caster’s ward."}
+    },
     "planar_gate": {
       "name": "Gate",
       "kind": "spell",

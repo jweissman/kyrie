@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
 import { Battle } from '../src/arena';
+import { ModuleWriter } from 'kyr-lang';
+import { Campaign } from '../src/campaign/campaign';
 import { FieldUse } from '../src/campaign/field-use';
 import { Items } from '../src/campaign/items';
 import { CreatureFacts } from '../src/campaign/creature-facts';
@@ -9,6 +11,7 @@ import { CreatureStore } from '../src/creature-store';
 import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
 import { KindDefenses } from '../src/kind-defenses';
+import { Spellcasting } from '../src/rules/spellcasting';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
@@ -16,8 +19,9 @@ import { adept, content, foe, lookup } from './support/spell-trial';
 
 const owner = 't__party_1';
 const storeOf = (t: Tiny) => (t.campaign as unknown as { creatures: CreatureStore }).creatures;
-const prepare = async (t: Tiny, ...ids: string[]) => {
-  const lease = storeOf(t).acquire([owner]);
+const prepare = (t: Tiny, ...ids: string[]) => prepareFor(t, owner, ...ids);
+const prepareFor = async (t: Tiny, member: string, ...ids: string[]) => {
+  const lease = storeOf(t).acquire([member]);
   try {
     const c = lease.creatures[0]!, s = c.state;
     for (const id of ids) {
@@ -25,6 +29,8 @@ const prepare = async (t: Tiny, ...ids: string[]) => {
       const slot = lookup(id).spell!.level - 1;
       if (slot >= 0) { s.slots![slot] = 1; s.ready![slot] = [id]; s.prepared![slot] = [id]; }
     }
+    // Keep the full preparation list a reload expects, with only the requested slots ready.
+    Spellcasting.equip(c);
     lease.commit(lease.creatures);
   } finally { lease.release(); }
   await t.perform('wait');
@@ -34,7 +40,7 @@ const press = async (t: Tiny, id: string) => {
   expect(cmd, id + ' among ' + t.journey.choices().map(c => c.command).join(' ')).toBeDefined();
   await t.perform(cmd!);
 };
-const road = (divine = false, n = 2, level = 13) => Tiny.start(`
+const road = (divine = false, n = 2, level = 13, peer = false) => Tiny.start(`
   Place vale "the valley" is region within imbar.
   Place home "Larch" is settlement within vale.
   Place green "the green" is room within home outdoors.
@@ -61,9 +67,60 @@ const road = (divine = false, n = 2, level = 13) => Tiny.start(`
   Goal false.`, { horizon: ['conflict', 'canon'], canon: ['imbar', 'inner_fire_threshold'],
   party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level,
     traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
-    name: 'Ed' + i, raceId: 'human', classId: 'warrior', level: 1 }))] });
+    name: 'Ed' + i, raceId: 'human', classId: peer ? 'mage' : 'warrior', level: peer ? level : 1 }))] });
 
 describe('travel by a prepared spell', () => {
+  it('keeps Dimensional Lock at the place through a save and expires it while the caster is away', async () => {
+    for (const divine of [false, true]) {
+      const t = await road(divine, 1, 17);
+      const lock = divine ? 'dimensional_lock_divine' : 'dimensional_lock';
+      const gate = divine ? 'planar_gate_divine' : 'planar_gate';
+      const travel = divine ? 'word_of_recall' : 'greater_teleport';
+      await prepare(t, lock, gate, travel);
+      if (divine) { await press(t, 'name_sanctuary('); }
+      const stale = offered(t, gate + '(');
+      expect(stale).toBeDefined();
+      const clock = ModuleWriter.call('watch', 'clock'), start = t.world.number(clock);
+      const until = ModuleWriter.call('spellUntil', 't__green', 't__member_party_1', lock);
+      await press(t, 'ward_travel(');
+      expect(t.world.number(until)).toBe(start + 17 * 144);
+      expect(storeOf(t).get(owner).state.ready![7]).toEqual([]);
+      expect(offered(t, gate + '(')).toBeUndefined();
+      expect(offered(t, travel + '(')).toBeUndefined();
+      const saved = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save())));
+      expect(() => saved.execute(stale!)).toThrow('Unavailable');
+      expect(saved.world.related('placedSpell')).toMatchObject([{ args: ['t__green', 't__member_party_1', lock] }]);
+      await press(t, 'go(t__path');
+      expect(offered(t, gate + '(')).toBeDefined();
+      const destinations = () => t.journey.choices().map(c => c.command).filter(id => id.startsWith(travel + '('));
+      expect(destinations().some(id => id.includes('t__green'))).toBeFalse();
+      if (!divine) { expect(destinations().some(id => id.includes('t__square'))).toBeTrue(); }
+      // Bring the deadline forward to exercise the actual expiry tick without simulating seventeen days.
+      t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: until, value: ModuleWriter.number(t.world.number(clock) + 1) }]));
+      await t.perform('wait');
+      expect(t.world.related('placedSpell')).toHaveLength(0);
+      const back = destinations().find(id => id.includes('t__green'));
+      expect(back).toBeDefined();
+      await t.perform(back!);
+      expect(t.where()).toBe('t__green');
+    }
+  });
+  it('dispels only the caster’s own lock and keeps the other caster’s ward in force', async () => {
+    const t = await road(false, 2, 17, true);
+    await prepare(t, 'dimensional_lock', 'dispel_magic', 'planar_gate');
+    await press(t, 'ward_travel(');
+    await prepareFor(t, 't__party_2', 'dimensional_lock', 'greater_dispel_magic');
+    await press(t, 'ward_travel(');
+    expect(t.world.related('placedSpell')).toHaveLength(2);
+    await press(t, 'dispel_own(t__member_party_1,dimensional_lock,dispel_magic)');
+    expect(storeOf(t).get(owner).state.ready![2]).toEqual([]);
+    expect(t.world.related('placedSpell')).toMatchObject([{ args: ['t__green', 't__member_party_2', 'dimensional_lock'] }]);
+    expect(offered(t, 'planar_gate(')).toBeUndefined();
+    await press(t, 'dispel_own(');
+    expect(t.world.related('placedSpell')).toHaveLength(0);
+    await press(t, 'planar_gate(');
+    expect(t.where()).toBe('t__hillside');
+  });
   it('opens a Gate only to a visited open place across planes and carries the whole company', async () => {
     for (const id of ['planar_gate', 'planar_gate_divine']) {
       const t = await road(id.endsWith('divine'), 2, 17);

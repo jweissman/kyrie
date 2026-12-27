@@ -18,13 +18,46 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Relation befell(fact).
   // Where a plane's travellers arrive from elsewhere: its threshold (data/imbar names each plane's).
   Relation thresholdOf(place, place).
+  Relation placedSpell(place, member, ability).
+  Measure spellUntil(place, member, ability).
+  Rule spell_expires heard at ?p when placedSpell(?p, ?m, ?a) and watch(clock) >= spellUntil(?p, ?m, ?a)
+    says "{?m}’s {?a} fades." {
+    Retract placedSpell(?p, ?m, ?a). Set spellUntil(?p, ?m, ?a) to 0.
+  }
+  Query travelWard(a: ability) means not distinct(a, dimensional_lock) or not distinct(a, dimensional_lock_divine).
+  Query lockedAgainstTravel(p: place) means placedSpell(p, ?m, ?a) and travelWard(?a).
+  Action ward_travel(actor: group, caster: member, placedMagic: ability, site: place) "Have {caster} cast {placedMagic} on {site}" {
+    Time 1 minute.
+    Description "Block magical journeys to and from this place for one day per level.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, placedMagic) and travelWard(placedMagic) and not placedSpell(site, caster, placedMagic).
+    Resolve invoke(placedMagic, caster, site).
+    On success {
+      Assert placedSpell(site, caster, placedMagic).
+      Set spellUntil(site, caster, placedMagic) to watch(clock) + levelOf(caster) * 144.
+    }
+    Result "An emerald shimmer settles over {site}.".
+  }
+  // A caster automatically dispels their own spell. Target the place so creature wards survive.
+  Query dispelsSpell(a: ability) means not distinct(a, dispel_magic) or not distinct(a, dispel_magic_divine)
+    or not distinct(a, greater_dispel_magic) or not distinct(a, greater_dispel_magic_divine).
+  Action dispel_own(actor: group, caster: member, placedMagic: ability, technique: ability, site: place) "Have {caster} end {placedMagic} with {technique}" {
+    Time 1 minute.
+    Description "End your own spell here.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and placedSpell(site, caster, placedMagic) and canCast(caster, technique) and dispelsSpell(technique).
+    Resolve invoke(technique, caster, site).
+    On success { Retract placedSpell(site, caster, placedMagic). Set spellUntil(site, caster, placedMagic) to 0. }
+    Result "{caster} lifts the spell from {site}.".
+  }
   // Plane Shift cast outside a fight (GT-02): the caster's spell, for its slot, sets the company down on the plane's
   // threshold (the kernel's travel effect, which the engine carries out: Campaign.carry).
   Action plane_shift(actor: group, caster: member, plane: place, arrival: place, site: place) "Have {caster} cast Plane Shift to {plane}" {
     Time 2 minutes.
     Description "The whole company, to the threshold of another plane.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, plane_shift) and thresholdOf(plane, arrival) and not at(actor, arrival).
+      and canCast(caster, plane_shift) and thresholdOf(plane, arrival) and not at(actor, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(plane_shift, caster, arrival).
     Result "The world folds shut around the company, and opens on {plane}.".
   }
@@ -43,7 +76,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 1 minute.
     Description "Cross together to a known place on another plane.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, planar_gate) and gateArrival(actor, site, arrival).
+      and canCast(caster, planar_gate) and gateArrival(actor, site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(planar_gate, caster, arrival).
     Result "The last of the company steps through. The gate shuts behind you.".
   }
@@ -51,7 +85,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 1 minute.
     Description "Cross together to a known place on another plane.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, planar_gate_divine) and gateArrival(actor, site, arrival).
+      and canCast(caster, planar_gate_divine) and gateArrival(actor, site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(planar_gate_divine, caster, arrival).
     Result "The last of the company steps through. The gate shuts behind you.".
   }
@@ -59,7 +94,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 1 minute.
     Description "One companion per three levels.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, greater_teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival).
+      and canCast(caster, greater_teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(greater_teleport, caster, arrival).
     Result "You reach {arrival}.".
   }
@@ -67,7 +103,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 1 minute.
     Description "One companion per three levels.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, greater_teleport_travel) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival).
+      and canCast(caster, greater_teleport_travel) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(greater_teleport_travel, caster, arrival).
     Result "You reach {arrival}.".
   }
@@ -85,7 +122,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Description "One companion per three levels.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
       and canCast(caster, word_of_recall) and sanctuaryOf(caster, arrival) and not closed(arrival)
-      and distinct(site, arrival) and canCarryCompany(actor, caster, site) and samePlane(site, arrival).
+      and distinct(site, arrival) and canCarryCompany(actor, caster, site) and samePlane(site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(word_of_recall, caster, arrival).
     Result "The word echoes at {arrival}.".
   }

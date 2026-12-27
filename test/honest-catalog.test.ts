@@ -67,7 +67,8 @@ describe('the ratchet', () => {
     expect(Content.abilities.filter(a => !a.effects.length && a.id !== 'wait' && !a.world).map(a => a.id)).toEqual([]);
     // Each has a field act in the shared rules, including loose_at for object spells (field-magic.test.ts).
     expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
-      .toEqual(['create_poison', 'detect_thoughts_divine', 'empathy', 'goodberry', 'greater_teleport',
+      .toEqual(['create_poison', 'detect_thoughts_divine', 'dimensional_lock', 'dimensional_lock_divine',
+        'empathy', 'goodberry', 'greater_teleport',
         'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading',
         'planar_gate', 'planar_gate_divine', 'word_of_recall']);
   });
