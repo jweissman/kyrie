@@ -23,6 +23,7 @@ import { Traces, type Kept } from './traces';
 import { Happened } from './happened';
 import { AdventureNames } from './adventure-names';
 import { CanonicalNames } from './canonical-names';
+import { CountryMarker } from './country-marker';
 import { Repeats } from './repeats';
 import { ReachTool } from './reach-tool';
 import { SceneTexts } from './scene-texts';
@@ -84,7 +85,7 @@ export class VerifyTool {
     const dir = join(root, 'data/adventures');
     const clashes = [...AdventureNames.clashes(dir).filter(c => c.includes(`(${adventure})`)),
       ...AdventureNames.twice(dir).filter(t => t.split(': ')[1]!.split(', ').includes(adventure))
-        .map(t => `two adventures of one module id, ${t}`)];
+        .map(t => `two adventures of one module id, ${t}`), ...CountryMarker.shared(root, adventure)];
     // And its own names against the canon's and each other (AU-35): a relation, measure or query shadowing the shared
     // rules' or the engine's, and a rule and an ending of one name, said here before lint says them.
     const canon = this.folders(root, adventure)

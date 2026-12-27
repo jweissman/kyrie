@@ -1433,6 +1433,7 @@
     "test/small/could-fall.test.ts": 132,
     "test/small/counting-glass.test.ts": 2616,
     "test/small/country-checked.test.ts": 2390,
+    "test/small/country-marker.test.ts": 60,
     "test/small/country-split.test.ts": 2850,
     "test/small/covers-witnessed.test.ts": 2990,
     "test/small/creation-armed.test.ts": 823,
