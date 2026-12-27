@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { CombatModel } from '../src/ui/combat-model';
+import { StrikeMagic } from '../src/rules/strike-magic';
+import { SpellResistance } from '../src/rules/spell-resistance';
+import { CombatChecks } from '../src/rules/combat-checks';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { HarmAhead } from '../src/harm-ahead';
@@ -447,5 +450,56 @@ describe('the two sides of the veil', () => {
       expect(mage.statuses[0]).toMatchObject({ id: 'ethereal', remaining: 170 });
       expect(names(enemy)).toEqual([]);
     }
+  });
+});
+
+describe('upper cleric prayers', () => {
+  it('answers the opposed alignment on a melee hit and shares one defensive bonus', () => {
+    for (const [id, alignment, result] of [['holy_aura', 'neutral evil', 'blinded'],
+      ['unholy_aura', 'neutral good', 'symbol_weakness'], ['shield_of_law', 'chaotic neutral', 'srd_slowed'],
+      ['cloak_of_chaos', 'lawful neutral', 'confused']] as const) {
+      const caster = priest(id), enemy = { ...foe(), alignment }, friend = { ...foe('friend'), team: caster.team };
+      const { cast, context } = trial(caster, [friend, enemy]);
+      cast(id, caster.id);
+      for (const f of [caster, friend]) {
+        expect(Effects.modifiers(f)).toMatchObject({ ac: -4, saveVersusAll: 4 });
+        expect(Effects.immune(f, 'charm')).toBeTrue();
+        expect(SpellResistance.of(f, enemy)).toBe(25);
+        expect(SpellResistance.of(f, target(5))).toBe(0);
+      }
+      StrikeMagic.answer(friend, enemy, context);
+      expect(names(enemy)).toContain(result);
+      expect(context.events).toContainEqual(expect.objectContaining({ type: 'save', difficulty: 24 }));
+      if (id === 'unholy_aura') { expect(enemy.statuses[0]!.amount).toBeGreaterThan(0); }
+      const other = target(5);
+      StrikeMagic.answer(friend, other, context);
+      expect(other.statuses).toHaveLength(0);
+    }
+  });
+  it('sustains ten storm rounds for a single slot, with six distinct lightning targets', () => {
+    const id = 'storm_of_vengeance', caster = priest(id);
+    caster.ready![8] = [id]; caster.slots![8] = 1;
+    const victims = Array.from({ length: 8 }, (_, i) => foe('foe' + i));
+    const { cast, context } = trial(caster, victims);
+    const next = () => cast(id, victims[0]!.id);
+    next();
+    const saves = context.events.filter(e => e.type === 'save');
+    expect(saves).toHaveLength(8);
+    for (const f of victims) {
+      expect(names(f).includes('deafened')).toBe(!saves.find(e => e.target === f.id)!.success);
+      expect(f.hp).toBe(300);
+    }
+    next();
+    expect(victims.every(f => f.hp < 300 && f.hp >= 294)).toBeTrue();
+    next();
+    expect(victims.filter(f => f.hp < 294)).toHaveLength(6);
+    const hp = victims.map(f => f.hp);
+    next();
+    expect(victims.every((f, i) => hp[i]! - f.hp >= 5)).toBeTrue();
+    for (let i = 5; i <= 10; i++) { next(); }
+    expect(Effects.modifiers(victims[0]!)).toMatchObject({ noMissiles: true, concealment: 20 });
+    expect(CombatChecks.casting(victims[0]!, lookup('fireball'), context)?.difficulty).toBe(28);
+    expect(caster.channel).toBeUndefined();
+    expect(next).toThrow('No ready slot');
   });
 });

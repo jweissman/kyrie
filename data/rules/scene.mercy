@@ -19,6 +19,9 @@ Phrase pay(who: group, n: integer) reads "-{n} gold", "pay {n} gold" needs quant
 }
 Phrase given(who: group, n: integer, kind: kind) reads "+{n} {kind}" { Give n kind to who. }
 Phrase spent(who: group, kind: kind) reads "-1 {kind}" needs holding(who, kind) { Spend kind from who. }
+Phrase sharedMeal(who: group) reads "the company shares a feast" needs hungry(who) {
+  Assert sharedTable(who).
+}
 Phrase welcomeAgain(who: group, here: place, person: person) reads "{person} welcomes you again"
   needs coldHouse(who, person, here) {
   Assert sweetened(person, who).

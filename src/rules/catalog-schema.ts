@@ -49,9 +49,10 @@ export interface Condition {
   // A ward answers a melee hit. A hand follows one opponent, keeping its caster's identity.
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
-  stopsSpell?: string | string[] | number; spellSave?: number;
+  namedLimit?: true; stopsSpell?: string | string[] | number; spellSave?: number;
   // Base difficulty of concentrating to cast while held. The spell level adds to it.
-  castingDC?: number;
+  castingDC?: number | 'amount';
+  aura?: { against: string; resistance: number; save: string; effect: Extract<Effect, { kind: 'apply' }> };
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;
@@ -149,7 +150,7 @@ export interface Ability {
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string;
     resistance?: boolean; sustain?: number; onEntry?: true; zoneDuration?: number | Amount;
-    like?: string; secret?: true; petition?: true };
+    like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.

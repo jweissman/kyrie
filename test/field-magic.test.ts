@@ -15,7 +15,7 @@ import { Spellcasting } from '../src/rules/spellcasting';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
-import { adept, content, foe, lookup } from './support/spell-trial';
+import { adept, content, foe, lookup, trial } from './support/spell-trial';
 
 const owner = 't__party_1';
 const storeOf = (t: Tiny) => (t.campaign as unknown as { creatures: CreatureStore }).creatures;
@@ -47,6 +47,8 @@ const road = (divine = false, n = 2, level = 13, peer = false) => Tiny.start(`
   Place shrine "the shrine" is room within home indoors.
   Place square "the square" is room within home outdoors.
   Place terrace "a lost terrace" is room within home outdoors.
+  Person nell "Nell" at terrace { Role "a sculptor". Peaceable. }
+  Initially Assert acquainted(nell, party). Initially Assert trusts(nell, party).
   Place shut "the shuttered market" is room within home outdoors.
   Place cave "the cave" is site within vale.
   Place beyond "the other world" is plane.
@@ -64,12 +66,36 @@ const road = (divine = false, n = 2, level = 13, peer = false) => Tiny.start(`
   Initially Assert been(party, square).
   Initially Assert been(party, shut).
   Initially Assert closed(shut).
-  Goal false.`, { horizon: ['conflict', 'canon'], canon: ['imbar', 'inner_fire_threshold'],
+  Goal false.`, { horizon: ['conflict', 'canon', 'elements'], canon: ['imbar', 'inner_fire_threshold'],
   party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level,
     traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
     name: 'Ed' + i, raceId: 'human', classId: peer ? 'mage' : 'warrior', level: peer ? level : 1 }))] });
 
 describe('petitions in the world', () => {
+  it('checks resistance only once over the storm and abandons it on another action', () => {
+    const id = 'storm_of_vengeance', caster = adept([id, 'wait']), defender = foe();
+    defender.statuses.push({ id: 'resistant_to_spells', remaining: 10, amount: 80 });
+    const { cast, context } = trial(caster, [defender]);
+    cast(id, defender.id);
+    cast(id, defender.id);
+    expect(defender.hp).toBe(300);
+    expect(context.events.filter(e => e.type === 'resist')).toHaveLength(1);
+    cast('wait');
+    expect(caster.channel).toBeUndefined();
+    cast(id, defender.id);
+    expect(context.events.filter(e => e.type === 'resist')).toHaveLength(2);
+  });
+  it('lets either tradition inscribe fear and persuasion without a hit point pool', () => {
+    for (const [id, status, remaining] of [['symbol_of_fear', 'fear', 17],
+      ['symbol_of_persuasion', 'charmed', 10200]] as const) {
+      for (const key of [id, id + '_arcane']) {
+        const caster = key === id
+          ? { ...adept([key]), classId: 'cleric', wisdom: 22 } : adept([key]), victim = foe();
+        trial(caster, [victim]).cast(key, victim.id);
+        expect(victim.statuses[0]).toMatchObject({ id: status, remaining });
+      }
+    }
+  });
   const house = (id: string, more = '') => Tiny.start(`
     Place hall "the hall" is room indoors.
     Company party "You" of 1 at hall.
@@ -78,6 +104,60 @@ describe('petitions in the world', () => {
     Initially Set quantity(party, gold) to 10. ${more}
     Goal false.`, { horizon: ['roles', 'elements'], party: [{ raceId: 'human', name: 'Rowan',
     classId: id === 'miracle' || id === 'bless' ? 'cleric' : 'mage', level: 17, abilities: [id] }] });
+  const hungry = (id: string, state = '') => Tiny.start(`
+    Place green "the green" is room outdoors.
+    Place store "the store" is room indoors.
+    Passage door "the door" is door between green and store.
+    Thing lock "the padlock" on door {
+      State locked blocking "".
+      State open "The padlock hangs open.".
+      Change pick "Pick the lock" from locked to open needing lockwork.
+    }
+    Initially Assert state(lock, locked).
+    Company party "You" of 1 at green.
+    ${state}
+    Goal false.`, { horizon: ['canon', 'probing'], party: [{ name: 'Rowan', raceId: 'human',
+    classId: id.includes('wish') ? 'mage' : 'cleric', level: 17, abilities: [id] }] });
+  it('clears a real obstruction with the authored state change and keeps it open on reload', async () => {
+    const t = await hungry('miracle');
+    await prepare(t, 'miracle');
+    expect(offered(t, 'change_thing(')).toBeUndefined();
+    const led = t.look().glance.acts, command = offered(t, 'miracle_clear(');
+    expect(led.some(row => row.for === command || row.command === command), JSON.stringify(led)).toBeTrue();
+    await press(t, 'miracle_clear(');
+    expect(t.world.test(ModuleWriter.call('changedBy', 't__lock', 'party'))).toBeTrue();
+    expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+    const back = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save())));
+    expect(back.world.test(ModuleWriter.call('state', 't__lock', 't__open'))).toBeTrue();
+    await press(t, 'go(');
+  });
+  it('resets an overdue meal for a day with the feast or a petition, without adding rations', async () => {
+    for (const [id, price] of [['heroes_feast', 0], ['miracle', 0], ['wish', 5000], ['limited_wish', 300]] as const) {
+      const t = await hungry(id, 'Initially Assert hungry(party).');
+      const lease = storeOf(t).acquire([owner]);
+      try {
+        lease.creatures[0]!.state.experience = 293500 + price;
+        lease.commit(lease.creatures);
+      } finally { lease.release(); }
+      await prepare(t, id);
+      const meal = ModuleWriter.call('nextMeal', 'party'), watch = ModuleWriter.call('watch', 'clock');
+      const start = t.world.number(watch);
+      await press(t, id + '_meal(');
+      const blessing = storeOf(t).get(owner).state.conditions.find(s => s.id === 'feasted');
+      if (id === 'limited_wish') { expect(blessing).toBeUndefined(); }
+      else {
+        expect(t.world.number(watch) - start).toBe(7);
+        expect(blessing).toMatchObject({ clock: 'world-time', remaining: 72 });
+        expect(blessing!.tempHp).toBeGreaterThanOrEqual(9);
+        expect(blessing!.tempHp).toBeLessThanOrEqual(16);
+      }
+      expect(t.world.number(meal)).toBeGreaterThanOrEqual(start + 144);
+      expect(t.world.related('hungry')).toHaveLength(0);
+      expect(t.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(0);
+      expect(storeOf(t).get(owner).state.experience).toBe(293500);
+      expect(storeOf(t).get(owner).state.ready![lookup(id).spell!.level - 1]).toEqual([]);
+    }
+  });
   it('opens a refused bed, paying for the petition without casting its battle effect', async () => {
     for (const [id, price] of [['wish', 5000], ['limited_wish', 300], ['miracle', 0]] as const) {
       const t = await house(id), action = id + '_welcome(';
@@ -130,7 +210,61 @@ describe('petitions in the world', () => {
   });
 });
 
+describe('watching from afar', () => {
+  it('follows a consenting friend until the scrying clock expires without granting a visit', async () => {
+    for (const divine of [true, false]) {
+      const t = await road(divine, 1, 17), id = divine ? 'greater_scrying' : 'greater_scrying_arcane';
+      await prepare(t, id);
+      const watch = ModuleWriter.call('watch', 'clock'), start = t.world.number(watch);
+      const until = ModuleWriter.call('scryUntil', 'party', 't__nell');
+      const chart = (place: string) => t.world.test(ModuleWriter.call('chart', 'party', 't__' + place));
+      expect(chart('terrace')).toBeFalse();
+      await press(t, 'scry_person(');
+      expect(t.world.number(until)).toBe(start + 102);
+      expect(chart('terrace')).toBeTrue();
+      expect(storeOf(t).get(owner).state.ready![6]).toEqual([]);
+      t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__summit') }]));
+      expect(chart('terrace')).toBeFalse();
+      expect(chart('summit')).toBeTrue();
+      t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: until, value: ModuleWriter.number(start) }]));
+      expect(chart('summit')).toBeFalse();
+      await t.perform('wait');
+      expect(t.world.related('scrying')).toHaveLength(0);
+    }
+  });
+});
+
 describe('travel by a prepared spell', () => {
+  it('learns an unvisited location only after casting and can use it for a later journey', async () => {
+    for (const divine of [true, false]) {
+      const t = await road(divine, 1, 17), id = divine ? 'discern_location' : 'discern_location_arcane';
+      const way = divine ? 'miracle' : 'wish';
+      const lease = storeOf(t).acquire([owner]);
+      try {
+        lease.creatures[0]!.state.experience = 298500;
+        lease.commit(lease.creatures);
+      } finally { lease.release(); }
+      await prepare(t, id, way);
+      const find = () => t.journey.choices().map(c => c.command ?? '');
+      const arrival = () => find().find(c => c.startsWith(way + '_journey(') && c.includes('t__terrace'));
+      expect(arrival()).toBeUndefined();
+      expect(find().some(c => c.startsWith(way + '_journey(') && c.includes('t__hillside'))).toBe(!divine);
+      expect(find().some(c => c.startsWith(way + '_journey(') && c.includes('t__shut'))).toBeFalse();
+      const command = find().find(c => c.startsWith('locate_person(') && c.includes(id));
+      expect(command).toBeDefined();
+      expect(command).not.toContain('terrace');
+      await t.perform(command!);
+      expect(t.world.test(ModuleWriter.call('charted', 'party', 't__terrace'))).toBeTrue();
+      expect(t.world.test(ModuleWriter.call('been', 'party', 't__terrace'))).toBeFalse();
+      expect(storeOf(t).get(owner).state.ready![7]).toEqual([]);
+      expect(arrival()).toBeDefined();
+      await t.perform(arrival()!);
+      expect(t.where()).toBe('t__terrace');
+      expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+      expect(storeOf(t).get(owner).state.experience).toBe(divine ? 298500 : 293500);
+      expect(t.world.related('exposedTo')).toHaveLength(0);
+    }
+  });
   it('keeps Dimensional Lock at the place through a save and expires it while the caster is away', async () => {
     for (const divine of [false, true]) {
       const t = await road(divine, 1, 17);

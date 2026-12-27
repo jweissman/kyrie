@@ -61,7 +61,8 @@ export class ActionPresentation {
       return 'inventory';
     }
     if (action.resolve?.name === 'train') { return 'training'; }
-    if (action.resolve?.name === 'invoke' || action.resolve?.name === 'petition') { return 'spell'; }
+    if (action.resolve?.name === 'invoke' || action.resolve?.name === 'petition'
+      || action.resolve?.name === 'convey' || action.resolve?.name === 'rite') { return 'spell'; }
     if (['open_door', 'close_door', 'unlock_door', 'pick_door'].includes(action.schema ?? action.id)) { return 'door'; }
     if (action.searchPlace) { return 'search'; }
     return undefined;

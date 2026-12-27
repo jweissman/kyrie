@@ -70,9 +70,28 @@ export class FieldResolver {
     if (['prepare', 'improve', 'endow', 'learn', 'teach', 'feat', 'perk', 'bestow', 'school', 'tutor'].includes(call.name)) {
       return FieldUse.study(creatures, call.name, call.args, call.name === 'perk' ? this.company(host, call.args[0]!) : {});
     }
-    if (call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {
+    if (['rite', 'convey', 'invoke', 'petition'].includes(call.name)) { return this.spell(action, call, host); }
+    if (call.name === 'purchase') { this.purchase(call, host); return this.take(call, host); }
+    if (call.name === 'acquire') { return this.take(call, host); }
+    if (call.name === 'gather_pile') { return this.gather(action.resolve!.args, call.args[1]!, host); }
+    if (call.name === 'rummage') {
+      const actor = host.actors.find(a => a.id === call.args[0]);
+      const environment = actor && Environment.of(host.world, actor.id);
+      return actor ? Items.rummage(creatures, actor.members, { seed: `${seed}:rummage`, ...environment ? { at: { environment } } : {} }) : [];
+    }
+    return this.items(action, call, host);
+  }
+  private static spell(action: Operator, call: Call, host: FieldHost): CombatEvent[] {
+    const { creatures, seed } = host;
+    if (call.name === 'rite') {
+      const [ability, caster, company] = call.args as [string, string, string];
+      const band = host.actors.find(a => a.id === company && a.members.includes(caster));
+      if (!band) { throw new Error('A rite needs its own company'); }
+      return FieldUse.perform(creatures, band.members, { ability, caster, target: caster, seed, rite: true });
+    }
+    if (call.name === 'convey' || call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {
       const [ability, caster, destination] = call.args as [string, string, string];
-      return FieldUse.shift(creatures, { ability, caster, destination, seed });
+      return FieldUse.shift(creatures, { ability, caster, destination, seed, convey: call.name === 'convey' });
     }
     // For a spell aimed at a thing, pay here and let Exposure write the change.
     const petition = call.name === 'petition';
@@ -88,15 +107,7 @@ export class FieldResolver {
       return FieldUse.perform(creatures, [call.args[1]!, call.args[2]!],
         { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed });
     }
-    if (call.name === 'purchase') { this.purchase(call, host); return this.take(call, host); }
-    if (call.name === 'acquire') { return this.take(call, host); }
-    if (call.name === 'gather_pile') { return this.gather(action.resolve!.args, call.args[1]!, host); }
-    if (call.name === 'rummage') {
-      const actor = host.actors.find(a => a.id === call.args[0]);
-      const environment = actor && Environment.of(host.world, actor.id);
-      return actor ? Items.rummage(creatures, actor.members, { seed: `${seed}:rummage`, ...environment ? { at: { environment } } : {} }) : [];
-    }
-    return this.items(action, call, host);
+    throw new Error('Unknown spell resolution');
   }
   // The creatures of whoever had their wounds bound where they lay (care.kyr's woundsBound): they come round.
   private static woundsBound(host: FieldHost): Set<string> {

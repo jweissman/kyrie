@@ -395,10 +395,10 @@ export class ChoiceGrouping {
     // name ("Make much of Moss"): three animals' rows in one offer had read "Make much of" three times (FM-07).
     const whole = !leaf.alone ? { ...leaf, alone: path[0]! } : leaf;
     // The spell names the change directly, even when its subject also has a conversation.
-    if (subject && row.action.resolve?.name !== 'petition') {
+    const petition = ['petition', 'rite', 'convey'].includes(row.action.resolve?.name ?? '');
+    if (subject && !petition) {
       ActTree.insert(this.slot(out.targets, subject), path, whole, keys);
-    }
-    else if (onWay) {
+    } else if (onWay && !petition) {
       this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf,
         keys: this.under(onWay, keys, context) });
     }

@@ -11,11 +11,32 @@ A petitioner and a session referee can ask for the same consequence. They have d
 
 Resolve petition pays through the caster's existing ability use. Only catalogued petitions qualify. The world action supplies the effect in place of the battle payload. The welcome is a local interpretation of a modest Miracle (one ninth-level slot), Wish (one ninth-level slot and 5000 XP) or Limited Wish (one seventh-level slot and 300 XP). Whim and Bless can break a travelling companion's silence at night. Bless stands in for an introductory prayer pending a distinct Miraculation progression.
 
+## High prayers, 27 December 2026
+
+Against the pinned Revised 3.5 SRD, count each distinct Clr record with a divine spell of the same level in the concordance. A second arcane version adds no credit. A match measures repertoire only. Run `bun scripts/srd-fidelity.ts` for the comparisons and read each conversion's limits in data/catalog/abilities.json.
+
+| Circle | Before | Now | SRD | Remaining |
+| --- | ---: | ---: | ---: | --- |
+| 9 | 8 | 9 | 11 | Astral Projection, Soul Bind |
+| 8 | 8 | 14 | 17 | Antimagic Field, Create Greater Undead, Greater Planar Ally |
+| 7 | 14 | 15 | 18 | Control Weather, Refuge, Repulsion |
+| 6 | 14 | 17 | 26 | Animate Objects, Antilife Shell, Create Undead, Find the Path, Forbiddance, Geas/Quest, Greater Glyph of Warding, Planar Ally, Wind Walk |
+
+**A blocked road.** A petition supplies a missing means for an existing change to a visible obstacle or hazard. Keep the side of the door, knowledge, story guard and any consumable requirement. Apply the ordinary new state and attribution. A broken bridge with no repair state exposes a real limit. It needs a crossing that can be repaired, with a definition of its safe state. The field test opens a lock, reloads it and takes the passage.
+
+**A missing friend.** Discern Location takes a snapshot after the slot is paid. The name of the destination stays out of the command. The chart survives movement. Greater Scrying follows a willing acquaintance for an hour per level. The view ends on loss of trust or expiry. Both support later magical travel without marking the place visited. Neither simulates perception of a remote scene, hostile scrying or Mind Blank in the world. Object provenance would make a lost heirloom a possible subject.
+
+**A journey.** Wish can carry the company to a known open place on another plane for 5000 spare XP. Miracle borrows Greater Teleport within its normal passenger and destination limits. Both check travel wards on departure and arrival and keep the company together. Carriage pays the original caster and uses the ordinary travel event. A different question arises for Refuge, which would separate a single bearer from the company and needs ownership of a token across transfers.
+
+**A meal.** A referee can feed the hungry company on a checked success with “the company shares a feast”. Limited Wish supplies food and water. The shared meal rule resets the next meal even if it was long overdue. A full Heroes’ Feast is a company rite. Miracle and Wish can provide it in a food crisis. An interruptible act finishes after its last watch, so the rite sets the meal clock at completion and applies the copied effects to the company then. An interruption saves the slot in the current resolution order. A costly interrupted spell needs separate payment and delivery.
+
+**Combat.** The four eighth-level wards share a defensive bonus and each answers hits from its opposing alignment. Alignment descriptors on spells and possession need their own checks. Both spell immunities take a fixed ordered list, with one name per four caster levels. The two symbols use the battle's existing exposure and entry rules. Storm of Vengeance shares resistance rolls across ten rounds. It follows the enemy side and draws up to six distinct lightning victims. Selecting a fixed cloud over real ground, choosing bolt targets and reducing speed need finer positioning.
+
 ## Growing the vocabulary
 
 Author a change once as a guarded fact or event with a consumer. Expose it through a named phrase for rulings and through eligible spell actions. Separate immediate costs from reversible consequences. For a temporary change record the subject, source and expiry, then remove only that source. For a permanent change test a later action and a reload. A claim with no observable consumer should stay out of the menu.
 
-Next try a sealed pass. Let a minor dream reveal a remembered way for one night, a greater petition restore a broken crossing and a referee stage a trial to persuade its guardian. Require two known endpoints and a damaged crossing. Check route finding and actual travel again after expiry. Keep relationships, physical topology and knowledge distinct. A revealed way cannot repair a bridge.
+For a further test, try a sealed pass with a temporary way through. Let a minor dream reveal a remembered way for one night, a greater petition restore a broken crossing and a referee stage a trial to persuade its guardian. Require two known endpoints and a damaged crossing. Check route finding and actual travel again after expiry. Keep relationships, physical topology and knowledge distinct. A revealed way cannot repair a bridge.
 
 Use a single engine question to group several ways to achieve one change when they crowd out other intentions. Add a lens only if real play shows several competing changes regularly hidden. It can project the same affordable commands with their costs and witnesses. Free text from a player or referee can suggest a change. It confers no write authority. New effects still need typed operations, scoped subjects, bounded values, checks for gain and replayable outcomes.
 

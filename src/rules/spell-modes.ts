@@ -15,7 +15,7 @@ const variants: Readonly<Record<string, string[]>> = {
   planar_gate: Object.keys(calls), planar_gate_divine: Object.keys(calls), limited_wish: lesser,
   wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance', 'horrid_wilting', 'banishment_divine'],
   miracle: [...lesser, 'heal', 'regenerate', 'destruction', 'finger_of_death', 'cure_critical_mass',
-    'inflict_critical_wounds_mass', 'banishment_divine'],
+    'inflict_critical_wounds_mass', 'banishment_divine', 'greater_spell_immunity'],
 };
 const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]) => options.map(option =>
   [id + '__' + option, { id, option }] as const)));

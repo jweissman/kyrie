@@ -53,7 +53,8 @@ export class DeclaredJoined {
       measures: this.union(was.measures, added.measures.map(m => m.name)), abilityIds, declared,
       field: abilities.length ? declared.filter(a => FieldUse.safe(a.id)) : was.field,
       hostile: abilities.length ? declared.filter(a => FieldUse.hostile(a.id) || FieldUse.carries(a.id)
-        || FieldUse.looses(a.id) || FieldUse.petition(a.id) && !FieldUse.safe(a.id)) : was.hostile,
+        || FieldUse.looses(a.id)
+        || (FieldUse.rite(a.id) || FieldUse.petition(a.id)) && !FieldUse.safe(a.id)) : was.hostile,
       capabilities: [...was.capabilities, ...of('capability')], items: [...was.items, ...items],
       itemIds: this.union(was.itemIds, items.map(e => e.id)), kinds: [...was.kinds, ...of('itemkind')],
       // Each calling by its class, under every id an installation gave it (canon__calling_mage,

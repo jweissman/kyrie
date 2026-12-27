@@ -1,6 +1,8 @@
 import { SaveOutcome } from './rules/save-outcome';
-import { Metamagic } from './rules/metamagic'; import { StrikeMagic } from './rules/strike-magic';
-import { WeaponMagic } from './rules/weapon-magic'; import { SpellTargets } from './rules/spell-targets';
+import { Metamagic } from './rules/metamagic';
+import { StrikeMagic } from './rules/strike-magic';
+import { WeaponMagic } from './rules/weapon-magic';
+import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
@@ -86,6 +88,7 @@ export class AbilityUse {
   }
   private static begin(ability: ArenaAbility, chosenId: string, context: EffectContext): boolean {
     const actor = context.actor;
+    const checks = actor?.channel?.spell === ability.id && !context.free ? actor.channel.resistance : undefined;
     if (actor && !context.free) { Spellcasting.commit(actor, ability, chosenId); }
     const check = actor && CombatChecks.casting(actor, ability, context);
     if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
@@ -95,7 +98,7 @@ export class AbilityUse {
     context.spellCastId = ability.spell
       ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
       : undefined;
-    context.resisting = ability.spell?.resistance ? new Map() : undefined;
+    context.resisting = ability.spell?.resistance ? new Map(Object.entries(checks ?? {})) : undefined;
     context.events.push({ type: 'action', turn: context.turn,
       command: { actor: actor?.id ?? Effects.sourceId(context), ability: ability.id, target: chosenId },
       source: context.source ?? { id: actor!.id, kind: 'ability' } });
@@ -114,14 +117,15 @@ export class AbilityUse {
     // allowance of creatures across both sides, in encounter order, before any save or resistance roll.
     const split = Targeting.wounds(ability.effects);
     if (split) { context = SpellTargets.audience(ability.effects, context); }
-    const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
+    const { actor, drawn: outer, aim: aimed } = context, area = actor && Positions.area(ability);
     const { spell: priorSpell, spellCastId: priorCastId, applies: laid, resisting } = context;
     context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
     context.expressions = expressions; context.hook ??= AbilityUse.hooks.bind(AbilityUse);
-    const effects = !ability.effects.some(e => e.when) ? ability.effects
-      : ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
+    const active = Spellcasting.sequence(actor, ability);
+    const effects = !active.some(e => e.when) ? active
+      : active.filter(e => AbilityUse.conditionMet(e, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
     const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
     if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
@@ -149,6 +153,9 @@ export class AbilityUse {
       if (took !== 'full') { failed++; }
       return !!took;
     });
+    if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
+      actor.channel.resistance = Object.fromEntries(context.resisting);
+    }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
@@ -229,13 +236,6 @@ export class AbilityUse {
     }
     return true;
   }
-  private static canApply(effect: Extract<Effect, { kind: 'apply' }>, foe: Fighter,
-    context: EffectContext, resisted?: boolean) {
-    if (effect.save && resisted) { return false; }
-    const { contest } = effect, caster = context.actor;
-    return !contest || !!caster && Targeting.eligible(effect, foe, caster)
-      && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
-  }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
   static effectOn(effect: Effect, target: Fighter, options: {
@@ -254,7 +254,7 @@ export class AbilityUse {
     if (!SpellResistance.overcomes(target, context)) { return false; }
     if (effect.kind === 'random' || effect.kind === 'cycle') { return CompoundEffects.one(effect, target, options); }
     if (effect.kind === 'cast') { return CompoundEffects.cast(effect, target, options); }
-    if (effect.kind === 'apply' && !this.canApply(effect, target, context, options.resisted)) { return false; }
+    if (effect.kind === 'apply' && !StrikeMagic.canApply(effect, target, context, options.resisted)) { return false; }
     let took: 'full' | 'partial' = 'full';
     const values = actor ? Effects.context(actor, context.castingLevel) : context.values ?? {};
     // A perk can make one ability hit harder (a thieves' guild's backstab).

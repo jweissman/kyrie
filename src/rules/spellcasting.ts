@@ -109,6 +109,18 @@ export class Spellcasting {
     return (ability.cost ?? 0) <= caster.mana;
   }
   static readonly weapon = ['melee', 'ranged'];
+  // A sustained sequence reuses its audience. Other channels exclude each earlier target.
+  static sequence(actor: Fighter | undefined, ability: ArenaAbility) {
+    if (!ability.spell?.sustain || !ability.effects.some(e => e.during)) { return ability.effects; }
+    const total = ability.spell?.sustain;
+    if (!total || ability.effects.some(({ during: d }) => !d || !Number.isInteger(d[0])
+      || !Number.isInteger(d[1]) || d[0] < 1 || d[1] > total || d[1] < d[0])) {
+      throw new Error('Invalid sustained effect interval');
+    }
+    const prior = actor?.channel;
+    const step = prior?.spell === ability.id ? total - prior.remaining + 1 : 1;
+    return ability.effects.filter(e => e.during![0] <= step && step <= e.during![1]);
+  }
   // Spend the action and its resources once, even if concentration subsequently fails.
   static commit(actor: Fighter, ability: ArenaAbility, target: string) {
     const prior = actor.channel?.spell === ability.id ? actor.channel : undefined;
@@ -118,7 +130,7 @@ export class Spellcasting {
     const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
     if (remaining > 0) {
       actor.channel = { spell: ability.id, level: ability.spell!.level,
-        targets: [...prior?.targets ?? [], target], remaining };
+        targets: ability.effects.some(e => e.during) ? [] : [...prior?.targets ?? [], target], remaining };
     }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !this.weapon.includes(ability.id)) {

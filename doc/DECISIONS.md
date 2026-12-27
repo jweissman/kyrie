@@ -2941,6 +2941,12 @@ Account for every creature when reviewing SRD differences and look for further a
 
 Source: asks/2026-12-27-creatures.md. Capability: II-world/creatures.feature.
 
+### DR-495 · Try more high prayers and world changes in play · 2026-12-27 · active
+
+Extend upper-level cleric magic, Wish and Miracle. Use concrete attempts to find the places where the simulation needs more detail.
+
+Source: asks/2026-12-27-cleric.md. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

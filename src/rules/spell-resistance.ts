@@ -12,13 +12,18 @@ import type { Fighter } from '../model';
 // with none is never checked. It is told as the caster's own try ("Eda's spell fails against the balor").
 export class SpellResistance {
   // What a creature resists spells by: the best of the creature's own resistance and its wards.
-  static of(fighter: Fighter): number {
+  static of(fighter: Fighter, caster?: Fighter): number {
     let best = 0;
     for (const d of FighterBody.defenses(fighter)) {
       if (d.kind === 'spellResistance') { best = Math.max(best, d.amount); }
     }
+    const alignment = caster && fighter.statuses.length ? FighterBody.alignment(caster) : undefined;
     for (const held of fighter.statuses) {
-      if (held.amount && Conditions.of(held.id)?.spellResistance) { best = Math.max(best, held.amount); }
+      const ward = Conditions.of(held.id);
+      if (ward?.aura && alignment?.split(' ').includes(ward.aura.against)) {
+        best = Math.max(best, ward.aura.resistance);
+      }
+      if (held.amount && ward?.spellResistance) { best = Math.max(best, held.amount); }
     }
     return best;
   }
@@ -28,7 +33,7 @@ export class SpellResistance {
     if (!resisting || !actor || !context.expressions) { return true; }
     const known = resisting.get(target.id);
     if (known !== undefined) { return known; }
-    const difficulty = SpellResistance.of(target);
+    const difficulty = SpellResistance.of(target, actor);
     if (difficulty <= 0) { resisting.set(target.id, true); return true; }
     const die = context.expressions.number('1d20'),
       level = Effecting.given.context(actor, context.castingLevel).castingLevel ?? actor.level;

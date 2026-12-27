@@ -29,7 +29,10 @@ export class CombatChecks {
   // Check once per casting after its cost is paid, before any effect, including placement of a persistent area.
   static casting(actor: Fighter, ability: ArenaAbility, context: EffectContext): Check | undefined {
     if (!ability.spell || context.free || context.source?.kind === 'item') { return; }
-    const base = actor.statuses.reduce((dc, s) => Math.max(dc, Conditions.of(s.id)?.castingDC ?? 0), 0);
+    const base = actor.statuses.reduce((dc, s) => {
+      const ward = Conditions.of(s.id)?.castingDC;
+      return Math.max(dc, (ward === 'amount' ? s.amount : ward) ?? 0);
+    }, 0);
     if (!base) { return; }
     const key = `casting:${actor.id}:${ability.id}:${context.turn}`;
     const die = Fighting.d20(() => context.expressions!.numberAt(key, '1d20'), Effecting.given.modifiers(actor));

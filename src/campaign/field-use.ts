@@ -290,6 +290,7 @@ export class FieldUse {
   }
   // A spell whose harm lets an element loose where it lands (Fire Bolt's fire: the rules domain's world shadow), which
   // may be cast at a thing between fights where the world says what the element does to it (looses, loose_at).
+  static rite(id: string): string | undefined { return Abilities.of(id)?.spell?.rite; }
   static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
     const ability = Content.abilities.find(a => a.id === id);
@@ -324,13 +325,14 @@ export class FieldUse {
     return !!ability?.spell && !!ability.effects.length && ability.effects.every(e => e.kind === 'travel');
   }
   // Cast for the slot it costs in a fight; its travel event says where the company went (see Campaign.carry).
-  static shift(store: CreatureStore, options: { ability: string; caster: string; destination: string; seed: string }):
-    CombatEvent[] {
+  static shift(store: CreatureStore, options: { ability: string; caster: string; destination: string;
+    seed: string; convey?: boolean }): CombatEvent[] {
     const found = Content.abilities.find(a => a.id === options.ability);
-    if (!found || !this.carries(found.id)) { throw new Error('Unsupported field effect'); }
+    if (!found || !(options.convey ? Abilities.of(found.id)?.spell?.convey : this.carries(found.id))) { throw new Error('Unsupported field effect'); }
     // "Travel to plane" goes to whichever the act names.
-    const ability = { ...found, effects: found.effects.map(e => e.kind === 'travel'
-      ? { ...e, location: options.destination } : e) };
+    const ability: ArenaAbility = { ...found, effects: options.convey
+      ? [{ kind: 'travel', target: 'self', location: options.destination }]
+      : found.effects.map(e => e.kind === 'travel' ? { ...e, location: options.destination } : e) };
     const lease = store.acquire([options.caster]);
     try {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));
@@ -355,10 +357,15 @@ export class FieldUse {
   }
   static perform(store: CreatureStore, ids: string[], options: {
     ability: string; caster: string; target: string; seed: string; service?: 'recover' | 'reward';
-    recovery?: Recovery;
+    recovery?: Recovery; rite?: true;
   }): CombatEvent[] {
-    const ability = Content.abilities.find(a => a.id === options.ability);
-    if (!ability || (!options.service && !this.safe(ability.id))
+    const paid = Content.abilities.find(a => a.id === options.ability);
+    const id = options.rite && this.rite(options.ability), rite = id && Content.abilities.find(a => a.id === id);
+    if (options.rite && (!rite || !rite.world || !rite.effects.every(e => e.target === 'party'))) {
+      throw new Error('Unsupported company rite');
+    }
+    const ability = paid && rite ? { ...paid, effects: rite.effects } : paid;
+    if (!ability || (!rite && !options.service && !this.safe(ability.id))
       || (options.service === 'reward' && ability.effects.some(e => !['learn', 'gain'].includes(e.kind)))) {
       throw new Error('Unsupported field effect');
     }

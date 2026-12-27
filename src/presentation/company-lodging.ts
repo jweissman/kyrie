@@ -101,7 +101,8 @@ export class CompanyLodging {
     const kind = schema.get(command ?? '') ?? '';
     return this.eaten.has(kind) || (kind === 'buy_goods' && !!args.get(command!)?.includes('rations'));
   }
-  private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by']);
+  private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by',
+    'heroes_feast_meal', 'wish_meal', 'miracle_meal', 'limited_wish_meal']);
   // Who of the company has a level to take, the one who plays before the rest; none for the fallen, who take none.
   static earned(campaign: CampaignView): Earned | undefined {
     const { partyIds } = campaign.readout, store = campaign.creatureStore;

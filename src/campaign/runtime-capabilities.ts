@@ -25,6 +25,8 @@ export class RuntimeCapabilities {
     // A member's ability on one of the company, a hostile spell at a band outside a fight (CF-03: FieldUse.cast), or
     // a spell that carries the company to a place (GT-02: FieldUse.shift).
     // Pay for a spell whose outcome is entirely in the action's success changes.
+    { name: 'rite', types: ['ability', 'member', 'group'], exclusive: false },
+    { name: 'convey', types: ['ability', 'member', 'place'], exclusive: false },
     { name: 'petition', types: ['ability', 'member'], exclusive: false },
     { name: 'invoke', types: ['ability', 'member', 'member|group|place'], exclusive: false },
     { name: 'recover', types: ['group'], exclusive: false },

@@ -21,7 +21,9 @@ export class SpellTurning {
         }
       } else {
         const id = SpellModes.copied(a.id) ?? Metamagic.original(a.id);
-        if (typeof stop === 'string' ? stop === id : stop.includes(id)) { return c!.name; }
+        if (c?.namedLimit && !a.spell.resistance) { continue; }
+        const names = Array.isArray(stop) && c?.namedLimit ? stop.slice(0, s.amount ?? 0) : stop;
+        if (typeof names === 'string' ? names === id : names.includes(id)) { return c!.name; }
       }
     }
     return;

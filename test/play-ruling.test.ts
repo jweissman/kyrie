@@ -35,6 +35,14 @@ describe('what a ruling may compile to', () => {
     expect(() => Ruled.vet([Ruled.change('increase', 'quantity', ['actor', 'gold'], 50)])).toThrow();
   });
 
+  it('can feed a hungry company through the same meal rule with a checked gain', () => {
+    const { kyr } = PlayRuling.write({ ...attempt, success: ['the company shares a feast'] }, place, PlayRuling.library());
+    expect(kyr).toContain('hungry(actor)');
+    expect(kyr).toContain('Assert sharedTable(actor).');
+    const change = Ruled.change('assert', 'sharedTable', ['actor']);
+    expect(Ruled.vet([change]).success).toEqual(['assert sharedTable(party)']);
+    expect(() => Ruled.vet([change], [], false)).toThrow('A gain needs a check');
+  });
   it('requires a check to win the same welcome as a petition', () => {
     const { kyr } = PlayRuling.write({ ...attempt, with: 'Hob', success: ['Hob welcomes you again'] }, place, PlayRuling.library());
     expect(kyr).toContain('coldHouse(actor, hob, green)');

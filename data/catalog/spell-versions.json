@@ -1,5 +1,9 @@
 {
   "symbol_of_death_divine": {"from": "symbol_of_death", "list": "Clr", "level": 8, "domain": "death"},
+  "greater_scrying_arcane": {"from": "greater_scrying", "list": "Sor/Wiz", "level": 7},
+  "discern_location_arcane": {"from": "discern_location", "list": "Sor/Wiz", "level": 8},
+  "symbol_of_fear_arcane": {"from": "symbol_of_fear", "list": "Sor/Wiz", "level": 6},
+  "symbol_of_persuasion_arcane": {"from": "symbol_of_persuasion", "list": "Sor/Wiz", "level": 6},
   "symbol_of_stunning_divine": {"from": "symbol_of_stunning", "list": "Clr", "level": 7, "domain": "chaos"},
   "symbol_of_weakness_divine": {"from": "symbol_of_weakness", "list": "Clr", "level": 7, "domain": "death"},
   "ethereal_jaunt_divine": {"from": "ethereal_jaunt", "list": "Clr", "level": 7, "domain": "travel"},

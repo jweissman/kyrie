@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Canon } from '../src/canon/canon';
+import { SpellTurning } from '../src/spell-wards';
+import { adept, foe, lookup, trial } from './support/spell-trial';
 import { Content } from '../src/content';
 import type { CreatureStore } from '../src/creature-store';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
@@ -71,5 +73,29 @@ describe('the same spell on different lists', () => {
       expect(held(item)).toHaveLength(count + 1);
       expect(slots(t)).toBe(before - 1);
     }
+  });
+});
+
+describe('named immunities', () => {
+  it('blocks one spell per four levels and replaces the earlier ward', () => {
+    const mage = { ...adept(['spell_immunity', 'greater_spell_immunity'], 15), classId: 'cleric', wisdom: 22 };
+    const enemy = foe(), ward = (id: string) => SpellTurning.ward(lookup(id), enemy, mage);
+    const { cast } = trial(mage, [enemy]);
+    cast('spell_immunity');
+    expect(ward('fireball')).toBe('Spell Immunity');
+    expect(ward('magic_missile')).toBe('Spell Immunity');
+    expect(ward('scorching_ray')).toBeUndefined();
+    cast('greater_spell_immunity');
+    expect(ward('fireball')).toBeUndefined();
+    expect(ward('horrid_wilting')).toBe('Greater Spell Immunity');
+    expect(ward('polar_ray')).toBeUndefined();
+    expect(ward('acid_arrow')).toBeUndefined();
+    expect(mage.statuses).toMatchObject([{ id: 'greater_spell_immunity', amount: 3, remaining: 1500 }]);
+    const foeMage = { ...adept(['disintegrate']), id: 'opponent', team: enemy.team };
+    const fight = trial(foeMage, [mage]);
+    fight.cast('disintegrate', mage.id);
+    expect(fight.context.events).toContainEqual(expect.objectContaining({ type: 'intercept',
+      ward: 'Greater Spell Immunity' }));
+    expect(mage.hp).toBe(200);
   });
 });

@@ -77,10 +77,82 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Query canCarryCompany(c: group, m: member, s: place) means memberOf(m, c) and at(c, s)
     and levelOf(m) + 3 >= count(memberOf(?passenger, c)) * 3
     and not escortHere(c, s).
-  Query knownArrival(c: group, s: place, d: place) means at(c, s) and been(c, d) and settled(d) and not indoors(d)
+  // Discover the location after payment. The target's place is never a binding on the uncast command.
+  Relation seekingPlace(group, group) private. Relation charted(group, place).
+  Rule found_place heard at ?s when seekingPlace(?c, ?g) and at(?c, ?s) and at(?g, ?p)
+    says "{?g} is at {?p}." {
+    Retract seekingPlace(?c, ?g). Assert charted(?c, ?p).
+  }
+  Query locateWith(a: ability) means not distinct(a, discern_location) or not distinct(a, discern_location_arcane)
+    or not distinct(a, miracle) or not distinct(a, wish).
+  Action locate_person(actor: group, caster: member, technique: ability, person: group) "Locate {person} with {technique} ({caster})" {
+    Description "Learn their present location for future journeys. Wish costs 5000 XP.".
+    Time 10 minutes.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and locateWith(technique) and acquainted(person, actor) and distinct(actor, person)
+      and at(person, ?p) and not together(actor, person) and not dead(person).
+    Resolve petition(technique, caster).
+    On success { Assert seekingPlace(actor, person). }
+  }
+  // A remote view belongs to the company until its clock runs out. It follows a friend who moves.
+  // A place learned by Discern Location stays on the chart independently.
+  Relation scrying(group, group). Measure scryUntil(group, group).
+  Relation glimpse(group, group, place) private.
+  Query consentsToView(g: group, c: group) means acquainted(g, c) and not hostile(g, c) and able(g)
+    and (trusts(g, c) or willing(g, c)).
+  Query seesThrough(c: group, g: group) means scrying(c, g) and watch(clock) < scryUntil(c, g)
+    and consentsToView(g, c).
+  Query scryWith(a: ability) means not distinct(a, greater_scrying) or not distinct(a, greater_scrying_arcane)
+    or not distinct(a, miracle) or not distinct(a, wish).
+  Action scry_person(actor: group, caster: member, technique: ability, person: group) "Watch over {person} with {technique} ({caster})" {
+    Description "See their location for an hour per level. Wish costs 5000 XP.".
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and scryWith(technique) and consentsToView(person, actor) and distinct(actor, person)
+      and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
+    Resolve petition(technique, caster).
+    On success {
+      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) + levelOf(caster) * 6.
+    }
+    Result "A window opens on {person}.".
+  }
+  Rule scry_ends heard at ?s when scrying(?c, ?g) and at(?c, ?s) and not seesThrough(?c, ?g)
+    says "The window on {?g} closes." {
+    Retract scrying(?c, ?g). Set scryUntil(?c, ?g) to 0.
+  }
+  Rule view_fades when glimpse(?c, ?g, ?p) and (not seesThrough(?c, ?g) or not at(?g, ?p)) {
+    Retract glimpse(?c, ?g, ?p).
+  }
+  Rule view_opens heard at ?s when scrying(?c, ?g) and seesThrough(?c, ?g) and at(?c, ?s)
+    and at(?g, ?p) and not glimpse(?c, ?g, ?p) says "You see {?g} at {?p}." {
+    Assert glimpse(?c, ?g, ?p).
+  }
+  Query chart(c: group, d: place) means been(c, d) or charted(c, d)
+    or (scrying(c, ?g) and seesThrough(c, ?g) and at(?g, d)).
+  Query knownArrival(c: group, s: place, d: place) means at(c, s) and chart(c, d) and settled(d) and not indoors(d)
     and not closed(d) and distinct(s, d) and samePlane(s, d).
-  Query gateArrival(c: group, s: place, d: place) means at(c, s) and been(c, d) and not closed(d)
+  Query gateArrival(c: group, s: place, d: place) means at(c, s) and chart(c, d) and not closed(d)
     and samePlane(s, s) and samePlane(d, d) and not samePlane(s, d) and not escortHere(c, s).
+  Action wish_journey(actor: group, caster: member, arrival: place, site: place) "Wish the company to {arrival} ({caster}, 5000 XP)" {
+    Time 1 minute.
+    Description "Carry the company to a known open place on any plane.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, wish)
+      and at(actor, site) and chart(actor, arrival) and distinct(site, arrival) and not closed(arrival)
+      and samePlane(site, site) and samePlane(arrival, arrival) and not escortHere(actor, site)
+      and levelOf(caster) >= count(memberOf(?passenger, actor))
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve convey(wish, caster, arrival).
+    Result "You stand together at {arrival}.".
+  }
+  Action miracle_journey(actor: group, caster: member, arrival: place, site: place) "Pray for a Miracle to carry you to {arrival} ({caster})" {
+    Time 1 minute.
+    Description "Call on Greater Teleport. One companion per three levels.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, miracle) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve convey(miracle, caster, arrival).
+    Result "You stand together at {arrival}.".
+  }
   Action planar_gate(actor: group, caster: member, arrival: place, site: place) "Have {caster} open a Gate to {arrival}" {
     Time 1 minute.
     Description "Cross together to a known place on another plane.".
@@ -152,6 +224,72 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Resolve invoke(create_poison, caster, caster).
     On success { Give poison_vial to actor. }
     Result "{caster} corks the venom.".
+  }
+  // A petition can supply a missing means. It respects the side, knowledge and story conditions
+  // of a real change, and never consumes a quest item or fabricates a state.
+  Query clearsWay(a: group, c: change, t: entity, o: condition, r: condition) means
+    changeOf(c, t) and changeFrom(c, o) and changeTo(c, r) and state(t, o) and reaches(a, t)
+    and (blocksWhen(t, o) or harmsWhen(t, o)) and not blocksWhen(t, r) and not harmsWhen(t, r)
+    and not equippedFor(a, c) and informedFor(a, c) and placedFor(a, c) and not withheld(c)
+    and not dead(t) and not consumes(c, ?g) and not spends(c, ?k).
+  Action wish_clear(actor: group, caster: member, how: change, thing: entity, origin: condition, result: condition) "Wish for {thing} to give way ({caster}, 5000 XP)" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, wish)
+      and clearsWay(actor, how, thing, origin, result).
+    Resolve petition(wish, caster).
+    On success { Assert state(thing, result). Assert changedBy(thing, actor). }
+    Result "{thing} gives way.".
+  }
+  Action miracle_clear(actor: group, caster: member, how: change, thing: entity, origin: condition, result: condition) "Pray for a Miracle to clear {thing} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, miracle)
+      and clearsWay(actor, how, thing, origin, result).
+    Resolve petition(miracle, caster).
+    On success { Assert state(thing, result). Assert changedBy(thing, actor). }
+    Result "{thing} gives way.".
+  }
+  Action limited_wish_clear(actor: group, caster: member, how: change, thing: entity, origin: condition, result: condition) "Clear {thing} with Limited Wish ({caster}, 300 XP)" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, limited_wish)
+      and clearsWay(actor, how, thing, origin, result).
+    Resolve petition(limited_wish, caster).
+    On success { Assert state(thing, result). Assert changedBy(thing, actor). }
+    Result "{thing} gives way.".
+  }
+  Action wish_meal(actor: group, caster: member) "Wish for a feast ({caster}, 5000 XP)" {
+    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Time 70 minutes.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, wish) and hungry(actor) and not threatened(actor)
+      and levelOf(caster) >= count(memberOf(?guest, actor)).
+    Resolve rite(wish, caster, actor). Interrupted when threatened(actor).
+    On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
+    Result "The last loaf is broken and the plates are clean.".
+  }
+  Action miracle_meal(actor: group, caster: member) "Pray for a feast by Miracle ({caster})" {
+    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Time 70 minutes.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, miracle) and hungry(actor) and not threatened(actor)
+      and levelOf(caster) >= count(memberOf(?guest, actor)).
+    Resolve rite(miracle, caster, actor). Interrupted when threatened(actor).
+    On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
+    Result "The last loaf is broken and the plates are clean.".
+  }
+  Action limited_wish_meal(actor: group, caster: member) "Wish for food and water ({caster}, 300 XP)" {
+    Description "Feed the company for a day.".
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, limited_wish) and hungry(actor).
+    Resolve petition(limited_wish, caster).
+    On success { Assert sharedTable(actor). }
+    Result "The last loaf is broken and the plates are clean.".
+  }
+  Action heroes_feast_meal(actor: group, caster: member) "Have {caster} serve a Heroes’ Feast" {
+    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Time 70 minutes.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, heroes_feast) and not threatened(actor)
+      and levelOf(caster) >= count(memberOf(?guest, actor)).
+    Resolve rite(heroes_feast, caster, actor). Interrupted when threatened(actor).
+    On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
+    Result "The last loaf is broken and the plates are clean.".
   }
   Goal false.
 }

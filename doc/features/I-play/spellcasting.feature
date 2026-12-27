@@ -464,6 +464,41 @@ Feature: Spellcasting
     In: the two sides of the veil
     Test: separates attacks, lets force reach a visible traveller and offers a return
 
+  Scenario: A storm changes as its caster holds it
+    Spec: test/high-magic.test.ts
+    In: upper cleric prayers
+    Test: sustains ten storm rounds for a single slot, with six distinct lightning targets
+
+  Scenario: A divine aura answers an opposed attacker
+    Spec: test/high-magic.test.ts
+    In: upper cleric prayers
+    Test: answers the opposed alignment on a melee hit and shares one defensive bonus
+
+  Scenario: A prayer protects against named spells
+    Spec: test/spell-lists.test.ts
+    In: named immunities
+    Test: blocks one spell per four levels and replaces the earlier ward
+
+  Scenario: A miracle opens a blocked passage
+    Spec: test/field-magic.test.ts
+    In: petitions in the world
+    Test: clears a real obstruction with the authored state change and keeps it open on reload
+
+  Scenario: A conjured feast feeds the company
+    Spec: test/field-magic.test.ts
+    In: petitions in the world
+    Test: resets an overdue meal for a day with the feast or a petition, without adding rations
+
+  Scenario: A scrying window follows a willing friend
+    Spec: test/field-magic.test.ts
+    In: watching from afar
+    Test: follows a consenting friend until the scrying clock expires without granting a visit
+
+  Scenario: A location learned by magic opens a journey
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: learns an unvisited location only after casting and can use it for a later journey
+
   Scenario: A gate crosses planes
     Spec: test/field-magic.test.ts
     In: travel by a prepared spell

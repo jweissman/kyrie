@@ -1,6 +1,21 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "spell_immunity": {"name": "Spell Immunity", "description": "Block one spell per four caster levels in order from Fireball, Lightning Bolt, Magic Missile, Scorching Ray and Slow.", "lifetime": "persistent", "modifiers": {}, "source": {"kyr": true}, "begins": "A ward settles over {target}.", "ends": "The ward on {target} fades.", "stopsSpell": ["fireball", "lightning_bolt", "magic_missile", "scorching_ray", "slow"], "namedLimit": true, "supersedes": "greater_spell_immunity"},
+    "greater_spell_immunity": {"name": "Greater Spell Immunity", "description": "Block one spell per four caster levels in order from Disintegrate, Finger of Death, Horrid Wilting, Polar Ray and Chain Lightning.", "lifetime": "persistent", "modifiers": {}, "source": {"kyr": true}, "begins": "A ward settles over {target}.", "ends": "The ward on {target} fades.", "stopsSpell": ["disintegrate", "finger_of_death", "horrid_wilting", "polar_ray", "chain_lightning"], "namedLimit": true, "supersedes": "spell_immunity"},
+    "feasted": {
+      "name": "Heroes’ Feast", "description": "Immune to fear and poison, with +1 on attacks and Will saves.",
+      "begins": "The feast heartens {target}.", "ends": "The strength of the feast leaves {target}.",
+      "modifiers": {"tempHp": "1d8 + floor(cappedLevel(20) / 2)", "toHit": 1, "saves": {"will": 1},
+        "immune": ["fear", "poison"], "resistances": {"poison": 1}},
+      "lifetime": "persistent", "source": {"kyr": true}
+    },
+    "divine_guard": {"name": "Divine protection", "description": "Four better on armour and saves, with immunity to charm.", "lifetime": "encounter", "modifiers": {"ac": -4, "saveVersusAll": 4, "immune": ["charm"]}, "source": {"kyr": true}, "begins": "A ring of light surrounds {target}.", "ends": "The ring around {target} fades."},
+    "holy_aura": {"name": "Holy Aura", "description": "Resist spells from evil casters and blind evil attackers for this fight on a melee hit.", "lifetime": "encounter", "modifiers": {}, "source": {"kyr": true}, "begins": "Holy Aura settles on {target}.", "ends": "Holy Aura leaves {target}.", "aura": {"against": "evil", "resistance": 25, "save": "fortitude", "effect": {"kind": "apply", "target": "enemy", "status": "blinded", "duration": 1, "clock": "until-removed"}}},
+    "unholy_aura": {"name": "Unholy Aura", "description": "Resist spells from good casters and drain 1d6 Strength from good attackers until restored on a melee hit.", "lifetime": "encounter", "modifiers": {}, "source": {"kyr": true}, "begins": "Unholy Aura settles on {target}.", "ends": "Unholy Aura leaves {target}.", "aura": {"against": "good", "resistance": 25, "save": "fortitude", "effect": {"kind": "apply", "target": "enemy", "status": "symbol_weakness", "duration": 1, "clock": "until-removed", "amount": {"kind": "deem", "expression": "1d6"}, "dispellable": false}}},
+    "shield_of_law": {"name": "Shield of Law", "description": "Resist spells from chaotic casters and slow chaotic attackers for one round per level on a melee hit.", "lifetime": "encounter", "modifiers": {}, "source": {"kyr": true}, "begins": "Shield of Law settles on {target}.", "ends": "Shield of Law leaves {target}.", "aura": {"against": "chaotic", "resistance": 25, "save": "will", "effect": {"kind": "apply", "target": "enemy", "status": "srd_slowed", "duration": {"kind": "deem", "expression": "#castingLevel"}}}},
+    "cloak_of_chaos": {"name": "Cloak of Chaos", "description": "Resist spells from lawful casters and confuse lawful attackers for one round on a melee hit.", "lifetime": "encounter", "modifiers": {}, "source": {"kyr": true}, "begins": "Cloak of Chaos settles on {target}.", "ends": "Cloak of Chaos leaves {target}.", "aura": {"against": "lawful", "resistance": 25, "save": "will", "effect": {"kind": "apply", "target": "enemy", "status": "confused", "duration": 1}}},
+    "driving_rain": {"name": "Driving rain", "description": "Concealment, no missile attacks and a Concentration check to cast.", "lifetime": "encounter", "modifiers": {"concealment": 20, "rangedConcealment": 50, "noMissiles": true}, "source": {"kyr": true}, "begins": "Rain hides {target}.", "ends": "The downpour around {target} lifts.", "castingDC": "amount"},
     "entangled": {
       "name": "Entangled",
       "description": "Four less Dexterity and two less on attacks. Casting requires Concentration against 15 plus the spell level.",
@@ -1413,6 +1428,7 @@
         "prayer", "rage", "rainbow_pattern", "scare", "scintillating_pattern",
         "sleep", "symbol_of_insanity", "symbol_of_insanity_divine", "terror", "touch_of_idiocy",
         "symbol_of_stunning", "symbol_of_stunning_divine",
+        "symbol_of_fear", "symbol_of_fear_arcane", "symbol_of_persuasion", "symbol_of_persuasion_arcane",
         "weird"
       ],
       "source": {"orsino": "status:mind_blank", "fidelity": "adapted", "notes": "The ward checks the spell before any save, including power words and friendly morale spells. World divination is outside this combat ward."}

@@ -15,7 +15,7 @@ export class RulingVet {
   // Each open relation, and what asserting (or increasing) it is to the company; retracting it is the other way.
   static readonly open: Record<string, Effect> = {
     quantity: 'gain', gifts: 'gain', handed: 'gain', usesUp: 'cost', standingWith: 'gain', grateful: 'gain',
-    thanks: 'gain', willing: 'gain', sweetened: 'gain', tolerates: 'gain', confided: 'gain', state: 'gain',
+    thanks: 'gain', willing: 'gain', sweetened: 'gain', sharedTable: 'gain', tolerates: 'gain', confided: 'gain', state: 'gain',
     knows: 'gain', clueOn: 'told', soured: 'cost', refusesService: 'cost', hushed: 'cost', hostile: 'cost',
     scorns: 'cost', inDebtTo: 'cost', owes: 'cost', heardOf: 'told', toldBy: 'told', ownWords: 'told',
     noised: 'told', sleptOnBy: 'told', addressed: 'told', acquainted: 'told',

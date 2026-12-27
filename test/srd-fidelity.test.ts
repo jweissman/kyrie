@@ -320,7 +320,10 @@ describe('SRD durations and resolution grades', () => {
     // the midden rat's (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40,
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
-      'burning_hands',
+      'burning_hands', 'holy_aura', 'unholy_aura', 'shield_of_law', 'cloak_of_chaos', 'heroes_feast',
+      'symbol_of_fear', 'symbol_of_persuasion', 'symbol_of_fear_arcane', 'symbol_of_persuasion_arcane',
+      'spell_immunity', 'greater_spell_immunity', 'greater_scrying', 'greater_scrying_arcane',
+      'storm_of_vengeance', 'discern_location', 'discern_location_arcane',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'comprehend_languages_divine', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'detect_secret_doors', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
       'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
       'horrid_wilting_ocean', 'inflict_critical_wounds', 'inflict_critical_wounds_mass', 'inflict_light_wounds',

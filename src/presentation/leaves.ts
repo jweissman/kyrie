@@ -90,7 +90,8 @@ export class Leaves {
   static authored(rows: readonly { choice: { id: string }; action: { schema?: string; resolve?: { name: string } } }[],
     changes: readonly string[], screen: Screen): Set<string> {
     const own = new Set([...changes, ...screen.path.some(p => p.kind === 'site') ? ['gather'] : []]);
-    return new Set(rows.filter(r => r.action.resolve?.name === 'petition' || own.has(r.action.schema ?? '')).map(r => r.choice.id));
+    return new Set(rows.filter(r => ['petition', 'rite', 'convey'].includes(r.action.resolve?.name ?? '')
+      || own.has(r.action.schema ?? '')).map(r => r.choice.id));
   }
   static owned(choices: Choice[], r: Reading): Choice | undefined {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)

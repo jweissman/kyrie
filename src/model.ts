@@ -63,8 +63,9 @@ export interface Fighter {
   environment?: string;
   // Successful saves in Orsino's limited categories. Fortitude, Reflex and Will never spend these.
   saved?: Record<string, number>;
-  // Successive turns of a single casting. Each target can be attempted once, even on a save.
-  channel?: { spell: string; level: number; targets: string[]; remaining: number };
+  // Successive turns share resistance rolls. A channel can also exclude previous targets.
+  channel?: { spell: string; level: number; targets: string[]; remaining: number;
+    resistance?: Record<string, boolean> };
   cooldowns: Record<string, number>;
   // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has
   // taken since it began.

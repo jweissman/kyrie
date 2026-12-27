@@ -14,8 +14,12 @@ export class ConditionValidation {
   static of(c: Condition): string[] {
     const armours = Object.values(Canon.items).map(i => i.armor?.type);
     return [['persistent', 'encounter'].includes(c.lifetime) ? '' : `unknown lifetime ${c.lifetime}`,
-      c.castingDC === undefined || (Number.isSafeInteger(c.castingDC) && c.castingDC > 0)
+      c.castingDC === undefined || c.castingDC === 'amount' || (Number.isSafeInteger(c.castingDC) && c.castingDC > 0)
         ? '' : 'invalid casting difficulty',
+      !c.aura || (Canon.conditions[c.aura.effect.status] && Object.hasOwn(Canon.rules.saveKinds, c.aura.save)
+        && Number.isInteger(c.aura.resistance) && c.aura.resistance > 0) ? '' : 'invalid alignment ward',
+      !c.namedLimit || (Array.isArray(c.stopsSpell) && c.stopsSpell.every(id =>
+        Canon.abilities[id]?.spell?.resistance)) ? '' : 'named immunities require resistible spells',
       this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',
       !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
       c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',

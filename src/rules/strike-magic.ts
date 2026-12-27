@@ -1,3 +1,5 @@
+import type { Effect } from 'kyr-lang';
+import { Targeting } from './targeting';
 import type { Condition } from './catalog-schema';
 import type { Fighter } from '../model';
 import type { EffectContext } from '../effect-context';
@@ -6,6 +8,7 @@ import { RuleConstants } from '../ports/rule-constants';
 import { Fighting, type Combatant } from './fighting';
 import { Effecting } from './effecting';
 import { WeaponMagic } from './weapon-magic';
+import { FighterBody } from './fighter-body';
 import { FixedStatBlock } from './fixed-stat-block';
 import { SpellResistance } from './spell-resistance';
 
@@ -34,7 +37,15 @@ export class StrikeMagic {
   static answer(holder: Fighter, attacker: Fighter, context: EffectContext) {
     if (!context.expressions || holder === attacker || !attacker.hp) { return; }
     for (const s of holder.statuses) {
-      const strike = Conditions.of(s.id)?.strike;
+      const ward = Conditions.of(s.id), strike = ward?.strike, aura = ward?.aura;
+      if (aura && s.amount && FighterBody.alignment(attacker)?.split(' ').includes(aura.against)) {
+        const actor = context.fighters.find(f => f.id === s.by) ?? holder;
+        const back = { ...context, actor, castingLevel: s.casterLevel, spell: true,
+          source: { kind: 'ability' as const, id: s.id } };
+        if (!Effecting.given.save(attacker, aura.save, s.amount, back)) {
+          Effecting.given.apply(aura.effect, attacker, 0, back);
+        }
+      }
       if (strike?.when !== 'melee-hit') { continue; }
       const level = s.casterLevel ?? holder.level;
       const back = { ...context, actor: holder, castingLevel: level, resisting: new Map<string, boolean>() };
@@ -73,6 +84,13 @@ export class StrikeMagic {
       ...force.grapple ? { touch: 'melee' as const } : {}, weapon: hand.weapon.id, weaponName: name });
     if (!hit.success || (force.grapple && !this.contest(at, bonus + force.grapple, 'grapple'))) { return false; }
     return critical ? 'critical' : 'hit';
+  }
+  static canApply(effect: Extract<Effect, { kind: 'apply' }>, foe: Fighter,
+    context: EffectContext, resisted?: boolean) {
+    if (effect.save && resisted) { return false; }
+    const { contest } = effect, caster = context.actor;
+    return !contest || !!caster && Targeting.eligible(effect, foe, caster)
+      && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
   }
   // Natural weapons and spell hands can both start a hold. Trip resists with the better physical score.
   static contest({ caster, foe, context }: Omit<Attempt, 'bonus'>, modifier: number,
