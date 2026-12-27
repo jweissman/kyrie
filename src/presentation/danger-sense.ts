@@ -280,7 +280,8 @@ export class DangerSense {
     const { ours, foes } = this.fighters(battle);
     // On its own terms: a bout joined had been played out as a fight to the death, and said to be no bout (OR-10211).
     const terms = Object.keys(battle.terms).length ? { terms: battle.terms } : {};
-    const clock = battle.activeTime ? { activeTime: true, order: battle.company?.order ?? 'strike' as const } : {};
+    // As it would go fought: a company told to hold strikes no blow, and an order lasts till the next.
+    const clock = battle.activeTime ? { activeTime: true, order: 'strike' as const } : {};
     const place = { laws: [], ...clock, ...battle.opening ? { moment: battle.opening } : {},
       ...terms, catalog: battle.catalog };
     return this.sides(ours, foes, this.joined(battle), place);

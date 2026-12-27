@@ -24,6 +24,13 @@ export class CompanyTactics {
   private attacks(command: Command): boolean {
     return !!this.kit.get(command.ability)?.effects.some(e => ['attack', 'damage', 'drain'].includes(e.kind));
   }
+  // One told to hold, with nobody to cover or tend, stands on guard and strikes no blow: "Company, hold" had been
+  // answered with "Aelric strikes at the white crocodile and misses." (impatient-presser-v3-8, P125; OR-12801).
+  private still(state: BattleState, legal: readonly Command[]): Command {
+    const own = legal.filter(c => c.target === state.actor && c.ability !== 'flee' && !this.attacks(c));
+    const guard = own.filter(c => HeavyBlow.guards(this.kit.get(c.ability)!)), wait = own.filter(c => c.ability === 'wait');
+    return Tactics.choose(state, [guard, wait, own, legal].find(some => some.length)!);
+  }
   choose(state: BattleState, legal: readonly Command[], order: CompanyOrder): Command {
     const actor = state.combatants.find(f => f.id === state.actor)!, role = this.role(actor);
     const friends = state.combatants.filter(f => f.team === actor.team && f.hp > 0);
@@ -41,9 +48,10 @@ export class CompanyTactics {
           ? HeavyBlow.guards(a) : HeavyBlow.screens(a)));
       });
       if (guard.length) { return Tactics.choose(state, guard); }
+      return this.still(state, legal);
     }
     const strikes = legal.filter(c => this.attacks(c));
-    if (order === 'strike' && strikes.length) {
+    if (strikes.length) {
       const foes = state.combatants.filter(f => strikes.some(c => c.target === f.id) && f.team !== actor.team);
       const weakest = foes.sort((a, b) => a.hp - b.hp || Tactics.order(a.id, b.id))[0];
       const aimed = role === 'skirmisher' && weakest ? strikes.filter(c => c.target === weakest.id) : strikes;

@@ -5,7 +5,7 @@ export class CompanyOrders {
   static readonly powers: ArenaAbility[] = [
     { id: 'company_strike', name: 'Company, strike', description: 'Press the attack. Tend only the gravest wounds.',
       effects: [] },
-    { id: 'company_hold', name: 'Company, hold', description: 'Cover threatened companions and tend the wounded.',
+    { id: 'company_hold', name: 'Company, hold', description: 'Strike no blow. Cover threatened companions, tend the wounded, or stand on guard.',
       effects: [] },
   ];
   static read(c?: Command): CompanyOrder | undefined {

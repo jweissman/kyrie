@@ -51,10 +51,13 @@ export class CompanyFight {
     // A dominated foe obeys the directing spell for as long as control holds (Battle.playerControls).
     return this.rights.has(actor) || combatants.some(f => f.id === actor && f.team !== 'fighters');
   }
+  // The order whoever acts now would fight by, left to it: a hireling's the one given; of one's own turn left to be
+  // fought, to strike, so that a fight fought on by a company told to hold is fought, and no turn after turn of guard.
+  get standing(): CompanyOrder { return this.direct ? 'strike' : this.order; }
   hand(legal: readonly Command[]): readonly Command[] {
     if (!this.asking) { return legal; }
     const own = this.direct || this.kept ? legal : legal.filter(c => c.ability === 'flee');
-    const words = CompanyOrders.words(this.order).map(a => this.word(a.id));
+    const words = CompanyOrders.words(this.standing).map(a => this.word(a.id));
     return [...words, ...own];
   }
   private word(ability: string): Command { return { actor: this.battle.acting, ability, target: this.battle.acting }; }
