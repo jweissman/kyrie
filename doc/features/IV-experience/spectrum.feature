@@ -894,3 +894,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-juice.pin.test.ts
     In: Interface › The Spectrum's creature and juice
     Test: stands a figure whole in its box, however wide or tall, its feet at the foot
+
+  Scenario: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: stands the company together, each the sitter who is them, by name and what is left of them (DR-487)
