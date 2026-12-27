@@ -60,6 +60,18 @@ describe('a held press', () => {
     clock.pass(1); m.up(); m.clicked(); clock.pass(5000);
     expect(said).toEqual(['fill', 'commit', 'take']);
   });
+  // The page busy, a lifted finger is heard before a timer due long since: "A new life", held 1.4 seconds, had been
+  // read as a tap, and nothing done (OR-12273).
+  it('takes when the hand held it to its time, though the timer is not heard yet', () => {
+    const { said, clock, m } = make();
+    m.down(10, 10, 7, 1000); m.up(7, 2400); m.clicked(); clock.pass(5000);
+    expect(said).toEqual(['fill', 'commit', 'take']);
+    m.down(0, 0, 'key', 9000); m.up('key', 9650);
+    m.down(10, 10, 7, 20000); m.up(7, 20649); m.clicked();
+    // Moved off before it was let go, it is let go of, however long the page was busy.
+    m.down(10, 10, 7, 30000); m.move(10, 40, 7); m.up(7, 32000);
+    expect(said.slice(3)).toEqual(['fill', 'commit', 'take', 'fill', 'empty', 'read', 'fill', 'empty']);
+  });
   it('is let go of by a finger moving off it, a scroll, which reads and takes nothing', () => {
     const { said, clock, m } = make();
     m.down(10, 10); m.move(14, 12); clock.pass(200); m.move(10, 40); clock.pass(1000); m.up();

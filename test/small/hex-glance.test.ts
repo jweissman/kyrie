@@ -100,6 +100,9 @@ describe('the hex at a glance', () => {
     expect(shown({ kind: 'hex', at: 'barrow', hex })).toBe('aside-hex awaited');
     expect(shown({ kind: 'hex', at: 'hythe', hex })).toBe('aside-hex');
     expect(shown({ kind: 'hex', at: 'hythe' })).toBeUndefined();
+    // With the map had, a line opens it under the hex's name, and its room is kept from the first (OR-12274).
+    page.state.frame = { ...frame, screen: { ...frame.screen, running: true, surfaces: ['the_map'] } } as never;
+    expect(shown()).toBe('aside-hex awaited mapped');
     HexHeld.take();
   });
   it('has its plates as wide as its signs are held by', () => {
