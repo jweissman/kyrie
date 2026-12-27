@@ -80,6 +80,19 @@ describe('somebody who knew you', () => {
     }
     expect(told).toEqual([false, false, false, false, true]);
   });
+  // One turned to with no leave taken of whoever was talked to first (one hired by the fire walks on, still in talk)
+  // had never said it (27 December): only a talk begun after theirs is in its way.
+  it('is said by one turned to from another, no leave taken', async () => {
+    const t = await Tie.of('scribe', 's0', { turns: 2, more: `
+      Person oswy "Oswy" at room { Role "a carter". Peaceable. Pronouns he. }
+      Topic news with finnan "Ask Finnan for news" when true once { Says "'None,' says Finnan.". }` });
+    const told: boolean[] = [];
+    for (const row of ['take_leave(party,t__finnan', 'talk_to(party,t__oswy', 'talk_to(party,t__finnan', 'news(', 'wait(']) {
+      await t.perform(Tie.row(t, row));
+      told.push(Tie.told(t).includes('cheese'));
+    }
+    expect([told.filter(Boolean).length, Tie.row(t, 'tie_help(') !== '']).toEqual([1, true]);
+  });
   it('remembers what was done for them, and what was not', async () => {
     const ends = new Map<boolean, number>();
     for (let n = 0; n < 24 && ends.size < 2; n++) {
