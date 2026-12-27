@@ -303,7 +303,8 @@ export class Undertakings {
   // The aims the company holds that whoever is here has spoken of. Those about somebody that what it was told on coming
   // in names (CompanyRecall.met): "Payn Sallow is still down there. Bring him up for twenty coin", the keeper had said
   // to a company that had met him, and the page went on with the bottom of the halls, and with an errand on the lake,
-  // and had no row for him till six pages after (OR-12186). A question raised so is a row already (TalkWeight.raised).
+  // and had no row for him till six pages after (OR-12186); never of whoever is here, named in passing ("the map by
+  // Elara's door"), who is there to be spoken to. A question raised so is a row already (TalkWeight.raised).
   // And those an answer has given it since (given): "Bring it, and I'll give you 500 coin" (OR-12187), "I need a
   // lantern and I can't go for one", another aim followed, and nothing on the page to take either up by.
   static raised(campaign: CampaignView): ReadonlySet<string> {
@@ -315,7 +316,9 @@ export class Undertakings {
   }
   private static naming(campaign: CampaignView): ReadonlySet<string> {
     const told = CompanyRecall.of(campaign).met, { byId } = EntityIndex.of(campaign.module.entities);
-    return new Set(told.flatMap(f => ObservationText.names(byId.get(f)?.name ?? '')));
+    const here = CompanyRecall.where(campaign, campaign.playerActor ?? 'party');
+    return new Set(told.flatMap(f => ObservationText.names(byId.get(f)?.name ?? ''))
+      .filter(id => CompanyRecall.where(campaign, id) !== here));
   }
   // What each answer had since the company came here has made so, but for what it only learned by it: a rumour is no
   // offer, and its aim waits in the notes.

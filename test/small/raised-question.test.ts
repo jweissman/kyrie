@@ -69,4 +69,16 @@ describe('a question raised as the company comes in', () => {
     t.follow('lift');
     expect(drawn(t)).not.toContain(lift);
   });
+  // Nor another aim, of whoever is here, for a word that names them: "a careful hand drew the map by Elara's door" had
+  // offered pufopude's warrior the draught Elara steeps, on the page where she asked for Wilkin Pike.
+  it('is of whoever is spoken of, not of whoever is here to be named', async () => {
+    const t = await Tiny.start(met.replace('"A pair of boots stands at the stair-foot.".\n  Relation', `"A map is pinned up by {alarion}'s door.".
+  Relation steeped(group). Objective draught when not steeped(party) toward alarion "Find a draught: ask Alarion.".
+  Topic herbs with alarion "Ask {alarion} for a draught" when not steeped(actor) once {
+    Says "'Bring me herbs.'". On discuss { Assert steeped(actor). } }
+  Relation`), { horizon: ['people'] });
+    t.follow('grind');
+    await t.play('>t__inn');
+    expect(drawn(t).filter(r => r.startsWith('Resolve'))).toEqual(['Resolve to get Colin Brook up']);
+  });
 });
