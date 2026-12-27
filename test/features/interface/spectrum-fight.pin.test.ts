@@ -276,6 +276,6 @@ describe('Interface › What a fight asks in the Spectrum', () => {
     const said = ChoiceList.combat(timed).flatMap(x => x.choices)
       .filter(c => /Company|Engage/.test(c.label)).map(c => c.note);
     expect(said).toEqual(['turns come by speed; time waits for your order',
-      expect.stringContaining('you too: each strikes'), expect.stringContaining('you too: each covers')]);
+      expect.stringContaining('you too: each strikes'), expect.stringContaining('you too: no one strikes; each covers')]);
   });
 });
