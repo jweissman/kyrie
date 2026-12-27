@@ -41,6 +41,9 @@ Module belongings "What the company carries" {
   Relation looseCoin(entity).
   // A thing someone will not buy, whatever they buy of its kind: their own kin's.
   Relation wontBuy(group, item).
+  // Whether the company has with it a thing of theirs, or of their dead: of that they speak, and of nothing they want
+  // done, until it is where it belongs (OR-12604).
+  Query bringsTheirs(who: group, c: group) means wontBuy(who, ?theirs) and carries(c, ?theirs).
   // The trades that buy back what they sell, at half its worth (the item audit's G1: a blade or a wand brought up
   // from below had no one to buy it): a smith arms and armour, a chandler gear and tools, a remedies shop what is
   // drunk or eaten, a dealer in rare things the wonders. What kind of thing a kind is, Overlays.declareWorth says.

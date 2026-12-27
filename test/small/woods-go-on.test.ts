@@ -89,6 +89,25 @@ describe('the old woods', () => {
     await t.play('?minor potion of healing: Set down here$');
     expect(aims()).toEqual(['t__n_wood_fetch']);
   });
+  // Somebody whose mother's bell was in the pack had greeted it with "Woundwort closes cuts" (the blind returner of 27
+  // December, P241; OR-12604).
+  it('are not spoken of to a company with a thing of hers in its pack, nor an aim, until it is given up', async () => {
+    const t = await Tiny.start(`${woods('rainy')}
+      Kind bell_kind "a bell" is gear worth 6 weighing 1 described "A bronze hand-bell.".
+      Item bell "a bronze hand-bell" is bell_kind at n_green. Initially Assert wontBuy(n_innkeeper, bell).
+      Company party "You" of 1 at n_green. Initially Assert n_wood_due(party).
+      Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
+    { horizon: ['probing', 'inhabitants', 'belongings'] });
+    const asked = async () => {
+      const aims = (t.screen.aims ?? []).filter(a => a.id.endsWith('_wood_ask')).length, from = t.journey.taken.length;
+      await t.play('Talk to Sable');
+      return [aims, t.journey.taken.slice(from).some(x => x.told?.includes('closes cuts'))];
+    };
+    await t.play('^Take$');
+    expect(await asked()).toEqual([0, false]);
+    await t.play('?Take your leave', '^a bronze hand-bell: Set down here$');
+    expect(await asked()).toEqual([1, true]);
+  });
   // Below, the herb had been the aim, and the gold turned the company round at the stair and in the rooms past it (the
   // world gate's indebted lives; s3's week, 24 December): the stair is the town's, the rooms the deep's own site's,
   // which itself stands in the town (tazegoze's cleric, led out of the barrow for a draught and straight back in).

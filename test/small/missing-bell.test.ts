@@ -63,9 +63,24 @@ describe('the missing bell', () => {
     expect(await look(s => s.replace('It never rang on the way.; refutes the tinker', 'It never rang on the way.')))
       .toEqual(['seen', ['reported', 'Finnan, herb-wife, told you']]);
   });
+  // Seen by who had never been told of a tinker, it had been "So the tinker threw it away", and then "Woundwort closes
+  // cuts" (the blind returner of 27 December, P240 to P242; OR-12603, OR-12604).
+  it('seen in the pack of a company told of no tinker, is their mother\'s, and what they ask about before all else',
+    async () => {
+      const t = await Bell.start();
+      await t.play(...Bell.found);
+      expect(await Bell.said(t, "To Finnan's house"))
+        .toMatch(/'That was my mother's,' says Finnan, who has seen the bell in your pack\. 'A tinker went off with it/);
+      expect(Bell.note(t, 'A tinker went by')).toEqual(['reported', 'Finnan, herb-wife, told you']);
+      expect(S.holds(t, 'bringsTheirs', 't__oak_innkeeper', 'party')).toBe(true);
+      expect(await Bell.said(t, '^Talk to Finnan')).toMatch(/'Where was her bell\?'/);
+      expect(await Bell.said(t, '^Say it was under the bottom step')).toMatch(/'Then he followed her down,'/);
+      await t.play('?^Take your leave', 'To the green', "To Levan's store");
+      expect(Bell.offers(t, /Ask Levan about the tinker/)).toBe(true);
+    });
   it('told to the witness, has them own to it before the room, and make it good a day later', async () => {
     const t = await Bell.start();
-    await t.play(...Bell.found);
+    await t.play('To the green', ...Bell.told, ...Bell.found);
     expect(await Bell.said(t, "To Finnan's house")).toMatch(/'So the tinker threw it away,' says Finnan, who has seen/);
     // Their mother's, it is not a thing they would buy; and not looked at, there is nothing to tell them.
     expect(Bell.offers(t, /^Sell|hand-bell to Finnan/)).toBe(false);
