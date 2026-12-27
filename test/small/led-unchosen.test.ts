@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Runner } from '../../src/cli/runner';
 import { Tiny } from '../support/tiny';
+import { LevelEarned } from '../support/level-earned';
+import { PlayerView } from '../../src/presentation/player-view';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
 import { Delta } from 'kyr-lang';
 import { JourneyLeg } from '../../src/record';
@@ -189,5 +191,35 @@ describe('a row led and passed over', () => {
     const campaign = { history, changed } as unknown as Parameters<typeof LedUnchosen.run>[0];
     const run = (key: string) => LedUnchosen.run(campaign, by, key);
     expect([run('to:edge'), run('to:house')]).toEqual([4, 1]);
+  });
+});
+// A level's perks are asked before the four, each from no row of theirs (PerkAsked): with a mirror to sell, the way to
+// the apothecary who buys it had stood first through three of them, and was gone at the third (OR-12213).
+describe('a perk taken as a level comes', () => {
+  it('passes over no row of the four', async () => {
+    const t = await start(`
+      Place inn "the inn" is room indoors.
+      Place green "the green" is room outdoors.
+      Place chapel "the chapel" is room indoors.
+      Passage inn_door "the inn door" is door between inn and green.
+      Passage arch "the arch" is door between green and chapel.
+      Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 5.
+      Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+      Goal false.`, { horizon: ['services', 'needs', 'inhabitants'],
+      party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    LevelEarned.by(t.campaign);
+    await t.perform(PlayerView.choices(t.campaign).find(r => r.choice.id.startsWith('take_lodging('))!.choice.id);
+    await t.perform('go(t__inn_door,t__green)');
+    const perk = t.glance.offer!.primary[0]!.command!;
+    expect(perk).toStartWith('take_perk(');
+    const way = () => four(t).includes('To the chapel');
+    for (let n = 0; n < LedUnchosen.after; n++) {
+      expect(way()).toBe(true);
+      await t.perform('wait(party)');
+    }
+    await t.perform(perk);
+    expect(way()).toBe(true);
+    await t.perform('wait(party)');
+    expect(way()).toBe(false);
   });
 });
