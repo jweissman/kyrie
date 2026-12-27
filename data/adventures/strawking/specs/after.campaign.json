@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "Nanthaver, and the morning after",
+  "modules": [
+    { "id": "strawking", "bundle": "../module.json", "chapter": true }
+  ],
+  "party": [
+    { "name": "Tester", "raceId": "elf", "classId": "ranger", "backgroundId": "hunter" }
+  ]
+}

@@ -1,0 +1,177 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── The knot with a grey horsehair in it ────────────────────────────────────────────────────────────────────────────
+SITUATION lockup-scene at lockup
+[id lockup_in] [when at(nest, lockup)] *A stone box the width of a bed, with a grating on the green side and a bench. Somebody has hung a sprig of rowan on the grating, as one does on any house on Upturn.*
+[id lockup_out] [when not at(nest, lockup)] *A stone box the width of a bed, with a grating on the green side, and the door standing open. There is a sprig of rowan on the bench.*
+---
+SITUATION stable-scene at stable
+[id stable_mare] [when not nestFled(party) and not over()] *Six stalls, five empty. In the sixth a grey mare stands with her head over the door, and the straw under her has been mucked out twice since daylight.*
+[id stable_none] [when nestFled(party) or over()] *Six stalls, and all of them empty. The straw in the sixth has been mucked out, all the same.*
+---
+// ── Nest Tudwal, who would like to be hanged for the right thing ────────────────────────────────────────────────────
+PERSON nest: Nest Tudwal, nowhere
+Role "a horse-dealer's daughter, held for stealing a mare". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A young woman in a good coat sits on the lock-up bench with her boots up and her back against the wall as if it were a settle. There is rowan in her hair, which she did not put there.*
+NEST TUDWAL. Are you the King? They said it would be a stranger. You look very like one.
+Greets "A young woman in a good coat is standing where everybody can see her, with rowan in her hair, which she did not put there. 'Nest Tudwal,' she says. 'I'm the thief.'" when not at(nest, lockup) and not over().
+Greets "A young woman in a good coat is walking a grey mare round the green, for the pleasure of it. 'Nest Tudwal,' she says. 'You'll have heard I stole her.'" when over() and nestFreeLegal().
+Greets "A young woman in a good coat is leaning on the milestone, with her toes a careful inch inside the parish. 'Nest Tudwal,' she says. 'I come as far as this.'" when over() and nestKept(party).
+Greets again "'He's said it again,' says Nest Tudwal. 'Twice. Once when it was raining.' She does not say what she answered." when over() and eurigFreely(party).
+Greets again "'She's a good mare,' says Nest Tudwal. 'I'm told it's all anybody was ever saying.'" when over() and nestFreeLegal().
+Greets again "'They've every one of them kept their bit of straw,' says Nest Tudwal, from inside the milestone. 'Forty houses. The butcher has his in the till. I can't leave, and nobody can be horrible to anybody. It's the strangest gaol I was ever in.'" when over() and nestKept(party).
+Greets again "'It's the green,' says Nest Tudwal, 'I'd forgotten it was so big.'" when nestOut(party) and reignOn().
+Greets again "'Still here,' says Nest Tudwal. She has a rind of the cake, and eats it like a woman paying a fine." when not over().
+AGAIN:
+*Nest Tudwal looks at you with her head on one side, in the way of someone pricing a horse.*
+---
+SCENE nest-story with nest when reignOn()
+> [id n_story] [once] Ask Nest what she is held for
+NEST. A grey mare called Pibyn. Eurig Mabbot put the halter in my hand on this green at midsummer, in front of the whole parish, and said, she's yours, whatever comes. At haysel his father decided that whatever had a limit. The mare went back to the manor stable as a gift to a house that will not be your house. The night the last sheaf came in I took her out again.
+*She says it flat, as a thing said forty times.*
+NEST. That's the theft. There's a sergeant coming for me at noon. I would like to be hanged, if I am, for the right thing.
+(learn mare_gift) (learn noon_known)
+> [id n_eurig] [once] [if you know mare_gift] [when not nestSettled()] Ask Nest whether Eurig might say it for her
+*She laughs, once, through her nose.*
+NEST. Don't send him. He's mucked out that stall twice a day since haysel, and he has not looked at the lock-up once, and I can see the lane from here. If he comes he comes. I'll not be saved by a man who has to be talked into it.
+*She looks up the manor lane, and at nothing else.*
+NEST. I'd sooner hang. That's not pride. It's arithmetic. I'd have to be grateful for forty years.
+(learn nest_pride) (learn eurig_hides)
+> [id n_efa] [once] [when efaHere() and not nestSettled()] Ask Nest about the sergeant
+NEST. Llewer. She's all right. She came to see me when she came in, and looked at the lock, and said she'd seen better, and sat on that bench and ate half my cake. She doesn't want to do it. That's worse. When they want to, you can hate them.
+*She shrugs.*
+NEST. She said the man who swore it could unswear it. I said, you'd need a hammer.
+> [id n_plain] [once] [when plainDay(party) and not nestSettled()] Ask Nest what she is afraid of
+NEST. Dying, mostly. Being sorry for him. The mare. In that order, and then the mare again.
+*It is not a thing she would have said on any other day. She sees you notice, and looks away, furious.*
+NEST. It's the Edict. I'd have said it to a horse.
+---
+// ── Eurig Mabbot, who feeds the mare ────────────────────────────────────────────────────────────────────────────────
+PERSON eurig: Eurig Mabbot, nowhere
+Role "the steward's son". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*A young man of twenty-two is standing in a stall with a grey mare, brushing a coat that does not need it. He does not turn round.*
+EURIG MABBOT. I'm not to be spoken to. I'm busy.
+Greets "A young man of twenty-two sits at the end of a bench with straw on his coat, and looks at his hands. 'Eurig Mabbot,' he says. 'I'm not to be spoken to.'" when not at(eurig, stable) and not over().
+Greets "A young man of twenty-two is standing in an empty stall with a brush in his hand. 'Eurig Mabbot,' he says. 'There was a mare.'" when over() and not nestFreeLegal().
+Greets "A young man of twenty-two is sitting on the stable step in the sun. 'Eurig Mabbot,' he says. 'I gave a girl a horse. I'm told it's all right.'" when over().
+Greets again "Eurig Mabbot is mucking out the sixth stall. There is nothing in it. 'I could have said it,' he says. 'It was one word.'" when over() and not nestFreeLegal().
+Greets again "'I'm to say it again when it's cold,' says Eurig Mabbot. 'I've said it twice. She says it isn't cold yet.'" when over() and eurigFreely(party) and eurigSpoke(party).
+Greets again "'She nods to me,' says Eurig Mabbot. 'In the street.'" when over().
+Greets again "'She'd not say a word to me,' says Eurig Mabbot, of somebody." when reignOn() and nestOut(party).
+AGAIN:
+*Eurig Mabbot brushes at his sleeve, where there has been straw all morning.*
+---
+SCENE eurig-talk with eurig when reignOn()
+> [id e_mare] [once] Ask Eurig about the mare
+EURIG. Pibyn. (beat) She was a thing I did right. I gave her. I did. On the green. Father came at me at haysel and said, was that a gift to a girl who'd be nothing to us? And I said, it was meant. And he said, was it? And I stood there. I'd have said, I did. I stood there.
+*He puts the back of his wrist to his eyes.*
+EURIG. She took her out the night the last sheaf came in. Past me. I was in the straw. I heard her go. I didn't say anything either.
+(learn mare_gift) (learn eurig_hides)
+> [id e_tell] [once] [if you know nest_pride] [when not eurigWilling(party) and not nestSettled()] Tell Eurig what Nest said about being talked into it
+*You tell it as she said it, the grating and the arithmetic and the forty years. He has stopped brushing.*
+EURIG. She said that?
+*He is quiet a long time.*
+EURIG. I haven't been talked into anything. I've been in here. When there's a sergeant on that green, I'll go and say it. And Father can say whatever he likes. It'll not be a thing about the mare.
+(eurigWilling) (eurigFreely)
+> [id e_plain] [once] [when plainDay(party) and not eurigWilling(party) and not nestSettled()] Ask Eurig, under the Edict, what he will do
+EURIG. I'll go. I know I'll go. I'd have gone to the lock-up on Monday if I could have made my feet do it.
+*He wipes his face on his sleeve.*
+EURIG. I only want it known I'm not doing it because of an Edict.
+(eurigWilling) (eurigPressed)
+---
+SITUATION e-scare with eurig
+> [id e_scare] [if you know noon_known] [when reignOn() and not eurigWilling(party) and not eurigShut(party) and not nestSettled()] Make Eurig see what will happen when the knots are burned
+*You tell him what a sergeant's rope is, and who will have been standing in a stall when it was tied.*
+(check intimidation fair)
+EURIG (white). All right. All right. I'll say it.
+(eurigWilling) (eurigPressed)
+OTHERWISE:
+*He turns round at last, and there is something in his face that has been waiting for somebody to make it angry. 'You're a stranger,' says Eurig Mabbot. 'You get to go home.' He will not say another word to you.*
+(eurigShut)
+---
+SITUATION eurig-go with eurig
+> [id e_go] [when reignOn() and eurigWilling(party) and efaHere() and not nestSettled() and at(eurig, site)] Go with Eurig to the sergeant
+*He walks beside you with his hands open, as if to show them. Efa Llewer stands. 'The mare Pibyn,' says Eurig Mabbot, clearly, to the whole green, 'was given. I gave her. On this grass, at midsummer, with the halter. Nest Tudwal took her out of a stable that was no longer her own. She stole nothing. She collected.'*
+*A small sound goes through the green, as of a great many people deciding to have heard.*
+EFA. That'll do.
+*She takes the paper out of her glove and tears it, and she looks at the steward's hall, a long way up the lane, as if she could hear it from there.*
+(10 minutes) (eurigSpoke) (eurig to green) (party to green) (nest to green) (Increase mended() by 1.)
+> [id e_barn] [when sayingOn() and eurigWilling(party) and efaHere() and not nestSettled() and at(eurig, site)] Have Eurig say it before the sergeant
+*He gets up, with his hands open, as if to show them. Efa Llewer stands. 'The mare Pibyn,' says Eurig Mabbot, clearly, to the whole barn, 'was given. I gave her. On the green, at midsummer, with the halter. Nest Tudwal took her out of a stable that was no longer her own. She stole nothing. She collected.'*
+*A small sound goes through the barn, as of a great many people deciding to have heard.*
+EFA. That'll do.
+*She takes the paper out of her glove and tears it.*
+(eurigSpoke) (Increase mended() by 1.)
+---
+EVENT nest_forgives once when eurigSpoke(party) and eurigFreely(party)
+*Nest Tudwal stops in front of Eurig Mabbot, a yard off. 'Of yourself,' she says. 'Mind. I'll want that said again, when it's cold.' He says he will. It is not forgiveness. It is the thing that comes before it, and has to be fed.*
+---
+EVENT nest_sour once when eurigSpoke(party) and eurigPressed(party) and not eurigFreely(party)
+*Nest Tudwal does not come any nearer. 'Frightened into it,' she says, to the mare's name, which she says twice. She is free, and she is not grateful, and she is right not to be.*
+---
+EVENT mabbot_rift once when eurigSpoke(party) and not cadwySoft(party) and reignOn()
+*Cadwy Mabbot has come down to the green. He stands at the edge of it, and he has heard. Eurig does not look at him. Neither of them speaks, and each moves a little, as if to let the other past in a narrow place, and neither goes.*
+(riftMabbot)
+---
+// ── Efa Llewer, who does not want to ────────────────────────────────────────────────────────────────────────────────
+EVENT efa_rides when reignOn() and mareYear() and not efaCame(party) and watch(clock) >= noonAt(party) and within(party, nanthaver)
+*Hooves on the road, and the green turns to look, and turns away again, as it does at anything it would prefer not to have heard. A woman on a tired bay comes in at the top of the green and reins in by the lock-up. There is a sprig of rowan in the bridle. She looks at it, and at the straw chair, and at you.*
+(efaCame) (efa to green)
+---
+PERSON efa: Efa Llewer, nowhere
+Role "a sergeant of the Reeve of Dun Rì". Ancestry human. Level 3. Peaceable. Manner stoic. Pronouns she.
+*A woman in her forties stands by a tired bay, with a warrant under her glove and a sprig of rowan stuck in the bridle by somebody who thought it was funny.*
+EFA LLEWER. Efa Llewer, sergeant to the Reeve of Dun Rì. I've a paper for one Nest Tudwal. Somebody has put a hat on my horse.
+Greets again "Efa Llewer is asleep on the end of a bench, with her boots off and her paper in her glove." when efaAsleep(party).
+Greets again "Efa Llewer is eating a pie, with her gloves off. 'The Reeve likes the numbers to come out,' she says. 'I'll tell him they came out.'" when nestFreeLegal().
+Greets again "'Majesty,' says Efa Llewer, without the forty tones. 'Is there a thing you'd like me to know before I do my work?'" when reignOn().
+AGAIN:
+*Efa Llewer is sitting on the end of a bench with her boots off, looking at her feet like a map.*
+---
+SCENE efa-paper with efa when reignOn() and efaHere()
+> [id f_paper] [once] [when not nestSettled()] Ask Efa what is on her paper
+EFA. Nest Tudwal, horse-stealing, sworn by Cadwy Mabbot, steward here. A grey mare. The Reeve wants it brought in by Thursday and has a rope picked out. He likes the numbers to come out.
+*She takes the sprig of rowan from her bridle and looks at it.*
+EFA. Upturn. I know it. I was Straw Guard at Cwm Eiros, aged eleven. Nobody lays a hand on anybody till the knots are burned, and I shan't. After that she's mine, Majesty.
+> [id f_rule] [once] [when done(f_paper) and not nestSettled()] Ask Efa what would make her tear the paper
+EFA. I'd rather not hang a woman for a horse. If the man who swore it will unswear it, standing here, in front of me, I'll tear it across and have my dinner.
+*She watches the green for a while.*
+EFA. Or if the son of the house stands up and says the mare was given. That's no theft. I'd be a fool to ride three days to be laughed at. The girl says he gave it. The son says nothing at all.
+(learn efa_rule)
+> [id f_cwm] [once] [when done(f_paper)] Ask Efa about Cwm Eiros
+EFA. We walked out a drover. He carried nine knots, and he read every one by the fire at the Stone before it was burned, which nobody does. He said afterward he'd never been so heavy. He said a King who doesn't read his load is a donkey.
+*She puts the rowan in her pocket.*
+EFA. I've thought about it since. I read my papers, now.
+> [id f_cup] [once] [when not nestSettled()] Ask Efa whether she will take a cup with the King
+EFA. On duty?
+*She thinks about it, and she is a woman who thinks about things.*
+EFA. The King's cup isn't refused. That's the one bit of Upturn I know the whole of. I'd drink one. I've heard it's well made, the cup. I've heard it's very well made.
+(learn efa_cup)
+> [id f_plain] [once] [when plainDay(party) and not nestSettled()] Ask Efa, under the Edict, what she would like to happen
+EFA. I'd like not to be here. I'd like the girl to have a horse and the steward to have a bad night. I'd like to go home by the river road, and not have to decide whether a thing I'm paid to do is a thing I'd do for nothing.
+*She hears herself.*
+EFA. It's a very clear Edict. I'm not of the parish, mind. I'm only agreeing with it.
+---
+SITUATION efa-cup with efa
+> [id cup_efa] [when reignOn() and efaHere() and holding(party, posset) and not efaWary(party) and not nestSettled()] Pour the King's cup for Efa
+*You drink first, as the King does, a swallow of something that turns out to be only ale; it is the horn cup's lid that holds the posset, and you pass the cup across with the lid turned. Efa Llewer takes it in both hands.*
+(check deception hard) (10 minutes) (-1 posset)
+*She drinks it down, wipes her mouth, says it has a taste of nutmeg, and sits on the end of the bench to rest her eyes. In a quarter of an hour she is asleep with her boots off and her paper in her glove, and the rowan in her bridle nods with the horse.*
+(efaAsleep)
+OTHERWISE:
+*Efa Llewer takes the cup, smells it, looks at you for some time, and pours it carefully on the grass, a libation to the day. 'Gout,' she says. 'Marged's. I'd know it in the dark.' She does not say anything else. It is the not saying that is the trouble.*
+(efaWary)
+---
+EVENT efa_sleeps once when efaAsleep(party) and reignOn()
+*Nobody on the green says anything. In a while the smith is seen to go across to the lock-up with a bucket, for no reason he gives, and to come back without his key. When you next look up the manor lane there is a grey mare at the top of it, going at a walk, and then there is not.*
+(nest is taken from lockup) (nest is taken from green)
+---
+SITUATION flight at stable
+> [id flight] [when reignOn() and nestOut(party) and not nestSettled()] Put Nest up on Pibyn and send her out by the back lane
+*Nest comes across the yard with her coat buttoned to the chin and looks at the mare for a long moment, and the mare at her. She does not say thank you. She takes the halter, and the mare goes out of the stable door at a walk, and out of the lane at a trot, and then there is the sound of her on the fell road, going away from Dun Rì.*
+(10 minutes) (nestFled) (nest is taken from green)
+---
+EVENT flight_heron once when nestFled(party) and masked(party)
+*She has gone up the fell in the heron. Half the green has seen a heron on a grey horse, and nobody can say whose daughter that is.*

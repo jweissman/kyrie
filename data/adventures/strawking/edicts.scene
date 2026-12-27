@@ -1,0 +1,100 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── The Straw Chair, and the three Great Edicts said from it ────────────────────────────────────────────────────────
+// Each costs one of the three beans, and is asked again before it is said. One is offered once its trouble is known.
+SITUATION chair-scene at chair
+[id chair_reign] [when reignOn()] *You sit up here with your feet on straw. It is an ordinary chair, and it creaks, and everybody in Nanthaver can see whether you are comfortable.*
+[id chair_idle] [when not reignOn()] *It is an ordinary chair on a flat stone, with a great deal of straw bound to it. A card on the seat says THE KING'S.*
+---
+SITUATION edicts at chair
+> [id edict_table] [when reignOn() and not tabled(party) and not raceYear()] [grave: That is one Great Edict of your three.] Order a table for every household
+*'Every household,' you say, 'from the oldest to the last come.' Marged Hesp is clapping her hands before you have finished. Trestles come out of the church porch like geese out of a barn. In an hour every door in Nanthaver has opened.*
+(an hour) (-1 edict_bean) (tabled) (learn at_table)
+> [id edict_table_race] [when reignOn() and not tabled(party) and raceYear()] [grave: That is one Great Edict of your three.] Order one table for every household
+*'Every household,' you say, 'from the oldest to the last come. At one table.' Marged Hesp goes still. Then she lays her knife on the arm of the Chair, quite gently, and nods.*
+MARGED. Harrowgate and Vesey. That's not a joke.
+YOU. No.
+MARGED. Then I'll see to the chairs.
+*Trestles come out of the church porch like geese out of a barn. In an hour every door in Nanthaver has opened.*
+(an hour) (-1 edict_bean) (tabled) (learn at_table)
+> [id edict_plain] [when reignOn() and not plainDay(party)] [grave: That is one Great Edict of your three.] Forbid lies and dodged questions until the bell
+*For a moment nobody breathes. Then a small boy tells his mother, in a clear voice, that he took the bun, and a woman by the trestle drops her basket and says that she has hated her sister's husband for twenty years. Marged Hesp puts both hands over her mouth. It goes round the green like a gust through barley. A man laughs, and stops, as at a loose tooth.*
+(10 minutes) (-1 edict_bean) (plainDay)
+> [id edict_masks] [if you know masks_known] [when reignOn() and not masked(party)] [grave: That is one Great Edict of your three.] Order all Nanthaver masked until the bell
+*Marged Hesp opens the chest under the Chair and begins to hand out faces. There is a heron and a bear and a hare, and a sort of pig. She says nothing while she does it. In a quarter of an hour nobody on the green can be told from anybody else.*
+MARGED. They'll say worse things behind a mask. Or kinder. Never the same ones.
+(10 minutes) (-1 edict_bean) (masked)
+> [id edict_bell] [when reignOn() and done(el_candle) and not bellLate(party)] [grave: That is one Great Edict of your three.] Have the dusk bell rung two hours late
+*From the church tower comes a whoop, thin and cracked and delighted. Elis Garner has rung the Upturn bell for fifty-one years and has never once been told to be late. On the green, a man whose supper is at six says 'Two hours,' in the voice of someone doing sums.*
+(10 minutes) (-1 edict_bean) (bellLate) (Increase bellAt(party) by 12.)
+> [id edict_ears] [if you know gwen_joke] [when reignOn() and not foolDone(party) and not cadwySoft(party)] [grave: That is one Great Edict of your three.] Have the steward wear the ears for an hour, as his wife asked
+*Two of the Straw Guard fetch Cadwy Mabbot to the Moot Stone with a pair of ass's ears plaited out of last year's straw. He looks at them. He looks at you.*
+CADWY. My wife asked me that every year for thirty years.
+*Somebody laughs, and is silent. Cadwy waits until the silence is complete. Then he puts the ears on himself, carefully, as one fits a latch.*
+*For an hour the steward of Nanthaver hands round bread in a donkey's ears. For about forty minutes of it he is outraged. For the last twenty he is something else. When the hour is up he takes them off, and holds them in both hands, and sits down heavily on the end of a bench.*
+(an hour) (-1 edict_bean) (foolDone) (cadwySoft) (cadwy to green)
+> [id edict_fool] [unless you know gwen_joke] [when reignOn() and not foolDone(party) and not cadwySoft(party)] [grave: That is one Great Edict of your three.] Have the steward play the parish's fool for an hour
+*Two of the Straw Guard bring Cadwy Mabbot to the Moot Stone and give him a pair of ass's ears. He puts them on, because the day requires it, and wears them for an hour exactly, handing round bread, white about the nose. Nobody laughs after the first ten minutes.*
+*When the hour is up he sets them on the trestle as one lays down a weapon.*
+CADWY. The form of the day has been kept.
+*He goes home. The door of the steward's hall is heard to shut, from the green.*
+(an hour) (-1 edict_bean) (foolDone) (cadwyShamed)
+> [id edict_lockup] [if you know mare_gift] [when reignOn() and mareYear() and not nestOut(party) and not nestSettled()] [grave: That is one Great Edict of your three.] Order the lock-up opened
+*'Be it said,' you say, and your voice goes out across the green and comes back from the church. 'Let the lock-up stand open.' Dai Penrose the smith has the key in his hand before you finish. He has had it there all morning. The door swings, and Nest Tudwal comes out into the light with rowan in her hair, looks at the crowd, and at you, and at the sky.*
+NEST. I said not yet.
+*She says it mildly. She does not go anywhere. She stands in the middle of the green, where everybody can see that she is not running.*
+(10 minutes) (-1 edict_bean) (nestOut) (nest to green)
+> [id edict_ass] [if you know head_known] [when reignOn() and drumYear() and not asHead(party) and not kitFate()] [grave: That is one Great Edict of your three.] Have the sergeant wear the Ass's head, and tell no lie in it
+*Two boys bring the Ass's head down from the inn loft, a thing of laths and paper the size of a bushel basket, with ears. The sergeant comes out of the inn after it. She has not been asked. She has heard.*
+THACKWRAY. Is this the matter of masks and pies, or the matter of the muster?
+MARGED. It's the Ass. Whoever wears the head says what's so.
+*Thackwray looks at the head for what seems a long time. Then she puts it on, and settles it, and stands as if she were on parade.*
+(15 minutes) (-1 edict_bean) (asHead) (thackwray to green)
+> [id edict_serve] [if you know sergeant_seeks] [when reignOn() and drumYear() and not served(party) and not reeveRecants(party)] [grave: That is one Great Edict of your three.] Have the Reeve take off his chain and serve the table
+*The Reeve is brought. He takes the chain off over his head and gives it to the nearest child, who does not know what to do with it and hangs it on the lime tree. He is handed an apron.*
+SALLENDER (not looking at anyone). Your Majesty is very kind.
+(10 minutes) (-1 edict_bean) (served) (sallender to green)
+> [id edict_boy] [if you know ifor_song] [when reignOn() and tinYear() and not boyHeard(party) and not daiYielded(party)] [grave: That is one Great Edict of your three.] Have Dai Penrose hear his son's song to the end
+*Ifor Penrose, who was at the back, comes forward with a harp with a rag round its soundbox. A silence goes through the village, because nobody in Nanthaver has heard him sing since he was ten. His voice has not broken so much as been set down carefully, like a thing you do not want to wake. It is a lullaby. A third of the way through, Dai Penrose sits down on the cake trestle without noticing he has done it. At the end nobody claps.*
+DAI (low). Where did you get that? That was Rhiannon's.
+IFOR. She sang it. I was four.
+(20 minutes) (-1 edict_bean) (boyHeard) (daiOpen) (learn letters_tin) (dai to green) (ifor to green)
+---
+// The table fetches whoever has a door in Nanthaver; the two who are at odds over it are told of as they come.
+EVENT table_steward when tabled(party) and at(cadwy, manor) and reignOn() and not cadwyShamed(party)
+*The steward arrives with his hat on and a face like a shut gate, and is given a bun.*
+(cadwy to green)
+---
+EVENT table_widows when tabled(party) and at(lowri, bridge) and at(anwen, bridge) and reignOn()
+*Two widows come from either side of a wall and from opposite ends of the green, taking great care to be seen not to look.*
+(lowri to green) (anwen to green)
+---
+EVENT table_smith when tabled(party) and at(dai, forge) and reignOn()
+*The smith comes with his sleeves down and sits at the end. His son sits two places off, with a harp under the bench.*
+(dai to green) (ifor to green)
+---
+EVENT table_son when tabled(party) and at(eurig, stable) and reignOn()
+*The steward's son comes last, with straw on his coat, and looks once at the lock-up.*
+(eurig to green)
+---
+EVENT table_miller when tabled(party) and at(ismay, floor) and at(wren, pond) and reignOn()
+*The miller sends to say that she cannot leave the stones.*
+---
+EVENT table_wren once when tabled(party) and at(wren, pond) and reignOn()
+*There is a place laid at the foot of the table that nobody will look at. A girl has come as far as the end of the pond path, and stands there with her boots in her hand. 'I'll sit when it's dark,' she says, and goes back.*
+---
+EVENT edicts_spent once when reignOn() and at(party, chair) and edictSaid() and not holding(party, edict_bean)
+*That is the third. Marged Hesp takes the crown off your head, looks inside it as if for a sum, and puts it back. 'You've no Edicts left,' she says. 'You've got a chair and a cloak. Use them.'*
+---
+SITUATION sit-out at chair
+> [id sit_noon] [when reignOn() and mareYear() and not efaCame(party) and watch(clock) < noonAt(party)] Sit in the Straw Chair until noon
+*You sit. Nanthaver goes round you as a beck goes round a stone, and brings you, at intervals, a bun.*
+(Time until hour 12.)
+> [id sit_bell] [when reignOn() and (not mareYear() or efaCame(party) or watch(clock) >= noonAt(party)) and not bellLate(party)] Sit in the Straw Chair until the dusk bell
+*You sit in state. Children come and look at you, and are taken away, and come back. The light goes along the roofs and off the end of them.*
+(Time until hour 18.)
+> [id sit_late] [when reignOn() and (not mareYear() or efaCame(party) or watch(clock) >= noonAt(party)) and bellLate(party)] Sit in the Straw Chair until the bell, two hours late
+*You sit in state. At six o'clock the whole of Nanthaver looks up at the tower, and nothing happens, and it is seen to enjoy itself.*
+(Time until hour 20.)

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Straw King of Nanthaver",
+  "pitch": {
+    "heading": "The Straw King of Nanthaver",
+    "text": "For one day a year Nanthaver crowns whoever comes in off the road, and does three things its King says. Every house ties its trouble to the King's cloak, to be burned at dusk. A sergeant is coming for one of them."
+  },
+  "modules": [
+    {
+      "id": "strawking",
+      "bundle": "../adventures/strawking/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

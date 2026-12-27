@@ -1,0 +1,249 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── The bell ────────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT bell_rings when reignOn() and watch(clock) >= bellAt(party) and within(party, country)
+*Elis Garner strikes the dusk bell. He strikes it slowly, nine times, and a tenth for luck, and after the last the sound goes on a while over the beck, and the whole parish stops where it is and takes its hat off. You find you are lighter by a crown's weight. You are still wearing the crown.*
+*Marged Hesp says, 'That's the King done.' It is gentle, and it is not a question. Then Nanthaver turns for the long barn as one animal, and you are taken along, and put in the chair at the head.*
+(bellRung) (party to barn) (learn barn_open)
+---
+EVENT bean_left when bellRung(party) and holding(party, edict_bean) and not unspent(party)
+*Marged Hesp holds her hand out under yours, and has back the beans you did not use.*
+(unspent)
+---
+EVENT dusk_nest once when bellRung(party) and mareYear() and efaCame(party) and not nestSettled() and at(party, barn)
+*Efa Llewer has the lock-up opened herself, and walks Nest Tudwal across to the barn, and gives her the end of the bench. 'I'll not have her dragged down a road the village has to watch,' she says. 'She walks out with the rest, behind the Guard, and I behind her. When the straw's burned, I'll take her on.' She does not look at anyone. 'If there's a thing to be said, it wants saying between here and there.'*
+---
+EVENT dusk_sleeps once when bellRung(party) and efaAsleep(party) and at(party, barn)
+*The bell has gone over the green and has not woken the sergeant. She has slid down on the bench and has her cheek on her glove, and a child has put a sprig of rowan in her hair.*
+---
+EVENT dusk_fled once when bellRung(party) and nestFled(party) and not efaAsleep(party) and at(party, barn)
+*Efa Llewer has found the stall in the manor stable with nobody in it. She stands in the barn door for some time. 'I'm to keep the peace until the knots are burned,' she says, to nobody. 'I wasn't told to keep still. I'll have my own horse put to.'*
+---
+EVENT dusk_wren once when bellRung(party) and raceYear() and wrenHere() and at(party, barn)
+*A girl in a borrowed cloak stands in the doorway, and then comes in, and sits where she was put.*
+---
+// ── The Saying: anything, to the King's face ────────────────────────────────────────────────────────────────────────
+SITUATION saying at barn
+> [id hear_them] [when sayingOn() and not heardOut(party)] Hear what Nanthaver has to say to you
+*Nobody says anything. It goes on for long enough that somebody's child asks if that was it. Then an old man stands up at the back, holding the table, and it turns out that the whole barn had only been waiting for one of them to be first.*
+(20 minutes) (heardOut)
+> [id ring_out] [when sayingOn() and heardOut(party)] Ring out the Saying
+*Marged Hesp puts a bell in your hand, a dull brass thing with a crack, and you ring it. It is not a good bell. The whole barn stands, and for a moment nobody is anyone's King.*
+MARGED. That's it, then. Out by the road, Majesty. And don't look round, they hate it.
+*In the doorway the three of the Straw Guard are lighting their lanterns.*
+(10 minutes) (saidOut) (learn stone_called)
+> [id walk_out] [when walkOn()] Walk out behind the Straw Guard to the Burning Stone
+*They go in front, in their plaited faces, at the pace of a man carrying a full pail. You are not to look round. You can hear, behind you, how many of them there are.*
+(20 minutes) (party to stone)
+---
+EVENT say_bean once when heardOut(party) and sayingOn() and unspent(party)
+*'You'd a bean left,' says the old man, to your face. 'I counted. I've a roof wants doing. I'd have had that bean for a roof.'*
+---
+EVENT say_table once when heardOut(party) and sayingOn() and tabled(party)
+*'I sat next to my brother today,' a man with a carter's neck tells you. 'First time since our father's will. He still chews.'*
+---
+EVENT say_plain once when heardOut(party) and sayingOn() and plainDay(party)
+*A woman says that until this morning she had a sister. She says that you will be gone tomorrow, and she will be going past her sister's door with a basket.*
+---
+EVENT say_masks once when heardOut(party) and sayingOn() and masked(party)
+*A heron stands up, and takes its head off, and is the carpenter. 'I said a thing to my wife this afternoon in that,' he says to you. 'And she said a thing back, in the bear. We've neither of us mentioned it.'*
+---
+EVENT say_late once when heardOut(party) and sayingOn() and bellLate(party)
+*A man whose supper is at six tells you that it is past eight.*
+---
+EVENT say_ears once when heardOut(party) and sayingOn() and foolDone(party) and cadwySoft(party)
+*'She would have laughed,' says Cadwy Mabbot, to your face. He has the ears in his lap. 'I should like you to know that. She would have had to go outside.'*
+---
+EVENT say_fool once when heardOut(party) and sayingOn() and foolDone(party) and cadwyShamed(party)
+*The steward stands up. 'My wife asked that of me for thirty years,' says Cadwy Mabbot, to your face. 'It was hers to ask.' He sits down, and it is some time before anybody else gets up.*
+---
+EVENT say_lockup once when heardOut(party) and sayingOn() and nestOut(party)
+*Somebody's grandmother says that it was a good door to open. She says that she had been past it every day since Monday with a covered dish, and it was a stranger who said it.*
+---
+EVENT say_ass once when heardOut(party) and sayingOn() and asHead(party)
+*One of the privates in grey says that he has served four years under the sergeant, and today was the first he had heard of her.*
+---
+EVENT say_serve once when heardOut(party) and sayingOn() and served(party)
+*'I've got his chain,' a child tells you. 'It's on the tree. Is it mine?' Nobody seems to know.*
+---
+EVENT say_boy once when heardOut(party) and sayingOn() and boyHeard(party)
+*'I never knew that it had an end,' says the smith. He says it to you, since he may say anything to you.*
+---
+SITUATION marged-feast with marged
+> [id f_marged] [if you know tinker_decree] [when sayingOn() and heardOut(party) and not margedSpoke(party) and (not raceYear() or amosSpoke(party))] Ask Marged to say what she told you
+*She gets up from the bench, which takes some time, and the barn waits for her.*
+MARGED. I picked the tinker. I have picked every King since. I told each of them there was bread in the barn, and if he didn't ask me I said nothing of the other half, because nobody had used it, and I was afraid of what they would hear.
+*She looks down the length of the table, and then, with some difficulty, at the chair you are in.*
+MARGED. Next year the King is told at the gate. What the day is for. And I will stand where the King can see me.
+(margedSpoke)
+---
+EVENT race_mended when saidOut(party) and raceYear() and not wrenExposed(party) and (wrenSpoke(party) or amosSpoke(party) and wrenHere()) and not raceMended(party)
+*At the foot of the table, Amos Harrowgate has moved up the bench, which is not a great distance. Wren Vesey sits at the other end of it with her boots off under the table. They have not spoken. A pie has been between them for some time, and nobody has touched it, and now somebody has.*
+(raceMended) (Increase mended() by 1.)
+---
+EVENT race_thaw once when saidOut(party) and raceYear() and tabled(party) and not wrenExposed(party) and not wrenSpoke(party) and not amosSpoke(party)
+*The Harrowgate and the Vesey have sat at one table for the length of a feast, and looked at their plates. It is no sort of peace. But it is the first time in six years that a Vesey has sat in the sight of Amos Harrowgate and he has not stood up.*
+---
+// ── The Burning Stone ───────────────────────────────────────────────────────────────────────────────────────────────
+SITUATION stone-scene at stone
+[id stone_black] *The Burning Stone leans at the parish edge, a black thing the height of a man, with the Dun Rì road going past it into the dark. A hundred years of Upturn fires have glazed one side of it like a pot.*
+[id stone_asked] [when laidOut(party) and not over()] *Marged Hesp stands by with a knot of straw in each hand, and holds them up so that they may be seen to be knots, and not straw. 'It's yours to say,' she says. 'Burn them, as it's done, and that's the peace done with them. Or don't. Nobody's been asked in my time.'*
+---
+EVENT procession once when at(party, stone) and walkOn()
+*They have come out behind you, a hundred people with lanterns and the three of the Straw Guard in their plaited faces, walking as slowly as a village can walk when it is carrying nothing it can name.*
+---
+EVENT knot_lady_tied when at(party, stone) and walkOn() and cadwySoft(party) and not cadwyTied(party)
+*Cadwy Mabbot comes forward without being asked, with an apron-string in his hand, and ties the Lady's knot himself, badly, with the wrong hand, in the loop at the front of the crown. He ties it with the face of a man doing a very difficult sum, and says nothing, and steps back. Marged Hesp finds a thing in her eye.*
+(cadwyTied) (Increase mended() by 1.)
+---
+EVENT knot_lady_open once when at(party, stone) and walkOn() and not cadwySoft(party)
+*The Lady's loop hangs open at the front of the crown. Nobody mentions it. Cadwy Mabbot stands at the back of the crowd, very straight, looking at the Stone.*
+---
+SITUATION the-stone at stone
+> [id lay_out] [when walkOn() and not laidOut(party)] Stand while the Guard take the knots off your cloak
+*They are three men in plaited faces, and they do it as one undoes a child's coat. As each knot comes off, it is held up to the lanterns, and the parish looks round for whose it is.*
+(10 minutes) (laidOut)
+> [id burn_knots] [when laidOut(party) and not over()] Burn the knots as it is done
+*The Guard lay the knots on the black side of the Stone. A boy puts a taper to them. The straw goes up in a rush that is mostly smoke, and the smoke goes up straight into the dark, and the whole parish says a word together that you do not catch, and takes a breath, and lets it out.*
+(10 minutes) (burned)
+> [id return_knots] [when laidOut(party) and not over()] Untie each knot and give it back to its house
+*It takes a long time. Each knot is undone with fingers, in the lantern-light, and the straw put into somebody's hands: a handful to the steward, and a handful to every house that tied one. Nobody says what it is. Nobody has to. They stand holding it. A boy says, 'Do we burn it ourselves?' and Marged Hesp says, 'You do what you like with it. It's yours.'*
+(30 minutes) (givenBack)
+---
+EVENT stone_sisters once when laidOut(party) and wallYear() and sistersSpoke(party)
+*Lowri and Anwen Moelwyn have walked out together, under one shawl, saying nothing, which seems to be a great deal of what they have to say.*
+---
+EVENT stone_sisters_not once when laidOut(party) and wallYear() and not sistersSpoke(party)
+*Two women stand at opposite ends of the crowd. Between them, as in a hymn, the village has left an aisle.*
+---
+EVENT stone_boy_gone once when laidOut(party) and tinYear() and daiYielded(party)
+*Ifor Penrose has a pack on his back and a harp on his front with the rag off it. His father has come out as far as the last lantern and not one pace beyond. Dai Penrose lifts his hand, and then, having rehearsed it for eleven years, says: 'Tell her I mended the stair.' The boy says that he will tell her. Then he cries.*
+---
+EVENT stone_boy_stays once when laidOut(party) and tinYear() and not daiYielded(party)
+*Ifor Penrose stands at the edge of the lantern-light with the harp in its rag and the face of someone who has understood that he will be asked again next year. His father does not look round.*
+---
+EVENT stone_race once when laidOut(party) and raceYear() and raceMended(party)
+*Amos Harrowgate has walked out on the left of the road and Wren Vesey on the right of it, with the width of the road between them, which is less than it was.*
+---
+EVENT stone_race_ran once when laidOut(party) and raceYear() and wrenExposed(party)
+*Amos Harrowgate has not come out to the Stone. He went the other way from the barn, down the pond path, with a lantern. Nobody comes up for his knot.*
+---
+EVENT stone_race_not once when laidOut(party) and raceYear() and not raceMended(party) and not wrenExposed(party)
+*Amos Harrowgate's knot is so small that the Guard have to look for it twice. When they hold it up he nods, and nobody near him moves any nearer.*
+---
+EVENT stone_nest_free once when laidOut(party) and nestFreeLegal()
+*Nest Tudwal has come out with the village, and not under any arm. At the back of the crowd Eurig Mabbot is leading a grey mare on a halter, very slowly, as though it had been a bad idea, and Nest, without turning round, puts back her hand, and he puts the halter in it.*
+---
+EVENT stone_nest_gone once when laidOut(party) and mareYear() and nestGone()
+*There is no Nest Tudwal at the Stone. Somewhere in the dark of the fell a grey mare is going at a walk, with her rider's head down, and a village that will never say which of its people shut the stable door on the wrong side.*
+---
+EVENT stone_nest_held once when laidOut(party) and mareYear() and not nestSettled()
+*Nest Tudwal stands beside the sergeant's bay with her hands in front of her, not tied. Efa Llewer has not tied them. Nest is looking at the Dun Rì road with the polite attention of someone being shown a house she is thinking of declining.*
+---
+EVENT stone_nest_caught once when laidOut(party) and nestCaught(party)
+*Efa Llewer is at the Stone before you, having come down off the fell at a trot with a grey mare on a led rein and a young woman in front of her in the saddle, upright, not speaking. There is frost on the sergeant's lashes. 'It rang on the whole hill,' says Efa. 'A deaf man could have followed her.'*
+---
+EVENT stone_kit_sworn once when laidOut(party) and kitSworn(party)
+*Kit Yelland is at the back of the crowd, in the open, under the whole of the sky, and cannot stop looking at it. The miller is standing next to him. Nobody asks whose knot has the flour on it.*
+---
+EVENT stone_kit_marches once when laidOut(party) and kitMarches(party)
+*Kit Yelland stands in the road between two privates. The Stone is the first halt out of Nanthaver. Hannah Thackwray has a strap over her shoulder, and is looking at the knots, as everybody is.*
+---
+EVENT stone_kit_taken once when laidOut(party) and kitTaken(party)
+*There is no sergeant at the Stone. She went by the north road in the afternoon, with a cart. Ismay Skene has come out, and stands where you can see her.*
+---
+EVENT stone_kit_hare once when laidOut(party) and kitEscaped(party)
+*Hannah Thackwray has come out with the tally-board, and counts the parish by lantern-light, twice, and is one short both times.*
+---
+EVENT stone_kit_civil once when laidOut(party) and drumYear() and not kitFate() and reeveRecants(party)
+*Hannah Thackwray has come out with her hands behind her, and has left the tally-board at the inn. Back across the dark fields somebody is playing a roll on a sack, and the whole parish begins to talk about the weather.*
+---
+EVENT stone_kit_waits once when laidOut(party) and drumYear() and not kitFate() and not reeveRecants(party)
+*There is no sergeant at the Stone. She is at the mill door with her two privates and her eyes on this hill, waiting for the smoke. Back across the dark fields, so soft it could be rain, somebody is playing a roll on a sack.*
+---
+// ── What the burning ends, and what it does not where nothing is burned ─────────────────────────────────────────────
+EVENT nest_goes when burned(party) and mareYear() and not nestFreeLegal() and not nestGone() and not nestTaken(party)
+*Efa Llewer waits until the last of the straw is out. Then she stands up and puts on her gloves, one finger at a time.*
+(nestTaken) (nest is taken from stone) (efa is taken from stone)
+---
+EVENT nest_stays when givenBack(party) and mareYear() and not nestFreeLegal() and not nestGone() and not nestKept(party)
+*'They're not burned,' says Efa Llewer, after a time. Marged Hesp says that they are not. 'Then the peace holds.' It does, says Marged. 'Until when?' Marged looks round at the lanterns, and at all the hands with straw in them. 'Until somebody burns one,' she says. Efa Llewer puts on her gloves, one finger at a time. She gets up on the bay alone.*
+(nestKept) (efa is taken from stone)
+---
+EVENT kit_twenty when burned(party) and kitMarches(party) and not kitFlogged(party)
+*When the last of the straw is out Hannah Thackwray takes the strap off her shoulder. She does it there, in the road, in front of the parish, because she said that it would be at the first halt. It is twenty. He counts them aloud, in time. Ismay Skene does not look at him. She looks at you.*
+(kitFlogged) (Assert soured(ismay, party).)
+---
+EVENT kit_second once when givenBack(party) and kitMarches(party)
+*Hannah Thackwray looks at the straw in the miller's hands, and at the strap. 'They are not burned,' she says. Marged Hesp says that they are not. 'Then it is the second halt,' says Thackwray, 'and I have not said where that is.'*
+---
+EVENT kit_stops when burned(party) and drumYear() and not kitFate() and not reeveRecants(party)
+*Across the dark fields the roll of a drum stops half through a bar, and that is all that is heard.*
+(kitFound) (kit is taken from loft)
+---
+EVENT kit_plays when at(party, stone) and decided() and drumYear() and not kitFate()
+*The roll on the sack goes on. The sergeant can be heard not hearing it from here.*
+(kitHid)
+---
+EVENT purse when decided() and not pursed(party)
+*Marged Hesp lifts the crown off you with both hands, as one lifts a lid. She gives you a purse and a loaf and tells you not to come back this side of the year, and then, because it is a night when rules are not entirely rules, she says it in a voice that means the opposite.*
+(pursed) (+20 gold) (+2 rations)
+---
+// A King who is not there: gone out of the country with the crown on, or never come to the Stone by midnight.
+EVENT walked_off when tied(party) and not over() and watch(clock) >= bellAt(party) + 30
+(walkedOff)
+---
+EVENT walked_nest when walkedOff(party) and mareYear() and not nestSettled() and not nestTaken(party)
+(nestTaken)
+---
+EVENT walked_kit when walkedOff(party) and drumYear() and not kitFate()
+(kitFound) (kit is taken from loft)
+---
+// ── Endings ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING e_supper: Supper at the Manor when decided() and nestFreeLegal() and cadwyTied(party) and mended() >= 3
+*There is nothing much to carry: most of it was put down on the way. In the steward's hall a lamp is lit that has not been lit since March, and an apron has been taken off a chair. The manor sits down to supper with a horse-dealer's daughter at one end and a pair of straw ears on the dresser. Nobody looks at the empty place. Everybody leaves it. Efa Llewer has dined, and ridden home by the river road, and tells the Reeve that on Upturn the paper is generally torn.*
+---
+ENDING e_smoke: The Smoke Goes Up when burned(party) and nestFreeLegal() and not (cadwyTied(party) and mended() >= 3)
+*The troubles go up as they have always gone up, in a column, into the dark. What was carried is not mended. It is carried off, and the parish feels clean in the way of a village that has had its chimneys swept: and on Thursday the quarrels are in the street again, with their coats on.*
+*Nest Tudwal sleeps in her own bed. The mare is in her own stall, with her own halter. It is something. You have a purse and a loaf, and it is what the day was for, and it is not very much.*
+---
+ENDING e_returned: What Was Given Back when givenBack(party) and nestFreeLegal() and not (cadwyTied(party) and mended() >= 3)
+*Nobody in Nanthaver has ever had their trouble handed back to them at the parish boundary. It is a very difficult thing to carry home. They carry it home, all the same, in pieces and in silence, up the long road under the lanterns, and some of them set it down on a doorstep on the way, and some of them are seen to pick it up again.*
+*Nest Tudwal walks with them, and Eurig Mabbot leads the grey mare. It is a bad year. It is the first one in memory when anyone has known why. Marged Hesp bakes, the week after, a cake with no bean in it, and nobody can say what it is for.*
+---
+ENDING e_gone: The Grey Mare when decided() and mareYear() and nestGone()
+*They say in Nanthaver that the mare was never stolen, and that the lock-up was never locked, and that a sergeant was seen on Upturn night, standing in a hat with rowan in it, looking up the fell where there was nothing to look at. Nest Tudwal is in a valley three days north, with a grey mare under a different name and a story about a farm. She will not be hanged. She will not be home.*
+---
+ENDING e_taken: By Thursday when nestTaken(party) and burned(party)
+*The knots go up, and with them a year's trouble that is, for the first time in anyone's memory, a person: she walks beside a sergeant with a lantern, not bound, upright, down the Dun Rì road in the dark. Efa Llewer leads the bay. At the first bend Nest Tudwal turns her head, and looks back along the road at the green, which is a very small thing, now, with its fire lit, and a straw chair left out on the Moot Stone.*
+*The village goes home to its supper. The troubles went with the smoke, as they should. There is a good deal of room at the table.*
+---
+ENDING e_kept: Until Somebody Burns One when nestKept(party) and givenBack(party)
+*There is a handful of straw in every house in Nanthaver, in a jug, or behind the clock, or in the till. Nobody can be hit there, or sued, or locked up, and nobody can put their trouble on the fire, for as long as Nest Tudwal is to go on not being hanged. She can walk as far as the milestone.*
+*It is a great nuisance. The Reeve of Dun Rì sends to ask when the knots will be burned, and is told that it has been very damp.*
+---
+ENDING e_sworn: An Ass Swears when kitSworn(party) and decided()
+*Kit Yelland marches in the morning, in the middle of the column, with a drum that Ismay bought from a carter at midnight, and plays it all the way to the Calx. Thackwray's company does not break step. In the Ass's head, in a barn in Nanthaver, in front of the whole village, a sergeant said what she meant. It is the best thing she has ever done and she tells nobody.*
+---
+ENDING e_escaped: A Hare on the Hill Road when kitEscaped(party) and decided()
+*He will be at Farrowby by morning, with his own face on, at the door of an aunt who thinks he is in the army. Thackwray counts her company at dawn and is one short, and writes it down, and sighs. You are not asked to account for a hare.*
+---
+ENDING e_marches: Twenty at the First Halt when kitMarches(party) and decided()
+*He is on his feet for the next halt, and the one after it. He drums them out of the Calx country into the grey line of the Ash, and he is alive, and he has his drum. Ismay Skene will never forgive you, and has sent a loaf down to the Stone.*
+---
+ENDING e_tally: A Tally Under the Fifth when kitTaken(party) and decided()
+*They took him out of the loft in his stockings, with the sticks still in his hand. The colonel is awake that week. Ismay Skene stands at the door of her mill and does not look at the road, and when you pass she does not look at you either. The Ash is one more in its count. It is not a good day for the King of Nanthaver.*
+---
+ENDING e_found: Found at Dusk when kitFound(party) and burned(party)
+*She finds him in the loft, and he does not run. They take him in the dark by the north road, drumming him out of the village, because he asked them to. The day was the King's. The night was the muster's. You did what a King does, and a stranger, and it was over by supper.*
+---
+ENDING e_hid: A Village That Was Very Civil when kitHid(party) and decided()
+*The sergeant goes out of Nanthaver at dawn by the north road with her board, short one. Kit Yelland does not leave the loft that winter. Thackwray's column goes on to the Calx without him, and the drum it has is not a good one. Ismay carries up his bread, and carries down his sticks to be mended. Nanthaver knows. It will have to know, now, for a long time.*
+---
+ENDING e_passed: Gone By when refused(party)
+*The road goes by Nanthaver, as roads go by things. There is a silence behind you on the green, and then, after a time, some clapping. It is a ladle. They have crowned a ladle, and it is not much of a day.*
+---
+ENDING e_walked: The King Goes Off With the Crown On when walkedOff(party)
+*They wait at the Burning Stone until the lanterns are low. Nobody has gone off in it before, and there is no custom for it. In the end Marged Hesp takes a handful of straw out of the hedge and burns that, and calls it the year's trouble, and nobody looks at anybody all the way home.*

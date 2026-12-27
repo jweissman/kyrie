@@ -1,0 +1,18 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_ladle_old when refused(party) and not stale(word_ladle)
+(Assert stale(word_ladle).)
+---
+EVENT word_walked_old when walkedOff(party) and not stale(word_walked)
+(Assert stale(word_walked).)
+---
+EVENT word_given_old when givenBack(party) and not stale(word_given)
+(Assert stale(word_given).)
+---
+EVENT word_taken_old when over() and (nestTaken(party) or kitTaken(party) or kitFound(party)) and not stale(word_taken)
+(Assert stale(word_taken).)

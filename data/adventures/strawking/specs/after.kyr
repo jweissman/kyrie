@@ -1,0 +1,49 @@
+// The mornings after: what Nanthaver keeps of the day, in a world that goes on past it.
+Module strawking_after "The Straw King of Nanthaver, the mornings after" {
+  Spec sleeps "a stranger who comes late in the day sleeps by the oven, and is crowned in the morning" seed a in "after.campaign.json" {
+    Play "=day 1 15:00", "^To Nanthaver green".
+    Expect no choice "Take the last slice".
+    Play "Talk to Marged". Expect told "the bean will keep till morning".
+    Play "Sleep by Marged Hesp's oven".
+    Expect hour(clock) == 6 and day(clock) == 2.
+    Play "Take the last slice". Expect crowned(party).
+  }
+
+  Spec milestone "Nest Tudwal walks as far as the milestone, and no house has burned its straw" seed a in "after.campaign.json" {
+    Given measure rider() = 1.
+    Play crown, dusk, stone, "Untie each knot", "=until homeAgain(party)", ">road", "Talk to Nest".
+    Expect at(nest, road) and nestKept(party) and at(eurig, stable) and not at(efa, green).
+    Expect told "I come as far as this".
+  }
+
+  Spec letters "the smith's boy has gone to Dun Rì, and the smith is learning an R" seed a in "after.campaign.json" {
+    Given measure rider() = 1. Given measure spared() = 1.
+    Play crown, tin, dusk, stone, "Burn the knots", "=until homeAgain(party)", ">forge", "Talk to Dai".
+    Expect told "That's an R". Expect at(dai, forge) and not at(ifor, forge).
+  }
+
+  Spec flogged "the miller has not forgiven the King who gave her brother up, and the drummer has gone" seed a in "after.campaign.json" {
+    Given measure rider() = 2.
+    Play crown, drumHeard, sergeant, ass, sergeantTruth, kitHears, "Walk Kit down to the sergeant", dusk, stone, "Burn the knots", "=until homeAgain(party)", ">floor", "Talk to Ismay".
+    Expect told "I'd not forgive you again".
+    Expect soured(ismay, party) and not at(kit, loft) and not at(thackwray, inn).
+  }
+
+  Spec trough "a Vesey sits on the edge of the trough in the sight of Amos Harrowgate's door" seed a in "after.campaign.json" {
+    Given measure spared() = 3.
+    Play crown, amos, wren, wrenComes, dusk, hear, "Ask Wren to say what she told you", ring, "Stand while the Guard", "Burn the knots", "=until homeAgain(party)", ">lane", "Talk to Wren".
+    Expect at(wren, lane) and at(amos, lane). Expect told "It's only a pump".
+  }
+
+  Spec witness "Marged Hesp is asked to Dun Rì with a loaf, and one bean in it" seed a in "after.campaign.json" {
+    Play crown, dusk, stone, "Burn the knots", "=until homeAgain(party)", ">green", "Ask Marged about the letter".
+    Expect knows(party, seat_witness).
+  }
+
+  Spec walked "a King who goes to sleep in the crown is a King nobody walked out" seed a in "after.campaign.json" {
+    Given measure rider() = 1.
+    Play crown, dusk, "=until over()".
+    Expect walkedOff(party) and reached(e_walked) and nestTaken(party) and not holding(party, edict_bean).
+    Play "=until homeAgain(party)". Expect not at(nest, lockup) and not at(nest, barn).
+  }
+}

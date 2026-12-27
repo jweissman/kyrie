@@ -1,0 +1,61 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── Cadwy Mabbot, who has kept the form of the day ──────────────────────────────────────────────────────────────────
+SITUATION manor-scene at manor
+[id manor_chair] [when not cadwyTied(party)] *A long hall, very clean. A chair by the cold hearth has a woman's apron folded over its back, and nobody has sat in it.*
+[id manor_lamp] [when cadwyTied(party)] *A long hall, very clean, with a fire in it. There is a lamp lit on the dresser beside a pair of straw ears, and the apron has been taken off the chair.*
+---
+PERSON cadwy: Cadwy Mabbot, at manor
+Role "the steward of Nanthaver". Ancestry human. Peaceable. Manner proud. Pronouns he.
+*A very tidy man in a black coat straightens his cuffs, and rehearses something under his breath.*
+CADWY MABBOT. You will wish to keep to the form of the day. I have kept it twenty-six years. Nothing is to be broken, nobody is to be wet, and the Edicts are to be sensible.
+Greets "A very tidy man in a black coat has straw on his sleeve, and has not brushed it off. 'Cadwy Mabbot,' he says. 'I am the steward here. I am told I was very good in the ears.'" when over() and cadwyTied(party).
+Greets "'The day is over,' says a very tidy man in a black coat. 'The form of it was kept.' He is Cadwy Mabbot, the steward, and he does not ask you to sit." when over().
+Greets again "'I hung them on the dresser,' says Cadwy Mabbot, of the ears. 'She would have said that was where they went.'" when over() and cadwyTied(party).
+Greets again "'The form of the day was kept,' says Cadwy Mabbot. He shuts the door himself." when over().
+Greets again "Cadwy Mabbot has a straw ear in each hand, and does not seem to know who gave them to him." when reignOn() and cadwySoft(party) and foolDone(party).
+Greets again "'Majesty,' says Cadwy Mabbot, to a point a little beside your head." when not over().
+AGAIN:
+*Cadwy Mabbot straightens a thing that was already straight.*
+---
+SCENE cadwy-talk with cadwy when reignOn()
+> [id c_nest] [once] [if you know knot_mare] Ask Cadwy about the mare
+CADWY. A gift is a gift to a house. The house changed. The mare is the manor's, and she was taken from its stable, at night, by a person who knew the latch. I will not discuss the person.
+*He aligns the edge of one cuff with the edge of the other.*
+CADWY. It is not vindictiveness. If a thing is given and taken back at will, there is nothing in the parish that is anybody's.
+> [id c_hall] [once] [when at(cadwy, manor)] Ask Cadwy about the chair by the hearth
+*He does not look at it. It is an achievement, how he does not.*
+CADWY. It is a chair.
+*He waits for you to find something else to ask.*
+> [id c_plain] [once] [when plainDay(party)] [unless cadwySoft] Ask Cadwy, under the Edict, what he is carrying
+CADWY. She died in March. I have been very orderly since. I put the apron on the chair so I would not have to put it anywhere else. I did not want the Lady's knot tied by a stranger, so I did not allow it to be tied by anyone, and I did not hang the ears.
+*He stops. He puts his hand flat against his coat.*
+CADWY. I am saying it because I am obliged to. I wish that to be understood.
+(cadwySoft) (learn gwen_joke)
+> [id c_green] [once] [when mareYear() and cadwySoft(party) and efaHere() and at(cadwy, manor) and not nestSettled()] Ask Cadwy to come to the green and say it to the sergeant
+*He looks at the apron, and then, with an effort, at you.*
+CADWY. I swore it on Monday. I was right, on Monday. I took a girl's horse back into my stable because it was a thing I could do. I do not know what I am now.
+*He takes his hat from the peg.*
+(cadwy to green)
+---
+SITUATION unswear with cadwy
+> [id c_unswear] [when (reignOn() or sayingOn()) and cadwySoft(party) and at(efa, site) and efaHere() and not nestSettled()] Ask Cadwy to unswear the complaint before Efa
+*Efa Llewer stands. Cadwy Mabbot takes off his hat, and holds it in front of him, and says it to the whole parish, as he would have wished it said of him: that the mare Pibyn was given, and wrongly taken back, and that the girl is no thief, and the steward has been mistaken, and asks the parish's pardon and the sergeant's. Nobody says a word. Efa Llewer takes the paper out of her glove and tears it across, once, and again, and puts the pieces in his hat.*
+EFA. I'll have my dinner, then.
+(10 minutes) (cadwyWithdrew) (Assert at(nest, site).) (Increase mended() by 1.)
+---
+SITUATION c-gwen with cadwy
+> [id c_gwen] [if you know gwen_joke] [when reignOn() and not plainDay(party) and not cadwySoft(party) and not cadwyShamed(party)] Ask Cadwy about the ears
+*You say what Marged told you. For a moment the steward's face is perfectly still.*
+CADWY. Marged Hesp should not talk so freely.
+*Then, as if each word cost him a stair:*
+CADWY. She said it every year. I said the day should be kept in order, because if it were not, it would all come apart. She said, Cadwy, it is meant to come apart. That's what it's for.
+*He looks, at last, at you.*
+CADWY. I would like it very much if you would not say anything else.
+(check persuasion fair) (cadwySoft)
+OTHERWISE:
+CADWY. I think the day has been long enough for this.
+*He turns his back. It is not a cold back, but it is a back.*
+(cadwyShamed)

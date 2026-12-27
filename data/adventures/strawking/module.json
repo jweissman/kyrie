@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "cake.scene",
+    "edicts.scene",
+    "manor.scene",
+    "mare.scene",
+    "drum.scene",
+    "houses.scene",
+    "dusk.scene",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}
