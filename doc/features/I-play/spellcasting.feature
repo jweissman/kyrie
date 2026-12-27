@@ -389,6 +389,26 @@ Feature: Spellcasting
     In: high magic of the two spellbooks
     Test: banishes only timed summons in the chosen rank, counting even a creature that saves
 
+  Scenario: Gate can call a company of archons for immediate service
+    Spec: test/high-magic.test.ts
+    In: calling and wishes
+    Test: calls a chosen kind through the same Gate for one slot and 1000 spare XP
+
+  Scenario: A wish can duplicate a spell beyond the caster's lessons
+    Spec: test/high-magic.test.ts
+    In: calling and wishes
+    Test: duplicates a spell without learning it and pays the wish price and save DC
+
+  Scenario: A symbol stays in its rank after the first death
+    Spec: test/spell-areas.test.ts
+    In: spells that stay in a battle zone
+    Test: keeps the symbol over a fallen foe and spends only its remaining hit points on new arrivals
+
+  Scenario: A traveller can return from the Ethereal Plane
+    Spec: test/high-magic.test.ts
+    In: the two sides of the veil
+    Test: separates attacks, lets force reach a visible traveller and offers a return
+
   Scenario: A gate crosses planes
     Spec: test/field-magic.test.ts
     In: travel by a prepared spell

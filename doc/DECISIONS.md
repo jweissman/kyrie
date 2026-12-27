@@ -2922,6 +2922,13 @@ change. A test of an adaptation proves only the play it exercises.
 
 Source: asks/2026-12-26-high-arcane.md. Adds to: DR-022. Capability: I-play/spellcasting.feature.
 
+### DR-492 · Check each use of high magic against the source · 2026-12-27 · active
+
+A second use of a spell belongs to the same lesson. Gate is the first case. Check both
+travel and calling, including the different costs, before treating the comparison as complete.
+
+Source: asks/2026-12-27-gate.md. Adds to: DR-491. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

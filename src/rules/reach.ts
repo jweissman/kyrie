@@ -6,7 +6,10 @@ import { Targeting } from './targeting';
 // whoever asks of ability after ability (FightOptions).
 export class Reach {
   private readonly known = new Map<Target, Fighter[]>();
-  constructor(readonly actor: Fighter, readonly fighters: Fighter[]) {}
+  readonly divided: boolean;
+  constructor(readonly actor: Fighter, readonly fighters: Fighter[]) {
+    this.divided = fighters.some(Targeting.ethereal);
+  }
   of(target: Target): Fighter[] {
     let whom = this.known.get(target);
     if (!whom) { this.known.set(target, whom = Targeting.candidates(target, this.actor, this.fighters)); }

@@ -1,6 +1,7 @@
 import type { EffectContext } from '../effect-context';
 import type { Expressions } from './expressions';
 import { Effecting } from './effecting';
+import { Targeting } from './targeting';
 import { Positions } from './positions';
 import type { Area, Effect } from 'kyr-lang';
 import type { Fighter } from '../model';
@@ -44,7 +45,7 @@ export class Volley {
     context: EffectContext, strike: (effect: Effect, target: Fighter) => boolean) {
     const aim = context.aim!.at;
     const caught = Positions.caught(actor, aim, 'burst', context.fighters)
-      .filter(f => !Effecting.given.modifiers(f).untargetable);
+      .filter(f => Targeting.reaches(actor, f) && !Effecting.given.modifiers(f).untargetable);
     const primary = caught.find(f => f.id === aim);
     const shots = context.expressions!.amount(count, Effecting.given.context(actor, context.castingLevel));
     const direct = { ...blast };

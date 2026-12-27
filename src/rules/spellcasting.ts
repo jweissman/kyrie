@@ -1,3 +1,4 @@
+import { SpellModes } from './spell-modes';
 import { Metamagic } from './metamagic';
 import { Creation } from './creation';
 import { Fighting } from './fighting';
@@ -8,7 +9,8 @@ import { DailyUses, type Daily } from './daily-uses';
 
 // What a caster carries for spells: slots by spell level, the spell prepared in each, and which are still ready.
 // innate: a creature's own powers by its kind (a ghoul's paralysing touch, a vampire's drain), cast without slots.
-interface Caster { slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
+interface Caster { experience?: number;
+  slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
   level?: number; daily?: Daily; channel?: { spell: string; remaining: number } }
 interface Spell { id?: string; cost?: number; spell?: { level: number }; uses?: number }
 
@@ -91,24 +93,29 @@ export class Spellcasting {
   // How many casts of a spell the ready slots allow: those of its level or higher.
   static casts(caster: Caster, ability: Spell): number {
     if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
-    return (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1)).reduce((n, r) => n + r.length, 0);
+    const slots = (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1));
+    return Math.min(SpellModes.available(caster, ability.id), slots.reduce((n, r) => n + r.length, 0));
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
   static affordable(caster: Caster, ability: Spell): boolean {
     if (caster.channel && caster.channel.spell === ability.id) { return true; }
+    if (!SpellModes.available(caster, ability.id)) { return false; }
     if (!DailyUses.ready(caster, ability)) { return false; }
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
     if (ability.spell) { return !this.needsSlot(ability) || this.slotFor(caster, ability) !== undefined; }
     return (ability.cost ?? 0) <= caster.mana;
   }
   static spend(caster: Caster, ability: Spell) {
+    if (!SpellModes.available(caster, ability.id)) { throw new Error('Insufficient experience or caster level'); }
     DailyUses.spend(caster, ability);
     if (!ability.spell) { caster.mana -= ability.cost ?? 0; return; }
     if (!this.needsSlot(ability) || caster.innate?.includes(ability.id ?? '')) { return; }
     const i = this.slotFor(caster, ability);
     if (i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
-    // The slot that named it, where one of that level did; else the first ready.
+    const xp = SpellModes.price(ability.id);
+    if (xp) { caster.experience! -= xp; }
+    // The slot that named it, where one of that level did. Otherwise take the first ready.
     const ready = caster.ready![i]!, named = ready.indexOf(Metamagic.original(ability.id!));
     ready.splice(named < 0 ? 0 : named, 1);
     caster.slots![i] = caster.ready![i]!.length;

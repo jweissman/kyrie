@@ -1,4 +1,5 @@
 import { FightStakes } from './fight-stakes'; import { Odds } from './odds'; import { FightPace } from './fight-pace';
+import { SpellModes } from '../rules/spell-modes';
 import { Metamagic } from '../rules/metamagic'; import { ChoiceKind } from './choice-kind';
 import type { Act, CombatScreen, ExitRow, ItemRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Kindling } from './kindling'; import { Marks } from './marks';
@@ -424,7 +425,7 @@ export class ChoiceList {
   private static ability(a: CombatScreen['abilities'][number], c: CombatScreen): Choice {
     const tone: Tone = a.spell ? 'spell' : 'ability';
     // A levelled spell says how many castings are ready; a cantrip, that it is free.
-    const cost = Metamagic.form(a.id) ? a.price : a.spell && a.spell.level > 0 ? `${a.spell.ready} ready`
+    const cost = Metamagic.form(a.id) || SpellModes.price(a.id) ? a.price : a.spell && a.spell.level > 0 ? `${a.spell.ready} ready`
       : a.carried === 1 ? 'the last' : a.carried ? `${a.carried} carried` : a.price;
     // Withdrawing ends the fight for all, a call to yield (Parley) if they yield, each said with how likely (sure, now,
     // as a fight comes at the company); what a technique does besides a blow, and when again (MechanicsText.gist).

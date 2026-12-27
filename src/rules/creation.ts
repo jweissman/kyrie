@@ -89,7 +89,8 @@ export class Creation {
     const additional = native ? [] : Abilities.study(restriction, level);
     return Abilities.all().filter(([id, a]) => a.spell?.tradition === tradition
       && a.spell.level === level && !a.spell.secret
-      && this.executable(id) && (!restriction || a.spell.school === restriction || a.spell.domain === restriction
+      && this.executable(id) && (!restriction || (!native && a.spell.school === 'universal')
+        || a.spell.school === restriction || a.spell.domain === restriction
         || additional.includes(id)))
       .map(([id]) => id).sort();
   }

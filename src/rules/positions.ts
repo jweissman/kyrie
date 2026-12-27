@@ -68,7 +68,8 @@ export class Positions {
   private static lined(actor: Fighter, at: Fighter, fighters: readonly Fighter[]): Fighter[] {
     const from = this.line.indexOf(this.zone(actor, fighters)), aim = this.zone(at, fighters);
     const step = Math.sign(this.line.indexOf(aim) - from) || (actor.team === 'fighters' ? 1 : -1);
-    const standing = fighters.filter(f => f.hp > 0 && f.id !== actor.id), struck = new Set([at.id]);
+    const standing = fighters.filter(f => f.hp > 0 && f.id !== actor.id && Targeting.reaches(actor, f));
+    const struck = new Set([at.id]);
     for (let i = from + step; i >= 0 && i < this.line.length; i += step) {
       const first = this.line[i] === aim ? undefined : standing.find(f => this.zone(f, fighters) === this.line[i]);
       if (first) { struck.add(first.id); }
@@ -81,11 +82,12 @@ export class Positions {
   static aims(actor: Fighter, fighters: readonly Fighter[], ability: Pick<ArenaAbility, 'id' | 'effects' | 'area' | 'spell'>):
     Fighter[] {
     if (!this.area(ability)) { return [actor]; }
-    const foes = Targeting.candidates('enemy', actor, [...fighters]), seen = new Set<Zone>();
-    if (this.area(ability) === 'line') { return foes; }
+    const foes = Targeting.candidates('enemy', actor, [...fighters]).filter(f => Targeting.reaches(actor, f));
+    const seen = new Set<Zone>();
+    if (ability.effects.some(e => e.group && 'hitPoints' in e.group) || this.area(ability) === 'line') { return foes; }
     if (ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all')) {
       for (const ally of Targeting.candidates('ally', actor, [...fighters])) {
-        if (ally.id !== actor.id) { foes.push(ally); }
+        if (ally.id !== actor.id && Targeting.reaches(actor, ally)) { foes.push(ally); }
       }
     }
     return foes.filter(f => {

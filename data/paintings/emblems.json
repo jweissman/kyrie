@@ -479,6 +479,7 @@
         "worn_unseen": [
           "hidden",
           "invisible",
+          "ethereal",
           "greater_invisible",
           "blurred",
           "in_darkness",
@@ -532,6 +533,7 @@
           "weakened",
           "major_weakened",
           "venom_weak",
+          "symbol_weakness",
           "enfeebled",
           "fatigue",
           "weary",

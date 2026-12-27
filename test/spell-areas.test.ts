@@ -42,6 +42,22 @@ const hits = (b: Battle) => b.record.flatMap(e => e.type === 'damage' ? [e.targe
 const covered = (b: Battle) => b.state.combatants.filter(f => f.hp && Effects.modifiers(f).concealment).map(f => f.id);
 
 describe('spells that stay in a battle zone', () => {
+  it('keeps the symbol over a fallen foe and spends only its remaining hit points on new arrivals', () => {
+    const b = fight('symbol_of_death', [{ ...foe(), hp: 100 }, { ...bow(), hp: 50 }, { ...bow(), id: 'other' }]);
+    expect(b.state.areas?.[0]?.remaining).toBe(1700);
+    const saves = () => b.record.flatMap(e => e.type === 'save' ? [[e.target, e.difficulty]] : []);
+    expect(saves()).toEqual([['foe', 24]]);
+    advance(b);
+    expect(saves()).toEqual([['foe', 24], ['archer', 24]]);
+    expect(b.state.areas).toBeUndefined();
+  });
+  it('takes just one save during an uninterrupted stay inside a symbol', () => {
+    const b = fight('symbol_of_weakness', [foe()]);
+    advance(b);
+    advance(b);
+    expect(b.record.filter(e => e.type === 'save')).toHaveLength(1);
+    expect(b.state.areas?.[0]?.remaining).toBe(1698);
+  });
   it('holds the press after the original target falls and catches the next occupant', () => {
     const b = fight('acid_fog', [ally(), { ...foe(), hp: 1 }, bow()], 2);
     expect(hits(b)).toEqual(['ally', 'foe']);

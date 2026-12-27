@@ -11,6 +11,17 @@ import { Conditions } from '../ports/conditions';
 
 type Effects = ArenaAbility['effects'];
 export class Targeting {
+  // Force reaches from the Material Plane into the Ethereal, never the reverse.
+  static ethereal(f: Fighter): boolean { return f.statuses.some(s => s.id === 'ethereal'); }
+  static reaches(actor: Fighter, f: Fighter, effect?: Effect): boolean {
+    if (actor === f || (!actor.statuses.length && !f.statuses.length)) { return true; }
+    const here = this.ethereal(actor), there = this.ethereal(f);
+    return here === there || (there && effect?.kind === 'damage' && effect.damageType === 'force'
+      && !!Effecting.given.modifiers(actor).seeInvisible);
+  }
+  static reachable(effect: Effect, f: Fighter, actor?: Fighter) {
+    return (f.hp > 0 || effect.kind === 'revive') && (!actor || this.reaches(actor, f, effect));
+  }
   static candidates(target: Target, actor: Fighter, fighters: Fighter[]): Fighter[] {
     const own = Effecting.given.modifiers(actor);
     return fighters.filter(f => Targeting.comes(target, actor, f, own));
@@ -63,7 +74,8 @@ export class Targeting {
   static aimed(effects: Effects, reach: Reach): readonly Fighter[] | undefined {
     const kind = Targeting.kinds(effects), whom = effects.map(effect => {
       const all = reach.of(effect.target);
-      return kind ? all.filter(f => Targeting.matches(effect, f)) : all;
+      if (!reach.divided) { return kind ? all.filter(f => Targeting.matches(effect, f)) : all; }
+      return all.filter(f => Targeting.reaches(reach.actor, f, effect) && (!kind || Targeting.matches(effect, f)));
     });
     // Of two audiences either will do: only the matching effect lands.
     if (Targeting.wounds(effects)) {
@@ -95,7 +107,8 @@ export class Targeting {
     return aimed;
   }
   private static falls(effect: Effect, f: Fighter, by: { actor: Fighter; own: Modifiers; kind: boolean }): boolean {
-    return Targeting.comes(effect.target, by.actor, f, by.own) && (!by.kind || Targeting.matches(effect, f));
+    return Targeting.comes(effect.target, by.actor, f, by.own) && Targeting.reaches(by.actor, f, effect)
+      && (!by.kind || Targeting.matches(effect, f));
   }
   // Whether a creature is of the kind an effect wants (the SRD's "one animal", "one humanoid", "undead"): a trait it
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
@@ -130,6 +143,7 @@ export class Targeting {
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }
   static eligible(effect: Effect, fighter: Fighter, actor?: Fighter, level?: number): boolean {
+    if (actor && !this.reaches(actor, fighter, effect)) { return false; }
     const hp = effect.targetHp;
     if (hp && (fighter.hp < (hp.min ?? 1) || fighter.hp > (hp.max ?? Infinity))) { return false; }
     return this.matches(effect, fighter) && this.withinHitDice(effect, fighter, actor, level)

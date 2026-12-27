@@ -6,10 +6,15 @@ import { Effects } from './effects';
 import { SpellTurning } from './spell-wards';
 import { Lasting } from './rules/lasting';
 import { Positions, type Zone } from './rules/positions';
+import { SpellTargets } from './rules/spell-targets';
 import { Targeting } from './rules/targeting';
 import type { AbilityUse } from './ability-use';
 
+interface Trigger {
+  origin: Fighter; inside: Set<string>; left: number;
+}
 interface ActiveArea {
+  entry?: Trigger; ethereal: boolean;
   ability: ArenaAbility; zone: Zone; caster: string; turn: number; remaining: number; values: Record<string, number>;
 }
 
@@ -21,6 +26,13 @@ export class SpellAreas {
 
   static validate(a: ArenaAbility) {
     const d = a.spell?.zoneDuration;
+    if (a.spell?.onEntry) {
+      const [e] = a.effects;
+      if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell.sustain || a.resist || a.effects.length !== 1
+        || !e || e.target !== 'enemies' || !e.save || (e.kind !== 'kill' && e.kind !== 'apply')
+        || (e.group && !('hitPoints' in e.group))) { throw new Error('Invalid entry effect'); }
+      return;
+    }
     if (d === undefined) { return; }
     if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell?.sustain || a.spell?.resistance || a.resist
       || !a.effects.length || !a.effects.every(e => this.repeatable(e))) {
@@ -46,22 +58,42 @@ export class SpellAreas {
     const remaining = Lasting.laid(ability.spell!.zoneDuration!, context.expressions, values);
     const zone = Positions.zone(at, context.fighters);
     // Resolve every effect against the same occupants. A death can collapse a rear into the press.
-    aim.caught = this.occupants(zone, caster.id, context.fighters);
-    if (remaining > 0) {
-      this.active.push({ ability, caster: caster.id, turn: context.turn, zone, remaining, values });
+    aim.caught = this.occupants(zone, caster.id, context.fighters, Targeting.ethereal(caster));
+    const entry = ability.spell?.onEntry ? this.trigger(ability, caster, aim.caught, context) : undefined;
+    if (remaining > 0 && (!entry || entry.left > 0)) {
+      this.active.push({ ability, caster: caster.id, turn: context.turn, zone, remaining, values,
+        ethereal: Targeting.ethereal(caster), ...entry && { entry } });
     }
   }
-  private occupants(zone: Zone, caster: string, fighters: Fighter[]) {
+  // Reserve the same bodies as the initial cast, before a casualty can change the ranks.
+  private trigger(a: ArenaAbility, caster: Fighter, caught: Fighter[], context: EffectContext): Trigger {
+    const e = a.effects[0]!, group = e.group;
+    const left = group && 'hitPoints' in group ? group.hitPoints - SpellTargets.pick(e, caster, context.aim!.at,
+      { fighters: context.fighters, area: a.area }).reduce((sum, f) => sum + f.hp, 0) : Infinity;
+    return { left, inside: new Set(caught.filter(f => Targeting.reaches(caster, f)).map(f => f.id)),
+      origin: { ...caster, statuses: [...caster.statuses] } };
+  }
+  private arrivals(entry: Trigger, present: Fighter[], e: Effect) {
+    const arrived = present.filter(f => !entry.inside.has(f.id));
+    entry.inside = new Set(present.map(f => f.id));
+    return arrived.filter(f => {
+      if (!Targeting.eligible(e, f, entry.origin) || f.hp > entry.left) { return false; }
+      entry.left -= f.hp;
+      return true;
+    });
+  }
+  private occupants(zone: Zone, caster: string, fighters: Fighter[], ethereal: boolean) {
     return fighters.filter(f => f.id !== caster && f.hp > 0 && Positions.zone(f, fighters) === zone
-      && !Effects.modifiers(f).untargetable);
+      && Targeting.ethereal(f) === ethereal && !Effects.modifiers(f).untargetable);
   }
   // Grant the coming round just before the ordinary decrement. Spent wards expire before the next pulse.
   renew(living: Fighter[]) {
     this.active = this.active.filter(area => --area.remaining > 0);
-    for (const { ability, zone, caster } of this.active) {
+    for (const { ability, zone, caster, entry, ethereal } of this.active) {
+      if (entry) { continue; }
       for (const e of ability.effects) {
         if (e.kind !== 'apply' || (e.save && e.duration === 1)) { continue; }
-        for (const f of this.occupants(zone, caster, living)) {
+        for (const f of this.occupants(zone, caster, living, ethereal)) {
           const held = f.statuses.find(s => s.id === e.status);
           if (!held || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
           // A lasting exposure rolls its recovery once. The countdown starts on leaving the area.
@@ -73,23 +105,26 @@ export class SpellAreas {
   // A new round is neither another cast nor another action. Roll the original DC against present defences.
   // An area has its own stream for each occupant, independent of initiative and of the other occupants.
   advance(context: EffectContext, round: number, draws: BattleDraws, apply: typeof AbilityUse.effectOn) {
-    for (const { ability, zone, caster, turn, values } of this.active) {
-      const occupants = this.occupants(zone, caster, context.fighters);
+    for (const { ability, zone, caster, turn, values, entry, ethereal } of this.active) {
+      const present = this.occupants(zone, caster, context.fighters, ethereal);
+      const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, values, castingLevel: values.castingLevel!,
+        ...entry && { actor: entry.origin, hooking: true, resisting: new Map<string, boolean>() },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;
         const expressions = context.expressions!.keyed(key);
         for (const e of ability.effects) {
-          if (!f.hp || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
+          if (!f.hp || SpellTurning.ward(ability, entry?.origin, f) || !Targeting.eligible(e, f)) { continue; }
           // Continuous cover does not lift and descend again at every round boundary.
           const held = e.kind === 'apply' && (!e.save || e.duration !== 1)
             && f.statuses.some(s => s.id === e.status);
-          if (held) { continue; }
-          apply(e, f, { context: tick, expressions, ability: ability.id });
+          if (!entry && held) { continue; }
+          apply(e, f, { context: { ...tick, expressions }, expressions, ability: ability.id });
         }
       }
     }
+    this.active = this.active.filter(a => !a.entry || a.entry.left > 0);
     context.expressions!.keyed(`${round}:round`);
   }
 }

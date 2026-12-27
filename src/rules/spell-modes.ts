@@ -1,0 +1,73 @@
+import type { ArenaAbility } from 'kyr-lang';
+import { AbilityIndex } from './ability-index';
+import { Amounts } from './amounts';
+import { RuleConstants } from '../ports/rule-constants';
+
+// A choice made when casting, never a second spell to learn. Each service names a kind,
+// its Hit Dice in the local bestiary and the number called for one battle.
+const calls: Readonly<Record<string, [string, number, number]>> = {
+  deva: ['deva', 12, 1], solar: ['solar', 22, 1], balor: ['balor', 20, 1],
+  archons: ['archon', 6, 2], three_archons: ['archon', 6, 3], mephits: ['mephit', 3, 5],
+};
+const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invisibility_greater', 'cone_of_cold'];
+const variants: Readonly<Record<string, string[]>> = {
+  planar_gate: Object.keys(calls), planar_gate_divine: Object.keys(calls), limited_wish: lesser,
+  wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance'],
+};
+const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]) => options.map(option =>
+  [id + '__' + option, { id, option }] as const)));
+
+export class SpellModes {
+  static has(id: string) { return Object.hasOwn(variants, id); }
+  static choices(known: string[]): string[] {
+    const out: string[] = [];
+    for (const id of known) {
+      const modes = this.has(id) ? variants[id] : undefined;
+      if (modes) { for (const mode of modes) { out.push(id + '__' + mode); } }
+    }
+    return out;
+  }
+  static copied(id: string) {
+    const form = forms[id];
+    return form && !calls[form.option] ? form.option : undefined;
+  }
+  static base(id: string) { return forms[id]?.id; }
+  static price(id = '') {
+    if (!id || (id !== 'limited_wish' && id !== 'wish' && !Object.hasOwn(forms, id))) { return 0; }
+    const base = this.base(id) ?? id;
+    return base === 'wish' ? 5000 : base === 'limited_wish' ? 300 : 1000;
+  }
+  static available(actor: { experience?: number; level?: number }, id = '') {
+    const price = this.price(id);
+    if (!price) { return Infinity; }
+    const level = actor.level ?? 0, floor = level > 1 ? RuleConstants.advancement.thresholds[level - 2] : 0;
+    if (floor === undefined || (actor.experience ?? 0) - price < floor) { return 0; }
+    const call = calls[forms[id]?.option ?? ''];
+    if (call && (call[2] === 1 ? call[1] > 2 * level : call[1] * call[2] > level)) { return 0; }
+    return Math.floor((actor.experience! - floor) / price);
+  }
+  static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
+    const mode = forms[id];
+    if (!mode || !Object.hasOwn(forms, id)) { return; }
+    const base = AbilityIndex.find(all, mode.id);
+    if (!base?.spell) { return; }
+    const call = calls[mode.option];
+    if (call) {
+      const [creature, level, n] = call;
+      const gate = { ...base };
+      delete gate.world;
+      const name = n > 1 ? n + ' ' + creature + 's' : creature;
+      return { ...gate, id, name: 'Gate · call ' + name,
+        description: 'Call allies for one round per caster level. Costs 1000 XP.',
+        effects: [{ kind: 'summon', creature, amount: Amounts.of(n), level, target: 'self',
+          duration: Amounts.of('#castingLevel') }] };
+    }
+    const copy = AbilityIndex.find(all, mode.option);
+    if (!copy?.spell || copy.world || copy.resist) { return; }
+    const level = base.spell.level;
+    if (copy.spell.level > level - (copy.spell.tradition === 'arcane' ? 1 : 3)) { return; }
+    return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell, resistance: !!copy.spell.resistance },
+      effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save,
+        difficulty: Amounts.of((10 + level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC') } } : e) };
+  }
+}

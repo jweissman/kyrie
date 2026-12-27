@@ -2,6 +2,7 @@ import type { Fighter } from './model';
 import type { ArenaAbility } from 'kyr-lang';
 import { Conditions } from './ports/conditions';
 import { Effects, type EffectContext } from './effects';
+import { SpellModes } from './rules/spell-modes';
 import { Metamagic } from './rules/metamagic';
 import { Positions } from './rules/positions';
 
@@ -19,7 +20,7 @@ export class SpellTurning {
           return c!.name;
         }
       } else {
-        const id = Metamagic.original(a.id);
+        const id = SpellModes.copied(a.id) ?? Metamagic.original(a.id);
         if (typeof stop === 'string' ? stop === id : stop.includes(id)) { return c!.name; }
       }
     }

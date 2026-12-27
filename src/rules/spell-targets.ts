@@ -15,11 +15,12 @@ export class SpellTargets {
     const g = e.group;
     if (!g) { return; }
     const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel
-      : 'levelsPerCreature' in g ? g.levelsPerCreature : 'limit' in g ? g.limit : 0;
-    if (['all', 'creaturesPerLevel', 'hitDicePerLevel', 'levelsPerCreature', 'limit'].filter(k => k in g).length !== 1
+      : 'levelsPerCreature' in g ? g.levelsPerCreature : 'limit' in g ? g.limit : 'hitPoints' in g ? g.hitPoints : 0;
+    if (['all', 'hitPoints', 'creaturesPerLevel', 'hitDicePerLevel', 'levelsPerCreature', 'limit'].filter(k => k in g).length !== 1
       || e.chain || e.count || e.hitDice !== undefined || !['ally', 'enemy', 'enemies'].includes(e.target)
       || ('all' in g ? g.all !== true : !Number.isSafeInteger(scaled) || scaled < 1)
-      || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
+      || ('levelsPerCreature' in g && g.plusCaster && e.target !== 'ally')
+      || ('hitPoints' in g && e.target !== 'enemies') || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
       throw new Error('Invalid spell group');
     }
   }
@@ -30,11 +31,24 @@ export class SpellTargets {
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
     const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level));
+    // Within a rank the chosen trigger is closest. Skip bodies too large for the remaining pool.
+    if ('hitPoints' in g) {
+      let left = g.hitPoints;
+      return eligible.sort((a, b) => Number(b.id === aim) - Number(a.id === aim)).filter(f => {
+        if (f.hp > left) { return false; }
+        left -= f.hp;
+        return true;
+      });
+    }
     if ('all' in g && effect.target === 'enemies') { return eligible; }
     const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
     // All in the same burst are equally close. Break ties in encounter order.
     const limit = 'creaturesPerLevel' in g ? caster * g.creaturesPerLevel
       : 'levelsPerCreature' in g ? Math.floor(caster / g.levelsPerCreature) : 'limit' in g ? g.limit : undefined;
+    if ('levelsPerCreature' in g && g.plusCaster) {
+      const party = eligible.filter(f => f !== actor).sort((a, b) => Number(b.id === aim) - Number(a.id === aim));
+      return [...party.slice(0, limit), actor];
+    }
     if (area && limit !== undefined) { return eligible.slice(0, limit); }
     const first = eligible.find(f => f.id === aim);
     if (!first) { return []; }

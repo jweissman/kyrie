@@ -70,8 +70,8 @@ export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half
   targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change;
   count?: Amount; hitDice?: number; rolledHitDice?: Amount;
   // Choose the first creature and fill the remaining places in its zone. An area supplies its own group.
-  group?: { creaturesPerLevel: number } | { levelsPerCreature: number } | { limit: number }
-    | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
+  group?: { creaturesPerLevel: number } | { levelsPerCreature: number; plusCaster?: true } | { limit: number }
+    | { hitPoints: number } | { hitDicePerLevel: number; atLeastOne?: true } | { all: true };
   targetHitDice?: { min?: number; max?: number; casterMinus?: number };
   targetHp?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
@@ -82,7 +82,7 @@ export interface ArenaAbility {
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; sustain?: number;
-    resistance?: boolean; zoneDuration?: number | Amount };
+    resistance?: boolean; onEntry?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

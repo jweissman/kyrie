@@ -1,4 +1,5 @@
 import { SpellTurning } from '../spell-wards';
+import { SpellModes } from '../rules/spell-modes';
 import { Metamagic } from '../rules/metamagic';
 import { SpellTargets } from '../rules/spell-targets';
 import { RuleConstants } from '../ports/rule-constants';
@@ -118,10 +119,11 @@ export class CombatModel {
   }
   // A feat sets a minimum slot. Say the actual price when only a higher one remains.
   private static words(a: ArenaAbility, actor?: Fighter) {
-    const index = actor && Metamagic.form(a.id) ? Spellcasting.slotFor(actor, a) : undefined;
+    const index = actor && (Metamagic.form(a.id) || SpellModes.price(a.id))
+      ? Spellcasting.slotFor(actor, a) : undefined;
     const told = index === undefined ? undefined : { slot: index + 1 };
-    return { text: MechanicsText.full(a, actor && Effects.context(actor), told),
-      price: told ? MechanicsText.slot(told.slot) : MechanicsText.price(a) };
+    const price = told ? MechanicsText.slot(told.slot) : MechanicsText.price(a), xp = SpellModes.price(a.id);
+    return { text: MechanicsText.full(a, actor && Effects.context(actor), told), price: xp ? price + ' + ' + xp + ' XP' : price };
   }
   private static areas(state: BattleState) {
     const rows = new Map<string, number[]>();
@@ -352,9 +354,9 @@ export class CombatModel {
     const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
     const group = ability.effects.find(e => e.group);
     const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
-      : area ? Positions.caught(actor, id, area, state.combatants) : undefined;
+      : area ? Positions.caught(actor, id, area, state.combatants).filter(f => Targeting.reaches(actor, f)) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
-    const focus = !!Volley.burst(effects, area);
+    const focus = !!Volley.burst(effects, area) || !!(group?.group && 'hitPoints' in group.group);
     const caught = picked && (HitDicePool.bands(effects) ? HitDicePool.preview(effects, picked, actor)
       : pool ? HitDicePool.candidates(pool, picked, actor) : picked);
     const name = caught ? where + caught.map(f => {
@@ -426,6 +428,8 @@ export class CombatModel {
     if (natural && ability.id === 'melee') { return natural.charAt(0).toUpperCase() + natural.slice(1); }
     // Something carried to use up is used: "Use alchemist's fire", "Use a healing potion".
     if (actor?.stock?.[ability.id]) { return `Use ${ItemNames.called(ability.name)}`; }
+    if (ability.id === 'wish') { return 'Wish · Polar Ray'; }
+    if (ability.id === 'limited_wish') { return 'Limited Wish · Disintegrate'; }
     if (!weapon) { return ability.name; }
     return ability.id === 'melee' ? `Strike with the ${weapon}` : ability.id === 'ranged' ? `Shoot with the ${weapon}` : ability.name;
   }

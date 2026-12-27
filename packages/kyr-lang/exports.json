@@ -1,5 +1,5 @@
 {
- "version": "0.21.1",
+ "version": "0.23.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -114,7 +114,7 @@
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
   "Earned": "class { static act, static every, static grant, static has, static lenses, static now, static of, static perks, static surfaces }",
   "Earning": "interface { learning, level?, own?, perks? }",
-  "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; } | { limit: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
+  "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { id, over?, text, title, when }",
   "Endings": "class { static actions, static concluded, static lower, static over, static parse, static rank, static reached, static tail, static when }",

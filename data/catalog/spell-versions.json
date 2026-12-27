@@ -1,4 +1,9 @@
 {
+  "symbol_of_death_divine": {"from": "symbol_of_death", "list": "Clr", "level": 8, "domain": "death"},
+  "symbol_of_stunning_divine": {"from": "symbol_of_stunning", "list": "Clr", "level": 7, "domain": "chaos"},
+  "symbol_of_weakness_divine": {"from": "symbol_of_weakness", "list": "Clr", "level": 7, "domain": "death"},
+  "ethereal_jaunt_divine": {"from": "ethereal_jaunt", "list": "Clr", "level": 7, "domain": "travel"},
+  "etherealness_divine": {"from": "etherealness", "list": "Clr", "level": 9, "domain": "travel"},
   "planar_gate_divine": {"from": "planar_gate", "list": "Clr", "level": 9, "domain": "travel"},
   "banishment_divine": {"from": "banishment", "list": "Clr", "level": 6, "domain": "magic"},
   "bulls_strength_arcane": {"from": "bulls_strength", "list": "Sor/Wiz", "level": 2},

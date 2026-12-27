@@ -1,5 +1,44 @@
 # High magic against the Revised 3.5 SRD
 
+## Second implementation pass
+
+Every available wizard title in this table has a focused test. The census below still
+reports 21 with at least one difference, and 39 more have no playable version.
+
+| List | Slot | Source | Book | Pass | Pass with spec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sor/Wiz | 7 | 35 | 20 | 11 | 11 |
+| Sor/Wiz | 8 | 35 | 18 | 11 | 11 |
+| Sor/Wiz | 9 | 24 | 17 | 12 | 12 |
+| **Sor/Wiz** | **7–9** | **94** | **55** | **34** | **34** |
+| Clr | 7–9 | 46 | 28 | 13 | 10 |
+
+- [Gate](https://www.d20srd.org/srd/spells/gate.htm) has one lesson per book. The
+  [travel test](../../../../test/field-magic.test.ts) covers the company crossing.
+  The [combat test](../../../../test/high-magic.test.ts) covers choosing a kind and
+  paying 1,000 XP for immediate service. One servant can have twice the caster's
+  level in Hit Dice. A group shares one caster level. At level 17 two archons can
+  answer. At 18 three can. The local bestiary supplies the bodies, with the battle's
+  ordinary summon limit and departure rules. Named creatures, uncontrolled calls,
+  contracts and a portal held open between turns remain outside this version.
+- [Limited Wish](https://www.d20srd.org/srd/spells/limitedWish.htm) and
+  [Wish](https://www.d20srd.org/srd/spells/wish.htm) duplicate a selection of spells
+  for 300 and 5,000 XP respectively. The save uses the wish's level. The duplicate
+  keeps its own effects and spell resistance. Freeform wishes, item creation,
+  inherent bonuses and material components remain outside this selection.
+- [Symbol of Death](https://www.d20srd.org/srd/spells/symbolOfDeath.htm) and
+  Symbol of Stunning each share 150 current hit points. The chosen creature goes
+  first and encounter order resolves distance ties. Each exposure reserves its
+  share before saves. Weakness and Insanity have no such limit. All four activate
+  immediately in a rank and [check for arrivals](../../../../test/spell-areas.test.ts)
+  at round boundaries. The caster is spared. Inscription, attunement, material
+  components and dormant runes that survive the encounter still need world rules.
+- [Ethereal Jaunt](https://www.d20srd.org/srd/spells/etherealJaunt.htm) and
+  [Etherealness](https://www.d20srd.org/srd/spells/etherealness.htm) separate combat
+  targets by plane. Force can reach a visible ethereal target from the material side.
+  Companions return individually. The encounter has no solid terrain to move through,
+  no shunting on return and no special handling for gazes or abjurations.
+
 ## First implementation pass
 
 The same census now finds 48 of 94 wizard titles at levels 7–9. Of these, 33 pass the fields

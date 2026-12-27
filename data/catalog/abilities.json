@@ -19,6 +19,80 @@
       "spell": {"tradition": "arcane", "level": 3, "school": "enchantment", "subschool": "compulsion"},
       "source": {"kyr": true, "srd35": "spell:rage", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing allies in one rank. Uses the duration after concentration ends. No extra hit points or skill restrictions."}
     },
+    "symbol_of_death": {
+      "name": "Symbol of Death",
+      "kind": "spell",
+      "description": "Mark one rank for the battle. Expose friend and foe now and on entry. Slay living creatures up to 150 current hit points in all. Fortitude negates.",
+      "effects": [{"kind": "kill", "target": "enemies", "targetTrait": "living", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "group": {"hitPoints": 150}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "necromancy", "resistance": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onEntry": true},
+      "source": {"kyr": true, "srd35": "spell:symbol-of-death", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Triggered in the chosen rank including allies, entry checked each round. No inscription time, material cost, attunement or trigger outside combat. Encounter order breaks distance ties after the chosen creature."},
+      "area": "burst"
+    },
+    "symbol_of_stunning": {
+      "name": "Symbol of Stunning",
+      "kind": "spell",
+      "description": "Mark one rank for the battle. Expose friend and foe now and on entry. Stun living creatures for 1d6 rounds, up to 150 current hit points in all. Will negates.",
+      "effects": [{"kind": "apply", "target": "enemies", "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "group": {"hitPoints": 150}, "status": "stun", "duration": {"kind": "deem", "expression": "1d6"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "enchantment", "resistance": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onEntry": true},
+      "source": {"kyr": true, "srd35": "spell:symbol-of-stunning", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Triggered in the chosen rank including allies, entry checked each round. No inscription time, material cost, attunement or trigger outside combat. Encounter order breaks distance ties after the chosen creature."},
+      "area": "burst"
+    },
+    "symbol_of_weakness": {
+      "name": "Symbol of Weakness",
+      "kind": "spell",
+      "description": "Mark one rank for the battle. Expose friend and foe now and on entry. Deal 3d6 Strength damage to living creatures until restoration. Fortitude negates.",
+      "effects": [{"kind": "apply", "target": "enemies", "targetTrait": "living", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "status": "symbol_weakness", "amount": {"kind": "deem", "expression": "3d6"}, "duration": 1, "clock": "until-removed", "dispellable": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "necromancy", "resistance": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onEntry": true},
+      "source": {"kyr": true, "srd35": "spell:symbol-of-weakness", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Triggered in the chosen rank including allies, entry checked each round. No inscription time, material cost, attunement or trigger outside combat. Encounter order breaks distance ties after the chosen creature. Strength stops at one."},
+      "area": "burst"
+    },
+    "limited_wish": {
+      "name": "Limited Wish",
+      "kind": "spell",
+      "description": "Spend 300 XP to duplicate Disintegrate or choose another offered spell in battle.",
+      "effects": [{"kind": "damage", "target": "enemy", "damageType": "untyped", "amount": {"kind": "deem", "expression": "roll(2 * cappedLevel(20), 6)"}, "triggers": false, "touch": "ranged", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "survive": {"kind": "deem", "expression": "5d6"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "universal", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:limited-wish", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "A selection of spells at casting, with the save DC of the wish. No freeform wishes, item creation or inherent bonuses."}
+    },
+    "wish": {
+      "name": "Wish",
+      "kind": "spell",
+      "description": "Spend 5000 XP to duplicate Polar Ray or choose another offered spell in battle.",
+      "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "roll(cappedLevel(25), 6)"}, "damageType": "cold", "target": "enemy", "touch": "ranged", "triggers": false}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "universal", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:wish", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "A selection of spells at casting, with the save DC of the wish. No freeform wishes, item creation or inherent bonuses."}
+    },
+    "ethereal_jaunt": {
+      "name": "Ethereal Jaunt",
+      "kind": "spell",
+      "description": "Become ethereal for one round per level. You can act on others there. A foe who sees you can still strike you with force.",
+      "effects": [{"kind": "apply", "target": "self", "status": "ethereal", "duration": {"kind": "deem", "expression": "#castingLevel"}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 7, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:ethereal-jaunt", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "In battle only. The two planes overlap in the same ranks. No wall movement, shunting, terrain, gaze or abjuration exceptions. Each traveller returns separately."}
+    },
+    "etherealness": {
+      "name": "Etherealness",
+      "kind": "spell",
+      "description": "Become ethereal with one companion per three levels for one minute per level. You can act on others there. A foe who sees you can still strike you with force.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "ethereal", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"levelsPerCreature": 3, "plusCaster": true}}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 9, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:etherealness", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "In battle only. The two planes overlap in the same ranks. No wall movement, shunting, terrain, gaze or abjuration exceptions. Each traveller returns separately."}
+    },
+    "return_to_matter": {
+      "name": "Return to the Material Plane",
+      "kind": "technique",
+      "description": "End your ethereal passage.",
+      "requires": {"status": "ethereal"},
+      "effects": [{"kind": "remove", "target": "self", "status": "ethereal"}],
+      "source": {"kyr": true}
+    },
     "banishment": {
       "name": "Banishment",
       "kind": "spell",
@@ -31,12 +105,12 @@
     "planar_gate": {
       "name": "Gate",
       "kind": "spell",
-      "description": "Open a gate to a place you have visited on another plane. The company crosses together and the gate closes behind you.",
+      "description": "Travel together to a visited place on another plane. In combat, spend 1000 XP to call a deva, solar, balor, two or three archons or five mephits for one round per level.",
       "effect": "Travel to destination.",
       "world": true,
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
-      "source": {"kyr": true, "srd35": "spell:gate", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The travel use only. A visited open destination on another plane, one crossing for the whole company. No sustained portal or calling."}
+      "source": {"kyr": true, "srd35": "spell:gate", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One company crossing to a visited open place. In combat, controlled immediate service by kind only. No named beings, uncontrolled calls, bargains or sustained portal."}
     },
     "moment_of_prescience": {
       "name": "Moment of Prescience",
@@ -5487,7 +5561,7 @@
       "cost": 1,
       "spell": {"tradition": "divine", "level": 4, "school": "conjuration", "domain": "life"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:restoration", "conversion": "srd35-westernesse-v1", "notes": "Restores all lost levels together. Fatigue stands for exhaustion where both use the same condition."},
-      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted", "target": "ally"}]
+      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|symbol_weakness", "target": "ally"}]
     },
     "hornet_swarm": {
       "name": "Hornet Swarm",
@@ -5665,7 +5739,7 @@
       "name": "Major Restoration",
       "kind": "spell",
       "description": "Restore lost levels and clear fatigue, weakness, confusion and insanity from one ally.",
-      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|weakened|major_weakened|enfeebled|confused|insane|feebleminded", "target": "ally"}],
+      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|weakened|major_weakened|enfeebled|symbol_weakness|confused|insane|feebleminded", "target": "ally"}],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"},
       "source": {"orsino": "divineSpell:major_restoration", "fidelity": "adapted", "srd35": "spell:restoration-greater", "conversion": "srd35-westernesse-v1", "notes": "Named conditions represent mental afflictions and ability loss. The spell restores levels and grants no hit points."}
@@ -5990,11 +6064,12 @@
     "symbol_of_insanity": {
       "name": "Symbol of Insanity",
       "kind": "spell",
-      "description": "Unleash the symbol at once. Drive living foes mad until cured. Will negates.",
+      "description": "Mark one rank for the battle. Drive living creatures mad until cured, friend or foe, now and on entry. Will negates.",
       "effects": [{"kind": "apply", "status": "insane", "target": "enemies", "duration": 1, "clock": "until-removed", "dispellable": false, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "resistance": true},
-      "source": {"orsino": "arcaneSpell:symbol_of_insanity", "fidelity": "adapted", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "notes": "An instantaneous affliction lasts until cured. The symbol fires immediately without a trap trigger."}
+      "area": "burst",
+      "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "resistance": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}, "onEntry": true},
+      "source": {"orsino": "arcaneSpell:symbol_of_insanity", "fidelity": "adapted", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "notes": "An instantaneous affliction lasts until cured. The symbol activates on casting, with entry checked each round. No inscription, material cost or trigger outside combat."}
     },
     "glyph_of_warding": {
       "name": "Glyph of Warding",

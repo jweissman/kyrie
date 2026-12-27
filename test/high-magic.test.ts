@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { CombatModel } from '../src/ui/combat-model';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { HarmAhead } from '../src/harm-ahead';
@@ -290,5 +291,126 @@ describe('damage and defences of the two spellbooks', () => {
     expect(victim.hp).toBeGreaterThanOrEqual(22);
     expect(victim.hp).toBeLessThanOrEqual(50);
     expect(names(victim)).toEqual([]);
+  });
+});
+
+describe('calling and wishes', () => {
+  const battle = (actor: Fighter) => new Battle({ id: 'petition', combatants: [actor, foe()],
+    abilities: Content.abilities }, 'oath');
+  const ready = (id: string, xp: number) => ({ ...id.endsWith('_divine') ? priest(id) : adept([id]),
+    experience: 293500 + xp });
+  it('calls a chosen kind through the same Gate for one slot and 1000 spare XP', () => {
+    for (const id of ['planar_gate', 'planar_gate_divine']) {
+      const call = id + '__archons';
+      expect(battle(ready(id, 999)).legalCommands().some(c => c.ability === call)).toBe(false);
+      const b = battle(ready(id, 1000));
+      const row = CombatModel.build(b).abilities.find(a => a.id === call);
+      expect(row).toMatchObject({ price: '9th-level slot + 1000 XP', spell: { ready: 1 } });
+      const choices = b.legalCommands();
+      expect(choices.some(c => c.ability === id)).toBe(false);
+      expect(choices.some(c => c.ability === id + '__solar')).toBe(true);
+      const three = id + '__three_archons';
+      expect(choices.some(c => c.ability === three)).toBe(false);
+      const veteran = { ...ready(id, 1000), experience: 346000, level: 18 };
+      expect(battle(veteran).legalCommands().some(c => c.ability === three)).toBe(true);
+      b.step(choices.find(c => c.ability === call)!);
+      const mage = b.state.combatants.find(f => f.id === 'mage')!;
+      expect(mage.experience).toBe(293500);
+      expect(mage.slots![8]).toBe(1);
+      expect(mage.cooldowns[id]).toBeGreaterThan(0);
+      expect(b.state.combatants.filter(f => f.summoner === mage.id).map(f => [f.raceId, f.level, f.team]))
+        .toEqual([['archon', 6, mage.team], ['archon', 6, mage.team]]);
+      const actor = ready(id, 1000), { cast, context } = trial(actor, [foe()]);
+      cast(id + '__solar');
+      expect(context.fighters.at(-1)).toMatchObject({ raceId: 'solar', level: 22, summonedRounds: 17 });
+    }
+  });
+  it('duplicates a spell without learning it and pays the wish price and save DC', () => {
+    for (const [id, level, price] of [['limited_wish', 7, 300], ['wish', 9, 5000]] as const) {
+      const copy = id + '__cone_of_cold', mage = ready(id, price);
+      expect(Creation.spellbook('arcane', level, 'illusion')).toContain(id);
+      expect(battle(ready(id, price - 1)).legalCommands().some(c => c.ability.startsWith(id))).toBe(false);
+      const b = battle(mage);
+      const cmds = b.legalCommands();
+      expect(cmds.some(c => c.ability === id + '__heal')).toBe(level === 9);
+      const events = b.step(cmds.find(c => c.ability === copy)!);
+      expect(events).toContainEqual(expect.objectContaining({ type: 'save', difficulty: level + 16 }));
+      const spent = b.state.combatants.find(f => f.id === mage.id)!;
+      expect(spent.experience).toBe(293500);
+      expect(spent.abilities).not.toContain('cone_of_cold');
+      expect(spent.slots![level - 1]).toBe(1);
+      expect(spent.slots![4]).toBe(2);
+      expect(() => trial(adept([]), [foe()]).cast(copy, 'foe')).toThrow();
+    }
+  });
+});
+
+describe('triggered symbols', () => {
+  it('counts current hit points, skips bodies too large and catches friends in the burst', () => {
+    for (const symbol of ['symbol_of_death', 'symbol_of_stunning']) {
+      for (const id of [symbol, symbol + '_divine']) {
+        const actor = id === symbol ? adept([id]) : priest(id);
+        const first = { ...foe('first'), hp: 100 }, large = { ...foe('large'), hp: 51 };
+        const friend = { ...foe('friend'), hp: 50, team: actor.team }, last = { ...foe('last'), hp: 1 };
+        const { cast, context } = trial(actor, [large, first, friend, last]);
+        cast(id, first.id);
+        expect(context.events.flatMap(e => e.type === 'save' ? [e.target] : [])).toEqual(['first', 'friend']);
+        if (symbol === 'symbol_of_death') { expect(first.hp).toBe(0); }
+        else {
+          expect(first.statuses[0]).toMatchObject({ id: 'stun' });
+          expect(first.statuses[0]!.remaining).toBeGreaterThanOrEqual(1);
+          expect(first.statuses[0]!.remaining).toBeLessThanOrEqual(6);
+        }
+      }
+    }
+  });
+  it('deals lasting Strength damage without a hit point limit until restored', () => {
+    for (const id of ['symbol_of_weakness', 'symbol_of_weakness_divine']) {
+      const f = { ...foe(), strength: 30 };
+      trial(id.endsWith('_divine') ? priest(id) : adept([id]), [f]).cast(id, f.id);
+      expect(f.statuses[0]).toMatchObject({ id: 'symbol_weakness', clock: 'until-removed' });
+      expect(Effects.scores(f).strength).toBeGreaterThanOrEqual(12);
+      expect(Effects.scores(f).strength).toBeLessThanOrEqual(27);
+      f.team = 'fighters';
+      trial(priest('restoration'), [f]).cast('restoration', f.id);
+      expect(Effects.scores(f).strength).toBe(30);
+    }
+  });
+});
+
+describe('the two sides of the veil', () => {
+  it('separates attacks, lets force reach a visible traveller and offers a return', () => {
+    for (const id of ['ethereal_jaunt', 'ethereal_jaunt_divine']) {
+      const mage = id.endsWith('_divine') ? priest(id) : adept([id]);
+      const victim = foe(), ally = { ...foe('ally'), team: mage.team };
+      trial(mage, [victim]).cast(id);
+      expect(mage.statuses[0]).toMatchObject({ id: 'ethereal', remaining: 17 });
+      const b = new Battle({ id: 'crossing', combatants: [mage, victim], abilities: Content.abilities }, 'veil');
+      expect(b.legalCommands().map(c => c.ability)).toContain('return_to_matter');
+      expect(b.legalCommands().map(c => c.ability)).not.toContain('melee');
+      const archer = { ...adept(['magic_missile', 'see_invisibility']), team: victim.team, id: 'foe2' };
+      const { cast } = trial(archer, [mage, ally]);
+      expect(() => cast('magic_missile', mage.id)).toThrow('No eligible');
+      cast('see_invisibility', archer.id);
+      cast('magic_missile', mage.id);
+      expect(mage.hp).toBeLessThan(200);
+      const hp = mage.hp;
+      trial(archer, [mage, ally]).cast('fireball', ally.id);
+      expect(mage.hp).toBe(hp);
+      trial(mage, [victim]).cast('return_to_matter');
+      expect(names(mage)).not.toContain('ethereal');
+    }
+  });
+  it('takes the caster and one willing companion per three levels, beginning with the chosen companion', () => {
+    for (const id of ['etherealness', 'etherealness_divine']) {
+      const mage = id.endsWith('_divine') ? priest(id) : adept([id]);
+      const party = Array.from({ length: 6 }, (_, i) => ({ ...foe('ally' + i), team: mage.team }));
+      const enemy = foe();
+      trial(mage, [...party, enemy]).cast(id, 'ally5');
+      expect(party.filter(f => names(f).includes('ethereal')).map(f => f.id))
+        .toEqual(['ally0', 'ally1', 'ally2', 'ally3', 'ally5']);
+      expect(mage.statuses[0]).toMatchObject({ id: 'ethereal', remaining: 170 });
+      expect(names(enemy)).toEqual([]);
+    }
   });
 });

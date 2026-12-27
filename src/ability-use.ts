@@ -247,7 +247,7 @@ export class AbilityUse {
     expressions: Expressions; context: EffectContext; resisted?: boolean; ability?: string;
   }): 'full' | 'partial' | false {
     const { expressions, context } = options, actor = context.actor;
-    if (target.hp === 0 && effect.kind !== 'revive') { return false; }
+    if (!Targeting.reachable(effect, target, actor)) { return false; }
     if (actor && !context.hooking && target.team !== actor.team) {
       Reactions.provoke(actor, () => Reactions.keys(options.ability, effect), context);
       if (actor.hp === 0) { return false; }

@@ -278,7 +278,7 @@ export class CanonValidation {
         if (!s || !['arcane', 'divine'].includes(s.tradition) || !Number.isInteger(s.level) || s.level < 0 || s.level > 9) {
           this.fail(where, 'a spell needs a tradition and a level from 0 to 9');
         } else if (s.domain && !spellDomains.has(s.domain)) { this.fail(where, `unknown domain ${s.domain}`); }
-        else if (s.school && !CanonValidation.schools.includes(s.school)) { this.fail(where, `unknown school ${s.school}`); }
+        else if (s.school && s.school !== 'universal' && !CanonValidation.schools.includes(s.school)) { this.fail(where, `unknown school ${s.school}`); }
       } else if (a.spell) { this.fail(where, `a ${a.kind} is not a spell`); }
     }
   }

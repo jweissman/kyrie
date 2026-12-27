@@ -1,3 +1,4 @@
+import { SpellModes } from './spell-modes';
 import type { Amount, ArenaAbility, Effect } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { Fighter } from '../model';
@@ -27,7 +28,7 @@ export class Metamagic {
     if (this.feat(feat)) { return { feat, original: id!.slice(at + 2) }; }
   }
   static verify(id: string, actor?: Bearer, free?: boolean) {
-    if (this.form(id) && (!actor || free || !this.choices(actor).includes(id))) {
+    if ((this.form(id) || SpellModes.base(id)) && (!actor || free || !this.choices(actor).includes(id))) {
       throw new Error('Only a learned spell and a held feat can be combined');
     }
   }
@@ -35,10 +36,13 @@ export class Metamagic {
     const form = a.spell && this.form(a.id);
     return (a.spell?.level ?? 0) + (form ? feats[form.feat].extra : 0);
   }
-  static original(id: string): string { return this.form(id)?.original ?? id; }
+  static original(id: string): string { return this.form(id)?.original ?? SpellModes.base(id) ?? id; }
   // Only one's own spells. Books and creatures never learn a second copy, even after a fight.
   static choices(f: Bearer): string[] {
-    const ids: string[] = [];
+    const ids = SpellModes.choices(f.abilities).filter(id => {
+      const base = SpellModes.base(id)!;
+      return !f.innate?.includes(base) && !f.stock?.[base] && !f.abilitySources?.[base];
+    });
     for (const feat of f.traits ?? []) {
       if (!this.feat(feat)) { continue; }
       for (const id of f.abilities) {
@@ -48,7 +52,7 @@ export class Metamagic {
     return ids;
   }
   static repertoire(base: ArenaAbility[], fighters: readonly Fighter[]): ArenaAbility[] {
-    if (!fighters.some(f => f.traits?.some(t => this.feat(t)))) { return base; }
+    if (!fighters.some(f => f.traits?.some(t => this.feat(t)) || f.abilities.some(SpellModes.has))) { return base; }
     const forms: ArenaAbility[] = [];
     for (const id of new Set(fighters.flatMap(f => this.choices(f)))) {
       const cast = this.find(base, id);
@@ -58,7 +62,7 @@ export class Metamagic {
   }
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
     const form = this.form(id);
-    if (!form) { return; }
+    if (!form) { return SpellModes.find(all, id); }
     const index = AbilityIndex.of(all), a = index.byId.get(form.original)?.a;
     if (!a?.spell) { return; }
     if (!index.castings.has(id)) { index.castings.set(id, this.make(a, form.feat)); }
@@ -74,7 +78,7 @@ export class Metamagic {
     });
   }
   private static make(a: ArenaAbility, feat: Feat): ArenaAbility | undefined {
-    if (!a.spell || a.world || a.uses !== undefined || a.spell.sustain || a.spell.zoneDuration
+    if (!a.spell || SpellModes.has(a.id) || a.world || a.uses !== undefined || a.spell.sustain || a.spell.zoneDuration
       || this.form(a.id) || a.spell.level + feats[feat].extra > 9) { return; }
     // A stun or burn left behind by an instant of harm is no duration for Extend.
     if (feat === 'extend_spell' && (Repertoire.given.extendable?.(a.id) === false

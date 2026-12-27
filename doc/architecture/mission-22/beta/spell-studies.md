@@ -11,12 +11,9 @@ lesson against the spells a seventeenth-level caster knows or can learn.
 
 See [high magic](srd-high-magic.md) for the wizard and cleric comparison at slots 7–9.
 
-Of 375 Sor/Wiz titles, 193 have an arcane version at the listed level. Banishment, Gate,
-Scintillating Pattern and Moment of Prescience account for the latest four. The wizard table
-in the generated SRD manifest lists the remaining 182 by level. It includes the five universal
-spells. The largest gaps by school are Transmutation (37), Illusion (28), Conjuration (26)
-and Divination (23). A triggered ward needs a place to stay, a test for its victim and a
-way to disarm it. Blight needs a plant creature to target.
+Of 375 Sor/Wiz titles, 200 have an arcane version at the listed level. The wizard table
+in the generated SRD manifest lists the remaining 175 by level. Wish and Limited Wish are
+universal spells. Any wizard can learn them. Neither takes a specialist's first school pick.
 
 A sixth-level wizard can Scare two creatures of at most five Hit Dice each. A successful
 save leaves one round of shaking. Hypnotic Pattern rolls a single allowance for the burst.
@@ -182,35 +179,22 @@ for the lifetime of the area. Grease and Web need movement rules.
 
 ## Checks for the spells already in play
 
-Read the Spells table from `bun scripts/srd-fidelity.ts` by SRD title. Count a title as passing
-resolution if any of its local versions passes. Among the 99 with no passing version, 25 appear at
-level seven or higher for wizards or clerics. The ninth-level cases are Meteor Swarm, Mage’s Disjunction,
-Energy Drain and Freedom. Across all levels 58 have a save or difficulty discrepancy in every version. Check
-the list used to compute the difficulty and the timing of the save before changing a number.
-
-For 33 titles a version differs on just one resolution field. These are triage leads. The scan
-does not count clauses it cannot represent.
-
-- Blink has one damage discrepancy. The SRD describes materializing inside a solid object.
-  The battle has no such movement.
-- Sixteen differ on duration. Compare the spell clock and the lasting consequences separately.
-  For example, the first condition in Prismatic Spray has a clock, even though the spray is
-  instantaneous. For Power Word Stun, check each hit point band against its own dice.
-- Twelve differ on targeting. Test Scorching Ray against both one target and several, with separate
-  attack rolls. For Knock check the number of closures opened on a single object.
-- Four differ on attack delivery. Check Bestow Curse, Polymorph, Raise Dead and Irresistible Dance
-  against the recipient's willingness. A touch range alone does not establish an attack roll.
+Compare the Spells table from `bun scripts/srd-fidelity.ts` with the focused tests.
+For example, the source of Ethereal Jaunt gives damage for returning inside solid matter.
+There are no solid objects to emerge inside on a battle rank. The comparison keeps the
+difference visible. A duplicated spell has its own delivery, dice and duration. Read each
+choice of Wish beside the spell it duplicates.
 
 ## The high levels
 
-Among spells listed at levels seven through nine for wizards or clerics, the concordance has the
-following coverage. Count an SRD title once per list, even if its playable version uses another list.
+Count a title once per list, at its listed slot. [High magic](srd-high-magic.md) gives
+the separate counts for coverage and resolution.
 
 | Level | Sorcerer or wizard | Cleric |
 | --- | --- | --- |
-| 7 | 15 of 35 | 11 of 18 |
-| 8 | 15 of 35 | 6 of 17 |
-| 9 | 14 of 24 | 5 of 11 |
+| 7 | 20 of 35 | 14 of 18 |
+| 8 | 18 of 35 | 7 of 17 |
+| 9 | 17 of 24 | 7 of 11 |
 
 The four words now compare each creature’s Hit Dice with the actual caster level. They can catch
 friends. Aimed bursts stand in for the spread around the speaker. Banishment needs a home plane
@@ -218,10 +202,10 @@ for each creature. Energy Drain uses the same lasting drain as a wraith and omit
 saving throw. Greater Dispel Magic raises the targeted check's cap to twenty. It lacks area and
 counterspell modes. Freezing Sphere explodes at once and leaves water surfaces unchanged.
 
-Twelve ninth-level titles across the two lists still lack a comparison. Gate, Astral Projection,
-Etherealness and Teleportation Circle need travel and return rules. Imprisonment, Soul Bind and
-Refuge need persistent custody or a destination. The remaining titles are
-Miracle, Prismatic Sphere, Shades, Storm of Vengeance and Wish.
+Nine ninth-level titles across the two lists still need a version. Astral Projection
+and Teleportation Circle need travel and return rules. Imprisonment, Soul Bind and
+Refuge need persistent custody or a destination. Miracle, Prismatic Sphere, Shades and
+Storm of Vengeance complete the list.
 
 ## The cycles
 

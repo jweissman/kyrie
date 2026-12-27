@@ -35,6 +35,7 @@ export class FightOptions {
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
     const forms = Metamagic.choices(actor);
+    if (Targeting.ethereal(actor)) { forms.push('return_to_matter'); }
     if (ApparentTime.held(actor)) {
       return this.kit.listed(actor.id, [...actor.abilities, ...forms, 'wait']).filter(a =>
         FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
@@ -113,6 +114,7 @@ export class FightOptions {
     }
     const target = at.fighters.find(f => f.id === command.target);
     if (!target || !FightOptions.ready(actor, a, at.fighters)) { return undefined; }
+    if (Positions.area(a) && !Targeting.reaches(actor, target)) { return undefined; }
     const aimable = Targeting.aimable(FightOptions.aiming(a), actor, target, at.fighters);
     return aimable !== false && FightOptions.held(a, actor, at.fighters, aimable && [target]).includes(target)
       ? true : undefined;

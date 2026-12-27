@@ -1367,6 +1367,25 @@
       "ends": "The sheen fades from {target}.",
       "source": {"kyr": true, "srd35": "spell:energy-drain", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Only a willing undead ally receives the temporary hit points."}
     },
+    "symbol_weakness": {
+      "name": "Crippling weakness",
+      "description": "Strength is reduced until restored.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "perAmount": {"attributes": {"strength": -1}},
+      "begins": "Strength drains from {target}.",
+      "ends": "Strength returns to {target}.",
+      "source": {"kyr": true}
+    },
+    "ethereal": {
+      "name": "Ethereal",
+      "description": "Can reach others on the Ethereal Plane. Force can cross from the Material Plane.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "begins": "{target} steps through the veil.",
+      "ends": "{target} takes solid form.",
+      "source": {"kyr": true}
+    },
     "mind_blank": {
       "name": "Mind Blank",
       "description": "Blocks mind-affecting spells from other casters in battle. Halves psychic damage and grants +2 on Will saves.",
@@ -1384,6 +1403,7 @@
         "power_word_blind", "power_word_blind_divine", "power_word_kill", "power_word_stun", "power_word_stun_divine",
         "prayer", "rage", "rainbow_pattern", "scare", "scintillating_pattern",
         "sleep", "symbol_of_insanity", "symbol_of_insanity_divine", "terror", "touch_of_idiocy",
+        "symbol_of_stunning", "symbol_of_stunning_divine",
         "weird"
       ],
       "source": {"orsino": "status:mind_blank", "fidelity": "adapted", "notes": "The ward checks the spell before any save, including power words and friendly morale spells. World divination is outside this combat ward."}
