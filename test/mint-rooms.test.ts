@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'bun:test';
+import { at, offered, play, start } from './support/mint';
+import type { Tiny } from './support/tiny';
+
+const told = (t: Tiny) => [t.glance.sight?.text, t.glance.life?.text, ...t.glance.changed,
+  ...t.screen.observed.map(o => o.text), ...t.leaf.exchange?.lines.map(l => l.text) ?? []].join('\n');
+
+const near = `Initially Assert established(mint_debt). Initially Assert knows(party, mint_debt).
+  Passage deep "a way down" is passage between mint_1 and mint_6.`;
+describe('Senn and the dead carter', () => {
+  it('are at the cart till he is buried, and she is asked, and shown the penny', async () => {
+    const t = await start('town_taproom');
+    await play(t, 'go(t__mint_road');
+    expect(t.glance.sight?.text).toContain('A cart lies overturned');
+    expect(t.glance.life?.text).toContain('He’s my father');
+    expect(t.screen.observed.map(o => o.id)).not.toContain('t__mint_writ');
+    expect(offered(t, 't__mint_shown')).toBeUndefined();
+    await play(t, 'wages_due');
+    expect(told(t)).toContain('under the hand with the cart rope');
+    // What names a contact in town waits till she has been heard out: it had pushed her own words off the page.
+    expect(t.screen.observed.map(o => o.id)).toContain('t__mint_writ');
+    await play(t, 'go(t__mint_enter', '1_try0', 'go(t__mint_enter');
+    expect(t.glance.sight?.text).toContain('A cart lies overturned');
+    expect(t.glance.life?.text).toContain('Did you find the penny');
+    expect(t.screen.people.map(p => p.id)).toContain('t__mint_senn');
+    await play(t, 'shown');
+    expect(told(t)).toContain('Roll it into his mouth');
+  });
+  it('are told of till the grave is dug, and Senn is at the inn after', async () => {
+    const t = await start('mint_1', near);
+    await play(t, '1_try0', 'go(t__deep', '6_try1', 'erase', 'go(t__deep', 'go(t__mint_enter');
+    expect(told(t)).toContain('The carter lies still by his cart');
+    expect(told(t)).toContain('Senn holds out a spade');
+    await play(t, 'bury');
+    expect(at(t, 'senn')).toBe('t__town_taproom');
+    expect(at(t, 'hire')).toBe('t__mint_stone');
+  });
+});

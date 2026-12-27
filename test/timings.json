@@ -3005,6 +3005,7 @@
     "test/small/armed-sign-told.test.ts": 1300,
     "test/small/every-danger-said.test.ts": 1200,
     "test/small/left-company.test.ts": 1550,
-    "test/small/first-hour-lines.test.ts": 490
+    "test/small/first-hour-lines.test.ts": 490,
+    "test/mint-rooms.test.ts": 6970
   }
 }
