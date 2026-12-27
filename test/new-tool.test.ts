@@ -52,11 +52,12 @@ describe('an adventure begun with kyrie new', () => {
     expect([placed.source, placed.imports]).toEqual([['site.kyr', 'placed.kyr'], ['party']]);
   }, 60000);
   // And holds: its lint, its names, its phrases, the test kyrie new wrote, its kept traces (none) and a curious
-  // player's reach, checked at once, the evidence said each kind for itself.
+  // player's reach, checked at once, the evidence said each kind for itself. One thing to look at: the pitch, which is
+  // its author's to write (OR-12782).
   it('is verified whole', async () => {
     const said: string[] = [];
     expect(await VerifyTool.main(['ashhollow', '--steps', '60'], root, l => said.push(l))).toBe(0);
-    expect(said.slice(0, 5)).toEqual(['lint: clean', 'names: none shared', 'repeats: none',
+    expect(said.slice(0, 5)).toEqual(['lint: clean, 1 to look at', 'names: none shared', 'repeats: none',
       'tests: 4 passed, 0 failed, in 1 file', 'traces: 0 of 0 come to what they came to']);
     expect(said).toContain('  human play: no human play recorded');
     expect(said.at(-1)).toBe('ashhollow: every check holds (see doc/authoring/checklist.md for what none of them proves)');

@@ -25,7 +25,7 @@ export class AuthorLint {
   // A campaign whose pitch is the words `bin/kyrie new` gave it.
   static pitch(lint: CampaignLint) {
     if (LintSource.pitchIsBlank(lint.path)) {
-      lint.add('warning', 'pitch', `its pitch is still the template's own ("${LintSource.blankPitch}"): say in two or `
+      lint.add('advice', 'pitch', `its pitch is still the template's own ("${LintSource.blankPitch}"): say in two or `
         + 'three sentences what is happening there and to whom');
     }
   }
