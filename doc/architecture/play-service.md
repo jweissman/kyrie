@@ -123,6 +123,77 @@ bin/kyrie remote focus '{"sessionId":"merrow"}'
 bin/kyrie remote available_actions '{"sessionId":"merrow"}'
 ```
 
+For a specialized life, first discover its choices, then draft and start it. The same operations and inputs work over
+local JSONL, HTTP and MCP:
+
+```sh
+bin/kyrie remote catalog '{"category":"specializations","calling":"cleric"}'
+bin/kyrie remote create_character '{"seed":"rain","character":{"name":"Fen","calling":"cleric","specialization":"darkness"}}'
+bin/kyrie remote --mcp start_session '{"sessionId":"fen","world":"rain","character":{"name":"Fen","calling":"cleric/darkness"}}'
+bin/kyrie remote observe '{"sessionId":"fen","includeActions":true}'
+```
+
+The specialization may be its id, name or title, or an unambiguous prefix of at least four characters. A specialization
+alone can identify its calling; ambiguous, forbidden and incompatible choices are refused. Omit it for the engine's
+usual seeded choice. The manifest's company names each actual specialization, including seeded choices. Authored
+companies accept the same character fields in `character` or in each `party` member. The local scripted player also
+accepts a canonical trait id with `--as human/cleric/Fen --specialization shadowmancer`.
+`includeActions` returns the offered actions with the observation at the same revision; it does not enact them.
+
+For guided creation in a generated world, `creation_flow` asks the engine's own creation questions. It is stateless:
+send the same seed, country design and the complete list of choices on every call. Start with
+`bin/kyrie remote creation_flow '{"seed":"rain"}'`, then append `{"step":"<question.id>","value":"<card.id>"}` from
+the offered, open cards. At a name question, use `drawn` for an offered name or `name` for one written by hand.
+`onward` and `back` move without
+choosing a card, `to` revisits an offered step by id, and `roll` draws another hand where offered; use an empty value
+for those other than `to`. The `learn` row, when present, opens first-spell choices with
+`{"step":"to","value":"learn"}`. Use the returned `start` object as the input to `start_session`, adding a sessionId
+and, if desired, the DM's `origin`, `opening` or `chain`. Country terrain and adventure overrides are supplied to
+`creation_flow` and carried into its `start` object. Choices not offered by the engine are refused. This adapter does
+not yet expose every creation Details control. The older `character` and `party` shortcuts remain available; they are
+not the guided creation flow and cannot be combined with it.
+
+### Share a character sheet
+
+`character_sheet` reads a party member's actual engine sheet; send `sessionId` and `memberId` (required for a
+company of more than one). A DM can call `share_sheet` with the same arguments to produce a printable snapshot.
+The host must first set `KYRIE_SHARE_BASE_URL` to the reachable HTTPS origin of this server (or
+`http://127.0.0.1:3000` for a local test) and restart it. For example:
+
+```sh
+bin/kyrie remote character_sheet '{"sessionId":"merrow","memberId":"<member-id>"}'
+bin/kyrie remote share_sheet '{"sessionId":"merrow","memberId":"<member-id>"}'
+```
+
+Open the returned URL in a browser and print or save it as PDF. Anyone with the link can read the snapshot without
+signing in: send it only to intended recipients. It expires after one hour, when the room closes, or when the server
+restarts; it does not update with play. Sharing is disabled when the origin is not configured. An OpenAI MCP tunnel
+alone does not publish the page: the configured origin must independently route HTTPS to the server. A link can wake
+an auto-starting Fly machine, but links held by an earlier process do not survive its restart. Test the returned link
+from the recipient's device, not just from the server.
+
+This is a Kyrie sheet, not a validated D&D 3.5 character sheet or a copy of the linked third-party PDF. Kyrie's rules
+do not establish every value a 3.5 sheet requires.
+
+### Share a scene or person
+
+`visible_images` lists paintings the player can currently see. With sharing configured as above, a DM can call
+`share_image` with `kind: "scene"` or with `kind: "person"` and a listed `subjectId`:
+
+```sh
+bin/kyrie remote visible_images '{"sessionId":"merrow"}'
+bin/kyrie remote share_image '{"sessionId":"merrow","kind":"scene"}'
+bin/kyrie remote share_image '{"sessionId":"merrow","kind":"person","subjectId":"<visible-person-id>"}'
+```
+
+Only the current player-visible scene and its visible people are eligible; a scene or person without a painting has no
+image to share. Credits are retained when the game supplies them. The same bearer-link privacy, one-hour lifetime,
+restart and room-close rules as sheets apply. Links are snapshots; they do not follow the party. Each source painting
+is limited to 2 MB, and all live sheet and image links together are limited to 32 links and 16 MB per server.
+
+The hosted Docker image now includes the web paintings: about 154 MB uncompressed in this checkout, increasing the
+build context and image size. They are read only when a link is created; live snapshots count against the 16 MB limit.
+
 With the invited credential, read the same campaign and propose the first move.
 
 ```sh
@@ -165,10 +236,12 @@ Use one dialect for a session.
 
 | Existing CLI or engine capability | HTTP, MCP and service JSONL operation | Inputs and boundaries |
 |---|---|---|
-| Discovery and creation | `capabilities`, `catalog`, `create_character` | Optional catalog category including abilities. Draft with seed and optional character. |
+| Discovery and creation | `capabilities`, `catalog`, `create_character`, `creation_flow` | Optional catalog category including abilities and specializations; filter specializations by calling. Draft with seed and optional character, or replay the engine's guided creation choices. |
 | Campaign start | `start_session` | Unique sessionId, optional name. Choose an exact catalog campaign and optional seed, or world as a generated seed. |
 | Saved lives | `list_sessions`, `resume_session`, `checkpoint` | List takes no arguments. Others take sessionId. Checkpoint re-saves the current commit. |
-| Current play | `observe`, `available_actions`, `focus` | sessionId, optional subject id for focus. Inspecting the menu costs no time. Only command can enact a look. |
+| Current play | `observe`, `available_actions`, `focus` | sessionId, optional includeActions on observe, optional subject id for focus. Inspecting the menu costs no time. Only command can enact a look. |
+| Character sheets | `character_sheet`, `share_sheet` | Read an actual party member's sheet; DM-only share creates a temporary public printable snapshot when configured. |
+| Scene images | `visible_images`, `share_image` | List the player-visible scene and person paintings; DM-only share creates a temporary public image snapshot. |
 | Collaboration | `suggest`, `suggestions` | Suggest takes sessionId, expectedRevision, requestId, intent and optional actionId. Eight per revision, 500 characters each. Read with sessionId. |
 | Runner | `command` | sessionId, expectedRevision, requestId, actionId and optional suggestionId. A proposal naming a move binds that exact move. |
 | Encyclopedia / card | `info` | Catalog id such as item:pole or calling:ranger. Add sessionId to use a campaign instance id instead. |

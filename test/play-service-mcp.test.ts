@@ -10,6 +10,25 @@ import { MemorySessionRepository } from '../src/cli/service/memory-session-repos
 import { Table } from './support/table';
 
 describe('remote play authentication', () => {
+  it('serves only explicitly shared snapshots without a credential', async () => {
+    const service = new PlayService(new MemorySessionRepository());
+    const server = new PlayHttpServer(service, { port: 0, hostname: '127.0.0.1', data: '.',
+      dmToken: crypto.randomUUID(), maxSessions: 1, timeoutMs: 5000, maxRssMb: 2048,
+      allowedHosts: [], shareBaseUrl: 'https://table.example' });
+    expect(await (await server.fetch(new Request('https://table.example/readyz'))).json())
+      .toMatchObject({ status: 'ready' });
+    const shared = service.extras.shares!.create('room', '<p>snapshot</p>');
+    const page = await server.fetch(new Request(shared.url));
+    expect(page.status).toBe(200);
+    expect(page.headers.get('cache-control')).toBe('no-store');
+    expect(page.headers.get('content-security-policy')).toContain("default-src 'none'");
+    expect(page.headers.get('content-security-policy')).toContain('img-src data:');
+    expect(await page.text()).toBe('<p>snapshot</p>');
+    await expect(service.call({ operation: 'share_sheet', input: { sessionId: 'room' } },
+      { role: 'player' })).rejects.toThrow('DM authority required');
+    service.extras.shares!.revoke('room');
+    expect((await server.fetch(new Request(shared.url))).status).toBe(404);
+  });
   it('advertises its pinned resource and accepts only owner access tokens for MCP', async () => {
     const resource = 'https://play.example/mcp', issuer = 'https://login.example/';
     const { publicKey, privateKey } = await generateKeyPair('ES256');
@@ -82,6 +101,16 @@ describe('remote play authentication', () => {
       expect(JSON.parse(JSON.stringify(local))).toEqual({ result: registry });
       const http = await Table.request(base, credential, 'capabilities', query);
       expect(await http.json()).toEqual({ ok: true, result: registry });
+      for (const [operation, input] of [
+        ['catalog', { category: 'specializations', calling: 'cleric' }],
+        ['create_character', { seed: 'rain', character: { calling: 'cleric/darkness' } }],
+      ] as const) {
+        const remote = await Table.call(client, operation, input);
+        const jsonl = await new Serve().handle({ operation, input });
+        expect(JSON.parse(JSON.stringify(jsonl))).toEqual({ result: remote });
+        expect(await (await Table.request(base, credential, operation, input)).json())
+          .toEqual({ ok: true, result: remote });
+      }
       expect((await Table.request(base, credential, 'list_sessions', { unexpected: true })).status).toBe(400);
       expect((await client.callTool({ name: 'list_sessions', arguments: { unexpected: true } })).isError).toBe(true);
       for (const tool of tools.tools) {

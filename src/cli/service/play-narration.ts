@@ -18,7 +18,8 @@ export class PlayNarration {
       + 'itself, suggest what can be done. Savour what unfolds rather than skimming it.',
   ];
   static readonly guide: readonly string[] = [
-    'Begin with a campaign worth playing. Ask the player who they are, read catalog, then choose a campaign or shape '
+    'Begin with a campaign worth playing. Ask the player who they are and their calling and specialization; '
+      + 'read catalog (specializations can be filtered by calling), then choose a campaign or shape '
       + 'one from a world seed, a drafted character (create_character) and a private situation (draw_situation). '
       + 'Design a world before it is drawn: its land, people and faith, the adventures it holds and where the life '
       + 'begins (draw_country).',
@@ -28,7 +29,7 @@ export class PlayNarration {
     'Keep the engine\'s own words. Quote its dialogue and its warnings (what is needed, what broke, the aim) rather '
       + 'than paraphrase them away, and set what you infer apart from what a receipt established.',
     'Only offered actions are choices. Never present an act as possible unless available_actions or focus offers '
-      + 'it. Tell the player what their own character can do: their calling, their gear and their companions offer '
+      + 'it. Observe with includeActions to read both at the same revision. Tell the player what their own character can do: their calling, their gear and their companions offer '
       + 'actions too.',
     'Adjudicate what the player asks for that is not offered: name the offered action nearest it, propose an '
       + 'adjudication where one applies, or rule it: propose_ruling with a skill, a difficulty and its effects '

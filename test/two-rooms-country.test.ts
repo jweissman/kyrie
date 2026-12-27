@@ -16,7 +16,8 @@ import { ShelvedRooms } from './support/shelved-rooms';
 // adventures' heads are not made yet (HeadsFile) the first start names other files for them than every start after it,
 // and the country is made once more for the second: so they are made first, as a build makes them.
 class CountryRooms extends ShelvedRooms {
-  async open(sessionId: string, character = { name: 'Wren', calling: 'warrior' }): Promise<void> {
+  async open(sessionId: string, character: { name: string; calling: string; specialization?: string } =
+    { name: 'Wren', calling: 'warrior' }): Promise<void> {
     await this.call('start_session', { sessionId, world: 's0', character });
   }
   // The file of what one room has had installed, and all that a life is known by: its rows, itself, its modules.
@@ -48,7 +49,12 @@ describe('two rooms opened in one generated country', () => {
       const second = await CountryRooms.stages(() => rooms.open('b'));
       expect(second).toEqual(expect.arrayContaining(['country', 'install', 'legal', 'frame', 'room kept']));
       expect(second.filter(s => ['drawing', 'kits', 'made', 'parse'].includes(s))).toEqual([]);
-      await rooms.open('c', { name: 'Fen', calling: 'ranger' });
+      await rooms.open('c', { name: 'Fen', calling: 'cleric', specialization: 'darkness' });
+      const c = await shelf.repository.read('c');
+      expect(c?.manifest.company?.[0]).toMatchObject({ calling: 'cleric', specialization: 'shadowmancer' });
+      expect(c?.checkpoint.transcript.drawn?.party?.[0]?.traits).toContain('shadowmancer');
+      const restored = PlaySession.resume(c!.checkpoint).campaign;
+      expect(restored.creatureStore.get(restored.partyIds[0]!).traits).toContain('shadowmancer');
       expect(placed).toHaveBeenCalledTimes(1);
       // Each has the company that came into it, and what came with it, as its own, written once (OR-12121).
       expect([shelf.files, shelf.written(country)]).toEqual([['a.json', 'b.json', 'c.json', country, ...shelf.installed],
@@ -62,6 +68,18 @@ describe('two rooms opened in one generated country', () => {
     expect(JSON.stringify(await rooms.kept('a')) === JSON.stringify(a)).toBe(true);
     const digest = Digest.of(PlaySession.resume(await rooms.kept('b')).campaign);
     expect(digest).not.toBe(Digest.of(PlaySession.resume(a).campaign));
+    const choices = [{ step: 'to', value: 'you' }, { step: 'you', value: 'human' },
+      { step: 'to', value: 'calling' }, { step: 'calling', value: 'cleric' },
+      { step: 'specialty', value: 'shadowmancer' }, { step: 'to', value: 'name' }, { step: 'name', value: 'Fen' }];
+    const preview = await rooms.service.call({ operation: 'creation_flow', input: { seed: 's0', choices } },
+      { role: 'dm' }) as { start: Record<string, unknown> };
+    const started = await rooms.service.call({ operation: 'start_session', input: { ...preview.start, sessionId: 'made' } },
+      { role: 'dm' });
+    expect(started).toMatchObject({ manifest: { company: [{ name: 'Fen', calling: 'cleric', specialization: 'shadowmancer' }] } });
+    const made = await rooms.kept('made');
+    expect(made.transcript.drawn?.party?.[0]).toMatchObject({ name: 'Fen', classId: 'cleric', traits: ['shadowmancer'] });
+    const restored = PlaySession.resume(made).campaign;
+    expect(restored.creatureStore.get(restored.partyIds[0]!).traits).toContain('shadowmancer');
   }, 120000);
   it('are taken up by the process begun again with nothing of their country made', async () => {
     const again = await CountryRooms.stages(() => PlayService.files(shelf.directory).call({ operation: 'resume_session',

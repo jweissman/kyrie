@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { Creation } from '../../../web/engine/creation';
 import { Runner, type Said } from '../runner';
 import { EntityCard } from '../../ui/entity-card';
 import { PlaySession } from '../../session/play-session';
@@ -15,6 +14,8 @@ import { PlayInquiry } from './play-inquiry';
 import { PlaySetup } from './play-setup';
 import { PlaySituation } from './play-situation';
 import { PlayCountry } from './play-country';
+import { PlayCatalog } from './play-catalog';
+import { PlayExtras } from './play-extras';
 import { PlayAdjudication } from './play-adjudication';
 import { PlayRuling } from './play-ruling';
 import { PlayDesk } from './play-desk';
@@ -35,6 +36,7 @@ interface LiveSession { stored: StoredSession; runner: Runner; current: Said }
 type Input = Record<string, unknown>;
 
 export class PlayService {
+  readonly extras = new PlayExtras();
   private readonly live = new Map<string, LiveSession>();
   private readonly locks = new Map<string, Promise<unknown>>();
   // The countries its rooms are opened in, each made once: a second room into one had it written, its stories placed
@@ -54,6 +56,7 @@ export class PlayService {
     if (operation === 'capabilities') { return this.capabilities(access, !!input.schemas); }
     if (operation === 'catalog') { return this.catalog(input); }
     if (operation === 'create_character') { return PlaySetup.create(input); }
+    if (operation === 'creation_flow') { return PlaySetup.flow(input); }
     if (operation === 'draw_situation') { return PlaySituation.draw(input); }
     if (operation === 'draw_country') { return PlayCountry.draw(input); }
     if (operation === 'info' && input.sessionId === undefined) { return PlayHandbook.info(this.required(input, 'id')); }
@@ -77,7 +80,9 @@ export class PlayService {
     if (!stored) { throw new Error(`No session ${id}`); }
     PlayRooms.enter(access, stored);
     if (PlayDesk.operations.has(operation)) {
-      return PlayDesk.answer(operation, input, stored, { repository: this.repository, live: this.live });
+      const answer = await PlayDesk.answer(operation, input, stored, { repository: this.repository, live: this.live });
+      if (operation === 'close_session') { this.extras.shares?.revoke(id); }
+      return answer;
     }
     const across = operation === 'resume_session' && input.acrossBuilds === true && access.role === 'dm';
     const live = this.load(stored, across), { current, runner } = live, revision = this.revision(stored);
@@ -95,8 +100,11 @@ export class PlayService {
       case 'autoplay': return this.autoplay(live, input, access);
       case 'pursue': return this.pursue(live, input, access);
       case 'resume_session': if (across) { await this.persist(live); } return this.summary(live);
-      case 'observe': return { ...at, observation: PlayRecord.observation(current, runner) };
+      case 'observe': return { ...at, observation: PlayRecord.observation(current, runner),
+        ...input.includeActions === true ? { actions: runner.choices(current).map(PlayRecord.row) } : {} };
       case 'available_actions': return { ...at, actions: runner.choices(current).map(PlayRecord.row) };
+      case 'character_sheet': case 'share_sheet': return this.extras.sheet(operation, runner.session.campaign, input, at);
+      case 'visible_images': case 'share_image': return this.extras.image(operation, runner.session.campaign, input, at);
       case 'focus': return this.focus(live, input);
       case 'suggestions': return { ...at, suggestions: stored.suggestions?.filter(s => s.revision === revision) ?? [] };
       case 'suggest': case 'command': return this.mutate(live, { operation, input }, access);
@@ -124,16 +132,7 @@ export class PlayService {
       ...access.role === 'dm' ? { adjudication: { phrases: PlayRuling.vocabulary(), refused: PlayRuling.refused,
         open: RulingVet.open, caps: RulingVet.caps } } : {} };
   }
-  catalog(input: Input = {}) {
-    const c = Creation.catalog();
-    const catalog = { campaigns: c.campaigns, ancestries: c.ancestries, callings: c.callings,
-      backgrounds: c.backgrounds, perks: c.perks, standings: c.standings ?? [], signs: c.signs };
-    const category = this.text(input.category);
-    if (!category) { return { ...catalog, note: 'Origins depend on the world. Request abilities separately.' }; }
-    if (category === 'abilities') { return { category, entries: PlayHandbook.abilities() }; }
-    if (!Object.hasOwn(catalog, category)) { throw new Error(`No catalog category ${category}`); }
-    return { category, entries: catalog[category as keyof typeof catalog] };
-  }
+  catalog(input: Input = {}) { return PlayCatalog.read(input); }
   private async start(id: string, input: Input, access: ServiceAccess) {
     const existing = await this.repository.read(id);
     if (existing) {

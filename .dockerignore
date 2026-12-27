@@ -18,5 +18,4 @@
 **/*.ogg
 **/*.generated.json
 data/service/
-web/reader/paintings/
 web/reader/fonts/

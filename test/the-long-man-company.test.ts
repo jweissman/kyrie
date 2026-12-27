@@ -148,7 +148,8 @@ describe('remote play transport', () => {
     const repo = new MemorySessionRepository(), token = crypto.randomUUID(), host = crypto.randomUUID();
     const server = new PlayHttpServer(new PlayService(repo), { port: 0, hostname: '127.0.0.1',
       data: '.cache/play-service-test', dmToken: host, maxSessions: 2, timeoutMs: 120000, maxRssMb: 2048,
-      allowedHosts: [], seats: [{ token, principal: 'guest', role: 'advisor', ...Table.room }] });
+      allowedHosts: [], shareBaseUrl: 'https://table.example',
+      seats: [{ token, principal: 'guest', role: 'advisor', ...Table.room }] });
     const base = 'http://127.0.0.1:' + (await server.start()).port, guest = await Table.join(base, token);
     try {
       const input = { id: 'item:pole' }, local = await new Serve().handle({ operation: 'info', input });
@@ -158,8 +159,27 @@ describe('remote play transport', () => {
       const start = { ...Table.room, campaign: home,
         character: { name: 'Fen', calling: 'ranger' } };
       const begun = await Table.request(base, host, 'start_session', start);
-      expect(await begun.json()).toMatchObject({ ok: true, result: { manifest: {
+      const startResult = await begun.json() as { result: { manifest: { company: { id: string }[] } } };
+      expect(startResult).toMatchObject({ ok: true, result: { manifest: {
         company: [{ name: 'Fen' }, { name: 'Bran' }, { name: 'Dori' }] } } });
+      const memberId = startResult.result.manifest.company[0]!.id;
+      const sheet = await Table.call(guest, 'character_sheet', { ...Table.room, memberId });
+      expect(sheet).toMatchObject({ character: { id: memberId, name: 'Fen' }, ruleset: 'Kyrie' });
+      expect(await (await Table.request(base, token, 'character_sheet', { ...Table.room, memberId })).json())
+        .toEqual({ ok: true, result: sheet });
+      expect((await guest.callTool({ name: 'share_sheet', arguments: { ...Table.room, memberId } })).isError).toBe(true);
+      const shared = await (await Table.request(base, host, 'share_sheet', { ...Table.room, memberId })).json() as
+        { result: { url: string } };
+      const path = new URL(shared.result.url).pathname, page = await fetch(base + path);
+      expect(page.status).toBe(200);
+      expect(page.headers.get('cache-control')).toBe('no-store');
+      expect(await page.text()).toContain('<h1>Fen</h1>');
+      const observed = await Table.call(guest, 'observe', { ...Table.room, includeActions: true });
+      const offered = await Table.call(guest, 'available_actions', Table.room);
+      expect(observed).toMatchObject({ revision: offered.revision, actions: offered.actions });
+      expect(await Table.call(guest, 'observe', Table.room)).not.toHaveProperty('actions');
+      expect(await (await Table.request(base, token, 'observe', { ...Table.room, includeActions: true })).json())
+        .toEqual({ ok: true, result: observed });
       const target = await Table.call(guest, 'focus', { ...Table.room, id: 'longman__ridge' });
       expect(target?.actions).toContainEqual(expect.objectContaining({ id: Table.inspect.actionId }));
       const suggestion = { ...Table.inspect, requestId: 's1', intent: 'Read the ridge' };
@@ -182,6 +202,8 @@ describe('remote play transport', () => {
       expect(JSON.parse(JSON.stringify(replay))).toEqual(result.result);
       await expect(after.call({ operation: 'command', input: { ...command, actionId: 'wait_hour' } },
         { role: 'dm' })).rejects.toThrow('reuse');
+      expect((await Table.request(base, host, 'close_session', { ...Table.room, confirm: true })).status).toBe(200);
+      expect((await fetch(base + path)).status).toBe(404);
     } finally { await guest.close(); server.stop(); }
   }, 180000);
 });

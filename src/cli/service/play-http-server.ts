@@ -5,6 +5,7 @@ import { PlayService, type ServiceAccess } from './play-service';
 import { PlayRegistry } from './play-registry';
 import { PlayMcp } from './play-mcp';
 import { PlayOAuth } from './play-oauth';
+import { PlayShares } from './play-shares';
 
 export interface HttpOptions {
   port: number;
@@ -18,12 +19,16 @@ export interface HttpOptions {
   maxRssMb: number;
   allowedHosts: string[];
   oauth?: PlayOAuth;
+  shareBaseUrl?: string;
 }
 
 export class PlayHttpServer {
   private readonly mcp: PlayMcp;
   private server?: ReturnType<typeof Bun.serve>;
-  constructor(readonly service: PlayService, private readonly options: HttpOptions) { this.mcp = new PlayMcp(service); }
+  constructor(readonly service: PlayService, private readonly options: HttpOptions) {
+    this.mcp = new PlayMcp(service);
+    if (options.shareBaseUrl) { service.extras.shares = new PlayShares(options.shareBaseUrl); }
+  }
   async start(): Promise<ReturnType<typeof Bun.serve>> {
     if (!this.options.playerToken && !this.options.dmToken && !this.options.oauth) {
       throw new Error('Set KYRIE_PLAYER_TOKEN or KYRIE_DM_TOKEN; writable gameplay is never anonymous');
@@ -56,11 +61,9 @@ export class PlayHttpServer {
     try {
       if (!this.hostAllowed(request)) { status = 421; return this.json(status, { error: 'Host not allowed' }); }
       if (url.pathname === '/healthz') { status = 200; return this.json(status, { status: 'ok' }); }
-      if (url.pathname === '/readyz') {
-        const ready = await access(this.options.data, 2).then(() => true, () => false);
-        status = ready ? 200 : 503;
-        return this.json(status, { status: ready ? 'ready' : 'storage unavailable', rssMb: this.rss() });
-      }
+      if (url.pathname === '/readyz') { const response = await this.ready(); status = response.status; return response; }
+      const share = request.method === 'GET' && /^\/share\/([0-9a-f]{32})$/.exec(url.pathname);
+      if (share) { const response = this.share(share[1]!); status = response.status; return response; }
       // This private endpoint has no browser client. Reject cross-site requests before opening a transport.
       if (request.headers.has('origin') && request.headers.get('origin') !== url.origin) {
         status = 403; return this.json(status, { error: 'Origin not allowed' });
@@ -104,6 +107,18 @@ export class PlayHttpServer {
     }
   }
 
+  private async ready(): Promise<Response> {
+    const ready = await access(this.options.data, 2).then(() => true, () => false);
+    return this.json(ready ? 200 : 503, { status: ready ? 'ready' : 'storage unavailable', rssMb: this.rss() });
+  }
+  private share(id: string): Response {
+    const html = this.service.extras.shares?.read(id);
+    return html ? new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'",
+      'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' } })
+      : this.json(404, { error: 'Not found' });
+  }
   private failure(error: unknown, requestId: string): Response {
     const message = error instanceof Error ? error.message : String(error);
     const status = message === 'Request body too large' ? 413
@@ -170,6 +185,7 @@ export class PlayHttpServer {
       data: this.option(args, 'data', env.KYRIE_DATA_DIR ?? '.cache/play-service'), playerToken: env.KYRIE_PLAYER_TOKEN,
       dmToken: env.KYRIE_DM_TOKEN, maxSessions: Number(env.KYRIE_MAX_SESSIONS ?? '4'),
       timeoutMs: Number(env.KYRIE_REQUEST_TIMEOUT_MS ?? '120000'), maxRssMb: Number(env.KYRIE_MAX_RSS_MB ?? '1536'),
+      shareBaseUrl: env.KYRIE_SHARE_BASE_URL,
       allowedHosts: (env.KYRIE_ALLOWED_HOSTS ?? '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean) };
   }
   private static option(args: string[], name: string, fallback: string): string {

@@ -29,6 +29,7 @@ import { Frontier } from '../world/frontier';
 import { StartSnapshots } from '../session/start-snapshots';
 import { StockOpenings } from '../world/stock-openings';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
+import type { CampaignManifest } from '../campaign/module-bundle';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { WorldReport } from '../world/world-assembler';
 import { Creation } from '../../web/engine/creation';
@@ -36,6 +37,7 @@ import { CreationFlow } from '../creation/creation-flow';
 import type { Member } from '../creation/protocol';
 import { LintTarget } from './lint-target';
 import { PlayParts } from './play-parts';
+import { PlaySpecialization } from './play-specialization';
 import { Earned } from 'kyr-lang';
 import { Traces, type Came } from './traces';
 import type { Happened } from './happened';
@@ -45,7 +47,7 @@ export class PlayTool {
   static readonly usage = 'usage: kyrie play <campaign.json> [--as race/calling/Name[/background]]'
     + ' | --world <seed> [--origin o] [--as race/calling/Name[/background]] [--country terrain=t,people=p,faith=f]'
     + ' | scene|character <id> --in <adventure> [--context name] [--seed s] [--steps steps.json] [--probe "..."]'
-    + ' [--choices] [--keep name] [--roll pass|fail] [step ...]\n  (the steps file is played first, then the steps written after it)';
+    + ' [--specialization trait-id] [--choices] [--keep name] [--roll pass|fail] [step ...]\n  (the steps file is played first, then the steps written after it)';
   // --country terrain=marsh,people=dwarf,faith=death: what the country is drawn as (CountryDesigns).
   static country(said?: string): CountryDesign | undefined {
     if (!said) { return undefined; }
@@ -58,11 +60,14 @@ export class PlayTool {
     const flags = new Map<string, string[]>(), rest: string[] = [];
     for (let i = 0; i < args.length; i++) {
       const a = args[i]!;
-      const flag = /^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|standing|country)$/
-        .exec(a);
+      const flag = new RegExp('^--(seed|steps|probe|world|origin|as|in|context|keep|roll|chain|opening|people|'
+        + 'standing|country|specialization)$').exec(a);
       if (flag) { flags.set(flag[1]!, [...flags.get(flag[1]!) ?? [], args[++i] ?? '']); }
       else if (['--choices', '--profile', '--earned', '--strict-atlas', '--whole', '--frame'].includes(a)) { flags.set(a.slice(2), ['yes']); }
       else { rest.push(a); }
+    }
+    if (flags.has('specialization') && !flags.get('specialization')?.[0]) {
+      throw new Error('--specialization needs a trait id');
     }
     const world = flags.get('world')?.[0], into = flags.get('in')?.[0];
     const part = into && ['scene', 'character'].includes(rest[0] ?? '') ? { kind: rest[0]!, id: rest[1] ?? '', into,
@@ -71,6 +76,7 @@ export class PlayTool {
       steps: world ? rest : rest.slice(part ? 2 : 1), world, part,
       origin: flags.get('origin')?.[0], as: flags.get('as')?.[0], chain: flags.get('chain')?.[0],
       opening: flags.get('opening')?.[0], people: flags.get('people')?.[0], standing: flags.get('standing')?.[0],
+      specialization: flags.get('specialization')?.[0],
       country: PlayTool.country(flags.get('country')?.[0]),
       seed: flags.get('seed')?.[0] ?? 'journey', file: flags.get('steps')?.[0], probes: flags.get('probe') ?? [],
       choices: flags.has('choices'), keep: flags.get('keep')?.[0], profile: flags.has('profile'), earned: flags.has('earned'),
@@ -103,6 +109,10 @@ export class PlayTool {
   }
   private static async begun(o: Asked, watch?: Stopwatch, made?: CreatureGenerationContext)
     : Promise<{ journey: Journey; lead: string[]; source?: BundleSource; report?: WorldReport }> {
+    if (o.specialization && (!o.as || made || o.part)) {
+      throw new Error('--specialization requires --as and cannot be combined with a made character or part');
+    }
+    if (o.specialization && o.as) { o = this.specialized(o); }
     if (o.part) { return PlayParts.start(o.part.kind, o.part.id, o.part.into, o.part.context); }
     // A world made ahead for this very start, where one is kept (StartSnapshots: the terminal's and the gate's store).
     const kept = o.world ? await PlayTool.snapshot(o, made) : undefined;
@@ -111,19 +121,27 @@ export class PlayTool {
       (o.as ?? '').split('/').map(x => x.trim() || undefined);
     // A campaign played as someone of the player's choosing (race/calling/Name[/background]), not its own company.
     if (!o.world) {
-      const party = o.as ? { party: [{ name, raceId, classId, ...backgroundId ? { backgroundId } : {} }] } : {};
+      const party: { party?: CreatureGenerationContext[] } = o.as ? { party: [{ name, raceId, classId,
+        ...backgroundId ? { backgroundId } : {},
+        ...o.specialization ? { traits: [o.specialization] } : {} }] } : {};
       // A bare module (site.kyr): played as a campaign of it alone, on the shared rules (see SingleModule).
       if (o.campaign!.endsWith('.kyr')) {
         const one = SingleModule.source(await readFile(o.campaign!, 'utf8'), party);
         const journey = await Journey.start(one.campaign, o.seed, { source: one.source });
         return { journey, lead: [], source: one.source };
       }
+      if (party.party) {
+        const source = NodeBundleSource.shared;
+        const manifest = JSON.parse(await source.read(source.resolve(o.campaign!))) as Pick<CampaignManifest, 'party'>;
+        party.party.push(...(manifest.party?.slice(1) ?? []));
+      }
       return { journey: await Journey.start(o.campaign!, o.seed, party), lead: [], source: NodeBundleSource.shared };
     }
     // Who --as names is made as creation makes them: the world's rolls placed where the calling wants them (CL-08).
     // --standing: the lot it begins in (Standings: commoner, hero, aristocrat, prince).
     const one = { name, raceId, classId, rolled: Creation.rolled(o.world, classId),
-      ...backgroundId ? { backgroundId } : {}, ...o.standing ? { standing: o.standing } : {} };
+      ...backgroundId ? { backgroundId } : {}, ...o.standing ? { standing: o.standing } : {},
+      ...o.specialization ? { traits: [o.specialization] } : {} };
     // A life made by creation begins in its country's opening; one scripted --as, only in one asked for by name.
     const opening = made || o.opening ? StockOpenings.chosen(o.world, o.opening, made?.perk) : undefined;
     // Its far placements held back until neared or shown, as every client begins a life (PendingPlacements, OR-1822):
@@ -144,12 +162,23 @@ export class PlayTool {
     }
     return { journey: Journey.of(session), lead: [], source: world.source, report: world.report };
   }
+  private static specialized(o: Asked): Asked {
+    const [race = 'human', calling = PlayTool.calling(race), name = 'Aud', background] =
+      o.as!.split('/').map(x => x.trim() || undefined);
+    const choice = PlaySpecialization.chosen(calling, o.specialization, race);
+    if (!ItemCatalog.canon.ancestry(race)?.classes.includes(choice.calling)) {
+      throw new Error(`Invalid character: ${race} cannot be ${choice.calling}`);
+    }
+    return { ...o, as: [race, choice.calling, name, background].filter(Boolean).join('/'),
+      specialization: choice.specialization };
+  }
   // What a drawn world's start is asked by, all of it: what it is drawn for follows from these alone (the origin given,
   // the opening chosen, the life's rolls), so a snapshot is kept by them. What is done after the start (--earned, a
   // check's roll, the steps) is not of it.
   static ask(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext): unknown[] {
     return ['play', o.world, o.as ?? null, o.origin ?? null, o.chain ?? null, o.opening ?? null, o.whole,
-      made ?? null, ...o.standing ? [o.standing] : [], ...o.country ? [o.country] : []];
+      made ?? null, ...o.standing ? [o.standing] : [], ...o.country ? [o.country] : [],
+      ...o.specialization ? [{ specialization: o.specialization }] : []];
   }
   // The start kept for these options, taken up, its country beyond drawn as a drawn world's is (see DrawnWorld).
   private static async snapshot(o: ReturnType<typeof PlayTool.parse>, made?: CreatureGenerationContext)

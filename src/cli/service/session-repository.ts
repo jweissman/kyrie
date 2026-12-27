@@ -13,13 +13,15 @@ export interface ServiceManifest {
   name?: string;
   moduleDigest?: string;
   build?: string;
-  company?: { id: string; name: string; ancestry: string; calling?: string; background?: string }[];
+  company?: { id: string; name: string; ancestry: string; calling?: string; background?: string;
+    specialization?: string }[];
   world?: string;
   campaign?: string;
   seed: string;
   origin?: string;
   opening?: string;
-  character?: { name: string; ancestry: string; calling: string; background?: string; standing?: string };
+  character?: { name: string; ancestry: string; calling: string; background?: string; standing?: string;
+    specialization?: string };
   specified: string[];
   generated: string[];
   unsupported: string[];
