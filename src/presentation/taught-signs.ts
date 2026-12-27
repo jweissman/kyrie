@@ -6,6 +6,7 @@ import { FictionalTime } from '../time';
 import { Narration } from './narration';
 import { Spoken } from './spoken';
 import { SceneBudget } from './scene-budget';
+import { WentBy } from './went-by';
 
 // What a sign taught on a turn spent where the company stands, said with what happened. Seeing is knowing
 // (Perceptions.witness), and a sign at a place first seen on such a turn teaches what it shows; but staying, the place
@@ -23,6 +24,8 @@ export class TaughtSigns {
     const perceived = [...past.slice(talk).flatMap(e => e.perceptions ?? []), ...told.event.perceptions ?? []];
     const learnt = new Set(perceived.filter(p => p.kind === 'discovery').map(p => p.id));
     if (!learnt.size) { return []; }
+    // Nor what stands because of a happening told with it (WentBy).
+    const { held } = WentBy.signs(campaign, told);
     const before = new Set(past.slice(0, talk).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
     // What the page showed before any act perceived it (a life's first page: the dark's own lines, told over the
     // loading) was read there, and only teaches now: a line that teaches had been read twice (the oubliette's rebuild).
@@ -33,7 +36,7 @@ export class TaughtSigns {
     return [...new Map(perceived.filter(o => {
       const def = o.kind === 'observation' ? defs.get(o.id.split('@')[0]!) : undefined;
       return !!def?.teaches && learnt.has(def.teaches) && SceneBudget.bears(def) && def.place === screen.place.id
-        && !before.has(o.id) && !(shown.has(o.text) && !witnessed.has(o.id));
+        && !held.has(o.id) && !before.has(o.id) && !(shown.has(o.text) && !witnessed.has(o.id));
     }).map(o => [o.id, Narration.sentence(FictionalTime.prose(o.text))])).values()];
   }
   // Told after what the act told, each not told already.
