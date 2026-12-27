@@ -74,9 +74,11 @@ describe('an aim of elsewhere, in an adventure', () => {
 // One set aside for the aim that waits is not taken up in its place while anything else is led (the spiders' nest and
 // the finding of one's feet had been, by turns, for thirty acts); but with nothing led at all it is offered again. In
 // the Lull, its bridge to be mended on a working day and the village seen out, a monk had stood with no row led, the
-// word to be brought home from the barrow set aside for the bridge.
+// word to be brought home from the barrow set aside for the bridge. And at once where nothing the company knows of
+// bears on the one followed, a way not yet gone led or none (OR-12237): six led lives of a hundred moves changed their
+// aim no oftener for it, and the pages on which nothing bore went from 23 to 1 in a1.
 describe('an aim set aside for one that waits', () => {
-  it('is offered again only once nothing else is led', async () => {
+  it('is offered again where nothing known bears on that one, and not where anything does', async () => {
     const t = (await Tiny.start(`
   Place green "the market-place" is room outdoors.
   Place forge "the forge" is room indoors.
@@ -95,6 +97,6 @@ describe('an aim set aside for one that waits', () => {
       await t.perform(`go(t__forgedoor,t__${to})`); pages.push(led());
     }
     expect(pages.map(p => p.length > 0)).toEqual(pages.map(() => true));
-    expect(pages.map(p => p.includes('follow:t__high'))).toEqual([false, false, false, false, true]);
+    expect(pages.map(p => p.includes('follow:t__high'))).toEqual([true, false, true, false, true]);
   });
 });
