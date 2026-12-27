@@ -54,8 +54,8 @@ export class ZxPlay {
     return risks.length ? { ...row, say: [row.say, ...risks].filter(Boolean).join(' · ') } : row;
   }
   private static plainly(row: Pick<ZxRow, 'label' | 'say' | 'more' | 'price'>): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
-    return { label: row.label, ...row.say ? { say: ZxPages.plain(row.say) } : {},
-      ...row.more ? { more: ZxPages.plain(row.more) } : {}, ...row.price ? { price: row.price } : {} };
+    return { label: ZxPages.plain(row.label), ...row.say ? { say: ZxPages.plain(row.say) } : {},
+      ...row.more ? { more: ZxPages.plain(row.more) } : {}, ...row.price ? { price: ZxPages.plain(row.price) } : {} };
   }
   // What its row says then, the rest said with the scene.
   static readonly again = `${Grave.again}.`;

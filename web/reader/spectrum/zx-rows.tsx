@@ -17,8 +17,9 @@ import { useEffect, useState, type CSSProperties } from 'react';
 // said of it (an aside: why it is shut, how many are left), and at the right what it costs where it is bought or sold.
 // No digit is drawn; the keys 1 to 9 still take a row of the page shown, unseen. Nothing in a row ever runs sideways
 // out of its cells: its words and aside wrap in the column, its price keeps its own (the owner, 29 November: a long
-// subtitle had flexed a trade's row off the page). Taken as the engine says: at a press, or where it says hold, read at
-// a press and taken by a hold or by Enter pressed again (Press). Nothing here decides what it does.
+// subtitle had flexed a trade's row off the page) or, of several parts on a phone, stands under them (OR-12275). Taken
+// as the engine says: at a press, or where it says hold, read at a press and taken by a hold or by Enter pressed again
+// (Press). Nothing here decides what it does.
 export interface ZxRow {
   id: string; label: string; go: () => void;
   tone?: string; press?: Press; read?: () => void; shut?: string; chosen?: boolean; href?: string;
@@ -115,7 +116,7 @@ export class ZxRows {
         inverse={lit} down={!!row.shut} />}
       <span className="zx-words">{row.chosen ? '* ' : ''}{row.label}
         {(row.aside ?? row.shut) && <span className="zx-aside">{row.aside ?? row.shut}</span>}</span>
-      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}`}>{row.price}</span>
+      {row.price ? <span className={`zx-price${row.dear ? ' dear' : ''}${row.price.includes(' · ') ? ' parts' : ''}`}>{row.price}</span>
         : ZxRows.held(row) && !row.shut ? <span className="zx-hold">{ZxRows.hold}</span> : null}
     </>;
     const cls = `zx-row${lit ? ' lit' : ''}${armed ? ' armed' : ''}${row.shut ? ' shut' : ''}${row.spent ? ' spent' : ''}`

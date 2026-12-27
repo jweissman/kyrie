@@ -196,6 +196,10 @@
 .zx-aside { display: block; color: var(--zx-dim); overflow-wrap: anywhere; }
 .zx-price { white-space: nowrap; color: var(--zx-bright); text-align: right; }
 .zx-price.dear { color: var(--zx-dim); }
+/* Of several parts ("one try · an even chance"), on a phone, under the row's words: kept beside them, it had left them
+   four letters a line, and broken the longer (OR-12275). */
+.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }
+.zx.phone .zx-price.parts { grid-column: 2; white-space: normal; text-align: left; }
 .zx-row.shut { cursor: default; color: var(--zx-dim); }
 /* Done here with nothing new to give (Spent, OR-6700): the dim ink, still taken. */
 .zx-row.spent:not(.lit) { color: var(--zx-dim); }

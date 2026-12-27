@@ -81,6 +81,28 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
   });
   // Six men's patience, a light about to go, a way with no coming back: each a sign on the painted page's row, which
   // the Spectrum draws no signs for and had said nowhere (OR-11905).
+  // At 390 "one try · an even chance" had left "Say you are only passing through" four letters a line, and "passing"
+  // broken over two (OR-12275).
+  it('stands under a row\'s words on a phone where it is of several parts, and beside them where it is one', () => {
+    const drawn = (stake: string) => {
+      const intent = 'Say you are only passing through', c = { ...Said.wolves, id: 't', label: intent, note: '' } as Choice;
+      const app = { state: { frame: { question: { focus: { kind: 'talk' } } } },
+        props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+      return Said.html({ rows: [ZxPlay.row(app, c, { depths: { t: { intent, title: intent, why: [], stake } } })] });
+    };
+    expect(drawn('one try · an even chance')).toContain('<span class="zx-price parts">one try · an even chance</span>');
+    expect(drawn('1h 20m')).toContain('<span class="zx-price">1h 20m</span>');
+    expect(Said.css).toContain('.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }');
+    expect(Said.css).toContain('.zx.phone .zx-price.parts { grid-column: 2; white-space: normal;');
+  });
+  // "Read Senn’s notice" had been drawn "Senn˜s": the 8×8 face has its curled quotes as accents (OR-12276).
+  it('is said, as its row\'s own words are, in the quotes the machine\'s face has', () => {
+    const c = { id: 't', label: 'Read Senn’s notice', command: 't', note: '' } as Choice;
+    const app = { state: { frame: { question: { focus: { kind: 'place' } } } },
+      props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+    const row = ZxPlay.row(app, c, { depths: { t: { intent: c.label, title: c.label, why: [], stake: 'Senn’s coin' } } });
+    expect([row.label, row.price]).toEqual(["Read Senn's notice", "Senn's coin"]);
+  });
   it('says every risk a row carries that its words and its why have not said', () => {
     const marks = [{ kind: 'warned' as const, said: 'An old boar badger will not wait for it' }];
     const app = { state: { frame: { screen: {}, leaf: {}, question: {} } },
