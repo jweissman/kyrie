@@ -33,7 +33,7 @@
       "purpose": "The valley's water was stored here, black and deep, between rows of pillars.",
       "landmark": { "at": "pump", "seen": "The great wheel that pumped it is as tall as two houses." },
       "gate": "the sealed gate", "holders": ["the warden of the wheel", "the pipe-spider", "the thing in the pipes", "the wheel's nymph"],
-      "round": { "from": "stair_foot", "to": "pipe_gallery", "kind": "culvert", "minutes": 30, "names": ["a dry conduit behind the walkway"] },
+      "round": { "from": "stair_foot", "to": "pipe_gallery", "kind": "culvert", "minutes": 20, "names": ["a dry conduit behind the walkway"] },
       "spine": ["stair_foot", "colonnade", "pipe_gallery", "deep_gate"],
       "branches": [
         { "at": "colonnade", "roles": ["wardens_hall", "pump"] },

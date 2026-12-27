@@ -66,6 +66,17 @@ describe('the edge of the first town\'s hex', () => {
     expect(t.screen.exits.map(e => e.destination.id)).toEqual([`t__${first}_half`]);
     expect(seen(t)).toContain('Nobody goes on from here without a map of the land');
   });
+  // No way home was known from out there, so nothing led: four lives of the world gate's twenty stood eight moves of
+  // their first hour each on such a page (OR-12340).
+  it('leads on out to the side, and home again from it and from the place slept at', async () => {
+    const t = await start(), led = () => t.glance.acts.filter(a => a.aspects.length).map(a => a.command);
+    await t.perform(`go(t__${first}_out,t__${first}_half)`);
+    expect(led()).toEqual([`go(t__${first}_on,t__${first})`]);
+    await t.perform(`go(t__${first}_on,t__${first})`);
+    expect(led()).toEqual([`travel:t__${about}`]);
+    await t.perform(`go(t__${first}_on,t__${first}_half)`);
+    expect(led()).toEqual([`go(t__${first}_out,t__${about})`]);
+  });
   it('is worth fifteen coin of word to the surveyor, once', async () => {
     const t = await start();
     const word = () => t.campaign.offered().find(o => o.id.includes(`${first}_word`));

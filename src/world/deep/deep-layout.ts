@@ -102,8 +102,9 @@ export class DeepLayouts {
   }
   // A second way on (OR-10610): every further room of the second level had lain behind one room, and a company that
   // would not fight whoever held it had only the first level left to it (three wolves in the choir on s9). By the
-  // longer way it goes round them, at half an hour in the dark, in which what wanders there may come on it. Drawn by a
-  // key of its own, and left out of the order the level is paced in (DeepPacing.order), so that all else is as it was.
+  // longer way it goes round them, at twenty minutes in the dark, in which what wanders there may come on it. Drawn by
+  // a key of its own, and left out of the order the level is paced in (DeepPacing.order), so that all else stays as it
+  // was.
   private static round(level: DeepLevel, { round }: DeepLevelSpec, key: string): DeepLink[] {
     const a = level.rooms.find(r => r.role === round?.from), b = level.rooms.find(r => r.role === round?.to);
     if (!round || !a || !b) { return []; }

@@ -17,7 +17,7 @@
     {
       "id": "barrow",
       "names": ["the passage-grave", "under the mound"],
-      "purpose": "The Barrow-Kin burned their first dead and walled the ashes in here.",
+      "purpose": "Grey ash shows between the slabs: the Barrow-Kin's first dead.",
       "landmark": { "at": "chamber", "seen": "The cross-chamber's roof steps up to one great capstone, black with old smoke." },
       "gate": "the portal stone", "holders": ["the robbers' captain", "the burned men", "the grave-spiders"],
       "spine": ["mouth", "passage", "chamber", "back_stone"],
@@ -34,7 +34,7 @@
       "purpose": "The king's people were laid here in rows, to keep him company.",
       "landmark": { "at": "gallery", "seen": "In the long gallery they are painted on the walls, walking to his door." },
       "gate": "the king's door", "holders": ["the great hound", "the mourners", "the king's grooms"],
-      "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 30, "names": ["a robbers' crawl behind the niches"] },
+      "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 20, "names": ["a robbers' crawl behind the niches"] },
       "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
       "branches": [
         { "at": "bone_hall", "roles": ["mourners", "ossuary"] },

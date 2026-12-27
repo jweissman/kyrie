@@ -35,6 +35,14 @@ describe('whoever has an undertaking to give', () => {
       expect(led(t)).toContain('Wat');
     });
   }
+  // "Finnan, who keeps the house, points out Thea. ‘That one is looking for work.’ Finnan has a story to tell."
+  it('is not told of again where the place\'s own line has just told of them, and is led to first all the same', async () => {
+    const own = 'Observe hiring at green as feature when true "{wat} points out {nan}.".\n  Goal false.';
+    const t = await Tiny.start(green('given()').replace('Goal false.', own),
+      { horizon: ['belongings', 'services', 'needs', 'probing'] });
+    expect(t.look().glance.life?.text).toBe('Wat points out Nan.');
+    expect(led(t)).toContain('Wat');
+  });
   it('has none once it is given, nor where the aim would not be held by it', async () => {
     const t = await start('knows(party, millstone)');
     await t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name.startsWith('Ask Wat'))!.choice.id);

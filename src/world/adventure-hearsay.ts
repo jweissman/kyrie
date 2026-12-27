@@ -64,11 +64,14 @@ export class AdventureHearsay {
       if (!t.country.eponym) { imports[`${t.id}_seat`] = `${Provinces.install(t.id)}.seat`; }
     }
     return [...ScenarioWord.word('head', { instance: 'country', name: JSON.stringify('Word of the country round') }),
+      ...ScenarioWord.word('turns', {}),
       ...Object.keys(imports).filter(id => id !== 'party').flatMap(id => this.named(id)),
-      ...tellings.flatMap((t, i) => this.told(t, i)), ...ScenarioWord.word('end', {})];
+      ...tellings.flatMap((t, i) => this.told(t, i, tellings[i - this.tellers.length * this.each]?.id)),
+      ...ScenarioWord.word('end', {})];
   }
   // One telling: what is told and kept, who tells it, where it leads and by what ways, and when it comes to town.
-  private static told(t: Telling, i: number): string[] {
+  // before: what the same one told of the day before, first in its day as this is in its own.
+  private static told(t: Telling, i: number, before?: string): string[] {
     const day = Math.floor(i / (this.tellers.length * this.each)) + 1, said = this.said(t.country, t.host);
     const fact = `${t.id}_told`, topic = `${t.id}_word`, of = { fact, topic, carrier: t.who }, q = JSON.stringify;
     return [...ScenarioWord.word('heard', { ...of, said: q(said), local: t.course.at(-1)! }),
@@ -78,9 +81,16 @@ export class AdventureHearsay {
       ...ScenarioWord.word('visited', { fact, place: t.way, gate: t.gate }),
       ...t.course.slice(0, -1).flatMap(local => ScenarioWord.word('via', { fact, local })),
       ...day > 1 ? ScenarioWord.word('fresh', { topic, day: `${day}` }) : [],
-      // The first of each one's day they tell unasked to a company they know.
       ...i % (this.tellers.length * this.each) < this.tellers.length
-        ? ScenarioWord.word('volunteered', { ...of, said: q(this.by(said, t.who)) }) : []];
+        ? this.unasked(of, this.by(said, t.who), before) : []];
+  }
+  // The first of each one's day they tell unasked to a company they know; a later day's in its turn, a visit after the
+  // day before's: a company three days below had come home to two of them in one breath, nineteen clauses on the page.
+  private static unasked(of: { fact: string; topic: string; carrier: string }, said: string,
+    before?: string): string[] {
+    return [...before ? ScenarioWord.word('in_turn', { ...of, before: `${before}_told` }) : [],
+      ...ScenarioWord.word('volunteered', { ...of, said: JSON.stringify(said),
+        after: before ? ` and inTurn(${of.fact})` : '' })];
   }
   // As one of them says it unasked, and who does, before the words (OR-10822): as the company took its leave it was
   // "‘They say…’", said by no one.

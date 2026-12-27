@@ -138,6 +138,16 @@ describe('what the town has heard of the country round', () => {
       // And is not noted again under it: the thing learned is said whole in it.
       expect(NarratorWords.heard(said!.split("'").slice(1, -1).join("'"), new Set([said!]), [])).toBe(true);
     }
+    // One at a time (test/small/known-on-return): a later day's comes in its turn, after the same one's of the day
+    // before.
+    const last = new Map<string, string>();
+    for (const [, id, by, when] of text.matchAll(/Observe (\w+)_told_heard near (\w+) as hearsay when (.*?) "\{/g)) {
+      const before = last.get(by!);
+      expect([id, when!.includes(`inTurn(${id}_told)`), text.includes(`Rule ${id}_told_in_turn when `
+        + `(knows(party, ${before}_told) or stale(${before}_told)) and not together(${by}, party)`)])
+        .toEqual([id, !!before, !!before]);
+      last.set(by!, id!);
+    }
     expect(text).not.toMatch(/Objective |Topic /);
   });
   it('is a module whose every file is there, its declarations written as values or as their Kyr', async () => {
