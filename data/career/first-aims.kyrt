@@ -59,10 +59,15 @@ Module acquaintance "Somebody who knew you" {
   // Whoever has questions for a stranger, or waits for a letter, has those first and knows the company {turns} turns later:
   // an innkeeper had said that they were not from here, and that he had served beside them, in one breath.
   Initially Set tie_wait(party) to {turns}.
-  Rule tie_meets when addressed(keeper, party) and not expects(keeper, party) and tie_wait(party) <= 0 once says {!met} said by keeper {
+  // And says it in no one else's talk, but a turn after it is over: it had stood in an answer of Oswy Hart's about his
+  // missus (OR-12148).
+  Query tie_alone(c: group) means addressed(keeper, c) and not expects(keeper, c) and not tie_else(c).
+  Query tie_else(c: group) means addressed(?p, c) and distinct(?p, keeper).
+  Rule tie_meets when tie_alone(party) and tie_wait(party) <= 0 once says {!met} said by keeper {
     Assert tie_met(party). Set tie_at(party) to watch(clock).
   }
-  Rule tie_waits when addressed(keeper, party) and not expects(keeper, party) and tie_wait(party) > 0 { Decrease tie_wait(party) by 1. }
+  Rule tie_yields when tie_else(party) and tie_wait(party) <= 0 { Set tie_wait(party) to 1. }
+  Rule tie_waits when tie_alone(party) and tie_wait(party) > 0 { Decrease tie_wait(party) by 1. }
   Action tie_help(actor: group, site: place) {!act} {
     Speaker keeper.
     Requires able(actor) and at(actor, site) and at(actor, room) and at(keeper, room) and able(keeper) and tie_met(actor)
