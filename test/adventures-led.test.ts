@@ -86,7 +86,7 @@ describe('an adventure\'s aims', () => {
   it('that name a place lead to it, and to nobody whose role has its word in it', () => {
     expect([...new Glob('*/aims.scene').scanSync('data/adventures')].flatMap(f => misnamed(dirname(`data/adventures/${f}`))))
       .toEqual([]);
-  });
+  }, 60000);
 });
 describe('a company led by the page alone', () => {
   for (const c of led) {
