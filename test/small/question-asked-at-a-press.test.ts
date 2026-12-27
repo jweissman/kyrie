@@ -127,7 +127,7 @@ describe('a row of the four titled by a question', () => {
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Talk to Nell'))!.id);
     const talk = () => asked(t).question.talk!, labels = () => talk().rows.map(r => r.label);
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Take your leave',
-      'Something else…']);
+      'Something else… (1 of 3)']);
     const seen = new Set<string>(labels());
     for (let i = 1; i < 5; i++) {
       await t.session.command({ key: talk().rows.at(-1)!.command! });
