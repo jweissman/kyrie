@@ -7,6 +7,7 @@ import { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { DangerSense } from './danger-sense';
 import { Knowing } from './knowing';
+import type { ExitRow } from './screen-types';
 import { Keepers, Ways } from '../process';
 import { CompanySenses } from './company-senses';
 import { KnownWays, type Over, type Way } from './known-ways';
@@ -99,6 +100,12 @@ export class Guarded {
       }
       return false;
     });
+  }
+  // The ways from here, each such way in told by it (ExitRow.warded), for the row to say so and to ask before it is
+  // taken (Marks): led to by nothing, it had stood in the blue of the shop beside it, and whoever tried every way of
+  // the first town was dead in the menagerie at their eighth act (OR-12231).
+  static doors(campaign: CampaignView, exits: ExitRow[]): ExitRow[] {
+    return exits.map(e => this.warded(campaign, e.destination.id) ? { ...e, warded: true } : e);
   }
   private static roofed(place?: Entity): boolean {
     return ['indoors', 'underground'].includes(place?.space?.shelter ?? '');

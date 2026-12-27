@@ -36,7 +36,7 @@ import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
 import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
-import { CampaignReading } from '../presentation/campaign-reading';
+import { CampaignReading } from '../presentation/campaign-reading'; import { Guarded } from '../presentation/guarded';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -117,8 +117,8 @@ export class ScreenModel {
       ...this.when(campaign, view.elapsed, expedition.daylight), expedition,
       path: here ? passages.path(here) : [], place: passages.place(here),
       prose: scene.prose, fresh: scene.fresh, observed: view.observations, dark,
-      exits: here ? Headings.of(world.module, passages.path(here), here, passages.exits(here, grouped.exits,
-        { ...(view.spatial ? { spatial: view.spatial } : {}), visited })) : [],
+      exits: here ? Guarded.doors(campaign, Headings.of(world.module, passages.path(here), here, passages.exits(here,
+        grouped.exits, { ...(view.spatial ? { spatial: view.spatial } : {}), visited }))) : [],
       // A kind's painting is of its kind, as an emblem is (the menagerie, 6 November): two dogs here are both dogs.
       people: Portraits.joined([...rows.filter(r => ['person', 'creature', 'animal'].includes(r.kind)), ...companions],
         campaign, party, Emblems.has.bind(Emblems)),
