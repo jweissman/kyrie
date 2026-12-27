@@ -179,7 +179,10 @@ export class Telling {
     // BOF-03).
     const mine = this.authored[h.kind] && !(question && h.kind !== 'farewell') ? this.words(campaign, this.authored[h.kind]!, actor) : [];
     const own = this.holding(campaign, mine);
-    if (mine.length && !own) { return undefined; }
+    // But whoever is spoken to, none of whose words holds, turns to the company, as one with no more to say does: a
+    // press of "Talk to Ann" had told nothing at all (Tethys's papercut 6, OR-12297).
+    const turned = h.kind === 'address' && mine.length > 0;
+    if (mine.length && !own && !turned) { return undefined; }
     // One who greets the company with a question of their own (RuleWords.askers) is not given the tables' greeting
     // before it: "'Now then! A new face. What can I do for you?'" had followed "'What brings you up to the woods?'".
     // Nor one who has just spoken (a line of the world's `said by` them): "'Yes?' says Eamon" had followed "'Work?'".
@@ -205,7 +208,7 @@ export class Telling {
       }
       // With no words of their own for a return, they turn to the company, and that is said: "Talk to your cousin" had
       // printed nothing at all (cold play 6, CL-54).
-      if (own) { return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) }; }
+      if (own || turned) { return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) }; }
     }
     // Of many, only what can be said of many, and of one nothing said of one of them (see Voice.fits); of a beast,
     // nothing it would have to say (Fair Weather's 4: a dog that followed a second time said "'For a while, then.'").
