@@ -27,3 +27,30 @@ describe('two bands to draw out of one room', () => {
     expect(offered[0]!.action.id).toContain('t__pumpers');
   });
 });
+
+// Whoever stands beside one drawn out comes with it (OR-12305): on s0 the burned man had come into the cross-chamber
+// alone and been beaten there, the two rats that stand with him still at the back-stone.
+const party = `
+  Place chamber "the chamber" is room underground. Place back "the back-stone" is room underground.
+  Passage arm "the far arm" is passage between chamber and back.
+  Person man "the burned man" at back { Role "a dead man". Species zombie. Numbers 1. Level 1. Temperament territorial. }
+  Person rats "the rats" at back { Role "rats". Species rat. Numbers 2. Level 1. Temperament territorial. }
+  Person moths "the moths" at back { Role "moths". Species rat. Numbers 1. Level 1. Temperament territorial. }
+  Person eels "the eels" at back { Role "eels". Species rat. Numbers 1. Level 1. Temperament territorial. }
+  Person bats "the bats" at back { Role "bats of their own". Species bat. Numbers 1. Level 1. Temperament wary. }
+  Initially Assert drawable(man).
+  Initially Assert beside(rats, man). Initially Assert beside(moths, rats). Initially Assert beside(eels, man).
+  Initially Assert keepsWater(eels).
+  Company party "You" of 1 at chamber.
+  Goal false.`;
+describe('a party of several kinds drawn out of a room', () => {
+  it('comes whole, whoever stands beside it with it, and is met ready', async () => {
+    const t = await Tiny.start(party, { horizon: ['inhabitants', 'canon'],
+      party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
+    await t.play('To the back-stone — draw out what is in there');
+    expect(['man', 'rats', 'moths', 'eels', 'bats'].map(g => t.where(`t__${g}`)))
+      .toEqual(['t__chamber', 't__chamber', 't__chamber', 't__back', 't__back']);
+    const awaited = t.world.related('awaits', 'party').map(r => r.args[1]!).sort();
+    expect(awaited).toEqual(['t__man', 't__moths', 't__rats']);
+  });
+});
