@@ -79,7 +79,7 @@
     Answer {t}_rite_sun "Say a sun, rising" "'A sun?' says {{t}_priest}. 'Then you haven't been up there. Go up and look, then come back.'".
     Answer {t}_rite_door "Say a door, drawn shut" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'".
     Answer {t}_rite_hand "Say an open hand" "'Then you haven't looked,' says {{t}_priest}. 'Go up and look. Come back when you have.'".
-    Recall {t}_rite_recall "Think back to the carvings on the makers' doors" by check(actor, lore, dc_fair) "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'" otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
+    Recall {t}_rite_recall "Think what is told of the makers' doors" by check(actor, lore, dc_fair) "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'" otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
     Again {t}_rite_again "Tell {{t}_priest} a shut door is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'".
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
