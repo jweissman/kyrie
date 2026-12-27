@@ -84,11 +84,7 @@ export class SceneTold {
   // to a deliberate look (unsaid). The telling's contract reads this, never the narrator's line list (OR-10304: a
   // level earned, a ration eaten and a bounty's sum had stood in the engine's lines and on no page).
   static drawn(parts: readonly ToldPart[]): ExchangeLine[] {
-    return parts.flatMap(p => {
-      if (p.kind !== 'happened') { return []; }
-      const unsaid = new Set((p.unsaid ?? []).map(t => Typography.curl(t)));
-      return p.lines.filter(l => !unsaid.has(Typography.curl(l.text)));
-    });
+    return parts.flatMap(p => p.kind === 'happened' ? p.lines : []);
   }
   // A leaf of no place (the map open, a card of its own: no situation said) tells nothing here (OR-2413's mend: the
   // map's card had been asked its place's telling, and thrown).
@@ -121,7 +117,12 @@ export class SceneTold {
   private static happened(exchange: Exchange, { said, unsaid, struck }: { said?: boolean; unsaid?: string[];
     struck?: boolean } = {}): ToldPart {
     // A fight held on its own page is not told over the place again, blow by blow (its log and the Story's).
-    const lines = ToldLines.said(exchange.lines, false).filter(l => l.kind !== 'fight' || !exchange.held);
+    // Nor what the glance leaves unsaid: each client had it to take away, and the Spectrum did not (one crystal
+    // elemental "is here" and, three lines on, "is coming along the walkway toward you": impatient-presser-v3-8, P128;
+    // OR-12807).
+    const left = new Set((unsaid ?? []).map(t => Typography.curl(t)));
+    const lines = ToldLines.said(exchange.lines, false).filter(l => (l.kind !== 'fight' || !exchange.held)
+      && !left.has(Typography.curl(l.text)));
     return { kind: 'happened', exchange, lines, ...said ? { said: true } : {}, ...unsaid ? { unsaid } : {},
       ...struck ? { struck: true } : {} };
   }
