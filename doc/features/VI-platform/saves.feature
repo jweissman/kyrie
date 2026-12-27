@@ -95,6 +95,11 @@ Feature: Saving and loading
     In: a play service stopped as it writes
     Test: killed at any moment, has kept every hour it answered and at most the one it was at
 
+  Scenario: A narrator's note taken in a fight leaves the room as it last stood whole
+    Spec: test/room-note.test.ts
+    In: a narrator's note
+    Test: taken in a fight met on the way leaves the room as it last stood whole
+
   @OR-12121 @P1 @requirement
   Scenario: What a room has had installed in it is written once, and by no command after
     Spec: test/room-installs.test.ts
