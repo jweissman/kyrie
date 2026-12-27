@@ -217,6 +217,11 @@ unchanged: would a player willingly make a fifth expedition?
   greetings of the first town that nobody could ever be given, a keeper named twice, armour class explained the wrong way
   about, a card offered where it does nothing, an offer of help with nothing to be helped at, and a place first come to
   that opened at its last line (OR-12343 to OR-12349, OR-12412 to OR-12417).
+- **Six first hours read as text** before the next blind player, and what they found is mended. The hireling in the first
+  house is asked before the setting out, not walked back for; the stair an aim names is led down whatever roams the woods
+  round it; the hurt are led to the healing they carry before a bed; a fight lost one time in twenty-five is no longer
+  called no match; whoever a new light shows is said to be there, and so is every danger, every plain trap, and what a
+  companion says when the torch is lit (OR-12413, OR-12440 to OR-12455).
 
 ## Next to land
 
