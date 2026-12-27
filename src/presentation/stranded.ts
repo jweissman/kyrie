@@ -85,9 +85,11 @@ export class Stranded {
     return this.fells(campaign, places)
       || this.each(campaign, places, (w, from) => w.oneWay && !this.leaves(campaign, w.to, from));
   }
-  // Whether it goes in among dwellers the company reckons could end it (Guarded.dreaded), or over such a snare.
+  // Whether it goes in among dwellers the company reckons could end it (Guarded.dreaded), or into a site whose first
+  // fights are each beyond it (Guarded.warded: OR-12562), or over such a snare.
   static shuns(campaign: CampaignView, places: readonly string[]): boolean {
-    return places.slice(1).some(p => Guarded.dreaded(campaign, p)) || this.fells(campaign, places);
+    return places.slice(1).some((p, i) => Guarded.dreaded(campaign, p) || Guarded.warded(campaign, p, places[i]))
+      || this.fells(campaign, places);
   }
   // A room next to a place whose fight its row would ask of again (Guarded.dreading), or that lies over such a snare or
   // down such a drop.
