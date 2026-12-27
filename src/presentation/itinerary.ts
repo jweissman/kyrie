@@ -19,6 +19,7 @@ import { KeptParts } from './kept-parts';
 import { LaidOnce } from './laid-once';
 import { KnownWays, type Leg, type Over, type Tree, type Way } from './known-ways';
 import { Passages } from './passages';
+import { WayOut } from './way-out';
 import { FrameLeads } from './frame-leads';
 import { TownRooms } from './town-rooms';
 import { KnownCountry } from './known-country';
@@ -87,7 +88,9 @@ export class Itineraries {
       on => this.by(campaign, quick!.id, { ...on, roam }));
   }
   private static by(campaign: CampaignView, destination: string, on: Over): Itinerary | undefined {
-    return this.route(campaign, destination, { ...on, clear: true }) ?? this.route(campaign, destination, on);
+    return this.route(campaign, destination, { ...on, clear: true })
+      ?? this.route(campaign, destination, { ...on, ...WayOut.takes(campaign) })
+      ?? this.route(campaign, destination, on);
   }
   // Whether a journey to a place is planned across the open country: to one seen (see seen), or to any the company
   // knows of, by a way it knows to it or into the wild country it lies in, that stands on its country's map. Only
@@ -151,9 +154,10 @@ export class Itineraries {
   // A place by the words the company knows it by.
   private static label(campaign: CampaignView, id: string): string { return ObservationText.label(campaign.world, id); }
   // The nearest way from here to every place the company can reach (see KnownWays.tree).
-  private static tree(campaign: CampaignView, here: string, { clear = false, roam = false, but }: Over): Tree {
-    return LaidOnce.of(`${here}|${clear}|${roam}|${[...but ?? []].join()}`, () =>
-      KnownWays.tree(campaign, here, { clear, roam, ...but ? { but } : {} }));
+  private static tree(campaign: CampaignView, here: string, on: Over): Tree {
+    const { clear = false, roam = false, but, able, first } = on;
+    return LaidOnce.of(`${here}|${clear}|${roam}|${!!able}|${[...but ?? []].join()}`, () =>
+      KnownWays.tree(campaign, here, { clear, roam, ...but ? { but } : {}, ...able && first ? { able, first } : {} }));
   }
   // Whether the company stands inside a place's site: the ruin behind its door, or a site gone into from it.
   private static inside(byId: Map<string, Entity>,
@@ -469,15 +473,14 @@ export class Itineraries {
     await j.perform(via.command, via.label);
     return j.find(step);
   }
-  // By no way there is no coming back by, which a journey stops before (OR-11321: the ore pass, led four times).
   private static indoors(campaign: CampaignView, byId: Map<string, Entity>, here: string): Itinerary[] {
-    const graph = KnownWays.graph(campaign, false, false, true), enclosed = this.enclosed.bind(this, campaign);
+    const graph = KnownWays.graph(campaign, false, false, true);
     const walks = new SiteWalks({ byId, been: VisitedPlaces.of(campaign, campaign.playerActor!),
       tree: KnownWays.tree(campaign, here, { clear: true, back: true }), on: graph,
       falls: Guarded.fallOn.bind(Guarded, campaign), held: Guarded.beyond.bind(Guarded, campaign) });
-    const out = enclosed(here) ? KnownWays.way(campaign, here, id => !enclosed(id), { back: true }) : undefined;
-    return walks.of(here, out).map(w => ({ id: w.id, to: w.id, name: this.label(campaign, w.id), legs: w.way.legs,
-      minutes: w.way.minutes, site: true as const, ...w.out ? { out: w.out } : {} }));
+    return walks.of(here, WayOut.of(campaign, here)).map(w => ({ id: w.id, to: w.id,
+      name: this.label(campaign, w.id), legs: w.way.legs, minutes: w.way.minutes, site: true as const,
+      ...w.out ? { out: w.out } : {} }));
   }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time
