@@ -58,15 +58,6 @@ bank_round: The Plait is down, and you are on the far side of it. Walk back roun
 bank_told: The east bank has gone. Ask Sabra Yarrow, at the edge, what the Lip will do without it.; when the bank has gone and not the company is in Ketter; until Sabra is heard; toward lip_end
 ---
 // ── The Lip, after ─────────────────────────────────────────────────────────────────────────────────────────────
-EVENT dawn_lip once when dawnCame(party)
-(pipit to lip_end) (sabra to lip_end) (fell to lip_end)
----
-EVENT dawn_ketter_crossed once when dawnCame(party) and ketterCrosses(party)
-(osbel to lip_end) (tamsy to lip_end)
----
-EVENT dawn_ketter_gone once when dawnCame(party) and not ketterCrosses(party)
-(osbel to green) (tamsy to green)
----
 // Whoever is in Ketter when the Plait parts has no other way off it (OR-12044).
 SITUATION far-side at green
 * Walk round the head of the Gape to the Lip [id walk_round; when dawnCame(party); 24 hours]
