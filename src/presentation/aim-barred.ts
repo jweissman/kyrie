@@ -2,6 +2,8 @@ import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimInstead } from './aim-instead';
+import { AimMeans } from './aim-means';
+import { AimMeanwhile } from './aim-meanwhile';
 import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
@@ -52,6 +54,12 @@ export class AimBarred {
   static shut(c: AimCase): Answer | undefined {
     const shut = c.going || c.lead.source !== 'deeper' ? c.stand.shut : undefined;
     return shut ? AimInstead.said(c, shut) : undefined;
+  }
+  // Whoever sells what the way in wants asks more than the company has: that said, and other work in hand leads, or a
+  // way not yet taken (OR-12180).
+  static dear(c: AimCase): Answer | undefined {
+    const said = AimMeans.dear(c.campaign, c.lead), told = said && AimInstead.said(c, said);
+    return told ? AimMeanwhile.barred(c, { ...told, acts: AimMeanwhile.passing(c, told.acts) }) : undefined;
   }
   // Nothing of the site the aim goes to left open to the company (SiteRest): no way into it, nor further in, is
   // its step, and what else there is to do leads, or the way out toward the town (OR-2430).

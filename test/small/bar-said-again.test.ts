@@ -144,6 +144,38 @@ $&`);
     await t.play('To the lane', 'Ask Nan for credit');
     expect(led()).toEqual(['toward']);
   });
+  // So from the other rooms of a site, with nothing else of it left to see (OR-12181: s1's ranger, led by the gold from
+  // a stair behind a pivot-door out toward a crowbar, and told in the next room that nothing there would further it).
+  it('is led from so from the other rooms of its site, once they have all been seen', async () => {
+    const works = `
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  ${[['mouth', 'the mouth'], ['gallery', 'the gallery'], ['head', 'the stair head'], ['foot', 'the stair foot']]
+    .map(([id, name]) => `Place ${id} "${name}" is room within works underground.`).join('\n  ')}
+  Passage way_in "the way in" is doorway between yard and mouth.
+  Passage arch "the arch" is passage between mouth and gallery.
+  Passage crack "the crack" is passage between gallery and head.
+  Passage stair "the stair" is stair between head and foot.
+  Thing door "a pivot-door" on stair is scenery {
+    State shut blocking "A door of stone stands across the stair.". State open "It stands open.".
+    Change lever "Lever it round" from shut to open needing crowbar.
+  }
+  Person nan "Nan" at yard { Role "a pedlar". Peaceable. Sells crowbar for 2 coin from 3. }
+  Initially Set quantity(party, gold) to 5.
+  Relation ended(group).
+  Objective vein when not ended(party) toward works "What is left of {works} is still to be found.".
+  Company party "You" of 1 at yard.
+  Goal ended(party).`;
+    const t = (await Tiny.start(works, { horizon: [...horizon, 'services'] })).follow('vein');
+    await t.play('Into the old workings', 'To the gallery', 'To the stair head');
+    const bar = { thing: 't__door', at: 't__head' };
+    for (const to of ['To the gallery', 'To the mouth', 'To the yard']) {
+      expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
+        .toEqual(['means', bar, [expect.stringMatching(/gallery|mouth|yard/)]]);
+      await t.play(to);
+    }
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan']);
+  });
   // Where nothing it could know of opens it, another aim held that has a step to take is offered, in gold.
   it('gives way to another aim held, where nothing the company knows of opens it', async () => {
     const toll = `Relation tolled(group).

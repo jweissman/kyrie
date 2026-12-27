@@ -22,7 +22,7 @@ export class AimOrder {
     ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'grown', 'again', 'help', 'aside', 'light', 'met', 'waits'),
     ...this.of(AimLed, 'forked'),
     // What stands in its way.
-    ...this.of(AimBarred, 'guard', 'shut', 'spent', 'far'), ...this.of(AimNeeds, 'unmet'),
+    ...this.of(AimBarred, 'guard', 'shut', 'dear', 'spent', 'far'), ...this.of(AimNeeds, 'unmet'),
     // The gold the glance's own reading gave: the step, or taken off and the case asked again.
     ...this.of(AimGold, 'here', 'mapless', 'step', 'misplaced'),
   ];

@@ -1,5 +1,6 @@
 import { EntityIndex } from 'kyr-lang';
 import { AimGrown } from './aim-grown';
+import type { AimLead } from './aim-lead';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
@@ -10,9 +11,11 @@ import { Stranded } from './stranded';
 import { VisitedPlaces } from './visited-places';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
+interface Leg { from: string; to: string }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
-interface Rest { way?: string[]; shunned: number; risk?: boolean; over?: string }
+// stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
+interface Rest { way?: string[]; shunned: number; risk?: boolean; over?: string; stuck?: { thing: string; at: string } }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
   // The rest of a site still to be gone to (OR-2430): the nearest room of it the company knows of and has not been in,
@@ -40,6 +43,14 @@ export class SiteRest {
   static dreaded(at: Read, here: string, site: string): boolean {
     const rest = this.of(at, here, site);
     return !rest.way && rest.shunned > 0;
+  }
+  // What shuts the way on to all that is left of the site a lead is in, or goes to whole, and where it was stood
+  // before: a stair behind a pivot-door was a bar at the stair's head alone, and the next room had nothing for the aim.
+  static stuck(at: Read, here: string, { source, next }: AimLead): Rest['stuck'] {
+    const byId = EntityIndex.of(at.campaign.module.entities).byId;
+    const site = source === 'here' ? SiteOutsides.siteOf(byId, here)
+      : source === 'toward' ? next.find(id => byId.get(id)?.space?.kind === 'site') : undefined;
+    return site ? this.of(at, here, site).stuck : undefined;
   }
   // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
   // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
@@ -88,16 +99,21 @@ export class SiteRest {
     // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
     // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
     // life's ninety presses). Before it, it is what bars the way, and is said.
-    const past = shut.find(way => !way.some((to, i) => {
-      const from = way[i - 1];
-      return !!from && been.has(from) && this.sealed({ campaign }, { from, to });
-    }));
+    const past = shut.find(w => !this.met({ campaign }, been, w));
     const way = risky[0] ?? drops[0] ?? past ?? shut.find(w => this.fought({ campaign }, here, w));
     // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
     // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").
     const kept = way ? [] : shut.filter(w => this.legs(here, w)
       .some(l => Guarded.refused(campaign, l.from) && this.manned({ campaign }, l)));
-    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0, ...this.feared({ campaign }, risky) };
+    const left = way || shunned.length || kept.length ? [] : shut.flatMap(w => this.met({ campaign }, been, w) ?? []);
+    const [stuck] = left.flatMap(l => KnownWays.stand(campaign, l.from).ways
+      .flatMap(w => w.to === l.to && w.bars ? [{ thing: w.bars, at: l.from }] : []));
+    return { way, shunned: shunned.length + kept.length, risk: risky.length > 0, ...this.feared({ campaign }, risky),
+      ...stuck ? { stuck } : {} };
+  }
+  // The first leg of a way that the company has stood before and found shut.
+  private static met(at: Read, been: ReadonlySet<string>, way: string[]): Leg | undefined {
+    return this.legs('', way).find(l => been.has(l.from) && this.sealed(at, l));
   }
   // The first room, of the ways read, that holds a fight the one who plays could fall in.
   private static feared({ campaign }: Read, ways: readonly string[][]): Pick<Rest, 'over'> {
@@ -115,7 +131,7 @@ export class SiteRest {
     return `${fight ? `${fight}. ` : ''}Not yet seen: ${name(to)}.`;
   }
   private static fight(room: string): string { return `In ${room} is a fight you could fall in`; }
-  private static legs(here: string, way: string[]): { from: string; to: string }[] {
+  private static legs(here: string, way: string[]): Leg[] {
     return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
   }
   // Whether all that shuts a way is a band holding it that the company should beat, and nothing on it is beyond the
@@ -126,12 +142,12 @@ export class SiteRest {
     return this.legs(here, way).every(l => !Guarded.refused(campaign, l.to) && (!this.sealed({ campaign }, l)
       || (Guarded.fallOn(campaign, l.from) && !Guarded.refused(campaign, l.from) && this.manned({ campaign }, l))));
   }
-  private static manned({ campaign }: Read, leg: { from: string; to: string }): boolean {
+  private static manned({ campaign }: Read, leg: Leg): boolean {
     return KnownWays.stand(campaign, leg.from).ways.some(w => w.to === leg.to && w.guarded);
   }
   // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
   // cannot come to it.
-  private static sealed({ campaign }: Read, leg: { from: string; to: string }): boolean {
+  private static sealed({ campaign }: Read, leg: Leg): boolean {
     const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
     return !!ways.length && ways.every(w => w.barred
       && (!w.bars || !Shut.workable(campaign, leg.from, w.bars)));
