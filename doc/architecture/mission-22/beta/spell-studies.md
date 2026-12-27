@@ -9,6 +9,8 @@ lesson against the spells a seventeenth-level caster knows or can learn.
 
 ## The wizard list
 
+See [high magic](srd-high-magic.md) for the wizard and cleric comparison at slots 7–9.
+
 Of 375 Sor/Wiz titles, 189 have an arcane version at the listed level. The latest pass added
 39 titles and opened seven existing spells to wizards. The wizard table in the generated
 SRD manifest lists the remaining 186 by level. It includes the five universal spells. The

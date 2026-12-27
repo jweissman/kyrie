@@ -1,0 +1,132 @@
+# High magic against the Revised 3.5 SRD
+
+Review of `5512079211`, 26 December 2026. See also [spell studies](spell-studies.md).
+
+**Start with Meteor Swarm for combat and Symbol of Insanity for the world.** The first has
+a test that locks in a different outcome for a direct hit. The second already exists in both
+books and fires on casting. Giving the rune a place and a trigger would also serve three
+missing symbols in both books. These are proposals. The catalog documents both simplifications.
+
+## The two books
+
+Count each [source title](../../../../data/sources/srd35/spells.json) once per list at its listed
+slot. Book means an executable entry in [Creation.spellbook](../../../../src/rules/creation.ts)
+without a school or domain restriction. This measures selection, before any particular
+character's training, score or remaining slots.
+
+Pass requires the same variant to clear structure and resolution in the
+[fidelity census](../../../../src/cli/srd-spell-fidelity.ts). It allows recorded conversions.
+The last column also requires a focused spec named in the
+[concordance](../../../../data/sources/srd35/concordance.json). A spec can prove an adaptation.
+
+| List | Slot | Source | Book | Pass | Pass with spec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sor/Wiz | 7 | 35 | 15 | 9 | 9 |
+| Sor/Wiz | 8 | 35 | 15 | 8 | 8 |
+| Sor/Wiz | 9 | 24 | 14 | 10 | 8 |
+| **Sor/Wiz** | **7–9** | **94** | **44** | **27** | **25** |
+| Clr | 7 | 18 | 11 | 5 | 3 |
+| Clr | 8 | 17 | 6 | 3 | 2 |
+| Clr | 9 | 11 | 5 | 4 | 4 |
+| **Clr** | **7–9** | **46** | **22** | **12** | **9** |
+| Sor/Wiz | 0–9 | 375 | 189 | 105 | 90 |
+| Clr | 0–9 | 231 | 100 | 64 | 50 |
+
+At slots 7–9, evocation has 10 of 12 titles. Divination has 1 of 7 and illusion 2 of 9.
+Conjuration has the largest absolute gap, with 9 of 16 missing. Clerics have none of
+their eight high abjurations. A school ladder can still give a specialist a legal cast
+at every level through original spells and studies.
+
+## All 44 high wizard titles
+
+Two ninth-level spells pass without a recorded spec. For Dominate Monster,
+check control of a nonhumanoid and the return of its turn after release. For Foresight,
+check the promised +2 to AC, Reflex and initiative before and after the world clock
+expires the ward.
+
+| Slot | Pass with spec | Pass without recorded spec | Fields to review |
+| --- | --- | --- | --- |
+| 7 | Control Undead, Delayed Blast Fireball, Finger of Death, Grasping Hand, Mass Hold Person, Mage’s Sword, Spell Turning, Summon Monster VII, Greater Teleport | — | Duration for Insanity, Power Word Blind, Prismatic Spray and Waves of Exhaustion. Saves and DCs for Mass Invisibility and Plane Shift, plus targeting for the former and resistance for the latter. |
+| 8 | Mass Charm Monster, Clenched Fist, Horrid Wilting, Incendiary Cloud, Iron Body, Maze, Polar Ray, Summon Monster VIII | — | Touch for Irresistible Dance. Saves and DCs for Mind Blank and Protection from Spells. Duration for Power Word Stun. Saves and duration for Greater Shout and Sunburst. Targets and duration for Symbol of Insanity. |
+| 9 | Crushing Hand, Mass Hold Monster, Power Word Kill, Shapechange, Summon Monster IX, Time Stop, Wail of the Banshee, Weird | Dominate Monster, Foresight | Saves and DCs for Energy Drain, Freedom and Mage’s Disjunction. Meteor Swarm also flags dice and targeting. |
+
+### Three ways the grade can mislead
+
+- **A discrepancy can come from extraction.** [Power Word Stun](https://www.d20srd.org/srd/spells/powerWordStun.htm)
+  uses 4d4, 2d4 and 1d4 rounds across the three HP bands. The local effects have those
+  rolls and [the spec](../../../../test/spell-studies.test.ts) exercises the bands. The
+  source duration says only “See text”. Compare band endpoints and dice before changing play.
+- **A pass can conceal a narrow choice.** [Shapechange](https://www.d20srd.org/srd/spells/shapechange.htm)
+  permits changing form each round. The [local entry](../../../../data/catalog/abilities.json)
+  supplies one dragon form. A bounded next test would change between two supported forms,
+  discard the old benefits, then restore the original body on expiry.
+- **A single field can mix two rules.** The extracted [Meteor Swarm](https://www.d20srd.org/srd/spells/meteorSwarm.htm)
+  attaches fire to 2d6. The impact deals 2d6 bludgeoning and the explosion deals 6d6 fire.
+  Kyr already has both amounts. Its [test](../../../../test/arcane-corrections.test.ts)
+  expects all four targets to save. First resolve one aimed meteor against a direct hit,
+  a miss and a bystander. Only the direct hit loses its fire save for that meteor.
+  Then prove repeated aim and overlapping explosions, with fire resistance per explosion.
+  Keep the forecast and combat events on the same resolution path.
+
+## Work shared with clerics
+
+Fourteen titles are absent from both high lists. These account for 28 missing list entries.
+
+| First behaviour to prove | Shared titles |
+| --- | --- |
+| Leave a rune, return after a save and reload, trigger it once on valid entry | Symbol of Stunning, Symbol of Weakness, Symbol of Death |
+| Observe a distant place without moving the party or revealing unrelated rooms | Greater Scrying, Discern Location |
+| Check travel restrictions on departure and arrival, preserve the return location | Dimensional Lock, Ethereal Jaunt, Etherealness, Astral Projection, Gate, Refuge |
+| Keep a change beyond the scene and let later play read it | Control Weather, Create Greater Undead, Soul Bind |
+
+Refuge costs wizard 9 and cleric 7. Each other pair shares a level. Test both lists.
+The [carried glyph](../../../../test/arcane-corrections.test.ts) already responds to a wound.
+A placed symbol needs its own location, detection and disarming. For [Symbol of Death](https://www.d20srd.org/srd/spells/symbolOfDeath.htm),
+also check nearest-first selection, skipping an oversized victim, and the remaining 150 HP
+budget on later entry. A creature staying in the area should not save again every round.
+
+[Energy Drain](https://www.d20srd.org/srd/spells/energyDrain.htm) demonstrates the risk of
+fixing a field in isolation. The Fortitude saves come a day later, one per negative level.
+An immediate save would be wrong. [Both spells](../../../../test/high-magic.test.ts) already
+roll 2d4 levels and respect Death Ward. [LevelDrain](../../../../src/rules/level-drain.ts)
+also serves monsters and deliberately allows restoration. Preserve that ruling. Any experiment
+with delayed saves should retain the source DC and elapsed time across a save and reload,
+and cancel pending checks on restoration. Permanent loss would change the recovery rule.
+
+## Monsters, items and feats
+
+- The [creature manifest](../../../../scripts/srd-creature-manifest.ts) maps 71 of 440 source
+  records. Eleven pass resolution and three of those have identity evidence. In the kept
+  opening and den encounters, 29 source records have a counterpart and ten pass resolution.
+  Prioritise the 19 encountered discrepancies before extending the roster.
+- Across the JSON files in [catalog/items](../../../../data/catalog/items), 39 of 516 distinct
+  local keys declare an SRD source, spanning 27 distinct references. This measures provenance.
+  Fifteen resistance rings share three references. The [item test](../../../../test/item-gaps.test.ts)
+  checks damage before and after equipping, an unrelated energy and two rings together.
+  Reuse that setup for overlapping meteors.
+- The [feat manifest](../../../../scripts/srd-feat-manifest.ts) maps 35 of 110 records,
+  including three of nine metamagic feats and zero of eight item creation feats.
+  It awards at most E1. Test Empower and Maximize separately on impact and fire dice
+  before extending metamagic to more spells.
+
+## Reproduce the book counts
+
+Run from the repository root in a bootstrapped worktree. The output columns follow the table.
+Sum levels 0 through 9 for the whole list.
+
+```sh
+scripts/machine/heavy.sh bun -e '
+import { SpellFidelity as S } from "./src/cli/srd-spell-fidelity";
+import { Creation } from "./src/rules/creation";
+const rows = S.rows();
+for (const tradition of ["arcane", "divine"]) {
+  for (let level = 0; level <= 9; level++) {
+    const book = new Set(Creation.spellbook(tradition, level));
+    const titles = Object.entries(S.spells).filter(([, s]) => S.listed(s, tradition) === level);
+    const variants = titles.map(([key]) => rows.filter(r => r.srd === key && book.has(r.id)));
+    const count = predicate => variants.filter(group => group.some(predicate)).length;
+    console.log(tradition, level, titles.length, count(() => true), count(S.faithful),
+      count(r => S.faithful(r) && r.grades.identity === "proved"));
+  }
+}'
+```
