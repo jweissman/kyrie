@@ -2833,6 +2833,21 @@ This takes back from DR-441, and from DR-431 before it, that a rehearsal is auto
 
 Source: asks/2026-12-27-combat-screen-and-rehearsal.md. Adds to: DR-378, DR-397, DR-425. Supersedes in part: DR-441, DR-431. Capability: I-play/fights.feature. Rows: OR-12540, OR-12541, OR-12542, OR-12543.
 
+### DR-483 · What the game has said is held to over the presses that follow, and what guides the player is decided once · 2026-12-27 · active
+
+From a review the owner passed on "if it's helpful for sequencing". The fight's page and the rehearsal stay first (DR-482). Beside them, in this order:
+
+- **The return conversation is the next slice.** Its breaks were mended the same morning. It is held as one sequence: from the press before the bell is found, carried by whoever took it up, asked for by somebody who has heard of the tinker or never has, to the page at Aiden's where it is told and answered. Then the same is read on the deployed build.
+- **A promise is held across turns by one kind of spec.** Said on one page, acted on some presses later, answered by whatever part of the game answers: the bed from the paying to nightfall, the weapon from the making to the first blow, an aim over two rooms and back.
+- **A chain of needs is read as far as it goes** (OR-11332), first in a fragment, with a part that is missing and a part that cannot be reached.
+- **Then one undertaking has one decision about what stands in its way** (OR-8751): the obstruction, who or what can help, the act on offer that shows it and why. The menu, the aside, the page of reasons and a remote client read that decision, and none works out its own. What it does not depend on leaves it standing, and what it does depend on renews it.
+- **The reopened room's first frame** (OR-12124) follows the ordinary turn (OR-12075), read on one revision, with the first act after it.
+- **A passage that joins two rooms** (OR-11006) is studied, not built, until those are in.
+
+No stronger direction is added to the page by any of this. The lead's calls, which can be taken back: the order, and that the study comes before any building of the passage.
+
+Source: asks/2026-12-27-guidance-the-runtime-owns.md. Adds to: DR-470, DR-475, DR-408. Capability: VI-platform/incremental.feature. Rows: OR-12640, OR-12641, OR-11332, OR-8751, OR-12124, OR-11006.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

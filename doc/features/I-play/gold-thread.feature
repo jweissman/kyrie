@@ -963,3 +963,14 @@ Feature: Aims and the gold thread
     Wanted: The aim is home, the one way out held by a band the company cannot take, and the page leads from room to room and back between things to look at (s4's hero mage, three in the company: the stope, the shaft head and the ore pass, 12 of 40 moves, each led toward the smith at Lakeland and back from the goblins at the drift). A stop that stands as long as its keeper does was tried: 40 moves back of 120 in place of 42, and Wrayford reached 13 acts later. Wanted: once what is here has been done, the page leads to what would change it, a rest, another way out, or the held way itself with its odds said
     Status: open (24 Dec): acceptance: of 120 moves of that life, no room led to a third time with nothing new in it
     When: M22-beta, Game
+
+  @OR-12641 @P2 @requirement
+  Scenario: What a page promised holds until it is kept, whichever part of the game keeps it
+    Wanted: Three promises broken in the blind outings were each made by one part of the game and broken by another, some
+      presses later, where no spec looked. Acceptance: one kind of spec that plays from the promise to its keeping, in a
+      fragment where a fragment will do. A bed paid for is offered at nightfall by that keeper and costs what was said.
+      The weapon named at the making is the one worn, shown and struck with at the first blow. An aim followed over two
+      rooms keeps its purpose, and a page come back to with nothing gained and no reason given is a failure | the owner
+      passed on a review, 27 December (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483)
+    Status: open (27 Dec)
+    When: M22-beta, Game

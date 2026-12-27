@@ -27,3 +27,16 @@ Feature: Relationships that outlive the situations that made them
     How: one adventure at a time, as each is dissolved into tables; its specs hold its thresholds
     Status: open (28 Dec)
     When: gamma, World
+
+  @OR-12640 @P2 @requirement
+  Scenario: The bell is found, carried home and told, whoever carries it and whoever told of it
+    Wanted: The company comes home to Aiden with their mother's bell and is met as somebody who has it. Acceptance: one
+      sequence, played from the press before the bell is found, in four ways, where it is the leader who carries it or
+      a companion, and where the company has heard the tinker's account or never has. In each the way to Aiden is among
+      the first page's rows at their door, what Aiden says names the bell and claims nothing the company was not told,
+      the bell leaves the hands that had it, and Aiden speaks of it again on a later day. Then the same is read by a
+      blind returner on the deployed build | the owner passed on a review, 27 December
+      (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483); the second blind outing's findings, after OR-12603 and
+      OR-12604
+    Status: open (27 Dec)
+    When: M22-beta, Game
