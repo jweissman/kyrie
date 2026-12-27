@@ -240,9 +240,10 @@
   Initially Assert holdsTongue({t}_innkeeper). Initially Assert holdsTongue({t}_merchant). Initially Assert holdsTongue({t}_priest).
   Rule {t}_speaks when {t}_deepest(party) >= 1 and holdsTongue(?g) { Retract holdsTongue(?g). }
   // The keeper of the house has word of who is not up to give first (hail): the country's news waits until that is said
-  // and the house left, since the two at once were more than a page.
+  // and the house left, since the two at once were more than a page. Said, and not only {lostname} met below: a company
+  // that had met him came home to the news and the word of him together (OR-12583). Brought up, no word is owed.
   Initially Assert holdsNews({t}_innkeeper).
-  Rule {t}_news when holdsNews({t}_innkeeper) and ({t}_hail(party) or {t}_found(party)) and not at(party, {house}) { Retract holdsNews({t}_innkeeper). }
+  Rule {t}_news when holdsNews({t}_innkeeper) and ({t}_hail(party) or {t}_saved(party)) and not at(party, {house}) { Retract holdsNews({t}_innkeeper). }
   // The first return met (hail), the matter set (stake), the one thing the Company stands (kit), and the rescue (saved).
   Relation {t}_hail(group). Relation {t}_stake(group). Relation {t}_kit(group). Relation {t}_kit_hand(group).
   Relation {t}_blessed(group). Relation {t}_found(group). Relation {t}_saved(group). Relation {t}_dead(group). Relation {t}_fetched(group). Relation {t}_let_by(group). Relation {t}_stood(group).
@@ -373,8 +374,8 @@
   Rule {t}_hail_{b}_met heard at {house} when {t}_due(party) and {t}_found(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname},' says {{keeper}}. '{lostname} is still down there. Bring him up for twenty coin.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
   Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
 --- returnreached
-  Rule {t}_hail_reached_met heard at {house} when {t}_due(party) and {t}_found(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname} is still down there. Bring him up for twenty coin.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
-  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
+  Rule {t}_hail_reached_met heard at {house} when {t}_due(party) and {t}_found(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you},' says {{keeper}}. '{lostname} is still down there. Bring him up for twenty coin.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
+  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago and is not up.'" said by {keeper} teaches {t}_unup { Assert {t}_hail(party). }
 --- returndead
   Initially Assert {t}_dead({b}).
 --- returnfoot
