@@ -1,16 +1,18 @@
 import type { CampaignView } from '../campaign-view';
-import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
+import { type Entity, type Objective, EntityIndex, ItemNames, Spatial } from 'kyr-lang';
 import { KnownWays } from './known-ways';
 import { VisitedPlaces } from './visited-places';
 import { Means, type Lead } from './means';
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
 import { Shut } from './shut';
+import { SiteRest } from './site-rest';
 import { Carriers } from './carriers';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Undertakings } from './undertakings';
+import { Words } from './words';
 import { type FrameRows, PlayerFrame } from './player-frame';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
@@ -27,12 +29,32 @@ import { Acts, Processes } from '../process';
 // entered, for Cloudtower's broken stair a hex off, OR-8980); and not while a way it knows and can take goes on in.
 export class AimMeans {
   static lead(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): AimLead | undefined {
-    const seller = this.sources(campaign, def, named)[0]?.seller;
+    const seller = this.sold(campaign, def, named)?.seller;
     return seller ? { aim: def.id, source: 'means', next: [seller] } : undefined;
+  }
+  // The first of those sources the company has the coin for, else the first.
+  private static sold(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): Lead['from'][number] | undefined {
+    const from = this.sources(campaign, def, named), purse = this.purse(campaign);
+    return from.find(s => CompanySenses.asks(campaign, s) <= purse) ?? from[0];
+  }
+  private static purse(campaign: CampaignView): number {
+    return Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
+  }
+  // What the way in wants said, and its price, once the company has seen the price and has not the coin (OR-12180: led
+  // out of the store and in again with an empty purse, and in the store told that what the aim waits on is still to be
+  // found). Till then the way to the seller is the step, for the price is learned there.
+  static dear(campaign: CampaignView, lead: AimLead): string | undefined {
+    const def = lead.source === 'means' && !lead.kinds ? Undertakings.followed(campaign) : undefined;
+    const sold = def && this.sold(campaign, def, Processes.of(campaign, def).about);
+    const price = sold && CompanySenses.priced(campaign, sold);
+    if (!sold || sold.seller !== lead.next[0] || !price || price <= this.purse(campaign)) { return undefined; }
+    const name = EntityIndex.of(campaign.module.entities).byId.get(sold.seller)?.name ?? sold.seller;
+    const kind = ItemNames.called(Means.item(campaign.catalog, sold.kind) ?? sold.kind);
+    return `The way in wants ${kind}, which ${Words.seller(name)} sells at ${price} coin: more than the company has.`;
   }
   // The kinds of thing that seller sells that would open the way: what is bought of them for it (Glance's kit).
   static kinds(campaign: CampaignView, def: Objective, named: ReadonlySet<string>): Set<string> {
-    const from = this.sources(campaign, def, named), seller = from[0]?.seller;
+    const from = this.sources(campaign, def, named), seller = this.sold(campaign, def, named)?.seller;
     return new Set(from.filter(s => s.seller === seller).map(s => s.kind));
   }
   // The buys offered here of what would open the aim's way, while whoever sells it is the aim's step (the lead's
@@ -82,7 +104,7 @@ export class AimMeans {
     const bar = this.barred(campaign, stand, lead, there), short = bar && Shut.short(campaign, bar), f = short?.found;
     if (!bar || !short || this.undone(campaign, bar)) { return lead; }
     if (f) { return { aim: lead.aim, source: 'means', next: [f.waits ?? f.teller ?? f.item] }; }
-    const carried = Carriers.kinds(campaign), purse = Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;
+    const carried = Carriers.kinds(campaign), purse = this.purse(campaign);
     const [sold] = this.nearest(campaign, Means.sources(campaign, short.needs).filter(s => !carried.has(s.kind)
       && CompanySenses.asks(campaign, s) <= purse));
     return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar } : lead;
@@ -100,6 +122,10 @@ export class AimMeans {
   private static barred(campaign: CampaignView, stand: Stand, lead: AimLead, there?: (at: Stand) => AimLead):
     { thing: string; at: string } | undefined {
     if (lead.source === 'barred') { return { thing: lead.next[0]!, at: stand.here }; }
+    // Here, or toward the site it names whole, with nothing else of that left to see: what shuts the way on to the rest
+    // of it, stood before (OR-12181).
+    const stuck = SiteRest.stuck({ campaign }, stand.here, lead);
+    if (stuck) { return stuck; }
     const to = lead.source === 'means' ? undefined
       : lead.next.map(id => CompanyRecall.where(campaign, id) ?? id).find(id => id !== stand.here);
     const bar = to && Shut.passed(campaign, stand.here, this.ways(campaign, stand.here, to));

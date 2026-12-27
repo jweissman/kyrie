@@ -62,8 +62,18 @@ export class CompanySenses {
     return w.relates('refusesService') && w.test(ModuleWriter.call('refusesService', seller, party))
       && (CompanyRecall.of(campaign).sighted(seller) || w.one('at', seller) === w.one('at', party));
   }
-  // What a seller asks for a kind, as far as is known away from the counter: a good's price, or a kind's worth.
+  // What a thing of a kind is priced at on the shelf of a seller the company has met: known then, and not before.
+  static priced(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number | undefined {
+    const w = campaign.world, met = CompanyRecall.of(campaign).sighted(seller)
+      || w.one('at', seller) === w.one('at', campaign.playerActor ?? 'party');
+    const on = met && w.relates('soldBy') ? w.relatedTo('soldBy', seller).map(r => r.args[0]!)
+      .filter(i => w.one('itemKind', i) === kind && w.related('forSale', i).length > 0) : [];
+    return on.length ? Math.min(...on.map(i => w.number(ModuleWriter.call('price', i)))) : undefined;
+  }
+  // What a seller asks for a kind: that, or, as far as is known away from the counter, a good's price, or its worth.
   static asks(campaign: CampaignView, { seller, kind }: { seller: string; kind: string }): number {
+    const priced = this.priced(campaign, { seller, kind });
+    if (priced !== undefined) { return priced; }
     const w = campaign.world, asked = ModuleWriter.call('goodsPrice', seller, kind);
     return w.measures('goodsPrice') && w.number(asked) > 0 ? w.number(asked) : campaign.catalog.find(kind)?.value ?? 0;
   }
