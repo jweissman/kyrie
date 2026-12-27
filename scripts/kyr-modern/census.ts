@@ -4,6 +4,7 @@ import { KyrNames, type Corpus } from './names';
 // What the census finds: a place in the corpus where the language now says a thing more plainly (the owner, 28
 // November: "modernizing old Kyr code if things could be expressed more nicely").
 //   once:   a Rule that asserts a flag its own condition denies, nothing else writing or reading it: `once` says it
+//           (not where a template writes several such rules over one flag, the first of them to go shutting the rest)
 //   double: a latch written by hand beside one the language keeps already (a Rule written once, an Event)
 //   pair:   two Rules of one file, the same condition but for one test and its not, and the same words, anchor and
 //           lesson (only what they change differs): one rule with `If` in its changes (OR-1841), as each is
@@ -56,6 +57,7 @@ export class KyrCensus {
       const kind: Kind = d.once || d.latches ? 'double' : 'once';
       const source = c.text.slice(conjunct.from, conjunct.to).replace(/^not\s+/, '').replace(/\s*\(.*$/s, '');
       const id = c.text.slice(d.at.from, d.when.from).match(/^(?:Rule|Event)\s+(\S+)/)![1]!;
+      if (kind === 'once' && this.shared(id, c.text.slice(conjunct.from, conjunct.to))) { continue; }
       const found: Found = { kind, file: c.file, line: this.line(c.text, d.at.from), id: d.id, latch: name,
         source: { latch: source, id } };
       const left = this.left(c, d, { kind, named: named(source), args, assert });
@@ -64,6 +66,12 @@ export class KyrCensus {
         edit: { rule: d, conjunct, assert, ...relation ? { relation } : {} } });
     }
     return out;
+  }
+  // Whether a rule a template writes several of, its id made with a placeholder, denies a flag made with none of it:
+  // one flag for them all. Each done once would be done as often as there are rules (OR-12185: the innkeeper says "by
+  // your boots" of one ruin in a country, not of each).
+  private static shared(id: string, denied: string): boolean {
+    return (id.match(/\{\w+\}/g) ?? []).some(p => !denied.includes(p));
   }
   // Why a latch is left as it is written, if it is.
   private static left(c: Corpus, d: Declared, by: { kind: Kind; named: boolean; args: string; assert: Statement })

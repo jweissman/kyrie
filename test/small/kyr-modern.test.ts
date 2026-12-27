@@ -37,6 +37,14 @@ describe('the Kyr corpus, as plainly as the language says it', () => {
   Event horn at yard when late() "A horn." then { }
 }`);
   });
+  // A template's rules over one flag: done once each, the innkeeper would say of every ruin what is said of the first.
+  it('leaves a flag that several rules a template writes share, and not one each has of its own', () => {
+    const found = KyrCensus.found('t.kyrt', `
+  Relation short(). Relation {w}_told().
+  Rule {w}_short when been(party, {w}) and not short() says "By your boots." { Assert short(). }
+  Rule {w}_tells when been(party, {w}) and not {w}_told() says "So." { Assert {w}_told(). }`);
+    expect(found.map(f => f.source)).toEqual([{ latch: '{w}_told', id: '{w}_tells' }]);
+  });
   it('leaves a flag anything else reads, one with a variable, and a pair whose words differ', () => {
     const text = `Module t "t" {
   Rule a when at(party, ?p) and not seen(?p) { Assert seen(?p). }
