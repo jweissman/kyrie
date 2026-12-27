@@ -320,6 +320,7 @@
   Place mint_stone "the buried toll road" is room within tract outdoors.
   Passage mint_road "the cut down to {house}" is path between tract and mint_stone taking 20 minutes.
   Passage mint_enter "the threshold of {boss}’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
+  Query mint_looked() means been(party, mint_stone).
   Observe mint_warning at mint_stone as fixture when not mint_alarm() "{warning}".
   Observe mint_map at mint_stone as sign when not mint_aided() "{aid}".
   Topic mint_homecoming with {patron} "{return}" when mint_41_solved() once {
@@ -329,8 +330,8 @@
 --- mint_bond
   Relation mint_claim(group, group). Relation mint_aided(). Relation mint_bound(group).
   Initially Assert mint_claim(mint_8_guard, {patron}).
-  Observe mint_writ at mint_stone as sign when mint_claim(mint_8_guard, {patron}) "{trace}".
-  Topic mint_secret with {patron} "{question} · {boss}" when been(actor, mint_stone) and mint_claim(mint_8_guard, {patron}) once {
+  Observe mint_writ at mint_stone as sign when mint_looked() and mint_claim(mint_8_guard, {patron}) "{trace}".
+  Topic mint_secret with {patron} "{question} · {boss}" when mint_looked() and mint_claim(mint_8_guard, {patron}) once {
     Says "{reply}".
     On discuss { Assert mint_aided(). }
   }
@@ -366,9 +367,25 @@
   }
   Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
   Observe mint_gift at {t}_green when at(mint_light, {t}_green) "A silver wand lies by the well.".
-  Observe mint_warning at mint_stone as fixture when not mint_alarm() "Go into the Mint of the Dead, and Orra’s troops march on {town} in six hours. Turn back, if you are fewer than four or below the tenth level.".
-  Observe mint_cart at mint_stone when not mint_freed() "Senn holds down a struggling corpse. ‘It’s my father, the carter,’ she says. ‘They have his face on a penny in there. Put it in the stone king’s mouth!’" teaches mint_debt.
-  Observe mint_law at mint_stone as sign when not mint_alarm() "A penny nailed to the signpost has a dog’s face on it. Paws of bare bone have circled it.".
+  // The place first, then whoever is at it, then the signpost. Senn stays by the cart till he is buried: she is spoken
+  // to there, and shown the penny (returner-v3-1, P229: once her words were read, neither she nor her father was told).
+  Observe mint_cart at mint_stone when not mint_freed() "A cart lies overturned across the road, with a dead man roped to its wheel, struggling to get up.".
+  Person mint_senn "Senn" at mint_stone { Role "the carter’s daughter". Ancestry human. Peaceable. Pronouns she. Manner stoic. }
+  Observe mint_plea near mint_senn as feature when not mint_1_solved() and not mint_freed() "‘He’s my father,’ says Senn. ‘They have his face on a penny in there. Put it in the stone king’s mouth, and he’ll lie still!’" teaches mint_debt.
+  Observe mint_found near mint_senn as feature when mint_1_solved() and not mint_freed() "Senn looks up. ‘Did you find the penny with his face on it?’".
+  // What names a contact in town is seen once Senn has been heard out, or on coming back out: the cart, the signpost and
+  // she are enough for the first page.
+  Relation mint_heard().
+  Query mint_looked() means mint_heard() or mint_alarm().
+  Topic mint_wages_due with mint_senn "Ask about her father" when not mint_1_solved() and not mint_freed() once {
+    Says "‘He got up again for his wages. The dead are paid in the court, just inside. His will be under the hand with the cart rope.’".
+    On discuss { Assert knows(actor, mint_debt). Assert mint_heard(). }
+  }
+  Topic mint_shown with mint_senn "Show her the penny" when mint_1_solved() and not mint_freed() once {
+    Says "‘That’s him, gap tooth and all,’ says Senn. ‘The stone king sits past the hall of six, behind a lead shutter. Roll it into his mouth.’".
+    On discuss { Assert knows(actor, mint_debt). }
+  }
+  Observe mint_warning at mint_stone as sign when not mint_alarm() "A signpost says, ‘Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops march on {town} in six hours.’".
   Relation mint_freed(). Relation mint_burial().
   Action mint_erase "Roll the carter’s penny into the king’s mouth" at mint_6 {
     Requires mint_1_solved() and mint_6_solved() and not mint_freed().
@@ -376,16 +393,17 @@
     On success { Assert mint_freed(). }
     Result "The penny is gone, and the face with it. Up on the road a body falls.".
   }
-  Observe mint_still at mint_stone when mint_freed() and not mint_burial() "The corpse lies still. Senn holds out a spade.".
+  Observe mint_still at mint_stone when mint_freed() and not mint_burial() "The carter lies still by his cart. Senn holds out a spade.".
   Action mint_bury "Dig beside Senn" at mint_stone {
-    Requires mint_freed() and not mint_burial().
+    Requires mint_freed() and not mint_burial() and at(mint_senn, mint_stone) and able(mint_senn).
     Time 60 minutes.
-    On success { Assert mint_burial(). Assert at(mint_hire, mint_stone). }
-    Result "You bury him together. ‘They outlasted him,’ says Senn, and gives you his boots.".
+    On success { Assert mint_burial(). Assert at(mint_hire, mint_stone). Assert at(mint_senn, {t}_taproom). }
+    Result "You bury him together. ‘They outlasted him,’ says Senn, and gives you his boots. Then she goes back to {town}.".
   }
+  Observe mint_grave at mint_stone when mint_burial() "The carter’s grave is fresh beside the road, a cartwheel at its head.".
   Item mint_hire "the carter’s boots of swiftness" is boots_of_swiftness nowhere.
   Observe mint_home at {t}_green when mint_burial() "Senn’s notice. ‘Cart for hire. One driver.’".
-  Topic mint_homecoming with {t}_innkeeper "Give Senn the first die" when mint_41_solved() and mint_burial() once {
+  Topic mint_homecoming with mint_senn "Give her the first die" when mint_41_solved() and mint_burial() once {
     Says "‘He has my ears,’ says Senn, and melts the die down for you.".
     On discuss { Give 250 gold to actor. Assert mint_paid(). }
   }
@@ -435,7 +453,7 @@
   }
   Observe mint_orders_seen at mint_1 as sign when mint_orders() "Orders by the door: ‘Send {first} to {town} in six hours, {second} in twelve, the winter widows in twenty-four. If its beacons are lit or it has fallen, turn on {other}.’".
   Observe mint_counter at mint_2 when mint_orders() "Chalked on the wall: ‘Guard the test die. Without its seal no order goes out.’".
-  Observe mint_stopped at {t}_green when mint_alarm() and not mint_orders() "No more of the dead are coming out of the Mint. Those already on the road are still coming.".
+  Observe mint_stopped at {t}_green when mint_alarm() and not mint_orders() "No more of the dead are leaving the Mint. Those on the road are still coming.".
   Observe mint_news at {t}_green when mint_orders() and not mint_beacons() "‘The dead are marching on us!’ somebody shouts. ‘Help me light the beacon!’".
   Observe mint_counterfeit at mint_9 as sign when mint_orders() and not mint_forged() and not mint_bound(mint_reserve) "A clerk’s note: ‘Orders for the winter widows are sealed at the saints’ lungs.’".
   Relation mint_forged().
