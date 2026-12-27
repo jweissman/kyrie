@@ -108,8 +108,8 @@
     // Each on this road is told as they were met only while they are so, and after as who they are: a woman whose door
     // two men had taken off her was "pulling a door along the road by a rope" all morning, at the inn by the fire and
     // over her own talk (a blind run, 26 December).
-    Role "a boy down in the bracken with a hare in a snare" when not answered(party).
-    Role "a thin boy with bracken in his hair". Ancestry {folk}. Peaceable. Pronouns he. Manner proud.
+    Role "a boy of ten with a hare in a snare, down in the bracken" when not answered(party).
+    Role "a thin boy of ten with bracken in his hair". Ancestry {folk}. Peaceable. Pronouns he. Manner proud.
   }
   Observe meeting near poacher when not answered(party) "A boy is kneeling in the bracken by the road with a hare in a wire snare. The gamekeeper whistles twice up the road, and the hare is his master's. The boy holds it against his chest and looks at you.".
   Entity hare_hidden: fact "On the way into {home} you stood in the road and talked the keeper past a poacher's boy.".
