@@ -4,6 +4,7 @@ import { KyrTemplates } from '../../src/world/kyr-template';
 import { AimAsked } from '../../src/presentation/aim-asked';
 import { Promotion, type Candidate } from '../../src/presentation/promotion';
 import { Tiny } from '../support/tiny';
+import type { CreatureStore } from '../../src/creature-store';
 
 // A favour (OR-11135; DR-397): somebody who goes with the company asks something of it, wanted by a time, and what is
 // answered, or left, comes back hours later. On a small country, an inn, its green, a moor and a mine, with two at the
@@ -12,7 +13,7 @@ class Country {
   static readonly hour = 'Wait an hour';
   // The lines a generated country stages its favours by (data/generation/scenes/fellows.kyrt), as they are written.
   static readonly drawn = KyrTemplates.group(RegionFellows.template, 'favours', {}, 'fellows').join('\n');
-  static start(stages: string, seed = 'a'): Promise<Tiny> {
+  static start(stages: string, seed = 'a', packages: string[] = []): Promise<Tiny> {
     return Tiny.start(`Place inn "the inn" is room. Place green "the green" is room outdoors.
   Place moor "the moor" is room outdoors. Place mine "the mine" is room.
   Passage door "the door" is path between inn and green taking 1 minute.
@@ -27,13 +28,30 @@ class Country {
   Action take(actor: group, who: group) "Take {who} on" { Requires able(actor) and at(actor, green) and at(who, green)
       and distinct(actor, who) and not travelsWith(who, actor). Time 1 minute.
     Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, green). } }
-  ${stages}`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], seed });
+  ${stages}`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing', ...packages], seed });
+  }
+  // The same, with a priestess at the inn who lets a pallet to a company that is weary; or the green to rest on.
+  static async abed(brick: string, more = 'Initially Assert weary(party).'): Promise<Tiny> {
+    const t = await this.start(`${this.staged(brick)} ${more} Initially Set quantity(party, rations) to 4.
+  Person ruth "Ruth Coll" at inn { Role "priestess". Ancestry human. Peaceable. Pronouns she.
+    Offers lodging "a pallet by the fire" for 1 coin. }`, 'a', ['services', 'needs']);
+    return t.play('Take Hob Ware on', this.hour, 'To the moor', this.hour, 'To the green');
+  }
+  static hurt(t: Tiny): Tiny {
+    const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
+    const lease = creatures.acquire([...t.campaign.readout.partyIds]);
+    try { lease.creatures[0]!.state.hp = 3; lease.commit(lease.creatures); } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    return t.look();
+  }
+  private static staged(brick: string): string {
+    return `Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
+    and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
+    asker bound to ?who.${brick === 'dark-lamp' ? ' green bound to green.' : ''} }`;
   }
   // One favour alone, and Hob Ware an hour along when it is asked.
   static async asked(brick: string, seed = 'a'): Promise<Tiny> {
-    const t = await this.start(`Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
-    and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
-    asker bound to ?who.${brick === 'dark-lamp' ? ' green bound to green.' : ''} }`, seed);
+    const t = await this.start(this.staged(brick), seed);
     return t.play('Take Hob Ware on', this.hour, 'To the moor', this.hour);
   }
   static hours(n: number): string[] { return Array.from({ length: n }, () => this.hour); }
@@ -132,6 +150,17 @@ describe('a companion asks a favour of the company', () => {
     expect(led('rest', 120).acts.map(a => [a.choice, !!a.continues])).toEqual([['cut', false], ['leave', false]]);
     expect(led('rest', 120)).toMatchObject({ continuance: { kind: 'led', witness: 'cut' } });
   });
+  // A bed is asked for in a talk, whose row says no time: at a shrine by night the one row was the priestess's, for her
+  // pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four worlds).
+  it('is led before a night\'s bed asked for in a talk, and before a rest led where no aim leads', async () => {
+    const answers = ["Hold Hob Ware's arm, and cut out the bite", 'Tell Hob Ware to put the glove back'];
+    const led = (t: Tiny) => Country.led(t).filter(l => !l.startsWith('Take ')).slice(0, 3);
+    const inn = await (await Country.abed('black-hand')).play('To the inn');
+    expect(led(inn)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
+    const green = await Country.abed('black-hand', 'Initially Assert restful(green).');
+    await green.play('Take Ansa Pell on', ...Country.hours(2));
+    expect(led(Country.hurt(green))).toEqual([...answers, 'Rest six hours']);
+  }, 30_000);
   // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
   // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
   it('leaves the shared rules their words, whatever its sockets are called', async () => {
