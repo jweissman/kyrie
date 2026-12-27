@@ -132,10 +132,16 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query ofPeril(g: group) means peril(g) or (peril(?s) and at(g, ?p) and within(?p, ?s)).
   Query inPeril(c: group) means peril(?s) and at(c, ?p) and within(?p, ?s).
   Query unasked(c: group) means outing(c, ?s) and not outingNamed(c, ?s) and not sentHome(c, ?s) and not felled(c, ?s).
-  Rule sent_home heard near ?k when sentBack(?c, ?g) and not sentHome(?c, ?g) and company(?c) and hearsTalk(?k, ?t, inn_talk)
-    and together(?c, ?k) and alert(?k) and not hostile(?k, ?c) and not holdsNews(?k) and not unasked(?c) and ofPeril(?g)
-    says "'So {?g} sent you back,' says {?k}. 'Go in there with your weapons out, and the first blow is yours.'"
-    again "'And now {?g},' says {?k}. 'Weapons out, and strike first.'" {
+  Query sentHomeOnce(c: group) means sentHome(c, ?g).
+  Query hearsSent(k: group, c: group, g: group) means not sentHome(c, g) and company(c) and hearsTalk(k, ?t, inn_talk)
+    and together(c, k) and alert(k) and not hostile(k, c) and not holdsNews(k) and not unasked(c) and ofPeril(g).
+  Rule sent_home heard near ?k when sentBack(?c, ?g) and hearsSent(?k, ?c, ?g) and not sentHomeOnce(?c)
+    says "'So {?g} sent you back,' says {?k}. 'Go in there with your weapons out, and the first blow is yours.'" {
+    If not outingUntold(?c), Assert outing(?c, ?g).
+    Retract sentBack(?c, ?g). Assert sentHome(?c, ?g). Assert forewarned(?c, ?g). Assert heardOuting(?k, ?g).
+  }
+  Rule sent_home_next heard near ?k when sentBack(?c, ?g) and hearsSent(?k, ?c, ?g)
+    says "'And now {?g},' says {?k}. 'Weapons out, and strike first.'" {
     If not outingUntold(?c), Assert outing(?c, ?g).
     Retract sentBack(?c, ?g). Assert sentHome(?c, ?g). Assert forewarned(?c, ?g). Assert heardOuting(?k, ?g).
   }
