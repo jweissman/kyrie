@@ -2,7 +2,9 @@
 
 **A draft, written 26 December 2026** on main at 5512079211. It is finished on the 30th. Where it says *to be read on
 the last revision*, the figure comes from the last whole nightly of main and the last blind runs, all of one revision.
-The conditions are [BRIEF.md](BRIEF.md) §11's. The sprint is [sprint-2026-12-28-beta.md](sprint-2026-12-28-beta.md).
+`bun scripts/health/last-night.ts <nightly> <push run>` takes those runs in, and `bun
+scripts/planning-instruments.ts exit --write` then says each condition by them. The conditions are
+[BRIEF.md](BRIEF.md) §11's. The sprint is [sprint-2026-12-28-beta.md](sprint-2026-12-28-beta.md).
 
 ## What is said at the close
 

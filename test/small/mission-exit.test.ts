@@ -32,8 +32,9 @@ describe('the exit conditions', () => {
   it('says a budget over its target unmet, and proves the condition by the start\'s fall by deferral', () => {
     const budgets = cs.find(c => c.n === 3)!, said = budgets.evidence.filter(e => !e.startsWith('the start\'s fall'));
     expect(said.length).toBeGreaterThan(0);
-    // Each budget with a target said met or unmet; each p95 beside it held by its ratchet (§11.3: "including p95").
-    expect(said.every(e => / met \(|unmet \(|its ratchet/.test(e))).toBe(true);
+    // Each budget with a target said met or unmet; each p95 beside it by its ratchet, held or broken on main's last
+    // night (§11.3: "including p95").
+    expect(said.every(e => / met \(|unmet \(|its ratchet|ratchet broken/.test(e))).toBe(true);
     expect(said.some(e => e.startsWith('p95 '))).toBe(true);
     expect(budgets.evidence.some(e => e.startsWith(`the start's fall by deferral (${MissionExit.deferral})`))).toBe(true);
     const deferral = budgets.criteria.find(c => c.name.startsWith('the start falls by deferral'))!;

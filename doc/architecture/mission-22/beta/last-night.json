@@ -1,0 +1,120 @@
+{
+  "gate": {
+    "run": "51989231327",
+    "day": "2026-12-26",
+    "numbers": {
+      "slice": 0,
+      "start": 3722,
+      "first": 3866,
+      "ahead": 651,
+      "aheadFirst": 907,
+      "turn": 102,
+      "still": 89,
+      "still95": 280,
+      "decision": 21,
+      "decision95": 69,
+      "leg": 21.1,
+      "leg95": 73,
+      "page": 40.8,
+      "page95": 504.5,
+      "heap": 1249,
+      "wide": 0,
+      "begun": 258.3,
+      "plateau": 329,
+      "toFight": 11,
+      "compile": 1179,
+      "bind": 5.3,
+      "country": 1317,
+      "compose": 1891,
+      "readings": 192,
+      "packless": 4150,
+      "packlessFirst": 4265,
+      "atOnce": 4842,
+      "case": 1351,
+      "case80": 341,
+      "fight": 4.7,
+      "duel": 0.61,
+      "legMove": 0.86,
+      "legRules": 5.76,
+      "legSchedule": 0.46,
+      "legWorld": 4.13,
+      "legDerived": 10.93,
+      "headless": 11.3,
+      "move": 19.38,
+      "commitment": 3.91,
+      "words": 1075,
+      "answer": 3,
+      "crowded": 9,
+      "lines": 6,
+      "clauses": 12,
+      "doubled": 0,
+      "updates": 0,
+      "unsensed": 80,
+      "mixed": 10,
+      "verbs": 33,
+      "surfaces": 3,
+      "resources": 2,
+      "breaches": 0,
+      "wordsOnly": 0,
+      "tabled": 0,
+      "told": 0,
+      "startSteady": 172,
+      "ci": 4,
+      "text": 17,
+      "staged": 1
+    }
+  },
+  "proofs": {
+    "test/escape-walks.test.ts": {
+      "run": "51919295452",
+      "day": "2026-12-26",
+      "passed": true
+    },
+    "test/small/one-transaction.test.ts": {
+      "run": "52049036255",
+      "day": "2026-12-26",
+      "passed": true
+    },
+    "test/traces.test.ts": {
+      "run": "51919295452",
+      "day": "2026-12-26",
+      "passed": true
+    },
+    "test/features/world/the-reference-loop.pin.test.ts": {
+      "run": "51919295452",
+      "day": "2026-12-26",
+      "passed": true
+    },
+    "test/boundary-coexist.test.ts": {
+      "run": "51919295452",
+      "day": "2026-12-26",
+      "passed": true
+    }
+  },
+  "speeds": {
+    "settled": {
+      "run": "51989231327",
+      "day": "2026-12-26",
+      "low": 291,
+      "high": 322
+    },
+    "play-drawn": {
+      "run": "51989231327",
+      "day": "2026-12-26",
+      "low": 5556,
+      "high": 5556
+    },
+    "play-first-act": {
+      "run": "51989231327",
+      "day": "2026-12-26",
+      "low": 6144,
+      "high": 6497
+    },
+    "play-ahead": {
+      "run": "51989231327",
+      "day": "2026-12-26",
+      "low": 161,
+      "high": 169
+    }
+  }
+}

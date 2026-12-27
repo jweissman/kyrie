@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { FightBudget } from '../../scripts/fight-budget';
+import { NoviceFights } from '../../scripts/novice-fights';
 import { Environment } from '../../src/campaign/environment';
 import { Tiny } from '../support/tiny';
 
@@ -19,7 +19,7 @@ describe('a band read for what it costs', () => {
       Goal false.`, { horizon: ['inhabitants'] });
     const here = Environment.encounter(t.world, 'party', ['a'], 't__wolf');
     expect([here.ground, here.dark]).toEqual(['stair', ['a']]);
-    const there = FightBudget.place(t.world, 'party', ['a'], 't__wolf');
+    const there = NoviceFights.placed(t.world, 'party', ['a'], 't__wolf');
     expect([there.ground, 'dark' in there]).toEqual([undefined, false]);
   });
 });

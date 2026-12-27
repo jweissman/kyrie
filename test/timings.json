@@ -1783,6 +1783,7 @@
     "test/small/lantern-told-once.test.ts": 880,
     "test/small/larger-place.test.ts": 1120,
     "test/small/last-blow-told.test.ts": 1639,
+    "test/small/last-night.test.ts": 300,
     "test/small/last-of-band.test.ts": 693,
     "test/small/layers.test.ts": 43,
     "test/small/lazy-neighbours.test.ts": 1610,

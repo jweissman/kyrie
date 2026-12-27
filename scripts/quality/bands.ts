@@ -3,6 +3,8 @@
 // readings as the gate does without loading what it measures: a count may not rise; a time (or the heap kept) may not
 // pass its baseline by more than its slack.
 export class QualityBands {
+  // What a run of the gate prints its readings after (Quality.run), for whoever finds them in its log.
+  static readonly said = 'quality readings: ';
   // Times may drift this far over their baseline before the gate fails; counts may not rise at all. Half again for a
   // median (five local runs at load 5 spread 1.14 to 1.22 a median; five CI nights 1.38 the turn, 1.55 the decision
   // across a day's commits). More where the readings spread more: the start, cold on every runner (five CI runs
