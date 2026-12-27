@@ -27,7 +27,7 @@ describe('the second expedition', () => {
     // Come home, though not yet met: what the town gives of the country round is seen from now (OR-8125).
     expect([T.n(t, 't__oak_deepest', 'party') >= 1, T.holds(t, 't__oak_hail', 'party')]).toEqual([true, false]);
     await go(t, 'oak_taproom');
-    expect(T.told(t)).toMatch(/'You are back, Wenna,' says Finnan\./);
+    expect(T.told(t)).toMatch(/'Wenna,' says Finnan\. 'Swein Pendle's party/);
     expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago and is not up\.'/);
     expect(T.told(t)).toMatch(/Your way down to the far room is chalked on the tally-board/);
     // His rescue is not handed to it with the word of him: it is an aim once the company asks after him (OR-11923).
@@ -46,13 +46,17 @@ describe('the second expedition', () => {
     await down(t); await go(t, 'oak_ud_d');
     expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');
-    expect(T.told(t))
-      .toMatch(/'You are back, Wenna,' says Finnan\. 'Swein Pendle is still down there/);
+    expect(T.told(t)).toMatch(/'Wenna,' says Finnan\. 'Swein Pendle is still down there/);
+    // The country's news waits until that is said and the house left: met below, he had let it go already, and a
+    // warrior come home was told of a mule train two marches off and of him in one breath (OR-12583).
+    expect(T.holds(t, 'holdsNews', 't__oak_innkeeper')).toBe(true);
     expect(T.told(t)).toMatch(/Bring him up for twenty coin/);
     expect(T.told(t)).not.toMatch(/three days ago/);
     expect(T.aims(t)).toContain('Get Swein Pendle up, and bring him out.');
     // And it is that aim his words raise, which the page then has a row for (OR-12186; test/small/raised-question).
     expect([...Undertakings.raised(t.campaign)]).toEqual(['t__oak_stake_lift']);
+    await go(t, 'oak_green');
+    expect(T.holds(t, 'holdsNews', 't__oak_innkeeper')).toBe(false);
   });
   it('stands one of two, and the one not taken is closed where it is asked, saying why', async () => {
     for (const kit of ['hand', 'bless'] as const) {
