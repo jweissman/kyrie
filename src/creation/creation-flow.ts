@@ -21,7 +21,8 @@ import { CardDraw, type DrawnFace } from './card-draw';
 // it cannot be taken, where it cannot (a way an elf may not take).
 // emblem: the id of its emblem (see Emblems), drawn as a line glyph on the page and as its character in text (Signs).
 // aside: the few words a page sets beside its name (a sign's month, a way of presenting's words); say: the sentence it
-// is considered by, where that is not its line (a people's first sentence).
+// is considered by, where that is not its line (a people's first sentence); whole: that sentence tells what the aside
+// does too (a perk's), so that a page saying the two together says the one (OR-12769).
 // entry: what the reference says of it (the handbook's own entry: its facts and rules), for a client to set beside the
 // choice as it is considered (the owner, 17 November: "hovering over Elf shows the details for elves"; PA-05).
 // figure: its small figure (a calling's), where the setting draws one (Figure); art: its emblem, a picture (a path
@@ -29,7 +30,7 @@ import { CardDraw, type DrawnFace } from './card-draw';
 // face: a card of the draw as it lies (CardDraw: face down, or turned over to its face and its two plain lines).
 export interface CreationCard {
   id: string; name: string; line?: string; text?: string; group?: string; shut?: string; emblem?: string;
-  aside?: string; say?: string; entry?: CreationEntry; figure?: Figure; face?: DrawnFace; art?: string;
+  aside?: string; say?: string; whole?: true; entry?: CreationEntry; figure?: Figure; face?: DrawnFace; art?: string;
 }
 // play: what it is in play, in a line (a people's qualities as a stat line, a calling's hit die and armour: see
 // CreationEntries), set under its name.
