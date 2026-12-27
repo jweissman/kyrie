@@ -27,8 +27,11 @@ Phrase liked(who: group, person: person) reads "{person} liked that", "{person} 
 Phrase wantsBy(person: person, n: integer) reads "{person} wants it within {n} hours", "{person} wants it within {n} hour" {
   Assert askedFavour(person). Set favourBy(person) to watch(clock) + n * 6. Set favourNext(clock) to watch(clock) + 36.
 }
+// Done, what comes of it is due no sooner than two hours from when it was begun (favourBy): an hour over a wall in the
+// last hour it was wanted by had told what was found there, and what somebody had come to think of it, in one breath
+// (OR-12584).
 Phrase obliged(who: group, person: person) reads "{person} is obliged to you" {
-  Increase standingWith(person, who) by 2.
+  Increase standingWith(person, who) by 2. Set favourBy(person) to max(favourBy(person), watch(clock) + 12).
 }
 Phrase refusedFavour(who: group, person: person) reads "{person} is refused" {
   Decrease standingWith(person, who) by 1 or to nothing. Assert hushed(person).

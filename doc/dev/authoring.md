@@ -397,7 +397,8 @@ Stage call "a caller at the house" of caller at hall {
 - **A favour** (OR-11135) is a complication with an `asker: somebody who goes with you`, in the table with the ground it
   is asked on (`town`, `road`, `indoors`). Whoever asks says by when and who is the worse if it is not done; its first
   event tells the engine so (`({asker} wants it within 3 hours)`), and what comes of it, done or left, waits on
-  `favourDue(asker)`, never on a clock read in the brick, whose days begin when it is staged. Read
+  `favourDue(asker)`, never on a clock read in the brick, whose days begin when it is staged. An answer that is theirs
+  says `({asker} is obliged to you)`, and what comes of it is then no sooner than two hours on. Read
   `data/situations/dark-lamp`; the proving spec is test/small/favours.
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).

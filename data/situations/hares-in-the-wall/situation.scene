@@ -26,12 +26,12 @@ THE FAVOUR: The hares in the wall (at home)
     done when it is settled
 ---
 SCENE THE ASKING at home
-[as sound] [when it is new] *{asker} has stopped at the wall. Forty short marks are cut in it, and under them a hare. 'My father cut hares on everything,' {they asker} says. 'He told us he was two days in here. Give me an hour with it.'*
+[as sound] [when it is new] *{asker} has stopped where a hare is cut in the wall, under forty short marks. 'My father cut hares on everything,' {they asker} says. 'He told us he was two days in here. Give me an hour with it.'*
 ---
 SCENE THE ANSWER with asker
 * Go over the wall with {asker} [perception against forty years of dust 12; when nobody has answered; an hour]
     success: *Low down is a stone with a hare on it, and it turns. Behind it are eleven coins in a child's shoe. 'That was mine,' says {asker}. 'I was beaten for losing it.'* (you have looked) (+11 gold) ({asker} is obliged to you)
-    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} likes you)
+    failure: *You find a second hare, a better one, and a long way under it a third with no ears.* (you have looked) ({asker} is obliged to you)
 * Tell {asker} the wall will keep [when nobody has answered]
     *{asker} scratches a hare beside his, badly, and comes on.*
     (you have gone by) ({asker} is refused)
