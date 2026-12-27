@@ -198,7 +198,7 @@ Action heave "Put your shoulder to the wheel" at road before cart {
 - `Speaker nell.` names who answers, for an act that is a word said to someone.
 - `Make { Place shelter "a lean-to" is room within site. … }` in `On success`, `On failure` or `On discuss` puts a
   place, a way or a thing in the world that was not there (manual, "`Make { … }`"). People are not made: `Bring` someone
-  who is `nowhere`.
+  who is `nowhere`. No place is called nowhere: to send somebody away in a scene, `(Aled is taken from the cellar)`.
 - A person or a company is in one place, by the fact `at`. `Assert at(nell, barn)` moves Nell to the barn, and she is
   no longer in the place she was: no `Retract` is needed. `Assert at(actor, barn)` moves the company the same way, and
   the page is the barn's. `Retract at(nell, ?p)` takes her out of the world, from wherever the condition finds her: a
@@ -246,7 +246,13 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   Give the steps of one errand one end: as the first is done and the next comes to be held, the page follows on into it,
   and nothing is said to be lost. Steps with ends of their own are named alike but for the last word (`chain_ask`,
   `chain_tell`), and the page goes on from one to the next by that. An end that is someone's being in a place
-  (`at(dova, dock)`) is led to by nothing yet (OR-12077): point `toward` at whoever or whatever brings it about.
+  (`until at(dova, dock)`) is led to by the acts that take them there.
+  An aim toward somebody who moves on is led by what the company has been told of them: a fact that says where they
+  are, `Initially Assert tellsWhere(seen_at_ford, rector, ford).`, taught by whoever saw them go; once they are gone
+  from there too, a `Rule` asserts `stale(seen_at_ford)`. With none, the page has no way to lead to them.
+  On a row an aim is its first clause: begin with what to do, in forty letters or fewer (`Ask the Rector of Fendley
+  why she sent for a stranger` is `Ask the Rector of Fendley`). One that ends in having a thing says so: `until
+  holding(party, wand)` leads to whoever hands it over.
   An aim that waits on `not knows(party, x)` is said to be met when x is learned where the aim leads. Where learning
   it puts the aim aside instead (a bounty on one who turns out to guard the valley), name that by a `Query` of its own.
 - `Query` names a condition for reuse. `Milestone` gives a peaceful solution its experience; lint advises one when a
@@ -312,6 +318,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    hob`, at no place, stands where Hob is, or wherever he goes with the company. On a page: `*told lines*`,
    `NAME. speech`, `[teaches fact]`, and conditions: `[when …]`, `[if …]` and `[unless …]` each take a phrase (`you know
    ledger`) or a condition of the world's (`at(party, green)`).
+   An event of its own is `EVENT seen once when …`; it teaches one fact, by an act after its line (`*The stone is
+   gone.* (learn stone_gone)`), and never by a bracket. What a place's `.kyr` observes is told before a page's own
+   lines: write it on the page, `[teaches fact]` before it, for it to fall in order.
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
    `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A link changes nothing a
    page asks: that the pit is lit is said by the choice that lights it, `(the pit is lit) -> the pit, lit`, and the
@@ -332,7 +341,8 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    seen where it is: it needs no state for each place (`data/adventures/crowle/egg.scene`).
 
 A spoken line is tagged by the prose's convention (`says Ysmay`), at the end of its first sentence or where you write
-`(beat)`; a parenthetical says how it is said. On a page shown only in the dark, a line is told only where it is said to
+`(beat)`; a parenthetical before it says how it is said (`MARA (to Aled). …`), and one among its words is refused. What
+a speaker quotes takes single marks as you write it (`MARA. 'Bump him,' he told me.`) and is told in double. On a page shown only in the dark, a line is told only where it is said to
 be heard (`WENNA (through the grille). …`): the lint warns of one that is not.
 
 No Kyr is written on a page. A ```` ```kyr ```` fence is an error in `data/` unless

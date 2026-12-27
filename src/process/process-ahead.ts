@@ -2,6 +2,7 @@ import { type Objective, type Operator, type Predicate, type Wanted, Bearing, Ky
   ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { ClockAhead } from './clock-ahead';
+import { Handing } from './handing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
@@ -53,7 +54,7 @@ export class ProcessAhead {
   // Whether an act, done by the one who plays, brings any of these about: one that names what it does so to.
   private static brings(act: Operator, wanted: readonly Wanted[], party: string): boolean {
     const [who, ...rest] = (act.parameters ?? []).map(p => p.name), others = new Set(rest);
-    return Bearing.moved(act.success).some(m => {
+    return Handing.with(Bearing.moved(act.success)).some(m => {
       const call = Bringing.free(others, { ...m.call, args: m.call.args.map(x => (x === who ? party : x)) });
       return Bringing.named(call) && wanted.some(w => Bringing.meets(call, w) && Bearing.with(w, m));
     });

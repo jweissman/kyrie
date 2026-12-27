@@ -66,10 +66,10 @@ export class ProcessNeeds {
     return parts.filter(p => !guarded || p.kind === 'not')
       .flatMap(p => Bearing.asked(p, way, name => this.named(module, name)));
   }
-  // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried, which
-  // is waited on by that name (ProcessWaiting).
+  // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried and
+  // what is held, which are waited on by those names (ProcessWaiting, Handing).
   private static named(module: Module, name: string): Query | undefined {
-    return name === 'carries' ? undefined : QueryIndex.of(module, name);
+    return name === 'carries' || name === 'holding' ? undefined : QueryIndex.of(module, name);
   }
   // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
   // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the

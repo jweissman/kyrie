@@ -58,14 +58,19 @@ export class SceneVoice {
   }
   // The words said, tagged: at the beat the author marks, or after the first sentence.
   static said(words: string, tag: string | undefined, how: readonly string[]): string {
-    const plain = words.replace(SceneVoice.beat, ' ').trim();
+    const plain = SceneVoice.quoting(words.replace(SceneVoice.beat, ' ').trim());
     if (!tag) { return `'${plain}'`; }
     const after = `${tag}${how.map(h => `, ${h}`).join('')}`;
     const beat = SceneVoice.beat.exec(words), [first = '', ...rest] = SceneVoice.sentences(plain);
     if (!beat) { return SceneVoice.closed(first, after, rest.join(' ')); }
-    const before = words.slice(0, beat.index).trim(), then = words.slice(beat.index + beat[0].length).trim();
+    const before = SceneVoice.quoting(words.slice(0, beat.index).trim());
+    const then = SceneVoice.quoting(words.slice(beat.index + beat[0].length).trim());
     return /[.?!]$/.test(before) && /^[A-Z]/.test(then) ? SceneVoice.closed(before, after, then)
       : `'${before}' ${after}, '${then}'`;
+  }
+  // What a speaker quotes stands in the other marks, or two would run together (`''Bump him,' he says.'`: OR-12292).
+  private static quoting(words: string): string {
+    return words.replace(/(^|\s)'((?:[^']|'(?=[a-z]))+[,.?!…])'(?=\s|$)/g, '$1"$2"');
   }
   // Words that end a sentence, the tag closing it, and what is said after.
   private static closed(words: string, after: string, then: string): string {

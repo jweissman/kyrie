@@ -1,4 +1,5 @@
 import { type Call, type Module, type Moved, type Wanted, Bearing, ModuleWriter } from 'kyr-lang';
+import { Handing } from './handing';
 import { ProcessMemo } from './process-memo';
 
 // One thing a rule or an act brings about, by where its rule or act stands in its module's list.
@@ -19,7 +20,7 @@ export class Bringing {
   // asserts, and what it teaches.
   static rules(module: Module, wanted: readonly Wanted[]): [number, Wanted[]][] {
     return this.met(ProcessMemo.of(module, 'rules bring', () => this.byName((module.rules ?? []).map(rule =>
-      [...Bearing.moved(rule.effects),
+      [...Handing.with(Bearing.moved(rule.effects)),
         ...rule.teaches ? [{ call: ModuleWriter.call('knows', '?k', rule.teaches), way: 'up' as const }] : []]))), wanted);
   }
   // The acts that do: only one that brings about this very thing (a fact, a place, a thing named), never one that tells
@@ -27,7 +28,7 @@ export class Bringing {
   static acts(module: Module, wanted: readonly Wanted[]): [number, Wanted[]][] {
     return this.met(ProcessMemo.of(module, 'acts bring', () => this.byName(module.actions.map(act => {
       const params = new Set((act.parameters ?? []).map(x => x.name));
-      return Bearing.moved(act.success).map(({ call, way }) => ({ call: this.free(params, call), way }))
+      return Handing.with(Bearing.moved(act.success)).map(({ call, way }) => ({ call: this.free(params, call), way }))
         .filter(c => this.named(c.call));
     }))), wanted);
   }

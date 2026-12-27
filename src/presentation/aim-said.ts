@@ -52,14 +52,16 @@ export class AimSaid {
   static short(aim: string, room = AimSaid.room): string {
     const title = AimSaid.title(aim);
     if (title.length <= room) { return title; }
-    const sought = / for ((?:your|his|her|their|the|a|an) [^,;]+)$/.exec(title);
+    // Nor out of a question it asks: "Ask the Rector of Fendley why she has sent out for a stranger" had read "Ask for
+    // a stranger" (The Bumping at Fendley's friction).
+    const asked = / (?:how|what|who|where|whether|why) /.exec(title)?.index ?? Infinity;
+    const sought = / for ((?:your|his|her|their|the|a|an) [^,;]+)$/.exec(title.slice(0, asked));
     // Only where it begins with what to do: an aim that says how things stand ("The toll-boy is in the lockup for a
     // toll he says he paid") had read "The for a toll he says he paid" (the atlas census, AT-01).
     const verb = title.split(' ')[0]!, told = AimSaid.stating.test(verb);
     if (sought && !told && `${verb} for ${sought[1]}`.length <= room) { return `${verb} for ${sought[1]}`; }
     // Never inside a question it has begun: "Find out why the survey outpost on Tethys IV went silent" had read "…why
     // the survey outpost" (the owner's Tethys, 15 December). Cut before its word, or not at all.
-    const asked = / (?:how|what|who|where|whether|why) /.exec(title)?.index ?? Infinity;
     const joints = [...title.matchAll(AimSaid.joints)]
       .map(m => m.index!).filter(i => i >= 12 && i <= room && i <= asked);
     return joints.length ? title.slice(0, joints.at(-1)) : title;
@@ -91,13 +93,15 @@ export class AimSaid {
   static doing(sentence: string): boolean {
     return AimSaid.verbs.has(sentence.split(/\s+/)[0]!.toLowerCase());
   }
-  static readonly verbs = new Set(['answer', 'ask', 'be', 'bring', 'buy', 'carry', 'catch', 'clear', 'climb',
-    'come', 'cross', 'decide', 'defend', 'deliver', 'draw', 'drive', 'earn', 'escape', 'fetch', 'find', 'follow',
-    'free', 'get', 'give', 'go', 'guard', 'have', 'hear', 'help', 'hire', 'hunt', 'keep', 'kill', 'learn', 'leave',
-    'lie', 'lift', 'light', 'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'pick', 'plead', 'protect', 'put',
-    'quiet', 'reach', 'read', 'recover', 'rescue', 'return', 'ride', 'ring', 'save', 'search', 'see', 'seek',
-    'sell', 'send', 'set', 'settle', 'show', 'slay', 'speak', 'spring', 'stop', 'take', 'talk', 'taste', 'tell',
-    'track', 'visit', 'wait', 'wake', 'walk', 'warn', 'watch', 'win', 'write']);
+  static readonly verbs = new Set(['answer', 'ask', 'be', 'beg', 'bring', 'burn', 'buy', 'call', 'carry', 'catch',
+    'claim', 'clear', 'climb', 'come', 'cross', 'cut', 'deal', 'decide', 'defend', 'deliver', 'dig', 'draw', 'drive',
+    'earn', 'escape', 'feed', 'fetch', 'find', 'follow', 'free', 'get', 'give', 'go', 'guard', 'have', 'hear', 'help',
+    'hire', 'hold', 'hunt', 'investigate', 'join', 'keep', 'kill', 'lay', 'lead', 'learn', 'leave', 'lie', 'lift',
+    'light', 'listen', 'look', 'make', 'meet', 'mend', 'move', 'open', 'pay', 'pick', 'play', 'plead', 'prise',
+    'protect', 'prove', 'put', 'quiet', 'reach', 'read', 'recover', 'rescue', 'rest', 'return', 'ride', 'ring', 'run',
+    'save', 'search', 'see', 'seek', 'sell', 'send', 'set', 'settle', 'show', 'shut', 'slay', 'sleep', 'smoke',
+    'spare', 'speak', 'spring', 'stand', 'stay', 'steal', 'stop', 'swim', 'take', 'talk', 'taste', 'tell', 'test',
+    'throw', 'track', 'turn', 'visit', 'wait', 'wake', 'walk', 'warn', 'watch', 'win', 'work', 'write']);
   static readonly stating = /^(?:the|a|an|your|his|her|their|our|my|this|that|these|those|someone|something)$/i;
   // Where a clause joins: a preposition, or a question's word ("Ask at the customs-house how many head …").
   static readonly joints =

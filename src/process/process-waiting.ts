@@ -95,7 +95,7 @@ export class ProcessWaiting implements ProcessWaits {
   // drawn the gold down into dens, from the way back up to the green the aim names.
   private done(c: Wanted): boolean {
     const brought = this.needs.toward.get(c);
-    return !!brought?.length && brought.every(x => ProcessActs.held(this.at.world, x));
+    return !!brought?.length && brought.every(x => ProcessActs.holds(this.at.world, x));
   }
   // Short of coin: it reads the purse; or, by the day it ends on (the heir's creditor), the purse has not come to what
   // it wants then.

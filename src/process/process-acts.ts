@@ -1,6 +1,7 @@
 import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter,
   RiddleNames, WorldMade } from 'kyr-lang';
 import { Bringing } from './bringing';
+import { Handing } from './handing';
 import { ProcessAnswers } from './process-answers';
 import { ProcessMemo } from './process-memo';
 
@@ -41,15 +42,16 @@ export class ProcessActs {
   // Whether what it brings names a relation waited on at all, asked before it is told over: of the twelve
   // hundred acts of the golden walk's world some ten do, and a set of wants had cost 6 ms where it costs 2.
   private static names(schema: Operator, names: ReadonlySet<string>): boolean {
-    const by = schema.resolve?.name;
-    return (by === 'acquire' && names.has('carries')) || (by === 'combat' && (names.has('able') || names.has('dead')))
-      || WorldMade.written(schema.success ?? []).some(c => !!c.call && names.has(c.call.name));
+    const by = schema.resolve?.name, holding = names.has('holding');
+    return (by === 'acquire' && (names.has('carries') || holding)) || (by === 'combat' && (names.has('able') || names.has('dead')))
+      || WorldMade.written(schema.success ?? []).some(c => !!c.call && (names.has(c.call.name)
+        || (holding && !!Handing.of({ call: c.call, way: Bearing.way(c.kind) }))));
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
   private static could(module: Module, schema: Operator, calls: readonly Wanted[]): boolean {
     const params = new Set((schema.parameters ?? []).map(p => p.name));
-    return this.brings(schema).some(c => calls.some(x => {
+    return this.held(this.brings(schema)).some(c => calls.some(x => {
       const free = { ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) };
       return x.name === c.call.name && ((Bearing.with(x, c) && Bringing.meets(free, x))
         || this.displaces(module, { ...c, call: free }, x));
@@ -81,10 +83,10 @@ export class ProcessActs {
   // seen, the right one of the three had stood in the aim's gold): what they come to know is told, not answered.
   static advance({ module, world }: { module: Module; world: World }, calls: readonly Wanted[], action: Operator):
     boolean {
-    return !this.guessed(module, action) && this.brings(action).some(c => calls.some(any => {
+    return !this.guessed(module, action) && this.held(this.brings(action), world).some(c => calls.some(any => {
       const x = any.rest ? ProcessAnswers.of({ module, world }, any, c.call) : any;
-      return !!x && (this.displaces(module, c, x) ? this.held(world, x)
-        : this.match(c, any) && Bearing.with(x, c) && this.held(world, x) === (c.kind === 'retract'));
+      return !!x && (this.displaces(module, c, x) ? this.holds(world, x)
+        : this.match(c, any) && Bearing.with(x, c) && this.holds(world, x) === (c.kind === 'retract'));
     }));
   }
   private static guessed(module: Module, action: Operator): boolean {
@@ -117,8 +119,16 @@ export class ProcessActs {
       { kind: 'assert', way: 'up' as const, call: ModuleWriter.call('dead', foe) }]
       : []];
   }
+  // Each, and whoever holds one of its kind by it (Handing).
+  private static held(brought: Brought[], world?: World): Brought[] {
+    return brought.flatMap(c => {
+      const h = Handing.of(c, world);
+      return h ? [c, { ...h, kind: h.way === 'up' ? 'assert' : 'retract' }] : [c];
+    });
+  }
   // Whether the world holds a call, an unknown of it standing for anything.
-  static held(world: World, c: Call): boolean {
+  static holds(world: World, c: Call): boolean {
+    if (c.name === 'holding' && c.args.every(a => !a.startsWith('?'))) { return world.test(c); }
     return world.relates(c.name) && world.related(c.name).some(r => Bringing.meets(r, c));
   }
 }

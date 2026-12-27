@@ -27,6 +27,7 @@ export class SceneTold {
       } else if (b.kind === 'narration') {
         parts.push({ text: this.direction(b.text, at, b.line, moves) }); acts.push(...b.acts); voice.narrated(b.text);
       } else if (b.kind === 'plain') {
+        this.bracketed(b.text, `${at.file}:${b.line}`);
         parts.push({ text: this.names(b.text, at, b.line) }); voice.narrated(b.text);
       } else if (b.kind === 'acts') {
         acts.push(...b.acts);
@@ -56,7 +57,22 @@ export class SceneTold {
     });
     const tag = continued ? undefined : written ?? voice.tag(who);
     voice.spoke(who.id);
+    this.aside(speaker, words, `${at.file}:${line}`);
     return { text: SceneVoice.said(this.names(words, at, line), tag, how), by: you ? at.who : who.id };
+  }
+  // A bracket among the words said would be told with them, and a trailing one after a line: refused, with where it
+  // goes (OR-12292). A brace's own call (`{copperIn()}`) is none.
+  private static aside(speaker: string, words: string, where: string): void {
+    const aside = words.replace(/\{[^{}]*\}/g, '').match(/\((?!beat\))[^()]*\)/i)?.[0];
+    if (aside) {
+      throw new Error(`${where}: ${aside} would be read out among ${speaker}'s words. How a line is said stands before `
+        + `it, ${speaker} ${aside}. …; (beat) breaks one; an act goes after its last words`);
+    }
+  }
+  private static bracketed(text: string, where: string): void {
+    const bracket = /\S\s*(\[[^[\]]+\])$/.exec(text)?.[1];
+    if (bracket) { throw new Error(`${where}: ${bracket} would be read out after its line: a guard stands before it, `
+      + 'and what a line teaches is an act after it, (learn the_fact)'); }
   }
   // A direction told as written; one that brings on someone by name and moves them is also that move.
   private static direction(text: string, at: SceneWhere, line: number, moves: string[]): string {

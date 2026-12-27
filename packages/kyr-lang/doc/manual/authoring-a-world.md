@@ -274,6 +274,8 @@ The words are:
   tables that thirty others share. Several `Greets again`, each with its `when`, say the first that holds, so that a
   return is told by what the company has done: `Greets again "'It is lit now,' says Annis." when state(hearth,
   ablaze).` before the one for every other case.
+  Somebody the company first speaks to after the thing is done is not met again: they say a `Greets`, which takes a
+  `when` of its own in the same way.
 
 A creature given no words is told in plain ones: "A grey wolf stands its ground and watches you. It will not have
 you here for long."

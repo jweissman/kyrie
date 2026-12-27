@@ -311,10 +311,24 @@ export class ScenePages {
     const party: PageWhere = { ...at, who: 'party' }, o = this.outcome(page.beats, party);
     this.unspent([o.acts, o.worse], at.file, 'an EVENT page', true);
     const anchor = head.heard ?? (head.at ? `heard at ${head.at}` : '');
+    const taught = this.taught(page, at, o.success);
     // As values where all it does is (OR-8396): its moves, its acts' changes, its pages opened.
     this.emit(at, page.line, SceneValues.told({ id: at.page, ...anchor ? { heard: anchor } : {},
-      when: [...this.conditions(head, at, 'party'), ...o.acts.needs], once: head.once,
-      ...o.told.text ? { say: o.told.text } : {}, discuss: o.success, ...o.changes ? { effects: o.changes } : {} }));
+      when: [...this.conditions(head, at, 'party'), ...o.acts.needs], once: head.once, ...taught,
+      ...o.told.text ? { say: o.told.text } : {},
+      ...o.changes ? { effects: o.changes.filter(c => c.kind !== 'assert' || c.call.name !== 'knows') } : {} }));
+  }
+  // What an EVENT's words teach (`(learn stone_gone)`): the rule's own `teaches`, never knowledge it asserts, which the
+  // engine keeps to itself (OR-12290). One page teaches one fact, by what it says.
+  private static taught(page: ScenePage, at: PageWhere, success: readonly string[])
+    : { discuss: string[]; teaches?: string } {
+    const facts = success.map(line => /^Assert knows\(party, (\w+)\)\.$/.exec(line)?.[1]);
+    const [teaches, second] = facts.filter(f => f !== undefined);
+    if (second) {
+      throw new Error(`${at.file}:${page.line}: an EVENT teaches one fact by what it tells, and ${page.id} teaches `
+        + `${teaches} and ${second}: tell the second in an EVENT of its own`);
+    }
+    return { discuss: success.filter((_, i) => !facts[i]), ...teaches ? { teaches } : {} };
   }
   private static ending(page: ScenePage, head: Head, at: PageWhere): void {
     const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];

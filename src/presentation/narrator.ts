@@ -402,6 +402,8 @@ export class Narrator {
   }
   static readonly bare = new RegExp(`^(${['the', 'a', 'an', 'his', 'her', 'their', 'your', 'my', 'our', 'who', 'whose',
     'of', 'in', 'at', 'on', 'from', 'with', 'by', 'under', 'out', 'off', 'back', 'home', 'newly', 'lately'].join('|')}) `, 'i');
+  // Nor how old they are ("Rowan, nine years old, to be bumped", never "a nine years old": OR-12293).
+  private static readonly aged = /^[\w-]+ years old\b/i;
   // "Eamon, innkeeper" is "Eamon, the innkeeper"; "Cyril, pilgrim" is "Cyril, a pilgrim".
   // Who is here, each in a short sentence of their own: three said with what they are, any more by name alone (DN-06,
   // the owner: "Here are A, the reeve …; B, an apprentice …; and C …" was one sentence of five semicolons).
@@ -429,7 +431,7 @@ export class Narrator {
     // A role that already says who they are ("the smith", "who speaks for Harrehes", "Master Harker's clerk") takes no
     // article ("a Master Harker's clerk": Liberty of the Ice friction 11). Nor does one of many ("hounds of knitted
     // bone"), nor one that begins where they are from or what they are in ("an of the Old Shift": the Lull's 6).
-    if (this.bare.test(role) || this.owned.test(role) || t.many) {
+    if (this.bare.test(role) || this.aged.test(role) || this.owned.test(role) || t.many) {
       return `${name}, ${role}`;
     }
     return `${name}, ${this.offices.test(role) ? 'the' : /^[aeiou]/i.test(role) ? 'an' : 'a'} ${role}`;
