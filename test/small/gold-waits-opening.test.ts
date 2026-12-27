@@ -104,6 +104,31 @@ describe('an aim that waits for its day', () => {
     await t.play('=+40');
     expect(await followed(t)).toEqual(['Rise and speak']);
   }, 30000);
+  // Seven days off, the page at the head of the Stair had no row: the way down into the city, never been to, was the
+  // aim's, and was dropped with it (OR-12375). It is a way like any other till it is taken, and then the time is waited
+  // out.
+  it('leads by its own place while that is new, plain, and with nothing else to do waits the time out', async () => {
+    const t = (await Tiny.start(hearing, { horizon: ['needs'] })).follow('plead');
+    const rows = () => t.glance.acts.map(a => [a.label, a.why, !!a.continues]);
+    expect(rows()).toEqual([['To the hall', 'unvisited', false], ['Wait until dark', 'night', false]]);
+    await t.play('To the hall', 'To the yard');
+    expect(rows()).toEqual([['Wait until dark', 'night', false], ['To the hall', 'way', false]]);
+  }, 30000);
+  // Come to on the morning of the day, the hall had said to wait till noon; and past noon the gold had gone all round
+  // the Ward and never back, for the hall had stopped the aim there, till the sitting was over.
+  it('leads back to its place once its hour has come, though the company had been there too soon', async () => {
+    const far = hearing.replace('  Company party', `  Place lane "the lane" is room within town outdoors.
+  Passage out "the long way" is path between yard and lane taking 2 hours.
+  Company party`);
+    const t = (await Tiny.start(far, { horizon: [] })).follow('plead'), golds: string[][] = [];
+    await t.play('=+300');
+    for (const way of ['To the hall', 'To the yard', 'To the lane', 'To the yard', 'To the lane', 'To the yard']) {
+      golds.push(t.gold.map(a => a.label));
+      await t.play(way);
+    }
+    expect(golds).toEqual([['To the hall'], [], [], [], [], ['To the hall']]);
+    expect(t.gold.map(a => a.label)).toEqual(['To the hall']);
+  }, 30000);
   // Where someone can open it sooner, its place is gone to as ever.
   it('leads there from the first where an act opens it too', async () => {
     const t = (await Tiny.start(hearing.replace('Objective plead', `Action call_it(actor: group) "Call them to sit" {

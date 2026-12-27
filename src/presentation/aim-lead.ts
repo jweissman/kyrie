@@ -75,10 +75,13 @@ export class AimLeading {
     const lead = this.of(campaign, stand);
     return !!lead && ['hidden', 'taught'].includes(lead.source) && lead.next[0] === stand.here;
   }
-  // The way its author says the aim is gone to by, while it is still to be taken (see AimRoute.routed).
+  // The way its author says the aim is gone to by, while it is still to be taken (see AimRoute.routed): never once the
+  // company has been to what the aim is toward, which leads itself. Meggy found in her kitchen, a supper to be had in
+  // the square had led there from every door of the town, eight times in a morning, and there to nothing (OR-12375).
   static route(campaign: CampaignView, stand: Stand): AimLead | undefined {
     const def = Undertakings.followed(campaign), t = def && Processes.of(campaign, def).target;
     return t?.routeTo && t.routeTo !== t.actionAt && !this.there(campaign, stand, t)
+      && !CompanyRecall.of(campaign).been(this.foundAt(campaign, t) ?? '')
       ? { aim: def!.id, source: 'route', next: [t.routeTo] } : undefined;
   }
   // Unkept: the aim's lead from a Stand given (the oracle's, scripts/aim-stand-oracle.ts); where a bar is all that is

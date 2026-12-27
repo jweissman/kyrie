@@ -9,6 +9,7 @@ import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
+import { AimWaits } from './aim-waits';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -115,9 +116,9 @@ export class AimLed {
     const told = AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : c.lead.bar ? c.stops.still(c.lead.bar)
         : AimAside.frontier(c.campaign, c.here, c.lead, tried),
-      { stop: { held: false, ...bar ? { bar } : {} } });
+      { stop: { held: false, ...bar ? { bar } : AimWaits.till(c.campaign) } });
     if (bar) { return bar.works ? told : AimMeanwhile.barred(c, told); }
-    return AimMeanwhile.nowhere(c, told) ?? { ...told, acts: AimMeanwhile.passing(c, told.acts) };
+    return AimMeanwhile.nowhere(c, told) ?? AimMeanwhile.until(c, told);
   }
   // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
   // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the

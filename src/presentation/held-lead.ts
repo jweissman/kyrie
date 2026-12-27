@@ -99,24 +99,28 @@ export class HeldLead {
   // one set aside for it too; else one that goes somewhere, whatever it wants first, which leads to the hands or the
   // seasoning it wants (AimMeanwhile). The dragon's aim followed to the march-stone and no further to go for it, a1's
   // warrior bowled at skittles for twenty pages, the vault under the first town still wanting a fourth (OR-12237).
-  static elsewhere(campaign: CampaignView, screen: Screen): Promoted | undefined {
-    const open = this.instead(campaign, screen, true), here = screen.place.id;
+  // on: whether the page leads on besides, to somewhere not yet seen: then none left at a risk (instead).
+  static elsewhere(campaign: CampaignView, screen: Screen, on = false): Promoted | undefined {
+    const open = this.instead(campaign, screen, true, on), here = screen.place.id;
     if (open) { return open; }
     const aim = this.near(campaign, here, this.others(campaign, screen))
-      .find(a => !this.lost(campaign, here, a)
+      .find(a => !this.lost(campaign, here, a) && !(on && this.atRisk(campaign, here, a.id, true))
         && !!AimLeading.at(Undertakings.as(campaign, a.id), screen)?.next.length);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // The first of the others held that has a step to take now, as the row that takes it up: one of this town or its
   // country before any that leads out of it (away). A company told at the barrow that it wanted more hands had been
   // sent first of all to ask after the Lull, a day and a world off (OR-11544).
-  static instead(campaign: CampaignView, screen: Screen, any = false): Promoted | undefined {
+  static instead(campaign: CampaignView, screen: Screen, any = false, safe = !any): Promoted | undefined {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(any ? [] : campaign.following?.aside);
     const others = this.nearest(campaign, this.others(campaign, screen).filter(a => !aside.has(a.id)));
-    const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id)
-      && !this.shutIn(campaign, screen.place.id, a.id));
+    // Nor, while anything else is led here, one with all that is left of its site past a fight the company could fall
+    // in: taken up in the Haddle country, two hours off, the reading-glass under the fell led fowigono's warrior back
+    // to the stair he had been turned from, and there to nothing (OR-12375).
+    const here = screen.place.id, aim = this.near(campaign, here, others).find(a => this.open(campaign, screen, a.id)
+      && !this.shutIn(campaign, here, a.id) && !(safe && this.atRisk(campaign, here, a.id, true)));
     return this.raised(campaign, screen) ?? (aim && HeldActs.follow({ ...screen, aims: [aim] }));
   }
   // One that whoever is here has spoken of (Undertakings.raised), with a step to take now: offered while the company
@@ -183,11 +187,13 @@ export class HeldLead {
     const to = own ? undefined : AimAside.whither(Undertakings.as(campaign, id));
     return !!to && AimLeading.unknown(campaign, here, to) && !AimLeading.told(campaign, here, [to]);
   }
-  private static atRisk(campaign: CampaignView, here: string, id: string): boolean {
+  // alone: past what it could fall in, and not what is beyond it, which leads to the hands it wants.
+  private static atRisk(campaign: CampaignView, here: string, id: string, alone = false): boolean {
     const to = AimAside.whither(Undertakings.as(campaign, id)), { byId } = EntityIndex.of(campaign.module.entities);
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
     const site = to && !been.has(to) && SiteOutsides.siteOf(byId, to);
-    return !!site && (SiteRest.risked({ campaign }, here, site) || SiteRest.dreaded({ campaign }, here, site));
+    return !!site && (SiteRest.risked({ campaign }, here, site)
+      || (!alone && SiteRest.dreaded({ campaign }, here, site)));
   }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.

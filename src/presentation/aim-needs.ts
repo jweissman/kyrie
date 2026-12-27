@@ -122,7 +122,10 @@ export class AimNeeds {
   }
   // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
   // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
-  static waits(c: AimCase): Answer | undefined { return AimWaits.led(c.campaign, c.at); }
+  static waits(c: AimCase): Answer | undefined {
+    const told = AimWaits.led(c.campaign, c.at);
+    return told?.continuance.kind === 'frontier' && AimWaits.hence(c.campaign) ? AimMeanwhile.until(c, told) : told;
+  }
   // Short of coin, the way to whoever would buy what the company carries (Laden).
   static laden(c: AimCase): Answer | undefined { return Laden.step(c); }
 }
