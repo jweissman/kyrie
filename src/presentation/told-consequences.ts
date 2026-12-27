@@ -1,8 +1,9 @@
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, ToldWitness, JourneyLeg, type CampaignEvent, type ActConsequence, type Held, type Thing } from '../record';
- import { Delta, EntityIndex } from 'kyr-lang';
+ import { Delta, EntityIndex, SecondPerson } from 'kyr-lang';
 import { Counted } from '../counted';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
+import { Hand } from './hand';
 import { Words } from './words';
 import { ToldBodies } from './told-bodies';
 import { ToldRegard } from './told-regard';
@@ -76,6 +77,15 @@ export class ToldConsequences {
   // All a command came to: its last part's and those of the parts before it, told with it (CampaignEvent.prelude).
   static all(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {
     return [...event.prelude?.consequences ?? [], ...event.consequences ?? []];
+  }
+  // Whether a meal was had (the rules' nextMeal put on) in any part of the command this event ends: the day's ration
+  // eaten on the way into a fight had been told "You give up a ration", the fight's own part having no meal in it
+  // (OR-12805).
+  static ate(campaign: CampaignView, event: CampaignEvent): boolean {
+    const log = campaign.history, parts = [event];
+    let i = log.findLastIndex(e => e === event || (e.action === event.action && e.elapsed === event.elapsed));
+    for (; i > 0 && log[i]!.prelude; i--) { parts.push(log[i - 1]!); }
+    return parts.some(e => Delta.named(campaign.changed(e), 'nextMeal').length > 0);
   }
   // The commands an act of the player's was: the one, or a journey's legs in order, each by its last part, as the
   // record has them (JourneyLeg).
@@ -203,8 +213,9 @@ export class ToldConsequences {
   // been told "You eat a ration (1 left)." (careful-reader-v3-11, P33).
   private static gone(campaign: CampaignView, event: CampaignEvent, c: Held): string {
     const food = ToldSearch.food(c.of), name = food ? 'ration' : Words.bare(c.name);
-    const verb = food && Delta.named(campaign.changed(event), 'nextMeal').length ? 'eat' : 'give up';
-    return this.sentence([`you ${verb} ${c.quantity === 1 ? Words.article(name) : Words.many(c.quantity, name)} (${
+    const [verb, up] = food && this.ate(campaign, event) ? ['eat', ''] : ['give', ' up'];
+    const by = Hand.did(campaign, event), does = by ? `${by} ${SecondPerson.third(verb)}` : `you ${verb}`;
+    return this.sentence([`${does}${up} ${c.quantity === 1 ? Words.article(name) : Words.many(c.quantity, name)} (${
       c.left ? `${c.left} left` : 'none left'})`]);
   }
   private static changed(campaign: CampaignView, left: readonly ActConsequence[]): string[] {
