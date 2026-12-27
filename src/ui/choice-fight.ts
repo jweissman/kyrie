@@ -15,8 +15,10 @@ export type Reckoned = NonNullable<Act['reckoned']>;
 // had killed a thief at one blow when it failed).
 export class ChoiceFight {
   // The fight its success begins (foe) or its failure (failing), as Provocation reads them from the act.
-  // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival), where
-  // that fight could be lost or fell the one who plays: said as heard, as what is drawn out is (OR-2662).
+  // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival): said
+  // as heard, as what is drawn out is (OR-2662), however the fight would go. Said only where it could be lost, the way
+  // down to a revenant that one alone was warned of had nothing on it for three, and it fell on them
+  // (impatient-presser-v3-8, P104; OR-12811). One that would be easily won is marked and not asked about (Marks.asks).
   static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
     signed?: boolean },
     reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
@@ -27,7 +29,7 @@ export class ChoiceFight {
     if (foe && begun) { return { ...begun, band: foe, ...drawn ? { text: ChoiceFight.hear(begun) } : {} }; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
     const met = arrival ? reckon(arrival, true) : undefined;
-    if (arrival && met && ChoiceFight.asks(met)) {
+    if (arrival && met) {
       return { ...met, band: arrival, text: ChoiceFight.hear(met, at.signed) };
     }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
