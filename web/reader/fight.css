@@ -235,7 +235,7 @@
 .fight.layout-field .beat .told.round { margin-top: .6em; font: 500 11.5px/1.3 var(--do); letter-spacing: .14em;
   text-transform: uppercase; color: var(--text-meta); }
 .fight.layout-field .beat .told.latest { font-size: 18px; color: var(--ivory); animation: arrive var(--settle) var(--ease) both; }
-.fight.layout-field .beat .began { font-size: 17px; }
+.fight.layout-field .beat .began { font-size: 17px; margin-bottom: var(--between, .7em); }
 @media (min-width: 900px) and (orientation: landscape) {
   /* The orders at the left and the foes at the right (DR-378; the owner, 23 December: "your enemies on the right. Each
      enemy row is approximately 1/5-1/6 the height of the screen"). The right half is the foes' alone, from the head to
@@ -300,9 +300,10 @@
   :root .fight.layout-field.fight .telling > .beat[data-more] { --foot: var(--cut-foot, 0px); --down: var(--sign); }
   :root .fight.layout-field.fight .telling > .beat[data-above] { --head: var(--cut-head, 0px); --up: var(--sign-up); }
 }
-/* A desk's window as low as a small laptop's: the company stands lower. */
+/* A desk's window as low as a small laptop's: the company stands lower, and leaves the telling two lines. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 760px) {
-  .fight .together { --stand: 112px; }
+  .fight.layout-field { --between: 2px; }
+  .fight .together { --stand: clamp(88px, 100vh - 552px, 160px); }
 }
 /* A band of four or more stands two abreast where the page has the height, each an upright card with its picture over its
    words, so that six are no list of names (DR-482). --n: how many rows of them. */

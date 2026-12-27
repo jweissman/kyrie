@@ -695,7 +695,6 @@
     "test/inhabitants.test.ts": 2304,
     "test/inn-count-held.test.ts": 35000,
     "test/inn-work.test.ts": 2168,
-    "test/innkeeper-faces.test.ts": 25614,
     "test/inscriptions-spelled-once.test.ts": 3263,
     "test/inspect-tool.test.ts": 34588,
     "test/interior-walk-browser.test.ts": 556,

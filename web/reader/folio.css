@@ -307,7 +307,7 @@
   :root [data-theme="folio"] .character :is(.head-of, .member-profile .head-of) .likeness { width: 72px; }
   :root [data-theme="folio"] > .members.roster { padding-right: var(--safe-r); }
   :root [data-theme="folio"] > .members.roster .together { --stand: clamp(92px, 14.5vh, 150px); width: auto; }
-  .roster .together .line { font-size: 12px; }
+  .roster .together .line { font-size: var(--fs-caption); }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

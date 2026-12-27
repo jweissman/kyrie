@@ -40,7 +40,7 @@ describe('a portrait drawn by who you are', () => {
     flow.choose('presenting', 'he');
     // One of the owner's sitters who could be a warrior, and a man (DR-487).
     const face = CreationPortrait.face(flow)!, m = flow.member;
-    expect([CompanySitters.stands.get(face.id)?.includes('warrior'), Likeness.sitter(face.id)?.sex]).toEqual([true, 'man']);
+    expect([CompanySitters.stands[face.id]?.includes('warrior'), Likeness.sitter(face.id)?.sex]).toEqual([true, 'man']);
     // The company's page draws the member by the name they set out with and the words the world says them in.
     const name = CreationDefaults.named(m, setting);
     expect(CompanyPortraits.member({ id: 'region__party_1', name, raceId: 'human', classId: 'warrior' },

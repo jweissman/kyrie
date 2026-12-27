@@ -12,13 +12,13 @@ const web = join(import.meta.dir, '../../web/reader');
 describe('the sitters who stand for a company', () => {
   const callings = Object.entries(Canon.classes).filter(([, c]) => c.adventuring !== false).map(([id]) => id);
   it('have each their figure, and are all of them sitters', () => {
-    const without = [...CompanySitters.stands.keys()].filter(id => !Likeness.sitter(id)
+    const without = Object.keys(CompanySitters.stands).filter(id => !Likeness.sitter(id)
       || !existsSync(join(web, 'paintings/figure', `${id}.webp`)));
-    expect(CompanySitters.stands.size).toBeGreaterThan(90);
+    expect(Object.keys(CompanySitters.stands).length).toBeGreaterThan(90);
     expect(without).toEqual([]);
   });
   it('are at least four of each calling, as a man and as a woman', () => {
-    const few = callings.flatMap(c => (['man', 'woman'] as const).filter(sex => [...CompanySitters.stands]
+    const few = callings.flatMap(c => (['man', 'woman'] as const).filter(sex => Object.entries(CompanySitters.stands)
       .filter(([id, of]) => of.includes(c) && Likeness.sitter(id)!.sex === sex).length < 4).map(sex => `${c} ${sex}`));
     expect(few).toEqual([]);
   });

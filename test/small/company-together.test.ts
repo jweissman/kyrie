@@ -10,7 +10,7 @@ import { ZxCompany } from '../../web/reader/spectrum/zx-company';
 // The company as one picture (DR-487, OR-12617): a company of one to six is drawn by one component wherever it stands,
 // in the fight and backstage, each of them the sitter's own figure and nobody in a frame of their own; whoever acts, or
 // whose page it is, marked and nobody else; and the Spectrum stands the same figures side by side.
-const sitters = [...CompanySitters.stands.keys()].slice(0, 6);
+const sitters = Object.keys(CompanySitters.stands).slice(0, 6);
 const face = (id: string) => ({ id, src: `s/${id}`, medium: `m/${id}`, figure: `figure/${id}.webp` });
 const html = (e: ReactElement) => renderToStaticMarkup(e);
 const pictures = (h: string) => [...h.matchAll(/(?:src|data-sprite)="([^"]+)"/g)].map(m => m[1]);

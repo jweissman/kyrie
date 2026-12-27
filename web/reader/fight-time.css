@@ -44,8 +44,11 @@
     align-self: stretch; max-height: none; }
   .fight.layout-field.reading > .slot > .turn .fresh { display: none; }
   :root .fight.layout-field.reading > .slot > .turn { flex: none; --turn-least: 36px; }
-  :root .fight.layout-field.active-time > .slot > .turn { flex: 0 1 100px; height: auto; min-height: 58px; }
+  :root .fight.layout-field.active-time > .slot > .turn { flex: 0 1 100px; height: auto; min-height: 76px; }
   :root .fight.layout-field.active-time > .slot > .moves { flex: none; margin-block: 0; padding-block: 6px 0; }
+  /* Three foes and the company leave the newest blow its two lines, and whose turn its own, over a hand that never moves. */
+  .fight.layout-field.active-time:not(.threshold) .side.foes:has(> .fighter:nth-child(3)):not(:has(> .fighter:nth-child(4))) { --of: .083; }
+  .fight.active-time:not(.threshold) .together { --stand: clamp(68px, 9.5vh, 104px); }
   :root .fight.layout-field.active-time > .slot > .moves::after { display: none; }
   /* A third row at the threshold is paid for by its heading's size and between its paragraphs, so that what the
      company knows of its foes stands whole. */

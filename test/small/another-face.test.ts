@@ -30,7 +30,7 @@ describe('another face for a life', () => {
       for (let n = 1; n < all.length; n++) { CreationPortrait.next(flow); seen.push(shown(flow)); }
       expect(seen).toEqual(all);
       expect(all.length).toBeGreaterThan(3);
-      const fits = (id: string) => CompanySitters.stands.get(id)!.includes(calling) && Likeness.sitter(id)!.sex === sex;
+      const fits = (id: string) => CompanySitters.stands[id]!.includes(calling) && Likeness.sitter(id)!.sex === sex;
       expect(all.filter(id => !fits(id))).toEqual([]);
       CreationPortrait.next(flow);
       expect(shown(flow)).toBe(own);

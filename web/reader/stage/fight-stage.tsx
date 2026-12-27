@@ -75,9 +75,9 @@ export class FightStage {
         // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
         // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh). Clear of the sign that
-        // more stands above it or below (Scrolled.sign), which covers whatever line it would cut.
+        // more stands above it or below (Scrolled.signed), which covers whatever line it would cut.
         const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].find(e => e.getClientRects().length);
-        const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.sign + 2;
+        const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.signed(el) + 2;
         const head = latest ? latest.getBoundingClientRect().top - top - clear : Infinity;
         // Before the company has first acted, the telling from as near its head as keeps the newest line whole in view:
         // the reckoning, its first line since OR-8024, had been cut at the top of the shorter log over the rows.

@@ -135,8 +135,8 @@ export class ZxGrids {
     const { cols, rows } = grid;
     if (grid.phone) {
       // On the lowest phones two ranks of foes want the figures' room: the company is their names and numbers there.
-      const low = rows < 32, actions = Math.max(6, Math.round(rows * 0.23)), stand = low ? 3 : Math.round(rows * 0.17);
-      const log = Math.max(3, Math.round(rows * (low ? 0.15 : 0.18)));
+      const low = rows < 32, actions = Math.max(6, Math.round(rows * 0.23)), stand = low ? 3 : Math.round(rows * 0.15);
+      const log = Math.max(3, Math.floor(rows * (low ? 0.15 : 0.16)));
       const foes = Math.max(4, rows - 4 - actions - stand - log);
       const logTop = rows - 1 - log;
       return { foes: { left: 0, top: 1, width: cols, height: foes },

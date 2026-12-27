@@ -11,18 +11,14 @@ type Creature = Peopled['readout']['creatures'][number];
 export class Joiners {
   // What is said of one who would come, comes, or came.
   private static readonly ways = new Set(['willing', 'travelsWith', 'joinedAs']);
-  private static readonly known = new WeakMap<object, ReadonlySet<string>>();
-  // Everyone who could be asked along, by who they are in the world.
+  // Everyone who could be asked along, by who they are in the world: read once for a world, as its people are painted.
   static of({ module }: Pick<Peopled, 'module'>): ReadonlySet<string> {
-    const known = this.known.get(module);
-    if (known) { return known; }
     const { byId } = EntityIndex.of(module.entities), ids = new Set<string>();
     for (const { success = [], failure = [] } of module.actions) {
       this.named(success, byId, ids); this.named(failure, byId, ids);
     }
     for (const { effects } of module.rules ?? []) { this.named(effects, byId, ids); }
     this.named(module.initial, byId, ids);
-    this.known.set(module, ids);
     return ids;
   }
   // Whom these changes, and what they make's own, say come along.

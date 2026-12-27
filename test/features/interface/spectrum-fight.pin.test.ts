@@ -72,9 +72,9 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       log: { left: 1, top: 15, width: 17, height: 7 }, company: { left: 18, top: 13, width: 20, height: 9 } });
     expect(ZxGrids.field(ZxGrids.of(1280, 800, 1), 1)).toEqual({ foes, actions,
       log: { left: 1, top: 15, width: 27, height: 7 }, company: { left: 28, top: 12, width: 10, height: 10 } });
-    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 12 },
-      company: { left: 0, top: 14, width: 17, height: 6 }, actions: { left: 0, top: 20, width: 17, height: 9 },
-      log: { left: 0, top: 30, width: 17, height: 7 } });
+    expect(ZxGrids.field(ZxGrids.of(390, 844, 3))).toEqual({ foes: { left: 0, top: 1, width: 17, height: 13 },
+      company: { left: 0, top: 15, width: 17, height: 6 }, actions: { left: 0, top: 21, width: 17, height: 9 },
+      log: { left: 0, top: 31, width: 17, height: 6 } });
     // A laptop's short windows, 1366 by 650 and 1536 by 730 (nineteen and twenty-one rows): the keys' two lines are the
     // company's, the actions hold the rest (OR-8748), and the log is a cell nearer them and still a cell above the
     // console's line.

@@ -14,15 +14,15 @@ export interface Joining extends Said { classId?: string; backgroundId?: string;
 // calling, since a talk says how old someone is oftener than what they are; at last whoever is left of their sex.
 export class CompanySitters {
   static readonly prefix = 'sitting-';
-  static readonly stands: ReadonlyMap<string, readonly string[]> = new Map(Object.entries(record.stands as
-    Record<string, string>).map(([id, callings]) => [`${this.prefix}${id}`, callings.split(' ')]));
+  static readonly stands: Readonly<Record<string, readonly string[]>> = Object.fromEntries(
+    Object.entries(record.stands as Record<string, string>).map(([id, of]) => [`${this.prefix}${id}`, of.split(' ')]));
   // Backgrounds of birth or the court: one of no calling is painted as the noble or the commoner (CompanyPortraits).
   private static readonly courtly = new Set(['aristocrat', 'noble', 'royalty', 'courtier']);
   // Everyone who fits, the best first, and among those as good by who it is that asks: the first is theirs.
   static fitting(who: Joining, taken: ReadonlySet<string> = new Set()): string[] {
     const calling = this.calling(who), years = this.years(who);
     const sex = who.sex ?? (Likeness.hash(`${who.key}:sex`) % 2 ? 'woman' : 'man');
-    return [...this.stands].filter(([id]) => Likeness.sitter(id)!.sex === sex && !taken.has(id))
+    return Object.entries(this.stands).filter(([id]) => Likeness.sitter(id)!.sex === sex && !taken.has(id))
       .map(([id, callings]) => {
         const own = callings.indexOf(calling), aged = !years || Likeness.sitter(id)!.age === years;
         const against = LikenessWords.against(who, Likeness.sittings[id]!.shows);
@@ -34,7 +34,7 @@ export class CompanySitters {
   // Those of their calling and nobody else, for a life to be given another of them (OR-12619).
   static ofCalling(who: Joining): string[] {
     const calling = this.calling(who);
-    return this.fitting(who).filter(id => this.stands.get(id)!.includes(calling));
+    return this.fitting(who).filter(id => this.stands[id]!.includes(calling));
   }
   private static calling(who: Pick<Joining, 'classId' | 'backgroundId'>): string {
     const calling = this.called(who);
