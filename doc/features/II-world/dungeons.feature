@@ -786,6 +786,12 @@ Feature: Dungeons and sites
       of whoever waits at the stair)
     How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
       measures (OR-8490) say whether it is worth its cost
+    Note: three other costs of the start that a profile had named, read again (26 Dec, frame-1226: twenty starts each of
+      a1, kite, s0 and a prince through the page's own host, a process a start, load 4 to 14; medians to the first
+      frame). None is a cut to take. JSON written and read back is 266 to 374 ms, not one round trip of 100 but many
+      callers' small ones. The shared rules read again for each module are 3 or 4 ms, no more than 39 in any start,
+      where 100 to 200 had been read. Template declarations are 322 to 632 ms, where 185 had been, spread over reading
+      each template's shape and filling it. The largest part that no page read was the checks (OR-12320)
     When: M22-beta, World
 
   @OR-11180 @P3 @requirement
