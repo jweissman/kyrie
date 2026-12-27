@@ -95,6 +95,19 @@ describe('a need, answered on the page', () => {
     await t.follow('walk');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/road/)]);
   });
+  // OR-12489: told to lie down in the Lull's own way when evening came, and weary by two, s0's company was led to the
+  // carver's for a bed, and woke past midnight with the valley shut on it for six days.
+  it('is not the bed for a weary one whose aim waits for an hour that same day, sooner than it would wake', async () => {
+    const t = await start(weary, 'Relation rung(group).',
+      'Action ring_it "Ring the bell" at n_green { Requires hour(clock) >= 19. On success { Assert rung(party). } }',
+      'Objective ring when not rung(party) toward n_green "Ring the bell when evening comes.".');
+    await t.follow('ring');
+    await t.play('=08:00');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/for a bed/)]);
+    await t.play('=14:00');
+    expect(t.gold.map(a => a.label)).toEqual([]);
+    expect(t.glance.continuance?.said).toBe('Your aim waits until 7:00 p.m., 5 hours from now.');
+  });
   it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();
     expect(t.glance.need).toEqual(['Hungry']);

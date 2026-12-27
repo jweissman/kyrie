@@ -3010,6 +3010,8 @@
     "test/small/first-hour-lines.test.ts": 490,
     "test/mint-rooms.test.ts": 6970,
     "test/small/deep-seconds.test.ts": 1800,
-    "test/small/first-foe.test.ts": 1100
+    "test/small/first-foe.test.ts": 1100,
+    "test/small/away-from-trade.test.ts": 1268,
+    "test/the-lull-dark.test.ts": 3610
   }
 }

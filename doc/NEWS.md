@@ -231,6 +231,10 @@ unchanged: would a player willingly make a fifth expedition?
   and the gold no longer goes to and fro between two rooms of a barrow (OR-12459, OR-12480, OR-12481).
 - **A hungry company eats before it goes on,** where the town it is in sells food it can pay for (OR-12486). And in a site
   seen through, the page says that you have been everywhere you know a way to (OR-12485).
+- **The Lull's dark has a way out.** A company still in the valley at midnight had six days of sleepers and no aim; now
+  it is led to whoever is rowing on the tarn, out by the weir and the Gap, and back to the stone (OR-12488). Nobody is
+  told as at their work when they are away from it (OR-12487). A weary company is no longer led to a bed that would sleep
+  past the hour its aim waits for that day (OR-12489).
 
 ## Next to land
 

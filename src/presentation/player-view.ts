@@ -1,5 +1,5 @@
 import { Alternatives } from './alternatives';
-import { CommandRefused } from '../campaign/command-refused';
+import { CommandRefused } from '../campaign/command-refused'; import { Cast } from '../campaign/cast';
 import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
@@ -457,13 +457,15 @@ export class PlayerView {
     if (!actor || !world.module.relations.some(r => r.name === 'at') || !this.test(world, 'able', id)) { return undefined; }
     const explained = Agency.explain(world, actor, campaign.operators, ReadoutReads.waiting(campaign));
     const pursuing = explained.selected ?? explained.goals.find(g => g.applicable && !g.satisfied)?.id;
-    const label = campaign.module.pursuits?.find(p => p.actor === id && p.id === pursuing)?.label;
-    if (!label) { return undefined; }
-    const text = ObservationText.render(label, world, false);
+    const goal = campaign.module.pursuits?.find(p => p.actor === id && p.id === pursuing);
+    if (!goal?.label) { return undefined; }
+    const text = ObservationText.render(goal.label, world, false);
     // What they are evidently doing; and, from one who speaks and is here to say it, that they can find no way to it.
     // A creature with no way open is doing nothing to be seen: that is the planner's knowledge of the whole world,
     // not the company's (the review's A20).
     if (explained.selected) { return text; }
-    return this.test(world, 'talks', id) ? `${text}, but no way is open to them` : undefined;
+    // Nor is one who is away from their trade, and has no way to it, to be seen at it: the innkeeper out on Linger's
+    // green for the Assembly was told as "keeping the inn, but no way is open to them".
+    return this.test(world, 'talks', id) && !Cast.trade(goal) ? `${text}, but no way is open to them` : undefined;
   }
 }

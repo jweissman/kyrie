@@ -142,12 +142,18 @@ export class Cast {
           kind => catalog.find(kind));
       }
       // One who is nowhere keeps no hours anywhere (WPC-04).
-      if (o.routine && p.place && !module.pursuits?.some(x => x.actor === p.id && x.id === `${p.id}_routine`)) {
-        (module.pursuits ??= []).push({ id: `${p.id}_routine`, actor: p.id, label: o.routine, priority: 1,
+      if (o.routine && p.place && !module.pursuits?.some(x => x.actor === p.id && this.trade(x))) {
+        (module.pursuits ??= []).push({ id: `${p.id}${this.post}`, actor: p.id, label: o.routine, priority: 1,
           when: { kind: 'boolean', value: true }, target: ModuleWriter.call('at', p.id, p.place) });
       }
     }
   }
+  // Whether a goal is the one a profession gives whoever holds it, to be at their post: named by them as they were
+  // written, before their world's name was put before theirs.
+  static trade(goal: { id: string; actor: string }): boolean {
+    return goal.id === `${goal.actor.slice(this.post.length - goal.id.length)}${this.post}`;
+  }
+  private static readonly post = '_routine';
   // The player's company: an actor whose members are chosen at character creation.
   static company(module: Module) {
     const c = module.company;

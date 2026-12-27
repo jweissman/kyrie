@@ -51,7 +51,7 @@ SCENE THE ANSWER with asker
     success: *He looks at {asker}, and lowers the adze. 'I have a roof to cut,' he says. 'You can hold the other end.' {asker} is an hour holding it.* (he has heard you out) (he has a hand with the roof) ({asker} is obliged to you)
     failure: *He does not let {asker} finish.* (he has heard you out) ({asker} likes you) (fight the man with the adze)
 * Tell {asker} it is no debt of yours [when nobody has answered]
-    *{asker} looks back down the road, and walks nearer the middle of you.*
+    *{asker} looks behind, and walks nearer the middle of you.*
     (it is between the two of them) ({asker} is refused)
 ---
 SCENE THE QUESTION with asker

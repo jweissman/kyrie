@@ -1,0 +1,33 @@
+---
+id: lull
+title: The Lull
+---
+// The way in, the way out when midnight has shut the valley, and the way in again. Open, it is gone into, and in the
+// valley the thread runs from the ribbons on the Tump to Corin Lindsell and her club (acts.kyr). Whoever is still there
+// at midnight has six days of sleepers, and it is the way out that matters: whoever is up, who knows of it, and then
+// the way, by the weir as he says, the nearer way to the Gap being through the Mill (OR-12488). Come out before the
+// story's days are done, it is the next Lullday that is waited for, from Sixways; one gone off up the road is not
+// called back.
+
+## Glossary
+the Lull is ahead: not cameIn(party) or not pastThree() and at(party, ?p) and sixwaysRoom(?p)
+the inn has told of it: knows(party, lull_heard) or cameIn(party)
+the dark has caught the company: inSixnight()
+the ways out are told: knows(party, open_hands)
+the Gap is known: knows(party, gap_known)
+the company is at the weir: at(party, weir)
+the company is in the Gap: at(party, gap)
+---
+## Aims
+obj_wait_for_lull: Wait at the Fold-stone above Sixways until the road changes. The Lull opens at six in the morning.; when not lullday() and the Lull is ahead and the inn has told of it; toward fold_stone
+obj_go_in: Go down into the Lull by the Tump's shoulder. The road is open until midnight.; when lullOpen() and the Lull is ahead; toward tump_shoulder
+obj_in_the_dark: Find who is rowing, at the head of the valley. The road is shut for six days, and everybody else asleep.; when the dark has caught the company and not the ways out are told; toward tarn_shore
+obj_out_of_dark: Go out by the Weaver's Gap, under the Swallow, or lie down with your hands open.; when the dark has caught the company and the ways out are told and not the company is at the weir and not the company is in the Gap; toward weir
+obj_into_gap: Crawl in at the Weaver's Gap.; when the dark has caught the company and the company is at the weir and the Gap is known; toward gap
+obj_through_gap: Crawl on through to Sixways.; when the dark has caught the company and the Gap is known and the company is in the Gap; toward sx_spring
+---
+// In the six days it is Hob who is out on the water.
+SCENE the-rower at tarn_shore
+* Call to whoever is rowing [id hail_hob; when the dark has caught the company and not the ways out are told]
+    *The oars stop. 'Six days of this,' says a voice on the water. 'Lie down with your hands open and you'll wake on the Lullday. Or there's the Gap, under the Swallow, where the Idle goes into the hill. Keep away from the Mill.' The oars go on.*
+    (learn open_hands) (learn gap_known) (learn mill_works)

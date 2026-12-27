@@ -45,11 +45,11 @@ const errand = `
   Objective chore_work_aim when not sent(party) toward wat "Ask {wat} for an errand.".
   Objective chore_aim when sent(party) and not heard(party) toward loft "Ask in {loft} for {wat}.".
   Goal false.`;
-const start = (more = '  Goal false.') => Tiny.start(country.replace('  Goal false.', more), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+const start = (more = '  Goal false.', of = country) => Tiny.start(of.replace('  Goal false.', more), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
   horizon: ['services', 'needs', 'inhabitants', 'bonds'] });
 const gold = (t: Tiny) => t.gold.map(a => a.label), again = 'Resolve to go down into the barrow';
-const waiting = async (more?: string) => {
-  const t = (await start(more)).follow('delve');
+const waiting = async (more?: string, of?: string) => {
+  const t = (await start(more, of)).follow('delve');
   await t.play('To the barrow\'s mouth');
   expect(t.glance.continuance?.said).toContain(AimGrown.more);
   t.follow('ask');
@@ -109,6 +109,19 @@ describe('an aim set aside because it waited', () => {
     expect(gold(t)).toEqual([again]);
     expect(t.glance.continuance?.said)
       .toBe('What kept you from it is no longer more than the company can take: the barrow can be tried again.');
+  }, 30000);
+  // OR-12489: shut in the Lull's dark, s0's warrior was led to take up a barrow a country off, and told, once he had,
+  // that there was no way there from here.
+  it('is not offered while no way leads there from here, and is once one does', async () => {
+    const t = await waiting(`Relation drowned(place).
+      Action ebb(actor: group, site: place) "Wait for the ebb" { Requires able(actor) and at(actor, site) and drowned(mouth).
+        On success { Retract drowned(mouth). } }
+      Goal false.`, country.replace('between yard and mouth.', 'between yard and mouth opening when not drowned(mouth) "The track is under water.".')
+      .replace('Retract at(dead, hall).', 'Assert drowned(mouth). Retract at(dead, hall).'));
+    await t.play('Ring the smith\'s bell over them');
+    expect(gold(t)).toEqual(['To the smithy\'s loft']);
+    await t.play('Wait for the ebb');
+    expect(gold(t)).toEqual([again]);
   }, 30000);
   // Asked of where the page said that it waits, never of where the company stands: in a town's taproom the barrow's
   // crown had seemed to wait on nothing.

@@ -5,7 +5,7 @@ import { Sentences } from '../presentation/sentences';
 import { CampaignLint } from './campaign-lint';
 import { ModuleWriter, WorldMade, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
 import { LintSource } from './lint-source';
-import { CampaignTick } from '../campaign/campaign-tick';
+import { CampaignTick } from '../campaign/campaign-tick'; import { Cast } from '../campaign/cast';
 import { CompanionAudit } from './companion-audit';
 
 // What an author would want to know of a campaign and is not told by its play (the Grand Tour's friction X06, X15 and
@@ -206,7 +206,7 @@ export class AuthorLint {
     const can = new Map(lint.session.campaign.actors.map(a => [a.id, a.actions]));
     // (Not a profession's routine, the cast's own, which keeps one at their post: Cast.professions.)
     for (const p of (lint.module.pursuits ?? []).filter(x => JSON.stringify(x.target).includes('"name":"at"')
-      && !(x.id.endsWith('_routine') && x.actor.endsWith(x.id.slice(0, -'_routine'.length))))) {
+      && !Cast.trade(x))) {
       const actions = can.get(p.actor);
       if (actions && !actions.some(a => a === 'go' || a.endsWith('__go'))) {
         lint.add('warning', 'pursuit', `${p.id} seeks somewhere for ${p.actor}, who cannot go there: give them \`Uses go.\``);

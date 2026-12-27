@@ -3,6 +3,7 @@ import { AimAnswer, type Answer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { HeldLead } from './held-lead';
+import { Itineraries } from './itinerary';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 
@@ -19,13 +20,19 @@ export class AimAgain {
     const { aside = [], waited = {} } = campaign.following ?? {};
     for (const id of aside.toReversed()) {
       const was = waited[id], open = was && !AimAside.waits(campaign, id, was);
-      const row = open ? HeldLead.taking(campaign, screen, id) : undefined;
+      const row = open && !this.cut(campaign, screen.place.id, id) ? HeldLead.taking(campaign, screen, id) : undefined;
       if (row) {
         const why = this.why(campaign.readout.partyIds.length, was!.hands);
         return AimAnswer.taking(row, acts, `${why}: ${this.named(campaign, id)} can be tried again.`);
       }
     }
     return undefined;
+  }
+  // Whether no way the company knows comes from here to where it goes: shut in the Lull's dark, a life was led to take
+  // up the barrow again, a country off, and told then that there was no way there from here (OR-12489).
+  private static cut(campaign: AimCase['campaign'], here: string, id: string): boolean {
+    const to = AimAside.whither(Undertakings.as(campaign, id));
+    return !!to && to !== here && !Itineraries.plan(campaign, to)?.legs.length;
   }
   private static readonly counted = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   private static why(now: number, were: number): string {

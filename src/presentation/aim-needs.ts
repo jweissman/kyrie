@@ -43,9 +43,10 @@ export class AimNeeds {
     return AimHurt.rested(c.campaign.playerActor, c.screen,
       { acts, cands: c.cands, world: c.stand, ...chosen ? { chosen } : {} }, () => c.care().bed);
   }
-  // A level earned, the night that takes it before the company sets out (AimGrown).
+  // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
+  // the hour its aim waits for.
   static grown(c: AimCase): Answer | undefined {
-    return AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
+    return AimWaits.tonight(c.campaign) ? undefined : AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
       () => CompanyLodging.setting(c.campaign, c.here, c.lead.next), c.at);
   }
   // An aim set aside while it waited, and waiting no longer, taken up again first (AimAgain).

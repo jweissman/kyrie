@@ -66,3 +66,13 @@ describe('the names a scene script reads', () => {
     expect(kyr.pronouns.get('hal')).toBe('he');
   });
 });
+describe('what an aim in a script leads toward', () => {
+  // The Lull's aim out of its dark (OR-12488), at the weir with the Gap before it, led nowhere.
+  it('is the place its word is the whole name of, before a thing with the word in its name', () => {
+    const names = new SceneNames();
+    names.things.push({ id: 'bridge_gap', name: 'the gap in the Shift Bridge', also: [], roles: [] });
+    expect(names.toward('gap')).toBe('bridge_gap');
+    names.sets.push({ id: 'gap', name: 'the Weaver\'s Gap', also: [], roles: [] });
+    expect([names.toward('gap'), names.toward('the Weaver\'s Gap')]).toEqual(['gap', 'gap']);
+  });
+});

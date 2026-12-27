@@ -277,7 +277,7 @@ export class GlanceLines {
     const stake = people.find(p => p.stake && p.says?.some(fresh));
     if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
     const busy = first ? people.find(p => p.kind === 'person' && p.activity) : undefined;
-    if (busy) { return { text: this.curl(`${busy.name.split(', ')[0]} ${busy.activity}.`), subject: busy.id }; }
+    if (busy) { return { text: this.curl(`${busy.name.split(', ')[0]} is ${busy.activity}.`), subject: busy.id }; }
     const theirs = at.kept.map(l => ({ l, who: this.whose(this.def(at.defs, l.id), l.id, at.present) }))
       .find(x => x.who && !at.own.includes(x.l) && fresh(x.l.text));
     if (theirs) { return { id: theirs.l.id, text: this.curl(theirs.l.text), subject: theirs.who! }; }

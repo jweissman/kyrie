@@ -1,5 +1,5 @@
 {
- "version": "0.19.3",
+ "version": "0.19.4",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -248,7 +248,7 @@
   "SceneLowering": "class { static declarations, static links, static lower, static texts }",
   "SceneMap": "class { static alias, static at, static column, static keep, static located, static made, static of, static owned, static placed, static reread?, static said, static within }",
   "SceneModules": "class { static index, static is, static links, static lower, static namesPath, static origins, static phrases, static phrasesPath, static texts }",
-  "SceneNames": "class { belief, beliefs, cast, introduced, mentions, named, person, place, pronouns, sets, speaker, static headName, static headed, static held, static ident, static list, static of, thing, things }",
+  "SceneNames": "class { belief, beliefs, cast, introduced, mentions, named, person, place, pronouns, sets, speaker, static headName, static headed, static held, static ident, static list, static of, thing, things, toward }",
   "SceneOptions": "class { static has, static lower, static nowhere }",
   "ScenePage": "interface { beats, head, id, kind, line }",
   "ScenePlace": "interface { column, file, line, text }",
