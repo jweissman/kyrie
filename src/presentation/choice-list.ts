@@ -416,7 +416,7 @@ export class ChoiceList {
   private static readonly plain: Record<string, string> = {
     engage_time: 'turns come by speed; time waits for your order',
     company_strike: 'you too: each strikes as they judge best',
-    company_hold: 'you too: each covers the threatened and tends the hurt' };
+    company_hold: 'you too: no one strikes; each covers the threatened, tends the hurt or stands on guard' };
   private static readonly onward: Choice = { id: 'onward', label: 'Go on', tone: 'way' };
   private static kind(a: CombatScreen['abilities'][number]): string {
     return ChoiceList.kinds[a.id] ?? (a.carried !== undefined ? 'carried' : a.spell ? 'spells' : 'abilities');

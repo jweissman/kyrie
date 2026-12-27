@@ -134,7 +134,7 @@ export class CombatModel {
   }
   private static tempo(battle: Battle, state: BattleState, screen: CombatScreen,
     told: ReadonlyMap<string, string>): NonNullable<CombatScreen['time']> {
-    const move = battle.chosen(battle.company?.order ?? 'strike'), ability = battle.repertoire.find(a => a.id === move.ability);
+    const move = battle.chosen(battle.company?.standing ?? 'strike'), ability = battle.repertoire.find(a => a.id === move.ability);
     const target = state.combatants.find(f => f.id === move.target);
     const threat = (state.order ?? []).map(id => screen.foes.find(f => f.id === id && f.intent)).find(f => f);
     const name = ability ? this.named(ability, state.combatants.find(f => f.id === state.actor)) : move.ability;

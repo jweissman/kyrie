@@ -14,9 +14,13 @@ export class FightPace {
   static of(c: CombatScreen): Section[] {
     if (c.company && !c.company.direct) { return []; }
     const choices: Choice[] = [{ id: 'fight:auto', label: this.turn(c.actorName, !!c.you && c.you === c.actor), tone: 'ability',
-      command: 'fight:auto', note: 'by your own tactics' },
-    ...this.on(c, !!c.time || FightThreshold.acted(c))];
+      command: 'fight:auto', note: this.again(c, 'by your own tactics') },
+    ...this.on(c, !!c.time || FightThreshold.acted(c)).map(o => ({ ...o, note: this.again(c, o.note!) }))];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
+  }
+  // A company told to hold strikes again where the fight is fought on (CompanyFight.standing), and the row says so.
+  private static again(c: CombatScreen, note: string): string {
+    return c.company?.order === 'hold' ? `the company strikes again · ${note}` : note;
   }
   // The turn left to the one it is, as the page and the runner say it.
   static turn(name: string, yours: boolean): string { return yours ? 'Fight this turn' : `Let ${name} fight this turn`; }
