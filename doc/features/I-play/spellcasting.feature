@@ -4,6 +4,36 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Each ninth-level title has an arcane lesson
+    Spec: test/spell-lists.test.ts
+    In: arcane confinement and shadow magic
+    Test: offers every ninth-level reference title in its arcane school
+
+  Scenario: A shadow creature has a fraction of its model's strength
+    Spec: test/spell-lists.test.ts
+    In: arcane confinement and shadow magic
+    Test: checks disbelief once per shadow and witness and gives the ally only its share of health
+
+  Scenario: A caller must persuade the elemental
+    Spec: test/spell-lists.test.ts
+    In: arcane confinement and shadow magic
+    Test: requires both a failed Will save and a successful bargain for planar service
+
+  Scenario: An imprisoned enemy can survive defeat
+    Spec: test/spell-lists.test.ts
+    In: arcane confinement and shadow magic
+    Test: ends resistance without a death and lets Freedom rescue a captive while the fight lasts
+
+  Scenario: A prismatic barrier has seven layers
+    Spec: test/spell-areas.test.ts
+    In: crossing a magical barrier
+    Test: passes all seven colours in order with separate saves and a single resistance check
+
+  Scenario: A spell can store a voyage
+    Spec: test/field-magic.test.ts
+    In: arcane passages and privacy
+    Test: pays on inscription and returns through a single-use token without draining the circle
+
   Scenario: A spell retains its nature across lists and petitions
     Spec: test/spell-lists.test.ts
     In: shared spell properties

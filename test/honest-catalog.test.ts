@@ -70,7 +70,10 @@ describe('the ratchet', () => {
       .toEqual(['create_poison', 'detect_thoughts_divine', 'dimensional_lock', 'dimensional_lock_divine',
         'empathy', 'goodberry', 'greater_teleport',
         'greater_teleport_travel', 'make_whole', 'mend_object', 'mend_object_divine', 'mind_reading',
-        'planar_gate', 'planar_gate_divine', 'word_of_recall']);
+        'planar_gate', 'planar_gate_divine', 'word_of_recall', 'teleport', 'shadow_walk',
+        'discern_location', 'discern_location_arcane', 'greater_scrying', 'greater_scrying_arcane', 'heroes_feast',
+        'mages_private_sanctum', 'refuge', 'screen', 'scrying', 'teleportation_circle', 'astral_projection',
+        'arcane_sight', 'greater_arcane_sight', 'prying_eyes', 'greater_prying_eyes'].sort());
   });
   it('has no more unsupported mechanics than it had', () => {
     const families = [Canon.abilities, Canon.conditions, Canon.traits, Canon.items] as Record<string,

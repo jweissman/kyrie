@@ -208,7 +208,9 @@ export class SpellFidelity {
   private static lasts(a: Ability): string {
     const zone = a.spell?.zoneDuration;
     if (zone) { return this.duration(this.levels.map(level => Lasting.at(zone, level))); }
-    if (a.spell?.sustain) { return `concentration (up to ${a.spell.sustain} rounds)`; }
+    const sustain = a.spell?.sustain;
+    if (typeof sustain === 'object') { return this.duration(this.levels.map(level => Lasting.at(sustain, level))); }
+    if (sustain) { return `concentration (up to ${sustain} rounds)`; }
     // The ray drains immediately. Its alternate gift to an undead ally has its own clock.
     if (a.effects?.[0]?.kind === 'enervate') { return 'instant'; }
     const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);

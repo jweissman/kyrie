@@ -1,6 +1,8 @@
 {
   "about": "Spells with clocks that do not measure an extendable duration. An instantaneous spell can leave a timed condition. Some permanent and concentration effects use a clock in combat.",
   "instantaneous": [
+    "lesser_planar_binding", "planar_binding", "greater_planar_binding",
+    "imprisonment", "enervation", "dismissal", "teleport",
     "acid_splash", "animate_dead", "augury", "banishment", "blasphemy",
     "burning_hands", "chain_lightning", "circle_of_death", "color_spray", "cone_of_cold",
     "contagion", "cure", "cure_critical", "cure_critical_mass", "cure_disease",
@@ -22,5 +24,7 @@
     "word_of_chaos", "word_of_recall"
   ],
   "concentration": ["scintillating_pattern", "hypnotic_pattern", "rainbow_pattern", "rage", "calm_emotions", "image", "minor_image", "silent_image", "summon_vermin"],
-  "permanent": ["cause_blindness", "curse", "glyph_of_warding"]
+  "permanent": [
+    "soul_bind", "trap_the_soul",
+    "temporal_stasis", "baleful_polymorph", "permanent_image", "refuge", "cause_blindness", "curse", "glyph_of_warding"]
 }

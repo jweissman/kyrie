@@ -8,7 +8,7 @@ export class Reach {
   private readonly known = new Map<Target, Fighter[]>();
   readonly divided: boolean;
   constructor(readonly actor: Fighter, readonly fighters: Fighter[]) {
-    this.divided = fighters.some(Targeting.ethereal);
+    this.divided = fighters.some(f => Targeting.ethereal(f) || Targeting.confined(f));
   }
   of(target: Target): Fighter[] {
     let whom = this.known.get(target);

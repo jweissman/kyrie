@@ -1,5 +1,8 @@
 import type { Fighter } from '../model';
 import type { ArenaAbility } from 'kyr-lang';
+import { Lasting } from './lasting';
+import { CastingLevel } from './casting-level';
+import { ActorValues } from './actor-values';
 import { SpellModes } from './spell-modes';
 import { Metamagic } from './metamagic';
 import { Creation } from './creation';
@@ -113,7 +116,7 @@ export class Spellcasting {
   static sequence(actor: Fighter | undefined, ability: ArenaAbility) {
     if (!ability.spell?.sustain || !ability.effects.some(e => e.during)) { return ability.effects; }
     const total = ability.spell?.sustain;
-    if (!total || ability.effects.some(({ during: d }) => !d || !Number.isInteger(d[0])
+    if (typeof total !== 'number' || !total || ability.effects.some(({ during: d }) => !d || !Number.isInteger(d[0])
       || !Number.isInteger(d[1]) || d[0] < 1 || d[1] > total || d[1] < d[0])) {
       throw new Error('Invalid sustained effect interval');
     }
@@ -127,7 +130,10 @@ export class Spellcasting {
     if (prior?.targets.includes(target)) { throw new Error('Already targeted in this casting'); }
     if (!prior) { Spellcasting.spend(actor, ability); }
     delete actor.channel;
-    const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
+    const duration = ability.spell?.sustain ?? 1;
+    const turns = typeof duration === 'number' ? duration
+      : Lasting.at(duration, CastingLevel.of(actor, ActorValues.hitDice(actor)));
+    const remaining = (prior?.remaining ?? turns) - 1;
     if (remaining > 0) {
       actor.channel = { spell: ability.id, level: ability.spell!.level,
         targets: ability.effects.some(e => e.during) ? [] : [...prior?.targets ?? [], target], remaining };

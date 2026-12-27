@@ -82,7 +82,7 @@ export class Effects {
     if (!['attack', 'damage', 'heal', 'drain', 'enervate', 'revive', 'defend', 'flee', 'apply', 'remove', 'kill', 'gain',
       'learn', 'summon', 'dismiss', 'travel', 'random', 'cycle', 'cast', 'try'].includes(effect.kind)) { throw new Error('Unknown typed effect'); }
     if (effect.kind === 'random' || effect.kind === 'cycle') { effect.effects.forEach(e => Effects.validate(e, abilities)); }
-    if (!['enemy', 'ally', 'self', 'dead ally', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
+    if (!['enemy', 'ally', 'self', 'dead ally', 'dead enemy', 'enemies', 'allies', 'party', 'all', 'random enemy', 'random enemies', 'it',
       'creature', 'here'].includes(effect.target)) { throw new Error('Unknown effect target'); }
     if (effect.kind === 'cast' && effect.castingLevel !== undefined
       && (!Number.isSafeInteger(effect.castingLevel) || effect.castingLevel < 1)) {
@@ -155,9 +155,11 @@ export class Effects {
   // its hit points.
   static damage(target: Fighter, hit: Hit, context: EffectContext) {
     if (target.hp === 0) { return 0; }
-    const { amount: rolled, type } = hit, actor = context.actor;
-    const bonus = actor && actor.id !== target.id ? Effects.dice(Effects.modifiers(actor).bonusDamage, context, actor)
+    const { type } = hit, actor = context.actor;
+    let bonus = actor && actor.id !== target.id ? Effects.dice(Effects.modifiers(actor).bonusDamage, context, actor)
       + (context.spell ? Effects.modifiers(actor).bonusSpellDamage ?? 0 : 0) : 0;
+    const rolled = actor?.shadow ? Summoning.harm(target, hit.amount + bonus, context) : hit.amount;
+    if (actor?.shadow) { bonus = 0; }
     const mitigated = KindDefenses.mitigate(target, { ...hit, amount: rolled, bonus }, context);
     // Orsino's reflect: a share of the blow goes back on whoever dealt it, through its own defences, and the holder
     // takes the rest; never true damage, nor a blow itself reflected.
@@ -333,7 +335,7 @@ export class Effects {
         }
         break;
       case 'revive':
-        if (target.hp === 0 && (rolled > 0 || effect.percent)) {
+        if (target.hp === 0 && !Targeting.bound(target) && (rolled > 0 || effect.percent)) {
           target.hp = effect.percent ? Math.max(1, Math.floor((Math.min(effect.percent, 100) / 100) * target.maxHp))
             : Math.min(rolled, target.maxHp);
           // Raised is raised: whoever had died is no longer dead (a companion raised in a fight was "slain" for good,
@@ -397,7 +399,7 @@ export class Effects {
   // hook: "14 + 2 * #level" had
   // no level to read, and the page showed the engine's error).
   static condition(effect: Extract<Effect, { kind: 'apply' }>, target: Fighter, context: EffectContext): void {
-    if (target.hp === 0) { return; }
+    if (target.hp === 0 && effect.target !== 'dead enemy') { return; }
     // A hold already on is not lengthened: a creature that loses its turns to it is not held a whole fight by the
     // same spell cast again each round (a red dragon frozen throughout by a first-level mage's frostbite).
     if (Effects.skips(effect.status) && target.statuses.some(s => s.id === effect.status)) { return; }

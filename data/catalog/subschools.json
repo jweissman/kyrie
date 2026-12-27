@@ -7,10 +7,13 @@
     "animate_animal", "animate_dead", "control_undead"
   ],
   "binding": [
+    "trap_the_soul",
+    "imprisonment", "binding",
     "halt_undead",
     "entangle", "thorn_whip"
   ],
   "calling": [
+    "lesser_planar_binding", "planar_binding", "greater_planar_binding",
     "summon_lich", "the_siege_door", "the_widows_bell"
   ],
   "chaos": [
@@ -21,6 +24,8 @@
     "lovebomb", "mass_charm"
   ],
   "compulsion": [
+    "antipathy", "sympathy",
+    "symbol_of_sleep", "mind_fog", "suggestion", "mass_suggestion",
     "aid", "bless", "calm_emotions", "command", "confuse",
     "confusion", "cruel_will", "daze", "daze_monster", "death",
     "deep_slumber", "dominate_monster", "dominate_person", "domination", "greater_heroism",
@@ -36,10 +41,12 @@
     "obscuring_mist", "obscuring_mist_divine"
   ],
   "curse": [
+    "symbol_of_pain", "eyebite",
     "agony", "cause_blindness", "curse", "doom", "doom_spiral",
     "hex", "pain", "scourge"
   ],
   "death": [
+    "soul_bind",
     "circle_of_death", "undeath_to_death",
     "death_wave", "deathtouch", "destroy_undead", "destruction", "disrupt_undead",
     "dust_to_dust", "finger_of_death", "ghost_touch", "harm", "inflict_critical_wounds",
@@ -48,15 +55,19 @@
     "turn_undead"
   ],
   "detection": [
+    "prying_eyes", "greater_prying_eyes", "arcane_sight", "greater_arcane_sight",
+    "scrying",
     "see_invisibility",
     "detect_secret_doors", "enlightenment", "mind_reading", "revelation", "second_sight",
     "true_sight"
   ],
   "dispelling": [
+    "dismissal",
     "remove_curse", "mages_disjunction",
     "demorph", "dispel_magic", "disruption", "greater_dispel_magic", "magebane"
   ],
   "drain": [
+    "enervation",
     "touch_of_fatigue", "ray_of_exhaustion",
     "cathexis", "dismal_ray", "energy_drain_spell", "heartrend", "horrid_wilting",
     "life_drain", "major_life_drain", "major_weakness", "mass_weakness", "minor_life_drain",
@@ -82,6 +93,7 @@
     "dirge", "fear_cone", "terror"
   ],
   "figment": [
+    "persistent_image", "permanent_image",
     "image", "minor_image", "mirror_image", "silent_image"
   ],
   "fire": [
@@ -91,6 +103,7 @@
     "shadowfire", "spark"
   ],
   "force": [
+    "forcecage", "resilient_sphere", "telekinetic_sphere",
     "force_shield", "forceful_hand", "grasping_hand", "mages_sword", "clenched_fist",
     "crushing_hand", "interposing_hand",
     "black_hole", "disintegrate", "gravity", "gravity_press", "gravity_well",
@@ -106,6 +119,8 @@
     "polar_ray", "ray_of_frost", "winter_toll"
   ],
   "glamer": [
+    "sequester",
+    "mislead", "screen",
     "blur", "displacement", "invisibility", "invisibility_greater", "mass_invisibility",
     "silence"
   ],
@@ -134,6 +149,7 @@
     "comprehend_languages", "comprehend_languages_divine"
   ],
   "motion": [
+    "reverse_gravity",
     "blink", "overland_flight",
     "flight", "the_long_stride", "zephyrwild"
   ],
@@ -155,6 +171,7 @@
     "reflection", "spellcatchers_knot", "spellturning"
   ],
   "shadow": [
+    "shadow_conjuration", "greater_shadow_conjuration", "shades", "shadow_evocation", "greater_shadow_evocation", "project_image", "shadow_walk",
     "create_darkness", "darkbolt", "gloom", "knotted_shadow", "shadow_bind",
     "shadow_cloak", "shadow_form", "shadow_mote", "soot_cloud"
   ],
@@ -180,13 +197,18 @@
     "the_funeral_levy"
   ],
   "teleportation": [
+    "astral_projection",
+    "refuge", "teleportation_circle", "teleport",
     "greater_teleport", "word_of_recall",
     "dimension_door", "maze", "plane_shift", "short_step"
   ],
   "time": [
+    "temporal_stasis",
     "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
+    "statue",
+    "baleful_polymorph", "polymorph_any_object",
     "animal_growth",
     "reduce_person", "enlarge_person_mass", "reduce_person_mass", "transformation",
     "mend_object", "make_whole",
@@ -203,6 +225,8 @@
     "borrowed_pulse", "false_life", "major_false_life", "vital_boost"
   ],
   "warding": [
+    "repulsion",
+    "prismatic_wall", "prismatic_sphere", "mages_private_sanctum",
     "protection_from_arrows", "magic_circle_evil", "magic_circle_good", "magic_circle_law", "globe_of_invulnerability_lesser", "protection_from_spells",
     "abyssal_shield", "aegis", "consecrated_ground", "death_ward", "entropic_shield",
     "freedom", "glyph_of_warding", "invulnerability", "magic_circle_chaos", "major_ward",

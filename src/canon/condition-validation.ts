@@ -20,6 +20,7 @@ export class ConditionValidation {
         && Number.isInteger(c.aura.resistance) && c.aura.resistance > 0) ? '' : 'invalid alignment ward',
       !c.namedLimit || (Array.isArray(c.stopsSpell) && c.stopsSpell.every(id =>
         Canon.abilities[id]?.spell?.resistance)) ? '' : 'named immunities require resistible spells',
+      !c.confined || c.modifiers.noActions && c.modifiers.untargetable ? '' : 'invalid confinement',
       c.blocksDescriptor === undefined || Object.values(Canon.abilities).some(a =>
         a.spell?.descriptors?.includes(c.blocksDescriptor!)) ? '' : 'unknown spell descriptor',
       this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',

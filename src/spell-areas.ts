@@ -27,10 +27,11 @@ export class SpellAreas {
   static validate(a: ArenaAbility) {
     const d = a.spell?.zoneDuration;
     if (a.spell?.onEntry) {
-      const [e] = a.effects;
-      if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell.sustain || a.resist || a.effects.length !== 1
-        || !e || e.target !== 'enemies' || !e.save || (e.kind !== 'kill' && e.kind !== 'apply')
-        || (e.group && !('hitPoints' in e.group))) { throw new Error('Invalid entry effect'); }
+      if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell.sustain || a.resist || !a.effects.length
+        || a.effects.some(e => e.target !== 'enemies' || !e.save || !['kill', 'apply', 'damage'].includes(e.kind)
+          || e.group && (a.effects.length !== 1 || !('hitPoints' in e.group)))) {
+        throw new Error('Invalid entry effect');
+      }
       return;
     }
     if (d === undefined) { return; }
@@ -90,11 +91,11 @@ export class SpellAreas {
   renew(living: Fighter[]) {
     this.active = this.active.filter(area => --area.remaining > 0);
     for (const { ability, zone, caster, entry, ethereal } of this.active) {
-      if (entry) { continue; }
+      if (entry && !ability.spell?.lingers) { continue; }
       for (const e of ability.effects) {
         if (e.kind !== 'apply' || (e.save && e.duration === 1)) { continue; }
         for (const f of this.occupants(zone, caster, living, ethereal)) {
-          const held = f.statuses.find(s => s.id === e.status);
+          const held = f.statuses.find(s => s.id === e.status && (!entry || s.by === caster));
           if (!held || SpellTurning.ward(ability, undefined, f) || !Targeting.eligible(e, f)) { continue; }
           // A lasting exposure rolls its recovery once. The countdown starts on leaving the area.
           if (e.save) { held.remaining++; } else { held.remaining = Math.max(2, held.remaining); }
@@ -109,7 +110,8 @@ export class SpellAreas {
       const present = this.occupants(zone, caster, context.fighters, ethereal);
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
-        ...entry && { actor: entry.origin, hooking: true, resisting: new Map<string, boolean>() },
+        ...entry && { actor: entry.origin, hooking: true,
+          resisting: ability.spell?.resistance ? new Map<string, boolean>() : undefined },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;

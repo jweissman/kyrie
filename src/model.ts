@@ -45,6 +45,7 @@ export interface Fighter {
   statuses: ConditionInstance[];
   // The creature whose call brought it into the fight, for a summoned one.
   summoner?: string;
+  shadow?: { percent: number; difficulty: number; disbelief: Record<string, boolean> };
   summonedRounds?: number;
   // The animal that answers its call, once one has (see Summoning.call).
   companion?: Companion;

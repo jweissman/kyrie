@@ -11,65 +11,64 @@ import { CreatureStore } from '../src/creature-store';
 import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
 import { KindDefenses } from '../src/kind-defenses';
-import { Spellcasting } from '../src/rules/spellcasting';
+import { owner, storeOf, prepare, prepareFor, press, road } from './support/field-magic';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
 import { adept, content, foe, lookup, trial } from './support/spell-trial';
 
-const owner = 't__party_1';
-const storeOf = (t: Tiny) => (t.campaign as unknown as { creatures: CreatureStore }).creatures;
-const prepare = (t: Tiny, ...ids: string[]) => prepareFor(t, owner, ...ids);
-const prepareFor = async (t: Tiny, member: string, ...ids: string[]) => {
-  const lease = storeOf(t).acquire([member]);
-  try {
-    const c = lease.creatures[0]!, s = c.state;
-    for (const id of ids) {
-      if (![...s.learnedAbilities, ...c.base.abilities].includes(id)) { s.learnedAbilities.push(id); }
-      const slot = lookup(id).spell!.level - 1;
-      if (slot >= 0) { s.slots![slot] = 1; s.ready![slot] = [id]; s.prepared![slot] = [id]; }
+describe('arcane passages and privacy', () => {
+  it('scouts a route without visiting it and distinguishes an aura from its identity', async () => {
+    for (const greater of [false, true]) {
+      const t = await road(false, 1, 17), prefix = greater ? 'greater_' : '';
+      await prepare(t, prefix + 'prying_eyes');
+      await press(t, 'send_eyes(');
+      expect(t.world.test(ModuleWriter.call('charted', 'party', 't__cave'))).toBeTrue();
+      expect(t.world.test(ModuleWriter.call('been', 'party', 't__cave'))).toBeFalse();
+      await prepare(t, 'dimensional_lock', prefix + 'arcane_sight');
+      await press(t, 'ward_travel(');
+      await press(t, 'survey_magic(');
+      expect(t.world.related(greater ? 'identifiedAura' : 'watchedAura')).toHaveLength(1);
+      expect(t.world.related('identifiedAura')).toHaveLength(greater ? 1 : 0);
     }
-    // Keep the full preparation list a reload expects, with only the requested slots ready.
-    Spellcasting.equip(c);
-    lease.commit(lease.creatures);
-  } finally { lease.release(); }
-  await t.perform('wait');
-};
-const press = async (t: Tiny, id: string) => {
-  const cmd = offered(t, id);
-  expect(cmd, id + ' among ' + t.journey.choices().map(c => c.command).join(' ')).toBeDefined();
-  await t.perform(cmd!);
-};
-const road = (divine = false, n = 2, level = 13, peer = false) => Tiny.start(`
-  Place vale "the valley" is region within imbar.
-  Place home "Larch" is settlement within vale.
-  Place green "the green" is room within home outdoors.
-  Place shrine "the shrine" is room within home indoors.
-  Place square "the square" is room within home outdoors.
-  Place terrace "a lost terrace" is room within home outdoors.
-  Person nell "Nell" at terrace { Role "a sculptor". Peaceable. }
-  Initially Assert acquainted(nell, party). Initially Assert trusts(nell, party).
-  Place shut "the shuttered market" is room within home outdoors.
-  Place cave "the cave" is site within vale.
-  Place beyond "the other world" is plane.
-  Place county "the far county" is region within beyond.
-  Place outpost "the outpost" is settlement within county.
-  Place hillside "the hillside" is room within outpost outdoors.
-  Initially Assert been(party, hillside).
-  Place summit "the summit" is room within outpost outdoors.
-  Place barred "the barred tower" is room within outpost indoors.
-  Initially Assert been(party, barred).
-  Initially Assert closed(barred).
-  Passage path "the path" is path between green and cave.
-  Company party "You" of ${n} at green.
-  Initially Assert been(party, shrine).
-  Initially Assert been(party, square).
-  Initially Assert been(party, shut).
-  Initially Assert closed(shut).
-  Goal false.`, { horizon: ['conflict', 'canon', 'elements'], canon: ['imbar', 'inner_fire_threshold'],
-  party: [{ name: 'Jen', raceId: 'human', classId: divine ? 'cleric' : 'mage', level,
-    traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
-    name: 'Ed' + i, raceId: 'human', classId: peer ? 'mage' : 'warrior', level: peer ? level : 1 }))] });
+  });
+  it('follows a silver cord home across planes without a second slot', async () => {
+    const t = await road(false, 2, 17);
+    await prepare(t, 'astral_projection');
+    await press(t, 'project_astral(');
+    expect(t.where()).toBe('t__hillside');
+    expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+    await press(t, 'end_projection(');
+    expect(t.where()).toBe('t__green');
+    expect(t.world.related('silverCord')).toHaveLength(0);
+  });
+  it('pays on inscription and returns through a single-use token without draining the circle', async () => {
+    const t = await road(false, 1, 17);
+    await prepare(t, 'refuge');
+    await press(t, 'bind_refuge(');
+    await prepare(t, 'teleportation_circle');
+    await press(t, 'draw_circle(');
+    expect(storeOf(t).get(owner).state.ready![8]).toEqual([]);
+    await press(t, 'cross_circle(');
+    expect(t.where()).toBe('t__square');
+    await press(t, 'break_refuge(');
+    expect(t.where()).toBe('t__green');
+    await press(t, 'cross_circle(');
+    expect(t.where()).toBe('t__square');
+    expect(offered(t, 'break_refuge(')).toBeUndefined();
+  });
+  it('shuts the view when a friend enters a warded place', async () => {
+    for (const id of ['screen', 'mages_private_sanctum']) {
+      const t = await road(false, 1, 17);
+      await prepare(t, id, 'scrying');
+      await press(t, 'hide_from_scrying(');
+      await press(t, 'scry_briefly(');
+      expect(t.world.related('scrying')).toHaveLength(1);
+      t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
+      expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
+    }
+  });
+});
 
 describe('petitions in the world', () => {
   it('checks resistance only once over the storm and abandons it on another action', () => {
@@ -342,7 +341,7 @@ describe('travel by a prepared spell', () => {
     }
   });
   it('lands both lists at a visited open square on this plane for one slot', async () => {
-    for (const id of ['greater_teleport', 'greater_teleport_travel']) {
+    for (const id of ['greater_teleport', 'greater_teleport_travel', 'teleport', 'shadow_walk']) {
       const t = await road(id.endsWith('travel'));
       await prepare(t, id);
       const choices = t.journey.choices().map(c => c.command).filter(c => c?.startsWith(id + '('));
@@ -352,8 +351,9 @@ describe('travel by a prepared spell', () => {
       expect(t.where()).toBe('t__square');
       expect(t.campaign.events.at(-1)!.combat.filter(e => e.type === 'travel'))
         .toMatchObject([{ actor: owner, detail: 't__square' }]);
-      expect(storeOf(t).get(owner).state.ready![6]).toEqual([]);
-      expect(offered(t, id + '(')).toBeUndefined();
+      expect(storeOf(t).get(owner).state.ready![lookup(id).spell!.level - 1]).toEqual([]);
+      if (lookup(id).spell!.level === 7) { expect(offered(t, id + '(')).toBeUndefined(); }
+      else { expect(offered(t, id + '(')).toContain('t__green'); }
     }
   });
   it('keeps a sanctuary and spends the prayer on return', async () => {

@@ -101,14 +101,93 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Query consentsToView(g: group, c: group) means acquainted(g, c) and not hostile(g, c) and able(g)
     and (trusts(g, c) or willing(g, c)).
   Query seesThrough(c: group, g: group) means scrying(c, g) and watch(clock) < scryUntil(c, g)
-    and consentsToView(g, c).
+    and consentsToView(g, c) and not screened(g).
+  Relation watchedAura(group, place, member, ability) private.
+  Relation identifiedAura(group, place, member, ability) private.
+  Relation surveying(group, place, ability) private.
+  Measure surveyUntil(group, place, ability) private.
+  Query auraSight(a: ability) means not distinct(a, arcane_sight) or not distinct(a, greater_arcane_sight).
+  Action survey_magic(actor: group, caster: member, technique: ability, site: place) "Survey {site} with {technique} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and auraSight(technique) and canCast(caster, technique) and placedSpell(site, ?m, ?a)
+      and not surveying(actor, site, technique).
+    Resolve petition(technique, caster).
+    On success {
+      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
+    }
+    Result "The edges of the spell shine blue.".
+  }
+  Rule notice_aura heard at ?s when surveying(?c, ?s, arcane_sight) and placedSpell(?s, ?m, ?a)
+    and not watchedAura(?c, ?s, ?m, ?a) says "You see a magical aura at {?s}." {
+    Assert watchedAura(?c, ?s, ?m, ?a).
+  }
+  Rule name_aura heard at ?s when surveying(?c, ?s, greater_arcane_sight) and placedSpell(?s, ?m, ?a)
+    and not identifiedAura(?c, ?s, ?m, ?a) says "You recognise {?a} at {?s}." {
+    Assert identifiedAura(?c, ?s, ?m, ?a).
+  }
+  Rule leave_survey when surveying(?c, ?s, ?a) and (not at(?c, ?s) or watch(clock) >= surveyUntil(?c, ?s, ?a)) {
+    Retract surveying(?c, ?s, ?a). Set surveyUntil(?c, ?s, ?a) to 0.
+  }
+  Rule lose_aura when watchedAura(?c, ?s, ?m, ?a)
+    and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, arcane_sight)) {
+    Retract watchedAura(?c, ?s, ?m, ?a).
+  }
+  Rule lose_name when identifiedAura(?c, ?s, ?m, ?a)
+    and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, greater_arcane_sight)) {
+    Retract identifiedAura(?c, ?s, ?m, ?a).
+  }
+  Query eyeSpell(a: ability) means not distinct(a, prying_eyes) or not distinct(a, greater_prying_eyes).
+  Query eyeRoute(c: group, s: place, w: passage, d: place, a: ability) means connects(w, s, d)
+    and not barredFor(w, c) and not closed(d) and not chart(c, d)
+    and (visibleTo(w, c) or not distinct(a, greater_prying_eyes)).
+  Action send_eyes(actor: group, caster: member, technique: ability, site: place) "Scout from {site} with {technique} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and eyeSpell(technique) and canCast(caster, technique) and eyeRoute(actor, site, ?w, ?d, technique).
+    Resolve petition(technique, caster).
+    On success {
+      Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
+    }
+    Result "The eyes fan out.".
+  }
+  Rule eyes_report heard at ?s when surveying(?c, ?s, ?a) and eyeSpell(?a)
+    and eyeRoute(?c, ?s, ?w, ?d, ?a) says "A returning eye shows you {?d}." {
+    Assert charted(?c, ?d).
+  }
+  Query privacySpell(a: ability) means not distinct(a, screen) or not distinct(a, mages_private_sanctum).
+  Query screened(g: group) means at(g, ?p) and placedSpell(?p, ?m, ?a) and privacySpell(?a).
+  Action hide_from_scrying(actor: group, caster: member, technique: ability, site: place) "Shield {site} with {technique} ({caster})" {
+    Time 10 minutes.
+    Description "Prevent remote viewers from watching anyone here for one day.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and privacySpell(technique) and canCast(caster, technique) and not screened(actor).
+    Resolve petition(technique, caster).
+    On success {
+      Assert placedSpell(site, caster, technique).
+      Set spellUntil(site, caster, technique) to watch(clock) + 144.
+    }
+    Result "The air over {site} shimmers like glass.".
+  }
+  Action scry_briefly(actor: group, caster: member, person: group) "Scry on {person} ({caster})" {
+    Time 1 hour.
+    Description "Watch a willing friend for one watch after the ritual.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, scrying)
+      and consentsToView(person, actor) and distinct(actor, person) and not screened(person)
+      and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
+    Resolve petition(scrying, caster).
+    On success {
+      Assert scrying(actor, person). Set scryUntil(actor, person) to watch(clock) + 7.
+    }
+    Result "You catch a glimpse of {person}.".
+  }
   Query scryWith(a: ability) means not distinct(a, greater_scrying) or not distinct(a, greater_scrying_arcane)
     or not distinct(a, miracle) or not distinct(a, wish).
   Action scry_person(actor: group, caster: member, technique: ability, person: group) "Watch over {person} with {technique} ({caster})" {
     Description "See their location for an hour per level. Wish costs 5000 XP.".
     Time 1 minute.
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
-      and scryWith(technique) and consentsToView(person, actor) and distinct(actor, person)
+      and scryWith(technique) and consentsToView(person, actor) and not screened(person) and distinct(actor, person)
       and at(person, ?p) and not together(actor, person) and not scrying(actor, person).
     Resolve petition(technique, caster).
     On success {
@@ -170,6 +249,88 @@ Module world_canon "What every world holds before any adventure is in it, and wh
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(planar_gate_divine, caster, arrival).
     Result "The last of the company steps through. The gate shuts behind you.".
+  }
+  Relation silverCord(group, place) exclusive.
+  Action project_astral(actor: group, caster: member, site: place, arrival: place) "Project to {arrival} on a silver cord ({caster})" {
+    Time 30 minutes.
+    Description "Visit another plane with one companion per two levels. Return along the cord without a second spell.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, astral_projection)
+      and gateArrival(actor, site, arrival) and not silverCord(actor, ?origin)
+      and levelOf(caster) + 2 >= count(memberOf(?passenger, actor)) * 2
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve invoke(astral_projection, caster, arrival).
+    On success { Assert silverCord(actor, site). }
+    Result "A silver cord stretches back to {site}.".
+  }
+  Action end_projection(actor: group, site: place, arrival: place) "Follow the silver cord back to {arrival}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and silverCord(actor, arrival) and not closed(arrival)
+      and not escortHere(actor, site) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    On success { Retract silverCord(actor, arrival). Assert at(actor, arrival). }
+    Result "The cord draws you back to {arrival} and vanishes.".
+  }
+  Relation returnToken(member, place) exclusive.
+  Action bind_refuge(actor: group, caster: member, site: place) "Bind a Refuge token to {site} ({caster})" {
+    Time 1 minute.
+    Description "Store one return journey for the company, replacing any earlier token.".
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, refuge) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
+      and not returnToken(caster, site).
+    Resolve petition(refuge, caster).
+    On success { Assert returnToken(caster, site). }
+    Result "{caster} binds a token to {site}.".
+  }
+  Action break_refuge(actor: group, caster: member, site: place, arrival: place) "Break the Refuge token and return to {arrival} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and returnToken(caster, arrival) and distinct(site, arrival) and samePlane(site, arrival)
+      and not escortHere(actor, site) and not closed(arrival)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    On success { Retract returnToken(caster, arrival). Assert at(actor, arrival). }
+    Result "The token cracks. You stand at {arrival}.".
+  }
+  Relation circleExit(member, place, place) private.
+  Rule circle_closes when circleExit(?m, ?p, ?d) and not placedSpell(?p, ?m, teleportation_circle) {
+    Retract circleExit(?m, ?p, ?d).
+  }
+  Action draw_circle(actor: group, caster: member, arrival: place, site: place) "Draw a Teleportation Circle to {arrival} ({caster})" {
+    Time 10 minutes.
+    Description "Open a one-way passage for ten minutes per level.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and knownArrival(actor, site, arrival)
+      and canCast(caster, teleportation_circle) and not placedSpell(site, caster, teleportation_circle)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve petition(teleportation_circle, caster).
+    On success {
+      Assert placedSpell(site, caster, teleportation_circle). Assert circleExit(caster, site, arrival).
+      Set spellUntil(site, caster, teleportation_circle) to watch(clock) + levelOf(caster) + 1.
+    }
+    Result "A circle of silver dust opens onto {arrival}.".
+  }
+  Action cross_circle(actor: group, caster: member, site: place, arrival: place) "Step through the circle to {arrival} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and circleExit(caster, site, arrival)
+      and placedSpell(site, caster, teleportation_circle) and not closed(arrival) and not escortHere(actor, site)
+      and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    On success { Assert at(actor, arrival). }
+    Result "You step out at {arrival}.".
+  }
+  Action teleport(actor: group, caster: member, arrival: place, site: place) "Teleport to {arrival} ({caster})" {
+    Time 1 minute.
+    Description "Return to a visited square. One companion per three levels.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, teleport) and canCarryCompany(actor, caster, site) and knownArrival(actor, site, arrival)
+      and been(actor, arrival) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve invoke(teleport, caster, arrival).
+    Result "You reach {arrival}.".
+  }
+  Action shadow_walk(actor: group, caster: member, arrival: place, site: place) "Walk the shadows to {arrival} ({caster})" {
+    Time 1 hour.
+    Description "Take one companion per level along the shadow road.".
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and knownArrival(actor, site, arrival)
+      and canCast(caster, shadow_walk) and levelOf(caster) + 1 >= count(memberOf(?passenger, actor))
+      and not escortHere(actor, site) and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
+    Resolve invoke(shadow_walk, caster, arrival).
+    Result "You emerge at {arrival}.".
   }
   Action greater_teleport(actor: group, caster: member, arrival: place, site: place) "Have {caster} cast Greater Teleport to {arrival}" {
     Time 1 minute.

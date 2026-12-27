@@ -49,6 +49,7 @@ export interface Condition {
   // A ward answers a melee hit. A hand follows one opponent, keeping its caster's identity.
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
+  confined?: true; bindsSoul?: true;
   blocksDescriptor?: string; namedLimit?: true; stopsSpell?: string | string[] | number; spellSave?: number;
   // Base difficulty of concentrating to cast while held. The spell level adds to it.
   castingDC?: number | 'amount';
@@ -149,8 +150,9 @@ export interface Ability {
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
+    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; sustain?: number; onEntry?: true; zoneDuration?: number | Amount;
+    resistance?: boolean; sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;

@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { Effects } from '../src/effects';
+import { Battle } from '../src/arena';
+import { SpellModes } from '../src/rules/spell-modes';
+import { Targeting } from '../src/rules/targeting';
 import { Dispel } from '../src/rules/dispel';
 import { Canon } from '../src/canon/canon';
 import { SpellTurning } from '../src/spell-wards';
@@ -177,5 +181,137 @@ describe('shared spell properties', () => {
     expect(victim.statuses.map(s => s.id)).toContain('dazzled');
     expect(Dispel.conditions(victim.statuses, context, 'all')).toMatchObject([{ casterLevel: 17, id: 'srd_slowed' }]);
     expect(Content.ability('extend_spell__nightmare_arcane')).toBeUndefined();
+  });
+});
+
+describe('arcane confinement and shadow magic', () => {
+  it('offers every ninth-level reference title in its arcane school', () => {
+    for (const [key, spell] of Object.entries(SpellFidelity.spells)) {
+      if (spell.levels['Sor/Wiz'] !== 9) { continue; }
+      const book = Creation.spellbook('arcane', 9, spell.school, true);
+      expect(book.map(id => SpellFidelity.map[id]), key).toContain(key);
+    }
+  });
+  it('requires both a failed Will save and a successful bargain for planar service', () => {
+    for (const id of ['lesser_planar_binding', 'planar_binding', 'greater_planar_binding']) {
+      const outcomes = new Set<string>();
+      for (let i = 0; i < 64 && outcomes.size < 3; i++) {
+        const mage = { ...adept([id]), charisma: i % 2 ? 1 : 40 };
+        const { cast, context } = trial(mage, [foe()], 'binding' + i);
+        cast(id);
+        const saved = context.events.find(e => e.type === 'save')!.success;
+        const deal = context.events.find(e => e.type === 'check');
+        expect(!!deal).toBe(!saved);
+        expect(context.fighters.length).toBe(deal?.success ? 3 : 2);
+        expect(mage.slots![lookup(id).spell!.level - 1]).toBe(1);
+        outcomes.add(saved ? 'resisted' : deal!.success ? 'agreed' : 'refused');
+      }
+      expect(outcomes.size, id).toBe(3);
+    }
+  });
+  it('dismisses a timed summon and lends negative energy to an undead ally', () => {
+    const mage = adept(['dismissal', 'enervation']), friend = { ...foe('friend'), team: mage.team, traits: ['undead'] };
+    const enemy = { ...foe(), summonedRounds: 8, summoner: 'other' };
+    const { cast, context } = trial(mage, [friend, enemy]);
+    cast('enervation', friend.id);
+    expect(friend.statuses[0]?.id).toBe('lesser_negative_vigour');
+    cast('dismissal', enemy.id);
+    expect(context.events.some(e => e.type === 'dismiss' && e.target === enemy.id)).toBeTrue();
+  });
+  it('binds a fallen enemy and closes the raising target to its own party', () => {
+    const mage = adept(['soul_bind']), body = { ...foe('body'), hp: 0 }, other = foe();
+    const b = new Battle({ id: 'gem', combatants: [mage, body, other], abilities: Content.abilities }, 'gem');
+    const bind = b.legalCommands().find(c => c.ability === 'soul_bind')!;
+    expect(bind?.target).toBe(body.id);
+    const events = b.step(bind);
+    expect(events).toContainEqual(expect.objectContaining({ type: 'status', detail: 'soul_bound' }));
+    const dead = b.state.combatants.find(f => f.id === body.id)!;
+    expect(Targeting.candidates('dead ally', other, [dead])).toEqual([]);
+  });
+  it('keeps a lone caster from losing the battle by sequestering themselves', () => {
+    const b = new Battle({ id: 'alone', combatants: [adept(['sequester']), foe()], abilities: Content.abilities }, 'one');
+    expect(b.acting).toBe('mage');
+    expect(b.legalCommands().some(c => c.ability === 'sequester')).toBeFalse();
+  });
+  it('ends resistance without a death and lets Freedom rescue a captive while the fight lasts', () => {
+    for (const id of ['forcecage', 'resilient_sphere', 'telekinetic_sphere', 'imprisonment', 'temporal_stasis', 'binding',
+      'trap_the_soul']) {
+      const mage = { ...adept([id]), strength: 90 }, captive = foe(), defender = { ...adept(['freedom']),
+        id: 'priest', team: captive.team };
+      trial(mage, [captive]).cast(id, captive.id);
+      expect(Effects.modifiers(captive).untargetable, id).toBeTrue();
+      trial(defender, [captive]).cast('freedom', captive.id);
+      expect(captive.statuses, id).toHaveLength(0);
+    }
+    const b = new Battle({ id: 'cell', combatants: [adept(['forcecage']), foe()], abilities: Content.abilities }, 'cell');
+    b.step({ actor: 'mage', ability: 'forcecage', target: 'foe' });
+    expect(b.state.outcome).toBe('fighters');
+    expect(b.state.combatants.find(f => f.id === 'foe')!.hp).toBe(300);
+  });
+  it('checks disbelief once per shadow and witness and gives the ally only its share of health', () => {
+    for (const [id, percent] of [['shadow_conjuration', 20], ['greater_shadow_conjuration', 60], ['shades', 80]] as const) {
+      const mage = adept([id]), victim = foe('foe', 100), { cast, context } = trial(mage, [victim]);
+      cast(id);
+      const shade = context.fighters.at(-1)!;
+      expect(shade.shadow?.percent).toBe(percent);
+      const summon = 'summon_monster_' + (percent === 20 ? 'iii' : percent === 60 ? 'vi' : 'viii');
+      const real = trial(adept([summon]), [foe()]);
+      real.cast(summon);
+      const source = real.context.fighters.at(-1)!;
+      expect(shade.raceId).toBe(source.raceId);
+      expect(shade.maxHp).toBe(Math.max(1, Math.floor(source.maxHp * percent / 100)));
+      expect(shade.summonedRounds).toBe(17);
+      for (let i = 0; i < 2; i++) {
+        Effects.damage(victim, { type: 'fire', amount: 50, triggers: false }, { ...context, actor: shade });
+      }
+      expect(context.events.filter(e => e.type === 'save')).toHaveLength(1);
+      const damage = context.events.flatMap(e => e.type === 'damage' ? [e.amount] : []);
+      // A fixed blow isolates the fraction from the creature's own rolled bonus damage.
+      expect(damage).toHaveLength(2);
+      const plain = { ...foe('plain'), shadow: shade.shadow };
+      expect(Effects.damage(victim, { type: 'fire', amount: 50, triggers: false },
+        { ...context, actor: plain })).toBe(percent / 2);
+    }
+  });
+  it('gives Eyebite a new subject each round for one round per three levels', () => {
+    const mage = adept(['eyebite'], 12), targets = [foe('one'), foe('two')];
+    const { cast } = trial(mage, targets);
+    cast('eyebite', 'one');
+    expect(mage.channel?.remaining).toBe(3);
+    expect(() => cast('eyebite', 'one')).toThrow('Already targeted');
+    cast('eyebite', 'two');
+    expect(mage.channel?.remaining).toBe(2);
+    expect(mage.slots![5]).toBe(1);
+  });
+  it('resolves the compulsion, physical and illusion families against eligible subjects', () => {
+    for (const [id, status] of [['mislead', 'greater_invisible'], ['persistent_image', 'false_double'],
+      ['permanent_image', 'false_double'], ['project_image', 'false_double'], ['statue', 'stone_hide'],
+      ['sequester', 'sheltered_sleep']] as const) {
+      const mage = adept([id]);
+      trial(mage, [foe()]).cast(id);
+      expect(mage.statuses.map(s => s.id), id).toContain(status);
+    }
+    for (const [id, status] of [['mass_suggestion', 'calmed'], ['suggestion', 'calmed'], ['mind_fog', 'weakened_will'],
+      ['baleful_polymorph', 'small_animal'], ['polymorph_any_object', 'small_animal'], ['eyebite', 'sickened_gaze'],
+      ['reverse_gravity', 'inverted'], ['repulsion', 'rearward'], ['symbol_of_sleep', 'enchanted_slumber'],
+      ['symbol_of_pain', 'symbol_pain'], ['antipathy', 'fear'], ['sympathy', 'fascinated']] as const) {
+      const target = { ...foe(), alignment: 'neutral evil' as const };
+      trial(adept([id]), [target]).cast(id, target.id);
+      expect(target.statuses.map(s => s.id), id).toContain(status);
+    }
+  });
+  it('uses the illusion slot for both disbelief and the copied save', () => {
+    const spells = ['shadow_conjuration', 'greater_shadow_conjuration', 'shades', 'shadow_evocation',
+      'greater_shadow_evocation'];
+    for (const id of SpellModes.choices(spells)) {
+      expect(lookup(id)?.spell?.school, id).toBe('illusion');
+    }
+    for (const id of ['shadow_evocation', 'greater_shadow_evocation__fireball']) {
+      const victim = foe('foe', 100), { cast, context } = trial(adept([id.split('__')[0]!]), [victim]);
+      cast(id, victim.id);
+      const dc = 16 + lookup(id).spell!.level;
+      expect(context.events.flatMap(e => e.type === 'save' ? [e.difficulty] : [])).toEqual([dc, dc]);
+      expect(300 - victim.hp).toBeLessThanOrEqual(60 * lookup(id).spell!.shadow! / 100);
+    }
   });
 });

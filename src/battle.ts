@@ -1,4 +1,4 @@
-import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
+import { Targeting } from './rules/targeting'; import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { FightLease } from './fight-lease'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options';
@@ -455,8 +455,8 @@ export class Battle {
     const yielded = this.terms.yields
       && Morale.yielded(this.fighters, this.upright, { events: this.history, turn: this.turn });
     if (yielded) { this.finish(yielded, 'yielded'); return; }
-    const up = this.fighters.find(f => f.hp > 0);
-    if (up && this.fighters.some(f => f.hp > 0 && f.team !== up.team)) { return; }
+    const up = this.fighters.find(f => f.hp > 0 && !Targeting.confined(f));
+    if (up && this.fighters.some(f => f.hp > 0 && f.team !== up.team && !Targeting.confined(f))) { return; }
     this.finish(up?.team ?? 'draw', this.broke ? 'routed' : 'elimination');
   }
   private finish(outcome: Outcome, reason: Extract<CombatEvent, { type: 'end' }>['reason'], fled?: { actor: string; team: Team }) {

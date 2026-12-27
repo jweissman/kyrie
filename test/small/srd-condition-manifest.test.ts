@@ -16,8 +16,8 @@ describe('Conflict › Fights that cost', () => {
     // (OR-7738). Lesser False Life adds a temporary reserve for the caster. Two more with the SRD spider's venom,
     // which takes from Strength as the centipede's does from Dexterity (OR-10321). Mind Blank now has a hand entry,
     // alongside the two pattern stages, Prescience and negative vigour. Four auras share a guard. Two immunities, a
-    // feast and driving rain complete the nine new conditions.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(173);
+    // feast and driving rain complete the nine new conditions. Eight confinements and ten other arcane conditions.
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(191);
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'entangled')).toMatchObject({
       source: 'status:entangled', srd: [{ id: 'entangled', grade: 'divergent' }],
     });

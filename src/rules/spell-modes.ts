@@ -11,7 +11,12 @@ const calls: Readonly<Record<string, [string, number, number]>> = {
 };
 const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invisibility_greater', 'cone_of_cold',
   'chain_lightning', 'remove_curse_divine'];
+const evocations = ['magic_missile', 'lightning_bolt', 'scorching_ray', 'ice_storm'];
 const variants: Readonly<Record<string, string[]>> = {
+  shadow_evocation: evocations,
+  greater_shadow_evocation: [...evocations, 'fireball', 'chain_lightning', 'delayed_blast_fireball'],
+  shadow_conjuration: ['acid_splash'], greater_shadow_conjuration: ['acid_splash', 'summon_monster_iii'],
+  shades: ['acid_splash', 'summon_monster_iii', 'summon_monster_vi'],
   planar_gate: Object.keys(calls), planar_gate_divine: Object.keys(calls), limited_wish: lesser,
   wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance', 'horrid_wilting', 'banishment_divine'],
   miracle: [...lesser, 'heal', 'regenerate', 'destruction', 'finger_of_death', 'cure_critical_mass',
@@ -51,6 +56,16 @@ export class SpellModes {
     if (call && (call[2] === 1 ? call[1] > 2 * level : call[1] * call[2] > level)) { return 0; }
     return Math.floor((actor.experience! - floor) / price);
   }
+  private static shadow(base: ArenaAbility, copy: ArenaAbility, id: string): ArenaAbility | undefined {
+    const spell = base.spell!, summoning = copy.effects.every(e => e.kind === 'summon');
+    if (!copy.spell || copy.spell.level >= spell.level || copy.spell.tradition !== 'arcane'
+      || !summoning && !copy.effects.every(e => e.kind === 'damage')) { return; }
+    const difficulty = Amounts.of((10 + spell.level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC');
+    return { ...copy, id, name: base.name + ' · ' + copy.name, description: base.description,
+      spell: { ...spell, instantaneous: copy.spell.instantaneous, resistance: !summoning },
+      ...summoning ? {} : { resist: { kind: 'will', difficulty } },
+      effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save, difficulty } } : e) };
+  }
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
     const mode = forms[id];
     if (!mode || !Object.hasOwn(forms, id)) { return; }
@@ -70,6 +85,7 @@ export class SpellModes {
     const copy = AbilityIndex.find(all, mode.option);
     if (!copy?.spell || copy.world || copy.resist) { return; }
     const level = base.spell.level;
+    if (base.spell.shadow) { return this.shadow(base, copy, id); }
     // Miracle reaches cleric 8 and other lists 7. The wishes reach their own list one
     // level below the slot and other lists three levels below it.
     const same = copy.spell.tradition === base.spell.tradition;

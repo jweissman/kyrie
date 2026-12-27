@@ -1,3 +1,4 @@
+import { Fighting } from './rules/fighting';
 import { Lasting } from './rules/lasting';
 import { Effecting } from './rules/effecting';
 import { ItemCatalog } from './item-catalog';
@@ -40,6 +41,31 @@ export class Summoning {
     const { base, perLevels } = RuleConstants.combat.summons;
     return base + Math.floor(owner.level / perLevels);
   }
+  // The same witness disbelieves all further blows from this particular shadow.
+  static harm(target: Fighter, amount: number, context: EffectContext) {
+    const shadow = context.actor?.shadow;
+    if (!shadow || context.reflected || context.actor === target) { return amount; }
+    if (!Object.hasOwn(shadow.disbelief, target.id)) {
+      shadow.disbelief[target.id] = Effecting.given.save(target, 'will', shadow.difficulty, context);
+    }
+    const saved = shadow.disbelief[target.id];
+    return saved ? Math.floor(amount * shadow.percent / 100) : amount;
+  }
+  private static difficulty(owner: Fighter, context: EffectContext) {
+    const values = Effecting.given.context(owner, context.castingLevel);
+    return 10 + context.spellProfile!.level + Fighting.statMod(values.castingScore!) + (values.bonusSpellDC ?? 0);
+  }
+  // One service, fighting alongside the caller. Refusal spends the spell without adding a combatant.
+  private static agrees(owner: Fighter, called: Fighter, context: EffectContext) {
+    if (Effecting.given.save(called, 'will', this.difficulty(owner, context), context)) { return false; }
+    const dice = context.expressions!, die = dice.number('1d20');
+    const modifier = Fighting.statMod(Effecting.given.scores(owner).charisma), rolled = die + modifier;
+    const difficulty = dice.number('1d20') + Fighting.statMod(Effecting.given.scores(called).charisma);
+    const success = die !== 1 && rolled > difficulty;
+    context.events.push({ type: 'check', turn: context.turn, actor: owner.id, skill: 'bargain', stat: 'charisma',
+      die, modifier, rolled, difficulty, success });
+    return success;
+  }
   static call(effect: Summon, owner: Fighter, context: EffectContext) {
     const expressions = context.expressions!;
     const rounds = effect.duration === undefined ? undefined : Lasting.laid(effect.duration, expressions,
@@ -63,6 +89,13 @@ export class Summoning {
       const made = Summoning.made(species, id, owner, { context, level: effect.level });
       const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id,
         ...rounds ? { summonedRounds: rounds } : {} };
+      const spell = context.spellProfile;
+      if (spell?.bargain && !this.agrees(owner, creature, context)) { continue; }
+      if (spell?.shadow) {
+        creature.hp = creature.maxHp = Math.max(1, Math.floor(creature.maxHp * spell.shadow / 100));
+        creature.shadow = { percent: spell.shadow, disbelief: Object.create(null),
+          difficulty: this.difficulty(owner, context) };
+      }
       if (companion && !owner.companion) { owner.companion = { raceId: species, name: made.name }; }
       context.fighters.push(creature);
       context.events.push({ type: 'summon', turn: context.turn, actor: owner.id, target: id, detail: creature.name });

@@ -128,8 +128,8 @@ export class AbilityUse {
       : active.filter(e => AbilityUse.conditionMet(e, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
     const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
-    if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
-      && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
+    if (first && !ability.spell?.centered && effects.every((e, i) => !(i ? this.targets(e, targetId, expressions,
+      context) : first).length && !this.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
     if (!this.begin(ability, chosenId, context)) {
       Object.assign(context, { spell, spellCastId, spellProfile });
       context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
@@ -182,7 +182,8 @@ export class AbilityUse {
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
-      if (!success && !split && !SaveOutcome.independent(effect, landed[i + 1])) { break; }
+      if (!success && !split && !context.spellProfile?.onEntry
+        && !SaveOutcome.independent(effect, landed[i + 1])) { break; }
     }
   }
   private static resisted(options: { ability: ArenaAbility; effects: Effect[]; targetId: string;
@@ -256,15 +257,15 @@ export class AbilityUse {
     if (effect.kind === 'cast') { return CompoundEffects.cast(effect, target, options); }
     if (effect.kind === 'apply' && !StrikeMagic.canApply(effect, target, context, options.resisted)) { return false; }
     let took: 'full' | 'partial' = 'full';
-    const values = actor ? Effects.context(actor, context.castingLevel) : context.values ?? {};
     // A perk can make one ability hit harder (a thieves' guild's backstab).
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     const harder = actor && options.ability && harms ? Perks.abilityDamage(actor.traits, options.ability) : 1;
     // Never less than nothing (Expressions.harm): a cure by one of little Wisdom had thrown mid-fight (OR-10530).
     const dice = SpellTargets.dice(effect, target);
+    const values = actor ? Effects.context(actor, context.castingLevel) : context.values ?? {};
     const roll = dice ? Math.floor(expressions.harm(dice, values) * harder) : 0;
-    const rolled = Chain.amount(effect, roll, target, context);
-    let amount = rolled, landed = effect;
+    const rolled = Chain.amount(effect, roll, target, context), pct = options.resisted && context.spellProfile?.shadow;
+    let amount = pct ? Math.floor(rolled * pct / 100) : rolled, landed = effect;
     if (options.resisted && effect.onResist) {
       if (effect.onResist === 'negate') { return false; }
       if (effect.kind === 'apply') {
@@ -297,7 +298,7 @@ export class AbilityUse {
       const hit = context.events.slice(start).find(e => e.type === 'damage');
       if (hit?.type === 'damage' && hit.modifiers) { hit.modifiers.halfSave = true; hit.rolled = rolled; }
     }
-    return took;
+    return effect.kind === 'summon' && !context.events.slice(start).some(e => e.type === 'summon') ? false : took;
   }
   // Fighting.attack and Commands.handleAttack: the attack roll with the actor's weapon, its damage, and the hooks of
   // attacking (onAttack), hitting (onAttackHit) and being missed (onMissReceived). A spillover attack that kills

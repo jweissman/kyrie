@@ -97,6 +97,8 @@ export class FightOptions {
   // stands in, by the first foe there (see Positions).
   private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
     aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
+    if (ability.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).confined)
+      && !fighters.some(f => f !== actor && f.team === actor.team && f.hp > 0 && !Targeting.confined(f))) { return []; }
     if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }
     const { channel } = actor;
     if (channel?.spell === ability.id) { return aimed.filter(t => !channel.targets.includes(t.id)); }

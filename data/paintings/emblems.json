@@ -465,8 +465,10 @@
         "worn_held": [
           "disabled",
           "engulfed",
+          "inverted",
           "entangled",
           "paralyzed",
+          "stone_hide",
           "living_iron",
           "petrified",
           "calmed",
@@ -487,6 +489,7 @@
           "displaced",
           "mirror_images",
           "minor_figment",
+          "false_double",
           "major_figment",
           "fogged",
           "misted",
@@ -510,6 +513,13 @@
           "feebleminded",
           "distracted",
           "major_distracted",
+          "buried_alive",
+          "in_stasis",
+          "sealed_cage",
+          "force_sphere",
+          "floating_sphere",
+          "soul_bound",
+          "gem_prison",
           "mazed"
         ],
         "worn_marked": [
@@ -565,6 +575,7 @@
           "false_life",
           "borrowed_life",
           "lesser_false_life",
+          "lesser_negative_vigour",
           "negative_vigour",
           "major_false_life",
           "srd_agile",
@@ -612,6 +623,7 @@
           "enlarged",
           "grown_tall",
           "polymorphed",
+          "small_animal",
           "sheep_form",
           "shapechanged"
         ],
@@ -659,6 +671,9 @@
         "curse": [
           "cursed",
           "hexed",
+          "symbol_pain",
+          "weakened_will",
+          "sickened_gaze",
           "baned",
           "doom"
         ],
@@ -673,6 +688,9 @@
           "charming"
         ],
         "sleep": [
+          "bound_asleep",
+          "enchanted_slumber",
+          "sheltered_sleep",
           "asleep"
         ],
         "thunder": [

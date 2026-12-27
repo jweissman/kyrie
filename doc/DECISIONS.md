@@ -2953,6 +2953,12 @@ Review magic across traditions. Prefer small changes to shared rules that improv
 
 Source: asks/2026-12-27-shared-magic.md. Capability: I-play/spellcasting.feature.
 
+### DR-497 · Complete more of the arcane list · 2026-12-27 · active
+
+Prioritise missing upper-level magic on the Sorcerer/Wizard list. Record the limits of each playable adaptation.
+
+Source: asks/2026-12-27-upper-arcane.md. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

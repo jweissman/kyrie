@@ -188,6 +188,7 @@ export class SpellLines {
       case 'ally': return 'an ally';
       case 'allies': return 'every ally';
       case 'party': return 'the whole company';
+      case 'dead enemy': return 'a fallen foe';
       case 'dead ally': return `a fallen ${e.targetTrait ?? 'ally'}`;
       default: return 'everyone';
     }

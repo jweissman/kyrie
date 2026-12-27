@@ -25,7 +25,8 @@ const fight = (id: string, others: Fighter[], level?: number) => {
   const b = new Battle({ id: 'clouds', combatants: [mage, ...others],
     abilities: level ? [...Content.abilities, scroll] : Content.abilities }, 'swamp', 80);
   expect(b.acting).toBe('mage');
-  const command = b.legalCommands().find(c => c.ability === (level ? scroll.id : id) && c.target === 'foe');
+  const aim = lookup(id).spell?.centered ? 'mage' : 'foe';
+  const command = b.legalCommands().find(c => c.ability === (level ? scroll.id : id) && c.target === aim);
   expect(command, id).toBeDefined();
   b.step(command!);
   return b;
@@ -140,6 +141,20 @@ describe('spells that stay in a battle zone', () => {
     for (const change of [{ area: 'line' }, { spell: { ...fog.spell, zoneDuration: 0 } },
       { spell: { ...fog.spell, resistance: true } }, { effects: [{ kind: 'cast', ability: 'acid_fog', target: 'enemy' }] }]) {
       expect(() => SpellAreas.validate({ ...fog, ...change } as ArenaAbility)).toThrow('lingering burst');
+    }
+  });
+});
+
+describe('crossing a magical barrier', () => {
+  it('passes all seven colours in order with separate saves and a single resistance check', () => {
+    for (const id of ['prismatic_wall', 'prismatic_sphere']) {
+      const target = foe('foe', 100, 100);
+      target.dexterity = 70;
+      target.statuses.push({ id: 'resistant_to_spells', amount: 1, remaining: 6 });
+      const b = fight(id, [target]);
+      expect(b.record.filter(e => e.type === 'resist')).toHaveLength(1);
+      expect(b.record.filter(e => e.type === 'save')).toHaveLength(7);
+      expect(b.record.flatMap(e => e.type === 'damage' ? [e.amount] : [])).toEqual([10, 20, 40]);
     }
   });
 });

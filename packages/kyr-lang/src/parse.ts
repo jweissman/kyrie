@@ -5,7 +5,7 @@ import type { Change } from './module';
 
 // it: the thing, way or person the act names; here: the place it is done in (the effect language's world targets, L1:
 // doc/design/research-abilities-and-the-world-2026-11-26.md (archived: docs-prune-2026-12-28) §3.3).
-export type Target = 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy'
+export type Target = 'enemy' | 'ally' | 'self' | 'dead ally' | 'dead enemy' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy'
   | 'random enemies' | 'creature' | 'it' | 'here';
 export type Amount = { kind: 'literal'; value: number } | { kind: 'deem'; expression: string };
 export type Resource = 'gold' | 'experience' | 'mana' | 'slots' | 'uses';
@@ -83,8 +83,9 @@ export interface ArenaAbility {
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    school?: string; domain?: string; subschool?: string; sustain?: number;
-    resistance?: boolean; onEntry?: true; zoneDuration?: number | Amount };
+    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
+    resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

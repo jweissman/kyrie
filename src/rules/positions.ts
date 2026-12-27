@@ -81,7 +81,7 @@ export class Positions {
   // user.
   static aims(actor: Fighter, fighters: readonly Fighter[], ability: Pick<ArenaAbility, 'id' | 'effects' | 'area' | 'spell'>):
     Fighter[] {
-    if (!this.area(ability)) { return [actor]; }
+    if (!this.area(ability) || ability.spell?.centered) { return [actor]; }
     const foes = Targeting.candidates('enemy', actor, [...fighters]).filter(f => Targeting.reaches(actor, f));
     const seen = new Set<Zone>();
     if (ability.effects.some(e => e.group && 'hitPoints' in e.group) || this.area(ability) === 'line') { return foes; }

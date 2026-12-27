@@ -14,13 +14,18 @@ export class Targeting {
   // Force reaches from the Material Plane into the Ethereal, never the reverse.
   static ethereal(f: Fighter): boolean { return f.statuses.some(s => s.id === 'ethereal'); }
   static reaches(actor: Fighter, f: Fighter, effect?: Effect): boolean {
+    if (effect && this.confined(f) && effect.kind !== 'remove') { return false; }
     if (actor === f || (!actor.statuses.length && !f.statuses.length)) { return true; }
     const here = this.ethereal(actor), there = this.ethereal(f);
     return here === there || (there && effect?.kind === 'damage' && effect.damageType === 'force'
       && !!Effecting.given.modifiers(actor).seeInvisible);
   }
+  static bound(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.bindsSoul); }
+  // A sealed prisoner cannot keep the battle going alone. An ally can still lift the seal.
+  static confined(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.confined); }
   static reachable(effect: Effect, f: Fighter, actor?: Fighter) {
-    return (f.hp > 0 || effect.kind === 'revive') && (!actor || this.reaches(actor, f, effect));
+    if (this.confined(f) && effect.kind !== 'remove') { return false; }
+    return (f.hp > 0 || effect.kind === 'revive' || effect.target === 'dead enemy') && (!actor || this.reaches(actor, f, effect));
   }
   static candidates(target: Target, actor: Fighter, fighters: Fighter[]): Fighter[] {
     const own = Effecting.given.modifiers(actor);
@@ -35,7 +40,8 @@ export class Targeting {
     // Itself is itself, whatever it is under: looked for first, and no one else's conditions read.
     if (target === 'self') { return f.id === actor.id && f.hp !== 0; }
     const friend = (f.team === actor.team) !== !!own.changeAllegiance;
-    if (target === 'dead ally') { return f.hp === 0 && friend; }
+    if (target === 'dead enemy') { return f.hp === 0 && !friend && !this.bound(f); }
+    if (target === 'dead ally') { return f.hp === 0 && friend && !this.bound(f); }
     if (f.hp === 0) { return false; }
     // Whose side it is on is asked before what it is under, which takes the longer to read.
     const itself = f.id === actor.id;
@@ -46,6 +52,7 @@ export class Targeting {
     // every foe falls on them too.
     if (itself) { return true; }
     const its = Effecting.given.modifiers(f);
+    if (friend && this.confined(f)) { return true; }
     return !its.untargetable && !(target === 'enemy' && !own.seeInvisible && its.invisible);
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
@@ -134,6 +141,7 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    if (this.confined(fighter) && effect.kind !== 'remove') { return false; }
     if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
     if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
     // A mass infliction reserves its limited places for creatures it can help or hurt.
@@ -157,6 +165,6 @@ export class Targeting {
     if (effect.targetWithoutStatus !== undefined && (typeof effect.targetWithoutStatus !== 'string'
       || !Conditions.of(effect.targetWithoutStatus))) { throw new Error('Unknown excluded target status'); }
   }
-  private static readonly chosen: ReadonlySet<Target> = new Set(['enemy', 'ally', 'dead ally', 'creature']);
+  private static readonly chosen: ReadonlySet<Target> = new Set(['enemy', 'ally', 'dead ally', 'dead enemy', 'creature']);
   static selected(target: Target): boolean { return this.chosen.has(target); }
 }
