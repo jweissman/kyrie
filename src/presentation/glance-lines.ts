@@ -202,13 +202,19 @@ export class GlanceLines {
   // Which of a place's sentences a return recalls (OR-5444: the wanderer on s0 heard "A quay of grey stone, green with
   // weed…" fifteen times in 120 turns): the first, the first time it is come back to, and after that the next that
   // stands alone, in turn, as a detail noticed again (one that leans on the sentence before it, "Its pillars…", does
-  // not), by how many times the company has seen the line as it came; so that every client recalls the same.
+  // not; nor "Offerings of salt lie before it", which had stood with no altar told of: OR-12609), by how many times the
+  // company has seen the line as it came; so that every client recalls the same.
   static recalled(text: string, times: number): string {
-    const alone = this.sentences(text).flatMap((x, i) => i === 0 || !this.leaning.test(x) ? [i] : []);
+    const leans = (x: string) => this.leaning.test(x) || this.beside.test(x);
+    const alone = this.sentences(text).flatMap((x, i) => i === 0 || !leans(x) ? [i] : []);
     return SpeechTurns.part(text, alone[Math.max(0, times - 1) % Math.max(1, alone.length)] ?? 0);
   }
   private static readonly leaning = new RegExp('^(It|Its|It’s|They|Them|Their|He|She|His|Her|This|That|These|Those|Here'
     + '|Beyond|Below|Above|Behind|Inside|Under|Over|Past|Then|And|But|Or|Each|One|Both)\\b');
+  // One clause set by a thing it does not name ("The town climbs behind it"); of a clause that has, or is with, a thing
+  // of its own ("a well with a bucket beside it"), it may be said.
+  private static readonly beside = new RegExp('^(?!.*\\b(?:with|has|have|had)\\b)[^,;:]*\\b(?:before|behind|beside|beneath'
+    + '|under|over|above|below|round|around|on|in|at|from|to|by|through|against|of) (?:it|them)\\b', 'i');
   // In the dark, what its author wrote to be heard or felt in the dark here is told alone, not under "It is pitch
   // dark" (see sight): the place's telling as the narrator keeps it (Narrator.leaf), for every client that draws it
   // whole. A sound heard whatever the light (a deep's dwellers, heard from the next room) leaves the dark said.
@@ -317,8 +323,14 @@ export class GlanceLines {
     const looks = first && `${this.clause(first, last).replace(/[.!?]$/, '')}.`;
     if (!looks) { return { text: `${called}${what}.`, ...what ? {} : { bare: true } }; }
     const like = `${looks.charAt(0).toLowerCase()}${looks.slice(1)}`;
-    if (row.many) { return { text: named ? `${called}, each ${like}` : `${called}${what}. Each is ${like}` }; }
+    if (row.many) { return { text: named ? `${called}, each ${this.unnamed(like, last)}` : `${called}${what}. Each is ${like}` }; }
     return { text: warned ? looks : `${called}${what}. ${looks}` };
+  }
+  // Those just named by their kind are not called it again: "The centipedes are here, each a long, many-legged
+  // centipede" says long and many-legged (OR-12611).
+  private static unnamed(like: string, kind?: string): string {
+    const [, words] = new RegExp(`^an? ((?:[\\w-]+, )+[\\w-]+) ${kind}\\.$`, 'i').exec(like) ?? [];
+    return words ? `${words.replace(/, ([\w-]+)$/, ' and $1')}.` : like;
   }
   // A sentence's first clause, whole: a comma between the words before its noun does not end it. "The forgotten
   // centipedes are here, each a long." had cut "A long, many-legged centipede" at its first comma, and "Each is a
