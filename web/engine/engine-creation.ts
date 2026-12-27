@@ -86,8 +86,9 @@ export class EngineCreation {
     const flow = this.made(), at = flow.current();
     if (step === 'page') { this.turned = { at, n: this.turned.at === at ? this.turned.n + 1 : 1 }; return this.state(); }
     if (step === 'likeness') { CreationPortrait.next(flow); return this.state(); }
+    const shown = CreationPortrait.face(flow)?.id;
     flow.choose(step, value);
-    CreationPortrait.fitted(flow);
+    CreationPortrait.keep(flow, step, shown);
     if (flow.current() !== this.turned.at) { this.turned = { at: '', n: 0 }; }
     return this.state();
   }

@@ -171,9 +171,21 @@
 :root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text, .aside-aim-open,
   .aside-hex-name, .aside-map-of, .row-label) {
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
-/* Room for the hex's name and a few of its places before their words come, so that what is under them seldom moves. */
-:root[data-render="spectrum"] .aside-hex.told { font: 400 var(--zx-aside)/1.35 'Unscii', monospace; min-height: 6lh;
-  align-content: start; }
+/* The room of the hex's name, its drawing (ZxHex) and two lines under it, kept before it comes, so that nothing under
+   it moves. */
+:root[data-render="spectrum"] .aside-hex.told { font: 400 var(--zx-aside)/1.35 'Unscii', monospace;
+  min-height: calc(196px + 12px + 3lh); align-content: start; }
+.zx-hex { display: block; max-width: 100%; height: auto; fill: #D7D7D7; touch-action: pan-y; }
+.zx-hex :is(.edge, .ways) { fill: #9A9A9A; }
+.zx-hex .ground { fill: #000000; }
+.zx-hex .reach { fill: none; pointer-events: all; }
+.zx-hex .sign:not([data-been], [data-here]) > path:not(.pennant) { fill: #9A9A9A; }
+.zx-hex .sign[data-here] > .ground { fill: #D7D7D7; }
+.zx-hex .sign[data-here] > path { fill: #000000; }
+.zx-hex .sign[data-lit] > .ground { fill: #FFFFFF; }
+.zx-hex .sign[data-lit] > path { fill: #000000; }
+.zx-hex-said { min-height: 2lh; color: var(--dim); }
+.zx-hex-said span { display: block; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
 :root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);

@@ -35,7 +35,7 @@ describe('the hero page', () => {
     expect(HeroPage.of(t.screen)!.member).toBe(wenna!.id);
     expect(asked.hero.name).toBe('Odo');
     expect(asked.rows.map(r => [r.label, r.command])).toEqual([['Change gear and skills', `view:company:${odo!.id}`],
-      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Gather the company', `view:company:${odo!.id}#rehearsal`], ['Back', 'view:here']]);
+      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Rehearse a fight', `view:company:${odo!.id}#rehearsal`], ['Back', 'view:here']]);
     // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],

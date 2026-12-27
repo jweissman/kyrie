@@ -23,8 +23,10 @@
 :root[data-render="spectrum"], :root[data-render="spectrum"] body { background: #000000; }
 /* --zx-font (the face's size: eight of its pixels) and --zx-cell (a painting cell, two characters square) are the
    grid's, set by the frame (ZxGrids). */
+/* Clipped, never only hidden: the painting's bleed reaches a cell past the screen, and what is hidden may still be slid
+   by a focus or a row brought into view, which had drawn a strip of a portrait again under the console line (OR-12755). */
 .zx-app { --zx-ink: #D7D7D7; --zx-bright: #FFFFFF; --zx-paper: #000000; --zx-dim: #9A9A9A;
-  position: fixed; inset: 0; background: #000000; display: grid; place-items: center; overflow: hidden; }
+  position: fixed; inset: 0; background: #000000; display: grid; place-items: center; overflow: clip; }
 .zx { position: relative; overflow: visible; background: var(--zx-paper); color: var(--zx-ink);
   font-family: 'Unscii', monospace; font-size: var(--zx-font); line-height: 1; font-weight: 400;
   -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed; font-kerning: none; }

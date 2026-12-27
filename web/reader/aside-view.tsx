@@ -63,12 +63,12 @@ export class AsideView {
             <AsideView.Other m={m} draw={draw} /></li>)}
           {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} /></li>)}</ul>}
         </div>}
+        {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
+        {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         {shown.hex ? <div onClick={taken}><HexGlance.View app={app} hex={shown.hex} region={laid?.region}
           words={AsideView.words} told={AsideView.zx()} /></div>
           : play && !laid && app.state.frame!.screen.region?.land
             && <HexGlance.Awaited told={AsideView.zx()} mapped={PartyAside.awaits(app.state.frame!)} />}
-        {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
-        {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
       </AsideView.In>
     </>);

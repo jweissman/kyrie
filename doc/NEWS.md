@@ -287,6 +287,12 @@ unchanged: would a player willingly make a fifth expedition?
   owner's sitters, cut out of their ground and standing side by side as one picture: in a fight, over each one's sheet,
   and on the company's own page, in the Spectrum as well. Nobody else in the world wears a companion's face. On the last
   page of making a life, Another face gives you the next sitter who fits it (DR-487, OR-12616, OR-12617, OR-12619).
+- **An attack is answered by the people who saw it,** each by who they are, and every town's keepers keep something shut
+  that can be forced before them (OR-12680, OR-12681).
+- **What a careful reader stumbled on.** The side panel's pages open during the opening. A row that names a question asks
+  it. In the Spectrum the country about you is a small drawn map, under your aim and what is left to eat and to burn. A
+  ranger has a bow. The face you liked beside the names is the one you set out with (OR-12751 to OR-12756, OR-12535,
+  OR-12536).
 
 ## Next to land
 

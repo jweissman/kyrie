@@ -40,11 +40,25 @@ describe('another face for a life', () => {
     const flow = made('warrior', 'she');
     CreationPortrait.next(flow);
     const taken = shown(flow);
-    CreationPortrait.fitted(flow);
+    CreationPortrait.keep(flow, 'perk', taken);
     expect(shown(flow)).toBe(taken);
-    flow.choose('presenting', 'he'); CreationPortrait.fitted(flow);
+    flow.choose('presenting', 'he'); CreationPortrait.keep(flow, 'presenting', taken);
     expect(flow.member.likeness).toBeUndefined();
     expect(Likeness.sitter(shown(flow))!.sex).toBe('man');
+  });
+  it('stays the one shown beside the names whichever name is taken (the blind reader, OR-12535)', () => {
+    const flow = made('ranger', 'she'), first = shown(flow);
+    const moved = ['Mabel', 'Alma', 'Tilda', 'Ysolde', 'Bet'].filter(name => {
+      const other = made('ranger', 'she');
+      other.choose('name', name);
+      return shown(other) !== first;
+    });
+    expect(moved.length).toBeGreaterThan(0);
+    for (const name of moved) {
+      const before = shown(flow);
+      flow.choose('name', name); CreationPortrait.keep(flow, 'name', before);
+      expect([name, shown(flow)]).toEqual([name, first]);
+    }
   });
   it('is the face the company\'s page shows once it has set out', () => {
     const flow = made('cleric', 'she');

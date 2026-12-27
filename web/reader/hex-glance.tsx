@@ -6,6 +6,7 @@ import { BoardField } from './board-field';
 import { BoardModel } from './board/board-model';
 import { Guidance } from './guidance';
 import type { ReaderApp } from './reader-app';
+import { ZxHex } from './spectrum/zx-hex';
 import { Act } from './stage/act';
 
 // The hex the company is in, at a glance in the party's aside (OR-11253, OR-9204; the owner, 16 December: "the hex view
@@ -13,17 +14,18 @@ import { Act } from './stage/act';
 // framed on the one hex, with the places and ways the engine has in it (HexView), the company's portrait over where it
 // is and the pennant where the aim lies. An instrument and no lens (DR-409): it is looked at, a touch on a place says
 // its name, nothing on it goes anywhere, and the page's rows are as they were. Its name under it opens the map of the
-// land, once that is had. The Spectrum, whose map is its own page of words (ZxMap), and a browser that cannot draw the
-// board, have the engine's line in its place.
+// land, once that is had. The Spectrum draws it its own way (ZxHex); a browser that cannot draw the board has the
+// engine's line in its place.
 export class HexGlance {
-  // words: how the page's dress draws words; told: whether the hex is told in them alone.
+  // words: how the page's dress draws words; told: whether the dress is the Spectrum, whose own the drawing is.
   // region: the land it is framed on.
   static View({ app, hex, region, words, told }: { app: ReaderApp; hex: AsideHex; region?: RegionChart;
     words: (s: string) => string; told: boolean }) {
     const face = app.state.frame!.screen.party[0]?.face?.medium;
     if (told || !region?.land) {
       return <figure className="aside-hex told" data-hex={hex.drawn.id}><HexGlance.Name app={app} hex={hex} words={words} />
-        <p className="aside-hex-said">{words(hex.said)}</p></figure>;
+        {told ? <ZxHex.View key={hex.drawn.id} hex={hex} words={words} />
+          : <p className="aside-hex-said">{words(hex.said)}</p>}</figure>;
     }
     return <HexGlance.Land key={hex.drawn.id} app={app} hex={hex} region={region} face={face} />;
   }

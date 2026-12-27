@@ -1,6 +1,7 @@
 import type { Choice, Section } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
 import { RehearsalRows, type DreamPage } from '../presentation/rehearsal-view';
+import { HeroPage } from './hero-page';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { Surfaces } from '../presentation/surfaces';
@@ -119,7 +120,7 @@ export class SheetMenu {
         tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
       ...m.sheet ? [{ id: 'read', study: 'abilities' as const, label: 'Abilities and qualities', tone: 'member' as const, children: this.read(m) }] : [],
-      ...m.sheet && screen.party.some(p => p.hp > 0) ? [{ id: 'rehearsal', label: 'Gather the company',
+      ...m.sheet && screen.party.some(p => p.hp > 0) ? [{ id: 'rehearsal', label: HeroPage.rehearse,
         tone: 'company' as const, children: [] }] : [],
       ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
         says: aims.flatMap(n => this.aimed(n)), children: aims.flatMap(n => this.noted(n)) }] : []];

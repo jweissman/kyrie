@@ -37,7 +37,14 @@ export class CreationPortrait {
     const to = all[(at + 1) % (all.length || 1)];
     if (to) { flow.member.likeness = to; }
   }
-  static fitted(flow: CreationFlow): void {
+  // Whom the page has shown stays when only their name or trade is chosen (the blind reader liked the bow-woman beside
+  // the names, took one, and set out as a stranger: a face is drawn by name, OR-12535). shown is the face before.
+  private static readonly naming = new Set(['name', 'drawn', 'trade']);
+  static keep(flow: CreationFlow, step: string, shown?: string): void {
+    this.fitted(flow);
+    if (shown && this.naming.has(step) && this.faces(flow).includes(shown)) { flow.member.likeness = shown; }
+  }
+  private static fitted(flow: CreationFlow): void {
     const { likeness } = flow.member;
     if (likeness && !CreationPortrait.faces(flow).includes(likeness)) { delete flow.member.likeness; }
   }

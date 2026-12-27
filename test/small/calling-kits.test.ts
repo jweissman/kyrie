@@ -35,6 +35,17 @@ describe('a calling\'s first kit', () => {
       }
     }
   });
+  // Creation's card sells bow, spear and woodcraft; one with as much Strength as Dexterity set out with a sword and
+  // nothing to shoot (the blind reader's Naivara, OR-12756).
+  it('has a bow in every ranger\'s kit, one alone, of their own size, whatever is in the hand', () => {
+    for (const [raceId, bow] of [['human', 'shortbow'], ['goblin', 'shortbow/small']] as const) {
+      for (const weapon of ['longsword', 'spear', bow]) {
+        const { state } = content.createCreature(ItemCatalog.canon, `p_${raceId}`,
+          { raceId, classId: 'ranger', level: 1, weapon }, 'a');
+        expect((state.inventory ?? []).filter(i => i.definition.startsWith('shortbow')).map(i => i.definition)).toEqual([bow]);
+      }
+    }
+  });
   it('names only kinds the catalog has, or the canon refuses to load (CanonValidation: carries unknown item)', () => {
     for (const k of Object.values(Canon.classes)) {
       expect((k.startingGear ?? []).filter(g => !Canon.items[g])).toEqual([]);

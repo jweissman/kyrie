@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PartyAside, type Asided } from '../../src/creation/party-aside';
-import type { HexDrawn, RegionChart } from '../../src/presentation/screen-types';
+import type { HexDrawn, HexPlace, RegionChart } from '../../src/presentation/screen-types';
 import { BoardField } from '../../web/reader/board-field';
 import { BoardModel } from '../../web/reader/board/board-model';
 import { BoardNearView } from '../../web/reader/board/board-near';
@@ -12,6 +12,7 @@ import { HexGrid } from '../../web/reader/board/hex-grid';
 import { AsideView } from '../../web/reader/aside-view';
 import { HexGlance } from '../../web/reader/hex-glance';
 import { HexHeld } from '../../web/reader/hex-held';
+import { ZxHex } from '../../web/reader/spectrum/zx-hex';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The hex at a glance in the party's aside (OR-11253, OR-9204; DR-313: "the hex view map (one hex zoomed in) should
@@ -79,13 +80,37 @@ describe('the hex at a glance', () => {
     expect(aside({ surfaces: ['the_map'], dark: true }).hex).toMatchObject({ name: 'The fen about Hythe' });
     expect(aside({ surfaces: ['the_map'], dark: true }).hex!.opens).toBeUndefined();
   });
-  it('is told in the engine\'s words where it is not drawn, its name first', () => {
+  const words = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  it('is told in the engine\'s words where it cannot be drawn, its name first', () => {
     const line = 'Known hereabouts: Hythe (you are here); the long mound (your aim); the mill';
     expect(aside().hex!.said).toBe(line);
-    const zx = drawn(true);
-    expect(zx.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).toBe(`The fen about Hythe ${line}`);
+    const at = { app, hex: aside().hex!, told: false, words: (s: string) => s };
+    const plain = renderToStaticMarkup(createElement(HexGlance.View, at));
+    expect(words(plain)).toBe(`The fen about Hythe ${line}`);
+  });
+  // The Spectrum had told it in words alone, nineteen lines of them for a morning's country, and the company's own
+  // faces went out of the aside's window (blind run v3-13).
+  it('is drawn in the Spectrum\'s pixels, a sign for each place and the two that matter named under it', () => {
+    const zx = drawn(true), signs = [...zx.matchAll(/<g class="sign (\w+)" data-place="(\w+)"([^>]*)>/g)];
+    expect(words(zx)).toBe('The fen about Hythe Here: Hythe Your aim: the long mound');
+    expect(signs.map(([, kind, id]) => `${id} ${kind}`).sort()).toEqual(['barrow deep', 'fen open', 'hythe town', 'mill site']);
+    expect(zx.match(/data-here="true"/g)).toHaveLength(1);
+    expect(zx.match(/class="pennant"/g)).toHaveLength(1);
+    expect(zx).toContain(`aria-label="${aside().hex!.said}"`);
     expect(zx).not.toContain('<button');
     expect(drawn(true, { surfaces: ['the_map'] })).toMatch(/<button[^>]*view:map|<button[^>]*aside-map/);
+  });
+  it('lays no sign over another, each as near its own point as there is room', () => {
+    const at = (id: string, x: number, y: number): HexPlace => ({ id, name: id, kind: 'open', x, y });
+    const near = [at('stage', 0.17, 0.49), at('hut', 0.16, 0.49), at('shed', 0.173, 0.5),
+      { ...at('town', 0.5, 0.5), here: true as const }];
+    const laid = ZxHex.placed(near), { w, h } = ZxHex.size;
+    expect(laid[0]).toMatchObject({ place: { id: 'town' }, at: [w / 2, h / 2] });
+    const apart = ([a, b]: readonly [number, number], [c, d]: readonly [number, number]) =>
+      Math.max(Math.abs(a - c), Math.abs(b - d));
+    const far = laid.flatMap((a, i) => laid.slice(i + 1).map(b => apart(a.at, b.at)));
+    expect(Math.min(...far)).toBeGreaterThanOrEqual(9);
+    expect(laid.every(p => p.at.every((v, k) => v > 4 && v < [w, h][k]! - 4))).toBe(true);
   });
   it('keeps its room in the aside until the engine sends it, and goes with the frame of the place it was laid at', () => {
     const frame = { screen: { ...screen, hex: undefined, place: { id: 'hythe' } }, leaf: {} };

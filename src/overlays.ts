@@ -121,11 +121,14 @@ export class Overlays {
   // torch and pole, a thief's tools): those the item catalog has. Whoever sets out on the road carries a light, a
   // candle that weighs nothing (a ranger went down into a pitch-dark barrow with none, and found none to buy: the
   // cold evaluation); a torch too was a load that slowed a companion carrying weight-stones.
+  // A ranger's kit has a bow whatever is in the hand: creation's card sells bow, spear and woodcraft, and one with as
+  // much Strength as Dexterity had set out with a sword and nothing to shoot (the blind reader, OR-12756).
   static classGear(catalog: ItemCatalog, c: { raceId?: string; classId?: string; outfit?: 'own' }): string[] {
     if (!c.classId || c.outfit === 'own' || (c.raceId && catalog.isBody(c.raceId))) { return []; }
     const klass = Callings.of(Identities.given.resolve('classes', c.classId));
     const light = klass && klass.adventuring !== false ? ['candle'] : [];
-    return [...new Set([...klass?.startingGear ?? [], ...light])].filter(k => catalog.has(k));
+    return [...new Set([...klass?.startingGear ?? [], ...light])].map(k => ItemCatalog.wielded(c.raceId, k))
+      .filter(k => catalog.has(k));
   }
   // The weapons and armour a person might start with: Orsino draws them from the class's tables during creation, so
   // every candidate is declared and only the drawn ones are ever owned.

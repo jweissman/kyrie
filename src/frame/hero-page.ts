@@ -13,6 +13,9 @@ export class HeroPage {
   static readonly view = 'hero';
   static readonly change = 'hero:change';
   static readonly back = 'hero:back';
+  // By the act it leads to, on the sheet as here: "Gather the company" promised companions to one who had none
+  // (the blind reader, OR-12536).
+  static readonly rehearse = 'Rehearse a fight';
   static of(screen: Pick<Screen, 'party'>, member?: string): HeroAsked | undefined {
     const at = Math.max(0, screen.party.findIndex(m => m.id === member)), m = screen.party[at];
     const hero = m && Heroes.member(m), next = screen.party[(at + 1) % screen.party.length];
@@ -21,8 +24,7 @@ export class HeroPage {
       ...next && next.id !== m.id ? [{ id: `hero:${next.id}`, label: `Turn to ${next.name}`, note: next.line,
         tone: 'company' as const, command: `view:hero:${next.id}` }] : [],
       ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
-        label: screen.party.length > 1 ? 'Gather the company' : 'Rehearse a fight',
-        tone: 'company' as const, command: `view:company:${m.id}#rehearsal` }] : [],
+        label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#rehearsal` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.

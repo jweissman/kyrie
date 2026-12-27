@@ -1,0 +1,155 @@
+> look
+> look
+> shot
+> press #1
+> press #4
+> shot
+> look
+> press The Player
+> key Escape
+> shot
+> press New Game
+> shot
+> press Create a character
+> press A woman
+> press More
+> press More
+> press More
+> press The Ship
+> press More
+> press More
+> hold The Lantern
+> press Hero
+> press Aristocrat
+> press Prince
+> hold Hero
+> press More
+> press #2
+> press #3
+> hold Ranger
+> shot
+> hold Tilda
+> press More
+> press More
+> press More
+> press Changeling
+> press Keen-eyed
+> hold Far-seeing
+> shot
+> press More
+> press More
+> press More
+> press Another face
+> shot
+> press Another face
+> shot
+> press Set out
+> shot
+> press Go on
+> press Go on
+> press The party and your aim
+> shot
+> press See your aims
+> shot
+> press Tilda
+> shot
+> press Throw the dogs
+> press Go on
+> press What Tilda carries
+> press More
+> press Back
+> press Abilities
+> press Back
+> press Back to the scene
+> key Escape
+> shot
+> look
+> key d
+> press Take up this aim
+> key d
+> press To the landing
+> shot
+> press Ask where her goat went
+> press Take your leave
+> press Ways, things
+> press Next page
+> press Back
+> press To Ziven
+> press Talk to Ziven
+> press Something else
+> press Trade
+> press Buy
+> shot
+> key p
+> key p
+> key p
+> key p
+> key p
+> key o
+> key o
+> press Bandages
+> press Back
+> press Buy
+> press Ask what the matter is
+> press Ask what is in the old halls
+> press Ask Ziven to go on
+> press The party and your aim
+> press See your aims
+> press Follow Twelve coin
+> key Escape
+> press Gather the company
+> press Choose a remembered
+> press Back
+> press Back
+> press Back
+> press Back to the scene
+> press Something else
+> press Trade
+> press Buy
+> press A torch
+> press Something else
+> press Something else
+> press Something else
+> press Trade
+> press Buy
+> press A torch
+> press Back
+> press Take your leave
+> press To the landing
+> press To the clockmaker
+> shot
+> press People, things
+> press Talk to Ada
+> press Ask about the clock
+> press Take your leave
+> key d
+> press Work out
+> press To the fallen stones
+> shot
+> press Put an ear
+> press Down to the stair
+> shot
+> press Light a torch
+> shot
+> press Things and time
+> press Talk to Edwy
+> press Ask whether he would
+> press Ask Edwy to join
+> shot
+> press Ask where his brother
+> press Ask about his brother
+> press Take your leave
+> press Collect the bell
+> press Into the old halls
+> shot
+> press Gather up
+> press To the landing
+> press Ways, people
+> press Next page
+> press Back
+> press Back
+> press To sell the cantor
+> shot
+> press Ask Aiden after
+> press Put the bell
+> shot

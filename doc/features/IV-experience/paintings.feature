@@ -399,6 +399,12 @@ Feature: Paintings and portraits
     Status: closed (27 Dec, company-1227): a row of creation's last page, Another face, gives the next sitter who fits the life, and after the last its own again, on that page in both dresses. It is kept with the life that sets out (test/company-from-the-sitters.test.ts), and let go where the life is changed into one it does not fit. The terminal has no row for it, having no pictures
     When: M22-beta, Game
 
+  @OR-12534 @P3 @requirement
+  Scenario: The side panel's company stands together
+    Wanted: The panel beside play has each of the company in a row of their own, one large and the rest small, where a fight and the company's page have them standing together, cut out of their ground (DR-487). Acceptance: the panel shows the company as the one picture, each still pressed for their own page, hit points shown on the hurt alone, at 1280 and 390 | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
+    Status: open (27 Dec)
+    When: M22-gamma, Game
+
   @OR-12750 @P3 @requirement
   Scenario: A company that sleeps out is seen where it sleeps
     Wanted: Where the company makes camp or rests in the open, its figures are in the place's painting, by the fire's light where there is one. Acceptance: at 1280 the company stands or sits in the resting scene's own painting, over none of its words and hiding nothing that can be chosen; on a phone the painting stays as it is where there is no room for them | the lead, split from OR-12617 (asks/2026-12-27-the-company-from-the-sitters.md, DR-487)

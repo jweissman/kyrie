@@ -1,0 +1,6 @@
+revision: 7217340a
+address: http://127.0.0.1:18227/kyrie/ (main at 7217340a04 built as Pages builds it and served on this machine; built 2026-12-27T19:39:41.090Z)
+world: the page's own draw
+render: the page's own default
+viewport: 1280x800
+begun: 2026-12-27T19:40:56.841Z
