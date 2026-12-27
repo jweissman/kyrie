@@ -2750,6 +2750,18 @@ The lead's calls, which can be taken back (doc/design/dm-reach.md, the survey of
 
 Source: asks/2026-12-26-dm-reach.md. Adds to: DR-472, DR-473, DR-474. Capability: V-language/three-interfaces.feature.
 
+### DR-476 · The hosted table on Fly carries OpenAI's tunnel beside it, so ChatGPT plays there before any sign-in is built · 2026-12-26 · active
+
+"include some guidelines for how to test the productionized flow you designed on fly and what steps the agent would have to do and what I might need to do as a human operator".
+
+The lead's calls, which can be taken back (doc/design/hosted-table.md, "Trying it on Fly"):
+
+- **The tunnel first, OAuth after.** The Dockerfile's `hosted` target (fly.toml's) runs the service and, where a tunnel's id and key are set, OpenAI's tunnel client (fetched from its release, checked by digest) dialling out to it with the DM's bearer: the same way in as the tower's, with no issuer to stand up. OAuth (DR-474) stays the way in for anyone else; both can run at once. The default image is unchanged.
+- **Prepared, not opened.** The app, its volume and a DM bearer were made in the owner's organization and smoked over MCP, then the machine stopped; the tunnel's key is the owner's to set.
+- **Who does what:** the owner chooses the tunnel, sets its key and spending limit, and starts or stops the machine; an agent deploys from a reviewed commit, backs up rooms before a build changes, smokes every deploy and reads the logs; neither prints a secret or scales past one machine.
+
+Source: asks/2026-12-26-fly-trial.md. Adds to: DR-474. Capability: V-language/three-interfaces.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

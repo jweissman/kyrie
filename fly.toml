@@ -4,6 +4,8 @@ primary_region = "iad"
 
 [build]
   dockerfile = "Dockerfile"
+  # The service and, where CONTROL_PLANE_TUNNEL_ID and CONTROL_PLANE_API_KEY are set, the tunnel client beside it.
+  build-target = "hosted"
 
 [env]
   PORT = "3000"

@@ -43,6 +43,7 @@ The goal is play while the tower is off, as the first brick of a paid service. T
 | A new room's start | 4.8 to 9.2 s; its first command 0.5 to 0.7 s |
 | A command, through ChatGPT | server median 205 ms, engine median 123 ms; the 3.6 s median gap is the model's |
 | A kept room on disk | 2 to 4 MB, its country kept once apart from it (DR-467); one old whole-world save 20.8 MB |
+| On Fly (shared-cpu-1x, 2 GB, iad), 26 December | draw_country 0.64 s and a generated start 39 s in the service; a command 0.45 s; observe 1 ms; 684 to 728 MB with one generated room live |
 | A room read back after it was put down | not timed apart; test/hosted-table proves it plays on |
 
 The probe was one service with three rooms, a GC after each, on WSL. These numbers are not a gate. Before beta, a
@@ -53,11 +54,80 @@ deploy smoke measures them on the host (OR-12029).
 Fly, as configured: one shared-cpu machine with 2 GB, a volume at /data, `KYRIE_MAX_SESSIONS` and `KYRIE_MAX_RSS_MB`
 as the two ceilings. A VPS with Docker and Caddy would serve as well, but Fly's volume snapshots and the recovery
 drill in play-service.md are already written for Fly. The owner's commands are in play-service.md's "Lead's first
-deployment". They need the owner's Fly account and billing, so a builder never runs them.
+deployment". They need the owner's Fly account and billing; on 26 December the owner asked for the app to be
+prepared, and it was (below, "Trying it on Fly").
 
 Two ceilings, now meaning something: `KYRIE_MAX_SESSIONS` is the most rooms held in memory and, for each account,
 the most rooms it keeps. `KYRIE_MAX_RSS_MB` is the memory past which an idle room is put down before a new one is
 refused. A room in a fight is never put down, because it is saved only between commands.
+
+## Trying it on Fly: who does what
+
+**What stands (26 December).** The app `kyrie-private-play` in the owner's personal organization, in iad. It has an
+encrypted 1 GB volume `kyrie_data` and one shared-cpu-1x machine with 2 GB, built from branch dm-depth-1226 at the
+Dockerfile's `hosted` target. A DM bearer is set as `KYRIE_DM_TOKEN`; it is not in the repository, and the agent that
+prepared it holds it. Rotate it with `fly secrets set`. The machine is stopped, and an HTTPS request wakes it.
+Smoked there:
+- healthz and readyz answer 200.
+- An anonymous POST /mcp gets 401 with a Bearer challenge.
+- http redirects to https.
+- Over MCP: capabilities, draw_country with chosen adventures, a generated start, observe, available_actions, a
+  command, note, close_session, and list_sessions returning empty afterwards.
+
+There are two ways in.
+
+- **A. The tunnel, for tonight.** It needs no sign-in to be built. The `hosted` target runs OpenAI's tunnel client beside the service
+  (scripts/machine/hosted.ts) when `CONTROL_PLANE_TUNNEL_ID` and `CONTROL_PLANE_API_KEY` are set. The client dials
+  out, and ChatGPT reaches the table by the tunnel's id, as it reaches the tower. The tunnel carries the DM's bearer,
+  and the public /mcp stays behind it. If either process ends, both end, and Fly restarts the machine. A wrong key
+  therefore restarts it in a loop that its logs show.
+- **B. OAuth, for anyone else and the directory.** See play-service.md, "Connect clients". Both ways can run at once.
+
+**The owner's part, for A:**
+
+1. Choose the tunnel.
+   - The tower's tunnel needs nothing changed in ChatGPT, but stop the tower's tunnel client first. Two clients on
+     one tunnel id are untried.
+   - A second tunnel (platform.openai.com/settings/organization/tunnels) can be called "Kyrie (cloud)" and gets a
+     ChatGPT app of its own.
+2. From the owner's checkout, with tracing off, so the key is never echoed (strip quotes if .env quotes it):
+   ```sh
+   key=$(grep '^OPENAI_API_KEY_TUNNEL=' .env | cut -d= -f2-)
+   printf 'CONTROL_PLANE_API_KEY=%s\nCONTROL_PLANE_TUNNEL_ID=%s\n' "$key" tunnel_<id> \
+     | fly secrets import -a kyrie-private-play
+   ```
+   This sets them and restarts the machine with them. `fly logs -a kyrie-private-play` should show
+   `{"event":"tunnel",…}` and the client connecting.
+3. In ChatGPT, on the phone or the desktop, start a new chat, choose Kyrie and say "Let's start a campaign". The
+   tower's rooms are not on Fly; each table keeps its own disk.
+4. `fly machine stop <id> -a kyrie-private-play` turns it off, and `fly machine start` turns it on again.
+   - In tunnel mode nothing inbound wakes it.
+   - While it runs, it bills continuously; check Fly's pricing page.
+   - Set a spending limit on Fly's billing page.
+
+**The agent's part:**
+
+- **Deploy** from a worktree at the reviewed commit:
+  `fly deploy -a kyrie-private-play --remote-only --ha=false`. It builds on Fly's builder in about two minutes and
+  puts no load on the tower.
+- **Before a deploy that changes the build,** back up the rooms (play-service.md, "Recovery drill"). A room plays
+  only on the build that started it. After the deploy, a DM moves each room with `resume_session` and `acrossBuilds`.
+- **After every deploy, smoke it** until OR-12029 does this itself:
+  - healthz and readyz answer 200; an anonymous POST /mcp gets 401; http answers 301.
+  - With `KYRIE_URL` and `KYRIE_TOKEN` set, `bin/kyrie remote --mcp` runs, in order: capabilities, draw_country, a
+    start_session, observe, available_actions, a command, then close_session on the smoke room.
+  - Record each tool's `serviceMs` from `fly logs` in this page's table.
+- **Once the owner sets the tunnel's secrets,** read the logs for the client's connection, and report what they show.
+- **Never** print a secret, scale past one machine (the rooms are files), or log bodies or headers.
+
+**The owner's part, for B, later:**
+
+1. Set up an issuer (AuthKit or another), with ChatGPT's callback, the `kyrie:play` scope and the owner's subject.
+2. Import `KYRIE_MCP_RESOURCE=https://kyrie-private-play.fly.dev/mcp`, `KYRIE_OAUTH_ISSUER`, `KYRIE_OAUTH_JWKS` and
+   `KYRIE_OAUTH_OWNER` with `fly secrets import`. Add `KYRIE_OAUTH_PLAYERS` for friends.
+3. The agent then verifies the challenge's resource_metadata and the protected-resource document (play-service.md,
+   step 3).
+4. In ChatGPT, create an app with that URL and OAuth.
 
 ## Accounts
 
