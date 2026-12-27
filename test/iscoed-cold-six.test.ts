@@ -45,7 +45,10 @@ describe('the golden route, after the sixth cold play', () => {
   it('talks in one step, and makes aims of what is found once it is found', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(BeforeRooms.set(journey.session)), at: (Said | undefined)[] = [];
-    for (const line of lines.slice(0, 39)) { const s = await r.ask(line); at.push('error' in s ? undefined : s); }
+    // The torch let burn out before the undercroft, as it had in the play: the rooms are two minutes apart, no longer
+    // ten (OR-12235), and she had come into it with light to see the flag by.
+    const played = [...lines.slice(0, 37), '{"act":"wait_hour"}', ...lines.slice(37, 39)];
+    for (const line of played) { const s = await r.ask(line); at.push('error' in s ? undefined : s); }
     const text = (n: number) => at[n - 1]!.scene.lines.join(' '), aims = (n: number) => at[n - 1]!.aims?.map(a => a.text)
       .join(' ') ?? '';
     expect(text(10)).not.toContain('someone else');
@@ -58,13 +61,13 @@ describe('the golden route, after the sixth cold play', () => {
     // (the engaged frame: no talk to him first), so the play's own talk_to (line 31) is no longer offered.
     expect(at[29]!.offer.primary.map(o => RunnerOffer.act(o))).toContain('region__s1_u_raiser_who');
     expect(text(34)).toContain('the warding line is left out');
-    expect(aims(38)).not.toContain('lettered');
-    expect(aims(38)).not.toContain('Something is under the floor');
-    expect(aims(39)).toContain('Something is under the floor');
+    expect(aims(39)).not.toContain('lettered');
+    expect(aims(39)).not.toContain('Something is under the floor');
+    expect(aims(40)).toContain('Something is under the floor');
     // And the letters are pressed only where they can be seen: not in the undercroft's pitch dark, once the candle is.
     const all = (n: number) => [...at[n - 1]!.offer.primary, ...at[n - 1]!.offer.rest].map(o => RunnerOffer.act(o));
-    expect(all(38)).not.toContain('region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
-    expect(all(39)).toContain('region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
+    expect(all(39)).not.toContain('region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
+    expect(all(40)).toContain('region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
     // CL-55: the receipt, then what is read in it, in its own capitals; not read out again on coming back; the body,
     // then what it says.
     const receipt = at[3]!.scene.lines;

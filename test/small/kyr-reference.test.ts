@@ -57,7 +57,7 @@ describe('Kyr\'s reference interpreter', () => {
     const wrong = (from: string, to: string) => KyrCommand.main(['check', 'door.kyr'], f => read(f).replace(from, to));
     const unknown = wrong('at(actor, cell) and holding', 'at(actor, cel) and holding');
     expect(unknown).toEqual({ status: 1, lines: [
-      'door.kyr:17:41: Invalid argument cel in at(actor, cel): no place of that name; the places are the cell, the yard'] });
+      'door.kyr:17:41: Invalid argument cel in at(actor, cel): no place of that name; the places are cell, yard'] });
     const parse = wrong('shut(door) and not locked', 'shut(door) not locked');
     expect(parse.status).toBe(1);
     expect(parse.lines[0]).toStartWith('door.kyr:22:45: Invalid Kyr module:');

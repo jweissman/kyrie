@@ -167,8 +167,9 @@ export class RunnerOffer {
   }
   // A fight that could be lost says so on its row, its odds and the help that can be had, as the page and the
   // terminal ask it before it is done (Grave): the runner had said only "danger" over a fight that killed (CL-52).
+  // So does a way in to fights that could be (Marks.ward).
   private static aside(o?: Glanced): Pick<Offered, 'aside'> {
-    const said = o?.marks.find(m => m.kind === 'fight' && m.ask)?.said;
+    const said = o?.marks.find(m => ['fight', 'lurks'].includes(m.kind) && m.ask)?.said;
     return said ? { aside: Typography.plain(`${said.charAt(0).toUpperCase()}${said.slice(1)}`) } : {};
   }
   // The rest by lens, in the order they are met (the one talked with first, CL-07), and flat in that order.

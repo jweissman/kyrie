@@ -3,6 +3,7 @@ import { CountryCache } from '../src/campaign/country-cache';
 import { PendingPlacements } from '../src/campaign/pending-placements';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
+import type { Message } from '../src/creation/protocol';
 import { PlayerView } from '../src/presentation/player-view';
 import type { PlaySession } from '../src/session/play-session';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -106,8 +107,8 @@ describe('the first page of a life in a1', () => {
     await up.yieldTo('wait_hour');
     expect([await taking, s.holding(), s.campaign.world.key(), told(s)]).toEqual([false, true, ...was]);
   }, 120000);
-  const hosted = async () => {
-    const s = await begun(), host = new EngineHost(() => undefined);
+  const hosted = async (post: (m: Message) => void = () => undefined) => {
+    const s = await begun(), host = new EngineHost(post);
     host.adopt(s);
     await later();
     expect([s.acting, done(s)]).toEqual([true, []]);
@@ -136,5 +137,18 @@ describe('the first page of a life in a1', () => {
       await later();
     } finally { EngineHost.keeps = false; }
     expect([read.length > 2, read.includes(true), done(s)]).toEqual([true, false, ['take-up']]);
+  }, 120000);
+  // The keep that had waited for them, let go by the press, went on as the next keep began them again: the page said
+  // that the game could not be kept, at the first word of a life (the contact sheets of 26 December, OR-12299).
+  it('keeps the game after such a press, and never says that it could not', async () => {
+    // The press answered well within the moment a new game waits before it is kept, as on a quick machine.
+    const said: string[] = [], { crossing } = EngineTakeUp; EngineHost.keeps = true; EngineTakeUp.crossing = 1000;
+    try {
+      const { s, host } = await hosted(m => { if (m.kind === 'saved' || m.kind === 'unkept') { said.push(m.kind); } });
+      await host.handle({ kind: 'perform', command: 'wait_hour' });
+      for (let i = 0; i < 400 && !said.includes('saved'); i++) { await Bun.sleep(25); }
+      expect([[...new Set(said)], done(s)]).toEqual([['saved'], ['wait_hour', 'take-up']]);
+      await host.letGo();
+    } finally { EngineHost.keeps = false; EngineTakeUp.crossing = crossing; }
   }, 120000);
 });

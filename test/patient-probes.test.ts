@@ -121,7 +121,7 @@ describe('The Patient Star probes', () => {
     expect(await Probe.act(s, 'Wait a while')).not.toContain('the granary bell rings once');
     let error = '';
     try { await Probe.start('knows-assert'); } catch (e) { error = (e as Error).message; }
-    expect(error).toMatch(/^Rule put_together cannot change .* discovery knowledge \(a rule teaches what it says/);
+    expect(error).toMatch(/site\.kyr:9: Rule put_together cannot change .* knowledge \(a rule teaches what it says/);
   }, 60000);
 
   // A law among a module's rules is the module's own (the architecture review's A7), and a kind it declares is the

@@ -432,7 +432,7 @@ export class EngineHost {
       if (!at) { this.rest(); return; }
       // A world new to keep is keyed first, a part at a time, an act pressed meanwhile answered between (WorldKeying).
       const checkpoint = await this.worlds.standing(session, () => this.session === session && game === this.game
-        && !this.turn && this.busy !== game);
+        && !this.turn && this.busy !== game, () => this.up.under);
       at = session.keeping(this.bound);
       if (!checkpoint || !at) { return; }
       // Marked kept before it is packed: a second keep asked meanwhile (a followed aim's) finds nothing to keep.

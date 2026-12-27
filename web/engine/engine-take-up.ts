@@ -159,7 +159,7 @@ export class EngineTakeUp {
     const charged = session.charging('background'), first = session.first();
     this.yielding = this.givenUp = false;
     const taking: Promise<boolean> = this.taking = session.soon(() => this.asks(first))
-      .then(() => this.warmed(session), () => !(this.givenUp = true))
+      .then(() => this.warmed(session), () => { this.givenUp = this.yielding; return false; })
       .finally(() => { if (this.taking === taking) { this.taking = undefined; } charged(); });
     return taking;
   }
@@ -198,7 +198,15 @@ export class EngineTakeUp {
     const fresh = session !== this.cleared && !session?.transcript.steps.some(s => !CommandCarrier.taking(s.command));
     this.cleared = session;
     await this.first(session); await this.heard(fresh ? EngineTakeUp.crossing : 0);
-    for (let act = acting(); act; act = acting()) { await act; await this.first(session); await this.heard(); }
+    for (let act = acting() || this.left(host); act; act = acting() || this.left(host)) {
+      await act; await this.first(host.played); await this.heard();
+    }
+  }
+  // What a keep waits for besides a press: what is being taken up, or was given up for a press now done and is to be
+  // taken up again. The press answered within the moment waited in `clear`, the keep had gone on in the midst of
+  // them, and the page said that the game could not be kept (OR-12299).
+  private left(host: { readonly played: PlaySession | undefined }): Promise<unknown> | boolean {
+    return this.taking ?? (this.givenUp && !this.still && !!host.played?.holding());
   }
   private cleared?: PlaySession;
   // A turn of the worker's loop, for a press made during a long step to be heard before the next; over at once
@@ -208,7 +216,7 @@ export class EngineTakeUp {
   }
   private wakes: (() => void)[] = [];
   private wake() { for (const go of this.wakes.splice(0)) { go(); } }
-  static readonly crossing = 50;
+  static crossing = 50;
   // What the world held through the first frame, taken up now where nothing holds it off (EngineHost.saving); and
   // whatever is being taken up already, waited for.
   first(session: PlaySession | undefined): Promise<unknown> {

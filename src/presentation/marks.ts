@@ -53,7 +53,7 @@ export class Marks {
     const exposed = !!act?.until && !!c.grave;
     if (c.grave && !exposed && c.grave !== ChoiceList.oneWay) { marks.push({ kind: 'grave', said: c.grave, ask: true }); }
     if (exposed) { marks.push({ kind: 'exposed', said: c.grave! }); }
-    const fight = this.fight(c, s, here, act) ?? (exit?.warded && c.command ? this.ward : undefined);
+    const fight = this.fight(c, s, here, act);
     if (fight) { marks.push(fight); }
     // A risk is asked about before it is taken, as what cannot be undone is: a wrong word on a speaking door, chosen
     // for something else, had killed a company (the owner's play, 31 October).
@@ -66,7 +66,8 @@ export class Marks {
     if (c.note?.split(' · ').includes(ChoiceList.unexamined)) {
       marks.push({ kind: 'unlooked', said: 'Not looked at closely yet.' });
     }
-    if (exit && c.command && exit.lurks) { marks.push({ kind: 'lurks', said: 'Something lies in wait in there.' }); }
+    if (exit?.warded && c.command) { marks.push(this.ward); }
+    else if (exit && c.command && exit.lurks) { marks.push({ kind: 'lurks', said: 'Something lies in wait in there.' }); }
     else if (exit && c.command && this.heard(exit)) { marks.push({ kind: 'heard', said: Marks.sound }); }
     const warned = this.warned(c, s, here);
     if (warned) { marks.push(warned); }
@@ -76,11 +77,13 @@ export class Marks {
     return marks;
   }
   // Into a site no company like this one has any business in (ExitRow.warded), naming nothing that is in there: a
-  // danger, and asked before it is taken, as a fight that could be lost is.
+  // danger, and asked before it is taken, as a fight that could be lost is. It is no fight itself, only the way to
+  // some: an aim whose own way it is still leads by it, in gold and asking (Guarded.lairs), as into a lair. As a fight
+  // it had put the gold out, and the lost sister's aim led nowhere from the coast's culvert.
   // Made as it is asked for: made as this file is read, it asked for the list of choices before that was there, and the
   // page did not start.
   static get ward(): Mark {
-    return { kind: 'fight', danger: 'deadly', ask: true, brief: ChoiceList.chances.deadly,
+    return { kind: 'lurks', danger: 'deadly', ask: true, brief: ChoiceList.chances.deadly,
       said: 'By every sign, the first fights in there are more than you can take.' };
   }
   // A fight it begins, as the company reckons it: an attack on someone it could fight, or a challenge taken up. It is

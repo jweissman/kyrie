@@ -21,10 +21,13 @@ export class WorldKeying {
   // The game as it stands, in a world keyed: one new to keep keyed first, a part at a time, and the game then taken as
   // it stands once it is; none where it is no longer the host's to keep (mine: another game, a fight waiting, an act
   // under way, which keeps it when it ends).
-  async standing(session: PlaySession, mine: () => boolean): Promise<SessionCheckpoint | undefined> {
+  // under: what is being taken up as it is keyed, if anything, waited for: nothing is kept of a world half made.
+  async standing(session: PlaySession, mine: () => boolean, under: () => Promise<unknown> | undefined):
+    Promise<SessionCheckpoint | undefined> {
     const checkpoint = session.checkpoint(true);
     if (this.held && KeptGame.still(this.held, checkpoint)) { return checkpoint; }
     const keyed = await this.keyed(checkpoint);
+    for (let up = under(); up; up = under()) { await up; }
     if (!mine()) { return undefined; }
     if (this.held?.key !== keyed.key) { this.held = { ...keyed, kept: false }; }
     return session.checkpoint(true);
