@@ -54,6 +54,11 @@ export class Acquaintance implements Acquainted {
     const first = KnownWays.first(this.campaign, this.here, id => id !== this.here && step.has(id), { able: true });
     return first && first === CompanyRecall.of(this.campaign).came ? undefined : lead.next;
   }
+  // (Where the company knows the one it names to be, never where they went unseen: OR-880.)
+  step(): string | undefined {
+    const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
+    return next && !['barred', 'means', 'placed', 'route'].includes(lead.source) ? this.where(next) : undefined;
+  }
   lit(): string | undefined {
     const seen = CompanyLight.wanted(this.campaign, this.here);
     return seen && WayPast.light(this.campaign, this.here, seen);

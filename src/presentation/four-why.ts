@@ -34,8 +34,8 @@ export class FourWhys {
   // What stands in the way of the aim followed, and by which act on offer it is got past: the record's own words, for
   // an author.
   private static stands(at: Recourse): string {
-    const by = at.why === 'dear' ? this.dear(at) : ['held', 'within'].includes(at.why) ? this.met(at)
-      : this.asked(at);
+    const by = at.why === 'dear' ? this.dear(at) : at.why === 'unread' ? `wants ${at.needs!.join(' or ')}`
+      : ['held', 'within'].includes(at.why) ? this.met(at) : this.asked(at);
     return `> the aim's ${at.by} ${at.what} [${at.why}] ${by}`;
   }
   private static dear({ price }: Recourse): string {

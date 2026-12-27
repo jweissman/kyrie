@@ -302,7 +302,7 @@ export class AimAside {
     if (['barred', 'means', 'placed', 'route'].includes(lead.source) || !lead.next[0]) { return undefined; }
     // Where the company knows the one it names to be, never where they went unseen (OR-880).
     const to = CompanyRecall.where(campaign, lead.next[0]);
-    const def = Undertakings.followed(campaign), unread = to && def ? Unread.at(campaign, to, def) : undefined;
+    const unread = AimRecourses.unread(campaign, stand.here);
     if (unread) { return Unread.said(campaign, unread); }
     if (!to || to === stand.here) { return undefined; }
     const keeper = Guarded.beyond(campaign, to);
