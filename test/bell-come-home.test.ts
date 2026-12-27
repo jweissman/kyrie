@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { StandingTown as S } from '../support/standing-town';
-import { Tiny } from '../support/tiny';
-import { WaysShown } from '../support/ways-shown';
+import { StandingTown as S } from './support/standing-town';
+import { Tiny } from './support/tiny';
+import { WaysShown } from './support/ways-shown';
 
 // The shrine's bell found and brought home, one sequence from the press before it is found to a later day (OR-12640),
 // in four ways: the leader carries it or a companion does, and the tinker's account has been heard or never has. A

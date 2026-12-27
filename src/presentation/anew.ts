@@ -1,11 +1,10 @@
-import { PutQuestions } from 'kyr-lang';
 import { Telling } from '../narrative/telling';
 import type { Choice } from './choice-list';
 import { CompanyRecall } from './company-recall';
 import type { Why } from './glance-types';
 import { Keeper } from './keeper';
 import type { FrameRow, FrameRows, PlayerFrame } from './player-frame';
-import { Telling as Told, type Since } from './telling';
+import type { Since } from './telling';
 
 // Whoever here the company has spoken with before and who has something new for it (OR-12411): what they would say now
 // for something that has changed since, not said yet (Telling.changed: "'Did you see him? He killed another!'"), or a
@@ -46,16 +45,10 @@ export class Anew {
   }
   // Who would put a question were they spoken to now. One met before has not had it to put till now, or would have.
   private static puts(frame: PlayerFrame): string[] {
-    const { campaign } = frame, { world, playerActor: company } = campaign;
-    const here = new Set(frame.rows.flatMap(r => r.action.schema === 'talk_to' ? [r.action.bindings?.person ?? ''] : []));
-    if (!company || !here.size) { return []; }
-    return [...PutQuestions.by(campaign.module.rules ?? [])].filter(([who, rules]) => {
-      const spoken = here.has(who) && world.apply(PutQuestions.greeting(who, company));
-      const theirs = spoken ? rules.filter(r => spoken.test(r.when)) : [];
-      if (!spoken || !theirs.length) { return false; }
-      const met = CompanyRecall.of(campaign).talkedAt(who) !== undefined;
-      return met || theirs.some(r => Told.newly(spoken, r.when, this.changed(frame, who, 0)));
-    }).map(([who]) => who);
+    const { knowing } = frame, recall = CompanyRecall.of(frame.campaign);
+    return frame.rows.flatMap(r => r.action.schema === 'talk_to' ? [r.action.bindings?.person ?? ''] : [])
+      .filter(who => knowing.puts(who) && (recall.talkedAt(who) !== undefined
+        || knowing.puts(who, this.changed(frame, who, 0))));
   }
   private static asked(frame: PlayerFrame): [string, string][] {
     const [first, then]: [FrameRows[number][], FrameRows[number][]] = [[], []];

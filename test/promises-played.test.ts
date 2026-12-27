@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'bun:test';
-import making from '../../data/origins/making.json';
-import type { CreationChoice, Frame, Setting } from '../../src/creation/protocol';
-import { MenuTree } from '../../src/frame/menu-tree';
-import { ChoiceList } from '../../src/presentation/choice-list';
-import { CombatModel } from '../../src/ui/combat-model';
-import { WorldStart } from '../../src/world/world-start';
-import { Creation } from '../../web/engine/creation';
-import { EngineCreation } from '../../web/engine/engine-creation';
-import { Played } from '../support/played';
-import { Tiny } from '../support/tiny';
+import making from '../data/origins/making.json';
+import type { CreationChoice } from '../src/creation/creation-flow';
+import type { Frame, Setting } from '../src/creation/protocol';
+import { MenuTree } from '../src/frame/menu-tree';
+import { ChoiceList } from '../src/presentation/choice-list';
+import { CombatModel } from '../src/ui/combat-model';
+import { WorldStart } from '../src/world/world-start';
+import { Creation } from '../web/engine/creation';
+import { EngineCreation } from '../web/engine/engine-creation';
+import { Played } from './support/played';
+import { Tiny } from './support/tiny';
 
 // What one page promised, played to where another keeps it (OR-12641). A promise is made by one part of the game and
 // answered some presses later by another: a keeper's thanks by the night's beds, creation's last line by the first
@@ -63,7 +64,7 @@ class Outing {
   private static readonly passing = new Set(['at', 'stoodAt', 'been', 'tookWay', 'arrivedAt', 'lingered']);
   private seen(told: string, gained: boolean): void {
     const { t } = this, { glance } = t.look(), aim = t.campaign.following?.id;
-    this.pages.push({ at: t.where(), told, coin: t.screen.purse.coin, gained, ...aim ? { aim } : {},
+    this.pages.push({ at: t.where()!, told, coin: t.screen.purse.coin, gained, ...aim ? { aim } : {},
       ...glance.continuance && 'said' in glance.continuance ? { why: glance.continuance.said } : {} });
   }
 }
