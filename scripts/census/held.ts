@@ -1,3 +1,4 @@
+import { AimWaits } from '../../src/presentation/aim-waits';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -62,7 +63,14 @@ export class Held {
     const now = Undertaken.now(this.h.glanced);
     if (!now || this.tried.has(`follow:${now.id}`)) { return undefined; }
     this.tried.add(`follow:${now.id}`);
-    return now;
+    return this.waits(now.id) ? undefined : now;
+  }
+  // Whether an aim only waits, on no day that is to be reckoned (AimWaits.meanwhile): there is nothing to hold to.
+  // Eight lives of sixteen had held to a dead carter's burial, which wants the tenth level, for a third of all they
+  // walked (OR-12499). One that waits for a day or an hour is held to, since the page has the time to pass for it.
+  private waits(id: string): boolean {
+    const c = this.h.s.campaign, def = Undertakings.held(c).find(o => o.id === id);
+    return !!def && AimWaits.ahead(c, def) === AimWaits.meanwhile;
   }
   // What stands offered here to take up, of those not yet tried: a favour's answer, a question that gives work, an aim.
   private offered(): string | undefined {

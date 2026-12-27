@@ -72,7 +72,7 @@ export class WaysLed {
     // Nor a step toward a place the aim names while a way or a walk about the town goes straight to one it names: the
     // walk to the churchyard is the way to the crypt under it. From the shrine at Karir the page had led to the
     // landing, the first leg of the way round to the crypt, and at the landing nothing (the playtest of 7 November).
-    const direct = new Set([...screen.exits.map(e => e.destination.id), ...(screen.around ?? []).map(d => d.id)]);
+    const direct = new Set(AimRoute.direct(screen));
     const straight = [...aims.named].some(id => direct.has(id) && id !== here && !around.has(id) && !aims.idle.has(id));
     // Someone the aim names is gone to where the company has seen them (the merchant owed word of the nest, from the
     // nest: nothing had led back up toward him, round 7); never where it has not been, nor where they went (OR-880).

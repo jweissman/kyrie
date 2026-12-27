@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { AimRoute } from '../../src/presentation/aim-route';
 import { Tiny } from '../support/tiny';
 
 // The aim's own next step has a place among what the scene leads with, though dangers and the way back have taken the
@@ -33,4 +34,36 @@ describe('the aim\'s next step among dangers', () => {
     expect(led.filter(a => a.aspects.includes('danger') || a.why === 'retreat').length).toBeGreaterThanOrEqual(2);
     expect(led.filter(a => a.continues).map(a => a.label)).toEqual([expect.stringMatching(/^Search/)]);
   }, 60000);
+});
+
+// Two rooms down in a site, a room of it still unseen, the walk out stands whole beside the ways and has no reason of
+// its own. It had been taken for the way to the aim itself, so that the first step home was not looked for: at the
+// spring-head under Palelake a page said how far off the inn was, and by where, with nothing gold (kite's mage and
+// cleric, OR-12498).
+const springs = `
+  Place town "Glenwatch" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place inn "the inn" is room within town indoors.
+  Place drowned "Palelake" is site.
+  Place lake "the lake shore" is room outdoors.
+  Place hall "the pillared hall" is room within drowned indoors.
+  Place spring "the spring-head" is room within drowned indoors.
+  Place wheel "the wheel-room" is room within drowned indoors.
+  Passage door "the inn door" is door between green and inn.
+  Passage road "the lake road" is road between green and lake taking 2 hours.
+  Passage stair "the long stair" is path between lake and hall.
+  Passage arch "the arch" is path between hall and spring.
+  Passage ledge "the ledge" is path between hall and wheel.
+  Company party "You" of 1 at inn.
+  Goal false.`;
+
+describe('the way home from two rooms down', () => {
+  it('has its first step, the walk out whole beside it', async () => {
+    const t = await Tiny.start(springs, { horizon: [] });
+    for (const go of ['door,t__inn,t__green', 'road,t__green,t__lake', 'stair,t__lake,t__hall',
+      'arch,t__hall,t__spring']) { await t.perform(`go(party,t__${go})`); }
+    expect(t.screen.around?.filter(d => d.out).map(d => d.id)).toEqual(['t__lake']);
+    // What the aim names, and the shore, the first place outside on the way there.
+    expect(AimRoute.door(t.campaign, t.screen, new Set(['t__inn', 't__lake']))).toBe('exit:t__hall');
+  });
 });

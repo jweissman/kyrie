@@ -44,8 +44,7 @@ export class AimRoute {
     const here = screen.place.id;
     if (!named.size || !Itineraries.enclosed(campaign, here)) { return undefined; }
     // Not where a way or a walk from here goes to it itself (from the chandlery, the walk to the churchyard).
-    const direct = [...screen.exits.map(e => e.destination.id), ...(screen.around ?? []).map(d => d.id)];
-    if (direct.some(id => named.has(id))) { return undefined; }
+    if (this.direct(screen).some(id => named.has(id))) { return undefined; }
     const been = VisitedPlaces.of(campaign, campaign.playerActor!);
     for (const id of named) {
       // Someone it names is gone to where the company last saw them (Glen, at his forge in Brightford): never to where
@@ -57,6 +56,13 @@ export class AimRoute {
       if (out) { return out.to; }
     }
     return this.holding(campaign, screen, named);
+  }
+  // Where a way or a walk from here goes itself. Not the walk through a site's rooms or out of it, whole, which has no
+  // reason of its own and carries on a way led already (WalkRows): taken for the way itself, it had kept the first
+  // step from being led, and three rooms into the springs a page told how far the inn was, with nothing gold
+  // (OR-12498).
+  static direct(screen: Screen): string[] {
+    return [...screen.exits.map(e => e.destination.id), ...(screen.around ?? []).filter(d => !d.site).map(d => d.id)];
   }
   // Where no plan reaches what the aim names itself (a person's room not yet been to), the nearest town or site holding
   // it that the company knows a journey to, as the open country reads it (Glance.going), never its own: the plan's
