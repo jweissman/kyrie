@@ -178,6 +178,7 @@ Module world_roles "What people are at heart" {
   Action pay_last(actor: group, townkeeper: group, site: place) "Pay {townkeeper} three coin for the last one" {
     Speaker townkeeper.
     Called "Pay {townkeeper} for the damage" when knowsForced(townkeeper, actor, ?t).
+    Called "Pay {townkeeper} for the trouble" when witnessedAttack(townkeeper, actor, ?v).
     Requires able(actor) and at(actor, site) and at(townkeeper, site) and able(townkeeper) and soured(townkeeper, actor)
       and quantity(actor, gold) >= 3.
     Time 2 minutes.
@@ -248,9 +249,10 @@ Module world_roles "What people are at heart" {
   Query givesBed(g: group, c: group) means outmatched(g, c) and not steady(g) and letsBed(g) and not onTheHouse(g, c).
   Query givesPrice(g: group, c: group) means outmatched(g, c) and not steady(g) and not letsBed(g) and wares(g)
     and not haggledDown(g).
+  Query givesWay(g: group, c: group) means givesBed(g, c) or givesPrice(g, c).
   // What they say to it, by how they carry themselves.
   Relation forcedTell(manner, fact).
-  Entity forced_plain: fact "'That is in my keeping. You will have nothing here until it is paid for.'".
+  Entity forced_plain: fact "'That is in my keeping. Nothing here until it is paid for.'".
   Entity forced_proud: fact "'Under my nose! Nothing for you until it is paid for.'".
   Entity forced_grim: fact "'I had a key,' and nothing else until it is paid for.".
   Entity forced_cheerful: fact "'Well, that is one way! Three coin.'".
@@ -270,14 +272,10 @@ Module world_roles "What people are at heart" {
   Rule forced_heard when justLoud(?t, ?c) and company(?c) and bystander(?g, ?c) and carriesTo(?g, ?c) and not knowsForced(?g, ?c, ?t) {
     Assert knowsForced(?g, ?c, ?t).
   }
-  Rule forced_bed when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesBed(?o, ?c)
-    says "{?o} comes to look at {?t}, and at you, and backs away. 'Have a bed tonight. Put your purse up.'" {
-    Retract justForced(?t, ?c). Assert onTheHouse(?o, ?c). If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
-  }
-  Rule forced_price when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesPrice(?o, ?c)
-    says "{?o} comes to look at {?t}, and at you, and backs away. 'Whatever you need. A coin less.'" {
-    Retract justForced(?t, ?c). Assert haggledWith(?o, ?c). Assert haggledDown(?o).
-    If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
+  // One who gives way (backsDown), over a thing forced or a fight seen: a bed, or a coin off all they sell.
+  Relation backsDown(group, group) private.
+  Rule forced_yielded when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesWay(?o, ?c) {
+    Retract justForced(?t, ?c). Assert backsDown(?o, ?c).
   }
   Rule forced_refused when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and not refusesService(?o, ?c)
     and tellsForced(?o, ?w) says "{?o} comes to look at {?t}. {?w}" {
@@ -295,11 +293,88 @@ Module world_roles "What people are at heart" {
     and changeOf(?u, t) and needs(?u, lockwork) and keyholder(?o, t) and not keyholder(g, t)
     and capable(g, lockwork) and not capable(c, lockwork).
   Rule forced_shown when justForced(?t, ?c) and knowsNear(?g, ?c, ?t) and wouldShow(?g, ?c, ?t)
-    says "{?g} looks round at the noise. 'There is a quiet way. Ask me, and I will show you.'" {
+    says "{?g} looks round at the noise. 'There is a quieter way. I could show you.'" {
     Retract justForced(?t, ?c).
   }
   Rule forced_over when justForced(?t, ?c) { Retract justForced(?t, ?c). }
   Rule forced_quiet when justLoud(?t, ?c) { Retract justLoud(?t, ?c). }
+  // An attack before somebody (OR-12681), read off who saw whom fall on whom (conflict.kyr's witnessedAttack). Each who
+  // saw it answers it for themselves, once, by who they are: the same turn, or when the company is next before them, and
+  // one of them in a watch. What is kept is the attack and who has answered it, never a mood.
+  // - Robbers put down (robs), or what falls on anybody who comes by: they think the better of whoever did it, and give
+  //   a bed, or a coin off, where they have one to give.
+  // - The company set upon: they saw it, and think the better of it. It never closes a door.
+  // - One the fallen answered to, or who answered to them, will not deal with the company until it answers for them.
+  // - One it outmatches gives way, as over a thing forced; one who does not, and sells or lets a bed, will not deal with
+  //   it until the trouble is paid for.
+  // - And one who holds their ground, with no door to shut, goes and tells whoever the fallen answers to.
+  // A bout (yields) is nobody's business; and whoever does not care does nothing.
+  Relation answeredFight(group, group, group) private. Measure fightAnswered(group) private.
+  Query sawFight(g: group, c: group, v: group) means (witnessedAttack(g, c, v) or witnessedAttack(g, v, c)) and company(c)
+    and not answeredFight(g, c, v) and watch(clock) >= fightAnswered(c) and able(c) and not yields(v)
+    and peaceable(g) and bystander(g, c) and perceives(g, c).
+  Query tiedTo(g: group, v: group) means servesUnder(v, g) or servesUnder(g, v) or (serves(v, ?p) and serves(g, ?p)).
+  Query menaces(v: group, g: group) means (robs(v) or temperament(v, temper_savage) or temperament(v, temper_ambush))
+    and not tiedTo(g, v).
+  Query rid(v: group, g: group) means menaces(v, g) and (not able(v) or routed(v)).
+  // Struck by the company with nothing to excuse it, as this one sees it: a person, or a beast of theirs.
+  Query sawWrong(g: group, c: group, v: group) means sawFight(g, c, v) and witnessedAttack(g, c, v) and not menaces(v, g)
+    and (talks(v) or tiedTo(g, v)).
+  Rule fight_bed when sawFight(?g, ?c, ?v) and rid(?v, ?g) and letsBed(?g) and not onTheHouse(?g, ?c)
+    says "'That was well done,' says {?g}. 'Your bed is paid for.'" {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert onTheHouse(?g, ?c).
+    Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
+  Rule fight_price when sawFight(?g, ?c, ?v) and rid(?v, ?g) and not letsBed(?g) and wares(?g) and not haggledDown(?g)
+    says "'That was well done,' says {?g}. 'A coin off, for you.'" {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert haggledWith(?g, ?c). Assert haggledDown(?g).
+    Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
+  Rule fight_thanked when sawFight(?g, ?c, ?v) and rid(?v, ?g) says "{?g} has seen {?v} put down, and takes your hand." {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1.
+    Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
+  // Not one who came to the help of somebody the company had fallen on: the customs-men, for their reeve.
+  Rule fight_defended when sawFight(?g, ?c, ?v) and witnessedAttack(?g, ?v, ?c) and not tiedTo(?g, ?v)
+    and not (witnessedAttack(?g, ?c, ?w) and tiedTo(?v, ?w)) says "'I saw {?v} come at you,' says {?g}." {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1.
+    Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
+  Rule fight_mourned when sawWrong(?g, ?c, ?v) and tiedTo(?g, ?v) and not refusesService(?g, ?c)
+    says "'You struck {?v},' says {?g}. 'You will have nothing of me.'" {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert refusesService(?g, ?c).
+    If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
+  }
+  Rule fight_refused when sawWrong(?g, ?c, ?v) and (letsBed(?g) or wares(?g)) and (steady(?g) or not outmatched(?g, ?c))
+    and not refusesService(?g, ?c) says "'Not before my eyes,' says {?g}. 'Make it good.'" {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert refusesService(?g, ?c). Assert soured(?g, ?c).
+    If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
+  }
+  Rule fight_yielded when sawWrong(?g, ?c, ?v) and givesWay(?g, ?c) {
+    Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert backsDown(?g, ?c).
+  }
+  Rule fight_told when sawWrong(?g, ?c, ?v) and steady(?g) and not knowsYou(?g, ?c) and serves(?v, ?p) and able(?p)
+    and not together(?p, ?c) and not company(?p) and not refusesService(?p, ?c) and not answeredFight(?p, ?c, ?v)
+    says "{?g} has seen {?v} struck, and goes to tell {?p}." {
+    Assert answeredFight(?g, ?c, ?v). Assert answeredFight(?p, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1.
+    Assert refusesService(?p, ?c). If knowsYou(?p, ?c), Decrease standingWith(?p, ?c) by 1.
+  }
+  Rule fight_over when sawFight(?g, ?c, ?v) { Assert answeredFight(?g, ?c, ?v). }
+  Rule yielded_bed when backsDown(?g, ?c) and givesBed(?g, ?c) says "{?g} looks at you, and backs away. 'Have a bed tonight.'" {
+    Retract backsDown(?g, ?c). Assert onTheHouse(?g, ?c). If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
+  }
+  Rule yielded_price when backsDown(?g, ?c) and givesPrice(?g, ?c) says "{?g} looks at you, and backs away. 'Whatever you need. A coin less.'" {
+    Retract backsDown(?g, ?c). Assert haggledWith(?g, ?c). Assert haggledDown(?g). If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
+  }
+  // One the fallen answered to is answered to in coin, three times over the price of a broken thing.
+  Action answer_for(actor: group, person: group, hurt: group, site: place) "Answer to {person} for {hurt}" {
+    Speaker person.
+    Time 10 minutes.
+    Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and alert(person)
+      and refusesService(person, actor) and answeredFight(person, actor, hurt) and tiedTo(person, hurt) and quantity(actor, gold) >= 10.
+    On success { Decrease quantity(actor, gold) by 10. Increase quantity(person, gold) by 10. Retract refusesService(person, actor). }
+    Result "{person} takes the ten coin, and says no more of it.".
+  }
   Action show_quiet(actor: group, person: group, site: place) "Have {person} show you the quiet way" {
     Speaker person.
     Time 30 minutes.

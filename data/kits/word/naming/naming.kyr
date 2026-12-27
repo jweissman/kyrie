@@ -1,5 +1,6 @@
 Module kit_naming "What the place is called" {
-  Description "Knowing what people say of a placement, the company knows its name, told in the same words. The composer installs this where a kit's place is known by its look until a fact names it (see KitWord).".
+  // Knowing what people say of a placement, the company knows its name, told in the same words. The composer
+  // installs this where a kit's place is known by its look until a fact names it (see KitWord).
   Entity party: group "Your company".
   Entity word: fact "What people say of it".
   Entity name: fact "What the place is called".

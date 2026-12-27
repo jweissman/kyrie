@@ -20,7 +20,7 @@
     State kept "A plain chest stands at the foot of the bed, its lid worn smooth by other people's elbows.".
   }
   Initially Assert receptacle({t}_room_chest).
-  Topic {t}_room_rent with {t}_innkeeper "Ask {{t}_innkeeper} for {roomask}, by the week" when {!offered}not {t}_rented(actor) and quantity(actor, gold) >= {price} {
+  Topic {t}_room_rent with {t}_innkeeper "Ask {{t}_innkeeper} for {roomask}, by the week" when {!offered}not {t}_rented(actor) and not refusesService({t}_innkeeper, actor) and quantity(actor, gold) >= {price} {
     Says "{!terms}".
     On discuss { Decrease quantity(actor, gold) by {price}. Assert {t}_rented(actor). Assert keepsRoom(actor, {t}_room). Set {t}_rent_until(actor) to watch(clock) + 1008. }
   }
@@ -60,7 +60,7 @@
   // its rooms are and stand against are drawn by its kit (HouseKit).
   Entity {t}_house: homestead "{house}".
   Initially Assert keepsHome({t}_innkeeper, {t}_house). Initially Assert homeStands({t}_house, {t}).
-  Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not ownsHome(actor, {t}_house) and quantity(actor, gold) >= {homeprice} {
+  Topic {t}_home_buy with {t}_innkeeper "Ask {{t}_innkeeper} to sell you {roomask} outright" when {t}_rented(actor) and not refusesService({t}_innkeeper, actor) and not ownsHome(actor, {t}_house) and quantity(actor, gold) >= {homeprice} {
     Says "{!hometerms}".
     On discuss { Decrease quantity(actor, gold) by {homeprice}. Assert ownsHome(actor, {t}_house). Set {t}_rent_until(actor) to watch(clock) + 1000000. }
   }

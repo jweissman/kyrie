@@ -89,7 +89,7 @@ describe('a door forced before somebody', () => {
   });
   it('is made a lesson of by somebody who can open one quietly, to a company that cannot, for a day', async () => {
     const t = await Door.before(away('Class thief.'));
-    expect(Door.told(t)).toContain('There is a quiet way.');
+    expect(Door.told(t)).toContain('There is a quieter way.');
     expect(Door.rows(t)).toEqual(['show_quiet']);
     await t.perform(Door.row(t, 'show_quiet(')!);
     expect([Door.holds(t, 'capable', 'party', 'lockwork'), Door.rows(t)]).toEqual([true, []]);

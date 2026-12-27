@@ -1,5 +1,6 @@
 Module kit_lead "Where a placement is" {
-  Description "Known, what people say of a placement puts its place on the company's map. The composer installs this for each of a kit's hooks (see KitWord).".
+  // Known, what people say of a placement puts its place on the company's map. The composer installs this for each
+  // of a kit's hooks (see KitWord).
   Entity party: group "Your company".
   Entity word: fact "What people say of it".
   Place there "Where it is" is room.

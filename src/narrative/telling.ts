@@ -138,10 +138,11 @@ export class Telling {
   // followed by them, travelled with them or spoken to them; heard, where they have only greeted it, or come to be
   // known as they put in a word of their own (Thea from the fire, who had then said "A new face": OR-10824; and then
   // "Back again!", at the first word said to them: OR-11562). Someone met again is greeted as one met again (Hern, who
-  // had walked a day with the company, greeted it as a stranger: A Winter in Carth's friction 7).
+  // had walked a day with the company, greeted it as a stranger: A Winter in Carth's friction 7), and so is one who has
+  // said they will have nothing to do with it (the castellan, her door-ward cut down, had bid it be at home: OR-12681).
   private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
     const ties: Record<string, 'met' | 'heard'> = { following: 'met', travelsWith: 'met', addressed: 'met',
-      greeted: 'heard', acquainted: 'heard' }, whom = new Set(actors);
+      refusesService: 'met', greeted: 'heard', acquainted: 'heard' }, whom = new Set(actors);
     const before = campaign.history.filter(e => e !== event);
     const known = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
       && ties[c.name] && c.value === undefined && c.args.length === 2 && c.args[1] === company

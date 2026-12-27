@@ -269,6 +269,13 @@ export class Knowing {
     return !!here && w.module.queries.some(q => q.name === 'loose')
       && w.test(ModuleWriter.call('loose', item, actor, here));
   }
+  // Whether somebody else keeps a thing shut (the rules' keptShut): to force it is a wrong done them, found among the
+  // things here and never led with as the place's own offer (OR-12680).
+  static keptShut(campaign: CampaignView, thing: string | undefined): boolean {
+    const w = campaign.world;
+    return !!thing && w.module.queries.some(q => q.name === 'keptShut')
+      && w.test(ModuleWriter.call('keptShut', thing));
+  }
   // Whether one of the company is wearing it, or has it in hand.
   static worn(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;

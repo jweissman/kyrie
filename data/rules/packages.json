@@ -76,7 +76,8 @@
       "services": "onTheHouse, haggledDown: what a house gives whoever showed it what was wrong",
       "belongings": "valuable, worth, dealerPays: a find looked over",
       "exploring": "anyHurt: whether anyone has a hurt to see to",
-      "inhabitants": "outmatched: whether whoever saw a thing forced gives way"
+      "inhabitants": "outmatched, temperament, servesUnder: whether whoever saw a thing forced or a fight gives way, what falls on anybody, and whom the fallen answered to",
+      "conflict": "witnessedAttack, robs, routed, yields: a fight as those who saw it answer it"
     },
     "figments": {
       "probing": "looking, listening, prodding, pushing: the ways a figment is tried"
