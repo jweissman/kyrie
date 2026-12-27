@@ -27,6 +27,12 @@ describe('an adventure\'s spec, read', () => {
       value: 15, change: 'less' } });
     expect(spec.steps[4]).toEqual({ kind: 'mark', name: 'quantity', args: ['party', 'gold'] });
   });
+  // Both authors of the Straw King wrote a fact of their own to stand in for the die a world draws (OR-12778).
+  it('reads a figure made so, as a drawn die, apart from a fact made so', () => {
+    const own = ModuleParser.parse('Module y "y" { Spec s "a year" seed b { Given measure rider() = 2. Given met(tam). } }');
+    expect(own.specs![0]!.steps).toEqual([{ kind: 'given', name: 'rider', args: [], value: 2 },
+      { kind: 'given', name: 'met', args: ['tam'] }]);
+  });
   it('installs nothing into the module', () => {
     expect([m.entities.length, m.actions.length, m.rules?.length ?? 0]).toEqual([0, 0, 0]);
   });

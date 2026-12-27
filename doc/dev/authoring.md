@@ -336,11 +336,16 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
    one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
    A difficulty has one number, said once or said the same each time.
+   On a `>` line a bare label ends at its colon, and what follows is told as it is taken; a colon of the label's own
+   wants quotes, `> "Proclaim: the masks are off"`. What cannot be taken back is asked first, `[grave: That is one of
+   your three.]`. A few of something to spend, three decrees or three matches, is a kind the company holds, `(-1
+   decree)` by each act: it shows among their things, and an act it cannot pay for is not offered.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
 9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
    off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is
    theirs to put, and not the company's, is `> [id captain_who] [asks] Who you are`, put as they are spoken with; what
-   may be said to it is `> [answers captain_who] Say nothing`, one answer and no more.
+   may be said to it is `> [answers captain_who] Say nothing`, one answer and no more. A choice that takes time, or
+   whose `OTHERWISE:` does something, is an act with them, offered in the same talk.
 10. **Thing pages**: `THING egg: the egg, at loft`, then what is seen of it in each state, the first how it begins:
    `HALF FULL. …` is `(egg is half_full)` in an act and `[if egg is half_full]` in a guard. A state is a name of the
    module, so no person or place may have it too. A thing is moved as a person is, `(Assert at(egg, barn).)`, and is
@@ -720,6 +725,7 @@ Spec paid "the way down is shut until Malvane is paid" seed "halcyon-paid" {
 | `Coin 12.`, `Give lamp to party.` | the company's coin, or a thing, without the steps that would |
 | `Put party at cellar.` | someone set down somewhere |
 | `Given state(shuttle, free).` | a fact made so. A way or a rule that waits on it answers with the next press, not at once |
+| `Given measure wrongStone() = 3.` | a figure set, as a die drawn when the world was made |
 | `Mark page.`, `Mark hour(clock).` | keeps where the page, or a measure, stands for a claim after |
 
 | Claim | Holds when |

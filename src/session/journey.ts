@@ -330,6 +330,10 @@ export class Journey {
   assert(name: string, ...args: string[]) {
     this.campaign.commitWorld(this.campaign.world.apply([{ kind: 'assert', call: this.named(name, args) }]));
   }
+  // A measure made so: which way a die the world draws has fallen (Given measure weather() = 1.).
+  set(name: string, value: number, ...args: string[]) {
+    this.campaign.commitWorld(this.campaign.world.apply([{ kind: 'set', call: this.named(name, args), value: ModuleWriter.number(value) }]));
+  }
   put(who: string, place: string) {
     const world = this.campaign.world, at = this.named('at', [who, place]);
     this.campaign.commitWorld(world.apply([...world.related('at', at.args[0]!)

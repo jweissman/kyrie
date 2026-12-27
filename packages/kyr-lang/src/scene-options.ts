@@ -277,7 +277,7 @@ export class SceneOptions {
     const { head, at } = by, party: PageWhere = { ...at, who: 'party' }, r = this.read(option, at);
     const told = this.told(beats, party), acts = SceneActs.lower(told.acts, party, told.text);
     at.counts.inline += acts.kyr;
-    ScenePages.unspent([acts], at.file, 'a beat the page plays itself', true);
+    ScenePages.unspent([acts], at.file, 'a beat the page plays itself');
     const { link, line } = this.leads(undefined, beats) ?? option;
     const h: Head = { ...head, when: [...head.when, SceneHeads.said(condition, at.file, option.line), ...r.when],
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };

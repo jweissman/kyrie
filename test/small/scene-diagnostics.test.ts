@@ -138,13 +138,13 @@ describe('a scene script\'s diagnostics', () => {
     expect(said).toMatch(/^cellar\.scene:9:\d+: Invalid argument site in at\(party, site\)/);
     expect(said).not.toContain('parameter of a shared rule');
   });
-  // An act a talk or an event has no line for (`Time 3.`), refused at its line, never dropped (OR-8402).
-  it('refuses time spent in a talk or an event, which it had dropped unsaid', () => {
+  // An act an event has no line for (`Time 4.`), refused at its line, never dropped (OR-8402); a talk's choice that
+  // takes time is an act with them (OR-12777).
+  it('refuses time spent in an event, which it had dropped unsaid', () => {
     const cell = (page: string[]) => SceneLowering.texts([{ file: 'cellk.scene', text: ['---', 'id: cellk',
       'cast: moll (Moll)', '---', 'SCENE cellk at cell', '```kyr', 'Place cell "the cell" is room indoors.',
       '```', '*A cell.*', '* Wait', '    *Still.* (Time 2.)', ...page.length ? ['---', ...page] : []].join('\n') }], phrases);
-    expect(() => cell(['SCENE talk at cell with moll', '> Ask Moll', 'MOLL. Hm. (Time 3.)']))
-      .toThrow(/^cellk\.scene:15:\d+: \(Time 3\) is no act of a talk, which takes no time; what takes time is/);
+    expect(() => cell(['SCENE talk at cell with moll', '> Ask Moll', 'MOLL. Hm. (Time 3.)'])).not.toThrow();
     expect(() => cell(['EVENT bell at cell once when true', '*A bell.* (Time 4.)']))
       .toThrow(/^cellk\.scene:14:\d+: \(Time 4\) is no act of an EVENT page, which takes no time and puts no check\n/);
     expect(() => cell([])).not.toThrow();

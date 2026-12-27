@@ -41,6 +41,7 @@ export interface PageWhere extends SceneWhere {
   origins: Record<string, { file: string; line: number }>;
 }
 type Choice = Extract<Beat, { kind: 'choice' }>;
+type Chosen = { choice: Choice; beats: Beat[] };
 export class ScenePages {
   static lower(page: ScenePage, at: PageWhere): void {
     const head = SceneHeads.read(page, at.front, at), id = SceneNames.ident(page.id);
@@ -80,8 +81,8 @@ export class ScenePages {
   }
   private static quoted(text: string): string { return JSON.stringify(text); }
   // A choice's beats: the line's own (its told words and directions) and those after it, to the next choice.
-  private static choices(page: ScenePage): { choice: Choice; beats: Beat[] }[] {
-    const out: { choice: Choice; beats: Beat[] }[] = [];
+  private static choices(page: ScenePage): Chosen[] {
+    const out: Chosen[] = [];
     for (const b of page.beats) {
       if (b.kind === 'choice') {
         const told = b.told.charAt(0).toUpperCase() + b.told.slice(1);
@@ -92,6 +93,20 @@ export class ScenePages {
       } else if (out.length) { out.at(-1)!.beats.push(b); }
     }
     return out;
+  }
+  // Two choices of one page whose bare labels are cut alike at a colon (`> Proclaim: the masks are off`): one row, the
+  // second never to be pressed, what followed the colon told when it was taken (OR-12776). Refused at the second.
+  private static distinct(page: ScenePage, file: string): void {
+    const seen = new Map<string, Choice>();
+    for (const { choice } of this.choices(page)) {
+      const first = seen.get(choice.label);
+      if (first && first.told && choice.told && first.told !== choice.told) {
+        throw new Error(`${file}:${choice.line}: ${choice.label}: a second choice of this label (the first at line `
+          + `${first.line}); a bare label ends at its colon, and what follows is told as it is taken (put the whole in `
+          + `quotes, > "${choice.label}: ${choice.told}", or what is told on a line under it)`);
+      }
+      seen.set(choice.label, choice);
+    }
   }
   private static before(page: ScenePage): Beat[] {
     const i = page.beats.findIndex(b => b.kind === 'choice');
@@ -142,29 +157,32 @@ export class ScenePages {
     at.seams.push({ file: at.file, line: b.line, kind, text, wants });
   }
   private static situation(page: ScenePage, head: Head, at: PageWhere): void {
-    this.observes(page, head, at);
+    this.observes(page, head, at); this.distinct(page, at.file);
     const actor: PageWhere = { ...at, who: 'actor', here: 'site' }, taken = `${at.page}_taken`;
     // Played once (SITUATION … once), the predicament ends at its first choice; else each stands while it holds.
     if (head.once) { this.emit(at, page.line, SceneValues.relation(taken, ['group'])); }
-    for (const [i, { choice, beats }] of this.choices(page).entries()) {
-      const h = SceneHeads.guards(choice.guards, head, at.file, choice.line);
-      const o = this.outcome(beats, actor, choice.link);
-      if (head.once) { o.success.push(`Assert ${taken}(actor).`); }
-      const id = h.id ?? `${at.page}_${i + 1}`;
-      at.origins[id] = { file: at.file, line: choice.line };
-      const requires = ['able(actor)', 'company(actor)', 'at(actor, site)',
-        ...h.with ? [`at(${h.with}, site)`] : h.at ? [`at(actor, ${h.at})`] : [],
-        ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
-      // As values where all of it is (OR-8395): what it does, its predicament taken where it is played once.
-      const won = o.changes && head.once ? [...o.changes, SceneValues.fact(`Assert ${taken}(actor).`)!] : o.changes;
-      SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: requires, made: won });
-      // Done once where the choice says so; where the page does, its predicament taken holds it (taken).
-      this.emit(at, choice.line, SceneValues.action({ id, label: choice.label, once: h.once && !head.once, site: true,
-        requires, parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
-        success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {},
-        ...o.told.text ? { result: o.told.text } : {}, ...o.failed.text ? { otherwise: o.failed.text } : {},
-        ...won && o.failures ? { values: { success: won, failure: o.failures } } : {} }));
-    }
+    for (const [i, one] of this.choices(page).entries()) { this.act({ ...one, i }, head, actor); }
+  }
+  // One choice of a SITUATION as an act there; or of a talk, where it takes time or its failure does something (talk).
+  private static act({ choice, beats, i }: Chosen & { i: number }, head: Head, actor: PageWhere): void {
+    const taken = `${actor.page}_taken`;
+    const h = SceneHeads.guards(choice.guards, head, actor.file, choice.line);
+    const o = this.outcome(beats, actor, choice.link);
+    if (head.once) { o.success.push(`Assert ${taken}(actor).`); }
+    const id = h.id ?? `${actor.page}_${i + 1}`;
+    actor.origins[id] = { file: actor.file, line: choice.line };
+    const requires = ['able(actor)', 'company(actor)', 'at(actor, site)',
+      ...h.with ? [`at(${h.with}, site)`] : h.at ? [`at(actor, ${h.at})`] : [],
+      ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
+    // As values where all of it is (OR-8395): what it does, its predicament taken where it is played once.
+    const won = o.changes && head.once ? [...o.changes, SceneValues.fact(`Assert ${taken}(actor).`)!] : o.changes;
+    SceneLinks.shut(choice.link, actor, { line: choice.line, who: 'actor', held: requires, made: won });
+    // Done once where the choice says so; where the page does, its predicament taken holds it (taken).
+    this.emit(actor, choice.line, SceneValues.action({ id, label: choice.label, once: h.once && !head.once, site: true,
+      requires, parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
+      success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {}, ...h.grave ? { grave: h.grave } : {},
+      ...o.told.text ? { result: o.told.text } : {}, ...o.failed.text ? { otherwise: o.failed.text } : {},
+      ...won && o.failures ? { values: { success: won, failure: o.failures } } : {} }));
   }
   // The manners of a line only heard: from beyond a wall, a grate, a floor, out of sight.
   static readonly heard = /\b(through|overhead|above|below|beneath|far off|outside|beyond|off|unseen|in the dark)\b/i;
@@ -194,7 +212,7 @@ export class ScenePages {
     }
   }
   private static talk(page: ScenePage, head: Head, at: PageWhere): void {
-    this.unheard(page, at);
+    this.unheard(page, at); this.distinct(page, at.file);
     const actor: PageWhere = { ...at, who: 'actor' };
     for (const [i, { choice, beats }] of this.choices(page).entries()) {
       const q = this.question(choice.guards), h = SceneHeads.guards(q.guards, head, at.file, choice.line);
@@ -205,11 +223,16 @@ export class ScenePages {
         ...o.acts.needs];
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
-      this.unspent([o.acts], at.file, 'a talk');
-      // Nor what a failed answer would do: it is told, and a talk has no line that does it (OR-11750).
-      if (o.failure.length) {
-        throw new Error(`${at.file}:${choice.line}: ${choice.label}: what OTHERWISE: does is done nowhere in a talk, which `
-          + 'only tells it (put the check to a choice of a SITUATION)');
+      // What takes time, or does something where its check fails, is an act with them, offered as they are spoken with
+      // (OR-12777; refused before: OR-8402, OR-11750). A question of theirs is put, and answered, as words alone.
+      if (o.failure.length || o.acts.parts.some(part => !part.startsWith('Resolve'))) {
+        if (q.asks || q.answers) {
+          throw new Error(`${at.file}:${choice.line}: ${choice.label}: a question of theirs, and an answer to it, takes no `
+            + 'time and does nothing where a check fails (give the act a choice of its own)');
+        }
+        const guards = head.once ? [...choice.guards, 'once'] : choice.guards;
+        this.act({ choice: { ...choice, guards }, beats, i }, { ...head, with: withWho, once: false }, { ...actor, here: 'site' });
+        continue;
       }
       SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: when, made: o.changes });
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
@@ -217,7 +240,7 @@ export class ScenePages {
       this.emit(at, choice.line, SceneValues.topic({ id, with: withWho, label: choice.label,
         when, says: o.told.text || choice.label, discuss: o.success, resolve,
         ...o.changes ? { success: o.changes } : {}, ...h.once || q.asks ? { once: true } : {},
-        ...h.only ? { only: true } : {}, ...q.answers ? { answers: q.answers } : {},
+        ...h.only ? { only: true } : {}, ...h.grave ? { grave: h.grave } : {}, ...q.answers ? { answers: q.answers } : {},
         ...o.failed.text ? { otherwise: o.failed.text } : {} }));
     }
   }
@@ -252,14 +275,12 @@ export class ScenePages {
     return said ? `${said}: ` : '';
   }
   // A part an act gives (`Time 2.`, a phrase's `Resolve …`) where what holds it has no line for it: refused, never
-  // dropped, as it had been (OR-8402: `(Time 3.)` in a talk took no time and said nothing). A talk's choice puts a
-  // check (Resolve); nothing else here takes either.
-  static unspent(acts: readonly Lowered[], file: string, what: string, checkless = false): void {
-    const one = acts.find(a => a.parts.some(p => checkless || !p.startsWith('Resolve')));
-    const bad = one?.parts.find(p => checkless || !p.startsWith('Resolve'));
-    if (!one || !bad) { return; }
-    throw new Error(`${file}:${one.partAt ?? 1}: (${bad.replace(/\.$/, '')}) is no act of ${what}, which takes no time`
-      + `${checkless ? ' and puts no check' : what === 'a talk' ? '; what takes time is a choice of a SITUATION with them' : ''}`);
+  // dropped, as it had been (OR-8402: `(Time 3.)` said nothing and took no time).
+  static unspent(acts: readonly Lowered[], file: string, what: string): void {
+    const one = acts.find(a => a.parts.length);
+    if (!one) { return; }
+    throw new Error(`${file}:${one.partAt ?? 1}: (${one.parts[0]!.replace(/\.$/, '')}) is no act of ${what}, which takes `
+      + 'no time and puts no check');
   }
   private static firstSpeaker(beats: readonly Beat[], at: PageWhere): string | undefined {
     for (const b of beats) {
@@ -279,7 +300,7 @@ export class ScenePages {
     this.emit(at, page.line, SceneValues.measure(`${at.page}_beat`, []));
     if (opening) {
       const o = this.outcome(turns[0]!, party);
-      this.unspent([o.acts], at.file, 'a talk\'s opening', true);
+      this.unspent([o.acts], at.file, 'a talk\'s opening');
       // A talk's opening, as values where all it does is (OR-8396): its beat set on, and what its lines do.
       const first = SceneValues.set(`${at.page}_beat`, [], 1), heard = head.at ? `heard at ${head.at}` : head.heard;
       this.emit(at, page.line, SceneValues.told({ id: at.page, ...heard ? { heard } : {}, once: false,
@@ -296,7 +317,7 @@ export class ScenePages {
       at.origins[`${at.page}_${i + 1}`] = { file: at.file, line: line.line };
       const o = this.outcome(answer, { ...at, who: 'actor' }), silent = line.words === '...' || line.words === '…';
       const own = line.acts.length ? SceneActs.lower(line.acts, { ...at, who: 'actor' }, '') : undefined;
-      this.unspent([o.acts, ...own ? [own] : []], at.file, 'a turn of talk', true);
+      this.unspent([o.acts, ...own ? [own] : []], at.file, 'a turn of talk');
       const when = [...where, ...this.conditions(head, at, 'party'), ...o.acts.needs, `${beat} == ${base + i}`];
       // As values, where all it does is (OR-8393): the turn's beat set on, its answer's changes, the player's own acts.
       const next = SceneValues.set(`${at.page}_beat`, [], base + i + 1);
@@ -309,7 +330,7 @@ export class ScenePages {
   }
   private static event(page: ScenePage, head: Head, at: PageWhere): void {
     const party: PageWhere = { ...at, who: 'party' }, o = this.outcome(page.beats, party);
-    this.unspent([o.acts, o.worse], at.file, 'an EVENT page', true);
+    this.unspent([o.acts, o.worse], at.file, 'an EVENT page');
     const anchor = head.heard ?? (head.at ? `heard at ${head.at}` : '');
     const taught = this.taught(page, at, o.success);
     // As values where all it does is (OR-8396): its moves, its acts' changes, its pages opened.

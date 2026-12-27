@@ -130,7 +130,10 @@ Kyr <: KyrEffect {
   // that would: for a spec of a room's contents, not of the way to it (OR-7495; the old specs' Placed.at, j.assert).
   // And a thing handed to someone, as the hand-over consequence hands it (Give briar_crown to party.).
   //   Given befell(ash_count_begun). Put party at cellar_arcade.
-  SpecGiven = "Given" Call "."
+  // And a measure made so, a die the world draws among them, so that a spec says which way it fell:
+  //   Given measure weather() = 1.
+  SpecGiven = "Given" "measure" SpecMeasured ("==" | "=") SpecFigure "." -- measure
+            | "Given" Call "." -- fact
   SpecPut = "Put" ident SpecWhere "."
   SpecWhere = "at" ident
   SpecGive = "Give" ident SpecWhom "."
@@ -161,7 +164,7 @@ Kyr <: KyrEffect {
             | Predicate -- holds
   SpecMeasured = Call | ident
   // A figure, or a bound (`>= 36 more`: at least so much since its mark). `minutes`, alone, is the clock's minutes.
-  SpecFigured = SpecMeasured ("=" | comparator) SpecFigure SpecChange?
+  SpecFigured = SpecMeasured (comparator | "=") SpecFigure SpecChange?
   SpecFigure = "-"? integer
   SpecChange = "more" | "less"
   Ending = "Ending" ident string EndingTail

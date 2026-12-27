@@ -74,9 +74,8 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       .toMatch(/^trap\.scene:15:\d+: Moll turns her back\.: a guarded line of moll_talk is told whatever holds/);
     expect(talk('> [when the cell is dark] Ask Moll her name', 'MOLL. Moll.', '*Moll turns her back.*')).toBe('lowered');
   });
-  // The same on every other page, where the line was told whatever the season (OR-11510, OR-11750); and what a failed
-  // answer of a talk would do, which was done nowhere.
-  it('refuses a guarded line under a choice and on an EVENT page, and an effect of a talk\'s OTHERWISE:', () => {
+  // The same on every other page, where the line was told whatever the season (OR-11510, OR-11750).
+  it('refuses a guarded line under a choice and on an EVENT page', () => {
     const page = (...lines: string[]) => lower([...head, ...lines].join('\n'));
     const told = ['*The straw is dry.*', '[when the cell is dark] *Something moves in it.*'];
     expect(page('SITUATION the-straw at cell', '> Turn the straw over', ...told))
@@ -85,9 +84,29 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     expect(page('EVENT straw-stirs at cell when the cell is dark', ...told)).toMatch(/^trap\.scene:14:\d+: Something moves/);
     expect(page('SITUATION the-straw at cell', '> Turn the straw over', told[0]!, '> [when the cell is dark] Listen to it',
       '*Something moves in it.*')).toBe('lowered');
-    const asked = ['SCENE moll-talk with moll', '> Ask Moll her name', 'MOLL. Moll.', 'OTHERWISE:', 'MOLL. No.'];
-    expect(page(...asked)).toBe('lowered');
-    expect(page(...asked, '(refused)')).toMatch(/^trap\.scene:13:\d+: Ask Moll her name: what OTHERWISE: does/);
+  });
+  // Two choices of a page whose bare labels are cut alike at their colon were one row, the second never to be pressed
+  // (OR-12776: `> Proclaim: the masks are off` and `> Proclaim: no man pays`, in both villages of the Straw King).
+  it('refuses two choices of a page cut alike at a colon, at the second, and says how to write them', () => {
+    const page = (...lines: string[]) => lower([...head, 'SITUATION the-straw at cell', ...lines].join('\n'));
+    expect(page('> Proclaim: the masks are off', '*They are.*', '> Proclaim: no man pays', '*None does.*'))
+      .toMatch(/^trap\.scene:15:\d+: Proclaim: a second choice of this label \(the first at line 13\).*in quotes, > "Proclaim: no man pays"/s);
+    expect(page('> "Proclaim: the masks are off"', '*They are.*', '> "Proclaim: no man pays"', '*None does.*')).toBe('lowered');
+    expect(page('> Proclaim: the masks are off', '*They are.*')).toBe('lowered');
+  });
+  // What takes time in a talk, or does something where its check fails, had to be moved to a SITUATION with them; a
+  // talk's choice is that act (OR-12777, refused before: OR-8402, OR-11750).
+  it('lowers a talk\'s choice that takes time, or whose failure does something, as an act with them', () => {
+    const kyr = (...lines: string[]) => DeclaredLines.text(SceneLowering.lower([{ file: 'trap.scene',
+      text: [...head, 'SCENE moll-talk with moll', ...lines].join('\n') }], phrases).modules[0]!.kyr);
+    const asked = ['> Ask Moll her name', 'MOLL. Moll.', 'OTHERWISE:', 'MOLL. No.'];
+    expect(kyr(...asked)).toMatch(/^\s*Topic moll_talk_1/m);
+    const failing = kyr(...asked, '(refused)'), slow = kyr('> [once] Sit with Moll', '*She sews.* (30 minutes)');
+    expect(failing).toMatch(/Action moll_talk_1\(actor: group, site: \w+\) "Ask Moll her name"/);
+    expect(failing).toMatch(/at\(moll, site\)/);
+    expect(slow).toMatch(/"Sit with Moll" once \{[^}]*Time 30 minutes\./);
+    expect(lower([...head, 'SCENE moll-talk with moll', '> [asks] Her name', 'MOLL. Well? (an hour)'].join('\n')))
+      .toMatch(/^trap\.scene:13:\d+: Her name: a question of theirs, and an answer to it, takes no time/);
   });
   // And an act of a SITUATION said to be done once is done once (OR-11750: it had been offered again and again).
   it('offers a choice of a SITUATION once where it says so', () => {
@@ -95,6 +114,15 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       text: [...head, 'SITUATION the-straw at cell', line, '*It is dry.*'].join('\n') }], phrases).modules[0]!.kyr);
     expect(lowered('> [once] Turn the straw over')).toMatch(/"Turn the straw over" once \{/);
     expect(lowered('> Turn the straw over')).toMatch(/"Turn the straw over" \{/);
+  });
+  // What cannot be taken back is asked before it is done, of an act and of a talk's choice (OR-12779): both villages of
+  // the Straw King spent one of the player's three decrees on a press.
+  it('writes what a choice cannot take back as the question asked before it', () => {
+    const kyr = (...lines: string[]) => DeclaredLines.text(SceneLowering.lower([{ file: 'trap.scene',
+      text: [...head, ...lines].join('\n') }], phrases).modules[0]!.kyr);
+    const grave = '[grave: That is one of your three.]', asked = 'Grave "That is one of your three."';
+    expect(kyr('SITUATION the-straw at cell', `> ${grave} Burn the straw`, '*It burns.*')).toContain(asked);
+    expect(kyr('SCENE moll-talk with moll', `> ${grave} Tell Moll the king is dead`, 'MOLL. Oh.')).toContain(asked);
   });
   // Seeing is knowing (Perceptions.witness), but a life's first page is shown before any act has perceived it: what
   // it shows teaches at the first act, which had told the line again with what came of it (TaughtSigns).
