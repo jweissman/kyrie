@@ -216,8 +216,7 @@ export class CompanySenses {
   }
   // Whose coming a happening told was, where it was one's (Arrivals).
   static arrived({ world }: CampaignView, told: string): string | undefined {
-    return !world.relates('arrival') ? undefined
-      : world.related('arrival').map(r => r.args[0]!).find(who => ToldWitness.coming(who) === told);
+    return ToldWitness.whose(world, told);
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
   static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
