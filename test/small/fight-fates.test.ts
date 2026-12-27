@@ -7,6 +7,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneTold } from '../../src/frame/scene-told';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { Narration } from '../../src/presentation/narration';
 import { Narrator } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
@@ -49,6 +50,11 @@ const ran = async (fallen: number) => {
   throw new Error('no fight of eight was run from');
 };
 describe('a fight the company ran from', () => {
+  // "The fight is lost. You, Aelric, Beatrix are down." (the second outings, 27 December, OR-12512).
+  it('names whoever a fight left down as a list is said', () => {
+    expect([['you'], ['Wenna'], ['you', 'Aelric', 'Beatrix']].map(d => Narration.downed(d)))
+      .toEqual(['You are down.', 'Wenna is down.', 'You, Aelric and Beatrix are down.']);
+  });
   it('is told with the fate of each who was in it: on their feet, or down and carried', () => {
     expect([each(['you', true], ['Laucian', true]), each(['you', true], ['Laucian', true], ['Wenna', true]),
       each(['you', true], ['Laucian', false]), each(['you', true], ['Wenna', true], ['Laucian', false]),

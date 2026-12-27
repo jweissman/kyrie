@@ -9,6 +9,7 @@ import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
 import { Summoning } from '../summoning';
 import { ItemNames, SecondPerson } from 'kyr-lang';
+import { Counted } from '../counted';
 import { ToldApart } from './told-apart';
 import { PoolsSeen } from './pools-seen';
 import type { Stands } from '../rules/pools';
@@ -375,7 +376,7 @@ export class CombatTelling {
   }
   // A condition's own words, said of whoever it is on.
   private words(own: string | undefined, name: string): string | undefined {
-    return own && SecondPerson.of(own, '{target}', name);
+    return own && SecondPerson.of(own.replaceAll("{target}'s", Counted.whose(name)), '{target}', name);
   }
   // A save that held: what it held against, when the blow would have left a condition ("shrugs off the bleeding").
   private saved(e: Of<'save'>): string | undefined {
@@ -391,7 +392,8 @@ export class CombatTelling {
     if (e.immune && e.against === 'infected') { return undefined; }
     if (e.immune) {
       return !what ? `${who} is untouched by it.` : /ing$/.test(what) ? `${who} is proof against ${what}.`
-        : state ? `${who} cannot be ${what}.` : `${who} cannot suffer ${what}.`;
+        // Nor is what else it is proof against named as the rules name it: "It cannot suffer armor shred" (OR-12512).
+        : state ? `${who} cannot be ${what}.` : `${who} is untouched by it.`;
     }
     if (!e.success) { return undefined; }
     // What a bleeding wound may come to is said of the wound ("the second of the risen dead is not infected", after
@@ -412,7 +414,7 @@ export class CombatTelling {
   // of the agile cave spiders" (it had been "the second of the agile cave spiders's bite": play 9).
   static whose(name: string, thing: string): string {
     if (/^the \w+ of /i.test(name)) { return `the ${thing} of ${name.charAt(0).toLowerCase()}${name.slice(1)}`; }
-    return /^the /i.test(name) && /[^siuo]s$/.test(name) ? `${name}' ${thing}` : `${name}'s ${thing}`;
+    return `${Counted.whose(name)} ${thing}`;
   }
   // What befalls someone, where the condition's name is a thing rather than a state ("armor shred", "prone").
   static readonly phrases: Record<string, string> = { prone: '{t} is knocked flat.', shred: "{t}'s armour is torn open.",

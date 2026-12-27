@@ -22,6 +22,9 @@ describe('the one who plays, in a telling (SecondPerson)', () => {
   it('reads no verb in a thing\'s name once a sentence is filled', () => {
     expect(SecondPerson.worded(`${you} takes a coil of rope and arrows.`)).toBe('You take a coil of rope and arrows.');
     expect(SecondPerson.worded(`${you} strikes at the rat and misses.`)).toBe('You strike at the rat and miss.');
+    // Nor is a she-bear somebody who acts from there on (the second outings, 27 December, OR-12512).
+    expect(SecondPerson.worded(`${you} shoots at the she-bear and misses.`)).toBe('You shoot at the she-bear and miss.');
+    expect(SecondPerson.of('{?m} stands a moment, and then sits.', '{?m}', you)).toBe('You stand a moment, and then sit.');
   });
   it('says a condition of whoever it is on, their own pronouns with them', () => {
     const on = (words: string) => [SecondPerson.of(words, '{target}', you), SecondPerson.of(words, '{target}', 'Bran')];

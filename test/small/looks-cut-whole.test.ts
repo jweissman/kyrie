@@ -23,5 +23,7 @@ it('ends no creature\'s looks on a word that waits for the next', () => {
   const loose = 'an?|and|with|thick|thin|large|big|small|long|short|tall|pointed|sharp|heavy|pale|dark|bright|eyeless';
   const waits = new RegExp(`\\b(?:${loose}|horned head)$`);
   expect(cut.filter(l => waits.test(l))).toEqual([]);
+  // Nor on a sentence of its own: "locatahs. Each is this humanoid is slender" (the second outings, OR-12512).
+  expect(cut.filter(l => /^(this|these|it|its) /i.test(l))).toEqual([]);
   expect([cut.length > 120, cut.filter(l => /\bmarsh\b/.test(l))]).toEqual([true, []]);
 });

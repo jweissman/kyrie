@@ -110,6 +110,15 @@ export class TownTally {
     return `A board on the wall is ruled into ${this.counted[depths] ?? depths} depths, one under another, the lower`
       + ` ones bare of chalk. Above it ${lost ? `${lost} are` : 'names are'} cut and struck through: hands ${at.site} kept.`;
   }
+  private static readonly where = /^(under|below|beneath|where) /;
+  // What the keeper says is below a level, some of them named for where they are and not for what: "Below the drowned
+  // cistern is under the cisterns, the old hands say" (OR-12510).
+  static beneath(level: string, next?: string): string {
+    const here = this.where.test(level) ? 'that' : level;
+    if (!next) { return `Nobody of ours has chalked anything below ${here}`; }
+    return this.where.test(next) ? `Go down from ${here} and you are ${next}, the old hands say`
+      : `Below ${here} is ${next}, the old hands say`;
+  }
   static lines(at: TallyTown): string[] {
     const co = this.company(at.key), levels = at.layout.levels, jobs = this.jobs(at);
     const rooms = new Map(levels.flatMap(l => l.rooms.map(r => [r.id, r.name] as const)));
@@ -124,8 +133,7 @@ export class TownTally {
     const duty = second.rooms[Math.floor(second.rooms.length / 2)] ?? second.rooms[0]!;
     return [...this.put(shared, 'base', { boardseen: this.seen(at, levels.length) }),
       ...levels.flatMap((l, i) => this.put(shared, 'level', { n: String(i + 1), level: l.id, levelname: l.name,
-        below: levels[i + 1] ? `'Below ${l.name} is ${levels[i + 1]!.name}, the old hands say,' says ${at.keeperName}.`
-          : `'Nobody of ours has chalked anything below ${l.name},' says ${at.keeperName}.` })),
+        below: `'${this.beneath(l.name, levels[i + 1]?.name)},' says ${at.keeperName}.` })),
       ...this.put(shared, 'company', { priestname: at.priestName }),
       ...this.put(shared, 'duty', { room: duty.id, roomname: duty.name, levelname: second.name }),
       ...this.put(shared, 'bounty', {}),
@@ -171,7 +179,7 @@ export class TownTally {
     Record<string, string> {
     // A level said where it is ("in the halls of the dead", "under the works").
     const K = at.keeperName, room = o.rooms.get(j.room) ?? 'the deep', name = o.levels[j.level]!.name;
-    const under = /^(under|below|beneath) /.test(name), level = under ? name : `in ${name}`;
+    const under = this.where.test(name), level = under ? name : `in ${name}`;
     const into = under ? name : `into ${name}`, lost = j.lost ?? '';
     const pay = String(j.pay), band = j.band?.name ?? '';
     const words: Record<TallyJob['kind'], Record<string, string>> = {

@@ -56,6 +56,8 @@ describe('the reference game\'s settlement', () => {
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t}[ .]`, 'gm'))].map(m => m[1]!);
     expect(places.sort()).toEqual([`${t}_ant_upstairs`, `${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`,
       `${t}_survey`, `${t}_taproom`, `${t}_ud`, `${t}_wk_shop`].sort());
+    // Its night names no inn, for it has none (OR-12504).
+    expect(text).toMatch(new RegExp(`Observe ${t}_night .*"\\w+ is shuttered for the night\\. A lamp burns in \\w+'s house\\."`));
     // No chandlery, general store, Hall or hill, notice of troubles, nor a letter sent up.
     expect(text).not.toMatch(new RegExp(`${t}_(chandlery|general|manor|stones_top|u_notice|letter_sent_up)\\b`));
     // The loft is the long haul's (OR-1130): asked for only once the company has been below.

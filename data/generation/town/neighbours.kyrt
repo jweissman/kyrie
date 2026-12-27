@@ -291,14 +291,14 @@
   }
   Entity {t}_death_sober: fact "The innkeeper says Hatherly was sober the night he died, and meant to come back for his tablet before dawn.".
   Topic {t}_merchant_oak_ask with {t}_merchant "Ask {{t}_merchant} about Hatherly's wax tablet" when knows(party, {t}_death_oak_fact) once {
-    Says "{{t}_merchant} does not look at the stick. 'Anyone can cut a mark. I bought oak, and was told the wardens had a licence.'".
+    Says "{{t}_merchant} does not look at the tablet. 'Anyone can cut a mark. I bought oak, and was told the wardens had a licence.'".
   }
   Topic {t}_priest_accident with {t}_priest "Tell {{t}_priest} that it was a drunkard's fall" when state({t}_dead, seen) and not {t}_death_told(party) once {
     Says "{{t}_priest} closes the book. 'If that is what you say, it is what will be said at the grave, and a mercy to his daughter. I hope you are right.'".
     On discuss { Assert {t}_death_accident(party). Assert {t}_death_told(party). }
   }
   Topic {t}_reeve_oak_told with {t}_reeve "Show {{t}_reeve} the dead man's tablet" when knows(party, {t}_death_oak_fact) and not {t}_death_told(party) once {
-    Says "{{t}_reeve} takes the stick as if it were hot. 'The *Hall's* oak, felled by night and sold under a mark the whole river knows. I will ask the merchant to my table.'".
+    Says "{{t}_reeve} takes the tablet as if it were hot. 'The *Hall's* oak, felled by night and sold under a mark the whole river knows. I will ask the merchant to my table.'".
     On discuss { Assert {t}_death_oak(party). Assert {t}_death_told(party). Increase quantity(actor, gold) by 15. }
   }
   Observe {t}_death_after_accident at {t}_shrine when {t}_death_accident(party) "The man is buried: a small grey stone in the churchyard, a daughter at the head of it, and nobody saying anything.".

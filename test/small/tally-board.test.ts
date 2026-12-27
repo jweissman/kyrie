@@ -11,6 +11,14 @@ import { TownTally } from '../../src/world/town-tally';
 // duty left a shirking the board holds against them until it is paid off.
 const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan what the matter is';
 describe('the tally-board', () => {
+  // "Below the drowned cistern is under the cisterns, the old hands say" (the second outings, 27 December, OR-12510).
+  it('says what is below a level by where it is, where that is all it is called', () => {
+    expect([TownTally.beneath('the choir', 'the still halls'), TownTally.beneath('the drowned cistern', 'under the cisterns'),
+      TownTally.beneath('the drowned cistern'), TownTally.beneath('where the song stopped')]).toEqual([
+      'Below the choir is the still halls, the old hands say',
+      'Go down from the drowned cistern and you are under the cisterns, the old hands say',
+      'Nobody of ours has chalked anything below the drowned cistern', 'Nobody of ours has chalked anything below that']);
+  });
   it('draws three different kinds of job on the first level, then deeper, and varies them over twenty towns', () => {
     const drawn = Array.from({ length: 20 }, (_, i) => TownTally.jobs(T.town(`town${i}`)));
     for (const jobs of drawn) {

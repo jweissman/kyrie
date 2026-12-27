@@ -60,9 +60,10 @@ export class SecondPerson {
       return v && (authored || this.joined.has(v)) ? joined + v : all;
     }) + rest.slice(until);
   }
-  // Where someone else is who acts from there on ("until {lesson} comes easily", ", and it falls").
-  private static readonly another = /\b(it|he|she|they|who|which|that|until|as|while|before)\b/;
-  private static readonly joining = /((?:,? and|,? or|,? then|,)(?: \w+ly| still| no longer)? )([a-z]+)\b/g;
+  // Where someone else is who acts from there on ("until {lesson} comes easily", ", and it falls"); a she-bear shot at
+  // is none ("You shoot at the she-bear and misses": OR-12512).
+  private static readonly another = /\b(it|he|she|they|who|which|that|until|as|while|before)\b(?!-)/;
+  private static readonly joining = /((?:,? and|,? or|,? then|,)(?: then)?(?: \w+ly| still| no longer)? )([a-z]+)\b/g;
   private static readonly joined = new Set(['miss', 'yield', 'do']);
   private static readonly irregular: Record<string, string> = { is: 'are', has: 'have', does: 'do', goes: 'go',
     was: 'were', lies: 'lie', dies: 'die', ties: 'tie' };

@@ -136,7 +136,7 @@ export class Narration {
   }
   // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
   static downed(down: string[]): string {
-    return `${this.sentence(down.join(', '))} ${down.length === 1 && down[0] !== 'you' ? 'is' : 'are'} down.`;
+    return `${this.sentence(Words.listed(down))} ${down.length === 1 && down[0] !== 'you' ? 'is' : 'are'} down.`;
   }
   // A line as it is made again: in its sentence's case, its counts and dice as the telling says them (see told). Its
   // who set so too where only its case changed; where its words changed, it is no longer what it was.

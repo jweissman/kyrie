@@ -2533,7 +2533,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "The nomadic locathahnim dwell in warm coastal waters, hunting fish and gathering crustaceans for food. Although humanoid in shape, they are clearly more fish than human.",
-      "looks": "This humanoid is slender and a little shorter than a human. It has fine, yellow-green scales and large fins on its arms and legs.",
+      "looks": "A slender humanoid, a little shorter than a human. It has fine, yellow-green scales and large fins on its arms and legs.",
       "portrait": "monsters/locatah",
       "statistics": {
         "attributes": "rolled",
@@ -2716,7 +2716,7 @@
       "type": "humanoid",
       "kind": "monster",
       "description": "Yuanti are serpentine outsiders with a genius intellect and a penchant for manipulation. They are known for their magical abilities and their ability to charm and deceive other creatures. The yuan-ti are descended from humans whose bloodlines have been mingled with those of snakes. Their evilness, cunning, and ruthlessness are legendary.",
-      "looks": "This being has the body of a lithe human with sharp features and unblinking eyes. Its skin is covered with gleaming scales, and a serpent's head, complete with long fangs and forked tongue, rises from its shoulders. Its eyes are sharp and calculating, and it exudes an aura of menace and intelligence.",
+      "looks": "A being with the body of a lithe human, sharp features and unblinking eyes. Its skin is covered with gleaming scales, and a serpent's head, complete with long fangs and forked tongue, rises from its shoulders. Its eyes are sharp and calculating, and it exudes an aura of menace and intelligence.",
       "portrait": "monsters/yuanti",
       "statistics": {
         "attributes": "rolled",
