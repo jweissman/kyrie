@@ -542,8 +542,8 @@ const census = async (j: Journey, stays: RegExp): Promise<string[]> => {
       if (!j.choices().some(x => x.command === c.command)) { continue; }
       await j.perform(c.command, c.label);
       // A fight's record, not a thing gained (the straw rope taken, OR-9933, is a gain in the same record).
-      // Nor a night slept whole, whose hurts are bound (Morrow's boots on the steps ask nothing of a company asleep, and
-      // break its rest no more: OR-12523).
+      // Nor a night slept whole, whose hurts are bound (Morrow's boots on the steps ask nothing of a company asleep,
+      // and break its rest no more: OR-12523).
       const told = j.latest, fought = !!j.taken.at(-1)?.event.combat.some(e => e.type !== 'gain'
         && !(e.type === 'action' && e.command.ability === 'camp_recovery'));
       expect({ c: c.label, rolled: / check \(d20 /.test(told), fought })
