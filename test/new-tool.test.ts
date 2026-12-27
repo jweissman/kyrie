@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -29,6 +30,10 @@ describe('an adventure begun with kyrie new', () => {
     // kyrie new wrote ran nothing ("0 passed, 0 failed").
     await mkdir(join(root, 'test'), { recursive: true });
     await symlink(resolve('test', 'support'), join(root, 'test', 'support'));
+    // What plays an adventure's own specs, and the times it reads.
+    for (const f of ['adventures.test.ts', 'timings.json', 'lanes.json']) {
+      await symlink(resolve('test', f), join(root, 'test', f));
+    }
   });
   afterAll(async () => { await rm(root, { recursive: true, force: true }); });
 
@@ -38,7 +43,7 @@ describe('an adventure begun with kyrie new', () => {
     expect(wrote).toContain('  wrote data/adventures/ashhollow/company.kyr');
     const campaign = join(root, 'data/campaigns/ashhollow.campaign.json');
     expect((await KyrLint.campaign(campaign)).filter(f => f.level === 'error')).toEqual([]);
-    const steps = JSON.parse(await readFile(join(root, 'test/fixtures/ashhollow/journey.json'), 'utf8')) as { arrive: string[] };
+    const steps = JSON.parse(await readFile(join(root, 'data/adventures/ashhollow/specs/walks.json'), 'utf8')) as { arrive: string[] };
     const j = await Journey.start(campaign, 'ash');
     await j.play(...steps.arrive);
     expect(j.at('party')).toBe('ashhollow__square');
@@ -52,7 +57,7 @@ describe('an adventure begun with kyrie new', () => {
     const said: string[] = [];
     expect(await VerifyTool.main(['ashhollow', '--steps', '60'], root, l => said.push(l))).toBe(0);
     expect(said.slice(0, 5)).toEqual(['lint: clean', 'names: none shared', 'repeats: none',
-      'tests: 2 passed, 0 failed, in 1 file', 'traces: 0 of 0 come to what they came to']);
+      'tests: 4 passed, 0 failed, in 1 file', 'traces: 0 of 0 come to what they came to']);
     expect(said).toContain('  human play: no human play recorded');
     expect(said.at(-1)).toBe('ashhollow: every check holds (see doc/authoring/checklist.md for what none of them proves)');
   }, 60000);
@@ -90,5 +95,9 @@ describe('an adventure begun with kyrie new', () => {
     expect(said[0]).toStartWith('Not written: the id ashhollow is taken (data/adventures/ashhollow is there;');
     expect(await NewTool.main(['Ash_Hollow'], root, l => said.push(l))).toBe(1);
     expect(said.at(-1)).toStartWith('usage: kyrie new');
+    // Asked how, it says how, and writes nothing.
+    expect(await NewTool.main(['scene', 'weir', '--in', 'ashhollow', '--help'], root, l => said.push(l))).toBe(0);
+    expect(said.at(-1)).toStartWith('usage: kyrie new');
+    expect(existsSync(join(root, 'data/adventures/ashhollow/weir.kyr'))).toBe(false);
   }, 60000);
 });

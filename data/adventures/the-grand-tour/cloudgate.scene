@@ -36,6 +36,7 @@ SITUATION servants-scene at servants_hall
 ---
 SITUATION cellar-scene at wine_cellar
 *The wine cellar of Halyard House is cut into the rock of the hill: racks and racks of bottles in the lamplight, all their necks pointing the same way, and at the far end, where the racks stop, the bare rock, cold and sweating.*
+> [id cellar_searched] [once] [unless you know keel_ladder_known] Look behind the last rack: Iron rungs go down into the rock, and a cold wind comes up them. (learn keel_ladder_known)
 ---
 // Once it has come down it is a hill in the bay, wet to its first floors, in Sennet's weather.
 SITUATION stage-fallen at landing_stage

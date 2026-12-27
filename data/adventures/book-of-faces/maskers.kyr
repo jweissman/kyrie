@@ -373,7 +373,7 @@ Module ombra "The Book of Faces" {
   }
   Topic mk_maule_trade with mk_maule "Ask the master of the shop about his trade" when masked(actor) and publicHours() once {
     Says "'Eight thousand a year,' says Maule, with a certain calm. 'Gull, Owl, Cockle, Heron, Magpie, Moth, Crow; cut loose on a tape, any head. A mask that fits one head fits the wrong one the day the head dies. Mine are nobody's, which is the whole art. She cuts to the face. I cut to the many.' He drags a thumb through the size. 'The Annex is all mine. You are wearing me. Do you feel it? You feel nothing. That is craft.'".
-    On discuss { Assert knows(actor, mk_maule_makes). }
+    On discuss { Assert knows(actor, mk_maule_makes). Assert knows(actor, mk_maule_name). }
   }
   Topic mk_maule_wall with mk_maule "Ask how an Office's mask is cut to a face" when masked(actor) and publicHours() and not knows(actor, mk_wall_known) once {
     Says "'You don't cut it to a face you haven't got.' He gives you a look of considerable amusement. 'Under her house. Every face in Ombra, at sixteen, off the plaster: forty thousand and the dead ones, in rows, by trade. Every sitter in the Lane knows. Nobody says. It is called discretion in the Guild and I call it a cellar.' He wipes his hands. 'Don't tell her I said it. She thinks it is a secret, and I think it is a smell.'".

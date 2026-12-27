@@ -55,22 +55,14 @@ export class NewTool {
         'Human play is evidence of its own: say who played it, when and how far (`--played`), or verify says none.', '',
         `The campaign's company is a test company of one, ${NewTool.tester}: no line of the adventure names them, as no`
           + ' line names a player\'s company (a player comes with their own).', ''].join('\n'),
-      [`test/fixtures/${id}/journey.json`]: json({ arrive: ['^To the square'] }),
-      [`test/${id}.test.ts`]: [`import { describe, expect, it } from 'bun:test';`,
-        `import { Journey } from '../src/session/journey';`,
-        `import { KyrLint } from '../src/cli/kyr-lint';`,
-        `import steps from './fixtures/${id}/journey.json';`, '',
-        `// ${title}, played by the labels a player sees (see Journey for the steps it takes).`,
-        `describe(${q(title)}, () => {`,
-        `  const campaign = 'data/campaigns/${id}.campaign.json';`,
-        '  it(\'lints clean\', async () => {',
-        '    expect((await KyrLint.campaign(campaign)).filter(f => f.level === \'error\')).toEqual([]);',
-        '  }, 60000);',
-        '  it(\'is played from the road into the square\', async () => {',
-        `    const j = await Journey.start(campaign, ${q(id)});`,
-        '    await j.play(...steps.arrive);',
-        `    expect(j.at('party')).toBe(${q(`${id}__square`)});`,
-        '  }, 60000);', '});', ''].join('\n'),
+      // Its specs are its own folder's, played by test/adventures.test.ts, and never a file of test/: each adventure's
+      // had been written there by this scaffold and rewritten when it was integrated (The Bumping at Fendley's).
+      [`data/adventures/${id}/specs/walks.json`]: json({ arrive: ['^To the square'] }),
+      [`data/adventures/${id}/specs/first.kyr`]: [`// ${title}, played by the labels a player sees: what each spec's`
+        + ' words say is so once its steps are played (doc/dev/authoring.md).',
+        `Module ${id}_first ${q(`${title}, the way in`)} {`,
+        `  Spec arrives "the road comes into the square" seed ${id} {`, '    Play arrive.',
+        '    Expect at(party, square).', '  }', '}', ''].join('\n'),
     };
   }
   // The author's path, in the order to take it, each with the question it answers (the owner, 20 November: an
@@ -79,13 +71,13 @@ export class NewTool {
   static path(id: string): string[] {
     const c = `data/campaigns/${id}.campaign.json`;
     return ['The author\'s path (doc/authoring/checklist.md), in this order:',
-      `  bin/kyrie names <Surname> <Place> ...           is each name free, across every adventure?`,
+      `  bin/kyrie names <Surname> <Place> ... --in ${id}   is each name free, across every other adventure?`,
       `  bin/kyrie lint ${c}   does it load and lint clean?`,
       `  bin/kyrie play ${c} --choices   does it play as you meant, by hand?`,
       `  bin/kyrie inspect --why fact ${c} "<fact>"   why is something so, or not?`,
       `  bin/kyrie reach ${c} --detail   what does a curious player never reach?`,
       `  bin/kyrie voice repeats data/adventures/${id}   which of your phrases come again and again?`,
-      `  bun test test/${id}.test.ts   do its journeys play as written?`,
+      `  bin/kyrie test ${id}   do its specs play as written (data/adventures/${id}/specs)?`,
       `  bin/kyrie verify ${id} [--played "who, when, how far"]   all of it at once, before you hand it in`,
       `People or scenes in files of their own, if you like: bin/kyrie new character <id> --in ${id}`
         + ` [--major|--companion|…], bin/kyrie new scene <id> --in ${id}.`];
@@ -97,6 +89,8 @@ export class NewTool {
   static async main(args: string[], root = process.cwd(), print: (line: string) => void = console.log):
     Promise<number> {
     const [kind = '', ...rest] = args;
+    // Asked how, it says how: `new character <id> --in <adventure> --help` had written the files.
+    if (args.includes('--help') || args.includes('-h')) { print(this.usage); return 0; }
     if (['scene', 'item', 'chapter', 'character'].includes(kind)) { return this.part(kind, rest, root, print); }
     if (kind === 'site') { return this.site(rest, root, print); }
     const [id, title] = kind === 'adventure' ? rest : args;
@@ -131,7 +125,7 @@ export class NewTool {
       await writeFile(path, this.json(m));
       print(`  named ${part.source} in ${home.dir}/${manifest}`);
     }
-    print(`Next: ${part.next}; bun test test/${adventure}-${id}.test.ts`);
+    print(`Next: ${part.next}; bin/kyrie test ${adventure}`);
     return 0;
   }
   private static async site(args: string[], root: string, print: (line: string) => void): Promise<number> {

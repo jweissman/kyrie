@@ -2982,6 +2982,7 @@
     "test/pit-spider.test.ts": 1500,
     "test/plan-guests.test.ts": 20,
     "test/small/speech-left-off.test.ts": 1700,
-    "test/room-installs.test.ts": 6000
+    "test/room-installs.test.ts": 6000,
+    "test/small/author-refusals.test.ts": 2630
   }
 }

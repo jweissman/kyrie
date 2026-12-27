@@ -11,7 +11,6 @@ Module tessary "What Tessary Owes" {
   Rule wick_from_forum when (hour(clock) >= 14 or hour(clock) < 10) and at(wick, forum) { Retract at(wick, forum). Assert at(wick, withies). }
   Observe wick_digging near wick when at(wick, forum) "Wick is up to his knees in a drain at the edge of the square with a rake, a bucket and an expression of total professional absorption.".
   Observe wick_swept near wick when sweptOnce(party) "Wick looks you up and down. 'You got rolled,' he says, delighted. 'Didn't you. Out through the Swatch. Everybody does once.' He considers. 'Most people only once.'".
-  Discovery wick_teased "Wick knows you were caught by the flood.".
   // ── Sergeant Durrance, on the way ─────────────────────────────────────────────────────────────────────────────────
   Event durrance_forum at forum when travelsWith(durrance, party) "Durrance stands at the edge of the Forum and looks across it, the way she would look at a field before crossing it under fire. 'Out past the colonnade,' she says, 'across the Forum, into the Hall. Wick's route.' She sets off across the slabs in a straight line, not hurrying, as if she were walking it for someone.".
   Event durrance_hall at oath_court when travelsWith(durrance, party) and not benighted(party) "Durrance goes to the end wall and puts her hand flat on the black stone, the way she put it on the Stone in the Yard nineteen years ago, and takes it away again quickly, as if it were hot. 'Same stone,' she says. 'Same as the Yard.' She wipes her hand on her coat. 'Well. Now I know what I swore on.'".

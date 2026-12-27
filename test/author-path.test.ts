@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { NewTool } from '../src/cli/new-tool';
+import { WhyTool } from '../src/cli/why-tool';
 import { VerifyTool } from '../src/cli/verify-tool';
 import { ModuleParser } from 'kyr-lang';
 import { KyrLint } from '../src/cli/kyr-lint';
@@ -56,10 +57,13 @@ describe('the author\'s path', () => {
       // Two endings: reach takes the first way that ends it, and says the other wants a journey (AU-32).
       '  Ending found "At the well" when asked(party) "You know how deep the well is.".',
       '  Ending opened "The sealed door" when false "The door opens.".',
+      // A thing to be learned that nothing teaches (The Bumping at Fendley's friction).
+      '  Discovery well_depth "The well is forty feet deep.".',
       '}']);
     const said: string[] = [];
     expect(await VerifyTool.main(['wellspring', '--steps', '120'], root, l => said.push(l))).toBe(1);
     const text = said.join('\n');
+    expect(text).toMatch(/lint warning: .*wellspring__well_depth is taught by nothing/);
     expect(text).toMatch(/name: Person: Coyle: .*\(otherfold\).*\(wellspring\)|name: Person: Coyle: .*\(wellspring\)/);
     expect(said).toContain('  human play: no human play recorded');
     expect(said.find(l => l.startsWith('    topics:'))).toContain('mary_never');
@@ -79,12 +83,22 @@ describe('the author\'s path', () => {
     const findings = await KyrLint.campaign(join(root, 'data/campaigns/wellspring.campaign.json'));
     expect(findings.filter(f => /mary_hums/.test(`${f.where} ${f.message}`))).toEqual([]);
   }, 240000);
+  // Its first step was taken for the thing asked after, and dropped unsaid, unless a `-` stood before it (OR-10364).
+  it('reports each command played, from the first step given', async () => {
+    const said: string[] = [], campaign = join(root, 'data/campaigns/wellspring.campaign.json');
+    expect(await WhyTool.main(['command', campaign, 'To the square', 'Wait a while'], l => said.push(l))).toBe(0);
+    expect(said.filter(l => l.startsWith('command ')).length).toBe(2);
+    expect(await WhyTool.main(['command', campaign, 'To the moon'], l => said.push(l))).toBe(1);
+    expect(said.at(-1)).toStartWith('! No /To the moon/');
+  }, 60000);
   it('counts the specs of the adventure\'s own folder among its tests (OR-7224)', async () => {
     await mkdir(join(root, 'data/adventures/furrow/specs'), { recursive: true });
     await mkdir(join(root, 'test'), { recursive: true });
     await writeFile(join(root, 'test/furrow-gate.test.ts'), '');
     expect(VerifyTool.files(root, 'furrow')).toEqual(['test/adventures.test.ts', 'test/furrow-gate.test.ts']);
-    expect(VerifyTool.files(root, 'wellspring')).not.toContain('test/adventures.test.ts');
+    // One begun by kyrie new has them from the start; one with none is said to have none.
+    expect(VerifyTool.files(root, 'wellspring')).toEqual(['test/adventures.test.ts']);
+    expect(VerifyTool.files(root, 'nowhere')).toEqual([]);
   });
   it('refuses an id another adventure\'s module has, or whose fixtures are there (AU-19), and leaves the bundle', async () => {
     await Path.add(root, 'otherfold', 'old.kyr', ['Module brindle "Brindle" {', '}']);

@@ -63,8 +63,8 @@ export class VerifyTool {
       print(`compiled: failed: ${(e as Error).message.split('\n')[0]}`);
       return [{ check: 'compiled', held: false, said: 'failed to load' }];
     }
-    const recommended = KyrLint.recommended.includes(campaign);
-    const failing = findings.filter(f => f.level === 'error' || (recommended && f.level === 'warning'));
+    // A warning fails it as an error does: test/adventures.test.ts holds every adventure to neither.
+    const failing = findings.filter(f => f.level !== 'advice');
     for (const f of failing) { print(`  lint ${f.level}: ${f.where}: ${f.message}`); }
     const advice = findings.filter(f => f.level === 'advice').length;
     print(`lint: ${failing.length ? `${failing.length} to fix` : 'clean'}${advice ? `, ${advice} to look at` : ''}`);
@@ -96,6 +96,7 @@ export class VerifyTool {
     clashes.push(...canon);
     const firsts = AdventureNames.sharedFirsts(adventure, dir);
     for (const f of firsts) { print(`  first name (advisory): ${f}`); }
+    for (const a of AdventureNames.alike(adventure, dir)) { print(`  nearly alike (advisory): ${a}`); }
     return [{ check: 'names', held: !clashes.length, said: clashes.length ? `${clashes.length} reused` : 'none shared' },
       { check: 'firsts', held: true, said: firsts.length ? `${firsts.length} first names another adventure gives`
         : 'none shared' }];
@@ -111,7 +112,7 @@ export class VerifyTool {
   // An adventure's tests: its own folder's specs, as their runner plays them (OR-7224), and those of test/ by its name.
   static files(root: string, adventure: string): string[] {
     return [...existsSync(join(root, 'data/adventures', adventure, 'specs')) ? ['test/adventures.test.ts'] : [],
-      ...readdirSync(join(root, 'test')).filter(f => f === `${adventure}.test.ts`
+      ...(existsSync(join(root, 'test')) ? readdirSync(join(root, 'test')) : []).filter(f => f === `${adventure}.test.ts`
         || (f.startsWith(`${adventure}-`) && f.endsWith('.test.ts'))).map(f => `test/${f}`)];
   }
   private static tests(root: string, adventure: string, print: Print): Ran {

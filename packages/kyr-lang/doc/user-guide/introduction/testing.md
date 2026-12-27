@@ -38,8 +38,9 @@ bin/kyrie play data/campaigns/lanternwell.campaign.json --probe "state lanternwe
 state lanternwell__lid lanternwell__open: yes
 ```
 
-In a spec, `Journey.start(campaign, id)` and `j.play(...labels)` walk the page's own labels, `j.page` is what the page
-told, and `c.world.one('state', k('lid'))` reads a fact (`test/lanternwell.test.ts` as scaffolded; page 4's spec).
+The adventure's own specs are in its folder: `specs/walks.json` names its walks, and `specs/first.kyr` is the first, a
+list of the page's own labels and what is true after them. `bin/kyrie test lanternwell` runs them. A spec in TypeScript
+(page 4's) says the same with `Journey.start(campaign, id)`, `j.play(...labels)` and `c.world.one('state', k('lid'))`.
 
 ## Does it survive a save and a reload?
 

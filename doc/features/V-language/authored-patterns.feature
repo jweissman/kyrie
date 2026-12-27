@@ -208,10 +208,14 @@ Feature: Generated stories that play authored patterns with local people, places
 
   @OR-10364 @P2 @defect
   Scenario: inspect --why command never takes a step for its target
+    Spec: test/author-path.test.ts
+    In: the author's path
+    Test: reports each command played, from the first step given
     Wanted: Given a campaign, `kyrie inspect --why command` takes the first step as its target and silently drops it
       unless a `-` stands before the steps | the authoring guide's walk-through, 28 December (doc/dev/authoring.md;
       gamma's evidence)
-    Status: open (28 Dec)
+    Status: closed (26 Dec, friction-1226): every step given is a step, the `-` allowed and no longer needed, and a step
+      the page does not offer is said as the other reports say it
     When: M22-beta, r5
 
   @OR-10365 @P2 @requirement

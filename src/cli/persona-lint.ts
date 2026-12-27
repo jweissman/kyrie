@@ -24,6 +24,9 @@ export class PersonaLint {
     // The canon first, into the same vocabulary: a module's Kyr may hold a kind of the canon's (gosses-company's
     // voices: Imbar's lamplighter_seal), and would not parse before it.
     const shared = [...this.shared(context), ...this.canon(dir, context), ...this.opening(dir, context)];
+    // A file of the folder that does not read is the fault said, at its own line: the names it declares are not then
+    // unknown to the scripts, only unread (OR-8053).
+    const unread: Finding[] = [];
     const files = this.sources(dir).flatMap(file => {
       // A lowering read in its Kyr twin (DeclaredLines.text), whose every call has its span to bind it by.
       const lowered = mine.get(resolve(file))?.kyr;
@@ -34,8 +37,13 @@ export class PersonaLint {
       try {
         const module = ModuleParser.parseWithin(context, kyr);
         return [{ file: own?.file ?? file, module, ...own ? { lowered: own.map } : {} }];
-      } catch { return []; }
+      } catch (e) {
+        // (A script's own faults are said as it is lowered.)
+        if (!own) { unread.push(this.unread(file, (e as Error).message)); }
+        return [];
+      }
     });
+    if (unread.length) { return unread; }
     const table = SymbolTable.of(context, { shared, modules: [{ id: dir, files }] });
     return lowered.flatMap(m => {
       const text = texts.find(t => t.file === m.file)?.text ?? readFileSync(m.file, 'utf8');
@@ -62,6 +70,11 @@ export class PersonaLint {
     return existsSync(join(dir, 'opening.json'))
       ? kyr.replace(/^ *\{held\}\n/m, '').replace(/\{held_lying\}/g, 'false')
         .replace(/\{reason\}/g, StockOpenings.reason(kyr, undefined)) : kyr;
+  }
+  private static unread(file: string, said: string): Finding {
+    const at = /Line (\d+), col (\d+):/.exec(said), wanted = /\n(Expected [\s\S]*)$/.exec(said)?.[1];
+    return { level: 'error', check: 'script beside', where: this.shown(file) + (at ? `:${at[1]}:${at[2]}` : ''),
+      message: `${(wanted ?? said).slice(0, 200)} (the names it declares are not judged in the scripts until it reads)` };
   }
   // The module's files: its manifest's sources, in order, else the folder's Kyr and scripts.
   private static sources(dir: string): string[] {

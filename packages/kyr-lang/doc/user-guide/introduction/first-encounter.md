@@ -19,8 +19,8 @@ bin/kyrie new lanternwell "The Lantern Well"
   wrote data/adventures/lanternwell/module.json
   wrote data/adventures/lanternwell/placed.json
   wrote data/campaigns/lanternwell.campaign.json
-  wrote test/fixtures/lanternwell/journey.json
-  wrote test/lanternwell.test.ts
+  wrote data/adventures/lanternwell/specs/walks.json
+  wrote data/adventures/lanternwell/specs/first.kyr
 ```
 
 `site.kyr` is the adventure: a region within `imbar`, a town, a road room and a square joined by a gate. `module.json`
@@ -93,7 +93,7 @@ should know.)
 ## Test it
 
 ```sh
-bun test test/lanternwell.test.ts       # the scaffold's spec: lints clean, and walks the road into the square
+bin/kyrie test lanternwell               # the scaffold's spec: lints clean, and walks the road into the square
 bin/kyrie verify lanternwell             # the one check before handing it in (doc/authoring/checklist.md)
 ```
 
@@ -103,8 +103,8 @@ explored, and human play, which reads `no human play recorded` unless you say ot
 the topics, acts, observations, milestones and endings no play reached ([the author's checklist](../../../../../doc/authoring/checklist.md);
 `test/author-path.test.ts` shows its output).
 
-Grow the journey file (`test/fixtures/lanternwell/journey.json`) with the steps a player takes and the spec with what
-must then hold. `bin/kyrie new scene|item|chapter|character <id> --in lanternwell` adds a part with its own spec, and
+Grow the walks (`data/adventures/lanternwell/specs/walks.json`) with the steps a player takes and the specs beside them with
+what must then hold. `bin/kyrie new scene|item|chapter|character <id> --in lanternwell` adds a part with its own spec, and
 `bin/kyrie play scene <id> --in lanternwell` plays it from where it stands; `bin/kyrie new scene wellhead --in
 lanternwell` wrote a scene and a spec that passed as written.
 

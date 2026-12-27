@@ -2793,6 +2793,17 @@ The lead's calls, which can be taken back (doc/design/dm-reach.md, "Making a rul
 
 Source: asks/2026-12-26-deeper-adjudication.md (its later two). Adds to: DR-472, DR-477. Capability: V-language/three-interfaces.feature.
 
+### DR-480 · An adventure is integrated at once, and what its author stumbled on is mended before the next author comes · 2026-12-26 · active
+
+"our ritual with the adventures should be integrating them as quickly as possible; and also addressing any feedback and fixing them quickly so the next author runs into fewer problems." Two streams run on the day a branch is seen: one integrates the adventure, and one takes its friction.md line by line, tried on main. Each line comes out one of four ways:
+
+- **Mended,** with a spec, where the wish is reasonable and small. This is what most lines should come to.
+- **There already, and not found.** Then the finding is mended: the guide's table of what to look for first, or the refusal itself, which names what was probably meant and where the list is.
+- **Another way that works,** written where the author would have looked, when the thing asked for is not given.
+- **A row,** for the larger ones, with what has to be proved first. A row is never the answer to a small one.
+
+Source: asks/2026-12-26-adventure-friction-first.md. Adds to: DR-003, DR-034. Capability: V-language/authored-patterns.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

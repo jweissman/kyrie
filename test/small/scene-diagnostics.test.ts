@@ -159,6 +159,20 @@ describe('a scene script\'s diagnostics', () => {
     expect(found).toContain('street-debts.scene:39:48 advice script senses');
     expect(found.filter(f => f.includes('error'))).toEqual([]);
   });
+  // A module file beside the scripts that does not read: said at its own line, once, and the names it would have
+  // declared are not then called unknown to every script that writes them (OR-8053).
+  it('says a module file beside the scripts that does not read, at its line, and judges no name by it', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'yard.scene');
+    writeFileSync(file, ['---', 'id: yard', 'company: You', '---', '## Places', 'THE YARD: The yard', '---',
+      'SITUATION looks at yard', '*A yard.*', '[when opened(party)] *The door stands open.*', ''].join('\n'));
+    const said = (kyr: string) => {
+      writeFileSync(join(dir, 'beside.kyr'), kyr);
+      return SceneLint.findings([file]).filter(f => f.level === 'error').map(f => `${f.where.slice(dir.length + 1)} ${f.check}`);
+    };
+    expect(said('Module yard "Yard" {\n  Relation opened(group).\n}\n')).toEqual([]);
+    expect(said('Module yard "Yard" {\n  Relation opened(group)\n  Relation shut(group).\n}\n'))
+      .toEqual(['beside.kyr:3:3 script beside']);
+  });
   // A link writes nothing of itself (OR-11258): the choice says the page's condition is so, or the lint asks.
   it('warns at a choice\'s line of a page it may leave shut, and says which fact is missing', () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'cellar.scene');

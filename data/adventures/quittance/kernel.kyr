@@ -41,7 +41,6 @@ Module quittance "Quittance" {
   Discovery d_marks_work "Forged fire-marks, nailed up by the poor, are respected by the brigades more often than they should be.".
   Discovery d_cold_lamp_bound "The cold-lamps do not give light by themselves: each holds a spark of something that is held there, against its will, in glass.".
   Discovery d_barge_girl "A girl was smuggled out of the Bare Wards on the Prudent Margaret before an Appointed block burned: someone had warned her, and then was bought off.".
-  Discovery d_receipt_pale "The Receipt on the Hall of the Five is the Founders' Policy's quittance, and it is nearly blank.".
   Discovery d_treaty_text "The Founders' Policy, read whole, names a party who is not an Office, a city, or a person: 'the Guest of the Hearth'.".
   Discovery d_fire_is_real "Something lives under the Exchange, and has been waiting ninety-four years to be paid.".
   Discovery d_return "There is a form of words, the Return, by which the Lent coals are carried home at Reckoning. Auberon Hearn used to say it, and cannot say it alone.".

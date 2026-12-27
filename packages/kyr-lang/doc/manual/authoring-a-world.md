@@ -109,8 +109,8 @@ weir stones"), and a path split in two at a new room is walked by new steps (Gos
   Passage bone_chute "the bone chute" is shaft between ossuary and strand one way hidden until chute_known.
 ```
 
-`kyrie lint` checks that the kinds make sense. A stair that does not change level, or a road that ends indoors, is
-reported. A ladder is a climb wherever it goes: up a table leg, or into a loft over the same floor, it needs no level
+`kyrie lint` checks that the kinds make sense. A stair that does not change level, or a road with both ends indoors, is
+reported (a lane may come to a kitchen's door and end in the kitchen). A ladder is a climb wherever it goes: up a table leg, or into a loft over the same floor, it needs no level
 of its own (Behind the Wainscot's 4).
 
 ## 3. The company and the people
@@ -1370,11 +1370,18 @@ the wake until he goes home to write it up) is a `Route`: a leg for each place, 
 the route's condition (if it has one) holds. It is a pursuit for each leg, `riders_scar` and so on, each sought from
 its watch until the next leg's, the last for good; nothing else keeps the time (Sallowfield's riders and Quittance's
 wake had written those pursuits by hand, each repeating its window: test/small/clock-routes). A leg's watches rise.
+Several who go together keep one round, and a leg may begin at an hour, as `hour(clock)` counts it: a procession had
+been an event for each leg, moving three people by hand (The Bumping at Fendley's).
 
 ```text
   Route riders for riders priority 5 when not riders_gone(party) {
     scar "riding the Scar road" at lookout from watch 12.
     ford "riding down to the ford" at ford_stones from watch 80.
+  }
+  Route walk for rector, osmund, mabyn priority 5 {
+    meadow "beating the bounds of the meadow" at elder_corner from hour 11.
+    ford "going down to the ford" at ford from hour 13.
+    church "at the church" at nave from day 2 hour 9.
   }
 ```
 
