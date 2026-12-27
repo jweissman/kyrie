@@ -128,6 +128,7 @@ export class EngineWordFamilies {
     ['src/presentation/scene.ts', /exec\(label\)|test\((name|after)\)|test\(asked/, 'shaping'],
     ['src/presentation/site-scale.ts', /rising\.test/, 'kind-by-name'],
     ['src/presentation/speech-turns.ts', /\[\\s\(\[\{—–\]/, 'shaping'],
+    ['src/presentation/speech-owed.ts', /about/, 'shaping'],
     ['src/presentation/tending.ts', /includes\(': '\)|\\bthem\\b/, 'shaping'],
     ['src/presentation/tending.ts', /\(The\|A\|An\|Some\)/, 'articles'],
     ['src/presentation/worded.ts', /\\p\{L\}|Extended_Pictographic/, 'word-review'],
