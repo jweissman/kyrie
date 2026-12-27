@@ -202,7 +202,7 @@ export class AimAside {
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? AimMeans.dear(campaign, lead)
-      ?? SupplySought.dear(campaign) ?? LightSought.dear(campaign, stand) ?? this.far(campaign, stand, lead)
+      ?? SupplySought.dear({ campaign }) ?? LightSought.dear(campaign, stand) ?? this.far(campaign, stand, lead)
       ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
       ?? (across ? this.unmapped : undefined);
@@ -281,7 +281,7 @@ export class AimAside {
     // Or open country on the only way there, where the company would be stopped; or on the only way on it knows of.
     return WaysRound.barred(Guarded.beyond.bind(Guarded, campaign), VisitedPlaces.of(campaign, campaign.playerActor!),
       () => [...step].flatMap(to => to === here ? [] : [Itineraries.plan(campaign, to)]))
-      ?? KeptOff.of(campaign, here, step);
+      ?? KeptOff.of({ campaign }, here, step);
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
   // (19 December: unmapped is the lead's step's, never a row the aims pass by), where the company was told it lies

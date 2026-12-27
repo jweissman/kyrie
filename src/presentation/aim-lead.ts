@@ -126,7 +126,7 @@ export class AimLeading {
     }
     return unshut ?? within ?? (among ? undefined : this.passed(campaign, stand, def, named))
       ?? this.level(campaign, stand, named, aim) ?? this.ahead(campaign, stand, named, aim)
-      ?? this.unreached(campaign, stand, def) ?? SupplySought.lead(campaign, stand, def)
+      ?? this.unreached(campaign, stand, def) ?? SupplySought.lead({ campaign }, stand, def)
       // No room is explored for what only a day will bring (AimWaits.dated), nor past whoever its author says it is
       // toward, come to at last (Garret in the ninth vault's light, whom the gold had gone back out from: OR-11775).
       ?? (AimWaits.dated(campaign, def) || AimSought.found(stand, target, this.foundAt(campaign, target)) ? undefined
@@ -503,7 +503,7 @@ export class AimLeading {
       for (const place of places) {
         // Never on from where something warned it off, if there is another way (OR-12553).
         const next = this.unknown(campaign, here, place)
-          ? KnownWays.told(campaign, place, KeptOff.keeps(campaign))?.to : undefined;
+          ? KnownWays.told(campaign, place, KeptOff.keeps({ campaign }))?.to : undefined;
         const [on, ...more] = next ? KnownWays.stand(campaign, here).ways : [];
         // By the one way out of here, where no way known goes there (OR-11798).
         const step = next && (KnownWays.first(campaign, here, id => id === next, { able: true })
