@@ -75,7 +75,8 @@ describe('the sheet\'s menu', () => {
       own.forEach(c => kinds.add(c.split('(')[0]!));
     }
     expect(commands(company[0]!.find(s => s.id === 'tend')!.choices).filter(c => !reached.some(r => r.has(c)))).toEqual([]);
-    expect([...kinds].sort()).toEqual(['field_spell', 'light_item', 'prepare_spell', 'put_item', 'transfer_item', 'unequip_item']);
+    expect([...kinds].sort()).toEqual(
+      ['equip_item', 'field_spell', 'light_item', 'prepare_spell', 'put_item', 'transfer_item', 'unequip_item']);
   });
   // A spell's name is a row of the menu that reads it (OR-6193: in the old spell window it could not be pressed).
   it('reads every spell of the sheet from a row of its own', () => {
