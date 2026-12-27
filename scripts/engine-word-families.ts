@@ -104,7 +104,6 @@ export class EngineWordFamilies {
     ['src/presentation/itinerary.ts', /toward\.told\.includes/, 'id-lists'],
     ['src/presentation/known-country.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/leaving.ts', /startsWith\(`\$\{w\}\/`\)/, 'row-ids'],
-    ['src/presentation/map-rows.ts', /kind\(row: Row\)/, 'requests'],
     ['src/presentation/map-rows.ts', /travel:/, 'requests'],
     ['src/presentation/marks.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
     ['src/presentation/mechanics-text.ts', /'s\\s|\[aeiou\]/, 'articles'],

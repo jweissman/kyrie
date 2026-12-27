@@ -89,8 +89,7 @@ export class RegionUndertown {
       // Nor one rat of the old ways' called the rats ("The rats in the charnel passage darts at your ankles",
       // OR-12526), nor one of the yard's dead the dead.
       rats: company > 1 ? 'the rats' : 'the rat', ratsrole: company > 1 ? 'rats' : 'a rat',
-      hungry: company > 1 ? 'the hungry dead' : 'the hungry dead man', hungryrole: company > 1 ? 'dead things'
-        : 'a dead thing',
+      deadman: company > 1 ? '' : ' man', hungryrole: company > 1 ? 'dead things' : 'a dead thing',
       // Nor one bone-picker called the bone-pickers (the yard's second cause).
       wolves: company > 1 ? 'the wolves' : 'the wolf', wolfrole: company > 1 ? 'lean wolves that follow'
         : 'a lean wolf that follows',

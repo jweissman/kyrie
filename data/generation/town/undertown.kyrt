@@ -520,7 +520,7 @@
   Entity {t}_u_dead_lodger: fact "A man lodging at the inn goes out after dark. He comes back before light with grave-dirt on his boots.".
   Observe {t}_u_yard_graves at {t}_u_yard as sign when not knows(party, {t}_u_dead_robbed) "Three graves by the wall have been dug into and filled again badly. The grass is trodden flat from them to the stone door." teaches {t}_u_dead_robbed.
   Observe {t}_u_crypt_circle at {t}_u_crypt as sign when not knows(party, {t}_u_dead_raised) "On the crypt floor is a ring of chalk with marks round it. Inside it, the ends of black candles are burned to the floor." teaches {t}_u_dead_raised.
-  Person {t}_u_dead "{hungry} of the ossuary" at {t}_u_ossuary {
+  Person {t}_u_dead "the hungry dead{deadman} of the ossuary" at {t}_u_ossuary {
     Role "{hungryrole} raised out of the bone-heaps, hungry". Species ghoul. Numbers {brood}. Level 1. Temperament territorial. Lair {t}_u_ossuary.
   }
   Initially Assert tolerates({t}_u_dead, party).

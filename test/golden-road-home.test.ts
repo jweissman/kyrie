@@ -93,10 +93,11 @@ describe('the road home, on the warrior\'s route', () => {
         after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
-        // Wolds, which are no way on from there: the night is camped where it stops, twice (it wakes at ten, and sleeps
-        // on), in place of the record's way to the Wolds and its camp there (lines 34 and 35). It comes to Gatesend in
-        // the night as the record did, and home weary at Reedbridge as before.
-        instead: { 34: JSON.stringify({ act: 'camp(region__t174)' }), 35: JSON.stringify({ act: 'camp(region__t174)' }) } }));
+        // Wolds, which are no way on from there: the evening is watched out where it stops, until a pedlar comes by at
+        // ten, and the night is camped there, in place of the record's way to the Wolds and its camp there (lines 34
+        // and 35). (It had slept twice, the pedlar's greeting breaking the first; a greeting wakes no one now,
+        // OR-12523.) It comes to Gatesend in the night as the record did, and home weary at Reedbridge as before.
+        instead: { 34: JSON.stringify({ act: 'wait_watch' }), 35: JSON.stringify({ act: 'camp(region__t174)' }) } }));
   }, 180000);
   it('leads out of the Wardens\' gatehouse toward the reeve, and to her at the landing', () => {
     // Step 48, the claim followed in the gatehouse: the way out toward her, gold on the page, is led; as far as one

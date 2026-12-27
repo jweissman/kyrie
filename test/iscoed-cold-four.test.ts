@@ -47,10 +47,11 @@ describe('the golden route, after the fourth cold play', () => {
     expect(text(at('region__t173'))).toContain('Two men with cudgels step out of the hedge ahead and stand in the road');
     expect(at('region__w8')).toBeDefined();
   });
-  // Defect 13: a room's things had been in its acts alone.
+  // Defect 13: a room's things had been in its acts alone. What the first rows are about is named first, by the name
+  // they give it ("You see the portal stone's counterweight, the whispering wall and a dark vessel": OR-12528).
   it('says what lies in a room the first time it is come to', () => {
     for (const room of ['chamber', 'back_stone']) {
-      expect(text(at(`region__w8_barrow_${room}`))).toMatch(/You see (an? |scattered )[^.]+ and an? [^.]+\./);
+      expect(text(at(`region__w8_barrow_${room}`))).toMatch(/You see (an? |the |scattered )[^.]+ and an? [^.]+\./);
     }
   });
   // Defect 17: a fight had opened on a line of hit points, and an ossuary on "The snakes are here."
