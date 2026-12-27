@@ -3,7 +3,7 @@ import type { Creature } from '../../creature';
 import type { ItemCatalog } from '../../item-catalog';
 import type { Entity } from 'kyr-lang';
 
-// Who a ruling's check is made by and against, and how it stands before it is tried (DR-477): the company's best, or
+// Who a ruling's check is made by and against, and how it stands before it is tried (DR-479): the company's best, or
 // one of them by name; with another's help (the SRD's advantage) or against a hindrance (its disadvantage), the two
 // cancelling; as hard as one of the four, or as someone here resists it (ten and their best at it, the SRD's passive
 // check for a contest); and its odds, as the menu tells them, for the narrator to tell the player.

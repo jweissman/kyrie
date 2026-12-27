@@ -400,7 +400,7 @@ describe('a ruling at the table', () => {
     expect((await wait(1)).receipt).toMatchObject({ narration: [ask.later.says], consequences: [{ of: 'gold', quantity: 1 }] });
     expect((await wait(2)).receipt.narration).not.toContain(ask.later.says);
   }, 60000);
-  // Who tries, who helps, how far it went (DR-477): Bran asks, Elen helps (two dice, the higher kept), and a roll
+  // Who tries, who helps, how far it went (DR-479): Bran asks, Elen helps (two dice, the higher kept), and a roll
   // beaten by five or more adds the strong success's coin and is told in its words; and someone resists it as ten and
   // their best at what they resist with.
   it('is made by one of the company, helped, by degrees, or against someone', async () => {

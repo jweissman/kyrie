@@ -2754,7 +2754,7 @@ Source: asks/2026-12-26-first-frame-demand.md. Adds to: DR-471, DR-470. Capabili
 "Remember you should try to keep 4-5 agents going most of the time if you can -- they can be derisking upcoming stories or similar, they don't have to compete with landing queue". One or two build what lands next, each on its own branch and capability; the rest read ahead, measure, audit, or prove the riskiest part of a story not yet begun, and may build a small mend they are sure of. The lead alone lands, one batch at a time; the queue's heavy runs go first. What DR-343 guarded against, four builders turning main red in a day, is guarded by the queue and its full CI run.
 Source: asks/2026-12-26-helpers-ahead.md. Amends: DR-343 (one builder at a time), DR-352.
 
-### DR-475 · What a narrator can reach: a ruling's consequence comes due later, a country holds the adventures chosen for it, and a room keeps its narrator's notes · 2026-12-26 · active
+### DR-477 · What a narrator can reach: a ruling's consequence comes due later, a country holds the adventures chosen for it, and a room keeps its narrator's notes · 2026-12-26 · active
 
 "Let's do another pass really trying to identify what's possible here with adjudication and the broader campaign management/design side of things".
 
@@ -2767,7 +2767,7 @@ The lead's calls, which can be taken back (doc/design/dm-reach.md, the survey of
 
 Source: asks/2026-12-26-dm-reach.md. Adds to: DR-472, DR-473, DR-474. Capability: V-language/three-interfaces.feature.
 
-### DR-476 · The hosted table on Fly carries OpenAI's tunnel beside it, so ChatGPT plays there before any sign-in is built · 2026-12-26 · active
+### DR-478 · The hosted table on Fly carries OpenAI's tunnel beside it, so ChatGPT plays there before any sign-in is built · 2026-12-26 · active
 
 "include some guidelines for how to test the productionized flow you designed on fly and what steps the agent would have to do and what I might need to do as a human operator".
 
@@ -2779,7 +2779,7 @@ The lead's calls, which can be taken back (doc/design/hosted-table.md, "Trying i
 
 Source: asks/2026-12-26-fly-trial.md. Adds to: DR-474. Capability: V-language/three-interfaces.feature.
 
-### DR-477 · A ruling's check is made by one of the company, helped or hindered, against a difficulty or a person, and comes out by degrees · 2026-12-26 · active
+### DR-479 · A ruling's check is made by one of the company, helped or hindered, against a difficulty or a person, and comes out by degrees · 2026-12-26 · active
 
 "Let's think carefully about adjudication even further, and make sure it's as powerful and useful and general as possible".
 
@@ -2791,7 +2791,7 @@ The lead's calls, which can be taken back (doc/design/dm-reach.md, "Making a rul
 - **Degrees at five.** A strong success (beating the difficulty by five) and a bad failure (missing by five or more, the SRD's) add effects and words under guards of the margin, vetted as their side's and under the one tally.
 - **Still refused:** a ruling makes no person, no death and no fight, and never touches a fall or system shock (DR-469).
 
-Source: asks/2026-12-26-deeper-adjudication.md (its later two). Adds to: DR-472, DR-475. Capability: V-language/three-interfaces.feature.
+Source: asks/2026-12-26-deeper-adjudication.md (its later two). Adds to: DR-472, DR-477. Capability: V-language/three-interfaces.feature.
 
 ## Done
 

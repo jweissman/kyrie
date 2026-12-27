@@ -1,7 +1,7 @@
 # What a narrator can reach: adjudication, campaign design and the room
 
 The owner, 26 December: "Let's do another pass really trying to identify what's possible here with adjudication and
-the broader campaign management/design side of things" (asks/2026-12-26-dm-reach.md; DR-475). This is the survey: every
+the broader campaign management/design side of things" (asks/2026-12-26-dm-reach.md; DR-477). This is the survey: every
 lever a connected narrator could hold, what Kyr and the engine already allow, what each would cost, and what it risks
 to the world's honesty (DR-045: a present consequence is written to the world; DR-010: what a row offers is true).
 Three were built on the survey's evidence. The rest are rows, each with a costed how.
@@ -67,7 +67,7 @@ holds (two towns the draw had not chosen replace two it had, in the spec); its r
 
 ## Making a ruling more real
 
-Asked on 26 December to make adjudication "as powerful and useful and general as possible" (DR-477). A ruling was a
+Asked on 26 December to make adjudication "as powerful and useful and general as possible" (DR-479). A ruling was a
 coin with a label: the company's best rolled against one of four difficulties, and either side's changes were written.
 What makes a ruling feel real at a table is that *someone* tries, with *someone's* help, against *something* that
 resists, and that how well it went matters. Each of those is now the engine's, so authors have it too.
@@ -125,8 +125,8 @@ step out of developer mode, and still wants OAuth.
 
 ## Recommendation
 
-Built on 26 December: what comes due later, chosen adventures, notes and closing (DR-475); then who makes a check,
-help and hindrance, contests and degrees (DR-477).
+Built on 26 December: what comes due later, chosen adventures, notes and closing (DR-477); then who makes a check,
+help and hindrance, contests and degrees (DR-479).
 
 Next, by value over cost:
 

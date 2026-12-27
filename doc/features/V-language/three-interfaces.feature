@@ -121,7 +121,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: is drawn as said, begun as previewed and kept
     How: the drawing's existing library and standing asks (WorldDrawings.Ask), validated against the library
     Status: closed (26 Dec, dm-depth-1226): country.adventures, placed first by settle, refused with the library's
-      reason where the country cannot hold one (DR-475)
+      reason where the country cannot hold one (DR-477)
 
   @OR-12028 @P3 @requirement
   Scenario: The text table links each place's and person's painting
@@ -160,7 +160,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Test: keeps a narrator's notes and puts a room away to make way for another
     How: FileSessionRepository moves the file under closed/; the index forgets it
     Status: closed (26 Dec, dm-depth-1226): close_session puts a room aside, no longer listed, resumed or counted;
-      listing, reopening and deleting for good split to OR-12030 (DR-475)
+      listing, reopening and deleting for good split to OR-12030 (DR-477)
 
   @OR-12030 @P2 @requirement
   Scenario: A DM lists the rooms put away, reopens one, or deletes one for good
@@ -174,13 +174,13 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     Spec: test/hosted-table.test.ts
     In: a hosted table
     Test: keeps a narrator's notes and puts a room away to make way for another
-    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-475
+    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-477
 
   Scenario: A ruling's consequence comes due later, once, as the world keeps it
     Spec: test/the-long-man-company.test.ts
     In: a ruling at the table
     Test: comes due later, once, as the world keeps it
-    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-475
+    Sources: the owner, 26 December (asks/2026-12-26-dm-reach.md); DR-477
 
   @OR-12031 @P2 @requirement
   Scenario: A narrator rules a contested check
@@ -190,7 +190,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     In: a ruling at the table
     Test: is made by one of the company, helped, by degrees, or against someone
     How: a ruling's against and resists: 10 and the opposing group's best bonus, one keyed throw
-    Status: closed (26 Dec, dm-depth-1226): a passive defence, not a second roll (DR-477)
+    Status: closed (26 Dec, dm-depth-1226): a passive defence, not a second roll (DR-479)
 
   @OR-12032 @P2 @requirement
   Scenario: A companion makes a ruling's check
@@ -200,7 +200,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     In: a ruling at the table
     Test: is made by one of the company, helped, by degrees, or against someone
     How: check's first argument may be a member (FieldResolver); a ruling's by and help
-    Status: closed (26 Dec, dm-depth-1226): the receipt's check names who rolled (DR-477)
+    Status: closed (26 Dec, dm-depth-1226): the receipt's check names who rolled (DR-479)
 
   @OR-12033 @P3 @requirement
   Scenario: A ruling has a near miss as well as a success and a failure
@@ -210,7 +210,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     In: a ruling at the table
     Test: is made by one of the company, helped, by degrees, or against someone
     How: a difficulty's kept margin (core.kyr) read by guards and conditional results; strong and badly
-    Status: closed (26 Dec, dm-depth-1226): degrees at five, no third side (DR-477)
+    Status: closed (26 Dec, dm-depth-1226): degrees at five, no third side (DR-479)
 
   @OR-12034 @P2 @requirement
   Scenario: A narrator's premise of told things

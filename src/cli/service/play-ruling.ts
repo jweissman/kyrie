@@ -21,7 +21,7 @@ export interface RulingTerms {
   effects?: { success: string[]; failure: string[]; later?: string[]; strong?: string[]; badly?: string[] };
 }
 // What a check beaten by five or more adds to its success (strong), or what one missed by five or more adds to its
-// failure (badly: the SRD's own line), and its words in place of the plain ones (DR-477).
+// failure (badly: the SRD's own line), and its words in place of the plain ones (DR-479).
 export interface Degree { says: string; effects: string[] }
 // What comes due of a ruling, so many hours after it went one way (or either): kept by the world from the moment it
 // is ruled (DR-045), and happening wherever the company is then, its words heard only where it was ruled.
