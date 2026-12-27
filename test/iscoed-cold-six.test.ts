@@ -55,7 +55,8 @@ describe('the golden route, after the sixth cold play', () => {
     // Among the engine's four, after its own lead to follow the held drover's aim (the runner had dropped that row:
     // MT-18, every client the engine's four).
     expect(at[9]!.offer.primary.map(o => RunnerOffer.act(o))).toContain('drove__clerk_short_t');
-    expect(text(18)).toBe('Owain turns to you.');
+    // His own words for the hour the drover is let out (OR-12343: they were written, and never could be said).
+    expect(text(18)).toBe('Owain is at your side at once. ‘He’s out,’ he says, and grins.');
     expect(aims(24)).toContain('Find out where Joss Hatherly was the night he drowned.');
     // The man with the black candle's question is among the four as the ossuary is come into, while his warning stands
     // (the engaged frame: no talk to him first), so the play's own talk_to (line 31) is no longer offered.
