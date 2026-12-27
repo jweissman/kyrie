@@ -3023,6 +3023,7 @@
     "test/small/no-climb-out.test.ts": 2300,
     "test/small/aims-by-turns.test.ts": 3700,
     "test/small/errand-met-by-talk.test.ts": 1400,
-    "test/small/second-outing-words.test.ts": 600
+    "test/small/second-outing-words.test.ts": 600,
+    "test/small/light-two-shops.test.ts": 3000
   }
 }
