@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Wish, Limited Wish and Miracle restore a keeper's welcome
+    Spec: test/field-magic.test.ts
+    In: petitions in the world
+    Test: opens a refused bed, paying for the petition without casting its battle effect
+
+  Scenario: A referee can offer the same change through a checked ruling
+    Spec: test/play-ruling.test.ts
+    In: what a ruling may compile to
+    Test: requires a check to win the same welcome as a petition
+
+  Scenario: A lesser petition opens a conversation
+    Spec: test/field-magic.test.ts
+    In: petitions in the world
+    Test: opens a night conversation with Whim or Bless without granting a combat bonus
+
   Scenario: A cleric can petition for a cure or borrow a spell through Miracle
     Spec: test/high-magic.test.ts
     In: calling and wishes

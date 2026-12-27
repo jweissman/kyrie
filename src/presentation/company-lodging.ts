@@ -147,7 +147,7 @@ export class CompanyLodging {
     return this.first(leaves, at, [...TalkFocus.lodging, 'work_keep']) ?? (cold
       ? this.first(leaves.filter(c => !!at.args.get(c.command ?? '')?.includes(cold)), at, this.rounds) : undefined);
   }
-  private static readonly rounds = ['show_wrong', 'pay_last', 'carry_water'];
+  private static readonly rounds = ['show_wrong', 'miracle_welcome', 'limited_wish_welcome', 'wish_welcome', 'pay_last', 'carry_water'];
   private static first(leaves: readonly Choice[], { schema }: Offered, kinds: readonly string[]): Choice | undefined {
     return kinds.flatMap(k => leaves.find(c => schema.get(c.command ?? '') === k) ?? [])[0];
   }

@@ -2,6 +2,7 @@ import { Wikilinks } from 'kyr-lang';
 import type { Entry, Section, Table } from './model';
 import type { Encyclopedia } from './encyclopedia';
 import type { BookChapter, BookData, BookEntry, BookSection } from '../presentation/books';
+import { BookBattle } from './book-battle';
 import { HandbookHtml } from './render-html';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaPlates } from './encyclopedia-plates';
@@ -17,7 +18,19 @@ export class EncyclopediaData {
   constructor(private readonly book: Encyclopedia, private readonly origins?: EncyclopediaOrigins) {
     this.where = book.where();
   }
-  data(): BookData { return { chapters: this.book.chapters.map(c => this.chapter(c)) }; }
+  data(bouts = false): BookData {
+    const chapters = this.book.chapters.map(c => this.chapter(c));
+    if (!bouts) { return { chapters }; }
+    const rehearsals: Record<string, string> = {};
+    for (const [id, w] of this.where) {
+      if (!BookBattle.supports(id)) { continue; }
+      const href = 'encyclopedia/' + EncyclopediaWords.leaf(id, w.chapter) + '&rehearse=1';
+      rehearsals['entry:' + HandbookHtml.anchor(id)] = href;
+      if (id.startsWith('class:')) { rehearsals[id.replace('class:', 'calling:')] = href; }
+      if (id.startsWith('ancestry:')) { rehearsals[id.replace('ancestry:', 'peoples:')] = href; }
+    }
+    return { chapters, rehearsals };
+  }
   private chapter(c: Encyclopedia['chapters'][number]): BookChapter {
     const opening = EncyclopediaPlates.opening(c.id);
     return { id: c.id, title: c.title, lede: c.lede.map(p => this.plain(p).text),

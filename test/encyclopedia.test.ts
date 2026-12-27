@@ -7,6 +7,7 @@ import { Handbooks } from '../src/handbook/handbooks';
 import { Encyclopedia, type Land } from '../src/handbook/encyclopedia';
 import { EncyclopediaHtml } from '../src/handbook/encyclopedia-html';
 import { HandbookPublisher } from '../src/handbook/publish';
+import { BookBattle } from '../src/handbook/book-battle';
 import { SceneTexts } from '../src/cli/scene-texts';
 
 // The Encyclopedia of Imbar (Mission 19, Priority Eight): the reader's book, made from the entries the authors'
@@ -21,6 +22,35 @@ describe('the Encyclopedia of Imbar', () => {
   const book = new Encyclopedia(handbooks, lands, Encyclopedia.canon(process.cwd(), vocabulary),
     HandbookPublisher.tongues());
   const html = new EncyclopediaHtml(book);
+  it('rehearses a creature, a legal war band and four thieves from the book without a campaign', () => {
+    const site = new EncyclopediaHtml(book, true);
+    for (const [chapter, id] of [['creatures', 'species:owlbear'], ['peoples', 'ancestry:elf'], ['callings', 'class:thief']]) {
+      expect(site.chapter(book.chapters.find(c => c.id === chapter)!)).toContain('data-bout="' + id + '"');
+    }
+    expect(BookBattle.supports('item:dagger')).toBeFalse();
+    const trial = BookBattle.run('species:owlbear');
+    expect(trial.reference).toContain('CR 4');
+    expect(trial.level).toBe(4);
+    expect(BookBattle.variants('species:owlbear').map(v => v.id)).toContain('species:owlbear/fell');
+    const fell = BookBattle.run('species:owlbear/fell');
+    expect(fell.reference).toContain('CR 4');
+    expect(fell.roster.find(f => f.team === 'goblins')?.max).toBe(52);
+    expect(fell.comparison.find(f => f.name === 'Armour')?.verdict).toBe('exact');
+    expect(trial.comparison.find(f => f.name === 'Armour')?.verdict).toBe('differs');
+    expect(fell.roster.filter(f => f.team === 'fighters').map(f => f.max))
+      .toEqual(trial.roster.filter(f => f.team === 'fighters').map(f => f.max));
+    expect(trial.lines.length).toBeGreaterThan(0);
+    expect(BookBattle.run('species:owlbear')).toEqual(trial);
+    expect(BookBattle.match('ancestry:elf').opponents.map(f => [f.raceId, f.classId]))
+      .toEqual([['elf', 'warrior'], ['elf', 'mage'], ['elf', 'thief']]);
+    const thieves = BookBattle.open('class:thief');
+    try {
+      const band = thieves.state.combatants.filter(f => f.team === 'goblins');
+      expect(band.map(f => f.name).sort()).toEqual(['Assassin', 'Ninja', 'Pirate', 'Rogue']);
+      expect(band.every(f => f.classId === 'thief')).toBeTrue();
+      expect(new Set(band.map(f => f.equipment.weapon.id)).size).toBe(4);
+    } finally { thieves.close(); }
+  });
   it('has its chapters, each with entries', () => {
     // The four it opens on first (OR-2514), then the rest.
     expect(book.chapters.map(c => c.id)).toEqual(['wonders', 'peoples', 'callings', 'perks', 'lives', 'magic', 'arms',

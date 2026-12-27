@@ -87,10 +87,10 @@ export class Leaves {
   }
   // The acts here that are an author's own changes (GlanceReading.changes); in a wild beside a town, not on its green,
   // what grows there is the place's own too.
-  static authored(rows: readonly { choice: { id: string }; action: { schema?: string } }[], changes: readonly string[],
-    screen: Screen): Set<string> {
+  static authored(rows: readonly { choice: { id: string }; action: { schema?: string; resolve?: { name: string } } }[],
+    changes: readonly string[], screen: Screen): Set<string> {
     const own = new Set([...changes, ...screen.path.some(p => p.kind === 'site') ? ['gather'] : []]);
-    return new Set(rows.filter(r => own.has(r.action.schema ?? '')).map(r => r.choice.id));
+    return new Set(rows.filter(r => r.action.resolve?.name === 'petition' || own.has(r.action.schema ?? '')).map(r => r.choice.id));
   }
   static owned(choices: Choice[], r: Reading): Choice | undefined {
     return choices.find(c => c.command && (c.own || r.authored.has(c.command)) && !r.speakers.has(c.command)

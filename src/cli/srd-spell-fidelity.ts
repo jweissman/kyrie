@@ -29,8 +29,8 @@ export interface SrdSpell {
 }
 export interface Field { verdict: Verdict; ours: string; theirs: string }
 export const spellFields = ['level', 'school', 'dice', 'type', 'save', 'dc', 'attack', 'resist', 'target', 'duration'] as const;
-export type Grade = 'pass' | 'fail' | 'unsupported' | 'unassessed' | 'proved';
-export interface Grades { structural: Grade; resolution: Grade; identity: Grade }
+export type { Grade, Grades } from '../handbook/srd-creature-fidelity';
+import type { Grades } from '../handbook/srd-creature-fidelity';
 export type SpellRow = { id: string; srd: string; grades: Grades } & Record<typeof spellFields[number], Field>;
 export class SpellFidelity {
   static readonly lists: Record<string, string> = concordance.lists;

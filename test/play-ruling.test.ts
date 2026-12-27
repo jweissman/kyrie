@@ -35,6 +35,14 @@ describe('what a ruling may compile to', () => {
     expect(() => Ruled.vet([Ruled.change('increase', 'quantity', ['actor', 'gold'], 50)])).toThrow();
   });
 
+  it('requires a check to win the same welcome as a petition', () => {
+    const { kyr } = PlayRuling.write({ ...attempt, with: 'Hob', success: ['Hob welcomes you again'] }, place, PlayRuling.library());
+    expect(kyr).toContain('coldHouse(actor, hob, green)');
+    expect(kyr).toContain('Assert sweetened(hob, actor).');
+    const change = Ruled.change('assert', 'sweetened', ['longman__hob', 'actor']);
+    expect(Ruled.vet([change]).success).toEqual(['assert sweetened(hob, party)']);
+    expect(() => Ruled.vet([change], [], false)).toThrow('A gain needs a check');
+  });
   it('writes one latched action of the place\'s own names, and refuses a death and another world\'s names', () => {
     const library = PlayRuling.library(), { terms, kyr } = PlayRuling.write(attempt, place, library);
     expect(terms.actionId).toBe(`longman__ruling_${terms.key}(party,longman__green)`);

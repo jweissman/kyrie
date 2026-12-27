@@ -298,8 +298,9 @@ export class CreatureFacts {
     }
     // Orsino's gate outside combat too: a spell or levelled skill above ⌈level / 2⌉ cannot be used yet.
     // And, for the company alone, a spell it could cast at a band outside a fight (CF-03: FieldUse.cast).
+    const resources = { ...c.state, level: c.base.level };
     const usable = (company ? [...scope.field, ...scope.hostile] : scope.field)
-      .filter(a => ready && known.has(a.id) && Spellcasting.affordable(c.state, a)
+      .filter(a => ready && known.has(a.id) && Spellcasting.affordable(resources, a)
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(LevelDrain.level(c)));
     // Each only where the world declares it (care's: a world of the shared rules' kernel alone has neither, BX-02).
     if (has.has('treatable')) { changes.push(...this.set(scope, 'treatable', reference, useful.map(a => a.id))); }

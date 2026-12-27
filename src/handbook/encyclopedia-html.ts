@@ -21,6 +21,7 @@ import { ManualType } from './manual-type';
 import { EncyclopediaManual } from './encyclopedia-manual';
 import { EncyclopediaPeeks } from './encyclopedia-peeks';
 import { EncyclopediaIndex } from './encyclopedia-index';
+import { BookBattle } from './book-battle';
 import { EncyclopediaReading } from './encyclopedia-reading';
 
 // The Encyclopedia as pages of a book in parchment and ink (see css): a title page of chapters and a search over every
@@ -38,7 +39,7 @@ export class EncyclopediaHtml implements EntryInks {
   private readonly where: ReturnType<Encyclopedia['where']>;
   private readonly ruleNames: Set<string>;
   private readonly contents: EncyclopediaContents;
-  constructor(readonly book: Encyclopedia) {
+  constructor(readonly book: Encyclopedia, private readonly bouts = false) {
     this.where = book.where();
     this.ruleNames = new Set([...this.where.values()].map(entry => entry.title.toLowerCase())
       .concat(EncyclopediaSpells.daily.toLowerCase()));
@@ -186,7 +187,16 @@ export class EncyclopediaHtml implements EntryInks {
   }
   // Every entry set by the one anatomy (EncyclopediaEntry), whatever it is an entry of.
   private setter?: EncyclopediaEntry;
-  private entry(e: Entry): string { return (this.setter ??= new EncyclopediaEntry(this)).html(e); }
+  private entry(e: Entry): string {
+    const html = (this.setter ??= new EncyclopediaEntry(this)).html(e);
+    if (!this.bouts || !BookBattle.supports(e.id)) { return html; }
+    const invitation = e.id.startsWith('species:') ? 'Rehearse against ' + e.title
+      : e.id.startsWith('ancestry:') ? 'Face a war band' : 'Face a company of specialists';
+    const fights = [{ id: e.id, title: invitation }, ...BookBattle.variants(e.id)
+      .map(v => ({ id: v.id, title: 'Rehearse against ' + v.title }))];
+    const buttons = fights.map(f => `<section class="book-bout"><button type="button" data-bout="${HandbookHtml.esc(f.id)}">${HandbookHtml.esc(f.title)}</button><div aria-live="polite"></div></section>`);
+    return html.replace('</article>', () => buttons.join('') + '</article>');
+  }
   mark(id: string): string { return EncyclopediaHtml.named(id); }
   rule(text: string): string {
     const named = /^([^:]+):\s*(.+)$/.exec(text);
@@ -263,6 +273,13 @@ h3 { font: 600 19px/1.3 var(--told); margin: 0 0 4px; }
 .emblem { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--sepia); stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; }
 ${EncyclopediaEntry.css}
+.book-bout { margin-block: 1em; padding-block: .75em; border-top: 1px solid currentColor; clear: both }
+.book-bout button { font: inherit; font-weight: bold; color: inherit; background: transparent; border: 1px solid;
+  padding: .45em .85em; max-width: 100%; cursor: pointer }
+.book-bout summary { cursor: pointer; font-weight: bold }
+.book-bout p { overflow-wrap: anywhere; text-indent: 0; margin: .6em 0 }
+.book-bout ol { padding-left: 1.6em; overflow-wrap: anywhere }
+@media print { .book-bout { display: none } }
 ${EncyclopediaContents.css}
 ${CallingPage.css}
 ${EncyclopediaGathering.css}
@@ -307,6 +324,29 @@ ${EncyclopediaManual.css}
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `
+let loadBout;
+document.addEventListener('click', async e => {
+  const button = e.target.closest?.('[data-bout]');
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  const out = button.nextElementSibling;
+  out.textContent = 'Gathering the company…';
+  try {
+    loadBout ??= new Promise((done, failed) => {
+      const script = document.createElement('script');
+      script.src = 'book-bouts.js';
+      script.onload = done;
+      script.onerror = failed;
+      document.head.append(script);
+    });
+    await loadBout;
+    window.bookBout(button, out);
+  } catch (error) {
+    loadBout = undefined;
+    out.textContent = 'The rehearsal could not start. Try again.';
+    console.error(error);
+  } finally { button.disabled = false; }
+});
 (() => {
   // The open chapter in view where the chapters run past the bar's width (a tablet's, a phone's: OR-1085).
   const open = document.querySelector('.head .sheets a[aria-current]'), nav = open && open.parentElement;
@@ -319,7 +359,14 @@ ${EncyclopediaManual.css}
   const asked = new URLSearchParams(location.search);
   const entry = EncyclopediaReading.find(asked.get('entry') || '');
   document.documentElement.classList.remove('entry-asked');
-  if (entry && EncyclopediaReading.read(entry)) { return; }
+  if (entry && EncyclopediaReading.read(entry)) {
+    if (asked.get('rehearse') === '1') {
+      const bout = entry.querySelector('[data-bout]');
+      bout?.click();
+      bout?.scrollIntoView({ block: 'center' });
+    }
+    return;
+  }
   if (find) { EncyclopediaIndex.bind(find, document.getElementById('book'), asked.get('find')); }
   const all = document.getElementById('find-all'), found = document.getElementById('found');
   const noResults = document.getElementById('no-results');

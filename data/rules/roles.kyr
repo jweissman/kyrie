@@ -175,6 +175,46 @@ Module world_roles "What people are at heart" {
     Retract soured(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
     If not knowsForced(?g, ?c, ?t), Increase standingWith(?g, ?c) by 1.
   }
+  // The same change as a checked ruling or a favour. Only a refusal rooted in prejudice
+  // can be undone this way. An outstanding debt still belongs to the company.
+  Query coldHouse(c: group, g: group, s: place) means at(c, s) and at(g, s) and able(g)
+    and soured(g, c) and refusesService(g, c) and not hostile(g, c) and not inDebtTo(c, g) and not sweetened(g, c).
+  Action wish_welcome(actor: group, caster: member, townkeeper: group, site: place) "Wish for {townkeeper} to welcome you ({caster}, 5000 XP)" {
+    Description "Spend a 9th-level slot and 5000 XP to end this refusal.".
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, wish)
+      and coldHouse(actor, townkeeper, site).
+    Resolve petition(wish, caster).
+    On success { Assert sweetened(townkeeper, actor). }
+    Result "{townkeeper} pulls up a chair for you.".
+  }
+  Action limited_wish_welcome(actor: group, caster: member, townkeeper: group, site: place) "Win {townkeeper} over with Limited Wish ({caster}, 300 XP)" {
+    Description "Spend a 7th-level slot and 300 XP to end this refusal.".
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, limited_wish)
+      and coldHouse(actor, townkeeper, site).
+    Resolve petition(limited_wish, caster).
+    On success { Assert sweetened(townkeeper, actor). }
+    Result "{townkeeper} pulls up a chair for you.".
+  }
+  Action miracle_welcome(actor: group, caster: member, townkeeper: group, site: place) "Pray for a Miracle to win {townkeeper} over ({caster})" {
+    Description "Spend a 9th-level slot to end this refusal.".
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, miracle)
+      and coldHouse(actor, townkeeper, site).
+    Resolve petition(miracle, caster).
+    On success { Assert sweetened(townkeeper, actor). }
+    Result "{townkeeper} pulls up a chair for you.".
+  }
+  Action break_silence(actor: group, caster: member, technique: ability, fellowTraveler: group) "Use {technique} to break the silence with {fellowTraveler}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and (not distinct(technique, whim) or not distinct(technique, bless))
+      and dark() and travelsWith(fellowTraveler, actor) and hushed(fellowTraveler) and able(fellowTraveler).
+    Resolve petition(technique, caster).
+    On success { Retract hushed(fellowTraveler). }
+    Result "{fellowTraveler} moves closer to the fire.".
+  }
   Action pay_last(actor: group, townkeeper: group, site: place) "Pay {townkeeper} three coin for the last one" {
     Speaker townkeeper.
     Called "Pay {townkeeper} for the damage" when knowsForced(townkeeper, actor, ?t).

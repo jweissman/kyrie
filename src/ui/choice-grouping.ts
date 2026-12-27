@@ -1,8 +1,7 @@
 import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
 import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
-import { PurchaseCompare } from './purchase-compare';
-import { PronounWords } from './pronoun-words';
+import { PurchaseCompare } from './purchase-compare'; import { PronounWords } from './pronoun-words';
 import { ActionTime } from '../time';
 import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight';
@@ -383,20 +382,22 @@ export class ChoiceGrouping {
     // pressed on the casket), or else whatever it is done with.
     const changed = [...row.action.success].flatMap(c => c.call.args).find(id => context.present.has(id))
       ?? this.named(row.action.requires).find(id => context.present.has(id));
-    const subject = changed ?? Object.entries(row.action.bindings ?? {})
-      .find(([k, v]) => k !== 'actor' && k !== 'site' && context.present.has(v))?.[1];
+    const bindings = Object.entries(row.action.bindings ?? {});
+    const subject = changed ?? bindings.find(([k, v]) => k !== 'actor' && k !== 'site' && context.present.has(v))?.[1];
     // Said whole ("Lift it — Bran takes the weight"): a name of parts had opened on its second (PB-29).
     const path = [ChoiceWords.whole(row.choice.name)], keys = [ChoiceWords.whole(row.choice.keyed ?? row.choice.name)];
     // One about something on a way out (the words of a speaking door) is done to that thing, at that way: under it,
     // with what else can be done to it, and not said of the way as if it were going in ("Into Gaudumport — press the
     // word Lute" stood apart from the door it is pressed on, and the door's own acts did not show its words: the
     // owner's play, 31 October); one about no one and nothing in view is something the company does here.
-    const onWay = Object.entries(row.action.bindings ?? {})
-      .find(([k, v]) => k !== 'actor' && k !== 'site' && context.passageOf.has(v))?.[1];
+    const onWay = bindings.find(([k, v]) => k !== 'actor' && k !== 'site' && context.passageOf.has(v))?.[1];
     // Under whoever it is done to, named without them ("Make much of" under Moss); standing alone, by its own whole
     // name ("Make much of Moss"): three animals' rows in one offer had read "Make much of" three times (FM-07).
     const whole = !leaf.alone ? { ...leaf, alone: path[0]! } : leaf;
-    if (subject) { ActTree.insert(this.slot(out.targets, subject), path, whole, keys); }
+    // The spell names the change directly, even when its subject also has a conversation.
+    if (subject && row.action.resolve?.name !== 'petition') {
+      ActTree.insert(this.slot(out.targets, subject), path, whole, keys);
+    }
     else if (onWay) {
       this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf,
         keys: this.under(onWay, keys, context) });

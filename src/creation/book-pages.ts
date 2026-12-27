@@ -60,6 +60,10 @@ export class BookPages {
   // the referee's guide.
   static page(at: string, from: BookSources, now: Settings, seasoned = false): EnginePage {
     const page = BookPages.inner(at, from, now, seasoned);
+    const href = from.book?.rehearsals?.[at];
+    if (href && page.leaf) {
+      page.rows.unshift({ id: 'rehearse', label: 'Rehearse a fight', act: { kind: 'read', href } });
+    }
     return from.within ? BookPages.over(page, from.within) : page;
   }
   // Over the game: the way back to the place the books were opened over, the page's way back (Escape's), last.

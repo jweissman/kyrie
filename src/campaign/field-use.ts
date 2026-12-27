@@ -1,3 +1,4 @@
+import { Abilities } from '../ports/abilities';
 import { RuleConstants } from '../ports/rule-constants';
 import type { Recovery } from '../rules/daily-uses';
 import { Traits } from '../ports/traits';
@@ -289,6 +290,7 @@ export class FieldUse {
   }
   // A spell whose harm lets an element loose where it lands (Fire Bolt's fire: the rules domain's world shadow), which
   // may be cast at a thing between fights where the world says what the element does to it (looses, loose_at).
+  static petition(id: string): boolean { return !!Abilities.of(id)?.spell?.petition; }
   static looses(id: string): boolean {
     const ability = Content.abilities.find(a => a.id === id);
     return !!ability?.spell && ability.effects.some(e => (e.kind === 'damage' && !!EffectShadows.element(e.damageType))
@@ -297,9 +299,12 @@ export class FieldUse {
   // A spell let loose at a thing between fights (OR-1100): by a named caster who knows it and can cast it now, for the
   // slot it costs in a fight, touching no one; what it lets loose is the world's (Exposure, after the command), as what
   // a healing does to one who is none of the company is the act's it is cast for (SpellActs).
-  static loose(store: CreatureStore, options: { ability: string; caster: string; seed: string }): CombatEvent[] {
+  static loose(store: CreatureStore,
+    options: { ability: string; caster: string; seed: string; petition?: boolean }): CombatEvent[] {
     const found = Content.abilities.find(a => a.id === options.ability);
-    if (!found || !this.looses(found.id) && !this.safe(found.id)) { throw new Error('Unsupported field effect'); }
+    if (!found || !(options.petition ? this.petition(found.id) : this.looses(found.id) || this.safe(found.id))) {
+      throw new Error('Unsupported field effect');
+    }
     const lease = store.acquire([options.caster]);
     try {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));

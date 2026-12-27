@@ -69,6 +69,67 @@ const road = (divine = false, n = 2, level = 13, peer = false) => Tiny.start(`
     traits: [divine ? 'oceanist' : 'conjurer'] }, ...Array.from({ length: n - 1 }, (_, i) => ({
     name: 'Ed' + i, raceId: 'human', classId: peer ? 'mage' : 'warrior', level: peer ? level : 1 }))] });
 
+describe('petitions in the world', () => {
+  const house = (id: string, more = '') => Tiny.start(`
+    Place hall "the hall" is room indoors.
+    Company party "You" of 1 at hall.
+    Person keeper "Nell" at hall { Role "an innkeeper". Peaceable. Offers lodging "a bed" for 1 coin. }
+    Initially Assert soured(keeper, party). Initially Assert refusesService(keeper, party).
+    Initially Set quantity(party, gold) to 10. ${more}
+    Goal false.`, { horizon: ['roles', 'elements'], party: [{ raceId: 'human', name: 'Rowan',
+    classId: id === 'miracle' || id === 'bless' ? 'cleric' : 'mage', level: 17, abilities: [id] }] });
+  it('opens a refused bed, paying for the petition without casting its battle effect', async () => {
+    for (const [id, price] of [['wish', 5000], ['limited_wish', 300], ['miracle', 0]] as const) {
+      const t = await house(id), action = id + '_welcome(';
+      const lease = storeOf(t).acquire([owner]);
+      try {
+        lease.creatures[0]!.state.experience = 293500 + price;
+        lease.commit(lease.creatures);
+      } finally { lease.release(); }
+      await prepare(t, id);
+      expect(offered(t, 'take_lodging(')).toBeUndefined();
+      const command = offered(t, action);
+      const led = t.look().glance.acts;
+      expect(led.length).toBeLessThanOrEqual(4);
+      expect(led.some(row => row.for === command || row.command === command), JSON.stringify(led)).toBeTrue();
+      expect(command).toBeDefined();
+      await t.perform(command!);
+      const state = storeOf(t).get(owner).state;
+      expect(state.experience).toBe(293500);
+      expect(state.ready![lookup(id).spell!.level - 1]).toHaveLength(0);
+      expect(t.world.related('exposedTo')).toHaveLength(0);
+      expect(t.world.number(ModuleWriter.call('standingWith', 't__keeper', 'party'))).toBe(1);
+      expect(offered(t, action)).toBeUndefined();
+      expect(offered(t, 'take_lodging(')).toBeDefined();
+      const back = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save())));
+      expect(back.world.test(ModuleWriter.call('sweetened', 't__keeper', 'party'))).toBeTrue();
+      expect(() => back.execute(command!)).toThrow('Unavailable');
+    }
+  });
+  it('opens a night conversation with Whim or Bless without granting a combat bonus', async () => {
+    for (const id of ['whim', 'bless']) {
+      const t = await house(id, 'Initially Assert travelsWith(keeper, party).');
+      await prepare(t, id);
+      await press(t, 'wait_for_dark');
+      t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('hushed', 't__keeper') }]));
+      await press(t, 'break_silence(');
+      expect(t.world.related('hushed')).toHaveLength(0);
+      const state = storeOf(t).get(owner).state;
+      expect(state.conditions.some(s => s.id === 'blessed')).toBeFalse();
+      if (id === 'whim') { expect(state.daily?.used?.whim).toBe(1); }
+      else { expect(state.ready![0]).toHaveLength(0); }
+    }
+  });
+  it('keeps a creditor’s refusal and the caster’s level floor', async () => {
+    const debt = await house('miracle', 'Initially Assert inDebtTo(party, keeper).');
+    await prepare(debt, 'miracle');
+    expect(offered(debt, 'miracle_welcome(')).toBeUndefined();
+    const poor = await house('wish');
+    await prepare(poor, 'wish');
+    expect(offered(poor, 'wish_welcome(')).toBeUndefined();
+  });
+});
+
 describe('travel by a prepared spell', () => {
   it('keeps Dimensional Lock at the place through a save and expires it while the caster is away', async () => {
     for (const divine of [false, true]) {

@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Fights that cost
 
+  Scenario: The encyclopedia offers isolated automatic fights
+    Spec: test/encyclopedia.test.ts
+    In: the Encyclopedia of Imbar
+    Test: rehearses a creature, a legal war band and four thieves from the book without a campaign
+
   Scenario: in a fight, no blow is offered at the warded one
     Spec: test/features/conflict/out-of-reach.pin.test.ts
     In: Conflict › Out of reach

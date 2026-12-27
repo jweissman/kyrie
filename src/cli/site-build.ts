@@ -131,7 +131,9 @@ export class SiteBuild {
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
     await HandbookPublisher.html(handbooks, join(out, 'handbook'));
-    await HandbookPublisher.encyclopedia(handbooks, join(out, 'encyclopedia'));
+    const books = join(out, 'encyclopedia');
+    await HandbookPublisher.encyclopedia(handbooks, books, true);
+    await this.bundle('web/engine/book-bouts.ts', books, 'book-bouts.js');
     return size;
   }
   // /health (health.html, web/reader/health-main.ts): the engine's own short walk and its census, beside the page,

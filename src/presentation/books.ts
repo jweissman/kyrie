@@ -19,7 +19,7 @@ export interface BookSection { id: string; title: string; category?: string; int
 export interface BookOpening { src: string; alt: string; width: number; height: number }
 export interface BookChapter { id: string; title: string; lede: string[]; sections: BookSection[];
   opening?: BookOpening }
-export interface BookData { chapters: BookChapter[] }
+export interface BookData { chapters: BookChapter[]; rehearsals?: Record<string, string> }
 // A part of the book: one of the owner's ontology emblems and the chapters it holds.
 export interface Part { id: string; title: string; emblem: string; chapters: string[] }
 // A book of the encyclopedia: its title, what it is for, its emblem, and its subjects (the chapters it holds), most

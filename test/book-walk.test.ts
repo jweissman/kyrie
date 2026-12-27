@@ -33,6 +33,19 @@ const walked = (() => {
   return seen;
 })();
 describe('a navigational read of the books', () => {
+  it('opens the same rehearsal from a reference, a calling and a people in the frame', () => {
+    const site = { ...from, book: new EncyclopediaData(book).data(true) };
+    for (const [at, chapter, entry] of [
+      ['entry:species-owlbear', 'creatures', 'species-owlbear'],
+      ['calling:thief', 'callings', 'class-thief'],
+      ['peoples:elf', 'peoples', 'ancestry-elf'],
+    ] as const) {
+      const row = BookPages.page(at, site, now, true).rows.find(r => r.id === 'rehearse');
+      expect(row?.act).toEqual({ kind: 'read',
+        href: 'encyclopedia/' + chapter + '.html?entry=' + entry + '&rehearse=1' });
+      expect(page(at).rows.some(r => r.id === 'rehearse')).toBeFalse();
+    }
+  });
   it('reaches every member of the book from the question, each on a page of its own', () => {
     const entries = from.book!.chapters.flatMap(c => all(c.sections)).map(e => `entry:${e.id}`);
     const unreached = [...new Set(entries)].filter(at => !walked.has(at));
