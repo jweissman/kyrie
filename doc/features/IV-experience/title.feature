@@ -612,3 +612,8 @@ Feature: The title and Play
     Test: strikes the seal about the wizard, puts it out, and has him the figure of the cover
     Status: closed (27 Dec, title-1227): the seal about the wizard, the seal gone, then the cover of an issue about him
       where he stands, its rays opening, its name, number and line struck on it (IssueCover), in the 3.7 s the stab had
+
+  Scenario: sets the cover as an issue: its number, its name, the wizard in the clear of his rays, and what the game is
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab, a seal and then a cover
+    Test: sets the cover as an issue: its number, its name, the wizard in the clear of his rays, and what the game is

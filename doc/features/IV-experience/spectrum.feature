@@ -878,3 +878,23 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-foe-card.pin.test.ts
     In: Interface › The Spectrum's foes
     Test: are drawn at that size, a person's portrait as well, with how near each is to acting along its foot
+
+  Scenario: keeps low on the title, under its name and its ways in, and goes the whole way up elsewhere (OR-12571)
+    Spec: test/features/interface/spectrum-embers.pin.test.ts
+    In: Interface › The Spectrum's embers
+    Test: keeps low on the title, under its name and its ways in, and goes the whole way up elsewhere (OR-12571)
+
+  Scenario: holds the company's numbers in the status line where they stand whole, else over the log
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: holds the company's numbers in the status line where they stand whole, else over the log
+
+  Scenario: tells the threshold once: engaged, the log is the fight's own (OR-12542)
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: tells the threshold once: engaged, the log is the fight's own (OR-12542)
+
+  Scenario: stands a figure whole in its box, however wide or tall, its feet at the foot
+    Spec: test/features/interface/spectrum-juice.pin.test.ts
+    In: Interface › The Spectrum's creature and juice
+    Test: stands a figure whole in its box, however wide or tall, its feet at the foot
