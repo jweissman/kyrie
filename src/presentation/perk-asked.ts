@@ -33,6 +33,8 @@ export class PerkAsked {
     const lets = own.find(a => this.trait(a))?.about;
     return `${has} a perk to choose${own.length > 1 ? `, one of these` : ''}.${lets ? ` ${lets}` : ''}`;
   }
+  // Whether the four ask it: the page is then the question's, and holds none of its rows for anything else.
+  static asking(primary: readonly Pick<Offered, 'does'>[] = []): boolean { return primary.some(o => o.does === 'take_perk'); }
   private static trait(a: Act): boolean { return !!TraitPerks.of(Traits.declared(a.binds?.choice ?? '')); }
   private static takes(acts: readonly Act[]): Act[] {
     return this.all(acts).filter(a => a.does === 'take_perk' && a.command);

@@ -33,7 +33,7 @@ export class Compass {
     // rooms, in the place of what is to be done in them (OR-11082).
     const offer = ContestedOpening.holds(campaign) ? glance.offer
       : this.offered(glance.offer, out, !Itineraries.house(campaign, here),
-        HeldActs.risk(glance.acts, glance.continuance)?.choice);
+        HeldActs.risk(glance)?.choice);
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
       exhausted: !screen.dark && !next && !left }, ...offer ? { offer } : {} };
   }

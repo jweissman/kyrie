@@ -67,7 +67,7 @@ export class RestingPage {
   risked(c: Choice): boolean { return !!this.risk && c.id === this.risk.id; }
   private get risk(): Choice | undefined {
     return this.once('risk', () => {
-      const { acts = [], continuance, offer } = this.frame.leaf.glance ?? {}, way = HeldActs.risk(acts, continuance);
+      const { glance } = this.frame.leaf, offer = glance?.offer, way = glance && HeldActs.risk(glance);
       const o = way && [...offer?.primary ?? [], ...offer?.rest ?? []].find(x => x.choice === way.choice);
       return o && RestingPage.chosen(this.frame, this.all, o);
     });

@@ -91,5 +91,8 @@ describe('the resting page\'s four rows', () => {
       marks: [] } as unknown as Promoted);
     glance.continuance = { kind: 'frontier', said: Guarded.risky('To the three field', true) };
     expect(four()).toContain(way);
+    // A page that asks a perk is the question's: the way had put one of the three perks off it.
+    glance.offer!.primary.unshift({ ...glance.offer!.primary[0]!, choice: 'perk', does: 'take_perk' });
+    expect(four()).not.toContain(way);
   }, 20000);
 });
