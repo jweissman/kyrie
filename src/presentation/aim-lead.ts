@@ -309,7 +309,8 @@ export class AimLeading {
   static there(campaign: CampaignView, stand: Stand, t: ProcessTarget): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, line = Spatial.ancestry(byId, stand.here);
     const at = this.foundAt(campaign, t);
-    if (AimSought.comeTo(campaign.module, stand, t, at)) { return true; }
+    if (AimSought.comeTo(campaign.module, stand, t, at)
+      || (at && AimSought.within(byId, stand.here, at, t.routeTo))) { return true; }
     return line.some(e => e.id === t.routeTo || e.id === at) || (!!at && this.between(campaign, t.routeTo!, at)
       .has(stand.here));
   }
