@@ -1,11 +1,7 @@
-import type { CampaignView } from '../campaign-view';
-import { type Entity, type Module, type Objective, Delta, EntityIndex, Spatial } from 'kyr-lang';
+import { type Entity, type Module, EntityIndex, Spatial } from 'kyr-lang';
 import type { ProcessTarget } from '../process';
-import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
-import { SiteOutsides } from './site-outsides';
 import type { Stand } from './stand';
-import { Telling } from './telling';
 
 // Someone an aim is toward, by the way its author says they are gone in after (`toward garret by well_head`): the site
 // they lie in, and whether they are found (see AimLeading).
@@ -35,21 +31,5 @@ export class AimSought {
   // Whether whoever its author says it is toward is with the company now.
   static found(stand: Stand, t?: ProcessTarget, known?: string): boolean {
     return t?.source === 'authored' && !t.actionAt && known === stand.here;
-  }
-  // The places out of the site the company stands in that the aim names and it has been to, where the aim is one come
-  // to be held since it last left one of them: gone back to, and no place it came in here from for the aim's sake. For
-  // a cup taken up in a vault, to be carried back to the moor above, the gold had led on into the rooms not yet seen
-  // (OR-12645). An aim held already as it left is the other thing (the debt, from Ironkeep's gate): its business is
-  // here. Never where it names a room of the site too.
-  static home(campaign: CampaignView, stand: Stand, def: Objective, named: ReadonlySet<string>): string[] {
-    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
-    const recall = CompanyRecall.of(campaign), places = [...named].filter(id => byId.get(id)?.space);
-    if (!site || !places.length || places.some(id => SiteOutsides.siteOf(byId, id) === site || !recall.been(id))) {
-      return [];
-    }
-    const { history, playerActor: actor = 'party' } = campaign;
-    const left = history.findLastIndex(e => places.some(p => Delta.has(campaign.changed(e), '-', 'at', [actor, p])));
-    return left >= 0 && Telling.newly(campaign.world, def.when, { about: new Set([actor]), back: new Set(),
-      deltas: history.slice(left).map(e => campaign.changed(e)) }) ? places : [];
   }
 }

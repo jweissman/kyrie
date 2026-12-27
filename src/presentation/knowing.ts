@@ -6,7 +6,8 @@ import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
 import { Processes } from '../process';
 import type { CampaignView } from '../campaign-view';
-import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
+import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, PutQuestions,
+  WorldReceipts, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { Telling, type Moved, type Since } from './telling';
 import { PlayerView, type PlayerSnapshot } from './player-view';
@@ -170,6 +171,15 @@ export class Knowing {
   sways(action: Operator): boolean { return !!this.moved(action); }
   // Whether what holds now did not before what has changed since the company last spoke with someone (Telling.newly).
   newly(when: Predicate, since: Since): boolean { return Telling.newly(this.world, when, since); }
+  // Whether somebody would put a question of their own to the company were they spoken to now (PutQuestions); and, with
+  // since, one they could not have put before what has changed since.
+  puts(who: string, since?: Since): boolean {
+    const { actor, here } = this, theirs = PutQuestions.by(this.campaign.module.rules ?? []).get(who);
+    if (!theirs || !here) { return false; }
+    const spoken = this.world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
+    return theirs.map(r => ModuleWriter.conditionCalls(r.when, c => ({ ...c, args: c.args.map(a => is[a] ?? a) })))
+      .some(when => spoken.test(when) && (!since || Telling.newly(spoken, when, since)));
+  }
   // News an act brings whoever it is said to: something the company knows, that they are told and have not heard.
   brings(action: Operator): boolean { return Beliefs.news(this.world, action).some(f => this.knows(f)); }
   // Both, as the screen's grouping reads them (ChoiceGrouping: Choice.teaches, Choice.sways).

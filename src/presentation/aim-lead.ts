@@ -1,11 +1,11 @@
 import type { CampaignView } from '../campaign-view';
-import { type Entity, type Objective, EntityIndex, Spatial } from 'kyr-lang';
+import { type Entity, type Objective, Delta, EntityIndex, Spatial } from 'kyr-lang';
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
-import { KnownWays } from './known-ways';
+import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { AimMeans } from './aim-means';
 import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
@@ -117,8 +117,7 @@ export class AimLeading {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'here', next: [stand.here] };
     }
     const among = this.among(campaign, stand, this.addressed(campaign, def, named));
-    const home = !among && AimSought.home(campaign, stand, def, named).length > 0;
-    if (home || (!among && !this.entered(campaign, stand, named))) {
+    if (!among && (!this.entered(campaign, stand, named) || this.home(campaign, stand, def, named))) {
       return unshut ?? within ?? this.sought(campaign, stand, def) ?? AimMeans.lead(campaign, def, named)
         ?? { aim, source: 'toward', next: [...named] };
     }
@@ -218,6 +217,22 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const site = SiteOutsides.siteOf(byId, stand.here), joins = this.joins(campaign);
     return !!site && [...named].some(n => (joins.get(n) ?? []).some(p => SiteOutsides.siteOf(byId, p) === site));
+  }
+  // Whether the aim names only places out of the site the company stands in, all been to, and is one come to be held
+  // since it last left one of them: they are gone back to, and are no place it came in here from for the aim's sake.
+  // For a cup taken up in a vault, to be carried back to the moor above, the gold had led on into the rooms not yet
+  // seen (OR-12645). An aim held already as it left is the other thing (the debt, from Ironkeep's gate): its business
+  // is here. Never where it names a room of the site too.
+  private static home(campaign: CampaignView, stand: Stand, def: Objective, named: ReadonlySet<string>): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
+    const recall = CompanyRecall.of(campaign), places = [...named].filter(id => byId.get(id)?.space);
+    if (!site || !places.length || places.some(id => SiteOutsides.siteOf(byId, id) === site || !recall.been(id))) {
+      return false;
+    }
+    const { history, playerActor: actor = 'party' } = campaign;
+    const left = history.findLastIndex(e => places.some(p => Delta.has(campaign.changed(e), '-', 'at', [actor, p])));
+    return left >= 0 && Knowing.of(campaign).newly(def.when, { about: new Set([actor]), back: new Set(),
+      deltas: history.slice(left).map(e => campaign.changed(e)) });
   }
   // At the mouth of a site the aim names whole (Ironkeep, "what is in such places could pay it"), or in it, with
   // nothing known inside that it waits on: the rooms not yet been to (the owner's trust contracts, B: the gold had
