@@ -126,7 +126,7 @@ export class MenuTree {
     const asked = TalkQuestion.of(frame, focus, conversation, campaign);
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
-    if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk) } : asked; }
+    if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk, frame) } : asked; }
     const on = asked.focus.page ?? 0;
     // Only a settled fight reaches ofFocus. Go on keeps this very frame, so ask the resting rows and
     // their depths now, even while the outcome is still on screen (OR-10331).

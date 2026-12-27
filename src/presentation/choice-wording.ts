@@ -155,6 +155,11 @@ export class ChoiceWording {
     const odds = this.of(campaign, action);
     return odds && this.chances[odds];
   }
+  // Who of the company would make its try, where it is not the one who plays: for a row whose own words leave it out.
+  static hand(campaign: CampaignView, action: Operator): string | undefined {
+    return action.resolve?.name === 'check'
+      ? this.maker(campaign, action.resolve, Spells.company(campaign, action)) : undefined;
+  }
   private static looks(campaign: CampaignView, check: Call, company?: Company): string | undefined {
     const odds = this.chance(campaign, check, company);
     return odds && this.chances[odds];
@@ -174,7 +179,7 @@ export class ChoiceWording {
     const at = this.made(campaign, check, company), player = campaign.readout.partyIds[0];
     if (!at || at.company.length < 2) { return undefined; }
     const c = Checks.maker(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
-    return c && c.id !== player ? c.name.split(/[ ,]/)[0] : undefined;
+    return c && c.id !== player ? /^(?:the |an? )?[^ ,]+/i.exec(c.name)?.[0] : undefined;
   }
   // What a check is made by and against, as it stands: the company (as it would stand with a spell cast for the act,
   // where one is: Spells.company), its skill, how hard, and what it rests on.
