@@ -534,10 +534,10 @@ export class Affordances {
       return [];
     }
     return journeys.filter(d => !near.has(d.id) && this.within(d.id, r.named, r) && !r.idle?.has(d.id)
-      && d.toward?.toLowerCase() !== here).map(d => ({ choice: `travel:${d.id}`, command: `travel:${d.id}`,
-      kind: 'travel' as const, order: 0, label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, minutes: d.minutes,
-      marks: this.late(screen, d) ? [Marks.dusk] : [], whys: ['named' as const],
-      notes: { named: 'your aim' } }));
+      && !r.needs.dark?.has(d.id) && d.toward?.toLowerCase() !== here).map(d => ({ choice: `travel:${d.id}`,
+      command: `travel:${d.id}`, kind: 'travel' as const, order: 0, minutes: d.minutes,
+      label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, marks: this.late(screen, d) ? [Marks.dusk] : [],
+      whys: ['named' as const], notes: { named: 'your aim' } }));
   }
   // Whether a journey would come there after dark. Of one whose legs are the map's to lay (Itineraries.framed), nothing
   // is said: its row opens the map, which takes no time and says there when the company would come.

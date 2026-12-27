@@ -126,4 +126,35 @@ describe('the way into the dark, with nothing to see by', () => {
     expect(t.glance.need ?? []).toContain('No light');
     expect(t.glance.acts.filter(a => /adit/.test(a.label) && a.why !== 'way')).toEqual([]);
   });
+  // Nor from the town, of a site it has been in and found dark: a warrior with no torch left was led from the landing
+  // down to the barrow's court, and out of it again, three trips, nothing new in the last (OR-12188).
+  it('is not set out for from the town, the way to a light the step instead', async () => {
+    const t = await Tiny.start(`
+      Place town "Lowmouth" is settlement.
+      Place green "the landing" is room within town outdoors.
+      Place shop "the chandler's" is room within town indoors.
+      Place road "the cart road" is room outdoors.
+      Place mine "the old workings" is site.
+      Place mouth "the mouth" is room within mine outdoors.
+      Place adit "the adit" is room within mine underground.
+      Place stope "the stope" is room within mine underground.
+      Passage shop_door "the chandler's door" is door between green and shop.
+      Passage cart "the ruts" is path between green and road.
+      Passage track "the track" is path between road and mouth.
+      Passage timber "the timbers" is passage between mouth and adit.
+      Passage fall "the fall" is passage between adit and stope.
+      Initially Assert unlit(adit). Initially Assert unlit(stope).
+      Person nell "Nell" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she. Sells candle for 1 coin from 9. }
+      Company party "You" of 1 at green.
+      Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
+      Goal false.`, { horizon: ['services', 'exploring'] });
+    for (const way of ['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',
+      'timber,t__mouth', 'track,t__road', 'cart,t__green']) { await t.perform(`go(t__${way})`); }
+    t.follow('ore');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/old workings/)]);
+    Dark.out(t);
+    t.follow('ore');
+    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/chandler/)]);
+    expect(t.glance.acts.filter(a => /old workings/.test(a.label))).toEqual([]);
+  });
 });
