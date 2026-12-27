@@ -265,7 +265,8 @@ export class TwoExpeditions {
     await this.act('what work there is');
     this.trip = 'two';
     await this.to('green'); await this.maybe('^Light a torch');
-    await this.act('^Down to the back-stone'); await this.lit();
+    // Set out on again if it is broken off on the way, by a companion's favour come to its hour (OR-11135).
+    await this.act('^Down to the back-stone'); await this.maybe('^Down to the back-stone'); await this.lit();
     await this.maybe('^Search (here|the )'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
     await this.act(`^Out to ${this.name('green')}`);
     this.trip = 'town3';

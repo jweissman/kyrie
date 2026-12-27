@@ -470,13 +470,13 @@ export class AimAside {
       ?? this.unfound;
   }
   private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const line = new Set(Spatial.ancestry(byId, here).map(e => e.id));
-    if (![...Processes.of(campaign, def).about].some(id => line.has(id))) { return undefined; }
+    const byId = EntityIndex.of(campaign.module.entities).byId, { about } = Processes.of(campaign, def);
+    const line = new Set(Spatial.ancestry(byId, here).map(e => e.id)), at = [...about].some(id => line.has(id));
     // Of two places its author names, the other still to be come to and no way to it known: that is what it wants, not
     // something to do here (OR-10565).
     const other = (def.toward ?? []).find(id => byId.get(id)?.space && !line.has(id) && !this.been(campaign, id));
-    return other && this.wayless(campaign, here, other) ? this.unknown(campaign, other) : this.idled;
+    if (at && other && this.wayless(campaign, here, other)) { return this.unknown(campaign, other); }
+    return at ? SiteRest.seen({ campaign }, here, about) ?? this.idled : undefined;
   }
   // Whether a place lies in the site the company is in.
   private static beside(campaign: CampaignView, here: string, place: string): boolean {

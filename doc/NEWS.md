@@ -229,6 +229,8 @@ unchanged: would a player willingly make a fifth expedition?
   with the adze, beaten, now sits down as written (OR-12482). The circus's longest speeches are a third shorter.
 - **Read again as pictures** at both sizes: a question's row names whom it is put to, the arrow keeps to its line on a phone,
   and the gold no longer goes to and fro between two rooms of a barrow (OR-12459, OR-12480, OR-12481).
+- **A hungry company eats before it goes on,** where the town it is in sells food it can pay for (OR-12486). And in a site
+  seen through, the page says that you have been everywhere you know a way to (OR-12485).
 
 ## Next to land
 

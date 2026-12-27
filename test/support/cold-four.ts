@@ -6,9 +6,9 @@
 //   the way; walking through it was a lie). The company asks them to let it by, as the engine leads, gets nowhere,
 //   and fights them to the end; by then night has come, and the road to Holyking stops for it, so the company waits
 //   for first light and goes on by the play's own next line (28), arriving at Holyking as the play did. Carlin asks
-//   her favour there, the footpads down (OR-11135), and is refused, as one bound for Holyking would: the man she
-//   wronged comes up with them where the night does, and is fought, so that the play goes on at the hours it had.
-// - the ghouls' fight in the bone hall rolls otherwise after that fight and that night, and is still going after the
+//   her favour there, the footpads down (OR-11135: the white horse she was told would be the end of her), and the
+//   company walks in front of her; it comes up with them on the road, and breaks off a wait.
+// - the ghouls' fight in the bone hall rolls otherwise after that night, and is still going after the
 //   play's last blow (line 54): it is pressed on to its end, as the play pressed it.
 // - the robbers' tunnel out of the ossuary is hidden now until the robbers' captain tells of it or the ossuary is
 //   searched (OR-1443): the company searches the ossuary once its fight is over (line 82), and takes the tunnel by the
@@ -24,7 +24,7 @@ export class ColdFour {
   static readonly after: Readonly<Record<number, readonly string[]>> = {
     20: [act('region__s1_innkeeper_matter'), act('region__w8_rumour')],
     27: [act('region__wr173r/0:Ask two footpads to let you by · an even chance · one try'), act('fight:through'),
-      act('regionfavourroad__tell_asker_it_is_no_debt_of_yours'),
+      act('regionfavourroad__walk_in_front_of_asker'),
       act('travel:region__w8'), act('company/0:Wait until first light'), act('fight:through'),
       act('company/0:Wait until first light')],
     54: [act('fight:through')],

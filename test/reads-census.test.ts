@@ -203,6 +203,10 @@ import kept from '../ratchets.json';
 // ab-1226: the actor's own plain facts of a named thing are asked before what else is closed (SchemaAsks.made): sat
 // down at the cards, one key and seldom written, before whether the actor wears a card, which every change of what they
 // carry asked again. Groundings 2,365 -> 2,339, giving nothing 1,902 -> 1,876.
+// batch-1227: Carlin's favour on the walk is the white horse, where it was a man to be fought on the road (OR-12456),
+// and the evening he cost is not spent: held 595 -> 586, the rules the same by their names but for the favour's own.
+// What lingers held 230 -> 220 times, two townsfolk's nights and a tinker's works once fewer, the hill's weather twice
+// more.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

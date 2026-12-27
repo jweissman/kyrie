@@ -69,7 +69,10 @@ describe('a fellow traveller', () => {
       if (!Fellowship.ways(s).includes('Sit up late with Cyril')) { break; }
       told.push((await Fellowship.take(s, /^Sit up late with Cyril$/)).response ?? '');
       expect(Fellowship.ways(s)).not.toContain('Sit up late with Cyril');
-      await Fellowship.take(s, /^Wait until first light$/);
+      // Slept out: her own favour, not answered, comes to its hour in the night and breaks the wait (OR-11135).
+      for (let n = 0; n < 4 && s.campaign.world.test(ModuleWriter.call('dark')); n++) {
+        await Fellowship.take(s, /^Wait until first light$/);
+      }
     }
     expect(told.length).toBe(3);
     expect(new Set(told).size).toBe(3);

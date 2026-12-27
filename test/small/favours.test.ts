@@ -210,8 +210,8 @@ describe('a companion asks a favour of the company', () => {
       expect(t.journey.latest).toContain(back);
     }, 30_000);
   }
-  // Each has one question to it while it is not yet answered (OR-12410: the man with the adze an hour behind, and none of
-  // Tolman's topics about him), once, and at most four rows to its talk.
+  // Each has one question to it while it is not yet answered (OR-12410: the man with the adze an hour behind, and none
+  // of Tolman's topics about him), once.
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
       'warm-egg': 'the nest', 'hares-in-the-wall': 'his father', 'white-horse': 'the woman at the fair',

@@ -89,8 +89,7 @@ describe('the road home, on the warrior\'s route', () => {
   // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { asked: { 23: ['regionfavourroad__tell_asker_it_is_no_debt_of_yours'],
-        24: ['company/0:Wait a while', 'fight:through'] },
+      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker'] },
         after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
@@ -101,12 +100,10 @@ describe('the road home, on the warrior\'s route', () => {
   }, 180000);
   it('leads out of the Wardens\' gatehouse toward the reeve, and to her at the landing', () => {
     // Step 48, the claim followed in the gatehouse: the way out toward her, gold on the page, is led; as far as one
-    // walk over the town's ground they have been goes since OR-11102 (AimStride). To Gatesend's green, until the man
-    // with the adze was beaten on the road (OR-11135): with what he was worth, the gate wound shut is her second level,
-    // at one in the morning, and what is led is the brothers' guest-hall, a night under a roof before they set out
-    // home (OR-11141).
-    expect(at[47]!.scene.lines).toContain('Need: You are ready for level 2: a night under a roof before you set out.');
-    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_taproom']]);
+    // walk over the town's ground they have been goes since OR-11102 (AimStride): to Gatesend's green. (While the
+    // road's favour was a man with an adze to beat, what he was worth made the gate wound shut the warrior's second
+    // level, and the brothers' guest-hall was led to first, OR-11141. The country draws the white horse now, no fight.)
+    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_green']]);
     // Step 52, come to the landing (one later for the stop at Gatesend): the claim itself, said to the reeve.
     expect([at[52]!.at, at[52]!.led]).toEqual(['region__s1_green', ['gate__claim_whole']]);
     // And says no need of another aim's there: the corn-store's padlock is nothing to the claim (GR-11).
@@ -142,12 +139,13 @@ describe('the road home, on the mage\'s route', () => {
   // Her step 29 asked the merchant of Gatesend's thread, the coin on the cord; the country's threads are dealt to
   // its towns by their ids now (OR-10361), and Gatesend's is the levy, the innkeeper's to tell: the merchant has no
   // coin to ask of, so the line is passed over, kept in its place, and the talk goes on to the store as before.
-  // Gesk's bite is cut out in the gatehouse (OR-11135: left, he was dead on the road home), in half an hour. The store
-  // is not searched for it (line 32), its trap standing open before that: or weariness would stop them a hex short of
-  // Porthalen's own road.
+  // The favour asked indoors is the warm egg now, set down for its mother at once; half an hour is waited after it,
+  // which the bite the country drew before took to cut out (OR-11135), so that the road home breaks where it did. The
+  // store is not searched for it (line 32), its trap standing open before that: or weariness would stop them a hex
+  // short of Porthalen's own road.
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
-      { asked: { 23: ['regionfavourindoors__hold_asker_s_arm_and_cut_out_the_bite'] },
+      { asked: { 23: ['regionfavourindoors__have_asker_set_the_egg_down_for_her', 'company/0:Wait a while'] },
         instead: { 8: JSON.stringify({ act: candle }), 33: JSON.stringify({ act: prepared }) }, played: [29, 32] }));
   }, 180000);
   it('says why the journey home stopped short', () => {

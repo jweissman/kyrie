@@ -2112,6 +2112,7 @@
     "test/small/single-module.test.ts": 922,
     "test/small/site-kind-lint.test.ts": 328,
     "test/small/site-own-painting.test.ts": 418,
+    "test/small/site-seen-through.test.ts": 1430,
     "test/small/situations.test.ts": 1061,
     "test/small/sized-ware-sold.test.ts": 309,
     "test/small/sizes.test.ts": 1001,

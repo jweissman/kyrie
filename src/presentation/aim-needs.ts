@@ -36,6 +36,8 @@ export class AimNeeds {
   }
   // Weary with a bed to be had, the bed before the aim's way on (OR-7537).
   static weary(c: AimCase): Answer | undefined { return AimWaits.rested(c.campaign, c.screen, c.at); }
+  // Hungry in a town, what feeds it there before the aim's way on (OR-12486).
+  static hungry(c: AimCase): Answer | undefined { return AimWaits.fed(c.campaign, c.screen, c.at); }
   // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
   static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
     return AimHurt.rested(c.campaign.playerActor, c.screen,

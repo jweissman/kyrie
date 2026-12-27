@@ -19,7 +19,7 @@ export class AimOrder {
     // What the company needs first: a threat here, one of it down, a rest, help, light, a toll. Or all there is to do
     // here is to end it, one way or another.
     // The company sound, an aim set aside that waits on it no longer, before the needs of the one taken up meanwhile.
-    ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'grown', 'again', 'help', 'aside', 'light', 'met', 'waits',
+    ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'hungry', 'grown', 'again', 'help', 'aside', 'light', 'met', 'waits',
       // Short of coin, with something carried that would fetch it in this town.
       'laden'),
     ...this.of(AimLed, 'forked'),
