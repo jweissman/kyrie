@@ -48,7 +48,16 @@ export class HeldActs {
     // Nor, one that leads out of here, before what is next to ask whoever is spoken to (HeldLead.fold).
     const said = heard ? Math.max(i, kept.findLastIndex(a => a.why === 'talking') + 1) : i;
     const n = before || heard ? Math.min(said, Promotion.all - 1) : i;
-    return [...kept.slice(0, n), pull, ...kept.slice(n)];
+    return this.risked([...kept.slice(0, n), pull, ...kept.slice(n)], continuance);
+  }
+  // The way the page says is at a risk is the last of the four, after what is there with none (AimAside.led): in the
+  // cross-chamber, first of them, it had been taken before the hematite on the floor, and a warrior went on by it to
+  // his end.
+  private static risked(acts: Promoted[], continuance?: Continuance): Promoted[] {
+    const row = continuance?.kind === 'frontier' && acts.find(a => this.named(a, continuance));
+    if (!row) { return acts; }
+    const rest = acts.filter(a => a !== row);
+    return [...rest.slice(0, Promotion.all - 1), row, ...rest.slice(Promotion.all - 1)];
   }
   static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
   // And a way led for no more than not having been taken, or as the way on to what has not been, which an aim with a
@@ -76,11 +85,17 @@ export class HeldActs {
     // Nor every lead there is, where the aim is offered beside one followed that waits: whoever keeps to theirs had
     // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
     if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
-    // Nor the way the page says is the followed aim's, at a risk (AimLed.inward): "To the back-stone: your aim's way,
-    // at a risk" had no row beside another errand that goes by it (OR-12370).
     const places = HeldActs.own(screen, pull.aim);
-    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places)
-      && AimAside.risky(a.label) !== continuance?.said).map(a => a.choice));
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places) && !this.named(a, continuance))
+      .map(a => a.choice));
+  }
+  // Whether it is the row the page names for the aim followed: its step, or its way said to be at a risk
+  // (AimLed.inward). "To the back-stone: your aim's way, at a risk" had no row beside another errand that goes by it;
+  // nor had the setting out for the barrow, the gold itself, where the keeper had just asked for the delver lost there
+  // (OR-12370).
+  private static named(a: Promoted, continuance?: Continuance): boolean {
+    return !!continuance && ('witness' in continuance ? a.choice === continuance.witness
+      : AimAside.risky(a.label) === continuance.said);
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {

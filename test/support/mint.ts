@@ -22,7 +22,7 @@ export const start = (at = 'town_green', extra = '', site = body, as: 'mage' | n
   Company party "You" of 1 at ${at}.
   ${site}
   ${extra}
-  Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements'],
+  Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements', 'bonds'],
   party: [{ name: 'Ilse', raceId: 'human', classId: as === 'mage' ? 'mage' : 'warrior', level: as === 'mage' ? 5 : as }] });
 export const at = (t: Tiny, id: string) => t.world.one('at', `t__mint_${id}`);
 export const foes = (t: Tiny, band = '3_guard') => Beside.foes(t.world, t.campaign.readout, `t__mint_${band}`);

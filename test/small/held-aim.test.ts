@@ -52,11 +52,18 @@ describe('an aim of elsewhere, in an adventure', () => {
     expect(held([green], false)).toEqual(['follow:rescue']);
     // And comes before a way led only as the way on to what has not been.
     expect(held([way('hill', 'onward')], true)).toEqual(['follow:rescue', 'exit:hill']);
-    // Nor the way that the page says is the followed aim's, at a risk (OR-12370): it had no row beside the errand.
-    const named = (said: string) => rows(HeldActs.with({ acts: [way('hill'), green], pull: offered,
-      continuance: { kind: 'frontier', said } as never }, screen(true)));
-    expect([named('exit:green: your aim\'s way, at a risk.'), named('exit:hill: your aim\'s way, at a risk.')])
-      .toEqual([['follow:rescue', 'exit:hill', 'exit:green'], ['follow:rescue', 'exit:hill']]);
+    // Nor the way that the page says is the followed aim's, at a risk, nor its step (OR-12370): neither had a row
+    // beside the errand. The step stays where it leads; the way at a risk is after whatever else there is.
+    const named = (continuance: object) => rows(HeldActs.with({ acts: [way('hill'), green], pull: offered,
+      continuance: continuance as never }, screen(true)));
+    const risk = (to: string) => ({ kind: 'frontier', said: `exit:${to}: your aim's way, at a risk.` });
+    const kept = ['follow:rescue', 'exit:hill', 'exit:green'], left = ['follow:rescue', 'exit:hill'];
+    expect([named(risk('green')), named(risk('hill'))]).toEqual([kept, left]);
+    const found = act('gem#look', 'spoils', 3), first = HeldActs.with({ acts: [green, found], pull: offered,
+      before: HeldActs.idle, continuance: risk('green') as never }, screen(true));
+    expect(rows(first)).toEqual(['gem#look', 'follow:rescue', 'exit:green']);
+    expect(['step', 'gilded', 'led'].map(kind => named({ kind, witness: 'exit:green' }))).toEqual([kept, kept, kept]);
+    expect(named({ kind: 'step', witness: 'exit:hill' })).toEqual(left);
   });
   it('has the way toward it behind the way on too, and a way within the adventure where it was', () => {
     const way = (to: string, why: Promoted['why']) => act(`exit:${to}`, why, 1);
