@@ -54,7 +54,8 @@
 //              follows (ContinuityCensus.lives), each counted as it begins; a count, which may only fall
 //   ci:        main's last successful CI run on a push, its longest job in minutes (from GitHub; skipped without gh)
 //   text:      the generated declarations a world's start on s0 hands the bundle as Kyr text, not values
-//              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none
+//              (scripts/quality/generated-text.ts; the owner's gate for separation, OR-7970), a count to none but the
+//              two kinds that are text by design, a riddle and a situation
 //   staged:    the library situations a country stages at a new life's start, the most of iscoed and s0, under a cap
 //              (scripts/quality/staged-installs.ts; QualityBands.capped)
 // Each is compared with scripts/quality/baseline.json, kept apart for CI and for a local machine (times differ): a

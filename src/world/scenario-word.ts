@@ -17,11 +17,7 @@ export class ScenarioWord {
   // A group of the template's lines, filled: its declarations as values (KyrTemplates.declared), the module's head and
   // its closing brace as their text.
   static word(group: string, values: Record<string, string>): string[] {
-    const lines = KyrTemplates.met(this.template, group, values);
-    const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.at(-1)?.trim() === '}' ? 1 : 0;
-    return [...KyrTemplates.fill(lines.slice(0, head), values),
-      ...KyrTemplates.declared(lines.slice(head, lines.length - end), values, 'word'),
-      ...KyrTemplates.fill(lines.slice(lines.length - end), values)];
+    return KyrTemplates.module(this.template, group, values, 'word');
   }
   // Word goes from the settlement nearest the trouble to its neighbour along the road: never to the reference game's
   // town, which hears of nothing out in the country but its old woods (the owner, 26 November, OR-1074).

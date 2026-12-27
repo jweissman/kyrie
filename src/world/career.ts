@@ -1,6 +1,7 @@
 import data from '../../data/career/career.json';
 import text from '../../data/career/career.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { WrittenModule } from './written-module';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Region, Site } from './region-writer';
 import { Countries } from './countries';
@@ -52,10 +53,10 @@ export class Career {
   static den(region: Region): Site | undefined {
     return region.sites.find(s => !s.work?.great && this.habitats.has(RegionEcology.habitat(region, s)));
   }
-  private static module(files: Files, dir: string, source: string, manifest: object) {
-    files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: 'career.kyr', rules: ['world'], globals: ['party'],
-      ...manifest });
-    files[`${dir}/career.kyr`] = source;
+  // One of its modules, written of its template's lines.
+  private static module(files: Files, dir: string, [group, values]: [string, Files], manifest: object) {
+    WrittenModule.put(files, `${dir}/career.kyr`, () => KyrTemplates.module(this.template, group, values, 'career'),
+      { rules: ['world'], globals: ['party'], ...manifest });
   }
   private static roles(names: string[], types: Record<string, string>) {
     return { imports: ['party', ...names], roles: Object.fromEntries([['party', { type: 'group' }],
@@ -90,9 +91,9 @@ export class Career {
     const ways: Record<string, string> = { ...hunt ? { hunt } : {}, ...city ? { city } : {} };
     const said = `By the Rì's hand: whoever slays ${d.name}, the dragon of the high country ${d.bearing} of here, and `
       + `brings word of it to the royal game-warden at Dun Rìerdan, shall be knighted and paid ${price} crowns.`;
-    this.module(at.files, dir, KyrTemplates.written(this.template, 'commission', { name: d.name, bearing: d.bearing,
+    this.module(at.files, dir, ['commission', { name: d.name, bearing: d.bearing,
       price: String(price), said, ...ways.hunt ? { hunt: 'hunt', huntward: ' toward hunt' } : { huntward: '' },
-      ...ways.city ? { city: 'city', cityward: ' toward city' } : { cityward: '' } }),
+      ...ways.city ? { city: 'city', cityward: ' toward city' } : { cityward: '' } }],
     { ...this.roles(['green', 'notice', ...Object.keys(ways)], { green: 'place', hunt: 'place', city: 'place' }),
       exports: { commission: 'commission', slain: 'slain', knighted: 'knighted', paid: 'paid' } });
     return { id: this.id, bundle: `${dir}/module.json`, imports: { party: 'region.party',
@@ -118,7 +119,7 @@ export class Career {
     if (!den) { return undefined; }
     const habitat = RegionEcology.habitat(region, den), dir = `${at.root}/career_lair`;
     const raid = (data.raids as Record<string, string>)[habitat] ?? data.raids.fells;
-    this.module(at.files, dir, KyrTemplates.written(this.template, 'lair', { name: dragon.name, raid }),
+    this.module(at.files, dir, ['lair', { name: dragon.name, raid }],
     this.roles(['den', 'slain'], { den: 'place' }));
     return { id: 'careerlair', bundle: `${dir}/module.json`, imports: { party: 'region.party',
       den: `${at.rid}.${den.id}`, slain: `${this.id}.slain` } };
@@ -130,7 +131,7 @@ export class Career {
     const city = region.settlements.find(s => s.seat === 'dun_ri');
     if (!city) { return undefined; }
     const dir = `${at.root}/career_warden`;
-    this.module(at.files, dir, KyrTemplates.written(this.template, 'warden', { price: String(data.rewards.dragon) }),
+    this.module(at.files, dir, ['warden', { price: String(data.rewards.dragon) }],
     this.roles(['city', 'heart', 'commission', 'slain', 'knighted', 'paid'], { city: 'place', heart: 'place' }));
     return { id: 'careerwarden', bundle: `${dir}/module.json`, imports: { party: 'region.party',
       city: `${at.rid}.${city.id}`, heart: `${at.rid}.${city.id}_green`, commission: `${this.id}.commission`,

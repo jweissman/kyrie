@@ -8,6 +8,7 @@ import { Canon } from '../canon/canon';
 import folk from '../../data/generation/scenes/folk.json';
 import text from '../../data/generation/town/teachers.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
+import { ModuleSource } from './kyr-values';
 import { RegionLetters } from './region-letters';
 import { ReferenceSettlement } from './reference-settlement';
 import { RegionKey } from './region-key';
@@ -86,8 +87,11 @@ export class RegionMarket {
     const rack = [...blades.map(b => `a ${Canon.item(b)?.name ?? b}`), `a coat of ${Canon.item(coat)?.name ?? coat}`];
     const at = { s: s.id, inn: s.inn, folk: s.folk ?? region.ancestry, name: t.name, pronoun: t.pronoun,
       fee: String(fee), likeness, sells, sold: this.listed(rack), lessons: this.lessons(taught) };
-    return [...this.section('yard', at), ...taught.map(a => `  Initially Assert teaches(${who}, ${a}).`),
+    return [...this.section('yard', at), ...this.teaches(who, taught),
       ...this.section('yardafter', at)];
+  }
+  private static teaches(who: string, taught: string[]): string[] {
+    return taught.map(a => ModuleSource.asserted({ generator: 'teachers', construct: 'Initially' }, 'teaches', who, a));
   }
   // What a teacher teaches, by name: "Cleave, Sweeping Strike and Taunt".
   private static lessons(taught: string[]): string {
@@ -105,7 +109,7 @@ export class RegionMarket {
     const at = { s: s.id, town: s.name, folk: s.folk ?? region.ancestry, name: t.name, pronoun: t.pronoun,
       fee: String(fee), likeness, lessons: this.lessons(taught) };
     return [...this.section('scrivener', at), ...read ? this.section('scrivenerletter', this.letter(region, s)) : [],
-      ...taught.map(a => `  Initially Assert teaches(${who}, ${a}).`),
+      ...this.teaches(who, taught),
       ...this.section('scrivenerafter', at)];
   }
 }
