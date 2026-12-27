@@ -64,10 +64,13 @@ export class Stage {
     const s = app.state;
     return s.phase === 'play' && !!s.frame && !!s.outdoors && !!s.frame.screen.region?.land && Stage.mode(app) === 'explore';
   }
-  // Whether a new game's opening is being told, before its first place: then the keys are the opening's.
+  // Whether a new game's opening is being told, before its first place: then the keys are the opening's. Not while a
+  // page of the company's is open over it, as the aside opens one (someone's page, the aims): it is read at once, and
+  // put away the opening stands where it stood. The page had opened unseen, and come up in place of the opening's next
+  // (blind run v3-13).
   static prologue(app: ReaderApp): boolean {
     const s = app.state;
-    return s.phase === 'play' && !!s.frame?.question?.opening;
+    return s.phase === 'play' && !!s.frame?.question?.opening && (s.view ?? 'here') === 'here';
   }
   // Whether the map is open over everything (not a fight, or the end, come over it): then the keys are the map's, and
   // what would be said over the page is said over the map.

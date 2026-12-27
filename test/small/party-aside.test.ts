@@ -123,6 +123,13 @@ describe('the party\'s aside', () => {
       ['Down', [], undefined]]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'anew']);
   });
+  // Blind run v3-13: "See your aims" and the character's face had done nothing as the opening was told, and the page
+  // came up two presses later in place of the opening's next.
+  it('opens the character and the aims over the opening at once, which stands there again after', () => {
+    const opening = { ...frame, question: { opening: { told: {}, page: { kind: 'beat', at: 0 }, rows: [] } } } as unknown as Frame;
+    const at = (view: AppState['view']) => Stage.mode(PageCensus.app(opening, { view }));
+    expect([at('here'), at('hero'), at('company'), at('here')]).toEqual(['prologue', 'book', 'book', 'prologue']);
+  });
   // OR-11070 (the owner, 28 December: "the aside seems broken when you're in the after-action battle report (I couldn't
   // click or use anything?)"): the report still holds its fight, so no face was a button, the aim and the book were
   // gone, and a page asked for was refused. The presses in the browser: test/way-out-browser.
