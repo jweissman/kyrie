@@ -184,16 +184,19 @@ export class AimLeading {
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
     return way && this.stays(campaign, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
   }
-  // Not at what it names, nor with a way known to it, a place that is gone to it from, told of and not yet been to:
-  // before any other room not yet seen. For the lamp under the fallen stones, the stones on the dead man's map, the
-  // gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from there back down
-  // (OR-12606).
+  // In a site, not at what it names nor with a way known to it, a place of the site that is gone to it from, told of and
+  // not yet been to: before any other room not yet seen. For the lamp under the fallen stones, the stones on the dead
+  // man's map, the gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from there
+  // back down (OR-12606). Never out of the site: it had led out of Ironkeep, the debt still to be paid from it, to a
+  // village up the road, and a debtor past the hobs' hold.
   private static toldOf(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
     AimLead | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
     const joins = this.joins(campaign), recall = CompanyRecall.of(campaign);
-    const from = new Set([...named].flatMap(id => joins.get(id) ?? []).filter(id => !recall.been(id)));
-    const to = from.size ? KnownWays.way(campaign, stand.here, id => from.has(id))?.legs.at(-1)?.to : undefined;
-    return to ? { aim, source: 'toward', next: [to] } : undefined;
+    const from = new Set(!site ? [] : [...named].flatMap(id => joins.get(id) ?? [])
+      .filter(id => !recall.been(id) && SiteOutsides.siteOf(byId, id) === site));
+    const legs = from.size ? KnownWays.way(campaign, stand.here, id => from.has(id))?.legs : undefined;
+    return legs && this.stays(campaign, site!, legs) ? { aim, source: 'toward', next: [legs.at(-1)!.to] } : undefined;
   }
   // Whether a way stays in a site until it comes where it goes, or leaves it going down out of the open air: the stair
   // under the fallen stones is declared within the town, not the woods, yet the way down to it is no way back out (the
