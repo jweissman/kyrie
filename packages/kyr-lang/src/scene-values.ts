@@ -131,7 +131,8 @@ export class SceneValues {
     ...t.discuss.length ? [`  On discuss { ${t.discuss.join(' ')} }`] : [], '}'].join('\n');
     if (!t.success || t.resolve?.length || /\{\w+\}/.test(this.words(t.when))) { return kyr; }
     const value = { id: t.id, name: t.label, description: '', speaker: t.with, topic: true, report: t.says,
-      ...t.grave ? { grave: t.grave } : {}, ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {}, ...t.answers ? { answers: t.answers } : {},
+      ...t.grave ? { grave: t.grave } : {}, ...t.once ? { once: true } : {}, ...t.only ? { only: true } : {},
+      ...t.answers ? { answers: t.answers } : {},
       ...t.otherwise ? { otherwise: t.otherwise } : {}, parameters: [{ name: 'actor', type: 'group' }, { name: 'site', type: 'place' }],
       requires: { kind: 'and', left: TemplatedPredicates.topic(t.with, false, ModuleParser.predicate),
         right: this.condition(t.when) },
@@ -148,7 +149,8 @@ export class SceneValues {
   // Kyr alone where any of it is not values: a part the dialect's phrases give (parts), a time in hours, or what it
   // does (values: none).
   static action(a: { id: string; label: string; once: boolean; requires: When; parts: string[]; success: string[];
-    failure: string[]; speaker?: string; about?: string; press?: string; grave?: string; time?: string; resolve?: string;
+    failure: string[]; speaker?: string; about?: string; press?: string; grave?: string;
+    time?: string; resolve?: string;
     result?: string; otherwise?: string; values?: { success: Change[]; failure: Change[] };
     // A predicament's choice (ScenePages' situation, OR-8395): at the place it stands, and what it does said always.
     // member: one of the company the act takes, the player choosing whom (a risk's, SceneRisks).

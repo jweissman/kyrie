@@ -90,7 +90,8 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
   it('refuses two choices of a page cut alike at a colon, at the second, and says how to write them', () => {
     const page = (...lines: string[]) => lower([...head, 'SITUATION the-straw at cell', ...lines].join('\n'));
     expect(page('> Proclaim: the masks are off', '*They are.*', '> Proclaim: no man pays', '*None does.*'))
-      .toMatch(/^trap\.scene:15:\d+: Proclaim: a second choice of this label \(the first at line 13\).*in quotes, > "Proclaim: no man pays"/s);
+      .toMatch(new RegExp('^trap\\.scene:15:\\d+: Proclaim: a second choice of this label \\(the first at line 13\\).*'
+        + 'in quotes, > "Proclaim: no man pays"', 's'));
     expect(page('> "Proclaim: the masks are off"', '*They are.*', '> "Proclaim: no man pays"', '*None does.*')).toBe('lowered');
     expect(page('> Proclaim: the masks are off', '*They are.*')).toBe('lowered');
   });
