@@ -2987,6 +2987,7 @@
     "test/small/aim-somebody-placed.test.ts": 1900,
     "test/pit-spider.test.ts": 1500,
     "test/plan-guests.test.ts": 20,
+    "test/small/speech-closed-once.test.ts": 620,
     "test/small/speech-left-off.test.ts": 1700,
     "test/room-installs.test.ts": 6000,
     "test/small/author-refusals.test.ts": 2630,
