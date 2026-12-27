@@ -34,7 +34,9 @@ describe('someone brought', () => {
     expect(module.rules?.find(r => r.id === 'bell')?.effects).toContainEqual(Bringing.change('watchman', 'party'));
     expect(module.rules?.filter(r => r.id === Bringing.rule)).toHaveLength(1);
     expect(module.rules?.[0]?.id).toBe(Bringing.rule);
-    expect(module.relations.filter(r => r.name === Bringing.relation)).toHaveLength(1);
+    // Kept to itself, as every relation a lowering makes: a mage's hook-claw, brought as the last act ended, had left
+    // the taking of a music box with a change that no line told (27 December).
+    expect(module.relations.filter(r => r.name === Bringing.relation).map(r => r.private)).toEqual([true]);
   });
   it('is not lowered where nobody is brought', () => {
     const module = ModuleParser.parse('Module none "None" { Relation x(group). Goal false. }');
