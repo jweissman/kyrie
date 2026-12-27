@@ -52,7 +52,8 @@ export class ChoiceWording {
     // (OR-10878).
     if (resolve?.name === 'check') {
       const company = Spells.company(campaign, action);
-      const odds = this.looks(campaign, resolve, company), by = this.maker(campaign, resolve, company);
+      const odds = this.looks(campaign, resolve, company);
+      const by = this.short(this.maker(campaign, resolve, company)?.name);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
         + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
           : this.closes(world, campaign.module, action) ? ' · one try' : ''}`;
@@ -158,7 +159,7 @@ export class ChoiceWording {
   // Who of the company would make its try, where it is not the one who plays: for a row whose own words leave it out.
   static hand(campaign: CampaignView, action: Operator): string | undefined {
     return action.resolve?.name === 'check'
-      ? this.maker(campaign, action.resolve, Spells.company(campaign, action)) : undefined;
+      ? this.maker(campaign, action.resolve, Spells.company(campaign, action))?.id : undefined;
   }
   private static looks(campaign: CampaignView, check: Call, company?: Company): string | undefined {
     const odds = this.chance(campaign, check, company);
@@ -173,13 +174,18 @@ export class ChoiceWording {
     return at && Checks.odds(campaign.catalog, at.company, at.skill,
       { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
   }
-  // Who of the company would make the check (Checks.maker, as the roll finds them), by the first of their names, where
-  // it is not the one who plays and the company is more than one.
-  private static maker(campaign: CampaignView, check: Call, company?: Company): string | undefined {
+  // Who of the company would make the check (Checks.maker, as the roll finds them), where it is not the one who plays
+  // and the company is more than one; and the first of their names, one called by what they are by that ("the
+  // woodcutter").
+  private static maker(campaign: CampaignView, check: Call, company?: Company): Company[number] | undefined {
     const at = this.made(campaign, check, company), player = campaign.readout.partyIds[0];
     if (!at || at.company.length < 2) { return undefined; }
     const c = Checks.maker(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
-    return c && c.id !== player ? /^(?:the |an? )?[^ ,]+/i.exec(c.name)?.[0] : undefined;
+    return c && c.id !== player ? c : undefined;
+  }
+  private static short(name = ''): string {
+    const [first = '', next] = name.split(/[ ,]/);
+    return next && first.toLowerCase() === 'the' ? `${first} ${next}` : first;
   }
   // What a check is made by and against, as it stands: the company (as it would stand with a spell cast for the act,
   // where one is: Spells.company), its skill, how hard, and what it rests on.
