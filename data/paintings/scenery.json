@@ -48,6 +48,7 @@
     "underground:site": ["dissolution", "meditation", "scene-underground-passage", "scene-undercroft-dark"]
   },
   "places": {
+    "region__mint_stone": ["scene-country-lane", "scene-country-lane-night", "scene-country-lane-dusk", "scene-country-lane-autumn", "scene-country-lane-winter", "scene-woodland-rain", "scene-woodland-fog"],
     "halcyon__system": "scene-moon-overview",
     "halcyon__halcyon": "scene-moon-city",
     "halcyon__dock": "scene-moon-harbor",
