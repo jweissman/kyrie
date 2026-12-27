@@ -53,6 +53,7 @@ were looked at again for no line of the piece: to be sure that no page shows a m
 5. `toward chief` is no lead until she has been met; `toward ops` leads there and not to her. `toward chief by ops` does both
    (the first two tried before 2 was mended).
 6. A person whose `Greets` all wait on a condition that does not hold is spoken to, and the page is blank.
+   *Mended 26 December (OR-12297): they turn to the company.*
 7. `Greets again` is not said at a first meeting, nor a second `Greets` at a later one, so words for both are written twice
    (data/origins/weir/origin.kyr does so for Nest). A rule says Dova's thanks instead.
 8. A spec may have one `Expect told`. Only failing says so.

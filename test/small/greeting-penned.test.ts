@@ -16,4 +16,20 @@ describe('a greeting', () => {
     const e = await Played.leg(t.session, 'talk_to(t__boy)');
     expect((e.voiced ?? []).find(v => v.kind === 'address')?.id).toMatch(/^address\.bound\.troubled$/);
   });
+  // Ann's only greeting waits on something: a press of "Talk to Ann" had told nothing at all (OR-12297).
+  it('is always given to whoever speaks to them, though none of their own words holds yet', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is settlement. Company party "You" of 1 at yard. Relation late().
+      Person ann "Ann" at yard { Role "a cooper". Ancestry human. Peaceable. Greets "'Late,' says Ann." when late(). }
+      Person cat "Cat" at yard { Role "a cook". Ancestry human. Peaceable. Greets "'You came,' says Cat." when late().
+        Greets again "'Again,' says Cat.". }
+      Topic wood with ann "Ask about the wood" when true { Says "'Elm,' says Ann.". }
+      Topic pie with cat "Ask about the pie" when true { Says "'Pie,' says Cat.". }`, { horizon: ['inhabitants', 'services'] });
+    const said: string[] = [];
+    for (const who of ['Ann', 'Cat', 'Cat']) {
+      await t.play(`Talk to ${who}`);
+      said.push(...(t.campaign.history.at(-1)!.voiced ?? []).filter(v => v.kind === 'address').map(v => v.text));
+      await t.play('Take your leave');
+    }
+    expect(said).toEqual(['Ann turns to you.', 'Cat turns to you.', "'Again,' says Cat."]);
+  });
 });
