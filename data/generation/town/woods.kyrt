@@ -77,10 +77,10 @@
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what lies under the fallen stones" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
     Asks "'So you know where the stones are,' says {{t}_priest}. 'Plenty say so. Tell me what the old ones cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
     Answer {t}_rite_sun "Say a sun, rising" "'A sun?' says {{t}_priest}. 'Then you haven't been up there. Go up and look, then come back.'".
-    Answer {t}_rite_door "Say a door, drawn shut" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
+    Answer {t}_rite_door "Say a door, drawn shut" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'".
     Answer {t}_rite_hand "Say an open hand" "'Then you haven't looked,' says {{t}_priest}. 'Go up and look. Come back when you have.'".
-    Recall {t}_rite_recall "Think back to the carvings on the makers' doors" by check(actor, lore, dc_fair) "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'" otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} a shut door is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than you think you need.'".
+    Recall {t}_rite_recall "Think back to the carvings on the makers' doors" by check(actor, lore, dc_fair) "The old makers marked a way down with a door drawn shut, to keep the living out. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'" otherwise "You try to call it to mind, and it won't come. 'Then go up and look,' says {{t}_priest}. 'Come back when you have.'".
+    Again {t}_rite_again "Tell {{t}_priest} a shut door is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'".
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
@@ -130,10 +130,10 @@
   Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under {stones}" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
     Asks "'So you know where the stones are,' says {{t}_priest}. '{child} Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
     Answer {t}_rite_sun "Say {wrongly}" "'{surely}?' says {{t}_priest}. 'Then you haven't been {up} there. Go {up} there, then come back.'".
-    Answer {t}_rite_door "Say {mark}{how}" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Answer {t}_rite_door "Say {mark}{how}" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: a stair goes down between the stones, into {site}. Take plenty of light.'".
     Answer {t}_rite_hand "Say {misread}" "'Then you haven't looked,' says {{t}_priest}. 'Go {up} to them. Come back when you have.'".
     Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut {mark} over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go {up} to them,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} {mark} is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Again {t}_rite_again "Tell {{t}_priest} {mark} is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take plenty of light.'".
     Wrong teaches {t}_rite_look.
     Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
   }
