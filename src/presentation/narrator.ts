@@ -17,7 +17,7 @@ import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
 import { Spoken } from './spoken'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
-import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings';
+import { Strangers } from './strangers'; import { Succession } from './succession'; import { Readings } from './readings'; import { WentBy } from './went-by';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
@@ -484,7 +484,7 @@ export class Narrator {
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...ToldConsequences.lasting(campaign, event), ...AimMet.lines(feedback),
     ];
-    const unique = Narration.once(ToldConsequences.witnessed(event, lines));
+    const unique = Narration.once(ToldConsequences.witnessed(event, WentBy.told(campaign, told, lines)));
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));
     // Nor what a new aim says again ("You know now: Clear the rats out of the cellar" over the aim to).
