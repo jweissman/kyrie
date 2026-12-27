@@ -321,7 +321,8 @@
   Passage mint_road "the cut down to {house}" is path between tract and mint_stone taking 20 minutes.
   Passage mint_enter "the threshold of {boss}’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
   Query mint_looked() means been(party, mint_stone).
-  Observe mint_warning at mint_stone as fixture when not mint_alarm() "{warning}".
+  Observe mint_toll at mint_stone as fixture when true "A toll road runs under the tree roots, down to the door of {house}.".
+  Observe mint_warning at mint_stone as sign when not mint_alarm() "{warning}".
   Observe mint_map at mint_stone as sign when not mint_aided() "{aid}".
   Topic mint_homecoming with {patron} "{return}" when mint_41_solved() once {
     Says "{thanks}".
@@ -335,7 +336,7 @@
     Says "{reply}".
     On discuss { Assert mint_aided(). }
   }
-  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "{aid}".
+  Passage mint_private "{link}" is stair between mint_1 and mint_{node} taking 10 minutes opening when mint_aided() "It goes down to {room}, and {person} in {town} can open it.".
   Action mint_counterseal "{work}" at mint_{node} {
     Requires mint_aided() and mint_{node}_solved() and mint_claim(mint_8_guard, {patron}) and at(mint_{column}, mint_{post}) and able(mint_{column}) and not routed(mint_{column}).
     Time 1.
@@ -419,7 +420,7 @@
   Observe mint_last at {t}_green when mint_paid() "Children queue for Senn’s breakneck cart rides.".
 --- mint_awake
   Relation mint_alarm(). Measure mint_start(group).
-  Rule mint_awake heard at mint_1 when at(party, mint_1) and not mint_alarm() says "A voice calls from below. ‘The living are in the Court! Arm {first}. They march on {town} in six hours.’" { Assert mint_alarm(). Set mint_start(party) to watch(clock). }
+  Rule mint_awake heard at mint_1 when at(party, mint_1) and not mint_alarm() says "‘The living are in the Court, arm {first}!’ a voice calls from below." { Assert mint_alarm(). Set mint_start(party) to watch(clock). }
 --- mint_wages
   // Pay divides the watch.
   Initially Assert beside(mint_hounds, mint_3_guard).
@@ -427,18 +428,18 @@
   Person mint_hounds "the hounds" at mint_3 { Role "two officers in dog masks". Species mummy. Numbers 2. Level 10. Temperament savage. }
   Person mint_hawks "the hawks" at mint_3 { Role "two feathered officers". Species mummy. Numbers 2. Level 10. Temperament savage. }
   Relation mint_west(). Relation mint_east(). Measure mint_toll(group).
-  Observe mint_posts at mint_2 when true "A note by the pay chutes says, ‘Hounds to the west vault first, then hawks to the east.’ Under it, ‘Paying the hawks first shuts the hounds in the hall of six.’".
+  Observe mint_posts at mint_2 as sign when not mint_east() "By the chutes: ‘West pays the hounds, east the hawks. Pay the hounds first and let them go: paying the hawks bars the west gate.’".
   Action mint_dogs "Send the hounds’ pay to the west vault" at mint_2 {
     Requires not mint_west() and not mint_east().
     Time 1.
     On success { Assert mint_west(). Set mint_toll(actor) to watch(clock) + 6. }
-    Result "In the hall the hounds’ masks turn west. They go for their pay in an hour.".
+    Result "Through a spyhole you see the hounds’ masks turn west. In an hour they will leave the hall of six for the west vault.".
   }
   Action mint_birds "Send the hawks’ pay to the east vault, barring the west" at mint_2 {
     Requires not mint_east().
     Time 1.
     On success { Assert mint_east(). Set mint_toll(actor) to watch(clock) + 6. }
-    Result "Bars drop across the west gate. The hawks go for their pay in an hour.".
+    Result "The west gate bars itself. In an hour the hawks will leave the hall of six for the east vault.".
   }
   Action mint_listen "Watch the spyholes an hour" at mint_2 {
     Requires (mint_west() or mint_east()) and watch(clock) < mint_toll(actor).
@@ -447,8 +448,10 @@
   }
   Rule mint_west_go when mint_west() and not mint_east() and watch(clock) >= mint_toll(party) and at(mint_hounds, mint_3) and able(mint_hounds) { Retract at(mint_hounds, mint_3). Assert at(mint_hounds, mint_4). }
   Rule mint_east_go when mint_east() and watch(clock) >= mint_toll(party) and at(mint_hawks, mint_3) and able(mint_hawks) { Retract at(mint_hawks, mint_3). Assert at(mint_hawks, mint_5). }
-  Observe mint_dogs_gone at mint_2 when at(mint_hounds, mint_4) "Through a spyhole you see the hounds in the west vault.".
-  Observe mint_dogs_left at mint_2 when mint_east() and at(mint_hounds, mint_3) and able(mint_hounds) "The hounds are still in the hall, battering at the shut west gate.".
+  // Which side of the bar the hounds are on is the company's doing, and is told so (returner-v3-1, P226).
+  Observe mint_dogs_gone at mint_2 when at(mint_hounds, mint_4) and not mint_east() "Through a spyhole you see the hounds in the west vault. Nothing bars their way back.".
+  Observe mint_dogs_shut at mint_2 when at(mint_hounds, mint_4) and mint_east() "You have shut the hounds in the west vault, out of the hall of six.".
+  Observe mint_dogs_left at mint_2 when mint_east() and at(mint_hounds, mint_3) and able(mint_hounds) "You have shut the hounds in the hall of six. They batter at the west gate.".
   Observe mint_birds_gone at mint_2 when at(mint_hawks, mint_5) "Through a spyhole you see the hawks in the east vault.".
 --- mint_command
   Query mint_orders() means mint_alarm() and able(mint_8_guard) and not routed(mint_8_guard) and not mint_8_solved() and not mint_37_solved().
@@ -459,7 +462,8 @@
     On success { Assert mint_beacons(). }
     Result "Another fire answers down the road. {town} is warned. The dead will march on {other} instead.".
   }
-  Observe mint_orders_seen at mint_1 as sign when mint_orders() "Orders by the door: ‘Send {first} to {town} in six hours, {second} in twelve, the winter widows in twenty-four. If its beacons are lit or it has fallen, turn on {other}.’".
+  // Read once the company has looked about the court, whose own words and the voice below have the first page.
+  Observe mint_orders_seen at mint_1 as sign when mint_orders() and (mint_1_solved() or been(party, mint_2) or been(party, mint_3)) "Orders by the door: ‘Send {first} to {town} in six hours, {second} in twelve, the winter widows in twenty-four. If its beacons are lit or it has fallen, turn on {other}.’".
   Observe mint_counter at mint_2 when mint_orders() "Chalked on the wall: ‘Guard the test die. Without its seal no order goes out.’".
   Observe mint_stopped at {t}_green when mint_alarm() and not mint_orders() "No more of the dead are leaving the Mint. Those on the road are still coming.".
   Observe mint_news at {t}_green when mint_orders() and not mint_beacons() "‘The dead are marching on us!’ somebody shouts. ‘Help me light the beacon!’".
@@ -628,7 +632,8 @@
   Passage mint_drain "the runoff tunnel" is passage between mint_grate and mint_office taking 10 minutes opening when mint_2_solved() "The tunnel is full of water. Drain the sorting loft first.".
   Passage mint_return_pipe "the coin lift" is stair between mint_41 and mint_1 taking 5 minutes opening when mint_41_solved() "Coins in the well below hold the cage down.".
   Passage mint_hatch "the pit stair" is stair between mint_2 and mint_grate taking 10 minutes.
-  Observe mint_peril at mint_2 as sign when true "On the pit stair: ‘KEEP OUT. The keeper’s beasts hunt by tunnel. In twenty minutes one is behind you, in fifty it attacks. Spring a trap and it sets out at once.’".
+  Observe mint_peril at mint_2 as sign when true "On the pit stair: ‘KEEP OUT. The keeper’s beasts hunt below, and come up behind.’".
+  Observe mint_peril_below at mint_grate as sign when true "On the wall: ‘In twenty minutes a beast is behind you, in fifty it attacks. Spring a trap and it sets out at once.’".
   Observe mint_sun at mint_grate as fixture when true "Sunlight through the roof moves over the floor, and each hour lights a different stair. There are four, each to a rail over a beast’s pit.".
   Observe mint_sunset at mint_grate when dark() or untilDark(clock) <= 6 "The sun is off the floor. Without it you cannot find the stairs.".
   Initially Assert exploredFrom(mint_grate, mint_grate, mint_under).
@@ -702,7 +707,7 @@
     Result "{vision}".
   }
   Query {id}_ready() means at({id}, {id}_pit) and able({id}) and not routed({id}) and not mint_pinned({room}).
-  Observe {id}_sand at {room} as sign when {id}_ready() "A keeper’s note hangs by a ten-minute sandglass: ‘Two turns and the beast is at {{flank}}. Five and it is on you.’".
+  Observe {id}_sand at {room} as sign when {id}_ready() "By a ten-minute sandglass: ‘Two turns and the beast is at {{flank}}. Five and it is on you.’".
   Action {id}_jam "Spike the door shut" at {room} {
     Requires {id}_ready() and holding(actor, iron_spikes).
     Time 1 minute.

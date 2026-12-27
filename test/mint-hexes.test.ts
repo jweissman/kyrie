@@ -71,6 +71,7 @@ describe('buried Mints', () => {
     expect(t.world.test(claim)).toBe(true);
     const move = steps(t);
     await move('go(minttc0__mint_road');
+    expect(t.glance.sight?.text).toContain('A toll road runs under the tree roots');
     await move('go(minttc0__mint_road');
     await move('go(t__inroad');
     await move('minttc0__mint_secret');
