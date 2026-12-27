@@ -1,0 +1,11 @@
+{
+  "arrive": [
+    "^To Nanthaver green",
+    "Take the last slice"
+  ],
+  "custom": [
+    "Ask Marged what a Straw King does",
+    "Ask Marged about the loop",
+    "Ask Marged what Gwenllian"
+  ]
+}

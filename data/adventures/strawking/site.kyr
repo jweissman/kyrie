@@ -1,0 +1,108 @@
+Module strawking "The Straw King of Nanthaver" {
+  // Nanthaver keeps Upturn Day on the morning after Twelfth Night. A cake is baked with a bean in it, and the stranger
+  // who comes in off the road gets the slice with the bean: Marged Pole has put it there for thirty-four years, so that
+  // the parish never has to crown itself. Whoever bites it is the Straw King for eight hours, by Elis Garner's candle,
+  // and the parish does three Great Edicts of the King's saying. At the dusk bell the Straw Guard walk the King out to
+  // the Burning Stone on the Dun Rì road, with a knot of straw on his cloak for each trouble of the year, and burn them.
+  // This year the first knot, the Lady's, hangs open: Gwenllian Mabbot, who tied it for thirty years, died in March, and
+  // her husband will not look at it. Nest Tudwal sits in the lock-up for taking back a grey mare that Eurig Mabbot had
+  // given her; a sergeant of the Reeve of Dun Rì comes at noon, and will take her at the bell.
+  Description "Nanthaver, a village on a beck, on Upturn Day: the stranger gets the slice of cake with the bean in it, and is Straw King till the dusk bell, with the village's troubles tied to the cloak to be burned at the parish stone.".
+
+  Place country "the Nanthaver country" is region within imbar.
+  Place nanthaver "Nanthaver" is settlement within country.
+  Place bounds_site "the Dun Rì road beyond the parish" is wilderness within country.
+  Place road "the Nanthaver road" is room within nanthaver outdoors.
+  Place green "Nanthaver green" is room within nanthaver outdoors.
+  Place lockup "the lock-up" is room within nanthaver.
+  Place forge "Dai Penrose's forge" is room within nanthaver.
+  Place manor "the steward's hall" is room within nanthaver.
+  Place stable "the manor stable" is room within nanthaver.
+  Place bridge "the beck bridge" is room within nanthaver outdoors.
+  Place belfry "the bell-loft" is room within nanthaver.
+  Place stone "the Burning Stone" is room within bounds_site outdoors.
+
+  Passage coming_in "the last of the Nanthaver road" is road between road and green taking 5 minutes.
+  Passage pound_door "the lock-up door" is door between green and lockup.
+  Passage forge_path "the path to the forge" is path between green and forge taking 5 minutes.
+  Passage manor_path "the manor lane" is path between green and manor taking 5 minutes.
+  Passage stable_door "the stable door" is door between manor and stable taking 2 minutes.
+  Passage beck_path "the path down to the beck" is path between green and bridge taking 5 minutes.
+  Passage tower_stair "the tower stair" is steps between green and belfry taking 5 minutes.
+  Passage stone_road "the Dun Rì road to the Burning Stone" is road between green and stone taking 20 minutes
+    opening when bellRung(party) "The Straw Guard will not start for the Stone before the dusk bell.".
+
+  // ── The day ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  // Eight hours from the bean, by Elis's candle: bellAt is the watch the bell is rung, efaAt the watch the sergeant rides in.
+  Measure bellAt(group). Measure efaAt(group). Measure edicts(). Measure mended(). Measure weather().
+  Initially Set edicts() to 3. Initially Set mended() to 0.
+  // What the sky does at dusk is the world's own die: 1 a hard frost that keeps every hoofprint, 2 a fog off the beck,
+  // 3 snow from the north that fills the road by dark.
+  Initially Set weather() to (1d3).
+
+  Relation crowned(group). Relation efaCame(group). Relation bellRung(group). Relation walking(group). Relation decided(group).
+  // The Great Edicts.
+  Relation nestOut(group). Relation tabled(group). Relation plainDay(group). Relation bellLate(group). Relation foolDone(group). Relation boyHeard(group).
+  // The steward, the son and the mare.
+  Relation cadwySoft(group). Relation cadwyShamed(group). Relation cadwyWithdrew(group). Relation cadwyTied(group).
+  Relation eurigWilling(group). Relation eurigFreely(group). Relation eurigPressed(group). Relation eurigSpoke(group). Relation eurigShut(group). Relation riftMabbot(group).
+  Relation nestFled(group). Relation efaAsleep(group). Relation efaWary(group). Relation nestCaught(group).
+  // The widows.
+  Relation lowriTold(group). Relation anwenTold(group). Relation sistersSpoke(group).
+  // The smith and the boy.
+  Relation daiOpen(group). Relation daiYielded(group). Relation letterRead(group).
+  // The end.
+  Relation burned(group). Relation givenBack(group). Relation maskedGone(group).
+
+  Query nestFreeLegal() means cadwyWithdrew(party) or eurigSpoke(party).
+  Query nestGone() means efaAsleep(party) or (nestFled(party) and not nestCaught(party)).
+  Query nestSettled() means nestFreeLegal() or nestGone() or nestCaught(party).
+  Query reignOn() means crowned(party) and not bellRung(party).
+  Query efaHere() means efaCame(party).
+
+  Rule weather_frost_caught when bellRung(party) and nestFled(party) and not nestCaught(party) and weather() == 1 and not efaAsleep(party) { Assert nestCaught(party). }
+
+  // ── What the green shows ─────────────────────────────────────────────────────────────────────────────────────────
+  Observe road_scene at road when true "The road comes down off the fell into a long village street. Smoke is going straight up from every chimney, and a bell somewhere is being struck once, flat, to see if it will do.".
+  Observe green_scene at green when true "The green is a trodden oval with a stack of furze and brush in the middle for the evening fire, a trestle with a cake on it, a pound with a lock-up built onto the end of it, and a chair of plaited straw on the Moot Stone, with the whole village standing round it trying not to look at the chair.".
+  Observe frost_sky at green as feature when weather() == 1 and not bellRung(party) "The sky is hard and clear and the puddles are iron. Every cart-rut on the green stands up like a rope.".
+  Observe fog_sky at green as feature when weather() == 2 and not bellRung(party) "A white fog lies in the beck bottom and has begun to climb the green. By afternoon it will be at the church.".
+  Observe snow_sky at green as feature when weather() == 3 and not bellRung(party) "The north is the colour of a slate. The old people on the green keep looking at it and not saying.".
+  Observe lockup_scene at lockup when true "A stone box the width of a bed, with a grating on the green side and a bench. Somebody has hung a sprig of holly on the grating, as one does on any house on Upturn.".
+  Observe forge_scene at forge when true "The forge is cold today by custom. A harp with a strip of rag round its soundbox hangs from a nail between two sets of tongs, and on a high shelf is a biscuit tin with the lid wired down.".
+  Observe manor_scene at manor when true "A long hall, very clean. A chair by the cold hearth has a woman's apron folded over its back, and nobody has sat in it.".
+  Observe stable_scene at stable when true "Six stalls, five empty. In the sixth a grey mare stands with her head over the door, and the straw under her has been mucked out twice since daylight.".
+  Observe bridge_scene at bridge when true "A plank bridge over the beck, between two cottages built back to back with one party wall. Each has a sill on the beck side. On the left sill is a loaf under a cloth. The right sill is bare.".
+  Observe belfry_scene at belfry when true "A ladder-stair up to the bell, and a ledge with a stub of marked candle burning on it, the day's measure. Eight of the marks are already gone below the flame's edge, and somebody has drawn a ninth for luck.".
+  Observe stone_scene at stone when true "The Burning Stone leans at the parish edge, a black thing the height of a man, with the Dun Rì road going past it into the dusk. A hundred years of Upturn fires have glazed one side of it like a pot.".
+
+  // ── What can be known ────────────────────────────────────────────────────────────────────────────────────────────
+  Discovery custom_known "The Straw King has three Great Edicts, and the parish does them, so long as they are nobody's death. At dusk each household's trouble is tied to the King's cloak as a knot of straw, and the Straw Guard walk the King out to the Burning Stone and burn them.".
+  Discovery first_knot_open "The Lady's knot, the first on the crown, hangs open. Gwenllian Mabbot tied it for thirty years, and died in March; her husband will not look at it.".
+  Discovery gwen_joke "Every Upturn, Gwenllian Mabbot asked her husband to wear the ass's ears for one hour, and every year he said he would not; she said he was keeping the day too tidy.".
+  Discovery bean_why "Marged Pole bakes the bean into the stranger's slice every year, so that nobody in Nanthaver has to be angry with a neighbour who is gone by evening.".
+  Discovery mare_gift "Eurig Mabbot put the halter of the grey mare Pibyn into Nest Tudwal's hand on the green before the whole parish, and said she was hers, whatever came.".
+  Discovery nest_pride "Nest Tudwal will not be saved by a man who has to be talked into it: if Eurig comes, he must come of himself.".
+  Discovery eurig_hides "Eurig Mabbot mucks out the mare's stall twice a day, and has not said a word to Nest since October.".
+  Discovery efa_rule "Efa Llewer will tear up the paper herself if the man who swore it unswears it before her, or if the son of the house says the mare was given. Otherwise she has to be at Dun Rì by Thursday.".
+  Discovery efa_cup "By custom nobody of the parish, nor any guest, may refuse the King's cup; Efa Llewer has seen what Marged Pole's posset does to a bailiff.".
+  Discovery weather_known "Elis Garner reads the sky: it will go as it has said by dusk.".
+  Discovery wall_known "Lowri and Anwen Moelwyn, widowed together at the beck ford nine years ago, have not spoken since, and live either side of one wall.".
+  Discovery lowri_loaf "Lowri Moelwyn leaves a loaf under a cloth on her sill every Friday, and has never once looked to see whether it is taken.".
+  Discovery anwen_cloth "Anwen Moelwyn takes the loaf in every Friday night, and washes the cloth and leaves it folded on her own sill, and has never once looked to see whether it is seen.".
+  Discovery letters_tin "The tin on the forge shelf holds eleven letters from Dai Penrose's wife in Dun Rì, each sealed in the wax of the Harp Tower, and Dai cannot read.".
+  Discovery ifor_read "Ifor Penrose learned his letters in secret, at nine, and has read all eleven letters through the wax.".
+
+  Kind posset "Marged's posset" is treasure worth 1 weighing 1 described "A stoppered horn cup of something warm and brown, smelling of nutmeg and poppy-heads. Marged Pole says it is for gout.".
+
+  Objective upturn_cake when not crowned(party) until crowned(party) toward green "Go up to the green. The cake is waiting for whoever comes in off the road.".
+  Objective upturn_nest when reignOn() and efaHere() and not nestSettled() until nestSettled() or bellRung(party) toward lockup "Do something for Nest Tudwal before the bell. The sergeant has ridden in.".
+  Objective upturn_lady when reignOn() and knows(party, first_knot_open) and not cadwySoft(party) until cadwySoft(party) or bellRung(party) toward manor "Go to the steward's hall. The first knot hangs open.".
+  Objective upturn_bell when bellRung(party) and not walking(party) until walking(party) toward green "Walk out behind the Straw Guard to the Burning Stone.".
+
+  Milestone mi_crowned "bit the bean and was crowned Straw King" worth 20 when crowned(party).
+  Milestone mi_sisters "carried a loaf and a cloth across a wall" worth 60 when sistersSpoke(party).
+  Milestone mi_boy "let a boy sing his song to its end in front of his father" worth 60 when daiYielded(party).
+  Milestone mi_lady "saw the Lady's knot tied" worth 80 when cadwyTied(party).
+  Milestone mi_nest "got Nest Tudwal out of the lock-up and away from the bell" worth 100 when nestSettled().
+}

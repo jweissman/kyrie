@@ -1,0 +1,93 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── The sergeant rides in ───────────────────────────────────────────────────────────────────────────────────────────
+EVENT efa_rides once when reignOn() and watch(clock) >= efaAt(party) and within(party, nanthaver)
+*Hooves on the frozen road, and the green turns to look, and turns away again, as it does at anything it would prefer not to have heard. A woman on a tired bay comes in at the top of the green and reins in by the pound. There is a sprig of holly in the bridle. She looks at it, and at the straw chair, and at you.*
+(efaCame) (efa to green)
+---
+// ── The bell ────────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT bell_rings once when crowned(party) and watch(clock) >= bellAt(party) and within(party, nanthaver)
+*Elis Garner strikes the dusk bell. He strikes it slowly, nine times, once for every mark of his candle, and a tenth for luck, and after the last the sound goes on a while in the frost and the fog and the snow, whichever it is, and the whole parish stops where it is and takes its hat off. You find you are lighter by a crown's weight. You are still wearing the crown.*
+*Marged Hesp says, 'That's the King done.' It is gentle, and it is not a question.*
+(bellRung)
+---
+EVENT efa_takes once when bellRung(party) and efaCame(party) and not nestSettled() and not efaAsleep(party) and within(party, nanthaver)
+*Efa Llewer stands up from the bench and puts on her gloves, one finger at a time. 'Majesty's done,' she says. 'I'll not have her dragged down a road the village has to watch. She walks out with the rest, behind the Guard, and I behind her. At the Stone, I'll take her on.' She does not look at anyone. 'If there's a thing to be said, it wants saying between here and there.'*
+(nest to green)
+---
+EVENT efa_sleeps once when bellRung(party) and efaAsleep(party) and within(party, nanthaver)
+*The bell goes over the village and does not wake the sergeant. She has slid down on the bench and has her cheek on her glove, and a child has put a sprig of holly in her hair.*
+---
+EVENT mare_gone once when bellRung(party) and nestFled(party) and not efaAsleep(party) and within(party, nanthaver)
+*Efa Llewer finds the lock-up open, and the stall in the manor stable with nobody in it, and a set of hoofprints in the lane that lead away from the Dun Rì road, over the beck and up the fell. She stands in the lane for some time. 'The King's Peace ended with the bell,' she says, to nobody. 'I'll have my own horse put to.'*
+---
+// ── The Stone ───────────────────────────────────────────────────────────────────────────────────────────────────────
+EVENT procession once when at(party, stone)
+*They come out behind you in the last of the light, a hundred people with lanterns and the three of the Straw Guard in their plaited faces, walking as slowly as a village can walk when it is carrying nothing it can name. The Stone stands black at the parish edge, with the Dun Rì road going past it into the dark.*
+(marged to stone) (cadwy to stone) (eurig to stone) (dai to stone) (ifor to stone) (lowri to stone) (anwen to stone) (efa to stone)
+---
+EVENT knot_lady_tied once when at(party, stone) and cadwySoft(party)
+*Cadwy Mabbot comes forward without being asked, with an apron-string in his hand, and ties the Lady's knot himself, badly, with the wrong hand, in the loop at the front of the crown. He ties it with the face of a man doing a very difficult sum, and says nothing, and steps back. Marged Hesp finds a thing in her eye.*
+(cadwyTied) (Increase mended() by 1.)
+---
+EVENT knot_lady_open once when at(party, stone) and not cadwySoft(party)
+*The Lady's loop hangs open at the front of the crown. Nobody mentions it. Cadwy Mabbot stands at the back of the crowd, very straight, looking at the Stone.*
+---
+EVENT knot_sisters once when at(party, stone) and sistersSpoke(party)
+*Lowri and Anwen Moelwyn have walked out together, under one shawl, saying nothing, which seems to be a great deal of what they have to say.*
+---
+EVENT knot_sisters_not once when at(party, stone) and not sistersSpoke(party)
+*Two women stand at opposite ends of the crowd. Between them, as in a hymn, the village has left an aisle.*
+---
+EVENT knot_boy_gone once when at(party, stone) and daiYielded(party)
+*Ifor Penrose has a pack on his back and a harp on his front with the rag off it. His father has come out as far as the last lantern and not one pace beyond. They do not speak. Dai Penrose lifts his hand, and the boy, who has been rehearsing a farewell for eleven years, says: 'Tell her the stair in the barn.' Then he cries.*
+---
+EVENT knot_boy_stays once when at(party, stone) and not daiYielded(party)
+*Ifor Penrose stands at the edge of the lantern-light with the harp in its rag and the face of someone who has understood that he will be asked again next year. His father does not look round.*
+---
+EVENT knot_nest_legal once when at(party, stone) and nestFreeLegal()
+*Nest Tudwal has come out with the village, and not under any arm. At the back of the crowd Eurig Mabbot is leading a grey mare on a halter, very slowly, as though it had been a bad idea, and Nest, without turning round, puts back her hand, and he puts the halter in it.*
+---
+EVENT knot_nest_gone once when at(party, stone) and nestGone()
+*There is no Nest Tudwal at the Stone. Somewhere in the dark of the fell a grey mare is going at a walk, with her rider's head down, and a village that will never say which of its people shut the stable door on the wrong side.*
+---
+EVENT knot_nest_held once when at(party, stone) and not nestSettled()
+*Nest Tudwal stands beside the sergeant's bay with her hands in front of her, not tied. Efa Llewer has not tied them. Nest is looking at the Dun Rì road with the polite attention of someone being shown a house she is thinking of declining.*
+---
+EVENT knot_nest_caught once when at(party, stone) and nestCaught(party)
+*Efa Llewer is at the Stone before you, having come down off the fell at a trot with a grey mare on a led rein and a young woman in front of her in the saddle, upright, not speaking. There is frost on the sergeant's lashes. 'It rang on the whole hill,' says Efa. 'A deaf man could have followed her.'*
+---
+EVENT stone_ends_peace once when at(party, stone)
+*Marged Hesp comes forward with a knot of straw in each hand, and holds them up so that they may be seen to be knots, and not straw. 'It's yours to say,' she says. 'Burn them, as it's done. Or don't. Nobody's been asked in my time.'*
+---
+SITUATION the-stone at stone
+> [id burn_knots] [once] [when at(party, stone) and not decided(party)] Burn the knots as it is done
+*The Guard lay the knots on the black side of the Stone. A boy puts a taper to them. The straw goes up in a rush that is mostly smoke, and the smoke goes up straight into the dark, and the whole parish says a word together that you do not catch, and takes a breath, and lets it out.*
+(10 minutes) (burned) (decided)
+> [id return_knots] [once] [when at(party, stone) and not decided(party) and mended() < 4] Untie each knot and give it back to its house
+*It takes a long time. Each knot is undone with fingers, in the lantern-light, and the straw put into somebody's hands: a handful to the smith, a handful to the steward, a handful to each widow. Nobody says what it is. Nobody has to. They stand holding it. A boy says, 'Do we burn it ourselves?' and Marged Hesp says, 'You do what you like with it. It's yours.'*
+(30 minutes) (givenBack) (decided)
+---
+// ── Endings ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ENDING e_supper: Supper at the Manor when decided(party) and nestFreeLegal() and mended() >= 3 and within(party, bounds_site)
+*They burn it, or it burns: a heap of straw, and a smell of cake. There is nothing to carry; there are four things, and they were put down on the way. Marged Hesp gives you a purse and a loaf and tells you not to come back this side of the year, and then, because it is a night when rules are not entirely rules, she says it in a voice that means the opposite.*
+*In the steward's hall, a lamp is lit that has not been lit since March, and an apron has been taken off a chair. The manor sits down to supper with a horse-dealer's daughter at one end and a harp on the dresser. Nobody looks at the empty place. Everybody leaves it. Efa Llewer has dined, and ridden home by the river road, and tells the Reeve that on Upturn the paper is generally torn.*
+---
+ENDING e_smoke: The Smoke Goes Up when decided(party) and burned(party) and nestFreeLegal() and mended() < 3 and within(party, bounds_site)
+*The troubles go up as they have always gone up, in a column, into the frost. What was carried is not mended. It is carried off, and the parish feels clean in the way of a village that has had its chimneys swept: and on Thursday the quarrels are in the street again, with their coats on.*
+*Nest Tudwal sleeps in her own bed. The mare is in her own stall, with her own halter. It is something. You walk out along the Dun Rì road with a loaf, and it is what the day was for, and it is not very much.*
+---
+ENDING e_returned: What Was Given Back when decided(party) and givenBack(party) and nestFreeLegal() and mended() < 3 and within(party, bounds_site)
+*Nobody in Nanthaver has ever had their trouble handed back to them at the parish boundary. It is a very difficult thing to carry home. They carry it home, all the same, in pieces and in silence, up the long lane under the lanterns, and some of them set it down on a doorstep on the way, and some of them are seen to pick it up again.*
+*Nest Tudwal walks with them, and Eurig Mabbot leads the grey mare. It is a bad year. It is the first one in memory when anyone has known why. Marged Hesp bakes, on the second of January, a cake with no bean in it, and nobody can say what it is for.*
+---
+ENDING e_gone: The Grey Mare when decided(party) and nestGone() and not nestFreeLegal() and within(party, bounds_site)
+*They say in Nanthaver that the mare was never stolen, and that the lock-up was never locked, and that the sergeant was seen at the Stone on Upturn night, standing in a hat with holly in it, looking up the fell where there was nothing to look at. Nest Tudwal is in a valley three days north, with a grey mare under a different name and a story about a farm. She will not be hanged. She will not be home.*
+*The Straw King went out along the Dun Rì road that night with a loaf and a purse. It was a long road. The first inn on it served nothing but ale, and the second had a daughter at the bar who said she would very much like to know how a person might win a horse.*
+---
+ENDING e_taken: By Thursday when decided(party) and (nestCaught(party) or not nestSettled()) and within(party, bounds_site)
+*The Stone burns, and the knots go up, and with them a year's trouble that is, for the first time in anyone's memory, a person: she walks beside a sergeant with a lantern, not bound, upright, down the Dun Rì road in the dark. Efa Llewer leads the bay. At the first bend Nest Tudwal turns her head, and looks back along the road at the green, which is a very small thing, now, with its fire lit, and a straw chair left out on the Moot Stone in the frost.*
+*The village goes home to its supper. The troubles went with the smoke, as they should. There is a good deal of room at the table.*
+---

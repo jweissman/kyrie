@@ -1,0 +1,40 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+SITUATION edicts at green
+> [id edict_lockup] [once] [when reignOn() and edicts() > 0 and not nestOut(party)] Order the lock-up opened
+*'Be it said,' you say, and your voice goes out across the green and comes back from the church. 'Let the lock-up stand open.' Dai Penrose has the key in his hand before you finish. He has had it there all morning. The door swings, and Nest Tudwal comes out into the frost with holly in her hair, looks at the crowd, and at you, and at the sky.*
+NEST. I said not yet.
+*She says it mildly. She does not go anywhere. She stands in the middle of the green, where everybody can see that she is not running.*
+(10 minutes) (Decrease edicts() by 1.) (nestOut) (nest to green)
+> [id edict_table] [once] [when reignOn() and edicts() > 0 and not tabled(party)] Lay a table for every household on the green
+*'Every household,' you say, 'from the oldest to the last come.' Marged Hesp is clapping her hands before you have finished. Trestles come out of the church porch like geese out of a barn. In an hour every door in Nanthaver has opened. It turns out that every household includes a steward, who arrives with his hat on and a face like a shut gate, and two widows from either side of a wall, who come from opposite ends of the green, taking great care to be seen not to look.*
+(an hour) (Decrease edicts() by 1.) (tabled) (cadwy to green) (eurig to green) (dai to green) (ifor to green) (lowri to green) (anwen to green)
+> [id edict_plain] [once] [when reignOn() and edicts() > 0 and not plainDay(party)] Forbid lies and dodged questions until the bell
+*For a moment nobody breathes. Then a small boy tells his mother, in a clear voice, that he took the bun, and a woman by the pound drops her basket and says that she has hated her sister's husband for twenty years. Marged Hesp puts both hands over her mouth. It goes round the green like a gust through barley. A man laughs, and stops, as at a loose tooth.*
+(10 minutes) (Decrease edicts() by 1.) (plainDay)
+> [id edict_bell] [once] [when reignOn() and edicts() > 0 and not bellLate(party)] Have the dusk bell rung two hours late
+*From the church tower comes a whoop, thin and cracked and delighted. Elis Garner has rung the Upturn bell for fifty-one years and has never once been told to be late. On the green, a man whose supper is at six says 'Two hours,' in the voice of someone doing sums.*
+(10 minutes) (Decrease edicts() by 1.) (bellLate) (Increase bellAt(party) by 12.)
+> [id edict_ears] [once] [when reignOn() and edicts() > 0 and not foolDone(party) and knows(party, gwen_joke)] Have the steward wear the ears for an hour, as his wife asked
+*Two of the Straw Guard fetch Cadwy Mabbot to the Moot Stone with a pair of ass's ears plaited out of last year's straw. He looks at them. He looks at you.*
+CADWY. My wife asked me that every year for thirty years.
+*Somebody laughs, and is silent. Cadwy waits until the silence is complete. Then he puts the ears on himself, carefully, as one fits a latch.*
+*For an hour the steward of Nanthaver hands round bread in a donkey's ears. For about forty minutes of it he is outraged. For the last twenty he is something else. When the hour is up he takes them off, and holds them in both hands, and sits down heavily on the end of a bench.*
+(an hour) (Decrease edicts() by 1.) (foolDone) (cadwySoft) (cadwy to green)
+> [id edict_fool] [once] [when reignOn() and edicts() > 0 and not foolDone(party) and not knows(party, gwen_joke)] Have the steward play the parish's fool for an hour
+*Two of the Straw Guard bring Cadwy Mabbot to the Moot Stone and give him a pair of ass's ears. He puts them on, because the day requires it, and wears them for an hour exactly, handing round bread, white about the nose. Nobody laughs after the first ten minutes.*
+*When the hour is up he sets them on the trestle as one lays down a weapon.*
+CADWY. The form of the day has been kept.
+*He goes home. The door of the steward's hall is heard to shut, from the green.*
+(an hour) (Decrease edicts() by 1.) (foolDone) (cadwyShamed) (cadwy to manor)
+> [id edict_boy] [once] [when reignOn() and edicts() > 0 and not boyHeard(party)] Have Dai Penrose hear his son's song to the end
+*Ifor Penrose, who was at the back, comes forward with a harp with a rag round its soundbox. A silence goes through the village, because nobody in Nanthaver has heard him sing since he was ten. His voice has not broken so much as been set down carefully, like a thing you do not want to wake. It is a lullaby. A third of the way through, Dai Penrose sits down on the cake trestle without noticing he has done it. At the end nobody claps.*
+DAI (low). Where did you get that? That was Rhiannon's.
+IFOR. She sang it. I was four.
+(20 minutes) (Decrease edicts() by 1.) (boyHeard) (daiOpen) (dai to green) (ifor to green)
+---
+EVENT edicts_spent once when edicts() == 0 and reignOn() and at(party, green)
+*That is the third. Marged Hesp takes the crown off your head, looks inside it as if for a sum, and puts it back. 'You've no Edicts left,' she says. 'You've got a chair and a cloak. Use them.'*
+---

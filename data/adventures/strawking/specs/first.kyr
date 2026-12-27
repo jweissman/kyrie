@@ -1,0 +1,89 @@
+// The Straw King of Nanthaver, played by the labels a player sees.
+Module strawking_first "The Straw King of Nanthaver, the journeys" {
+  Spec crowned "the stranger bites the bean and is crowned, with three Edicts to say" seed strawking {
+    Play arrive.
+    Expect crowned(party).
+    Expect measure edicts() = 3.
+  }
+
+  Spec free_son "told what Nest said, Eurig speaks to the sergeant of his own will and the paper is torn" seed strawking {
+    Play arrive, ">lockup", "Ask Nest what she is held for", "Ask Nest whether Eurig", ">stable", "Tell Eurig what Nest said".
+    Expect eurigWilling(party) and eurigFreely(party).
+    Play "=until efaCame(party)", "Go with Eurig to the sergeant".
+    Expect eurigSpoke(party) and nestFreeLegal().
+    Expect measure mended() = 1.
+  }
+
+  Spec ears "the steward who is told of the ears wears them, and unswears the complaint before the sergeant" seed strawking {
+    Roll pass.
+    Play arrive, custom, "Have the steward wear the ears".
+    Expect cadwySoft(party).
+    Expect measure edicts() = 2.
+    Play "=until efaCame(party)", "Ask Cadwy to unswear".
+    Expect cadwyWithdrew(party) and nestFreeLegal().
+  }
+
+  Spec ears_unlearned "the same Edict without Gwenllian's joke leaves the steward shamed" seed strawking {
+    Play arrive, "Have the steward play the parish's fool".
+    Expect cadwyShamed(party) and not cadwySoft(party).
+  }
+
+  Spec sisters "a loaf and a cloth carried across the wall bring the widows out together" seed strawking {
+    Roll pass.
+    Play arrive, ">bridge", "Ask Lowri about the wall", "Ask Anwen about the wall", "Ask Lowri about the loaf", "Ask Anwen about the cloth", "Tell Lowri about the cloth", "Tell Anwen about the loaf", "Sit on the bridge rail".
+    Expect sistersSpoke(party).
+    Expect measure mended() = 1.
+  }
+
+  Spec bell_taken "left alone, the day ends with the bell and the sergeant takes Nest" seed strawking {
+    Play arrive, "=until bellRung(party)", ">stone".
+    Expect at(party, stone).
+    Play "Burn the knots".
+    Expect reached(e_taken).
+  }
+
+  Spec flight "Nest sent out on the grey mare is gone from the parish" seed strawking {
+    Play arrive, "Order the lock-up opened", ">stable", "Put Nest up on Pibyn".
+    Expect nestFled(party) and not at(nest, green).
+  }
+
+  Spec supper "a son who speaks, widows who meet and a boy who is heard bring the parish to the Stone with little to burn" seed strawking {
+    Roll pass.
+    Play arrive, ">lockup", "Ask Nest what she is held for", "Ask Nest whether Eurig", ">stable", "Tell Eurig what Nest said".
+    Play ">green".
+    Play ">bridge", "Ask Lowri about the wall", "Ask Anwen about the wall", "Ask Lowri about the loaf", "Ask Anwen about the cloth", "Tell Lowri about the cloth", "Tell Anwen about the loaf", "Sit on the bridge rail".
+    Play ">forge", "Ask Ifor about the rag", "Ask Ifor about the tin", "Ask Dai about the tin", "Ask Ifor to read".
+    Expect daiYielded(party).
+    Play "=until efaCame(party)", ">stable", "Go with Eurig to the sergeant".
+    Expect nestFreeLegal().
+    Play "=until bellRung(party)", ">stone".
+    Expect cadwyTied(party) or not cadwySoft(party).
+    Expect measure mended() >= 3.
+    Play "Burn the knots".
+    Expect reached(e_supper).
+  }
+
+  Spec posset "the King's cup, with Marged's posset in it, sends the sergeant to sleep and the mare is not followed" seed strawking {
+    Roll pass.
+    Play arrive, "Ask Marged what a Straw King does", "Ask Marged who is in the lock-up", "=until efaCame(party)", "Ask Efa whether she will take a cup".
+    Play "Ask Marged for a cup", "Pour the King's cup for Efa".
+    Expect efaAsleep(party).
+    Play "=until bellRung(party)".
+    Expect not at(nest, lockup) or efaAsleep(party).
+  }
+
+  Spec smoke "Nest saved and nothing else mended: the knots burn, and little is different on Thursday" seed strawking {
+    Play arrive, ">lockup", "Ask Nest what she is held for", "Ask Nest whether Eurig", ">stable", "Tell Eurig what Nest said", "=until efaCame(party)", "Go with Eurig to the sergeant", "=until bellRung(party)", ">stone", "Burn the knots".
+    Expect reached(e_smoke).
+  }
+
+  Spec returned "the same day, the knots untied and handed back" seed strawking {
+    Play arrive, ">lockup", "Ask Nest what she is held for", "Ask Nest whether Eurig", ">stable", "Tell Eurig what Nest said", "=until efaCame(party)", "Go with Eurig to the sergeant", "=until bellRung(party)", ">stone", "Untie each knot".
+    Expect reached(e_returned).
+  }
+
+  Spec plain "under the Plain Day edict the steward says what he carries and is softened" seed strawking {
+    Play arrive, "Forbid lies", ">manor", "Ask Cadwy, under the Edict".
+    Expect cadwySoft(party) and plainDay(party).
+  }
+}

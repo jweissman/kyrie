@@ -1,0 +1,59 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── Marged Hesp, who bakes the bean in ──────────────────────────────────────────────────────────────────────────────
+PERSON marged: Marged Hesp, at green
+Role "the baker of Nanthaver, Mistress of the Straw". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A broad woman with flour to the elbows is holding a knife over the last wedge of a very large cake, and watching the road.*
+MARGED HESP. Off the road. Good. You'll do. Have you eaten? Have this.
+Greets again "'Majesty,' says Marged Hesp, and then, as one does to a child who has done well at a thing, 'sit down a minute.'" when reignOn().
+Greets again "Marged Hesp is scraping the cake-board with the side of her knife, which is a thing she has done every Upturn evening since she was nineteen. 'I never ask what they carry,' she says. 'I just bake.'" when bellRung(party).
+AGAIN:
+*Marged Hesp looks you over for the crown's fit, and finds fault with it, and is pleased.*
+---
+SITUATION cake at green
+[when not crowned(party)] *The cake is as wide as a cartwheel and has been cut into forty wedges, all gone but one. Round it the village is arranged in its good boots, not looking at the stranger, in the way a village does when it has already decided.*
+> [id cake_bite] [once] [when not crowned(party)] Take the last slice of the cake
+*Marged Hesp holds it out the way you hold out a coin to a child you are not sure is clean. The crumb is dense and sweet with peel. You find the bean with a back tooth.*
+*The green goes quiet. Then forty people say 'Majesty' in forty different tones, and a boy at the back laughs and is cuffed.*
+MARGED. Spit it in your hand. Hold it up. That's the crown. Mind, it's straw, it'll itch.
+*She sets it on your head herself. There is a loop of plaited straw at its front, left open, the width of a finger. She does not look at it.*
+(crowned) (Set bellAt(party) to watch(clock) + 48.) (Set efaAt(party) to watch(clock) + 30.) (10 minutes)
+---
+SCENE marged-custom with marged when crowned(party)
+> [id m_custom] [once] Ask Marged what a Straw King does
+MARGED. Sits. Says three Great Edicts, on the green, and the parish does them, so long as it isn't a death. We've had every kind. Walked to church backward. Fed the pigs the vicar's hat. Nobody remembers who said the pig one, and nobody will admit to the hat.
+*She wipes her hands down her apron, one at a time.*
+MARGED. And you wear the knots. Each house ties one on you for its year's trouble, and at the bell the Guard walk you out to the Burning Stone and burn them, and you've a purse and a loaf and you go on your road. That's the day. Elis has the candle. Eight hours.
+(learn custom_known)
+> [id m_bean] [once] [if you know custom_known] Ask Marged why the bean was in your slice
+MARGED. It's always in the stranger's. Thirty-four years. There's always a stranger; the road being what it is.
+*She does not drop her eyes.*
+MARGED. If it's one of us, the others have to be angry at him on the second of January. If it's you, you're gone by dark. Nobody holds a grudge for a King who's on the Dun Rì road. They hold it for the one that stayed.
+(learn bean_why)
+> [id m_lady] [once] [if you know custom_known] Ask Marged about the loop at the front of the crown
+MARGED. The Lady's knot. The Mistress of the Manor ties the first one. She'd tie it and say nothing, and the King never knew what it was she carried. Gwenllian Mabbot did it thirty years.
+*She turns the knife over.*
+MARGED. She died in March. So it hangs open, and nobody will say what's to be done about it, and the steward will not look at it. I've asked him. I've been very polite.
+(learn first_knot_open)
+> [id m_gwen] [once] [if you know first_knot_open] Ask Marged what Gwenllian Mabbot was like
+MARGED. Funny. Not the kind that tells it; the kind that sits there while you tell it wrong. Every Upturn she'd say, Cadwy, an hour in the ears. There's a pair of ass's ears plaited for the steward each year, and he's never worn them, and she's never once stopped asking. I used to think it was a joke.
+*She sets the knife down.*
+MARGED. She said he was keeping the day too tidy. She said it as if it were a thing a man could die of.
+(learn gwen_joke)
+> [id m_nest] [once] [if you know custom_known] Ask Marged who is in the lock-up
+MARGED. Nest Tudwal. Horse-dealer's girl; the father's dead. The steward's sworn she stole a mare. I'll tell you what I know, which is that the whole parish saw Eurig Mabbot give her that halter on this green in September, and the whole parish has since forgotten.
+*She goes at the cake-board with the knife.*
+MARGED. It's a thing the parish does. We're very good at it.
+(learn mare_gift)
+---
+SITUATION m_posset-try with marged
+> [id m_posset] [once] [if you know efa_cup] Ask Marged for a cup of something to settle a sergeant
+*Marged looks at you for as long as it takes to count to eleven.*
+MARGED. Gout. It's for gout. I've given it to three bailiffs in my life, and one of them has not forgiven me and one of them married me, and I won't say which. (beat) The King's cup is not refused. That's the old law, and it's the only part of the old law I'd stand behind in front of a magistrate.
+*She takes a stoppered horn cup from under the trestle, where it has been, you realise, all morning.*
+(check persuasion fair) (+1 posset)
+OTHERWISE:
+MARGED. Not on a stranger's word. Ask me when you've said what it's for, and meant it.
+---

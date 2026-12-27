@@ -1,0 +1,377 @@
+---
+id: strawking
+title: The Straw King of Nanthaver
+---
+// ── Nest Tudwal, who would like to be hanged for the right thing ────────────────────────────────────────────────────
+PERSON nest: Nest Tudwal, at lockup
+Role "a horse-dealer's daughter, held for stealing a mare". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A young woman in a good coat sits on the lock-up bench with her boots up and her back against the wall as if it were a settle. There is holly in her hair, which she did not put there.*
+NEST TUDWAL. Are you the King? They said it would be a stranger. You look very like one.
+Greets again "'Still here,' says Nest Tudwal. She has a rind of the cake, and eats it like a woman paying a fine." when reignOn() and not nestOut(party).
+Greets again "'It's the green,' says Nest Tudwal, 'I'd forgotten it was so big.'" when nestOut(party) and reignOn().
+AGAIN:
+*Nest Tudwal looks at you with her head on one side, in the way of someone pricing a horse.*
+---
+SCENE nest-story with nest when crowned(party)
+> [id n_story] [once] Ask Nest what she is held for
+NEST. A grey mare called Pibyn. Eurig Mabbot put the halter in my hand on this green in September, in front of the whole parish, and said, she's yours, whatever comes. In October his father decided that whatever had a limit. The mare went back to the manor stable as a gift to a house that will not be your house. On St Stephen's night I took her out again.
+*She says it flat, as a thing said forty times.*
+NEST. That's the theft. I would like to be hanged, if I am, for the right thing.
+(learn mare_gift)
+> [id n_eurig] [once] [if you know mare_gift] Ask Nest whether Eurig might say it for her
+*She laughs, once, through her nose.*
+NEST. Don't send him. He's mucked out that stall twice a day since October, and he has not looked at the lock-up once, and I can see the stable from here. If he comes he comes. I'll not be saved by a man who has to be talked into it.
+*She looks at the grating, which has a view of the manor lane and nothing else.*
+NEST. I'd sooner hang. That's not pride. It's arithmetic. I'd have to be grateful for forty years.
+(learn nest_pride) (learn eurig_hides)
+> [id n_efa] [once] [when efaHere()] Ask Nest about the sergeant
+NEST. Llewer. She's all right. She came to see me when she came in, and looked at the lock, and said she'd seen better, and sat on that bench and ate half my cake. She doesn't want to do it. That's worse. When they want to, you can hate them.
+*She shrugs.*
+NEST. She said the man who swore it could unswear it. I said, you'd need a hammer.
+> [id n_plain] [once] [when plainDay(party)] Ask Nest what she is afraid of
+NEST. Dying, mostly. Being sorry for him. The mare. In that order, and then the mare again.
+*It is not a thing she would have said on any other day. She sees you notice, and looks away, furious.*
+NEST. It's the edict. I'd have said it to a horse.
+---
+// ── Efa Llewer, who does not want to ────────────────────────────────────────────────────────────────────────────────
+PERSON efa: Efa Llewer, nowhere
+Role "a sergeant of the Reeve of Dun Rì". Ancestry human. Level 3. Peaceable. Manner stoic. Pronouns she.
+*A woman in her forties on a tired bay, with a warrant under her glove and a sprig of holly stuck in her bridle by somebody who thought it was funny.*
+EFA LLEWER. Efa Llewer, sergeant to the Reeve of Dun Rì. I've a paper for one Nest Tudwal. Somebody has put a hat on my horse.
+Greets again "'Majesty,' says Efa Llewer, without the forty tones. 'Is there a thing you'd like me to know before I do my work?'" when reignOn().
+AGAIN:
+*Efa Llewer is sitting on the end of a bench with her boots off, looking at her feet like a map.*
+---
+SCENE efa-paper with efa when crowned(party)
+> [id f_paper] [once] Ask Efa what is on her paper
+EFA. Nest Tudwal, horse-stealing, sworn by Cadwy Mabbot, steward here. A grey mare. The Reeve wants it brought in by Thursday and has a rope picked out. He likes the numbers to come out.
+*She takes the sprig of holly from her bridle and looks at it.*
+EFA. Upturn. I know it. I was Straw Guard at Cwm Eiros, aged eleven. Nobody lays a hand on anybody while there's a King, and I shan't. At the bell she's mine, Majesty.
+> [id f_rule] [once] [when done(f_paper)] Ask Efa what would make her tear the paper
+EFA. I'd rather not hang a woman for a horse. If the man who swore it will unswear it, standing here, in front of me, I'll tear it across and have my dinner.
+*She watches the green for a while.*
+EFA. Or if the son of the house stands up and says the mare was given. That's no theft. I'd be a fool to ride three days to be laughed at. The girl says he gave it. The son says nothing at all.
+(learn efa_rule)
+> [id f_cwm] [once] Ask Efa about Cwm Eiros
+EFA. We walked out a drover. He carried nine knots, and he read every one by the fire at the Stone before it was burned, which nobody does. He said afterward he'd never been so heavy. He said a King who doesn't read his load is a donkey.
+*She puts the holly in her pocket.*
+EFA. I've thought about it since. I read my papers, now.
+> [id f_cup] [once] [when reignOn() and efaHere() and not efaAsleep(party)] Ask Efa whether she will take a cup with the King
+EFA. On duty?
+*She thinks about it, and she is a woman who thinks about things.*
+EFA. The King's cup isn't refused. That's the one bit of Upturn I know the whole of. I'd drink one. I've heard it's well made, the cup. I've heard it's very well made.
+(learn efa_cup)
+> [id f_plain] [once] [when plainDay(party)] Ask Efa, under the Edict, what she would like to happen
+EFA. I'd like not to be here. I'd like the girl to have a horse and the steward to have a bad night. I'd like to go home by the river road, and not have to decide whether a thing I'm paid to do is a thing I'd do for nothing.
+*She hears herself.*
+EFA. It's a very clear Edict. I'm not of the parish, mind. I'm only agreeing with it.
+---
+SITUATION efa-cup at green
+> [id cup_efa] [once] [when reignOn() and efaHere() and holding(party, posset) and not efaAsleep(party) and not efaWary(party)] Pour the King's cup for Efa
+*You drink first, as the King does, a swallow of something that turns out to be only ale; it is the horn cup's lid that holds the posset, and you pass the cup across with the lid turned. Efa Llewer takes it in both hands.*
+(check deception hard) (10 minutes) (-1 posset)
+*She drinks it down, wipes her mouth, says it has a taste of nutmeg, and sits on the end of the bench to rest her eyes. In a quarter of an hour she is asleep with her boots off and her paper in her glove, and the holly in her bridle nods with the horse.*
+(efaAsleep)
+OTHERWISE:
+*Efa Llewer takes the cup, smells it, looks at you for some time, and pours it carefully on the green, a libation to the frost. 'Gout,' she says. 'Marged's. I'd know it in the dark.' She does not say anything else. It is the not saying that is the trouble.*
+(efaWary)
+---
+// ── Cadwy Mabbot, who has kept the form of the day ──────────────────────────────────────────────────────────────────
+PERSON cadwy: Cadwy Mabbot, at manor
+Role "the steward of Nanthaver". Ancestry human. Peaceable. Manner proud. Pronouns he.
+*A very tidy man in a black coat is rehearsing something to the cold hearth. A woman's apron is folded over the back of the chair beside him.*
+CADWY MABBOT. You will wish to keep to the form of the day. I have kept it twenty-six years. Nothing is to be broken, nobody is to be wet, and the Edicts are to be sensible.
+Greets again "'Majesty,' says Cadwy Mabbot, to a point a little beside your head." when reignOn().
+AGAIN:
+*Cadwy Mabbot straightens a thing on the mantel that was already straight.*
+---
+SCENE cadwy-talk with cadwy when crowned(party)
+> [id c_nest] [once] Ask Cadwy about the mare
+CADWY. A gift is a gift to a house. The house changed. The mare is the manor's, and she was taken from its stable, at night, by a person who knew the latch. I will not discuss the person.
+*He aligns the edge of a letter with the edge of the mantel.*
+CADWY. It is not vindictiveness. If a thing is given and taken back at will, there is nothing in the parish that is anybody's.
+> [id c_hall] [once] Ask Cadwy about the chair by the hearth
+*He does not look at it. It is an achievement, how he does not.*
+CADWY. It is a chair.
+*He waits for you to find something else to ask.*
+> [id c_plain] [once] [when plainDay(party)] [unless cadwySoft] Ask Cadwy, under the Edict, what he is carrying
+CADWY. She died in March. I have been very orderly since. I put the apron on the chair so I would not have to put it anywhere else. I did not want the Lady's knot tied by a stranger, so I did not allow it to be tied by anyone, and I did not hang the ears, and I took a girl's horse back into my stable because it was a thing I could do.
+*He stops. He puts his hand flat on the mantel.*
+CADWY. I am saying it because I am obliged to. I wish that to be understood.
+(cadwySoft) (learn first_knot_open) (learn gwen_joke)
+> [id c_green] [once] [when cadwySoft(party) and efaHere() and not at(cadwy, green) and not nestSettled()] Ask Cadwy to come to the green and say it to the sergeant
+*He looks at the apron, and then, with an effort, at you.*
+CADWY. I swore it in October. I was right, in October. I do not know what I am now.
+*He takes his hat from the peg.*
+(cadwy to green)
+> [id c_unswear] [once] [when cadwySoft(party) and at(efa, site) and not nestSettled()] Ask Cadwy to unswear the complaint before Efa
+*Efa Llewer stands. Cadwy Mabbot takes off his hat, and holds it in front of him, and says it to the green, as he would have wished it said of him: that the mare Pibyn was given, and wrongly taken back, and that the girl is no thief, and the steward has been mistaken, and asks the parish's pardon and the sergeant's. Nobody says a word. Efa Llewer takes the paper out of her glove and tears it across, once, and again, and puts the pieces in his hat.*
+EFA. I'll have my dinner, then.
+(cadwyWithdrew) (nest to green) (Increase mended() by 1.)
+---
+// ── Eurig Mabbot, who feeds the mare ────────────────────────────────────────────────────────────────────────────────
+PERSON eurig: Eurig Mabbot, at stable
+Role "the steward's son". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*A young man of twenty-two is standing in a stall with a grey mare, brushing a coat that does not need it. He does not turn round.*
+EURIG MABBOT. I'm not to be spoken to. It's — I'm busy.
+Greets again "'She'd not say a word to me,' says Eurig Mabbot, of somebody." when reignOn() and nestOut(party).
+AGAIN:
+*Eurig Mabbot brushes the mare's neck, where the brush has been all morning.*
+---
+SCENE eurig-talk with eurig when crowned(party)
+> [id e_mare] [once] Ask Eurig about the mare
+EURIG. Pibyn. She — (beat) She was a thing I did right. I gave her. I did. On the green. Father came at me in October and said what was a gift to a girl who'd be nothing to us, and I said, it was meant. And he said, was it? And I stood there. I'd have said, I did. I stood there.
+*He puts his forehead against the mare's neck.*
+EURIG. She took her out on St Stephen's night. Past me. I was in the straw. I heard her go. I didn't say anything either.
+(learn mare_gift) (learn eurig_hides)
+> [id e_tell] [once] [if you know nest_pride] [when not eurigWilling(party)] Tell Eurig what Nest said about being talked into it
+*You tell it as she said it, the grating and the arithmetic and the forty years. He has stopped brushing.*
+EURIG. She said that?
+*He is quiet a long time.*
+EURIG. I haven't been talked into anything. I've been — in here. (beat) If the sergeant's at the green, I'll go and say it. I'll go and say it now. And Father — Father can say whatever he likes. It'll not be a thing about the mare.
+(eurigWilling) (eurigFreely)
+> [id e_plain] [once] [when plainDay(party)] [when not eurigWilling(party)] Ask Eurig, under the Edict, what he will do
+EURIG. I'll go. I know I'll go. I'd have gone at the lock-up in October if I could have made my feet do it.
+*He wipes his face on the mare's mane.*
+EURIG. I only want it known I'm not doing it because of an Edict.
+(eurigWilling) (eurigPressed)
+
+---
+EVENT mabbot_rift once when eurigSpoke(party) and not cadwySoft(party)
+*Cadwy Mabbot has come down to the green. He stands at the edge of it, and he has heard. Eurig does not look at him. Neither of them speaks, and each moves a little, as if to let the other past in a narrow place, and neither goes.*
+(riftMabbot)
+---
+// ── Dai Penrose and his son ─────────────────────────────────────────────────────────────────────────────────────────
+PERSON dai: Dai Penrose, at forge
+Role "the smith of Nanthaver, and the keeper of the pound". Ancestry human. Peaceable. Manner grim. Pronouns he.
+*A black-armed man with his sleeves down, because the forge is cold by custom, is scouring a bucket that does not need it.*
+DAI PENROSE. Majesty. The key's ready. Ask me and I'll have it in your hand.
+Greets again "Dai Penrose nods at you as one smith to another across a very wide river." when reignOn().
+AGAIN:
+*Dai Penrose scours the bucket.*
+---
+SCENE dai-talk with dai when crowned(party)
+> [id d_boy] [once] Ask Dai about the harp on the wall
+DAI. Not mine.
+*He scours.*
+DAI. If it's about Dun Rì: they sing there. Sing all you like, I said. Not there.
+> [id d_tin] [once] [if you know letters_tin] Ask Dai about the tin on the shelf
+*He puts down the bucket. It is the first time he has put it down.*
+DAI. Don't.
+*After a time, to the wall:*
+DAI. Eleven. Every Upturn, the sergeant's brother brings one, from the Harp Tower. They've her mark on the wax. I put them in the tin. I put the lid on. I can't read. Never could, and I'd sooner have been hit than ask a man in this village to read my wife's letters to me.
+(daiOpen)
+> [id d_plain] [once] [when plainDay(party) and not daiOpen(party)] Ask Dai, under the Edict, what is in the tin
+DAI. My wife's letters. Eleven. I can't read. I won't ask.
+*He looks at his hands. They have burn marks on them in the shape of a sixty-year-old man's patience.*
+DAI. She went to Dun Rì when the boy was four. She sang. The Harp Tower wanted her. I said, not him; she said, then I'll go alone. I thought she'd be back in a season.
+(daiOpen) (learn letters_tin)
+> [id d_read] [once] [when daiOpen(party) and knows(party, ifor_read) and not letterRead(party)] Ask Ifor to read his mother's last letter to his father
+*Ifor takes the tin down himself. The lid has been wired shut for eleven years. He breaks the wire with his teeth. The wax is the Harp Tower's, a small gold harp, and it comes away in a single flake. He reads it standing, aloud, in the voice of someone who has read it a hundred times by candle through the seal.*
+IFOR (reading). 'Dai. It is Upturn again and I will not ask you for a word. The boy will be fifteen. There is a place for him here, and a bed in my room, and none of it is because of the Tower; it is because of me. I do not ask you to forgive me. I ask you to let him choose. If you cannot, burn this, and I shall know, and I shall not blame you. R.'
+*Dai Penrose says nothing for the length of the page. Then:*
+DAI. She wrote that last year.
+IFOR. Every year.
+DAI. And you read them all.
+IFOR. Through the wax. (beat) I learned from Elis, in the belfry. I was nine.
+*Dai Penrose picks up his hammer, because it is the thing his hand knows, and puts it down again.*
+DAI. Go on, then.
+(letterRead) (daiYielded) (Increase mended() by 1.)
+---
+PERSON ifor: Ifor Penrose, at forge
+Role "the smith's son, fifteen". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+*A tall boy sits on the cold anvil with a harp across his knees and a rag tied round the soundbox, gagging it.*
+IFOR PENROSE. Is it true you can say anything? Because I've got a few suggestions.
+Greets again "Ifor Penrose has the rag off the harp, and is tuning it with his ear against the wood." when daiYielded(party).
+AGAIN:
+*Ifor Penrose plucks a string and puts a finger on it before it has finished.*
+---
+SCENE ifor-talk with ifor when crowned(party)
+> [id i_harp] [once] Ask Ifor about the rag on the harp
+IFOR. Father hasn't broken it. He says he hasn't noticed it. That's worse, isn't it? If he broke it I could be angry.
+*He holds the neck lightly.*
+IFOR. It's not that he doesn't like music. He used to sing at the anvil. Then Mam went to Dun Rì, and he stopped. I think he thinks it's a thing that takes people.
+> [id i_tin] [once] [when done(i_harp)] Ask Ifor about the tin on the shelf
+*He glances at the door, then at you, then, deciding something, at the floor.*
+IFOR. They come every Upturn. Eleven. He can't read, and he won't ask. He thinks I can't either. I learned from Elis in the belfry, when I was nine, off the candle-marks and the bell-book. I've read every one. Through the wax. You hold it to the lamp and it's thin as a wafer.
+*He says it fast, quietly.*
+IFOR. She wants me. She says it every year. She says: let him choose. I'd choose. I can't choose, in front of Father, because he'd know I've read them, and then he'd have to know he's been somebody I had to hide from.
+(learn letters_tin) (learn ifor_read)
+> [id i_plain] [once] [when plainDay(party) and not knows(party, ifor_read)] Ask Ifor, under the Edict, what he wants
+IFOR. To go to Dun Rì. To be in the Harp Tower. To sit in a room where somebody says a thing and a hundred people know what the next note is. And to have somebody tell Father I've read the letters, so I don't have to.
+(learn letters_tin) (learn ifor_read)
+---
+// ── Elis Garner, who rings the bell ─────────────────────────────────────────────────────────────────────────────────
+PERSON elis: Elis Garner, at belfry
+Role "the sexton, who rings the dusk bell". Ancestry human. Peaceable. Manner jovial. Pronouns he.
+*A very old man in a cloak of three sacks is trimming a candle with a pair of sheep-shears, and talking to it.*
+ELIS GARNER. Eh? Is that the weather or the King? Come up, come up. Mind the fourth rung, it's a liar.
+Greets again "'The King!' says Elis Garner, to the bell. 'Told you.'" when reignOn().
+AGAIN:
+*Elis Garner nods at the candle as if it had said something sensible.*
+---
+SCENE elis-talk with elis when crowned(party)
+> [id el_candle] [once] Ask Elis about the candle
+ELIS. Eight hours, from the bean. Marked in eights. I cut it myself, and I trim it the minute it's eaten, so it won't be said I rushed anybody. Fifty-one years! The bell's rung when the ninth mark's gone. Never early; once late, in the year of the flood, and the parish has never entirely forgiven the water.
+> [id el_weather] [once] [when weather() == 1] Ask Elis what the sky will do by dusk
+*He puts his head out of the louvre and sniffs, like a man tasting soup.*
+ELIS. Hard frost. Mark it. The puddles will ring till supper. A mouse could be followed across the green by his own feet.
+(learn weather_known)
+> [id el_weather_fog] [once] [when weather() == 2] Ask Elis what the sky will do by dusk
+*He puts his head out of the louvre and sniffs, like a man tasting soup.*
+ELIS. Fog. It's lying in the beck now, and by three it'll be in the church. You'll not see your own King across the green. It's a good fog. It's got a kind heart.
+(learn weather_known)
+> [id el_weather_snow] [once] [when weather() == 3] Ask Elis what the sky will do by dusk
+*He puts his head out of the louvre and sniffs, like a man tasting soup.*
+ELIS. Snow. Off the north. By three it'll be thick, and by the bell it'll have rubbed the road out. I've known snow fill a cart-track so you could set a table on it.
+(learn weather_known)
+> [id el_king] [once] Ask Elis about the worst King he has seen
+ELIS. A tinker. In my father's time. He said, Let all walk backward to church. Aye! And we did. The vicar did, hat and all. It's done still, on Upturn. Nobody remembers why; everybody's very strict about it.
+*He cackles.*
+ELIS. And the best, a woman. She said, Let the last man to quarrel on this green be the first to speak to the one he's quarrelled with. We were an hour on that green. Nobody went home.
+> [id el_read] [once] [if you know ifor_read] Ask Elis about teaching Ifor to read
+*The old man's face does something delicate.*
+ELIS. Eh. I never said. The boy came up here with a tin lid and asked me what it said on it, and I said, ask your father. He said he couldn't. So we did the bell-book, the candle-marks, the grave-slabs. Three winters. He's quick. Don't you tell Dai I knew.
+> [id el_ring] [once] [when bellLate(party)] Ask Elis about ringing late
+ELIS. Two hours! I'll have the whole of the parish at its supper, wondering. I'll ring it so slowly they'll think it a funeral. I'll give them a peal in the dark.
+*He rubs his hands.*
+---
+// ── Lowri and Anwen Moelwyn, who share a wall ───────────────────────────────────────────────────────────────────────
+PERSON lowri: Lowri Moelwyn, at bridge
+Role "a widow of the beck, on the left sill". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A woman of sixty sits on her sill with a bowl of beans in her lap, shelling them with great violence.*
+LOWRI MOELWYN. Don't tell her anything. If she wants a word she can ask the wall. She's asked it enough.
+Greets again "'It's a fine thing, a King,' says Lowri Moelwyn. 'Does he fix walls?'" when reignOn().
+AGAIN:
+*Lowri Moelwyn shells another bean.*
+---
+SCENE lowri-talk with lowri when crowned(party)
+> [id l_wall] [once] Ask Lowri about the wall
+LOWRI. Hers and mine. The one house, cut in two, because the old man built for two sons and neither would live under the other. Nine years since the ford. The pair of them, and that spring flood, and the pair of us left with a wall and a bucket.
+*She shells.*
+LOWRI. Anwen blames mine. I know she does. Rhys was the younger, he followed; she thinks he led. I don't say it. I haven't said it to her face. I've said it to the beans.
+(learn wall_known)
+> [id l_plain] [once] [when plainDay(party)] [if you know wall_known] Ask Lowri, under the Edict, about the loaf
+LOWRI. I leave it for her. Fridays, nine years. And I've never once gone to look, because I couldn't bear it to be there.
+*She throws a bean at the water. It is a good throw.*
+LOWRI. I'd have said it to a horse. I'm saying it to you.
+(learn lowri_loaf)
+> [id l_carry] [once] [if you know anwen_cloth] [when not lowriTold(party)] Tell Lowri about the cloth
+*You tell her: it is taken in every Friday night, and washed, and left folded on the right sill. Lowri Moelwyn has stopped shelling. Her hands are quite still on the bowl.*
+LOWRI. Washed.
+*She says it as a person says the name of a street she was born in.*
+LOWRI. Every week. Nine years. And I thought she left it on the stone.
+(lowriTold)
+---
+PERSON anwen: Anwen Moelwyn, at bridge
+Role "a widow of the beck, on the right sill". Ancestry human. Peaceable. Manner stoic. Pronouns she.
+*A woman of sixty-two sits on her own sill, perfectly upright, folding a cloth into squares. She counts the folds under her breath.*
+ANWEN MOELWYN. Seven, eight. I hear her say it through the plaster. Nine times, every night. Rhys, Rhys. I count.
+Greets again "Anwen Moelwyn has folded the cloth into a square the size of a hand." when reignOn().
+AGAIN:
+*Anwen Moelwyn folds the cloth again.*
+---
+SCENE anwen-talk with anwen when crowned(party)
+> [id a_wall] [once] Ask Anwen about the wall
+ANWEN. I hear her through it. Every night she says his name. Rhys. Nine times. I count; I have counted for nine years.
+*She smooths the cloth.*
+ANWEN. Hywel went first. He was the elder, he chose the ford, and Rhys went after him, because that is what a younger brother does. I would say that I was sorry, if there were a way to say it that didn't put a thing in her mouth. So I don't.
+(learn wall_known)
+> [id a_plain] [once] [when plainDay(party)] [if you know wall_known] Ask Anwen, under the Edict, about the cloth
+ANWEN. I take her loaf in on Fridays and I wash her cloth and I leave it folded on my sill. Nine years. I thought it a way of saying thank you without saying a thing she'd be bound to answer.
+*She puts the cloth in her lap.*
+ANWEN. I've never been so tired in my life as I am now of being clever.
+(learn anwen_cloth)
+> [id a_carry] [once] [if you know lowri_loaf] [when not anwenTold(party)] Tell Anwen about the loaf
+*You tell her: it is left every Friday, in a cloth, and Lowri has not once looked to see if it is taken, and could not stand to. Anwen Moelwyn lets the cloth fall.*
+ANWEN. Not once?
+*She picks it up. Her hands are not steady, and she does not count.*
+ANWEN. Not once. I thought she was watching from the curtain.
+(anwenTold)
+---
+SITUATION wait-bridge at bridge
+> [id wait_bridge] [once] [when lowriTold(party) and anwenTold(party) and not sistersSpoke(party)] Sit on the bridge rail a while
+*You sit on the rail and look at the water. After a time the left door opens, and Lowri Moelwyn comes out with a loaf in a cloth. At the same moment the right door opens. Anwen Moelwyn stands in it with a folded square in her hands. Each has come to do what she has done on Fridays for nine years, and it is a Wednesday.*
+LOWRI. It's Wednesday.
+ANWEN. I know what day it is.
+*Nothing more happens for some time. Then Anwen steps over her own sill, and Lowri puts the loaf into her hands instead of on the stone, and they stand there holding it between them, like a thing neither can be the first to give up. Across the beck a bucket that has stood for nine years between two doors is picked up by somebody, and carried in.*
+(20 minutes) (sistersSpoke) (Increase mended() by 1.)
+---
+SITUATION c_gwen-try with cadwy
+> [id c_gwen] [once] [if you know gwen_joke] [unless plainDay(party)] [unless cadwySoft] [when not cadwyShamed(party)] Ask Cadwy about the ears
+*You say what Marged told you. For a moment the steward's face is perfectly still.*
+CADWY. Marged Hesp should not talk so freely.
+*Then, as if each word cost him a stair:*
+CADWY. She said it every year. I said the day should be kept in order, because if it were not, it would all come apart. She said, Cadwy, it is meant to come apart. That's what it's for.
+*He looks, at last, at the chair.*
+CADWY. I would like it very much if you would not say anything else.
+(check persuasion fair) (cadwySoft) (learn first_knot_open)
+OTHERWISE:
+CADWY. I think the day has been long enough for this.
+*He turns his back. It is not a cold back, but it is a back.*
+(cadwyShamed)
+---
+SITUATION e_scare-try with eurig
+> [id e_scare] [once] [when not eurigWilling(party) and not eurigShut(party)] Make Eurig see what will happen at the bell
+*You tell him what a sergeant's rope is, and who will have been standing in a stall when it was tied.*
+(check intimidation fair)
+EURIG (white). All right. All right. I'll say it.
+(eurigWilling) (eurigPressed)
+OTHERWISE:
+*He turns round at last, and there is something in his face that has been waiting for somebody to make it angry. 'You're a stranger,' says Eurig Mabbot. 'You get to go home.' He will not say another word to you.*
+(eurigShut)
+---
+SITUATION d_hear-try with dai
+> [id d_hear] [once] [when not daiOpen(party) and not plainDay(party)] Ask Dai to hear the boy sing
+*Dai Penrose goes on scouring.*
+(check persuasion hard)
+DAI. One song. And not a word from me.
+*He leans against the anvil, and listens to the whole of it with his eyes on the floor, and when it is done he goes to the door and stands in it for some time with his back to you.*
+(daiOpen) (learn letters_tin)
+OTHERWISE:
+DAI. No.
+*He says it in a voice that expects no discussion. He picks up the bucket.*
+---
+SITUATION l_loaf-try with lowri
+> [id l_loaf] [once] [if you know wall_known] [unless plainDay(party)] Ask Lowri about the loaf on her sill
+*She looks at the sill, then at you, with some irritation, as at a person who has walked into a room without a hat.*
+(check insight fair)
+LOWRI. Fridays. It's a loaf. It's a loaf for the birds.
+*She bites the word off. Then:*
+LOWRI. I leave it. I've left it nine years. I never look in the morning. If it's gone, I'd have to know it was her. If it's there I'd have to know it wasn't. So I go in, and I shut the door.
+(learn lowri_loaf)
+OTHERWISE:
+LOWRI. It's for the birds.
+*She does not say anything else, and does not look at the sill.*
+---
+SITUATION a_cloth-try with anwen
+> [id a_cloth] [once] [if you know wall_known] [unless plainDay(party)] Ask Anwen about the cloth
+*She folds it once more, the same fold, to see if it will stay.*
+(check insight fair)
+ANWEN. It's a cloth.
+*She looks at the beck, and at her own sill, and at the other.*
+ANWEN. Fridays I take in a loaf that is left on the stone for no reason. It's a loaf. I wash the cloth. I put it back. I tell myself it's good manners. I never look to see if it is picked up. I know what I'd see.
+(learn anwen_cloth)
+OTHERWISE:
+ANWEN. It's a cloth. It's wet. It's for drying.
+*She turns her back on you, a very little, which is a great deal, for Anwen.*
+---
+EVENT nest_forgives once when eurigSpoke(party) and eurigFreely(party)
+*Nest Tudwal comes across the green and stops in front of Eurig Mabbot, a yard off. 'Of yourself,' she says. 'Mind. I'll want that said again, when it's cold.' He says he will. It is not forgiveness. It is the thing that comes before it, and has to be fed.*
+---
+EVENT nest_sour once when eurigSpoke(party) and eurigPressed(party) and not eurigFreely(party)
+*Nest Tudwal does not cross the green. 'Frightened into it,' she says, to the mare's name, which she says twice. She is free, and she is not grateful, and she is right not to be.*
+---
+SITUATION flight at stable
+> [id flight] [once] [when reignOn() and nestOut(party) and not nestFled(party) and not nestFreeLegal() and not efaAsleep(party)] Put Nest up on Pibyn and send her out by the back lane
+*Eurig is not there; or he is, and has found something to do in the next stall. Nest comes across the yard with her coat buttoned to the chin and looks at the mare for a long moment, and the mare at her. She does not say thank you. She takes the halter, and the mare goes out of the stable door at a walk, and out of the lane at a trot, and then there is the sound of her on the fell road, going away from Dun Rì.*
+(10 minutes) (nestFled) (nest is taken from the green)
+---
+SITUATION eurig-go at stable
+> [id e_go] [once] [when eurigWilling(party) and efaHere() and not nestSettled() and not riftMabbot(party) and at(eurig, site)] Go with Eurig to the sergeant
+*He walks beside you across the green with his hands open, as if to show them. Efa Llewer stands. 'The mare Pibyn,' says Eurig Mabbot, clearly, to the whole green, 'was given. I gave her. On this grass, in September, with the halter. Nest Tudwal took her out of a stable that was no longer her own. She stole nothing. She collected.'*
+*A small sound goes through the green, as of a great many people deciding to have heard.*
+EFA. That'll do.
+*She takes the paper out of her glove and tears it, and she looks at the steward's hall, a long way up the lane, as if she could hear it from there.*
+(10 minutes) (eurigSpoke) (eurig to green) (Assert at(actor, green).) (nest to green) (Increase mended() by 1.)
+---
