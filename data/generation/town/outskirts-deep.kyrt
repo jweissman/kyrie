@@ -189,7 +189,7 @@
   Objective {t}_roadwood_aim_tell when knows(party, {t}_roadwood_grant) and not {t}_roadwood_shared(party) and not {t}_roadwood_hall(party) toward {t}_reeve "Take what the grant says to {{t}_reeve} on the green, or to the Hall's steward: they will not want the same answer.".
   Observe {t}_roadwood_talk at {t}_green when {t}_roadwood_shared(party) "The wardens are cutting the road-wood again, in a line, with a licence-stick each, and a boy running ahead of them with a billhook trimming the verge. It is the first time anyone has seen the road clear in six years, and the Hall's carts are on it.".
   Observe {t}_roadwood_sour at {t}_green when {t}_roadwood_hall(party) "The wood-wardens go about with their hats low. Nobody has told the reeve anything, and he knows, and the whole green knows he knows.".
-  Observe {t}_keeper_free at {t}_manor_front when {t}_roadwood_shared(party) and at({t}_manor_keeper, {t}_manor_front) "The chain hangs on its post, coiled, and Wystan Hale stands beside it without a task, looking, for the first time, as if he does not know what to do with his hands.".
+  Observe {t}_keeper_free at {t}_manor_front when {t}_roadwood_shared(party) and at({t}_manor_keeper, {t}_manor_front) "The chain hangs on its post, coiled, and Wystan Hale stands beside it with nothing in his hands.".
 --- tam voice 3
   Topic {t}_manor_boy_voice with {t}_manor_boy "Ask Wimble what he saw" when true once {
     Says "'Lights, round and round, with faces nearly,' says {{t}_manor_boy}. 'They were counting, not singing. One came right up to me and I said my name, and she took it.'".
@@ -212,7 +212,7 @@
     Warns "In the niche nearest the stair something sits up, slowly, the way a sleeper sits who has been woken before. It looks at the cup in your hand, if you have it, and then at you.".
   }
   Initially Set encounterXp({t}_stones_warden) to 120.
-  Observe {t}_stones_warden_sign at {t}_stones_dome as sign noticed by perception when able({t}_stones_warden) "A groove is worn from the dome's centre-slab to the edge of the floor, as if something heavy had been dragged back and forth along it for a very long time.".
+  Observe {t}_stones_warden_sign at {t}_stones_dome as sign noticed by perception when able({t}_stones_warden) "A groove is worn from the dome's centre-slab to the edge of the floor, where something heavy has been dragged back and forth.".
 --- under bats 2
   Person {t}_stones_bats "the bats in the undercroft" at {t}_stones_under {
     Role "a colony of bats in the roof of the undercroft, which wheel down when a light comes in". Species bat. Numbers {colony}. Level 1. Temperament territorial. Lair {t}_stones_under.
@@ -236,7 +236,7 @@
     Role "the gamekeeper of the Hall, once a castellan's spearman, who has been told to stand at the road-wood chain and let nobody cut". Ancestry human. Calling ranger. Background hunter. Level 2. Peaceable. Manner stoic. Pronouns he.
     Seen when hour(clock) >= 6 and hour(clock) < 20.
     Greets "Wystan Hale does not move from the end of the chain. 'Not today,' he says, not unkindly. 'Tell the reeve it's not today. Tell him it's not been today for six years.'".
-    Joins "Wystan Hale unhooks the chain, coils it, hangs it on the nearest post as if it were a snake gone to sleep, and shoulders his bow. 'Seven years,' he says. 'I never once wanted to be this man. Where are we going?'".
+    Joins "Wystan Hale unhooks the chain, coils it, hangs it on the nearest post and shoulders his bow. 'Seven years,' he says. 'I never once wanted to be this man. Where are we going?'".
     Leaves "Wystan Hale looks at the trees for a moment. 'There's something I should see to,' he says. 'I'll be at the Hall. I always know where the Hall is.'" to {t}_manor_front.
     Remarks at {t}_stones_hall "Wystan Hale stands at the foot of the dais and looks up at the figures. 'My mother's people would not come up here,' he says. 'They said the judges were still sitting. I never believed it. I would like to know now who they were judging.'".
     Remarks at {t}_stones_under "Wystan Hale stops in the arch with his hand on his bow and does not draw it. 'I have walked this hill since I was seven,' he says, very low, 'and it was here under me the whole time.'".
