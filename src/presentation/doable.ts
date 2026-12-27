@@ -342,13 +342,20 @@ export class Doable {
       this.index(tree, c.children ?? [], parents, c.id);
     }
   }
+  // Which of the words within it an opener is called by: the aim's own, where the engine leads it for that ("Put the
+  // bell on the counter", the twelve coin waiting on it, had been "Ask Aiden after Payn Sallow", gold: blind run
+  // v3-13), else the first of them that bears what it is led for.
+  private static leads(act?: Pick<Promoted, 'for' | 'inside'>): NonNullable<Promoted['inside']>[number] | undefined {
+    const inside = act?.inside?.filter(i => !i.borne);
+    return inside?.find(i => i.command === act!.for && i.aspects.includes('undertaking')) ?? inside?.[0];
+  }
   private static row(id: string, label: string, at: Read): Row {
     const c = at.tree.get(id), act = at.acts.get(id);
     const witnesses = [Attest.witness(at.glance, id), ...c ? Attest.within(at.glance, c) : []]
       .filter((w): w is Witness => !!w);
     // Not a look at a way barred, which opens onto its tries and is never done by the first of them, whatever inside
     // it bears what it is led for (CL-34; AT-07: the try now bears the look's 'worth a look').
-    const led = act?.exit && !act.for ? undefined : act?.inside?.filter(i => !i.borne)[0]?.command ?? act?.for;
+    const led = act?.exit && !act.for ? undefined : this.leads(act)?.command ?? act?.for;
     // What it is led for, only where the four lead with it (a fifth led, kept in the rest, is the talk it is: MT-15).
     // A talk led for a question or an act of theirs is called by what it does (TB-01: it does that act), in the world's
     // whole words (LedWords), a stranger's by both, the talk first (CL-45): the act's words from within the talk, else

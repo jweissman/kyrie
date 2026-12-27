@@ -55,9 +55,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
       let seen = false;
       await page.goto(door);
       await page.locator('.world[href*="tethys"]').click();
-      const own = page.getByText('A History of Emprise').filter({ visible: true });
+      // This game's name anywhere to be seen, once the door is gone through (its own page names every world).
+      const named = () => !location.pathname.endsWith('/index.html') && /westernesse/i.test(document.body.innerText);
       const watching = setInterval(() => {
-        void own.count().then(n => { seen ||= n > 0 && !page.url().endsWith('index.html'); }, () => undefined);
+        void page.evaluate(named).then(n => { seen ||= n; }, () => undefined);
       }, 100);
       await page.waitForFunction(halcyon, undefined, { timeout: 60000 });
       clearInterval(watching);

@@ -2890,6 +2890,16 @@ The owner: "player characters and recruitable party member portraits _must_ be d
 
 Source: asks/2026-12-27-the-company-from-the-sitters.md. Adds to: DR-379, DR-482. Capability: IV-experience/paintings.feature, I-play/companions.feature. Rows: OR-12616, OR-12617, OR-12618, OR-12619.
 
+### DR-488 · Two adventures of one idea are melded into one, and neither author's work is dropped · 2026-12-27 · active
+
+The owner, of `adventure/the-tuning-of-saint-orrin` and `adventure/strawking`: "They seem to have _very_ similar content so may be better melded or similar?" Both are the Straw King, crowned for a day with three decrees, written apart. The lead's calls, each of which can be taken back:
+
+- **One village and one day,** under the one id, with the frame that holds the most troubles of one kind: the knots tied to the King's cloak. The other's people come in as knots of their own, and its best turn, that at dusk the village may say anything to the King, stands before the end.
+- **The doubling is spent on variety.** The world draws which of the troubles are tied this year, so that two lives meet two days.
+- **What finds no place in it is set apart as a situation** the towns and roads can use (DR-003), never deleted.
+
+Source: asks/2026-12-27-two-straw-kings.md. Adds to: DR-003, DR-034, DR-480. Capability: II-world/adventures.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

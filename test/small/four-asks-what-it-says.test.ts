@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { FourAsks } from '../../src/presentation/four-asks';
+import { Doable } from '../../src/presentation/doable';
 import { Runner } from '../../src/cli/runner';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -32,6 +33,17 @@ describe('one of the four, pressed', () => {
     // Each that asks says so; each called only "Talk to …" asks nothing.
     for (const [title, word] of asks) { expect([title, !!word]).toEqual([title, !/^Talk to [\w ]+$/.test(title)]); }
     expect(asks.some(([, w]) => !w)).toBe(true);
+    // Led for one word and holding another that came first, it is called by the one the aim waits on, and asks that
+    // (blind run v3-13: "Ask Aiden after Payn Sallow", gold for the bell he was to be given, had said nothing).
+    const talk = q.rows.find(r => r.label === 'Talk to Ada Ross')!, led = { choice: talk.id, command: talk.command!, for: 't__tada',
+      label: talk.label, subject: 't__pada', why: 'named', facets: ['aimed'], tier: 0, whys: ['named'], marks: [],
+      aspects: ['undertaking'], words: { t__tada: 'Ask Ada Ross about the road', t__old: 'Ask Ada Ross for news' },
+      inside: [{ command: 't__old', aspects: [], whys: ['opened'] }, { command: 't__tada', aspects: ['undertaking'], whys: ['named'] }] };
+    const acts = [led, ...t.glance.acts.filter(x => x.choice !== talk.id)];
+    const glance = { ...t.glance, acts } as unknown as typeof t.glance;
+    const place = { rows: [talk], promoted: 1 };
+    expect(FourAsks.after({ glance, screen: t.screen, place }, talk.command!)).toBe('t__tada');
+    expect(Doable.one(glance, t.screen, talk.id, talk.command)?.called).toBe('Ask Ada Ross about the road');
     // And the runner's rows say what they do.
     const r = new Runner(t.session), said = r.said();
     for (const o of said.offer.primary.filter(x => /#talk$/.test(x.id))) {

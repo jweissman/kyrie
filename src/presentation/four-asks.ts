@@ -20,12 +20,14 @@ export class FourAsks {
     const i = place?.rows.findIndex(r => r.command === command && r.opens === 'talk') ?? -1;
     const row = i >= 0 && i < place!.promoted ? place!.rows[i] : undefined;
     const a = row && (g?.acts.find(x => x.choice === row.id) ?? g?.offer?.primary.find(o => o.choice === row.id));
-    const word = row && a ? this.word(Attending.place(SceneModel.build(asked.screen)), a, row)?.command : undefined;
-    // Only the word the row is called by (OR-8201): a talk among the four the engine titles "Talk to Bran Ross" (one
-    // the offer fills the four with, not one the glance leads for a word) had asked his question at its press, its
-    // label not saying so. What it is called and what it does are read of one row (Doable).
-    const called = word && g ? Doable.one(g, asked.screen, row!.id, row!.command) : undefined;
-    return word && called?.for === word && called.called !== undefined ? word : undefined;
+    // The word the row is called by, and none other (OR-8201): a talk among the four the engine titles "Talk to Bran
+    // Ross" (one the offer fills the four with, not one the glance leads for a word) had asked his question at its
+    // press, its label not saying so; and one called by a word the engine led it for second had said nothing at all
+    // ("Ask Aiden after Payn Sallow", his talk led for the bell: blind run v3-13). What it is called and what it does
+    // are read of one row (Doable).
+    const called = a && g ? Doable.one(g, asked.screen, row.id, row.command) : undefined;
+    return called?.for !== undefined && called.called !== undefined
+      ? this.word(Attending.place(SceneModel.build(asked.screen)), { for: called.for }, row!)?.command : undefined;
   }
   // The word within someone's talk a row led for it asks, as their talk holds it; none for any other row.
   static word(scene: Scene | undefined, a: Pick<Promoted, 'for' | 'inside'>, c: Choice): Choice | undefined {
