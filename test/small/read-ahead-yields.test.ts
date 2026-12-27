@@ -70,7 +70,7 @@ describe('what the next page reads, worked out ahead', () => {
     } finally { EngineTakeUp.grace = grace; cast.mockRestore(); }
   });
   // Asked while something is still being taken up, it goes on once that is done (OR-12321). It had been dropped, and
-  // nothing asked it again before the next press: half a minute's reading, and that press then made what was near.
+  // nothing asked it again before the next press.
   it('a while after a page, waits for what is being taken up and then goes on', async () => {
     const t = await Tiny.start(yard, { horizon: [] }), { grace } = EngineTakeUp, session = taken(t.session);
     const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);

@@ -820,6 +820,27 @@ Feature: Start-up and loading
     Test: answers such a press first on the page, and begins them again after it
     Sources: OR-9363, whose way into the town is still to be made as quick
 
+  @OR-12320 @P1 @requirement
+  Scenario: A new life is checked after its first page, not before it
+    Spec: test/small/checks-after-frame.test.ts
+    In: the checks of a life begun in the page
+    Test: are none before its first frame, nor as its stories are taken up, and all made after
+    Wanted: A world's declarations are checked as it is made, each module and then the whole, and a check says only
+      yes or no: no page and no act reads one, and a new life's first page waited 434 ms (297 to 837) for them | the
+      owner's review of 26 December (asks/2026-12-26-first-frame-demand.md; DR-475), frame-1226
+    Status: closed (26 Dec, frame-1226): the page's worker asks that a life's checks wait (EngineStarts.owes,
+      OwedChecks); they are made last of the work done while the player reads, a module at a time, a press heard
+      between them. The same checks, in their order and words. One that fails is counted for the census and /health,
+      whose smoke is red by it, and thrown under a spec. A spec's, a gate's and the terminal's lives are checked
+      first, as before. Through the page's own host, a life a process, the two sides in turn, twenty starts a side,
+      load 4 to 12, medians: a1 4437 ms to 3983, kite 4506 to 4074, s0 4928 to 4527, a new prince 5361 to 4794; pair
+      by pair 486 ms sooner, and sooner in 74 of the 80 pairs. A press that goes before the held stories (an hour
+      waited), at once: 156 to 142, 131 to 145, 158 to 178, 151 to 151; half a second later 202 to 210, 216 to 233,
+      370 to 379, 399 to 419. One that may not (the way into the town), at once: 3887 to 3692, 3623 to 3371, 1010 to
+      943, 1209 to 938; half a second later 2621 to 2646, 2422 to 2285, 691 to 470, 631 to 455. The first ten pages
+      and the game's digest are the same over seven lives, pressed on at once and at rest
+    When: M22-beta, Instruments
+
   @OR-9361 @P1 @requirement
   Scenario: The first frame and the first act are read together
     Spec: test/small/start-together.test.ts

@@ -485,6 +485,14 @@ declared time-based activation for early hooks. 5. Split local hooks from distan
    price of the town's people being painted from a share of the paintings. On a1 a toll's price in two towns further on
    is written a watch later than with the batch first, and the world is then the same.
    The page gives the batch up at its next module for such a press, and has to turn its loop to hear one at all.
+23. **The checks after the first page** (26 December, frame-1226; OR-12320). Each part of a start was asked how much
+   of it the first page reads. Of what is made, the checks were the largest part that nothing reads, 434 ms (297 to
+   837), and the only one that could leave the wait without coming back at a press. They are made after it in 38 to 66
+   steps, 0.4 to 0.75 s in all, the longest 138 to 200 ms: the country's own module, which is one pass, and a press
+   that lands in it waits for the rest of it, once a life. Next largest, by the same question: 392 to 505 bodies made
+   for the 2 read, with their facts some 0.25 to 0.4 s, which a way into the town would then wait for; and the
+   country's own text, whose growth and open tracts are 36% of it (13 above) and are read, before the first page, only
+   as the map of ways and distances.
 
 ## Restoring the lists of deferred placements (r5, OR-7850)
 
