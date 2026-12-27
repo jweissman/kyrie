@@ -8,7 +8,7 @@ import { Journeys } from './journeys';
 import { Days } from './days'; import { Answers } from './answers';
 import { NightSkies } from './night-skies';
 import { RuleWords } from './rule-words';
-import { Hand } from '../presentation/hand';
+import { Acting } from './acting';
 import { SecondPerson, ModuleWriter, ObservationText, EntityIndex, Delta, type Call } from 'kyr-lang';
 
 export type Voiced = NonNullable<CampaignEvent['voiced']>[number];
@@ -66,7 +66,7 @@ export class Telling {
     const told: Voiced[] = [...Journeys.tell(campaign, event, used), ...Days.tell(campaign, event, used),
       ...NightSkies.tell(campaign, event, used), ...Answers.tell(campaign, event, used)];
     // Said of whoever did the act for the company, where the one who plays lies senseless (OR-12803).
-    const by = Hand.did(campaign, event);
+    const by = Acting.did(campaign, event);
     for (const h of happenings) {
       const said = this.say(campaign, h, { used, pairs, asking, spoke,
         key: `${campaign.readout.seed}:${event.elapsed}:${h.kind}:${h.actor ?? ''}` });

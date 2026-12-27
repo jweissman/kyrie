@@ -122,14 +122,13 @@ export class Battle {
   // The same as it stands for one whose turn it is, or were it theirs.
   private seen(actor: string): BattleState {
     const { departed, barked } = this, intents = this.intents.record;
-    const state = { combatants: this.fighters, turn: this.turn } as BattleState;
+    const state = { combatants: this.fighters, turn: this.turn, actor, outcome: this.outcome } as BattleState;
     if (this.terms.yields) { state.bout = true; } if (this.you) { state.you = this.you; }
-    state.actor = actor; state.outcome = this.outcome; if (intents) { state.intents = intents; }
     if (this.active) { state.clock = this.active.clock.read(this.cursor, this.fighters, !!this.outcome); }
     const order = this.order.slice(this.cursor);
     state.order = this.active?.clock.coming(order, this.fighters, f => this.heavy(f.id)) ?? order;
     if (this.areas.any && !this.outcome) { state.areas = this.areas.read(); }
-    if (barked.length) { state.barked = barked; }
+    if (intents) { state.intents = intents; } if (barked.length) { state.barked = barked; }
     if (departed.length) { state.departed = departed.map(f => ({ id: f.id, name: f.name })); }
     return state;
   }

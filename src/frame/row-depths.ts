@@ -2,6 +2,7 @@ import type { Frame } from '../creation/protocol';
 import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
 import { Hand } from '../presentation/hand';
+import { Acting } from '../narrative/acting';
 import { FourWords } from './four-words';
 import type { Menu } from './menu-model';
 import type { PlaceAsked } from './place-question';
@@ -21,7 +22,7 @@ export class RowDepths {
     const titles = primary.length ? FourWords.titles({ ...g ? { glance: g } : {}, screen: frame.screen, menu })
       : new Map<string, string>();
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
-    const party = frame.screen.party, by = Hand.of(party), rows = Hand.rows(place.rows, party);
+    const party = frame.screen.party, by = Acting.of(party), rows = Hand.rows(place.rows, party);
     rows.forEach((r, i) => {
       const led = i < place.promoted ? primary[i]?.choice : undefined, title = led && titles.get(led);
       const depth = RowDepth.of(title ? Hand.led(r, title, by) : r.label, place.marks[r.id], r.press, stakes.of(r));
