@@ -11,6 +11,7 @@ PERSON elis: Elis Garner, at belfry
 Role "the sexton, who rings the dusk bell". Ancestry human. Peaceable. Manner jovial. Pronouns he.
 *A very old man in a cloak of three sacks is trimming a candle with a pair of sheep-shears, and talking to it.*
 ELIS GARNER. Eh? Is that the weather or the King? Come up, come up. Mind the fourth rung, it's a liar.
+Greets "A very old man in a cloak of three sacks is getting his breath back on the end of a bench. 'Elis Garner,' he says. 'That was me, that bell. Did you hear it? I can't, from underneath.'" when bellRung(party) and not over().
 Greets again "'Late!' says Elis Garner. 'Fifty-one years, and I've rung it late, and I'll ring it late till I die. I mean, they'll ask me not to.'" when over() and bellLate(party).
 Greets again "'Next year's,' says Elis Garner. He is marking a candle with his thumbnail. 'You have to start early. It's the waiting that makes them burn even.'" when over().
 Greets again "'The King!' says Elis Garner, to the bell. 'Told you.'" when reignOn().
@@ -148,6 +149,7 @@ PERSON amos: Amos Harrowgate, nowhere
 Role "a carter". Ancestry human. Calling commoner. Level 2. Peaceable. Manner grim. Pronouns he.
 *A broad, silent man stands by the pump with his arms folded. There is a space of three paces round him that nobody walks across, and the children of Nanthaver have learned it as they learned the ditch.*
 AMOS HARROWGATE. King, is it. They always are.
+Greets "A broad, silent man stands by the barn door. There is a space of three paces round him that nobody walks across, even here, where there is no room for it. 'Amos Harrowgate,' he says. 'King, is it. They always are.'" when bellRung(party) and not over().
 Greets again "Amos Harrowgate is by the pump. There is a girl sitting on the edge of the trough, with her boots on, eating a pie, and neither of them has looked at the other yet this morning." when over() and raceMended(party).
 Greets again "Amos Harrowgate stands in his three paces, and looks at the ground of them. 'I know,' he says, before you have said anything." when over() and wrenExposed(party).
 Greets again "Amos Harrowgate stands in his three paces, and looks down the pond path." when over().
@@ -195,6 +197,8 @@ PERSON wren: Wren Vesey, nowhere
 Role "a girl of fifteen". Ancestry human. Calling commoner. Level 1. Peaceable. Manner acerbic. Pronouns she.
 *A girl sits on the bank with her boots off and a heap of flat stones beside her. She skims one without looking at it. It goes seven times and she does not count.*
 WREN VESEY. You're the King. Don't decree me anything. I'm not allowed on the green.
+Greets "A girl sits on the last sheaf by the door, with her boots in her hand. 'I'm only here to eat,' says Wren Vesey. 'There was a place laid.'" when bellRung(party) and not over().
+Greets "A girl sits on the bank with her boots off and a heap of flat stones beside her. 'I'm not allowed on the green,' says Wren Vesey. 'I heard you, though. You can hear it all from here.'" when over().
 Greets again "'It's only a pump,' says Wren Vesey, of the pump. She has been sitting beside it since it was light." when over() and raceMended(party).
 Greets again "Wren Vesey has her back to you, and her boots off. She does not turn round. 'You said you'd not,' she says. You had not said it." when over() and wrenExposed(party).
 Greets again "Wren Vesey skims a stone, and watches it all the way across." when over().
@@ -258,6 +262,8 @@ PERSON dai: Dai Penrose, nowhere
 Role "the smith of Nanthaver, and the keeper of the pound". Ancestry human. Peaceable. Manner grim. Pronouns he.
 *A black-armed man with his sleeves down, because the forge is cold by custom, is scouring a bucket that does not need it.*
 DAI PENROSE. Majesty. If it's a key you want, or a nail, ask me. If it's anything else, there's the boy.
+Greets "A black-armed man is working the bellows with his elbow. 'Dai Penrose,' he says. 'If it's a key you want, or a nail, ask me. If it's anything else, there's the boy.'" when over().
+Greets "A black-armed man with his sleeves down sits over a cup he has not drunk from. 'Dai Penrose,' he says. 'If it's a key you want, or a nail, ask me. If it's anything else, there's the boy.'" when not at(dai, forge) and not over().
 Greets again "'That's an R,' says Dai Penrose. He has chalk on his thumb. 'Elis says I've got it backward. I like it backward.'" when over() and daiYielded(party).
 Greets again "Dai Penrose nods at you, over the fire, and puts something back on a high shelf." when over().
 Greets again "Dai Penrose nods at you as one smith to another across a very wide river." when not over().
@@ -308,6 +314,7 @@ PERSON ifor: Ifor Penrose, nowhere
 Role "the smith's son, fifteen". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
 *A tall boy sits with a harp across his knees and a rag tied round the soundbox, gagging it.*
 IFOR PENROSE. Is it true you can say anything? Because I've got a few suggestions.
+Greets "A tall boy sits with a harp across his knees and a rag tied round the soundbox, gagging it. 'Ifor Penrose,' he says. 'I'd a few suggestions. I'll keep them for next year's.'" when over().
 Greets again "Ifor Penrose has the rag off the harp, and is tuning it with his ear against the wood." when daiYielded(party).
 Greets again "'I'm to ask again next year,' says Ifor Penrose. 'He hasn't said that. I've said that.'" when over().
 AGAIN:
