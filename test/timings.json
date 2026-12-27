@@ -3027,6 +3027,7 @@
     "test/small/light-two-shops.test.ts": 3000,
     "test/small/heard-alike.test.ts": 2100,
     "test/small/made-out.test.ts": 1900,
-    "test/small/rehearsal-fight.test.ts": 5000
+    "test/small/rehearsal-fight.test.ts": 5000,
+    "test/small/bell-come-home.test.ts": 7000
   }
 }

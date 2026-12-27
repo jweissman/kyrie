@@ -80,12 +80,12 @@ EVENT hung once when the bell hangs
 ---
 SCENE IN THE ROOM at room when {teller} is there
 // Told of the tinker or not: to who had never heard of one, "So the tinker threw it away" was said of nobody
-// (OR-12603).
+// (OR-12603). Whoever of the company carries it, it is the bell that is seen, and no pack of yours (OR-12640).
 * when you have the bell and you have heard of the tinker and the tinker is blamed and not {teller} has seen the bell: [id spotted]
-    TELLER (says {teller}, who has seen the bell in your pack). So the tinker threw it away. Take it to {keeper}.
+    TELLER (says {teller}, seeing the bell). So the tinker threw it away. Take it to {keeper}.
     ({teller} sleeps on it) ({teller} has seen the bell)
 * when you have the bell and not you have heard of the tinker and the tinker is blamed: [id known; teaches tinker told]
-    TELLER (says {teller}, who has seen the bell in your pack). That was my mother's. A tinker went off with it. Take it to {keeper}.
+    TELLER (says {teller}, seeing the bell). That was my mother's. A tinker went off with it. Take it to {keeper}.
     ({teller} sleeps on it) ({teller} has seen the bell)
 * when {teller} has slept on it and the tinker is blamed: [id shunned]
     TELLER (says {teller}). The tinker was by. I shut the door on him.
