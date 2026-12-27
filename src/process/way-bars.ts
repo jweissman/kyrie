@@ -5,7 +5,8 @@ import type { ProcessSource, ProcessWait } from './process-view';
 
 // What it takes to open a thing that bars a way, from the state it is in: whether the company has it, and all that any
 // change of it asks for; and the place it stands at, where that is said.
-export interface WayOpening { able: boolean; needs: readonly string[]; at?: string }
+// untold: it has all that some change asks for in the hand, but that change is one of something still to be learnt.
+export interface WayOpening { able: boolean; needs: readonly string[]; at?: string; untold?: true }
 
 // What bars a way now, as the world has it (OR-10374): the page, the aim's lead and what a place is shut by had each
 // worked it out. Whether the company has stood before it, and what it is told of it, are the player's.
@@ -46,8 +47,10 @@ export class WayBars {
     const changes = w.related('changeOf').filter(r => r.args[1] === thing).map(r => r.args[0]!)
       .filter(c => !state || w.test(ModuleWriter.call('changeFrom', c, state)));
     if (!changes.length) { return undefined; }
-    const at = w.one('at', thing);
-    return { able: changes.some(c => w.test(ModuleWriter.call('equippedFor', party, c))), ...at ? { at } : {},
+    const at = w.one('at', thing), equipped = changes.filter(c => w.test(ModuleWriter.call('equippedFor', party, c)));
+    // The rods of a lock rung in the order of twelve hour-names are no way in for whoever does not know the names.
+    const able = equipped.some(c => !w.relates('changeKnows') || w.test(ModuleWriter.call('informedFor', party, c)));
+    return { able, ...equipped.length && !able ? { untold: true } : {}, ...at ? { at } : {},
       needs: [...new Set(changes.flatMap(c => w.related('needs', c).map(r => r.args[1]!)))] };
   }
   // What stands elsewhere and opens a thing by a rule of its place, the thing having no change of its own: the wheel in

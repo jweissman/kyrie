@@ -5,6 +5,7 @@ import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { PlayerRevision } from './player-revision';
+import { RegionIds } from '../region-ids';
 import { Shut } from './shut';
 import { SiteOutsides } from './site-outsides';
 import { Stranded } from './stranded';
@@ -27,6 +28,9 @@ export class SiteRest {
   // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
   // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
   // stones into the barrow, from its forecourt out again.
+  // Never an adventure's way in from it, which is on toward another country and no part of what is left of this one
+  // (OR-12555): a wolf in her aim's hollow beyond her, s0's mage was led to the head of twenty-seven tracks out of
+  // the old woods, one after another, "There is more of the old woods to be seen first", two days and nights.
   // First of all a room with no fight on the way to it, nor in it, that the one who plays could fall in
   // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
   // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
@@ -84,7 +88,7 @@ export class SiteRest {
       // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
       // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
       const way = KnownWays.round(campaign, here, id => !been.has(id) && !read.has(id)
-        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+        && SiteOutsides.siteOf(byId, id) === site && !RegionIds.wayIn(id), over);
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       const legs = way.legs.map(l => l.to), all = [here, ...legs];

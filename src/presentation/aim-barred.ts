@@ -8,11 +8,24 @@ import { CompanySenses } from './company-senses';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldActs } from './held-acts';
+import { Processes } from '../process';
 import { Promotion } from './promotion';
+import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
 // What stands in the aim's way as the world has it (AimStand), each a rule of the aim's order (AimOrder).
 export class AimBarred {
+  // Come to where its own foe stands, and that foe beyond the company or a fight one of them could fall in: said there
+  // as from the next place on, and led on from alike. Two in the hollow of the wolf they had been hired to kill were
+  // told that nothing there was known to hold what the aim waited on, and that the woods were still to be explored
+  // (OR-12556).
+  static foe(c: AimCase): Answer | undefined {
+    const { campaign, here } = c, foe = c.going ? Guarded.keeper(campaign, here) : undefined;
+    const { about, waitsOn } = Processes.of(campaign, Undertakings.followed(campaign)!);
+    if (!foe || !(about.has(foe) || waitsOn.calls.some(w => w.args.includes(foe)))) { return undefined; }
+    const met = Guarded.at(campaign, { room: here, here }, Guarded.named(campaign, foe));
+    return AimInstead.grown(c, AimInstead.said(c, met));
+  }
   // The way on into a keeper met there, that the company reckons beyond it, as the world has it (AimAside.guarded):
   // no step of the aim's, and said (the vault's stair had been gold and back again forty times on the first quarter
   // hour's walk). Nor led at all: the page leads into no fight that could end the one who plays (OR-412); unless it
