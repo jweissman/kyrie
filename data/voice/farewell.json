@@ -6,7 +6,7 @@
     { "id": "farewell.2", "speech": true, "text": "‘Go well,’ [say|says] {actor}." },
     { "id": "farewell.3", "text": "{Actor} watches you go, then turns away." },
     { "id": "farewell.night", "when": { "time": "night" }, "speech": true, "text": "‘Mind how you go in the dark,’ [say|says] {actor}." },
-    { "id": "farewell.cheerful", "when": { "manner": "cheerful" }, "unless": { "errand": "done" }, "speech": true, "text": "‘Come back and tell me how it goes!’ [call|calls] {actor} after you." },
+    { "id": "farewell.cheerful", "when": { "manner": "cheerful" }, "unless": { "errand": "done" }, "speech": true, "text": "‘Come back and tell me how it goes!’ [say|says] {actor}." },
     { "id": "farewell.grim", "when": { "manner": "grim" }, "text": "{Actor} has turned away before you have turned round." },
     { "id": "farewell.dark", "when": { "sight": "dark", "kind": "person" }, "text": "{Actor} [go|goes] quiet in the dark." },
     { "id": "farewell.stoic", "when": { "manner": "stoic" }, "text": "{Actor} lifts a hand, once." },

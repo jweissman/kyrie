@@ -45,7 +45,7 @@ describe('the pedlar robbed on the road in', () => {
     s = await Road.fought(r, s);
     const end = `${Road.text(s)} ${Road.text(r.said('look'))}`;
     expect(end).not.toContain('one shove');
-    expect(end).toMatch(/break and run over the field|blood in your mouth/);
+    expect(end).toMatch(/get up and run over the field|blood in your mouth/);
     // Lost, the company is the worse for it, and alive: a bout, not a killing.
     if (/blood in your mouth/.test(end)) { expect(Road.hp(c)).toBeLessThan(whole); }
     expect(Road.hp(c)).toBeGreaterThan(0);

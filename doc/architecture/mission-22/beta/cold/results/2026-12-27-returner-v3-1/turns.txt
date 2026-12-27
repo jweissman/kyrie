@@ -1,0 +1,275 @@
+> look
+> look
+> shot
+> press Westernesse
+> shot
+> press New Game
+> press Create a character
+> press A woman
+> hold The Waking Bear
+> press Hero
+> press Aristocrat
+> hold Hero
+> hold Warrior
+> hold Ebba
+> press Bishop
+> press More
+> press More
+> press More
+> hold Bishop
+> press More
+> press The party and your aim
+> press More
+> press Options
+> press Back
+> press More
+> press More
+> press More
+> press Set out
+> press Go on
+> shot
+> press Go on
+> press Stand up
+> press Go on
+> shot
+> press Yourself
+> press Your character
+> press What Ebba carries
+> press +3 plate
+> press Back
+> press A +3 round shield
+> press Use
+> look
+> press Back
+> press A +3 heavy mace
+> press Back
+> press More
+> press Back
+> press Something else
+> press What you mean
+> press Follow
+> press Back
+> press Back
+> press Back to the scene
+> press To Elara
+> press Ask Elara about the old woods
+> press Say you are going up
+> press Ask what the matter
+> press Ask who drew
+> press Ask what work
+> press Something else
+> press Show the rotten
+> press Something else
+> press Ask for news
+> press Ask about the Company
+> press Say you know no one
+> press Take your leave
+> press Talk to the pedlar
+> press Ask the pedlar to join
+> press Take your leave
+> press Ways, people
+> press People
+> press Watch Garrick
+> press Read Senn
+> press Ask whether she
+> press Something else
+> press Ask Tolman to join
+> press Ask about the towers
+> press Take your leave
+> press Ways, people
+> press People
+> press Next page
+> press Back
+> press Back
+> look
+> press Garrick Thorne: his hand
+> press Back
+> press Garrick Thorne: his hand
+> press Say you will kill
+> press Ask why he will not
+> press Ask about the Blackwater
+> press Ask about the children
+> press Take your leave
+> press Oswy Hart
+> press Ask about the missus
+> press Ask what he hunts
+> press Take your leave
+> press Resolve to kill
+> press To the bare room
+> press People, things
+> press Talk to Bet
+> shot
+> press Ask what the room
+> press Take your leave
+> press People, things
+> press Things
+> press The bare room: turn
+> press To the landing
+> press Ways, people
+> press People
+> press Next page
+> press People
+> press Talk to Wat
+> press Ask about the wolf game
+> press Take your leave
+> press Into the old woods
+> press To the wolf hollow
+> shot
+> press Attack the wolf
+> press Fight by rounds
+> press Inspire
+> press More
+> press Other
+> press Back
+> press Back
+> press Strike with the battleaxe
+> press Other
+> press Back
+> press Fist
+> press Strike with
+> press Fist
+> press Strike with
+> press Go on
+> press Ways, people
+> press People
+> press Back
+> press Talk to Tolman
+> press Something else
+> press Something else
+> press Take your leave
+> press Add six
+> press To Elara
+> press Give Garrick
+> press Sit down across
+> press Watch her hands
+> shot
+> press Play the trick straight
+> press Ways, people
+> press Talk to Elara
+> press People
+> press Next page
+> press Talk to Elara
+> press Ask about Senn
+> press Something else
+> press Ask for news
+> press Something else
+> press Offer your help
+> press Take your leave
+> press Ways, people
+> press To the landing
+> press Ways, people
+> press Next page
+> press People
+> press Talk to Wat
+> press Next page
+> press People
+> press Talk to Wat
+> press Ask again
+> press Ask again about
+> press Take your leave
+> press Ways, people
+> press Next page
+> press Next page
+> press People
+> press Gather amaranth
+> press Things
+> key Escape
+> look
+> press Gather amaranth
+> key Escape
+> press To the shrine
+> press Talk to Hadrian
+> press Something else
+> press Something else
+> press Ask about burying
+> press Take your leave
+> press Ways, people
+> press Next page
+> key Escape
+> press See your aims
+> press Back
+> key Escape
+> look
+> press What Ebba can do
+> press Set a time in abilities
+> press Something else
+> press Abilities
+> press Back
+> press Back
+> press Back to the scene
+> key Escape
+> look
+> press Ways, people
+> press To the landing
+> press Ways, people
+> press Next page
+> press Back
+> press Back
+> press Collect the carter
+> press Ways, people
+> press Next page
+> press To Elara
+> press Ways, people
+> press Talk to Garrick
+> press To the overturned cart
+> shot
+> press Ways, people
+> press Back
+> press Into the mint
+> press Into the mint
+> press People, things
+> shot
+> press Things
+> press Back
+> press Back
+> press Slip the disk
+> press To the hall of six
+> press Flee
+> press Go on
+> press To the sorting loft
+> press More ways
+> press Back
+> press People, things
+> press Things
+> press Tip hound pay west
+> press People, things
+> press Things
+> press Next page
+> press Send hawk pay
+> press People, things
+> press Things
+> press Back
+> press Back
+> press Back to the court
+> hold To the hall of six
+> press Back to the overturned
+> press Ways, people
+> press People
+> press Back
+> press To Elara
+> press Talk to Elara
+> press Something else
+> press Something else
+> press Take your leave
+> press Ways, people
+> press People
+> press Next page
+> press Next page
+> press Talk to Garrick
+> press Back
+> press Talk to Garrick
+> press Take your leave
+> press Ways, people
+> press To the landing
+> press Ways, people
+> press Next page
+> press To the shrine
+> press Next page
+> press Back
+> look
+> press Next page
+> press To the shrine
+> press Talk to Hadrian
+> press Something else
+> press Something else
+> press Ask about the voice
