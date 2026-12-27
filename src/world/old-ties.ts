@@ -3,6 +3,7 @@ import table from '../../data/career/old-ties.json';
 import { Overlays } from '../overlays';
 import { KyrTemplates } from './kyr-template';
 import { SettlementWriter } from './settlement-writer';
+import { WrittenModule } from './written-module';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';
 import type { Region, Settlement } from './region-writer';
@@ -29,18 +30,18 @@ export class OldTies {
     if (!home || !past?.contact || !want) { return []; }
     const role = this.keepers[past.contact.channel]!, dir = `${at.root}/${this.id}`;
     const who = role === 'traveller' && !home.traveller ? 'innkeeper' : role;
-    at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: `${this.id}.kyr`, rules: ['world', 'bonds'],
-      globals: ['party'], imports: ['party', 'keeper', 'room'],
+    WrittenModule.put(at.files, `${dir}/${this.id}.kyr`, () => this.lines(past.contact!.text, want, this.turns[who]), {
+      rules: ['world', 'bonds'], globals: ['party'], imports: ['party', 'keeper', 'room'],
       roles: { party: { type: 'group' }, keeper: { type: 'group' }, room: { type: 'place' } } });
-    at.files[`${dir}/${this.id}.kyr`] = this.write(past.contact.text, want, this.turns[who]);
     return [{ id: this.id, bundle: `${dir}/module.json`, imports: { party: 'region.party',
       keeper: `region.${home.id}_${who}`, room: `region.${SettlementWriter.standing(region, home, who)}` } }];
   }
-  static write(contact: string, want: Want, turns = 0): string {
+  // Its lines, as values where a file is written of them (ModuleSource.written), and anywhere else their Kyr.
+  static lines(contact: string, want: Want, turns = 0): string[] {
     const said = JSON.stringify;
-    return KyrTemplates.written(this.template, 'acquaintance', { turns: String(turns), skill: want.skill,
+    return KyrTemplates.module(this.template, 'acquaintance', { turns: String(turns), skill: want.skill,
       act: said(want.act), well: said(`${want.well} ${table.thanks}`), ill: said(table.ill),
-      met: said(`${this.toYou(contact)} '${want.want}'`) });
+      met: said(`${this.toYou(contact)} '${want.want}'`) }, this.id);
   }
   // A background's line of its two acquaintances, said to the one of them who has come: of {member}, always the "them"
   // of the line, it is said "you".

@@ -10,7 +10,7 @@ class Tie {
   static readonly backgrounds = Object.entries(Overlays.catalog).filter(([, o]) => o.contact);
   // A room with its keeper, and the tie of a background: the module's own lines, in the world they are written for.
   static async of(id: string, seed = 's0', { more = '', turns = 0 } = {}): Promise<Tiny> {
-    const past = Overlays.catalog[id]!, lines = OldTies.write(past.contact!.text, OldTies.wants[past.kind]!, turns).split('\n');
+    const past = Overlays.catalog[id]!, lines = OldTies.lines(past.contact!.text, OldTies.wants[past.kind]!, turns);
     const own = lines.filter(l => !/^(Module|\}| {2}(Entity|Place|Goal) )/.test(l)).join('\n').replaceAll('keeper', 'finnan');
     const t = await Tiny.start(`
       Place lane "the lane" is room outdoors.

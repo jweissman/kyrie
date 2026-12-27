@@ -768,16 +768,47 @@ Feature: Architecture and layers
 
   @OR-7970 @P1 @direction
   Scenario: Generators hand the bundle values, never text
+    Spec: test/generated-text.test.ts
+    In: what a world's generators hand the bundle
+    Test: is values, but a riddle or a situation, in a country with the reference town and in one without
     Wanted: A ratchet counts the generated declarations that travel to the bundle as Kyr text; it only falls and is at
       zero before kyrie-runtime is extracted, and then the shape layer (DeclarationShapes, TemplateShapes), the .ir.json
       files and the transport caches are deleted. Values go through the same binder and conformer as authored source,
       never around them; each family moved is proved semantically equal to its text path, and its writer and cache
       deleted. One reference-country writer first | the owner, 7 December (perf-map-2026-12-07.md's gate;
       asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28), Slice 6)
-    Status: open (7 Dec). Its count is held by the experience gate (`bun run quality --only=text`,
-      scripts/quality/generated-text.ts, ratchets.json quality.*.text): a world's start on s0 hands the bundle 3 738
-      declarations as Kyr text of 10 915 (34%); the region's 36 files 2 812 of theirs, beside 7 177 values; fifteen
-      files wholly as text, each story placed and the origin
+    Status: closed (26 Dec, text-1226): a world's start on s0 hands the bundle one declaration as text of 15 005, the
+      deep's riddle, and so does each of s4, a1, coast18, kite, iscoed and mere (a riddle, or a missing person's
+      situation), begun as a wanderer. Those two are text by design: each keeps where it was written, for its record.
+      The count is the experience gate's (`bun run quality --only=text`), 3 738 of 10 915 on 7 December and 4 on 15
+      December. The first family, the declaration shapes' end and each family held equal to its text are OR-8067's and
+      test/generated-ir's. A stock opening and the debt are not such a start, and are OR-12126. The values' own
+      transport (TemplateShapes, the .ir.json files, their caches) goes when the runtime is a package: OR-8593
+    Note: 26 Dec, text-1226: s0 had read 17, one module written since as text, somebody who knew the company before
+      (OldTies: 14), and the two lines that end the deep's file. The gate's one seed did not see the rest: 67 on a1,
+      kite and mere and 27 on iscoed, for the career, the first aims, the teachers' lessons and the map a life begins
+      with. All are values now, the dragon's lair and the royal warden with them, which are written as their countries
+      are drawn. The campaign's module is the same byte for byte on s0, s4, a1, coast18 and iscoed; the game kept is too
+      on s0, s4 and coast18, and on a1 and iscoed differs only in where the career's and the aims' declarations say they
+      were written: their generator, where it was a line of a text no one wrote. The start on s0 is no quicker and no
+      slower that can be shown: 3 404 ms -> 3 413, medians of fifteen runs a side in turn (start-stages, in two sets, load
+      4 to 10), the ranges 2 982 to 4 433 and 3 024 to 4 576, the later one slower in seven pairs of the fifteen
+    When: M22-beta, Instruments
+
+  @OR-12126 @P3 @requirement
+  Scenario: A life begun in a stock opening, or in debt, hands the bundle values
+    Wanted: A start begun so still hands over declarations as Kyr text, beside the riddle: on s0 and with a wanderer, 87
+      in the oubliette, 21 in the adit, 17 in the hole and the ravine, 14 in the undercroft; and 4 for the
+      debt, in any country. Three writers: the opening's own module, an author's filled with the town's name and handed
+      over whole, a scene's values inside its text (StockOpenings.write: 60 in the oubliette, 7 to 9 in the others); its
+      rooms in the region's file (StockOpenings.lines: 2 to 17); and the reason told once a life is out of it
+      (OpeningAfter: 3 to 10). The debt's are three topics and a rule of its own (data/origins/debt) | split from
+      OR-7970, 26 December
+    Status: open (26 Dec)
+    How: the rooms and the reason are the generators' own lines and go first, by ModuleSource and KyrTemplates.declared
+      within ModuleSource.written, as an origin's do. An opening's module is parted as any is (WrittenModule.put). Why
+      the debt's four are not filled from their holes is not yet known. Acceptance: test/generated-text begun so too,
+      and the module the same as now byte for byte in each of the five openings
     When: M22-beta, Instruments
 
   @OR-8067 @P2 @requirement
@@ -1432,7 +1463,9 @@ Feature: Architecture and layers
       runtime files (deciding of each fantasy-shaped one, content.ts, creature-variants.ts, kind-defenses.ts, whether it
       is the runtime's or the fantasy rules' and so the setting's), then src/campaign, packages/kyrie-runtime a Bun
       workspace as packages/kyr-lang is, every importer rewritten to the package's exports. (5) The browser's worker
-      imports the package without (2)'s Node files; the page's build proves it
+      imports the package without (2)'s Node files; the page's build proves it. 26 December, from OR-7970: with it go
+      the carriers of a generator's values to the bundle (TemplateShapes, the .ir.json beside a file, their caches),
+      kept until then
     When: M23, Instruments
 
   @OR-8589 @P3 @direction

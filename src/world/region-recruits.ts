@@ -90,11 +90,7 @@ export class RegionRecruits {
   // A group's lines filled: its declarations as values (KyrTemplates.declared, OR-8067), the module's head and its
   // closing brace as their text (as ScenarioWord's).
   private static lines(group: string, values: Record<string, string> = {}): string[] {
-    const lines = this.template.sections.filter(s => s.group === group).flatMap(s => s.lines);
-    const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.at(-1)?.trim() === '}' ? 1 : 0;
-    return [...KyrTemplates.fill(lines.slice(0, head), values),
-      ...KyrTemplates.declared(lines.slice(head, lines.length - end), values, `arrival ${group}`),
-      ...KyrTemplates.fill(lines.slice(lines.length - end), values)];
+    return KyrTemplates.module(this.template, group, values, `arrival ${group}`);
   }
   // Whether one of a people may follow a calling.
   static allows(ancestry: string, calling: string): boolean {

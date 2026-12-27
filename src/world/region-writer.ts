@@ -206,7 +206,7 @@ export class RegionWriter {
   }
   // The deep under its woods and who comes into it, written after its own lines.
   private static come(region: Region, company: Company | null, own: OwnLines): RegionLines {
-    return { ...own, deep: company ? [...ModuleSource.written(() => this.deep(region, company)), ...this.told('beyond')] : [],
+    return { ...own, deep: company ? ModuleSource.written(() => [...this.deep(region, company), ...this.told('beyond')]) : [],
       company: RegionQuarters.repointed(region, [...own.ahead, ...own.rest],
         ModuleSource.written(() => this.company(region, company))) };
   }

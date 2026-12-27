@@ -4,7 +4,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Journey } from '../src/session/journey';
 import { Career } from '../src/world/career';
-import { ModuleParser } from 'kyr-lang';
+import { type FileSource, ModuleParser } from 'kyr-lang';
 import { Frontier } from '../src/world/frontier';
 import { WorldAssembler } from '../src/world/world-assembler';
 import { GeneratedWorld } from './support/generated';
@@ -72,7 +72,8 @@ describe('the hunter\'s career in a world', () => {
       }
       expect([seed, lairs]).toEqual([seed, [[...dragon.at]]]);
       // Its lair is Kyr as written: the dragon a person at its den, its raids and its death the commission's.
-      const lair = ModuleParser.parse(files['r/career_lair/career.kyr']!);
+      const kyr = 'r/career_lair/career.kyr', beside = JSON.parse(files[`${kyr}.ir.json`]!) as FileSource;
+      const lair = ModuleParser.parse(files[kyr]!, beside.declared);
       expect(lair.people?.map(p => p.name)).toEqual([dragon.name]);
     }
   }, 120000);

@@ -211,7 +211,7 @@ export class Origins {
   private static mapped(bound: Bound, region: Region): string[] {
     if (ReferenceSettlement.of(region)) { return []; }
     bound.imports.mapstart = [`region.${bound.start.place}`, 'place'];
-    return Surveyors.held();
+    return ModuleSource.written(() => Surveyors.held());
   }
   // A life that begins on the way into a town meets something going on there first (see OriginPrologue), its people
   // going on to the town's inn.

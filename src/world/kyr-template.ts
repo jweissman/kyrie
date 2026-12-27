@@ -86,7 +86,16 @@ export class KyrTemplates {
     return template.sections.filter(s => s.group === group && (!s.when || values[s.when])
       && (!s.unless || !values[s.unless])).flatMap(s => s.lines);
   }
-  // Those lines filled: a whole module's text, for a file written as it is (the career's three: OR-2560).
+  // Those lines as a module's own (or a part of one: its head, its rooms), for a file it is written in whole
+  // (WrittenModule): declared as a generator's are, but the line that opens it and the brace that closes it, which
+  // are its text.
+  static module(template: KyrTemplate, group: string, values: Record<string, string>, generator: string): string[] {
+    const lines = this.met(template, group, values);
+    const head = /^Module /.test(lines[0] ?? '') ? 1 : 0, end = lines.length - (lines.at(-1)?.trim() === '}' ? 1 : 0);
+    return [...this.fill(lines.slice(0, head), values), ...this.declared(lines.slice(head, end), values, generator),
+      ...lines.slice(end)];
+  }
+  // Those lines filled, as text to be read or put into another's (an origin's pieces: DebtShapes).
   static written(template: KyrTemplate, group: string, values: Record<string, string>): string {
     return [...this.fill(this.met(template, group, values), values), ''].join('\n');
   }

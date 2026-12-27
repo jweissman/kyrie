@@ -4,6 +4,7 @@ import { RegionUndertown } from './region-undertown';
 import { SettlementWriter } from './settlement-writer';
 import { Career } from './career';
 import { KyrTemplates } from './kyr-template';
+import { WrittenModule } from './written-module';
 import text from '../../data/career/first-aims.kyrt' with { type: 'text' };
 
 type Files = Record<string, string>;
@@ -49,18 +50,20 @@ export class FirstAims {
     const values = { home: home.name, region: region.name, first: found[0]!, found: this.been(found),
       explored: this.been(explored), any, parts: parts.map(p => `achieved(${p})`).join(' and '),
       far: at.career ? ', and learn where Dun Rìerdan lies' : '', career: at.career ? '1' : '' };
-    const source = [KyrTemplates.written(this.template, 'head', values),
-      ...rooms.map(room => KyrTemplates.written(this.template, 'room', { room })),
-      KyrTemplates.written(this.template, 'body', values)].join('');
-    at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: `${this.id}.kyr`, rules: ['world'],
-      globals: ['party'], imports: ['party', ...rooms, 'company', ...at.career ? ['far', 'posted'] : []],
-      roles: Object.fromEntries([['party', { type: 'group' }], ...[...rooms, 'company', ...at.career ? ['posted'] : []]
-        .map(r => [r, { type: 'place' }]),
-        ...at.career ? [['far', { type: 'fact' }]] : []]) });
-    at.files[`${dir}/${this.id}.kyr`] = source;
+    WrittenModule.put(at.files, `${dir}/${this.id}.kyr`, () => this.lines(rooms, values),
+      { rules: ['world'], globals: ['party'],
+        imports: ['party', ...rooms, 'company', ...at.career ? ['far', 'posted'] : []],
+        roles: Object.fromEntries([['party', { type: 'group' }], ...[...rooms, 'company', ...at.career ? ['posted'] : []]
+          .map(r => [r, { type: 'place' }]),
+          ...at.career ? [['far', { type: 'fact' }]] : []]) });
     return { id: this.id, bundle: `${dir}/module.json`, chapter: true, imports: { party: 'region.party',
       ...Object.fromEntries(rooms.map(r => [r, `region.${home.id}_u_${r}`])), ...this.places(region, home, at.career),
       ...at.career ? { far: 'career.commission' } : {} } };
+  }
+  // Its Kyr, a room of the workings at a time.
+  private static lines(rooms: string[], values: Record<string, string>): string[] {
+    return [['head', values] as const, ...rooms.map(room => ['room', { room }] as const), ['body', values] as const]
+      .flatMap(([group, filled]) => KyrTemplates.module(this.template, group, filled, this.id));
   }
   // Where those parts lead, as the town has them: where its travellers sit, and where the proclamation is posted.
   private static places(region: Region, home: Settlement, career: boolean): Record<string, string> {

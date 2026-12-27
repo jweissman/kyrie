@@ -596,6 +596,7 @@
     "test/general-stores.test.ts": 14676,
     "test/generated-economy.test.ts": 79696,
     "test/generated-ir.test.ts": 161047,
+    "test/generated-text.test.ts": 3400,
     "test/geology.test.ts": 9672,
     "test/ghoul-touch.test.ts": 377,
     "test/gifts.test.ts": 54337,
