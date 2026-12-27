@@ -68,6 +68,10 @@ describe('the rest past the four', () => {
     expect(t.screen.exits.map(e => e.id).filter(id => !drawn.has(id))).toEqual([]);
     expect((t.screen.around ?? []).map(d => d.id)).toContain('t__yard');
     expect(drawn.has('travel:t__yard')).toBe(false);
+    // The arrow of a page turned on to never falls to a line of its own (OR-12480; a phone's sheets, 27 December).
+    const turns = [first, ...all].flatMap(p => [...p.controls, ...p.rows]).map(r => r.label).filter(l => l.endsWith('›'));
+    expect(turns.length).toBeGreaterThan(0);
+    expect(turns.filter(l => !l.endsWith('\u00a0›'))).toEqual([]);
   });
   it('leads its ways with those not yet taken, a way been along after them', async () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });

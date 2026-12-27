@@ -359,8 +359,7 @@ export class AimLeading {
   private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
     AimLead | undefined {
     const { here } = stand, recall = CompanyRecall.of(campaign), way = this.way(campaign, here, near.p);
-    if (near.source === 'beyond' && Stranded.shuns(campaign, way)) { return this.unfinished(campaign, stand, def.id); }
-    return near.source === 'beyond' && (!way.length || Stranded.fells(campaign, way))
+    return near.source === 'beyond' && (!way.length || Stranded.shuns(campaign, way))
       && stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
       ? this.unfinished(campaign, stand, def.id) : undefined;
   }
