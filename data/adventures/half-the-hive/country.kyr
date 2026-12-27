@@ -12,7 +12,7 @@ Module hume "Half the Hive" {
   Place hume_brow "Hume Brow" is settlement within hume_wold.
   Place high_wold "the High Wold" is wilderness within hume_wold.
   Place gallowtree "the Gallowtree" is site within hume_wold.
-  Place chalk_dell "the Chalk Dell" is site within hume_wold.
+  Place chalk_dell "the Chalk Dell" is site within hume_wold. Initially Assert peril(chalk_dell).
   Place larkhill "Larkhill" is site within hume_wold.
   Place heather_moor "the heather moor" is wilderness within hume_wold.
   Place far_brow "the Far Brow" is site within hume_wold.

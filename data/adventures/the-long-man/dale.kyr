@@ -7,7 +7,7 @@ Module longman "The Long Man" {
   // The dale, north to south: Hollow Water, the Long Man across the dale's throat, the low fields, Merrow.
   Place dale "Merrowdale" is region.
   Place hollow "Hollow Water" is wilderness within dale.
-  Place long_man "the Long Man" is site within dale.
+  Place long_man "the Long Man" is site within dale. Initially Assert peril(long_man).
   Place fields "the low fields" is wilderness within dale.
   Place merrow "Merrow" is settlement within dale.
   Place south "the south road" is wilderness within dale.

@@ -9,6 +9,4 @@ Module corrow "Let One Remember" {
   Entity word_followed: fact "What is said there of the one who followed.".
   Entity word_lost: fact "What is said there of the mountain that went up.".
   Entity word_home: fact "What is said there of the mountain that came home.".
-  // Come home from it, the company is asked after it (bonds.kyr's outing).
-  Initially Assert peril(well).
 }

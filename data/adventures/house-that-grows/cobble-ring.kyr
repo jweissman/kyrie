@@ -11,7 +11,7 @@ Module hhg "The House That Grows" {
   Place barley_field "Haddo's barley" is wilderness within strewnfield.
   Place causeway_country "the causeway to Lowmere" is wilderness within strewnfield.
   Place lowmere "Lowmere" is settlement within strewnfield.
-  Place keel "the Keel" is site within strewnfield.
+  Place keel "the Keel" is site within strewnfield. Initially Assert peril(keel).
   Place kezu_house "Kezu's house" is building within ring.
   Place hall "the sleeping-hall" is building within ring.
   Place reeve_house "the reeve's house" is building within ring.

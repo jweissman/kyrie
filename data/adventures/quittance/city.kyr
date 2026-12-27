@@ -16,7 +16,7 @@ Module quittance "Quittance" {
   Place reach "the Lightering Reach" is settlement within qcountry.
   Place mort "Mortmain" is settlement within qcountry.
   Place wards "the Bare Wards" is settlement within qcountry.
-  Place sunk "the Sunk City" is site within qcountry.
+  Place sunk "the Sunk City" is site within qcountry. Initially Assert peril(sunk).
   Place sunk_cellars "the Exchange cellars" is level within sunk.
   Place sunk_glass "the Glass City" is level within sunk.
   Place sunk_deep "the Hearth Below" is level within sunk.

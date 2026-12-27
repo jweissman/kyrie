@@ -8,7 +8,7 @@ Module tallow "Tallow Deep" {
   Place swallet "Swallet" is settlement within edge.
   Place upland "the Tallow upland" is wilderness within edge.
   Place westway "the Tallow road" is wilderness within edge.
-  Place deep "Tallow Deep" is site within edge.
+  Place deep "Tallow Deep" is site within edge. Initially Assert peril(deep).
   Place inn "the Chandler's Arms" is building within swallet.
   Place assay "the assay house" is building within swallet.
   Place store "Usk's store" is building within swallet.

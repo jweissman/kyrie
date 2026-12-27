@@ -2,7 +2,7 @@ Module season "The Patient Star" {
   // The Undersun (Tier II): an inverted citadel beneath the Late Sun, 300 metres across at its crown and 700 deep,
   // narrowing to a drilling tip. Every room is a moment cut from the plateau's past. Five rules: a room is a moment;
   // touch gives time; speech is laid; course-light doses; the name is the plan.
-  Place undersun "the Undersun" is site within ghessil.
+  Place undersun "the Undersun" is site within ghessil. Initially Assert peril(undersun).
   Place crown "the Crown" is level within undersun.
   Place reach "the Seridane Reach" is level within undersun.
   Place silent_reach "the Silent Reach" is level within undersun.

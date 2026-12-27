@@ -16,6 +16,4 @@ Module dorothea "The Dorothea" {
   Entity principal_traced: fact "The ring's Principal has been traced.".
   Entity seal_seen: fact "The ring's seal has been seen.".
   Entity waybill_read: fact "A cellar waybill has been read.".
-  // Come home from it, the company is asked after it (bonds.kyr's outing).
-  Initially Assert peril(lamp_below).
 }

@@ -17,6 +17,4 @@ Module lowwater "Low Water" {
   Entity word: fact "What is said of the Bowl of Ammerlin in the country behind it.".
   Entity word_accord: fact "What is said there of the Office's verdict.".
   Entity word_false: fact "What is said there of the count.".
-  // Come home from it, the company is asked after it (bonds.kyr's outing).
-  Initially Assert peril(undercroft).
 }
