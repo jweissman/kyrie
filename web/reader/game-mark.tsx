@@ -1,5 +1,5 @@
 import type { ReaderApp } from './reader-app';
-import { OpeningPages } from '../../src/creation/opening-pages';
+import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
 import { AsideStands } from './aside-stands';
 import { PageActs } from './page-acts';
 import { PressGuard } from './press-guard';
@@ -17,9 +17,10 @@ export class GameMark {
   // 30 November, night: Options, and the crystal ball, reachable from every page, two presses at most): how a life
   // begins, its making, the wait, the encyclopedia, the game put away.
   static shown(app: ReaderApp): boolean { return !!AsideStands.of(app); }
+  static row(app: ReaderApp): PageRow { return app.state.phase === 'play' ? OpeningPages.mark : OpeningPages.markBefore; }
   // within: drawn in the aside, while it is unfolded; the page's own is not drawn then.
   static View({ app, within = false }: { app: ReaderApp; within?: boolean }) {
-    const open = AsideStands.open(app), row = OpeningPages.mark;
+    const open = AsideStands.open(app), row = GameMark.row(app);
     if (!GameMark.shown(app) || open !== within) { return null; }
     return <button type="button" className="game-mark" data-control="game-mark" data-action={row.id}
       aria-label={row.said} aria-expanded={open} {...PressGuard.once(PageActs.take(app, row))}>

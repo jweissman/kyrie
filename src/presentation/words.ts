@@ -137,6 +137,15 @@ export class Words {
     return Words.upper(note.replace(/^(who|that|whose)\s+(?=\S)/i, m => (/^whose/i.test(m) ? 'Whose ' : '')));
   }
   static short(name: string): string { return name.split(', ')[0]!; }
+  // What someone is, as far as its first clause; but not cut between two words said of the same noun: "a grey, broad
+  // old man with a famous sword" had stood under Garrick's name as "A grey" (returner-v3-1, P82; OR-12344).
+  static role(note: string): string {
+    const [first = '', ...rest] = Words.described(note).split(', ');
+    return rest.length && Words.quality.test(first) ? `${first}, ${rest[0]!}` : first;
+  }
+  private static readonly quality = new RegExp(`^an? (?:${['big', 'small', 'little', 'tall', 'short', 'long', 'lean', 'thin',
+    'fat', 'stout', 'broad', 'old', 'young', 'grey', 'white', 'black', 'brown', 'red', 'dark', 'pale', 'quiet', 'loud',
+    'slow', 'quick', 'kind', 'hard', 'soft', 'sour', 'plain', 'neat', 'worn', 'bent', 'bald'].join('|')})$`, 'i');
   // The last thing done and the first thing that came of it, said as one, the act a sentence with its stop: where a
   // game is taken up again (EngineHost's recap), as every client tells it.
   static recalled(said: string, told: string): string {

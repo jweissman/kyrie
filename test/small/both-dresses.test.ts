@@ -212,7 +212,7 @@ describe('what the engine tells, in both dresses', () => {
 describe('A character\'s sheet, in both dresses', () => {
   const m = Averil.member, said = SheetFacts.read(m).map(f => SheetFacts.line(f));
   it('says all of them once, in sentences', () => {
-    expect(said).toEqual(['Armour class 7, clothing.',
+    expect(said).toEqual(['Armour class 7, clothing. Lower is harder to hit.',
       'Knows lore (never fails).', 'Holds a lit torch.', 'Saves: CON save +2, against poison.',
       'To evade: 18 or more avoids a hit.', 'Spells resisted at DC 13.',
       'First level: 1 of 2 ready: Burning Hands; Sleep, spent.', 'Not yet: sandstorm (third level).',

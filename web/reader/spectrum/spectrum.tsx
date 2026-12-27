@@ -84,7 +84,7 @@ export class Spectrum {
   // act; none while the aside is unfolded, which has it at its own head.
   static mark(app: ReaderApp): ZxAsideMark | undefined {
     if (!GameMark.shown(app) || AsideStands.open(app)) { return undefined; }
-    const row = OpeningPages.mark;
+    const row = GameMark.row(app);
     return { said: row.said ?? row.label, go: PageActs.take(app, row) };
   }
   // That the game can no longer be kept, on every page of play, and the save to take instead (OR-11910).

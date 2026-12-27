@@ -95,6 +95,9 @@ export class Heroes {
       ...more ? { more: `${Counted.words[more] ?? more} more` } : {} } } : {};
   }
   private static readonly labels = { hits: 'Hit points', armour: 'Armour class', hand: 'In hand' };
+  // An armour class counts down (Fighting.need): it had been said the other way about, a blow landing "where its roll
+  // comes to this or more", and a player took 1 for worse than 11 (returner-v3-1, P67; OR-12412).
+  static readonly armoured = 'Armour class: how hard they are to hit. The lower it is, the harder.';
   private static figures(who: HeroWho, sheet: CharacterSheet): HeroFact[] {
     const b = sheet.battle, { hits: label, armour, hand: held } = this.labels;
     const hits: HeroFact = { id: 'hits', label, value: `${who.hp}`,
@@ -102,7 +105,7 @@ export class Heroes {
     if (!b) { return [hits]; }
     const hand = b.best.find(x => x.kind === 'weapon'), name = hand && Words.upper(hand.name.toLowerCase());
     return [hits, { id: 'armour', label: armour, value: `${b.armour}`, note: b.worn ?? 'no armour',
-      said: 'Armour class: how hard they are to hit. A blow lands where its roll comes to this or more.' },
+      said: Heroes.armoured },
     ...hand ? [{ id: 'hand', label: held, value: name!, note: hand.does.split(' ')[0]!,
       said: `${name!}, ${hand.does}: about ${Math.round(b.average)} hit points a blow. Against no armour, it lands on a ${b.hits} or more.` }]
       : []];

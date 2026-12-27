@@ -113,6 +113,33 @@ describe('the first town\'s encounters, drawn', () => {
     await act(now, 't__town_th_take(');
     expect([owed(now), said(now)]).toEqual([12, []]);
   }, 30000);
+  // Each greeting written for what the company had changed in the town stood after the plain one, and was never said
+  // (OR-12343: a blind player saved the hero's name, and the boy who plays at being him only "turned" to them). Said
+  // once as it comes to hold, to somebody met before too; his word of a wolf still to be killed is not asked again.
+  it('the fading hero: the boy and the hero have their say of the wolf once it is dead', async () => {
+    const t = await start('hero', ['belief', 'conflict']);
+    const greeted = async (who: string) => {
+      await act(t, `talk_to(party,t__town_th_${who}`);
+      const words = (t.campaign.history.at(-1)!.voiced ?? []).map(v => v.text).join(' ');
+      const offered = t.campaign.offered().map(o => o.name);
+      await act(t, 'take_leave(');
+      return { words, offered };
+    };
+    const hold = (...fact: [string, ...string[]]) => t.campaign.commitWorld(t.world.apply([
+      { kind: 'assert' as const, call: call(...fact) }]));
+    hold('knows', 'party', 't__town_th_legend');
+    const before = await greeted('wat');
+    expect(before.words).toContain('Stand back, wolf!');
+    expect(before.offered).toContain('Ask Wat about the wolf game');
+    hold('heardOf', 't__town_th_wat', 't__town_th_pelts');
+    await act(t, 'wait(party');
+    const after = await greeted('wat');
+    expect(after.words).toContain('He killed another!');
+    expect(after.offered.filter(n => /wolf game/.test(n))).toEqual([]);
+    expect((await greeted('wat')).words).toContain('turns to you');
+    await act(t, 'go(party,t__town_inn_door');
+    expect((await greeted('garrick')).words).toContain('They still come calling');
+  }, 30000);
   it('the stopped clock: heard across the green, its wheel worked out, and hung over the shrine\'s door', async () => {
     const t = await start('clock');
     await act(t, 'wait(party');

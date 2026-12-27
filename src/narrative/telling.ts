@@ -191,9 +191,7 @@ export class Telling {
     // A farewell of their own is theirs every time; a joining or a parting the first time, and after it, nothing from
     // the tables in another voice (the Grand Tour's 12: a second joining in the tables' words).
     if (own && (context.moment !== 'again' || h.kind === 'farewell')) {
-      const words = EntityIndex.of(campaign.module.entities).byId.get(own)?.name ?? '';
-      return { id: `own:${own}`, kind: h.kind, actor, delivery: 'prose',
-        text: Voice.render(this.filled(campaign, words), speaking) };
+      return this.own(campaign, h, own, speaking);
     }
     if (own && (h.kind === 'join' || h.kind === 'part')) { return undefined; }
     // Someone with their own words of greeting is not given the tables' afterwards: Tessary's corporal and its Factor
@@ -201,10 +199,11 @@ export class Telling {
     // (Greets again) are said instead, if they have them: of several, the first whose when holds (R57).
     if (!question && (h.kind === 'greet' || h.kind === 'address')) {
       const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
-      const words = again && campaign.module.entities.find(e => e.id === again)?.name;
-      if (words && context.moment === 'again') {
-        return { id: `own:${again}`, kind: h.kind, actor, delivery: 'prose',
-        text: Voice.render(this.filled(campaign, words), speaking) };
+      if (again && context.moment === 'again') { return this.own(campaign, h, again, speaking); }
+      // What they would say now that something has changed, where they have not said it yet, is said on a return too: a
+      // boy whose hero had killed the wolf since "turned to you" (returner-v3-1, P150; OR-12343).
+      if (own && this.timely(campaign, own) && !memory.pairs.has(`own:${own}:${actor}`)) {
+        return this.own(campaign, h, own, speaking);
       }
       // With no words of their own for a return, they turn to the company, and that is said: "Talk to your cousin" had
       // printed nothing at all (cold play 6, CL-54).
@@ -221,6 +220,13 @@ export class Telling {
     }
     return line && { id: line.id, kind: h.kind, actor, ...line.speech ? { delivery: 'speech' } : {},
       text: Voice.render(line.text, speaking) };
+  }
+  // Someone's own words, as written (an entity's name), told as theirs.
+  private static own(campaign: CampaignView, h: Happening, words: string,
+    speaking: Parameters<typeof Voice.render>[1]): Voiced {
+    const text = EntityIndex.of(campaign.module.entities).byId.get(words)?.name ?? '';
+    return { id: `own:${words}`, kind: h.kind, actor: h.actor ?? '', delivery: 'prose',
+      text: Voice.render(this.filled(campaign, text), speaking) };
   }
   // How someone takes being spoken to, never twice in the same words from one speaker (OR-11380): the closest line the
   // company has not heard from anybody; then, all heard, the one heard longest ago that this one has not said; then
@@ -239,14 +245,19 @@ export class Telling {
     const unsaid = fit.filter(l => !memory.pairs.has(`${l.id}:${actor}`));
     return this.choose(unsaid.length || !(first.sight || first.asking) ? unsaid : fit, memory.key, memory.used);
   }
-  // Someone's own words of a kind (greeting, regreeting, parting …), in the order written, and the first that holds.
+  // Someone's own words of a kind (greeting, regreeting, parting …), in the order written, and of them the first that
+  // holds: those written for a moment (when …) before the one for every other, wherever that stands. Fourteen greetings
+  // of the first town, for what the company had changed there, had stood after it and were never said (OR-12343).
   private static words(campaign: CampaignView, relation: string, actor: string): string[] {
     return campaign.world.module.relations.some(r => r.name === relation)
       ? campaign.world.related(relation).filter(r => r.args[0] === actor).map(r => r.args[1]!) : [];
   }
   private static holding(campaign: CampaignView, words: string[]): string | undefined {
-    return words.find(w => !campaign.world.module.queries.some(q => q.name === `${w}_when`)
-      || campaign.world.test(ModuleWriter.call(`${w}_when`)));
+    return words.find(w => this.timely(campaign, w) && campaign.world.test(ModuleWriter.call(`${w}_when`)))
+      ?? words.find(w => !this.timely(campaign, w));
+  }
+  private static timely(campaign: CampaignView, words: string): boolean {
+    return campaign.world.module.queries.some(q => q.name === `${words}_when`);
   }
   static choose(lines: VoiceLine[], key: string, used: Set<string>): VoiceLine | undefined {
     return Editor.choose(lines, key, used);

@@ -101,6 +101,10 @@ describe('what a person is at heart', () => {
     expect(t.world.test(ModuleWriter.call('toldMatter', 't__wat', 'party'))).toBe(true);
     expect(told(t)).toContain('Trade is poor');
     expect(act(t, 'offer_help')).toBeUndefined();
+    // Nor where the keeper has told the trouble already: the offer had then no more to say than that they had not
+    // looked for it (OR-12347).
+    const heard = await begun(`${shop} Initially Assert toldMatter(wat, party).`, 'champion');
+    expect(act(heard, 'offer_help')).toBeUndefined();
   });
   it('lets a healer see to the company\'s hurts, once a day, where they may rest or once one is sorely hurt', async () => {
     // A scratch waits for a place to rest: offered anywhere, it had stood on every page from the first blow to the end.

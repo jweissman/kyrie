@@ -48,7 +48,7 @@ export class TalkStage {
     // A name begins with a capital where it heads the page ("The wagoner", not "the wagoner": the owner, 7 November).
     // What they are in as few words as say it, before its first comma ("Keeper of the store at Mossrest", and not all he
     // sells and buys): the rest is the book's to say.
-    const name = Words.upper(Words.short(who.name)), role = who.note && Words.short(Words.described(who.note));
+    const name = Words.upper(Words.short(who.name)), role = who.note && Words.role(who.note);
     // What the aim followed asks of them is drawn in its gold, as their likeness is (the owner, 8 November): the
     // glance's own next step (Emphasis.within), never a reply whose words echo the aim's (M21's PL-15); each reply as
     // what the glance found in it, and only that (the question's marks: Attest.reply), as it stands now.

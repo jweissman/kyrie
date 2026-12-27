@@ -216,6 +216,8 @@ export class OpeningPages {
   // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left.
   static readonly mark: PageRow = { id: 'aside', label: 'The party', said: 'The party and your aim, and the game\'s options',
     act: { kind: 'aside' } };
+  // Before play there is no party and no aim, and it unfolds the options alone (returner-v3-1, P17; OR-12348).
+  static readonly markBefore: PageRow = { ...OpeningPages.mark, label: 'Options', said: 'The game\'s options' };
   // Quit (OR-1072): a page cannot close the browser's tab it is in, so Quit puts the game away and says so, honestly,
   // in the dark: what is kept stays kept, the page may be closed, and one row back to the title.
   static closed(kept: boolean): EnginePage {
