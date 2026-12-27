@@ -40,7 +40,7 @@ const churchyard = ['~To the churchyard', '~Set your shoulder to the stone door'
   '~Attack the dead in the charnel passage', 'through', '~To the undercroft', '~Rest six hours',
   '~Press the three deep-cut letters', '~sealed vault'];
 // The careful way: the quarry's spiders and their mother too, the dead from below, the raiser's book taken.
-const careful = ['~To the old quarry pit', '~quarry adit', '~cut gallery', '~Attack the spider',
+const careful = ['~To the old quarry pit', '~^(?!Resolve).*quarry adit', '~cut gallery', '~Attack the spider',
   'through', '~To the brood-chamber', "~Attack the spiders' mother", 'through', '~Search here', '~To the cut gallery',
   '~Down to the old working face', '~undercroft', '~Rest six hours', '~To the charnel passage',
   '~Attack the dead in the charnel passage', 'through', '~ossuary', '~Attack the man with the black candle', 'through',

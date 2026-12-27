@@ -61,15 +61,18 @@ export class ProcessNeeds {
   // to be lifted, the gold had gone to paying Morrow off (OR-11288). Where a `not` cannot tell the two apart, its
   // author says what it is for (until …), and that is all that is read (OR-11551).
   private static asked(module: Module, of: Objective, way: Way): Wanted[] {
-    const parts = this.conjuncts(Bearing.through(KyrObjectives.ending(of), name => this.named(module, name)));
+    const until = !!of.until;
+    const parts = this.conjuncts(Bearing.through(KyrObjectives.ending(of), name => this.named(module, name, until)));
     const guarded = way === 'down' && !of.until && parts.some(p => p.kind === 'not');
     return parts.filter(p => !guarded || p.kind === 'not')
-      .flatMap(p => Bearing.asked(p, way, name => this.named(module, name)));
+      .flatMap(p => Bearing.asked(p, way, name => this.named(module, name, until)));
   }
-  // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried and
-  // what is held, which are waited on by those names (ProcessWaiting, Handing).
-  private static named(module: Module, name: string): Query | undefined {
-    return name === 'carries' || name === 'holding' ? undefined : QueryIndex.of(module, name);
+  // The conditions its module names, read through to what they say (OR-11288, OR-11559); but for what is carried, which
+  // is waited on by that name (ProcessWaiting), and for what is held, where that is what the aim is for (until …:
+  // Handing). An aim that holds only while a thing is not held is not for having it: the salt-pans' aim is to have
+  // Ianto's boat poled down, and two sacks lying on the staithe had taken its gold from him.
+  private static named(module: Module, name: string, until = false): Query | undefined {
+    return name === 'carries' || (until && name === 'holding') ? undefined : QueryIndex.of(module, name);
   }
   // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
   // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the
