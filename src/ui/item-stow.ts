@@ -25,8 +25,11 @@ export class ItemStow {
     if (Overlays.classGear(catalog, c).includes(kind)) {
       return `Packed when you set out: ${calling ? `${this.an(calling.name.toLowerCase())}'s` : 'your'} kit.`;
     }
+    // From the life before only what that life gives (a drifter's cloak): a harness come with a loadout, and the
+    // weapon of the calling, had both been "from your days as a drifter" (OR-12494).
     const life = c.backgroundId ? CharacterFacts.given.backgrounds()[c.backgroundId] : undefined;
-    return life ? `Yours from your days as ${this.an(life.name.toLowerCase())}.` : 'Yours when you set out.';
+    return life?.gear?.includes(kind) ? `Yours from your days as ${this.an(life.name.toLowerCase())}.`
+      : 'Yours when you set out.';
   }
   // "an explorer", not "a explorer" (round 5).
   private static an(word: string): string { return `${/^[aeiou]/.test(word) ? 'an' : 'a'} ${word}`; }

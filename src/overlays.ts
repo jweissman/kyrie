@@ -3,6 +3,7 @@ import { Callings } from './ports/callings';
 import { CharacterFacts } from './rules/character-facts';
 import { Coinage } from './rules/coinage';
 import { Identities } from './rules/identities';
+import { Loadouts } from './rules/loadouts';
 import type { CompiledBackground } from './rules/background-catalog';
 import { ItemCatalog, type ItemDefinition } from './item-catalog';
 import { ItemTraits } from './item-traits';
@@ -195,8 +196,11 @@ export class Overlays {
     const module = instance.module, declared = new Set(module.entities.map(e => e.id));
     for (const c of instance.campaign?.creatures ?? []) {
       const carried = (c.context.gear ?? []).map(k => catalog.itemId(k));
-      const gear = c.context.outfit === 'own' ? [carried] : [...this.of(c.context).map(([, o]) => o.gear ?? []),
-        carried, this.startingCandidates(catalog, c.context), this.classGear(catalog, c.context)];
+      // A loadout's things among them (Loadouts): undeclared, a harness, its sword, a scroll or a ring that a life
+      // began with could be neither taken up, put off, used nor given, each one's page offering only "Back" (OR-12494).
+      const lot = Loadouts.of(c.context.perk).filter(k => catalog.has(k));
+      const gear = c.context.outfit === 'own' ? [carried, lot] : [...this.of(c.context).map(([, o]) => o.gear ?? []),
+        carried, lot, this.startingCandidates(catalog, c.context), this.classGear(catalog, c.context)];
       for (const kinds of gear) {
         for (const kind of kinds) {
           const id = this.gearId(c.id, kind);

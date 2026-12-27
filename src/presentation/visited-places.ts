@@ -15,6 +15,24 @@ export class VisitedPlaces {
   static of(campaign: CampaignView, actor: string): Set<string> {
     return new Set(this.account(campaign, actor).visited);
   }
+  // A place, and the town or site it is in: not the wild country they lie in.
+  static areas(byId: Parameters<typeof Spatial.ancestry>[0], place: string): string[] {
+    return Spatial.ancestry(byId, place)
+      .filter((e, i) => i === 0 || !['region', 'plane', 'wilderness'].includes(e.space!.kind)).map(e => e.id);
+  }
+  // Whether the company has been in a place, or anywhere in the town or site it is in.
+  static within(campaign: CampaignView, place: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const { visited } = this.account(campaign, campaign.playerActor!);
+    let been = this.entered.get(visited);
+    // The places visited only grow: read again as they do.
+    if (been?.of !== visited.size) {
+      been = { of: visited.size, areas: new Set([...visited].flatMap(id => this.areas(byId, id))) };
+      this.entered.set(visited, been);
+    }
+    return this.areas(byId, place).some(id => been.areas.has(id));
+  }
+  private static readonly entered = new WeakMap<ReadonlySet<string>, { of: number; areas: ReadonlySet<string> }>();
   // Directions become leads on the next move. A command's places are recorded after
   // it is committed, so consume only completed visits, never the command just added.
   static account(campaign: CampaignView, actor: string): {

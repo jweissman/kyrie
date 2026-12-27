@@ -96,13 +96,15 @@ export class Itineraries {
   // then coming back"; OR-35).
   private static roams(campaign: CampaignView, destination: string): boolean {
     if (this.seen(campaign, destination)) { return true; }
+    // The place itself, or the town or site it is in; not the wild country it lies in (toward a place there only
+    // heard of, the way goes to the edge of that country: see toward). Been in, it is a way home, whichever of its
+    // rooms is gone to: a company sent back to an inn it had passed the door of, and never gone into, had been told
+    // out in the country of no way there (OR-12493).
+    if (VisitedPlaces.within(campaign, destination)) { return true; }
     const here = campaign.world.one('at', campaign.playerActor!);
     if (!here || !Overland.placed(campaign, destination)) { return false; }
-    const reach = this.reach(campaign, here), byId = this.byId(campaign);
-    // The place itself, or the town or site it is in; not the wild country it lies in (toward a place there only
-    // heard of, the way goes to the edge of that country: see toward).
-    return Spatial.ancestry(byId, destination)
-      .some((e, i) => reach.has(e.id) && (i === 0 || !['region', 'plane', 'wilderness'].includes(e.space!.kind)));
+    const reach = this.reach(campaign, here);
+    return VisitedPlaces.areas(this.byId(campaign), destination).some(id => reach.has(id));
   }
   // Every place a known way comes to from here, or someone has told of, and what each lies within.
   // Once a world, and what it read noted wherever it is asked again (see WorldMemo).

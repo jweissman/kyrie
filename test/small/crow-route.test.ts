@@ -14,7 +14,7 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // drawn by hand: a town at the west end of the middle row, a barrow told of at its east end, six stretches off. Each
 // stretch is a place joined to the six about it, half an hour each (as RegionTracts writes a generated country).
 const W = 7, H = 3, town = 7, barrow = 13;
-const land = (o: { lake?: number; fell?: number; road?: string; surveyed?: boolean }) => {
+const land = (o: { lake?: number; fell?: number; road?: string; surveyed?: boolean; inn?: true }) => {
   const cells = [...Array(W * H).keys()].filter(c => c !== o.lake);
   const tracts = cells.map(c => `Place t${c} "open fields" is room within wild outdoors.`);
   const ways = cells.flatMap(c => LandModel.round({ width: W, height: H }, c).filter(n => n > c && n !== o.lake)
@@ -31,6 +31,7 @@ const land = (o: { lake?: number; fell?: number; road?: string; surveyed?: boole
     Place barrow "Lacrimerecs" is site within region.
     Place mouth "a door of stone in a long mound" is room within barrow outdoors.
     Passage tl_mouth "the way across country" is overland between t${barrow} and mouth taking 10 minutes.
+    ${o.inn ? 'Place inn "the inn" is room within home. Passage inn_door "the inn door" is door between green and inn.' : ''}
     ${o.road ? `Passage drove "the drove road" is road between green and mouth taking ${o.road}.` : ''}
     Entity barrow_told: fact "a barrow out east".
     Initially Assert established(barrow_told). Initially Assert leadsTo(barrow_told, barrow).
@@ -86,5 +87,13 @@ describe('the way laid across the country', () => {
     expect(plan(quick)!.legs.map(l => l.way)).toEqual(['the drove road']);
     const slow = await land({ road: '4 hours' });
     expect(plan(slow)!.legs.map(l => l.way)).not.toContain('the drove road');
+  });
+  // Down in the drowned hall with word for the inn, kite's cleric was told of no way there: they had passed its door on
+  // the green, and never gone in (OR-12493).
+  it('goes home to any room of a town the company has been in, gone into or not', async () => {
+    const t = await land({ inn: true });
+    await Played.leg(t.session, 'travel:t__barrow');
+    const home = Itineraries.plan(t.campaign, 't__inn');
+    expect([home?.to, home?.legs.at(-2)?.to]).toEqual(['t__inn', 't__green']);
   });
 });

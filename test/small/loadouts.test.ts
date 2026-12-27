@@ -8,6 +8,7 @@ import { CanonValidation } from '../../src/canon/canon-validation';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import { CreationLots } from '../../src/creation/creation-lots';
 import type { Setting } from '../../src/creation/protocol';
+import { Tiny } from '../support/tiny';
 import { Loadouts } from '../../src/rules/loadouts';
 import { Creation as Rules } from '../../src/rules/creation';
 import { Traits } from '../../src/ports/traits';
@@ -73,6 +74,29 @@ describe('the loadouts', () => {
     const cleric = { classId: 'cleric' };
     expect(['splint', 'chainmail', 'light_warhammer', 'splint/plus2'].map(k => Rules.canEquip(catalog, cleric, k)))
       .toEqual([true, true, true, true]);
+  });
+  // Creation names the calling's best weapon for every life: with it, a warrior given a sword of flames had set out
+  // with a battleaxe in hand, and looked fifteen pages for a way to draw the sword (returner-v3-2, OR-12494).
+  it('put their own weapon in hand whatever weapon the calling is made with', () => {
+    const held = (perk: string) => (new Content('lot').createCreature(catalog, `w-${perk}`, { raceId: 'human',
+      classId: 'warrior', perk, weapon: 'battleaxe' }).state.inventory ?? []).filter(i => i.equipped)
+      .map(i => i.definition).find(kind => catalog.get(kind).slot === 'weapon');
+    const own = (perk: string) => Loadouts.of(perk).find(kind => catalog.get(kind).slot === 'weapon') ?? 'battleaxe';
+    const all = Loadouts.table(catalog, 'warrior');
+    expect(all.map(perk => [perk, held(perk)])).toEqual(all.map(perk => [perk, own(perk)]));
+  });
+  it('are things of the world: each can be put off, taken up again, and handed on', async () => {
+    const t = await Tiny.start('Place green "the green" is room outdoors. Company party "You" of 1 at green. Goal false.',
+      { horizon: ['belongings'], party: [{ name: 'Sabine', raceId: 'human', classId: 'warrior',
+        perk: 'flamebearers_harness', weapon: 'battleaxe' }] });
+    const may = () => t.campaign.offered().map(o => o.id);
+    const act = (verb: string, kind: string) => may().find(id => id.startsWith(`${verb}(`) && id.includes(`__${kind},`));
+    for (const kind of Loadouts.of('flamebearers_harness').map(k => k.replace('/', '_'))) {
+      expect([kind, !!act('unequip_item', kind), !!act('put_item', kind)]).toEqual([kind, true, true]);
+    }
+    await t.perform(act('unequip_item', 'longsword_of_flames_plus1')!);
+    await t.perform(act('equip_item', 'longsword_of_flames_plus1')!);
+    expect(act('unequip_item', 'longsword_of_flames_plus1')).toBeDefined();
   });
   it('leave in the pack the weapons of one who fights with bare hands: a monk keeps their hands free', () => {
     const monk = kit('monk', 'long_stride'), thief = kit('thief', 'flamebearers_harness');

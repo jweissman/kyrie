@@ -8,11 +8,14 @@ import { Overlays } from './overlays';
 export class LoadoutGear {
   // ready: those taken up from the start, in hand or worn where the slot is free, the life trained in all of them
   // (Creation.canEquip); packed: the weapons of one whose calling fights with bare hands, a monk's, which stay free:
-  // carried, and theirs to take up.
+  // carried, and theirs to take up; arms: whether a weapon of its own is among those ready, which is then in hand
+  // whatever weapon the calling is made with. Creation names one for every life, its best, and a warrior given a sword
+  // of flames had set out with a battleaxe in hand, the sword in her pack (OR-12494).
   static given(catalog: ItemCatalog, perk: string | undefined, classId: string | undefined) {
     const things = Loadouts.of(perk).filter(kind => catalog.has(kind)), bare = LoadoutGear.bare(classId);
-    const ready = things.filter(kind => !bare || catalog.find(kind)?.slot !== 'weapon');
-    return { ready, packed: things.filter(kind => !ready.includes(kind)) };
+    const weapons = things.filter(kind => catalog.find(kind)?.slot === 'weapon');
+    return { ready: bare ? things.filter(kind => !weapons.includes(kind)) : things, packed: bare ? weapons : [],
+      arms: !bare && weapons.length > 0 };
   }
   private static bare(classId: string | undefined): boolean {
     const kinds = Creation.classOf(classId)?.proficiencies.weapons.kinds;

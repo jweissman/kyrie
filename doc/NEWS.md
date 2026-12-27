@@ -240,6 +240,9 @@ unchanged: would a player willingly make a fifth expedition?
   what they owe (OR-2016). Somebody who knew you says so, whoever you spoke to first.
 - **An aim is led to what ends it.** The howe's door is shut behind you when that is the aim (OR-12490), a seller who will
   not deal with you is first won round (OR-12491), and an aim that can only wait says so, and leads nowhere (OR-12492).
+- **The things you begin with are yours to use.** The sword of a starting kit is in your hand when you set out, and all of
+  the nineteen kits can be put off, taken up, used and handed on (OR-12494). And a town you have been in is a journey
+  home, whichever of its rooms you are going to (OR-12493).
 - **How many verbs a page asks of the player** is now held page by page, ten at most and six at the median; over four first
   hours together they are only counted (DR-481).
 - **Whoever has something new to say** has a place among the first page's four until spoken to, after the acts the page

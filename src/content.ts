@@ -294,7 +294,8 @@ export class Content {
     // A loadout's things (the life's perk: Loadouts) stand before the calling's own draw, as an author's gear does.
     const lot = LoadoutGear.given(catalog, context.perk, classId), gear = [...lot.ready, ...context.gear ?? []];
     if (!species && context.outfit !== 'own') {
-      this.equip(catalog, creature, chassis, { context: { ...context, gear }, randomIdentity });
+      this.equip(catalog, creature, chassis, { context: { ...context, gear, ...lot.arms ? { weapon: undefined } : {} },
+        randomIdentity });
     }
     Overlays.carry(catalog, creature, [...gear, ...Overlays.classGear(catalog, { ...context, classId })]);
     LoadoutGear.pack(creature, lot.packed);
