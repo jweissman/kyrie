@@ -6,6 +6,7 @@ import type { TalkLine } from '../frame/talk-lines';
 import type { Operator } from 'kyr-lang';
 import { Focusing, type Focus, type Conversation } from './focus';
 import { FourAsks } from '../presentation/four-asks';
+import { SpeechOwed } from '../presentation/speech-owed';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
 
@@ -79,7 +80,10 @@ export class SessionFocus {
   owe(owed: Owed | undefined, turn: number): boolean {
     if (!this.fresh) { return false; }
     this.fresh = false;
-    if (owed) { this.now = { ...this.now, focus: { ...this.now.focus, owed: { ...owed, turn } } }; }
+    if (owed) {
+      const now = { ...owed, turn, ...this.about ? { about: this.about } : {} };
+      this.now = { ...this.now, focus: { ...this.now.focus, owed: SpeechOwed.over(now, this.now.focus.owed) } };
+    }
     return true;
   }
   // Asked to go on: their next turn, said (in their talk, among its lines), and what is left owed. Nothing owed (a
@@ -99,7 +103,8 @@ export class SessionFocus {
     const turn = c?.lines.findLast(l => l.kind === 'speech' && l.by === owed.by)?.turn;
     const lines: TalkLine[] = [{ kind: 'you', text: owed.said }, { kind: 'speech', text: said, by: owed.by,
       ...turn === undefined ? {} : { turn } }];
-    this.now = { focus: turns.length ? { ...rest, owed: { ...owed, turns } } : rest,
+    const left = SpeechOwed.rest(owed, turns);
+    this.now = { focus: left ? { ...rest, owed: left } : rest,
       ...c ? { conversation: theirs ? { ...c, lines: [...c.lines, ...lines] } : c } : {} };
     return said;
   }
@@ -108,6 +113,13 @@ export class SessionFocus {
     delete out.owed;
     return out;
   }
+  // The focus after an act: what was owed is let go, but in the same talk, where it can still be asked for.
+  private static still(focus: Focus, owed: Owed | undefined): Focus {
+    const out = SessionFocus.bare(focus);
+    return owed && out.kind === 'talk' && out.with === owed.with ? { ...out, owed: SpeechOwed.past(owed) } : out;
+  }
+  // What the last act asked about, as its row said it.
+  private about?: string;
   // What the act about to be done is, as the focus reads it after: the act, where the company stands, how long since,
   // and (in a talk) what could be said to them as the question last asked had it.
   ahead(campaign: CampaignView, id: string): Ahead {
@@ -127,7 +139,9 @@ export class SessionFocus {
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
       fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
       ...row ? { asked: row.id } : {}, ...heard ? { heard } : {}, ...asking ? { asking } : {} });
-    const kept = { ...next, focus: SessionFocus.bare(next.focus) }, turn = campaign.history.length - 1;
+    this.about = said && SpeechOwed.about(said);
+    const kept = { ...next, focus: SessionFocus.still(next.focus, this.now.focus.owed) };
+    const turn = campaign.history.length - 1;
     // The lines the next frame tells are this command's, the turn in the history that caused them (OR-2501).
     this.now = kept.conversation?.untold
       ? { ...kept, conversation: { ...kept.conversation, untold: { ...kept.conversation.untold, ...said ? { said } : {},

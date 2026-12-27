@@ -14,9 +14,36 @@ export class SpeechOwed {
   static readonly command = 'focus:on';
   // The row that asks them to go on: a word said to them, like any other.
   static row(owed: Owed): Choice {
-    return { id: this.id, label: this.label(owed.by), tone: 'person', command: this.command };
+    return { id: this.id, label: this.label(owed.by, owed), tone: 'person', command: this.command };
   }
-  private static label(by: string): string { return `Ask ${by} to go on`; }
+  // The rows it puts in the talk of the one who owes it: of the last question, over the page; of one before it, in the
+  // page's own order.
+  static rows(owed: Owed | undefined, who: string): { on?: Choice; past: Choice[] } {
+    if (owed?.with !== who) { return { past: [] }; }
+    return owed.past ? { past: [this.row(owed)] } : { on: this.row(owed), past: [] };
+  }
+  // Once something else has been asked, it says what they are to go on about ("Ask Alarion to go on about Hob").
+  private static label(by: string, { past, about }: Partial<Owed> = {}): string {
+    return past ? about ? `Ask ${by} to go on ${about}` : `Ask ${by} to finish what was said before` : `Ask ${by} to go on`;
+  }
+  // What a question asks about, as it says it.
+  static about(asked: string): string | undefined { return / (about [^·—?]+)/.exec(asked)?.[1]?.trim(); }
+  // What they had left to say, once something else has been asked of them in the same talk (OR-12162: a reader who
+  // asked Alarion a second question lost the rest of what he had to say of Hob, and spent an evening looking for it);
+  // and with what they now have left to say on top of it, where it is not the same told again.
+  static past(owed: Owed): Owed {
+    return { ...owed, past: true, said: Words.echo(this.label(owed.by, { ...owed, past: true })) };
+  }
+  static over(owed: Owed, before?: Owed): Owed {
+    const again = before && before.turns.join('\n') === owed.turns.join('\n') ? before.then : before;
+    return again ? { ...owed, then: again } : owed;
+  }
+  // What is left once a turn of it is said: the rest of it, as what was last said; else what was left before it.
+  static rest(owed: Owed, turns: string[]): Owed | undefined {
+    const now = { ...owed, turns, said: Words.echo(this.label(owed.by)) };
+    delete now.past;
+    return turns.length ? now : owed.then;
+  }
   // The exchange's lines as told: each speech its own paragraph, each speaker's turn three sentences, and what is
   // owed. who: the one spoken with, where it is known, whose words are the lines by them (ExchangeLine.by); a fight's
   // words (its barks) are its own page's.
