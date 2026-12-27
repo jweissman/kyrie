@@ -37,7 +37,7 @@ export class RoomCountries {
     if (RoomCountry.named(text) !== digest) {
       throw KeptShape.refused('room', `the country kept beside it (${file}) is not the one it was opened in`);
     }
-    return RoomCountry.read(text);
+    return RoomCountry.read(text, digest);
   }
   private text(digest: string): Promise<string | undefined> { return KeptFile.text(this.path(digest)); }
 }
