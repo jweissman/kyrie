@@ -1,6 +1,7 @@
 import type { Leaf, ExchangeLine } from './narrator';
 import type { CampaignEvent } from '../record';
 import type { Note } from './noted';
+import type { Part } from './asked-about';
 import { Sentences } from './sentences';
 import { SpeechTurns } from './speech-turns';
 
@@ -17,7 +18,8 @@ import { SpeechTurns } from './speech-turns';
 // The kinds are the narrator's (Narrator.leaf): `standing` is the place's own telling (its first paragraph `lead`),
 // `life` who and what is about, `changed` what is new since the last visit, `bearing` a clue: typed by what the
 // observation is (SceneBudget.bears, from Observation.aspect and .teaches), never guessed from its words.
-export type BudgetKind = 'lead' | 'standing' | 'life' | 'changed' | 'bearing';
+// `over` is what something else on the page tells better: held whatever the room (a trap's sign, once it is made out).
+export type BudgetKind = 'lead' | 'standing' | 'life' | 'changed' | 'bearing' | 'over';
 // group: the paragraph a line is told in (several observations of one place run on as one paragraph); lines of one
 // group are told, and held, joined again as the paragraph they came from.
 export interface BudgetLine { text: string; kind: BudgetKind; group?: number }
@@ -101,10 +103,11 @@ export class SceneBudget {
   // with the place's own (the camp at Millholm had told eight sentences: the place's three and then five of the
   // brother's greeting and the dog's).
   static readonly heldable: ReadonlySet<string> = new Set(['telling', 'event', 'speech']);
-  static typed(paragraphs: { parts: { text: string; teaches?: string; aspect?: string; asked?: true }[] }[],
+  static typed(paragraphs: { parts: Part[] }[],
     presence: string[], gone: string[], arrival: { text: string; kind: string }[] = []): Budgeted {
     const lines: BudgetLine[] = [...paragraphs.flatMap((p, group) => p.parts.map((part, j): BudgetLine => ({
-      text: part.text, group, kind: SceneBudget.bears(part) ? 'bearing' : group === 0 && j === 0 ? 'lead' : 'standing' }))),
+      text: part.text, group, kind: part.over ? 'over' : SceneBudget.bears(part) ? 'bearing'
+        : group === 0 && j === 0 ? 'lead' : 'standing' }))),
     ...gone.map((text): BudgetLine => ({ text, kind: 'changed' })), ...presence.map((text): BudgetLine => ({ text, kind: 'life' }))];
     // What is told regardless (a clue, what changed) counts against the three; the place's own first sentence is told
     // whatever (the bell gone from its frame, four sentences, had made the landing seven).

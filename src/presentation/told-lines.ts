@@ -34,6 +34,23 @@ export class ToldLines {
       return [kept.length === parts.length ? l : { ...l, text: kept.join(' ') }];
     });
   }
+  // The lines as they are drawn, a paragraph each: those beside one another that tell one thing (Typed's run) are one,
+  // as an installation's lines of its place are where the company arrives. "Two bats get away." and "The fight is won:
+  // two bats have fallen." had been two of a screen's four lines, and "Your insight makes it out." one by itself
+  // (OR-12581). Drawn so by every client; the lines themselves stay each their own, with what each was made from
+  // (SceneTold.drawn). Of two fights in one telling, each is its own: a fight's end ends its paragraph.
+  static paragraphs<L extends Pick<ExchangeLine, 'text' | 'run' | 'concluded'>>(lines: readonly L[]): L[] {
+    const out: L[] = [];
+    let prior: L | undefined;
+    for (const line of lines) {
+      const last = out.at(-1);
+      if (last && prior?.run && prior.run === line.run && !prior.concluded) {
+        out[out.length - 1] = { ...last, text: `${last.text} ${line.text}` };
+      } else { out.push(line); }
+      prior = line;
+    }
+    return out;
+  }
   // Whether a deliberate look would tell more than is said: the dice, or what the budget held back.
   static more(lines: readonly ExchangeLine[], room = ToldLines.sentences): boolean {
     const said = ToldLines.said(lines, false, room), all = lines.filter(l => !l.update);

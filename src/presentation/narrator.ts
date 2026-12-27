@@ -24,8 +24,9 @@ import { ToldOnce } from './told-once'; import { FightFates } from './fight-fate
 import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced'; import { LitPlace } from './lit-place';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines';
-import { AskedAbout, type Part } from './asked-about';
-import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
+import { AskedAbout } from './asked-about'; import { HeardAlike } from './heard-alike';
+import { PlaceParagraphs } from './place-paragraphs'; import { MadeOut } from './made-out'; import { FeedbackSights } from './feedback-sights';
+import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
 // One line of what came of a command: someone's words, the telling of what happened, an event that broke in, a
@@ -134,12 +135,13 @@ export class Narrator {
     const all = this.order(GlanceLines.heard(kept, defs, !!screen.dark)
       .filter(l => !changed.includes(FictionalTime.prose(l.text))
       && !echoed.has(Narration.sentence(l.text)) && !toldAs.has(l.id)), defs);
-    const lines = known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all;
+    const lines = HeardAlike.joined(known && told?.moved ? this.recalled(campaign, all, defs) ?? all : all, defs);
     const credited = lines.map(l => ({ ...l, text: this.noticed(campaign, Narrator.def(defs, l.id), l.text) }));
     // What the company is sure of (OR-4913) stands alone, and the leaf names it for every client to mark.
     const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
       .filter(l => certain.has(l.id)).map(l => FictionalTime.prose(l.text));
-    const paragraphs = this.paragraphs(credited, defs, certain, CompanySenses.traps(campaign));
+    const paragraphs = PlaceParagraphs.of(credited, defs, certain,
+      MadeOut.traps(campaign, told && campaign.changed(told.event)));
     const situation = paragraphs.map(p => p.text);
     // What a thing looks like is not told again with it when the place has just said it (a wonder, told as the place).
     const placed = situation.join(' ');
@@ -151,7 +153,7 @@ export class Narrator {
     // "Hereabouts the place has a name, and whoever speaks of it uses it", on every page it taught: both cold players).
     const renamed = new Set((told?.event.perceptions ?? []).filter(p => screen.observed.some(o => o.id === p.id)
       || Narrator.naming.test(p.id)).map(p => FictionalTime.prose(p.text)));
-    const gone = told?.moved ? told.feedback.observations.filter(t => !placed.includes(t)
+    const gone = told?.moved ? FeedbackSights.gone(told.feedback, t => !placed.includes(t)
       && !screen.observed.some(o => FictionalTime.prose(o.text) === t) && !renamed.has(t)) : [];
     const familiar = this.familiar(campaign, screen, known && !!told?.moved);
     const seen = this.presence(screen, this.fought(campaign, told)), presence = seen.lines
@@ -162,13 +164,14 @@ export class Narrator {
     if (wait && presence.includes(wait)) { presence.splice(presence.indexOf(wait), 1); }
     // What has changed is told once: not again when the exchange told it, nor when it is who is here and doing what,
     // nor when it is told with the place as seen on coming and gone since (a sign whose seeing taught what it says).
-    const fresh = changed.filter(c => !echoed.has(Narration.sentence(c)) && !presence.includes(c) && !gone.includes(c));
+    const fresh = changed.filter(c => !echoed.has(Narration.sentence(c)) && !presence.includes(c)
+      && !gone.some(g => g.includes(c)));
     const journey = (told?.event.voiced ?? []).filter(v => v.kind.startsWith('journey')).map(v => Typography.curl(v.text));
     const chapter = told && Undertakings.chapter(campaign, told.event.perceptions);
     // At a glance, three sentences (Mission 21): typed by what each observation is; what came of coming here counts;
     // at the opening only the company's charge, the rest of the place held (see Charge).
     const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? [], exchange?.noted) : [];
-    const first = Charge.first({ campaign, told, screen }, credited, presence, l => this.paragraphs(l, defs)),
+    const first = Charge.first({ campaign, told, screen }, credited, presence, l => PlaceParagraphs.of(l, defs)),
       budget = first?.budget ?? SceneBudget.typed(AskedAbout.marked(campaign, paragraphs), presence, gone, arrival);
     // Something done where the company stands is told alone: the place, said when the company came, is not said again
     // over it, only held for a deliberate look (the owner, 17 November: "we shouldn't redescribe something we've
@@ -177,7 +180,8 @@ export class Narrator {
     const glanced = Charge.held(SceneBudget.glanced(budget, !!told && !told.moved && !!exchange
       && (exchange.lines.length > 0 || exchange.notes.length > 0)), first);
     const leaf = this.set({ ...chapter ? { heading: { kind: 'chapter' as const, title: chapter.title } } : {},
-      situation: [...situation, ...gone], ...gone.length ? { gone } : {}, presence, changed: fresh, glanced,
+      situation: [...situation, ...gone], ...gone.length ? { gone } : {}, presence, glanced,
+      changed: HeardAlike.texts(fresh, screen.observed, defs),
       ...sure.length ? { sure } : {}, ...exchange ? { exchange } : {}, ...shelter ? { shelter } : {},
       ...told?.moved ? { moved: true } : {}, ...journey.length ? { journey } : {},
       ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
@@ -300,30 +304,6 @@ export class Narrator {
       return at.shelter !== 'underground' && at.shelter !== 'elsewhere' && (at.arrived || at.turned);
     }
     return true;
-  }
-  // The lines one installation tells of its own place run on as one paragraph; a feature or a sign stands alone.
-  // Paragraphs, each with its observations as parts and what each is (its facets), for the scene's budget (see
-  // SceneBudget.typed).
-  // What a trap that would hurt the company as it stands says of itself is told whole (asked), never held for a look:
-  // "A wire catches the light low across the way, at the height of an ankle" had been held where "Look closely at the
-  // wire across the way" stood first of the rows, and so had the wall carved all over (OR-12442).
-  private static paragraphs(lines: { id: string; text: string }[], defs: Map<string, Observation>,
-    certain: ReadonlySet<string> = new Set(), traps?: ReadonlyMap<string, boolean>): { text: string; parts: Part[] }[] {
-    const out: { text: string; from: string; parts: Part[] }[] = [];
-    const signs = traps && GlanceLines.signs(lines, defs, traps);
-    for (const line of lines) {
-      const def = Narrator.def(defs, line.id), text = FictionalTime.prose(line.text);
-      const runs = !certain.has(line.id)
-        && (!def?.aspect || def.aspect === 'fixture' || def.aspect === 'weather' || def.aspect === 'ambience');
-      const from = (runs && InstalledBy.of(def)) || '';
-      const prior = out.at(-1);
-      const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},
-        ...def?.aspect ? { aspect: def.aspect } : {},
-        ...signs?.has(line.id) ? { asked: true as const } : {} };
-      if (prior && from && prior.from === from) { prior.text = `${prior.text} ${text}`; prior.parts.push(part); }
-      else { out.push({ text, from, parts: [part] }); }
-    }
-    return out.map(({ text, parts }) => ({ text, parts }));
   }
   // What only someone who brings a capability would notice (tracks, a word in the old script) is credited to the
   // companion who noticed it (a fellow traveller, a recruit of an adventure's, a hireling: see companion in

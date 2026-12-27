@@ -42,7 +42,8 @@ export class Narration {
       if (said.has(who)) { return []; }
       said.add(who);
       const k = all.get(who)!;
-      return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(who)))} ${what}.`))];
+      return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(who)))} ${what}.`,
+        l.run ? { run: l.run } : {}))];
     });
   }
   // A fight won with every one of the other side fallen, all alike, says it once, at its end (FightEnd.felled): "The
@@ -132,7 +133,8 @@ export class Narration {
       || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt)))
       // Its dice the chronicle's alone, said without them as its event says it (bare: see retold), never cut out of its
       // words (OR-5203).
-      .map(l => this.made(l.bare === undefined ? l : this.other(l.bare))));
+      // The fight told in one paragraph (ToldLines.paragraphs), and not a rule's words among it.
+      .map(l => ({ ...this.made(l.bare === undefined ? l : this.other(l.bare)), ...kept(l) ? {} : { run: 'fight' } })));
   }
   // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
   static downed(down: string[]): string {

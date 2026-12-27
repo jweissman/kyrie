@@ -14,11 +14,14 @@ import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import type { Arrival, Glance } from './glance-types';
 import { SceneBudget } from './scene-budget';
+import { HeardAlike } from './heard-alike';
+import { MadeOut, type TrapsTold } from './made-out';
+import type { Told } from './narrator';
 
 type Line = { id: string; text: string };
 // What a place newly lit is told by (LitPlace).
-export interface Lighting { here: string; module: Module; defs: Map<string, Observation>; traps: Map<string, boolean>;
-  recall: CompanyRecall; warns: (def: Observation) => boolean; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'];
+export interface Lighting { here: string; module: Module; defs: Map<string, Observation>; recall: CompanyRecall;
+  traps: TrapsTold; warns: (def: Observation) => boolean; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'];
   // Who is here, in their sentence, where the light has shown the company someone it had not seen.
   who?: string }
 // lived: who the life is of, read whether or not its words are said (Lines.life is what is said).
@@ -62,8 +65,12 @@ export class GlanceLines {
     const waits = this.waiting(screen, defs, [sight?.text, life?.text, ...at.gone ?? []]);
     const news = back ? [...new Set([...at.changed.filter(t => !waits.has(t)),
       ...this.left(campaign, screen, defs)])] : [];
-    const changed = news.map(t => Typography.curl(t))
-      .filter(t => t !== sight?.text && !passing.has(t) && !life?.text.includes(t)).slice(0, 2);
+    // Each sound that the life heard is told in, by itself: joined there with those like it (HeardAlike).
+    const heard = new Set(life?.sounds ? this.sounds(at.kept, defs, back ? at.recall : undefined)
+      .map(l => FictionalTime.prose(l.text)) : []);
+    const left = news.filter(t => !heard.has(t)
+      && ![Typography.curl(t)].some(c => c === sight?.text || passing.has(c) || life?.text.includes(c)));
+    const changed = HeardAlike.texts(left, screen.observed, defs).map(t => Typography.curl(t)).slice(0, 2);
     // What the lines told now name, of someone here or of the place (the taproom a dog lies at the door of).
     const pointed = new Set(screen.observed.flatMap(l => this.named(this.def(defs, l.id)?.text ?? '')));
     const contents = ['first', 'opening'].includes(at.arrival) && !screen.dark && !at.apart?.met
@@ -72,7 +79,8 @@ export class GlanceLines {
     const told = at.spent === undefined ? lines : this.within(screen, lines, at.spent, this.def(defs, life?.id ?? ''));
     // Beside a danger that has just turned on the company, a trap waits for a look (the mill's yard, its captain's axe
     // out: test/small/mill-page-words).
-    const armed = told.sight && !back && !life?.danger ? this.armed(campaign, screen, defs) : [];
+    const armed = told.sight && !back && !life?.danger
+      ? this.armed(screen, defs, MadeOut.traps(campaign, at.delta).harms) : [];
     if (armed.length) { told.sight = { ...told.sight!, text: [told.sight!.text, ...armed].join(' ') }; }
     return { ...told, changed, pointed, ...life?.subject ? { lived: life.subject } : {} };
   }
@@ -134,9 +142,9 @@ export class GlanceLines {
     return { text: this.curl(`You see ${list}.`), subjects: ranked.map(t => t.id) };
   }
   // What a trap that would hurt the company as it stands says of itself, whole, after the place's own sentence: see
-  // Narrator.paragraphs (OR-12442).
-  private static armed(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
-    const signs = this.signs(screen.observed, defs, CompanySenses.traps(campaign));
+  // PlaceParagraphs (OR-12442).
+  private static armed(screen: Screen, defs: Map<string, Observation>, traps: ReadonlyMap<string, boolean>): string[] {
+    const signs = this.signs(screen.observed, defs, traps);
     return screen.observed.filter(o => signs.has(o.id)).map(o => this.curl(FictionalTime.prose(o.text)));
   }
   // The lines here that are such a trap's own sign: neither why a row of it is shut ("It wants a rope.", a feature),
@@ -150,12 +158,11 @@ export class GlanceLines {
     }).map(l => l.id));
   }
   // The reading a place newly lit is told by, where the act told lit it.
-  static lighting(campaign: CampaignView, screen: Screen, told: { feedback: { lit?: true } } | undefined,
-    who?: string): Lighting | undefined {
+  static lighting(campaign: CampaignView, screen: Screen, told: Told | undefined, who?: string): Lighting | undefined {
     if (!told?.feedback.lit) { return undefined; }
     const recall = CompanyRecall.of(campaign), shown = screen.people.some(p => !p.companion && !recall.sighted(p.id));
     return { here: screen.place.id, module: campaign.module, defs: CompanySenses.observations(campaign),
-      traps: CompanySenses.traps(campaign), recall, ...who && shown ? { who } : {},
+      traps: MadeOut.traps(campaign, campaign.changed(told.event)), recall, ...who && shown ? { who } : {},
       warns: Keepers.warns.bind(Keepers, campaign),
       contents: this.contents.bind(this, campaign, screen) };
   }
@@ -278,8 +285,10 @@ export class GlanceLines {
     // look, the north recess marked heard and nothing heard in the prose (cold play 4, CL-48).
     // Every one heard, not the first alone: from s7's long gallery the ossuary's band moving about had been told, and
     // the embalmers' mummy beside it ("a sound you do not like at all") never was, and was drawn out unseen (OR-1951).
-    const sounds = at.kept.filter(l => this.def(at.defs, l.id)?.aspect === 'sound' && fresh(l.text));
-    if (sounds.length) { return { id: sounds[0]!.id, sounds: true, text: sounds.map(l => this.curl(l.text)).join(' ') }; }
+    // Those alike told in one (HeardAlike).
+    const sounds = this.sounds(at.kept, at.defs, first ? undefined : at.recall);
+    if (sounds.length) { return { id: sounds[0]!.id, sounds: true,
+      text: HeardAlike.joined(sounds, at.defs).map(l => this.curl(l.text)).join(' ') }; }
     const stake = people.find(p => p.stake && p.says?.some(fresh));
     if (stake) { return { text: this.curl(stake.says!.find(fresh)!), subject: stake.id }; }
     const busy = first ? people.find(p => p.kind === 'person' && p.activity) : undefined;
@@ -294,6 +303,10 @@ export class GlanceLines {
     if (passing) { return { id: passing.id, text: this.curl(FictionalTime.prose(passing.text)) }; }
     const animal = people.find(p => p.kind === 'animal' && p.says?.length);
     return animal ? { text: this.curl(animal.says![0]!), subject: animal.id } : undefined;
+  }
+  // What is heard here, and come back to (recall), of it what was not heard before.
+  private static sounds(kept: Line[], defs: Map<string, Observation>, recall?: CompanyRecall): Line[] {
+    return kept.filter(l => this.def(defs, l.id)?.aspect === 'sound' && !recall?.read(l.text));
   }
   // New since the company was last here: anything, the first time.
   private static fresh(first: boolean, recall: CompanyRecall, text: string): boolean {

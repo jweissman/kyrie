@@ -74,7 +74,7 @@ export class TerminalScene {
     const lines = ToldLines.said(exchange, whole)
       .filter(l => !unsaid.has(l.text) && !this.heard.said.has(l.text));
     lines.forEach(l => this.heard.said.add(l.text));
-    const happened = lines.map(l => l.kind === 'speech'
+    const happened = ToldLines.paragraphs(lines).map(l => l.kind === 'speech'
       ? TerminalColour.italic(Typography.plain(l.text), this.depth) : Typography.plain(l.text));
     const g = leaf.glance, seen = [g?.came, g?.sight?.text, ...leaf.gone ?? [], g?.life?.text, g?.contents?.text,
       ...g?.changed ?? []]

@@ -40,8 +40,10 @@ export class Words {
   static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   // One's own thing, spoken of again: "the longsword" of "a longsword"; a name of its own as it is ("Aphrodite").
   static definite(name: string): string { return name.replace(/^(a|an|some) /i, 'the '); }
-  // "Bask", "Bask and Mik", "Bask, Mik and Ulf".
-  static listed(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`; }
+  // "Bask", "Bask and Mik", "Bask, Mik and Ulf"; "or" where the sentence denies them all.
+  static listed(xs: string[], by = 'and'): string {
+    return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${by} ${xs.at(-1)}`;
+  }
   // The sky as the hour has it: a sunny sky at night is a clear one ("Night, sunny" over Tatharimlad: play 9).
   static sky(part: string, weather?: string): string { return part === 'night' && weather === 'sunny' ? 'clear' : weather ?? ''; }
   // "Morning, the first day"; the exact hour is there for whoever looks closer.

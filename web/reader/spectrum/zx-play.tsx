@@ -20,6 +20,7 @@ import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
+import { ToldLines } from '../../../src/presentation/told-lines';
 import { SceneTold } from '../../../src/frame/scene-told';
 import { WhereTold } from '../../../src/frame/where-told';
 import { TalkLines, type TalkLine } from '../../../src/frame/talk-lines';
@@ -139,7 +140,7 @@ export class ZxPlay {
       case 'journey': return lines('journey', p.lines);
       case 'came': return lines('journey', [p.text]);
       case 'dark': return lines('dark', [p.text]);
-      case 'happened': return ZxPlay.now(p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })));
+      case 'happened': return ZxPlay.now(ToldLines.paragraphs(p.lines).map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })));
       // How a fight with a danger would go, where no row says it (OR-11906); who and what it is, the roll says (setting).
       case 'life': return [...lines('presence', [p.text], p.sure), ...lines('need', p.fight ? [p.fight] : [])];
       // Who is here is said, as their likenesses say it on the painted page: a store's page had named its keeper nowhere,
