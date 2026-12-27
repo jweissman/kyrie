@@ -41,24 +41,18 @@ describe('the hunter\'s career in a world', () => {
     expect(aims).toEqual(expect.arrayContaining([
       expect.stringMatching(/^Slay Old Brennoch, the dragon of the high country north-west of here/)]));
     expect(aims.filter(a => /^Ask Mik/.test(a))).toEqual([]);
-    // Toward the first step the company knows of (MT-12: about the commission alone, it had led nowhere): the march
-    // on the dragon's side; once it is slain, the march toward Dun Rìerdan, north.
-    const toward = (id: string) => j.campaign.module.objectives?.find(o => o.id === id)?.toward;
-    expect(toward('career__dragon')).toEqual([expect.stringMatching(/^region__edge_(north|west)$/)]);
-    expect(toward('career__dragon_told')).toEqual(['region__edge_north']);
-    // Stood at that march, the aim no longer sends the company there (OR-9581: thorn's gold-follower had gone green,
-    // march, green, march a dozen times): the high country lies beyond it, and nothing leads on to it from the town.
-    const march = toward('career__dragon')![0]!.replace(/^region__/, '');
-    GeneratedWorld.put(j.session, march);
+    // It says where the high country lies, and leads nowhere: no aim of the first country goes toward a march-stone
+    // (OR-6127), but the word of the dragon's death, brought by a company that has been over one. It had led a novice
+    // 490 minutes to the march, and home again.
+    const toward = (j.campaign.module.objectives ?? []).filter(o => [...o.toward ?? [], ...o.route ? [o.route] : []]
+      .some(p => /^region__edge_/.test(p)));
+    expect(toward.map(o => [o.id, o.toward])).toEqual([['career__dragon_told', ['region__edge_north']]]);
+    // Nor does coming to the march change it, or see it through: the dragon lives.
+    GeneratedWorld.put(j.session, 'edge_north');
     await Played.leg(j.session, 'wait');
-    // Led on, and not seen through: the dragon lives (OR-12234).
-    expect((j.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended, c.by]] : []))
-      .toEqual([['career__dragon', 'led-on', 'career__dragon_beyond']]);
-    GeneratedWorld.put(j.session, 's1_green');
-    const held = (PlayerView.observe(j.campaign).objectives ?? []).filter(o => /^career__dragon/.test(o.id));
-    expect(held.map(o => o.id)).toEqual(['career__dragon_beyond']);
-    expect(held[0]!.text).toMatch(/^Slay .*, beyond the march\.$/);
-    expect(toward('career__dragon_beyond')).toBeUndefined();
+    expect((j.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim')).toEqual([]);
+    expect((PlayerView.observe(j.campaign).objectives ?? []).filter(o => /^career__/.test(o.id)).map(o => o.id))
+      .toEqual(['career__dragon']);
   }, 120000);
   it('places one dragon in each world, in the nearest mountain country beyond the first', () => {
     for (const seed of ['a1', 'kite', 'thorn']) {

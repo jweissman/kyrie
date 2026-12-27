@@ -87,14 +87,13 @@ export class Career {
     const home = region.settlements.find(s => s.id === at.home) ?? region.settlements[0];
     if (!home || !RegionUndertown.noticed(region, home)) { return undefined; }
     const d = dragon, price = data.rewards.dragon, dir = `${at.root}/career`;
-    const hunt = this.way(region, d.at), seat = WorldShape.seat('dun_ri'), city = seat && this.way(region, seat);
-    const ways: Record<string, string> = { ...hunt ? { hunt } : {}, ...city ? { city } : {} };
+    const seat = WorldShape.seat('dun_ri'), city = seat && this.way(region, seat);
+    const ways: Record<string, string> = city ? { city } : {};
     const said = `By the Rì's hand: whoever slays ${d.name}, the dragon of the high country ${d.bearing} of here, and `
       + `brings word of it to the royal game-warden at Dun Rìerdan, shall be knighted and paid ${price} crowns.`;
     this.module(at.files, dir, ['commission', { name: d.name, bearing: d.bearing,
-      price: String(price), said, ...ways.hunt ? { hunt: 'hunt', huntward: ' toward hunt' } : { huntward: '' },
-      ...ways.city ? { city: 'city', cityward: ' toward city' } : { cityward: '' } }],
-    { ...this.roles(['green', 'notice', ...Object.keys(ways)], { green: 'place', hunt: 'place', city: 'place' }),
+      price: String(price), said, ...ways.city ? { city: 'city', cityward: ' toward city' } : { cityward: '' } }],
+    { ...this.roles(['green', 'notice', ...Object.keys(ways)], { green: 'place', city: 'place' }),
       exports: { commission: 'commission', slain: 'slain', knighted: 'knighted', paid: 'paid' } });
     return { id: this.id, bundle: `${dir}/module.json`, imports: { party: 'region.party',
       green: `region.${this.posted(home.id)}`,

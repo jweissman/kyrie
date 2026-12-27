@@ -3007,6 +3007,10 @@
     "test/small/every-danger-said.test.ts": 1200,
     "test/small/left-company.test.ts": 1550,
     "test/small/first-hour-lines.test.ts": 490,
-    "test/mint-rooms.test.ts": 6970
+    "test/mint-rooms.test.ts": 6970,
+    "test/small/snare-told.test.ts": 700,
+    "test/small/career-within-march.test.ts": 780,
+    "test/small/quality-verbs.test.ts": 600,
+    "test/small/aim-nowhere.test.ts": 750
   }
 }

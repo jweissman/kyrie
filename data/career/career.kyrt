@@ -1,19 +1,12 @@
 # career: the hunter's career in a generated world (CR-01; src/world/career.ts places it): three modules, written whole
 // The Rì's commission, beneath the first town's notice; the world's one named dragon in its den; the royal game-warden
 // at Dun Rìerdan. {name} is the dragon's, {bearing} where its high country lies, {price} the Rì's price, {said} the
-// proclamation; {hunt} and {city} the marches toward the dragon and the city, where the first country has them.
+// proclamation; {city} the march toward the city, where the first country has one.
 --- commission
 Module career "The Rì's commission" {
   Entity party: group "You".
   Place green "the green" is room.
   Entity notice: fact "The town's notice".
---- commission hunt 1 if hunt
-  Place hunt "the march" is room.
-  // Stood at the march on the dragon's side, the company has gone as far as the first country leads it: the high
-  // country lies beyond, in a country not yet drawn (OR-9581: led back out to the march from the green each time,
-  // thorn's company had gone back and forth a dozen times).
-  Rule marched_out when been(party, hunt) and not marched(party) { Assert marched(party). }
-  Objective dragon_beyond when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and marched(party) until knows(party, slain) "Slay {name}, beyond the march.".
 --- commission city 1 if city
   Place city "the march" is room.
 --- commission facts
@@ -25,7 +18,6 @@ Module career "The Rì's commission" {
   // jobs opens, which leads with them (test/decision-frame); and never by a commoner (station.kyr's lowly), who is not
   // the Rì's to commission until vouched for.
   Relation passed(group) private.
-  Relation marched(group) private.
   Rule passed_by when knows(party, notice) and not at(party, green) and not passed(party) { Assert passed(party). }
   Action read_commission(actor: group, site: place) "Search under the notices for the Rì's commission" {
     Requires able(actor) and at(actor, site) and at(actor, green) and knows(actor, notice) and passed(actor) and not knows(actor, commission)
@@ -34,11 +26,11 @@ Module career "The Rì's commission" {
     Result "Under the town's notices, a sheet under the Rì's seal. {said}".
     Otherwise "You find only the papers already posted.".
   }
-  // The aim, toward the first step the company knows of each half of it (MT-12): the march on the dragon's side until
-  // it is slain, then the march toward Dun Rìerdan; the lair and the warden are in countries not yet drawn.
-  // Its end is the dragon's, on either side of the march: come to there, the one aim is led on to the other, and not
-  // seen through (OR-12234).
-  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid) and not marched(party) until knows(party, slain){!huntward} "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
+  // The aim says where the high country lies, and leads nowhere: the lair is in a country not yet drawn, and nothing in
+  // the first country leads a life over a march (OR-6127). It had led to the march-stone on that side, a novice's first
+  // day: a1's warrior walked 490 minutes to it across five hexes, and home again, with nothing met and nothing done.
+  // The beast dead, the company has been over the march, and the way is to the city's.
+  Objective dragon when knows(party, commission) and not knows(party, slain) and not knows(party, paid) until knows(party, slain) "Slay {name}, the dragon of the high country {bearing} of here, and bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Objective dragon_told when knows(party, slain) and not knows(party, paid){!cityward} "{name} is dead. Bring word of it to the royal game-warden at Dun Rìerdan: knighthood and {price} crowns.".
   Goal false.
 }
