@@ -77,7 +77,7 @@ describe('Character › Two lives of one country', () => {
     thief.s.campaign.forced = undefined;
     expect(thief.holds('grateful', 'region__s1_traveller', 'party')).toBe(true);
     for (const life of [thief, mage]) { await life.leaves(); }
-    expect([thief.offers('show_wrong('), mage.offers('show_wrong(')]).toEqual([['Show the scratched lock to Finnan'], []]);
+    expect([thief.offers('show_wrong('), mage.offers('show_wrong(')]).toEqual([['Tell Finnan the lock has been picked at'], []]);
     expect(await thief.does('show_wrong(')).toContain('Tonight’s bed is paid for.');
     expect(thief.holds('warmTo', 'region__s1_innkeeper', 'party')).toBe(true);
   }, 120000);
@@ -91,7 +91,7 @@ describe('Character › Two lives of one country', () => {
     expect([thief.sold(), mage.sold()]).toEqual([false, true]);
     await thief.does('carry_water(');
     expect([refuses(thief), thief.sold()]).toEqual([false, true]);
-    expect(mage.offers('show_wrong(')).toEqual(['Point out the wrong jar to Levan']);
+    expect(mage.offers('show_wrong(')).toEqual(['Tell Levan a jar is marked wrong']);
   }, 120000);
   it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
     for (const life of [thief, mage]) { await life.to('shrine'); }

@@ -93,7 +93,7 @@ describe.each([
   it('is led to at nightfall, offered by them and costs what was said', async () => {
     const o = await Outing.start(town(lets), ['roles', 'care', 'needs', 'services', 'belongings']);
     if (given) {
-      await o.play('^Show the rotten door-bar to Aiden');
+      await o.play('^Tell Aiden the door-bar is rotten');
       expect(o.last.told).toContain("Tonight's bed is paid for.");
     }
     await o.play('To the market', 'To the shrine', 'To the market', '=21:30');

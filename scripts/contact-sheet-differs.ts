@@ -26,7 +26,7 @@ export class SheetDiffers {
       ['innkeeper', 'Finnan, of the scratched lock', /^(Talk to Finnan|Finnan: )/],
       ['bound', 'Finnan answered', /^Say you are going up to the old stones/],
       ['alone', 'Finnan answered again', /^Say you go better alone/],
-      ['shown', 'The lock shown', /^Show the scratched lock to/]] },
+      ['shown', 'The lock shown', /^Tell Finnan the lock/]] },
     { id: 'thief-store', caption: 'The thief on the landing', life: this.thief, to: 'green', presses: [
       ['in', 'Into the store, which will not serve him', /^exit:region__s1_shop$/],
       ['refused', 'Levan, asked', /^(Talk to Levan|Levan: )/],
@@ -36,7 +36,7 @@ export class SheetDiffers {
     { id: 'mage-store', caption: 'The mage on the landing', life: this.mage, to: 'green', presses: [
       ['in', 'Into the store, open to her', /^exit:region__s1_shop$/],
       ['served', 'Levan, to whom she is good custom', /^(Talk to Levan|Levan: )/],
-      ['jar', 'The wrong jar, pointed out', /^Point out the wrong jar to/]] },
+      ['jar', 'The wrong jar, pointed out', /^Tell \w+ a jar is marked wrong/]] },
     { id: 'mage-shrine', caption: 'The mage on the landing', life: this.mage, to: 'green', presses: [
       ['in', 'Into the shrine', /^exit:region__s1_shrine$/],
       ['letter', 'Samwise, given the letter', /^(Talk to Samwise|Samwise: |Give Samwise)/],

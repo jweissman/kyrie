@@ -47,7 +47,7 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
   Scenario: A calling notices what others do not, and is the better for it (OR-11385)
     Spec: test/small/noticed-by-a-calling.test.ts
     In: what a calling notices
-    Test: is one thing wrong in one kind of house, shown to its keeper for what that house gives
+    Test: is one thing wrong in one kind of house, told to its keeper for what that house gives
 
   Scenario: Somebody will not deal with a company for what it is, and says why, and can be brought round (OR-11386)
     Spec: test/cold-houses.test.ts
@@ -84,3 +84,15 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/features/character/standing-starts.pin.test.ts
     In: Character › Two lives of one country
     Test: in the first of the deep: the robbers' captain is given the sign by the one, and fears the other
+
+  @OR-12765 @P2 @defect
+  Scenario: A row offered to a trained eye says what is wrong, before anybody is told of it
+    Wanted: "Point out the bad hides to Ziven", with no hides told of on any page before it: the row named the thing as if
+      it had been seen, and what was wrong with it was told only once it was pressed | careful-reader-v3-13, P59, 27
+      December
+    Spec: test/small/noticed-by-a-calling.test.ts
+    In: what a calling notices
+    Test: is one thing wrong in one kind of house, told to its keeper for what that house gives
+    Status: closed (27 Dec, cold13-1227): the row tells the keeper the thing itself ("Tell Ziven the hides have gone bad",
+      "Tell Finnan the door-bar is rotten"), in each of the six houses. "Ask what the matter is" is OR-12770
+    When: M22-beta, World
