@@ -105,7 +105,7 @@ export class ZxScreen {
   }
   private static Keyed({ parts, kept }: { parts: ZxParts; kept: { by?: string; page: number } }) {
     const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
-    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = useState<string>();
+    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = ZxSaid.use(parts);
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => ZxScreen.opens(parts, per, kept));
