@@ -3,7 +3,6 @@ import type { Names } from './known-names';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Change, ModuleWriter, ObservationText } from 'kyr-lang';
 import { CombatPresenter } from './combat-presenter';
-import { CombatProjection } from '../combat-projection';
 import { Spoken } from './spoken';
 import { VisitedPlaces } from './visited-places';
 import { Fought } from './fought';
@@ -21,8 +20,7 @@ export class Chronicle {
     const entries: ChronicleEntry[] = [];
     const at = new Map(Beginnings.of(campaign.module));
     // Drawn as fighters only the creatures some fight of the log names (see Fought).
-    const names = CombatProjection.told(campaign.catalog, Fought.of(campaign, campaign.history),
-      campaign.readout.partyIds);
+    const names = Fought.told(campaign, campaign.history);
     const deadlines = campaign.installations.filter(m => m.deadline !== undefined);
     let previous = 0;
     const perceived = new Set<string>();

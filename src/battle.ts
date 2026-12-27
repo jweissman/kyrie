@@ -362,7 +362,7 @@ export class Battle {
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = BattleRoll.initiative(living, this.expressions, this.draws,
-      { round: this.rounds, opening: this.opening });
+      { round: this.rounds, opening: this.opening, made: !!this.active });
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);
