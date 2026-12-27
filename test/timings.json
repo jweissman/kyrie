@@ -3046,6 +3046,8 @@
     "test/small/one-light.test.ts": 3300,
     "test/small/one-unread.test.ts": 1300,
     "test/small/kept-off.test.ts": 2300,
-    "test/small/bane-taken.test.ts": 1700
+    "test/small/bane-taken.test.ts": 1700,
+    "test/small/hands-dear.test.ts": 2300,
+    "test/small/hazard-not-first.test.ts": 1300
   }
 }

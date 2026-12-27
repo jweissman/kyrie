@@ -59,7 +59,12 @@ export class Outmatched {
   }
   // Why the help leads, and whom to ask: before one goes in alone (before), for a fight beyond them, or one
   // that would go better for it: never that a fight is beyond them whose own row says they would likely win it.
-  static need(campaign: CampaignView, { why: for_, hand }: Recourse): string {
+  // With nobody to be had for the coin they have, whoever would go for more, where they are, and their price.
+  static need(campaign: CampaignView, { why: for_, hand, dear }: Recourse): string {
+    if (dear) {
+      return `Your aim's fight is beyond you alone. ${this.called(campaign, dear.who)}, at `
+        + `${CompanySenses.label(campaign, dear.at)}, would go with you for ${dear.hire} coin: more than you have.`;
+    }
     const alone = Recourses.alone(campaign), why = for_ === 'before' ? 'Before you go in alone,'
       : for_ === 'better' ? `Your aim's fight would go better with ${alone ? 'someone' : 'one more'} beside you:`
       : `Your aim's fight is beyond ${alone ? 'you alone' : 'the company as it is'}:`;

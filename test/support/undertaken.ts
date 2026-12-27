@@ -1,6 +1,7 @@
 import type { Call, Predicate } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
 import { AimAdvances } from '../../src/presentation/aim-advances';
+import { AimAgain } from '../../src/presentation/aim-again';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { AimLed } from '../../src/presentation/aim-led';
@@ -136,7 +137,7 @@ export class Undertaken {
   // once it does not).
   private aside(): Given | undefined {
     const c = this.session.campaign, { aside = [], waited = {} } = c.following ?? {};
-    const id = aside.find(x => this.own(x) && AimAside.waits(c, x, waited[x]));
+    const id = aside.find(x => this.own(x) && AimAgain.waits(c, x, waited[x]));
     return id ? { kept: 'bar', by: 'set aside, and still waiting on what it waited on' } : undefined;
   }
   private why(g: Glanced, followed: string | undefined): string {

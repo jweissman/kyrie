@@ -217,7 +217,14 @@ export class AimMeanwhile {
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
       : AimGrown.led(told.acts, step, said);
   }
-  private static look(said: string, town: string): string { return `${said} Look for either at ${town}.`; }
+  // Out of the town, the way home, for more hands, or for paid work (HandsSought).
+  static homeward(aim: AimCase, told: Said, what: string): Said | undefined {
+    const home = this.home(aim), said = told.continuance?.said;
+    return home && said ? { ...told, ...this.sent(aim, told, home.step, this.look(said, home.name, what)) } : undefined;
+  }
+  private static look(said: string, town: string, what = 'either'): string {
+    return `${said} Look for ${what} at ${town}.`;
+  }
   // What there is to do here before any way from it, and last the ways that ask first, being a risk: over a pot of
   // coins at the head of the ore pass, s4's mage was led down it feet first, to what lay in wait, and died of it.
   private static first(acts: readonly Promoted[]): Promoted[] {

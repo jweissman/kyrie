@@ -42,8 +42,9 @@ export class FourWhys {
     return asks ? `${asks.seller} asks ${asks.price} for ${asks.kind}` : 'no coin to ask anybody with';
   }
   private static met({ act }: Recourse): string { return act ? `met by ${act}` : 'nothing on offer meets it'; }
-  private static asked({ hand }: Recourse): string {
-    return hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}` : 'nobody known of to ask along';
+  private static asked({ hand, dear }: Recourse): string {
+    return hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}`
+      : dear ? `${dear.who}, at ${dear.at}, asks ${dear.hire} coin, more than there is` : 'nobody known of to ask along';
   }
   private static line(r: RowWhy): string {
     return `${r.led ? '+' : '-'} ${r.label} [${r.duty}${r.why ? `: ${r.why}` : ''}] ${r.said}`
