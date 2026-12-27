@@ -49,10 +49,13 @@ export class FourSeats {
     return { ...at, four: [...at.four, ...others] };
   }
   // The four are so many as the page has room for, the others put off; and the rest is every other row of the place.
+  // The last are put off, but where whoever has something new to say is one of them (RestingPage.word): then the last
+  // that may give their places.
   static cut(at: Seats, page: RestingPage): Seats {
-    const { four } = at, { room } = page;
-    return { ...at, four: four.slice(0, room), bumped: four.slice(room), kept: PlaceRest.kept(page, four),
-      promoted: Math.min(room, at.promoted) };
+    const { four } = at, { room, word } = page, last = four.slice(room), may = four.filter(c => !page.stays(c));
+    const put = word && last.includes(word) && may.length >= last.length ? may.slice(-last.length) : last;
+    return { ...at, four: four.filter(c => !put.includes(c)), bumped: put, kept: PlaceRest.kept(page, four),
+      promoted: Math.min(room, at.promoted, put[0] ? four.indexOf(put[0]) : room) };
   }
   // The aim's next step among the four (doc/design/menu-items.md rule 4: "the urgent first, then the aim's next step"):
   // with the rest a lens away and no page turned on to it, a row of the rest that bears the aim's gold, where none of
@@ -63,10 +66,10 @@ export class FourSeats {
     if (!page.lensed || (came && page.golden(came)) || room < 1 || at.four.some(c => page.golden(c))) { return at; }
     const step = [...at.bumped, ...at.kept.filter(c => !PlaceRest.apart(c))].find(c => page.golden(c));
     if (!step) { return at; }
-    const keep = at.four.slice(0, room - 1);
-    return { ...at, four: [...keep, step],
-      bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== step)],
-      kept: at.kept.filter(c => c !== step), promoted: Math.min(keep.length, at.promoted) };
+    const put = at.four.length < room ? room : Math.max(0, at.four.findLastIndex(c => c !== page.word));
+    return { ...at, four: [...at.four.filter((_, i) => i !== put), step],
+      bumped: [...at.four.slice(put, put + 1), ...at.bumped.filter(c => c !== step)],
+      kept: at.kept.filter(c => c !== step), promoted: Math.min(put, at.four.length, at.promoted) };
   }
   // What pulls next once an aim is seen through (Pulled).
   static next(at: Seats, page: RestingPage): Seats {
@@ -76,7 +79,7 @@ export class FourSeats {
   // The whole way out beside the one step back, where the rest is a lens away (OnwardRows.out).
   static out(at: Seats, page: RestingPage): Seats {
     return !page.lensed || page.out === page.came?.command ? at
-      : { ...at, ...OnwardRows.out(at, page.out, c => page.golden(c)) };
+      : { ...at, ...OnwardRows.out(at, page.out, c => page.golden(c) || c === page.word) };
   }
   // Whoever here means the company harm (DangerRows), over every claim but the aim's.
   static danger(at: Seats, page: RestingPage): Seats {
