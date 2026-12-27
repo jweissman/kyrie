@@ -1,5 +1,6 @@
 import type { Leaf, ExchangeLine } from './narrator';
 import type { CampaignEvent } from '../record';
+import type { Note } from './noted';
 import { Sentences } from './sentences';
 
 // What a scene tells at a glance, held to a budget (Mission 21: "a three-sentence initial narration budget, including
@@ -121,12 +122,20 @@ export class SceneBudget {
   // Nor a question someone puts there and then, which the company's answers are offered under (RuleWords.parted); nor
   // the words of what stops it there, to be answered first (a warning's: the king's rising in his barrow had been held
   // behind the two sentences of what his level was for).
-  static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[]):
+  static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[], noted?: readonly Note[]):
     { text: string; kind: string; update?: true }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
-    return lines.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
+    return this.first(lines, noted).filter(l => l.kind !== 'roll' && l.kind !== 'fight')
       .map(l => l.asks || l.halts || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
         ? { ...l, kind: 'change' } : l);
+  }
+  // First, since the first is told whatever, what somebody there says that gives the company something to take up
+  // (noted: an aim it is offered): "'Here,' says Payn Sallow, from a niche in the wall. 'My leg is broken'" had been
+  // held behind the ground scuffed on the way on, and the page asked him along, of whom it had told nothing (OR-12441).
+  private static first(lines: readonly ExchangeLine[], noted?: readonly Note[]): readonly ExchangeLine[] {
+    if (!noted?.some(n => n.kind === 'offered')) { return lines; }
+    const calls = new Set(lines.filter(l => l.kind === 'speech' && !!l.source?.startsWith('rule:')));
+    return [...calls, ...lines.filter(l => !calls.has(l))];
   }
   // How many sentences what came of coming here has told, for the glance's own lines to give way to
   // (GlanceLines.within).

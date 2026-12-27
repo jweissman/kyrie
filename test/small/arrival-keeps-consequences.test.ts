@@ -21,6 +21,18 @@ it('tells the ration eaten on arriving, and holds the rest of the arrival as bef
   const update = { ...eaten, text: 'You gain 4 coin.', update: true as const };
   expect(SceneBudget.arriving({}, [update])[0]!.kind).toBe('event');
 });
+// Nor what somebody there says as the company comes that gives it something to take up (OR-12441, the foot of a stair
+// in nuvabefu): the delver's call from his niche had given way to the ground scuffed on two ways on.
+it('tells the call that offers an aim before the signs seen on the way in', () => {
+  const scuffed: ExchangeLine = { text: 'The ground is scuffed. Nothing there makes a sound.', kind: 'event',
+    source: 'rule:temper' };
+  const call: ExchangeLine = { text: '‘Here,’ says Payn Sallow, from a niche. ‘My leg is broken.’', kind: 'speech',
+    source: 'rule:found_him' };
+  const unsaid = (noted: { kind: 'offered' | 'learned'; text: string }[]) => SceneBudget.typed(
+    [{ parts: [{ text: 'The stair comes down into a hall.' }] }], [], [], SceneBudget.arriving({}, [scuffed, call], noted)).unsaid;
+  expect(unsaid([{ kind: 'offered', text: 'Get Payn Sallow up.' }])).toEqual([scuffed.text]);
+  expect(unsaid([{ kind: 'learned', text: 'Level 2' }])).toEqual([call.text]);
+});
 // Nor the words of what stops the company there, to be answered before anything else: the king's rising in his barrow,
 // come to in the dark, had been held behind what his level was for, told as the step's own words (24 December).
 describe('a warning on arriving', () => {

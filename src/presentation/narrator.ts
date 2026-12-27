@@ -23,7 +23,8 @@ import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-
 import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced'; import { LitPlace } from './lit-place';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
-import { GlanceLines } from './glance-lines'; import { AskedAbout } from './asked-about';
+import { GlanceLines } from './glance-lines';
+import { AskedAbout, type Part } from './asked-about';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
@@ -137,7 +138,8 @@ export class Narrator {
     // What the company is sure of (OR-4913) stands alone, and the leaf names it for every client to mark.
     const certain = new Set(screen.observed.filter(o => o.sure).map(o => o.id)), sure = credited
       .filter(l => certain.has(l.id)).map(l => FictionalTime.prose(l.text));
-    const paragraphs = this.paragraphs(credited, defs, certain), situation = paragraphs.map(p => p.text);
+    const paragraphs = this.paragraphs(credited, defs, certain, CompanySenses.traps(campaign));
+    const situation = paragraphs.map(p => p.text);
     // What a thing looks like is not told again with it when the place has just said it (a wonder, told as the place).
     const placed = situation.join(' ');
     // What was seen on coming here and is gone by the time the page is drawn (a word chalked on a gate, whose seeing
@@ -164,7 +166,7 @@ export class Narrator {
     const chapter = told && Undertakings.chapter(campaign, told.event.perceptions);
     // At a glance, three sentences (Mission 21): typed by what each observation is; what came of coming here counts;
     // at the opening only the company's charge, the rest of the place held (see Charge).
-    const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? []) : [];
+    const arrival = told?.moved ? SceneBudget.arriving(told.event, exchange?.lines ?? [], exchange?.noted) : [];
     const first = Charge.first({ campaign, told, screen }, credited, presence, l => this.paragraphs(l, defs)),
       budget = first?.budget ?? SceneBudget.typed(AskedAbout.marked(campaign, paragraphs), presence, gone, arrival);
     // Something done where the company stands is told alone: the place, said when the company came, is not said again
@@ -301,10 +303,12 @@ export class Narrator {
   // The lines one installation tells of its own place run on as one paragraph; a feature or a sign stands alone.
   // Paragraphs, each with its observations as parts and what each is (its facets), for the scene's budget (see
   // SceneBudget.typed).
+  // What a trap that would hurt the company as it stands says of itself is told whole (asked), never held for a look:
+  // "A wire catches the light low across the way, at the height of an ankle" had been held where "Look closely at the
+  // wire across the way" stood first of the rows, and so had the wall carved all over (OR-12442).
   private static paragraphs(lines: { id: string; text: string }[], defs: Map<string, Observation>,
-    certain: ReadonlySet<string> = new Set()): { text: string; parts: { text: string; teaches?: string;
-    aspect?: string }[] }[] {
-    const out: { text: string; from: string; parts: { text: string; teaches?: string; aspect?: string }[] }[] = [];
+    certain: ReadonlySet<string> = new Set(), traps?: ReadonlyMap<string, boolean>): { text: string; parts: Part[] }[] {
+    const out: { text: string; from: string; parts: Part[] }[] = [];
     for (const line of lines) {
       const def = Narrator.def(defs, line.id), text = FictionalTime.prose(line.text);
       const runs = !certain.has(line.id)
@@ -312,7 +316,8 @@ export class Narrator {
       const from = (runs && InstalledBy.of(def)) || '';
       const prior = out.at(-1);
       const part = { text, ...def?.teaches ? { teaches: def.teaches } : {},
-        ...def?.aspect ? { aspect: def.aspect } : {} };
+        ...def?.aspect ? { aspect: def.aspect } : {},
+        ...def?.about && traps?.get(def.about) ? { asked: true as const } : {} };
       if (prior && from && prior.from === from) { prior.text = `${prior.text} ${text}`; prior.parts.push(part); }
       else { out.push({ text, from, parts: [part] }); }
     }
