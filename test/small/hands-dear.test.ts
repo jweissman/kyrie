@@ -64,14 +64,13 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
   }, 60000);
   // With no other work in hand, a place of the town not yet been to, and from outside the town the way home: never on
   // into more of the fight's own site, though nothing but the troll is beyond one alone there.
-  it('is said to want more hands where nobody is known who would go', async () => {
-    const t = await start(row(12).replace('Initially Assert willing(hob, party).', '')), read = [page(t)], ways = [t.glance.following];
-    const none = 'Your aim\'s fight is beyond you alone: more hands, or more seasoning, first.';
-    const about = `${none} Look about Holm for either.`, home = `${none} Look for either at Holm.`;
+  it('leads home for paid work where there is no other work in hand, and never on into the fight\'s own site', async () => {
+    const t = await start(row(12)), read = [page(t)], ways = [t.glance.following];
+    const about = `${dear} Look about Holm for paid work.`, home = `${dear} Look for paid work at Holm.`;
     for (const step of ['mill_door,t__mill', 'mill_door,t__green', 'lane,t__mouth', 'way_in,t__adit', 'way_in,t__mouth']) {
       await t.perform(`go(t__${step})`); read.push(page(t)); ways.push(t.glance.following);
     }
-    expect(read).toEqual([[['To the mill'], about], [[], none], [[], none], [['Enter Holm'], home],
+    expect(read).toEqual([[['To the mill'], about], [[], dear], [[], dear], [['Enter Holm'], home],
       [['To the adit mouth'], home], [['Enter Holm'], home]]);
     // The way on in is on the page still, and is none of the aim's own ways beside the way home.
     expect(t.screen.exits.map(e => e.destination.name)).toContain('the adit');
@@ -84,12 +83,11 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
       .replace('Passage way_in', `Place ford "the ford" is room outdoors.
   Passage track "the track" is path between ford and mouth.
   Passage way_in`)), help = 'Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.';
-    for (const step of ['lane,t__ford', 'track,t__mouth', 'way_in,t__adit']) { await t.perform(`go(t__${step})`); }
+    for (const step of ['lane,t__ford', 'track,t__mouth']) { await t.perform(`go(t__${step})`); }
     t.journey.coin(12); t.look();
     const read = [page(t)];
-    for (const step of ['way_in,t__mouth', 'track,t__ford', 'lane,t__green']) { await t.perform(`go(t__${step})`); read.push(page(t)); }
-    expect(read).toEqual([[['Out to the ford'], help], [['Out to the ford'], help], [['Enter Holm'], help],
-      [['Talk to Hob'], help]]);
+    for (const step of ['track,t__ford', 'lane,t__green']) { await t.perform(`go(t__${step})`); read.push(page(t)); }
+    expect(read).toEqual([[['Out to the ford'], help], [['Enter Holm'], help], [['Talk to Hob'], help]]);
   }, 60000);
   // As it is of a fight they would likely win: led to, though they could fall in it.
   it('leads on to one that is not beyond them', async () => {

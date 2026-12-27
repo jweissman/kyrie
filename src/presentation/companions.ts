@@ -4,6 +4,7 @@ import { FullReading } from './full-reading';
 import { PresenterNode } from './presenter-graph';
 import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
 
+interface Among { possible: Set<string>; dear: string[] }
 // Who could join the company (the owner, 11 November: companionship its own facet, grounded in a real recruitment,
 // never in mere friendliness): someone willing to come now, or someone with something to be asked of them whose
 // answer makes them willing (the inn's traveller, "Ask whether she would come along"). Read from what the world would
@@ -14,31 +15,27 @@ export class Companions {
   // had been marked as one who might join, and no row asked them, the company short of their price). And no one, while
   // it is as many as it can be (OR-10900): on owner10 the gold had gone to and fro between the aim and a man at the inn
   // who would have come, and whom a company of four could not ask.
-  static possible(campaign: CampaignView): Set<string> {
-    const actor = campaign.playerActor, world = campaign.world;
-    if (!actor || FullReading.full(campaign) || !world.relates('willing')) { return new Set(); }
-    return this.seen.of(world, actor);
-  }
+  static possible(campaign: CampaignView): Set<string> { return this.among(campaign)?.possible ?? new Set(); }
   // Those who would come, but for more than the company has.
-  static dear(campaign: CampaignView): string[] {
+  static dear(campaign: CampaignView): string[] { return this.among(campaign)?.dear ?? []; }
+  private static among(campaign: CampaignView): Among | undefined {
     const actor = campaign.playerActor, world = campaign.world;
-    if (!actor || !world.relates('willing')) { return []; }
-    const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
-    return world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
-      .filter(w => !ours.has(w) && !CompanySenses.affordable(world, actor, w) && world.test(ModuleWriter.call('able', w)));
+    return !actor || FullReading.full(campaign) || !world.relates('willing') ? undefined : this.seen.of(world, actor);
   }
   // An unrelated turn leaves the answer alone. A changed price, purse, roster or condition of asking can change it.
-  private static readonly seen = new PresenterNode<string, Set<string>>('companions', {
+  private static readonly seen = new PresenterNode<string, Among>('companions', {
     read: Companions.read,
   });
-  private static read(world: World, actor: string): Set<string> {
+  private static read(world: World, actor: string): Among {
     const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
-    // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now,
-    // for the answer sets the terms.
-    const willing = world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
-      .filter(w => CompanySenses.affordable(world, actor, w));
+    // The willing at a price the company can pay, or more; one whose answer is still to be asked, whatever their price
+    // now, for the answer sets the terms.
+    const { willing = [], dear = [] } = Object.groupBy(world.related('willing').filter(r => r.args[1] === actor)
+      .map(r => r.args[0]!), w => CompanySenses.affordable(world, actor, w) ? 'willing' : 'dear');
     const asked = Companions.speakers(world).filter(o => Companions.askable(world, o, actor)).map(o => o.speaker!);
-    return new Set([...willing, ...asked].filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
+    const [possible, more] = [[...willing, ...asked], dear]
+      .map(all => all.filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
+    return { possible: new Set(possible), dear: more! };
   }
   // Whether such a topic could be asked now, were the company where they are: its author's condition, and not said
   // already (the aspect-truth spec, 19 November: a traveller whose asking was barred, "when false", had lit the way

@@ -52,7 +52,7 @@ export class AimAside {
     const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
     return met ? { room: met.id,
       said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.held(campaign, met.id, met.keeper))}` }
-      : this.room(campaign, { rooms, here: screen.place.id }, names) 
+      : this.room(campaign, { rooms, here: screen.place.id }, names)
         ?? HandsSought.dear({ campaign }, screen.place.id, lead!);
   }
   // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
@@ -296,7 +296,8 @@ export class AimAside {
   }
   private static helping(campaign: CampaignView, stand: Stand, near: boolean): { who: string; at: string } | undefined {
     const here = stand.here, needed = Outmatched.needed(campaign, here).help, o = Undertakings.followed(campaign);
-    if (!near || (needed && o && Outmatched.over(campaign, o))) {
+    // For a fight beyond one alone, from wherever they are to be come to; at hand only, where the aim waits besides.
+    if (!near || (needed && o && Outmatched.over(campaign, o) && !this.kept(campaign, here))) {
       return needed && HandsSought.reached({ campaign }, here, needed.at) ? needed : undefined;
     }
     const help = needed ?? (this.of(campaign, { place: { id: here } }, false) && Outmatched.helper(campaign));

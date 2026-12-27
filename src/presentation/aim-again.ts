@@ -6,6 +6,7 @@ import type { AimCase } from './aim-case';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { HandsSought } from './hands-sought';
 import { HeldLead } from './held-lead';
 import { Itineraries } from './itinerary';
 import { Knowing } from './knowing';
@@ -23,20 +24,22 @@ type Waited = NonNullable<NonNullable<AimCase['campaign']['following']>['waited'
 // What it waited on is reckoned where the page said so, wherever the company now stands (AimAside.kept), of the company
 // as it is now: standing in the taproom, the barrow's crown had seemed to wait on nothing.
 export class AimAgain {
-  // What the aim followed waits on as it is set aside, from here, how many the company were, and whether there was
-  // nobody to take along for their coin; none where it stands open. And whether one set aside waits on it still:
-  // not once there is somebody (hired).
+  // What the aim followed waits on as it is set aside, from here, how many the company were, and whether whoever would
+  // go asked more than they had (HandsSought.dear); none where it stands open. And whether one set aside waits on it
+  // still: not once there is the coin (hired).
   static waited(campaign: AimCase['campaign']): Waited | undefined {
     const from = Knowing.here(campaign);
-    return from && AimAside.kept(campaign, from) ? { from, hands: campaign.readout.partyIds.length,
-      ...Outmatched.helper(campaign) ? {} : { nobody: true } } : undefined;
+    if (!from || !AimAside.kept(campaign, from)) { return undefined; }
+    const lead = AimLeading.at(campaign, { place: { id: from } });
+    return { from, hands: campaign.readout.partyIds.length,
+      ...lead && HandsSought.dear({ campaign }, from, lead) ? { dear: true } : {} };
   }
   static waits(campaign: AimCase['campaign'], id: string, was: Waited | undefined): boolean {
     return !!was && !!AimAside.kept(Undertakings.as(campaign, id), was.from) && !this.hired(campaign, id, was);
   }
-  // Whoever would go along for it now, there having been nobody when it was set aside: the coin earned since.
+  // Whoever would go along for it now, having asked more than they had when it was set aside: the coin earned since.
   static hired(campaign: AimCase['campaign'], id: string, was: Waited): { who: string; at: string } | undefined {
-    const as = Undertakings.as(campaign, id), here = was.nobody && Knowing.here(campaign);
+    const as = Undertakings.as(campaign, id), here = was.dear && Knowing.here(campaign);
     return here ? AimAside.help(as, AimLeading.stand(as, { place: { id: here } })) : undefined;
   }
   // The one last set aside that waits no longer and has a step to take now, before the step of the aim followed
