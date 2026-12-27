@@ -177,8 +177,8 @@ it among its four: "To Falkor's herb-shop, to sell the aquamarine", 125 coin. On
   does not hold it off. Nor is it shown for a thing that an aim held asks after, somebody's own thing, or one worth
   under 3 coin to a dealer.
 
-The same ten lives, led by the page alone to four homecomings, before (ffef0cd58a) and after (22c929a768); s2's thief
-was read on to a fifth, before (8460b0bc91) and after:
+The same ten lives, led by the page alone to four homecomings, before (ffef0cd58a) and after (on 8460b0bc91); s2's
+thief was read on to a fifth, both of hers on 8460b0bc91:
 
 | Life | Coin at each homecoming, before | After | What was sold, and to whom |
 |---|---|---|---|
@@ -199,6 +199,11 @@ was read on to a fifth, before (8460b0bc91) and after:
 - **What reading on found.** At four homecomings s2's thief had only just brought her tablet home. Read on, she left
   with it, for two reasons since mended: her errand by daylight counted every day as one the day would take, and
   Pelakra, who had asked her something, counted as a matter to be dealt with before any sale.
+- **Read again on 79aa3d5145** (27 December), where the game had moved: the six that had sold. Five of them bring a find
+  home and set out again, s8's warrior finding none. Without the rule none of the five sells it, and with it four do:
+  the same things to the same buyers, for kite, s7, thorn's warrior and s2, which are all four of the finds worth 30 or
+  more. Thorn's thief goes out with her mirror, worth 12: its row had stood on six pages while she went to bed and took
+  three perks, and a row passed over so often gives its place (OR-12213).
 - **Thirty coin by the second homecoming.** One life had it on coming home, and now two. Counted on setting out again,
   one had it and now three.
 - **What it does not do.** The other four had nothing to sell in their own town, and three of them are as poor as they
