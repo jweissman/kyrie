@@ -448,3 +448,15 @@ Feature: Wayfinding and bearings
     Wanted: Interior maps: no vertical convention, no room kinds | NVR-20, NVR-21
     Status: open · progress (19 Nov, re-triaged from deferred): inside a site the plan draws the level's known rooms and the ways off it as arrows up or down (web/reader/plan-view.tsx, PlanView), a vertical convention. Remains: the plan marks no room's kind. Was: Deferred, unverified since 8 Nov
     When: later
+
+  @OR-12766 @P3 @defect
+  Scenario: The hex the company is in never says its aim is in the town when the aim is down the stair it stands on
+    Wanted: The aside said "Brookland (your aim)" to a company on the stair its aim goes down: a stair outside the town is
+      written as within it, so the hex drew the whole town there, and the aim below as the town's |
+      careful-reader-v3-13, P102, 27 December
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: draws a room of the town that opens on none of its others as itself, and the aim down it there
+    Status: closed (27 Dec, cold13-1227): a room of a town that opens on none of its other rooms, and is come to from
+      outside it, is drawn by its own name and kind ("the stair under the fallen stones"), the town beside it
+    When: M22-beta, Game
