@@ -77,8 +77,9 @@ describe('the kitchen of the Bell and Barrow', () => {
     const p = new HonestPlayer(s), done = () => p.log.join('\n');
     let stopped = false;
     const back: string[] = [];
-    // Long enough for the reeve to be come to: whoever is at the camp and the garden is talked with first.
-    for (let n = 0; n < 60; n++) {
+    // Long enough for the reeve to be come to, whoever is at the camp and the garden being talked with first; and never
+    // past five, nine hours of six ticks from the morning, when the pot is to be carried out and the kitchen leads.
+    for (let n = 0; n < 60 && s.campaign.state.elapsed < 54; n++) {
       const { acts, continuance } = p.glanced.glance, here = s.campaign.world.one('at', 'party');
       const kitchen = acts.find(a => a.exit === 'exit:leaving__kitchen');
       if (stopped && kitchen?.continues) { back.push(`${n} from ${here}`); }
