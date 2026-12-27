@@ -27,7 +27,11 @@ async function act(host: EngineHost, command: string): Promise<Frame> {
 }
 describe('a conversation kept with the game', () => {
   it('is the same talk reloaded, and the replay of its steps', async () => {
-    const { host, frame } = await begun(), start = await kept(host);
+    const { host, frame } = await begun(), { session } = host as unknown as { session: PlaySession };
+    // What the world held through the first frame taken up first: a word may go before it (OR-9363), and it would then
+    // come between two readings of the world here.
+    await session.soon();
+    const start = await kept(host);
     const talk = frame.question!.resting!.choices.find(c => c.does === 'talk_to' && c.command)!;
     let now = await act(host, talk.command!);
     const person = /^talk_to\((.+)\)$/.exec(talk.command!)![1]!;
@@ -42,9 +46,9 @@ describe('a conversation kept with the game', () => {
     expect((await kept(host)).conversation?.asked).toContain(reply.id);
     expect(live.lines.map(l => l.kind)).toContain('you');
     // Turned to again (a focus command): a step of the transcript, no watch, no world fact changed.
-    const digest = Digest.of((host as unknown as { session: PlaySession }).session.campaign);
+    const digest = Digest.of(session.campaign);
     now = await act(host, `focus:talk:${person}`);
-    expect(Digest.of((host as unknown as { session: PlaySession }).session.campaign)).toBe(digest);
+    expect(Digest.of(session.campaign)).toBe(digest);
     const saved = await kept(host);
     expect(saved.version).toBe(2);
     expect(saved.focus).toMatchObject({ kind: 'talk', with: person, page: 0, trading: false });
