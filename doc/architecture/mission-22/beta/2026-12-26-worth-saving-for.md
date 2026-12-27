@@ -173,10 +173,12 @@ it among its four: "To Falkor's herb-shop, to sell the aquamarine", 125 coin. On
 - It is in a deal's green, and gold only where the aim followed is short of coin. No aim is made up for it.
 - It stands before the gold where the gold leaves the town, or goes down under it. Otherwise it stands after it.
 - It is not shown to the hurt, with one of the company down, with somebody to be freed or taken home, before an aim the
-  day would take, or with a debt's coin already in the purse. Nor for a thing that an aim held asks after, somebody's
-  own thing, or one worth under 3 coin to a dealer.
+  day would take, or with a debt's coin already in the purse. An aim that the evening takes and the morning gives back
+  does not hold it off. Nor is it shown for a thing that an aim held asks after, somebody's own thing, or one worth
+  under 3 coin to a dealer.
 
-The same ten lives, led by the page alone, before (ffef0cd58a) and after:
+The same ten lives, led by the page alone to four homecomings, before (ffef0cd58a) and after (22c929a768); s2's thief
+was read on to a fifth, before (8460b0bc91) and after:
 
 | Life | Coin at each homecoming, before | After | What was sold, and to whom |
 |---|---|---|---|
@@ -186,17 +188,21 @@ The same ten lives, led by the page alone, before (ffef0cd58a) and after:
 | thorn thief | 6, 4, 44 | 6, 4, 44 | a bronze mirror, 12, to Leofric |
 | s8 warrior | 6, 6, 2, 1 | 6, 6, 2, 4 | a keepsake, 3, to Taklinn the smith |
 | a1 mage | 6, and fell on day 4 | 6, 7, 4, 17 | nothing at home; a quartz and a moonstone, 7 each, to a salter in another town |
-| s2 thief | 6, 3, 1, 0 | the same | a song tablet worth 70 comes home at the last, where the reading ends |
+| s2 thief | 6, 3, 1, 0, 20 | 6, 3, 1, 0, 86 | a song tablet, 70, to Pelakra the storekeeper |
 | a1 warrior | 6, 5, 17, 42 | the same | nothing to sell |
 | s0 warrior | 22, 16, 15, 14 | the same | nothing to sell |
 | kite mage | 10, 10 | the same | nothing to sell |
 
-- **Sold.** Five lives came home with a find worth 3 coin or more and set out again. Before, none of the five had sold
-  it, over ten settings-out; now all five sell it at the homecoming it comes home on.
+- **Sold.** Six lives came home with a find worth 3 coin or more and set out again. Before, none of the six had sold
+  it, over eleven settings-out; now all six sell it at the homecoming it comes home on. Of finds worth 30 or more it
+  was none of four, and is four of four.
+- **What reading on found.** At four homecomings s2's thief had only just brought her tablet home. Read on, she left
+  with it, for two reasons since mended: her errand by daylight counted every day as one the day would take, and
+  Pelakra, who had asked her something, counted as a matter to be dealt with before any sale.
 - **Thirty coin by the second homecoming.** One life had it on coming home, and now two. Counted on setting out again,
   one had it and now three.
-- **What it does not do.** The other five had nothing to sell in their own town before the last homecoming, and are as
-  poor as they were.
+- **What it does not do.** The other four had nothing to sell in their own town, and three of them are as poor as they
+  were; a1's mage, who fell on day 4 before, lives to a fourth homecoming.
 
 ## Not checked
 

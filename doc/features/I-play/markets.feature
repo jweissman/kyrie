@@ -149,7 +149,7 @@ Feature: Markets and prices
       10 coin in her purse). One rule of the engine's (Laden) adds the row to the four, "To Falkor's herb-shop, to sell
       the aquamarine", 125 coin: in a deal's green, before the gold where the gold leaves the town, and gold only where
       the aim followed is short of coin. Not to the hurt, nor with somebody to be taken home or freed, nor before an aim
-      the day would take. Kite's life itself is held in test/town-return; the other nine lives read are in
+      the day would take for good. Kite's life itself is held in test/town-return; the other nine lives read are in
       doc/architecture/mission-22/beta/2026-12-26-worth-saving-for.md
 
   @OR-12211 @P3 @requirement
