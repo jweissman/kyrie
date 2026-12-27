@@ -15,9 +15,9 @@ describe('a band a generated place is written with', () => {
       .matchAll(/Person (\{\w\}_\w+) "([^"]*)"[^{\n]*\{([^\n]*\n[^\n]*)/g)]
       .filter(m => /Numbers (\{\w+\}|[2-9])/.test(m[3]!)).map(m => ({ at: `${f}: ${m[1]}`, name: m[2]! })));
     expect(bands.length).toBeGreaterThan(5);
-    // A name its number chooses ("{wolves}": the wolf, or the wolves) and a body of many ("the king's household")
-    // are told as they are named.
-    const chosen = (n: string) => /^\{\w+\}/.test(n) || /\b(household|crew|pack|swarm|brood)$/.test(n);
+    // A name its number chooses ("{wolves}": the wolf, or the wolves; "the hungry dead{deadman}": a dead man, or the
+    // dead) and a body of many ("the king's household") are told as they are named.
+    const chosen = (n: string) => /^\{\w+\}|\w\{\w+\}/.test(n) || /\b(household|crew|pack|swarm|brood)$/.test(n);
     expect(bands.filter(b => !chosen(b.name) && !Counted.several(b.name)).map(b => `${b.at} "${b.name}"`)).toEqual([]);
   });
   // "The thing in the pipes's wound festers", beside its claws' "in the pipes'" (the second outings, OR-12512).
