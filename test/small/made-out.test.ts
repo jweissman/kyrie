@@ -62,8 +62,8 @@ describe('a trap made out as it is come to', () => {
       expect(lines.join(' ')).not.toContain(known);
     }
   });
-  // The candle in the barrow's first passage (OR-12581): the passage, its sign, the glyph and whose lore it was had been
-  // a line each, four of a screen's seven.
+  // The candle in the barrow's first passage (OR-12581): the passage, its sign, the glyph and whose lore it was had
+  // been a line each, four of a screen's seven.
   it('runs on after the place, where a light shows them, in the terminal and on the page', async () => {
     const t = await start('cleric', 'Initially Assert unlit(passage).');
     await t.perform('light_item(t__party_1__torch)');
