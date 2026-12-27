@@ -10,7 +10,7 @@ import { SheetTold } from '../../../src/frame/sheet-told';
 import { SheetFacts } from '../../../src/frame/sheet-facts';
 import { StoryTold, type StoryKind, type StoryPart } from '../../../src/frame/story-told';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
-import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
+import { ZxField, type ZxFieldParts, type ZxFoe, type ZxOurs } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
@@ -81,8 +81,15 @@ export class ZxSides {
     const first = (f: CombatantRow) => combat.foes.find(x => x.line === f.line && !FightTold.out(x)) === f;
     return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), next: f.id === next, dark: !!frame.screen.dark,
       ...struck.has(f.id) ? { struck: { amount: struck.get(f.id)!, key: `struck:${combat.turn}:${last!.n}:${f.id}` } } : {} })),
+      company: combat.allies.map(a => ZxSides.ours(a)),
       log: threshold ? ZxSides.first([...at('told'), ...at('stands'), ...at('end')]) : [...at('told'), ...at('stands'),
         ...ZxSides.under(combat.allies).map(t => ({ text: ZxPages.plain(t), kind: 'worn' })), ...at('end')] };
+  }
+  // One of the company, and what is left of them; at its widest, all of it.
+  private static ours(a: CombatantRow): ZxOurs {
+    const name = ZxPages.plain(Words.short(a.name));
+    return { name, value: a.down ? 'down' : ZxSides.left(a), widest: name.length + 2 * String(a.maxHp).length + 2,
+      ...a.down ? { down: true } : {}, ...a.acting ? { acting: true } : {} };
   }
   // At the threshold, who stands there and how it is reckoned before how it came to this: whether to engage turns on the
   // reckoning, which a phone's log had under its fold.

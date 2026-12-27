@@ -32,14 +32,16 @@ export interface ZxFoe {
   // Struck by the last exchange, as the engine says it (CombatScreen's struck): by how much, and the moment's key.
   struck?: { amount: number; key: string };
 }
+// One of the company: their name and what is left of them, and how many letters the two could ever take in this fight.
+export interface ZxOurs { name: string; value: string; widest: number; down?: boolean; acting?: boolean }
 export interface ZxFieldParts {
-  foes: ZxFoe[]; log: { text: string; kind?: string }[];
+  foes: ZxFoe[]; log: { text: string; kind?: string }[]; company?: ZxOurs[];
 }
 export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
-  static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string;
-    children: ReactNode }) {
-    const at = ZxGrids.field(grid), stand = ZxStand.of(field.foes.length, at.foes), foes = useRef<HTMLUListElement>(null);
+  static View({ grid, field, head = [], aimed, children }: { grid: ZxGrid; field: ZxFieldParts; head?: readonly string[];
+    aimed?: string; children: ReactNode }) {
+    const at = ZxGrids.field(grid), ours = field.company ?? [], per = ZxField.apart(grid, head, ours), stand = ZxStand.of(field.foes.length, at.foes), foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => [f.id, f.at, f.harm, ...f.marks].join(' ')).join());
     const size = { '--abreast': String(stand.abreast), '--figure-w': String(stand.width),
       '--figure-h': String(stand.height), '--card-h': String(stand.card) } as CSSProperties;
@@ -49,15 +51,27 @@ export class ZxField {
           {field.foes.map(f => <ZxField.Foe key={f.id} foe={f} aimed={aimed === f.id} stand={stand} />)}</ul>
       </ZxField.Region>
       <ZxField.Region name="actions" rect={at.actions} grid={grid}>{children}</ZxField.Region>
-      <ZxField.Region name="log" rect={at.log} grid={grid}><ZxField.Log lines={field.log} /></ZxField.Region>
+      <ZxField.Region name="log" rect={at.log} grid={grid} over={per && Math.ceil(ours.length / per)}>
+        {per > 0 && <ul className="zx-company" aria-label="Your company" data-region="status"
+          style={{ gridTemplateColumns: `repeat(${per}, minmax(0, 1fr))` }}>
+          {ours.map((o, i) => <li key={i} className={o.acting ? 'acting' : o.down ? 'down' : ''}>{o.name} {o.value}</li>)}</ul>}
+        <ZxField.Log lines={field.log} /></ZxField.Region>
     </>;
   }
+  // The company's numbers stand in the status line where it holds them all beside the page's head; else over the log
+  // (OR-12541: on a phone they had been "DUNSTAN 5/5 NAI…", and the head "Roun…"), so many to a line. By how long they
+  // could ever be in this fight, never by how they stand now, so that no line of the log moves as someone is hurt.
+  static apart(grid: ZxGrid, head: readonly string[], ours: readonly ZxOurs[]): number {
+    const line = grid.cols * 2, all = ours.reduce((n, o) => n + o.widest + 2, 0);
+    return !ours.length || head.join(' · ').length + 4 + all <= line ? 0
+      : Math.max(1, Math.floor(line / (Math.max(...ours.map(o => o.widest)) + 2)));
+  }
   // A region: solid paper on whole cells, its place and size the grid's.
-  private static Region({ name, rect, grid, children }: { name: string; rect: ZxRect; grid: ZxGrid;
-    children: ReactNode }) {
+  private static Region({ name, rect, grid, over, children }: { name: string; rect: ZxRect; grid: ZxGrid;
+    over?: number; children: ReactNode }) {
     const style = { left: `${rect.left * grid.cell}px`, top: `${rect.top * grid.cell}px`,
       width: `${rect.width * grid.cell}px`, height: `${rect.height * grid.cell}px`,
-      '--zx-h': `${rect.height * grid.cell}px` } as CSSProperties;
+      '--zx-h': `${rect.height * grid.cell}px`, ...over ? { '--zx-over': String(over) } : {} } as CSSProperties;
     return <section className={`zx-region zx-${name}-region`} data-region={name} style={style}>
       <div className="zx-region-inner">{children}</div></section>;
   }

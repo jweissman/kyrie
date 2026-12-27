@@ -1918,7 +1918,7 @@ Source: asks/2026-12-23-fight-threshold-active-time.md. Capability: I-play/fight
 
 "I did add a number of portraits for NPCS as `assets/sittings` and some possible incidental illustrations for the encyclopedia at `assets/illustrations` (we'll probably want to process those to align with the encyclopedia's look and feel)". The lead's calls, each of which can be taken back: a sitter is chosen by calling, sex and age, before the old masters and never against what is said of the person, and no two people of one town share one; an illustration is made into a plate on the books' parchment by a script, the original kept as it came, and stands once, at the chapter it belongs to, never as decoration between entries. The trade: the talk page gains one hand and one distance where a sitter fits, and beside an old master the difference shows. It follows DR-038 (portraits by calling) and DR-221 (the books are parchment).
 
-Source: asks/2026-12-23-sittings-illustrations.md. Capability: IV-experience/paintings.feature, IV-experience/visual-atlas.feature. Rows: OR-10940, OR-10941.
+Source: asks/2026-12-23-sittings-illustrations.md; asks/2026-12-27-fifty-one-sittings.md. Capability: IV-experience/paintings.feature, IV-experience/visual-atlas.feature. Rows: OR-10940, OR-10941.
 
 ### DR-380 · The middle map and the shapes it draws are one long branch · 2026-12-23 · active
 

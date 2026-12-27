@@ -147,11 +147,12 @@ export class ZxScreen {
       {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
-        <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
-        {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
+        <span className="zx-where">{ZxScreen.where(parts, grid)}</span>
+        {parts.status && !ZxField.apart(grid, parts.head ?? [], parts.field?.company ?? [])
+          && <span className="zx-status" data-region="status">{parts.status}</span>}
       </header>}
       {parts.field
-        ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
+        ? <ZxField.View grid={grid} field={parts.field} head={parts.head ?? []} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture} {...parts.named ? { named: parts.title ?? '' } : {}}>{text}
           {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}
           <ZxScreen.Unkept />{menu}</ZxScreen.Box>}
@@ -161,6 +162,12 @@ export class ZxScreen {
         <ZxScreen.Aside /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
+  }
+  // What the status line says of where one is: of a fight whose round and place are longer than it, the place alone (its
+  // sword says that it is a fight, and the log which round).
+  private static where({ kind, head = [], emblem }: ZxParts, grid: ZxGrid): string {
+    const all = head.join(' · '), place = head.at(-1) ?? '';
+    return kind === 'fight' && all.length + (emblem ? 4 : 2) > grid.cols * 2 ? place.charAt(0).toUpperCase() + place.slice(1) : all;
   }
   // The way to the party's aside (DR-382), in the console line's right: three lines in a cell of the machine's own
   // graphics, no word.

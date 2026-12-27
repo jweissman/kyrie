@@ -88,6 +88,24 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(html).toContain('<span class="zx-status" data-region="status">WENNA HOLT 12/14</span>');
     expect([...html.matchAll(/data-action="diamond"/g)]).toHaveLength(1);
   });
+  // On a phone the head had been "Roun…" and the company "DUNSTAN 5/5 NAI…" (OR-12579).
+  it('holds the company\'s numbers in the status line where they stand whole, else over the log', () => {
+    const four = ['Dunstan', 'Naivara', 'Hild', 'Osric']
+      .map((n, i) => Fight.fighter(n, n, 9 - i, { maxHp: 12, acting: i === 1 }));
+    const of = (allies: CombatantRow[], size: [number, number, number]) => {
+      const html = Fight.html({ ...Fight.screen(), allies }, size), log = html.slice(html.indexOf('data-region="log"'));
+      return { where: /class="zx-where">([^<]*)</.exec(html)?.[1], line: html.includes('class="zx-status"'),
+        ranks: /--zx-over:(\d)/.exec(log)?.[1],
+        over: [...log.matchAll(/<li class="(\w*)">([^<]+)</g)].map(m => m.slice(1)) };
+    };
+    const over = [['', 'Dunstan 9/12'], ['acting', 'Naivara 8/12'], ['', 'Hild 7/12'], ['', 'Osric 6/12']];
+    expect(of(four, [390, 844, 1])).toEqual({ where: 'The stair under the fallen stones', line: false, ranks: '2', over });
+    expect(of(four, [1280, 800, 1])).toMatchObject({ where: 'Round two · The stair under the fallen stones', line: false,
+      ranks: '1', over });
+    expect(of(four.slice(0, 1), [1280, 800, 1])).toMatchObject({ line: true, ranks: undefined, over: [] });
+    // Hurt or whole, as many lines of it: nothing over the log moves it.
+    expect(of(four.map(f => ({ ...f, hp: 0, down: true })), [390, 844, 1])).toMatchObject({ ranks: '2' });
+  });
   it('heads the fight with the engine\'s head, its sword a cell of the machine\'s graphics, and no red (OR-7457)', () => {
     // The engine's head as the painted page draws it (CombatScreen.head, RoundsTold.head): its words, never the
     // client's own "ROUND 1"; its emblem the fight's UDG; the screen's ink the place's, never the danger's red.

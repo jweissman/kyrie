@@ -65,8 +65,6 @@
 .zx.named .zx-text { overflow: visible; text-align: center; }
 .zx.named .zx-title { margin: 0; font-size: calc(var(--zx-font) * var(--zx-name)); line-height: 1; white-space: nowrap; }
 .zx.named .zx-rows { width: 18ch; margin-inline: auto !important; gap: .5em; }
-/* Its words on the row's middle: a cell each side of them, the bar's and one to answer it. */
-.zx.named .zx-rows .zx-row { padding-right: 2ch; text-align: center; }
 .zx.named .zx-console-line { visibility: hidden; }
 .zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
 .zx-line:last-child { margin-bottom: 0; }
@@ -143,11 +141,10 @@
 .zx-foe .zx-gauge-value { text-align: left; white-space: nowrap; }
 :is(.zx-foe-line, .zx-foe-marks, .zx-foe-at, .zx-foe-harm) { color: var(--zx-dim); }
 .zx-foe-next { color: var(--zx-bright); }
-/* What is left of a foe, a bar the width of its card in solid ink, what is gone of it in every other pixel; and in active
-   time, under it, how near it is to acting, a line a pixel of the painting high (DR-482). Both an eighth at a time. */
+/* What is left of a foe, a bar the width of its card in solid ink, what is gone of it a dim line; and in active time,
+   under it, how near it is to acting, a line a pixel of the painting high (DR-482). Both an eighth at a time. */
 .zx-foe-bar { flex: none; position: relative; height: 0.625em; margin-bottom: 0.125em; }
-.zx-foe-bar:has(.zx-left)::before { content: ''; position: absolute; inset: 0 0 0.25em;
-  background: repeating-conic-gradient(var(--zx-dim) 0 25%, transparent 0 50%) 0 0 / 0.25em 0.25em; }
+.zx-foe-bar:has(.zx-left)::before { content: ''; position: absolute; inset: 0.125em 0 0.375em; background: var(--zx-dim); }
 .zx-foe-bar i { position: absolute; left: 0; }
 .zx-left { top: 0; height: 0.375em; background: var(--zx-ink); }
 .zx-ready { bottom: 0; height: 0.125em; background: var(--zx-dim); }
@@ -166,7 +163,14 @@
 .zx-foe.lit .zx-foe-bar i { background: var(--zx-paper); }
 /* The log by whole lines (its height rounded down to them, so that scrolled to its foot no line is cut), each told
    thing hanging from its first line. */
-.zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell)), calc(var(--zx-font) * 1.5)); }
+.zx-log { flex: none; height: round(down, calc(var(--zx-h) - var(--zx-cell) - var(--zx-over, 0) * var(--zx-font) * 1.5),
+  calc(var(--zx-font) * 1.5)); }
+/* The company over it, where the status line does not hold them all (ZxField.apart): a line each rank of them. */
+.zx-log-region .zx-region-inner { gap: 0; }
+.zx-company { flex: none; list-style: none; margin: 0; padding: 0; display: grid; column-gap: 2ch; line-height: 1.5; }
+.zx-company li { min-width: 0; white-space: nowrap; }
+.zx-company .acting { color: var(--zx-bright); }
+.zx-company .down { color: var(--zx-dim); }
 .zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
 .zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
 .zx-region .zx-title { margin-bottom: 0; }
@@ -179,6 +183,8 @@
   width: 100%; margin: 0; padding: 0.25em 0; border: 0; border-radius: 0; background: var(--zx-paper); color: inherit;
   font: inherit; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; position: relative; }
+/* The title's (ZxParts.named): its words on the row's middle, a cell each side of them, the bar's and one to answer it. */
+.zx.named .zx-rows .zx-row { padding-right: 2ch; text-align: center; }
 /* A third track takes a gap even at zero width. Only a price or a hold needs it. */
 .zx-row:not(.figured):not(:has(.zx-price, .zx-hold)) { grid-template-columns: 1ch minmax(0, 1fr); }
 .row-mark.zx-bar { display: block; width: 1ch; height: 1.25em; background: var(--zx-paper); }

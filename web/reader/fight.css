@@ -282,8 +282,10 @@
   :root .fight.layout-field.fight.ended:has(.hand-menu > :nth-child(3)) { --rows: 3; }
 }
 /* A desk's window as low as a small laptop's: the telling's heading gives its room to the telling, the way to the whole
-   fight standing at the end of whose turn it is, and five or six of the company stand three abreast. */
+   fight standing at the end of whose turn it is; three or more of the company stand on low cards, five or six of them
+   three abreast. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 760px) {
+  :root .fight.layout-field > .slot > .side.ours:has(> .fighter:nth-child(3)) { --row: 44px; }
   :root .fight.layout-field > .slot > .side.ours:has(> .fighter:nth-child(5)) { --side-cols: repeat(3, minmax(0, 1fr)); }
   :root .fight.layout-field.fight:not(.threshold) .telling > .telling-head { grid-row: 6; align-self: center; justify-self: end; z-index: 1;
     width: auto; margin: 0; padding: 0; background: none; border: 0; }
@@ -326,6 +328,8 @@
   .fight.layout-field:not(.threshold) .side.foes:has(> .fighter:nth-child(4)) { --of: .085; }
   /* Three ranks of them leave the newest blow its two lines. */
   .fight.layout-field:not(.threshold) .side.foes:has(> .fighter:nth-child(5)) { --of: .07; }
+  /* So does a company of five or six, in three ranks of its own. */
+  .fight.layout-field:not(.threshold):has(.ours > .fighter:nth-child(5)) .side.foes:has(> .fighter:nth-child(3)) { --of: .065; }
   .fight .side.ours:has(> .fighter:nth-child(3)) { --row: 40px; }
   .fight.threshold .side.ours:has(> .fighter:nth-child(3)) { --row: 44px; }
   .fight :is(.ours:has(> .fighter:nth-child(2)), .foes:has(> .fighter:nth-child(4))) {

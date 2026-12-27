@@ -855,6 +855,20 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The fight in the Spectrum, broken apart
     Test: says what a foe is, whom it goes for and what that costs, and one who yields as out of the fight (OR-11901)
 
+  @OR-12579 @P2 @requirement
+  Scenario: In the Spectrum's fight everyone of the company is read, and the place's name whole
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: holds the company's numbers in the status line where they stand whole, else over the log
+    Wanted: On a phone the head of a fight says "Roun…" and the company's hurt is cut after its second name, so a player
+      cannot see who is about to fall. Acceptance: each of the company and what is left of them in view at 390 by 844 and
+      from 1280 up, five of them too, no line of the log moved as one is hurt, and the place's name whole | the lead,
+      looking at the fight's pages, 27 December
+    Status: closed (27 Dec, joint-1227): where the status line does not hold them all beside the head, each of the company
+      in view on lines of their own over the log, two to a line at 390 by 844 and all on one from 1280, as many lines for
+      five hurt as for five whole, so that no line of the log is moved, and the head of a phone says the place's name whole
+    When: M22-beta, Game
+
   Scenario: says of a fight in active time who comes next and whose blow falls next, and never the clock (OR-11903, OR-12542)
     Spec: test/features/interface/spectrum-fight.pin.test.ts
     In: Interface › The fight in the Spectrum, broken apart

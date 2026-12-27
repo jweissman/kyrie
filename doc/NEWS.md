@@ -256,6 +256,14 @@ unchanged: would a player willingly make a fifth expedition?
 - **The title is the game's name and the ways in,** and nothing else but the three marks at its corner, in both dresses.
   The wizard, his rays, Vol. 1 and Iss. 1 are the cover of an issue now, and the studio's stab ends on it: the seal is
   struck about him and goes, and the cover comes about him where he stands (DR-484, OR-12571, OR-12572).
+- **A rehearsal is the fight itself.** Chosen from the company's page against anything it has fought or heard of, it opens
+  on the same threshold and is fought on the same page, by the same clock, orders and forecasts. Nothing is lost by losing
+  it: the world is as it was, and at the end you may rehearse it again, choose another opponent or go back (DR-482,
+  OR-12540).
+- **An aim that waits for its day** leads you to the wait only when there is nothing else to be about, and a place gone into
+  too early is led to again once its hour comes (OR-12375, OR-12374).
+- **A turn is a little quicker.** What an aim waits for is asked only of the acts and rules that write of it, and three
+  readings made over and over in a turn are made once: some 11 to 20 ms off a still turn (OR-12620 to OR-12623).
 
 ## Next to land
 

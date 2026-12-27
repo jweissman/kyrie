@@ -11,6 +11,18 @@
 :root .fight .hand-menu [data-choice="ability:flee"] { background-color: var(--ground); }
 :root .fight .hand-menu [data-choice="ability:flee"] .row-label { color: var(--ivory); }
 
+@media (max-width: 600px) {
+  /* The way to the whole fight stands at the end of the line that says whose turn it is: a heading of its own had cost
+     the telling a line and a half, and its words, "The fight", said nothing the page did not. */
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .turn { order: 1; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .turn .now { padding-right: 72px; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .telling { order: 2; align-self: flex-end;
+    position: relative; margin: -24px 0 0; }
+  .fight.layout-field:not(.threshold, .reading, .ended) .telling-title { display: none; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) .telling > .telling-head { background: none; border: 0;
+    margin: 0; padding: 0; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .moves { order: 3; }
+}
 /* On a phone the hand's four rows stand on the page's foot as they do in a fight by rounds, where the threshold's own
    had stood, and what that leaves over them is the telling's: held a hand's breadth higher, it had left the newest blow
    half a line, over an empty foot. */
@@ -25,15 +37,6 @@
   :root .fight.layout-field.active-time.reading > .slot > .telling > .beat { flex: none; height: clamp(6rem, 18vh, 12rem);
     max-height: none; }
   :root .fight.layout-field.active-time > .slot > .turn { flex: 0 1 100px; height: auto; min-height: 58px; }
-  /* The way to the whole fight stands at the end of the line that says whose turn it is: a heading of its own had cost
-     the telling a line and a half, and its words, "The fight", said nothing the page did not. */
-  :root .fight.layout-field.active-time:not(.reading, .ended) > .slot > .turn { order: 1; }
-  :root .fight.layout-field.active-time:not(.reading, .ended) > .slot > .turn .now { padding-right: 72px; }
-  :root .fight.layout-field.active-time:not(.reading, .ended) > .slot > .telling { order: 2; align-self: flex-end;
-    position: relative; margin: -24px 0 0; }
-  .fight.active-time:not(.reading, .ended) .telling-title { display: none; }
-  :root .fight.layout-field.active-time:not(.reading, .ended) .telling > .telling-head { background: none; border: 0;
-    margin: 0; padding: 0; }
   :root .fight.layout-field.active-time > .slot > .moves { flex: none; margin-block: 0; padding-block: 6px 0; }
   :root .fight.layout-field.active-time > .slot > .moves::after { display: none; }
   /* A third row at the threshold is paid for by its heading's size and between its paragraphs, so that what the
