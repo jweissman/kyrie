@@ -61,7 +61,9 @@ describe('the second expedition', () => {
       expect(T.told(t)).toMatch(/And the gnolls have been seen on the hills, digging at graves,[’'] says Finnan/);
       if (kit === 'hand') {
         await t.play('^Ask Juliana Pendle to go down with you, on the Company');
-        expect([T.holds(t, 'willing', 't__oak_cohand', 'party'), T.n(t, 'hire', 't__oak_cohand')]).toEqual([true, 0]);
+        // She has joined by it: "I would have gone anyway" had been said by one who waited on a second row (OR-12183).
+        expect([T.holds(t, 'travelsWith', 't__oak_cohand', 'party'), T.labels(t).filter(l => /Juliana Pendle to join/.test(l))])
+          .toEqual([true, []]);
         await go(t, 'oak_green', 'oak_shrine');
         await t.play('^Ask Samwise to bless you against the dead');
         expect(T.told(t)).toMatch(/The Company spent its offering on Juliana Pendle/);

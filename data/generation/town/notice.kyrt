@@ -278,10 +278,16 @@
     On discuss { Assert {t}_stood(actor). }
   }
   // Asked of her at the fire once the keeper has said what the Company stands (in the keeper's talk it had come after
-  // the bounty's claim and the board's next job, on a later page): the choice made where each of the two is.
-  Topic {t}_take_hand with {hand} "Ask {{hand}} to go down with you, on the Company" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
-    Says "'I would have gone anyway,' says {{hand}}.".
-    On discuss { Assert {t}_kit(actor). Assert {t}_kit_hand(actor). Set hire({hand}) to 0. Assert willing({hand}, actor). }
+  // the bounty's claim and the board's next job, on a later page): the choice made where each of the two is. She is of
+  // the company by it: "I would have gone anyway" had been said, and a second row waited for her to be asked again to
+  // join (OR-12183).
+  Action {t}_take_hand(actor: group, site: place) "Ask {{hand}} to go down with you, on the Company" {
+    Speaker {hand}. Time 5 minutes.
+    Requires able(actor) and company(actor) and at(actor, site) and at({hand}, site) and able({hand}) and not companyFull(actor)
+      and {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor).
+    Resolve enlist({hand}, actor).
+    On success { Assert {t}_kit(actor). Assert {t}_kit_hand(actor). Set hire({hand}) to 0. Retract at({hand}, site). Assert travelsWith({hand}, actor). }
+    Result "'I would have gone anyway,' says {{hand}}.".
   }
   Topic {t}_bless with {priest} "Ask {{priest}} to bless you against the dead" when {t}_stood(actor) and {t}_stake(actor) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
     Says "{{priest}} marks your brow with ash from the lamp. 'The dead will know it until your work below is done. So will what digs at them.'".

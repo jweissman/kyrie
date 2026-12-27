@@ -220,7 +220,6 @@ export class TwoExpeditions {
     if (choice === 'hand') {
       this.scene = 'taken-hand';
       await this.act(`to go down with you, on the Company|^Talk to ${this.name('cohand')}`);
-      await this.act(`^Ask ${this.name('cohand')} to join the company`);
     } else {
       await this.to('green'); await this.to('shrine');
       this.scene = 'taken-blessing';
