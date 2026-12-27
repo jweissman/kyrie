@@ -22,9 +22,10 @@ import { PlayerView } from '../presentation/player-view';
 export interface Fidelity { drawn: Aspect[]; broken: string[]; traces: string[]; chance: string[] }
 export interface Judged { verdict: 'kept' | 'chance' | 'broken'; came: string[]; changes: string[] }
 // An act done in a copy of the world: what came of it, whether it was a check that failed or put someone at a
-// risk, whether it brought the company nearer the unseen, or to someone who might join; and its changes, for a trace.
+// risk, whether it brought the company nearer the unseen, to someone who might join, or to someone who would buy what
+// it carries; and its changes, for a trace.
 interface Done { came: ReadonlySet<ActAnswer>; failed: boolean; risked: boolean; nearer: boolean; met: boolean;
-  changes: string[] }
+  buys: boolean; changes: string[] }
 export class RunnerFidelity {
   // The aspects that promise something, each with what keeps it, as the setting's Atlas declares them.
   static get keeps(): Readonly<Record<Aspect, readonly string[]>> {
@@ -67,10 +68,13 @@ export class RunnerFidelity {
   // By what the Atlas says keeps it; or, toward somewhere, by coming nearer it: a way onward nearer the unseen it leads
   // on to, some legs off (OR-1502; see LeadsOn), a way along which someone who might join is perceived to where they
   // stand, to be asked (it had been judged by a joining that only asking does: the weir's errand, walked back to the
-  // gate-yard where Gesk sits, OR-247).
+  // gate-yard where Gesk sits, OR-247), a way to where a sale is to be had by whoever buys being there ("To Holgar's
+  // salt-house, to sell the garnet in the spoil", seventy-seven times in a night judged by the coin of a sale not yet
+  // made: OR-12458).
   private static kept(p: Pressed, did: Done, keeps: readonly string[]): boolean {
     return keeps.some(k => did.came.has(k as ActAnswer)) || (p.reach === 'toward'
-      && ((p.aspect === 'companionship' && did.met) || (p.aspect === 'exploration' && did.nearer)));
+      && ((p.aspect === 'companionship' && did.met) || (p.aspect === 'exploration' && did.nearer)
+        || (p.aspect === 'payoff' && did.buys)));
   }
   // How many legs, by the ways known and open to the company, to the nearest place it has not been.
   private static unseen(session: PlaySession): number {
@@ -93,7 +97,8 @@ export class RunnerFidelity {
     const events = log.slice(from), present = Knowing.of(c).present;
     return { came: ActAnswers.of(events, at), risked: op?.resolve?.name === 'expose', failed: op?.resolve?.name === 'check'
       && events.some(e => e.result === 'failure'), nearer: on && this.unseen(session) < before,
-      met: [...Companions.possible(c)].some(w => present.has(w)), changes: events.flatMap(e => e.changes ?? []) };
+      met: [...Companions.possible(c)].some(w => present.has(w)),
+      buys: Knowing.sales(c).some(s => present.has(s.buyer)), changes: events.flatMap(e => e.changes ?? []) };
   }
   // The act a command does, as the rules offer it: by its whole id, which the page's leaves arguments out of.
   private static op(session: PlaySession, command: string): Operator | undefined {

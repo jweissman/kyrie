@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { HonestPlayer } from '../support/honest-player';
+import { RunnerFidelity } from '../../src/cli/runner-fidelity';
 import type { CreatureStore } from '../../src/creature-store';
 import { RowDepth } from '../../src/frame/row-depth';
 
@@ -54,6 +55,17 @@ describe('a company home with a find worth coin', () => {
     for (let i = 0; i < 8 && been.at(-1) !== 't__mill'; i++) { expect(await h.step()).toBe(true); been.push(t.where()!); }
     expect(been).toEqual(['t__shop', 't__shop', 't__green', 't__mill']);
     expect(purse(t)).toBe(135);
+  });
+  // The way there promises the buyer, not the coin of a sale not yet made (OR-12458: seventy-seven promises in one
+  // night's walks had been read as broken).
+  it('keeps what that row promises by whoever buys being there', async () => {
+    const t = await home('far'), out = await home('far');
+    const read = await RunnerFidelity.of(t.glance, async () => (await home('far')).session);
+    expect([read.drawn.includes('payoff'), read.broken]).toEqual([true, []]);
+    // Mabel gone from the shop by the time the company comes.
+    const gone = await RunnerFidelity.of(out.glance, async () => (await home('far', `Rule leaves when at(party, shop)
+      and at(mabel, shop) { Retract at(mabel, shop). Assert at(mabel, den). }`)).session);
+    expect(gone.broken).toEqual(["To Mabel's shop, to sell the aquamarine: drawn payoff, brought none"]);
   });
   it('says what is to be sold where the row is too narrow for the place too', () => {
     const row = "To Letice's jewel-shop, to sell the sack of grave-goods";

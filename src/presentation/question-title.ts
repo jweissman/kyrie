@@ -14,10 +14,18 @@ export class QuestionTitle {
   // The word that only joins the matter to "Ask": "about" the king-barrow, and "for" the ten coin ("Ask Caw for the
   // ten coin for the corn-store" had been titled "Caw: for the ten coin for the corn-store").
   private static readonly leading = /^(?:about|for) /;
+  // The words a matter begins with, straight after "Ask", where nobody is named.
+  private static readonly matters = new Set('who what where when why how whether if about for'.split(' '));
+  // Whether a row of a place would ask nobody in particular: "Ask whether she would come along", in a taproom of ten
+  // (OR-12459). Under the talk itself, whose page names them, it stands as it is.
+  private static unnamed(full: string, question: string): boolean {
+    return full === question && this.matters.has(question.split(' ')[1] ?? '');
+  }
   // full: the words the row would have; talk: the talk it is led within ("Talk to Eogan"); question: what is asked
   // ("Ask Eogan what is out in the country round", or "Ask what…" as it stands under the talk).
   static of(full: string, talk: string | undefined, question: string): string {
-    if (full.length <= this.room || !/^Ask /.test(question)) { return full; }
+    const nobody = this.unnamed(full, question);
+    if ((full.length <= this.room && !nobody) || !/^Ask /.test(question)) { return full; }
     const who = talk && /^Talk to (.+)$/.exec(talk)?.[1];
     if (!who) { return full; }
     // Asked by one of their names ("Ask Gosse what has happened", in the talk to Absalom Gosse: titled "Absalom Gosse:
@@ -28,6 +36,6 @@ export class QuestionTitle {
       : question.replace(QuestionTitle.role, '').replace(/^Ask /, '')).replace(QuestionTitle.leading, '');
     const title = `${Words.upper(who)}: ${matter}`;
     if (matter !== question && title.length <= this.room) { return title; }
-    return talk.length <= this.room ? talk : Words.upper(who);
+    return talk.length <= this.room ? talk : nobody && full.length <= this.room ? full : Words.upper(who);
   }
 }

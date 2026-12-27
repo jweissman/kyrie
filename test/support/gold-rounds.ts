@@ -15,6 +15,7 @@ import { ToldContract, type ToldKind } from './told-contract';
 import { TurnContract } from './turn-contract';
 import { PlaceShelter } from '../../src/place-shelter';
 import { PlaySession } from '../../src/session/play-session';
+import { Journey } from '../../src/session/journey';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
 import { WaysShown } from './ways-shown';
@@ -186,6 +187,10 @@ export class GoldRounds {
     const named = ModuleWriter.call('knows', 'party', work.replace(/_sought$/, '_named'));
     c.commitWorld(c.world.apply([{ kind: 'assert', call: named }]));
     c.refreshProjection();
+    // To go in, with the rope the way in wants in the pack: a life that had lent its last coin had stood at the tower's
+    // foot with nothing, told so and offered other work, and one that had learned to climb had gone in; which of them a
+    // walk came to turned on what the woods led to first (OR-12452).
+    if (till === 'in') { Journey.of(s).give('rope'); }
     // One who keeps to it: another aim is offered beside it once it is said to be beyond the company (OR-8125).
     h = new HonestPlayer(s, /^follow:/);
     await h.glanced.perform(`follow:${work}`);
@@ -197,8 +202,10 @@ export class GoldRounds {
       const broke = this.breach(c, g, h.glanced.screen);
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
       frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
-      if (!(await h.step()) && !(await this.kept(h, work.replace(/_sought$/, '')))) { break; }
-      set = h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
+      // Set out by the map, where the page leads by another aim alone, it has set out.
+      const stepped = await h.step(), mapped = !stepped && await this.kept(h, work.replace(/_sought$/, ''));
+      if (!stepped && !mapped) { break; }
+      set = mapped || h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
       if (within < 0 && c.world.one('at', 'party') === inside) { within = n; }
     }
     return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],
