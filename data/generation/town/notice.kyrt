@@ -399,7 +399,7 @@
   Rule {t}_unwarded_{b} when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and tolerates({b}, party) { Retract tolerates({b}, party). }
   // Said as a clue where they are met, never held behind the arrival's three sentences (Narrator.revealed).
   Entity {t}_ward_{b}_known: fact "{bandup} will not come at one marked with the shrine's ash, and break once half of them are down.".
-  Rule {t}_ward_{b} when {t}_blessed(party) and together(party, {b}) and able({b}) and not {t}_let_by({b}) says "{bandup} catch the ash on your brow and draw back. They will not come at you while it is there." teaches {t}_ward_{b}_known { Assert {t}_let_by({b}). }
+  Rule {t}_ward_{b} when {t}_blessed(party) and together(party, {b}) and able({b}) and not {t}_let_by({b}) says "{bandup} catch the ash on your brow and draw back." teaches {t}_ward_{b}_known { Assert {t}_let_by({b}). }
 // What the reference game's first town gives of the provinces, written by RegionGates (src/world/region-gates.ts:
 // leads) and set down with the first return (src/world/town-return.ts), for each province of the country that has a
 // lead (data/adventures/countries.json; the owner, 1 December: one grounded lead per province, asked of one person,
