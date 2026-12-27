@@ -67,9 +67,13 @@ describe('a company home with a find worth coin', () => {
       and at(mabel, shop) { Retract at(mabel, shop). Assert at(mabel, den). }`)).session);
     expect(gone.broken).toEqual(["To Mabel's shop, to sell the aquamarine: drawn payoff, brought none"]);
   });
-  it('says what is to be sold where the row is too narrow for the place too', () => {
-    const row = "To Letice's jewel-shop, to sell the sack of grave-goods";
-    expect([RowDepth.intent(row, RowDepth.desk), RowDepth.intent(row)]).toEqual([row, 'To sell the sack of grave-goods']);
+  // A reader told to take the bell to Aiden hunted four presses for "To Aiden's house", which had become "To sell the
+  // cantor's token" (careful-reader-v3-13, P116 to P121; OR-12757).
+  it('keeps the place\'s name where the row is too narrow for both, and says the sale beside it', () => {
+    const row = "To Letice's jewel-shop, to sell the sack of grave-goods", { intent, title, says } = RowDepth.of(row);
+    expect([RowDepth.intent(row, RowDepth.desk), title]).toEqual([row, row]);
+    expect([intent, says]).toEqual(["To Letice's jewel-shop", 'To sell the sack of grave-goods']);
+    expect(RowDepth.of("To Aiden's house, to sell the cantor's token").intent).toBe("To Aiden's house");
   });
   it('is led to its buyer before it goes down under the town, whose ground that is', async () => {
     expect(four(await home('down')).slice(0, 2)).toEqual(["To Mabel's shop, to sell the aquamarine", '*Down to the mine']);

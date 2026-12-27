@@ -70,10 +70,11 @@ export class DailyNeeds {
     return { want: c.want, label: c.kind === 'talk' && c.want !== 'sale' ? `${c.label} about ${this.words[c.want]}` : c.label };
   }
   // The label's need, to be kept where the label is made shorter (RowDepth): what it is led for, and the rest of it.
-  static parted(title: string): { head: string; tail: string; alone: string } | undefined {
+  // A sale is no need: there the way keeps its name, and the sale is said beside it (OR-12757).
+  static parted(title: string): { head: string; tail: string; alone?: string } | undefined {
     const m = this.tail.exec(title);
-    return m ? { head: m[1]!, tail: m[2]!, alone: m[3] ? `Go for ${m[3]}`
-      : m[4] ? `Ask about ${m[4]}` : `To sell ${m[5]!}` } : undefined;
+    return m ? { head: m[1]!, tail: m[2]!, ...m[3] ? { alone: `Go for ${m[3]}` }
+      : m[4] ? { alone: `Ask about ${m[4]}` } : {} } : undefined;
   }
   private static readonly tail = (all => new RegExp(`^(.+?)(, (?:for|toward) (${all})| about (${all})|, to sell (.+))$`))(
     Object.values(DailyNeeds.words).join('|'));
