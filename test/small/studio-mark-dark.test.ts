@@ -42,4 +42,17 @@ describe('the page before anything has come', () => {
     // already this session, another studio asked for).
     expect(SiteBuild.early).toMatch(/no-pre-ident/);
   });
+  it('is the studio\'s figure alone where a world of its own is chosen, never this game\'s name or cover', () => {
+    const classed = (search: string) => {
+      const root = { className: '' }, script = /^<script>(.*)<\/script>$/s.exec(SiteBuild.early)![1]!;
+      new Function('location', 'document', 'sessionStorage', 'matchMedia', 'navigator', 'window', 'Worker', script)(
+        { search }, { documentElement: root }, { getItem: () => null }, () => ({ matches: false }), {}, {}, class {});
+      return root.className.trim().split(' ').filter(Boolean);
+    };
+    expect(classed('?campaign=campaigns%2Ftethys.campaign.json&client=spectrum')).toEqual(['own-world']);
+    expect(classed('')).toEqual([]);
+    const css = readFileSync(join(import.meta.dir, '../../web/reader/frame.css'), 'utf8');
+    expect(css).toMatch(/\.own-world \.ident :is\(\.ring-out, \.cover\) \{ display: none; \}/);
+    for (const part of ['class="ring-out"', 'class="cover"']) { expect(SiteBuild.mark()).toContain(part); }
+  });
 });

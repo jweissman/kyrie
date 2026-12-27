@@ -198,11 +198,14 @@ export class SiteBuild {
   // stab shown while there is "useful precomputation"; OR-2252): its worker had been begun only once the page's own
   // script was read, a second in (EngineClient takes up the one begun here). From a file, where a worker may not be
   // begun, nothing is begun, and the page reads the engine in as before.
+  // A world of its own chosen at the door (?campaign=) is not this game: the stab is the studio's figure alone, without
+  // this game's name about him or its cover (OR-8618: Tethys had opened under Westernesse's own).
   static readonly early = '<script>(function(){var q=location.search,a=/[?&]ident\\b/.test(q),seen=false;'
     + 'try{seen=sessionStorage.getItem("kyrie.ident")==="1";}catch(e){}'
     + `var play=(${OpeningPages.stabbed.toString()})({starting:true,seen:seen,asked:a,`
     + 'still:matchMedia("(prefers-reduced-motion: reduce)").matches,automation:!!navigator.webdriver});'
     + 'if(!play||/[?&](name|studio)=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
+    + 'if(/[?&]campaign=/.test(q)){document.documentElement.className+=" own-world";}'
     + `try{var w=new Worker("${EngineClient.script}");w.onerror=function(){w.${EngineClient.failed}=true;};`
     + `window.${EngineClient.begun}=w;}catch(e){}})();</script>`;
   static async serve(out: string, request: Request): Promise<Response> {

@@ -53,11 +53,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a world chosen at the door', () => 
       { timeout: 30000 });
     const titled = async () => {
       let seen = false;
-      const watching = setInterval(() => {
-        void page.getByText('A History of Emprise').count().then(n => { seen ||= n > 0; }, () => undefined);
-      }, 100);
       await page.goto(door);
       await page.locator('.world[href*="tethys"]').click();
+      const own = page.getByText('A History of Emprise').filter({ visible: true });
+      const watching = setInterval(() => {
+        void own.count().then(n => { seen ||= n > 0 && !page.url().endsWith('index.html'); }, () => undefined);
+      }, 100);
       await page.waitForFunction(halcyon, undefined, { timeout: 60000 });
       clearInterval(watching);
       return seen;
