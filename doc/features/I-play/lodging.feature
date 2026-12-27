@@ -145,3 +145,15 @@ Feature: Lodging and rest
     Spec: test/features/world/the-loft-kept.pin.test.ts
     In: World › The loft kept
     Test: is come down from when the week runs out upstairs, and its bed is no step of an aim for the town
+
+  @OR-12767 @P3 @defect
+  Scenario: A meal that comes sooner says why, beside its hour
+    Wanted: The next meal moved from 8:00 p.m. to 1:10 p.m. as Edwy joined on the stair, and nothing said why. It was not
+      Edwy: a company that goes below eats within the hour (OR-5442), and the hour alone was shown |
+      careful-reader-v3-13, P114, 27 December
+    Spec: test/small/hungry-below.test.ts
+    In: below, out of the day
+    Test: says beside the hour of the meal that it is hungry work, till that meal is eaten
+    Status: closed (27 Dec, cold13-1227): going below is one relation of the rules now (hungryWork, needs.kyr), written by
+      the deep sites, and the food's line reads "hungry work below, next at 1:10 p.m." until that meal is eaten
+    When: M22-beta, Game

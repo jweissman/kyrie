@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
+import { PartyAside } from '../../src/creation/party-aside';
 import { DeepSites } from '../../src/world/deep/deep-sites';
 
 // Below is hungry work (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28): in five expeditions to
@@ -33,6 +34,16 @@ describe('below, out of the day', () => {
     await t.perform('go(t__steps,t__hole)');
     await t.perform('wait_hour(party)');
     expect(rations(t)).toBe(1);
+  });
+  // Nothing had said why it moved from eight in the evening to ten past one (careful-reader-v3-13, P114; OR-12767).
+  it('says beside the hour of the meal that it is hungry work, till that meal is eaten', async () => {
+    const t = await Tiny.start(deep(3), { horizon: ['needs'] });
+    const food = () => PartyAside.of({ screen: t.screen, leaf: {} }).facts.find(f => f.id === 'food')!.note!;
+    expect(food()).toMatch(/^next at /);
+    await t.perform('go(t__steps,t__hole)');
+    expect(food()).toMatch(/^hungry work below, next at /);
+    await t.perform('wait_hour(party)');
+    expect(food()).toMatch(/^next at /);
   });
   it('goes hungry down there with nothing to eat', async () => {
     const t = await Tiny.start(deep(0), { horizon: ['needs'] });
