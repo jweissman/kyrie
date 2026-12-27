@@ -1,5 +1,8 @@
 # High magic against the Revised 3.5 SRD
 
+The [engine audit](srd-core.md) traces shared rules that change spell outcomes,
+including the fourth collateral save against Meteor Swarm.
+
 ## Second implementation pass
 
 Every available wizard title in this table has a focused test. The census below still
