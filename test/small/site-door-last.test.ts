@@ -90,4 +90,16 @@ describe('a way on held by a fight that is only heard', () => {
     expect(read(await down(heard(recess('passage'))))).toEqual({ gold: ['To the passage'],
       said: 'In the pit is a fight you could fall in. Not yet seen: the south recess.' });
   });
+  // Turned back from it over and over, the way there led once already and not again (OR-12839, the held census on s0's
+  // cleric): "the barrow under the beeches is still to be explored" had been said, every room of it seen but that one.
+  it('is what the page says still, once it has been turned back from', async () => {
+    const t = (await Tiny.start(heard(), { horizon: ['probing', 'inhabitants', 'belongings', 'conflict'] }))
+      .follow('bottom'), said: (string | undefined)[] = [];
+    for (const way of ['Into the hold', 'To the hall', 'To the passage', 'To the hall', 'To the passage']) {
+      await t.play(way); said.push(read(t).said);
+    }
+    expect(said.slice(1)).toEqual(['Your aim\'s way on is to the pit, at a risk.',
+      'Your aim\'s way goes on by the pit, at a risk.', 'Your aim\'s way on is to the pit, at a risk.',
+      'Your aim\'s way goes on by the pit, at a risk.']);
+  });
 });

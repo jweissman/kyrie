@@ -49,6 +49,14 @@ export class AimStops {
     return wants ?? `${name.charAt(0).toUpperCase()}${name.slice(1)} ${bars}, and `
       + (works ? 'what opens it is still to be worked out.' : 'nothing has opened it yet.');
   }
+  // What is beyond the company on the way to the aim's step, said where that was met, no row here going there: the way
+  // back to a place just come away from is not led again, nor among the rows (OR-12839, OR-12840: from a barrow's
+  // stair, and from the landing of the Numbered House, one room on they were "still to be explored").
+  behind(): Ended | undefined {
+    const here = this.screen.place.id;
+    return this.ways.over(here).flatMap(place => (place !== here && this.ways.stopped(place)) || [])
+      .find(stop => stop.held && stop.risks !== here);
+  }
   // The same of the first of the rows that act on the lead's step.
   ended(acting: readonly Candidate[]): Ended | undefined { return acting.map(c => this.of(c)).find(Boolean); }
 }
