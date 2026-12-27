@@ -26,6 +26,6 @@
     { "id": "join.stranger.2", "when": { "bond": "stranger" }, "unless": { "plight": "yes" }, "speech": true, "text": "'Why not,' [say|says] {actor}. 'It's not as if anything is keeping me here.'" },
     { "id": "join.plight", "when": { "bond": "stranger", "plight": "yes", "kind": "person" }, "text": "{Actor} [keep|keeps] close behind you." },
     { "id": "join.lame.1", "when": { "held": "lame", "kind": "person" }, "text": "You get a shoulder under {actor} and lift. {Actor} [come|comes] with you, leaning hard." },
-    { "id": "join.lame.2", "when": { "held": "lame", "kind": "person" }, "speech": true, "text": "{Actor} [get|gets] up against you, on one leg. ‘Slowly,’ [say|says] {actor}." }
+    { "id": "join.lame.2", "when": { "held": "lame", "kind": "person" }, "speech": true, "text": "{Actor} [get|gets] up against you, on one leg. ‘Don’t stop for me,’ [say|says] {actor}." }
   ]
 }

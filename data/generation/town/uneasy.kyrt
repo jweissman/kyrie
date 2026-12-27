@@ -341,8 +341,8 @@
     Result "A handful of grass and a low voice, and at last the goat steps down. She trots off toward {town} without looking back.".
     Otherwise "The goat looks at you, then at the bell, and stays exactly where she is.".
   }
-  Topic {t}_gt_thanks with {t}_gt_nell "Tell Elspie her goat is home" when state({t}_gt_goat, fetched) and {t}_gt_asked(actor) once {
-    Says "'She walked in by herself!' says Elspie, and fills your arms with three rounds of cheese.".
+  Topic {t}_gt_thanks with {t}_gt_nell "Tell Elspie you fetched her goat down" when state({t}_gt_goat, fetched) and {t}_gt_asked(actor) once {
+    Says "'I thought she walked in!' says Elspie, and fills your arms with three rounds of cheese.".
     On discuss { Increase quantity(actor, rations) by 3. }
   }
 //
