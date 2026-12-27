@@ -73,6 +73,9 @@ export class EngineWordFamilies {
     ['src/presentation/aim-named.ts', /test\(label\)|word\.test\(p\)/, 'shaping'],
     ['src/presentation/aim-named.ts', /e\.name\.includes/, 'kyr-syntax'],
     ['src/presentation/aim-said.ts', /exec\(title\b/, 'shaping'],
+    // An aim's own words cut for saying: its second sentence after its first, and whether a name stands in them.
+    ['src/presentation/aim-said.ts', /aim\.startsWith\(`\$\{title\}\. `\)/, 'shaping'],
+    ['src/presentation/held-acts.ts', /aim\.text\.includes\(about\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
     ['src/presentation/book-peek.ts', /exec\(p\.trim\(\)\)/, 'shaping'],
     ['src/presentation/choice-ids.ts', /this\.fold/, 'requests'],
