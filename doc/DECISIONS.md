@@ -1565,7 +1565,7 @@ Source: asks/2026-12-18-structure.md; asks/2026-12-18-arch-review.md. Capability
 ### DR-343 · One builder at a time, working single file · 2026-12-21 · active
 
 "one builder at a time for now, working single file", after "four parallel builders turned main red four times in a day". Read-only work may run beside it. Every heavy run goes through heavy.sh's slots. (A kyr-lang exception is BIBLE §9.6, open)
-Source: AGENTS.md (27 December) › Ways of working › Machine load (26 December; not in the asks folder). Supersedes: DR-299.
+Source: AGENTS.md (27 December) › Ways of working › Machine load (26 December; not in the asks folder). Supersedes: DR-299. Amended by DR-476.
 
 ### DR-345 · Consolidate the guidance; purge only what is captured; bankruptcy deliberately · 2026-12-21 · active
 
@@ -2748,6 +2748,11 @@ The owner passed on a third review, of main at 17e6702766, "if they help with ou
 - **An effect a story says three times** (OR-11271): Tethys's was written again with a form that exists, the core's log teaching what each of three acts had asserted. When it happens, what is recorded, what leads there, what the page says and how long it takes are the same, and the author says it once. No word is added to Kyr; the row is put off until a repetition is found that no form carries.
 - **No further package is split off** until it can be said who would use it, what work it saves and what would be seen.
 Source: asks/2026-12-26-first-frame-demand.md. Adds to: DR-471, DR-470. Capability: VI-platform/startup.feature.
+
+### DR-476 · Four or five helpers most of the time, those past the first two ahead of the queue · 2026-12-26 · active
+
+"Remember you should try to keep 4-5 agents going most of the time if you can -- they can be derisking upcoming stories or similar, they don't have to compete with landing queue". One or two build what lands next, each on its own branch and capability; the rest read ahead, measure, audit, or prove the riskiest part of a story not yet begun, and may build a small mend they are sure of. The lead alone lands, one batch at a time; the queue's heavy runs go first. What DR-343 guarded against, four builders turning main red in a day, is guarded by the queue and its full CI run.
+Source: asks/2026-12-26-helpers-ahead.md. Amends: DR-343 (one builder at a time), DR-352.
 
 ## Done
 

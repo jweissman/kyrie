@@ -195,18 +195,25 @@ export class QuantityWalks {
       iconed ||= !tone && shown.icons.length > 0;
       if (!tone) { continue; }
       tones[tone] = (tones[tone] ?? 0) + 1;
-      if (!this.keys(o).some(k => Attest.witness(g, k))) { unwitnessed.push(`${tone} ${o.label}`); }
+      if (!this.vouched(g, o)) { unwitnessed.push(`${tone} ${o.label}`); }
     }
     return { tones, none: !fight && !Object.keys(tones).length && !iconed, unwitnessed, fight };
   }
-  // The ids a row's witness may stand under: its own, its command's, the choice it was made of (an exit's way, a
-  // journey on the map), the one it is inside, and those its mark was made of (Offered.witnessed: a talk's leave bears
-  // the aim's step, witnessed under the step's id, OR-9501; read under the row's own keys alone, it had counted as
-  // unwitnessed, the measure's reading and not the mark unsound).
-  private static keys(o: { id: string; does?: string; witnessed?: string[] }): string[] {
+  // Whether a row's mark has a witness: one of those its mark was made of (Offered.witnessed: the fold's, which Attest
+  // alone issues), or, where it was made of none, one the glance gives under its keys. A talk's leave bears the aim's
+  // step, witnessed under the step's id (OR-9501); its Something else… bears a reply past the page, witnessed by the
+  // talk (Attest.reply) and in no index of the glance's: looked for there, it had counted as unwitnessed at a1's
+  // innkeeper (OR-12164), the measure's reading and not the mark unsound.
+  static vouched(g: Parameters<typeof Attest.witness>[0],
+    o: { id: string; does?: string; witnessed?: string[] }): boolean {
+    return !!o.witnessed?.length || this.keys(o).some(k => !!Attest.witness(g, k));
+  }
+  // The ids a row may stand under in the glance: its own, its command's, the choice it was made of (an exit's way, a
+  // journey on the map), the one it is inside.
+  private static keys(o: { id: string; does?: string }): string[] {
     const id = o.id.replace(/\/\d+:.*$/, ''), does = o.does ?? '';
     return [o.id, id, does, does.replace(/^view:map:/, 'travel:'), id.replace(/^map:/, 'travel:'),
-      `subject:${id.replace(/#.*$/, '')}`, ...does ? [does.replace(/\(.*$/, '')] : [], ...o.witnessed ?? []].filter(Boolean);
+      `subject:${id.replace(/#.*$/, '')}`, ...does ? [does.replace(/\(.*$/, '')] : []].filter(Boolean);
   }
   // What an aim's condition asks, by the relations it reads: to kill, to fetch or bring, to tell or learn, to reach
   // or find, to see someone through, or a story's own stage (a relation of its own, none of these).

@@ -147,11 +147,11 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   are CI's. Land small and often; a red main is mended or reverted at once. `gh run watch --interval 60`, one at a time.
 - **Branch nightlies are the lead's** (the owner, 21 December): a builder dispatches ci.yml only; the lead runs one
   nightly lane (`-f only=<job>`) for a batch of branches.
-- **Machine load** (the owner, 26 December; DR-343): one builder at a time, working single file; read-only work may
-  run beside it. Every heavy run goes through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while
-  its suite runs; no poll loops; never `pkill -f` a pattern in the command itself. Remove a worktree once it lands.
-  The disk is held under 50 GB (DR-371): `scripts/machine/sweep.py --apply` gives back idle worktrees, their
-  branches kept.
+- **Helpers and machine load** (the owner, 26 December; DR-476, DR-343): four or five helpers most of the time, one or
+  two building what lands next, the rest derisking what comes after; the lead alone lands. Every heavy run goes
+  through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while its suite runs; no poll loops; never
+  `pkill -f` a pattern in the command itself. Remove a worktree once it lands. The disk is held under 50 GB (DR-371):
+  `scripts/machine/sweep.py --apply` gives back idle worktrees, their branches kept.
 - **Autonomy** (the owner, 22 December: "in general don't defer to me; use your best judgment"; DR-359): decide design
   calls yourself, direction and art among them, and report each as a trade-off and a call that can be taken back; never
   end a turn waiting on the owner. Ask only before what cannot be undone or goes outward.

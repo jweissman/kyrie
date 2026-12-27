@@ -96,7 +96,9 @@ export class RunnerOffer {
   private static remarked(marks: TerminalMarks, o: Offered): Offered {
     const m = marks.of(o.does ?? o.id), opens = o.opens?.map(k => RunnerOffer.remarked(marks, k));
     const aspects = m.leaves ? [...new Set([...o.aspects, ...TerminalMarks.aspects(m)])] : o.aspects;
-    const witnessed = [...new Set((m.leaves ?? []).flatMap(l => l.witnesses.map(w => w.id)))];
+    // The witnesses that bear what is shown of it alone: a row they bear nothing for is not vouched for by them.
+    const witnessed = [...new Set((m.leaves ?? []).flatMap(l => l.witnesses
+      .filter(w => w.aspects.some(a => aspects.includes(a))).map(w => w.id)))];
     return { ...o, aspects, ...opens ? { opens } : {}, ...witnessed.length ? { witnessed } : {} };
   }
   // A lens's own acts, ranked as the scene's are, each as a row that can be done.

@@ -20,9 +20,18 @@ describe('a row witnessed by what its mark was made of', () => {
     const out = RunnerOffer.marked({ offer: { primary: [leave], rest: [] }, under: [] } as unknown as Out, marks);
     const row = out.offer.primary[0]!;
     expect(row.witnessed).toEqual(['go(green,lane)']);
-    const keys = (QuantityWalks as unknown as { keys(o: Offered): string[] }).keys(row);
-    expect(keys).toContain('go(green,lane)');
-    expect((QuantityWalks as unknown as { keys(o: Offered): string[] }).keys(leave)).not.toContain('go(green,lane)');
+    // Read there, whether or not the glance's own index names it: a talk's Something else…, in the colour of a reply
+    // past its page, had counted as unwitnessed (OR-12164).
+    expect(QuantityWalks.vouched(undefined, row)).toBe(true);
+    expect(QuantityWalks.vouched(undefined, leave)).toBe(false);
+  });
+  it('is not vouched for by a witness that bears nothing shown of it', () => {
+    type Out = Parameters<typeof RunnerOffer.marked>[0];
+    const plain = { of: () => ({ gilded: true, leaves: [{ id: 'x', witnesses: [{ id: 'x', aspects: [], reach: {} }] }] }) };
+    const out = RunnerOffer.marked({ offer: { primary: [{ ...leave, aspects: ['knowledge'] }], rest: [] }, under: [] } as unknown as Out,
+      plain as unknown as TerminalMarks);
+    expect(out.offer.primary[0]!.witnessed).toBeUndefined();
+    expect(QuantityWalks.vouched(undefined, out.offer.primary[0]!)).toBe(false);
   });
 });
 
