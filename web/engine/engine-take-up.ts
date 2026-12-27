@@ -2,6 +2,8 @@ import type { Expander, PlaySession } from '../../src/session/play-session';
 import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
+import { OwedChecks } from '../../src/campaign/owed-checks';
+import { PlayCensus } from '../../src/presentation/play-census';
 import type { Request } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Itineraries } from '../../src/presentation/itinerary';
@@ -43,8 +45,23 @@ export class EngineTakeUp {
     this.timer = setTimeout(() => {
       if (asked !== this.asked || this.taking) { return; }
       void this.ready(session, asked).then(ready => ready && !this.taking && this.run(session))
-        .then(took => { if (took) { this.again(); } });
+        .then(took => took ? this.again() : this.checked(session, asked));
     }, EngineTakeUp.grace);
+  }
+  // The checks a life begun in the page owes (OwedChecks, OR-12320), made last of all that is done while the player
+  // reads, since no page and no press waits on what they say: a step at a time, given up where a press comes, gone on
+  // with when the player next reads. One that fails is said as an act the engine could not carry out is: counted, for
+  // the census and /health, and thrown under a spec (PlayCensus.refused).
+  private async checked(session: PlaySession, asked: number): Promise<void> {
+    const steps = EngineTakeUp.owed(session);
+    while (asked === this.asked) {
+      const charged = session.charging('background');
+      try { if (steps.next().done) { return; } } finally { charged(); }
+      await this.heard();
+    }
+  }
+  static owed(session: PlaySession): Generator<void> {
+    return OwedChecks.steps(session.campaign, error => { PlayCensus.refused(error, 'check'); });
   }
   // And what the attention reads of every act of the module, worked out in the same slot (AttentionReads.ready: the
   // first telling leg's cold scans), carried to what the taking up joins. A step at a time, as the rest is (readAhead):

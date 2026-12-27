@@ -2,6 +2,7 @@ import type { Frame, Request } from '../../src/creation/protocol';
 import { PlayCensus, type Caught } from '../../src/presentation/play-census';
 import { EngineAside } from './engine-aside';
 import { EngineHost } from './engine-host';
+import { EngineTakeUp } from './engine-take-up';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleDecision, type OracleReport } from '../../src/presentation/oracle';
 import { FlightMarks } from './flight-marks';
@@ -43,7 +44,7 @@ export class EngineGuard extends EngineHost {
     this.pending = pending;
   }
   override async handle(request: Request): Promise<unknown> {
-    if (request.kind === 'health') { return EngineGuard.health(); }
+    if (request.kind === 'health') { await this.checked(); return EngineGuard.health(); }
     // The oracle's report with the start's and the decisions' times this host has seen (OR-1151, the crystal ball).
     if (request.kind === 'about') { return Oracle.timings(await super.handle(request) as OracleReport, this.timings); }
     if (request.kind === 'record') { return this.played ? Oracle.record(this.played) : null; }
@@ -76,6 +77,12 @@ export class EngineGuard extends EngineHost {
     const act = 'command' in request ? request.command : `travel:${(request as { destination?: string }).destination ?? ''}`;
     return { ms, act, ...timing ? { parts: Object.fromEntries(Object.entries(timing)
       .filter(([, v]) => typeof v === 'number').map(([k, v]) => [k, Math.round(v)])) } : {} };
+  }
+  // The checks the life played still owes made before /health is told, so that one that fails is in its counts
+  // (OwedChecks; pages.yml's smoke is red by them).
+  private async checked(): Promise<void> {
+    await this.idle();
+    if (this.played) { Array.from(EngineTakeUp.owed(this.played)); }
   }
   // What is true of this build as it runs, for /health (health.html): nothing of it leaves the browser.
   static health(): EngineHealth {

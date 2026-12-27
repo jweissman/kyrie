@@ -248,14 +248,17 @@ export class ModuleCompiler {
     if (action.resolve) { this.call(module, action.resolve, this.capabilities, bindings); }
     if (action.duration) { this.value(module, action.duration, bindings); }
   }
+  static now(this: void, check: () => void): void { check(); }
   // The definition is read, never written: what is lowered (its dice settled, its predicates resolved) is a new value
   // in a module of its own, each element copied only where it is changed and only a level deep (the review of
   // generated parsing, 20 November, §3; AX-04): the shared rules and a compiled module kept between campaigns are
   // joined into a definition uncopied, and a lowering in place had made each caller copy them whole first (0.18 s and
   // 0.21 s of a new world's install). goals: predicates checked over it in the same pass (see validate).
-  instantiate(written: Module, seed: string, goals: readonly Predicate[] = []): Instance {
+  // owing: given the check to make later, where whoever compiles it says so (the engine's OwedChecks); else made here.
+  instantiate(written: Module, seed: string, goals: readonly Predicate[] = [],
+    owing: (check: () => void) => void = ModuleCompiler.now): Instance {
     const definition = WayLaws.lower(written);
-    this.validate(definition, goals);
+    owing(() => { this.validate(definition, goals); });
     const expressions = this.dice?.(`${seed}:module`), when = Settling.predicate.bind(Settling, expressions);
     const change = Settling.change.bind(Settling, expressions);
     const module: Module = { ...definition, budget: Settling.number(expressions, definition.budget),

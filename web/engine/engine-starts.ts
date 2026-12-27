@@ -29,6 +29,9 @@ export class EngineStarts {
   // On disk too, where the process's composition root gives a store (the terminal's: TerminalAhead.countries, OR-7774),
   // so that a life made at creation in a new process comes into its country made before.
   static countryStore?: CountryStore;
+  // Whether a life begun here owes its checks until after its first frame (OwedChecks): said by the page's worker
+  // alone (engine-worker.ts). Every other host, a spec's, a gate's or the terminal's, checks a life before it begins.
+  static owes = false;
   readonly countries = new CountryCache(EngineStarts.countryStore);
   constructor(private readonly creation: Creation, private readonly post: (message: Message) => void) {}
   // The rules read while the title is up: from what the site's build parsed (ParsePack) where it has, and only then,
@@ -196,8 +199,8 @@ export class EngineStarts {
     // those nearer through the first frame, taken up between frames (PendingPlacements.soon, OR-7850).
     const lazy = r.campaign === Creation.generated ? 'frame' as const : undefined;
     const session = await PlaySession.start(origin.path, r.seed, origin.source,
-      { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy } : {}, step: this.step.bind(this, key, asked),
-        countries: this.countries });
+      { ...r.origin ? {} : { party: r.party }, ...lazy ? { lazy, owes: EngineStarts.owes } : {},
+        step: this.step.bind(this, key, asked), countries: this.countries });
     this.phases = { draw: Math.round(drawn - began), place: Math.round(performance.now() - drawn) };
     // One made ready looks once at where it begins, as the first page will: the first look at a world is 0.4 s, a
     // second 0.05 s, and looking changes nothing of the game (test/set-out-ready: the checkpoint is a cold start's).

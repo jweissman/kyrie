@@ -11,6 +11,7 @@ import { Costs } from '../costs';
 import { Installed } from '../ports/installed';
 import { ModuleInstallations } from './module-installations';
 import { OwnInstallation } from './own-installation';
+import { OwedChecks } from './owed-checks';
 import { AwaitedStagings } from './awaited-stagings';
 import { PendingPlacements } from './pending-placements';
 import { JoinOrder } from './join-order';
@@ -32,7 +33,7 @@ interface CampaignAssemblyRequest {
 
 // A campaign made from its manifest, module by module (Campaign.load's cold path): the canon first, so that what it
 // names is there before any module names it (see CanonInstall); each module checked as it is compiled; the joined
-// whole, once, when the last is in.
+// whole, once, when the last is in. Or, where the page's worker asks it, all of it after the first frame (OwedChecks).
 export class CampaignAssembly {
   static async assemble({ path, seed, source, at, vocabulary }: CampaignAssemblyRequest): Promise<Campaign> {
     const manifest = await ModuleBundle.campaign(path, source, vocabulary, seed);
@@ -42,13 +43,15 @@ export class CampaignAssembly {
       among: manifest.names });
     // The country made before for another life, taken up; else made, and kept as who comes is installed into it.
     // (Kept by its player's starts, where it is given them: at.countries.)
-    const countries = at.countries, key = countries && CountryCache.key(manifest, modules,
+    const owed = at.owes ? new OwedChecks() : undefined, countries = at.countries;
+    const key = countries && CountryCache.key(manifest, modules,
       { seed, lazy: at.lazy, installation: Installed.current().id });
     const holding = { lazy: at.lazy, manifest, modules, source, path };
     const kept = key ? await Costs.timed('country', () => countries!.take(key, c => this.hold(c, holding)))
       : undefined;
     const made = CountryCache.boundary(modules);
-    let campaign = kept?.campaign; const held = kept?.held ?? new Set<string>();
+    let campaign = kept?.campaign; if (campaign) { OwedChecks.taken(campaign, owed); }
+    const held = kept?.held ?? new Set<string>();
     let last = this.last(modules, held);
     for (const [i, request] of modules.entries()) {
       // One held back, where it would have been installed (JoinOrder): taken up, it joins there.
@@ -67,7 +70,8 @@ export class CampaignAssembly {
           false, i === last));
         continue;
       }
-      campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last });
+      campaign = await this.country(request, { seed, source, vocabulary, manifest, names, party, last: i === last,
+        owed });
       PendingPlacements.mayWait(campaign, PendingPlacements.offered(manifest), modules,
         { start: manifest.start, frame: at.lazy === 'frame' });
       // What it may hold back until the company nears it, held back, the country being in (see PendingPlacements).
@@ -85,7 +89,9 @@ export class CampaignAssembly {
     // anyone acts (begin), and what they changed projected (timed with the settling).
     campaign!.within(() => {
       Costs.time('settle', () => campaign!.refreshProjection());
-      Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
+      if (!campaign!.owed) {
+        Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
+      }
       Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
     });
     CanonInstall.named(campaign!, manifest);
@@ -112,8 +118,9 @@ export class CampaignAssembly {
   static begun?: (before: World) => void;
   // A country made to be kept, checked whole as it is kept, so that every life set out into it (and this one) is
   // checked after for what joins it alone (JoinedCheck: the same refusals; OR-7850). One that will not check alone is
-  // left to the joined whole's check, as before.
+  // left to the joined whole's check, as before. None is checked now of a life whose checks are owed (OwedChecks).
   private static checked(country: Campaign) {
+    if (country.owed) { return; }
     try {
       Costs.time('joined', () => ModuleInstallations.check(country.module, country.world));
     } catch { /* checked whole when the last is in */ }
@@ -128,12 +135,13 @@ export class CampaignAssembly {
   // The campaign made of the canon and its first module, and what that stages after it.
   private static async country(request: BundleRequest, at: { seed: string; source: BundleSource;
     vocabulary: VocabularyContext; manifest: CampaignManifest; names: string[]; party?: CreatureGenerationContext[];
-    last: boolean }): Promise<Campaign> {
-    const { seed, source, vocabulary, manifest, names } = at;
-    const canon = await CanonInstall.first(seed, source, vocabulary, manifest);
+    last: boolean; owed?: OwedChecks }): Promise<Campaign> {
+    const { seed, source, vocabulary, manifest, names, owed } = at;
+    const canon = await CanonInstall.first({ seed, vocabulary, owed }, source, manifest);
     const chosen = { party: at.party, canonless: manifest.canon === false };
     const draft = await ModuleBundle.load(request, { seed, installed: canon?.campaign.installations,
-      party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names }, source);
+      party: at.party?.length, canonless: chosen.canonless, kinds: canon?.module.catalog, vocabulary, names, owed },
+    source);
     // Its company chosen, and the campaign made, within the installation it runs within: its modules' callings laid
     // over the process's (OwnInstallation).
     const campaign = Costs.time('made', () => Installed.within(OwnInstallation.of(Installed.current(),
@@ -143,6 +151,7 @@ export class CampaignAssembly {
       if (names.length) { first.campaign!.names = names; }
       return new Campaign(seed, first, vocabulary, { dated: CanonInstall.dated(manifest) });
     }));
+    campaign.owed = owed;
     // What the first stages, after it (StagedSituations), joined as the rest are.
     for (const r of AwaitedStagings.now(campaign, draft, source)) {
       await campaign.install(r, source, false, at.last);

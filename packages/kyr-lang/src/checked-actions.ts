@@ -48,7 +48,9 @@ export class CheckedActions {
       return held;
     }
     if (this.copied(action, at, answer)) { return true; }
-    if (this.origins.has(action)) { return false; }
+    // One whose original was checked is checked whole; one whose original is not checked yet, as any other.
+    const from = this.origins.get(action);
+    if (from && this.kept.has(from.root)) { return false; }
     return this.alike(action, at, answer);
   }
   // A declaration met with no check of its own nor its original's, but the same as one checked before (OR-8386): read
@@ -146,10 +148,10 @@ export class CheckedActions {
   // until the copy is checked joined (let go), so that nothing of an installation is kept for it after its join.
   private static readonly origins = new WeakMap<object, { root: object; renames: readonly Rename[] }>();
   // `to` made from `from`: lowered (no rename) or named into an installation (rename). From a copy, from its original.
+  // Whether or not `from` is checked yet: a module's check may come after it is joined (OwedChecks).
   static derived<T extends object>(to: T, from: object, rename?: Rename): T {
-    const was = this.origins.get(from);
-    if (was) { this.origins.set(to, rename ? { root: was.root, renames: [...was.renames, rename] } : was); }
-    else if (this.kept.has(from)) { this.origins.set(to, { root: from, renames: rename ? [rename] : [] }); }
+    const was = this.origins.get(from) ?? { root: from, renames: [] };
+    this.origins.set(to, rename ? { root: was.root, renames: [...was.renames, rename] } : was);
     return to;
   }
   // The copies checked joined, their originals no longer needed for them.

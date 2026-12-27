@@ -19,7 +19,7 @@ import { ModuleExports, type ExportEntry } from './module-exports';
 import { ModuleFiles } from './module-files'; import { BundleManifests } from './bundle-manifests';
 import { StandardRules } from './standard-rules'; import { ModuleSymbols } from './module-symbols';
 import { ActionBinding } from './action-binding';
-import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
+import { StoryCasts } from './story-casts'; import type { OwedChecks } from './owed-checks'; import { PendingPlacements } from './pending-placements';
 import { StagedSituations } from './staged-situations'; import { ModuleDrafts } from './module-drafts';
 import { ModuleExtension } from './module-extension'; import { ParseWeights } from './parse-weights';
 // A file read ahead: its text, the kinds it was read among, and what was declared for it as values.
@@ -407,12 +407,13 @@ export class ModuleBundle {
   }
   private static async loading(request: BundleRequest, options: {
     seed: string; installed?: InstalledModule[]; elapsed?: number; names?: readonly string[]; party?: number;
-    canonless?: boolean; kinds?: Module['catalog'];
-    vocabulary: VocabularyContext;
+    canonless?: boolean; kinds?: Module['catalog']; vocabulary: VocabularyContext;
     // The campaign's module as it stands, for a part of one installed (request.under) to be compiled against.
     host?: Module;
     // Read on its own, its imports unbound (what its exports are: ExportRoles), never to be played.
     unbound?: boolean;
+    // Its checks kept to be made later, by a life that owes them.
+    owed?: OwedChecks;
   }, source: BundleSource): Promise<ModuleDraft> {
     if (!/^[A-Za-z][A-Za-z0-9-]*$/.test(request.id)) { throw new Error('Invalid module installation ID'); }
     const path = source.resolve(request.bundle), manifest = await BundleManifests.read(path, source);
@@ -450,9 +451,9 @@ export class ModuleBundle {
       composed, { rules: combined, globals: bound.globals ?? [] }) : undefined;
     try {
       const instance = ModuleAssembly.compose(header?.module ?? composed, combined, generated,
-        { seed, kinds: options.kinds, vocabulary, rolled, ...header ? { declared: header.declared } : {} });
-      ModuleCanon.settle(instance.module, given);
-      StagedSituations.check(staged, instance.module, own);
+        { seed, kinds: options.kinds, vocabulary, rolled, ...header ? { declared: header.declared } : {},
+          owing: options.owed?.owing(e => Diagnostics.explain(e, own, rules)) });
+      ModuleCanon.settle(instance.module, given); StagedSituations.check(staged, instance.module, own);
       if (told.length) { instance.campaign = { ...instance.campaign!, shadows: told }; }
       imports = this.imports(options.unbound ? { ...bound, optional: bound.imports } : bound, request,
         host ? options.installed?.filter(m => m !== host.record) : options.installed, instance.module);

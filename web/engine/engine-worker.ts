@@ -15,10 +15,11 @@ import type { Envelope, Message } from '../../src/creation/protocol';
 class EngineWorker {
   static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   // The site's worlds made ahead, opened (no fetch: see ahead) before the host, whose starts come into the countries
-  // kept beside them (EngineStarts.countryStore, OR-7850).
+  // kept beside them (EngineStarts.countryStore, OR-7850), and are checked after their first frame (owes, OR-12320).
   static readonly site = EngineWorker.sited();
   static readonly host = new EngineGuard(EngineWorker.post);
   static sited(this: void): SiteSnapshots | undefined {
+    EngineStarts.owes = true;
     const site = SiteSnapshots.open();
     if (site) { EngineStarts.countryStore = site; }
     return site;

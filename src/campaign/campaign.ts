@@ -26,7 +26,7 @@ import { Engagement } from './engagement'; import { CommandResult } from './comm
 
 export type { ModuleStatus, CampaignState, CampaignSave } from './campaign-types'; import type { CampaignState, CampaignSave, Dated, Restored } from './campaign-types'; import type { CampaignEvent } from '../record/command-event';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
-import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
+import { OwedChecks } from './owed-checks'; import { SavedSchemas } from './saved-schemas'; import { JoinedCheck } from './joined-check'; import { LifeLost } from './life-lost'; import { CampaignCopies } from './campaign-copies';
 export class Campaign implements WatchHost {
   private inputs?: SavedDeclarations;
   // Its kinds of thing, the catalog's and its modules' own (see ItemCatalog), held by its creatures' store.
@@ -38,6 +38,8 @@ export class Campaign implements WatchHost {
   // The country this life came into, as it is kept for other lives, nobody of this one in it (CountryCache): none, for
   // a campaign made whole, taken up from a save, or copied.
   cameInto?: Campaign;
+  // Its checks put off to be made after its first frame, while any are (OwedChecks).
+  owed?: OwedChecks;
   // command: the command a session has open here, from resolved to committed (what came of it drawn, told, its step
   // kept): no save and no frame is made of it meanwhile (MT-24, command-receipt.md: a save had held the command's world
   // without its step). Set and closed by the session (PlaySession.perform); see closeCommand. fighting: a fight of it
@@ -98,7 +100,8 @@ export class Campaign implements WatchHost {
   static loaded(path: string, seed: string, source: BundleSource, party?: CreatureGenerationContext[] | Assembly) {
     const at: Assembly = Array.isArray(party) ? { party } : party ?? {};
     // A start into a country its player's starts keep is that start's alone (once: see LoadCache).
-    return this.loads.take(source, { key: JSON.stringify([path, seed, at.party, Installed.current().id, at.lazy]),
+    return this.loads.take(source, { key: JSON.stringify([path, seed, at.party, Installed.current().id, at.lazy,
+      !!at.owes]),
       installation: Installed.current().id, once: !!at.countries }, () => CampaignAssembly.assemble({ path, seed,
         source, at: { ...at, party: at.party && structuredClone(at.party) }, vocabulary: Content.vocabulary() }),
       (l, kept) => kept ? l.within(() => l.fork()) : l);
@@ -116,7 +119,8 @@ export class Campaign implements WatchHost {
       definition: this.definition && arrays(this.definition), current, creatures,
       record: this.record.fork(copy), encounter: this.encounter, observations: structuredClone(this.observations),
       executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(copy),
-      projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork() });
+      projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork(),
+      owed: this.owed });
     return copy;
   }
 
@@ -125,12 +129,12 @@ export class Campaign implements WatchHost {
   // whoever installs between frames and would have a press heard there (PendingPlacements.making).
   install(request: BundleRequest, source: BundleSource, checked = true, everyone: Everyone = checked): Promise<void> {
     return Installed.during(this.installation, async () => {
-      this.installBoundary();
+      this.installBoundary(); if (checked) { OwedChecks.made(this); }
       if (!this.definition?.installations) { throw new Error('Install modules into a bundle-based campaign'); }
       await CanonInstall.before(this, request, source); const startedAt = this.current.elapsed;
       const { seed, elapsed, canonless } = this.current, vocabulary = this.vocabulary.fork();
       const draft = await HeadDrafts.load(request, { seed, elapsed: request.begun ?? elapsed,
-        installed: this.definition.installations, names: this.definition.names, canonless,
+        installed: this.definition.installations, names: this.definition.names, canonless, owed: this.owed,
         kinds: this.module.catalog, vocabulary, ...request.under ? { host: this.module } : {} }, this.module, source);
       this.vocabulary = vocabulary; this.installBoundary();
       if (this.current.elapsed !== startedAt) { throw new Error('Campaign advanced while loading module; retry installation'); }

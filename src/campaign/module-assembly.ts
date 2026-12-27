@@ -14,6 +14,7 @@ import { CountedDice } from './counted-dice';
 import { Cast } from './cast';
 import { ItemTraits } from '../item-traits';
 import type { CampaignActor, CampaignDefinition, CampaignInstance } from './definition';
+import type { Owing } from './owed-checks';
 
 interface GoalSource {
   id: string; when: string; target: string; priority: number; urgent?: { when: string; priority: number };
@@ -42,7 +43,8 @@ export class ModuleAssembly {
     at: { seed: string; kinds: Module['catalog']; vocabulary: import('kyr-lang').VocabularyContext;
       // What another installation declares, given it to be compiled against (ModuleExtension's header): what it
       // establishes, and where its sources are, its own to check. rolled: counts the dice its lines settle.
-      declared?: readonly string[]; rolled?: { n: number } }): CampaignInstance {
+      // owing: given its checks, to be made later (OwedChecks); else they are made here.
+      declared?: readonly string[]; rolled?: { n: number }; owing?: Owing }): CampaignInstance {
     const situation = typeof situationSource === 'string'
       ? ModuleParser.parseWithin(at.vocabulary, situationSource) : situationSource;
     const rules = typeof rulesSource === 'string' ? ModuleParser.parseWithin(at.vocabulary, rulesSource) : rulesSource;
@@ -82,7 +84,7 @@ export class ModuleAssembly {
     // only its dice (AX-03; that each install checks the shared rules at all: test/shared-validity).
     const compiler = new ModuleCompiler(RuntimeCapabilities.signatures, false,
       seed => ModuleAssembly.dice(seed, at.rolled), at.vocabulary);
-    const instance = compiler.instantiate(module, at.seed, this.predicates(definition));
+    const instance = compiler.instantiate(module, at.seed, this.predicates(definition), at.owing);
     for (const p of instance.module.pursuits ?? []) {
       const owner = definition.actors.find(a => a.id === p.actor)
         ?? definition.extensions?.find(e => e.actor === p.actor);
@@ -90,8 +92,10 @@ export class ModuleAssembly {
       const goal = goals.find(g => g.id === p.id)!;
       goal.when = p.when; goal.target = p.target;
     }
-    Discovery.validate(instance.module, new World(instance.module, instance.world),
-      at.declared ? [...manifest.imports ?? [], ...at.declared] : manifest.imports);
+    // Of the module as it is compiled: what it names of the canon is settled in it after (ModuleCanon.settle).
+    const compiled = { ...instance.module };
+    (at.owing ?? ModuleCompiler.now)(() => { Discovery.validate(compiled, new World(compiled, instance.world),
+      at.declared ? [...manifest.imports ?? [], ...at.declared] : manifest.imports); });
     // Its schemas are its actions: the installation names each afresh (ModuleNamespace.action), and nothing between
     // reads them but to check them.
     definition.schemas = instance.module.actions;

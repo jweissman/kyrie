@@ -9,6 +9,8 @@ export interface Assembly {
   // The placements its manifest offers held back until first neared (see PendingPlacements): the life's choice; and
   // 'frame', those nearer held through the first frame too (PendingPlacements.soon).
   lazy?: boolean | 'frame';
+  // Its checks made after its first frame, not before (OwedChecks): the page's worker's choice, and no other's.
+  owes?: boolean;
   // The countries its player's starts are kept in (CountryCache): a start given none is made whole.
   countries?: CountryCache;
 }
