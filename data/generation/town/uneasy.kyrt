@@ -364,14 +364,14 @@
   Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the way a shuttered shop is ticking." teaches {t}_ck_heard.
   Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} indoors.
   Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.
-  Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.".
+  Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one.".
   Person {t}_ck_ada "Ada Tench" at {t}_ck_shop {
     Role "the dead clockmaker's apprentice, sixteen, with oil to her elbows". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
     Greets "'Shut that! The draught gets in the springs,' says Ada Tench.".
     Greets "'Hear it?' says Ada Tench, and points out of the door. 'Every hour, to the minute.'" when state({t}_ck_clock, hung).
   }
   Thing {t}_ck_clock "the clockmaker's last clock" at {t}_ck_shop {
-    State unfinished "The great clock lies open on the bench. One of its rows of wheels is short a wheel.".
+    State unfinished "On the bench a great clock lies open, its wheels in rows on a cloth, one row a wheel short.".
     State hung "The clockmaker's last clock hangs over the shrine's door, and strikes the hours.".
   }
   Topic {t}_ck_ask with {t}_ck_ada "Ask Ada Tench about the clock on the bench" when knows(actor, {t}_ck_heard) once {
