@@ -31,6 +31,19 @@ describe('the walker who follows the page', () => {
     expect(t.world.one('at', 'party')).toBe('t__ride');
     expect(h.glanced.screen.warned?.id).toBe('t__dogs');
     expect(t.world.test(ModuleWriter.call('assails', 't__dogs', 'party'))).toBe(false);
+    expect(h.paused).toBe(0);
+  });
+  it('counts the moment it stands at a journey\'s end apart from the way, which no page asked of it (OR-12461)', async () => {
+    const t = await Tiny.start(row, { horizon: ['inhabitants'] });
+    for (const step of ['go(t__slope,t__ride)', 'go(t__door,t__store)', 'go(t__door,t__ride)', 'go(t__slope,t__stones)']) {
+      await t.perform(step);
+    }
+    const h = new HonestPlayer(t.session), command = 'travel:t__store', from = t.campaign.elapsed;
+    Object.defineProperty(h, 'lead', { value: { choice: command, command, label: 'Set out for the store', why: 'named' } });
+    expect(await h.step()).toBe(true);
+    expect(t.world.one('at', 'party')).toBe('t__store');
+    expect(h.paused).toBe(1);
+    expect(t.campaign.elapsed - from).toBeGreaterThanOrEqual(h.paused);
   });
   it('takes of what someone says the act the page puts first: what pays the company, before their wares', async () => {
     const t = await Tiny.start(`

@@ -49,7 +49,9 @@ export interface Walked {
 // How an aim ended, and by what, as an act's record has it (ActConsequence).
 export type Ending = Pick<Extract<ActConsequence, { kind: 'aim' }>, 'ended' | 'by'>;
 interface State { s: PlaySession; w: Walked; aims: Map<string, AimRead>; from: number; start: Set<string>;
-  town?: string; seen: Set<string>; shown?: Said }
+  town?: string; seen: Set<string>; shown?: Said;
+  // The minutes the last turn stood to be told where it had stopped, asked of it by no page (HonestPlayer.paused).
+  paused?: number }
 
 // The walked runs scripts/quantity reads (see quantity.md): the warrior's golden walk (its kept lines through the
 // runner, as the quality gate plays it), and the gold-follower (HonestPlayer: the page's lead, every step) on each
@@ -72,8 +74,9 @@ export class QuantityWalks {
     const s = journey.session, st = this.state(s, `gold-follower ${seed}`, seed), h = new HonestPlayer(s);
     const r = new Runner(s);
     for (let i = 0; i < steps && s.campaign.running; i++) {
-      const before = this.before(st);
+      const before = this.before(st), paused = h.paused;
       if (!await h.step().catch(() => false)) { break; }
+      st.paused = (h.paused - paused) * 10;
       this.after(st, before, r, r.said());
     }
     return this.done(st);
@@ -95,7 +98,7 @@ export class QuantityWalks {
   private static after(st: State, b: ReturnType<typeof QuantityWalks.before>, r: Runner, said: Said) {
     const c = st.s.campaign, moved = BoredomCensus.here(st.s) !== b.at, took = BoredomCensus.minutes(st.s) - b.minute;
     const events = c.history.slice(b.history), held = Undertakings.held(c), now = new Set(held.map(o => o.id));
-    if (moved && b.followed) { st.aims.get(b.followed)!.travelled += took; }
+    if (moved && b.followed) { st.aims.get(b.followed)!.travelled += took - (st.paused ?? 0); }
     const arrivedOnly = moved && events.every(e => /^(go|travel|enter|leave|wait|ascend|descend)\b/.test(e.action));
     const finished = [...b.held].filter(id => !now.has(id)).map(id => st.aims.get(id)!).filter(a => !a.done);
     this.hold(st, held, events, finished);

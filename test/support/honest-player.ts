@@ -32,6 +32,9 @@ export class HonestPlayer {
   // the pause after a journey (see step) tells over it.
   reads = false;
   arrived?: { screen: Screen; leaf: Leaf } | undefined;
+  // How many ten minutes it has stood after its journeys to be told where they stopped (journey): its own way of being
+  // told, asked of it by no page, so no part of a way (OR-12461).
+  paused = 0;
   // One who holds to what they undertook (HeldWalk): of the rows the page leads with, theirs, after whatever is urgent;
   // none, and the page's own lead is taken.
   static readonly urgent: ReadonlySet<Promoted['why']> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);
@@ -157,7 +160,11 @@ export class HonestPlayer {
     // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
     // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on).
     if (!ScreenModel.build(this.s.campaign).warned
-      && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) { await this.g.perform('wait'); } else { this.g.look(); }
+      && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) {
+      const from = this.s.campaign.elapsed;
+      await this.g.perform('wait');
+      this.paused += this.s.campaign.elapsed - from;
+    } else { this.g.look(); }
   }
   // Every act it takes is one a client draws (Walked): never a way across the hex with no map carried (OR-7280).
   private perform(command: string) {

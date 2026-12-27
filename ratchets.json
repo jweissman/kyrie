@@ -468,7 +468,7 @@
   "quantity.delved": {"direction":"max","value":2.98},
   "quantity.differs": {"direction":"max","value":17},
   "quantity.entered": {"direction":"max","value":6},
-  "quantity.errand": {"direction":"min","value":12},
+  "quantity.errand": {"direction":"min","value":11},
   "quantity.fair": {"direction":"max","value":100},
   "quantity.fifth": {"direction":"max","value":17},
   "quantity.handed": {"direction":"min","value":14},
