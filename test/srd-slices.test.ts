@@ -5,6 +5,11 @@ import { Content } from '../src/content';
 import { CombatTelling } from '../src/ui/combat-telling';
 import { Canon } from '../src/canon/canon';
 import type { CombatEvent } from '../src/model';
+import { Defenses } from '../src/rules/defenses';
+import { KindDefenses } from '../src/kind-defenses';
+import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
+import { Effects, type EffectContext } from '../src/effects';
 import { SrdFights } from './support/srd-fights';
 const fight = SrdFights.fight;
 
@@ -63,5 +68,35 @@ describe('the golem of flesh', () => {
     expect(steel.length).toBeGreaterThan(0);
     for (const e of steel) { if (e.type === 'damage') { expect(e.modifiers?.reduction).toBe(5); } }
     expect(told(b)).toMatch(/the flesh golem's guard turns \d of the blow/i);
+  });
+});
+
+describe('the SRD golems and elementals', () => {
+  it('requires both tags on one blow to pass the clay golem’s guard', () => {
+    const clay = new Content('clay').creature('golem/bound_clay_golem', 'clay', 'goblins', 11);
+    const defenses = KindDefenses.of(clay);
+    for (const tags of [[], ['adamantine'], ['bludgeoning'], ['adamantine', 'bludgeoning']]) {
+      const blow = { amount: 16, type: 'physical', tags, bonus: 0, physical: ['physical'] };
+      expect(Defenses.mitigate(blow, {}, defenses).amount).toBe(tags.length === 2 ? 16 : 6);
+      expect(Defenses.mitigate(blow, {}, [{ kind: 'reduction', amount: 10, unless: ['adamantine', 'bludgeoning'] }])
+        .amount).toBe(tags.length ? 16 : 6);
+    }
+  });
+  it('deals fire separately on a landed slam and takes extra cold', () => {
+    const content = new Content('elemental');
+    const actor = content.creature('elemental/medium_fire_elemental', 'fire', 'goblins', 4);
+    const target = content.character('warrior', 'hero', 'fighters');
+    target.hp = target.maxHp = 100;
+    const ctx: EffectContext = { actor, fighters: [actor, target], turn: 1, events: [], content,
+      abilities: [], retreat: false, location: null, expressions: new Expressions('elemental') };
+    for (let i = 0; i < 15 && !ctx.events.some(e => e.type === 'damage'); i++) {
+      AbilityUse.perform(Content.abilities.find(a => a.id === 'melee')!, target.id, ctx.expressions!, ctx);
+    }
+    expect(ctx.events.flatMap(e => e.type === 'damage' ? [e.damageType] : [])).toEqual(['bludgeoning', 'fire']);
+    const hp = actor.hp;
+    Effects.damage(actor, { type: 'fire', amount: 4 }, { ...ctx, actor: target });
+    expect(actor.hp).toBe(hp);
+    Effects.damage(actor, { type: 'cold', amount: 4 }, { ...ctx, actor: target });
+    expect(actor.hp).toBe(hp - 6);
   });
 });

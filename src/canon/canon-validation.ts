@@ -14,10 +14,8 @@ import { Canon } from './canon'; import { ConditionValidation } from './conditio
 import type { Modifiers, Species } from '../rules/catalog-schema';
 import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
-import { StatBlockCheck } from './stat-block-check';
-import { CatalogFields } from './catalog-fields';
-import { Subschools } from './subschools';
-import { CanonRuntime } from './canon-runtime';
+import { StatBlockCheck } from './stat-block-check'; import { CatalogFields } from './catalog-fields';
+import { Subschools } from './subschools'; import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
 import variationsData from '../../data/catalog/variations.json';
 import type { Variation } from '../creature-variants';
@@ -383,7 +381,7 @@ export class CanonValidation {
   // harm named by damage types (or physical, all), its amounts numbers or dice, and what passes a reduction one of the
   // attack tags or a damage type. A defense nothing would read is refused, never kept inert.
   private defenses(where: string, defenses: Species['defenses']) {
-    const fields: Record<string, string> = { immunity: 'to', resistance: 'to amount mode', reduction: 'amount unless to',
+    const fields: Record<string, string> = { immunity: 'to', resistance: 'to amount mode', reduction: 'amount unless to all',
       regeneration: 'amount stoppedBy', spellResistance: 'amount' };
     const harms = ['all', ...Canon.rules.damageTypes], tags = [...Canon.rules.combat.defenses.attackTags, ...harms];
     for (const d of defenses ?? []) {
@@ -400,8 +398,12 @@ export class CanonValidation {
       if (d.kind === 'resistance' && d.mode === 'fraction' && typeof d.amount !== 'number') {
         this.problems.push(`${said}: a fraction is a number`);
       }
-      for (const t of (d.kind === 'reduction' ? d.unless ?? [] : []).filter(t => !tags.includes(t))) {
-        this.problems.push(`${said}: unknown attack tag ${t}`);
+      if (d.kind !== 'reduction') { continue; }
+      if (d.all !== undefined && (d.all !== true || new Set(d.unless).size < 2)) {
+        this.problems.push(`${said}: a compound bypass requires at least two distinct tags`);
+      }
+      for (const tag of d.unless ?? []) {
+        if (!tags.includes(tag)) { this.problems.push(`${said}: unknown attack tag ${tag}`); }
       }
     }
   }

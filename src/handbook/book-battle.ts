@@ -39,8 +39,10 @@ export class BookBattle {
     const id = entry.slice('species:'.length);
     if (!entry.startsWith('species:') || !CreatureFidelity.map[id]) { return []; }
     const row = CreatureFidelity.row(id, foe);
-    const names = ['Hit dice', 'Armour', 'Attack dice', 'Hit chance', 'Damage', 'Defences', 'Special attacks', 'Saves'];
-    return creatureFields.map((key, i) => ({ name: names[i]!, ...row[key] }));
+    const names = { hitDice: 'Hit dice', hp: 'Hit points', scores: 'Printed ability scores', armour: 'Armour',
+      attacks: 'Attack dice', bonus: 'Attack bonus', hit: 'Hit chance', damage: 'Damage', energy: 'Extra energy',
+      defences: 'Defences', specials: 'Special attacks', saves: 'Saves' };
+    return creatureFields.map(key => ({ name: names[key], ...row[key] }));
   }
   static match(entry: string) {
     if (!this.supports(entry)) { throw new Error('No rehearsal for this entry'); }

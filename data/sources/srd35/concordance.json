@@ -166,7 +166,10 @@
   },
   "owlbear/fell": {
    "srd": "owlbear",
-   "notes": "Improved grab and scent omitted."
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Size restrictions and prolonged contests omitted.",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   }
   },
   "pegasus": {
    "srd": "pegasus"
@@ -251,7 +254,7 @@
    "srd": "unicorn"
   },
   "whale": {
-   "srd": "whale"
+   "srd": "orca"
   },
   "wolf": {
    "srd": "wolf"
@@ -281,13 +284,377 @@
   },
   "wolf/grey": {
    "srd": "wolf",
-   "notes": "Trip omitted."
+   "notes": "Trip on a hit, opposed by the better of Strength or Dexterity. Size restrictions and prolonged contests omitted.",
+   "carries": {
+    "trip": "rider:prone"
+   }
   },
   "beetle/fire": {
    "srd": "giant-fire-beetle"
   },
   "zombie/mound": {
    "srd": "human-commoner-zombie"
+  },
+  "bear/black_bear": {
+   "srd": "bear-black"
+  },
+  "bear/brown_bear": {
+   "srd": "bear-brown",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn."
+  },
+  "bear/polar_bear": {
+   "srd": "bear-polar",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn."
+  },
+  "bear/dire_bear": {
+   "srd": "dire-bear",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn."
+  },
+  "cat/alley_cat": {
+   "srd": "cat"
+  },
+  "badger/striped_badger": {
+   "srd": "badger",
+   "notes": "Omitted attacks: Rage."
+  },
+  "badger/dire_badger": {
+   "srd": "dire-badger",
+   "notes": "Omitted attacks: Rage."
+  },
+  "bat/dire_bat": {
+   "srd": "dire-bat"
+  },
+  "boar/dire_boar": {
+   "srd": "dire-boar",
+   "notes": "Omitted attacks: Ferocity."
+  },
+  "wolf/dire_wolf": {
+   "srd": "dire-wolf",
+   "carries": {
+    "trip": "rider:prone"
+   },
+   "notes": "Trip on a hit, opposed by the better of Strength or Dexterity."
+  },
+  "hyena/striped_hyena": {
+   "srd": "hyena",
+   "carries": {
+    "trip": "rider:prone"
+   },
+   "notes": "Trip on a hit, opposed by the better of Strength or Dexterity."
+  },
+  "lion/tawny_lion": {
+   "srd": "lion",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: Pounce, rake 1d4+2."
+  },
+  "lion/dire_lion": {
+   "srd": "dire-lion",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d6+3."
+  },
+  "tiger/striped_tiger": {
+   "srd": "tiger",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d8+3."
+  },
+  "tiger/dire_tiger": {
+   "srd": "dire-tiger",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 2d4+4."
+  },
+  "leopard/spotted_leopard": {
+   "srd": "leopard",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d3+1."
+  },
+  "monkey/forest_monkey": {
+   "srd": "monkey"
+  },
+  "crocodile/river_crocodile": {
+   "srd": "crocodile",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn."
+  },
+  "crocodile/giant_crocodile": {
+   "srd": "crocodile-giant",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn."
+  },
+  "lizard/wall_lizard": {
+   "srd": "lizard"
+  },
+  "raven/common_raven": {
+   "srd": "raven"
+  },
+  "hawk/red_tailed_hawk": {
+   "srd": "hawk"
+  },
+  "owl/barn_owl": {
+   "srd": "owl"
+  },
+  "owl/giant_owl": {
+   "srd": "owl-giant"
+  },
+  "eagle/golden_eagle": {
+   "srd": "eagle"
+  },
+  "eagle/giant_eagle": {
+   "srd": "eagle-giant"
+  },
+  "pony/hill_pony": {
+   "srd": "pony"
+  },
+  "pony/war_pony": {
+   "srd": "pony-war"
+  },
+  "horse/light_horse": {
+   "srd": "horse-light"
+  },
+  "horse/heavy_horse": {
+   "srd": "horse-heavy"
+  },
+  "horse/light_war_horse": {
+   "srd": "warhorse-light"
+  },
+  "horse/heavy_war_horse": {
+   "srd": "warhorse-heavy"
+  },
+  "dromedary/desert_dromedary": {
+   "srd": "camel"
+  },
+  "hound/riding_hound": {
+   "srd": "dog-riding"
+  },
+  "rhino/grassland_rhino": {
+   "srd": "rhinoceros",
+   "notes": "Omitted attacks: Powerful charge."
+  },
+  "elephant/savanna_elephant": {
+   "srd": "elephant",
+   "notes": "Omitted attacks: Trample 2d8+15."
+  },
+  "whale/killer_whale": {
+   "srd": "orca"
+  },
+  "whale/baleen_whale": {
+   "srd": "baleen-whale"
+  },
+  "whale/cachalot_whale": {
+   "srd": "cachalot-whale"
+  },
+  "snake/constricting_snake": {
+   "srd": "constrictor-snake",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: Constrict 1d3+4."
+  },
+  "snake/giant_constricting_snake": {
+   "srd": "constrictor-snake-giant",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: Constrict 1d8+10."
+  },
+  "tyrant/thunder_tyrant": {
+   "srd": "tyrannosaurus",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: swallow whole."
+  },
+  "three_horn/shield_frilled_three_horn": {
+   "srd": "triceratops",
+   "notes": "Omitted attacks: Powerful charge, trample 2d12+15."
+  },
+  "pegasus/cloud_pegasus": {
+   "srd": "pegasus"
+  },
+  "grey_render/crag_grey_render": {
+   "srd": "gray-render",
+   "carries": {
+    "improved grab": "rider:held_fast"
+   },
+   "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: rend 2d6+9."
+  },
+  "yrthak/stonewing_yrthak": {
+   "srd": "yrthak",
+   "notes": "Omitted attacks: Sonic lance, explosion."
+  },
+  "elemental/small_air_elemental": {
+   "srd": "air-elemental-small",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/medium_air_elemental": {
+   "srd": "air-elemental-medium",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/large_air_elemental": {
+   "srd": "air-elemental-large",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/huge_air_elemental": {
+   "srd": "air-elemental-huge",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/greater_air_elemental": {
+   "srd": "air-elemental-greater",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/elder_air_elemental": {
+   "srd": "air-elemental-elder",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Air mastery, whirlwind."
+  },
+  "elemental/small_earth_elemental": {
+   "srd": "earth-elemental-small",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/medium_earth_elemental": {
+   "srd": "earth-elemental-medium",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/large_earth_elemental": {
+   "srd": "earth-elemental-large",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/huge_earth_elemental": {
+   "srd": "earth-elemental-huge",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/greater_earth_elemental": {
+   "srd": "earth-elemental-greater",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/elder_earth_elemental": {
+   "srd": "earth-elemental-elder",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Earth mastery, push."
+  },
+  "elemental/small_fire_elemental": {
+   "srd": "fire-elemental-small",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/medium_fire_elemental": {
+   "srd": "fire-elemental-medium",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/large_fire_elemental": {
+   "srd": "fire-elemental-large",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/huge_fire_elemental": {
+   "srd": "fire-elemental-huge",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/greater_fire_elemental": {
+   "srd": "fire-elemental-greater",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/elder_fire_elemental": {
+   "srd": "fire-elemental-elder",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Burn. Contact fire on its slams only. No lingering ignition or retaliation."
+  },
+  "elemental/small_water_elemental": {
+   "srd": "water-elemental-small",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "elemental/medium_water_elemental": {
+   "srd": "water-elemental-medium",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "elemental/large_water_elemental": {
+   "srd": "water-elemental-large",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "elemental/huge_water_elemental": {
+   "srd": "water-elemental-huge",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "elemental/greater_water_elemental": {
+   "srd": "water-elemental-greater",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "elemental/elder_water_elemental": {
+   "srd": "water-elemental-elder",
+   "notes": "Terrain, movement and mastery rules omitted. Unmodelled specials: Water mastery, drench, vortex."
+  },
+  "golem/bound_clay_golem": {
+   "srd": "clay-golem",
+   "notes": "Constitution and Intelligence placeholders. No magic immunity or spell interactions. Unmodelled specials: Berserk, cursed wound."
+  },
+  "golem/bound_iron_golem": {
+   "srd": "iron-golem",
+   "notes": "Constitution and Intelligence placeholders. No magic immunity or spell interactions. Unmodelled specials: Breath weapon."
+  },
+  "golem/bound_stone_golem": {
+   "srd": "stone-golem",
+   "notes": "Constitution and Intelligence placeholders. No magic immunity or spell interactions. Unmodelled specials: Slow."
+  },
+  "golem/greater_stone_golem": {
+   "srd": "greater-stone-golem",
+   "notes": "Constitution and Intelligence placeholders. No magic immunity or spell interactions. Unmodelled specials: Slow."
+  },
+  "mephit/air_mephit": {
+   "srd": "air-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/dust_mephit": {
+   "srd": "dust-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/earth_mephit": {
+   "srd": "earth-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/fire_mephit": {
+   "srd": "fire-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/ice_mephit": {
+   "srd": "ice-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/magma_mephit": {
+   "srd": "magma-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/ooze_mephit": {
+   "srd": "ooze-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/salt_mephit": {
+   "srd": "salt-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/steam_mephit": {
+   "srd": "steam-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+  },
+  "mephit/water_mephit": {
+   "srd": "water-mephit",
+   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
   }
  },
  "spells": {

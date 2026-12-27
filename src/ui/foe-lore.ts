@@ -50,7 +50,7 @@ export class FoeLore {
   // doubled or more, and mending that only some harm stops.
   static clauses(t: KindTold): string[] {
     const turned = t.turned && `shrug off ${typeof t.turned.amount === 'number' ? Counted.words[t.turned.amount]
-      ?? t.turned.amount : 'some'} of every blow${t.turned.unless.length ? ` but ${this.list(t.turned.unless)}` : ''}`;
+      ?? t.turned.amount : 'some'} of every blow${t.turned.unless.length ? ` but ${this.list(t.turned.unless, t.turned.all ? 'and' : 'or')}` : ''}`;
     return [
       ...t.immune.length ? [`take no harm from ${this.list(t.immune.map(k => k === 'physical' ? 'blows' : k))}`] : [],
       ...t.blows ? ['shrug off half of every blow'] : [], ...turned ? [turned] : [],

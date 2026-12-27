@@ -1,3 +1,4 @@
+import { Bestiary } from '../ports/bestiary';
 import { Canon } from '../canon/canon';
 import { CreatureFidelity, creatureFields } from './srd-creature-fidelity';
 import { SpellFidelity, spellFields } from './srd-spell-fidelity';
@@ -49,10 +50,10 @@ export class SrdFidelityReport {
       `(level, school), ${h.spells[1]} in resolution (harm, kind, save and its difficulty, aim, spell resistance,`,
       `target, duration), ${h.spells[2]} proved in play identity.** Creatures with one (${h.creatures[3]}):`,
       `${h.creatures[0]} in structure (Hit`,
-      `Dice, armour), ${h.creatures[1]} in resolution (blow dice, each strike's chance to hit AC 15 and noncritical`,
-      `weapon damage before other bonuses or defenses, defences, saves), ${h.creatures[2]} proved in`,
+      `Dice, hit points, printed numeric scores, armour), ${h.creatures[1]} in resolution (blow dice, attack bonuses, each strike's chance to hit AC 15 and noncritical`,
+      `weapon damage before defenses, extra energy, defences, saves), ${h.creatures[2]} proved in`,
       'play identity. A grade passes when none of its measured fields differs; it is not full SRD fidelity. Play',
-      'identity means the concordance names a focused test; for creatures, the special-attacks field also passes.',
+      'identity means the concordance names a focused test. A creature must also pass the special attack check.',
       'Spell levels compare arcane to Sor/Wiz and divine to Clr; a missing list is a mismatch, not a level borrowed',
       'from another class or domain. Each borrowed spell also names its source list and level in the SRD column.',
       '', `In six generated countries' dens (${e.countries.join(', ')}), ${pct(h.met[1], h.met[2])} of meetings are with a`,
@@ -61,7 +62,7 @@ export class SrdFidelityReport {
       'Met: groups in a1 / groups in the six countries\' dens. ✓ exact; ✗ ours → the SRD\'s; O Orsino\'s own, no SRD',
       'value taken; E the SRD\'s needs what the engine lacks; ≈ converted by a named rule; – neither has one.', '',
       `| kind | SRD | met | grades | ${creatureFields.join(' | ')} |`, `|${' --- |'.repeat(creatureFields.length + 4)}`,
-      ...this.creatures(e), '', '## Spells', '', `| spell | SRD | grades | ${spellFields.join(' | ')} |`,
+      ...this.creatures(e), ...this.remaining(), '', '## Spells', '', `| spell | SRD | grades | ${spellFields.join(' | ')} |`,
       `|${' --- |'.repeat(spellFields.length + 3)}`, ...SpellFidelity.rows().map(r => this.spellLine(r)), ''].join('\n');
   }
   private static fieldCounts(): string[] {
@@ -81,9 +82,29 @@ export class SrdFidelityReport {
       .map(({ r, a1, dens }) => `| ${r.id} | ${r.srd} | ${a1}/${dens} | ${this.grades(r.grades)} | ${creatureFields
         .map(f => this.cell(r[f])).join(' | ')} |`);
   }
+  private static remaining(): string[] {
+    const mapping = CreatureFidelity.map, forms = Object.keys(mapping);
+    const local = Bestiary.catalogued.filter(id => !mapping[id]).sort();
+    return ['', '## Local kinds without a direct comparison', '',
+      'A mapped breed gives a separate rehearsal. Its numbers do not stand for the base kind.', '',
+      '| kind | name | mapped forms |', '| --- | --- | --- |',
+      ...local.map(id => {
+        const children = forms.filter(k => k.startsWith(id + '/'));
+        return `| ${id} | ${Bestiary.creature(id).name} | ${children.join(', ') || '—'} |`;
+      }), '', '## Beyond the numeric checks', '',
+      'These source requirements need individual proofs. A listed quality may already have a local counterpart.',
+      'An absent score has no numeric comparison. A special attack needs a matching ability or on-hit effect,',
+      'and matching its name alone cannot establish timing or targeting.', '',
+      '| form | absent scores | source special attacks | source qualities |', '| --- | --- | --- | --- |',
+      ...forms.sort().map(id => {
+        const m = CreatureFidelity.monsters[mapping[id]!.srd]!;
+        const absent = Object.keys(m.scores).filter(k => m.scores[k] === null);
+        return `| ${id} | ${absent.join(', ')} | ${m.specialAttacks.join(', ')} | ${m.specialQualities.join(', ')} |`;
+      })];
+  }
   private static cell(c: Cell | Field): string {
     const v = { exact: '✓', 'n/a': '–', orsino: 'O', engine: 'E', differs: '✗', converted: '≈' }[c.verdict];
-    return c.verdict === 'differs' ? `✗ ${c.ours || '·'} → ${c.theirs || '·'}` : c.verdict === 'engine' ? `E ${c.theirs}`
+    return c.verdict === 'differs' || c.verdict === 'orsino' ? `${v} ${c.ours || '·'} → ${c.theirs || '·'}` : c.verdict === 'engine' ? `E ${c.theirs}`
       : c.verdict === 'converted' ? `≈ ${c.ours}` : v;
   }
   private static spellLine(r: SpellRow): string {

@@ -2935,6 +2935,12 @@ A spell may change a situation outside a fight. Offer the concrete change among 
 
 Source: asks/2026-12-27-world-magic.md. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
 
+### DR-494 · Review the full bestiary against the SRD · 2026-12-27 · active
+
+Account for every creature when reviewing SRD differences and look for further adaptations. Distinguish the local species from its named forms and record the limits of each comparison.
+
+Source: asks/2026-12-27-creatures.md. Capability: II-world/creatures.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

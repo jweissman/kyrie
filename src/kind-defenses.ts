@@ -13,7 +13,7 @@ import type { Effect } from 'kyr-lang';
 // on it, or some of each turned (and by what not); and its mending, with what stops it.
 export interface KindTold {
   type?: string; immune: string[]; halved: string[]; blows: boolean; worse: string[];
-  turned?: { amount: number | string; unless: string[] }; mends?: { stoppedBy: string[] };
+  turned?: { amount: number | string; unless: string[]; all?: true }; mends?: { stoppedBy: string[] };
 }
 // A blow as Effects.damage takes it: its amount and kind, what a critical added, and what its weapon carries.
 // triggers: false, its kind sets off none of the conditions it triggers (the SRD's harm: see Effect's).
@@ -48,7 +48,8 @@ export class KindDefenses {
       ?.type).find(Boolean);
     return { ...type ? { type } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
       worse: Object.entries(fractions).filter(([k, v]) => v < 0 && k !== 'all').map(([k]) => k),
-      ...turned?.kind === 'reduction' ? { turned: { amount: turned.amount, unless: turned.unless ?? [] } } : {},
+      ...turned?.kind === 'reduction' ? { turned: { amount: turned.amount,
+        unless: turned.unless ?? [], ...turned.all ? { all: true as const } : {} } } : {},
       ...mends?.kind === 'regeneration' ? { mends: { stoppedBy: mends.stoppedBy ?? [] } } : {} };
   }
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).

@@ -74,12 +74,16 @@ export class StrikeMagic {
     if (!hit.success || (force.grapple && !this.contest(at, bonus + force.grapple, 'grapple'))) { return false; }
     return critical ? 'critical' : 'hit';
   }
-  private static contest({ caster, foe, context }: Attempt, modifier: number, skill: 'grapple' | 'push') {
+  // Natural weapons and spell hands can both start a hold. Trip resists with the better physical score.
+  static contest({ caster, foe, context }: Omit<Attempt, 'bonus'>, modifier: number,
+    skill: 'grapple' | 'push' | 'trip', stat = 'hand') {
     const dice = context.expressions!, die = dice.number('1d20'), rolled = die + modifier;
-    const opposing = (skill === 'grapple' ? foe.level : 0) + Fighting.statMod(Effecting.given.scores(foe).strength);
+    const { strength, dexterity } = Effecting.given.scores(foe);
+    const score = skill === 'trip' ? Math.max(strength, dexterity) : strength;
+    const opposing = (skill === 'grapple' ? foe.level : 0) + Fighting.statMod(score);
     const difficulty = dice.number('1d20') + opposing;
     const success = rolled > difficulty || (rolled === difficulty && modifier > opposing);
-    context.events.push({ type: 'check', turn: context.turn, actor: caster.id, skill, stat: 'hand',
+    context.events.push({ type: 'check', turn: context.turn, actor: caster.id, skill, stat,
       die, modifier, rolled, difficulty, success });
     return success;
   }

@@ -152,6 +152,8 @@ export class Targeting {
         || Conditions.of(status.id)?.supersedes === effect.targetWithoutStatus));
   }
   static validate(effect: Effect) {
+    if (effect.kind === 'apply' && effect.contest && (!['trip', 'grapple'].includes(effect.contest.skill)
+      || !Number.isSafeInteger(effect.contest.modifier))) { throw new Error('Invalid opposed check'); }
     if (effect.targetWithoutStatus !== undefined && (typeof effect.targetWithoutStatus !== 'string'
       || !Conditions.of(effect.targetWithoutStatus))) { throw new Error('Unknown excluded target status'); }
   }

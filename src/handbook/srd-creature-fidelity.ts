@@ -5,14 +5,13 @@ import { Content } from '../content';
 import { Effects } from '../effects';
 import { Fighting } from '../rules/fighting';
 import { KindDefenses } from '../kind-defenses';
-import type { Defense } from '../rules/defenses';
 import type { Fighter } from '../model';
 export type Grade = 'pass' | 'fail' | 'unsupported' | 'unassessed' | 'proved';
 export interface Grades { structural: Grade; resolution: Grade; identity: Grade }
 
 // A catalog creature (a species or a composed body: ghoul/barrow) against its Revised 3.5 SRD stat block, field by
 // field, as a fighter made of it at as many levels as it has Hit Dice (one if it grows as Orsino's do): its Hit Dice
-// as written; its armour class as Westernesse reads the SRD's (21 less it: AC 14 is 7); its routine's dice, each blow's
+// as written, maximum hit points and printed ability scores, armour class (21 less the SRD's), routine, each blow's
 // hit chance and noncritical damage; its defences (reduction and what
 // passes it, flat resistances, energy immunities, regeneration, spell resistance: SpellResistance); its special
 // attacks, as the concordance records which a conversion carries; and its saves, as Westernesse rolls them (the score
@@ -21,13 +20,18 @@ export interface Grades { structural: Grade; resolution: Grade; identity: Grade 
 export type CreatureVerdict = 'exact' | 'differs' | 'orsino' | 'engine' | 'n/a';
 interface SrdMonster {
   name: string; hitDice: string; hp: number; ac: number;
-  attacks: { name: string; count: number; dice: string; bonus: number; plus: number }[];
-  specialAttacks: string[]; saves: Record<string, number>; reduction: { amount: number; unless: string[] }[];
+  attacks: { name: string; count: number; dice: string; bonus: number; plus: number;
+    extra?: { dice: string; type: string } }[];
+  specialAttacks: string[]; specialQualities: string[]; saves: Record<string, number>;
+  reduction: { amount: number; unless: string[]; all?: true }[];
+  scores: Record<string, number | null>;
   resistance: Record<string, number>; immunity: string[]; sr?: number; regeneration?: number; cr: string;
+  fastHealing?: number;
 }
 interface Entry { srd: string; carries?: Record<string, string>; notes?: string }
 export interface Cell { verdict: CreatureVerdict; ours: string; theirs: string }
-export const creatureFields = ['hitDice', 'armour', 'attacks', 'hit', 'damage', 'defences', 'specials', 'saves'] as const;
+export const creatureFields = ['hitDice', 'hp', 'scores', 'armour', 'attacks', 'bonus', 'hit', 'damage', 'energy', 'defences',
+  'specials', 'saves'] as const;
 export type CreatureRow = { id: string; srd: string; grades: Grades } & Record<typeof creatureFields[number], Cell>;
 export class CreatureFidelity {
   static readonly monsters = srd.monsters as unknown as Record<string, SrdMonster>;
@@ -36,8 +40,8 @@ export class CreatureFidelity {
     return Object.keys(this.map).filter(id => BookOpposition.listed(id)).map(id => this.row(id));
   }
   static readonly identities = (concordance as { identities?: Record<string, string> }).identities ?? {};
-  static readonly structural = ['hitDice', 'armour'] as const;
-  static readonly resolution = ['attacks', 'hit', 'damage', 'defences', 'saves'] as const;
+  static readonly structural = ['hitDice', 'hp', 'scores', 'armour'] as const;
+  static readonly resolution = ['attacks', 'bonus', 'hit', 'damage', 'energy', 'defences', 'saves'] as const;
   // Faithful in structure and resolution both (play identity, its specials and a focused test, reported beside).
   static faithful(row: CreatureRow): boolean { return row.grades.structural === 'pass' && row.grades.resolution === 'pass'; }
   private static passes(row: Record<string, Cell>, keys: readonly string[]): boolean {
@@ -50,14 +54,30 @@ export class CreatureFidelity {
     const cells = {
       hitDice: dice ? this.cell(dice.replace(/\s+/g, ''), this.fraction(m.hitDice)) : { verdict: 'orsino' as const, ours: 'grows',
         theirs: m.hitDice },
+      hp: this.cell(String(f.maxHp), String(m.hp)), scores: this.scores(f, m),
       armour: this.cell(String(Fighting.armorClass(Effects.combatant(f))), String(21 - m.ac)),
       attacks: this.cell(this.blows(f), m.attacks.flatMap(a => Array(a.count).fill(a.dice)).sort().join(' ')),
-      hit: this.hit(f, m), damage: this.damage(f, m), defences: this.defences(KindDefenses.of(f), m),
-      specials: this.specials(id, entry, m),
+      bonus: this.bonus(f, m), hit: this.hit(f, m), damage: this.damage(f, m), energy: this.extra(f, m),
+      defences: this.defences(f, m),
+      specials: this.specials(f, entry, m),
       saves: this.saves(f, m) };
     return { id, srd: entry.srd, ...cells, grades: { structural: this.passes(cells, this.structural) ? 'pass' : 'fail',
       resolution: this.passes(cells, this.resolution) ? 'pass' : 'fail',
       identity: this.identities[id] && this.passes(cells, ['specials']) ? 'proved' : 'unassessed' } };
+  }
+  // Compare every printed numeric score. A missing ability is a different rule, reported separately.
+  private static scores(f: Fighter, m: SrdMonster): Cell {
+    const scores = Effects.scores(f) as Record<string, number>;
+    const fields = Object.keys(m.scores).filter(k => m.scores[k] !== null);
+    return this.cell(fields.map(k => scores[k]).join('/'), fields.map(k => m.scores[k]).join('/'));
+  }
+  // An easy mark cannot distinguish two high bonuses once both hit on a natural two.
+  private static bonus(f: Fighter, m: SrdMonster): Cell {
+    const attacker = Effects.combatant(f);
+    const ours = (f.equipment.routine ?? [f.equipment.weapon]).map(weapon =>
+      Fighting.toHit({ ...attacker, weapon }) + 20 - Fighting.thac0(attacker.level));
+    const theirs = m.attacks.flatMap(a => Array.from({ length: a.count }, () => a.bonus));
+    return this.cell(ours.join(' / '), theirs.join(' / '));
   }
   // Every blow's chance to hit the census's mark, a person at SRD AC 15 (Westernesse 5), in the source's order.
   private static chance(need: number): number { return Math.min(19, Math.max(1, 21 - need)) / 20; }
@@ -105,26 +125,45 @@ export class CreatureFidelity {
   }
   static readonly energies: Record<string, string> = { electricity: 'lightning', sonic: 'sonic' };
   private static energy(k: string): string { return this.energies[k] ?? k; }
+  // Extra energy on a particular strike, independently of its physical damage.
+  private static extra(f: Fighter, m: SrdMonster): Cell {
+    const ours = (f.equipment.routine ?? [f.equipment.weapon]).flatMap((w, i) =>
+      (w.onHit ?? []).flatMap(e => e.kind === 'damage' && e.amount.kind === 'deem'
+        ? [`#${i + 1} ${e.amount.expression} ${e.damageType}`] : []));
+    const theirs = m.attacks.flatMap(a => Array.from({ length: a.count }, () => a.extra))
+      .flatMap((x, i) => x ? [`#${i + 1} ${x.dice} ${this.energy(x.type)}`] : []);
+    return this.cell(ours.join(', '), theirs.join(', '));
+  }
   // Its defences as one line each side: reduction n/what passes, resistance kind n, immunity kind, regeneration n.
-  private static defences(ours: Defense[], m: SrdMonster): Cell {
+  private static defences(f: Fighter, m: SrdMonster): Cell {
+    const ours = KindDefenses.of(f), resistances = Effects.modifiers(f).resistances ?? {};
     const damage = BookOpposition.rules.damageTypes;
     const theirs = [...m.reduction.map(r => `reduction ${r.amount}/${r.unless.map(u => u.replace(' ', '_')).sort()
-      .join('+') || '-'}`), ...Object.entries(m.resistance).map(([k, n]) => `resistance ${this.energy(k)} ${n}`),
+      .join(r.all ? '+' : ' or ') || '-'}`), ...Object.entries(m.resistance).map(([k, n]) => `resistance ${this.energy(k)} ${n}`),
       ...m.immunity.map(k => this.energy(k)).filter(k => damage.includes(k)).map(k => `immunity ${k}`),
+      ...m.specialQualities.filter(q => /^vulnerability to /i.test(q)).map(q => q.toLowerCase()),
+      ...m.fastHealing ? [`fast healing ${m.fastHealing}`] : [],
       ...m.regeneration ? [`regeneration ${m.regeneration}`] : [], ...m.sr ? [`SR ${m.sr}`] : []].sort();
-    const said = ours.flatMap(d => d.kind === 'reduction' ? [`reduction ${d.amount}/${[...d.unless ?? []].sort().join('+') || '-'}`]
+    const said = ours.flatMap(d => d.kind === 'reduction'
+      ? [`reduction ${d.amount}/${[...d.unless ?? []].sort().join(d.all ? '+' : ' or ') || '-'}`]
       : d.kind === 'resistance' ? d.to.map(t => d.mode === 'flat' ? `resistance ${String(t)} ${d.amount}` : `fraction ${String(t)} ${d.amount}`)
         : d.kind === 'immunity' ? d.to.map(t => `immunity ${String(t)}`)
           : d.kind === 'spellResistance' ? [`SR ${d.amount}`] : [`regeneration ${d.amount}`])
       .filter(x => !/resistance electric /.test(x) || !theirs.includes(x.replace('electric', 'lightning'))).sort();
-    return this.cell([...new Set(said)].join(', '), theirs.join(', '));
+    for (const [type, amount] of Object.entries(resistances)) {
+      if (amount === -0.5) { said.push('vulnerability to ' + type); }
+    }
+    return this.cell([...new Set(said)].sort().join(', '), theirs.join(', '));
   }
   // Its special attacks: each the SRD gives it carried by the conversion (the concordance says how), and no ability of
   // Orsino's beside them.
-  private static specials(id: string, entry: Entry, m: SrdMonster): Cell {
-    const carried = Object.keys(entry.carries ?? {}), theirs = m.specialAttacks.map(s => s.toLowerCase());
-    const own = (BookOpposition.species(id).abilities ?? []).filter(a => !Object.values(entry.carries ?? {}).includes(a)
-      && !this.common.includes(a));
+  private static specials(f: Fighter, entry: Entry, m: SrdMonster): Cell {
+    const weapons = f.equipment.routine ?? [f.equipment.weapon];
+    const effects = weapons.flatMap(w => w.onHit ?? []);
+    const carried = Object.entries(entry.carries ?? {}).filter(([, id]) => id.startsWith('rider:')
+      ? effects.some(e => e.kind === 'apply' && e.status === id.slice(6)) : f.abilities.includes(id)).map(([k]) => k);
+    const theirs = m.specialAttacks.map(s => s.toLowerCase());
+    const own = f.abilities.filter(a => !Object.values(entry.carries ?? {}).includes(a) && !this.common.includes(a));
     const ours = [...carried.map(s => s.toLowerCase()), ...own.map(a => `orsino:${a}`)].sort().join(', ');
     if (!carried.length && own.length) { return { verdict: 'orsino', ours, theirs: theirs.join(', ') }; }
     return this.cell(ours, [...theirs].sort().join(', '));

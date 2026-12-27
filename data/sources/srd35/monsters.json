@@ -411,7 +411,15 @@
    "hp": 19,
    "ac": 13,
    "natural": 1,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "1d4",
+     "plus": 2,
+     "bonus": 0
+    }
+   ],
    "specialAttacks": [],
    "specialQualities": [
     "Low-light vision",
@@ -870,10 +878,137 @@
    "resistance": {},
    "immunity": []
   },
-  "combat": {
-   "name": "Combat",
+  "horse-heavy": {
+   "name": "Horse, Heavy",
    "page": "monsters-animals.html",
-   "type": "Warhorse, Light",
+   "type": "Large Animal",
+   "hitDice": "3d8+6",
+   "hp": 19,
+   "ac": 13,
+   "natural": 3,
+   "attacks": [
+    {
+     "name": "hooves",
+     "count": 2,
+     "dice": "1d6",
+     "plus": 1,
+     "bonus": -1
+    }
+   ],
+   "specialAttacks": [],
+   "specialQualities": [
+    "Low-light vision",
+    "scent"
+   ],
+   "saves": {
+    "fortitude": 5,
+    "reflex": 4,
+    "will": 2
+   },
+   "scores": {
+    "strength": 16,
+    "dexterity": 13,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 6
+   },
+   "cr": "1",
+   "reduction": [],
+   "resistance": {},
+   "immunity": []
+  },
+  "horse-light": {
+   "name": "Horse, Light",
+   "page": "monsters-animals.html",
+   "type": "Large Animal",
+   "hitDice": "3d8+6",
+   "hp": 19,
+   "ac": 13,
+   "natural": 3,
+   "attacks": [
+    {
+     "name": "hooves",
+     "count": 2,
+     "dice": "1d4",
+     "plus": 1,
+     "bonus": -2
+    }
+   ],
+   "specialAttacks": [],
+   "specialQualities": [
+    "Low-light vision",
+    "scent"
+   ],
+   "saves": {
+    "fortitude": 5,
+    "reflex": 4,
+    "will": 2
+   },
+   "scores": {
+    "strength": 14,
+    "dexterity": 13,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 6
+   },
+   "cr": "1",
+   "reduction": [],
+   "resistance": {},
+   "immunity": []
+  },
+  "warhorse-heavy": {
+   "name": "Warhorse, Heavy",
+   "page": "monsters-animals.html",
+   "type": "Large Animal",
+   "hitDice": "4d8+12",
+   "hp": 30,
+   "ac": 14,
+   "natural": 4,
+   "attacks": [
+    {
+     "name": "hooves",
+     "count": 2,
+     "dice": "1d6",
+     "plus": 4,
+     "bonus": 6
+    },
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "1d4",
+     "plus": 2,
+     "bonus": 1
+    }
+   ],
+   "specialAttacks": [],
+   "specialQualities": [
+    "Low-light vision",
+    "scent"
+   ],
+   "saves": {
+    "fortitude": 7,
+    "reflex": 5,
+    "will": 2
+   },
+   "scores": {
+    "strength": 18,
+    "dexterity": 13,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 13,
+    "charisma": 6
+   },
+   "cr": "2",
+   "reduction": [],
+   "resistance": {},
+   "immunity": []
+  },
+  "warhorse-light": {
+   "name": "Warhorse, Light",
+   "page": "monsters-animals.html",
+   "type": "Large Animal",
    "hitDice": "3d8+9",
    "hp": 22,
    "ac": 14,
@@ -1147,7 +1282,15 @@
    "hp": 18,
    "ac": 12,
    "natural": 3,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "ram",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 1,
+     "bonus": -1
+    }
+   ],
    "specialAttacks": [],
    "specialQualities": [
     "Low-light vision"
@@ -1258,6 +1401,13 @@
    "ac": 16,
    "natural": 2,
    "attacks": [
+    {
+     "name": "arms",
+     "count": 1,
+     "dice": "0",
+     "plus": 0,
+     "bonus": 5
+    },
     {
      "name": "bite",
      "count": 1,
@@ -1835,7 +1985,15 @@
    "hp": 1,
    "ac": 17,
    "natural": 2,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "1",
+     "plus": 0,
+     "bonus": 5
+    }
+   ],
    "specialAttacks": [
     "Poison"
    ],
@@ -2033,6 +2191,13 @@
    "ac": 16,
    "natural": 3,
    "attacks": [
+    {
+     "name": "arms",
+     "count": 1,
+     "dice": "0",
+     "plus": 0,
+     "bonus": 4
+    },
     {
      "name": "bite",
      "count": 1,
@@ -2243,10 +2408,99 @@
    "resistance": {},
    "immunity": []
   },
-  "whale": {
-   "name": "Whale",
+  "baleen-whale": {
+   "name": "Baleen Whale",
    "page": "monsters-animals.html",
-   "type": "Orca",
+   "type": "Gargantuan Animal",
+   "hitDice": "12d8+78",
+   "hp": 132,
+   "ac": 16,
+   "natural": 9,
+   "attacks": [
+    {
+     "name": "tail slap",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 18,
+     "bonus": 17
+    }
+   ],
+   "specialAttacks": [],
+   "specialQualities": [
+    "Blindsight 120 ft.",
+    "hold breath",
+    "low-light vision"
+   ],
+   "saves": {
+    "fortitude": 14,
+    "reflex": 9,
+    "will": 5
+   },
+   "scores": {
+    "strength": 35,
+    "dexterity": 13,
+    "constitution": 22,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 6
+   },
+   "cr": "6",
+   "reduction": [],
+   "resistance": {},
+   "immunity": []
+  },
+  "cachalot-whale": {
+   "name": "Cachalot Whale",
+   "page": "monsters-animals.html",
+   "type": "Gargantuan Animal",
+   "hitDice": "12d8+87",
+   "hp": 141,
+   "ac": 16,
+   "natural": 9,
+   "attacks": [
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "4d6",
+     "plus": 12,
+     "bonus": 17
+    },
+    {
+     "name": "tail slap",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 6,
+     "bonus": 12
+    }
+   ],
+   "specialAttacks": [],
+   "specialQualities": [
+    "Blindsight 120 ft.",
+    "hold breath",
+    "low-light vision"
+   ],
+   "saves": {
+    "fortitude": 15,
+    "reflex": 9,
+    "will": 6
+   },
+   "scores": {
+    "strength": 35,
+    "dexterity": 13,
+    "constitution": 24,
+    "intelligence": 2,
+    "wisdom": 14,
+    "charisma": 6
+   },
+   "cr": "7",
+   "reduction": [],
+   "resistance": {},
+   "immunity": []
+  },
+  "orca": {
+   "name": "Orca",
+   "page": "monsters-animals.html",
+   "type": "Huge Animal",
    "hitDice": "9d8+48",
    "hp": 88,
    "ac": 16,
@@ -2586,7 +2840,8 @@
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [],
    "sr": 23
@@ -2638,7 +2893,9 @@
    "cr": "8",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "electricity"
+   ]
   },
   "belker": {
    "name": "Belker",
@@ -2791,7 +3048,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity"
@@ -2805,7 +3063,22 @@
    "hp": 45,
    "ac": 20,
    "natural": 6,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+1 holy scimitar",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 4,
+     "bonus": 11
+    },
+    {
+     "name": "+1 holy scimitar",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 4,
+     "bonus": 6
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "whirlwind blast"
@@ -2844,9 +3117,13 @@
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
-   "immunity": [],
+   "immunity": [
+    "electricity",
+    "petrification"
+   ],
    "sr": 17
   },
   "bugbear": {
@@ -3383,7 +3660,11 @@
      "count": 2,
      "dice": "1d6",
      "plus": 8,
-     "bonus": 17
+     "bonus": 17,
+     "extra": {
+      "dice": "2d6",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -3479,7 +3760,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -3495,7 +3778,58 @@
    "hp": 290,
    "ac": 35,
    "natural": 19,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+1 vorpal longsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 8,
+     "bonus": 31
+    },
+    {
+     "name": "+1 vorpal longsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 8,
+     "bonus": 26
+    },
+    {
+     "name": "+1 vorpal longsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 8,
+     "bonus": 21
+    },
+    {
+     "name": "+1 vorpal longsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 8,
+     "bonus": 16
+    },
+    {
+     "name": "+1 flaming whip",
+     "count": 1,
+     "dice": "1d4",
+     "plus": 4,
+     "bonus": 30,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
+    },
+    {
+     "name": "+1 flaming whip",
+     "count": 1,
+     "dice": "1d4",
+     "plus": 4,
+     "bonus": 25,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
+    }
+   ],
    "specialAttacks": [
     "Death throes",
     "entangle",
@@ -3533,16 +3867,20 @@
     {
      "amount": 15,
      "unless": [
-      "cold iron"
-     ]
+      "cold iron",
+      "good"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "electricity",
-    "fire"
+    "fire",
+    "poison"
    ],
    "sr": 28
   },
@@ -3668,7 +4006,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -3745,7 +4085,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -3816,7 +4158,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -3910,12 +4254,16 @@
     {
      "amount": 10,
      "unless": [
-      "good"
-     ]
+      "good",
+      "cold iron"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -3986,7 +4334,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -4172,7 +4522,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -4251,7 +4603,9 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -4404,7 +4758,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -4475,7 +4830,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -4552,7 +4908,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -4612,7 +4969,9 @@
     }
    ],
    "resistance": {},
-   "immunity": [],
+   "immunity": [
+    "cold"
+   ],
    "sr": 18,
    "regeneration": 2
   },
@@ -4678,7 +5037,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -4832,12 +5192,15 @@
     {
      "amount": 10,
      "unless": [
-      "good"
-     ]
+      "good",
+      "silver"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -4930,7 +5293,8 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -5050,12 +5414,12 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
-    "poison",
-    "mindless"
+    "poison"
    ]
   },
   "pit-fiend": {
@@ -5131,12 +5495,15 @@
     {
      "amount": 15,
      "unless": [
-      "good"
-     ]
+      "good",
+      "silver"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10
    },
    "immunity": [
     "fire",
@@ -5234,7 +5601,9 @@
    "cr": "6",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "acid"
+   ]
   },
   "deinonychus": {
    "name": "Deinonychus",
@@ -6122,7 +6491,8 @@
    "resistance": {},
    "immunity": [
     "fire",
-    "sleep"
+    "sleep",
+    "paralysis"
    ]
   },
   "dragonne": {
@@ -6185,6 +6555,20 @@
    "ac": 17,
    "natural": 6,
    "attacks": [
+    {
+     "name": "daggers",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 2,
+     "bonus": 3
+    },
+    {
+     "name": "daggers",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 1,
+     "bonus": 3
+    },
     {
      "name": "bite",
      "count": 1,
@@ -6934,7 +7318,7 @@
    "attacks": [
     {
      "name": "slams",
-     "count": 1,
+     "count": 2,
      "dice": "2d10",
      "plus": 11,
      "bonus": 27
@@ -6987,7 +7371,11 @@
      "count": 1,
      "dice": "1d4",
      "plus": 0,
-     "bonus": 3
+     "bonus": 3,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7033,7 +7421,11 @@
      "count": 1,
      "dice": "1d6",
      "plus": 1,
-     "bonus": 6
+     "bonus": 6,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7079,7 +7471,11 @@
      "count": 2,
      "dice": "2d6",
      "plus": 2,
-     "bonus": 10
+     "bonus": 10,
+     "extra": {
+      "dice": "2d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7131,7 +7527,11 @@
      "count": 2,
      "dice": "2d8",
      "plus": 4,
-     "bonus": 17
+     "bonus": 17,
+     "extra": {
+      "dice": "2d8",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7183,7 +7583,11 @@
      "count": 2,
      "dice": "2d8",
      "plus": 5,
-     "bonus": 22
+     "bonus": 22,
+     "extra": {
+      "dice": "2d8",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7235,7 +7639,11 @@
      "count": 2,
      "dice": "2d8",
      "plus": 6,
-     "bonus": 26
+     "bonus": 26,
+     "extra": {
+      "dice": "2d8",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -7735,7 +8143,22 @@
    "hp": 27,
    "ac": 14,
    "natural": 1,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 2,
+     "bonus": 5
+    },
+    {
+     "name": "claws",
+     "count": 2,
+     "dice": "1d3",
+     "plus": 1,
+     "bonus": 3
+    }
+   ],
    "specialAttacks": [
     "Poison",
     "web"
@@ -7853,11 +8276,14 @@
    "cr": "1/2",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10,
+    "sonic": 10
    },
    "immunity": [
     "poison",
-    "petrification"
+    "petrification",
+    "cold"
    ]
   },
   "formian-warrior": {
@@ -7920,11 +8346,14 @@
    "cr": "3",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10,
+    "sonic": 10
    },
    "immunity": [
     "poison",
-    "petrification"
+    "petrification",
+    "cold"
    ],
    "sr": 18
   },
@@ -7984,11 +8413,14 @@
    "cr": "7",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10,
+    "sonic": 10
    },
    "immunity": [
     "poison",
-    "petrification"
+    "petrification",
+    "cold"
    ],
    "sr": 21
   },
@@ -8047,11 +8479,14 @@
    "cr": "10",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10,
+    "sonic": 10
    },
    "immunity": [
     "poison",
-    "petrification"
+    "petrification",
+    "cold"
    ],
    "sr": 25,
    "fastHealing": 2
@@ -8097,11 +8532,14 @@
    "cr": "17",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10,
+    "sonic": 10
    },
    "immunity": [
     "poison",
-    "petrification"
+    "petrification",
+    "cold"
    ],
    "sr": 30,
    "fastHealing": 2
@@ -8120,7 +8558,11 @@
      "count": 1,
      "dice": "2d8",
      "plus": 12,
-     "bonus": 21
+     "bonus": 21,
+     "extra": {
+      "dice": "1d8",
+      "type": "cold"
+     }
     }
    ],
    "specialAttacks": [
@@ -8151,7 +8593,9 @@
    "cr": "12",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "cold"
+   ]
   },
   "shrieker": {
    "name": "Shrieker",
@@ -8353,7 +8797,11 @@
      "count": 2,
      "dice": "1d8",
      "plus": 6,
-     "bonus": 15
+     "bonus": 15,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -8451,7 +8899,22 @@
    "hp": 65,
    "ac": 25,
    "natural": 14,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+4 holy greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 14,
+     "bonus": 21
+    },
+    {
+     "name": "+4 holy greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 14,
+     "bonus": 16
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "spells",
@@ -8485,12 +8948,15 @@
     {
      "amount": 10,
      "unless": [
-      "evil"
-     ]
+      "evil",
+      "cold iron"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "electricity",
@@ -8716,7 +9182,9 @@
    "cr": "10",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "fire"
+   ]
   },
   "frost-giant": {
    "name": "Frost Giant",
@@ -8767,7 +9235,9 @@
    "cr": "9",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "cold"
+   ]
   },
   "frost-giant-jarl-8th-level-blackguard": {
    "name": "Frost Giant Jarl, 8th-Level Blackguard",
@@ -8777,7 +9247,52 @@
    "hp": 231,
    "ac": 29,
    "natural": 9,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+2 frost greataxe",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 30,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    },
+    {
+     "name": "+2 frost greataxe",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 25,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    },
+    {
+     "name": "+2 frost greataxe",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 20,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    },
+    {
+     "name": "+2 frost greataxe",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 15,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    }
+   ],
    "specialAttacks": [
     "Rock throwing",
     "smite good",
@@ -8814,7 +9329,9 @@
    "resistance": {
     "fire": 10
    },
-   "immunity": []
+   "immunity": [
+    "cold"
+   ]
   },
   "hill-giant": {
    "name": "Hill Giant",
@@ -8972,7 +9489,9 @@
    "cr": "13",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "electricity"
+   ]
   },
   "gibbering-mouther": {
    "name": "Gibbering Mouther",
@@ -8983,6 +9502,13 @@
    "ac": 19,
    "natural": 8,
    "attacks": [
+    {
+     "name": "bites",
+     "count": 6,
+     "dice": "1",
+     "plus": 0,
+     "bonus": 4
+    },
     {
      "name": "spittle",
      "count": 1,
@@ -9203,9 +9729,9 @@
    "sr": 12
   },
   "goblin": {
-   "name": "Goblin",
+   "name": "Goblin, 1st-Level Warrior",
    "page": "monsters-g.html",
-   "type": "Goblin, 1st-Level Warrior",
+   "type": "Small Humanoid (Goblinoid)",
    "hitDice": "1d8+1",
    "hp": 5,
    "ac": 15,
@@ -9288,12 +9814,16 @@
     {
      "amount": 10,
      "unless": [
-      "adamantine"
-     ]
+      "adamantine",
+      "bludgeoning"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "magic"
+   ]
   },
   "flesh-golem": {
    "name": "Flesh Golem",
@@ -9345,7 +9875,9 @@
     }
    ],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "magic"
+   ]
   },
   "iron-golem": {
    "name": "Iron Golem",
@@ -9397,7 +9929,9 @@
     }
    ],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "magic"
+   ]
   },
   "stone-golem": {
    "name": "Stone Golem",
@@ -9449,7 +9983,9 @@
     }
    ],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "magic"
+   ]
   },
   "greater-stone-golem": {
    "name": "Greater Stone Golem",
@@ -9501,7 +10037,9 @@
     }
    ],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "magic"
+   ]
   },
   "gorgon": {
    "name": "Gorgon",
@@ -9985,7 +10523,41 @@
    "hp": 103,
    "ac": 23,
    "natural": 1,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+1 frost composite longbow (+1 str bonus)",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 4,
+     "bonus": 22,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    },
+    {
+     "name": "+1 frost composite longbow (+1 str bonus)",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 4,
+     "bonus": 17,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    },
+    {
+     "name": "+1 frost composite longbow (+1 str bonus)",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 4,
+     "bonus": 12,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
+    }
+   ],
    "specialAttacks": [
     "Captivating song"
    ],
@@ -10024,7 +10596,11 @@
      "count": 1,
      "dice": "1d8",
      "plus": 1,
-     "bonus": 5
+     "bonus": 5,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -10054,8 +10630,7 @@
    "reduction": [],
    "resistance": {},
    "immunity": [
-    "fire",
-    "scent"
+    "fire"
    ]
   },
   "nessian-warhound": {
@@ -10072,7 +10647,11 @@
      "count": 1,
      "dice": "2d6",
      "plus": 12,
-     "bonus": 20
+     "bonus": 20,
+     "extra": {
+      "dice": "1d8",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -10102,8 +10681,7 @@
    "reduction": [],
    "resistance": {},
    "immunity": [
-    "fire",
-    "scent"
+    "fire"
    ]
   },
   "hippogriff": {
@@ -10696,7 +11274,19 @@
    "hp": 112,
    "ac": 34,
    "natural": 16,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "slams",
+     "count": 2,
+     "dice": "2d6",
+     "plus": 12,
+     "bonus": 22,
+     "extra": {
+      "dice": "3d6",
+      "type": "sonic"
+     }
+    }
+   ],
    "specialAttacks": [
     "Fists of thunder and lightning",
     "spell-like abilities"
@@ -10750,7 +11340,11 @@
      "count": 2,
      "dice": "2d6",
      "plus": 5,
-     "bonus": 10
+     "bonus": 10,
+     "extra": {
+      "dice": "1d6",
+      "type": "electricity"
+     }
     }
    ],
    "specialAttacks": [
@@ -11030,7 +11624,29 @@
    "hp": 102,
    "ac": 29,
    "natural": 15,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+3 heavy mace of disruption",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 12,
+     "bonus": 21
+    },
+    {
+     "name": "+3 heavy mace of disruption",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 12,
+     "bonus": 16
+    },
+    {
+     "name": "+3 heavy mace of disruption",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 12,
+     "bonus": 11
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "stun"
@@ -11071,11 +11687,13 @@
     }
    ],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "cold"
+    "cold",
+    "petrification"
    ],
    "sr": 30
   },
@@ -11087,7 +11705,29 @@
    "hp": 133,
    "ac": 32,
    "natural": 19,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+3 greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 13,
+     "bonus": 23
+    },
+    {
+     "name": "+3 greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 13,
+     "bonus": 18
+    },
+    {
+     "name": "+3 greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 13,
+     "bonus": 13
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "spells"
@@ -11128,11 +11768,13 @@
     }
    ],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "cold"
+    "cold",
+    "petrification"
    ],
    "sr": 30,
    "regeneration": 10
@@ -11145,7 +11787,36 @@
    "hp": 209,
    "ac": 35,
    "natural": 21,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+5 dancing greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 35
+    },
+    {
+     "name": "+5 dancing greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 30
+    },
+    {
+     "name": "+5 dancing greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 25
+    },
+    {
+     "name": "+5 dancing greatsword",
+     "count": 1,
+     "dice": "3d6",
+     "plus": 18,
+     "bonus": 20
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "spells"
@@ -11181,16 +11852,20 @@
     {
      "amount": 15,
      "unless": [
-      "epic"
-     ]
+      "epic",
+      "evil"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "cold"
+    "cold",
+    "petrification"
    ],
    "sr": 32,
    "regeneration": 15
@@ -11510,7 +12185,11 @@
      "count": 1,
      "dice": "2d6",
      "plus": 7,
-     "bonus": 7
+     "bonus": 7,
+     "extra": {
+      "dice": "1d4",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -11663,6 +12342,34 @@
    "natural": 9,
    "attacks": [
     {
+     "name": "+2 cold iron greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 9,
+     "bonus": 25
+    },
+    {
+     "name": "+2 cold iron greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 9,
+     "bonus": 20
+    },
+    {
+     "name": "+2 cold iron greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 9,
+     "bonus": 15
+    },
+    {
+     "name": "+2 cold iron greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 9,
+     "bonus": 10
+    },
+    {
      "name": "bite",
      "count": 1,
      "dice": "1d8",
@@ -11726,7 +12433,29 @@
    "hp": 126,
    "ac": 27,
    "natural": 14,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+4 greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 11,
+     "bonus": 21
+    },
+    {
+     "name": "+4 greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 11,
+     "bonus": 16
+    },
+    {
+     "name": "+4 greatsword",
+     "count": 1,
+     "dice": "2d6",
+     "plus": 11,
+     "bonus": 11
+    }
+   ],
    "specialAttacks": [
     "Spell-like abilities",
     "spells",
@@ -11815,11 +12544,13 @@
    "cr": "3",
    "reduction": [],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "electricity"
+    "electricity",
+    "poison"
    ]
   },
   "adult-arrowhawk": {
@@ -11866,11 +12597,13 @@
    "cr": "5",
    "reduction": [],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "electricity"
+    "electricity",
+    "poison"
    ]
   },
   "elder-arrowhawk": {
@@ -11917,11 +12650,13 @@
    "cr": "8",
    "reduction": [],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
-    "electricity"
+    "electricity",
+    "poison"
    ]
   },
   "assassin-vine": {
@@ -11970,9 +12705,12 @@
    "cr": "3",
    "reduction": [],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "fire": 10
    },
-   "immunity": []
+   "immunity": [
+    "electricity"
+   ]
   },
   "athach": {
    "name": "Athach",
@@ -12092,7 +12830,8 @@
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "sonic": 10
    },
    "immunity": [
     "electricity",
@@ -12454,11 +13193,14 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "electricity": 10
    },
    "immunity": [
     "fire",
-    "sleep"
+    "sleep",
+    "paralysis"
    ],
    "sr": 15
   },
@@ -12522,12 +13264,15 @@
     {
      "amount": 10,
      "unless": [
-      "evil"
-     ]
+      "evil",
+      "silver"
+     ],
+     "all": true
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "sonic": 10
    },
    "immunity": [
     "electricity",
@@ -12673,7 +13418,7 @@
     "strength": 10,
     "dexterity": 12,
     "constitution": 10,
-    "intelligence": null,
+    "intelligence": 13,
     "wisdom": 13,
     "charisma": 11
    },
@@ -13486,7 +14231,29 @@
    "hp": 132,
    "ac": 26,
    "natural": 3,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+2 bastard sword",
+     "count": 1,
+     "dice": "1d10",
+     "plus": 8,
+     "bonus": 21
+    },
+    {
+     "name": "+2 bastard sword",
+     "count": 1,
+     "dice": "1d10",
+     "plus": 8,
+     "bonus": 16
+    },
+    {
+     "name": "+2 bastard sword",
+     "count": 1,
+     "dice": "1d10",
+     "plus": 8,
+     "bonus": 11
+    }
+   ],
    "specialAttacks": [],
    "specialQualities": [
     "Alternate form",
@@ -14114,7 +14881,19 @@
    "hp": 13,
    "ac": 16,
    "natural": 4,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "claws",
+     "count": 2,
+     "dice": "1d3",
+     "plus": 0,
+     "bonus": 4,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
+    }
+   ],
    "specialAttacks": [
     "Breath weapon",
     "spell-like abilities",
@@ -14169,7 +14948,11 @@
      "count": 2,
      "dice": "1d3",
      "plus": 0,
-     "bonus": 4
+     "bonus": 4,
+     "extra": {
+      "dice": "1d4",
+      "type": "cold"
+     }
     }
    ],
    "specialAttacks": [
@@ -14226,7 +15009,11 @@
      "count": 2,
      "dice": "1d3",
      "plus": 0,
-     "bonus": 4
+     "bonus": 4,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -14389,7 +15176,11 @@
      "count": 2,
      "dice": "1d3",
      "plus": 0,
-     "bonus": 4
+     "bonus": 4,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -14486,9 +15277,9 @@
    "fastHealing": 2
   },
   "merfolk": {
-   "name": "Merfolk",
+   "name": "Merfolk, 1st-Level Warrior",
    "page": "monsters-m-n.html",
-   "type": "Merfolk, 1st-Level Warrior",
+   "type": "Medium Humanoid (Aquatic)",
    "hitDice": "1d8+2",
    "hp": 6,
    "ac": 13,
@@ -15008,16 +15799,16 @@
     {
      "amount": 10,
      "unless": [
-      "cold iron"
-     ]
+      "cold iron",
+      "magic"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
    "immunity": [
     "fire",
-    "cold",
-    "charm",
-    "sleep"
+    "cold"
    ],
    "sr": 25
   },
@@ -15035,7 +15826,11 @@
      "count": 2,
      "dice": "1d8",
      "plus": 4,
-     "bonus": 9
+     "bonus": 9,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
     },
     {
      "name": "bite",
@@ -15086,7 +15881,11 @@
      "count": 2,
      "dice": "2d6",
      "plus": 10,
-     "bonus": 23
+     "bonus": 23,
+     "extra": {
+      "dice": "1d4",
+      "type": "fire"
+     }
     },
     {
      "name": "bite",
@@ -15183,8 +15982,10 @@
     {
      "amount": 15,
      "unless": [
-      "silver"
-     ]
+      "silver",
+      "magic"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
@@ -15244,8 +16045,10 @@
     {
      "amount": 15,
      "unless": [
-      "silver"
-     ]
+      "silver",
+      "magic"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
@@ -15304,8 +16107,10 @@
     {
      "amount": 15,
      "unless": [
-      "silver"
-     ]
+      "silver",
+      "magic"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
@@ -15416,7 +16221,22 @@
    "hp": 79,
    "ac": 19,
    "natural": 5,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "+1 greatclub",
+     "count": 1,
+     "dice": "2d8",
+     "plus": 13,
+     "bonus": 16
+    },
+    {
+     "name": "+1 greatclub",
+     "count": 1,
+     "dice": "2d8",
+     "plus": 13,
+     "bonus": 11
+    }
+   ],
    "specialAttacks": [
     "Rage 2/day"
    ],
@@ -15504,7 +16324,11 @@
      "count": 1,
      "dice": "2d6",
      "plus": 4,
-     "bonus": 8
+     "bonus": 8,
+     "extra": {
+      "dice": "2d6",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -15549,7 +16373,11 @@
      "count": 1,
      "dice": "3d6",
      "plus": 12,
-     "bonus": 19
+     "bonus": 19,
+     "extra": {
+      "dice": "3d6",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -15594,7 +16422,11 @@
      "count": 1,
      "dice": "1d6",
      "plus": 0,
-     "bonus": 1
+     "bonus": 1,
+     "extra": {
+      "dice": "1d6",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -15642,7 +16474,11 @@
      "count": 1,
      "dice": "1d6",
      "plus": 1,
-     "bonus": 3
+     "bonus": 3,
+     "extra": {
+      "dice": "1d6",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -15691,7 +16527,11 @@
      "count": 1,
      "dice": "2d4",
      "plus": 3,
-     "bonus": 5
+     "bonus": 5,
+     "extra": {
+      "dice": "1d4",
+      "type": "acid"
+     }
     }
    ],
    "specialAttacks": [
@@ -15723,9 +16563,9 @@
    "immunity": []
   },
   "orc": {
-   "name": "Orc",
+   "name": "Orc, 1st-Level Warrior",
    "page": "monsters-o-r.html",
-   "type": "Orc, 1st-Level Warrior",
+   "type": "Medium Humanoid (Orc)",
    "hitDice": "1d8+1",
    "hp": 5,
    "ac": 13,
@@ -16081,9 +16921,9 @@
    "immunity": []
   },
   "aasimar": {
-   "name": "Aasimar",
+   "name": "Aasimar, 1st-Level Warrior",
    "page": "monsters-o-r.html",
-   "type": "Aasimar, 1st-Level Warrior",
+   "type": "Medium Outsider (Native)",
    "hitDice": "1d8+1",
    "hp": 5,
    "ac": 16,
@@ -16122,14 +16962,16 @@
    "cr": "1/2",
    "reduction": [],
    "resistance": {
-    "acid": 5
+    "acid": 5,
+    "cold": 5,
+    "electricity": 5
    },
    "immunity": []
   },
   "tiefling": {
-   "name": "Tiefling",
+   "name": "Tiefling, 1st-Level Warrior",
    "page": "monsters-o-r.html",
-   "type": "Tiefling, 1st-Level Warrior",
+   "type": "Medium Outsider (Native)",
    "hitDice": "1d8+1",
    "hp": 5,
    "ac": 15,
@@ -16168,7 +17010,9 @@
    "cr": "1/2",
    "reduction": [],
    "resistance": {
-    "cold": 5
+    "cold": 5,
+    "electricity": 5,
+    "fire": 5
    },
    "immunity": []
   },
@@ -16187,6 +17031,13 @@
      "dice": "1d3",
      "plus": -2,
      "bonus": 4
+    },
+    {
+     "name": "bite",
+     "count": 1,
+     "dice": "1",
+     "plus": 0,
+     "bonus": -1
     }
    ],
    "specialAttacks": [
@@ -16216,7 +17067,10 @@
    "cr": "1",
    "reduction": [],
    "resistance": {},
-   "immunity": [],
+   "immunity": [
+    "sleep",
+    "paralysis"
+   ],
    "sr": 19
   },
   "purple-worm": {
@@ -16321,8 +17175,10 @@
     {
      "amount": 15,
      "unless": [
-      "good"
-     ]
+      "good",
+      "piercing"
+     ],
+     "all": true
     }
    ],
    "resistance": {},
@@ -16569,7 +17425,9 @@
    "resistance": {
     "cold": 10
    },
-   "immunity": [],
+   "immunity": [
+    "electricity"
+   ],
    "sr": 30
   },
   "rust-monster": {
@@ -16682,14 +17540,22 @@
      "count": 1,
      "dice": "1d6",
      "plus": 1,
-     "bonus": 6
+     "bonus": 6,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     },
     {
      "name": "tail slap",
      "count": 1,
      "dice": "1d4",
      "plus": 0,
-     "bonus": 4
+     "bonus": 4,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -16736,21 +17602,33 @@
      "count": 1,
      "dice": "1d8",
      "plus": 3,
-     "bonus": 11
+     "bonus": 11,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     },
     {
      "name": "spear",
      "count": 1,
      "dice": "1d8",
      "plus": 3,
-     "bonus": 6
+     "bonus": 6,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     },
     {
      "name": "tail slap",
      "count": 1,
      "dice": "2d6",
      "plus": 1,
-     "bonus": 9
+     "bonus": 9,
+     "extra": {
+      "dice": "1d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -16801,11 +17679,48 @@
    "natural": 8,
    "attacks": [
     {
+     "name": "+3 longspear",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 9,
+     "bonus": 23,
+     "extra": {
+      "dice": "1d8",
+      "type": "fire"
+     }
+    },
+    {
+     "name": "+3 longspear",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 9,
+     "bonus": 18,
+     "extra": {
+      "dice": "1d8",
+      "type": "fire"
+     }
+    },
+    {
+     "name": "+3 longspear",
+     "count": 1,
+     "dice": "1d8",
+     "plus": 9,
+     "bonus": 13,
+     "extra": {
+      "dice": "1d8",
+      "type": "fire"
+     }
+    },
+    {
      "name": "tail slap",
      "count": 1,
      "dice": "2d8",
      "plus": 3,
-     "bonus": 18
+     "bonus": 18,
+     "extra": {
+      "dice": "1d8",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -17136,7 +18051,9 @@
    "resistance": {
     "fire": 10
    },
-   "immunity": []
+   "immunity": [
+    "electricity"
+   ]
   },
   "shield-guardian": {
    "name": "Shield Guardian",
@@ -17228,7 +18145,9 @@
    "cr": "2",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "electricity"
+   ]
   },
   "human-warrior-skeleton": {
    "name": "Human Warrior Skeleton",
@@ -17261,7 +18180,7 @@
    },
    "scores": {
     "strength": 13,
-    "dexterity": 17,
+    "dexterity": 13,
     "constitution": null,
     "intelligence": null,
     "wisdom": 10,
@@ -17311,8 +18230,8 @@
     "will": 3
    },
    "scores": {
-    "strength": 21,
-    "dexterity": 14,
+    "strength": 13,
+    "dexterity": 17,
     "constitution": null,
     "intelligence": null,
     "wisdom": 10,
@@ -17369,12 +18288,12 @@
     "will": 4
    },
    "scores": {
-    "strength": null,
-    "dexterity": null,
+    "strength": 21,
+    "dexterity": 14,
     "constitution": null,
     "intelligence": null,
-    "wisdom": null,
-    "charisma": null
+    "wisdom": 10,
+    "charisma": 1
    },
    "cr": "2",
    "reduction": [
@@ -18691,7 +19610,11 @@
      "count": 1,
      "dice": "1d6",
      "plus": 3,
-     "bonus": 4
+     "bonus": 4,
+     "extra": {
+      "dice": "2d6",
+      "type": "fire"
+     }
     }
    ],
    "specialAttacks": [
@@ -18721,7 +19644,9 @@
    "cr": "2",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "fire"
+   ]
   },
   "titan": {
    "name": "Titan",
@@ -18731,7 +19656,36 @@
    "hp": 370,
    "ac": 38,
    "natural": 19,
-   "attacks": [],
+   "attacks": [
+    {
+     "name": "gargantuan +3 adamantine warhammer",
+     "count": 1,
+     "dice": "4d6",
+     "plus": 27,
+     "bonus": 37
+    },
+    {
+     "name": "gargantuan +3 adamantine warhammer",
+     "count": 1,
+     "dice": "4d6",
+     "plus": 27,
+     "bonus": 32
+    },
+    {
+     "name": "gargantuan +3 adamantine warhammer",
+     "count": 1,
+     "dice": "4d6",
+     "plus": 27,
+     "bonus": 27
+    },
+    {
+     "name": "gargantuan +3 adamantine warhammer",
+     "count": 1,
+     "dice": "4d6",
+     "plus": 27,
+     "bonus": 22
+    }
+   ],
    "specialAttacks": [
     "Oversized weapon",
     "spell-like abilities"
@@ -18872,7 +19826,10 @@
    "cr": "5",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "acid",
+    "cold"
+   ]
   },
   "elder-tojanida": {
    "name": "Elder Tojanida",
@@ -18924,7 +19881,8 @@
    "cr": "9",
    "reduction": [],
    "resistance": {
-    "electricity": 10
+    "electricity": 10,
+    "fire": 10
    },
    "immunity": [
     "acid",
@@ -19241,8 +20199,7 @@
    "reduction": [],
    "resistance": {},
    "immunity": [
-    "poison",
-    "charm"
+    "poison"
    ]
   },
   "celestial-charger-7th-level-cleric": {
@@ -19313,11 +20270,12 @@
     }
    ],
    "resistance": {
-    "acid": 10
+    "acid": 10,
+    "cold": 10,
+    "electricity": 10
    },
    "immunity": [
-    "poison",
-    "charm"
+    "poison"
    ],
    "sr": 20
   },
@@ -19376,7 +20334,8 @@
     }
    ],
    "resistance": {
-    "cold": 10
+    "cold": 10,
+    "electricity": 10
    },
    "immunity": [],
    "fastHealing": 2
@@ -19525,7 +20484,11 @@
      "count": 1,
      "dice": "1d8",
      "plus": 6,
-     "bonus": 9
+     "bonus": 9,
+     "extra": {
+      "dice": "1d6",
+      "type": "cold"
+     }
     }
    ],
    "specialAttacks": [
@@ -19556,7 +20519,9 @@
    "cr": "5",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "cold"
+   ]
   },
   "worg": {
    "name": "Worg",
@@ -19761,7 +20726,10 @@
    "cr": "6",
    "reduction": [],
    "resistance": {},
-   "immunity": []
+   "immunity": [
+    "sleep",
+    "paralysis"
+   ]
   },
   "xill": {
    "name": "Xill",
@@ -19772,6 +20740,20 @@
    "ac": 20,
    "natural": 7,
    "attacks": [
+    {
+     "name": "short swords",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 2,
+     "bonus": 5
+    },
+    {
+     "name": "short swords",
+     "count": 1,
+     "dice": "1d6",
+     "plus": 1,
+     "bonus": 5
+    },
     {
      "name": "claws",
      "count": 2,
@@ -19916,9 +20898,9 @@
     "strength": 17,
     "dexterity": 10,
     "constitution": 15,
-    "intelligence": null,
-    "wisdom": null,
-    "charisma": null
+    "intelligence": 10,
+    "wisdom": 11,
+    "charisma": 10
    },
    "cr": "6",
    "reduction": [

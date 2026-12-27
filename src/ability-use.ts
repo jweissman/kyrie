@@ -229,6 +229,13 @@ export class AbilityUse {
     }
     return true;
   }
+  private static canApply(effect: Extract<Effect, { kind: 'apply' }>, foe: Fighter,
+    context: EffectContext, resisted?: boolean) {
+    if (effect.save && resisted) { return false; }
+    const { contest } = effect, caster = context.actor;
+    return !contest || !!caster && Targeting.eligible(effect, foe, caster)
+      && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
+  }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
   static effectOn(effect: Effect, target: Fighter, options: {
@@ -247,7 +254,7 @@ export class AbilityUse {
     if (!SpellResistance.overcomes(target, context)) { return false; }
     if (effect.kind === 'random' || effect.kind === 'cycle') { return CompoundEffects.one(effect, target, options); }
     if (effect.kind === 'cast') { return CompoundEffects.cast(effect, target, options); }
-    if (effect.kind === 'apply' && effect.save && options.resisted) { return false; }
+    if (effect.kind === 'apply' && !this.canApply(effect, target, context, options.resisted)) { return false; }
     let took: 'full' | 'partial' = 'full';
     const values = actor ? Effects.context(actor, context.castingLevel) : context.values ?? {};
     // A perk can make one ability hit harder (a thieves' guild's backstab).

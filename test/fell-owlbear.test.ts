@@ -61,7 +61,11 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
         AbilityUse.perform(melee, target.id, expressions, ctx);
         return false;
       });
-      expect(ctx.events.flatMap(e => e.type === 'attack' ? [e.need] : [])).toEqual([6, 6, 11]);
+      // The first claw wins a hold (-4 Dexterity). At rank one the second also shreds the armour.
+      expect(ctx.events.filter(e => e.type === 'check' && e.skill === 'grapple')).toHaveLength(1);
+      expect(ctx.fighters[1]!.statuses.map(s => s.id)).toContain('held_fast');
+      expect(ctx.fighters[1]!.statuses.some(s => s.id === 'shred')).toBe(level === 1);
+      expect(ctx.events.flatMap(e => e.type === 'attack' ? [e.need] : [])).toEqual([6, 4, level === 1 ? 7 : 9]);
       expect(ctx.events.filter(e => e.type === 'action')).toHaveLength(1);
       expect(actor.equipment.weapon).toEqual(original);
     }
@@ -94,16 +98,47 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     expect(used).toEqual(['claws', 'claws']);
     expect(actor.equipment.weapon).toEqual(original);
   });
+  it('contests a hold or trip only on contact and applies the result only on winning', () => {
+    for (const [kind, skill, modifier, status] of [
+      ['owlbear/fell', 'grapple', 14, 'held_fast'], ['wolf/dire_wolf', 'trip', 11, 'prone'],
+      ['wolf/grey', 'trip', 1, 'prone'], ['hyena/striped_hyena', 'trip', 2, 'prone'],
+    ] as const) {
+      const outcomes = new Set<string>();
+      for (let i = 0; i < 120 && outcomes.size < 3; i++) {
+        const actor = content.creature(kind, 'animal', 'goblins', 1);
+        const target = { ...content.character('warrior', 'hero', 'fighters'), hp: 500, maxHp: 500, level: 8,
+          strength: 12, dexterity: 18, traits: [], statuses: [] };
+        const expressions = new Expressions('contact-' + i);
+        const ctx: EffectContext = { actor, fighters: [actor, target], turn: 1, events: [], content,
+          abilities: [], retreat: false, location: null, expressions };
+        AbilityUse.perform(Content.abilities.find(a => a.id === 'melee')!, target.id, expressions, ctx);
+        const hit = ctx.events.find(e => e.type === 'attack');
+        const check = ctx.events.find(e => e.type === 'check' && e.skill === skill);
+        expect(!!check).toBe(hit?.success ?? false);
+        if (check?.type === 'check') {
+          expect(check.modifier).toBe(modifier);
+          outcomes.add(check.success ? 'held' : 'escaped');
+          expect(ctx.fighters[1]!.statuses.some(s => s.id === status)).toBe(check.success);
+        } else { outcomes.add('miss'); }
+      }
+      expect(outcomes.size, kind).toBe(3);
+    }
+  });
   it('comes back from a save as it went', () => {
     const o = content.createCreature(ItemCatalog.canon, 'kept', { raceId: 'owlbear/fell', level: 2 });
     const again = JSON.parse(JSON.stringify(o)) as Creature;
     expect(() => CreatureSchema.validate(again, ItemCatalog.canon)).not.toThrow();
     expect(sheet(again)).toEqual(sheet(o));
   });
-  it('passes the census in structure and resolution; improved grab is the one special it lacks', () => {
+  it('carries improved grab on the claws alone and loses it with the claws', () => {
     const row = CreatureFidelity.row('owlbear/fell');
     expect(row.grades).toMatchObject({ structural: 'pass', resolution: 'pass' });
-    expect(row.specials).toEqual({ verdict: 'differs', ours: '', theirs: 'improved grab' });
+    expect(row.specials).toEqual({ verdict: 'exact', ours: 'improved grab', theirs: 'improved grab' });
+    const actor = content.creature('owlbear/fell', 'owl', 'goblins', 5);
+    const routine = actor.equipment.routine!;
+    expect(routine.map(w => w.onHit?.[0]?.kind)).toEqual(['apply', 'apply', undefined]);
+    actor.equipment.routine = [routine[2]!];
+    expect(CreatureFidelity.row('owlbear/fell', actor).specials.verdict).toBe('differs');
     // Orsino's owlbear, the hive's and the circus's, keeps its own body until those placements are fought.
     expect(CreatureFidelity.row('owlbear').grades.resolution).toBe('fail');
   });

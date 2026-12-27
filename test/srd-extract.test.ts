@@ -3,6 +3,37 @@ import monsters from '../data/sources/srd35/monsters.json';
 import { SrdPages } from '../src/cli/srd-pages';
 
 describe('SRD creature extraction', () => {
+  it('keeps names printed in ordinary cells and separates the horses and whales', () => {
+    const table = (name: string) => '<table><tr><td></td><td>' + name + '</td></tr>'
+      + '<tr><td></td><td>Large Animal</td></tr><tr><th>Hit Dice:</th><td>3d8 (13 hp)</td></tr></table>';
+    const rows = SrdPages.monsters('test', '<h3>Combat</h3>' + table('Horse, Heavy') + table('Horse, Light'));
+    expect(rows.map(([id, m]) => [id, m.type])).toEqual([['horse-heavy', 'Large Animal'], ['horse-light', 'Large Animal']]);
+    expect(Object.keys(monsters.monsters)).toEqual(expect.arrayContaining(['horse-heavy', 'horse-light',
+      'warhorse-light', 'warhorse-heavy', 'baleen-whale', 'cachalot-whale', 'orca']));
+    expect(monsters.monsters).not.toHaveProperty('combat');
+  });
+  it('keeps the ability scores under their own headers in irregular tables', () => {
+    expect(monsters.monsters['wolf-skeleton'].scores.dexterity).toBe(17);
+    expect(monsters.monsters['owlbear-skeleton'].scores).toMatchObject({ strength: 21, constitution: null });
+    expect(monsters.monsters.locathah.scores.intelligence).toBe(13);
+    expect(monsters.monsters['average-xorn'].scores).toMatchObject({ intelligence: 10, wisdom: 11, charisma: 10 });
+  });
+  it('keeps enchantments, annotated attacks, flat damage and unequal bonuses in a pair', () => {
+    expect(monsters.monsters.balor.attacks.map(a => a.bonus)).toEqual([31, 26, 21, 16, 30, 25]);
+    expect(monsters.monsters.camel.attacks[0]).toMatchObject({ dice: '1d4', plus: 2 });
+    expect(monsters.monsters.xill.attacks.map(a => a.plus)).toEqual([2, 1, 1]);
+    expect(monsters.monsters['gibbering-mouther'].attacks[0]).toMatchObject({ count: 6, dice: '1' });
+    expect(monsters.monsters.marut.attacks[0]).toMatchObject({ count: 2, dice: '2d6' });
+  });
+  it('keeps the whole bypass, resistance list and immunity list separate', () => {
+    expect(monsters.monsters.balor).toMatchObject({
+      reduction: [{ amount: 15, unless: ['cold iron', 'good'], all: true }],
+      resistance: { acid: 10, cold: 10 }, immunity: ['electricity', 'fire', 'poison'],
+    });
+    expect(monsters.monsters.marilith.resistance).toEqual({ acid: 10, cold: 10, fire: 10 });
+    expect(SrdPages.defences('damage reduction 5/good or silver, scent').reduction)
+      .toEqual([{ amount: 5, unless: ['good', 'silver'] }]);
+  });
   it('reads armor class when either the label or the value says AC', () => {
     const read = (label: string, value: string) => SrdPages.monster('test', 'body', '', key => key === label ? value : '');
     expect(read('Armor Class:', '13 (+2 Dex, +1 natural)').ac).toBe(13);

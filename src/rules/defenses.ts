@@ -10,7 +10,7 @@ export type DamageSelector = string;
 export type Defense =
   | { kind: 'immunity'; to: DamageSelector[] }
   | { kind: 'resistance'; to: DamageSelector[]; amount: number | string; mode: 'flat' | 'fraction' }
-  | { kind: 'reduction'; amount: number | string; unless?: string[]; to?: DamageSelector[]; least?: number }
+  | { kind: 'reduction'; amount: number | string; unless?: string[]; all?: true; to?: DamageSelector[]; least?: number }
   | { kind: 'regeneration'; amount: number | string; stoppedBy?: DamageSelector[] }
   // Spell resistance: a spell that allows it falls on this one only past a caster's check (see SpellResistance).
   | { kind: 'spellResistance'; amount: number };
@@ -113,7 +113,9 @@ export class Defenses {
     for (const d of [...defenses, ...Defenses.laid(modifiers.reduces)]) {
       if (d.kind !== 'reduction' || !Defenses.selects(d.to, blow.type, blow.physical)) { continue; }
       const amount = Defenses.taken(Defenses.amount(d.amount, blow.evaluate), d.least, damage);
-      const by = (d.unless ?? []).find(tag => blow.tags?.includes(tag));
+      const tags = d.unless ?? [];
+      const by = d.all ? tags.length && tags.every(tag => blow.tags?.includes(tag)) && tags.join(' and ')
+        : tags.find(tag => blow.tags?.includes(tag));
       if (by) { if (amount > (passed?.amount ?? 0)) { passed = { defense: 'reduction', amount, by }; } continue; }
       if (amount > best) { best = amount; typed = true; }
     }

@@ -34,6 +34,7 @@ type EffectBody =
   // amount: what it is laid with, thrown by its caster's values (see ConditionAmount).
   | { kind: 'apply'; status: string; duration: number | Amount; clock?: 'owner-turn' | 'world-time' | 'until-removed';
     target: Target; amount?: Amount; dispellable?: boolean;
+    contest?: { skill: 'trip' | 'grapple'; modifier: number };
     escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
   | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' | 'all' }

@@ -8,8 +8,10 @@ const dir = process.argv[2]!, out = process.argv[3] ?? 'data/sources/srd35';
 const files = readdirSync(dir).filter(f => f.endsWith('.html'));
 const provenance = { url: 'https://github.com/olimot/srd-v3.5', commit: 'faab739130921026db42b96e6adff6d3661bffbd',
   licence: 'Open Game License v1.0a (System Reference Document, Wizards of the Coast)' };
-const monsters = Object.fromEntries(files.filter(f => f.startsWith('monsters-')).sort()
-  .flatMap(f => SrdPages.monsters(f, readFileSync(join(dir, f), 'utf8'))));
+const blocks = files.filter(f => f.startsWith('monsters-')).sort()
+  .flatMap(f => SrdPages.monsters(f, readFileSync(join(dir, f), 'utf8')));
+const monsters = Object.fromEntries(blocks);
+if (Object.keys(monsters).length !== blocks.length) { throw new Error('Duplicate SRD monster identifier'); }
 const spells = Object.fromEntries(SrdPages.inherit(files.filter(f => /^spells-/.test(f)).sort()
   .flatMap(f => SrdPages.spells(f, readFileSync(join(dir, f), 'utf8')))));
 writeFileSync(join(out, 'monsters.json'), JSON.stringify({ about: 'Revised (v.3.5) SRD monster stat blocks as '

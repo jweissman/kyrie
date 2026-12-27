@@ -67,7 +67,8 @@ export class Fighting {
   // 5 on one sheet and 3 on another, the wearers' Dexterity and an elf's agility unsaid).
   static armorParts(defender: Combatant): { armour: number; hide: number; effects: number; dexterity: number } {
     // Worn armour, or an armour of force where that is better (never both: the SRD's armour bonus does not stack).
-    const armour = Math.max(defender.armorAc, defender.modifiers.force ?? 0);
+    // Without a force ward, keep a signed armour adjustment (feathers, or a large creature's size).
+    const armour = Math.max(defender.armorAc, defender.modifiers.force ?? defender.armorAc);
     // Its hide beside it, or an enhancement of the hide where that is better (Barkskin's: never both).
     const hide = Math.max(defender.hide ?? 0, defender.modifiers.hide ?? 0);
     return { armour, hide, effects: defender.modifiers.ac ?? 0, dexterity: this.statMod(defender.dexterity) };

@@ -164,6 +164,39 @@ describe('the SRD fidelity census', () => {
 });
 
 describe('SRD fidelity rows', () => {
+  it('keeps the newly measured breeds fixed when encountered above their usual rank', () => {
+    const forms = Object.keys(CreatureFidelity.map).filter(k => k.split('/')[1]?.endsWith('_' + k.split('/')[0]));
+    expect(forms.length).toBeGreaterThanOrEqual(84);
+    const content = new Content('fixed-breeds');
+    for (const id of [...forms, 'golem/flesh']) {
+      const f = content.creature(id, 'foe', 'goblins', 17);
+      const row = CreatureFidelity.row(id, f);
+      if (id.startsWith('mephit/')) {
+        expect(row.defences.theirs).toContain('fast healing 2');
+        expect(row.defences.ours).not.toContain('fast healing');
+        expect(row.energy.verdict).not.toBe('differs');
+      } else { expect(row.grades.resolution, id).toBe('pass'); }
+      expect(row.hp.verdict, id).toBe('exact');
+      expect(row.scores.verdict, id).toBe('exact');
+      expect(row.hitDice.verdict, id).toBe('exact');
+      expect(row.armour.verdict, id).toBe('exact');
+    }
+  });
+  it('distinguishes bonuses above the hit chance ceiling', () => {
+    const id = 'golem/bound_iron_golem';
+    const foe = new Content('ceiling').creature(id, 'foe', 'goblins', 18);
+    foe.equipment.routine![1]!.attackBonus = 22;
+    const row = CreatureFidelity.row(id, foe);
+    expect(row.hit.verdict).toBe('exact');
+    expect(row.bonus).toMatchObject({ verdict: 'differs', ours: '23 / 22', theirs: '23 / 23' });
+    expect(row.grades.resolution).toBe('fail');
+  });
+  it('shows local weaknesses and keeps them off the SRD breeds', () => {
+    expect(CreatureFidelity.row('rat').defences.ours).toContain('vulnerability to poison');
+    for (const id of ['rat/cellar', 'rat/midden', 'rat/great', 'beetle/fire', 'bat/dire_bat']) {
+      expect(CreatureFidelity.row(id).defences.verdict, id).toBe('n/a');
+    }
+  });
   it('names only creatures, spells and SRD entries there are', () => {
     const monsters = CreatureFidelity.monsters, spells = SpellFidelity.spells;
     expect(Object.entries(concordance.creatures).filter(([id, e]) => !Canon.isBody(id) || !monsters[e.srd]))

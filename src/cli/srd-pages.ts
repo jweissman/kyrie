@@ -4,11 +4,12 @@
 // github.com/olimot/srd-v3.5, downloaded into a directory of its own: bun scripts/srd-extract.ts <that directory>.
 // scripts/srd-extract.ts writes data/sources/srd35/monsters.json and spells.json from it. Only what the fidelity
 // census compares is kept.
-export interface Attack { name: string; count: number; dice: string; plus: number; bonus: number; touch?: boolean }
+export interface Attack { name: string; count: number; dice: string; plus: number; bonus: number; touch?: boolean;
+  extra?: { dice: string; type: string } }
 export interface Monster {
   name: string; page: string; type: string; hitDice: string; hp: number; ac: number; natural: number;
   attacks: Attack[]; specialAttacks: string[]; specialQualities: string[]; saves: Record<string, number>;
-  scores: Record<string, number | null>; cr: string; reduction: { amount: number; unless: string[] }[];
+  scores: Record<string, number | null>; cr: string; reduction: { amount: number; unless: string[]; all?: true }[];
   resistance: Record<string, number>; immunity: string[]; sr?: number; regeneration?: number; fastHealing?: number;
 }
 export interface Spell {
@@ -48,40 +49,76 @@ export class SrdPages {
   static table(file: string, heading: string, table: string): [string, Monster][] {
     const rows = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1]!
       .matchAll(/<t([hd])[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c => ({ th: c[1] === 'h', text: SrdPages.text(c[2]!) })));
-    const named = rows[0]!.slice(1).every(c => c.th) ? rows.shift()!.slice(1).map(c => c.text) : [heading];
+    // Some tables print the names in ordinary cells above a second unlabelled row of sizes and types.
+    const headers = rows[0]!.slice(1).every(c => c.th), names = headers || rows[1]?.[0]?.text === '';
+    const named = names ? rows.shift()!.slice(1).map(c => c.text) : [heading];
     const kinds = rows[0]![0]!.text === '' ? rows[0]!.slice(1).map(c => c.text) : [];
     return named.map((column, i) => {
       const name = this.sizes.some(s => column.toLowerCase().startsWith(s)) && !column.toLowerCase().includes(
         heading.toLowerCase().split(' ').at(-1)!) ? `${heading} (${column})` : column;
-      return [SrdPages.slug(name), SrdPages.monster(file, name, kinds[i] ?? '', label => SrdPages.row(rows, label)[i] ?? '')];
+      // Keep established ancestry keys when the newly read name adds a sample warrior's level.
+      const id = !headers && name === heading + ', 1st-Level Warrior' ? heading : name;
+      return [SrdPages.slug(id), SrdPages.monster(file, name, kinds[i] ?? '', label => SrdPages.row(rows, label)[i] ?? '')];
     });
   }
   static row(rows: { th: boolean; text: string }[][], label: string): string[] {
-    return rows.find(r => r[0]?.text.startsWith(label))?.slice(1).map(c => c.text) ?? [];
+    const row = rows.find(r => r[0]?.text.startsWith(label));
+    // The ettercap labels both its single attack and its full routine “Attack”.
+    if (!row && label === 'Full Attack:') {
+      return rows.filter(r => r[0]?.text === 'Attack:')[1]?.slice(1).map(c => c.text) ?? [];
+    }
+    if (!row) { return []; }
+    const cells = row.slice(1).map(c => c.text), leading = row[0]!.text.slice(label.length).trim();
+    // Skeletons have their first column of scores in the header and an empty final cell.
+    if (leading && !cells.at(-1)) { cells.pop(); cells.unshift(leading); }
+    // The average xorn's mental scores spilled into the elder's cell in the HTML transcription.
+    if (label === 'Abilities:') {
+      for (let i = 1; i < cells.length; i++) {
+        const repeated = /(Int \d+, Wis \d+, Cha \d+) \1$/.exec(cells[i]!);
+        if (repeated && cells[i - 1]!.endsWith(',')) {
+          cells[i - 1] += ' ' + repeated[1];
+          cells[i] = cells[i]!.replace(repeated[0], repeated[1]!);
+        }
+      }
+    }
+    return cells;
   }
   static monster(file: string, name: string, type: string, at: (label: string) => string): Monster {
     const hd = at('Hit Dice:'), ac = at('Armor Class:') || at('AC:');
     const qualities = this.list(at('Special Qualities:')), defences = this.defences(qualities.join(', '));
+    const full = at('Full Attack:');
+    // The HTML loses the count before the elder earth elemental's plural slams.
+    // https://dnd-wiki.org/wiki/SRD%3AEarth_Elemental
+    const attacks = this.attacks(name === 'Earth Elemental, Elder' ? full.replace(/^slams /, '2 slams ') : full);
     return { name, page: file, type, hitDice: (hd.match(/^([^(]+)\(/)?.[1] ?? hd).replace(/\s+/g, ''),
       hp: Number(hd.match(/\((\d+) hp\)/)?.[1] ?? 0), ac: Number(ac.match(/^(?:AC\s+)?(\d+)/i)?.[1] ?? 0),
-      natural: Number(ac.match(/\+(\d+) natural/)?.[1] ?? 0), attacks: this.attacks(at('Full Attack:')),
+      natural: Number(ac.match(/\+(\d+) natural/)?.[1] ?? 0), attacks,
       specialAttacks: this.list(at('Special Attacks:')), specialQualities: qualities, saves: this.saves(at('Saves:')),
       scores: this.scores(at('Abilities:')), cr: at('Challenge Rating:'), ...defences };
   }
   static list(s: string): string[] { return s && s !== '-' ? s.split(/,\s*(?![^()]*\))/).map(x => x.trim()) : []; }
   // "Bite +2 melee (1d6+1 plus paralysis) and 2 claws +0 melee (1d3 plus paralysis)": the first routine only.
   // A blow of a routine: "2 claws +0 melee (1d3 plus paralysis)", its count, its name, and what it deals.
-  static readonly blow = new RegExp("^(\\d+)?\\s*([A-Za-z' -]+?)\\s*([+-]\\d+(?:\\/[+-]\\d+)*)\\s+(melee|ranged)"
-    + '(?: touch)?,?\\s*\\(([^)]*)\\)');
+  static readonly blow = /^(\d+)?\s*(.+?)\s*([+-]\d+(?:\/[+-]\d+)*)\s*(melee|ranged)(?: touch)?\*?,?\s*\(([^)]*)\)/;
   static attacks(s: string): Attack[] {
-    const first = s.split(/;\s*or\s+|\bor\b/)[0]!;
+    // Alternatives, commas and conjunctions inside a damage clause belong to that blow.
+    const first = s.replace(/\([^()]*\)/g, clause => clause.replace(/\s+(?:or|and)\s+/g, ' ').replace(/, /g, ','))
+      .split(/;\s*or\s+|\bor\b/)[0]!;
     return first.split(/\s+and\s+|,\s+(?!\()/).flatMap(part => {
+      // A rolled number of projectiles has no single fixed routine.
+      if (/^\d+d\d+ /.test(part)) { return []; }
       const m = part.replace(/^and\s+/, '').match(SrdPages.blow);
       if (!m) { return []; }
-      const dice = m[5]!.match(/(\d+d\d+)([+-]\d+)?/);
-      return dice ? m[3]!.split('/').map(bonus => ({ name: m[2]!.trim().toLowerCase(),
-        count: Number(m[1] ?? 1), dice: dice[1]!, plus: Number(dice[2] ?? 0), bonus: Number(bonus),
-        ...part.includes('touch') ? { touch: true } : {} })) : [];
+      const dice = m[5]!.match(/^(\d+d\d+|\d+)([+-]\d+)?/);
+      if (!dice) { return []; }
+      const energy = m[5]!.match(/ (\d+d\d+) (fire|cold|electricity|acid|sonic)\b/i);
+      const count = Number(m[1] ?? 1), name = m[2]!.trim().toLowerCase();
+      const damage = m[5]!.split(',').map(d => d.match(/^(\d+d\d+|\d+)([+-]\d+)?/));
+      const hits = damage.length === count && damage.every(Boolean) ? damage : [dice];
+      return m[3]!.split('/').flatMap(bonus => hits.map(d => ({ name, count: count / hits.length,
+        dice: d![1]!, plus: Number(d![2] ?? 0), bonus: Number(bonus),
+        ...energy ? { extra: { dice: energy[1]!, type: energy[2]!.toLowerCase() } } : {},
+        ...part.includes('touch') ? { touch: true } : {} })));
     });
   }
   static saves(s: string): Record<string, number> {
@@ -89,7 +126,7 @@ export class SrdPages {
   }
   static bonus(s: string, k: string): number { return Number(s.match(new RegExp(`${k} ([+-]\\d+)`))?.[1] ?? NaN); }
   static score(s: string, k: string): number | null {
-    const m = s.match(new RegExp(`${k} (\\d+|-)`));
+    const m = s.match(new RegExp(`${k}[ _](\\d+|-)`));
     return m && m[1] !== '-' ? Number(m[1]) : null;
   }
   static scores(s: string): Record<string, number | null> {
@@ -98,12 +135,27 @@ export class SrdPages {
       charisma: n[5]! };
   }
   static defences(s: string) {
-    const reduction = [...s.matchAll(/damage reduction (\d+)\/([a-z -]+?)(?=,|$| and)/gi)].map(m => ({
-      amount: Number(m[1]), unless: m[2]!.trim() === '-' ? [] : m[2]!.split(/ and | or /).map(x => x.trim()) }));
-    const resistance = Object.fromEntries([...s.matchAll(/resistance to ([a-z ,]+?) (\d+)/gi)].flatMap(m =>
-      m[1]!.split(/,\s*| and /).filter(Boolean).map(k => [k.trim(), Number(m[2])])));
-    const immunity = [...s.matchAll(/immunity to ([a-z ,]+?)(?=,\s*[a-z]+ [a-z]|$|\.)/gi)].flatMap(m =>
-      m[1]!.split(/,\s*| and /).map(x => x.trim()).filter(Boolean));
+    const reduction = [...s.matchAll(/damage reduction (\d+)\/([^,;]+)/gi)].map(m => ({
+      amount: Number(m[1]), unless: m[2]!.trim() === '-' ? [] : m[2]!.trim().split(/ and | or /),
+      ...m[2]!.includes(' and ') ? { all: true as const } : {} }));
+    const resistance: Record<string, number> = {};
+    for (const part of s.toLowerCase().split('resistance to ').slice(1)) {
+      const energy = /^(?:,\s*)?(?:and )?(acid|cold|electricity|fire|sonic) (\d+)/;
+      let tail = part;
+      for (let match = tail.match(energy); match; match = tail.match(energy)) {
+        resistance[match[1]!] = Number(match[2]);
+        tail = tail.slice(match[0].length).trimStart();
+      }
+    }
+    const immunity = s.toLowerCase().split('immunity to ').slice(1).flatMap(text => {
+      const parts = text.split(/,\s*(?:and )?| and /), result: string[] = [];
+      for (const part of parts) {
+        if (!['acid', 'cold', 'electricity', 'fire', 'sonic', 'poison', 'magic', 'critical hits', 'sleep',
+          'paralysis', 'petrification', 'charm effects', 'transformation', 'disease'].includes(part)) { break; }
+        result.push(part);
+      }
+      return result;
+    });
     const sr = s.match(/spell resistance (\d+)/i), regen = s.match(/regeneration (\d+)/i);
     const fast = s.match(/fast healing (\d+)/i);
     return { reduction, resistance, immunity, ...sr ? { sr: Number(sr[1]) } : {},

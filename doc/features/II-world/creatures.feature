@@ -4,6 +4,26 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A clay golem needs both the right material and the right kind of blow
+    Spec: test/srd-slices.test.ts
+    In: the SRD golems and elementals
+    Test: requires both tags on one blow to pass the clay golem’s guard
+
+  Scenario: Fire elementals have a physical slam and fire damage
+    Spec: test/srd-slices.test.ts
+    In: the SRD golems and elementals
+    Test: deals fire separately on a landed slam and takes extra cold
+
+  Scenario: Named breeds keep their SRD numbers across ranks
+    Spec: test/srd-fidelity.test.ts
+    In: SRD fidelity rows
+    Test: keeps the newly measured breeds fixed when encountered above their usual rank
+
+  Scenario: A claw or bite can start an opposed check
+    Spec: test/fell-owlbear.test.ts
+    In: the fell owlbear by the SRD's numbers
+    Test: contests a hold or trip only on contact and applies the result only on winning
+
   Scenario: A foe's lore told by one who knows its kind
     Spec: test/small/foe-lore.test.ts
     In: what a skill tells of the foe
