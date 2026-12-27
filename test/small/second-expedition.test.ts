@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { TallyTown as T } from '../support/tally-town';
 import { Environment } from '../../src/campaign/environment';
 import { ModuleWriter } from 'kyr-lang';
+import { Undertakings } from '../../src/presentation/undertakings';
 import { TownReturn } from '../../src/world/town-return';
 
 // The second expedition set by the first return (data/generation/town/notice.kyrt's return groups,
@@ -50,6 +51,8 @@ describe('the second expedition', () => {
     expect(T.told(t)).toMatch(/Bring him up for twenty coin/);
     expect(T.told(t)).not.toMatch(/three days ago/);
     expect(T.aims(t)).toContain('Get Swein Pendle up, and bring him out.');
+    // And it is that aim his words raise, which the page then has a row for (OR-12186; test/small/raised-question).
+    expect([...Undertakings.raised(t.campaign)]).toEqual(['t__oak_stake_lift']);
   });
   it('stands one of two, and the one not taken is closed where it is asked, saying why', async () => {
     for (const kit of ['hand', 'bless'] as const) {
@@ -137,8 +140,9 @@ describe('the second expedition', () => {
     expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + 20);
     expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(deeds + 2);
     expect(T.n(t, 'standingWith', 't__oak_overdue', 'party')).toBe(6);
-    await t.play('^Ask Swein Pendle about');
-    expect(T.told(t)).toMatch(/I go down with you, for nothing/);
+    // What he owes is said as he is set down: it had waited to be asked for, on no row (OR-12371).
+    expect(T.told(t)).toMatch(/did not come back,' says Swein Pendle\. 'When my leg mends, I go down with you/);
+    expect(T.holds(t, 'knows', 'party', 't__oak_sw_story1')).toBe(true);
   });
   // Carried up and taken about the town and down again, the hurt man had not been spoken of once (OR-11890).
   it('hears from him in the town, and sees him turn home where it goes down again; the Company pays after', async () => {

@@ -4,6 +4,7 @@ import { RegionRenewal } from './region-renewal';
 import { RegionRumours } from './region-rumours';
 import { RegionSites } from './region-sites';
 import { RegionStock } from './region-stock';
+import { SettlementWriter } from './settlement-writer';
 import type { Region, Site } from './region-writer';
 import type { WorkPlan } from './history/work-plans';
 import { KyrTemplates } from './kyr-template';
@@ -28,9 +29,11 @@ export class RegionHomecoming {
       && c.call.args[1] === values.rich ? [c.call.args[0]!] : [])[0];
     const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
     const { keeper, keeperat } = values as { keeper: string; keeperat: string };
-    return [...this.declared('told', { ...to, keeper, keeperat, known: near.map(n => n.known).join(' '),
+    return [...this.declared('told', { ...to, keeper, keeperat, hearerat: this.standing(region, hearer),
+      known: near.map(n => n.known).join(' '),
       ...this.lived(region, site, at.plan, kyr),
-      ...treasure ? { wanted: 'yes', treasure, rich: values.rich!, richname: values.richname!,
+      ...treasure ? { wanted: 'yes', treasure, kept: kyr.holder(treasure) ?? treasure,
+        lies: kyr.room(treasure) ?? far, rich: values.rich!, richname: values.richname!,
         price: values.richworth! } : {} }),
     ...near.flatMap(n => this.declared('next', { ...to, ...n }))];
   }
@@ -42,6 +45,13 @@ export class RegionHomecoming {
     const who = taken && (kyr.dwellers()[0] ?? RegionStock.denned(region, site, { great: false, kyr }));
     return who ? { dweller: who.id, seen: who.room, lair: taken.lair, comers: taken.comers, told: taken.told,
       thanks: taken.thanks } : {};
+  }
+  // Where whoever is told of it stands: in a room of their own, where an aim had led to the green and no further
+  // (kite's herb-wife, never met: OR-12372).
+  private static standing(region: Region, hearer: string): string {
+    const [town, role] = [hearer.slice(0, hearer.lastIndexOf('_')), hearer.slice(hearer.lastIndexOf('_') + 1)];
+    return SettlementWriter.standing(region, region.settlements.find(s => s.id === town)!,
+      role as Parameters<typeof SettlementWriter.standing>[2]);
   }
   private static declared(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.declaredWhere(this.template, group, values, 'homecoming');

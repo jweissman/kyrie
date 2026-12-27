@@ -1473,7 +1473,7 @@
     "test/small/divine-power.test.ts": 800,
     "test/small/down-not-dead.test.ts": 845,
     "test/small/death-save.test.ts": 282,
-    "test/small/debt-chain.test.ts": 176,
+    "test/small/debt-chain.test.ts": 1431,
     "test/small/debt-kinds-named.test.ts": 402,
     "test/small/debt-laws.test.ts": 772,
     "test/small/debt-purse.test.ts": 1006,
@@ -3016,6 +3016,8 @@
     "test/small/snare-told.test.ts": 700,
     "test/small/career-within-march.test.ts": 780,
     "test/small/quality-verbs.test.ts": 600,
-    "test/small/aim-nowhere.test.ts": 750
+    "test/small/aim-nowhere.test.ts": 750,
+    "test/small/fetched-out-of-a-box.test.ts": 1660,
+    "test/small/town-by-two-ways.test.ts": 1038
   }
 }

@@ -272,7 +272,7 @@
   Rule {t}_stake_set when {t}_hail(party) and not {t}_stake(party) { Assert {t}_stake(party). Set {t}_stake_by(party) to watch(clock) + 432. Increase standingWith({keeper}, party) by 1. }
   // Told as met that he is not up, a company that means to go after him asks (OR-11923: his rescue had been its aim
   // before it had said a word).
-  Entity {t}_unup: fact "{lostname} is not up.".
+  Entity {t}_unup: fact "{{lost}} is not up.".
   Topic {t}_stands with {keeper} "Ask {{keeper}} after {lostname}" when knows(actor, {t}_unup) and not {t}_kit(actor) and not {t}_saved(actor) and not {t}_fetched(actor) once {
     Says "'He was to wait at the foot of {stair},' says {{keeper}}. 'One of two: {handname} to go down with you, or {priestname}'s blessing against the dead.'".
     On discuss { Assert {t}_stood(actor). }
@@ -337,10 +337,9 @@
   Rule {t}_paid_late when {t}_unpaid(party) and at(party, {house}) says "'{lostname} came in on a stick,' says {{keeper}}, and counts twenty coin out of the Company's box." said by {keeper} {
     Retract {t}_unpaid(party). Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2. }
   Rule {t}_mended when {t}_saved(party) and hobbled({lost}) and watch(clock) >= {t}_saved_at(party) + 144 { Retract hobbled({lost}). Assert willing({lost}, party). }
-  Topic {t}_owed with {lost} "Ask {{lost}} about {farname}" when {t}_saved(actor) once {
-    Says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'".
-    On discuss { Assert knows(actor, {t}_sw_story1). }
-  }
+  // Said as he is set down there, unasked (OR-12371): what he owes the company, and where the rest of them went, had
+  // waited under a question the page had no row for, and it led off to another country's errand.
+  Rule {t}_owed heard near {lost} when {t}_saved(party) and at(party, {house}) and at({lost}, {house}) and not knows(party, {t}_sw_story1) says "'The others went on to {farname}, and did not come back,' says {lostname}. 'When my leg mends, I go down with you, for nothing.'" said by {lost} teaches {t}_sw_story1 { }
 // Something worth saving for (OR-5443; doc/design/economy-1201.md (archived: docs-prune-2026-12-28)): the Company's old
 // hand, up from {farname} on the
 // night the company first comes back, who goes down again only for real money. Her price is said at the fire once the

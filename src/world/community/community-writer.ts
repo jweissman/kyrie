@@ -11,6 +11,7 @@ import { RegionNews } from '../region-news';
 import type { Region } from '../region-writer';
 import type { Animal, Community, Resident, Workplace } from './community';
 import { Features } from '../features';
+import { Foundings } from '../founding';
 import { Likeness } from '../../paintings/likeness';
 import { Portraits } from '../../paintings/portraits';
 import type { Sought } from '../../paintings/sitters';
@@ -187,6 +188,8 @@ export class CommunityWriter {
       return [...this.section('strayed', her), ...this.section(road ? 'road' : 'garden', her), ...this.section('home', her)];
     }
     const wants = concern.wants ?? '', thing = wants === 'herbs' ? 'bundle of herbs' : wants;
-    return this.section('wants', { ...at, wants, thing });
+    // Sold in the shop, or, in a place with none, on the heart (SettlementWriter.standing).
+    const { selling } = Foundings.of(region, region.settlements.indexOf(s));
+    return this.section('wants', { ...at, wants, thing, shop: `${s.id}_${selling === 'shop' ? 'shop' : 'green'}` });
   }
 }
