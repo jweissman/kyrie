@@ -92,6 +92,15 @@ describe('the SRD fidelity census', () => {
     expect(new Content('spell:local-fireball').generate('local_spell_record', { id: 'fireball' }))
       .toMatchObject({ id: 'fireball', localId: 'fireball', tradition: 'arcane', srd: 'fireball' });
   });
+  it('distinguishes a missing cleric lesson from a missing spell', () => {
+    const prayers = SrdManifest.book('divine');
+    expect(prayers[3]!.mapped).toContain('contagion');
+    expect(prayers[5]!.mapped).toContain('plane-shift');
+    expect(prayers[9]!.mapped).toContain('miracle');
+    expect(prayers[3]!.elsewhere).toContain('glyph-of-warding');
+    expect(prayers.flatMap(r => r.elsewhere).every(id => prayers.some(r => r.gaps.includes(id)))).toBe(true);
+    expect(SrdManifest.wizard()[9]!.mapped).not.toContain('miracle');
+  });
   it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
@@ -322,6 +331,8 @@ describe('SRD durations and resolution grades', () => {
       'insanity', 'symbol_of_insanity', 'symbol_of_insanity_divine', 'mind_blank', 'mind_blank_divine',
       'symbol_of_death', 'symbol_of_death_divine', 'symbol_of_stunning', 'symbol_of_stunning_divine', 'symbol_of_weakness', 'symbol_of_weakness_divine', 'limited_wish', 'wish',
       'ethereal_jaunt', 'ethereal_jaunt_divine', 'etherealness', 'etherealness_divine',
+      'cause_blindness_divine', 'contagion_divine', 'magic_circle_evil_divine', 'magic_circle_good_divine',
+      'magic_circle_law_divine', 'remove_curse_divine', 'undeath_to_death_divine', 'plane_shift_divine', 'miracle',
       'dimensional_lock', 'dimensional_lock_divine',
       'banishment', 'banishment_divine', 'planar_gate', 'planar_gate_divine', 'mass_invisibility', 'plane_shift',
       'scintillating_pattern', 'moment_of_prescience', 'animal_growth', 'rage', 'hypnotic_pattern', 'rainbow_pattern', 'solid_fog', 'stinking_cloud',

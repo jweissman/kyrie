@@ -325,6 +325,41 @@ describe('calling and wishes', () => {
       expect(context.fighters.at(-1)).toMatchObject({ raceId: 'solar', level: 22, summonedRounds: 17 });
     }
   });
+  it('answers an ordinary Miracle with a cure or a borrowed spell for one ninth-level slot', () => {
+    expect(Creation.spellbook('divine', 9, 'magic')).toContain('miracle');
+    const cleric = priest('miracle'), ally = { ...foe('friend'), team: cleric.team };
+    const { cast, context } = trial(cleric, [ally]);
+    for (const status of ['broken_mind', 'insane', 'cursed']) {
+      Effects.apply({ kind: 'apply', target: 'ally', status, duration: 3 }, ally, 0, context);
+    }
+    expect(names(ally)).toContain('insane');
+    expect(names(ally)).toContain('broken_mind');
+    cast('miracle', ally.id);
+    expect(names(ally)).toEqual(['cursed']);
+    expect(cleric.slots![8]).toBe(1);
+    const b = battle({ ...priest('miracle'), intelligence: 10, experience: 293500 });
+    const choices = b.legalCommands(), ids = choices.map(c => c.ability);
+    expect(ids).toContain('miracle__finger_of_death');
+    expect(ids).not.toContain('miracle__horrid_wilting');
+    const events = b.step(choices.find(c => c.ability === 'miracle__inflict_critical_wounds_mass')!);
+    expect(events).toContainEqual(expect.objectContaining({ type: 'save', difficulty: 25 }));
+    const spent = b.state.combatants.find(f => f.id === cleric.id)!;
+    expect(spent.experience).toBe(293500);
+    expect(spent.slots!.slice(7)).toEqual([2, 1]);
+    expect(spent.abilities).not.toContain('inflict_critical_wounds_mass');
+  });
+  it('carries the damage and targeting of borrowed spells through both wishes', () => {
+    for (const [id, spell, price, dc] of [['limited_wish', 'chain_lightning', 300, 23],
+      ['wish', 'horrid_wilting', 5000, 25]] as const) {
+      const mage = ready(id, price), first = foe(), second = foe('second');
+      const { cast, context } = trial(mage, [first, second]);
+      cast(id + '__' + spell, first.id);
+      expect(context.events.flatMap(e => e.type === 'save' ? [e.difficulty] : [])).toEqual([dc, dc]);
+      expect(first.hp).toBeLessThan(300);
+      expect(second.hp).toBeLessThan(300);
+      expect(mage.experience).toBe(293500);
+    }
+  });
   it('duplicates a spell without learning it and pays the wish price and save DC', () => {
     for (const [id, level, price] of [['limited_wish', 7, 300], ['wish', 9, 5000]] as const) {
       const copy = id + '__cone_of_cold', mage = ready(id, price);

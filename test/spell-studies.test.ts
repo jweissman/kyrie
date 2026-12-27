@@ -15,6 +15,41 @@ import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Summoning } from '../src/summoning';
 import studies from '../data/catalog/spell-studies.json';
 
+describe('shared cleric lessons', () => {
+  const cleric = (id: string) => ({ ...adept([id]), classId: 'cleric', wisdom: 22, intelligence: 10, strength: 80 });
+  it('casts the two afflictions at cleric level three using Wisdom', () => {
+    for (const [id, status] of [['cause_blindness_divine', 'blinded'], ['contagion_divine', 'disease']] as const) {
+      const actor = cleric(id), target = foe(), { cast, context } = trial(actor, [target]);
+      cast(id, target.id);
+      expect(context.events.find(e => e.type === 'save')).toMatchObject({ difficulty: 19 });
+      expect(target.statuses[0]).toMatchObject({ id: status, clock: 'until-removed' });
+      expect(actor.slots!.slice(1, 4)).toEqual([2, 1, 2]);
+    }
+  });
+  it('wards the chosen rank and lifts a curse without removing the circle', () => {
+    for (const side of ['evil', 'good', 'law']) {
+      const id = 'magic_circle_' + side + '_divine', actor = cleric(id);
+      actor.abilities.push('remove_curse_divine');
+      const ally = { ...foe('friend'), team: actor.team }, enemy = foe();
+      const { cast, context } = trial(actor, [ally, enemy]);
+      Effects.apply({ kind: 'apply', target: 'ally', status: 'cursed', duration: 3 }, ally, 0, context);
+      expect(ally.statuses[0]?.id).toBe('cursed');
+      cast(id, ally.id);
+      cast('remove_curse_divine', ally.id);
+      expect(ally.statuses.map(s => s.id)).toEqual(['warded_from_' + side]);
+      expect(actor.statuses[0]?.id).toBe('warded_from_' + side);
+      expect(enemy.statuses).toHaveLength(0);
+      expect(actor.slots![2]).toBe(0);
+    }
+  });
+  it('spares living creatures and undead with nine Hit Dice', () => {
+    const id = 'undeath_to_death_divine', target = { ...foe('dead'), traits: ['undead'] };
+    const large = { ...foe('large'), level: 9, traits: ['undead'] }, living = foe();
+    trial(cleric(id), [living, large, target]).cast(id, target.id);
+    expect([living.hp, large.hp, target.hp]).toEqual([300, 300, 0]);
+  });
+});
+
 describe('the lessons of the minor schools', () => {
   it('takes a single step out of a snare, lights an ally and opens a way out for the company', () => {
     const mage = { ...adept(['short_step', 'daylight_arcane', 'dimension_door']), constitution: 50 };

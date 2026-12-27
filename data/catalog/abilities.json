@@ -58,6 +58,15 @@
       "spell": {"tradition": "arcane", "level": 7, "school": "universal", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:limited-wish", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "A selection of spells at casting, with the save DC of the wish. No freeform wishes, item creation or inherent bonuses."}
     },
+    "miracle": {
+      "name": "Miracle",
+      "kind": "spell",
+      "description": "Undo Feeblemind and Insanity on a companion, or duplicate a spell from the choices in battle.",
+      "effects": [{"kind": "remove", "target": "ally", "status": "", "pattern": "feebleminded|broken_mind|insane"}],
+      "cost": 1,
+      "spell": {"tradition": "divine", "domain": "magic", "level": 9, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:miracle", "fidelity": "adapted", "conversion": "srd35-westernesse-v1", "notes": "Selected ordinary petitions. No costly requests, deity adjudication or component accounting."}
+    },
     "wish": {
       "name": "Wish",
       "kind": "spell",
@@ -3572,6 +3581,7 @@
       },
       "source": {
         "orsino": "arcaneSpell:plane_shift",
+        "srd35": "spell:plane-shift", "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "GT-02: the kernel's typed travel effect, cast outside a fight by the act the canon offers (Have {caster} cast Plane Shift to {plane}, data/rules/canon.kyr), to the plane's threshold (thresholdOf, data/imbar); the company is set down there (Campaign.carry). Adapted: no forked rod, and the threshold rather than a place of the caster's choosing within the plane; Imbar has no threshold, so it does not carry a company home. In a fight it ends the fight as an escape (Battle: a travel sets the location)."
       }

@@ -22,7 +22,7 @@ export class IntentCatalogue {
   static readonly table: Record<Family, string[]> = {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond', 'look_over', 'ask_worth'],
     discovery: ['search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
-    movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'greater_teleport',
+    movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'plane_shift_divine', 'greater_teleport',
       'greater_teleport_travel', 'planar_gate', 'planar_gate_divine', 'word_of_recall'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',

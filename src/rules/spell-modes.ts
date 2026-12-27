@@ -9,10 +9,13 @@ const calls: Readonly<Record<string, [string, number, number]>> = {
   deva: ['deva', 12, 1], solar: ['solar', 22, 1], balor: ['balor', 20, 1],
   archons: ['archon', 6, 2], three_archons: ['archon', 6, 3], mephits: ['mephit', 3, 5],
 };
-const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invisibility_greater', 'cone_of_cold'];
+const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invisibility_greater', 'cone_of_cold',
+  'chain_lightning', 'remove_curse_divine'];
 const variants: Readonly<Record<string, string[]>> = {
   planar_gate: Object.keys(calls), planar_gate_divine: Object.keys(calls), limited_wish: lesser,
-  wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance'],
+  wish: [...lesser, 'heal', 'disintegrate', 'finger_of_death', 'irresistible_dance', 'horrid_wilting', 'banishment_divine'],
+  miracle: [...lesser, 'heal', 'regenerate', 'destruction', 'finger_of_death', 'cure_critical_mass',
+    'inflict_critical_wounds_mass', 'banishment_divine'],
 };
 const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]) => options.map(option =>
   [id + '__' + option, { id, option }] as const)));
@@ -35,7 +38,9 @@ export class SpellModes {
   static price(id = '') {
     if (!id || (id !== 'limited_wish' && id !== 'wish' && !Object.hasOwn(forms, id))) { return 0; }
     const base = this.base(id) ?? id;
-    return base === 'wish' ? 5000 : base === 'limited_wish' ? 300 : 1000;
+    if (base === 'wish') { return 5000; }
+    if (base === 'limited_wish') { return 300; }
+    return calls[forms[id]?.option ?? ''] ? 1000 : 0;
   }
   static available(actor: { experience?: number; level?: number }, id = '') {
     const price = this.price(id);
@@ -65,7 +70,11 @@ export class SpellModes {
     const copy = AbilityIndex.find(all, mode.option);
     if (!copy?.spell || copy.world || copy.resist) { return; }
     const level = base.spell.level;
-    if (copy.spell.level > level - (copy.spell.tradition === 'arcane' ? 1 : 3)) { return; }
+    // Miracle reaches cleric 8 and other lists 7. The wishes reach their own list one
+    // level below the slot and other lists three levels below it.
+    const same = copy.spell.tradition === base.spell.tradition;
+    const gap = same ? 1 : mode.id === 'miracle' ? 2 : 3;
+    if (copy.spell.level > level - gap) { return; }
     return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell, resistance: !!copy.spell.resistance },
       effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save,
         difficulty: Amounts.of((10 + level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC') } } : e) };

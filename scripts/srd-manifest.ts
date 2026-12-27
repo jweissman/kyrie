@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import paths from '../data/sources/srd35/migration-paths.json';
 import srd from '../data/sources/srd35/spells.json';
 import { SpellFidelity, type SpellRow, type SrdSpell } from '../src/cli/srd-spell-fidelity';
-import { Canon } from '../src/canon/canon';
+import { Creation } from '../src/rules/creation';
 import { AtomicFile } from '../src/cli/atomic-file';
 
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
@@ -157,25 +157,28 @@ export class SrdManifest {
       ...rows.map(p => `| ${p.title} | ${p.spells.length} | ${p.core} | ${p.high} | ${p.proof} |`),
       '', '## Titles by task', '', ...rows.map(p => `- **${p.title}** (${p.id}) — ${p.spells.join(', ')}`), ''];
   }
-  // A divine version alone does not put a title in the wizard's book. Count by SRD title, even
-  // when both a hand entry and an Orsino adaptation survive on the same list.
-  static wizard() {
-    const known = new Set(Object.entries(SpellFidelity.map).flatMap(([id, key]) => {
-      const a = Canon.abilities[id], level = this.spells[key]?.levels['Sor/Wiz'];
-      return a?.spell?.tradition === 'arcane' && !a.unsupported && a.spell.level === level ? [key] : [];
-    }));
+  // Match the book a player can learn from. A working version on a different list is
+  // a candidate for review even when the title is absent from the unmapped queue.
+  static book(tradition: 'arcane' | 'divine') {
+    const playable = new Set(Object.entries(SpellFidelity.map)
+      .flatMap(([id, key]) => Creation.executable(id) ? [key] : []));
     return Array.from({ length: 10 }, (_, level) => {
-      const titles = Object.keys(this.spells).filter(k => this.spells[k]!.levels['Sor/Wiz'] === level);
-      return { level, total: titles.length, mapped: titles.filter(k => known.has(k)),
-        gaps: titles.filter(k => !known.has(k)).sort() };
+      const known = new Set(Creation.spellbook(tradition, level).map(id => SpellFidelity.map[id]));
+      const titles = Object.keys(this.spells).filter(k => SpellFidelity.listed(this.spells[k]!, tradition) === level);
+      const gaps = titles.filter(k => !known.has(k)).sort();
+      return { level, total: titles.length, mapped: titles.filter(k => known.has(k)), gaps,
+        elsewhere: gaps.filter(k => playable.has(k)) };
     });
   }
-  private static wizardReport(): string[] {
-    return ['## Wizard list', '',
-      'An arcane version at the wizard level counts once. The resolution grades below are separate.', '',
-      '| Level | Arcane | Total | Remaining SRD titles |', '|---|---:|---:|---|',
-      ...this.wizard().map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
-        + ' | ' + (r.gaps.join(', ') || '—') + ' |'), ''];
+  static wizard() { return this.book('arcane'); }
+  private static bookReport(tradition: 'arcane' | 'divine'): string[] {
+    const name = tradition === 'arcane' ? 'Wizard' : 'Cleric';
+    return ['## ' + name + ' list', '',
+      'Count each title once at its source level. The last column flags gaps with an executable',
+      'version elsewhere for review. A shared title can still need different rules.', '',
+      '| Level | In book | Total | Remaining SRD titles | Executable elsewhere |', '|---|---:|---:|---|---|',
+      ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
+        + ' | ' + (r.gaps.join(', ') || '—') + ' | ' + (r.elsewhere.join(', ') || '—') + ' |'), ''];
   }
   static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
@@ -191,7 +194,7 @@ export class SrdManifest {
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
       `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', ...this.wizardReport(), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
+      '', ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
       '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
       '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',

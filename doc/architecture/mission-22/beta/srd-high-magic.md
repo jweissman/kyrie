@@ -3,10 +3,71 @@
 The [engine audit](srd-core.md) traces shared rules that change spell outcomes,
 including the corrected fourth collateral save against Meteor Swarm.
 
-The [critical path for the 38 remaining titles](srd-core.md#critical-path-for-the-38-missing-wizard-spells)
-groups them by the first shared rule to test. Since the second pass below, the Dimensional Lock
-prototype has brought coverage to 56 of 94 wizard titles and 29 of 46 cleric titles.
-Its field travel restriction is an adaptation. The table preserves the earlier audit.
+## Content review after Dimensional Lock
+
+The [manifest](../../../../scripts/srd-manifest.ts) now asks the same spellbooks that
+character creation uses. Run `bun scripts/srd-manifest.ts` to rebuild both lists. Each row
+counts distinct SRD titles available at their listed level. The last column in the
+generated report identifies gaps with a playable implementation elsewhere.
+
+| Book | Before this pass | After | Levels 7–9 now |
+| --- | ---: | ---: | ---: |
+| Wizard | 201 / 375 | 201 / 375 | 56 / 94 |
+| Cleric | 108 / 231 | 117 / 231 | 30 / 46 |
+
+Across all lists, 268 of 605 titles have a mapping. Of those, 141 pass the resolution
+checks and have a named test, 22 pass without a named test and 105 have discrepancies.
+The cleric gain includes eight existing titles and one new title, Miracle. Borrowing a
+spell through a wish adds a choice in battle and leaves the book count unchanged.
+
+### Results through the content pipeline
+
+- [Shared lessons](../../../../data/catalog/spell-versions.json) supplied the blindness
+  option of Blindness/Deafness, Contagion, the circles against Evil, Good and Law,
+  Remove Curse and Undeath to Death. The [casting tests](../../../../test/spell-studies.test.ts)
+  check the new slot and Wisdom DC, targets and removal. These retain the existing
+  adaptations, including the single disease and the rank used for a circle.
+- [Plane Shift](../../../../test/field-magic.test.ts) now has a fifth-level prayer
+  alongside the seventh-level wizard spell. Both check Dimensional Lock at each end.
+  The current journey carries the whole company to a plane’s threshold.
+- [Miracle](https://www.d20srd.org/srd/spells/miracle.htm) uses the local Magic domain.
+  The ordinary petition lifts Feeblemind and Insanity. Fourteen selected copies share
+  [the casting choices](../../../../src/rules/spell-modes.ts) with the wishes. A cleric
+  can copy an eighth-level prayer or a seventh-level wizard spell and uses a ninth-level
+  save DC. No XP is charged for these choices. Deity adjudication, costly requests and
+  component accounting remain open.
+- [Wish](https://www.d20srd.org/srd/spells/wish.htm) and Limited Wish gained Chain
+  Lightning and Remove Curse. Wish also gained Horrid Wilting and Banishment.
+  [Combat tests](../../../../test/high-magic.test.ts) check two victims, save difficulty
+  and XP expenditure. Only the named choices are supported.
+- Four [worked wands](../../../../data/catalog/implements.json) cast the existing
+  circles. The [item tests](../../../../test/fight-carried.test.ts) check a warrior
+  invoking the ward, the enemy staying unwarded and one charge spent. The
+  [catalog test](../../../../test/small/content-cycles.test.ts) checks the shelf
+  and loot tier. Three charges and a value of 540 are local balance choices.
+
+### Next decisions
+
+1. **For another catalog entry**, try [Slay Living](https://www.d20srd.org/srd/spells/slayLiving.htm).
+   Combine the melee touch used by Contagion with Destruction’s living-target death
+   effect. Prove a miss, a failed save and survival for 3d6 plus caster level.
+2. **For high wizard magic**, the [38 remaining titles](srd-core.md#critical-path-for-the-38-missing-wizard-spells)
+   have no playable counterparts on another list. Reuse spell copying for Greater
+   Shadow Evocation, Greater Shadow Conjuration and Shades. First prove that two
+   victims of one cast can disagree about the illusion and still make the copied
+   spell’s normal saves. [Greater Shadow Conjuration](https://www.d20srd.org/srd/spells/shadowConjurationGreater.htm)
+   and [Shades](https://www.d20srd.org/srd/spells/shades.htm) also need different
+   chances for nondamaging effects against disbelievers.
+3. **For place magic**, an arrival or interaction trigger would serve Teleportation
+   Circle and inscribed glyphs. The two remaining cleric gaps with executable
+   counterparts warrant review. Glyph of Warding currently travels with its caster
+   and frightens an attacker. Augury grants combat bonuses without judging a proposed
+   course of action. Copying either would inflate coverage.
+4. **For creatures and feats**, the manifests still find 19 encountered creature
+   discrepancies and 35 mapped feats. Start with an encountered creature whose attack
+   uses a supported rider, then test the full attack and save together. Check a
+   trained caster’s Skill Focus against the existing Concentration roll before adding
+   more skill bonuses. No creature or feat mappings changed in this pass.
 
 ## Second implementation pass
 
@@ -175,7 +236,7 @@ also serves monsters and deliberately allows restoration. Preserve that ruling. 
 with delayed saves should retain the source DC and elapsed time across a save and reload,
 and cancel pending checks on restoration. Permanent loss would change the recovery rule.
 
-## Monsters, items and feats
+## Monsters, items and feats at the earlier audit
 
 - The [creature manifest](../../../../scripts/srd-creature-manifest.ts) maps 71 of 440 source
   records. Eleven pass resolution and three of those have identity evidence. In the kept

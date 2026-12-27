@@ -92,6 +92,11 @@ describe('a thing that casts a spell', () => {
       const events = b.step(cast);
       expect(events.some(e => (e.type === 'damage' || e.type === 'status' || e.type === 'attack')
         && e.actor === 'hero' && e.target === cast.target), spell).toBe(true);
+      if (spell.startsWith('magic_circle_')) {
+        const status = 'warded_from_' + spell.slice('magic_circle_'.length);
+        expect(b.state.combatants.find(f => f.id === 'hero')!.statuses.some(s => s.id === status)).toBeTrue();
+        expect(b.state.combatants.find(f => f.id === 'foe')!.statuses.some(s => s.id === status)).toBeFalse();
+      }
       b.close();
       expect(store.get('hero').state.inventory!.find(i => i.id === 'rod')?.charges, spell).toBe(wand.charges - 1);
     }

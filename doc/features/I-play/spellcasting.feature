@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A cleric can petition for a cure or borrow a spell through Miracle
+    Spec: test/high-magic.test.ts
+    In: calling and wishes
+    Test: answers an ordinary Miracle with a cure or a borrowed spell for one ninth-level slot
+
+  Scenario: A fifth-level prayer carries the company across planes
+    Spec: test/field-magic.test.ts
+    In: travel by a prepared spell
+    Test: takes the company to the Fire threshold on a fifth-level prayer
+
   Scenario: A ward closes both ends of a magical journey until its time runs out
     Spec: test/field-magic.test.ts
     In: travel by a prepared spell

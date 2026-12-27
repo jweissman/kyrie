@@ -13,6 +13,10 @@
     "sonic": {"name": "Sonic", "band": "bell metal that gives no sound when struck"}
   },
   "wands": {
+    "magic_circle_evil": {"name": "Magic Circle Against Evil", "wood": "A ring of ivory hangs from the tip of a rowan switch.", "target": "ally", "charges": 3, "value": 540},
+    "magic_circle_good": {"name": "Magic Circle Against Good", "wood": "A ring of horn turns on a pin of black iron.", "target": "ally", "charges": 3, "value": 540},
+    "magic_circle_law": {"name": "Magic Circle Against Law", "wood": "A crooked switch of alder tied into a loose knot at the tip.", "target": "ally", "charges": 3, "value": 540},
+    "magic_circle_chaos": {"name": "Magic Circle Against Chaos", "wood": "A brass ring scored at twelve equal intervals crowns a rod of oak.", "target": "ally", "charges": 3, "value": 540},
     "ice_storm": {"name": "Ice Storm", "wood": "A hailstone turns inside a glass tube. A sheet of beaten silver keeps it from melting.", "target": "enemy", "charges": 2, "value": 920},
     "first_light": {"name": "First Light", "wood": "A silver halfpenny wedged in a fork of rowan. Hold it edgewise to the sun.", "target": "enemy", "charges": 4, "value": 480},
     "winter_toll": {"name": "Winter Toll", "wood": "A little iron bell on a wand of blackthorn. Frost seals its lip.", "target": "enemy", "charges": 3, "value": 420},

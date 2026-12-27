@@ -76,7 +76,9 @@ describe('travel by a prepared spell', () => {
       const lock = divine ? 'dimensional_lock_divine' : 'dimensional_lock';
       const gate = divine ? 'planar_gate_divine' : 'planar_gate';
       const travel = divine ? 'word_of_recall' : 'greater_teleport';
-      await prepare(t, lock, gate, travel);
+      const shift = divine ? 'plane_shift_divine' : 'plane_shift';
+      await prepare(t, lock, gate, travel, shift);
+      expect(offered(t, shift + '(')).toBeDefined();
       if (divine) { await press(t, 'name_sanctuary('); }
       const stale = offered(t, gate + '(');
       expect(stale).toBeDefined();
@@ -87,6 +89,7 @@ describe('travel by a prepared spell', () => {
       expect(storeOf(t).get(owner).state.ready![7]).toEqual([]);
       expect(offered(t, gate + '(')).toBeUndefined();
       expect(offered(t, travel + '(')).toBeUndefined();
+      expect(offered(t, shift + '(')).toBeUndefined();
       const saved = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save())));
       expect(() => saved.execute(stale!)).toThrow('Unavailable');
       expect(saved.world.related('placedSpell')).toMatchObject([{ args: ['t__green', 't__member_party_1', lock] }]);
@@ -120,6 +123,13 @@ describe('travel by a prepared spell', () => {
     expect(t.world.related('placedSpell')).toHaveLength(0);
     await press(t, 'planar_gate(');
     expect(t.where()).toBe('t__hillside');
+  });
+  it('takes the company to the Fire threshold on a fifth-level prayer', async () => {
+    const t = await road(true, 2, 9);
+    await prepare(t, 'plane_shift_divine');
+    await press(t, 'plane_shift_divine(');
+    expect(t.where()).toBe('inner_fire_threshold');
+    expect(storeOf(t).get(owner).state.ready![4]).toEqual([]);
   });
   it('opens a Gate only to a visited open place across planes and carries the whole company', async () => {
     for (const id of ['planar_gate', 'planar_gate_divine']) {
