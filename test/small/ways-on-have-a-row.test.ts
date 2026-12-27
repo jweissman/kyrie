@@ -68,6 +68,16 @@ describe('the ways on from a room of a site', () => {
     expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
     expect(more.note!.split(', ')).toHaveLength(n - (page.rows.length - 2));
   });
+  // Down into a level, a way's row says the level, and so does More ways…: the ice cellar was "Into the glacier
+  // cellars" from Thrume's long hall (a life the gold's specs walk, 26 December).
+  it('are named as their rows name them, a way into a level by the level', async () => {
+    const down = mine(5).replace('Place way2 "the old stope" is room within works', `Place lower "the lower workings" is level
+      within works. Place way2 "the old stope" is room within lower`);
+    const t = await Page.in(5, down), more = Page.of(t).rows.find(r => r.id === OnwardRows.id)!;
+    expect(more.note).toContain('Into the lower workings');
+    expect(more.note).not.toContain('old stope');
+    expect(WaysShown.lost(t)).toEqual([]);
+  });
   it('are gone from it once each is taken, and what there is to do there comes back', async () => {
     const t = await Page.in(1);
     await t.perform('go(t__to0,t__way0)');
