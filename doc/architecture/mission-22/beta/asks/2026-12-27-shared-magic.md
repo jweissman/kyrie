@@ -1,0 +1,1 @@
+Please try to consider magic *as a whole* and what might be missing structurally from our implementation. Try to round out the alignment with some minor engine enhancements -- focus on broad-based improvements that lift several tracks or unlock lots of abilities at once

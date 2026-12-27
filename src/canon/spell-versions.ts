@@ -1,3 +1,5 @@
+import descriptors from '../../data/catalog/spell-descriptors.json';
+import durations from '../../data/catalog/spell-durations.json';
 import versions from '../../data/catalog/spell-versions.json';
 import type { Ability } from '../rules/catalog-schema';
 import type { RuleConstantsDomain } from '../ports/rule-constants';
@@ -8,6 +10,14 @@ interface Version { from: string; list: string; domain?: string; level: number }
 // the shapes assigned by the rules, and keep the two spellbooks and their slot costs separate.
 export class SpellVersions {
   static add(all: Record<string, Ability>, rules: RuleConstantsDomain) {
+    // Classify the original before giving another list its own copy.
+    for (const [descriptor, ids] of Object.entries(descriptors)) {
+      for (const id of ids) {
+        const spell = this.spell(all, id);
+        spell.descriptors = [...spell.descriptors ?? [], descriptor];
+      }
+    }
+    for (const id of durations.instantaneous) { this.spell(all, id).instantaneous = true; }
     for (const [id, v] of Object.entries(versions as Record<string, Version>)) {
       const base = all[v.from];
       if (all[id] || !base?.spell || base.unsupported || !base.source?.srd35 || v.from in versions) {
@@ -23,6 +33,13 @@ export class SpellVersions {
       all[id] = version;
     }
     return all;
+  }
+  private static spell(all: Record<string, Ability>, id: string) {
+    const a = all[id];
+    if (!a?.spell) { throw new Error(`Unknown spell: ${id}`); }
+    const spell = { ...a.spell };
+    all[id] = { ...a, spell };
+    return spell;
   }
   // Only a save DC changes with the slot. A die cap or duration still reads the caster level.
   private static dc(text: string, from: number, to: number) {

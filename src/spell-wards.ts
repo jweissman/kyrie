@@ -4,6 +4,7 @@ import { Conditions } from './ports/conditions';
 import { Effects, type EffectContext } from './effects';
 import { SpellModes } from './rules/spell-modes';
 import { Metamagic } from './rules/metamagic';
+import { Targeting } from './rules/targeting';
 import { Positions } from './rules/positions';
 
 // Spend the ward once for the entire spell. Turning changes the recipient, never the source or slot.
@@ -11,9 +12,20 @@ import { Positions } from './rules/positions';
 export class SpellTurning {
   // A ward excludes only its bearer, even from an area. A targeted dispel can bring it down.
   static ward(a: ArenaAbility, actor: Fighter | undefined, target: Fighter): string | undefined {
-    if (!a.spell || actor === target || !target.statuses.length) { return; }
+    if (!a.spell) { return; }
+    const tags = a.spell.descriptors;
+    if (tags?.includes('death') && Targeting.bears(target, 'undead|construct')) { return 'Death immunity'; }
+    if (tags?.includes('mind-affecting') && Targeting.bears(target, 'undead|construct|ooze|plant|vermin')) {
+      // A single condition with its own immunity already reports an immune save (e.g. Sleep).
+      const e = a.effects.length === 1 ? a.effects[0] : undefined;
+      if (!(e?.kind === 'apply' && e.save?.kind && e.save.success !== 'half' && Effects.immune(target, e.save.kind))) {
+        return 'Mind-affecting immunity';
+      }
+    }
+    if (actor === target) { return; }
     for (const s of target.statuses) {
       const c = Conditions.of(s.id), stop = c?.stopsSpell;
+      if (c?.blocksDescriptor && tags?.includes(c.blocksDescriptor)) { return c.name; }
       if (stop === undefined) { continue; }
       if (typeof stop === 'number') {
         if (a.spell.level <= stop && !a.effects.some(e => e.kind === 'remove' && e.dispel && e.target === 'creature')) {
@@ -26,6 +38,7 @@ export class SpellTurning {
         if (typeof names === 'string' ? names === id : names.includes(id)) { return c!.name; }
       }
     }
+    if (tags?.includes('fear') && Effects.immune(target, 'fear')) { return 'Fear immunity'; }
     return;
   }
   static admitted(cast: ArenaAbility, target: Fighter, context: EffectContext, blocked: Set<string>) {

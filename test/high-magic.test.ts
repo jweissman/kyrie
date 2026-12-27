@@ -125,7 +125,7 @@ describe('high magic of the two spellbooks', () => {
     const { cast, context } = trial(mage, [beyond, middle, dead, blind, low]);
     context.lapse = AbilityUse.lapse;
     cast(id, beyond.id);
-    expect([beyond, middle, dead, blind, low].map(names)).toEqual([[], ['pattern_stunned'], ['pattern_stunned'],
+    expect([beyond, middle, dead, blind, low].map(names)).toEqual([[], ['pattern_stunned'], [],
       ['blinded'], ['pattern_unconscious']]);
     expect(context.events.some(e => e.type === 'save')).toBe(false);
     for (const next of ['pattern_stunned', 'confused']) {

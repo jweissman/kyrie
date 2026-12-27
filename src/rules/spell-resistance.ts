@@ -12,7 +12,7 @@ import type { Fighter } from '../model';
 // with none is never checked. It is told as the caster's own try ("Eda's spell fails against the balor").
 export class SpellResistance {
   // What a creature resists spells by: the best of the creature's own resistance and its wards.
-  static of(fighter: Fighter, caster?: Fighter): number {
+  static of(fighter: Fighter, caster?: Fighter, descriptors?: readonly string[]): number {
     let best = 0;
     for (const d of FighterBody.defenses(fighter)) {
       if (d.kind === 'spellResistance') { best = Math.max(best, d.amount); }
@@ -20,7 +20,8 @@ export class SpellResistance {
     const alignment = caster && fighter.statuses.length ? FighterBody.alignment(caster) : undefined;
     for (const held of fighter.statuses) {
       const ward = Conditions.of(held.id);
-      if (ward?.aura && alignment?.split(' ').includes(ward.aura.against)) {
+      if (ward?.aura && (alignment?.split(' ').includes(ward.aura.against)
+        || descriptors?.includes(ward.aura.against))) {
         best = Math.max(best, ward.aura.resistance);
       }
       if (held.amount && ward?.spellResistance) { best = Math.max(best, held.amount); }
@@ -33,14 +34,15 @@ export class SpellResistance {
     if (!resisting || !actor || !context.expressions) { return true; }
     const known = resisting.get(target.id);
     if (known !== undefined) { return known; }
-    const difficulty = SpellResistance.of(target, actor);
+    const difficulty = SpellResistance.of(target, actor, context.spellProfile?.descriptors);
     if (difficulty <= 0) { resisting.set(target.id, true); return true; }
     const die = context.expressions.number('1d20'),
       level = Effecting.given.context(actor, context.castingLevel).castingLevel ?? actor.level;
     // Spell Penetration (the SRD's): what its caster holds is added to the throw.
-    const success = die + level + (Effecting.given.modifiers(actor).spellPenetration ?? 0) >= difficulty;
+    const rolled = die + level + (Effecting.given.modifiers(actor).spellPenetration ?? 0);
+    const success = rolled >= difficulty;
     context.events.push({ type: 'resist', turn: context.turn, actor: actor.id, target: target.id, die, level,
-      rolled: die + level, difficulty, success });
+      rolled, difficulty, success });
     resisting.set(target.id, success);
     return success;
   }

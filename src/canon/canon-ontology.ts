@@ -24,8 +24,7 @@ export class CanonOntology {
     return CanonRuntime.wielded(raceId, kind);
   }
   // A timed condition may be the aftermath of a spell that has no duration of its own.
-  private static readonly fixed = new Set([...durations.instantaneous, ...durations.concentration,
-    ...durations.permanent]);
+  private static readonly fixed = new Set([...durations.concentration, ...durations.permanent]);
   static extendable(this: void, id: string): boolean { return !CanonOntology.fixed.has(id); }
   static playable(this: void, id: string): boolean { return CanonRuntime.playable(id); }
   static statuses(this: void): Readonly<Record<string, Condition>> { return CanonRuntime.statusTable(); }

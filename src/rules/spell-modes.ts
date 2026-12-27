@@ -75,7 +75,9 @@ export class SpellModes {
     const same = copy.spell.tradition === base.spell.tradition;
     const gap = same ? 1 : mode.id === 'miracle' ? 2 : 3;
     if (copy.spell.level > level - gap) { return; }
-    return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell, resistance: !!copy.spell.resistance },
+    return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell,
+        descriptors: copy.spell.descriptors, instantaneous: copy.spell.instantaneous,
+        resistance: !!copy.spell.resistance },
       effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save,
         difficulty: Amounts.of((10 + level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC') } } : e) };
   }

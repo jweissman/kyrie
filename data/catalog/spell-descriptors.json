@@ -1,0 +1,71 @@
+{
+  "acid": [
+    "acid_arrow", "acid_fog", "acid_splash"
+  ],
+  "chaotic": [
+    "cloak_of_chaos", "magic_circle_law", "protection_from_law", "protection_from_law_arcane", "word_of_chaos"
+  ],
+  "cold": [
+    "cone_of_cold", "freezing_sphere", "ice_storm", "polar_ray", "ray_of_frost"
+  ],
+  "darkness": [
+    "create_darkness"
+  ],
+  "death": [
+    "circle_of_death", "death", "destruction", "finger_of_death", "symbol_of_death",
+    "wail_of_the_banshee"
+  ],
+  "earth": [
+    "earthquake"
+  ],
+  "electricity": [
+    "chain_lightning", "lightning_bolt", "shocking_grasp"
+  ],
+  "evil": [
+    "animate_dead", "blasphemy", "contagion", "magic_circle_good", "nightmare",
+    "protection_from_good", "protection_from_good_arcane", "unholy_aura"
+  ],
+  "fear": [
+    "doom", "fear_cone", "mass_curse", "phantasmal_killer", "scare",
+    "symbol_of_fear", "terror", "weird"
+  ],
+  "fire": [
+    "burning_hands", "delayed_blast_fireball", "fire_storm", "fireball", "incendiary_cloud",
+    "meteor_swarm", "scorching_ray"
+  ],
+  "force": [
+    "armor", "blade_barrier", "clenched_fist", "crushing_hand", "force_shield",
+    "forceful_hand", "grasping_hand", "interposing_hand", "mages_sword", "magic_missile"
+  ],
+  "good": [
+    "holy", "holy_aura", "holy_wrath", "magic_circle_evil", "protection_from_evil",
+    "protection_from_evil_arcane"
+  ],
+  "language-dependent": [
+    "command"
+  ],
+  "lawful": [
+    "dictum", "magic_circle_chaos", "protection_from_chaos", "protection_from_chaos_arcane", "shield_of_law"
+  ],
+  "light": [
+    "conjure_light", "dancing_lights", "daylight", "daylight_arcane", "flare",
+    "light_divine", "sunburst"
+  ],
+  "mind-affecting": [
+    "aid", "bless", "calm_emotions", "charm", "charm_monster",
+    "color_spray", "command", "confuse", "confusion", "crushing_despair",
+    "daze", "daze_monster", "death", "deep_slumber", "dominate_monster",
+    "dominate_person", "domination", "doom", "fear_cone", "feeblemind",
+    "greater_heroism", "heroism", "hideous_laughter", "hold_animal", "hold_monster",
+    "hold_monster_law", "hold_monster_mass", "hold_person", "hold_person_arcane", "hold_person_mass",
+    "hypnotic_pattern", "insanity", "irresistible_dance", "mass_charm", "mass_curse",
+    "mind_reading", "nightmare", "phantasmal_killer", "power_word_blind", "power_word_stun",
+    "prayer", "rage", "rainbow_pattern", "scare", "scintillating_pattern",
+    "sleep", "symbol_of_fear", "symbol_of_insanity", "symbol_of_persuasion", "symbol_of_stunning",
+    "terror", "touch_of_idiocy", "weird"
+  ],
+  "sonic": [
+    "blasphemy", "dictum", "greater_shout", "holy", "shatter",
+    "shout", "sound_burst", "wail_of_the_banshee", "word_of_chaos"
+  ]
+}

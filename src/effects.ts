@@ -422,7 +422,8 @@ export class Effects {
     // A perk can make every status its holder applies last longer (a troupe's resonant harmony), and a flame they
     // light burn longer, by hours of six watches (the Lantern's gift: OR-118).
     const caster = context.aim?.caught ? undefined : context.actor, at = { environment: caster?.environment };
-    const longer = caster ? Perks.bonus(caster.traits, 'spellDuration', at) + (status.grants?.includes('flame')
+    const longer = caster ? (context.spellProfile?.instantaneous ? 0 : Perks.bonus(caster.traits, 'spellDuration', at))
+      + (status.grants?.includes('flame')
       ? Perks.bonus(caster.traits, 'light', at) * (effect.clock === 'world-time' ? 6 : 1) : 0) : 0;
     target.statuses.push({ id: effect.status, remaining: rounds + longer, ...effect.clock ? { clock: effect.clock }: {},
       ...!effect.clock && caster && caster.id !== target.id ? { waits: true } : {},

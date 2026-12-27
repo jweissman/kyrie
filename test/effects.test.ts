@@ -98,7 +98,7 @@ describe('controlled English effect resolution', () => {
       { ...context, actor: target, castingLevel: 1, expressions: new Expressions('failed-dispel') });
     expect(target.statuses.map(s => s.id)).toEqual(['poisoned', 'blessed']);
     expect(Content.abilities.find(a => a.id === 'dispel_magic')?.spell).toEqual({ subschool: 'dispelling',
-      tradition: 'arcane', level: 3, school: 'abjuration'
+      instantaneous: true, tradition: 'arcane', level: 3, school: 'abjuration'
     });
   });
   it('casts Dispel Magic at a selected ally or foe and spends a spell slot', () => {

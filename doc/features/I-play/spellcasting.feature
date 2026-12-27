@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A spell retains its nature across lists and petitions
+    Spec: test/spell-lists.test.ts
+    In: shared spell properties
+    Test: stops death spells before saves, including a copied spell, without stopping every lethal effect
+
+  Scenario: An alignment ward answers the spell as well as its caster
+    Spec: test/spell-lists.test.ts
+    In: shared spell properties
+    Test: checks an opposed spell once even from a neutral caster
+
+  Scenario: Dispelling distinguishes a continuing spell from an injury
+    Spec: test/spell-lists.test.ts
+    In: shared spell properties
+    Test: leaves the injury from an instant intact when magic is stripped
+
   Scenario: Wish, Limited Wish and Miracle restore a keeper's welcome
     Spec: test/field-magic.test.ts
     In: petitions in the world

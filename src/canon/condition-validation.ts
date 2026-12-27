@@ -20,6 +20,8 @@ export class ConditionValidation {
         && Number.isInteger(c.aura.resistance) && c.aura.resistance > 0) ? '' : 'invalid alignment ward',
       !c.namedLimit || (Array.isArray(c.stopsSpell) && c.stopsSpell.every(id =>
         Canon.abilities[id]?.spell?.resistance)) ? '' : 'named immunities require resistible spells',
+      c.blocksDescriptor === undefined || Object.values(Canon.abilities).some(a =>
+        a.spell?.descriptors?.includes(c.blocksDescriptor!)) ? '' : 'unknown spell descriptor',
       this.exclusion(c.stopsSpell) ? '' : 'invalid spell exclusion',
       !c.supersedes || Canon.conditions[c.supersedes] ? '' : 'unknown lesser condition',
       c.missileWard === undefined || (Number.isInteger(c.missileWard) && c.missileWard > 0) ? '' : 'invalid missile ward',

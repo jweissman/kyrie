@@ -1,3 +1,5 @@
+import { ActorValues } from './actor-values';
+import { CastingLevel } from './casting-level';
 import { Conditions } from '../ports/conditions';
 import type { Fighter } from '../model';
 import { Effecting } from './effecting';
@@ -17,11 +19,15 @@ export class Dispel {
     Effecting.given.expire(target, s => s.id === id, context);
     return true;
   }
+  private static level({ actor, castingLevel }: EffectContext) {
+    return castingLevel ?? (actor ? CastingLevel.of(actor, ActorValues.hitDice(actor)) : 1);
+  }
   static metadata(effect: { dispellable?: boolean }, context: EffectContext): Partial<ConditionInstance> {
-    const dispellable = effect.dispellable ?? context.spell ?? false;
-    const casterLevel = context.castingLevel ?? context.actor?.level ?? 1;
-    return dispellable ? { dispellable: true, casterLevel,
-      ...context.spellCastId ? { dispelGroup: context.spellCastId } : {} } : {};
+    // A lasting injury can outlive the magic that inflicted it.
+    if (!(effect.dispellable ?? (context.spell && !context.spellProfile?.instantaneous))) { return {}; }
+    const casterLevel = this.level(context);
+    return { dispellable: true, casterLevel,
+      ...context.spellCastId ? { dispelGroup: context.spellCastId } : {} };
   }
   static conditions(statuses: ConditionInstance[], context: EffectContext, cap: 10 | 20 | 'all' = 10):
     ConditionInstance[] {
@@ -38,7 +44,7 @@ export class Dispel {
     if (!status.dispellable) { return false; }
     if (status.by && status.by === context.actor?.id) { return true; }
     if (!context.expressions) { throw new Error('Dispel requires seeded expressions'); }
-    const level = Math.min(cap, context.castingLevel ?? context.actor?.level ?? 1);
+    const level = Math.min(cap, this.level(context));
     const identity = status.dispelGroup ?? `condition:${status.id}:${status.by ?? ''}:${status.source ?? ''}`;
     return context.expressions.numberAt(`dispel:${identity}`, '1d20') + level >= 11 + (status.casterLevel ?? 1);
   }

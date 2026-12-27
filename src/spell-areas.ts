@@ -108,7 +108,7 @@ export class SpellAreas {
     for (const { ability, zone, caster, turn, values, entry, ethereal } of this.active) {
       const present = this.occupants(zone, caster, context.fighters, ethereal);
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
-      const tick = { ...context, spell: true, values, castingLevel: values.castingLevel!,
+      const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
         ...entry && { actor: entry.origin, hooking: true, resisting: new Map<string, boolean>() },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {

@@ -2947,6 +2947,12 @@ Extend upper-level cleric magic, Wish and Miracle. Use concrete attempts to find
 
 Source: asks/2026-12-27-cleric.md. Capability: I-play/spellcasting.feature.
 
+### DR-496 · Shared rules across the spellbooks · 2026-12-27 · active
+
+Review magic across traditions. Prefer small changes to shared rules that improve many spells and open more to authors.
+
+Source: asks/2026-12-27-shared-magic.md. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

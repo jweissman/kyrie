@@ -1,6 +1,26 @@
 {
   "about": "Spells with clocks that do not measure an extendable duration. An instantaneous spell can leave a timed condition. Some permanent and concentration effects use a clock in combat.",
-  "instantaneous": ["augury", "color_spray", "contagion", "feeblemind", "flare", "flesh_to_stone", "insanity", "nightmare", "waves_of_fatigue", "waves_of_exhaustion"],
+  "instantaneous": [
+    "acid_splash", "animate_dead", "augury", "banishment", "blasphemy",
+    "burning_hands", "chain_lightning", "circle_of_death", "color_spray", "cone_of_cold",
+    "contagion", "cure", "cure_critical", "cure_critical_mass", "cure_disease",
+    "cure_light_mass", "cure_minor", "cure_moderate", "cure_moderate_mass", "cure_serious",
+    "cure_serious_mass", "death", "destruction", "dictum", "dimension_door",
+    "discern_location", "disintegrate", "dispel_magic", "disrupt_undead", "energy_drain_spell",
+    "feeblemind", "finger_of_death", "fire_storm", "fireball", "flare",
+    "flesh_to_stone", "freedom", "greater_dispel_magic", "greater_shout", "greater_teleport",
+    "harm", "heal", "holy", "holy_wrath", "horrid_wilting",
+    "inflict_critical_wounds", "inflict_critical_wounds_mass", "inflict_light_wounds", "inflict_light_wounds_mass", "inflict_minor_wounds",
+    "inflict_moderate_wounds", "inflict_moderate_wounds_mass", "inflict_serious_wounds", "inflict_serious_wounds_mass", "insanity",
+    "knock", "lightning_bolt", "mages_disjunction", "magic_missile", "major_restoration",
+    "make_whole", "mass_heal", "mend_object", "meteor_swarm", "minor_restoration",
+    "nightmare", "phantasmal_killer", "plane_shift", "polar_ray", "prismatic_spray",
+    "raise_dead", "ray_of_frost", "regenerate", "remove_blindness_deafness", "remove_curse",
+    "restoration", "resurrect", "scorching_ray", "shatter", "shocking_grasp",
+    "shout", "sound_burst", "stone_to_flesh", "sunburst", "true_resurrection",
+    "undeath_to_death", "wail_of_the_banshee", "waves_of_exhaustion", "waves_of_fatigue", "weird",
+    "word_of_chaos", "word_of_recall"
+  ],
   "concentration": ["scintillating_pattern", "hypnotic_pattern", "rainbow_pattern", "rage", "calm_emotions", "image", "minor_image", "silent_image", "summon_vermin"],
   "permanent": ["cause_blindness", "curse", "glyph_of_warding"]
 }

@@ -94,7 +94,7 @@ export class AbilityUse {
     if (actor && ability.spell?.zoneDuration && (!check || check.success)) {
       context.areas?.place(ability, actor, context);
     }
-    context.spell = !!ability.spell;
+    context.spell = !!ability.spell; context.spellProfile = ability.spell;
     context.spellCastId = ability.spell
       ? `${context.spellCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
       : undefined;
@@ -118,7 +118,7 @@ export class AbilityUse {
     const split = Targeting.wounds(ability.effects);
     if (split) { context = SpellTargets.audience(ability.effects, context); }
     const { actor, drawn: outer, aim: aimed } = context, area = actor && Positions.area(ability);
-    const { spell: priorSpell, spellCastId: priorCastId, applies: laid, resisting } = context;
+    const { spell, spellCastId, spellProfile, applies: laid, resisting } = context;
     context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
     const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
@@ -131,7 +131,7 @@ export class AbilityUse {
     if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
       && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
     if (!this.begin(ability, chosenId, context)) {
-      context.spell = priorSpell; context.spellCastId = priorCastId;
+      Object.assign(context, { spell, spellCastId, spellProfile });
       context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
       return { outcome: 'failure' as const, actor: actor!.id, source: context.source?.id ?? actor!.id,
         targets: [], mana: ability.cost ?? 0 };
@@ -157,7 +157,7 @@ export class AbilityUse {
       actor.channel.resistance = Object.fromEntries(context.resisting);
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
-    context.spell = priorSpell; context.spellCastId = priorCastId;
+    Object.assign(context, { spell, spellCastId, spellProfile });
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
     context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
