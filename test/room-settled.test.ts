@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, spyOn } from 'bun:test';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { Projection } from '../src/campaign/projection';
 import { PlayRecord } from '../src/cli/service/play-record';
+import { RoomCountry } from '../src/cli/service/room-country';
 import type { Creature } from '../src/creature';
 import { Digest } from '../src/session/digest';
 import { ShelvedRooms } from './support/shelved-rooms';
@@ -11,6 +12,8 @@ import { ShelvedRooms } from './support/shelved-rooms';
 // room changed on the disk, or written by another build, whose rules or data may be others, has everyone's facts
 // worked out again of their creatures, and is refused where they are not the same.
 let town: ReturnType<typeof ShelvedRooms.town>;
+// The room's own digest before the rest of it.
+const seal = '"settled":"",'.length + 64;
 beforeAll(() => { town = ShelvedRooms.town({ placed: true }); });
 afterAll(() => town.clear());
 // How many times a room's facts were checked while this was done.
@@ -61,5 +64,13 @@ describe('a room taken up again by the build that wrote it', () => {
     expect(await checked(() => resumed(rooms, { acrossBuilds: true }))).toBe(1);
     // Written again by this one, it is this one's.
     expect(await checked(() => resumed(rooms))).toBe(0);
+  }, 30000);
+  it('has each of its files\' digest worked out once', async () => {
+    const rooms = await played(), named = spyOn(RoomCountry, 'named');
+    try {
+      await resumed(rooms);
+      expect(named.mock.calls.map(([text]) => text.length).sort((a, b) => a - b)).toEqual(
+        rooms.shelf.files.map(f => rooms.shelf.text(f).length - (f === 'a.json' ? seal : 0)).sort((a, b) => a - b));
+    } finally { named.mockRestore(); }
   }, 30000);
 });
