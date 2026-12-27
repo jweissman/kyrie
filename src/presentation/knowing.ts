@@ -170,13 +170,19 @@ export class Knowing {
   moved(action: Operator): Moved | undefined { return Telling.moved(this.world, action, this); }
   sways(action: Operator): boolean { return !!this.moved(action); }
   // Whether what holds now did not before what has changed since the company last spoke with someone (Telling.newly).
-  newly(when: Predicate, since: Since): boolean { return Telling.newly(this.world, when, since); }
+  newly(when: Predicate, since: Since): boolean { return Knowing.newly(this.campaign, when, since); }
+  // The same of the campaign as it stands, with no projection made for it: a lead is worked out, and whoever has
+  // something to ask looked for, while a fight stands on the page (screen-once).
+  static newly(campaign: CampaignView, when: Predicate, since: Since): boolean {
+    return Telling.newly(campaign.world, when, since);
+  }
   // Whether somebody would put a question of their own to the company were they spoken to now (PutQuestions); and, with
   // since, one they could not have put before what has changed since.
-  puts(who: string, since?: Since): boolean {
-    const { actor, here } = this, theirs = PutQuestions.by(this.campaign.module.rules ?? []).get(who);
-    if (!theirs || !here) { return false; }
-    const spoken = this.world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
+  static puts(campaign: CampaignView, who: string, since?: Since): boolean {
+    const { playerActor: actor, module, world } = campaign, here = this.here(campaign);
+    const theirs = PutQuestions.by(module.rules ?? []).get(who);
+    if (!theirs || !actor || !here) { return false; }
+    const spoken = world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
     return theirs.map(r => ModuleWriter.conditionCalls(r.when, c => ({ ...c, args: c.args.map(a => is[a] ?? a) })))
       .some(when => spoken.test(when) && (!since || Telling.newly(spoken, when, since)));
   }

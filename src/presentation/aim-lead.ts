@@ -231,7 +231,7 @@ export class AimLeading {
     }
     const { history, playerActor: actor = 'party' } = campaign;
     const left = history.findLastIndex(e => places.some(p => Delta.has(campaign.changed(e), '-', 'at', [actor, p])));
-    return left >= 0 && Knowing.of(campaign).newly(def.when, { about: new Set([actor]), back: new Set(),
+    return left >= 0 && Knowing.newly(campaign, def.when, { about: new Set([actor]), back: new Set(),
       deltas: history.slice(left).map(e => campaign.changed(e)) });
   }
   // At the mouth of a site the aim names whole (Ironkeep, "what is in such places could pay it"), or in it, with
