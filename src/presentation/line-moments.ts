@@ -1,5 +1,6 @@
 import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
+import type { CampaignEvent } from '../record';
 import { Conditions } from '../ports/conditions';
 import { ObservationText, SecondPerson, World, type ObservationView } from 'kyr-lang';
 
@@ -107,6 +108,20 @@ export class LineMoments {
     let thing: string | undefined;
     for (const e of events) {
       if (e.type === 'action') { thing = e.source?.kind === 'item' ? e.source.id : undefined; } else if (thing) { out.set(e, thing); }
+    }
+    return out;
+  }
+  // What a spell laid on someone for the act it was cast for, and that act outlasted: neither its coming nor its going
+  // is told, the cast and the act being said (OR-12527: cast to read the old boards for an hour, "The old letters will
+  // read plainly to you for the next hour. The old letters are strange to you again."). One cast for itself is told.
+  static passed({ action, combat }: Pick<CampaignEvent, 'action' | 'combat'>): ReadonlySet<CombatEvent> {
+    const out = new Set<CombatEvent>();
+    const cast = combat.findIndex(e => e.type === 'action' && !!e.command.ability);
+    if (cast < 0 || action.startsWith('field_spell(') || combat.some(e => e.type === 'initiative')) { return out; }
+    for (const [i, e] of combat.entries()) {
+      const laid = e.type !== 'expire' ? undefined : combat.slice(cast, i).find(s => s.type === 'status'
+        && s.target === e.target && s.detail === e.detail);
+      if (laid) { out.add(laid).add(e); }
     }
     return out;
   }
