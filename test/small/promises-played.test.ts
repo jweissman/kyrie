@@ -82,14 +82,14 @@ const town = (lets: string) => `
   Company party "You" of 1 at inn. Initially Set quantity(party, gold) to 10.
   Goal false.`;
 const loft = 'Offers lodging "a bed in the loft" for 3 coin.';
-describe('a bed, from the promise of it to the night', () => {
-  // Each: what the keeper lets, whether they were shown what is wrong with their door and gave a bed for it, and the
-  // row and the coin of the night.
-  it.each([
-    ['given by a keeper who lets none', '', true, { label: 'Take the bed Aiden has kept for you', costs: 0 }],
-    ['given by a keeper who lets one', loft, true, { label: 'Take a bed in the loft from Aiden, on the house', costs: 0 }],
-    ['asked its price', loft, false, { label: 'Take a bed in the loft', costs: 3 }],
-  ])('%s, is led to, offered by them and costs what was said', async (_, lets, given, night) => {
+// Each: what the keeper lets, whether they were shown what is wrong with their door and gave a bed for it, and the row
+// and the coin of the night.
+describe.each([
+  ['given by a keeper who lets none', '', true, { label: 'Take the bed Aiden has kept for you', costs: 0 }],
+  ['given by a keeper who lets one', loft, true, { label: 'Take a bed in the loft from Aiden, on the house', costs: 0 }],
+  ['asked its price', loft, false, { label: 'Take a bed in the loft', costs: 3 }],
+])('a bed %s', (_, lets, given, night) => {
+  it('is led to at nightfall, offered by them and costs what was said', async () => {
     const o = await Outing.start(town(lets), ['roles', 'care', 'needs', 'services', 'belongings']);
     if (given) {
       await o.play('^Show the rotten door-bar to Aiden');
@@ -113,12 +113,12 @@ const den = `
   Company party "You" of 1 at den.
   Person wolf "a grey wolf" at den { Role "a wolf that lairs here". Species wolf. }
   Goal false.`;
-describe('a weapon, from the making to the first blow', () => {
-  it.each([
-    ["a calling's own", { calling: 'warrior' }, 'battleaxe'],
-    ["a loadout's", { calling: 'warrior', perk: 'flamebearers_harness' }, '+1 longsword of flames'],
-    ["a standing's", { standing: 'commoner' }, 'dagger'],
-  ])('%s, is the one said, worn, shown and struck with', async (_, chosen, weapon) => {
+describe.each([
+  ["a calling's own", { calling: 'warrior' }, 'battleaxe'],
+  ["a loadout's", { calling: 'warrior', perk: 'flamebearers_harness' }, '+1 longsword of flames'],
+  ["a standing's", { standing: 'commoner' }, 'dagger'],
+])('%s weapon', (_, chosen, weapon) => {
+  it('is the one said at the making, worn, shown and struck with at the first blow', async () => {
     const e = new EngineCreation();
     e.begun(setting, { campaign: 'generated', seed: 'promise' });
     for (const [step, value] of Object.entries(chosen)) { e.choose(step as CreationChoice, value); }

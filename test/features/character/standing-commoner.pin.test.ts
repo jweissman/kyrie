@@ -14,14 +14,14 @@ import { CompanyLight } from '../../../src/presentation/company-light';
 // owner, 29 November, evening: "The commoner shouldn't have access to most heroic-level quests and engagements — they
 // should have to 'live' in the engine, make an earning, use their fatigue points wisely"; doc/design/
 // direction-2026-11-29-standing.md; the feature map's standing-start). On s0, the reference town, a commoner sets out
-// with three coin and a dagger. They hire on at the store for the day and split wood for the house, each paying a little
-// and spending their strength, until they are weary and nobody will take them on; they sleep at the shrine for a coin,
-// eat, and go back to work, day after day, the purse never below nothing and no work taken weary. At twenty coin of
-// wages the store-keeper vouches for them: the station is a hero's, said once, and the commoner's own aim is gone. On
-// Iscoed, the golden walk's opening and the corn-store's cellar played as a commoner: two parts of the First Aims done,
-// and the undertaking not offered while lowly. And a commoner's low birth draws a darker card: one made through the
-// engine's own creation who keeps the Bonfire ("it burns in the dark: you never want for light") begins the opening
-// lit by it and never wants for light (OR-7987).
+// with three coin and a dagger. They hire on at the store for the day and split wood for the house, each paying a
+// little and spending their strength, until they are weary and nobody will take them on; they sleep at the shrine for
+// a coin, eat, and go back to work, day after day, the purse never below nothing and no work taken weary. At twenty
+// coin of wages the store-keeper vouches for them: the station is a hero's, said once, and the commoner's own aim is
+// gone. On Iscoed, the golden walk's opening and the corn-store's cellar played as a commoner: two parts of the First
+// Aims done, and the undertaking not offered while lowly. And a commoner's low birth draws a darker card: one made
+// through the engine's own creation who keeps the Bonfire ("it burns in the dark: you never want for light") begins
+// the opening lit by it and never wants for light (OR-7987).
 const P = (x: string) => `region__s1_${x}`;
 describe('Character › The commoner lives in the engine', () => {
   it('earns a living by the day in the first town, spent and slept, until someone vouches for them', async () => {
