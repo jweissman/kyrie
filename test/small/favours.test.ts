@@ -187,6 +187,21 @@ describe('a companion asks a favour of the company', () => {
     ['bad-tooth', 'It is a tooth', "Pay the smith, and hold Hob Ware's hand", 7, 'eats a whole onion'],
     ['bad-tooth', 'It is a tooth', 'Tell Hob Ware it will pass', 7, 'the size of a turnip'],
     ['unread-letter', 'I never learned to read', 'Read Hob Ware the letter as it stands', 5, 'Not when he sank the last one']];
+  it('is one of three for each ground, and which is the country\'s to draw', async () => {
+    const { complication } = await Bun.file('data/situations/bricks.json').json() as { complication: { groups:
+      Record<string, (string | { brick: string; on?: string[] })[]> } };
+    const rows = Object.values(complication.groups).flat().filter(r => typeof r !== 'string');
+    for (const on of ['town', 'road', 'indoors']) {
+      expect(new Set(rows.filter(r => r.on?.includes(on)).map(r => r.brick)).size).toBeGreaterThanOrEqual(3);
+    }
+    const asked = new Set<string>();
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      const t = await Country.start(Country.drawn, seed);
+      await t.play('Take Hob Ware on', 'To the moor', Country.hour);
+      asked.add(t.journey.latest.split('\n').at(-1)!);
+    }
+    expect(asked.size).toBeGreaterThan(1);
+  }, 30_000);
   for (const [brick, asks, answer, hours, back] of comes) {
     it(`${brick}, answered "${answer}", comes back: ${back}`, async () => {
       const t = await Country.asked(brick);

@@ -130,9 +130,9 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
 
   @OR-12456
   Scenario: A companion's trouble is not the same one in every life (OR-12456)
-    Spec: test/small/favours
-    In: test/small/favours.test.ts
-    Test: comes back
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: is one of three for each ground, and which is the country's to draw
     Wanted: Somebody who goes with the company asks a favour of it once on each kind of ground, and there is one favour
       for the road (the tin bird), one under a roof or the ground (the black hand) and one in a town (the dark lamp).
       Three first hours of four read on 27 December told the black hand at the same press, on the same ledge, in the
