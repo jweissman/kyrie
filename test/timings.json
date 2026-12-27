@@ -3029,6 +3029,8 @@
     "test/small/made-out.test.ts": 1900,
     "test/small/rehearsal-fight.test.ts": 5000,
     "test/small/kept-off.test.ts": 2300,
-    "test/small/bane-taken.test.ts": 1700
+    "test/small/bane-taken.test.ts": 1700,
+    "test/small/hands-dear.test.ts": 2300,
+    "test/small/hazard-not-first.test.ts": 1300
   }
 }

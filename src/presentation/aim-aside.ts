@@ -15,6 +15,7 @@ import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { LightSought } from './light-sought';
 import { Guarded } from './guarded';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
+import { HandsSought } from './hands-sought';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
@@ -28,7 +29,6 @@ import { AimDemand } from './aim-demand'; import { AimHurt } from './aim-hurt';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
 import { Processes } from '../process'; import { FictionalTime } from '../time';
 
-type Waited = NonNullable<NonNullable<CampaignView['following']>['waited']>[string];
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
 // the notice or the next true lead takes over, and the need says why it waits. It is not lost: once the company is
@@ -52,7 +52,8 @@ export class AimAside {
     const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
     return met ? { room: met.id,
       said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.held(campaign, met.id, met.keeper))}` }
-      : this.room(campaign, { rooms, here: screen.place.id }, names);
+      : this.room(campaign, { rooms, here: screen.place.id }, names) 
+        ?? HandsSought.dear({ campaign }, screen.place.id, lead!);
   }
   // The site the aim goes into, or whose outside it goes to (Windtower's door, the way into its guard-floor); or
   // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
@@ -182,15 +183,6 @@ export class AimAside {
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, stand.here);
     return AimLeading.of(campaign, stand)?.source === 'here' && !!site && SiteRest.dreaded({ campaign }, stand.here, site);
   }
-  // What the aim followed waits on as it is set aside, from here, and how many the company were; none where it stands
-  // open. And whether one set aside waits on it still.
-  static waited(campaign: CampaignView): Waited | undefined {
-    const from = Knowing.here(campaign);
-    return from && this.kept(campaign, from) ? { from, hands: campaign.readout.partyIds.length } : undefined;
-  }
-  static waits(campaign: CampaignView, id: string, was: Waited | undefined): boolean {
-    return !!was && !!this.kept(Undertakings.as(campaign, id), was.from);
-  }
   // Where the step of the aim followed is, from where the company stands.
   static whither(campaign: CampaignView): string | undefined {
     const here = Knowing.here(campaign), next = here && AimLeading.at(campaign, { place: { id: here } })?.next[0];
@@ -303,10 +295,9 @@ export class AimAside {
     return PlayerRevision.of(campaign).reading(key, () => this.helping(campaign, stand, near));
   }
   private static helping(campaign: CampaignView, stand: Stand, near: boolean): { who: string; at: string } | undefined {
-    const here = stand.here, needed = Outmatched.needed(campaign, here).help;
-    if (!near) {
-      return needed && (needed.at === here || KnownWays.first(campaign, here, id => id === needed.at))
-        ? needed : undefined;
+    const here = stand.here, needed = Outmatched.needed(campaign, here).help, o = Undertakings.followed(campaign);
+    if (!near || (needed && o && Outmatched.over(campaign, o))) {
+      return needed && HandsSought.reached({ campaign }, here, needed.at) ? needed : undefined;
     }
     const help = needed ?? (this.of(campaign, { place: { id: here } }, false) && Outmatched.helper(campaign));
     if (!help || help.at === here) { return help || undefined; }

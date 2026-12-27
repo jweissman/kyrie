@@ -19,6 +19,14 @@ export class Companions {
     if (!actor || FullReading.full(campaign) || !world.relates('willing')) { return new Set(); }
     return this.seen.of(world, actor);
   }
+  // Those who would come, but for more than the company has.
+  static dear(campaign: CampaignView): string[] {
+    const actor = campaign.playerActor, world = campaign.world;
+    if (!actor || !world.relates('willing')) { return []; }
+    const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
+    return world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
+      .filter(w => !ours.has(w) && !CompanySenses.affordable(world, actor, w) && world.test(ModuleWriter.call('able', w)));
+  }
   // An unrelated turn leaves the answer alone. A changed price, purse, roster or condition of asking can change it.
   private static readonly seen = new PresenterNode<string, Set<string>>('companions', {
     read: Companions.read,

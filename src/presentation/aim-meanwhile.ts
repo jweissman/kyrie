@@ -14,6 +14,7 @@ import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
 import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
@@ -215,7 +216,14 @@ export class AimMeanwhile {
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
       : AimGrown.led(told.acts, step, said);
   }
-  private static look(said: string, town: string): string { return `${said} Look for either at ${town}.`; }
+  // Out of the town, the way home, for more hands, or for paid work (HandsSought).
+  static homeward(aim: AimCase, told: Said, what: string): Said | undefined {
+    const home = this.home(aim), said = told.continuance?.said;
+    return home && said ? { ...told, ...this.sent(aim, told, home.step, this.look(said, home.name, what)) } : undefined;
+  }
+  private static look(said: string, town: string, what = 'either'): string {
+    return `${said} Look for ${what} at ${town}.`;
+  }
   // What there is to do here before any way from it, and last the ways that ask first, being a risk: over a pot of
   // coins at the head of the ore pass, s4's mage was led down it feet first, to what lay in wait, and died of it.
   private static first(acts: readonly Promoted[]): Promoted[] {
@@ -254,6 +262,15 @@ export class AimMeanwhile {
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
+  }
+  // That step taken as far as one row goes on the way to them, over ground the company has walked (AimStride); the step
+  // itself is no row beside it.
+  static walk(aim: AimCase, told: Said, { at, step, said }: { at: string; step: Candidate; said: string }): Said {
+    const { campaign, screen, here } = aim, to = KnownWays.way(campaign, here, id => id === at, { able: true });
+    const walk = to && AimStride.of(screen, aim.stand.ways, { step, cands: aim.open, grave: AimAnswer.grave,
+      on: to.legs.map(l => l.to) });
+    return walk ? this.sent(aim, { ...told, acts: told.acts.filter(a => a.choice !== step.choice) }, walk, said)
+      : this.sent(aim, told, step, said);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
   // on the pass between, s8's warrior was led home at one field, forgetting who was at the old stones, and back toward

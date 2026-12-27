@@ -34,6 +34,10 @@ export class Outmatched {
     return this.bands(campaign, o).find(id => DangerSense.beyond(campaign, id)
       || !!DangerSense.there(campaign, id)?.mortal);
   }
+  // The same, of a fight beyond them alone and not of one they would likely win and could fall in.
+  static over(campaign: CampaignView, o: Objective): string | undefined {
+    return this.bands(campaign, o).find(id => DangerSense.beyond(campaign, id));
+  }
   // The bands an aim names, or that stand where it names, that could be beyond a company going alone.
   private static bands(campaign: CampaignView, o: Objective, alone = true): string[] {
     const w = campaign.world, actor = campaign.playerActor;

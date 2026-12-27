@@ -15,6 +15,7 @@ import { LedWords } from './led-words';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
+import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
@@ -38,7 +39,7 @@ export class GlanceLeads {
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
     // How they are said, and which of them on this page, in this order.
-    'worded', 'mapped', 'readied');
+    'worded', 'mapped', 'readied', 'spared');
   static of(page: GlancePage): Leads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
@@ -102,9 +103,13 @@ export class GlanceLeads {
   static mapped(leads: Leads, { screen }: GlancePage): Leads {
     return { ...leads, acts: DoableJourneys.within(screen, leads.acts, true) };
   }
-  // Last, what makes the going safe before the going (Readied).
+  // What makes the going safe before the going (Readied).
   static readied(leads: Leads, { rows }: GlancePage): Leads {
     return { ...leads, acts: Readied.led(leads.acts, rows.led) };
+  }
+  // Nor any first that could end the one who plays, with another beside it (Stranded.last).
+  static spared(leads: Leads, { screen, rows }: GlancePage): Leads {
+    return { ...leads, acts: Stranded.last(screen, leads.acts, rows.led) };
   }
   private static these(...names: Exclude<keyof typeof GlanceLeads, 'prototype' | 'passes' | 'of'>[]): LeadPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));

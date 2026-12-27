@@ -2,6 +2,7 @@ import { EntityIndex, type Objective } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import type { SetAside, Waited } from '../campaign/campaign-types';
 import { Undertakings } from '../presentation/undertakings';
+import { AimAgain } from '../presentation/aim-again';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
@@ -19,11 +20,11 @@ export class Pursuit {
     const current = campaign.tickState.current;
     if (id && !Undertakings.held(campaign).some(o => o.id === id)) { throw new Error(`No aim ${id} is held`); }
     // One chosen over another still held sets that one aside, to come back to (OR-179), with what it waits on where it
-    // waits on more than the company is (AimAside.waited, AimAgain); those still to be gone back to stay so.
+    // waits on more than the company is (AimAgain); those still to be gone back to stay so.
     const was = current.following, kept = was ?? current.resume;
     const held = new Set(Undertakings.held(campaign).map(o => o.id));
     const left = was?.chosen && was.id !== id && held.has(was.id) ? was.id : undefined;
-    const on = left && id ? AimAside.waited(campaign) : undefined;
+    const on = left && id ? AimAgain.waited(campaign) : undefined;
     const aside = this.aside({ aside: [...kept?.aside ?? [], ...left ? [left] : []],
       waited: { ...this.waiting(campaign, kept?.waited), ...on ? { [left!]: on } : {} } }, a => a !== id);
     delete current.resume;
@@ -35,7 +36,7 @@ export class Pursuit {
   // three of them in a taproom, each job s4's warrior took from the board had been led past, in gold, for the workings
   // he had set aside (OR-11789).
   private static waiting(campaign: Campaign, waited: Record<string, Waited> = {}): Record<string, Waited> {
-    return Object.fromEntries(Object.entries(waited).filter(([id, was]) => AimAside.waits(campaign, id, was)));
+    return Object.fromEntries(Object.entries(waited).filter(([id, was]) => AimAgain.waits(campaign, id, was)));
   }
   // Of the aims set aside, those there are still to go back to, with what each waited on; nothing, where there is none.
   private static aside({ aside = [], waited = {} }: SetAside, still: (id: string) => boolean): SetAside {
@@ -157,6 +158,6 @@ export class Pursuit {
   private static open(campaign: Campaign, id: string, waited?: Waited): boolean {
     const here = Knowing.here(campaign), as = Undertakings.as(campaign, id);
     return !here || (!AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }))
-      && !AimAside.waits(campaign, id, waited));
+      && !AimAgain.waits(campaign, id, waited));
   }
 }
