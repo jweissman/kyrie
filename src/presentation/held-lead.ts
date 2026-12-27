@@ -99,13 +99,16 @@ export class HeldLead {
   // one set aside for it too; else one that goes somewhere, whatever it wants first, which leads to the hands or the
   // seasoning it wants (AimMeanwhile). The dragon's aim followed to the march-stone and no further to go for it, a1's
   // warrior bowled at skittles for twenty pages, the vault under the first town still wanting a fourth (OR-12237).
-  // on: whether the page leads on besides, to somewhere not yet seen: then none left at a risk (instead).
+  // on: whether the page leads on besides, to somewhere not yet seen: then none left at a risk (instead), nor one that
+  // waits in another country: from Meggy's kitchen, sorrel in hand for her pot, fowigono's warrior had been turned back
+  // to a dragon beyond him, five hours off, and that page led nowhere (OR-12375).
   static elsewhere(campaign: CampaignView, screen: Screen, on = false): Promoted | undefined {
     const open = this.instead(campaign, screen, true, on), here = screen.place.id;
     if (open) { return open; }
-    const aim = this.near(campaign, here, this.others(campaign, screen))
-      .find(a => !this.lost(campaign, here, a) && !(on && this.atRisk(campaign, here, a.id, true))
-        && !!AimLeading.at(Undertakings.as(campaign, a.id), screen)?.next.length);
+    const aim = this.near(campaign, here, this.others(campaign, screen)).find(a => !this.lost(campaign, here, a)
+      && !(on && (this.atRisk(campaign, here, a.id, true)
+        || (this.away(campaign, here, a.id) && this.stands(campaign, here, a.id))))
+      && !!AimLeading.at(Undertakings.as(campaign, a.id), screen)?.next.length);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // The first of the others held that has a step to take now, as the row that takes it up: one of this town or its
@@ -213,19 +216,23 @@ export class HeldLead {
     const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen), here = screen.place.id;
     const aim = screen.aims?.find(a => a.id === id) ?? { id };
     if (!lead?.next.length || this.stands(campaign, here, id) || this.lost(campaign, here, aim)
-      || this.shut(campaign, here, id)) { return false; }
+      || this.shut(campaign, screen, id)) { return false; }
     const rows = PlayerFrame.of(campaign).rows;
     return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, rows).size > 0
       || AimAdvances.forked(as, rows);
   }
   // Whether every way known to where an aim goes is shut now, by its hour or by what stands in it, and nothing here
-  // waits that out: taken up, it had said no more than so (OR-12420: "The gate is shut for the night").
-  private static shut(campaign: CampaignView, here: string, id: string): boolean {
+  // waits that out: taken up, it had said no more than so (OR-12420: "The gate is shut for the night"). Not where
+  // what shuts it stands here and is to be worked at: Saint Arda's three behind the iron screen of the nave, the
+  // company before it had been sent five hours off to a supper (OR-12375).
+  private static shut(campaign: CampaignView, { place: { id: here }, exits }: Screen, id: string): boolean {
     const def = Undertakings.held(campaign).find(o => o.id === id), { byId } = EntityIndex.of(campaign.module.entities);
     if (!def || AimPlaced.waited(campaign, def)) { return false; }
-    const about = Processes.of(campaign, def).about;
+    const about = Processes.of(campaign, def).about, tried = exits.filter(e => e.blocked && e.acts.length)
+      .map(e => e.destination.id);
     return !KnownWays.way(campaign, here, at => [...about].some(to => KnownWays.within(byId, at, to)), { able: true })
-      && !!KnownWays.shut(campaign, here, about);
+      && !!KnownWays.shut(campaign, here, about)
+      && !tried.some(at => [...about].some(to => KnownWays.within(byId, at, to)));
   }
   // Whether a row's words say the aim's act: the same words, or those words said further, as an aim's act is cut to
   // its title (AimSaid.short). "Ask Finnan, woodwright at Oakhythe, about the old woods: …" is said "Ask Finnan", and
