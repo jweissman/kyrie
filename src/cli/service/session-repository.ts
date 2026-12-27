@@ -5,7 +5,7 @@ import type { SessionCheckpoint } from '../../session/play-session';
 import { Costs } from '../../costs';
 import { KeptFile } from './kept-file';
 import { RoomCountries } from './room-countries';
-import type { RoomSave } from './room-country';
+import { RoomCountry, type RoomSave } from './room-country';
 import { RoomGround, type RoomPart } from './room-ground';
 import { RoomInstalls } from './room-installs';
 
@@ -63,9 +63,12 @@ export interface Suggestion {
 }
 export interface StoredResponse { operation: string; response: unknown; fingerprint?: string }
 // country: what its room was opened in and has had installed there, where its repository keeps those apart from rooms.
+// settled: everyone's facts were as the build that wrote it projects them (Campaign.settled), and, of one read back,
+// what is read is what was written.
 export interface StoredSession {
   version: 1;
   country?: RoomGround;
+  settled?: boolean;
   id: string;
   // The tenant that opened it, at a hosted table (PlayRooms); none for an operator's or a seat's room.
   owner?: string;
@@ -85,7 +88,8 @@ export interface StoredSession {
 
 // A room's own file: its life alone, and what it needs by its digest, the country it is in (RoomCountries) and what was
 // installed there (RoomInstalls), where anything was. One of version 2 holds the last itself, and one of version 1 is
-// the whole room, its world with it, as every room was kept until 26 December: each is read as it is.
+// the whole room, its world with it, as every room was kept until 26 December: each is read as it is. One whose facts
+// were settled as it was written begins with the digest of the rest of it, and is settled where that still holds.
 type KeptRoom = Omit<StoredSession, 'version' | 'country' | 'checkpoint'> & { version: 2 | 3; country: string;
   installed?: string; checkpoint: Omit<SessionCheckpoint, 'save'> & { save: RoomSave } };
 
@@ -150,11 +154,12 @@ export class FileSessionRepository implements SessionRepository {
   private async found(id: string): Promise<StoredSession | undefined> {
     const text = await KeptFile.text(this.path(id));
     if (text === undefined) { return undefined; }
-    const kept = JSON.parse(text) as StoredSession | KeptRoom;
-    if (kept.version === 1) { return kept; }
+    const kept = JSON.parse(text) as StoredSession | KeptRoom, settled = FileSessionRepository.whole(text);
+    if (kept.version === 1) { return { ...kept, settled }; }
     const { installed, checkpoint, ...room } = kept, on = await this.countries.read(kept.country);
     const country = new RoomGround(on, installed ? await this.installs.read(id, installed, on) : undefined);
-    return { ...room, version: 1, country, checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
+    return { ...room, version: 1, settled, country,
+      checkpoint: { ...checkpoint, save: country.whole(checkpoint.save) } };
   }
   write(session: StoredSession): Promise<void> { return Costs.timed('room kept', () => this.put(session)); }
   // What was installed in the room since it was last written goes to the disk before the room that names it, and what
@@ -162,7 +167,7 @@ export class FileSessionRepository implements SessionRepository {
   private async put(session: StoredSession): Promise<void> {
     const { id, country } = session, path = this.path(id), part = country?.apart(session.checkpoint.save);
     const kept = part ? FileSessionRepository.kept(session, part) : session;
-    const text = `${JSON.stringify(kept)}\n`, summary = FileSessionRepository.summary(session);
+    const text = FileSessionRepository.sealed(kept), summary = FileSessionRepository.summary(session);
     await mkdir(this.directory, { recursive: true });
     if (part?.text) { await this.installs.keep(id, part.on.digest, part.text); }
     await KeptFile.write(path, text);
@@ -178,6 +183,17 @@ export class FileSessionRepository implements SessionRepository {
     await rename(this.path(id), join(aside, `${id}.${Date.now()}.json`));
     this.summaries?.delete(id);
     await this.refresh().catch(() => console.warn(JSON.stringify({ event: 'index_refresh_failed' })));
+  }
+  private static readonly seal = /^\{"settled":"([0-9a-f]{64})",/;
+  // A room's text, beginning with the digest of the rest where its facts were settled.
+  private static sealed({ settled, ...kept }: StoredSession | KeptRoom): string {
+    const text = `${JSON.stringify(kept)}\n`;
+    return settled ? `{"settled":"${RoomCountry.named(text)}",${text.slice(1)}` : text;
+  }
+  // Whether a room's text says that they were, and is as it was written.
+  private static whole(text: string): boolean {
+    const [seal, digest] = this.seal.exec(text) ?? [];
+    return !!seal && RoomCountry.named(`{${text.slice(seal.length)}`) === digest;
   }
   private static kept(session: StoredSession, part: RoomPart): KeptRoom {
     const installed = session.country!.names(part);

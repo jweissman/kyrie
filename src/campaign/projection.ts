@@ -62,11 +62,16 @@ export class Projection {
   // world with these creatures, as a save is made only once its facts are kept (Campaign.save). A game taken up from a
   // world made ahead had projected every actor of its country again at its first act (0.27 s), finding nothing.
   // A save's facts as it is taken up: settled where it was kept whole by this engine, else checked against what its
-  // creatures project (CreatureFacts.saved: the same, or stale and projected again).
+  // creatures project (CreatureFacts.saved): the same, and so settled too, or stale and to be projected again.
   static restored(world: World, actors: readonly CampaignActor[], store: CreatureStore,
-    handed: { trusted?: boolean; settled?: boolean; projected?: readonly string[] }): Projection | 'same' | 'stale' {
-    return handed.settled && handed.trusted ? Projection.settled(world, actors, store, handed.projected)
-      : CreatureFacts.saved(world, [...actors], store);
+    handed: { trusted?: boolean; settled?: boolean; projected?: readonly string[] }): Projection | 'stale' {
+    if (handed.settled && handed.trusted) { return Projection.settled(world, actors, store, handed.projected); }
+    return CreatureFacts.saved(world, [...actors], store) === 'stale' ? 'stale' : Projection.settled(world, actors, store);
+  }
+  // Whether each of these has the facts its creatures project, in this world as it stands: every one has been read,
+  // and what has changed since, read now as the next refresh would read it, changes no fact.
+  holds(world: World, actors: readonly CampaignActor[], store: CreatureStore): boolean {
+    return actors.every(a => this.inputs.get(a.id)?.actor === a) && this.refresh(world, actors, store) === world;
   }
   // projected: those it had read, where not all (a country kept, its kits' people joined unprojected: OR-8418); the
   // rest stand unread, to be read whole when it is next refreshed.

@@ -164,6 +164,8 @@ export class Campaign implements WatchHost {
   get actors(): readonly CampaignActor[] { return this.definition?.actors ?? []; }
   get playerActor(): string | undefined { return this.definition?.actors.find(a => a.player)?.id; }
   get persistent(): boolean { return !!this.definition; } get projected(): string[] { return this.projection.read; }
+  // Whether everyone's facts are as this engine projects them now: a save made here may be taken up settled (Restored).
+  get settled(): boolean { return !this.definition || this.projection.holds(this.world, this.live, this.creatures); }
   // What the world could not take (the canon, in a world kept from before it: see CanonInstall), said for the lint.
   get conflicts(): readonly string[] { return this.definition?.conflicts ?? []; }
   // The names its world holds, which what is drawn for it later is drawn apart from (see StoryCasts).
