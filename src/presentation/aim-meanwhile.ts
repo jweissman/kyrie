@@ -77,6 +77,13 @@ export class AimMeanwhile {
     const other = HeldLead.instead(campaign, screen), said = told.continuance?.said;
     return other && said ? { ...told, ...this.taking(other, told, said) } : told;
   }
+  // Nothing the company knows of bears on the aim at all, here or anywhere: another taken up in its place, whether set
+  // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands.
+  static nowhere({ campaign, screen, lead }: AimCase, told: Said): Said | undefined {
+    const said = told.continuance?.said, other = said === AimAside.unfound && lead.source === 'here'
+      ? HeldLead.elsewhere(campaign, screen) : undefined;
+    return other && said ? { ...told, ...this.taking(other, told, said) } : undefined;
+  }
   private static taking(other: Promoted, told: Aimed, said: string): Said {
     return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
   }

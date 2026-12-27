@@ -75,6 +75,18 @@ export class HeldLead {
     return !followed || !waits || (!none && this.open(campaign, screen, followed.id)) ? undefined
       : this.instead(campaign, screen, none);
   }
+  // Where the one followed goes nowhere at all that the company knows of: any of the others with a step to take now,
+  // one set aside for it too; else one that goes somewhere, whatever it wants first, which leads to the hands or the
+  // seasoning it wants (AimMeanwhile). The dragon's aim followed to the march-stone and no further to go for it, a1's
+  // warrior bowled at skittles for twenty pages, the vault under the first town still wanting a fourth (OR-12237).
+  static elsewhere(campaign: CampaignView, screen: Screen): Promoted | undefined {
+    const open = this.instead(campaign, screen, true), here = screen.place.id;
+    if (open) { return open; }
+    const aim = this.near(campaign, here, (screen.aims ?? []).filter(a => !a.followed))
+      .find(a => !this.lost(campaign, here, a)
+        && !!AimLeading.at(Undertakings.as(campaign, a.id), screen)?.next.length);
+    return aim && HeldActs.follow({ ...screen, aims: [aim] });
+  }
   // The first of the others held that has a step to take now, as the row that takes it up: one of this town or its
   // country before any that leads out of it (away). A company told at the barrow that it wanted more hands had been
   // sent first of all to ask after the Lull, a day and a world off (OR-11544).
