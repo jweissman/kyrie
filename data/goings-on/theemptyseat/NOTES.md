@@ -130,6 +130,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | the Gaddow cut — Edda Poll | Sits across the hall from the whisperers and says aloud, for those who cannot hear them, what the Ash paid for forty boats and how many locks it bought. If the other two keepers were told her secret behind her back, she names Gil Darrick among the bought before she asks him, and he is not. |
 | the Drumble country — Ashtread, the Dame of the Sitting | Sits down before whichever gate she is asked to, and asks who in the city plays. While somebody will sit across from her the gate is shut to both sides. If Drumble resigned, she has nobody to go home to, and sits for the Ash as readily as for the claimants. |
 | the Crowle country — Tamsin Haigh | Has the hour called over the seat, so that neither side can swear afterward that it was filled early, or late. If the cock lived, she brings him in a basket and he crows it. If he burned, she comes with the basket empty and calls the hour herself, and she may be wrong, and says so. |
+| the Fendley marches — Sibba Atery | Sits down in front of the claimants with a willow wand and says from memory where every march runs, so that a line drawn new in the Ash's book is heard to be new. If the Kneeler was left where it lay, she says of one stone only that it is by the elder, and does not look at anybody. If Fendley's line was settled in the brook, she will name every parish's stones but her own. |
 
 ### The second bell: the offer that almost works
 

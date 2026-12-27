@@ -1,0 +1,18 @@
+---
+id: bounds
+title: The Bumping at Fendley
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_asked_old when lineBack(party) and not stale(word_asked)
+(Assert stale(word_asked).)
+---
+EVENT word_quiet_old when lineQuiet(party) and not stale(word_quiet)
+(Assert stale(word_quiet).)
+---
+EVENT word_brook_old when (boutWon(party) or boutLost(party)) and not stale(word_brook)
+(Assert stale(word_brook).)
+---
+EVENT word_lapsed_old when lapsed(party) and not stale(word_lapsed)
+(Assert stale(word_lapsed).)

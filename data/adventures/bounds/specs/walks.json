@@ -1,0 +1,39 @@
+{
+  "arrive": [
+    ">green"
+  ],
+  "asked": [
+    "Ask Dorrit about the Bounds",
+    "Ask Dorrit why she wants you"
+  ],
+  "child": [
+    "Ask Dorrit for Tobias's last words",
+    "Ask Mabyn about the two wands",
+    "Have Osmund bump you on the Cross",
+    "Tell Mabyn how it was for you",
+    "Ask Mabyn what her granda said",
+    "Ask Mabyn for the wand"
+  ],
+  "give": [
+    ">ford",
+    "Give Sibba the wand and the word"
+  ],
+  "stone": [
+    "Ask Hob about his own bump",
+    "Ask Osmund about his own bump",
+    ">kitchen",
+    "Ask Hester about her own bump",
+    ">elder_corner",
+    "Put the three memories together",
+    ">culvert_corner",
+    "Dig where the garlic is thickest"
+  ],
+  "ford": [
+    ">ford",
+    "=until atFord(party)"
+  ],
+  "rector": [
+    "Tell Dorrit it is a gatepost",
+    "Tell Dorrit the stone was moved"
+  ]
+}

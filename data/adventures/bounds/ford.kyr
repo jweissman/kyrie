@@ -1,3 +1,0 @@
-Module bounds "The Bumping at Fendley" {
-  Query opened() means lawOpen(party) and not resolved(party).
-}

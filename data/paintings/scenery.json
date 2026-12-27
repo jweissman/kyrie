@@ -199,7 +199,15 @@
     "crowle__loft": "scene-granary-night",
     "crowle__shed": "scene-general-store",
     "crowle__barn": ["scene-granary-interior", "scene-granary-lantern"],
-    "crowle__well": "scene-well"
+    "crowle__well": "scene-well",
+    "bounds__road": ["scene-valley-road", "scene-river-vale-night", "scene-river-vale"],
+    "bounds__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "bounds__kitchen": "scene-rustic-home",
+    "bounds__bedroom": "scene-farmhouse",
+    "bounds__wheel_corner": ["scene-valley-fields", "scene-valley-night"],
+    "bounds__culvert_corner": ["scene-valley-fields", "scene-valley-night"],
+    "bounds__elder_corner": ["scene-valley-fields", "scene-valley-night"],
+    "bounds__ford": ["scene-river-vale", "scene-river-vale-night"]
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

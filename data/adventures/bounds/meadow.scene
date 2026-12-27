@@ -2,17 +2,27 @@
 id: bounds
 title: The Bumping at Fendley
 ---
-SITUATION dig-culvert at culvert_corner
-> [if you are at culvert_corner] [when not dug(party)] Dig where the garlic is thickest, under the lip of the bank
-*Roots, then clay, then a long grey flank that rings under the spade. You work the earth off a face the size of a table-top, rubbed smooth at one end by a hundred and fifty years of small backs, and crouch to look. In the lower corner, side by side, two sets of scratched capitals, one in a straight hand and one with its S facing the wrong way: T. U. S. A. They are very small. They were done with a nail.*
-(an hour) (Assert dug(party).) (learn old_stone_found) (learn tobias_moved)
+SITUATION wheel-scene at wheel_corner
+*The mill corner of Pelling Meadow: a hedge, a plank, and the race going under it black and fast. Wild garlic has taken the wet verge. A great barn stands between here and the church, and the mill wheel is loud enough to shake the plank.*
+[id wheel_hole] [when dugWheel(party)] *The hole you dug by the plank has filled from the race.*
+> [id dig_wheel] [when free() and knows(party, tobias_dead) and not dugWheel(party)] Dig by the mill plank
+*You get a hand's depth of black mud, a rusted horseshoe and a very surprised toad. The wheel shakes the plank so hard that you can feel it in your teeth. Nobody would call it soft.*
+(an hour) (dugWheel)
 ---
-SITUATION dig-elder at elder_corner
-> [if you are at elder_corner] [when not dug(party)] Dig round the foot of the stone by the elder
-*An hour's digging round the foot of the grey stone shows a very ordinary hole, a very large amount of elder root, and the stone's lower end, which is dressed square, like the end of something that was once built into a wall. Nothing under it but a Warsh child's tin whistle, and a good deal of earth that was dug a long time after the stones around it.*
-(an hour) (learn elder_dug)
+SITUATION culvert-scene at culvert_corner
+*A low corner where the meadow slumps toward the hedge, damp underfoot in the driest summer. Wild garlic grows so thick round the mouth of a culvert that everything smells of it. Over the mill roof, small and exact, stands the church spire. The wheel is a long way off, and you feel it more than hear it.*
+[id culvert_well] [teaches lady_well] *At the foot of the bank is an old spring-head of mossed stone, with a worn dipper chained to it: the Lady Well.*
+[id culvert_calls] [when bumped(party) and not dug(party) and not atStone(party)] *The small of your back begins to ache where you were bumped. It aches most when you face the culvert.*
+[id culvert_dug] [when dug(party) and not mabynBumped(party) and not atStone(party)] *You have laid the turfs back over the Kneeler. They do not quite meet.*
+> [id dig_culvert] [when free() and knows(party, tobias_dead) and not dug(party)] Dig where the garlic is thickest
+*Roots, then clay, then a long grey flank that rings under the spade. You work the earth off a face rubbed smooth at one end by a hundred and fifty years of small backs. In the lower corner, side by side, are two sets of scratched capitals, one in a straight hand and one with its S facing the wrong way: T. U. S. A. They are very small. They were done with a nail.*
+(an hour) (dug) (learn old_stone_found) (learn tobias_moved)
 ---
-SITUATION dig-wheel at wheel_corner
-> [if you are at wheel_corner] [when not dug(party)] Dig in the damp by the plank
-*You get a hand's depth of black mud, a rusted horseshoe and a very surprised toad. The mill wheel knocks on the other side of the hedge like a man at the wrong door.*
-(an hour)
+SITUATION elder-scene at elder_corner
+*The far corner of Pelling Meadow: dry, grassy, with one great elder in flower dropping its smell on everything. There is no garlic here, and no sound of the wheel.*
+[id elder_stone] [teaches elder_gatepost] *A grey stone stands by the elder, knee-high, with a white ribbon on it. Through the top of it a hole as wide as a thumb has been drilled, and down one side runs a groove polished by something that swung.*
+[id elder_quiet] [when bumped(party)] *You lean a hand on the stone. It is cold, and has nothing to say to you.*
+[id elder_parish] [when atMeadow(party) and not atFord(party) and not over()] *The parish is eating its hamper on the grass. The children have been bumped on the stone, one after another, and are comparing notes. None of them has felt anything.*
+> [id dig_elder] [when free() and knows(party, tobias_dead) and not knows(party, elder_dug)] Dig by the elder stone
+*An hour's digging shows you the foot of the stone, dressed square, as if it had once been set in a wall. Nothing is under it but a child's tin whistle, stamped WARSH FEAST, in earth much softer than the earth around it.*
+(an hour) (learn elder_dug) (learn elder_gatepost)
