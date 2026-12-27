@@ -58,12 +58,12 @@ export class AimAside {
   // that it names, from further off (OR-417: from Brockminster the son had been led out toward Windtower again, its
   // lookouts beyond him, and back, round and round). And the rooms it goes to that are in none.
   private static about(campaign: CampaignView, ids: readonly string[]): { sites: Set<string>; rooms: Set<string> } {
-    const { byId } = EntityIndex.of(campaign.module.entities), outsides = SiteOutsides.of(this.world(campaign), byId);
+    const { byId } = EntityIndex.of(campaign.module.entities);
     const sites = new Set<string>(), rooms = new Set<string>();
     // Where the company knows them to be, never where they stand unseen (OR-881).
     for (const id of ids) {
       const to = CompanyRecall.where(campaign, id);
-      const site = to && (SiteOutsides.siteOf(byId, to) ?? outsides.get(to));
+      const site = to && KnownWays.site(campaign, to);
       if (site) { sites.add(site); } else if (to && byId.get(to)?.space?.kind === 'room') { rooms.add(to); }
     }
     return { sites, rooms };

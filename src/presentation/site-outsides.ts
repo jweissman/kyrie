@@ -20,6 +20,10 @@ export class SiteOutsides {
     this.read.set(ways, { byId, outsides });
     return outsides;
   }
+  // The site a place is a room of, or stands outside of.
+  static site(world: World, byId: Map<string, Entity>, place: string): string | undefined {
+    return this.siteOf(byId, place) ?? this.of(world, byId).get(place);
+  }
   // What a way from a place goes into (from; town: whether that lies in a settlement): the site its end is a room of.
   // A site's outside (the mound a barrow's door is in) is the way into it too: a place outside any site a way joins
   // to one of its rooms (the barrow's mound, beside the wood, had been only under Every way).
