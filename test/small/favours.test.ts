@@ -215,7 +215,7 @@ describe('a companion asks a favour of the company', () => {
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
       'warm-egg': 'the nest', 'hares-in-the-wall': 'his father', 'white-horse': 'the woman at the fair',
-      'left-wedding': 'who is waiting', 'bad-tooth': 'the smith', 'unread-letter': 'his brother' };
+      'left-wedding': 'who is waiting', 'bad-tooth': 'the smith', 'unread-letter': 'the letter' };
     for (const [brick, of] of Object.entries(about)) {
       const t = await Country.asked(brick), ask = `Ask Hob Ware about ${of}`;
       await t.play(ask);

@@ -820,6 +820,8 @@
       },
       "speech": true, "text": "{Actor} [stand|stands] when {they} [see|sees] you. ‘You’re back. Tell me.’"
     },
+    { "id": "address.word.1", "when": { "owing": "word" }, "text": "{Actor} [wait|waits] to hear it." },
+    { "id": "address.word.2", "when": { "owing": "word" }, "text": "{Actor} [pull|pulls] out a stool for you, and [wait|waits]." },
     { "id": "address.asking.1", "when": { "asking": "yes" }, "speech": true, "text": "‘You never said,’ [say|says] {actor}. ‘{question}’" },
     { "id": "address.asking.2", "when": { "asking": "yes" }, "speech": true, "text": "‘I asked you something,’ [say|says] {actor}. ‘{question}’" },
     { "id": "address.asking.3", "when": { "asking": "yes" }, "speech": true, "text": "{Actor} [have|has] not forgotten. ‘{question}’" },
