@@ -145,7 +145,8 @@ describe('an aim that has come to a stop', () => {
   it('is not led back to after another aim was taken up there', async () => {
     const t = (await Tiny.start(town.replace('  Company party', `  Objective high when not been(party, loft) toward loft "See the loft.".
   Company party`), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
-    expect(t.glance.continuance?.kind).toBe('frontier');
+    // Nothing bears on it, and the other is what is led there (OR-12237).
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', witness: 'follow:t__high' });
     expect(t.follow('high').gold.map(a => a.exit)).toEqual(['exit:t__store']);
     await t.perform('go(t__storedoor,t__store)');
     expect(t.follow('levy').gold.map(a => a.label)).toEqual([]);
