@@ -1,4 +1,6 @@
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Counted } from '../counted';
+import { Keepers } from '../process';
 import { AimGrown } from './aim-grown';
 import type { AimLead } from './aim-lead';
 import { CompanySenses } from './company-senses';
@@ -10,6 +12,7 @@ import { Shut } from './shut';
 import { SiteOutsides } from './site-outsides';
 import { Stranded } from './stranded';
 import { VisitedPlaces } from './visited-places';
+import { Words } from './words';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 interface Leg { from: string; to: string }
@@ -151,7 +154,18 @@ export class SiteRest {
     if (!to) { return undefined; }
     const name = CompanySenses.label.bind(CompanySenses, at.campaign), fight = over && this.fight(name(over));
     if (risk) { return fight && `${fight}, and nothing else is left to see.`; }
-    return `${fight ? `${fight}. ` : ''}Not yet seen: ${name(to)}.`;
+    return this.across(at, here, to) ?? `${fight ? `${fight}. ` : ''}Not yet seen: ${name(to)}.`;
+  }
+  // The same where a way on from here to a room not yet seen is held by somebody who stands before it: who does, said
+  // with the room gone to. A way down opened with a room above it unseen, the gold had turned back up, and the page
+  // said no word of the way just opened (OR-12515).
+  static across(at: Read, here: string, to: string): string | undefined {
+    const { campaign } = at, been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const way = KnownWays.stand(campaign, here).ways.find(w => w.guarded && w.to !== to && !been.has(w.to));
+    const keeper = way && Keepers.across(campaign, here, way.to), who = keeper && Guarded.named(campaign, keeper);
+    const name = CompanySenses.label.bind(CompanySenses, campaign);
+    return who ? `${Words.upper(who)} ${Counted.several(who) ? 'stand' : 'stands'} across the way to ${name(way.to)}. `
+      + `Not yet seen: ${name(to)}.` : undefined;
   }
   private static fight(room: string): string { return `In ${room} is a fight you could fall in`; }
   private static legs(here: string, way: string[]): Leg[] {

@@ -29,7 +29,8 @@ export class AimNeeds {
   // A threat standing the company off (AimStandoff).
   static threat(c: AimCase): Answer | undefined {
     return this.interim(c, AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
-      acting: c.bearing, past: c.round.bind(c) }));
+      acting: c.bearing, past: c.round.bind(c),
+      held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) }));
   }
   // One of the company down (AimCare).
   static down(c: AimCase): Answer | undefined {

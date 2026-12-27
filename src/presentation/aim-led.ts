@@ -134,8 +134,11 @@ export class AimLed {
       && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
-      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.onward(c, next);
-    if (way) { return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
+      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.past(c, next) ?? this.onward(c, next);
+    if (way) {
+      const past = SiteRest.across({ campaign: c.campaign }, c.here, c.to(way) ?? '');
+      return this.back(c, way) ?? AimAnswer.gold(AimAnswer.plain(c.acts), way, past ?? said, this.walk(c, way));
+    }
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your
     // aim's way, at a risk" had been said for three pages with no row to go down by (OR-12370).
@@ -147,6 +150,13 @@ export class AimLed {
     const told = AimAnswer.stands(by ? AimAside.led(c.acts, Promotion.ledFor(by, 'deeper')).acts : c.acts, risky ?? said,
       { stop: { held: !!risky, ...risks } });
     return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // Past whoever stands across the way to the lead's step, by craft and no fight. The gate-wheel freed and the way down
+  // open, a gatehouse bear before it, "Down to the foot of the stair, slip past the gatehouse bear" had stood plain
+  // under "Whitelake is still to be explored" (OR-12515).
+  private static past(c: AimCase, next?: string): Candidate | undefined {
+    return c.eligible.find(x => x.does === 'slip_past' && !!next && c.to(x) === next && !c.dark(x)
+      && !AimAnswer.risky(x));
   }
   // Its step back through a room been to: gold as any, and why, said (SiteRest.turned).
   private static back(c: AimCase, way: Candidate): Said | undefined {

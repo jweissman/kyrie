@@ -1,5 +1,6 @@
 import { type Call, DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter,
   Transitions } from 'kyr-lang';
+import { Crossing } from '../campaign/crossing';
 import { Nearby } from '../campaign/nearby';
 import type { CampaignView } from '../campaign-view';
 import { ProcessMemo } from './process-memo';
@@ -21,6 +22,15 @@ export class Keepers {
   // Whoever holds a way against those come to it from a place (barsFrom: a level's gate).
   static barring({ world: w }: At, place: string): string[] {
     return DeclaredReads.optional(w, 'barsFrom').filter(r => r.args[1] === place).map(r => r.args[0]!);
+  }
+  // Whoever holds a way from one place to another.
+  static across({ world: w }: At, here: string, to: string): string | undefined {
+    return DeclaredReads.optional(w, 'guards').find(r => w.test(ModuleWriter.call('connects', r.args[1]!, here, to))
+      && w.test(ModuleWriter.call('able', r.args[0]!)))?.args[0];
+  }
+  // Whether the company, where it stands, could go by whoever holds the way to a place, by craft and no fight.
+  static passed(campaign: Pick<CampaignView, 'offered'>, to: string): boolean {
+    return campaign.offered().some(o => o.schema === 'slip_past' && Crossing.whither(o) === to);
   }
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
