@@ -1,9 +1,10 @@
 import { Beginnings } from './beginnings';
-import type { CampaignView } from '../campaign-view'; import { Arrivals } from '../campaign/arrivals';
+import type { CampaignView } from '../campaign-view';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import type { Ways } from '../process';
+import { ToldWitness } from '../record';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
 import { CompanyRecall } from './company-recall';
@@ -215,7 +216,8 @@ export class CompanySenses {
   }
   // Whose coming a happening told was, where it was one's (Arrivals).
   static arrived({ world }: CampaignView, told: string): string | undefined {
-    return Arrivals.whose(world, told);
+    return !world.relates('arrival') ? undefined
+      : world.related('arrival').map(r => r.args[0]!).find(who => ToldWitness.coming(who) === told);
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
   static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }

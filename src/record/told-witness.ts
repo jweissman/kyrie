@@ -18,6 +18,8 @@ export class ToldWitness {
   static source(w: Witness): string { return /^(rule|observation):/.test(w) ? w.split('@')[0]! : w; }
   // What kind of witness a line's source is, and the act's own name of an act as it is commanded.
   static kind(source: string | undefined): string | undefined { return source?.split(':', 1)[0]; }
+  // What somebody's coming where the company stands is known by, told in their own words (Arrivals).
+  static coming(who: string): string { return `${who}__arrives`; }
   static act(action: string): Witness { return `act:${action.split('(')[0]!}`; }
   // What an event of the part's own record witnesses.
   static fight(e: CombatEvent): Witness[] {
