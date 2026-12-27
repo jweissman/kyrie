@@ -154,10 +154,10 @@ jobs:
         run: bun scripts/test-summary.ts junit.xml --title "The images" --none-skipped
   # On every push, the page itself: loaded in Chromium, a character made, and a conversation sat at the foot of the
   # page (frame-browser's 820 × 1180). The push lane has no browser in it, and on 13 November a bare process.env had
-  # stopped the game loading at all, which only the reference hour (evidence, not a gate) saw.
+  # stopped the game loading at all, which only the reference hour (evidence, not a gate) saw. And on demand, for a
+  # branch before it lands: on 26 December a batch whose page did not start had every other job to pass.
   boot:
     name: the page boots
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

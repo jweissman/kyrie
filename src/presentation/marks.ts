@@ -77,8 +77,12 @@ export class Marks {
   }
   // Into a site no company like this one has any business in (ExitRow.warded), naming nothing that is in there: a
   // danger, and asked before it is taken, as a fight that could be lost is.
-  static readonly ward: Mark = { kind: 'fight', danger: 'deadly', ask: true, brief: ChoiceList.chances.deadly,
-    said: 'By every sign, the first fights in there are more than you can take.' };
+  // Made as it is asked for: made as this file is read, it asked for the list of choices before that was there, and the
+  // page did not start.
+  static get ward(): Mark {
+    return { kind: 'fight', danger: 'deadly', ask: true, brief: ChoiceList.chances.deadly,
+      said: 'By every sign, the first fights in there are more than you can take.' };
+  }
   // A fight it begins, as the company reckons it: an attack on someone it could fight, or a challenge taken up. It is
   // asked again only when it could be lost, or could fell the one who plays (asks).
   private static fight(c: Choice, s: Section, here: Here, act?: Act): Mark | undefined {
