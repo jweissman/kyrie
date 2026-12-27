@@ -52,9 +52,11 @@ export class WaysOfAim {
   // world as it is from the place it was met at, whatever was done meanwhile (OR-11691): a strongroom that wanted
   // lockwork or a crowbar had been gone back to seven times, after a stone put on a heap, a word learnt on the road and
   // a night's camp, by a cleric with neither. Any other stands till enough has been done for it to lapse (LedAgain),
-  // and past that while there is still no going on from there.
+  // and past that while there is still no going on from there; one for an hour, till that comes (OR-12375: sent from
+  // the hall at seven to wait for noon, a company had heard the horn and been led all round the Ward till it was over).
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
+    if (was?.till !== undefined && was.till <= campaign.elapsed) { return undefined; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
     return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
   }

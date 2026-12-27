@@ -122,8 +122,8 @@ const den = town.replace('  Company party', `
   ${DeepSounds.beside({ id: 'goblins', room: 'pit', temperament: 'territorial' }, ['hall']).join('\n')}
   Company party`).replace('toward mound "Go down into the barrow."', 'toward dig "Find what is in the old workings."');
 describe('the gold hurt, what is left of a site past a fight that could fell the one who plays', () => {
-  const walked = async (hp: (most: number) => number) => {
-    const t = (await Tiny.start(den.replace('of 1 at yard', 'of 2 at yard'), { horizon: ['services', 'inhabitants', 'probing'],
+  const walked = async (hp: (most: number) => number, more = '') => {
+    const t = (await Tiny.start(den.replace('of 1 at yard', 'of 2 at yard').replace('Goal false.', `${more} Goal false.`), { horizon: ['services', 'inhabitants', 'probing'],
       party: [{ name: 'Sib', raceId: 'human', classId: 'mage' }, { name: 'Car', raceId: 'human', classId: 'warrior' }] }))
       .follow('delve');
     for (const to of ['track,t__mound', 'adit,t__mouth', 'drift,t__hall']) { await t.perform(`go(t__${to})`); }
@@ -151,6 +151,18 @@ describe('the gold hurt, what is left of a site past a fight that could fell the
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     await t.perform(t.gold[0]!.for!);
     expect(t.glance.need ?? []).not.toContain(AimHurt.braced);
+  }, 30000);
+  // Out in the town, nothing known to bear on another aim: the workings, set aside for their fight, were taken up again
+  // over a room not yet seen, and led back to the same fight (OR-12375: two hours' road, fowigono's warrior).
+  it('is no other work to take up while the page leads on to somewhere new', async () => {
+    const more = `Place smithy "the smithy" is room within town indoors. Passage smithy_door "the smithy door" is door between yard and smithy.
+      Entity slain: fact "The dragon is slain.". Objective dragon when true until knows(party, slain) "Slay it, beyond the march.".`;
+    const t = await walked(most => most, more);
+    for (const to of ['drift,t__mouth', 'adit,t__mound', 'track,t__yard']) { await t.perform(`go(t__${to})`); }
+    const rows = () => t.look().glance.acts.map(x => x.choice);
+    t.follow('dragon');
+    expect(rows()).toContain('exit:t__smithy');
+    expect(rows()).not.toContain('follow:t__delve');
   }, 30000);
   it('says the way at a risk whole, and leads out of the site for no hurt', async () => {
     const t = await walked(most => most);

@@ -7,6 +7,7 @@ import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { AimHurt } from './aim-hurt';
 import { AimStride } from './aim-stride';
+import { AimWaits } from './aim-waits';
 import { CompanyBed } from './company-bed';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -14,6 +15,7 @@ import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
 import { LedAgain } from './led-again';
+import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -81,7 +83,7 @@ export class AimMeanwhile {
   // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands.
   static nowhere({ campaign, screen, lead }: AimCase, told: Said): Said | undefined {
     const said = told.continuance?.said, other = said === AimAside.unfound && lead.source === 'here'
-      ? HeldLead.elsewhere(campaign, screen) : undefined;
+      ? HeldLead.elsewhere(campaign, screen, told.acts.some(a => this.goes(a))) : undefined;
     return other && said ? { ...told, ...this.taking(other, told, said) } : undefined;
   }
   private static taking(other: Promoted, told: Aimed, said: string): Said {
@@ -96,6 +98,31 @@ export class AimMeanwhile {
     const way = full ? undefined : this.untaken(aim);
     return way ? [...acts, way] : acts;
   }
+  // Its day or its hour still to come (AimWaits.hence), the way into a place it names is a way like any other never
+  // taken, though nothing is to be had for the aim there yet; and the time can be waited out, first where no row is but
+  // ways gone along; under the ground, the way toward the town is led first. At the head of the Stair over Ammerlin,
+  // seven days to the Hearing, the page had no row: the way down into the city was the aim's, and dropped with it
+  // (OR-12375).
+  static until(aim: AimCase, told: Said): Said {
+    const hence = AimWaits.hence(aim.campaign);
+    if (hence === undefined) { return { ...told, acts: this.passing(aim, told.acts) }; }
+    const on = told.acts.length >= Promotion.all || told.acts.some(a => this.goes(a));
+    const into = on ? undefined : this.leading(aim, c => !aim.exits.get(c.exit!)?.visited
+      && c.whys.some(w => LensKept.continuing.includes(w)));
+    const acts = into ? [...told.acts, Promotion.ledFor(into, 'unvisited')] : this.passing(aim, told.acts);
+    const gone = acts.every(a => this.back.has(a.why)), under = aim.screen.place.underground;
+    const up = gone && under ? WayPast.townward(aim.campaign, { ...aim.at, acts }) : [];
+    const wait = under && (up.length || !gone) ? [] : this.waited(aim, hence);
+    return { ...told, acts: up.length ? up : (gone ? [...wait, ...acts] : [...acts, ...wait]).slice(0, Promotion.all) };
+  }
+  // The longest wait that does not go past it.
+  private static waited({ open }: AimCase, hence: number): Promoted[] {
+    const waits = hence > this.day ? ['wait_for_light', 'wait_for_dark'] : hence >= this.hour ? ['wait_hour'] : ['wait'];
+    const wait = waits.flatMap(does => open.find(c => c.does === does && !c.barred) ?? [])[0];
+    return wait ? [Promotion.ledFor(wait, 'night')] : [];
+  }
+  private static readonly hour = 6;
+  private static readonly day = 24 * 6;
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
@@ -237,13 +264,14 @@ export class AimMeanwhile {
   }
   // Out of the charnel passage the ossuary had been left, the way to it no row of the four, and the company led home.
   // None past one here that can be answered otherwise than by a fight, and is not yet: the man with the black candle.
-  private static untaken({ campaign, screen, open }: AimCase): Promoted | undefined {
-    if (Guarded.parleys(campaign, screen.place.id)) { return undefined; }
-    const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    const way = open.find(c => !!c.exit && !c.barred && !!this.why(c)
-      && !Guarded.over(campaign, to.get(c.exit) ?? '')
-      && !c.marks.some(m => !!m.ask || AimAnswer.grave.includes(m.kind)));
+  private static untaken(aim: AimCase): Promoted | undefined {
+    const way = this.leading(aim, c => !!this.why(c));
     return way && Promotion.ledFor(way, this.why(way)!);
+  }
+  private static leading(aim: AimCase, such: (c: Candidate) => boolean): Candidate | undefined {
+    return Guarded.parleys(aim.campaign, aim.here) ? undefined : aim.open.find(c => !!c.exit && !c.barred && such(c)
+      && !Guarded.over(aim.campaign, aim.to(c) ?? '')
+      && !c.marks.some(m => !!m.ask || AimAnswer.grave.includes(m.kind)));
   }
   // Whether a row led goes on from here to something not yet seen, and could be come back by: feet first down the ore
   // pass, into what lay in wait at its foot, s4's mage and one hired hand were led first of the four, and died of it.

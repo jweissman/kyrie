@@ -47,6 +47,22 @@ export class AimWaits {
   // Nothing can end it before an hour of a later day, and nothing anyone does brings that sooner (OR-10722): the
   // Finding before the Council wants the Hearing open, at noon on the seventh day, and from the first the gold had led
   // to the empty hall and back again. On the day itself its place leads, to be there when it opens.
+  // How long until then, or until the hour that time alone brings its end (ahead); none where it waits for neither.
+  static hence(campaign: CampaignView): number | undefined {
+    const def = Undertakings.followed(campaign), at = def && this.hour(campaign, def);
+    return at !== undefined && at > campaign.elapsed ? at - campaign.elapsed : undefined;
+  }
+  // That hour, as a stop there is kept till it (LedAgain).
+  static till(campaign: CampaignView): { till?: number } {
+    const hence = this.hence(campaign);
+    return hence === undefined ? {} : { till: campaign.elapsed + hence };
+  }
+  // The hour its place opens, before the one that ends it: on the Hearing's own day the page had said to wait until
+  // two, which was when it would be over, and a company that had sat out the week for it was told that it never came.
+  private static hour(campaign: CampaignView, def: Objective): number | undefined {
+    const { opens, comes } = Processes.of(campaign, def).waitsOn;
+    return opens !== undefined && opens > campaign.elapsed ? opens : comes;
+  }
   private static day(campaign: CampaignView, def: Objective): string | undefined {
     const { opens } = Processes.of(campaign, def).waitsOn;
     return opens !== undefined && Undertakings.later(campaign, opens)
@@ -195,7 +211,7 @@ export class AimWaits {
   // toward the company itself only waits, by its author's word: where no day is to be reckoned, that it does.
   static readonly meanwhile = 'Your aim waits: there is nothing to do for it yet.';
   static ahead(campaign: CampaignView, def: Objective): string | undefined {
-    const { comes } = Processes.of(campaign, def).waitsOn;
+    const comes = this.hour(campaign, def);
     if (comes === undefined) { return this.only(campaign, def) ? this.meanwhile : undefined; }
     if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
     const [, hour] = FictionalTime.at(comes).split(', ');

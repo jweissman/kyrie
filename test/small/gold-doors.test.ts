@@ -39,4 +39,15 @@ describe('gold at the place an aim is about', () => {
     expect(t.where()).toBe('t__yard');
     expect(gold(t)).toEqual([expect.stringMatching(/crypt/)]);
   });
+  // Meggy found in her kitchen, with nothing yet to be done there, a supper toward her "by the square" had led to the
+  // square from every other door of the town, eight times in a morning (OR-12375, fowigono's warrior).
+  it('is on that place no more once the company has been to what the aim is about', async () => {
+    const t = await start(green.replace('Species zombie.', 'Species zombie. Peaceable.'));
+    await t.follow('crypt').play('To the general store');
+    expect(gold(t)).toEqual([expect.stringMatching(/churchyard/)]);
+    for (const way of ['store_door,t__green', 'gate,t__yard', 'stair,t__crypt', 'stair,t__yard', 'gate,t__green', 'store_door,t__store']) {
+      await t.perform(`go(t__${way})`);
+    }
+    expect([t.where(), gold(t)]).toEqual(['t__store', []]);
+  });
 });
