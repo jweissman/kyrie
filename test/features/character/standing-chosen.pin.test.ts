@@ -16,8 +16,8 @@ import making from '../../../data/origins/making.json';
 // direction-2026-11-29-standing.md; the feature map's standing-start). The engine asks it as a step of its own, in a
 // phase of its own, after who one is: four cards from the easiest, each by what it holds and owes in a line and the
 // reference's facts of it, taken by a hold. Unchosen, the life is a hero, today's start. The commoner sets out with a
-// dagger, not the calling's arms, and the life made says so. Both clients draw the step as they draw every step: nothing
-// of it is the page's.
+// dagger, not the calling's arms, and the life made says so. Both clients draw the step as they draw every step:
+// nothing of it is the page's.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'standing', names)],
