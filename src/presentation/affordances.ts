@@ -53,7 +53,7 @@ export interface Reading {
   // Who could join the company (see Companions); the places one way off where the company perceives someone who might
   // (see Perception).
   // sensed: each way along which someone who might join is perceived, with the words its row says of them.
-  companions?: Set<string>; sensed?: Map<string, string>;
+  companions?: ReadonlySet<string>; sensed?: Map<string, string>;
   // Someone who would go along, and where, while the aim followed's fight is beyond the company alone (Outmatched).
   help?: { who: string; at: string }; lairs?: Set<string>; // Guarded.lairs
   // The topics whose answer has the one asked willing to come along (Assert willing(them, …)), by choice id.

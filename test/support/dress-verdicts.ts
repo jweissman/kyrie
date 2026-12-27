@@ -105,7 +105,8 @@ export class DressVerdicts {
     both: ['came', 'sight', 'life', 'contents', 'changed', 'acts', 'back', 'spent', 'idle', 'aim', 'continuance', 'goal',
       'next', 'need', 'rail'],
     'engine: what the rows, their marks and the telling are made of': ['arrival', 'asks', 'ways', 'onward', 'sensed', 'aimed',
-      'following', 'pointed', 'lead', 'lenses', 'enclosed', 'leads', 'after', 'offer', 'why', 'grounds', 'legs', 'unjustified'],
+      'following', 'pointed', 'lead', 'lenses', 'enclosed', 'leads', 'after', 'offer', 'why', 'recourse', 'grounds',
+      'legs', 'unjustified'],
     'painted only: a likeness of who is here; the Spectrum says who (the setting\'s roll)': ['likenesses'],
     'painted only: the compass is the places lens; the Spectrum lists the ways as rows': ['compass'],
   });

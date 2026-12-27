@@ -9,6 +9,7 @@ import { appendFileSync } from 'node:fs';
 import { AimActing } from '../src/presentation/aim-acting';
 import { AimContinuity } from '../src/presentation/aim-continuity';
 import { AimLeading, type AimLead } from '../src/presentation/aim-lead';
+import { Outmatched } from '../src/presentation/outmatched';
 import { AimAside } from '../src/presentation/aim-aside';
 import { AimDemand } from '../src/presentation/aim-demand';
 import { Guarded } from '../src/presentation/guarded';
@@ -41,13 +42,13 @@ export class AimFrontierOracle {
     // The rows' reading had also been DoableJourneys.across over the afforded rows (gone with the switch).
     if (name === 'mapless') { return this.across(c, screen, at.lead) ? 'mapless' : undefined; }
     // As the glance had passed it: the page's help reading, where a row of the candidates leads to it.
-    return at.cands.some(x => x.whys.includes('help')) ? AimAside.reading(c, screen).help?.who : undefined;
+    return at.cands.some(x => x.whys.includes('help')) ? Outmatched.recourse(c, screen.place.id)?.hand?.who : undefined;
   }
   static world(name: string, c: Campaign, screen: Screen, at: Both): string | undefined {
     if (name === 'guard') { return this.worldGuard(c, screen, at); }
     if (name === 'demand') { return this.worldDemand(c, at); }
     if (name === 'mapless') { return AimAside.across(c, at.stand, at.lead) ? 'mapless' : undefined; }
-    return AimAside.help(c, at.stand, true)?.who;
+    return AimAside.helped(c, at.stand)?.hand?.who;
   }
   private static gilded(screen: Screen, at: Both): Screen['exits'][number] | undefined {
     const gold = at.acts.find(a => a.continues), way = gold && at.cands.find(x => x.choice === gold.choice)?.exit;

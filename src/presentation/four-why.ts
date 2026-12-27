@@ -1,6 +1,7 @@
 import { Promotion, type Candidate, type Situation } from './promotion';
 import { Obligations, type Weighed } from './obligations';
 import type { FourWhy, RowWhy, Why } from './glance-types';
+import type { Recourse } from '../process';
 
 // Why the four are the four (the architecture review the owner adopted, 3 December): for every row of the scene, led or
 // not, what it is owed (its duty, see Obligations), its best reason, and in words why it is led or why it is not, with
@@ -9,7 +10,8 @@ import type { FourWhy, RowWhy, Why } from './glance-types';
 //   said: "led: keeper", "spent: nothing new to give for now", "two talks were led", "no reason to lead it here".
 
 export class FourWhys {
-  static of(cands: Candidate[], s: Situation, four: { choice: string; label: string; whys?: Why[] }[]): FourWhy {
+  static of(cands: Candidate[], s: Situation, four: { choice: string; label: string; whys?: Why[] }[],
+    recourse?: Recourse): FourWhy {
     const { weighed, passed } = Promotion.weigh(cands, s), down = !!s.down;
     // The four as obligations weigh them, a row no candidate is (a thread followed) by its own reasons.
     const held = four.map(o => weighed.get(o.choice) ?? this.stub(o, cands));
@@ -20,14 +22,19 @@ export class FourWhys {
     const ranked = [...weighed.values()].sort((a, b) => a.rank - b.rank);
     const lost = Obligations.unmet(Obligations.duties(ranked, down), held, { all: Promotion.all, down });
     const conflict = Obligations.conflicts(lost, held, { down, ranked });
-    return { rows, ...conflict.length ? { conflict } : {} };
+    return { rows, ...conflict.length ? { conflict } : {}, ...recourse ? { recourse } : {} };
   }
   // The explanation in lines, as the runner prints it.
   static lines(why: FourWhy): string[] {
     const rows = [...why.rows.filter(r => r.led), ...why.rows.filter(r => !r.led)];
-    return [...rows.map(r => this.line(r)),
+    return [...why.recourse ? [this.asked(why.recourse)] : [], ...rows.map(r => this.line(r)),
       ...(why.conflict ?? []).map(c => `! ${c.label} [${c.duty}] owed a place and not led: ${c.said ? `${c.said}; ` : ''}`
         + `the four held ${c.held.map(h => `${h.choice} (${h.duty})`).join(', ')}`)];
+  }
+  // What the aim followed wants more hands for, and by which act on offer: the record's own words, for an author.
+  private static asked({ by, what, why, hand }: Recourse): string {
+    return `> the aim's ${by} ${what} [${why}] ${hand ? `ask ${hand.who}, at ${hand.at}${hand.act ? `: ${hand.act}` : ''}`
+      : 'nobody known of to ask along'}`;
   }
   private static line(r: RowWhy): string {
     return `${r.led ? '+' : '-'} ${r.label} [${r.duty}${r.why ? `: ${r.why}` : ''}] ${r.said}`

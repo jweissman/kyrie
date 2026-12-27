@@ -4,10 +4,12 @@
 // it taken away. Who is followed, which row leads, how a thing is worded and what is gold are the player's, never here.
 export { Acts } from './acts';
 export { Comings } from './comings';
+export { Companions } from './companions';
 export { ContestedOpening } from './contested-opening';
 export { Keepers } from './keepers';
 export { Processes } from './processes';
 export { Provocation } from './provocation';
+export { Recourses } from './recourses';
 export { RefusalReasons } from './refusal-reasons';
 export { Spells } from './spells';
 export { WayBars } from './way-bars';
@@ -16,6 +18,7 @@ export { Ways } from './ways';
 export type { ChainLink, ProcessChain } from './process-chain';
 export type { Asking } from './process-asks';
 export type { Coming } from './comings';
+export type { Acquainted, Hand, Recourse } from './recourses';
 export type { SpellCast } from './spells';
 export type { WayOpening } from './way-bars';
 export type { WayFind } from './way-finds';

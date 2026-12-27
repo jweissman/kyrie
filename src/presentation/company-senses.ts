@@ -49,12 +49,6 @@ export class CompanySenses {
     const w = campaign.world;
     return w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', fact));
   }
-  // Whether the company could pay what someone asks to join it (people.kyr's recruit: quantity(actor, gold) >= hire):
-  // one it cannot pay is not advertised until it can (Companions; OR-8851).
-  static affordable(w: World, actor: string, who: string): boolean {
-    if (!w.measures('hire')) { return true; }
-    return w.number(ModuleWriter.call('hire', who)) <= w.number(ModuleWriter.call('quantity', actor, 'gold'));
-  }
   // Whether a seller will not serve the company, as it knows, having met them (Cillian of Valestead, a crowbar on his
   // shelf and every page of his shop led to asking him of something else).
   static refused(campaign: CampaignView, seller: string): boolean {

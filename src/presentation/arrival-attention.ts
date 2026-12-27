@@ -3,7 +3,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { AimLeads } from './aim-leads';
-import { Companions } from './companions';
+import { Companions } from '../process';
 import { Deals } from './deals';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';

@@ -3032,6 +3032,7 @@
     "test/promises-played.test.ts": 5300,
     "test/small/forced-before-somebody.test.ts": 4700,
     "test/supper-led.test.ts": 6200,
-    "test/small/gold-makings.test.ts": 7500
+    "test/small/gold-makings.test.ts": 7500,
+    "test/small/one-recourse.test.ts": 2500
   }
 }

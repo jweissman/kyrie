@@ -1,52 +1,53 @@
 import type { CampaignView } from '../campaign-view';
-import { CompanySenses } from './company-senses';
-import { FullReading } from './full-reading';
-import { PresenterNode } from './presenter-graph';
+import { Membership } from '../campaign/membership';
 import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
+import { ProcessMemo } from './process-memo';
+
+// Somebody who might be asked, and when they could be, wherever the company stands.
+interface Asked { readonly who: string; readonly when: Predicate }
 
 // Who could join the company (the owner, 11 November: companionship its own facet, grounded in a real recruitment,
 // never in mere friendliness): someone willing to come now, or someone with something to be asked of them whose
 // answer makes them willing (the inn's traveller, "Ask whether she would come along"). Read from what the world would
 // do, never from a name or a role.
 export class Companions {
-  private static readonly making = new WeakMap<object, Operator[]>();
-  // Only those the company could pay to join it (CompanySenses.affordable; OR-8851: on pufopude a would-be companion
+  // Only those the company could pay to join it (affordable; OR-8851: on pufopude a would-be companion
   // had been marked as one who might join, and no row asked them, the company short of their price). And no one, while
   // it is as many as it can be (OR-10900): on owner10 the gold had gone to and fro between the aim and a man at the inn
   // who would have come, and whom a company of four could not ask.
-  static possible(campaign: CampaignView): Set<string> {
-    const actor = campaign.playerActor, world = campaign.world;
-    if (!actor || FullReading.full(campaign) || !world.relates('willing')) { return new Set(); }
-    return this.seen.of(world, actor);
-  }
   // An unrelated turn leaves the answer alone. A changed price, purse, roster or condition of asking can change it.
-  private static readonly seen = new PresenterNode<string, Set<string>>('companions', {
-    read: Companions.read,
-  });
+  static possible(campaign: Pick<CampaignView, 'module' | 'world' | 'playerActor' | 'partyIds'>): ReadonlySet<string> {
+    const actor = campaign.playerActor, { world, partyIds } = campaign;
+    if (!actor || partyIds.length >= Membership.most || !world.relates('willing')) { return new Set(); }
+    return ProcessMemo.carried(campaign, `companions|${actor}`, () => this.read(world, actor));
+  }
+  // What one asks for joining, where anybody does.
+  static hire(world: World, who: string): number {
+    return world.relates('willing') && world.measures('hire') ? world.number(ModuleWriter.call('hire', who)) : 0;
+  }
+  static purse(world: World, actor: string): number {
+    return world.measures('quantity') ? world.number(ModuleWriter.call('quantity', actor, 'gold')) : 0;
+  }
+  // Whether the company could pay one who would join it for their hire.
+  private static affordable(world: World, actor: string, who: string): boolean {
+    return !world.measures('hire') || this.hire(world, who) <= this.purse(world, actor);
+  }
   private static read(world: World, actor: string): Set<string> {
     const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
     // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now,
     // for the answer sets the terms.
     const willing = world.related('willing').filter(r => r.args[1] === actor).map(r => r.args[0]!)
-      .filter(w => CompanySenses.affordable(world, actor, w));
-    const asked = Companions.speakers(world).filter(o => Companions.askable(world, o, actor)).map(o => o.speaker!);
+      .filter(w => this.affordable(world, actor, w));
+    const asked = this.asked(world).filter(a => this.askable(world, a, actor)).map(a => a.who);
     return new Set([...willing, ...asked].filter(w => !ours.has(w) && world.test(ModuleWriter.call('able', w))));
   }
   // Whether such a topic could be asked now, were the company where they are: its author's condition, and not said
   // already (the aspect-truth spec, 19 November: a traveller whose asking was barred, "when false", had lit the way
   // to her as someone who might join, and nothing there could be done to have her).
-  private static askable(world: World, o: Operator, actor: string): boolean {
-    const site = world.one('at', o.speaker!);
-    return !!site && world.test(this.apart(o.requires), { actor, site });
+  private static askable(world: World, { who, when }: Asked, actor: string): boolean {
+    const site = world.one('at', who);
+    return !!site && world.test(when, { actor, site });
   }
-  // The same condition made once for each condition, so that the world's readings of a condition, each kept by the
-  // condition itself (QueryModes), are kept for it: made afresh at each frame, each was worked out again.
-  private static apart(p: Predicate): Predicate {
-    let made = this.parted.get(p);
-    if (!made) { made = this.there(p); this.parted.set(p, made); }
-    return made;
-  }
-  private static readonly parted = new WeakMap<Predicate, Predicate>();
   // A topic's condition, the company's being there aside (at(actor, site), or the place named: at(actor, granary)).
   private static there(p: Predicate): Predicate {
     if (p.kind === 'call') {
@@ -60,13 +61,17 @@ export class Companions {
   static enlists(o: Pick<Operator, 'resolve' | 'speaker'>): boolean {
     return o.resolve?.name === 'enlist' && o.resolve.args[0] === o.speaker;
   }
-  // Those with a topic whose answer makes them willing (Assert willing(them, …)), by the module's own actions.
-  private static speakers(world: World): Operator[] {
-    const module = world.module, kept = this.making.get(module);
-    if (kept) { return kept; }
-    const made = module.actions.filter(o => o.speaker && ((o.topic && o.success.some(c => c.kind === 'assert'
-      && c.call.name === 'willing' && c.call.args[0] === o.speaker)) || this.enlists(o)));
-    this.making.set(module, made);
-    return made;
+  // Whether what is said to somebody makes them willing to join (Assert willing(them, …)).
+  static persuades(o: Pick<Operator, 'success' | 'speaker'>): boolean {
+    return !!o.speaker && (o.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'willing'
+      && c.call.args[0] === o.speaker);
+  }
+  // Those with a topic whose answer makes them willing, by the module's own actions, each condition made once for the
+  // module, so that the world's readings of it, each kept by the condition itself (QueryModes), are kept for it: made
+  // afresh at each frame, each was worked out again.
+  private static asked({ module }: World): readonly Asked[] {
+    return ProcessMemo.of(module, 'who might be asked to join', () => module.actions
+      .filter(o => o.speaker && ((o.topic && this.persuades(o)) || this.enlists(o)))
+      .map(o => ({ who: o.speaker!, when: this.there(o.requires) })));
   }
 }

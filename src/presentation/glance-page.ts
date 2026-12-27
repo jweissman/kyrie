@@ -1,7 +1,8 @@
+import type { Recourse } from '../process';
+import { Outmatched } from './outmatched';
 import type { CampaignView } from '../campaign-view';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
-import { AimLeading } from './aim-lead';
 import { Attending } from './attending';
 import { CompanyRecall } from './company-recall';
 import { GlanceLeads, type Leads } from './glance-leads';
@@ -56,11 +57,11 @@ export class GlancePage {
     return this.once('s', () => GlanceSituation.of(this.screen, this.scene, this.reading.needs,
       AimCare.dying(this.campaign, this.screen)));
   }
-  // Help at hand for the aim followed, as the world has it (AimAside.help, OR-8741), never by whether a row leads
-  // to it.
-  get helped(): boolean {
-    return this.once('helped', () => !!AimAside.help(this.campaign, AimLeading.stand(this.campaign, this.screen), true));
-  }
+  // What stands in the way of the aim followed that more hands would get past, and who is to be asked (Recourses):
+  // the one record of it that the rows, the gold, the need, the reasons and the frame are all given.
+  get recourse(): Recourse | undefined { return Outmatched.recourse(this.campaign, this.here); }
+  // Help at hand for it, as the world has it (OR-8741), never by whether a row leads to it.
+  get helped(): boolean { return !!AimAside.helped(this.campaign, { here: this.here }); }
   // What stands beside the aim here, whose rows are not the aim's.
   get aside(): ReturnType<typeof AimAside.of> {
     return this.once('aside', () => AimAside.of(this.campaign, this.screen, this.helped));

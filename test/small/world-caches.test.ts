@@ -7,7 +7,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import { Telling } from '../../src/presentation/telling';
 import { Outcome } from '../../src/presentation/outcome';
 import { Shut } from '../../src/presentation/shut';
-import { Companions } from '../../src/presentation/companions';
+import { Companions } from '../../src/process';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { CampaignReading } from '../../src/presentation/campaign-reading';
 

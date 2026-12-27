@@ -61,11 +61,10 @@ export class AimNeeds {
   }
   // An aim set aside while it waited, and waiting no longer, taken up again first (AimAgain).
   static again(c: AimCase): Answer | undefined { return AimAgain.led(c); }
-  // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
-  // keeper met with someone to go along, a way from here or at a known journey's end). The aim's next step is then the
-  // help: the way to whoever would go along, or the talk with them, drawn in the aim's gold, and said (the owner's
-  // play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the stair drawn plain, and its
-  // successor was nowhere; OR-7350).
+  // Help at hand leads first, as the world has it (the lead's ruling on OR-8741; the runtime's record: Recourses). The
+  // aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
+  // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the
+  // stair drawn plain, and its successor was nowhere; OR-7350).
   static help(c: AimCase): Answer | undefined {
     const help = c.stand.help;
     if (!help) { return undefined; }
@@ -79,7 +78,7 @@ export class AimNeeds {
       ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
     // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
-    const way = AimMeanwhile.to(c, help);
+    const way = AimMeanwhile.to(c, help.hand);
     return way ? { ...told, ...AimMeanwhile.sent(c, told, way, said) } : told;
   }
   private static helper(c: AimCase): Promoted | undefined {

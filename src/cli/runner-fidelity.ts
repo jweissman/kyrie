@@ -4,7 +4,7 @@ import { ActAnswers, type ActAnswer, type AnswersAt } from '../campaign/act-answ
 import type { CampaignEvent } from '../record/command-event';
 import { PresentationResources } from '../ports/presentation-resources';
 import { AtlasRead } from '../presentation/atlas-read';
-import { Companions } from '../presentation/companions';
+import { Companions } from '../process';
 import { VisitedPlaces } from '../presentation/visited-places';
 import { KnownWays } from '../presentation/known-ways';
 import { Presses, type Pressed } from '../presentation/presses';

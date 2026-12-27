@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { ModuleWriter } from 'kyr-lang';
-import { Outmatched } from '../src/presentation/outmatched';
+import { Companions } from '../src/process';
 import { Pursuit } from '../src/session/pursuit';
 import { Glanced } from './support/glanced';
 
@@ -23,8 +23,8 @@ class Crypt {
       { kind: 'assert', call: ModuleWriter.call(`${id('_u_dead_job').replace(/_u_dead_job$/, '_u_given')}`, id('_u_dead_job')) }]));
     // Someone taken along: alone, the dead could end the one who plays, and the page leads to someone to take first
     // (OR-412), which is not what this spec is of.
-    const help = Outmatched.help(c)!;
-    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', help, 'party') }]));
+    const [help] = Companions.possible(c);
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('travelsWith', help!, 'party') }]));
     Pursuit.follow(c, c.module.objectives!.find(o => o.id.endsWith('_u_dead_job_aim'))!.id);
     return { s, c, id };
   }

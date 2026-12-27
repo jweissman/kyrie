@@ -1,7 +1,6 @@
 import { Counted } from '../counted';
 import type { CampaignView } from '../campaign-view';
 import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
-import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Continuance } from './aim-answer';
@@ -28,7 +27,7 @@ import { WaysRound } from './ways-round';
 import { AimDemand } from './aim-demand';
 import { AimHurt } from './aim-hurt';
 import { AimStand, type Standing } from './aim-stand'; import { WaysOfAim } from './ways-of-aim';
-import { Processes } from '../process'; import { FictionalTime } from '../time';
+import { Processes, type Recourse } from '../process'; import { FictionalTime } from '../time';
 
 type Waited = NonNullable<NonNullable<CampaignView['following']>['waited']>[string];
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
@@ -159,7 +158,9 @@ export class AimAside {
   // frontier says it (AimContinuity).
   static stands(campaign: CampaignView, stand: Stand): string | undefined {
     const lead = AimLeading.of(campaign, stand);
-    return !lead?.next[0] || this.help(campaign, stand) ? undefined : this.against(campaign, stand, lead);
+    const { by, hand } = Outmatched.recourse(campaign, stand.here) ?? {};
+    const asked = !!hand && by !== 'keeper' && (hand.at === stand.here || !!hand.by);
+    return !lead?.next[0] || asked ? undefined : this.against(campaign, stand, lead);
   }
   // The same whatever help there is, reckoned from one place wherever the company stands; or the way on of its site
   // held (held): what an aim set aside is kept by, asked again of the company as it is (AimAgain).
@@ -252,7 +253,7 @@ export class AimAside {
       case 'within': return this.within(campaign, stand, lead);
       case 'braces': return this.braces(campaign, stand, lead);
       case 'deeper': return this.deeper(campaign, stand, lead);
-      default: return this.help(campaign, stand, true);
+      default: return this.helped(campaign, stand);
     }
   }
   private static world(campaign: CampaignView) { return campaign.world; }
@@ -292,28 +293,11 @@ export class AimAside {
     return (at.length > 0 && at.every(id => KnownWays.unmapped(campaign, stand.here, [id])))
       || KnownWays.unmapped(campaign, stand.here, by);
   }
-  // Help to be had for the aim followed (Outmatched.needed), where a known way reaches them. Or, near (the lead's
-  // ruling on OR-8741, 19 December), help at hand as the rows draw it: its fight beyond the company, or a keeper met
-  // barring its way with someone who would go along (reading), here, one way from here (the first place of the known
-  // way theirs, or holding them), or at a known journey's end (Itineraries.destinations: travel to the taproom).
-  static help(campaign: CampaignView, stand: Stand, near = false): { who: string; at: string } | undefined {
-    // Read once for each of the player's revisions (PlayerRevision.reading), aim followed and place (the glance and
-    // AimContinuity both ask it: glance-kite).
-    const key = `aim help|${Undertakings.followed(campaign)?.id ?? ''}|${stand.here}|${near}`;
-    return PlayerRevision.of(campaign).reading(key, () => this.helping(campaign, stand, near));
-  }
-  private static helping(campaign: CampaignView, stand: Stand, near: boolean): { who: string; at: string } | undefined {
-    const here = stand.here, needed = Outmatched.needed(campaign, here).help;
-    if (!near) {
-      return needed && (needed.at === here || KnownWays.first(campaign, here, id => id === needed.at))
-        ? needed : undefined;
-    }
-    const help = needed ?? (this.of(campaign, { place: { id: here } }, false) && Outmatched.helper(campaign));
-    if (!help || help.at === here) { return help || undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const first = KnownWays.first(campaign, here, id => id === help.at);
-    const step = !!first && Spatial.ancestry(byId, help.at).some(e => e.id === first);
-    return step || Itineraries.destinations(campaign).some(d => d.id === help.at) ? help : undefined;
+  // Help at hand for the aim followed (the lead's ruling on OR-8741, 19 December): what stands in its way that more
+  // hands would get past, and whoever is to be asked, here, a way from here, or at a journey's end (Recourses).
+  static helped(campaign: CampaignView, stand: Pick<Stand, 'here'>): Recourse | undefined {
+    const at = Outmatched.recourse(campaign, stand.here);
+    return at?.hand?.near ? at : undefined;
   }
   // The aim's place shut to the company from here (Shut), unread, or a keeper beyond the company there: not where
   // the bar itself is the step, or the means.
@@ -384,13 +368,6 @@ export class AimAside {
       const lead = Undertakings.followed(campaign) && AimLeading.at(campaign, screen);
       return !!lead && this.standing(campaign, screen, lead).braces;
     });
-  }
-  static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
-    const out = Outmatched.reading(campaign, screen);
-    if (out.help) { return out; }
-    // Where the company knows them to be (Outmatched.helper: OR-881).
-    const help = this.of(campaign, screen, false) && Outmatched.helper(campaign);
-    return help ? { help } : {};
   }
   // A candidate with the set-aside aim's reasons taken off it, and no reason at all to go into the keeper's room
   // (the son at Windtower's door had been led in again by the door itself, a way not yet tired of). Nor to set out for

@@ -3,8 +3,7 @@ import { PresentationResources } from '../ports/presentation-resources';
 import type { Screen } from './screen-types';
 import type { Aspect, Sensed } from './glance-types';
 import { AtlasRead } from './atlas-read';
-import { Companions } from './companions';
-import { Ways } from '../process';
+import { Companions, Ways } from '../process';
 import { CompanySenses } from './company-senses';
 
 // What a company perceives beyond where it stands, apart from what it can do here (the owner, 11 November: perception
