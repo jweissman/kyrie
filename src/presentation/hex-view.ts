@@ -127,11 +127,12 @@ export class HexView {
   }
   private static lay(m: Module, hex: string, all: PlaceGraph): Laid | undefined {
     const byId = EntityIndex.of(m.entities).byId, of = new Map<string, string>();
-    const deep = new Set<string>();
-    for (const p of all.places.filter(x => HexBoundary.hex(m, x.id) === hex)) {
-      const as = this.as(byId, p.id);
+    const deep = new Set<string>(), rooms = all.places.filter(x => HexBoundary.hex(m, x.id) === hex);
+    const apart = this.apart(byId, rooms, all.ways);
+    for (const p of rooms) {
+      const as = apart.has(p.id) ? p.id : this.as(byId, p.id);
       of.set(p.id, as);
-      if (p.depth > 0 && as !== p.id) { deep.add(as); }
+      if (p.depth > 0 && (as !== p.id || apart.has(as))) { deep.add(as); }
     }
     const places = [...new Set(of.values())].sort();
     const entry = places.find(p => byId.get(p)?.space?.kind === 'settlement') ?? places.find(p => LandModel.tract.test(p));
@@ -152,6 +153,20 @@ export class HexView {
       for (const w of drawn) { if (w.a === p) { places.add(w.b); } else if (w.b === p) { places.add(w.a); } }
     }
     return { places, ways: drawn.filter(w => places.has(w.a)) };
+  }
+  // The rooms of a town that no other room of it opens on, come to from outside it: drawn as themselves. The stair
+  // under the fallen stones, an hour and forty minutes from the town it is written in, had been drawn as the town, and
+  // a company standing over it was told that its aim was there (careful-reader-v3-13, P102; OR-12766).
+  private static apart(byId: Map<string, Entity>, rooms: PlaceGraph['places'], ways: PlaceGraph['ways']) {
+    const town = new Map(rooms.map(p => [p.id, this.town(Spatial.ancestry(byId, p.id))]));
+    const within = new Set(ways.flatMap(w => town.get(w.a) && town.get(w.a) === town.get(w.b) ? [w.a, w.b] : []));
+    const towns = new Set([...within].map(id => town.get(id)!));
+    return new Set(ways.flatMap(w => [w.a, w.b])
+      .filter(id => !within.has(id) && towns.has(town.get(id) ?? '') && town.get(id) !== id));
+  }
+  // The town a place is a room of, in no site of its own there.
+  private static town(line: readonly Entity[]): string | undefined {
+    return line.some(e => e.space!.kind === 'site') ? undefined : line.find(e => e.space!.kind === 'settlement')?.id;
   }
   // The place a room is drawn as: an open place of a site, itself; any other of a site's, the site; a town's, the town.
   private static as(byId: Map<string, Entity>, id: string): string {
