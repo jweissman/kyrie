@@ -129,12 +129,12 @@ export class HeldLead {
     const row = aim && HeldActs.follow({ ...screen, aims: [aim] });
     return row && { ...row, weighs: true };
   }
-  // Those held besides the one followed; never one taken up, shown to go no further, and passed over for another with
-  // nothing happened since (OR-12420). The gate of a keep shut for the night, kite's cleric was offered in
+  // Those held besides the one followed; never one taken up here, shown to go no further, and passed over for another
+  // with nothing happened since (OR-12420). The gate of a keep shut for the night, kite's cleric was offered in
   // its chapel to resolve on a strongroom in one country, then on a castle in another, then on the strongroom again.
-  private static others(campaign: CampaignView, { aims = [] }: Screen): Aims {
+  private static others(campaign: CampaignView, { aims = [], place }: Screen): Aims {
     const led = LedAgain.of(campaign);
-    return aims.filter(a => !a.followed && !led.ended(a.id));
+    return aims.filter(a => !a.followed && !led.ended(place.id, a.id));
   }
   // Whether it goes to someone the company knows no place of, from inside a site that the aim that waits leads out of
   // too: what stands on the way out is on the way to them. Colin Brook on her shoulder and the gate-fishers over the
