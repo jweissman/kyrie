@@ -264,6 +264,7 @@
 >> left: the burners left the woods
 >> lamp: My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.
 >> monster: boar
+>> grave: a hearth ringed with stones
 >> lair: the holly
 >> brink: the edge of the holly
 >> within: in
@@ -400,6 +401,9 @@
     Says "'The {monster},' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at {brink} and could not go {within} alone.'".
     On discuss { Assert knows(actor, {t}_tr_story3). }
   }
+  // Come where the friend lies, with the one who told of him, before the beast is down: the place had held no such
+  // hearth, and the traveller had said nothing (OR-12605).
+  Rule {t}_tr_by_grave when travelsWith({t}_traveller, party) and at(party, {t}_wood_burners) and knows(party, {t}_tr_story2) and joinedAs(?m, {t}_traveller) and awake(?m) and able({t}_wood_boar) once says "{{t}_traveller} stops by {grave}. 'I owe him the {monster},' says {{t}_traveller}." said by {t}_traveller { }
   // The turn: what the traveller means to do with the beast dead, by whether the company has been below the stones.
   Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
     Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows {ground}. Next time we are by its fire, I stay.'".
@@ -542,6 +546,7 @@
 >> left: the salt-boilers left the cove
 >> lamp: My father left his lamp under the bench in the salt-boilers' hut. There's an eye cut on the stone, he said, shut.
 >> monster: conger
+>> grave: the cairn above the tideline
 >> lair: the pool
 >> brink: the edge of the pool
 >> within: down
@@ -765,6 +770,7 @@
 >> left: the reed-cutters left the staithe
 >> lamp: My father left his lamp under the bench in the cutters' hut. There's an eye cut on the stone out there, he said, shut.
 >> monster: pike
+>> grave: the post at the end of the staithe
 >> lair: the mere
 >> brink: the edge of the mere
 >> within: in
@@ -990,6 +996,7 @@
 >> left: the quarrymen left the quarry
 >> lamp: My father left his lamp under the bench in the quarry hut. There's a spiral cut on the stone up there, he said, winding in.
 >> monster: bear
+>> grave: the cairn on the quarry floor
 >> lair: the crag
 >> brink: the mouth of the cave
 >> within: in

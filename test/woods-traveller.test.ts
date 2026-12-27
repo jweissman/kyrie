@@ -13,7 +13,7 @@ import { Tiny } from './support/tiny';
 // apart.
 class Woods {
   static readonly template = KyrTemplates.parse(readFileSync('data/generation/town/woods.kyrt', 'utf8'));
-  static async start() {
+  static async start(boar = 'Entity oak_wood_boar: group "the old boar".') {
     const values = { t: 'oak', town: 'Oakhythe', w: 'stair', ...RegionWoods.said(RegionWoods.ride) };
     const lines = this.template.sections.filter(s => ['tale', 'companion'].includes(s.group))
       .flatMap(s => KyrTemplates.fill(s.lines, values));
@@ -27,7 +27,7 @@ class Woods {
       Passage door "the door" between oak_taproom and oak_green. Passage path "the path" between oak_green and oak_wood_wallow.
       Passage track "the track" between oak_wood_wallow and oak_wood_burners.
       Passage steps "the steps" between oak_wood_burners and stair.
-      Entity oak_wood_boar: group "the old boar".
+      ${boar}
       Company party "You" of 1 at oak_taproom.
       Person oak_traveller "Thea" at oak_taproom { Ancestry human. Class warrior. Peaceable. Pronouns she. }
       Initially Assert willing(oak_traveller, party). Initially Set hire(oak_traveller) to 0.
@@ -64,6 +64,23 @@ describe('the reference town\'s traveller', () => {
     expect(Woods.holds(t, 'p__oak_tr_settled')).toBe(true);
     expect(t.where('p__oak_traveller')).toBe('p__oak_taproom');
   }, 60000);
+
+  // The clearing had held no such hearth, and she had said nothing there (the blind returner of 27 December, P57 and
+  // P221 to P228; OR-12605).
+  it('stops where the friend lies, come there while the boar lives, and says what is owed him, once', async () => {
+    const t = await Woods.start('Person oak_wood_boar "the old boar" at elsewhere { Species boar. Peaceable. }');
+    const there = async () => {
+      const from = t.journey.taken.length;
+      await t.play('>p__oak_wood_burners');
+      return t.journey.taken.slice(from).map(x => x.told ?? '').join(' ');
+    };
+    await t.play('Ask Thea to join', 'Ask Thea about the old woods');
+    expect(await there()).not.toContain('Thea stops');
+    await t.play('>p__oak_wood_wallow', 'Ask Thea where the friend lies');
+    expect(await there()).toContain('Thea stops by a hearth ringed with stones. \'I owe him the boar,\' says Thea.');
+    await t.play('>p__oak_wood_wallow');
+    expect(await there()).not.toContain('Thea stops');
+  });
 
   it('not having been below, takes the road from the green, unless asked to stay', async () => {
     for (const stay of [false, true]) {
