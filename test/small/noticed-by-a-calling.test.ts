@@ -40,7 +40,8 @@ describe('what a calling notices', () => {
   it('is told back as done, as each calling\'s own way past a band is', async () => {
     const t = await Noticed.start(houses, 'mage', 's0', ['roles', 'inhabitants']);
     const { entities } = t.session.campaign.module;
-    const acts = entities.filter(e => ['callingeye', 'bandart'].includes(e.type)).map(e => e.name);
+    const acts = entities.filter(e => ['callingeye', 'bandart'].includes(e.type))
+      .map(e => e.type === 'bandart' ? e.name : `Tell Levan ${e.name}`);
     expect(acts.length).toBeGreaterThan(12);
     expect(acts.filter(act => !Words.echo(act).startsWith('You '))).toEqual([]);
   });
@@ -63,7 +64,9 @@ describe('what a calling notices', () => {
     await t.perform('wait');
     expect([Noticed.holds(t, 'artRead', 't__gang', 'party'), Noticed.told(t).includes('droppings')]).toEqual([false, false]);
   });
-  it('is one thing wrong in one kind of house, shown to its keeper for what that house gives', async () => {
+  // Each row says what is wrong, never of a thing nobody has been told of: "Point out the bad hides to Ziven"
+  // (careful-reader-v3-13, P59; OR-12765).
+  it('is one thing wrong in one kind of house, told to its keeper for what that house gives', async () => {
     const said: Record<string, string> = {};
     for (const classId of ['warrior', 'thief', 'mage', 'ranger', 'cleric', 'monk']) {
       const t = await Noticed.start(houses, classId, 's0', ['roles']);
@@ -81,8 +84,8 @@ describe('what a calling notices', () => {
         await Noticed.go(t, 'lane');
       }
     }
-    expect(said).toEqual({ warrior: 'inn: Show the rotten door-bar to Finnan', thief: 'inn: Show the scratched lock to Finnan',
-      mage: 'shop: Point out the wrong jar to Wat', ranger: 'shop: Point out the bad hides to Wat',
-      cleric: 'shrine: Trim the smoking lamp with Mel', monk: 'shrine: Set right the hip of Mel' });
+    expect(said).toEqual({ warrior: 'inn: Tell Finnan the door-bar is rotten', thief: 'inn: Tell Finnan the lock has been picked at',
+      mage: 'shop: Tell Wat a jar is marked wrong', ranger: 'shop: Tell Wat the hides have gone bad',
+      cleric: 'shrine: Tell Mel the lamp is smoking', monk: 'shrine: Tell Mel you can set that hip right' });
   }, 20000);
 });
