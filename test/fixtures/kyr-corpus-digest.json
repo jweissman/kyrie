@@ -4158,8 +4158,8 @@
    "made": "2h4kdn9rw6c3g"
   },
   "data/rules/canon.kyr": {
-   "text": "3gxamdbf6kpgw",
-   "made": "33qbdlry9mxxv"
+   "text": "tp5gx470v1px",
+   "made": "1oz8ri02qkefy"
   },
   "data/rules/care.kyr": {
    "text": "324yvofgdx0fh",
@@ -4170,8 +4170,8 @@
    "made": "1fmdfre2ynk1s"
   },
   "data/rules/core.kyr": {
-   "text": "kap85ub2eaa7",
-   "made": "2lemub1ttzzhi"
+   "text": "1lz9acu8bsflq",
+   "made": "y7j3jytw5es9"
   },
   "data/rules/devotion.kyr": {
    "text": "38ei0h3do6fjr",
@@ -4226,8 +4226,8 @@
    "made": "1oz9mb30d75if"
   },
   "data/rules/needs.kyr": {
-   "text": "2xsst187gufny",
-   "made": "27kyce2ved14g"
+   "text": "2mlqj91hxcf6h",
+   "made": "2dperl8v9l8tu"
   },
   "data/rules/passages.kyr": {
    "text": "2qyedjzvapoun",
@@ -4242,8 +4242,8 @@
    "made": "xm4gb0p9w26a"
   },
   "data/rules/roles.kyr": {
-   "text": "1bi2zvslcvhzt",
-   "made": "1craos42vqh8w"
+   "text": "acer4st7a86s",
+   "made": "y0n9vcc14fua"
   },
   "data/rules/services.kyr": {
    "text": "3r123c7j51i3e",
@@ -4484,22 +4484,6 @@
   "data/standing/prince/prince.kyr": {
    "text": "mieh7hndjg3y",
    "made": "1fsh5lc2r8wcz"
-  },
-  "data/catalog/abilities.json#/abilities/astral_projection/effect": {
-   "text": "3cjwxsogk9n66",
-   "made": "yg61eglx66w2"
-  },
-  "data/catalog/abilities.json#/abilities/teleport/effect": {
-   "text": "3cjwxsogk9n66",
-   "made": "1im3f71gmct29"
-  },
-  "data/catalog/abilities.json#/abilities/shadow_walk/effect": {
-   "text": "3cjwxsogk9n66",
-   "made": "1iz6a4sii4ieg"
-  },
-  "data/catalog/abilities.json#/abilities/planar_gate/effect": {
-   "text": "3cjwxsogk9n66",
-   "made": "1y65netfd4sya"
   },
   "data/catalog/abilities.json#/abilities/greater_teleport/effect": {
    "text": "3cjwxsogk9n66",
@@ -4860,22 +4844,6 @@
   "data/catalog/items/gear.json#/items/torch/use": {
    "text": "3j8mxdux6fv6q",
    "made": "39q6cvss3j81s"
-  },
-  "data/catalog/items/implements.generated.json#/items/wand_of_magic_circle_evil/use": {
-   "text": "fw1zyf9dn44u",
-   "made": "i2ck81f39hz0"
-  },
-  "data/catalog/items/implements.generated.json#/items/wand_of_magic_circle_good/use": {
-   "text": "2k9wnmy4r0c4k",
-   "made": "2l51eqyejgxf"
-  },
-  "data/catalog/items/implements.generated.json#/items/wand_of_magic_circle_law/use": {
-   "text": "19ekiiyo8fvey",
-   "made": "24m8iitqvr4h3"
-  },
-  "data/catalog/items/implements.generated.json#/items/wand_of_magic_circle_chaos/use": {
-   "text": "1jike6vikhe40",
-   "made": "2tya0tbv9qraf"
   },
   "data/catalog/items/implements.generated.json#/items/wand_of_ice_storm/use": {
    "text": "17caxzq5vx64z",
