@@ -172,7 +172,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Increase regard(mumchance) by 1. }
   }
   Topic mum_past with mumchance "Ask Mumchance where he learned to fall" when true once {
-    Says "'My father was a fencing-master,' says Mumchance. 'Augustin Fell, of the Salle Fell in Dunmere. He meant me for the sword. He taught me that the whole art of the sword is making the other fellow sure you are somewhere you are not.' Then I saw a clown fall down a flight of stairs at the Midsummer Fair, all twelve, and get up, and look at the stairs as if they had insulted his mother. And I thought: that is the same art, done better. I ran off with the circus the next morning. My father never forgave me, and he came to see me every year, at the back, where he thought I couldn't see.'".
+    Says "'My father was a fencing-master,' says Mumchance. 'Augustin Fell, of the Salle Fell in Dunmere. He meant me for the sword. He taught me that the whole art of the sword is making the other fellow sure you are somewhere you are not. Then I saw a clown fall down a flight of stairs at the Midsummer Fair, all twelve, and get up, and look at the stairs as if they had insulted his mother. And I thought: that is the same art, done better. I ran off with the circus the next morning. My father never forgave me, and he came to see me every year, at the back, where he thought I couldn't see.'".
     On discuss { Assert knows(actor, gentle_art_heard). Increase regard(mumchance) by 1. }
   }
   Entity gentle_art_heard: fact "Mumchance, the old clown, was a fencing-master's son: he holds that clowning and fencing are the same art, making the other fellow sure you are somewhere you are not.".
@@ -256,7 +256,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert knows(actor, hench_court). }
   }
   Topic hench_progress with hench "Ask Hench whether the old courts ever went travelling" when knows(actor, hench_court) once {
-    Says "'The old kings did nothing else,' says Hench. 'The Household of the Progress: the whole court on the roads from spring to Michaelmas, a crowned wheel on every wagon, and the Menagerie Royal behind it all in cages. They went round, my dear, exactly as we go round, only with archbishops instead of Quinceys. The last Progress was three hundred years ago. The Household still exists, on paper, in a house near the sea, with a Steward and no wagons.' I have sometimes thought the Colonel was born three hundred years too late, and on the wrong side of the wheel.'".
+    Says "'The old kings did nothing else,' says Hench. 'The Household of the Progress: the whole court on the roads from spring to Michaelmas, a crowned wheel on every wagon, and the Menagerie Royal behind it all in cages. They went round, my dear, exactly as we go round, only with archbishops instead of Quinceys. The last Progress was three hundred years ago. The Household still exists, on paper, in a house near the sea, with a Steward and no wagons. I have sometimes thought the Colonel was born three hundred years too late, and on the wrong side of the wheel.'".
     On discuss { Assert knows(actor, progress_known). }
   }
   Entity progress_known: fact "The old kings' Household of the Progress went round the country with two hundred wagons and the Menagerie Royal, under a crowned wheel; it still exists, on paper, with a Steward and no wagons.".
@@ -284,7 +284,7 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── Nance Tibbet ─────────────────────────────────────────────────────────────────────────────────────────────
   Topic nance_fortune with nance "Ask Nance to tell your fortune, for a coin" when quantity(actor, gold) >= 1 and not toldFortune(actor) once {
-    Says "Nance takes your coin, and your hand, and does not look at the hand at all; she looks at your face, the way a horse-coper looks at teeth. 'You'll go a long way,' she says, 'and most of it on foot. You'll meet a tall man who talks too much, and a quiet one who doesn't talk enough, and you'll have to choose which to believe, and you'll be wrong, and it'll come out right.' That's the fortune. Here's the free part: the brothers in tights want their heads knocked together, the girl on the wire wants her mother, and the Colonel wants a camel. Everybody in this circus wants something, dearie, except the horse. The horse has everything.'".
+    Says "Nance takes your coin, and your hand, and does not look at the hand at all; she looks at your face, the way a horse-coper looks at teeth. 'You'll go a long way,' she says, 'and most of it on foot. You'll meet a tall man who talks too much, and a quiet one who doesn't talk enough, and you'll have to choose which to believe, and you'll be wrong, and it'll come out right. That's the fortune. Here's the free part: the brothers in tights want their heads knocked together, the girl on the wire wants her mother, and the Colonel wants a camel. Everybody in this circus wants something, dearie, except the horse. The horse has everything.'".
     On discuss { Decrease quantity(actor, gold) by 1. Increase quantity(nance, gold) by 1. Assert toldFortune(actor). }
   }
   Relation toldFortune(group).
