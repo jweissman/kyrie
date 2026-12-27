@@ -88,6 +88,17 @@ describe('a company sent back', () => {
     expect([purse - TallyTown.n(t, 'quantity', 'party', 'gold'), TallyTown.holds(t, 'sentBack', 'party', 't__oak_ghouls')])
       .toEqual([150, false]);
   });
+  it('is told in other words of the next band to send it back', async () => {
+    const t = await SentBack.start(`${hounds('territorial')}
+      Person owls "the owls" at well { Role "owls". Species dog. Numbers 2. Level 3. Temperament territorial. }`);
+    await t.play('To the mouth', 'To the hall', 'To the mouth');
+    await SentBack.home(t);
+    expect(t.journey.latest).toContain(said);
+    await t.play('To the green', 'To the mouth', 'To the well', 'To the mouth');
+    await SentBack.home(t);
+    expect(t.journey.latest).toContain("'And now the owls,' says Elara. 'Weapons out, and strike first.'");
+    expect(t.journey.latest).not.toContain(said);
+  });
   it('is not one that went on past them', async () => {
     const t = await SentBack.start(hounds('territorial'));
     await t.play('To the mouth', 'To the hall', 'To the well', 'To the mouth');
