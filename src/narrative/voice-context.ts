@@ -185,7 +185,9 @@ export class VoiceContext {
   static pronoun(campaign: CampaignView, actor: string, kind: string): string {
     const many = (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1;
     if (many && actor === campaign.playerActor) { return 'they'; }
-    const given = campaign.world.one('pronouns', actor)?.replace(/^pron_/, '');
+    // One of the company by what they were before they joined: "Thea sets their shoulder to it" (OR-12457).
+    const world = campaign.world, joined = world.relates('joinedAs') ? world.one('joinedAs', actor) : undefined;
+    const given = (world.one('pronouns', actor) ?? (joined && world.one('pronouns', joined)))?.replace(/^pron_/, '');
     if (given) { return given; }
     if (many) { return 'they'; }
     return kind === 'person' ? 'they' : 'it';
