@@ -299,6 +299,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **An aim beyond you says so, and what would bring it within reach.** Alone against a fight you would lose, the page says
   who would go with you, where they are and for what coin, and leads to other work or home until you have it. A held aim
   says what keeps you from it, and goes on to the rest of the place (OR-12516, OR-12519, OR-12552 to OR-12565).
+- **A band you beat may have somebody behind it.** The footpads of most countries answer to a society, a family or an
+  unpaid regiment. Something on the dead says so, any innkeeper can tell you whose they were, and a day or two later three
+  people meet you on the road with a price. Pay, talk, lie or fight, or settle it with their head at home (OR-12576).
 
 ## Next to land
 
