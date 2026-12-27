@@ -222,7 +222,7 @@ export class ActionFeedbackView {
     return (event.perceptions ?? []).filter(p => p.kind === 'observation').flatMap(p => {
       const o = this.observation(campaign, p.id);
       if (!o?.teaches || !learned.has(o.teaches)) { return []; }
-      const credit = FeedbackSights.credit(campaign, o.when, s => CharacterFacts.given.skills()[s]?.name);
+      const credit = FeedbackSights.credit(campaign, o.when, s => CharacterFacts.given.skills()[s]);
       return [{ id: p.id, text: p.text }, ...credit ? [{ id: `${p.id}:credit`, text: credit, credit: true as const }] : []];
     });
   }

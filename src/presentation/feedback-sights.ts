@@ -1,5 +1,6 @@
 import type { Observation, Predicate } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import type { Skill } from '../rules/catalog-schema';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { LineMoments, type SightPart } from './line-moments';
 import { CompanySenses } from './company-senses';
@@ -12,18 +13,18 @@ export class FeedbackSights {
   // What was found only with a skill says whose it was (the free play of M16 read the Mower's breastplate by a
   // scribe's lore, and nothing said so): "Hild's lore makes it out." Where it was the one
   // who plays, it is "your lore".
-  // named: a skill by its name (the canon's).
-  static credit(campaign: CampaignView, when: Predicate, named: (skill: string) => string | undefined):
-    string | undefined {
+  // named: a skill by its record (the canon's), which says whether its name is of several things (OR-12146).
+  static credit(campaign: CampaignView, when: Predicate,
+    named: (skill: string) => Pick<Skill, 'name' | 'several'> | undefined): string | undefined {
     const skills = this.capabilities(when), live = campaign.readout;
     const members = live.creatures.filter(c => live.partyIds.includes(c.id));
     for (const skill of skills) {
       const who = PartyCapabilities.providers(campaign.catalog, skill, members);
-      const name = named(skill)?.toLowerCase(), whose = members.length === 1 ? ['your']
+      const known = named(skill), whose = members.length === 1 ? ['your']
         : who.map(c => c.id === live.partyIds[0] ? 'your' : `${c.name}'s`);
-      if (who.length && name) {
-        const by = this.list(whose);
-        return `${by.charAt(0).toUpperCase()}${by.slice(1)} ${name} makes it out.`;
+      if (who.length && known) {
+        const by = `${this.list(whose)} ${known.name.toLowerCase()}`;
+        return `${by.charAt(0).toUpperCase()}${by.slice(1)} ${known.several ? 'make' : 'makes'} it out.`;
       }
     }
     return undefined;

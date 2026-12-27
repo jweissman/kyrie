@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it } from 'bun:test';
+import type { Predicate } from 'kyr-lang';
 import { SingleModule } from '../../src/campaign/single-module';
 import { Tiny } from '../support/tiny';
 import { KeptParts } from '../../src/presentation/kept-parts';
 import { PerceivedParts } from '../../src/presentation/perceived-parts';
 import { PlayerView } from '../../src/presentation/player-view';
+import { FeedbackSights } from '../../src/presentation/feedback-sights';
+import { CharacterFacts } from '../../src/rules/character-facts';
+import { PartyCapabilities } from '../../src/rules/party-capabilities';
 
 // What the company perceives assembled part by part (OR-8596): what is sensed kept by where the company stands, what
 // it carries and its members by their records, each by what it read of the world (KeptParts), the snapshot assembled
@@ -69,5 +73,17 @@ describe('the perception in parts', () => {
     expect([again.party, again.observations]).toEqual([first.party, first.observations]);
     expect(again.party).toBe(first.party);
     expect(again.observations).toBe(first.observations);
+  });
+  // "Your rites of the dead makes it out": every skill of the catalog's, as whoever brings it is told to (OR-12146).
+  it('says whose skill made a sight out, of a skill told as one or as several', async () => {
+    const t = await Tiny.start(yard, { horizon: [], party: [{ name: 'Wynn', raceId: 'human', classId: 'thief', level: 1 }] });
+    const known = Object.keys(CharacterFacts.given.skills())
+      .find(id => PartyCapabilities.has(t.campaign.catalog, id, [...t.campaign.readout.creatures]))!;
+    const seen: Predicate = { kind: 'call', name: 'capable', args: ['party', known] };
+    const said = Object.values(CharacterFacts.given.skills())
+      .map(k => FeedbackSights.credit(t.campaign, seen, () => k)!);
+    expect(said.filter(l => l.includes(' make it out')).sort())
+      .toEqual(['Your rites of the dead make it out.']);
+    expect(said).toEqual(expect.arrayContaining(['Your mathematics makes it out.', 'Your reading the dead makes it out.']));
   });
 });

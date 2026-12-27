@@ -351,7 +351,9 @@ export interface Background {
 // A means held (`means`): what the company has to hand, or has been given to say (a light, the Wardens' oath), not a
 // craft learned: it opens what needs it as a skill does, and is listed apart from what anyone knows (the owner, 7
 // November: Light and the singers' knell had been listed among the skills).
-export interface Skill { name: string; description: string; source: Source; rests?: Attribute; means?: boolean }
+// several: its name is of several things, and is told so ("Your rites of the dead make it out": OR-12146).
+export interface Skill { name: string; description: string; source: Source; rests?: Attribute; means?: boolean;
+  several?: true }
 export interface WeaponStats {
   damage: string; type: string; kind?: string; weight?: string; missile?: true; intercept?: true; natural?: true;
   // What its blow carries beside its damage type, for a defense that it passes (silver, magic: see Defenses).

@@ -100,6 +100,7 @@
     },
     "rites": {
       "name": "Rites of the dead",
+      "several": true,
       "rests": "wisdom",
       "description": "The prayers and forms that give the dead rest; what keeps the unquiet in their graves.",
       "source": {
