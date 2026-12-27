@@ -30,7 +30,7 @@ export class RoomInstalls {
     if (RoomCountry.named(text) !== digest) {
       throw KeptShape.refused('room', `what was installed in it (installed/${file}) is not as it was written`);
     }
-    return RoomCountry.read(text, on);
+    return RoomCountry.read(text, digest, on);
   }
   // Once a room's file names this one (or none), whatever else was kept for it goes: the one before, and any that a
   // stop left with no room naming it. The room's own file is put on the disk first, by its name, or a stop here would

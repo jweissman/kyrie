@@ -31,9 +31,10 @@ export class RoomCountry {
     const text = JSON.stringify({ version: 1, ...on ? { country: on.digest, ...on.told(prepared) } : prepared });
     return { country: new RoomCountry(this.named(text), prepared), text };
   }
-  static read(text: string, on?: RoomCountry): RoomCountry {
+  // One read back, by the name it was asked for by, which its reader has held its text to (named).
+  static read(text: string, digest: string, on?: RoomCountry): RoomCountry {
     const kept = JSON.parse(text) as Prepared | Told, prepared = on ? on.made(kept as Told) : kept as Prepared;
-    return Object.assign(new RoomCountry(this.named(text), prepared), { unmet: true });
+    return Object.assign(new RoomCountry(digest, prepared), { unmet: true });
   }
   static named(text: string): string { return createHash('sha256').update(text).digest('hex'); }
   // Whether what is installed in a room is what is installed in this country: its module is then this one's still, and
