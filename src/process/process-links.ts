@@ -123,11 +123,14 @@ export class ProcessLinks {
     const by = p.left.kind === 'call' && p.right.kind === 'number' ? p
       : { ...p, left: p.right, right: p.left, operator: ProcessLinks.turned[p.operator] };
     if (by.left.kind !== 'call' || by.right.kind !== 'number') { return undefined; }
-    const now = this.from.world.number(by.left), to = by.right.value;
-    const way: Way = by.operator.startsWith('>') || (!by.operator.startsWith('<') && now < to) ? 'up' : 'down';
+    const to = by.right.value, way = ProcessLinks.ways[by.operator]
+      ?? (this.from.world.number(by.left) < to ? 'up' : 'down');
     return { key: `${World.key(by.left)}${by.operator}${to}`, call: { ...by.left, way },
       told: { operator: by.operator, to } };
   }
+  // Which way a measure is to go to be more or less than a number; to be that number, or not, by where it stands.
+  private static readonly ways: Partial<Record<Compared['operator'], Way>> = { '>': 'up', '>=': 'up', '<': 'down',
+    '<=': 'down' };
   private static readonly turned = { '<': '>', '>=': '<=', '>': '<', '<=': '>=', '==': '==', '!=': '!=' } as const;
 
   // Whether these changes make a want so: a measure set, only to what it is wanted to be.

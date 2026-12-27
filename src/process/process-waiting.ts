@@ -38,10 +38,12 @@ export class ProcessWaiting implements ProcessWaits {
       .map(by => ({ ...ModuleWriter.call('refusesService', by, this.player), way: 'down' as const })).filter(c => w.test(c))
       .flatMap(c => [c, { ...ModuleWriter.call('sweetened', ...c.args), way: 'up' as const }]);
   }
-  // Carried from one world to the next while nothing it read is written (WorldMemo).
+  // Carried from one world to the next while nothing it read is written (WorldMemo). None while what is to be handed
+  // over is said to lie somewhere: it is gone for there, as it is told (fetched).
   get chain(): ProcessChain | undefined {
     const { module } = this.at;
-    return ProcessMemo.carried(this.at, `${this.of.id}|${this.player}|chain`, () => this.coin ? undefined
+    return ProcessMemo.carried(this.at, `${this.of.id}|${this.player}|chain`, () => this.coin || this.fetched.length
+      ? undefined
       : ProcessLinks.of(this.at, this.calls, ProcessActs.schemas(module, this.calls, false)));
   }
   get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
