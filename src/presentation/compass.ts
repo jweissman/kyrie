@@ -8,6 +8,7 @@ import type { Glance, Route } from './glance-types';
 import { Offers, type Offered } from './offer';
 import { Typography } from './typography';
 import { DoableJourneys } from './doable-journeys';
+import { HeldActs } from './held-acts';
 
 // Where the company can go next, and how it leaves, inside an enclosed place (a building, a site, under the ground, a
 // ship): the owner, 14 November (CN-02, CN-03). Inside a building the world map had opened, with a confusing Back and
@@ -20,7 +21,7 @@ import { DoableJourneys } from './doable-journeys';
 // The way out is offered as any act is, a row of the engine's own offer (OR-188, the owner, 24 November: the page had
 // drawn it as a row of its own making, an arrow where the indicator stands, beside the menu and not of it).
 export class Compass {
-  static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer'>):
+  static of(campaign: CampaignView, screen: Screen, glance: Pick<Glance, 'lenses' | 'offer' | 'acts' | 'continuance'>):
     Pick<Glance, 'enclosed' | 'compass' | 'offer'> {
     const here = screen.place.id;
     if (!campaign.running || !Itineraries.enclosed(campaign, here)) { return {}; }
@@ -31,7 +32,8 @@ export class Compass {
     // In an opening held against the company the way out is what it is there to win: no one act walks it out past its
     // rooms, in the place of what is to be done in them (OR-11082).
     const offer = ContestedOpening.holds(campaign) ? glance.offer
-      : this.offered(glance.offer, out, !Itineraries.house(campaign, here));
+      : this.offered(glance.offer, out, !Itineraries.house(campaign, here),
+        HeldActs.risk(glance.acts, glance.continuance)?.choice);
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
       exhausted: !screen.dark && !next && !left }, ...offer ? { offer } : {} };
   }
@@ -40,7 +42,9 @@ export class Compass {
   // it takes the place of the first of the rest; in a house of a town (its way out its door) only where the four have
   // room, never put before an act led with for a reason (CL-25: a way led with for being untaken). Offered among the
   // rest already, it is moved up, not offered twice. A way out something bars offers nothing; what bars it is said.
-  static offered(offer: Glance['offer'], out?: Route, displace = true): Glance['offer'] {
+  // keep: the row that the page's own need names, the aim's way at a risk, which gives its place to no way out: the
+  // last of the four, it had been the one displaced (OR-12531).
+  static offered(offer: Glance['offer'], out?: Route, displace = true, keep?: string): Glance['offer'] {
     const command = out?.command;
     if (!offer || !out || !command || out.barred) { return offer; }
     // A way among the four that goes there already is the way out (Up to the old drift's mouth): no journey there
@@ -50,8 +54,9 @@ export class Compass {
     const row: Offered = { ...offer.rest.find(o => this.is(o, command)) ?? { choice: command, command,
       label: `Out to ${Typography.plain(out.name)}`, type: 'journey', aspects: [], marks: [],
       ...out.minutes ? { minutes: out.minutes } : {} }, ...displace ? { leaves: true } : {} };
-    const kept = offer.primary.slice(0, Offers.four - 1), moved = offer.primary.slice(Offers.four - 1);
-    return { primary: [...kept, row], rest: [...moved, ...offer.rest.filter(o => !this.is(o, command))] };
+    const full = offer.primary.length >= Offers.four, last = full && offer.primary.findLast(o => o.choice !== keep);
+    return { primary: [...offer.primary.filter(o => o !== last), row],
+      rest: [...last ? [last] : [], ...offer.rest.filter(o => !this.is(o, command))] };
   }
   private static is(o: Offered, command: string): boolean { return o.choice === command || o.command === command; }
   private static reaches(o: Offered, command: string): boolean {

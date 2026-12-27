@@ -50,11 +50,15 @@ export class HeldActs {
     const n = before || heard ? Math.min(said, Promotion.all - 1) : i;
     return this.risked([...kept.slice(0, n), pull, ...kept.slice(n)], continuance);
   }
+  // The row of the way that the page says is the aim's, at a risk (AimLed.inward), where it says so.
+  static risk(acts: readonly Promoted[], continuance?: Continuance): Promoted | undefined {
+    return continuance?.kind === 'frontier' ? acts.find(a => this.named(a, continuance)) : undefined;
+  }
   // The way the page says is at a risk is the last of the four, after what is there with none (AimAside.led): in the
   // cross-chamber, first of them, it had been taken before the hematite on the floor, and a warrior went on by it to
   // his end.
   private static risked(acts: Promoted[], continuance?: Continuance): Promoted[] {
-    const row = continuance?.kind === 'frontier' && acts.find(a => this.named(a, continuance));
+    const row = this.risk(acts, continuance);
     if (!row) { return acts; }
     const rest = acts.filter(a => a !== row);
     return [...rest.slice(0, Promotion.all - 1), row, ...rest.slice(Promotion.all - 1)];

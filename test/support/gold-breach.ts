@@ -97,7 +97,10 @@ export class GoldBreach {
   private static unsaid(g: Glance): string | undefined {
     const k = g.continuance;
     // Nor a way the page names as the aim's, at a risk, with no row to take it by (OR-12370).
-    const risks = (a: Promoted) => [true, false].some(goes => Guarded.risky(a.label, goes) === k?.said);
+    // Among those led with, and among the first four of the offer as well, where the way out had taken its place
+    // (OR-12531).
+    const risks = (a: Promoted) => [true, false].some(goes => Guarded.risky(a.label, goes) === k?.said)
+      && (g.offer?.primary.some(o => o.choice === a.choice) ?? true);
     if (k?.said?.startsWith(Guarded.on) && !g.acts.some(risks)) {
       return `a way at a risk with no row: ${k.said}`;
     }

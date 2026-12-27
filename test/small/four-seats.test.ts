@@ -4,6 +4,8 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { OnwardRows } from '../../src/frame/onward-rows';
 import { PlaceRest } from '../../src/frame/place-rest';
 import { RestingPage } from '../../src/frame/resting-page';
+import type { Promoted } from '../../src/presentation/glance-types';
+import { Guarded } from '../../src/presentation/guarded';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Tiny } from '../support/tiny';
@@ -11,7 +13,10 @@ import { Tiny } from '../support/tiny';
 // Who has the resting page's four rows is one list of claims over the engine's offer (FourSeats; DR-429, OR-11507):
 // which gives way to which is read in the list and nowhere else, and a row the four have is on no page after them.
 describe('the resting page\'s four rows', () => {
-  const page = async (more = '') => {
+  const fields = ['one', 'two', 'three'].map(n => `
+      Place room_${n} "the ${n} field" is room outdoors.
+      Passage way_${n} "the ${n} gate" is path between green and room_${n}.`).join('');
+  const page = async (more = '', followed = true) => {
     const t = await Tiny.start(`
       Place green "the green" is room outdoors.
       Place mill "the mill" is room outdoors.
@@ -23,7 +28,7 @@ describe('the resting page\'s four rows', () => {
       Objective on when not been(party, mill) toward mill "Go to {mill}.".
       ${more}
       Goal false.`, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
-    t.follow('on');
+    if (followed) { t.follow('on'); }
     const screen = ScreenModel.build(t.campaign), leaf = Narrator.leaf(t.campaign, screen), frame = { screen, leaf };
     return new RestingPage(frame, MenuTree.of(frame));
   };
@@ -48,9 +53,7 @@ describe('the resting page\'s four rows', () => {
   }, 20000);
   // An arm with eight hours to be saved had given its row to the ways on once a torch was lit (OR-11891).
   it('keep a row for what will not wait, however many ways there are to take', async () => {
-    const at = await page(['one', 'two', 'three'].map(n => `
-      Place room_${n} "the ${n} field" is room outdoors.
-      Passage way_${n} "the ${n} gate" is path between green and room_${n}.`).join(''));
+    const at = await page(fields);
     const glance = at.frame.leaf.glance!, offer = glance.offer!;
     glance.onward = ['one', 'two', 'three'].map(n => `exit:t__room_${n}`);
     const four = () => FourSeats.of(new RestingPage(at.frame, at.menu, 1)).four.map(c => c.id);
@@ -77,5 +80,16 @@ describe('the resting page\'s four rows', () => {
     expect(ids).toHaveLength(3);
     // The rows the page draws as the engine offers them stop where the first was put off.
     expect(seats.promoted).toBe(1);
+  }, 20000);
+  // "Your aim's way on is to the head of the stair, at a risk", and the three rows were bats, a mirror and another aim:
+  // its own, the last of what the engine leads with, was under More… (OR-12531).
+  it('keep a row for the way the page says is the aim\'s, at a risk', async () => {
+    const at = await page(fields, false), glance = at.frame.leaf.glance!;
+    const four = () => FourSeats.of(new RestingPage(at.frame, at.menu, 1)).four.map(c => c.id), way = 'exit:t__room_three';
+    expect(four()).not.toContain(way);
+    glance.acts.push({ choice: way, label: 'To the three field', exit: way, why: 'toward', facets: [], tier: 2, aspects: [],
+      marks: [] } as unknown as Promoted);
+    glance.continuance = { kind: 'frontier', said: Guarded.risky('To the three field', true) };
+    expect(four()).toContain(way);
   }, 20000);
 });
