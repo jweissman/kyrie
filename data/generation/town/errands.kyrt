@@ -18,24 +18,33 @@
   Person {goat} "{goatname}" at {where} { Role "{name}'s goat". Species goat. Pronouns she. Peaceable. }
   Observe {goat}_seen near {goat} of {goat} when at({goat}, {where}) "A goat with a broken tether is cropping the verge, with her whole attention.".
   Initially Assert home({goat}, {green}). Initially Assert acceptsEscort({goat}, party).
+  // Asked after, she is an aim, till she is home: what is asked for in talk has a row to take it up by (OR-12187).
+  Relation {goat}_asked().
+  Objective {goat}_find when {goat}_asked() and not following({goat}, party) until cameHome({goat}) toward {goat} by {where} "Bring {goatname} home to {name}.".
+  Objective {goat}_lead when {goat}_asked() and following({goat}, party) until cameHome({goat}) toward {green} "Bring {goatname} home to {name}.".
 --- road
   // Up the road to {other}.
   Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
     Says "'{goatname} has had her tether through again,' says {name}. 'She'll be off up the road to {other}, eating somebody's hedge. If you see her, bring her home.'".
+    On discuss { Assert {goat}_asked(). }
   }
 --- garden
   // Where no road is free for her: in the town.
   Topic {r}_goat with {r} "Ask {name} what the matter is" when not cameHome({goat}) once {
     Says "'{goatname} has had her tether through again,' says {name}. 'She will be in somebody's garden. If you see her, bring her home.'".
+    On discuss { Assert {goat}_asked(). }
   }
 --- home
   Rule {goat}_thanks heard near {r} when cameHome({goat}) and not grateful({r}, party) says "{name} catches {goatname}'s broken tether and ties it twice. 'Thank you. Here.' A coin, warm from a pocket." {
     Assert grateful({r}, party). Increase quantity(party, gold) by 1. Retract acceptsEscort({goat}, party). }
 --- wants
-  // Someone needs a thing the shop sells ({wants} its kind, {thing} what they call it), and pays for it brought.
-  Initially Assert wants({r}, {wants}).
+  // Someone needs a thing sold at {shop} ({wants} its kind, {thing} what they call it), and pays for it brought.
+  Initially Assert wants({r}, {wants}). Relation {r}_asked().
+  Objective {r}_want when {r}_asked() and not holding(party, {wants}) until grateful({r}, party) toward {shop} "Get {name} a {thing}.".
+  Objective {r}_bring when {r}_asked() and holding(party, {wants}) until grateful({r}, party) toward {r} "Give {name} the {thing}.".
   Topic {r}_wants with {r} "Ask {name} what the matter is" when not grateful({r}, party) once {
-    Says "'I need a {thing} and I can't go for one,' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
+    Says "'I need a {thing},' says {name}. 'If you can get one, I'd pay you back and a bit over.'".
+    On discuss { Assert {r}_asked(). }
   }
   Rule {r}_thanks heard near {r} when keeps({r}, ?g) and not grateful({r}, party) says "'That's the one,' says {name}, and pays you for it and a coin besides." {
     Assert grateful({r}, party). Increase quantity(party, gold) by price(?g). Increase quantity(party, gold) by 1. }

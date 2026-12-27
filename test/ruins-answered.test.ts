@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { Content } from '../src/content';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { RegionHomecoming } from '../src/world/region-homecoming';
-import { RegionWriter } from '../src/world/region-writer';
-import { WorldAssembler } from '../src/world/world-assembler';
+import { OffersAimed } from './support/offers-aimed';
 import { Tiny } from './support/tiny';
 
 // What a finished undertaking leaves is answered by somebody (OR-11793; DR-467). A ruin's aim is to go and see, over
@@ -12,7 +10,7 @@ import { Tiny } from './support/tiny';
 // (OR-12078; DR-471): what lived there dead, or left be, or never met; its treasure in hand, or not; and of the dead
 // one thing more is asked, which may be refused, and is remembered as it was answered.
 const values = { w: 'w1', far: 'top', hearer: 'keeper', keeper: 'keeper', keeperat: 't_green', town: 't', rich: 'moonstone', richname: 'a moonstone',
-  price: '30', wanted: 'yes', treasure: 'gem', next: 'w2', nextwhere: 'the north fells', n: '1',
+  price: '30', wanted: 'yes', treasure: 'gem', lies: 'top', kept: 'gem', hearerat: 't_green', next: 'w2', nextwhere: 'the north fells', n: '1',
   open: 'not been(party, w2)', dweller: 'hounds', seen: 'den',
   lair: 'den', comers: 'panthers', told: 'The panthers', thanks: '40',
   known: 'If not been(party, w2) { Assert knows(actor, w2_named). Assert knows(actor, w2_found). }' };
@@ -41,6 +39,7 @@ const tower = `
   Initially Assert knows(party, w1_named).
   Objective w1_sought when knows(party, w1_named) and not been(party, top) toward top "Climb {w1}.".
   Objective w2_sought when knows(party, w2_named) and not been(party, w2) toward w2 "Go to {w2}.".
+  Action pay "Pay for the moonstone" at t_green { Requires carries(actor, gem). On success { Assert realized(gem). } }
   Action fell "Fell the hounds" at den { On success { Slay hounds. } Result "They lie still.". }
   Action years "Let the weeks go by" at t_green { On success { Assert at(panthers, den). } Result "They pass.". }
   Company party "You" of 1 at foot.
@@ -67,7 +66,7 @@ describe('the end of a ruin', () => {
     await been(t);
     expect([aims(t), told(t), t.journey.offers(left)]).toEqual([['w1_word'], [true, false], false]);
     await t.play(`${word}been through Light Tower`);
-    expect(aims(t)).toEqual(['w2_sought']);
+    expect(aims(t)).toEqual(['w2_sought', 'w1_fetch']);
     expect(t.campaign.world.number({ kind: 'call', name: 'pays', args: ['t__keeper', 'moonstone'] })).toBe(30);
   });
   // Come away with the rest of it unseen, nobody at home had known the company was ever there (OR-12185: kite's debtor,
@@ -89,13 +88,13 @@ describe('the end of a ruin', () => {
     await been(t, []);
     expect([told(t), t.journey.offers(left)]).toEqual([[false, false], true]);
     await t.play(left);
-    expect(aims(t)).toEqual(['w2_sought']);
+    expect(aims(t)).toEqual(['w2_sought', 'w1_fetch']);
   });
   it('puts a price on what was never met there, to be earned or left', async () => {
     const t = await start();
     await been(t);
     await t.play(`${word}been through Light Tower`);
-    expect(aims(t)).toEqual(['w2_sought']);
+    expect(aims(t)).toEqual(['w2_sought', 'w1_fetch']);
     await t.play('Say you will deal with the hounds');
     expect(aims(t)).toContain('w1_hunting');
     for (const act of [go('road', 't_green', 'foot'), go('in', 'foot', 'den'), fell]) { await t.perform(act); }
@@ -112,6 +111,21 @@ describe('the end of a ruin', () => {
     for (const act of down) { await t.perform(act); }
     await t.play('Show Orsik a moonstone');
     expect(t.campaign.world.number({ kind: 'call', name: 'pays', args: ['t__keeper', 'moonstone'] })).toBe(30);
+  });
+  // "Bring it, and I'll give you 500 coin", said a creditor owed fifty, and the gold led to another ruin (OR-12187).
+  it('is followed on into its treasure, left there, where a price is offered for it', async () => {
+    const t = await start(), followed = () => t.screen.aims?.find(a => a.followed)?.text;
+    await been(t);
+    t.follow('w1_word');
+    await t.play(`${word}been through Light Tower`);
+    const lit = t.leaf.glance?.acts.find(a => a.continues);
+    expect([followed(), lit?.label]).toEqual(['Fetch a moonstone out of Light Tower: 30 coin.', 'To the foot of the tower']);
+    for (const act of [go('road', 't_green', 'foot'), go('up', 'foot', 'top')]) { await t.perform(act); }
+    await t.play('^Take$');
+    expect(followed()).toBe('Sell Orsik a moonstone: 30 coin.');
+    for (const act of down) { await t.perform(act); }
+    await t.play('Pay for the moonstone');
+    expect(aims(t)).not.toContain('w1_fetched');
   });
   it('asks one thing more of whoever killed what lived there: done, it is paid, and nothing moves in', async () => {
     const t = await start();
@@ -130,17 +144,36 @@ describe('the end of a ruin', () => {
     const t = await start();
     await been(t, [fell]);
     await t.play(`${word}dealt with the hounds`, done);
-    expect(aims(t)).toEqual(['w2_sought']);
+    expect(aims(t)).toEqual(['w2_sought', 'w1_fetch']);
     await t.perform('t__years(party,t__t_green)');
     expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toContain('You were done with the place');
   });
 });
 describe('a country drawn', () => {
+  const s8 = OffersAimed.region('s8'), at = new Map(s8.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'at'
+    ? [[c.call.args[0]!, c.call.args[1]!]] : []));
+  const those = (of: RegExp) => (s8.objectives ?? []).filter(o => of.test(o.id));
   it('has every ruin with an aim of its own answered in the nearest town', () => {
-    const region = WorldAssembler.region('s8', [0, 0]), files = RegionWriter.files(region, null, {}, Content.vocabulary());
-    const text = Object.values(files).join('\n'), all = (of: RegExp) => [...text.matchAll(of)].map(m => m[1]).sort();
-    const sought = all(/^ {2}Objective (w\d+)_sought/gm);
+    const ruins = (of: RegExp) => those(of).map(o => o.id.split('_')[0]!).sort(), sought = ruins(/^w\d+_sought$/);
     expect(sought.length).toBeGreaterThan(4);
-    expect(all(/^ {2}Objective (w\d+)_word .* toward s\d+_\w+ by s\d+_green/gm)).toEqual(sought);
+    expect(ruins(/^w\d+_word$/)).toEqual(sought);
+  });
+  // The words of an aim and its gold name one place (OR-12187, OR-12372): whoever is told is gone to in the room they
+  // keep, where the green had been the end of it ("You know of Falkor, and of no way there from here"); and what is
+  // fetched or fought, never yet seen, by the room of the ruin it stands in ("You know of a royal crown, and of no way
+  // there from here", in the shop where five hundred coin had just been offered for it: kite's debtor, page 37).
+  it('leads to whoever hears of it in their own room, and to what they ask for in the ruin', () => {
+    const astray = (of: RegExp) => those(of).filter(o => at.get(o.toward![0]!) !== o.route).map(o => o.id);
+    expect(those(/^[we]\d+_(fetch|hunting)$/).length).toBeGreaterThan(9);
+    expect(astray(/^[we]\d+_(word|hunt_over|smelt|fetched|purse|fetch|hunting)$/)).toEqual([]);
+    // Who moves in is nowhere till they come.
+    expect(those(/^[we]\d+_rid$/).filter(o => !o.route?.startsWith(`${o.id.split('_')[0]!}_`)).map(o => o.id)).toEqual([]);
+  });
+  // Whoever offers coin for a thing has an aim that says so, which the page can offer (OR-12187): the ruin's treasure,
+  // the works to be cleared again, a goat to be brought home and a lantern to be fetched had been asked for in talk
+  // alone. Not an offer: a hire paid in advance, a trouble met and ended on the road, and coins picked up.
+  it('has an aim for whatever anybody would pay for', () => {
+    const paid = /_rivals_advance$|^wm\d+_\w+_thanks$|_coins_counted$/;
+    expect(OffersAimed.without(s8).filter(id => !paid.test(id))).toEqual([]);
   });
 });

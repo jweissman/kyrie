@@ -57,6 +57,12 @@ export class WrittenKyr {
     return this.people().filter(p => at.has(p) && kinds.has(p) && !this.peaceable(p)).map(id => ({ id,
       room: at.get(id)!, temperament: kinds.get(id)!, ...species.has(id) ? { species: species.get(id)! } : {} }));
   }
+  // What a thing written is shut in (the takings, in the tollhouse's chest), and the room it lies in.
+  holder(id: string): string | undefined { return this.facts('inside').find(([of]) => of === id)?.[1]; }
+  room(id: string): string | undefined {
+    const at = this.facts('at').find(([of]) => of === id)?.[1], held = this.holder(id);
+    return at ?? (held && this.room(held));
+  }
   // The places a way leads to from one, as the ways were written.
   beside(place: string): string[] {
     return [...new Set(this.facts('connects').flatMap(([, a, b]) => a === place ? [b!] : b === place ? [a!] : []))];

@@ -1473,7 +1473,7 @@
     "test/small/divine-power.test.ts": 800,
     "test/small/down-not-dead.test.ts": 845,
     "test/small/death-save.test.ts": 282,
-    "test/small/debt-chain.test.ts": 176,
+    "test/small/debt-chain.test.ts": 1431,
     "test/small/debt-kinds-named.test.ts": 402,
     "test/small/debt-laws.test.ts": 772,
     "test/small/debt-purse.test.ts": 1006,
@@ -3007,6 +3007,8 @@
     "test/small/every-danger-said.test.ts": 1200,
     "test/small/left-company.test.ts": 1550,
     "test/small/first-hour-lines.test.ts": 490,
-    "test/mint-rooms.test.ts": 6970
+    "test/mint-rooms.test.ts": 6970,
+    "test/small/fetched-out-of-a-box.test.ts": 1660,
+    "test/small/town-by-two-ways.test.ts": 1038
   }
 }

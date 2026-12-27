@@ -48,8 +48,8 @@
     On discuss { Spend purse_kind from actor. Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). Assert knows(actor, named). Assert knows(actor, found). }
   }
   Objective owing_carry when owed(loan) > 0 and not called(party) and spoke(party) and not carrying(party) toward creditor "You owe {creditor} {owed(loan)} coin by market day. {creditor} might take it in work: ask.".
-  Objective carry_go when holding(party, bale_kind) toward other "Carry {carried} to the merchant at {othertown}, and the debt to {creditor} is paid.".
-  Objective carry_return when holding(party, purse_kind) and owed(loan) > 0 toward creditor "Take the purse from {othertown} back to {creditor}, and you are square.".
+  Objective carry_go when holding(party, bale_kind) and owed(loan) > 0 until knows(party, purse_given) toward other by otherplace "Carry {carried} to the merchant at {othertown}, and the debt to {creditor} is paid.".
+  Objective carry_return when holding(party, purse_kind) and owed(loan) > 0 until owed(loan) <= 0 toward creditor "Take the purse from {othertown} back to {creditor}, and you are square.".
 // recover: the lost thing sets where it went: what went into the river at the ford fished out downstream and sold at
 // the nearest other town, to be claimed (a word, or a finder's fee) and carried home to the creditor.
 --- recover
@@ -81,5 +81,5 @@
     On discuss { Spend lost_kind from actor. Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor). Assert knows(actor, named). Assert knows(actor, found). }
   }
   Objective owing_lost when owed(loan) > 0 and not called(party) and spoke(party) and not knows(party, lost_seen) toward creditor "You owe {creditor} {owed(loan)} coin by market day, for {lost}. Ask {creditor} whether anything was ever found of it.".
-  Objective lost_go when knows(party, lost_seen) and not holding(party, lost_kind) and owed(loan) > 0 toward other "What you lost at the ford is for sale at {othertown}: claim it from the merchant there.".
-  Objective lost_return when holding(party, lost_kind) and owed(loan) > 0 toward creditor "Take {lost} back to {creditor}, and you are square.".
+  Objective lost_go when knows(party, lost_seen) and not holding(party, lost_kind) and owed(loan) > 0 until knows(party, lost_back) toward other by otherplace "What you lost at the ford is for sale at {othertown}: claim it from the merchant there.".
+  Objective lost_return when holding(party, lost_kind) and owed(loan) > 0 until owed(loan) <= 0 toward creditor "Take {lost} back to {creditor}, and you are square.".

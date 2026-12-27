@@ -32,6 +32,10 @@ class Empty {
     for (let k = 0; k < 4 && offered('wait_for_dark'); k++) { await Played.leg(s, 'wait_for_dark'); }
     for (let k = 0; k < 4 && offered('wait_for_light'); k++) { await Played.leg(s, 'wait_for_light'); }
   }
+  // Those the work gives, by the world: put here past its hex's edge, it has the page keep them back.
+  static aims(s: PlaySession): string[] {
+    return (s.campaign.module.objectives ?? []).filter(o => s.campaign.world.test(o.when)).map(o => o.id);
+  }
   static choice(s: PlaySession, pattern: RegExp) {
     return PlayerView.choices(s.campaign).find(c => pattern.test(c.choice.name));
   }
@@ -52,13 +56,17 @@ describe('a work left empty', () => {
     expect(s.campaign.world.one('at', `region__${barrow.id}_newcomers`)).toBe(`region__${barrow.id}_passage`);
     const news = await Played.leg(s, Empty.choice(s, /what is out at/)!.choice.id) as { response?: string };
     expect(news.response).toContain(`Moved into ${barrow.name} while it stood empty`);
+    // Told that it wants clearing, the company holds it as an aim, and then the telling of it (OR-12187).
+    expect(Empty.aims(s)).toContain(`region__${barrow.id}_rid`);
     const green = await Played.leg(s, `go(region__${town}_inn_door,region__${town}_green)`) as { perceptions?: { text: string }[] };
-    expect(green.perceptions!.some(p => /The flocks have been brought in close/.test(p.text))).toBe(true);
+    expect(green.perceptions!.some(p => /The flocks are in close/.test(p.text))).toBe(true);
     Empty.kill(s, `region__${barrow.id}_newcomers`);
     await Played.leg(s, `go(region__${town}_inn_door,region__${town}_taproom)`);
+    expect(Empty.aims(s)).toContain(`region__${barrow.id}_purse`);
     const gold = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     await Played.leg(s, Empty.choice(s, /dealt with$/)!.choice.id);
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBeGreaterThan(gold);
     expect(Empty.choice(s, /dealt with$/)).toBeUndefined();
+    expect(Empty.aims(s).filter(a => /_(rid|purse)$/.test(a))).toEqual([]);
   }, 120000);
 });

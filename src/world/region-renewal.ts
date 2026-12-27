@@ -38,7 +38,7 @@ export class RegionRenewal {
     return [...KyrTemplates.group(this.template, 'work', { w, lair, comers, name: q(beast.label),
       told, role: beast.role, site: site.name, species: beast.species,
       count: String(beast.count), level: String(plan.danger + 1), nights: String(nights), empty, town: values.town!,
-      keeper: values.keeper!, they, are: beast.count > 1 ? 'are' : 'is', thanks }, 'renewal'),
+      keeper: values.keeper!, keeperat: values.keeperat!, they, are: beast.count > 1 ? 'are' : 'is', thanks }, 'renewal'),
     // Moved in, they are heard from the rooms beside theirs as whoever was there before them was.
     ...RegionDwellers.lines(kyr, { id: comers, room: lair, temperament: 'territorial',
       ...DeepSounds.of(beast.species) })];
