@@ -2865,6 +2865,10 @@ Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Supersedes: DR
 - **The simulation first, the trigger on top of it.** An idea is the act somebody saw or was told of, by whom and when. How they take it is read from who they are. A messenger or a reprisal is an ordinary arrival whose cause the world holds.
 - **No psychology.** No mood that drifts, no meter shown. A page shows what somebody does and says about it, and the reason can be asked for.
 - **One small slice in the beta, if it is felt in play:** what is done in front of somebody is answered by them. The rest is gamma's, in the order of the rows.
+- **A band may belong to somebody (OR-12576).** Three countries in four, the footpads answer to an institution that
+  stands in a settlement; one in four, to nobody. It asks after them, then comes by the road and names a price. The
+  calls, which can be taken back: three of the second level, hard for one alone and always payable; twenty-five coin; they
+  come once a day until it is settled; beaten, their head pays the company to have it end there.
 
 Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md. Adds to: DR-045. Capability: III-simulation/temperament.feature, III-simulation/witnesses.feature. Rows: OR-12573, OR-12574, OR-12575, OR-12576, OR-12577, OR-12578.
 

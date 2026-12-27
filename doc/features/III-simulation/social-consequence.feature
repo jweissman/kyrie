@@ -11,12 +11,20 @@ Feature: Words that change bonds, chances and what is going on
 
   @OR-12576 @P2 @direction
   Scenario: A beaten band belonged to something larger, which comes
+    Spec: test/small/somebody-behind.test.ts
+    In: somebody behind a band
+    Test: asks after the two at the inns, then sends three to the company on the road, who name a price
     Wanted: "a group that you defeated turns out to have a larger institution around it and they come to attack you". A
       band drawn may be of an institution that stands somewhere in the country. Whoever got away, or a day with no word
       from them, tells it. It comes by the roads, is seen on them, and can be met, paid, lied to or fought. Acceptance:
       in a drawn country the company learns whose the band was before or as they come, and a band with nobody behind it
       brings nobody | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
-    Status: open (27 Dec)
+    Status: closed (27 Dec, behind-1227): a drawn country's footpads answer to an institution that stands in one of its
+      settlements, or to nobody, who brings nobody (data/generation/wild/roving.kyrt): the Tally, a family, a regiment.
+      Something on the dead says they belonged somewhere, an innkeeper can say whose the band was, and after a day with
+      no word from them the company learns it at any inn. A day more, and three come by the roads, are seen on them, and
+      name a price: they are met, paid, lied to or fought, and come again until it is settled. Their head can be paid at
+      home, or told how it ended.
     When: M22-gamma, Game
 
   @OR-12577 @P2 @direction

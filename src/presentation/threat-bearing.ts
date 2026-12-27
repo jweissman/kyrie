@@ -21,11 +21,15 @@ export class ThreatBearing {
     return Marks.asks(screen.people.find(p => p.id === s.id)?.reckoning ?? { danger: 'grave' });
   }
   // Any of the place's own ways of ending a danger here, wherever it hangs (Affordances.ending): an act of its own or
-  // its author's whose success changes a threat's standing. None where nothing threatens.
+  // its author's whose success changes a threat's standing, or the price they have named, where the company has the
+  // coin ("You can pay it, or you can stop here" had been said over a page that asked and fought, the paying under More
+  // ways: OR-12850). None where nothing threatens.
+  static readonly pays = 'pay_tribute';
   static ending(s: SceneSubject, r: { authored: Set<string>; touches?: Map<string, Set<string>> },
     threats: Set<string>): Choice[] {
     if (!threats.size) { return []; }
-    return Attending.all(s.choices).filter(c => c.command && !c.disabled && (c.own || r.authored.has(c.command))
+    return Attending.all(s.choices).filter(c => c.command && !c.disabled
+      && (c.own || c.does === this.pays || r.authored.has(c.command))
       && [...r.touches?.get(c.command) ?? []].some(t => threats.has(t)));
   }
 }

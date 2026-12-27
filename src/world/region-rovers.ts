@@ -9,6 +9,7 @@ import { RegionMeetings } from './region-meetings';
 import type { Region } from './region-writer';
 import { RegionKey } from './region-key';
 import { RegionBorders } from './region-borders';
+import { RegionBehind } from './region-behind';
 
 // Who goes about the open country of a generated region, and comes upon a company crossing it (the owner's blocking
 // report of 11 November: ordinary exploration felt empty; a meeting holds one stretch in ten, an animal one in eight of
@@ -49,7 +50,8 @@ export class RegionRovers {
     const ranges = road.filter(c => Terrain.distance(land, home, c) <= this.range);
     // And the marches, where the roads go out of the country: as far from any town as a road goes (OR-9580).
     return [...KyrTemplates.declared(section.lines, values, 'roving'), ...ranges.map(c => this.roams(values.r, c)),
-      ...this.marches(region).map(e => this.declared('haunts', values.r, e))];
+      ...this.marches(region).map(e => this.declared('haunts', values.r, e)),
+      ...RegionBehind.lines(region, { ...values, home })];
   }
   // One band besides that goes about by night (roving.kyrt's night group: a pack, or the hungry dead), over a stretch
   // of the country away from its towns, roads and all: met only in the dark, once (the owner, 26 November: danger at

@@ -13,7 +13,9 @@ describe('the rovers of a country', () => {
   it('go about the open country, few, each over the stretches near its own', async () => {
     const s = await DrawnWorld.start('kahitude', { origin: 'debt', party: [{ name: 'Ralf', raceId: 'human',
       classId: 'warrior' }] }, NodeBundleSource.shared);
-    const roams = s.campaign.world.related('region__roams'), rovers = new Set(roams.map(r => r.args[0]));
+    // Whoever comes after a company for the footpads goes by the roads, and is no rover (RegionBehind; b, theirs).
+    const roams = s.campaign.world.related('region__roams').filter(r => !r.args[0]!.endsWith('rb'));
+    const rovers = new Set(roams.map(r => r.args[0]));
     expect(rovers.size).toBeGreaterThan(0);
     // Six of the wild, one band of footpads on a stretch of the roads (OR-321: roads with a little more danger), and
     // one that goes about only in the dark (OR-1235: danger at night, a little).
