@@ -36,7 +36,9 @@ export class HeldLead {
     return lead && this.says(lead.choice.name, said) ? lead.choice.id : undefined;
   }
   // The aim offered to be taken up (HeldActs.follow), none followed: never one beyond the company as it stands
-  // (AimAside.stands), which taken up had said no more than that nothing of it was open; the next held is. The life's
+  // (AimAside.stands), which taken up had said no more than that nothing of it was open; the next held is. Nor one that
+  // leads nowhere at all (nowhere): the Rì's commission found on the green, its dragon in a country not yet drawn,
+  // "Resolve to slay Hrasc" was the page's first row, and taken up said only that nothing there bore on it. The life's
   // own errand is offered whatever stands in its way, and any is still in the Notes, to be followed there.
   static pull(campaign: CampaignView, screen: Screen): Promoted | undefined {
     const aim = this.first(campaign, screen.place.id, screen.aims ?? [],
@@ -49,9 +51,24 @@ export class HeldLead {
     pick: (left: A[]) => string | undefined): A | undefined {
     for (let left = this.near(campaign, here, aims); ;) {
       const id = pick(left), aim = left.find(a => a.id === id);
-      if (!aim || aim.own || !this.stands(campaign, here, aim.id)) { return aim; }
+      if (!aim || aim.own || !(this.stands(campaign, here, aim.id) || this.nowhere(campaign, here, aim.id))) {
+        return aim;
+      }
       left = left.filter(a => a !== aim);
     }
+  }
+  // About nobody and nothing but the company and what is to be known, led to nothing else from here, and with no row
+  // here that moves it on.
+  private static nowhere(campaign: CampaignView, here: string, id: string): boolean {
+    const as = Undertakings.as(campaign, id), def = Undertakings.followed(as);
+    const named = [...def ? Processes.of(as, def).about : [here]].filter(n => !this.bare(campaign, n));
+    const next = AimLeading.at(as, { place: { id: here } })?.next ?? [];
+    return !named.length && next.every(n => n === here || this.bare(campaign, n))
+      && !AimAdvances.of(as, PlayerFrame.of(campaign).rows).size;
+  }
+  private static bare(campaign: CampaignView, id: string): boolean {
+    return id === campaign.playerActor || campaign.readout.partyIds.includes(id)
+      || EntityIndex.of(campaign.module.entities).byId.get(id)?.type === 'fact';
   }
   private static stands(campaign: CampaignView, here: string, id: string): boolean {
     const as = Undertakings.as(campaign, id);

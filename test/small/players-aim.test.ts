@@ -10,6 +10,8 @@ import { Alone } from '../support/alone';
 // seventh press, eleven coin in its purse and eight asked, was answered "This is where your aim is, but nothing that
 // would further it can be done here now": it is paid at the inn. What the page leads to follows the purse and what has
 // been learned: whoever keeps the inn; Lem, once somebody has said where he went; Gosse, with his hat in hand.
+// And it is no aim for hearing Gosse out, who asks for nothing: it is one once somebody has been asked how they might
+// be freed (the owner, 24 November: first quests folded behind investigation, not given out; the world gate's handed).
 const host = `
   Place town "Hythe" is settlement.
   Place green "the green" is room within town outdoors.
@@ -40,8 +42,12 @@ describe('the players\' reckoning, taken up', () => {
     j.coin(11);
     await j.play('Ask Gosse what has happened');
   }, 60000);
-  it('leads whoever can pay it to the inn, and to its keeper there', async () => {
+  it('is no aim for hearing Gosse out, until his prompter is asked, who says what is owed and to whom', async () => {
+    expect(errand(j)).toEqual([]);
+    expect(await j.play('Ask Hepzibah about Lem')).toContain('eight to Mag');
     expect(errand(j)).toEqual(['players__players']);
+  });
+  it('leads whoever can pay it to the inn, and to its keeper there', async () => {
     expect(gold(j)).toEqual(['To the Bell']);
     j.put('party', 'taproom');
     expect(gold(j)).toEqual(['Talk to Mag']);

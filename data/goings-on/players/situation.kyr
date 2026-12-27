@@ -57,8 +57,8 @@ Module players "The players on the green" {
   // Gosse himself (testimony, OR-423: the company that has heard it from him had been made to ask each of them what
   // the matter is before it could ask about the players it had just met, or pay their reckoning).
   Topic keeper_players with keeper "Ask {keeper} about the players stuck here" when (toldMatter(keeper, actor) or knows(actor, on_green)) and stuck(gosse) and not gone(gosse) once {
-    Says "'Four nights' bed and board for seven and a bear,' says {keeper}, 'and the bear eats for three. Eight coin. They had it, too, in the hat, Tuesday night: the whole town went to see them. And then their man who leads the bear went off with the hat.' {keeper} folds the cloth. 'I don't doubt the old man means to pay. He means a great many things. The wagon stays chained till someone does.'".
-    On discuss { Assert knows(actor, lem_gone). }
+    Says "'Four nights' bed and board for seven and a bear,' says {keeper}, 'and the bear eats for three. Eight coin. They had it in the hat, Tuesday night: the whole town went to see them. Then their man who leads the bear went off with the hat. I don't doubt the old man means to pay. He means a great many things. The wagon stays chained till someone does.'".
+    On discuss { Assert knows(actor, lem_gone). Assert knows(actor, reckoning). }
   }
   Topic priest_players with priest "Ask {priest} about the players" when (toldMatter(priest, actor) or knows(actor, on_green)) and not gone(gosse) once {
     Says "{priest} smiles, and then tries not to. 'They played the Shepherd's Revenge here on Tuesday, and the clown sat in my place at the front and gave a sermon, and I am still not sure whether I should have minded.' Then, more soberly: 'The man who went off with the hat was Lem Coyle, who leads their bear. He was not a bad man at the shrine. I saw him go out along the common toward the old lime-kiln, with the hat under his coat like a hen.'".
@@ -75,14 +75,17 @@ Module players "The players on the green" {
   }
   Topic hepzibah_lem with hepzibah "Ask Hepzibah about Lem" when stuck(gosse) and not gone(gosse)
     and (knows(party, lem_gone) or knows(party, lem_where)) once {
-    Says "'He's owed four months,' says Hepzibah, biting off a thread. 'Four coin, since he will ask for it. I have it written down.' She turns a page of the book on her knee, a fat book of cues and accounts. 'Absalom pays his players in compliments, and most of us have learned to eat them. Lem has a mother.' She looks at you over her spectacles. 'If you find him, don't hurt him. He's a good hand with the bear.'".
-    On discuss { Assert knows(actor, lem_owed). }
+    Says "'He's owed four months,' says Hepzibah, biting off a thread. 'Four coin. I have it written down. And eight to {keeper} for bed and board, before that chain comes off.' She turns a page of the fat book on her knee. 'Absalom pays his players in compliments, and most of us have learned to eat them. Lem has a mother. If you find him, don't hurt him. He's a good hand with the bear.'".
+    On discuss { Assert knows(actor, lem_owed). Assert knows(actor, reckoning). }
   }
   Topic pudding_patience with pudding "Ask Pudding about the bear" when not gone(gosse) once {
     Says "'Patience,' says Pudding, without lifting his head. 'Thirty-one, which is old for a bear and young for a duchess. She dances if you hum, and eats honey if you have it, and she has never in her life hurt anyone but a goose, and that was a misunderstanding.' He scratches her ear. 'Lem led her round the crowd with the hat on her head. Twice what any of us take. Nobody refuses a bear.'".
   }
   // Who Lem is, and that he has gone off with the hat, told by whoever speaks of the players' trouble: Hepzibah is not
   // asked about him before (round 10, both players: "If you find him", of a Lem never met).
+  // What it would take to free them, said by whoever chained the wagon or by the prompter, who keeps the accounts; each is
+  // asked once Gosse has told his trouble, and he says himself that he does not ask for money.
+  Discovery reckoning "Gosse's Company owe {keeper} eight coin for bed and board, and their wagon stays chained until it is paid." { Known by keeper, hepzibah. }
   Discovery lem_gone "Lem Coyle, who leads the players' bear, has gone off with the hat that held their takings." { Known by gosse. }
   Discovery lem_where "Lem Coyle, who led the players' bear, went out along the common toward the old lime-kiln with the hat under his coat." { Known by priest. }
   Discovery lem_owed "Lem Coyle is owed four months' wages, four coin, and Hepzibah Dimmock has it written down." { Known by hepzibah. }
@@ -206,11 +209,14 @@ Module players "The players on the green" {
     Assert stale(on_green). }
   Rule lem_leaves when lemSent(lem) and at(lem, kiln) { Retract at(lem, kiln). }
 
-  // Paid by whoever has the eight coin, at the inn, whose keeper chained the wagon and says the price (OR-12440: with no
-  // word of where it is paid, the aim named the town alone, and a new life's eighth press was answered that nothing
-  // there would further it). With less, and told where Lem went, the takings are the way; with the hat, Gosse.
-  Query seekHat() means knows(party, lem_where) and quantity(party, gold) < 8.
-  Objective players when knows(party, on_green) and not gone(gosse) and not carries(party, hat) and not seekHat() until not stuck(gosse) toward keeper by inn "Pay the players' reckoning: Gosse's Company are stuck at {town} until someone does.".
+  // An aim once the company has asked how they might be freed, and never for hearing Gosse out (the owner, 24 November:
+  // first quests folded behind investigation, not given out): the reckoning learned, of Hepzibah beside him or of
+  // whoever keeps the inn, who chained the wagon and is paid there (OR-12440: with no word of where it is paid, the aim
+  // named the town alone, and a new life's eighth press was answered that nothing there would further it); or where Lem
+  // went, of whoever keeps the god. With the reckoning learned and the eight coin in the purse, the keeper; else, told
+  // where Lem went, the takings are the way; with the hat, Gosse.
+  Query seekHat() means knows(party, lem_where) and (quantity(party, gold) < 8 or not knows(party, reckoning)).
+  Objective players when knows(party, on_green) and knows(party, reckoning) and not gone(gosse) and not carries(party, hat) and not seekHat() until not stuck(gosse) toward keeper by inn "Pay the players' reckoning: Gosse's Company are stuck at {town} until someone does.".
   Objective players_hat when knows(party, on_green) and not gone(gosse) and not carries(party, hat) and seekHat() until not stuck(gosse) toward lem by kiln "Find Lem Coyle and the hat: the players' reckoning was in it.".
   Objective players_home when knows(party, on_green) and not gone(gosse) and carries(party, hat) until not stuck(gosse) toward gosse "Take Gosse his hat.".
   // Taken into the company, what is said of it is kept among what is known (joined): Pentrice and its Painted Moon lie in

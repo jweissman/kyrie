@@ -371,14 +371,24 @@ Feature: Countries and regions
 
   @OR-6127 @P2 @requirement
   Scenario: Nothing leads a life of the first country over a march
-    Wanted: The country beyond kept off-stage (doc/architecture/perf/country-beyond-1201.md): of 47 lives the world
-      gate walks (the census walks, the leads' forty first hours, the five-expedition lives), one crosses a march,
-      thorn's gold-follower, led by the page's gold to the northern march-stone after about 50 hours. No lead and no
-      aim's gold toward a march-stone in the first country; and a world gate ratchet, lives that cross a march, held
-      at its reading and allowed only to fall (scripts/performance/country-beyond.ts reads it) | the owner, 1 December
-      ("understand whether the country beyond is needed at all versus kept off-stage"); the meter-1201 builder
-    Status: open (1 Dec)
+    Spec: test/small/career-within-march.test.ts
+    In: the Rì's commission in a first country
+    Test: is toward no march-stone while the dragon lives
+    Status: closed (27 Dec, night-1228b): the dragon's aim was the one lead of the first country toward a march-stone. It
+      says where the high country lies, and leads nowhere; the aim that it became at the march is gone (data/career).
+      The two gold-followers of the world gate that it had led there, thorn's 240 minutes out and home and a1's 970,
+      stay about their first town. Of a1's whole first country no other aim goes toward a march (test/career-world)
+    Sources: the owner, 1 December ("understand whether the country beyond is needed at all versus kept off-stage");
+      the meter-1201 builder (doc/architecture/perf/country-beyond-1201.md)
     When: M22-beta, World
+
+  @OR-12460 @P3 @requirement
+  Scenario: The world gate counts the lives that cross a march
+    Wanted: Of the lives the world gate walks, how many come to a march-stone or go over one, held at its reading and
+      allowed only to fall (scripts/performance/country-beyond.ts reads it, and no gate does) | the owner, 1 December,
+      split from OR-6127 as its aim was mended
+    Status: open (27 Dec)
+    When: M22-beta, Instruments
 
   @OR-5910 @P2 @requirement
   Scenario: Room in the first country for the provinces still to come
