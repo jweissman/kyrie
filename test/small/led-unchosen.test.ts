@@ -72,6 +72,16 @@ describe('a row led and passed over', () => {
     await t.perform('go(t__chapel_door,t__green)');
     expect(aim()).toBeDefined();
   });
+  // Nor from place to place for ever (OR-12182: "Resolve to get Lambert Pendle up", in the four thirteen turns running
+  // through the bridge, the green, the gardens and the inn of another town): as many passed over on the way through
+  // several places, it rests for as many, and is offered again.
+  it('takes the aim to take up from the four for a while where it was passed over from place to place', async () => {
+    const t = await start(town), aim = () => four(t).some(l => l.startsWith('Resolve to ask Mik')), had: boolean[] = [];
+    const round = ['go(t__chapel_door,t__chapel)', 'wait(party)', 'go(t__chapel_door,t__green)', 'wait(party)'];
+    for (let n = 0; n < 3 * LedUnchosen.after; n++) { had.push(aim()); await t.perform(round[n % round.length]!); }
+    const run = (yes: boolean) => Array.from({ length: LedUnchosen.after }, () => yes);
+    expect(had).toEqual([...run(true), ...run(false), ...run(true)]);
+  });
   it('gives even the first ordinary way a rest after repeated choices in place, keeping a way out', async () => {
     const t = await start(`
       Place hall "the hall" is room indoors.
