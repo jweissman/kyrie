@@ -47,7 +47,7 @@
 ^Buy one ration from Cyril
 ^Take the door of the Laughing Flame to the landing
 ^Take the road to the east-west road over the woods$
-^Take the road to the old stones at Swampland
+^Take the road to the old stones at Fenstead
 ^Buy a ten-foot pole(?! for)
 ^Buy a lantern(?! for)
 ^Buy a flask of lamp oil(?! for)
@@ -59,9 +59,9 @@
 ^Take a place in the hayloft from Adrian
 ^Buy a prepared yarrow poultice(?! for)
 ^Buy a prepared yarrow poultice(?! for)
-^Take the road to the road between Swampland and Brooktown
-^Take the road to the old stones at Swampland
-^Take the road to the road between Riverview and Swampland
+^Take the road to the road between Fenstead and Brooktown
+^Take the road to the old stones at Fenstead
+^Take the road to the road between Riverview and Fenstead
 ^Take the path into Ashgrove to the edge
 ^Take a holloway between banks of root to the old bank
 ^Take the track to Whitelake
@@ -132,10 +132,9 @@
 ^Take the walkway to the end
 ^Take the gate of the deep cistern to the landing
 ^Take .* to the drowned hall
-^Raise Strength
 ^Gather up the coins
 ^Look closely at the uneven flag
-^Lean on the plate with the pole
+^Prod the uneven flag|^Lean on the plate
 ^Take the conduit to the archive
 ^Collect the Wardens' oath-tablet(?! for)
 ^Equip the Wardens' oath-tablet(?! on)
