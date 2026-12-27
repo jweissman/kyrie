@@ -73,6 +73,29 @@ describe('a tower whose way in wants climbing or a rope', () => {
     await t.perform('go(t__up,t__floor)');
     expect(t.gold.map(a => a.label)).toEqual(['To the ring-room']);
   });
+  // Not where the company has not the coin for it, nor will have till it has earned some (OR-12180: her last six coins
+  // paid on a friend's debt, pufopude's warrior was led from the tower to the store, out of it and in again, and told
+  // that what her aim waits on is still to be found): to the store, and there what is wanted and what it costs.
+  it('says what the rope costs where the company has not the coin, and leads to it once it has', async () => {
+    const poor = tower.replace('gold) to 5', 'gold) to 0').replace('  Goal false.', `  Relation paid(group).
+  Topic wage with nest "Ask Nest for a day's wage" when not paid(actor) once { Says "'There,' says Nest.".
+    On discuss { Assert paid(actor). Increase quantity(actor, gold) by 2. } }
+$&`);
+    const t = (await Tiny.start(poor, { party, horizon: ['belongings', 'services', 'inhabitants'] })).follow('climb');
+    // Her shelf's price is known once she has been met, and not before.
+    for (const [way, gold] of [['track,t__foot', 'Set out for Holm'], ['track,t__green', 'To the chandlery']] as const) {
+      await t.perform(`go(t__${way})`);
+      expect(t.gold.map(a => a.label)).toEqual([gold]);
+    }
+    for (const way of ['shop_door,t__shop', 'shop_door,t__green', 'track,t__foot', 'track,t__green']) {
+      await t.perform(`go(t__${way})`);
+      expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[],
+        'The way in wants a coil of rope, which Nest, a chandler, sells at 2 coin: more than the company has.']);
+    }
+    await t.perform('go(t__shop_door,t__shop)');
+    await t.perform('t__wage');
+    expect(t.gold.map(a => a.for)).toEqual(['buy_item(t__nest_rope_1,t__member_party_1)']);
+  });
   // The chandler asks something of her own across the counter the rope lies on: answering her is the way to it, never
   // "Nothing here bears on your aim now" (a prince on s2, at the store for iron spikes; OR-11640).
   it('answers the chandler first, in gold, where she asks something before she sells', async () => {

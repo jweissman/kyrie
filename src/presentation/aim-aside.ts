@@ -201,7 +201,7 @@ export class AimAside {
     const to = CompanyRecall.where(campaign, next), guard = this.guarded(campaign, stand, lead);
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);
-    return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead)
+    return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead) ?? AimMeans.dear(campaign, lead)
       ?? this.far(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
       ?? (across ? this.unmapped : undefined);
