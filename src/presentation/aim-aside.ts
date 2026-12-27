@@ -296,13 +296,13 @@ export class AimAside {
   }
   private static helping(campaign: CampaignView, stand: Stand, near: boolean): { who: string; at: string } | undefined {
     const here = stand.here, needed = Outmatched.needed(campaign, here).help, o = Undertakings.followed(campaign);
-    // For a fight beyond one alone, from wherever they are to be come to; at hand only, where the aim waits besides.
-    if (!near || (needed && o && Outmatched.over(campaign, o) && !this.kept(campaign, here))) {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    if (!near || (needed && o && Outmatched.over(campaign, o) && HandsSought.behind({ campaign }, stand, needed.at)
+      && !this.kept(campaign, here))) {
       return needed && HandsSought.reached({ campaign }, here, needed.at) ? needed : undefined;
     }
     const help = needed ?? (this.of(campaign, { place: { id: here } }, false) && Outmatched.helper(campaign));
     if (!help || help.at === here) { return help || undefined; }
-    const byId = EntityIndex.of(campaign.module.entities).byId;
     const first = KnownWays.first(campaign, here, id => id === help.at);
     const step = !!first && Spatial.ancestry(byId, help.at).some(e => e.id === first);
     return step || Itineraries.destinations(campaign).some(d => d.id === help.at) ? help : undefined;

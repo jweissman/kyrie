@@ -3,7 +3,7 @@ import { AimAnswer, type Answer, type Said } from './aim-answer';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { AimInstead } from './aim-instead';
-import type { AimLead } from './aim-lead';
+import { AimLeading, type AimLead } from './aim-lead';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { CharacterSheets } from './character-sheet';
@@ -14,6 +14,7 @@ import { CompanySenses } from './company-senses';
 import { KnownWays } from './known-ways';
 import { Outmatched } from './outmatched';
 import type { PlayerRevision } from './player-revision';
+import type { Stand } from './stand';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -64,9 +65,20 @@ export class HandsSought {
     return { room: at ?? lead.next[0]!, said: `Your aim's fight is beyond you alone. ${Outmatched.called(campaign, first.who)}, at `
       + `${CompanySenses.label(campaign, first.at)}, would go with you for ${first.hire} coin: more than you have.` };
   }
+  // Whether the aim's step goes on toward the fight and away from whoever would go: in the open, before going in to it.
+  // Once within, or where they are on its way, it goes on: led up from the undercroft for one at the landing, a warrior
+  // had not come to the vault a room off.
+  static behind({ campaign }: Read, stand: Stand, at: string): boolean {
+    const { here } = stand, { shelter = '' } = EntityIndex.of(campaign.module.entities).byId.get(here)?.space ?? {};
+    const lead = AimLeading.of(campaign, stand), on = lead && AimLeading.along(campaign, lead, here)[0];
+    return !!on && !['indoors', 'underground'].includes(shelter) && on !== this.first({ campaign }, here, at);
+  }
+  private static first({ campaign }: Read, here: string, to: string): string | undefined {
+    return KnownWays.first(campaign, here, id => id === to);
+  }
   // Whether whoever would go along is here, or a way the company knows goes to them.
   static reached({ campaign }: Read, here: string, at: string): boolean {
-    return at === here || !!KnownWays.first(campaign, here, id => id === at);
+    return at === here || !!this.first({ campaign }, here, at);
   }
   // Whoever it has met that would come for more than it has, the least asked first.
   private static asking({ campaign }: Read): { who: string; at: string; hire: number }[] {

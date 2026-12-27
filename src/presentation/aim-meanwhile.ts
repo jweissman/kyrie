@@ -14,7 +14,6 @@ import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
-import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
 import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
@@ -263,15 +262,6 @@ export class AimMeanwhile {
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
-  }
-  // That step taken as far as one row goes on the way to them, over ground the company has walked (AimStride); the step
-  // itself is no row beside it.
-  static walk(aim: AimCase, told: Said, { at, step, said }: { at: string; step: Candidate; said: string }): Said {
-    const { campaign, screen, here } = aim, to = KnownWays.way(campaign, here, id => id === at, { able: true });
-    const walk = to && AimStride.of(screen, aim.stand.ways, { step, cands: aim.open, grave: AimAnswer.grave,
-      on: to.legs.map(l => l.to) });
-    return walk ? this.sent(aim, { ...told, acts: told.acts.filter(a => a.choice !== step.choice) }, walk, said)
-      : this.sent(aim, told, step, said);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
   // on the pass between, s8's warrior was led home at one field, forgetting who was at the old stones, and back toward

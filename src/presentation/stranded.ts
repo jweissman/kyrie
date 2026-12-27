@@ -46,10 +46,12 @@ export class Stranded {
   // The four, none of them first that goes by a snare whose worst could end the one who plays as they stand, where one
   // is beside it that does not, or another way stands open here (cands): at four hit points, in the runs under a town,
   // a1's ranger had the culvert's bad air (1 to 4) for the first of his rows, the nest and the cellar after it, and
-  // died of it (OR-12516).
+  // died of it (OR-12516). Never what is done at the snare to be rid of it, which goes nowhere: only the row that asks
+  // as a trap (Marks) goes over it.
   static last({ exits, party }: Screen, acts: Promoted[], cands: readonly Candidate[]): Promoted[] {
     const you = party[0], ends = new Map(exits.filter(e => !!you && (e.worst ?? 0) >= you.hp).map(e => [e.id, e]));
-    const risks = ends.size ? acts.filter(a => this.first(ends.get(a.exit ?? ''), a, party)) : [];
+    const risks = ends.size ? acts.filter(a => a.marks.some(m => m.kind === 'trap')
+      && this.first(ends.get(a.exit ?? ''), a, party)) : [];
     if (!risks.length || !risks.includes(acts[0]!)) { return acts; }
     const rest = acts.filter(a => !risks.includes(a));
     const way = rest.length ? undefined : cands.find(c => !!c.exit && !c.barred && !c.held && !ends.has(c.exit)
