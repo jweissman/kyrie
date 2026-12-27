@@ -24,10 +24,11 @@ describe('a journey to a town', () => {
   it('goes on through the woods about it to the town itself', async () => {
     const t = await Road.start(`Place green "the green" is room within grove outdoors.
   Passage lane "the lane" is path between edge and green taking 45 minutes.`);
-    expect(await Road.gone(t)).toEqual([true, 't__green', ['Take the drove road to the wood\'s edge', 'Take the lane to the green']]);
+    expect(await Road.gone(t)).toEqual([true, 't__green',
+      ['Take the drove road to the wood\'s edge', 'Take the lane to the green']]);
   });
-  // From the river the stair under the fallen stones is nearer than the green: "Set out for Streamhold" had ended there,
-  // half an hour from it (OR-12525). A town that lies under the ground is come to there.
+  // From the river the stair under the fallen stones is nearer than the green: "Set out for Streamhold" had ended
+  // there, half an hour from it (OR-12525). A town that lies under the ground is come to there.
   it('ends in the town, and never under it, but where the town itself lies there', async () => {
     const t = await Road.start(`Place green "the green" is room within grove outdoors.
   Place stair "the stair under the fallen stones" is room within grove underground 1 down.

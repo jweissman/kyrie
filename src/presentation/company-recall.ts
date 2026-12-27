@@ -281,8 +281,8 @@ export class CompanyRecall {
   // What the company had perceived before the last command; or, that having brought it somewhere (moved), before it
   // came there, though it was set upon as it came in and fought since.
   static past(campaign: CampaignView, moved: boolean): NonNullable<CampaignEvent['perceptions']> {
-    const log = campaign.history, actor = campaign.playerActor ?? 'party', here = campaign.world.one('at', actor);
-    const came = moved ? log.findLastIndex(e => Delta.has(campaign.changed(e), '+', 'at', [actor, here ?? ''])) : -1;
+    const log = campaign.history, at = [campaign.playerActor ?? 'party', Knowing.here(campaign) ?? ''];
+    const came = moved ? log.findLastIndex(e => Delta.has(campaign.changed(e), '+', 'at', at)) : -1;
     return log.slice(0, came < 0 ? -1 : came).flatMap(e => e.perceptions ?? []);
   }
   // Where the company stood when the last command was given, and where it had come there from (or, the last command
