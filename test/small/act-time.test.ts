@@ -55,7 +55,7 @@ describe('an act\'s time, carried by its transition', () => {
     expect(ActionTime.of(act, t.world)).toBe(1);
     const minutes = () => t.campaign.tickState.current.minutes ?? 0, before = minutes();
     t.journey.roll('pass');
-    await t.play('Think back to the carvings');
+    await t.play('Think what is told of the makers');
     expect((minutes() - before + 10) % 10).toBe(1);
     expect(t.journey.holds('knows', 'party', 't__barrow_named')).toBe(true);
   }, 30000);

@@ -20,7 +20,7 @@
     Says "'Then you haven't looked,' says {{t}_priest}. 'Go up and look. Come back when you have.'".
     On discuss { Assert {t}_rite_doubted(actor). Assert knows(actor, {t}_rite_look). }
   }
-  Action {t}_rite_recall(actor: group, site: place) "Think back to the carvings on the makers' doors" {
+  Action {t}_rite_recall(actor: group, site: place) "Think what is told of the makers' doors" {
     Speaker {t}_priest.
     Requires able(actor) and at(actor, site) and at({t}_priest, site) and asks({t}_priest, actor) and {t}_rite_put(actor).
     Time 1 minute.
