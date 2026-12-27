@@ -306,6 +306,9 @@ unchanged: would a player willingly make a fifth expedition?
   nobody of can be found there, each where such a one would be, with a reason to come and a price a first errand pays.
   One who comes alone is told of somebody of another calling than their own. Whoever is for hire is human, as the
   sitters are (OR-12618, DR-487).
+- **The Straw King of Nanthaver.** Two villages that had each crowned a stranger for a day are one now, and a company can
+  hear of it on a green, be crowned there, and give three orders before dusk. Which of its troubles come changes from
+  world to world, and what the King ordered is met the next morning (OR-12776 to OR-12783, DR-488).
 
 ## Next to land
 
