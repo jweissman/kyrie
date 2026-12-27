@@ -52,11 +52,13 @@ describe('a door forced before somebody', () => {
   const finnan = (more = Door.lets) => Door.person('finnan', 'Finnan', more, Door.his);
   it('is answered by whose it is, who has nothing more for the company until it is paid for', async () => {
     const t = await Door.before(finnan());
-    expect(Door.told(t)).toContain('Finnan comes to look at the padlock. ‘That was in my keeping.');
+    expect(Door.told(t)).toContain('Finnan comes to look at the padlock. ‘That is in my keeping.');
     expect(Door.rows(t)).toEqual(['pay_last', 'carry_water']);
     expect(Door.holds(t, 'turnedAway', 'party')).toBe(false);
     await t.perform(Door.row(t, 'pay_last(')!);
     expect(Door.rows(t)).toEqual(['take_lodging']);
+    // Paid for, and no better thought of for having had to be.
+    expect(Door.holds(t, 'knowsYou', 't__finnan', 'party')).toBe(false);
   });
   it('is given way to by one the company outmatches, unless they are one who holds their ground', async () => {
     const [meek, proud, seller] = [await Door.before(finnan(), { level: 3 }),
@@ -64,7 +66,7 @@ describe('a door forced before somebody', () => {
       await Door.before(finnan('Sells lamp_oil for 3 coin from 6.'), { level: 3 })];
     expect([Door.rows(meek), Door.rows(proud)]).toEqual([['take_lodging_guest'], ['pay_last', 'carry_water']]);
     expect(Door.told(meek)).toContain('backs away');
-    expect(Door.told(proud)).toContain('Not under my nose.');
+    expect(Door.told(proud)).toContain('Under my nose!');
     expect(Door.told(seller)).toContain('A coin less.');
     // Their prices are down by the next act (services.kyr's haggled_down), and there is no haggling left to do.
     expect(Door.row(seller, 'haggle_wares(')).toBeUndefined();
@@ -87,7 +89,7 @@ describe('a door forced before somebody', () => {
   });
   it('is made a lesson of by somebody who can open one quietly, to a company that cannot, for a day', async () => {
     const t = await Door.before(away('Class thief.'));
-    expect(Door.told(t)).toContain('There is a quiet way to do that.');
+    expect(Door.told(t)).toContain('There is a quiet way.');
     expect(Door.rows(t)).toEqual(['show_quiet']);
     await t.perform(Door.row(t, 'show_quiet(')!);
     expect([Door.holds(t, 'capable', 'party', 'lockwork'), Door.rows(t)]).toEqual([true, []]);

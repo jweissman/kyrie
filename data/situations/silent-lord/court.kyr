@@ -1,7 +1,7 @@
 Module silent_lord "The silent lord" {
   // ---- The clerk. He has been writing the lord's hand for eleven days, and wants the bailiff stopped.
   Topic clerk_hay with clerk "Ask {clerk} about the hay" when true once {
-    Says "{clerk} puts down his pen with the air of a man who has been waiting a week for the question. 'A woman with a lead seal,' he says, 'has been collecting what she calls dues for the keeping of the road, in the castellan's name, from three hearths-worth of the march. The castellan has not granted any such thing. Her men took a rick of the keep's hay, last Sunday, against the dues, and I have written to her three times, and she writes back that the seal is good.' His mouth is a line. 'Show me a seal that is better than hers and I will have her stopped by Thursday.'".
+    Says "{clerk} puts down his pen as if he had waited a week for the question. 'A woman with a lead seal,' he says, 'has been collecting what she calls dues for the keeping of the road, in the castellan's name, from three hearths-worth of the march. The castellan has not granted any such thing. Her men took a rick of the keep's hay, last Sunday, against the dues, and I have written to her three times, and she writes back that the seal is good. Show me a seal that is better than hers and I will have her stopped by Thursday.'".
     On discuss { Assert knows(actor, bailiff_dues). }
   }
   Topic clerk_reading with clerk "Ask {clerk} what became of the Empire" when true once {
@@ -16,7 +16,7 @@ Module silent_lord "The silent lord" {
   Discovery clerk_forges "The clerk has been writing the lord's signature for eleven days; the sheets under his table show him learning it.".
   Observe practice_learned at chancery of practice as reading when state(practice, read) "The same name, forty times, until it is the lord's own." teaches clerk_forges.
   Topic clerk_practice with clerk "Put the spoiled sheets to {clerk}: the lord's name, written over and over" when knows(actor, clerk_forges) and not befriended(clerk, actor) once {
-    Says "{clerk} goes the colour of the paper. 'Eleven days,' he says. 'I did it because she asked, and because the alternative was to be the man who said the lord was dead and had no proof of anything.' He sits very straight. 'If you mean to take this to the herald, I will deny it to his face. If you mean to do something else, I am listening. I can write a good deal in his hand, and I know where the press key is.'".
+    Says "{clerk} goes the colour of the paper. 'Eleven days,' he says. 'I did it because she asked, and because the alternative was to be the man who said the lord was dead and had no proof of anything. If you mean to take this to the herald, I will deny it to his face. If you mean to do something else, I am listening. I can write a good deal in his hand, and I know where the press key is.'".
     On discuss { Assert befriended(clerk, actor). }
   }
   Topic clerk_key with clerk "Ask {clerk} for the press key" when befriended(clerk, actor) and not holding(actor, press_key_kind) once {
@@ -32,7 +32,7 @@ Module silent_lord "The silent lord" {
     On discuss { Give order_kind to actor. }
   }
   Topic clerk_rider with clerk "Ask {clerk} to send the writ against the bailiff by his own rider" when befriended(clerk, actor) and knows(actor, bailiff_dues) and holding(actor, die_kind) and vault_built(office_made) and not rider_sent(house) once {
-    Says "{clerk} turns the bronze die over in his fingers, and for a moment is no longer afraid. 'It is the right shape,' he says. 'Whatever she is using is a copy of a copy. I can seal a writ with this that the whole march will believe, and she will not believe it, and that is the difference.' He is already cutting a pen. 'There is a boy in the stable who rides like a bird. It will be at the next green before the week is out.'".
+    Says "{clerk} turns the bronze die over in his fingers. 'It is the right shape,' he says. 'Whatever she is using is a copy of a copy. I can seal a writ with this that the whole march will believe, and she will not believe it, and that is the difference.' He is already cutting a pen. 'There is a boy in the stable who rides like a bird. It will be at the next green before the week is out.'".
     On discuss { Assert rider_sent(house). Set riderDay(house) to day(clock) + 2. }
   }
   Topic clerk_rider_plain with clerk "Ask {clerk} to send the writ against the bailiff by his own rider, under the keep's seal" when befriended(clerk, actor) and knows(actor, bailiff_dues) and not vault_built(office_made) and not rider_sent(house) once {
@@ -50,7 +50,7 @@ Module silent_lord "The silent lord" {
     On discuss { Assert knows(actor, seal_plain). }
   }
   Topic herald_court with herald "Ask {herald} what news the court has" when true once {
-    Says "'A new king in his second year,' says {herald}, 'and a court that has not quite learned to sit still. The marshal of the household has the king's ear, and the queen-mother's party has the rest of him.' He drinks, delicately. 'There is a matter in the March which wants men, and nobody on the council will say what it is, which is how you know it is serious. The levy is for that. I carry it. I do not read what I carry.'".
+    Says "'A new king in his second year,' says {herald}, 'and a court that has not quite learned to sit still. The marshal of the household has the king's ear, and the queen-mother's party has the rest of him. There is a matter in the March which wants men, and nobody on the council will say what it is. The levy is for that. I carry it. I do not read what I carry.'".
   }
   Action put_seals(actor: group, site: place) "Lay the court's spring letter beside the herald's writ, and ask which seal is the king's" with herald {
     Requires knows(actor, herald_false) and not unmasked(house)
@@ -87,7 +87,7 @@ Module silent_lord "The silent lord" {
     Change unbar "Unbar the hatch with the oubliette key" from barred to lifted needing hatch_key_kind.
   }
   Topic captive_who with captive "Ask the prisoner who he is" when true once {
-    Says "'{captive}, rider of the king's household,' he says, 'though I have not had a coat to prove it for nine days.' His voice is steady; his hands are not. 'I rode from the court with the king's writ for the lord of this keep. I was met at the ford by three men in a blue tabard who said they were going the same way. The herald's. They took my satchel and brought me in tied across a horse, and told the castellan I was a thief. She locked me in on his word.' He looks at you. 'The seal on my writ is the king's. It is a crown between two ears of wheat. His is a crown, plain. Ask the groom whose horse is whose.'".
+    Says "'{captive}, rider of the king's household,' he says, 'though I have not had a coat to prove it for nine days. I rode from the court with the king's writ for the lord of this keep. I was met at the ford by three men in a blue tabard who said they were going the same way. The herald's. They took my satchel and brought me in tied across a horse, and told the castellan I was a thief. She locked me in on his word. The seal on my writ is the king's. It is a crown between two ears of wheat. His is a crown, plain. Ask the groom whose horse is whose.'".
     On discuss { Assert knows(actor, captive_story). }
   }
   Topic captive_court with captive "Ask the rider what the king is like" when knows(actor, captive_story) once {
@@ -108,11 +108,11 @@ Module silent_lord "The silent lord" {
   }
   Topic cast_confront with castellan "Tell {castellan} you have seen the lord on his bier" when knows(actor, lord_dead) and not heard_out(castellan, actor) and not hunted(house) once {
     Grave "What you say now, the household hears. There is no unsaying it.".
-    Says "{castellan} sets her letter down, square to the table, and looks at you for the length of a long breath. 'Eleven days,' she says. 'The herald arrived on the twelfth morning. One could say it, and the keep is the king's. The heir is a child at an abbey; the will is unread; the writ says the lord or the heir.' Her voice does not alter. 'I have thirty-one men, a steward who cannot add, and a clerk who writes better than I do. I am aware of what it looks like. What, precisely, do you want?'".
+    Says "{castellan} sets her letter down, and looks at you. 'Eleven days,' she says. 'The herald arrived on the twelfth morning. One could say it, and the keep is the king's. The heir is a child at an abbey; the will is unread; the writ says the lord or the heir. I have thirty-one men, a steward who cannot add, and a clerk who writes better than I do. I am aware of what it looks like. What, precisely, do you want?'".
     On discuss { Assert heard_out(castellan, actor). }
   }
   Topic cast_help with castellan "Offer to help her hold the keep until the heir comes" answering cast_confront when true {
-    Says "'Help,' says {castellan}, as one tries a word in a foreign language. 'Nobody has used it in this house for eleven days.' She takes a narrow steel key from her belt and lays it in your palm, with a small, correct, unconscious motion, as she would pass a cup. 'The second lock of the strong-room. The doorward will let you up to the solar. Tell me what you find. I have been alone with this a very long time, and I should like, before it ends, not to have been.'".
+    Says "'Help,' says {castellan}. 'Nobody has used it in this house for eleven days.' She takes a narrow steel key from her belt and lays it in your palm. 'The second lock of the strong-room. The doorward will let you up to the solar. Tell me what you find. I have been alone with this a very long time.'".
     On discuss { Assert befriended(castellan, actor). Give castellan_key_kind to actor. Assert tolerates(doorward, actor). }
   }
   Topic cast_price with castellan "Say you will keep quiet, for a price" answering cast_confront when true {

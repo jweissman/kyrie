@@ -168,16 +168,16 @@ Module world_roles "What people are at heart" {
   // Whoever will not deal with a company for what the one who leads it is (soured: cold_sours in
   // data/generation/town/settlement.kyrt, OR-11386) is brought round by coin, by an afternoon's work or a day's hire
   // (labour.kyr), or by what a calling notices in the house (show_wrong); a debt or a quarrel is not. Once brought
-  // round, they stay so.
+  // round, they stay so, and think the better of it: but not for the price of what it broke (OR-12574).
   Relation turnedAway(group).
   Rule turned_away when soured(?g, ?c) and not turnedAway(?c) and not knowsForced(?g, ?c, ?t) { Assert turnedAway(?c). }
   Rule brought_round when sweetened(?g, ?c) and soured(?g, ?c) {
     Retract soured(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
-    Increase standingWith(?g, ?c) by 1.
+    If not knowsForced(?g, ?c, ?t), Increase standingWith(?g, ?c) by 1.
   }
   Action pay_last(actor: group, townkeeper: group, site: place) "Pay {townkeeper} three coin for the last one" {
     Speaker townkeeper.
-    Called "Pay {townkeeper} three coin for the damage" when knowsForced(townkeeper, actor, ?t).
+    Called "Pay {townkeeper} for the damage" when knowsForced(townkeeper, actor, ?t).
     Requires able(actor) and at(actor, site) and at(townkeeper, site) and able(townkeeper) and soured(townkeeper, actor)
       and quantity(actor, gold) >= 3.
     Time 2 minutes.
@@ -238,11 +238,11 @@ Module world_roles "What people are at heart" {
   // - And with nobody to tell them, somebody who can pick a lock offers to show how, to a company that cannot.
   // Whoever does not care does nothing.
   Query severalOf(g: group) means memberOf(?a, g) and memberOf(?b, g) and distinct(?a, ?b).
-  Query earshot(g: group, c: group) means at(c, ?p) and connects(?w, ?p, ?q) and travelTime(?w) <= 1
+  Query carriesTo(g: group, c: group) means at(c, ?p) and connects(?w, ?p, ?q) and travelTime(?w) <= 1
     and travelMinutes(?w) <= 2 and at(g, ?q) and alert(g).
   Query bystander(g: group, c: group) means talks(g) and not company(g) and not following(g, c) and not hostile(g, c)
     and not severalOf(g).
-  Query knowsNear(g: group, c: group, t: entity) means knowsForced(g, c, t) and (perceives(g, c) or earshot(g, c)).
+  Query knowsNear(g: group, c: group, t: entity) means knowsForced(g, c, t) and (perceives(g, c) or carriesTo(g, c)).
   Query steady(g: group) means capable(g, intimidation) or manner(g, manner_proud) or manner(g, manner_grim).
   Query wares(g: group) means sells(g, ?good) or soldBy(?w, g).
   Query givesBed(g: group, c: group) means outmatched(g, c) and not steady(g) and letsBed(g) and not onTheHouse(g, c).
@@ -250,14 +250,14 @@ Module world_roles "What people are at heart" {
     and not haggledDown(g).
   // What they say to it, by how they carry themselves.
   Relation forcedTell(manner, fact).
-  Entity forced_plain: fact "'That was in my keeping. You will have nothing of me until it is paid for.'".
-  Entity forced_proud: fact "'Not under my nose. You will have nothing here until that is paid for.'".
-  Entity forced_grim: fact "'I had a key,' and nothing more, and no more to be had until it is paid for.".
-  Entity forced_cheerful: fact "'Well, that is one way! Three coin, and we will say no more of it.'".
-  Entity forced_acerbic: fact "'You might have knocked. Three coin, or you can talk to the wall.'".
-  Entity forced_compassionate: fact "'You had only to ask me.' It is to be paid for, all the same.".
-  Entity forced_stoic: fact "'Three coin,' and a hand held out, and left there.".
-  Entity forced_jovial: fact "'Ha! That was my grandfather's. Three coin for his memory, and we are friends again.'".
+  Entity forced_plain: fact "'That is in my keeping. You will have nothing here until it is paid for.'".
+  Entity forced_proud: fact "'Under my nose! Nothing for you until it is paid for.'".
+  Entity forced_grim: fact "'I had a key,' and nothing else until it is paid for.".
+  Entity forced_cheerful: fact "'Well, that is one way! Three coin.'".
+  Entity forced_acerbic: fact "'You might have knocked. Three coin.'".
+  Entity forced_compassionate: fact "'You had only to ask me,' and a hand held out for three coin.".
+  Entity forced_stoic: fact "'Three coin,' and not a word more.".
+  Entity forced_jovial: fact "'Ha! My grandfather's, that. Three coin, for his memory.'".
   Initially Assert forcedTell(manner_proud, forced_proud). Initially Assert forcedTell(manner_grim, forced_grim).
   Initially Assert forcedTell(manner_cheerful, forced_cheerful). Initially Assert forcedTell(manner_acerbic, forced_acerbic).
   Initially Assert forcedTell(manner_compassionate, forced_compassionate). Initially Assert forcedTell(manner_stoic, forced_stoic).
@@ -267,15 +267,15 @@ Module world_roles "What people are at heart" {
   Rule forced_seen when justForced(?t, ?c) and company(?c) and bystander(?g, ?c) and perceives(?g, ?c) and not knowsForced(?g, ?c, ?t) {
     Assert knowsForced(?g, ?c, ?t).
   }
-  Rule forced_heard when justLoud(?t, ?c) and company(?c) and bystander(?g, ?c) and earshot(?g, ?c) and not knowsForced(?g, ?c, ?t) {
+  Rule forced_heard when justLoud(?t, ?c) and company(?c) and bystander(?g, ?c) and carriesTo(?g, ?c) and not knowsForced(?g, ?c, ?t) {
     Assert knowsForced(?g, ?c, ?t).
   }
   Rule forced_bed when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesBed(?o, ?c)
-    says "{?o} comes to look at {?t}, and looks at you, and backs away. 'There is a bed for you tonight. No, put your purse up.'" {
+    says "{?o} comes to look at {?t}, and at you, and backs away. 'Have a bed tonight. Put your purse up.'" {
     Retract justForced(?t, ?c). Assert onTheHouse(?o, ?c). If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
   }
   Rule forced_price when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesPrice(?o, ?c)
-    says "{?o} comes to look at {?t}, and looks at you, and backs away. 'Whatever you need. A coin less. No trouble.'" {
+    says "{?o} comes to look at {?t}, and at you, and backs away. 'Whatever you need. A coin less.'" {
     Retract justForced(?t, ?c). Assert haggledWith(?o, ?c). Assert haggledDown(?o).
     If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
   }
@@ -295,19 +295,19 @@ Module world_roles "What people are at heart" {
     and changeOf(?u, t) and needs(?u, lockwork) and keyholder(?o, t) and not keyholder(g, t)
     and capable(g, lockwork) and not capable(c, lockwork).
   Rule forced_shown when justForced(?t, ?c) and knowsNear(?g, ?c, ?t) and wouldShow(?g, ?c, ?t)
-    says "{?g} looks round at the noise. 'There is a quiet way to do that. Ask me, and I will show you.'" {
+    says "{?g} looks round at the noise. 'There is a quiet way. Ask me, and I will show you.'" {
     Retract justForced(?t, ?c).
   }
   Rule forced_over when justForced(?t, ?c) { Retract justForced(?t, ?c). }
   Rule forced_quiet when justLoud(?t, ?c) { Retract justLoud(?t, ?c). }
-  Action show_quiet(actor: group, person: group, site: place) "Have {person} show you the quiet way with a lock" {
+  Action show_quiet(actor: group, person: group, site: place) "Have {person} show you the quiet way" {
     Speaker person.
     Time 30 minutes.
     Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and alert(person)
       and wouldShow(person, actor, ?t) and not hostile(person, actor).
     On success { Assert granted(actor, lockwork). Set grantedUntil(actor, lockwork) to watch(clock) + 144.
       Assert acquainted(person, actor). Increase standingWith(person, actor) by 1. }
-    Result "{person} has you at an old lock with a bent wire until it opens for you twice. Your fingers will have it for a day.".
+    Result "{person} has you at an old lock until it opens for you twice. The knack will last a day.".
   }
   Goal false.
 }
