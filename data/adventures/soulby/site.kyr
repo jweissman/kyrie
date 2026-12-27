@@ -1,0 +1,22 @@
+Module soulby "The Hill Goes Home" {
+  Place dale "the dale of Soulby" is region within imbar.
+  Place soulby "Soulby" is settlement within dale.
+  Place road "the dale road" is room within soulby outdoors.
+  Place green "the green" is room within soulby outdoors.
+  Place churchyard "the churchyard of St Hild" is room within soulby outdoors.
+  Place orchard "the damson orchard" is room within soulby outdoors.
+  Place pasture "Bedlow's pasture" is room within soulby outdoors.
+  Place ketterick "Ketterick Law" is site within dale.
+  Place flank "the flank of Ketterick Law" is room within ketterick outdoors.
+  Place crown "the crown of Ketterick Law" is room within ketterick outdoors.
+  Place bed "the Bed" is room within soulby outdoors.
+  Passage road_in "the road into the village" is road between road and green taking 10 minutes.
+  Passage lychgate "the lychgate" is gate between green and churchyard.
+  Passage orchard_gate "the orchard gate" is gate between green and orchard taking 5 minutes.
+  Passage orchard_pasture "the gap in the orchard hedge" is path between orchard and pasture taking 10 minutes.
+  Passage lane "the old drove lane" is path between pasture and bed taking 30 minutes.
+  Passage up_pasture "the slope up from the pasture" is path between pasture and flank taking 10 minutes opening when reach(hill) == 1 "The hill is no longer here; the pasture ends in torn turf and a ditch of its own making.".
+  Passage up_orchard "the slope up from the orchard" is path between orchard and flank taking 10 minutes opening when reach(hill) == 2 "The hill is not at the orchard. Its toe is somewhere beyond the hedge.".
+  Passage up_green "the slope up from the green" is path between green and flank taking 10 minutes opening when reach(hill) == 3 "The hill is not at the green yet.".
+  Passage up_crown "the sheep-path to the crown" is path between flank and crown taking 20 minutes.
+}

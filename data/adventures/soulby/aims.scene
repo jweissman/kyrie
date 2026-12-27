@@ -1,0 +1,15 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+## Glossary
+the hill walks: state(hill, walking) or state(hill, trailing)
+the hill is loose: state(hill, walking) and laidAt(hill) == 0
+the grave is known: knows(party, hill_follows)
+the waiting is known: knows(party, hill_waits)
+the hour is known: knows(party, pace_known)
+---
+## Aims
+hill_see: A hill has walked a furlong off its seat in Soulby. Ask the sexton at the churchyard what the torn hedge is following.; when the hill walks; until the grave is known; toward churchyard
+hill_wait: Hill, hill, lie so still. Ask Dorrit Sedgwick about the skipping rhyme; the last line of it is not a joke.; when the hill walks and the grave is known; until the waiting is known; toward dorrit
+hill_hour: The hill will sit down on Soulby on the third night. Ask the Survey's man how fast it comes.; when the hill is loose; until the hour is known; toward yeldham

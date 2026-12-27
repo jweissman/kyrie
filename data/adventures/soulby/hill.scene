@@ -1,0 +1,32 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+EVENT hill_orchard heard within dale when orchardOn() and reach(hill) == 1 and state(hill, walking)
+*The hill moves in the afternoon, between one look and the next. A hedge goes down with a noise like a long breath, and where Gerrold Bedlow's pasture was there is now a green wall, and a barn in it like a pip in a plum.*
+(Set reach(hill) to 2.)
+---
+EVENT hill_ropes heard within dale when watch(clock) >= 230 and state(hill, walking) and not fateTold(churchyard)
+*The hawser on the church tower sings one clear note, and parts. Someone in the village shouts. The rope lies across the churchyard like a dropped line of washing, and the weathercock, which was leaning, straightens.*
+(Assert fateTold(churchyard).)
+---
+EVENT hill_green heard within dale when nightThree() and reach(hill) == 2 and state(hill, walking)
+*The hill comes over the orchard wall at dusk with every lantern on the green lit and facing it. It does not hurry. The damson trees go over under its toe one by one, softly, like people kneeling.*
+(Set reach(hill) to 3.)
+---
+EVENT hill_follows_you heard within dale when state(hill, trailing) and not fateTold(hill)
+*Behind you, far off, the dale gives a long groan and begins to move. It does not come fast. It comes the way a dog comes when the gate has been left open.*
+(Assert fateTold(hill).)
+---
+EVENT hill_sits heard within dale when lateThree() and state(hill, walking) and laidAt(hill) == 0
+*It stops at the churchyard wall. For a long moment nothing happens. Then the hill sits down.*
+(hill is onvillage)
+---
+EVENT hill_sits_after_you heard within dale when lateThree() and state(hill, trailing) and laidAt(hill) == 0
+*It reaches you, wherever you are, and does not understand that you are not her. It sits down, gently, as a hen sits.*
+(hill is onvillage)
+---
+EVENT hill_arrives heard within dale when laidAt(hill) > 0 and state(hill, trailing) and watch(clock) >= laidAt(hill) + 24 * reach(hill)
+*The hill comes the last yards over the lip of its Bed and lowers itself into it by degrees, as a sleeper does who has been on a journey. The thorn on its crown shakes once and is still. The sheep go up it as if nothing had been said.*
+(hill is bedded)
+---

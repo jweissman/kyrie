@@ -1,0 +1,190 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+// ── Corwen Thripp, sexton ──────────────────────────────────────────────────────────────────────────────────────
+PERSON corwen: Corwen Thripp, at churchyard
+Role "the sexton". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A tall man in a sexton's apron kneels at the edge of a grave, smoothing the turf with the flat of his hand. He is humming.*
+CORWEN THRIPP. Forgive me. I am nearly done. It will not lie flat, whatever I do.
+AGAIN:
+CORWEN. Yes?
+FAREWELL:
+CORWEN. Mind the yews. They drop things.
+---
+SCENE corwen-grave with corwen
+> [id corwen_grave] [once] Ask Corwen whose grave it is
+CORWEN. Orla Ketterick's. She had lain on the Law for four hundred years, or six, depending on who tells it, and in the spring the flood got into her tomb. I went up and she was lying in water.
+CORWEN. I would not have a dog lie so. I brought her down in a good box and read the whole office over her.
+*He looks at his hands.*
+CORWEN. I think it was the right thing. I have thought so for three weeks, and I have thought it more each day it has been harder to think.
+(learn bones_moved)
+> [id corwen_hum] [once] [when knows(party, bones_moved)] Ask Corwen what he is humming
+CORWEN. Is it a hymn? I have never been able to place it. I have hummed it since I was a boy, and I cannot find it in the book.
+*He hums it again, slowly, three lines, rising at the end and then falling back as if it had been called.*
+CORWEN. Lie down, lie down, the sheep are in. The light is low upon the thorn. That is as far as it goes. I have always thought somebody ought to finish it.
+(learn verse_dig)
+> [id corwen_track] [once] [if you know bones_moved] Ask Corwen about the torn hedge outside the wall
+CORWEN. That is the hill.
+CORWEN. It has been walking, you know. I do not say it to the reeve. It comes a little each night, and it has come to the wall. It is the nearest it can get to the new grave without going through the church.
+*He puts his hand flat on the turf of the mound, as one would on the neck of an animal.*
+CORWEN. I took her out of the hill, and the hill came after her. I have been trying to be sorry in the right amount.
+(learn hill_follows)
+> [id corwen_lets] [once] [if you know hill_follows] [unless corwenLets] Tell Corwen the hill will sit on the village unless she goes home
+*Corwen is quiet a long time.*
+CORWEN. I read the office over her. I said, she is at rest. I did not know there was anyone to hear it who was not a person.
+CORWEN. Take her. Carry her out to the Bed and the hill will follow, I think; she is the thing it wants. I will open the grave. I will not watch, if you do not mind. I have watched enough.
+(corwenLets)
+---
+// ── Hepsibah Skelwith, reeve ───────────────────────────────────────────────────────────────────────────────────
+PERSON reeve: Hepsibah Skelwith, at orchard
+Role "the reeve". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A broad woman in a straw hat is walking down a row of damsons with a notebook, touching each tree as she passes it, like a priest counting.*
+HEPSIBAH SKELWITH. You will be the one who has come about the hill. Everyone comes about the hill. Nobody will say so at the Fair.
+AGAIN:
+HEPSIBAH. Mm.
+FAREWELL:
+HEPSIBAH. Walk on the grass. The damsons are three years older than I am.
+---
+SCENE reeve-talk with reeve
+> [id reeve_lee] [once] Ask Hepsibah about the damsons
+HEPSIBAH. The Law keeps the frost off. Forty-one winters since a bloom was lost. The late damson is the only reason anyone has been to Soulby, and the hill is the only reason there is a late damson.
+HEPSIBAH. So you see I have an interest, and I have not hidden it.
+(learn lee_known)
+> [id reeve_ropes] [once] Ask Hepsibah about the rope on the church tower
+HEPSIBAH. Four hundred yards of tent-rope and a block and tackle. I borrowed it from the Fair. A reeve does something.
+*She looks at the tower, at the rope, at the hill.*
+HEPSIBAH. It will not hold. I know it will not hold. But if I do nothing, then I have done nothing.
+(learn ropes_known)
+> [id reeve_hush] [once] [unless reevePaid] [unless reeveRefused] Ask what she wants of you
+HEPSIBAH. Silence. For three days. Say nothing to the Fair's people, nothing to the drovers. There are two hundred in the dale for the damson sale and I will not have them leave with the story that Soulby is sat on by something that used to be a view.
+*She holds out a purse.*
+HEPSIBAH. Thirty crowns. I would give sixty if I had it. It is not a bribe. It is a wage for keeping a secret that I would keep myself if it were not so large.
+> [id reeve_take] [once] [unless reevePaid] [unless reeveRefused] [when knows(party, lee_known)] Take the reeve's thirty crowns
+HEPSIBAH. Good.
+*She does not smile. She writes it down.*
+HEPSIBAH. I will tell you what I have not told anyone. If it comes to the green, I have the church bell and I have the lane. I will not leave them standing in their nightshirts. But I have to know the hour.
+(+30 gold) (reevePaid)
+> [id reeve_refuse] [once] [unless reevePaid] [unless reeveRefused] [when knows(party, lee_known)] Refuse the money
+HEPSIBAH. Pity.
+HEPSIBAH. No, I am not angry. It was the right thing to ask and the right thing to refuse, and I shall still have the tents up on Thursday.
+(reeveRefused)
+> [id reeve_warn] [once] [when knows(party, pace_known)] [unless reeveWarned] Tell Hepsibah the hour it will reach the green
+*The reeve stops walking.*
+HEPSIBAH. An hour after dark.
+HEPSIBAH. Then I will ring the church bell at dusk, and say it is for the Fair, and the lane will be empty by the time the lanterns burn down. I will lose the evening's trade. I would lose a great deal more than that.
+(reeveWarned)
+---
+// ── Gerrold Bedlow, farmer ─────────────────────────────────────────────────────────────────────────────────────
+PERSON gerrold: Gerrold Bedlow, at pasture
+Role "a farmer". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A man stands in the open end of a barn with his arms folded, looking at the wall of green that is the other end of it.*
+GERROLD BEDLOW. It is not a bad hill. I want that said.
+AGAIN:
+GERROLD. Hm.
+FAREWELL:
+GERROLD. If you see my cow's opinion, give it a wide berth.
+---
+SCENE gerrold-talk with gerrold
+> [id gerrold_barn] [once] Ask Gerrold about the barn
+GERROLD. Tuesday it was a barn. Wednesday it had a hill on it. I have milked in worse. The cow has views, but she gives.
+GERROLD. I am not asking anyone to be sorry. I want to know whether to build it again.
+> [id gerrold_spoke] [once] Ask Gerrold whether he has spoken to the hill
+GERROLD. I did. Nobody else would, and it was on my barn. I said, that is enough. Go home.
+*He unfolds one arm and holds it out flat, level.*
+GERROLD. It stopped. For as long as it takes to boil an egg. And then it came on, and it was not that it had not heard me.
+(learn hill_hears)
+> [id gerrold_sees] [once] [when knows(party, hill_hears)] Ask Gerrold what he thinks it wants
+GERROLD. It leans. You can see it from the road if you know to look. All the grass on its brow leans toward the churchyard, the way a dog's ears go when you call it.
+GERROLD. I would say it was waiting for somebody to say something. I do not know what. I said the wrong thing.
+---
+// ── Dorrit Sedgwick, at her door ───────────────────────────────────────────────────────────────────────────────
+PERSON dorrit: Dorrit Sedgwick, at green
+Role "the oldest woman in Soulby". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*An old woman sits on a stool at a cottage door with a blanket over her knees and a skipping rope in her lap, which she is not using.*
+DORRIT SEDGWICK. Speak up. I am not deaf, but I like to see people try.
+AGAIN:
+DORRIT. What?
+FAREWELL:
+DORRIT. Go on, then. I am not holding you.
+---
+SCENE dorrit-talk with dorrit
+> [id dorrit_rope] [once] Ask Dorrit why she has a skipping rope
+DORRIT. The children skip to it. They have skipped to the same one since my mother was small, and no one will say where it comes from.
+DORRIT. Hill, hill, lie so still. One for the dog and one for the mill. One for the one who sang the hill. And one for the one who never will.
+*She taps the rope on her knee on the last beat.*
+DORRIT. They skip the last one fastest. They do not like to be caught on it.
+(learn verse_rhyme)
+> [id dorrit_never] [once] [when knows(party, verse_rhyme)] Ask Dorrit who never will
+DORRIT. Who never will what?
+*She waits to be asked again.*
+DORRIT. Orla's granddaughter told me, when I was young, and it was not a secret, it was only a thing you did not say. Orla sang the hill three verses. And every night at the end she hummed a fourth, without words, and went home.
+DORRIT. The girl said, that one is not for singing. It is for letting go. And my grandmother said, why did she never sing it? And the girl said, because then it would have left her.
+(learn hill_waits)
+> [id dorrit_pipe] [once] [when knows(party, hill_waits)] Ask Dorrit how Orla hummed it
+DORRIT. She did not hum it. She played it. On a pipe, a shepherd's pipe, elder wood. The old men said it was buried with her.
+DORRIT. And now they have moved her and left the pipe, I do not doubt. Men dig for bones. Nobody thinks of anything else a woman had.
+(learn pipe_known)
+---
+// ── Posy Ketterick, nine ───────────────────────────────────────────────────────────────────────────────────────
+PERSON posy: Posy Ketterick, at flank
+Role "a child of the Ketterick blood". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A girl of nine sits on the slope with her knees drawn up and a blanket round her, and her ear, when you come near, is against the turf.*
+POSY KETTERICK. Shh. It is saying something.
+AGAIN:
+POSY. It is still saying it.
+FAREWELL:
+POSY. Do not tell the grown-ups I am here. They know. But do not tell them.
+---
+SCENE posy-talk with posy
+> [id posy_why] [once] Ask Posy why she sleeps on the hill
+POSY. It is warm. And it is the only place nobody tells me what to feel.
+POSY. My great-great-I-do-not-know-how-many-great was Orla. I am the last of us. It knows. It is very polite about it.
+> [id posy_hum] [once] Ask Posy what she hums
+POSY. It is a going-to-sleep one. Sleep now, shoulder, sleep now, brow. Who sings you down is with you now.
+*She looks at you sidelong.*
+POSY. I sing it for the hill. It does not need it. I think I need it.
+(learn verse_tune)
+> [id posy_gentle] [once] [when knows(party, hill_waits)] [unless posyTold] Tell Posy what the hill is waiting for, and that it is hers to decide
+*Posy is silent for so long that a sheep walks past.*
+POSY. It does not know she is dead.
+*She says it as a question, and then not.*
+POSY. It knows. It knows the way you know when you have not been told. If I say the last one, it goes. And then it is just a hill. And I am just the last of us.
+POSY. I will not say yes now. I will ask it. I will not say anything I have not asked it first.
+(posyTold)
+> [id posy_push] [once] [when knows(party, hill_waits)] [unless posyTold] Tell Posy the hill will sit on the village unless she plays the pipe
+*Posy's face closes like a door being shut by someone who would rather not slam it.*
+POSY. You mean it is my fault if I do not.
+POSY. All right. I will do it. I will do it when you say. But I do not have to like you.
+(posyTold) (posyPushed) (posyWilling)
+> [id posy_pipe] [once] [when holding(party, soulby_pipe)] Show Posy the pipe
+*Posy takes it in both hands. She does not blow it. She turns it over, finds the worn place, and puts her thumb on it.*
+POSY. It is my size.
+POSY. Nobody said it would be my size.
+---
+// ── Perrin Yeldham, the Survey's measurer ──────────────────────────────────────────────────────────────────────
+PERSON yeldham: Perrin Yeldham, at green
+Role "the Survey's measurer". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A lanky man in a grey coat is peering at the hill through a brass sighting-rod on a tripod, writing in a book with a very small pencil. He looks up, and his face is that of a man trying not to be pleased.*
+PERRIN YELDHAM. You will not believe me, and I would be grateful if you did.
+AGAIN:
+PERRIN. Yes? One moment. Seventeen yards.
+FAREWELL:
+PERRIN. If it moves while you are gone, I shall write you in. Name and hour.
+---
+SCENE yeldham-talk with yeldham
+> [id yeldham_why] [once] Ask Perrin what he is measuring
+PERRIN. A benchmark. The Law has been the fixed point for this march since the Survey began; every road in four counties is measured from the thorn. I came to re-sight it as I do every nine years, and it is not where I left it.
+PERRIN. I am ashamed of how happy I am. Do you understand that it has never happened? In the whole history of the Survey a hill has never moved.
+> [id yeldham_pace] [once] Ask Perrin how fast it is going
+PERRIN. Seventeen yards an hour, with a variation; it is slowest in the afternoons, as I would be. It started at the Bed three weeks ago. At present it is a furlong from the green.
+*He draws a line on the book, and the line goes to the churchyard and does not go further.*
+PERRIN. The third night, an hour after dark. I have done it six times. I would like to be wrong.
+(learn pace_known)
+> [id yeldham_track] [once] [when knows(party, hill_follows)] Ask Perrin where it is going
+PERRIN. To the churchyard. I put a plumb on it. Its bearing has not wavered a degree since it started. It is not wandering. It is not lost. It is going, and I am sorry, I know what that sounds like.
+> [id yeldham_waits] [once] [when knows(party, hill_waits)] Tell Perrin what it is waiting for
+*Perrin lowers the pencil.*
+PERRIN. Then someone should write it down, because that is not a measurement.
+PERRIN. If it goes, I shall follow it with the rod as far as the county bound. It deserves a bearing. Somebody should be able to say where it went.
+---

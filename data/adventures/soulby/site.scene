@@ -1,0 +1,41 @@
+---
+id: soulby
+title: The Hill Goes Home
+description: Soulby, where a hill that has stood still for six hundred years is following a dead shepherd's bones toward the village, and will arrive on the third night.
+---
+SITUATION road-scene at road
+[id road_scene] *The dale road comes over a rise, and the village is below, in its orchards. Beyond it stands a green hill with a thorn on top, which is not where the thorn in every painting of Soulby stands.*
+[id road_track] [when reach(hill) == 1] [as sign] *A track of torn hedge and turned turf crosses the fields from the hill's old hollow to the foot of the hill, a furlong of it, as wide as a barn.*
+---
+SITUATION green-scene at green
+[id green_scene] *Tents for the Damson Fair stand on the green with their flaps tied back, and trestles, and a dozen barrels not yet broached. An old woman sits at a cottage door in the sun with a stool for company.*
+[id green_hill] [as ambience] *Everyone who crosses the green looks once at the hill and then at the ground.*
+---
+SITUATION churchyard-scene at churchyard
+[id church_scene] *The yews are old and the grass is cut. By the east wall a grave has been dug and filled and dug again, and the mound is bare. A hawser comes over the wall from the field and goes up the tower, taut as a harp-string.*
+[id church_wall] [as sign] [when not been(party, flank)] *On the far side of the wall the track of the hill ends at the stones. The hedge there leans toward the grave.*
+---
+SITUATION orchard-scene at orchard
+[id orchard_scene] *The damsons are green and hard, and the trees are in rows as straight as a drill. The grass between them is long, and warm, and has not seen a frost since Candlemas.*
+---
+SITUATION pasture-scene at pasture
+[id pasture_scene] *The pasture slopes up to a hedge.*
+[id pasture_barn] [when reach(hill) == 1] [as sign] *Half of Gerrold Bedlow's barn stands in the open, and the other half is under the hill.*
+[id pasture_barn_after] [when reach(hill) > 1] [as sign] *Where the hill stood there is a pale oblong of crushed grass, and Gerrold Bedlow's barn with its far wall pushed in.*
+[id pasture_cow] [when reach(hill) == 1] [as ambience] *A cow stands in the barn's open end, looking at the hill with the look of an animal that has been reasonable for a week.*
+---
+SITUATION flank-scene at flank
+[id flank_scene] *The slope is grass over something warmer than earth. Sheep graze it. In the dark you can feel the whole hill breathing, once a minute, like a sleeper.*
+[id flank_hum] [when dark()] [as sound] *Under the grass, very low, something hums three notes of a tune and begins again.*
+---
+SITUATION crown-scene at crown
+[id crown_scene] *A thorn grows alone on the top. At its roots a stone tomb stands open, its lid cracked across, with a little standing water in it.*
+[id crown_view] [as ambience] *From here you can see the whole dale, and a furrow across it like a rake-mark, and the church at the end of the furrow with a rope on its tower.*
+---
+SITUATION bed-scene at bed
+[id bed_scene] *A long green hollow, hill-shaped, lies in the turf. The grass in it is paler than the grass round it, and flat, and there is a smell of sheep and of something older, as of a room closed for a very long time.*
+[id bed_end] [if hill is walking] [as sign] *Wherever you look the hollow is empty and has the shape of a thing that was here.*
+---
+CHAPTER ch_third: The Third Night when nightThree() and within(party, dale)
+*It is dark, and the fair lanterns are lit. A mile of turf is coming up the lane.*
+---

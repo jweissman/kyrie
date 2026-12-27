@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Hill Goes Home",
+  "pitch": {
+    "heading": "The Hill Goes Home",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "soulby",
+      "bundle": "../adventures/soulby/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

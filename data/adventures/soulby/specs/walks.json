@@ -1,0 +1,89 @@
+{
+  "verses": [
+    "^To the green",
+    "Ask Dorrit why she has",
+    "Ask Dorrit who never",
+    "Ask Dorrit how Orla",
+    "^To the churchyard",
+    "Ask Corwen whose grave",
+    "Ask Corwen what he is humming",
+    "^To the green",
+    "^To the damson",
+    "^To Bedlow",
+    "^To the flank",
+    "Ask Posy what she hums"
+  ],
+  "posy_gentle": [
+    "Tell Posy what the hill is waiting"
+  ],
+  "posy_push": [
+    "Tell Posy the hill will sit"
+  ],
+  "pipe": [
+    "^To the crown",
+    "Take Orla's pipe",
+    "^To the flank"
+  ],
+  "sing": [
+    "Sing the three"
+  ],
+  "release": [
+    "Wait until dark",
+    "Sit with Posy",
+    "Have Posy play"
+  ],
+  "asked": [
+    "Wait until dark",
+    "Sit with Posy"
+  ],
+  "bones": [
+    "^To Bedlow",
+    "^To the damson",
+    "^To the green",
+    "^To the churchyard",
+    "Ask Corwen about the torn",
+    "Tell Corwen the hill",
+    "Take Orla's bones",
+    "^To the green",
+    "^To the damson",
+    "^To Bedlow",
+    "^To the Bed",
+    "Lay Orla's bones"
+  ],
+  "bones_cold": [
+    "^To the green",
+    "^To the churchyard",
+    "Ask Corwen whose grave",
+    "Ask Corwen about the torn",
+    "Tell Corwen the hill",
+    "Take Orla's bones",
+    "^To the green",
+    "^To the damson",
+    "^To Bedlow",
+    "^To the Bed",
+    "Lay Orla's bones"
+  ],
+  "warn": [
+    "^To the green",
+    "Ask Perrin how fast",
+    "^To the damson",
+    "Ask Hepsibah about the damsons",
+    "Tell Hepsibah the hour"
+  ],
+  "hush": [
+    "^To the green",
+    "^To the damson",
+    "Ask Hepsibah about the damsons",
+    "Ask what she wants of you",
+    "Take the reeve's thirty"
+  ],
+  "to_night": [
+    "=until lateThree()"
+  ],
+  "to_dawn": [
+    "=until dawnFour()"
+  ],
+  "arrive": [
+    "^To the green"
+  ]
+}

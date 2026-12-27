@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "site.kyr",
+    "folk.scene",
+    "hill.kyr",
+    "hill.scene",
+    "aims.scene",
+    "endings.scene",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "dale",
+    "road": "road"
+  }
+}

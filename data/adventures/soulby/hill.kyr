@@ -1,0 +1,81 @@
+Module soulby "The Hill Goes Home" {
+  Measure reach(entity). Measure laidAt(entity).
+  Thing hill "Ketterick Law" at flank {
+    State walking "The hill is walking.".
+    State trailing "The hill is following.".
+    State still "The hill is still.".
+    State bedded "The hill has gone home.".
+    State gone "The hill has gone.".
+    State onvillage "The hill has sat down.".
+  }
+  Initially Set reach(hill) to 1.
+  Kind soulby_bones "a box of Orla Ketterick's bones" is gear worth 0 weighing 4 described "A narrow elm box, new, with a brass plate Corwen Thripp has engraved himself and not quite straight. It is lighter than it should be.".
+  Kind soulby_pipe "Orla Ketterick's pipe" is gear worth 0 weighing 1 described "A shepherd's pipe of elder wood, six holes, worn smooth on the underside where a thumb lay for sixty years. It has been in the wet and has not warped.".
+  Observe bed_coming at bed as sign when laidAt(hill) > 0 and state(hill, trailing) "Far down the dale something is coming up the drove lane, slowly, and the lane is not wide enough for it.".
+  Query orchardOn() means watch(clock) >= 170.
+  Query nightThree() means watch(clock) >= 396.
+  Query lateThree() means watch(clock) >= 408.
+  Query dawnFour() means watch(clock) >= 432.
+  Relation corwenLets(group). Relation reevePaid(group). Relation reeveRefused(group). Relation reeveWarned(group).
+  Relation barnPaid(group). Relation posyTold(group). Relation posyPushed(group). Relation posyWilling(group).
+  Relation sungStill(group). Relation fateTold(entity). Relation cartTold(group).
+  Discovery bones_moved "Three weeks ago Corwen Thripp moved Orla Ketterick's bones from the cracked tomb on the crown to a new grave in the churchyard.".
+  Discovery hill_follows "The hill's track of torn hedge and turf runs from its Bed to the churchyard wall. It is going where the bones went.".
+  Discovery verse_dig "Corwen hums a tune he thinks is a hymn. It is the first verse of Orla's song: lie down, the sheep are in, the light is low upon the thorn.".
+  Discovery verse_rhyme "The children skip to a rhyme that is the second verse of Orla's song, its words worn wrong: hill, hill, lie so still; and the last line is for the one who never will.".
+  Discovery verse_tune "Posy hums a lullaby that is the third verse of Orla's song: sleep now, shoulder, sleep now, brow, who sings you down is with you now.".
+  Discovery hill_waits "Orla hummed a last verse every evening and never gave it words. Dorrit Sedgwick says it was not for singing, it was for letting go. The hill has never been told it may.".
+  Discovery pipe_known "Orla's pipe was buried with her. Corwen took the bones and left it, since a pipe is not bone.".
+  Discovery pace_known "Perrin Yeldham has the hill's pace to the yard. It reaches the green an hour after dark on the third night.".
+  Discovery hill_hears "Gerrold Bedlow told the hill to go home. It stopped for as long as it takes to boil an egg, and then came on.".
+  Discovery lee_known "Soulby's damsons ripen late because the Law keeps the frost off the orchards. Without it, the next spring's bloom will freeze.".
+  Discovery ropes_known "Hepsibah Skelwith has tied the hill to the church tower with four hundred yards of tent-rope.".
+  Milestone m_hum "learned what the sexton hums" worth 40 when knows(party, verse_dig).
+  Milestone m_verses "gathered the three verses of Orla's song" worth 80 when knows(party, verse_dig) and knows(party, verse_rhyme) and knows(party, verse_tune).
+  Milestone m_waits "learned what the hill is waiting for" worth 100 when knows(party, hill_waits).
+  Milestone m_pipe "took Orla's pipe from the tomb" worth 60 when holding(party, soulby_pipe).
+  Milestone m_barn "paid Gerrold Bedlow for his barn" worth 40 when barnPaid(party).
+  Milestone m_posy "told Posy Ketterick the truth" worth 120 when posyTold(party).
+  Milestone m_still "sung the hill still" worth 150 when sungStill(party).
+  Action lift_bones "Take Orla's bones from the churchyard" once at churchyard with corwen {
+    Requires corwenLets(actor).
+    Time 30 minutes.
+    On success { Give 1 soulby_bones to actor. Retract state(hill, walking). Assert state(hill, trailing). }
+    Result "Corwen opens the new grave himself, and neither of you says anything. He hands the box up. 'Mind the corner,' he says. 'It is not quite square.' Beyond the wall, something very large turns over.".
+  }
+  Action take_pipe "Take Orla's pipe from the open tomb" once at crown {
+    Requires knows(actor, pipe_known).
+    Time 20 minutes.
+    On success { Give 1 soulby_pipe to actor. }
+    Result "The tomb under the thorn is a stone box with its lid cracked across. Water has stood in it. At the head, where a pillow would be, a pipe lies in a nest of dry elder-leaf, as if someone had put it down for a moment.".
+  }
+  Action pay_barn "Pay Gerrold fifteen coin for the barn" once at pasture with gerrold {
+    Requires quantity(actor, gold) >= 15.
+    On success { Decrease quantity(actor, gold) by 15. Assert barnPaid(actor). }
+    Result "Gerrold counts it twice, standing in the open end of what was his barn, with his cow looking over his shoulder. 'It is not the barn,' he says. 'But I will say that it was paid.'".
+  }
+  Action sing_still "Sing the three verses to the hill" once at flank {
+    Requires knows(actor, verse_dig) and knows(actor, verse_rhyme) and knows(actor, verse_tune) and (state(hill, walking) or state(hill, trailing)).
+    Time 2 hours.
+    On success { Retract state(hill, walking). Retract state(hill, trailing). Assert state(hill, still). Assert sungStill(actor). }
+    Result "You sing them badly, one after another, with the rhyme's worn words and the sexton's tune and the child's lullaby, and the hill, which has walked three weeks, stops. The turf under your feet gives one long settling shiver. Then it is quiet enough to hear a sheep cough half a mile off.".
+  }
+  Action ask_hill "Sit with Posy while she asks the hill" once at flank with posy {
+    Requires posyTold(actor) and not posyPushed(actor) and dark().
+    Time 1 hour.
+    On success { Assert posyWilling(actor). }
+    Result "Posy lies down on the turf with her ear to it, and hums the lullaby, and then, very quietly, asks. You hear nothing. After a long while she sits up. 'It said yes,' she says. 'It said it the way you say it when you have wanted to for a long time and were too polite.' She wipes her nose on her wrist. 'I will play it. But only when it is still, and listening.'".
+  }
+  Action lay_bones "Lay Orla's bones in the Bed" once at bed {
+    Requires holding(actor, soulby_bones) and state(hill, trailing).
+    Time 30 minutes.
+    On success { Spend soulby_bones from actor. Set laidAt(hill) to watch(clock). }
+    Result "You put the box down in the hollow, in the middle, where the grass is still pressed flat. Then there is nothing more to do but wait, with your back to the empty place, and listen to the dale.".
+  }
+  Action play_last "Have Posy play the verse Orla never sang" once at flank with posy {
+    Requires holding(actor, soulby_pipe) and posyWilling(actor) and state(hill, still).
+    Time 30 minutes.
+    On success { Retract state(hill, still). Assert state(hill, gone). }
+    Result "Posy blows the first note too hard and stops, and begins again. It is a tune that climbs, where all the others go down. You feel the whole hill listen. Then it rises, with a sound like a very large animal getting out of a very small bed, and turns away from the village, and begins to walk.".
+  }
+}
