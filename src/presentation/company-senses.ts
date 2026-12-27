@@ -1,5 +1,5 @@
 import { Beginnings } from './beginnings';
-import type { CampaignView } from '../campaign-view';
+import type { CampaignView } from '../campaign-view'; import { Arrivals } from '../campaign/arrivals';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
@@ -212,6 +212,10 @@ export class CompanySenses {
       this.cached.set(campaign.module, defs);
     }
     return defs;
+  }
+  // Whose coming a happening told was, where it was one's (Arrivals).
+  static arrived({ world }: CampaignView, told: string): string | undefined {
+    return Arrivals.whose(world, told);
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
   static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }

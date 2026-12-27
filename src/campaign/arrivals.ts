@@ -17,6 +17,12 @@ export class Arrivals {
     if (!here) { return { who: new Set() }; }
     return { here, who: new Set(world.relatedTo('at', here).map(r => r.args[0]!).filter(who => who !== player)) };
   }
+  // What their coming is known by, told; and whose coming it was, of one told.
+  private static told(who: string): string { return `${who}__arrives`; }
+  static whose(world: World, told: string): string | undefined {
+    return !world.relates('arrival') ? undefined
+      : world.related('arrival').map(r => r.args[0]!).find(who => this.told(who) === told);
+  }
   static tell(world: World, player: string | undefined, before: Present, happenings: Happening[]): Present {
     const now = this.present(world, player);
     if (!now.here || now.here !== before.here) { return now; }
@@ -24,7 +30,7 @@ export class Arrivals {
       const [who, words] = r.args as [string, string];
       if (!now.who.has(who) || before.who.has(who) || !world.test(ModuleWriter.call('able', who))
         || !KyrObservations.noticed(world, who, player!)) { continue; }
-      happenings.push({ id: `${who}__arrives`, text: ObservationText.render(`{${words}}`, world, true), kind: 'event' });
+      happenings.push({ id: this.told(who), text: ObservationText.render(`{${words}}`, world, true), kind: 'event' });
     }
     return now;
   }

@@ -1,6 +1,6 @@
 import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
-import type { CampaignEvent } from '../record';
+import { ToldWitness, type CampaignEvent } from '../record';
 import { Conditions } from '../ports/conditions';
 import { ObservationText, SecondPerson, World, type ObservationView } from 'kyr-lang';
 
@@ -117,7 +117,7 @@ export class LineMoments {
   static passed({ action, combat }: Pick<CampaignEvent, 'action' | 'combat'>): ReadonlySet<CombatEvent> {
     const out = new Set<CombatEvent>();
     const cast = combat.findIndex(e => e.type === 'action' && !!e.command.ability);
-    if (cast < 0 || action.startsWith('field_spell(') || combat.some(e => e.type === 'initiative')) { return out; }
+    if (cast < 0 || ToldWitness.act(action) === 'act:field_spell' || combat.some(e => e.type === 'initiative')) { return out; }
     for (const [i, e] of combat.entries()) {
       const laid = e.type !== 'expire' ? undefined : combat.slice(cast, i).find(s => s.type === 'status'
         && s.target === e.target && s.detail === e.detail);
