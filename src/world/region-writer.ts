@@ -313,7 +313,7 @@ export class RegionWriter {
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {
     const lines: string[] = [];
-    if (!company) { return [...this.told('beyond'), ...RegionShut.inns(region)]; }
+    if (!company) { return [...this.told('beyond'), ...region.settlements.flatMap(t => RegionShut.inn(region, t))]; }
     company.contacts.forEach((c, i) => lines.push(...this.told('tie', { n: `${i + 1}`, room: c.room,
       text: JSON.stringify(c.text) })));
     // One protagonist begins where their origin says: a room of a settlement, or the way into it, where some life of
@@ -339,7 +339,9 @@ export class RegionWriter {
       // And something going on there that moves on by the days, with or without the company (see RegionAfoot).
       ...ReferenceSettlement.others(region).flatMap(t => RegionAfoot.lines(region, t)),
       // And, rarely, a happening on a drawn day, uncovered by asking, the first town's too (see RegionEncounters).
-      ...region.settlements.flatMap(t => RegionEncounters.lines(region, t)), ...RegionShut.inns(region, home),
+      ...region.settlements.flatMap(t => RegionEncounters.lines(region, t)),
+      // And what its inns keep shut (the shops' and the shrines' are the country's: CountryLines).
+      ...region.settlements.flatMap(t => RegionShut.inn(region, t, home)),
       ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,

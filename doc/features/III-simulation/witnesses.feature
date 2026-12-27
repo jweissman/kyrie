@@ -33,7 +33,8 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
     Status: closed (27 Dec, answers2-1227): the innkeeper, the merchant and the priest of every town keep one thing shut
       where they stand (settlement.kyrt's shut_ groups, seven things, drawn by the town), broken open by brawn or a bar
       or picked, with a thing of theirs in it. It is found under its room's things, never led with and never listened at
-      (keptShut), and each of the three answers by a manner of their own
+      (keptShut), and each of the three answers by a manner of their own. Where the company begins in a town other than
+      the reference game's, its taproom's menu is full, and the shop keeps the third
     When: M22-beta, World
 
   @OR-12681 @P2 @requirement
