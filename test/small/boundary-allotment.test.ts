@@ -102,12 +102,16 @@ describe('the allotment society, on the platform alone', () => {
     const before = t.world, done = await t.session.command({ key: `follow:${aim}` });
     expect([done.receipt?.outcome, done.step?.command, t.world === before]).toEqual(['success', `follow:${aim}`, true]);
     expect(ScreenModel.of(done.projection()).aims?.find(a => a.id === aim)?.followed).toBe(true);
-    // From the plots, where the hut is in reach, the page leads to it for the aim's sake, and to nothing else.
+    // At the plots, the one who knows of the petition is the step, since the votes want it read (OR-11332: led straight
+    // on, the hut was come to with nothing to say there, and the motion carried); and once he has told of it, from
+    // where the hut is in reach, the page leads to it for the aim's sake, and to nothing else.
     await t.play('To the plots');
+    expect(t.gold.map(g => [g.label, g.continues])).toEqual([['Talk to Stan Mullery', true]]);
+    await t.play(...canvassed.slice(1, 4));
     expect(t.gold.map(g => [g.label, g.note, g.continues])).toEqual([['To the society\'s hut', 'your aim', true]]);
     const again = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
     expect(read(again)?.followed).toBe(true);
-    await t.play(...canvassed.slice(1), vote);
+    await t.play(...canvassed.slice(4), vote);
     expect(read(t.session)).toBeUndefined();
     await expect(t.session.command({ key: `follow:${aim}` })).rejects.toThrow(`No aim ${aim} is held`);
   });

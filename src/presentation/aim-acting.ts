@@ -4,6 +4,7 @@ import type { Candidate } from './promotion';
 import { AimChain } from './aim-chain';
 import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
+import { PlayerRevision } from './player-revision';
 import { Itineraries } from './itinerary';
 import { Undertakings } from './undertakings';
 import { AimLeading, type AimLead } from './aim-lead';
@@ -103,7 +104,8 @@ export class AimActing {
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     const act = PlayerFrame.of(campaign).row(command)?.action;
     return recall.missed(here, command) || this.repeats(campaign, command)
-      || (recall.undone(here, command) && this.wanted(campaign, command)) || (!!act && AimChain.steps(campaign, act));
+      || (recall.undone(here, command) && this.wanted(campaign, command))
+      || (!!act && AimChain.steps(PlayerRevision.of(campaign), act));
   }
   // Whether what it concludes is what the aim waits on, and does not hold (Process.advancedBy).
   private static wanted(campaign: CampaignView, command: string): boolean {

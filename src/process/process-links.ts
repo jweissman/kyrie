@@ -1,5 +1,5 @@
-import { type Change, type Operator, type Predicate, type Wanted, type Way, Bearing, ModuleWriter, World }
-  from 'kyr-lang';
+import { type Change, type Operator, type Predicate, type Wanted, type Way, Bearing, EntityIndex, ModuleWriter,
+  World } from 'kyr-lang';
 import { Bringing } from './bringing';
 import { type ChainLink, ProcessChain } from './process-chain';
 import { ProcessActs } from './process-acts';
@@ -21,15 +21,23 @@ export class ProcessLinks {
   private readonly left: Want[] = [];
   private constructor(private readonly from: ProcessSource) {}
   // None where one of the acts that would bring what is waited on about asks nothing first (its place, and the hour,
-  // are led to and waited for as they are): there is no chain to it.
+  // are led to and waited for as they are): there is no chain to it. Nor where it may come of what befalls somebody (of
+  // others): the den in thorn's quarry is cleared by putting the bear down as well as by smoking it out with lamp oil,
+  // and the gold had gone back up from the adit to buy some.
   static of(from: ProcessSource, waited: readonly Wanted[], acts: ReadonlySet<string>): ProcessChain | undefined {
     const links = new ProcessLinks(from), open = waited.filter(w => links.wanting(w));
-    if (!open.length || open.some(w => links.learned(w).length)) { return undefined; }
+    if (!open.length || open.some(w => links.learned(w).length) || links.others(open)) { return undefined; }
     const ends = from.module.actions.filter(a => acts.has(a.id) && ProcessActs.could(from.module, a, open))
       .flatMap(a => links.act(a, {}));
     if (!ends.length || ends.some(l => !l.asks.length)) { return undefined; }
     for (let w = links.left.shift(); w; w = links.left.shift()) { links.wants.set(w.key, links.ways(w)); }
     return new ProcessChain(ends, links.wants);
+  }
+  private others(open: readonly Wanted[]): boolean {
+    const { module } = this.from, { byId } = EntityIndex.of(module.entities);
+    return Bringing.rules(module, open).some(([at]) => ProcessNeeds.parts(module, module.rules![at]!.when)
+      .filter(p => !this.so(p)).flatMap(p => ProcessNeeds.reads(p))
+      .some(c => !ProcessLinks.ours(c.name) && c.args.some(x => x !== this.who && byId.get(x)?.type === 'group')));
   }
   private get who(): string { return this.from.playerActor ?? 'party'; }
   private wanting(w: Wanted): boolean {
@@ -84,11 +92,11 @@ export class ProcessLinks {
 
   // What a condition asks that is not so: all of these, each by any one of its wants; none where it cannot be led for.
   private asks(p: Predicate | undefined, as: Readonly<Record<string, string>> = {}): Asks | undefined {
-    const all: Asks = [];
+    let all: Asks = [];
     for (const part of ProcessNeeds.parts(this.from.module, p)) {
       const one = this.part(part, as);
       if (!one) { return undefined; }
-      all.push(...one);
+      all = [...all, ...one];
     }
     return all;
   }
@@ -101,10 +109,12 @@ export class ProcessLinks {
     const reads = ProcessNeeds.reads(p);
     if (!reads.length || !reads.every(c => ProcessLinks.ours(c.name))) { return []; }
     const now = this.said(p, as);
-    if ((p.kind === 'compare' && World.variables(now)) || this.from.world.test(now)) { return []; }
+    if (this.so(now)) { return []; }
     const want = this.want(now);
     return want && [[want.key]];
   }
+  // Whether it is so now, or cannot be told: a measure of nobody named.
+  private so(p: Predicate): boolean { return (p.kind === 'compare' && World.variables(p)) || this.from.world.test(p); }
   private said(p: Predicate, as: Readonly<Record<string, string>>): Predicate {
     return ModuleWriter.conditionCalls(p, c => ({ ...c, args: c.args.map(x => as[x] ?? x) }));
   }

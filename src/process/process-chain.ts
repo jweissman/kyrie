@@ -53,7 +53,7 @@ export class ProcessChain {
   private off(link: ChainLink, far: ReadonlyMap<string, number>): number | undefined {
     let off = 0;
     for (const any of link.asks) {
-      const near = Math.min(...any.map(key => far.get(key) ?? Infinity));
+      const near = any.reduce((least, key) => Math.min(least, far.get(key) ?? Infinity), Infinity);
       if (near === Infinity) { return undefined; }
       off += near;
     }

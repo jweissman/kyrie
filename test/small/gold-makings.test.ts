@@ -140,6 +140,18 @@ describe('the reading of it', () => {
     await t.perform(take('sack'));
     expect(chain(t)).not.toBe(was!);
   }, 30000);
+  // The den in thorn's quarry is cleared by smoking the bear out with lamp oil, or by putting her down: she is gone to
+  // as she is, and the gold no longer turned back up from the adit to buy oil (test/gold-into-the-dark).
+  it('is of nothing, where the end may come of what befalls somebody', async () => {
+    const den = `Relation cleared(group).
+      Person bear "the bear" at kitchen { Role "a bear". Species bear. Level 3. Peaceable. }
+      Rule bear_done when not able(bear) and not cleared(bear) { Assert cleared(bear). }
+      Action smoke "Smoke the bear out" at kitchen { Requires holding(actor, trout). Time 1.
+        On success { Spend trout from actor. Assert cleared(bear). } Result "She goes.". }`;
+    const t = await start({ more: fish + den, aim: 'not cleared(bear)' });
+    expect(chain(t)).toBeUndefined();
+    expect(gold(t)).toEqual(['To the square']);
+  }, 30000);
   it('is of nothing, where an act that would end the aim wants nothing first', async () => {
     const t = await start({ more: `Action bread "Serve bread" at kitchen { Requires true. On success { Assert served(actor). } }` });
     expect(chain(t)).toBeUndefined();

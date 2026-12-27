@@ -6,6 +6,7 @@ import { Acts, Processes } from '../process';
 import { Undertakings } from './undertakings';
 import { AimChain } from './aim-chain';
 import { AimLeads } from './aim-leads';
+import { PlayerRevision } from './player-revision';
 import { ChoiceWording } from './choice-wording';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
@@ -83,7 +84,7 @@ export class AimAdvances {
     // the aim's step.
     return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on|part_ways|send_off)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
       && wanted.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
-      && (process.advancedBy(r.action) || (followed && AimChain.steps(campaign, r.action))
+      && (process.advancedBy(r.action) || (followed && AimChain.steps(PlayerRevision.of(campaign), r.action))
         || this.takes(campaign, r.action, process.about, actor)
         || (coin && !worn.has(r.action.bindings?.ware ?? '') && this.raises(campaign, r.action, actor)))))).map(r => r.choice.id));
   }
@@ -93,7 +94,8 @@ export class AimAdvances {
     if (!def) { return new Set(); }
     // Buying, only where of reads it: something someone the aim waits on keeping wants, sold where the company knows.
     const process = Processes.of(campaign, def), { byId } = EntityIndex.of(campaign.module.entities);
-    return new Set([...process.advancesBy, ...AimChain.schemas(campaign, def), ...this.taking(campaign.module)
+    return new Set([...process.advancesBy, ...AimChain.schemas(PlayerRevision.of(campaign), def),
+      ...this.taking(campaign.module)
       .filter(([, to]) => [...process.about].some(id => KnownWays.within(byId, to, id))).map(([act]) => act),
       ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
   }
