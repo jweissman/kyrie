@@ -154,32 +154,35 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
 // card: each foe's card had been two of the field's tracks wide (600 px at 1440 by 900, the field's --cols: 2) and its
 // painting enlarged past its plate (a scale of 1.15), the wolf's tail and the banshee's crown cut. At a laptop's and a
 // desk's sizes besides, and a phone's, against one, three and five, as first drawn, a kind opened and aiming: no box of
-// the menu meets a card or the words beside it; on a wide screen no foe's card wider than 26rem; every painting inside
-// its plate, never enlarged past it, with the middle of the painting (a beast's body, a sitter's face) in view; the
-// chance of a blow, while aiming, over no plate and no word of its card.
+// the menu meets a card or the words beside it; on a wide screen no foe's card wider than two fifths of the page, the
+// side the foes hold (DR-482; it had been 26rem, when a card was a row among others); every painting the size of its
+// plate, but the third of a kind, which stands a third closer at most (three of one kind have one plate), with the
+// middle of the painting (a beast's body, a sitter's face) in view in each; the chance of a blow, while aiming, over no
+// plate and no word of its card.
 const more = [[1440, 900], [1536, 864], [1920, 1080], [1280, 720], [1280, 800], [390, 844]] as const;
 const plates = (page: Page) => page.evaluate(() => {
   const box = (e: Element) => e.getBoundingClientRect();
   const meets = (a: DOMRect, b: DOMRect) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1
     && b.top < a.bottom - 1;
   const faults: string[] = [], wide = innerWidth >= 900 && innerWidth > innerHeight;
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   for (const card of document.querySelectorAll('.fight .fighter')) {
     const name = (card.querySelector('.n b')?.textContent ?? '').trim(), c = box(card);
-    if (wide && c.width > 26 * rem + 1) { faults.push(`${name}: a card ${Math.round(c.width)} px wide`); }
+    if (wide && c.width > .4 * innerWidth) { faults.push(`${name}: a card ${Math.round(c.width)} px wide`); }
     const face = card.querySelector('.face'), img = face?.querySelector('img');
     if (face && img && img.naturalWidth) {
       const f = box(face), i = box(img), st = getComputedStyle(img);
-      if (st.transform !== 'none' || i.left < f.left - 1 || i.right > f.right + 1 || i.top < f.top - 1 || i.bottom > f.bottom + 1) {
-        faults.push(`${name}: the painting enlarged past its plate (${st.transform})`);
+      const near = i.width / f.width;
+      if (st.transform !== 'none' || near < .99 || near > 1.34) {
+        faults.push(`${name}: the painting ${near.toFixed(2)} times its plate (${st.transform})`);
       }
-      // What of the painting is in view, as a fraction of it, by its fit and where it is held.
+      // What of the painting is in view, as a fraction of it, by its fit, where it is held and how close it stands.
       const [w, h] = [img.naturalWidth, img.naturalHeight], k = st.objectFit === 'contain'
         ? Math.min(i.width / w, i.height / h) : Math.max(i.width / w, i.height / h);
       const [px, py] = st.objectPosition.split(' ').map(v => parseFloat(v) / 100);
-      const ox = (i.width - w * k) * px!, oy = (i.height - h * k) * py!;
-      const seen = { l: -ox / (w * k), r: (i.width - ox) / (w * k), t: -oy / (h * k), b: (i.height - oy) / (h * k) };
-      if (seen.l > .35 || seen.r < .65 || seen.t > .12 || seen.b < .45) {
+      const left = i.left + (i.width - w * k) * px!, top = i.top + (i.height - h * k) * py!;
+      const seen = { l: (f.left - left) / (w * k), r: (f.right - left) / (w * k),
+        t: (f.top - top) / (h * k), b: (f.bottom - top) / (h * k) };
+      if (seen.l > .35 || seen.r < .65 || seen.t > (near > 1.01 ? .2 : .12) || seen.b < .45) {
         faults.push(`${name}: the painting's middle cut (${['l', 'r', 't', 'b'].map(e => seen[e as 'l'].toFixed(2)).join(' ')})`);
       }
     }

@@ -413,17 +413,24 @@
   :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 6; }
 }
 /* A tablet held upright has the height for both: the foes across the page, each an upright card, over the company
-   (DR-482). */
+   (DR-482). They take what the head, the company, the newest blow and the hand's four rows leave, up to three tenths of
+   the page: at 768 by 1024 the last row had stood under its foot. */
 @media (min-width: 601px) and (min-height: 900px) and (orientation: portrait) {
-  :root .fight.layout-field:not(.threshold) { --abreast: 1; --ranks: 1; --ours-h: 84px; --foes-h: calc(var(--frame-h) * .3);
+  :root .fight.layout-field:not(.threshold) { --abreast: 1; --ranks: 1; --ours-h: 84px; --most: .3;
+    --foes-h: min(calc(var(--frame-h) * var(--most)),
+      calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--ours-h) - 482px));
     --sides: calc(var(--foes-h) + var(--ours-h) + 44px); grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto minmax(auto, 1fr) auto minmax(0, auto); }
   :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(2)) { --abreast: 2; }
   :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(3)) { --abreast: 3; }
   :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(4)) { --abreast: 4; }
-  :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(5)) { --abreast: 3; --ranks: 2;
-    --foes-h: calc(var(--frame-h) * .36); }
-  :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(7)) { --abreast: 4; }
+  /* Five or more two abreast, each wide enough for its name beside its picture: three abreast had broken it in two. */
+  :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(5)) { --abreast: 2; --ranks: 3; --most: .36; }
+  :root .fight.layout-field:not(.threshold):has(.foes > .fighter:nth-child(7)) { --ranks: 4; }
+  /* The whole fight read, they give their room to it. */
+  :root .fight.layout-field.reading:not(.threshold) { --foes-h: calc(var(--frame-h) * .18); }
+  .fight.layout-field.reading > .slot > .turn .fresh { display: none; }
+  :root .fight.fight.layout-field.reading:not(.threshold) > .slot > .turn { height: 34px; }
   :root .fight.layout-field:not(.threshold):has(.ours > .fighter:nth-child(4)) { --ours-h: 124px; }
   :root .fight.layout-field:not(.threshold) .side.foes { --side-cols: repeat(var(--abreast), minmax(0, 1fr)); gap: 4px;
     --row: calc((var(--foes-h) - 4px * (var(--ranks) - 1)) / var(--ranks)); }
@@ -433,8 +440,17 @@
   :root .fight.layout-field:not(.threshold) > .slot > .ours:has(> .fighter:nth-child(3)) { --side-cols: repeat(3, minmax(0, 1fr)); }
   :root .fight.layout-field:not(.threshold) > .slot > .ours:has(> .fighter:nth-child(4)) { --row: 60px;
     --side-cols: repeat(2, minmax(0, 1fr)); }
+  :root .fight.layout-field:not(.threshold) > .slot > .ours:has(> .fighter:nth-child(5)) { --side-cols: repeat(3, minmax(0, 1fr)); }
   :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: 5; }
-  :root .fight.layout-field .telling > .beat { justify-self: stretch; }
+  :root .fight.layout-field .telling > .beat { justify-self: stretch; box-sizing: border-box; width: 100%; }
+  /* As on a phone, the telling is its newest lines over the hand, and the way to the whole of it ends the line that says
+     whose turn it is: a log of its own between the company and those lines had been a sliver with an arrow in it. */
+  .fight.layout-field:not(.threshold, .reading) > .slot > .telling > .beat { display: none; }
+  .fight.layout-field:not(.threshold, .reading, .ended) .telling-title { display: none; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) > .slot > .telling { grid-row: 6; align-self: end;
+    justify-self: end; position: relative; z-index: 1; margin-bottom: -4px; }
+  :root .fight.layout-field:not(.threshold, .reading, .ended) .telling > .telling-head { background: none; border: 0;
+    margin: 0; padding: 0; }
   :root .fight.layout-field:not(.threshold) > .slot > .turn { grid-row: 6; }
   :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 7; }
 }

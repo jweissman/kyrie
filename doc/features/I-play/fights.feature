@@ -1337,7 +1337,23 @@ Feature: Fights that cost
       screen's height and two stand two fifths, one alone has the whole height, and six are whole in view two and two; the
       spec asks a sixth of each of three and a quarter of one or two, at six sizes up to 1920 by 1440. The threshold has the
       same pictures. On a phone they lead the page and the hand's four rows are whole. In the Spectrum each foe is lit out
-      of the dark from its plate (test/spectrum-foes-browser.test.ts, test/features/interface/spectrum-foe-card.pin.test.ts)
+      of the dark from its plate (test/fight-fit-browser.test.ts, test/features/interface/spectrum-foe-card.pin.test.ts)
+    When: M22-beta, Game
+
+  @OR-12615 @P2 @requirement
+  Scenario: A fight is whole on a tablet held upright
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 5 against 3, at every size
+    Wanted: At 820 by 1180 the telling was an empty sliver with an arrow in it while its newest line was told under it, and
+      at 768 by 1024 the hand's last row stood under the page's foot. Acceptance: at both sizes the newest blow is told
+      once and whole, the hand's four rows stand whole, and no foe's name is broken | the lead, the browser lane of
+      next-1227c (test/fight-geometry-browser) and pictures at both sizes, 27 December
+    Status: closed (27 Dec, next-1227c): the newest lines of the telling stand once over the hand, whole at both sizes, as
+      on a phone. The way to the whole fight ends the line that says whose turn it is, and opened it has the room the foes
+      give up. The foes take what the hand's four rows leave them, so that every row stands whole at 768 by 1024. Five or
+      more stand two abreast, no name broken. Contact sheets at a tablet's sizes are not made nightly, and the spec looks
+      at both
     When: M22-beta, Game
 
   @OR-12542 @P1 @requirement

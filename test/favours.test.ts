@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import { RegionFellows } from '../../src/world/region-fellows';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { AimAsked } from '../../src/presentation/aim-asked';
-import { Promotion, type Candidate } from '../../src/presentation/promotion';
-import { Tiny } from '../support/tiny';
-import type { CreatureStore } from '../../src/creature-store';
+import { RegionFellows } from '../src/world/region-fellows';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { AimAsked } from '../src/presentation/aim-asked';
+import { Promotion, type Candidate } from '../src/presentation/promotion';
+import { Tiny } from './support/tiny';
+import type { CreatureStore } from '../src/creature-store';
 
 // A favour (OR-11135; DR-397): somebody who goes with the company asks something of it, wanted by a time, and what is
 // answered, or left, comes back hours later. On a small country, an inn, its green, a moor and a mine, with two at the

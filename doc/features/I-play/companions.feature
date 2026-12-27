@@ -332,7 +332,7 @@ Feature: Companions and hirelings
 
   @OR-11135
   Scenario: One who goes with the company asks a favour of it where it stops, an hour along, and no second within six hours (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is asked where the company stops, once it has been an hour along, and no second within six hours
     Status: closed (25 Dec, favours-1224). What it costs, read on fifteen lives of five trips each without the hire (s0
@@ -343,37 +343,37 @@ Feature: Companions and hirelings
       some tens of coin a life
 
   Scenario: A favour asked stands beside the aim's own way on, each answer a row; the way on leads (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: stands beside the aim's own way on, which leads, and under a danger here
 
   Scenario: An answer to a favour that could come to a fight lost is led first, and never in gold (OR-11620)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is led before a step that would run past its hour, and before no other
 
   Scenario: No favour leads while the aim followed has a step to take (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is ranked after every step an aim has to take, help to be asked among them, and before another aim
 
   Scenario: A debt taken on is settled on the road, and one left has a man with an adze behind it (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: a debt paid is settled on the road; one left has a man with an adze behind it
 
   Scenario: A favour left undone by its hour costs the company whoever asked it (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: a lamp lit brings an old man in; one left dark costs the company whoever asked
 
   Scenario: One who goes with the company dies of a bite nobody cut out (OR-11135, OR-11160)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: a bite cut out heals, and one left in kills
 
   Scenario: Whoever asked a favour thinks the better of a company that did it (OR-11135)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is remembered by whoever asked it
 

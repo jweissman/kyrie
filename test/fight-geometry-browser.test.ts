@@ -16,7 +16,8 @@ import { FightSave } from './support/fight-save';
 // kind opened and put away, aiming and moving the reticle from foe to foe, to after the blow; the menu is a column;
 // nothing is outside the safe zone. The threshold stands before it (OR-10899, DR-378): its rows in the menu's column as
 // every page's do; engaged, on a wide screen, the page has gone to the left, the rows at its left edge and the foes at
-// its right, each a row of a fifth to a sixth of the frame's height.
+// its right, each of three a quarter of the frame's height (DR-482; it had been a fifth to a sixth). Upright on a
+// tablet the foes stand across the page over the company, three tenths of its height.
 type Box = [number, number, number, number];
 class Walk {
   static async boxes(page: Page): Promise<Record<string, Box>> {
@@ -133,13 +134,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
       moved.push(...Walk.moved(Object.fromEntries(keys.map(k => [k, first[k]!])), b).map(m => `${state}: ${m}`));
     };
     expect(await Walk.column(page)).toBe(true);
-    // Engaged, on a wide screen: the rows at the left, the foes at the right, each a fifth to a sixth of the frame.
+    // Engaged, on a wide screen: the rows at the left, the foes at the right, each of three a quarter of the frame.
     const rowsAt = async () => {
       const t = await Walk.turned(page);
       expect([t.rows[1] < t.foes[0], t.rows[0] < width * .11, t.foes[1] > width * .89]).toEqual([true, true, true]);
       return t;
     };
-    if (width > 900) { expect((await rowsAt()).shares.filter(s => s < 1 / 6.5 || s > 1 / 4.8)).toEqual([]); }
+    if (width > 900) { expect((await rowsAt()).shares.filter(s => s < .22 || s > .26)).toEqual([]); }
     // A kind opened (the category): its moves in place of the hand's, never a list beside it (ruling 2); and put away.
     await page.click('.fight .hand-menu [data-action="panel"] >> nth=0');
     expect([await page.locator('.fight .hand-menu [data-action="move"]').count() <= 4,
@@ -152,12 +153,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     // Whom is asked in place of the hand's rows (OR-1296): the cards hold still; the hand's rows are its question's,
     // the targets standing where the hand's first rows stood, the hand and its details region unmoved (OR-1563).
     seen('aiming', await still());
-    // Nothing made see-through to say who is aimed at or whose turn it is, and a foe's card no taller than it needs
-    // (OR-115, the owner's play of 18 November), nor one of the company's, which is the same card (OR-11336).
+    // Nothing made see-through to say who is aimed at or whose turn it is, and a foe's card no taller than the
+    // page gives it (OR-115, the owner's play of 18 November; DR-482), one of the company's never over a tenth.
     const looks = await page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].map(f =>
-      [+getComputedStyle(f).opacity, f.getBoundingClientRect().height]));
+      [+getComputedStyle(f).opacity, f.getBoundingClientRect().height, f.closest('.foes') ? 1 : 0]));
     expect(looks.filter(([o]) => o! < 1)).toEqual([]);
-    expect(looks.filter(([, h]) => h! > height * .2)).toEqual([]);
+    expect(looks.filter(([, h, foe]) => h! > height * (foe ? .31 : .1))).toEqual([]);
     if (process.env.KYRIE_SHOT) { await page.screenshot({ path: `${process.env.KYRIE_SHOT}/fight-${width}.png` }); }
     const targets = page.locator('.fight .foes .fighter.target');
     expect(await targets.count()).toBeGreaterThan(1);

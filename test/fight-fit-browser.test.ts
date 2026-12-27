@@ -28,7 +28,12 @@ import { WholeLines } from './support/whole-lines';
 // standing beside the scene and over it: a face opens the character and the aim the page their aims are kept on, each
 // closed back onto the report, which waits. The engine's half is test/small/party-aside.
 const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1920, 1440], [1280, 800]] as const;
+// A phone's, and a tablet's held upright: an empty sliver of a log had stood there over the newest line, told twice,
+// and at 768 by 1024 the hand's last row under the page's foot (27 December).
+const upright = [[820, 1180], [768, 1024], [390, 844]] as const;
 
+// The least part of the screen's height a figure stands, by how many there are, at a desk and on a phone.
+const least: Record<number, readonly [number, number]> = { 1: [0.3, 0.2], 3: [0.13, 0.1], 6: [0.08, 0.08] };
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
 const asked = !!process.env.KYRIE_BROWSER;
 describe('a fight that fits its window', () => {
@@ -37,7 +42,7 @@ describe('a fight that fits its window', () => {
     if (!asked) { return; }
     site = await mkdtemp(join(tmpdir(), 'kyrie-fight-fit-'));
     await SiteBuild.site(site, {});
-    browser = await MonoBrowser.launch();
+    browser = await MonoBrowser.launch(MonoBrowser.pictures);
   }, 300000);
   afterAll(async () => { await browser?.close(); if (site) { await rm(site, { recursive: true, force: true }); } });
 
@@ -97,7 +102,7 @@ describe('a fight that fits its window', () => {
     };
     for (const [width, height] of wide) { await look(width, height, 'normal'); }
     await look(1744, 887, 'larger'); await look(1366, 650, 'larger');
-    await look(390, 844, 'normal');
+    for (const [width, height] of upright) { await look(width, height, 'normal'); }
     expect(faults).toEqual([]);
     expect(errors).toEqual([]);
     await page.close();
@@ -112,6 +117,36 @@ describe('a fight that fits its window', () => {
   // In active time (DR-441, DR-482): the same page, how near each is to acting a bar on its card.
   it.each([[1, 1], [2, 3], [4, 6], [4, 1]] as const)('in active time, %i against %i, at every size',
     (ours, foes) => fits(ours, foes, 'time'), 300000);
+  // The Spectrum's foes are the picture of its fight too (DR-482, OR-12541): each drawn, lit out of the dark, as large
+  // as its region allows and none of its words cut or over another's; and drawn on a page opened from its file, as the
+  // contact sheets open them, whose every fight in this dress had shown no foes (OR-12570: MonoBrowser.pictures).
+  it.each([[1, 1], [2, 3], [4, 6]] as const)('the Spectrum\'s foes stand in the light, %i against %i', async (company, foes) => {
+    if (!asked) { return; }
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site,
+      query: '?render=spectrum' });
+    const press = (words: RegExp) => page.locator('.zx [data-row]', { hasText: words }).first().click();
+    await page.waitForFunction(() => 'kyrieMono' in window);
+    await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(await FightSave.text(company, foes))})`);
+    await page.waitForSelector('.zx [data-row]', { timeout: 120000 });
+    await d.settle();
+    await press(/light a candle/i);
+    const came = await page.waitForSelector('.zx-fight', { timeout: 4000 }).then(() => true, () => false);
+    if (!came) { await press(/^\s*Attack/); }
+    await page.waitForSelector('.zx-fight .zx-rows li');
+    await press(/Engage/);
+    const faults: string[] = [];
+    for (const [width, height] of [[1280, 800], [1366, 650], [1920, 960], [390, 844]] as const) {
+      await page.setViewportSize({ width, height });
+      await d.settle(); await page.waitForTimeout(600);
+      const tall = await FightFit.figures(page), floor = least[foes]![width < 900 ? 1 : 0];
+      if (tall.length !== foes || Math.min(...tall) < floor) {
+        faults.push(`${width}x${height}: figures of ${tall.map(t => t.toFixed(2)).join(' ')} of the screen's height`);
+      }
+      faults.push(...(await FightFit.faults(page, false, '.zx-fight')).map(f => `${width}x${height}: ${f}`));
+    }
+    expect([faults, errors]).toEqual([[], []]);
+    await page.close();
+  }, 240000);
   const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {
     if (!asked) { return; }
     const size = stands === 'beside' ? { width: 1440, height: 900 } : { width: 390, height: 844 };

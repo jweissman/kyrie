@@ -130,7 +130,7 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
 
   @OR-12456
   Scenario: A companion's trouble is not the same one in every life (OR-12456)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is one of three for each ground, and which is the country's to draw
     Wanted: Somebody who goes with the company asks a favour of it once on each kind of ground, and there is one favour
@@ -170,17 +170,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
 
   @OR-11111
   Scenario: A brick's sockets are called what its author likes, and a second story comes in at the same place (OR-11164)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: leaves the shared rules their words, whatever its sockets are called
 
   Scenario: What a companion asks is answered wherever they go, and leads before a rest that would outlast it (OR-11494)
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is led before a step that would run past its hour, and before no other
 
   Scenario: What a companion asks is answered wherever they go, and is a row of the page's where it was asked alone
-    Spec: test/small/favours.test.ts
+    Spec: test/favours.test.ts
     In: a companion asks a favour of the company
     Test: is answered wherever whoever asked it is, and stands among the four where it was asked alone
 

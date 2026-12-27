@@ -63,8 +63,9 @@ export class ZxField {
   // could ever be in this fight, never by how they stand now, so that no line of the log moves as someone is hurt.
   static apart(grid: ZxGrid, head: readonly string[], ours: readonly ZxOurs[]): number {
     const line = grid.cols * 2, all = ours.reduce((n, o) => n + o.widest + 2, 0);
+    const widest = ours.reduce((n, o) => Math.max(n, o.widest), 0);
     return !ours.length || head.join(' · ').length + 4 + all <= line ? 0
-      : Math.max(1, Math.floor(line / (Math.max(...ours.map(o => o.widest)) + 2)));
+      : Math.max(1, Math.floor(line / (widest + 2)));
   }
   // A region: solid paper on whole cells, its place and size the grid's.
   private static Region({ name, rect, grid, over, children }: { name: string; rect: ZxRect; grid: ZxGrid;

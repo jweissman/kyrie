@@ -39,7 +39,8 @@ describe('Interface › Pages the engine draws', () => {
     const said = drawn.slice(drawn.indexOf('<nav class="title-menu simple"')).split('</nav>')[0]!;
     expect(said.replace(/<[^>]*>/g, '|').split('|').filter(Boolean))
       .toEqual([`${Identity.game.toLowerCase()}.`, ...page.rows.map(r => r.label)]);
-    expect(drawn).not.toContain(Identity.line);
+    // Nor anywhere on the page after them; the stab before it says it on its cover, where it plays (Ident).
+    expect(drawn.slice(drawn.indexOf('<nav'))).not.toContain(Identity.line);
     expect(OpeningPages.begin().rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.
