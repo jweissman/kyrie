@@ -4,6 +4,7 @@ import type { Screen } from '../../src/presentation/screen-types';
 import { AimCare } from '../../src/presentation/aim-care';
 import { GoldSaid } from '../../src/presentation/gold-said';
 import { Guarded } from '../../src/presentation/guarded';
+import { PerkAsked } from '../../src/presentation/perk-asked';
 import { Knowing } from '../../src/presentation/knowing';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import type { Campaign } from '../../src/campaign/campaign';
@@ -98,9 +99,9 @@ export class GoldBreach {
     const k = g.continuance;
     // Nor a way the page names as the aim's, at a risk, with no row to take it by (OR-12370).
     // Among those led with, and among the first four of the offer as well, where the way out had taken its place
-    // (OR-12531).
+    // (OR-12531); but where the four ask a perk, whose page it is until one is taken.
     const risks = (a: Promoted) => [true, false].some(goes => Guarded.risky(a.label, goes) === k?.said)
-      && (g.offer?.primary.some(o => o.choice === a.choice) ?? true);
+      && (!g.offer || PerkAsked.asking(g.offer.primary) || g.offer.primary.some(o => o.choice === a.choice));
     if (k?.said?.startsWith(Guarded.on) && !g.acts.some(risks)) {
       return `a way at a risk with no row: ${k.said}`;
     }

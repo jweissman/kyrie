@@ -3,8 +3,9 @@ import type { Screen } from './screen-types';
 import type { Continuance } from './aim-answer';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
-import type { Promoted } from './glance-types';
+import type { Glance, Promoted } from './glance-types';
 import { Guarded } from './guarded';
+import { PerkAsked } from './perk-asked';
 import { Promotion } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
@@ -50,15 +51,20 @@ export class HeldActs {
     const n = before || heard ? Math.min(said, Promotion.all - 1) : i;
     return this.risked([...kept.slice(0, n), pull, ...kept.slice(n)], continuance);
   }
-  // The row of the way that the page says is the aim's, at a risk (AimLed.inward), where it says so.
-  static risk(acts: readonly Promoted[], continuance?: Continuance): Promoted | undefined {
+  // The row of the way that the page says is the aim's, at a risk (AimLed.inward), where it says so; none while the
+  // four ask a perk, which the way out would else have put off the page to keep it (OR-12531).
+  static risk({ acts = [], continuance, offer }: Partial<Pick<Glance, 'acts' | 'continuance' | 'offer'>>):
+    Promoted | undefined {
+    return PerkAsked.asking(offer?.primary) ? undefined : this.atRisk(acts, continuance);
+  }
+  private static atRisk(acts: readonly Promoted[], continuance?: Continuance): Promoted | undefined {
     return continuance?.kind === 'frontier' ? acts.find(a => this.named(a, continuance)) : undefined;
   }
   // The way the page says is at a risk is the last of the four, after what is there with none (AimAside.led): in the
   // cross-chamber, first of them, it had been taken before the hematite on the floor, and a warrior went on by it to
   // his end.
   private static risked(acts: Promoted[], continuance?: Continuance): Promoted[] {
-    const row = this.risk(acts, continuance);
+    const row = this.atRisk(acts, continuance);
     if (!row) { return acts; }
     const rest = acts.filter(a => a !== row);
     return [...rest.slice(0, Promotion.all - 1), row, ...rest.slice(Promotion.all - 1)];
