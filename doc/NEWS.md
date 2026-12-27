@@ -211,6 +211,12 @@ unchanged: would a player willingly make a fifth expedition?
   goes by short turns, and the longest of them after a way is about 90 ms where it was 130 to 150 (OR-9363).
 - **The register read down:** of 544 live defects 349 were left, each set against the tree and ranked by the causes they
   share (DR-466).
+- **What a purse is made of:** what a company found is sold to whoever deals in it, with the row that sells it led to: of
+  five led lives with something worth selling, four sell it, where none had (OR-12210).
+- **The blind second outing,** played on the deployed page, failed on five counts. What it found and is mended: fourteen
+  greetings of the first town that nobody could ever be given, a keeper named twice, armour class explained the wrong way
+  about, a card offered where it does nothing, an offer of help with nothing to be helped at, and a place first come to
+  that opened at its last line (OR-12343 to OR-12349, OR-12412 to OR-12417).
 
 ## Next to land
 
