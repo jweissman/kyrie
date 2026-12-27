@@ -82,6 +82,14 @@ export class EngineCreation {
       ...CreationPortrait.faces(flow).length > 1 ? { another: CreationPortrait.another } : {},
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
   }
+  details() {
+    const flow = this.made(), member = flow.member, catalog = flow.catalog;
+    const calling = catalog.callings.find(c => c.id === member.classId);
+    const weapons = calling?.weapons ?? [];
+    return { weapons: weapons.map(w => ({ ...w })),
+      weapon: member.weapon ?? CreationRules.best(weapons, member, catalog)?.id,
+      qualities: member.rolled ? { ...member.rolled } : undefined };
+  }
   choose(step: CreationChoice, value: string): CreationState {
     const flow = this.made(), at = flow.current();
     if (step === 'page') { this.turned = { at, n: this.turned.at === at ? this.turned.n + 1 : 1 }; return this.state(); }

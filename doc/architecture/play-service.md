@@ -149,9 +149,11 @@ choosing a card, `to` revisits an offered step by id, and `roll` draws another h
 for those other than `to`. The `learn` row, when present, opens first-spell choices with
 `{"step":"to","value":"learn"}`. Use the returned `start` object as the input to `start_session`, adding a sessionId
 and, if desired, the DM's `origin`, `opening` or `chain`. Country terrain and adventure overrides are supplied to
-`creation_flow` and carried into its `start` object. Choices not offered by the engine are refused. This adapter does
-not yet expose every creation Details control. The older `character` and `party` shortcuts remain available; they are
-not the guided creation flow and cannot be combined with it.
+`creation_flow` and carried into its `start` object. The returned `details` lists the calling's weapons, the selected
+or default weapon, and the rolled qualities. Choose an offered weapon with `{"step":"weapon","value":"<weapon-id>"}`; swap two
+existing rolls with `{"step":"place","value":"strength:wisdom"}`. Choices not offered by the engine are refused.
+Random quality rerolls are not supported: replaying a random draw would change the character. The older `character`
+and `party` shortcuts remain available; they are not the guided creation flow and cannot be combined with it.
 
 ### Share a character sheet
 

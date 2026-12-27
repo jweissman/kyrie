@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { PlayService } from '../src/cli/service/play-service';
 import { MemorySessionRepository } from '../src/cli/service/memory-session-repository';
 import { PlaySession } from '../src/session/play-session';
@@ -169,4 +169,39 @@ describe('the common play service', () => {
     PlayCreation.replay(remote, [{ step: 'learn', value: spell.id }]);
     expect(() => PlayCreation.replay(remote, [{ step: 'to', value: 'instead' }])).toThrow('not offered');
   });
+});
+it('replays a chosen weapon and swapped qualities, refusing unavailable details', async () => {
+  const setting = new Creation().setting('data/campaigns/the-long-man.campaign.json');
+  setting.party[0]!.rolled = { strength: 15, dexterity: 11, constitution: 12,
+    intelligence: 10, wisdom: 9, charisma: 8 };
+  const at = { campaign: 'data/campaigns/the-long-man.campaign.json', seed: 'rain' };
+  const direct = new EngineCreation(), remote = new EngineCreation();
+  direct.begun(setting, at);
+  remote.begun(setting, at);
+  const weapon = remote.details().weapons.find(w => w.id !== remote.details().weapon)!;
+  const choices = [{ step: 'weapon', value: weapon.id }, { step: 'place', value: 'strength:wisdom' }] as const;
+  for (const choice of choices) { direct.choose(choice.step, choice.value); }
+  PlayCreation.replay(remote, [...choices]);
+  expect(remote.starting()).toEqual(direct.starting());
+  expect(remote.starting().party[0]).toMatchObject({ weapon: weapon.id, rolled: { strength: 9, wisdom: 15 } });
+  expect(() => PlayCreation.replay(remote, [{ step: 'weapon', value: 'not-a-weapon' }])).toThrow('not offered');
+  for (const value of ['strength:missing', 'strength:strength', 'strength:wisdom:charisma']) {
+    expect(() => PlayCreation.replay(remote, [{ step: 'place', value }])).toThrow('two different rolled qualities');
+  }
+  const withoutRolls = new EngineCreation(), noRolls = structuredClone(setting);
+  delete noRolls.party[0]!.rolled;
+  withoutRolls.begun(noRolls, at);
+  expect(() => PlayCreation.replay(withoutRolls, [{ step: 'place', value: 'strength:wisdom' }]))
+    .toThrow('two different rolled qualities');
+  const make = spyOn(PlayCreation, 'make').mockImplementation(async (_seed, _country, given) => {
+    const engine = new EngineCreation();
+    engine.begun(setting, at);
+    PlayCreation.replay(engine, given);
+    return engine;
+  });
+  try {
+    const preview = await PlayCreation.preview({ seed: 'rain', choices: [...choices] });
+    expect(preview.details).toMatchObject({ weapon: weapon.id, qualities: { strength: 9, wisdom: 15 } });
+    expect(preview.start).toEqual({ world: 'rain', creation: { choices: [...choices] } });
+  } finally { make.mockRestore(); }
 });

@@ -6,7 +6,7 @@ import { CountryDesigns, type CountryDesign } from '../../world/country-design';
 import { WorldDrawings } from '../../world/world-drawings';
 
 const step = z.enum(['you', 'sign', 'standing', 'calling', 'specialty', 'minor', 'before', 'trade', 'perk',
-  'card', 'presenting', 'name', 'drawn', 'learn', 'instead', 'to', 'back', 'onward', 'roll']);
+  'card', 'presenting', 'name', 'drawn', 'learn', 'instead', 'weapon', 'place', 'to', 'back', 'onward', 'roll']);
 const choices = z.array(z.strictObject({ step, value: z.string().max(80) })).max(40);
 const name = new RegExp(String.raw`^[^{}"\\/\x00-\x1f\x7f-\x9f]+$`);
 type Choice = z.infer<typeof choices>[number];
@@ -44,6 +44,14 @@ export class PlayCreation {
       if (state.at === 'go') { throw new Error('Already at set out'); }
     } else if (step === 'roll') {
       if (!state.steps.find(s => s.id === state.at)?.roll) { throw new Error('No draw offered at this step'); }
+    } else if (step === 'weapon') {
+      if (!engine.details().weapons.some(w => w.id === value)) { throw new Error(`Weapon not offered: ${value}`); }
+    } else if (step === 'place') {
+      const qualities = engine.details().qualities, pair = value.split(':');
+      if (!qualities || pair.length !== 2 || !pair[0] || !pair[1] || pair[0] === pair[1]
+        || !Object.hasOwn(qualities, pair[0]) || !Object.hasOwn(qualities, pair[1])) {
+        throw new Error('Choose two different rolled qualities');
+      }
     } else {
       const current = state.steps.find(s => s.id === state.at);
       if ((state.at !== step && !(step === 'drawn' && state.at === 'name')) || !current) {
@@ -65,7 +73,8 @@ export class PlayCreation {
     const choices = input.choices ?? [], engine = await this.make(input.seed, input.country, choices);
     const state = engine.state();
     return { world: input.seed, ...input.country ? { country: input.country } : {},
-      ...this.shown(state), start: { world: input.seed, ...input.country ? { country: input.country } : {},
+      ...this.shown(state), details: engine.details(),
+      start: { world: input.seed, ...input.country ? { country: input.country } : {},
         creation: { choices } } };
   }
   private static shown(state: CreationState) {

@@ -72,12 +72,21 @@ describe('two rooms opened in one generated country', () => {
       { step: 'to', value: 'calling' }, { step: 'calling', value: 'cleric' },
       { step: 'specialty', value: 'shadowmancer' }, { step: 'to', value: 'name' }, { step: 'name', value: 'Fen' }];
     const preview = await rooms.service.call({ operation: 'creation_flow', input: { seed: 's0', choices } },
-      { role: 'dm' }) as { start: Record<string, unknown> };
-    const started = await rooms.service.call({ operation: 'start_session', input: { ...preview.start, sessionId: 'made' } },
+      { role: 'dm' }) as { details: { weapons: { id: string }[]; weapon: string;
+        qualities: Record<string, number> }; start: Record<string, unknown> };
+    const weapon = preview.details.weapons.find(w => w.id !== preview.details.weapon)!;
+    choices.push({ step: 'weapon', value: weapon.id }, { step: 'place', value: 'strength:wisdom' });
+    const revised = await rooms.service.call({ operation: 'creation_flow', input: { seed: 's0', choices } },
+      { role: 'dm' }) as { details: typeof preview.details; start: Record<string, unknown> };
+    expect(revised.details.weapon).toBe(weapon.id);
+    expect(revised.details.qualities.strength).toBe(preview.details.qualities.wisdom);
+    expect(revised.details.qualities.wisdom).toBe(preview.details.qualities.strength);
+    const started = await rooms.service.call({ operation: 'start_session', input: { ...revised.start, sessionId: 'made' } },
       { role: 'dm' });
     expect(started).toMatchObject({ manifest: { company: [{ name: 'Fen', calling: 'cleric', specialization: 'shadowmancer' }] } });
     const made = await rooms.kept('made');
     expect(made.transcript.drawn?.party?.[0]).toMatchObject({ name: 'Fen', classId: 'cleric', traits: ['shadowmancer'] });
+    expect(made.transcript.drawn?.party?.[0]).toMatchObject({ weapon: weapon.id, rolled: revised.details.qualities });
     const restored = PlaySession.resume(made).campaign;
     expect(restored.creatureStore.get(restored.partyIds[0]!).traits).toContain('shadowmancer');
   }, 120000);
