@@ -4,6 +4,7 @@ import { MercyCommands, type Entity, type Module, type World, ObservationText, E
   Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { WaysInto } from './ways-into';
+import { AboutTown } from './about-town';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
 import { HexBounds } from '../topology/hex-bounds';
@@ -425,15 +426,8 @@ export class KnownWays {
   // "Set out for Streamhold" had ended at the stair under the fallen stones, half an hour from its green (OR-12525).
   static comeTo(byId: Map<string, Entity>, id: string, place: string): boolean {
     const up = Spatial.ancestry(byId, id), at = up.findIndex(e => e.id === place);
-    return id === place || (at >= 0 && !up.slice(0, at).some(e => this.about(e, up[at]!)));
+    return id === place || (at >= 0 && !up.slice(0, at).some(e => AboutTown.lies(e, up[at]!)));
   }
-  // Whether a place lies about a town, and is not of it: a site or wild country, or under the ground, where the town
-  // is not.
-  private static about(e: Entity, town: Entity): boolean {
-    return town.space?.kind === 'settlement' && (e.space?.kind === 'site' || e.space?.kind === 'wilderness'
-      || (this.below(e) && !this.below(town)));
-  }
-  private static below(e: Entity): boolean { return e.space?.shelter === 'underground'; }
   // The first place a tree settled that is a place or within it (see within; of a town, one of its own before any about
   // it: comeTo): each settled place's ancestry walked
   // once for the tree, not once for every place a journey is planned to (a screen plans to every lead, road, walk
@@ -446,7 +440,7 @@ export class KnownWays {
         if (!first.has(id)) { first.set(id, id); }
         const up = Spatial.ancestry(byId, id);
         for (const [i, e] of up.entries()) {
-          const to = e.space?.kind === 'settlement' && up.slice(0, i).some(x => this.about(x, e)) ? about : first;
+          const to = e.space?.kind === 'settlement' && up.slice(0, i).some(x => AboutTown.lies(x, e)) ? about : first;
           if (!to.has(e.id)) { to.set(e.id, id); }
         }
       }

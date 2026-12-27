@@ -219,4 +219,6 @@ export class CompanySenses {
     }
     return defs;
   }
+  // A rule as its author wrote it, for what its words told of (WentBy).
+  static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
 }

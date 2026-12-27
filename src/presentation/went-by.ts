@@ -1,10 +1,12 @@
 import type { Call, Changed, Observation, Predicate, Value } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
 import { RuleWords } from '../narrative/rule-words';
 import { FictionalTime } from '../time';
 import { CompanySenses } from './company-senses';
+import { Knowing } from './knowing';
 import type { ExchangeLine, Told } from './narrator';
+import type { PlayerRevision } from './player-revision';
 
+type Read = Pick<PlayerRevision, 'campaign'>;
 // A fact come, as whatever reads it asks for it.
 type Fact = Pick<Changed, 'name' | 'args'>;
 
@@ -18,9 +20,9 @@ type Fact = Pick<Changed, 'name' | 'args'>;
 // well dry), as is whatever an act of less than an hour sets off, but for somebody's coming.
 export class WentBy {
   private static readonly hour = 60 / FictionalTime.minutesPerTick;
-  static told(campaign: CampaignView, told: Told, lines: ExchangeLine[]): ExchangeLine[] {
+  static told({ campaign }: Read, told: Told, lines: ExchangeLine[]): ExchangeLine[] {
     if (!lines.some(l => l.source?.startsWith('observation:'))) { return lines; }
-    const { own, of, held } = this.signs(campaign, told);
+    const { own, of, held } = this.signs({ campaign }, told);
     const perceived = new Map(this.seen(told).map(p => [FictionalTime.prose(p.text), p.id]));
     const outcome: ExchangeLine[] = [], after = new Map<string, ExchangeLine[]>();
     const left = lines.filter(l => {
@@ -33,7 +35,7 @@ export class WentBy {
   }
   // What was seen after the act: what it did itself (own); what stands because of a happening told, by the words it was
   // told in (of); and which of those are there for whoever looks (held).
-  static signs(campaign: CampaignView, told: Told): { own: Set<string>; of: Map<string, string>; held: Set<string> } {
+  static signs({ campaign }: Read, told: Told): { own: Set<string>; of: Map<string, string>; held: Set<string> } {
     const { event } = told, own = new Set<string>(), of = new Map<string, string>(), held = new Set<string>();
     const seen = told.moved ? [] : this.seen(told);
     if (!seen.length) { return { own, of, held }; }
@@ -42,7 +44,7 @@ export class WentBy {
     const long = event.elapsed - before >= this.hour, defs = CompanySenses.observations(campaign);
     const did = long ? this.come([...act?.success ?? [], ...act?.failure ?? []].map(c => c.call), changes) : [];
     const happened = RuleWords.said(event).map(p => p.id.split('@')[0]!).map(id => ({ source: `rule:${id}`,
-      brought: this.brought(campaign, id, { changes, did, long }) })).filter(h => h.brought.length);
+      brought: this.brought({ campaign }, id, { changes, did, long }) })).filter(h => h.brought.length);
     for (const p of did.length || happened.length ? seen : []) {
       const [id, near] = p.id.split('@'), def = defs.get(id!), reads = def ? this.reads(def, near) : [];
       if (this.meet(reads, did)) { own.add(p.id); continue; }
@@ -60,13 +62,13 @@ export class WentBy {
       ...l.source && lines.findLastIndex(x => x.source === l.source) === i ? after.get(l.source) ?? [] : []])];
   }
   // What a happening told brought: whoever came, here; what a rule wrote, where it is not what the act set off.
-  private static brought(campaign: CampaignView, id: string,
+  private static brought({ campaign }: Read, id: string,
     { changes, did, long }: { changes: readonly Changed[]; did: Fact[]; long: boolean }): Fact[] {
     if (id.endsWith('__arrives')) {
-      const who = id.slice(0, -'__arrives'.length), here = campaign.world.one('at', campaign.playerActor ?? '');
+      const who = id.slice(0, -'__arrives'.length), here = Knowing.here(campaign);
       return here ? [{ name: 'at', args: [who, here] }] : [];
     }
-    const rule = long ? campaign.module.rules?.find(r => r.id === id) : undefined;
+    const rule = long ? CompanySenses.rule(campaign, id) : undefined;
     return !rule || this.meet(this.calls(rule.when), did) ? [] : this.come(rule.effects.filter(c => c.kind !== 'retract')
       .map(c => c.call), changes);
   }

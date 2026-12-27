@@ -3027,6 +3027,12 @@
     "test/small/light-two-shops.test.ts": 3000,
     "test/small/heard-alike.test.ts": 2100,
     "test/small/made-out.test.ts": 1900,
-    "test/small/rehearsal-fight.test.ts": 5000
+    "test/small/rehearsal-fight.test.ts": 5000,
+    "test/small/went-by.test.ts": 1500,
+    "test/small/come-fought.test.ts": 1430,
+    "test/small/place-told.test.ts": 1280,
+    "test/small/riddle-gold.test.ts": 1420,
+    "test/small/one-of-a-band.test.ts": 1380,
+    "test/small/finds-in-sentences.test.ts": 550
   }
 }

@@ -481,7 +481,7 @@ export class Narrator {
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...ToldConsequences.lasting(campaign, event), ...AimMet.lines(feedback),
     ];
-    const unique = Narration.once(ToldConsequences.witnessed(event, WentBy.told(campaign, told, lines)));
+    const unique = Narration.once(ToldConsequences.witnessed(event, WentBy.told({ campaign }, told, lines)));
     // What was learned is noted, unless it has just been said.
     const said = new Set(unique.map(l => l.text));
     // Nor what a new aim says again ("You know now: Clear the rats out of the cellar" over the aim to).
