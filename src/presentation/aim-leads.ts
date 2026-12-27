@@ -8,6 +8,7 @@ import { AimChain } from './aim-chain';
 import { AimMeans } from './aim-means';
 import type { FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
+import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
@@ -196,7 +197,8 @@ export class AimLeads {
   private static reckoned(campaign: CampaignView, place: string): boolean {
     const here = Knowing.here(campaign), def = Undertakings.followed(campaign);
     if (!here || here === place || !def) { return true; }
-    const might = new Set([...Processes.of(campaign, def).mightBy, ...AimChain.schemas(campaign, def)]);
+    const might = new Set([...Processes.of(campaign, def).mightBy,
+      ...AimChain.schemas(PlayerRevision.of(campaign), def)]);
     const rows = Acts.at(campaign, place, might).map(action => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
   }

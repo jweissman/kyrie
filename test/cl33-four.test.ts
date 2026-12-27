@@ -43,7 +43,8 @@ describe('the act that matters, among the four and gold (CL-33)', () => {
   it('at the gate-well, the pawl found: taking it (cold play 5\'s 6)', async () => {
     const { r, s } = await Four.play('elf/mage/Ilse/scholar', weir, 9);
     const at = Four.read(r, s);
-    expect([at.kind, at.witness, at.gold]).toEqual(['gilded', 'gate__pawl#look', true]);
+    // The aim's own step, the sea-gate not to be lowered without it (OR-11332): it was gilded for its own sake before.
+    expect([at.kind, at.witness, at.gold]).toEqual(['step', 'gate__pawl#look', true]);
     expect(at.page?.continues).toBe(true);
     expect(at.runner?.label).toMatch(/pawl/i);
     expect(at.runner?.aspects).toContain('undertaking');

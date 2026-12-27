@@ -97,7 +97,7 @@ export class AimLeading {
     const route = this.route(campaign, stand), aim = def.id, { about: named, target } = Processes.of(campaign, def);
     // What it wants first, act by act back, where nothing that would end it can be done yet (AimChain): elsewhere than
     // where it is gone to by its author's word, that is fetched before the way is taken.
-    const first = AimChain.lead(campaign, stand, def);
+    const first = AimChain.lead(PlayerRevision.of(campaign), stand, def);
     if (route && (!first || named.has(first.next[0]!))) { return route; }
     const placed = AimPlaced.of(campaign, def);
     if (placed) { return { aim, source: 'placed', next: [placed.place] }; }
