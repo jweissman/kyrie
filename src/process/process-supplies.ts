@@ -2,6 +2,7 @@ import { type Call, type Module, type Objective, EntityIndex, ModuleWriter, Spat
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessSupply } from './process-view';
+import { Writers } from './writers';
 
 // What a process waits on someone keeping (the herbs, willow bark or feverwort the fevered child's mother wants), and
 // where the world has it; what is to be handed to whoever it is toward; and the facts that lead to a place.
@@ -52,8 +53,8 @@ export class ProcessSupplies {
   // where one of those asks for nothing in hand.
   private static handed(module: Module, o: Objective, calls: readonly Call[]): string[] {
     const byId = EntityIndex.of(module.entities).byId, who = o.toward?.filter(id => !byId.get(id)?.space) ?? [];
-    const asked = who.length ? module.actions.filter(a => WorldMade.written(a.success ?? []).some(c => !!c.call
-        && calls.some(x => x.name === c.call!.name)))
+    const asked = who.length ? Writers.acts(module, calls.map(c => c.name))
+      .filter(a => WorldMade.written(a.success ?? []).some(c => !!c.call && calls.some(x => x.name === c.call!.name)))
       .map(a => ProcessNeeds.atoms(module, a.requires))
       .filter(needs => needs.some(c => c.name === 'at' && who.includes(c.args[0]!)))
       .map(needs => needs.filter(c => c.name === 'holding').map(c => c.args[1]!)) : [];

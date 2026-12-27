@@ -5,6 +5,7 @@ import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
+import { Writers } from './writers';
 
 // The rules that turn something as time goes by, in their module's order, and whether any of them reads the clock.
 interface Turning { rules: readonly WorldRule[]; clocked: boolean }
@@ -63,7 +64,8 @@ export class ClockAhead {
     return !back.includes(key) && ProcessMemo.of(module, `dated|${key}`, () => {
       const by = this.moving(module, [want], 'up');
       // Nor by an act that names it: one of whoever does it is of someone else.
-      const done = module.actions.some(a => a.success.some(c => c.kind === 'assert' && Bringing.meets(c.call, want)));
+      const done = Writers.acts(module, [want.name])
+        .some(a => a.success.some(c => c.kind === 'assert' && Bringing.meets(c.call, want)));
       return by.length > 0 && !done && by.every(n => this.dated(module, module.rules![n]!.when, [...back, key]));
     });
   }

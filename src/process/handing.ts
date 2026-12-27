@@ -17,6 +17,12 @@ export class Handing {
       default: return undefined;
     }
   }
+  // The names whose writing could make any of these so: their own, and for what is held, those of a thing moved.
+  static behind(names: Iterable<string>): ReadonlySet<string> {
+    const all = new Set(names);
+    return all.has('holding') ? new Set([...all, ...this.moves]) : all;
+  }
+  private static readonly moves = ['handed', 'gifts', 'usesUp', 'ownedItem', 'carries'];
   // Each thing moved, and what is held by it after.
   static with<M extends Moves>(moved: readonly M[]): (M | { call: Call; way: Way })[] {
     return moved.flatMap(m => [m, ...[this.of(m)].filter(h => h !== undefined)]);

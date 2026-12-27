@@ -4,6 +4,7 @@ import { Bringing } from './bringing';
 import { Handing } from './handing';
 import { ProcessAnswers } from './process-answers';
 import { ProcessMemo } from './process-memo';
+import { Writers } from './writers';
 
 // What an act brings about, and which way; the thing taken, where it takes one.
 interface Brought { kind: string; call: Call; way?: Way; thing?: string }
@@ -13,7 +14,8 @@ export class ProcessActs {
   // The schemas whose changes, or what their resolution makes so (brings), touch a relation it waits on; and, short of
   // coin, selling and what puts coin in the purse (OR-5412: what the attention grounds for an aim, not every act).
   // Found for each set of what is waited on (and whether short of coin), for each module: worked out as first asked,
-  // over every schema, and nothing else kept (an index of every schema's changes had been a turn's heap more).
+  // over the schemas that write of it (Writers, which keeps their places alone: an index of every schema's changes had
+  // been a turn's heap more), or short of coin over every one.
   static schemas(module: Module, calls: readonly Wanted[], coin: boolean): ReadonlySet<string> {
     if (!calls.length && !coin) { return new Set(); }
     const key = `acts|${coin}|${calls.map(c => `${c.way ?? ''} ${c.name}(${c.args.join(',')})`).sort().join(' ')}`;
@@ -26,7 +28,8 @@ export class ProcessActs {
     const added = near && ModuleLine.brought(near.from.actions, module.actions);
     const names = new Set(calls.map(c => c.name));
     return new Set([...near && added ? near.was : [],
-      ...(near && added ? added : module.actions).filter(a => (this.names(a, names) && this.could(module, a, calls))
+      ...(near && added ? added : coin ? module.actions : this.naming(module, names))
+        .filter(a => (this.names(a, names) && this.could(module, a, calls))
         || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
   }
   // Those that might by any way at all (ProcessView.mightBy). A search too: what it waits on may be found by searching
@@ -40,13 +43,21 @@ export class ProcessActs {
         || WorldMade.written(a.success ?? []).some(c => c.call && names.has(c.call.name))).map(a => a.id));
     });
   }
+  // The acts that could name one of these at all: those that write it, or are settled by a way that does.
+  private static naming(module: Module, names: ReadonlySet<string>): readonly Operator[] {
+    return Writers.acts(module, Handing.behind(names), Object.keys(this.settled).filter(by => this.settles(by, names)));
+  }
+  private static readonly settled: Readonly<Record<string, readonly string[]>> = { acquire: ['carries', 'holding'],
+    combat: ['able', 'dead'] };
+  private static settles(by: string | undefined, names: ReadonlySet<string>): boolean {
+    return !!by && !!this.settled[by]?.some(name => names.has(name));
+  }
   // Whether what it brings names a relation waited on at all, asked before it is told over: of the twelve
   // hundred acts of the golden walk's world some ten do, and a set of wants had cost 6 ms where it costs 2.
   private static names(schema: Operator, names: ReadonlySet<string>): boolean {
-    const by = schema.resolve?.name, holding = names.has('holding');
-    return (by === 'acquire' && (names.has('carries') || holding)) || (by === 'combat' && (names.has('able') || names.has('dead')))
-      || WorldMade.written(schema.success ?? []).some(c => !!c.call && (names.has(c.call.name)
-        || (holding && !!Handing.of({ call: c.call, way: Bearing.way(c.kind) }))));
+    const holding = names.has('holding');
+    return this.settles(schema.resolve?.name, names) || WorldMade.written(schema.success ?? []).some(c => !!c.call
+      && (names.has(c.call.name) || (holding && !!Handing.of({ call: c.call, way: Bearing.way(c.kind) }))));
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.

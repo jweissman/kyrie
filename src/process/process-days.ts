@@ -4,6 +4,7 @@ import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
+import { Writers } from './writers';
 
 // Each hour something waits for: a watch, or the measure that keeps it, counted from when its adventure came into the
 // world (its own clock reads so many watches less: watch(clock) - 288).
@@ -52,9 +53,9 @@ export class ProcessDays {
   }
   // The acts and rules that make a thing so, an act's own parameters standing for anyone.
   private static makers(module: Module, want: Call): Maker[] {
-    const acts = module.actions.map(a => ({ act: true, asks: a.requires, made: [...a.success, ...a.failure],
-      own: new Set((a.parameters ?? []).map(p => p.name)) }));
-    const rules = (module.rules ?? []).map(r => ({ act: false, asks: r.when, made: r.effects,
+    const acts = Writers.acts(module, [want.name]).map(a => ({ act: true, asks: a.requires,
+      made: [...a.success, ...a.failure], own: new Set((a.parameters ?? []).map(p => p.name)) }));
+    const rules = Writers.rules(module, [want.name]).map(r => ({ act: false, asks: r.when, made: r.effects,
       own: new Set<string>() }));
     return [...acts, ...rules].filter(m => m.made.some(c => this.makes(c, want, m.own)));
   }

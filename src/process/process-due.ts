@@ -2,6 +2,7 @@ import { type Call, type Change, type Module, type Predicate, type WorldRule } f
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessDue } from './process-view';
+import { Writers } from './writers';
 
 // What a process that ends on a day wants by then, read of the rules that end it (OR-10378): "Keep 100 coin for your
 // house's creditor. His man comes on the fifth day" is met by no act, only by the day (watch(clock) >= 576) and the
@@ -31,8 +32,9 @@ export class ProcessDues {
   }
   // The rules that make this come about, where nothing else does: none where an act would.
   private static making(module: Module, wanted: Call): WorldRule[] | undefined {
-    if (module.actions.some(a => a.success.some(e => this.makes(e, wanted)))) { return undefined; }
-    const rules = (module.rules ?? []).filter(r => r.effects.some(e => this.makes(e, wanted)));
+    const by = [wanted.name];
+    if (Writers.acts(module, by).some(a => a.success.some(e => this.makes(e, wanted)))) { return undefined; }
+    const rules = Writers.rules(module, by).filter(r => r.effects.some(e => this.makes(e, wanted)));
     return rules.length ? rules : undefined;
   }
   // Whether a change asserts it, a name of the change's own (its actor, its unknowns) standing for anyone.

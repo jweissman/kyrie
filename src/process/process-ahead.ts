@@ -6,6 +6,7 @@ import { Handing } from './handing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
+import { Writers } from './writers';
 
 // What would end a process, each part of its condition by itself; the acts that bring one of them about; and whether
 // every one of those waits on a count of days too.
@@ -52,7 +53,8 @@ export class ProcessAhead {
     const of = [...ProcessNeeds.ends(module, when), ...ProcessNeeds.parts(module, when)
       .flatMap((p): Predicate[] => p.kind === 'compare' ? [{ kind: 'not', value: p }] : [])];
     const wanted = of.flatMap((p): Wanted[] => Bearing.asked(p, 'up', name => QueryIndex.of(module, name)));
-    const acts = module.actions.filter(a => this.brings(a, wanted, playerActor ?? 'party'));
+    const acts = Writers.acts(module, Handing.behind(wanted.map(w => w.name)))
+      .filter(a => this.brings(a, wanted, playerActor ?? 'party'));
     return { of, acts, dated: of.length > 0 && acts.every(a => ClockAhead.dated(module, a.requires)
       || (!!a.speaker && ClockAhead.dated(module, ModuleWriter.call('at', a.speaker, '?where')))) };
   }
