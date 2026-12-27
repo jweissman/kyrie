@@ -166,8 +166,12 @@ export class TalkQuestion {
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
     const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
+    // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
+    // and a green Trade (OR-12602).
+    const front = (c: Choice): boolean => care.includes(c) || bearing(c);
     const order = this.after(past, asked, leads && bears
-      ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
+      ? [...care, ...salient.filter(c => bearing(c) && !care.includes(c)), 'trade', ...salient.filter(c => !front(c)),
+        ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
@@ -178,7 +182,7 @@ export class TalkQuestion {
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const spread = this.spread(order, room, hues,
-      c => c !== 'trade' && TalkFocus.kept(c, screen.paying ?? []));
+      c => c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, screen.paying ?? [])));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
     const waits = owed.length > 0 && room === 1 && later.length > 1;

@@ -47,3 +47,42 @@ describe('a bed at night', () => {
     expect(talk(t).join(' ')).not.toContain('pallet');
   });
 });
+// A keeper shown the rotten bar had said "Tonight's bed is paid for", in a town whose only bed is the shrine's: no row
+// of his was a bed, and at night the page led to the shrine's, for coin (the blind returner of 27 December, P73 and
+// P204 to P212; OR-12602).
+const owed = shrine.replaceAll('is room', 'is room within ley').replace('Goal false.', `
+  Place ley "Ley" is settlement.
+  Place inn "the inn" is room within ley.
+  Passage inn_door "the inn door" is doorway between inn and market taking 1 minute.
+  Person aiden "Aiden" at inn { Role "salter". Ancestry human. Peaceable. Pronouns she. Buys crown_kind for 20 coin. }
+  Kind crown_kind "a bronze crown" is gear worth 30 weighing 1 described "A dented crown of bronze.".
+  Item crown "the bronze crown" is crown_kind at market.
+  Topic work with aiden "Ask Aiden what work there is" when true { Says "'None,' says Aiden.". }
+  Topic salt with aiden "Ask Aiden about the salt" when true { Says "'Dear,' says Aiden.". }
+  Initially Assert onTheHouse(aiden, party).
+  Goal false.`);
+describe('a bed given', () => {
+  const night = async (): Promise<Tiny> => {
+    const t = await Tiny.start(owed, { horizon: ['care', 'needs', 'services', 'belongings'] });
+    await t.play('^Take$', '=21:30');
+    return t;
+  };
+  const beds = (t: Tiny) => t.glance.acts.map(a => a.label).filter(l => /a bed/.test(l));
+  it('is what the page leads to at night, from the street and from beside the pallet that is paid for', async () => {
+    const t = await night();
+    expect(beds(t)).toEqual(['To the inn, for a bed and supper']);
+    await t.play('^To the shrine');
+    expect(beds(t)).toEqual(['To the inn, for a bed and supper']);
+  });
+  it('is the first row of the talk with whoever gives it, before what they buy, and is slept in once for no coin', async () => {
+    const t = await night();
+    await t.play('^To the inn');
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
+    const said = MenuTree.question(frame, { kind: 'talk', with: 't__aiden', page: 0, trading: false }).talk!.rows;
+    expect(said.map(r => r.label)).toEqual(['Take the bed Aiden has kept for you', 'Trade', 'Take your leave',
+      'Something else…']);
+    await t.play('^Take the bed Aiden has kept for you');
+    const again = t.session.campaign.offered().some(o => o.id.startsWith('take_lodging'));
+    expect([t.screen.purse.coin, t.screen.expedition.daylight, again]).toEqual([10, 'day', false]);
+  });
+});

@@ -43,7 +43,7 @@ export class CompanyBed {
     const ways = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const laid = home ? (screen.destinations ?? []).find(d => d.id === home) : undefined;
     return (cures ? this.had(open, /^take_healing\(/) : undefined)
-      ?? this.had(open, /^take_lodging(_guest|_on_word)?\(/)
+      ?? this.had(open, /^take_lodging(_guest|_on_word|_owed)?\(/)
       // Or worked for, by a company with no coin (s0's Wenna, down at the shrine, had no bed known to her there).
       ?? this.had(open, /^work_keep\(/)
       ?? open.find(c => healers.has(this.to(c, ways) ?? ''))
