@@ -184,11 +184,11 @@ export class AimLeading {
     const way = site && been.size ? KnownWays.way(campaign, here, id => been.has(id)) : undefined;
     return way && this.stays(campaign, site!, way.legs) ? { aim, source: 'toward', next: [...been] } : undefined;
   }
-  // In a site, not at what it names nor with a way known to it, a place of the site that is gone to it from, told of and
-  // not yet been to: before any other room not yet seen. For the lamp under the fallen stones, the stones on the dead
-  // man's map, the gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from there
-  // back down (OR-12606). Never out of the site: it had led out of Ironkeep, the debt still to be paid from it, to a
-  // village up the road, and a debtor past the hobs' hold.
+  // In a site, not at what it names nor with a way known to it, a place of the site that is gone to it from, told of
+  // and not yet been to: before any other room not yet seen. For the lamp under the fallen stones, the stones on the
+  // dead man's map, the gold had led from the woods' edge up to an old fold, the nearer of two ways unseen, and from
+  // there back down (OR-12606). Never out of the site: it had led out of Ironkeep, the debt still to be paid from it,
+  // to a village up the road, and a debtor past the hobs' hold.
   private static toldOf(campaign: CampaignView, stand: Stand, named: ReadonlySet<string>, aim: string):
     AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
