@@ -72,7 +72,7 @@ export class EngineWordFamilies {
     ['src/presentation/aim-named.ts', /href\.startsWith/, 'requests'],
     ['src/presentation/aim-named.ts', /test\(label\)|word\.test\(p\)/, 'shaping'],
     ['src/presentation/aim-named.ts', /e\.name\.includes/, 'kyr-syntax'],
-    ['src/presentation/aim-said.ts', /exec\(title\)/, 'shaping'],
+    ['src/presentation/aim-said.ts', /exec\(title\b/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
     ['src/presentation/book-peek.ts', /exec\(p\.trim\(\)\)/, 'shaping'],
     ['src/presentation/choice-ids.ts', /this\.fold/, 'requests'],
