@@ -16,7 +16,7 @@ import { AimPlaced } from './aim-placed'; import { AimSought } from './aim-sough
 import { AimWaits } from './aim-waits'; import { Guarded } from './guarded';
 import { RegionIds } from '../region-ids'; import { SiteOutsides } from './site-outsides'; import { Shut } from './shut'; import { Stranded } from './stranded';
 import { SiteRest } from './site-rest'; import { LeadBears, type Toward } from './lead-bears';
-import { Processes, type ProcessTarget } from '../process';
+import { Keepers, Processes, type ProcessTarget } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
 // yet taken (route); what it is toward, not yet come to (toward); at it, where what it waits on is hidden (hidden) or
@@ -258,7 +258,8 @@ export class AimLeading {
     // Nothing it waits on is known to lie within, so the rooms are exploration, never gold (the lead's ruling of 13
     // November, PL-23: the debt's gold had walked the hobs' hold into an empty spy-crack); the lead says so, a frontier
     // the page names (AimContinuity), its next the way in, or what bars it (Ironkeep's portcullis).
-    const into = this.weighed(campaign, stand, inward).find(e => !e.barred), bar = inward.find(e => e.barred)?.bars;
+    const into = this.weighed(campaign, stand, inward).find(e => !e.barred || this.slipped(campaign, stand, e));
+    const bar = inward.find(e => e.barred)?.bars;
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     // Tried, and wanting what the company has not got or has not learnt, the rest of the site first (OR-12554): the
@@ -275,6 +276,11 @@ export class AimLeading {
     const held = into && Stranded.dreading(campaign, stand.here, into.to);
     return (!into || held ? this.unfinished(campaign, stand, aim, held) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
+  }
+  // Whether whoever holds a way is one the company can go by unseen, and that could not end it: that way is open to it,
+  // before a room it would turn back for (OR-12515).
+  private static slipped(campaign: CampaignView, { here }: Stand, { to, guarded }: WayOn): boolean {
+    return !!guarded && !Guarded.refused(campaign, here) && Keepers.passed(campaign, to);
   }
   // The ways on from here, those crossed at a risk last where dwellers here would fall on the company: a snare's way is
   // crossed at a risk (the lead's ruling of 19 December), but its handling is an act done in place, and the dwellers

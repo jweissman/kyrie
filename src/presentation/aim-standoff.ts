@@ -16,10 +16,11 @@ import type { Promoted } from './glance-types';
 export type Standoff = { step?: Candidate; said: string };
 export class AimStandoff {
   // acting: the offered acts that act on the aim's step (AimActing.of); grave: the marks never led in gold;
-  // past: the act that makes the way on past the threat safe, where there is one (SnareRound).
+  // past: the act that makes the way on past the threat safe, where there is one (SnareRound); held: whether the way to
+  // the aim's step is one the threat stands across.
   static of(screen: Screen,
     at: { acts: Promoted[]; cands: Candidate[]; acting: Candidate[]; grave: readonly string[];
-      past?: () => Candidate | undefined }): Standoff | undefined {
+      past?: () => Candidate | undefined; held?: boolean }): Standoff | undefined {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
@@ -33,7 +34,8 @@ export class AimStandoff {
     if (safe) { return { step: safe, said: `${who} ${many ? 'warn' : 'warns'} you off.` }; }
     // Nor is one said to let nobody by where a way out of the place is open past it, which it does not hold
     // (impatient-presser-v3-4, P94: the swift beetles "will not let you by", and the next press walked past them).
-    return at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c))
+    // One that stands across the aim's own way is said to, whatever way is open back out (OR-12515).
+    return !at.held && at.cands.some(c => c.kind === 'way' && !!c.exit && this.answers(c))
       ? { said: `${who} ${many ? 'warn' : 'warns'} you off here, but ${many ? 'do' : 'does'} not bar the way out.` }
       : { said: `${who} ${many ? 'stand' : 'stands'} in your aim's way, and will not let you by.` };
   }
