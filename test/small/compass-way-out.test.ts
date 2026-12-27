@@ -25,6 +25,13 @@ describe('the way out, in the engine offer', () => {
     expect([got.primary.map(o => o.choice), got.rest.map(o => o.choice)])
       .toEqual([['a0', 'a1', 'a2', 'travel:yard'], ['a3', 'r0']]);
   });
+  // "Your aim's way on is to the head of the stair, at a risk", and no row to go by: the way out had its place
+  // (OR-12531).
+  it('takes it not from the way that the page names, but from the row before it', () => {
+    const got = Compass.offered(offer(4), out, true, 'a3')!;
+    expect([got.primary.map(o => o.choice), got.rest.map(o => o.choice)])
+      .toEqual([['a0', 'a1', 'a3', 'travel:yard'], ['a2']]);
+  });
   it('in a house of a town, takes no place from four that are full (CL-25)', () => {
     const full = offer(4, [act('r0')]);
     expect(Compass.offered(full, out, false)).toBe(full);

@@ -61,11 +61,13 @@ export class FourSeats {
   // The aim's next step among the four (doc/design/menu-items.md rule 4: "the urgent first, then the aim's next step"):
   // with the rest a lens away and no page turned on to it, a row of the rest that bears the aim's gold, where none of
   // the four does nor the way back, takes the last of the four's places, after the offer's own (the page draws the
-  // offer's, promoted, and then the question's rows after them), the one it displaces the rest's.
+  // offer's, promoted, and then the question's rows after them), the one it displaces the rest's. So does its way at
+  // a risk where the page says that this is all it has, with a page turned on to the rest or none (RestingPage.aims).
   static gilt(at: Seats, page: RestingPage): Seats {
     const { came, room } = page;
-    if (!page.lensed || (came && page.golden(came)) || room < 1 || at.four.some(c => page.golden(c))) { return at; }
-    const step = [...at.bumped, ...at.kept.filter(c => !PlaceRest.apart(c))].find(c => page.golden(c));
+    if ((came && page.golden(came)) || room < 1 || at.four.some(c => page.aims(c))) { return at; }
+    const off = [...at.bumped, ...at.kept.filter(c => !PlaceRest.apart(c))];
+    const step = (page.lensed ? off.find(c => page.golden(c)) : undefined) ?? off.find(c => page.risked(c));
     if (!step) { return at; }
     const last = at.four.findLastIndex(c => page.before(c)), full = at.four.length >= room;
     const put = !full ? room : last < 0 ? at.four.findIndex(c => c === page.word) : last;
@@ -81,12 +83,12 @@ export class FourSeats {
   // The whole way out beside the one step back, where the rest is a lens away (OnwardRows.out).
   static out(at: Seats, page: RestingPage): Seats {
     return !page.lensed || page.out === page.came?.command ? at
-      : { ...at, ...OnwardRows.out(at, page.out, c => page.golden(c) || c === page.word) };
+      : { ...at, ...OnwardRows.out(at, page.out, c => page.aims(c) || c === page.word) };
   }
   // Whoever here means the company harm (DangerRows), over every claim but the aim's.
   static danger(at: Seats, page: RestingPage): Seats {
     const { on, ...laid } = DangerRows.laid(page.frame, page.menu, at, { room: page.room, came: page.came,
-      golden: at.four.filter(c => page.golden(c)), mine: at.kept.filter(c => PlaceRest.kind(c) === 'yours') });
+      golden: at.four.filter(c => page.aims(c)), mine: at.kept.filter(c => PlaceRest.kind(c) === 'yours') });
     return { ...at, ...laid, danger: on };
   }
   // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with
@@ -94,7 +96,7 @@ export class FourSeats {
   static onward(at: Seats, page: RestingPage): Seats {
     const { frame, menu, room, came, out } = page, { four } = at;
     const { on, ...laid } = OnwardRows.laid(at, { room, first: page.led[0]?.[0],
-      stays: four.filter(c => at.held.includes(c) || page.stays(c)), golden: four.filter(c => page.golden(c)),
+      stays: four.filter(c => at.held.includes(c) || page.stays(c)), golden: four.filter(c => page.aims(c)),
       onward: four.filter(c => OnwardRows.onward(frame, c)), out: four.find(c => !!out && c.command === out),
       page: at.danger.length + 1, ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
     return { ...at, ...laid, ways: on };

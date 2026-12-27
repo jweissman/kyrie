@@ -4,6 +4,7 @@ import type { Offered } from '../presentation/offer';
 import { Attending } from '../presentation/attending';
 import { Doable } from '../presentation/doable';
 import { Emphasis } from '../presentation/emphasis';
+import { HeldActs } from '../presentation/held-acts';
 import { Obligations } from '../presentation/obligations';
 import { PerkAsked } from '../presentation/perk-asked';
 import { DoableJourneys } from '../presentation/doable-journeys';
@@ -59,10 +60,23 @@ export class RestingPage {
     return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
   }
   golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
-  // What gives its place among the four to nothing: the aim's gold, a danger, what will not wait, and whoever has
-  // something new to say.
+  // Whether it is the aim's: its gold, or the way that the page's own need says is its way, at a risk (HeldActs.risk).
+  // The last of what the engine leads with, that one lay under More… wherever the way back had the fourth row, and the
+  // page that named it had no row to go by (thorn's mage at the head of the stair, twice; OR-12531).
+  aims(c: Choice): boolean { return this.golden(c) || this.risked(c); }
+  risked(c: Choice): boolean { return !!this.risk && c.id === this.risk.id; }
+  private get risk(): Choice | undefined {
+    return this.once('risk', () => {
+      const { acts = [], continuance, offer } = this.frame.leaf.glance ?? {}, way = HeldActs.risk(acts, continuance);
+      const o = way && [...offer?.primary ?? [], ...offer?.rest ?? []].find(x => x.choice === way.choice);
+      return o && RestingPage.chosen(this.frame, this.all, o);
+    });
+  }
+  // What gives its place among the four to nothing: the aim's gold or its way at a risk, a danger, what will not wait,
+  // and whoever has something new to say.
   stays(c: Choice): boolean {
-    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word;
+    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
+      || this.risked(c);
   }
   // The first the engine leads to for something new to say to the company (Anew, OR-12411), owed a place among the four
   // until they are spoken to: led fourth, they had been put off the page by the way out of the room. None while a perk
