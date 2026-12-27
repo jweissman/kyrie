@@ -34,7 +34,7 @@ export class TownLeadWalk {
     at?: string; w: TwoExpeditions }> {
     const w = home.fork((home.campaign as unknown as { current: { seed: string } }).current.seed);
     // The world beyond drawn as the life goes (Frontier), which a copied session does not carry.
-    w.r.session.extend((home.r.session as unknown as { expander: Expander }).expander);
+    w.r.session.extend((home.r.session as unknown as { held: { expander: Expander } }).held.expander);
     const order = await this.order(), before = order.slice(0, order.indexOf(country));
     w.trip = 'lead';
     // The first lead asked as a life asks it (it gives no map: every way in is within the hex, OR-9746); its aim, and
