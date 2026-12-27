@@ -224,7 +224,8 @@ unchanged: would a player willingly make a fifth expedition?
   companion says when the torch is lit (OR-12413, OR-12440 to OR-12455).
 - **What a companion asks of the company** is no longer the same in every life. There are three troubles for the road, three
   for under a roof or the ground and three for a town, where there was one of each: among them an egg with its mother
-  following, a white horse foretold at a fair, a wedding walked out of, and a letter nobody has read (OR-12456). The man
+  following, a white horse foretold at a fair, a wedding walked out of, and a letter nobody has read (OR-12456). Each can be
+  asked about before it is answered (OR-12410). The man
   with the adze, beaten, now sits down as written (OR-12482). The circus's longest speeches are a third shorter.
 - **Read again as pictures** at both sizes: a question's row names whom it is put to, the arrow keeps to its line on a phone,
   and the gold no longer goes to and fro between two rooms of a barrow (OR-12459, OR-12480, OR-12481).

@@ -177,7 +177,7 @@ Module drove "The held drove" {
   Action before_reeve_ink "Accuse Mardle before the reeve" at green {
     Time 20 minutes.
     Requires not freed(actor) and not sent(actor) and knows(actor, altered).
-    Result "The reeve sends the customs-man in for Mardle, and he comes out onto the step with the tally-book under his arm. You say it in front of all three of them: the forty in his book written over a thirty-six, in fresher ink. Mardle opens his mouth, and the reeve holds up a hand. 'Third drove this year,' she says. The customs-man beside him looks at his boots, and then at Mardle. 'I counted them at the march-stone with him,' he says. 'Thirty-six. He told me I had it wrong.' Mardle sits down on his own step. 'He docks me a crown a beast,' he says, to nobody. 'I have three children.' 'Then you should have counted for them,' says the reeve, and holds out her hand for the key.".
+    Result "The reeve sends the customs-man in for Mardle, and he comes out onto the step with the tally-book under his arm. You say it in front of all three of them: the forty in his book written over a thirty-six, in fresher ink. Mardle opens his mouth, and the reeve holds up a hand. 'Third drove this year,' she says. 'I counted them at the march-stone with him,' says the customs-man. 'Thirty-six. He told me I had it wrong.' Mardle sits down on his own step. 'He docks me a crown a beast,' he says, to nobody. 'I have three children.' 'Then you should have counted for them,' says the reeve, and holds out her hand for the key.".
     On success {
       Assert freed(actor). Assert knows(actor, road_west). Assert knows(actor, reeve_ruled).
       Assert turned(clerk). Assert knows(actor, mardle_shown).

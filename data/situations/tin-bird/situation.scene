@@ -54,6 +54,10 @@ SCENE THE ANSWER with asker
     *{asker} looks back down the road, and walks nearer the middle of you.*
     (it is between the two of them) ({asker} is refused)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about the tin bird
+ASKER. It keeps off fire. I told him so because the man I had the sack of them from told me. There were eleven more.
+---
 EVENT heard when it is new
 ({asker} wants it within 3 hours)
 ---

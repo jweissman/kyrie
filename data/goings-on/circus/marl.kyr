@@ -45,7 +45,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Entity marl_heard: fact "The marl-pit outside {town_c}, where the great bone came from, has been flooded since spring; the diggers will not go down because of what lives in the water.".
   Initially Assert leadsTo(marl_heard, marl_lip).
   Topic tull_pit with tull "Ask Sim Tull about the marl-pit, where the bone came from" when true once {
-    Says "Sim Tull's face changes. 'Flooded,' he says. 'This spring we dug out the great bone, and water broke in through the floor of the pit. Forty feet, overnight.' He lowers his voice. 'And there's a pike in it. Came up the culvert from the river as a jack and grew on whatever it could find. Took the Pargeter's dog in May, the whole dog. Nobody's been down since.' He drinks. 'There's an old sluice at the foot, on the river side. My granfer says the King's diggers put it in. Rusted solid. If you could get it open, the pit would drain into the river in a night, and the pike with it, or not.' He grins. 'Or you could just ask the pike nicely.'".
+    Says "Sim Tull's face changes. 'Flooded,' he says. 'This spring we dug out the great bone, and water broke in through the floor of the pit. Forty feet, overnight.' And there's a pike in it. Took the Pargeter's dog in May, the whole dog. Nobody's been down since. There's an old sluice at the foot, on the river side. My granfer says the King's diggers put it in. Rusted solid. If you could get it open, the pit would drain into the river in a night, and the pike with it, or not.' He grins. 'Or you could just ask the pike nicely.'".
     On discuss { Assert knows(actor, marl_heard). Assert knows(actor, sluice_known). }
   }
   Entity sluice_known: fact "An old sluice at the foot of the marl-pit, on the river side, would drain it in a night if it could be opened; it is rusted solid.".
@@ -105,7 +105,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert clawShown(fenwick). Assert shownFenwick(party). Increase regard(fenwick) by 2. }
   }
   Topic wap_claw with wapshott "Show the Colonel the great claw from the marl-pit" when holding(actor, marl_claw_kind) and not clawToColonel(wapshott) once {
-    Says "The Colonel holds the claw up to the sky, at arm's length, with both hands, and his moustache begins to tremble. 'What,' he says, 'is this OFF?' You tell him about the stone. NOT DEAD ENOUGH. A light comes into the Colonel's eye that Ada, from the ticket wagon, sees from forty feet off. 'Bigger than an elephant,' he whispers. 'Under a field. And the Household of the Progress has a warrant for beasts.' He hands the claw back to you as if it were a crown. 'Keep it safe,' he says. 'Show it at the Revels. And say nothing to Sir Gervase. Say nothing to anybody. Say nothing to me; I shall only get ideas.' He has already got them.".
+    Says "The Colonel holds the claw up to the sky, at arm's length, with both hands, and his moustache begins to tremble. 'What,' he says, 'is this OFF?' You tell him about the stone. NOT DEAD ENOUGH. 'Bigger than an elephant,' he whispers. 'Under a field. And the Household of the Progress has a warrant for beasts. Keep it safe. Show it at the Revels. And say nothing to Sir Gervase. Say nothing to anybody. Say nothing to me; I shall only get ideas.' He has already got them.".
     On discuss { Assert clawToColonel(wapshott). Assert clawGiven(party). }
   }
   Topic priest_c_claw with priest_c "Take the great claw to {priest_c}, to lie with the Leg under the altar" when holding(actor, marl_claw_kind) and not clawToShrine(priest_c) once {

@@ -43,6 +43,10 @@ SCENE THE ANSWER with asker
     *{asker} rolls it up again, and walks with a hand on it.*
     (the egg is kept) ({asker} is obliged to you)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about the nest
+ASKER. There were five in it. I did not think she would count.
+---
 EVENT heard when it is new
 ({asker} wants it within 4 hours)
 ---

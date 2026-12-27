@@ -37,6 +37,10 @@ SCENE THE ANSWER with asker
     success: *You read out a wedding, a mild winter and two calves. {asker} asks what the calves are called.* (it is read kindly) ({asker} likes you)
     failure: *{asker} puts a finger on the page. 'That is a great deal of writing,' {they asker} says, 'for two calves.'* (it is read kindly) ({asker} disliked that)
 ---
+SCENE THE QUESTION with asker
+> [once] [when nobody has answered] Ask {asker} about {their asker} brother
+ASKER. He writes well, they tell me. I say I have lost my spectacles. I have been losing them since I was nine.
+---
 EVENT heard when it is new
 ({asker} wants it within 4 hours)
 ---
