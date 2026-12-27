@@ -404,9 +404,11 @@ export class CreationFlow {
       ...life && !this.traded ? [`Before this, ${life.name.toLowerCase()}.`] : was
         ? [`Once ${Words.article(BackgroundCatalog.called(was, m.pronouns).toLowerCase())}.`] : [],
       ...this.learn() ? [`${Words.listed(CreationSpells.known(m, calling))} by heart.`] : [],
-      CreationFlow.hand(catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
+      CreationFlow.hand((weapon && catalog.perks?.find(p => p.id === m.perk)?.hand)
+        ?? catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
   }
-  // What is in hand as setting out tells it: the standing's own (a commoner's knife), else the calling's weapon.
+  // What is in hand as setting out tells it: what a loadout puts there (LoadoutGear: a bishop's mace, before any
+  // other, unless the calling fights with none), the standing's own (a commoner's knife), else the calling's weapon.
   private static hand(held?: string): string { return held ? `${Words.upper(Words.article(held))} in hand.` : 'Bare hands.'; }
   private kindOf(background?: string): string | undefined {
     return this.catalog.backgrounds.find(b => b.id === background)?.kind;

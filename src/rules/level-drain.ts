@@ -65,7 +65,9 @@ export class LevelDrain {
     if (n > 0) { f.level += n; f.maxHp += n * this.perLevel(f); }
   }
   // Levels taken in a fight: counted on its condition, the body lowered now; a level it could not give, past its first,
-  // taken from its life instead, and it falls if that leaves none. What happened, as events.
+  // taken from its life instead, and it falls if that leaves none. What happened, as events: the hit points a level
+  // took with it are a wound of the record's like any other (a delver at 16 was next found at 10, and six of her hit
+  // points told by nobody: the telling's contract, OR-12341).
   // One warded against death's own powers (Death Ward: immune to `drain`) keeps every level, told as an immunity.
   static take(f: Fighter, n: number, at: { turn: number; actor?: { id: string }; source?: { id: string } },
     warded = false): CombatEvent[] {
@@ -75,8 +77,8 @@ export class LevelDrain {
       return [{ type: 'save', turn: at.turn, actor: by, target: f.id, rolled: 0, difficulty: 0, success: true,
         kind: 'drain', immune: true, against: this.id }];
     }
-    const before = f.level, past = this.lower(f, n), taken = before - f.level;
-    const events: CombatEvent[] = [];
+    const before = f.level, stood = f.hp, past = this.lower(f, n), taken = before - f.level;
+    const events: CombatEvent[] = [], wound = this.wound.bind(this, events, f, { turn: at.turn, by });
     if (taken) {
       const held = f.statuses.find(s => s.id === this.id);
       if (held) { held.remaining += taken; } else {
@@ -84,13 +86,19 @@ export class LevelDrain {
       }
       events.push({ type: 'status', turn: at.turn, actor: by, target: f.id, detail: this.id, amount: taken,
         clock: 'until-removed' });
+      wound(stood - f.hp);
     }
     if (past) {
       const lost = Math.min(f.hp, (n - taken) * this.perLevel(f));
       f.hp -= lost;
-      events.push({ type: 'damage', turn: at.turn, actor: by, target: f.id, rolled: lost, amount: lost, hp: f.hp });
+      wound(lost);
       if (f.hp === 0) { events.push({ type: 'death', turn: at.turn, actor: f.id }); }
     }
     return events;
+  }
+  // So many hit points gone with a level, as harm of no kind; none where it had none of them left to lose.
+  private static wound(events: CombatEvent[], f: Fighter, at: { turn: number; by: string }, lost: number): void {
+    if (lost <= 0) { return; }
+    events.push({ type: 'damage', turn: at.turn, actor: at.by, target: f.id, rolled: lost, amount: lost, hp: f.hp });
   }
 }

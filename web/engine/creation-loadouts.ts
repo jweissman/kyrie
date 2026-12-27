@@ -11,10 +11,11 @@ export class CreationLoadouts {
   static rows(catalog: ItemCatalog = ItemCatalog.canon): Catalog['perks'] {
     return Loadouts.all().map(id => {
       const t = Traits.of(id), things = Loadouts.of(id).map(kind => CreationLoadouts.named(catalog, kind));
+      const hand = Loadouts.of(id).map(kind => catalog.find(kind)).find(thing => thing?.slot === 'weapon')?.name;
       return { id, name: t?.name ?? id, line: t?.description ?? '', family: t?.perk?.tone ?? 'green',
         buys: `you begin with ${Words.listed(things)}`,
         gives: `${things[0]}${things.length > 1 ? ` and ${things.length - 1} more` : ''}`,
-        lot: Loadouts.simple(catalog, id) ? 'simple' as const : 'any' as const };
+        lot: Loadouts.simple(catalog, id) ? 'simple' as const : 'any' as const, ...hand ? { hand } : {} };
     });
   }
   // A thing as a list says it: its name, an article before a plain one, but none before what is worn as armour, which

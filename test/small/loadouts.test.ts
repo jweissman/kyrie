@@ -122,6 +122,25 @@ describe('a loadout at creation', () => {
     expect([row.name, !!row.aside, (row.say ?? '').includes('You begin with')]).toEqual([Traits.of(drawn[0]!)!.name, true, true]);
     expect(lots).not.toContain(flow.member.perk ?? '');
   });
+  // "A battleaxe in hand", of somebody who had just taken a bishop's +3 mace and set out holding it (a blind player,
+  // 27 December).
+  it('is what creation says is in hand, where it puts a weapon there', () => {
+    const c = Creation.catalog(), said: string[] = [];
+    for (const { id: calling } of c.callings) {
+      for (const perk of Loadouts.table(catalog, calling)) {
+        const flow = new CreationFlow(setting, c), held = kit(calling, perk).worn.map(k => catalog.get(k))
+          .find(thing => thing.slot === 'weapon');
+        if (!held || !Loadouts.of(perk).some(k => catalog.get(k) === held)) { continue; }
+        Object.assign(flow.member, { classId: calling, perk });
+        if (!flow.life().at(-1)!.includes(`${held.name} in hand`)) { said.push(`${calling}, ${perk}: ${flow.life().at(-1)!}`); }
+      }
+    }
+    const flow = new CreationFlow(setting, c);
+    Object.assign(flow.member, { classId: 'warrior', perk: 'bishops_panoply' });
+    expect([flow.life().at(-1), said]).toEqual(['A +3 heavy mace in hand.', []]);
+    Object.assign(flow.member, { classId: 'monk', perk: 'long_stride' });
+    expect(flow.life().at(-1)).toBe('Bare hands.');
+  });
   it('is the life\'s own: another name draws again, and a mage who took one holds a simple one', () => {
     const flow = new CreationFlow(setting, Creation.catalog()), c = Creation.catalog();
     const draws = ['Wenna', 'Odo', 'Wren', 'Aldith', 'Bram', 'Cuthwin'].map(name => CreationLots.drawn(c,

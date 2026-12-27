@@ -18,6 +18,8 @@ import { CreatureFacts } from '../src/campaign/creature-facts';
 import type { Creature } from '../src/creature';
 import type { SessionCheckpoint } from '../src/session/play-session';
 import { Played } from './support/played';
+import { BlowContract } from './support/blow-contract';
+import { BlowRecords } from '../src/blows/blow-record';
 
 // Level drain (the owner, 7 November): the touch of a wraith takes a level, as the old games' does, and it matters:
 // the one drained fights, saves and casts as the level they now stand at, with the hit points of it, beyond the fight
@@ -55,6 +57,21 @@ describe('level drain', () => {
       .toEqual(saves.map(b => Number(b.value) - 1));
     expect(CharacterSheets.fighting(ItemCatalog.canon, drained).find(b => b.label === 'Drained')?.value)
       .toBe('a level taken: fighting as level 4 of 5, with the hit points and spells of it, until a restoration at a temple or by a cleric');
+  });
+  // Two hit points told and eight gone: the six that a level took with it stood in no event, so the next blow found
+  // the delver at ten who was told to stand at sixteen (OR-12341).
+  it('records the hit points a level takes with it, and tells them with the blow', () => {
+    const s = new CreatureStore(ItemCatalog.canon, [tough(hero()), c.createCreature(ItemCatalog.canon, 'wraith', { raceId: 'wraith', level: 3 }, 'wraith')]);
+    const worth = LevelDrain.perLevel(CombatProjection.fighter(ItemCatalog.canon, s.get('hero'), 'fighters'));
+    const events = touched(s, 'wraith'), at = events.findIndex(e => e.type === 'status' && e.detail === 'drained');
+    expect(events[at + 1]).toMatchObject({ type: 'damage', target: 'hero', hp: 300 - worth });
+    expect(BlowContract.chained(events, new Map([['hero', 300]]), [{ id: 'hero', hp: 300 - worth }])).toEqual([]);
+    // The claws' own and the level's, one number on the blow's line.
+    expect(BlowRecords.of(events).filter(r => r.whom === 'hero').at(-1)).toMatchObject({ applied: worth, told: worth });
+    // Hurt already below what the lower level holds, it loses the level and no blood.
+    const low = CombatProjection.fighter(ItemCatalog.canon, hero(), 'fighters');
+    low.hp = 1;
+    expect(LevelDrain.take(low, 1, { turn: 1 }).map(e => e.type)).toEqual(['status']);
   });
   it('lowers a caster\'s slots to the level it stands at, and takes from one at the first level its hit points', () => {
     const cleric = c.createCreature(ItemCatalog.canon, 'dori', { raceId: 'human', classId: 'cleric', level: 7 }, 'dori');
