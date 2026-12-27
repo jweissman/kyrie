@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { GreatWorks } from '../scripts/great-works';
+import { ChoiceList } from '../src/presentation/choice-list';
+import { Marks } from '../src/presentation/marks';
+import { Runner } from '../src/cli/runner';
+import { RunnerOffer } from '../src/cli/runner-offer';
 import { at, body, foes, offered, play, start } from './support/mint';
 import key from '../data/generation/deep/mint.json';
 
@@ -50,6 +54,19 @@ describe('the Mint of the Dead', () => {
     const t = await start('mint_stone');
     expect(offered(t, 'go(t__mint_enter')).toBeDefined();
     expect(t.glance.acts.filter(a => a.command?.startsWith('go(t__mint_enter'))).toEqual([]);
+  });
+  // The warning stood on the stone and nowhere on the way itself, which was as blue as the shop's door: whoever tried
+  // every way of the first town was dead inside at their eighth act (OR-12231).
+  it('says on the way in itself that it is a danger, and asks before it is taken', async () => {
+    const t = await start('mint_stone');
+    const way = (id: string) => t.screen.exits.find(e => e.destination.id === id);
+    expect([way('t__mint_1')?.warded, way('t__town_taproom')?.warded]).toEqual([true, undefined]);
+    const [ways] = Marks.on(t.screen, [ChoiceList.ways(t.screen.exits)]);
+    const row = ways!.choices.find(c => c.command?.startsWith('go(t__mint_enter'))!;
+    expect(row.marks?.filter(m => m.ask)).toEqual([Marks.ward]);
+    const { primary, rest } = new Runner(t.session).said().offer;
+    expect(RunnerOffer.flat([...primary, ...rest]).find(o => RunnerOffer.act(o).startsWith('go(t__mint_enter'))?.aside)
+      .toContain('more than you can take');
   });
   it('leaves four in the hall if the east gate drops too soon', async () => {
     const t = await start('mint_2');

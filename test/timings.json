@@ -2929,7 +2929,7 @@
     "test/small/warned-in-other-words.test.ts": 1530,
     "test/small/cord-not-given-away.test.ts": 1270,
     "test/small/a-row-leaves.test.ts": 1350,
-    "test/mint.test.ts": 5460,
+    "test/mint.test.ts": 5900,
     "test/mint-hunts.test.ts": 8020,
     "test/mint-hexes.test.ts": 3830,
     "test/small/arcane-schools.test.ts": 1497,

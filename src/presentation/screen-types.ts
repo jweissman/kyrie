@@ -130,6 +130,8 @@ export interface ExitRow {
   // Something lies in wait where it leads, and the company can see the sign of it at the way's mouth (lurks, told only
   // in the light: DeepSounds' ambush sign; OR-12).
   lurks?: boolean;
+  // The way into a site whose first fights are each beyond the company (Guarded.warded).
+  warded?: boolean;
   // Nearer the way down than the others from here, by the makers' sign where the ways part (leadsDeeper; OR-11172).
   deeper?: boolean;
   // A way about the settlement or site the company is in (a lane to the hall, a shaft to the level below), however
