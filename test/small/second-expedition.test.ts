@@ -144,6 +144,9 @@ describe('the second expedition', () => {
     await t.play('^Ask (him|Swein Pendle) to come with you');
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green');
     expect(T.told(t)).toMatch(/'Take me to Finnan's,' says Swein Pendle, leaning on you\./);
+    // And is taken there: the gold had gone back up to the stones he was carried out from (OR-12172).
+    t.follow('oak_stake_home');
+    expect(t.glance.lead).toMatchObject({ aim: 't__oak_stake_home', next: ['t__oak_taproom'] });
     const coin = T.n(t, 'quantity', 'party', 'gold');
     await go(t, 'oak_shrine', 'oak_green');
     expect(T.told(t)).not.toMatch(/Take me to Finnan's/);
