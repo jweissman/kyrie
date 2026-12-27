@@ -96,6 +96,10 @@ export class GoldBreach {
   }
   private static unsaid(g: Glance): string | undefined {
     const k = g.continuance;
+    // Nor a way the page names as the aim's, at a risk, with no row to take it by (OR-12370).
+    if (k?.said?.endsWith(AimAside.risky('')) && !g.acts.some(a => AimAside.risky(a.label) === k.said)) {
+      return `a way at a risk with no row: ${k.said}`;
+    }
     return k?.kind === 'frontier' && GoldSaid.stops(k) && !g.need?.includes(k.said)
       ? `a frontier the page does not draw: ${k.said}` : undefined;
   }

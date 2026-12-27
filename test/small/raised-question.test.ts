@@ -45,7 +45,28 @@ describe('a question raised as the company comes in', () => {
     expect(drawn(t).slice(0, 2)).toEqual(['To the yard', asks]);
     await t.play('^Wait a while');
     expect(drawn(t)).toContain(asks);
+    // Asked, his answer gives an aim, and that is the row now: it had been in the notes alone (OR-12187).
     await t.play('^Ask Alarion after Colin Brook');
-    expect(drawn(t).join()).not.toContain('Colin Brook');
+    expect(drawn(t).filter(r => r.includes('Colin Brook'))).toEqual(['Resolve to find Colin Brook']);
+  });
+  // Met already, and still down there: asking would give no aim the company does not hold (OR-12186). The aim itself
+  // is what there is to take up, beside the step of the one followed.
+  const met = inn.replace('says "\'Colin Brook went down', 'says "\'{colin} went down')
+    .replace('"Colin Brook is not up."', '"{colin} is not up."')
+    .replace('Goal false.', `Person colin "Colin Brook" at yard { Role "delver". Ancestry human. Peaceable. Pronouns he. }
+  Relation brought(group).
+  Objective lift when not brought(party) toward colin "Get Colin Brook up, and bring him in.".
+  Goal false.`);
+  it('is the aim itself where the company holds it, whatever it follows, till it is taken up', async () => {
+    const t = await Tiny.start(met, { horizon: ['people'] }), lift = 'Resolve to get Colin Brook up';
+    t.follow('grind');
+    expect(drawn(t)).not.toContain(lift);
+    await t.play('>t__inn');
+    expect(drawn(t).slice(0, 1)).toEqual(['To the yard']);
+    expect(drawn(t)).toContain(lift);
+    await t.play('^Wait a while');
+    expect(drawn(t)).toContain(lift);
+    t.follow('lift');
+    expect(drawn(t)).not.toContain(lift);
   });
 });

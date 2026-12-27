@@ -241,7 +241,7 @@ export class Affordances {
     // shop out a pole at a time (the gold walker, amendment 6). A sale the aim waits on is serving's (see advances).
     const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again
       && !/^(buy|sell)_/.test(r.schema.get(c.command!) ?? ''));
-    const talked = r.talked.has(s.id), person = s.kind === 'person', sent = this.sent(fresh, screen, r);
+    const person = s.kind === 'person', sent = this.sent(fresh, screen, r), talked = r.talked.has(s.id) || Leaves.stowing(leaves);
     // Someone the aim followed names leads, and family while the company's own errand is followed; someone another aim
     // names, or family while a job is, after it (the owner, 4 November: a sister marked first while the rats job was).
     const errand = !screen.aims || !!screen.aims.find(a => a.followed)?.own;
@@ -476,7 +476,7 @@ export class Affordances {
     // journey, never the way's own command, which the campaign refuses (the travel-contract review, 9 November).
     // Never into a room whose dwellers the page reckons could end the company: drawn out (Marks.dreaded), or a lair's
     // (Guarded.lairs), but by the aim's own way, marked.
-    return [{ ...this.candidate(town ? { ...c, label: `Enter ${town}` } : c, { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
+    return [{ ...this.candidate(AimRoute.said(screen, c, town), { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
       ...tried ? Leaves.tries(c, whys, r) : {}, pointed: r.pointed.has(dest),
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},

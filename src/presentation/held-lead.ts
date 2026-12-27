@@ -97,6 +97,14 @@ export class HeldLead {
     const others = this.nearest(campaign, (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id)));
     const aim = this.near(campaign, screen.place.id, others).find(a => this.open(campaign, screen, a.id)
       && !this.shutIn(campaign, screen.place.id, a.id));
+    return this.raised(campaign, screen) ?? (aim && HeldActs.follow({ ...screen, aims: [aim] }));
+  }
+  // One that whoever is here has spoken of (Undertakings.raised), with a step to take now: offered while the company
+  // stays, whatever else it follows, and before any other.
+  private static raised(campaign: CampaignView, screen: Screen): Promoted | undefined {
+    const by = Undertakings.raised(campaign);
+    const aim = !by.size ? undefined
+      : screen.aims?.find(a => by.has(a.id) && !a.followed && this.open(campaign, screen, a.id));
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // Whether it goes to someone the company knows no place of, from inside a site that the aim that waits leads out of
@@ -211,7 +219,9 @@ export class HeldLead {
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
   // Where the aim followed waits, another held, always as a decision of its own (other).
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
-    const first = this.pull(campaign, screen), pull = first ?? this.other(campaign, screen, at);
+    const raised = this.raised(campaign, screen), led = at.acts.some(a => a.choice === raised?.choice);
+    const first = this.pull(campaign, screen);
+    const pull = (led ? undefined : raised) ?? first ?? this.other(campaign, screen, at);
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
     // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
     // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).

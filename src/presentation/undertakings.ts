@@ -1,12 +1,12 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters }
-  from 'kyr-lang';
+import { type Entity, type Objective, type Operator, Delta, EntityIndex, ModuleWriter, Spatial, ObservationText,
+  Chapters } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
-import type { Promoted } from './glance-types';
+import type { Promoted } from './glance-types'; import { Outcome } from './outcome';
 import { Stories } from './stories';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening, Processes, type ProcessWaits } from '../process';
@@ -299,5 +299,44 @@ export class Undertakings {
   // Whether it is of a day after this one.
   static later(campaign: CampaignView, watch: number): boolean {
     return FictionalTime.day(watch) > FictionalTime.day(campaign.elapsed);
+  }
+  // The aims the company holds that whoever is here has spoken of. Those about somebody that what it was told on coming
+  // in names (CompanyRecall.met): "Payn Sallow is still down there. Bring him up for twenty coin", the keeper had said
+  // to a company that had met him, and the page went on with the bottom of the halls, and with an errand on the lake,
+  // and had no row for him till six pages after (OR-12186). A question raised so is a row already (TalkWeight.raised).
+  // And those an answer has given it since (given): "Bring it, and I'll give you 500 coin" (OR-12187), "I need a
+  // lantern and I can't go for one", another aim followed, and nothing on the page to take either up by.
+  static raised(campaign: CampaignView): ReadonlySet<string> {
+    const named = this.naming(campaign), given = this.given(campaign);
+    if (!named.size && !given.size) { return new Set(); }
+    return new Set(this.held(campaign).filter(o => this.rests(o, given) || (!!named.size
+      && Processes.of(campaign, o).participants.some(id => id !== campaign.playerActor && named.has(id))))
+      .map(o => o.id));
+  }
+  private static naming(campaign: CampaignView): ReadonlySet<string> {
+    const told = CompanyRecall.of(campaign).met, { byId } = EntityIndex.of(campaign.module.entities);
+    return new Set(told.flatMap(f => ObservationText.names(byId.get(f)?.name ?? '')));
+  }
+  // What each answer had since the company came here has made so, but for what it only learned by it: a rumour is no
+  // offer, and its aim waits in the notes.
+  private static given(campaign: CampaignView): ReadonlySet<string> {
+    const actor = campaign.playerActor ?? 'party', log = campaign.history, out = new Set<string>();
+    for (let i = log.length - 1; i >= 0; i--) {
+      const delta = campaign.changed(log[i]!);
+      if (Delta.facts(delta, 'at').some(([who]) => who === actor)) { break; }
+      if (!log[i]!.speaker) { continue; }
+      for (const c of delta.changes) {
+        if (c.sign === '+' && c.value === undefined && !Outcome.learnt.has(c.name)) { out.add(this.key(c)); }
+      }
+    }
+    return out;
+  }
+  private static rests(aim: Objective, given: ReadonlySet<string>): boolean {
+    let rests = false;
+    if (given.size) { ModuleWriter.conditionCalls(aim.when, c => { rests ||= given.has(this.key(c)); return c; }); }
+    return rests;
+  }
+  private static key({ name, args }: { name: string; args: readonly string[] }): string {
+    return `${name}(${args.join()})`;
   }
 }
