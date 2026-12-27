@@ -121,6 +121,7 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
 // What the shrine-keeper asks of whoever knows where the stones are, in every archetype's town but the woods', which has
 // its own (RegionWoods.beyond): the mark cut there ({mark}, said {how}), and the two that are not. It had been written
 // out three times.
@@ -283,7 +284,6 @@
 >> slope: The slope goes up to them where the beeches start.
 >> route: the ride, then the slope up to the stones where the beeches start
 >> from: burners
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
@@ -299,7 +299,6 @@
 >> slope: A deer-path goes up to them from the clearing, into the beeches.
 >> route: the ride to the burners' clearing, then the deer-path up into the beeches
 >> from: ride
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The stones are in sight from the burners' clearing by day, up the deer-path; from the ride the holly hides them.
   Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Past the cold hearths a deer-path climbs into beeches. Grey stones lie in a broken row up there among them." teaches {t}_wood_stones_known.
@@ -314,7 +313,6 @@
 >> slope: It goes straight up to them, between its banks.
 >> route: the hollow way, straight up between its banks
 >> from: ride
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the hollow way up under the beeches" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   // The hollow way is in sight from the woods' edge by day, and the stones at its head; nothing of them from the ride.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A hollow way goes off up the hill, sunk deep between banks of beech roots. At its head grey stones lie in a broken row." teaches {t}_wood_stones_known.
@@ -521,6 +519,7 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
 --- coastfolk
 >> warned: Stay off the ledges by the pool: a conger took a man's arm there last spring.
 >> whither: out to the headland
@@ -566,7 +565,6 @@
 >> slope: The path goes along the cliff-top to them.
 >> route: the strand, then the cliff path along the top to the stones
 >> from: burners
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the cliff-top out to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Out along the cliff-top grey stones lie in a broken row, black against the sea." teaches {t}_wood_stones_known.
@@ -581,7 +579,6 @@
 >> slope: A goat-track goes up to them from the cove; at low tide the strand under the cliff is quicker.
 >> route: the cliff path to the salt-boilers' cove, then the goat-track up the headland
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The tide's way: the strand under the cliff, from the foot of the headland to the cove, dry only at low water.
   Passage {t}_wood_tideway "the strand under the cliff" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The tide is in: the sea fills the strand under the cliff to the rocks.".
@@ -597,7 +594,6 @@
 >> slope: It goes straight up to them, between its walls.
 >> route: the gully, straight up from the strand between its walls
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the gully up the headland" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A gully cuts up into the headland, its walls white with gulls. Grey stones lie broken along the top where it ends." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones lie on the headland, at the head of the gully from the strand.".
@@ -746,6 +742,7 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
 --- marshfolk
 >> warned: Mind the reed-runs to the mere: a pike took a dog there last summer.
 >> whither: out to the fen
@@ -792,7 +789,6 @@
 >> slope: The causeway runs straight out to the island.
 >> route: the boardwalk, then the causeway out to the island
 >> from: burners
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the reed-runs up from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the causeway out to the island" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the causeway ends, an island stands up out of the reeds, grey stones in a broken row along its back." teaches {t}_wood_stones_known.
@@ -807,7 +803,6 @@
 >> slope: The reed-runs go round to them from the staithe. By daylight a punt is quicker.
 >> route: the causeway to the reed-cutters' staithe, then the runs round to the island
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the reed-runs round from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The punt's way: poled over the open water from the end of the causeway to the staithe, only by daylight.
   Passage {t}_wood_tideway "the punt across the open water" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The light is going: nobody poles across the open water after dark.".
@@ -823,7 +818,6 @@
 >> slope: It goes straight out to them, above the reeds.
 >> route: the dyke, straight out from the end of the boards
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the dyke out into the fen" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A dyke goes off along the edge of the reeds, grassed over. Far along it an island stands up, grey stones broken along its back." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the dyke.".
@@ -973,6 +967,7 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
 --- mountainfolk
 >> warned: Mind the trod under the crag: a bear took a ewe there last summer.
 >> whither: up the fell
@@ -1018,7 +1013,6 @@
 >> slope: The drove-way goes up to the shoulder of the fell, and the stones are on it.
 >> route: the lane, then the drove-way up to the shoulder of the fell
 >> from: burners
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the cutting up from the quarry" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the drove-way up to the shoulder" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the drove-way tops the rise, the shoulder of the fell stands against the sky. Grey stones lie broken along it." teaches {t}_wood_stones_known.
@@ -1033,7 +1027,6 @@
 >> slope: A cutting goes on up from the quarry floor to them.
 >> route: the drove-way to the slate quarry, then the cutting up to the shoulder
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the cutting up from the quarry" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Above the quarry face the shoulder of the fell stands against the sky. Grey stones lie in a broken row along it." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones stand on the shoulder of the fell, up the cutting from the slate quarry.".
@@ -1047,7 +1040,6 @@
 >> slope: It climbs straight up to them, beside the water.
 >> route: the gill, straight up from the head of the lane
 >> from: ride
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   // The gill's way: a scramble up beside the falling water, only by daylight.
   Passage {t}_wood_hollow "the gill beside the falling water" is climb between {t}_wood_edge and {t}_wood_stones taking 40 minutes opening when hour(clock) >= 6 and hour(clock) < 18 "The light is going: nobody climbs the gill in the dark.".
   Passage {t}_wood_slope "the long way round by the drove-way" is path between {t}_wood_ride and {t}_wood_stones taking 45 minutes.
