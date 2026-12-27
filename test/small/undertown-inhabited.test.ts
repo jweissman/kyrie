@@ -30,4 +30,13 @@ describe('the first undertown', () => {
     expect(ways.length).toBeGreaterThan(10);
     expect(ways.filter(([line]) => !/ taking \d+ minutes/.test(line)).map(([, name]) => name)).toEqual([]);
   });
+  // The stair under the vault goes down four levels to a hall that could hold the town, and took the two minutes of any
+  // stair that says nothing, which left the first dungeon fourteen minutes from the green.
+  it('takes no less than a minute a level to the deep place under the vault', () => {
+    const vault = readFileSync('data/generation/town/vault.kyrt', 'utf8');
+    const down = /Place \{w\} "[^"]+" is room [^.]* (\d+) down\./.exec(vault)?.[1];
+    const taking = /_u_deeper "[^"]+" is stair between \S+ and \{w\} taking (\d+) minutes/.exec(vault)?.[1];
+    expect(Number(down)).toBe(4);
+    expect(Number(taking ?? WorldConstructs.quick.stair)).toBeGreaterThanOrEqual(Number(down));
+  });
 });

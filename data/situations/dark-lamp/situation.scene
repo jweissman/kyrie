@@ -65,5 +65,5 @@ EVENT word when word can reach you
 (thanked) (+3 rations)
 ---
 EVENT out when he is not in
-*A carter stops by {asker}. They have found {their asker} uncle at the foot of the quarry, forty yards off the road. {asker} gives you back your blanket, and goes home to bury him.*
+*A carter brings word to {asker}: {their asker} uncle lies at the foot of the quarry, forty yards off the road. {asker} gives you back your blanket, and goes home to bury him.*
 (it is over) ({asker} leaves you for green)

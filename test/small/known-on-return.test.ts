@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
+import { ModuleSource } from '../../src/world/kyr-values';
+import { ScenarioWord } from '../../src/world/scenario-word';
 import { Tiny } from '../support/tiny';
 
 // Come back to a place, a company is not told again what it knows well (the first hours' census, 25 December): a trap
@@ -61,5 +63,33 @@ describe('what a company knows, come back to', () => {
     expect(t.leaf.gone).toEqual(['Finnan has news for you: ‘A mirror is going over the pass. That is north of here.’']);
     expect(t.glance.changed).toEqual([]);
     expect(t.look().leaf.situation.join(' ')).toContain('A card on the ladder says the loft is to let.');
+  });
+  // Three days below, and Finnan had two days' word of the country round to tell: "Finnan has news for you: ‘…’" twice
+  // over, nineteen clauses on the page he was come home to. As the town's three tell it (AdventureHearsay).
+  it('is told one thing by whoever has two, and the other on a later visit', async () => {
+    const mirror = { fact: 'mirror', topic: 'mirror_word', carrier: 'keeper', after: '', said: '"{keeper} has news: \'A mirror.\'"' };
+    const house = { fact: 'house', topic: 'house_word', carrier: 'keeper', before: 'mirror', after: ' and inTurn(house)',
+      said: '"{keeper} has news: \'A house.\'"' };
+    const told = ModuleSource.text([...ScenarioWord.word('turns', {}), ...ScenarioWord.word('volunteered', mirror),
+      ...ScenarioWord.word('in_turn', house), ...ScenarioWord.word('volunteered', house)]).join('\n');
+    const t = await Tiny.start(`
+      Place lane "the lane" is room outdoors.
+      Place inn "the inn" is room indoors.
+      Passage door "the inn door" is path between lane and inn.
+      Company party "You" of 1 at lane.
+      Person keeper "Finnan" at inn { Role "innkeeper". Ancestry human. Peaceable. }
+      ${['mirror', 'house'].map(x => `Entity ${x}: fact "a ${x}". Entity ${x}_word: source "a ${x}".
+      Initially Assert established(${x}). Initially Assert reveals(${x}_word, ${x}). Initially Assert at(${x}_word, inn).
+      Initially Assert noticeable(${x}_word).`).join('\n')}
+      Initially Assert acquainted(keeper, party).
+      ${told}
+      Goal false.`, { horizon: ['people', 'inhabitants', 'discovery'] });
+    const news = async () => {
+      await t.perform('go(t__door,t__inn)');
+      const lines = [...t.leaf.gone ?? [], ...t.leaf.situation, ...t.leaf.presence, ...t.leaf.changed].join(' ');
+      await t.perform('go(t__door,t__lane)');
+      return ['mirror', 'house'].filter(x => lines.includes(`‘A ${x}.’`));
+    };
+    expect([await news(), await news(), await news()]).toEqual([['mirror'], ['house'], []]);
   });
 });

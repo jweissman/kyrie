@@ -208,11 +208,14 @@ export class GlanceLines {
   private static sentences(text: string): string[] { return Sentences.split(text); }
   // What is alive here, and with it someone who has an undertaking to give, known by their bearing before they are
   // spoken to (Givers, OR-11795): said the first time, and come back to, of one not seen before. Never beside what
-  // presses: a danger, a warning, a sound that marks a way.
+  // presses: a danger, a warning, a sound that marks a way; nor of one the place's own line has just told of ("Finnan,
+  // who keeps the house, points out Thea. ‘That one is looking for work.’ Finnan has a story to tell."): their row is
+  // led with first all the same.
   private static lively(screen: Screen, at: Parameters<typeof GlanceLines.life>[1]): Glance['life'] {
     const life = this.life(screen, at), giver = screen.people.find(p => p.gives);
     if (!giver || life?.danger || life?.sounds || screen.warned) { return life; }
     if (['return', 'resume'].includes(at.arrival) && at.recall.sawAt(giver.id)) { return life; }
+    if (life?.id && this.whom(this.def(at.defs, life.id), life.id).includes(giver.id)) { return life; }
     const has = `${Words.upper(giver.name.split(', ')[0]!)} ${giver.many ? 'have' : 'has'} a story to tell.`;
     return { ...life, text: this.curl(life ? `${life.text} ${has}` : has), subject: giver.id };
   }

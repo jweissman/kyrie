@@ -6,6 +6,7 @@ import { VisitedPlaces } from './visited-places';
 import { WaysInto } from './ways-into';
 import { KeptParts } from './kept-parts';
 import { ChartModel } from './chart-model';
+import { HexBounds } from '../topology/hex-bounds';
 import { LandModel } from './land-model';
 import { Overland } from './overland';
 import { Passages } from './passages';
@@ -36,7 +37,8 @@ export interface Tree { order: string[]; best: Map<string, Way>;
 // A search as last made from a place: what it was kept by (token), the ways it went over (as known then, or since,
 // where what was added changed nothing of it: see grown), and the tree it found.
 interface Searched { token: string; ways: readonly WayInfo[]; tree: Tree }
-type Flags = { clear: boolean; roam: boolean; barred: boolean };
+// sides: the ways of the walks out to the hex's sides (HexBounds.ways), each the one way home from where it goes.
+type Flags = { clear: boolean; roam: boolean; barred: boolean; sides: ReadonlySet<string> };
 // A search asked of the presenter graph: by its key and what it is kept by (token), from where, over what, by whom,
 // and where the company has been, which the known ways turn on (with the streets of a town it has stood in).
 interface SearchAt { key: string; token: string; actor: string; from: string; over: Over; been: string[] }
@@ -63,7 +65,7 @@ export class KnownWays {
   private static readonly read = new WorldMemo<WayInfo[]>();
   // The known ways from each place (see Itineraries.graph).
   static graph(campaign: CampaignView, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
-    return this.grouped(this.known(campaign, roam), { clear, roam, barred });
+    return this.grouped(this.known(campaign, roam), this.flags(campaign.module, { clear, roam, barred }));
   }
   // Every way the company knows, one barred among them, and one off into the open country, which no journey is laid
   // over (edges): for a map of them (HexView).
@@ -83,6 +85,9 @@ export class KnownWays {
     read: (names: ReadonlyMap<string, Entity>) => T): T {
     return at.whole ? read(ObservationText.presented(world))
       : KeptParts.of(world, at.key, at.from, () => read(ObservationText.presented(world)));
+  }
+  private static flags(m: Module, over: Over): Flags {
+    return { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred, sides: HexBounds.ways(m) };
   }
   private static grouped(ways: readonly WayInfo[], flags: Flags): Map<string, WayInfo[]> {
     const graph = new Map<string, WayInfo[]>();
@@ -168,14 +173,15 @@ export class KnownWays {
     return this.streets(campaign.world, VisitedPlaces.of(campaign, actor));
   }
   // The ways a search goes by, each by where it is from, its passage and where it comes to, as first listed.
-  private static edges(ways: readonly WayInfo[], { clear, roam, barred }: Flags): Map<string, WayInfo> {
+  private static edges(ways: readonly WayInfo[], { clear, roam, barred, sides }: Flags): Map<string, WayInfo> {
     const edges = new Map<string, WayInfo>();
     for (const w of ways) {
       if ((w.status === 'blocked' && !barred) || (clear && w.status !== 'open')) { continue; }
       // Not seen nor been to, a place is not struck out toward: a journey goes into no open country for it. But from
       // out on the open country it crosses what it knows of it, back to a way (over the march, from a hex beside the
-      // march-stone, nothing on the map had a way to it: the owner, OWN-43).
-      if (!roam && LandModel.tract.test(w.to) && !LandModel.tract.test(w.from)) { continue; }
+      // march-stone, nothing on the map had a way to it: the owner, OWN-43). And from a side of the hex walked out to,
+      // back by the walk that goes there: two days out, no way home had been known, and nothing led there (OR-12340).
+      if (!roam && LandModel.tract.test(w.to) && !LandModel.tract.test(w.from) && !sides.has(w.passage)) { continue; }
       // Each way from a place once (by its passage and where it comes to), as first listed.
       const key = `${w.from}\u0000${w.passage}\u0000${w.to}`;
       if (!edges.has(key)) { edges.set(key, w); }
@@ -345,7 +351,7 @@ export class KnownWays {
   // not there: a shop's door back onto the green, the green settled before the shop.
   private static unchanged(campaign: CampaignView, was: Searched, ways: readonly WayInfo[],
     at: { from: string; over: Over }): boolean {
-    const { from, over } = at, flags = { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred };
+    const { from, over } = at, flags = this.flags(campaign.module, over);
     const old = this.edges(was.ways, flags), now = this.edges(ways, flags);
     for (const [k, w] of old) {
       const n = now.get(k);
@@ -373,7 +379,7 @@ export class KnownWays {
   }
   // The search over these ways (see tree), of the world alone.
   private static searchOver(world: World, ways: readonly WayInfo[], from: string, over: Over): Tree {
-    const graph = this.grouped(ways, { clear: !!over.clear, roam: !!over.roam, barred: !!over.barred });
+    const graph = this.grouped(ways, this.flags(world.module, over));
     const best = new Map<string, Way>([[from, { minutes: 0, legs: [], roads: 0 }]]), done = new Set<string>();
     const roads = this.roads(world.module), byId = EntityIndex.of(world.module.entities).byId, order: string[] = [];
     for (const open = [from]; open.length;) {

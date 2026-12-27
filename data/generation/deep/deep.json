@@ -88,7 +88,7 @@
       "purpose": "The Delvers loaded their ore here, and ate here between shifts.",
       "landmark": { "at": "hall", "seen": "Each of them cut a name and a star in the wall of their hall." },
       "gate": "the walled stair", "holders": ["the shift-boss", "the pale pack", "the old hauler"],
-      "round": { "from": "shaft_bottom", "to": "hall", "kind": "crawl", "minutes": 30, "names": ["an old heading, half fallen in"] },
+      "round": { "from": "shaft_bottom", "to": "hall", "kind": "crawl", "minutes": 20, "names": ["an old heading, half fallen in"] },
       "spine": [
         "shaft_bottom",
         "haulage",
