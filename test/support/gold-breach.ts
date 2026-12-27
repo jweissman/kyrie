@@ -28,7 +28,8 @@ export class GoldBreach {
     const drawn = k && 'witness' in k && g.acts.some(a => a.choice === k.witness);
     const owed = Undertakings.held(c).length > 0 || AimCare.down(c, screen).length > 0;
     const named = followed ? new Set(Processes.of(c, followed).about) : new Set<string>();
-    const trust = this.fatal(c, gold, screen) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g);
+    const trust = this.fatal(c, gold, screen) ?? this.barred(c, gold, { screen, named }) ?? this.unsaid(g)
+      ?? this.greyed(g, gold);
     if (trust) { return trust; }
     if (!followed) { return k && !owed ? `no aim followed nor held, yet ${k.kind}` : undefined; }
     if (!k) { return `${followed.id} followed, and no step, lead nor frontier`; }
@@ -94,6 +95,12 @@ export class GoldBreach {
       return band ? [`gold on ${a.label}, into ${Guarded.named(c, band)}, a fight beyond the company`] : [];
     });
     return into[0];
+  }
+  // Nor gold on a row drawn grey, as done with or as going where there is nothing new (OR-12533).
+  private static greyed(g: Glance, gold: Promoted[]): string | undefined {
+    const spent = new Set(g.spent), idle = new Set(g.idle);
+    const grey = gold.find(a => spent.has(a.choice) || idle.has(/^(?:exit|travel):([^/]+)/.exec(a.choice)?.[1] ?? ''));
+    return grey && `gold on ${grey.label}, which the page draws grey`;
   }
   private static unsaid(g: Glance): string | undefined {
     const k = g.continuance;

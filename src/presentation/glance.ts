@@ -47,8 +47,8 @@ export class Glance {
       ...GlanceLines.said(page.lines), acts, ways, offer, ...WaysLed.aimed(page, leads.continuance),
       ...TellingPoints.said(page), ...Threshold.leads(campaign, screen, reading.named),
       ...LeadsOn.onward(campaign, screen, page.recall), lenses,
-      ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
-      ...Spent.said(cands), ...page.sensed.length ? { sensed: page.sensed } : {},
+      ...reading.legs ? { legs: reading.legs } : {},
+      ...Spent.said(cands, reading.idle, leads.continuance), ...page.sensed.length ? { sensed: page.sensed } : {},
       why: Promotion.why(leadable, s, offer.primary), ...this.said(page), rail: Surfaces.rail(screen, lenses, offer) }),
       () => { LedAgain.led(page, acts, cands, WaysOfAim.met(campaign, page.here, leads.stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });

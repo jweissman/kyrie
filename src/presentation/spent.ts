@@ -1,6 +1,7 @@
 import { Beginnings } from './beginnings';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Changed, type WorldDelta } from 'kyr-lang';
+import type { Continuance } from './aim-answer';
 import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { LedAgain } from './led-again';
@@ -63,10 +64,15 @@ export class Spent {
     return [c.command, c.for].some(x => !!x && spent.has(x))
       || (!!to && LedUnchosen.ways.has(c.kind) && !!at.idle?.has(to) && !c.whys.length);
   }
-  // Every spent candidate's choice id and command, for the glance to carry (Glance.spent).
-  static said(cands: readonly Candidate[]): { spent?: string[] } {
-    const ids = cands.filter(c => c.spent).flatMap(c => [c.choice, ...c.command ? [c.command] : []]);
-    return ids.length ? { spent: [...new Set(ids)] } : {};
+  // What the glance carries to be drawn grey: every spent candidate's choice id and command (Glance.spent), and every
+  // place with nothing new for now (Glance.idle). Never the row the aim is led by, nor where it goes, whatever was read
+  // of the place: the gold led to a turf-hut read as done with, and was grey on every page of forty (OR-12533).
+  static said(cands: readonly Candidate[], idle?: ReadonlySet<string>, led?: Continuance):
+    { spent?: string[]; idle?: string[] } {
+    const by = led && 'witness' in led ? led.witness : undefined, to = /^(?:exit|travel):([^/]+)/.exec(by ?? '')?.[1];
+    const ids = cands.filter(c => c.spent && c.choice !== by).flatMap(c => [c.choice, ...c.command ? [c.command] : []]);
+    const places = [...idle ?? []].filter(id => id !== to);
+    return { ...places.length ? { idle: places } : {}, ...ids.length ? { spent: [...new Set(ids)] } : {} };
   }
   private static of(campaign: CampaignView): Read {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
