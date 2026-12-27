@@ -3,9 +3,10 @@ import { EntityIndex, ModuleWriter, Spatial, type Objective } from 'kyr-lang';
 import { Crossing } from '../campaign/crossing';
 import { Companions } from './companions';
 import { Demands } from './demands';
-import { Lights, type Ware } from './lights';
+import { Lights } from './lights';
 import { Process } from './process';
 import { ProcessMemo } from './process-memo';
+import { type Dealing, type Priced, Sellers, type Ware } from './sellers';
 import { Ways } from './ways';
 
 type From = Pick<CampaignView, 'world' | 'module' | 'installations' | 'playerActor' | 'history' | 'partyIds' | 'readout'
@@ -23,19 +24,14 @@ export interface Hand { readonly who: string; readonly at: string; readonly paid
 //   one on offer that would have them let it by, if there is one.
 // - The dark, with nothing to see by: about the company (within; act: the way toward where it can see again), or on
 //   the way (ahead; hand: whoever sells a light and may yet be asked, others: who else would do as well), or where
-//   nobody it knows of would sell one for the coin it has (dear; price: the least asked, if it knows one).
+//   nobody it knows of would sell one for the coin it has (dear; asks: who asks the least, if it knows).
 // - A thing where its step goes that holds what it waits on to be learned, and that the company cannot change: needs,
 //   what doing so wants, none of which it has (unread).
 export interface Recourse { readonly of: string;
   readonly by: 'band' | 'site' | 'way in' | 'keeper' | 'demand' | 'dark' | 'thing'; readonly what: string;
   readonly why: 'beyond' | 'better' | 'before' | 'held' | 'within' | 'ahead' | 'dear' | 'unread';
-  readonly hand?: Hand; readonly others?: readonly Hand[]; readonly act?: string; readonly price?: Priced;
+  readonly hand?: Hand; readonly others?: readonly Hand[]; readonly act?: string; readonly asks?: Priced;
   readonly needs?: readonly string[] }
-export interface Priced { readonly who: string; readonly kind: string; readonly coin: number }
-// What the company knows of buying something of somebody: where they keep shop, whether it has met them, whether they
-// will not deal with it, and the price, once it is known.
-export interface Dealing { readonly at: string; readonly met: boolean; readonly refused: boolean;
-  readonly price?: number }
 // What the company knows and what it reckons, the player's to say (src/presentation/acquaintance): asked for only as
 // far as the answer turns on it, a reckoning being fights fought out.
 export interface Acquainted {
@@ -57,7 +53,7 @@ export interface Acquainted {
   lit(): string | undefined; dark(): string | undefined; dealing(ware: Ware): Dealing | undefined;
 }
 type Bar = Pick<Recourse, 'by' | 'what' | 'why'>;
-type Sold = Pick<Recourse, 'why' | 'hand' | 'others' | 'price'>;
+type Sold = Pick<Recourse, 'why' | 'hand' | 'others' | 'asks'>;
 // What the world has of it: the bands the undertaking goes among, and which of them its situation builds toward.
 interface Grounds { readonly bands: readonly string[]; readonly cores: readonly string[]; readonly alone: boolean }
 
@@ -100,32 +96,15 @@ export class Recourses {
     const act = this.goes(from, known.lit());
     return this.kept(from, { of: aim.id, by: 'dark', what: here, why: 'within', ...act ? { act } : {} });
   }
-  // Whom the company may yet have one of, among those who sell it, as far as it knows (OR-12551). With no light and no
-  // coin, s7's cleric was led out of the ship-store to the shop for one, and out of the shop to the ship-store, by
-  // turns: from each, the other was where a light is sold.
-  // - One it has met whose price is more than it has, who has none left, or who will not deal with it is passed over,
-  //   until the purse, the shelf or their mind has changed. Before it has met them the price is not known, and is
-  //   learned there; but with no coin at all there is nothing to go for.
-  // - Where one of the rest stands beside the company, they are asked, and no other is gone to.
+  // Whoever may yet be asked for one (Sellers), each of them once, whatever kinds they sell; or what the least costs.
   private static sold(from: From, kinds: ReadonlySet<string>, known: Acquainted): Sold | undefined {
-    const { world: w, playerActor = 'party' } = from, here = this.here(from);
-    const purse = w.measures('quantity') ? Companions.purse(w, playerActor) : Infinity;
-    const all = Lights.sold(from, kinds).flatMap(ware => {
-      const deal = known.dealing(ware);
-      return deal ? [{ who: ware.seller, kind: ware.kind, ...deal }] : [];
-    });
-    const deals = all.filter(d => !d.refused);
-    const may = purse <= 0 ? [] : deals.filter(({ price, met }) => (price === undefined ? !met : price <= purse));
-    const about = may.filter(d => w.one('at', d.who) === here);
-    // Each of them once, whatever kinds they sell.
-    const by = new Map((about.length ? about : may).map(({ who, at }) => [who, at]));
-    const hands = [...by].map(([who, at]) => ({ who, at,
+    const wares = Lights.sold(from, kinds);
+    const { known: all, may, dear } = Sellers.of(from, wares, { dealing: known.dealing.bind(known) });
+    const hands = [...new Map(may.map(({ seller, at }) => [seller, at]))].map(([who, at]) => ({ who, at,
       ...this.toward(from, { who, at }, known, () => Lights.bought(from.offered(), who, kinds)) }));
     const hand = hands.find(h => h.near) ?? hands[0], others = hands.filter(h => h !== hand);
-    if (hand) { return { why: 'ahead', hand, ...others.length ? { others } : {} }; }
-    const [dear] = deals.flatMap(({ who, kind, price = 0 }) => (price > purse ? [{ who, kind, coin: price }] : []))
-      .toSorted((a, b) => a.coin - b.coin);
-    return all.length ? { why: 'dear', ...dear ? { price: dear } : {} } : undefined;
+    return hand ? { why: 'ahead', hand, ...others.length ? { others } : {} }
+      : all.length ? { why: 'dear', ...dear ? { asks: dear } : {} } : undefined;
   }
   // What it waits on to be learned where its step goes, in a thing nothing the company has would change (the road-grant
   // in the press, which wants lore), as the undertaking itself has it (ProcessWaits.barred).

@@ -38,8 +38,8 @@ export class FourWhys {
       : ['held', 'within'].includes(at.why) ? this.met(at) : this.asked(at);
     return `> the aim's ${at.by} ${at.what} [${at.why}] ${by}`;
   }
-  private static dear({ price }: Recourse): string {
-    return price ? `${price.who} asks ${price.coin} for ${price.kind}` : 'no coin to ask anybody with';
+  private static dear({ asks }: Recourse): string {
+    return asks ? `${asks.seller} asks ${asks.price} for ${asks.kind}` : 'no coin to ask anybody with';
   }
   private static met({ act }: Recourse): string { return act ? `met by ${act}` : 'nothing on offer meets it'; }
   private static asked({ hand }: Recourse): string {
