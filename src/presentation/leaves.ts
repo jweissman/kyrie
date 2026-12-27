@@ -165,9 +165,13 @@ export class Leaves {
     const met = !at.person && at.r.marvels?.has(id) ? at.leaves.find(c => this.meets(c, at.r))?.command : undefined;
     return met ? { whys: ['wonder'], leaves: { wonder: met } } : { whys: [], leaves: {} };
   }
-  static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done'>): { leaves?: Candidate['leaves'] } {
-    const first = c.command ? undefined : Attending.all(c.children ?? [])
-      .find(k => k.command && !k.disabled && !k.grave && !k.risk && !r.done.has(k.command))?.command;
+  // Where one of them asks before it is done (a word pressed, a riddle's answer), what else is tried at it is led only
+  // as an author's own way through: a push at a speaking door, a listen, a closer look do nothing to it, and the gold
+  // had gone past its four words to each of them in turn (OR-12517). The answer is the player's to give.
+  static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done' | 'authored'>): { leaves?: Candidate['leaves'] } {
+    const all = c.command ? [] : Attending.all(c.children ?? []).filter(k => k.command && !k.disabled);
+    const asks = all.some(k => k.grave), first = all.find(k => !k.grave && !k.risk && !r.done.has(k.command!)
+      && (!asks || r.authored.has(k.command!)))?.command;
     return first ? { leaves: Object.fromEntries(whys.filter(w => Aspects.draws(w)).map(w => [w, first])) } : {};
   }
   // An opener's candidates (its own first), or, where the place's own act within it is one way of a choice (see
