@@ -64,7 +64,8 @@ describe('compositional creature generation', () => {
       expect(() => content.createCreature(ItemCatalog.canon, 'invalid', { level })).toThrow('context');
     }
     expect(() => content.createCreature(ItemCatalog.canon, 'invalid', { strength: -1 })).toThrow();
-    expect(() => content.createCreature(ItemCatalog.canon, 'invalid', { raceId: 'missing' as never })).toThrow('context');
+    expect(() => content.createCreature(ItemCatalog.canon, 'invalid', { raceId: 'missing' as never }))
+      .toThrow('unknown people or creature missing (there are human,');
     expect(() => content.createCreature(ItemCatalog.canon, 'invalid', { classId: 'missing' as never })).toThrow('context');
   });
 });

@@ -5,7 +5,7 @@ import { RulingVet } from '../src/cli/service/play-ruling-vet';
 
 const place: RulingPlace = { host: 'longman', hostName: 'The Long Man', here: 'green', entities: [
   { id: 'longman__hob', name: 'Hob', type: 'person' }, { id: 'longman__green', name: 'the green', type: 'place' },
-] as never };
+] as never, check: { skill: 'performance', toBeat: 15 } as RulingPlace['check'] };
 const attempt = { sessionId: 's', expectedRevision: 0, actor: 'party' as const, label: 'Sing on the green',
   intent: 'I sing for coins', reason: 'a busker', minutes: 30, skill: 'performance' as const,
   difficulty: 'dc_fair' as const, success: ['Increase quantity(party, gold) by 1.'], result: 'A coin.',

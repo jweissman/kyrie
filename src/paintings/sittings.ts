@@ -118,9 +118,9 @@ export class Sittings {
       seen: this.seen(campaign) };
     const ids = this.order(own, id => at.placed.has(id));
     yield;
-    yield* this.paint(campaign, ids.filter(id => !this.beyond(id)), at);
+    yield* this.paint(campaign, ids.filter(id => !this.drawn(id)), at);
     yield* this.waited(campaign, all.filter(x => late.has(this.module(x))), late, at);
-    return { chosen, rest: this.last.bind(this, campaign, { at, mine, work, beyond: ids.filter(this.beyond) }) };
+    return { chosen, rest: this.last.bind(this, campaign, { at, mine, work, beyond: ids.filter(this.drawn) }) };
   }
   private static last(campaign: Peopled, { at, mine, work, beyond }: { at: Painting; mine: string[];
     work: Map<string, string>; beyond: string[] }) {
@@ -202,7 +202,7 @@ export class Sittings {
   // left, so that they never take a pedlar's painting nor hang in one another holds. A country drawn beyond the march
   // after all of these, so that its coming changes no face held before.
   static order(ids: readonly string[], placed: (id: string) => boolean): string[] {
-    const rank = new Map(ids.map(id => [id, (this.life(id) ? 0 : this.beyond(id) ? 6 : this.grown(id) ? 4 : 2)
+    const rank = new Map(ids.map(id => [id, (this.life(id) ? 0 : this.drawn(id) ? 6 : this.grown(id) ? 4 : 2)
       + (placed(id) ? 0 : 1)]));
     return ids.map((id, i) => [id, i] as const).sort((a, b) => rank.get(a[0])! - rank.get(b[0])! || a[1] - b[1])
       .map(([id]) => id);
@@ -218,6 +218,9 @@ export class Sittings {
     return id.startsWith('p') && this.entities(campaign).has(`region__gate_${this.module(id).slice(1)}`);
   }
   private static beyond(this: void, id: string): boolean { return /^x[mp]\d+y[mp]?\d+__/.test(id); }
+  // Whoever came with a country drawn beyond the march, a story's people there with its own (xm1y0arcology__salvager,
+  // who had been painted before the lake's fisher at home and taken his face from him).
+  private static drawn(this: void, id: string): boolean { return /^x[mp]\d+y[mp]?\d+\w*__/.test(id); }
   // The people of each country, as the world holds them: a country by the first of its people, and its people in
   // turn, so that whoever the world comes to hold later is painted after everyone it held before.
   private static countries(campaign: Peopled, creatures: Map<string, Creature>): string[][] {
