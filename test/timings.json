@@ -3028,6 +3028,7 @@
     "test/small/heard-alike.test.ts": 2100,
     "test/small/made-out.test.ts": 1900,
     "test/small/rehearsal-fight.test.ts": 5000,
-    "test/small/kept-off.test.ts": 2300
+    "test/small/kept-off.test.ts": 2300,
+    "test/small/bane-taken.test.ts": 1700
   }
 }
