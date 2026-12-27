@@ -3034,6 +3034,7 @@
     "test/supper-led.test.ts": 6200,
     "test/small/gold-makings.test.ts": 7500,
     "test/small/one-demand.test.ts": 2000,
+    "test/small/one-light.test.ts": 3300,
     "test/small/one-recourse.test.ts": 2500,
     "test/small/went-by.test.ts": 1500,
     "test/small/come-fought.test.ts": 1430,

@@ -244,6 +244,7 @@ export class AimAside {
       case 'far': return this.far(campaign, stand, lead);
       case 'spent': return this.spent(campaign, stand, lead);
       case 'demand': return AimRecourses.demand(campaign, stand.here);
+      case 'light': return AimRecourses.light(campaign, stand.here);
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
       case 'within': return this.within(campaign, stand, lead);

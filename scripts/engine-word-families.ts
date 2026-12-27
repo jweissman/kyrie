@@ -83,7 +83,7 @@ export class EngineWordFamilies {
     ['src/presentation/choice-words.ts', /\(on\|for\|to/, 'shaping'],
     ['src/presentation/company-bed.ts', /travel:/, 'requests'],
     ['src/presentation/company-knowledge.ts', /ModuleWriter\.call/, 'world-query'],
-    ['src/presentation/company-light.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/process/lights.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/company-preview.ts', /\[aeiou\]/, 'articles'],
     ['src/presentation/daily-needs.ts', /this\.tail\.exec/, 'shaping'],
     ['src/presentation/doable-journeys.ts', /travel:/, 'requests'],

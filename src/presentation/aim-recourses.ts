@@ -16,14 +16,20 @@ export class AimRecourses {
     return aim && now.reading(`demand|${aim.id}|${here}`,
       () => Recourses.demand(campaign, aim, new Acquaintance(now, here)));
   }
+  // The dark, with nothing to see by: about the company, or on the aim's way, and who sells a light.
+  static light(campaign: Campaign, here: string): Recourse | undefined {
+    const aim = Undertakings.followed(campaign), now = PlayerRevision.of(campaign);
+    return aim && now.reading(`light|${aim.id}|${here}`,
+      () => Recourses.light(campaign, aim, new Acquaintance(now, here)));
+  }
   // All that stands, for the reasons and for whoever is sent the frame.
   static all(campaign: Campaign, here: string): readonly Recourse[] {
-    return [Outmatched.recourse(campaign, here), this.demand(campaign, here)].filter(r => !!r);
+    return [Outmatched.recourse(campaign, here), this.light(campaign, here), this.demand(campaign, here)]
+      .filter(r => !!r);
   }
-  // The row of the page that does a record's act.
+  // The row of the page, of those given, that does a record's act.
   static row(campaign: Campaign, cands: readonly Candidate[], act: string | undefined): Candidate | undefined {
     const frame = PlayerFrame.of(campaign);
-    return act ? cands.find(c => !c.barred && !c.held && frame.row(c.command ?? c.choice)?.action.id === act)
-      : undefined;
+    return act ? cands.find(c => frame.row(c.command ?? c.choice)?.action.id === act) : undefined;
   }
 }

@@ -6,12 +6,13 @@ import type { Bar, Stop } from './led-again';
 // What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
 // company (shut), its end across the hex held by what is beyond it (far) or its site spent (spent), someone here who
 // does not let the company be (demand), its step across the hex with no map (across), what it waits on lying here to
-// be found (lies), and help at hand (help). The demand and the help are the runtime's records (Recourses).
+// be found (lies), help at hand (help), and the dark with nothing to see by (light). The demand, the help and the light
+// are the runtime's records (Recourses).
 export interface Standing {
   guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
   far: string | undefined;
   spent: string | undefined; across: boolean; lies: boolean;
-  help: Recourse | undefined; demand: Recourse | undefined;
+  help: Recourse | undefined; demand: Recourse | undefined; light: Recourse | undefined;
   // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
   // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
   // braces: whether what is left of the site its step goes to or is in lies only past a fight the one who plays could
@@ -59,6 +60,7 @@ export class AimStand {
   get far(): Standing['far'] { return this.read('far'); }
   get spent(): Standing['spent'] { return this.read('spent'); }
   get demand(): Standing['demand'] { return this.read('demand'); }
+  get light(): Standing['light'] { return this.read('light'); }
   get across(): boolean { return this.read('across'); }
   get lies(): boolean { return this.read('lies'); }
   get help(): Standing['help'] { return this.read('help'); }

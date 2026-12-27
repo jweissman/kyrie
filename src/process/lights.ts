@@ -1,0 +1,48 @@
+import { type Operator, ModuleWriter, type World } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
+import { ProcessMemo } from './process-memo';
+
+type From = Pick<CampaignView, 'world' | 'module' | 'playerActor'>;
+// A kind of thing, and one who sells it.
+export interface Ware { readonly seller: string; readonly kind: string }
+// What a company has to see by, and who sells it: as the world has it. Where it knows it to be dark is the player's
+// (CompanyLight), and whether the dark stands in the way of an undertaking the record's (Recourses.light).
+export class Lights {
+  // The kinds of thing that light, for a company that carries none and has none going; none for one that has, or where
+  // there is no such thing. A flame, a light-bearing charm, or a lamp and its fuel in any two packs. Ownership and
+  // membership are read by owner: the price or stock of a shop can change with no light in hand gained or lost.
+  static wanted({ world: w, module, playerActor: party }: From): ReadonlySet<string> | undefined {
+    if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')
+      || ProcessMemo.carried({ world: w, module }, `${party}|light in hand`, () => this.carried(w, party))) {
+      return undefined;
+    }
+    return new Set(w.related('lightsUp').map(r => r.args[0]!));
+  }
+  static unlit(w: World, place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
+  // Everyone who sells one of those kinds. (A kind of the catalog is kept on a shelf; a good of the module's own,
+  // sold.)
+  static sold({ world: w, module }: From, kinds: ReadonlySet<string>): Ware[] {
+    const sold = [...module.initial.flatMap(c => (c.kind === 'set' && c.call.name === 'shelf' ? [c.call] : [])),
+      ...w.relates('sells') ? w.related('sells') : []];
+    return sold.filter(({ args }) => kinds.has(args[1]!)).map(({ args }) => ({ seller: args[0]!, kind: args[1]! }));
+  }
+  // The act on offer in which one of those kinds is had of somebody.
+  static bought(offered: readonly Operator[], who: string, kinds: ReadonlySet<string>): string | undefined {
+    return offered.map(o => ({ id: o.id, of: Object.values(o.bindings ?? {}) }))
+      .find(({ of }) => of.includes(who) && of.some(id => kinds.has(id)))?.id;
+  }
+  private static carried(w: World, party: string): boolean {
+    const kinds = new Set<string>();
+    for (const member of w.relatedTo('memberOf', party)) {
+      const id = member.args[0]!;
+      if (w.relates('brings') && w.test(ModuleWriter.call('brings', id, 'light'))) { return true; }
+      for (const item of w.relatedTo('ownedItem', id)) {
+        const kind = w.one('itemKind', item.args[0]!);
+        if (!kind) { continue; }
+        if (w.related('lightsUp', kind).length) { return true; }
+        kinds.add(kind);
+      }
+    }
+    return w.relates('burns') && w.related('burns').some(b => kinds.has(b.args[0]!) && kinds.has(b.args[1]!));
+  }
+}
