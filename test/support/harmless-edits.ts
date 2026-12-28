@@ -52,7 +52,8 @@ export class HarmlessEdits {
   private static turned(s: SceneText): SceneText {
     if (s.file.endsWith('.persona')) { return s; }
     const front = /^---\n[\s\S]*?\n---\n/.exec(s.text)?.[0] ?? '';
-    const parts = s.text.slice(front.length).trimEnd().split(/^---\n/m);
+    // A script may end on the bar that closes its last page, which is no page's own.
+    const parts = s.text.slice(front.length).trimEnd().replace(/\n---$/, '').split(/^---\n/m);
     const pages = parts.flatMap((p, i) => /^## /m.test(p) || !/^[A-Z]{5,9}\b/m.test(p) ? [] : [i]), from = [...parts];
     pages.forEach((at, i) => { parts[at] = from[pages.at(-1 - i)!]!; });
     return { ...s, text: `${front}${parts.map(p => `${p.trimEnd()}\n`).join('---\n')}` };
