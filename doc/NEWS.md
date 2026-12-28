@@ -458,6 +458,9 @@ unchanged: would a player willingly make a fifth expedition?
   Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
 - **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
   letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
+- **What has failed twice is not lost.** The page led you to try a thing twice, and never again, and said that nothing could
+  be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
+  have somebody along, or a tool, that makes it likelier (OR-13212).
 
 ## Next to land
 
