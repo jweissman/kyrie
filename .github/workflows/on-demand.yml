@@ -3,23 +3,61 @@
 #   a lane of the night's (lanes.yml): suite small language images quality health quantity paintings starts earnings met
 #     held loop honesty kyr-lint play long browser webkit tour
 #   a reading, said and holding nothing: watched, loops (below)
+#   some specs, named: one job for all of them, in place of a heavy slot on somebody's machine
 #   gh workflow run on-demand.yml --ref <branch> -f run="quality browser"
+#   gh workflow run on-demand.yml --ref <branch> -f run=specs -f specs="test/gold-thread.test.ts test/gold-rounds-b.test.ts"
 # Nothing waits on one to land. A lane is asked for where a change is of a kind the gate cannot see, once for a batch.
 name: On demand
 on:
   workflow_dispatch:
     inputs:
       run: { description: "the lanes or readings to run, by name, space-separated", required: true, type: string }
+      specs: { description: "with run=specs: the spec files, space-separated", required: false, type: string, default: "" }
 permissions: { contents: write, actions: read }
-concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.run }}", cancel-in-progress: true }
+concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.run }}-${{ inputs.specs }}", cancel-in-progress: true }
 defaults:
   run: { working-directory: kyrie }
 jobs:
   lanes:
-    if: ${{ !contains(fromJSON('["watched", "loops"]'), inputs.run) }}
+    if: ${{ !contains(fromJSON('["watched", "loops", "specs"]'), inputs.run) }}
     uses: ./.github/workflows/lanes.yml
     permissions: { contents: write, actions: read }
     with: { only: "${{ inputs.run }}" }
+  # Some specs by name, together in one job; its report is kept, so that their times can be written back.
+  specs:
+    if: ${{ inputs.run == 'specs' }}
+    permissions: { contents: read }
+    name: "the specs named"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: kyrie/node_modules/.cache/kyrie-parse
+          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
+          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
+      - run: bun scripts/heads-build.ts
+      - env: { SPECS: "${{ inputs.specs }}" }
+        run: |
+          read -ra files <<< "$SPECS"
+          test "${#files[@]}" -gt 0 || { echo "name the specs: -f specs=\"test/a.test.ts test/b.test.ts\""; exit 1; }
+          for f in "${files[@]}"; do test -f "$f" || { echo "no spec $f"; exit 1; }; done
+          bun test --parallel --timeout=30000 --reporter=junit --reporter-outfile=junit.xml "${files[@]/#/./}"
+      - if: always()
+        run: bun scripts/test-summary.ts junit.xml --title "The specs named"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "junit-specs-${{ github.run_attempt }}", path: kyrie/junit.xml, retention-days: 14, if-no-files-found: ignore }
   # What the specs' own play breaches of the telling's contract (test/support/watched.ts): every press they make, watched
   # and never held.
   watched:
