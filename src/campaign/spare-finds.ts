@@ -21,7 +21,7 @@ export class SpareFinds {
       .map(f => ({ ...f, coin: this.price(w, buyer, f.kind) }))
       .filter(f => !asked.has(f.item) && !asked.has(f.kind) && !storied.has(f.item) && !storied.has(f.kind))
       .filter(f => !rivals.some(o => w.number(call('pays', o, f.kind)) > f.coin))
-      .sort((a, b) => b.coin - a.coin || a.item.localeCompare(b.item))
+      .sort((a, b) => b.coin - a.coin || (a.item < b.item ? -1 : 1))
       .filter(f => { const sold = f.coin <= purse; if (sold) { purse -= f.coin; } return sold; });
   }
   private static price(w: World, buyer: string, kind: string): number {
