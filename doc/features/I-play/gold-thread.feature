@@ -634,6 +634,19 @@ Feature: Aims and the gold thread
     Test: is led still, plain, its row marked with who is there, and the need names it
     When: M22-beta r5, trust floor
 
+  @OR-12895 @P1 @defect
+  Scenario: The way to a bed goes round a snare from one room, and back to it from the next
+    Wanted: Hurt in the old halls, a cleric's company was led from the long gallery to the hall of the bones, "toward a
+      bed", the quick way to the stair, and in the hall, where a glyph lies on that way, back to the gallery: to and fro
+      for as long as they pressed, a clear way going straight from the gallery to the stair | CI run 52200278030,
+      test/gold-rounds-c (tazegoze, a cleric of the map, moves 147 to 159), 27 December
+    Spec: test/small/home-round-a-snare.test.ts
+    In: the way to a bed, a snare on the quick way
+    Test: goes the other way from two rooms off, as it does from beside it
+    Status: closed (27 Dec, cold13-asks-1227): where the way home goes, further on, over a snare the company knows, the
+      way round it is taken from every room (AimCare.bed)
+    When: M22-beta, Game
+
   @OR-11109 @P2
   Scenario: is said by the aim it takes up, once it is taken up (OR-11109)
     Spec: test/small/aim-row-resolve.test.ts
