@@ -3309,38 +3309,43 @@ The lead's calls, which can be taken back:
 Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
 OR-13301.
 
-### DR-502 · Trace shared SRD gaps through play · 2026-12-28 · active
+### DR-509 · Trace shared SRD gaps through play · 2026-12-28 · active
 
 Compare monster, item, spell and ability coverage and identify shared engine work.
 Keep source mappings separate from measured resolution and focused play proofs.
 Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
 
-### DR-503 · Follow each creature into play · 2026-12-28 · active
+### DR-510 · Follow each creature into play · 2026-12-28 · active
 
 Aim beyond 300 mapped monsters. Track the form actually encountered, the rules it demonstrates
 and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
-Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-502. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-509. Capability: II-world/creatures.feature.
 
-### DR-504 · Prove the shared SRD rules · 2026-12-28 · active
+### DR-511 · Prove the shared SRD rules · 2026-12-28 · active
 
 Advance spell sources, lasting objects and places, creature identity, monster combat and perception
 through small playable fixes and tests of the remaining risks.
-Source: asks/2026-12-28-engine-path.md. Adds to: DR-503. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-28-engine-path.md. Adds to: DR-510. Capability: I-play/spellcasting.feature.
 
-### DR-505 · Carry shared rules into the catalog · 2026-12-28 · active
+### DR-512 · Carry shared rules into the catalog · 2026-12-28 · active
 
 As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
-Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-504. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-511. Capability: I-play/spellcasting.feature.
 
-### DR-506 · Continue the SRD critical path · 2026-12-28 · active
+### DR-513 · Continue the SRD critical path · 2026-12-28 · active
 
 Prove shared casting rules with creatures that can use their powers in play.
-Source: asks/2026-12-28-innate-spells.md. Adds to: DR-505. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-innate-spells.md. Adds to: DR-512. Capability: II-world/creatures.feature.
 
-### DR-507 · Sweep the catalog for shared rules · 2026-12-28 · active
+### DR-514 · Sweep the catalog for shared rules · 2026-12-28 · active
 
 Look for small rules changes that bring several remaining creatures into play together.
-Source: asks/2026-12-28-fast-healing.md. Adds to: DR-506. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-fast-healing.md. Adds to: DR-513. Capability: II-world/creatures.feature.
+
+### DR-515 · Refresh the SRD branch regularly · 2026-12-28 · active
+
+Rebase the SRD worktree onto current main between batches and verify the combined changes.
+Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-514.
 
 ## Done
 
