@@ -3309,53 +3309,53 @@ The lead's calls, which can be taken back:
 Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
 OR-13301.
 
-### DR-509 · Trace shared SRD gaps through play · 2026-12-28 · active
+### DR-512 · Trace shared SRD gaps through play · 2026-12-28 · active
 
 Compare monster, item, spell and ability coverage and identify shared engine work.
 Keep source mappings separate from measured resolution and focused play proofs.
 Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
 
-### DR-510 · Follow each creature into play · 2026-12-28 · active
+### DR-513 · Follow each creature into play · 2026-12-28 · active
 
 Aim beyond 300 mapped monsters. Track the form actually encountered, the rules it demonstrates
 and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
-Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-509. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-512. Capability: II-world/creatures.feature.
 
-### DR-511 · Prove the shared SRD rules · 2026-12-28 · active
+### DR-514 · Prove the shared SRD rules · 2026-12-28 · active
 
 Advance spell sources, lasting objects and places, creature identity, monster combat and perception
 through small playable fixes and tests of the remaining risks.
-Source: asks/2026-12-28-engine-path.md. Adds to: DR-510. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-28-engine-path.md. Adds to: DR-513. Capability: I-play/spellcasting.feature.
 
-### DR-512 · Carry shared rules into the catalog · 2026-12-28 · active
+### DR-515 · Carry shared rules into the catalog · 2026-12-28 · active
 
 As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
-Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-511. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-514. Capability: I-play/spellcasting.feature.
 
-### DR-513 · Continue the SRD critical path · 2026-12-28 · active
+### DR-516 · Continue the SRD critical path · 2026-12-28 · active
 
 Prove shared casting rules with creatures that can use their powers in play.
-Source: asks/2026-12-28-innate-spells.md. Adds to: DR-512. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-innate-spells.md. Adds to: DR-515. Capability: II-world/creatures.feature.
 
-### DR-514 · Sweep the catalog for shared rules · 2026-12-28 · active
+### DR-517 · Sweep the catalog for shared rules · 2026-12-28 · active
 
 Look for small rules changes that bring several remaining creatures into play together.
-Source: asks/2026-12-28-fast-healing.md. Adds to: DR-513. Capability: II-world/creatures.feature.
+Source: asks/2026-12-28-fast-healing.md. Adds to: DR-516. Capability: II-world/creatures.feature.
 
-### DR-515 · Refresh the SRD branch regularly · 2026-12-28 · active
+### DR-518 · Refresh the SRD branch regularly · 2026-12-28 · active
 
 Rebase the SRD worktree onto current main between batches and verify the combined changes.
-Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-514.
+Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-517.
 
-### DR-516 · Review the SRD work against play · 2026-12-28 · active
+### DR-519 · Review the SRD work against play · 2026-12-28 · active
 
 Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
-Source: asks/2026-12-28-srd-review.md. Adds to: DR-514. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+Source: asks/2026-12-28-srd-review.md. Adds to: DR-517. Review: [closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-517 · Follow SRD content into encounters and trade · 2026-12-28 · active
+### DR-520 · Follow SRD content into encounters and trade · 2026-12-28 · active
 
 Review items, spells, creatures and encounter tables together. Prioritise shared gaps in play and repair them.
-Source: asks/2026-12-28-srd-content.md. Adds to: DR-516. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+Source: asks/2026-12-28-srd-content.md. Adds to: DR-519. Review: [closeout](architecture/mission-22/beta/srd-path.md).
 Make both wonders work. Source: asks/2026-12-28-srd-wonders.md.
 Use the owner’s rule for Spell Turning and keep the older effects on the Ring of Reprisal.
 Source: asks/2026-12-28-srd-turning.md.
