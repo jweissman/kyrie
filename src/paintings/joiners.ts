@@ -1,7 +1,7 @@
 import { type Change, EntityIndex } from 'kyr-lang';
 import type { Peopled } from '../ports/presentation-resources';
 import { CompanyPortraits } from './company-portraits';
-import { Sitters } from './sitters';
+import { CompanySitters } from './company-sitters';
 
 type Creature = Peopled['readout']['creatures'][number];
 
@@ -36,7 +36,7 @@ export class Joiners {
     for (const id of (playerActor && readout.inhabitants[playerActor]) || []) {
       const m = creatures.get(id), ref = module.entities.find(e => e.creatureId === id)?.id;
       const joined = ref && world.relates('joinedAs') && world.one('joinedAs', ref);
-      if (!m || joined || !Sitters.folk.has(m.raceId)) { continue; }
+      if (!m || joined || !CompanySitters.peoples.has(m.raceId)) { continue; }
       const pronoun = ref ? CompanyPortraits.said(world, ref) : undefined;
       CompanyPortraits.member({ id, name: m.name, raceId: m.raceId, ...m.classId ? { classId: m.classId } : {},
         ...m.backgroundId ? { backgroundId: m.backgroundId } : {} },

@@ -246,7 +246,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
 
   // Why you have come is not asked: the world gives it, as where the life begins (the owner, 17 November: diegetic
   // starting circumstances, not an origin quest picked from a list); creation begins with who you are.
-  // In a country that offers every people (kite: the reference game's core offers one, and asks none: CreationOffers).
+  // In a country other than the reference game's (kite), which had asked your people first of all: the peoples offered
+  // are those who have sat (DR-487), and with one alone the stars you were born under are what is asked next.
   it('begins a life with who you are, not why you came, with no likeness of you, and goes back and on as the engine keeps it', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site, query: '?world=kite' });
     const at = () => page.getAttribute('.creation', 'data-page');
@@ -254,20 +255,20 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     // test/set-out-now-browser's: it makes a life in the reference country, which asks no people).
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     expect(await page.textContent('.ask')).not.toMatch(/^Why have you come/);
-    // How one presents first, the one step a press takes (the steps in the order of their weight: d39fec89d); then who
-    // you are, the people.
+    // How one presents first, the one step a press takes (the steps in the order of their weight: d39fec89d); then the
+    // stars, the first step that is held.
     expect(await at()).toBe('presenting');
     await MonoDriver.enter(page, '.composed-rows [data-option]:not([data-option="more"]):not(:disabled) >> nth=0');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'you');
-    // A people held is chosen and the page goes on; Escape goes back to it, its choice still marked (PA-04: where the
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'sign');
+    // A sign held is chosen and the page goes on; Escape goes back to it, its choice still marked (PA-04: where the
     // making stands is the engine's).
-    await MonoDriver.enter(page, '[data-option="human"]');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'you');
+    await MonoDriver.enter(page, '[data-option="sign_ship"]');
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'sign');
     // The life chosen so far gathers in the corner as its emblems; the likeness only once the name is asked.
     expect(await page.locator('.signature svg').count()).toBeGreaterThan(0);
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'you');
-    expect(await page.getAttribute('[data-option="human"]', 'aria-current')).toBe('true');
+    await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'sign');
+    expect(await page.getAttribute('[data-option="sign_ship"]', 'aria-current')).toBe('true');
     expect(await page.locator('.creation img').count()).toBe(0);
     expect(errors).toEqual([]);
     await page.close();

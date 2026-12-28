@@ -6,6 +6,7 @@ import { ProtagonistNames } from '../../src/world/protagonist-names';
 import { TongueNames } from '../../src/world/tongue-names';
 import { PlaceNames } from '../../src/world/place-names';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
+import { CompanySitters } from '../../src/paintings/company-sitters';
 import { Content } from '../../src/content';
 import { CombatProjection } from '../../src/combat-projection';
 import { ItemCatalog } from '../../src/item-catalog';
@@ -54,12 +55,12 @@ describe('a lizardfolk at home, named in Vyrmál', () => {
     expect(own.filter(s => s.people?.innkeeper === 'lizardfolk')
       .every(s => TongueNames.people('lizardfolk')!.includes(s.innkeeper))).toBe(true);
   });
-  it('offers a lizardfolk life there, named in Vyrmál, the country\'s own people first', () => {
+  // Every drawn country offers a life of the peoples who have sat, and no lizardfolk has (DR-487, OR-12854); one
+  // written as a lizardfolk (play --as, the play service's character) is named and played as ever.
+  it('keeps names in Vyrmál for a lizardfolk life there, which creation offers once one of them has sat', () => {
     const offered = ProtagonistNames.drawn(home, seed).lizardfolk!;
     expect([...offered.she, ...offered.he].every(n => TongueNames.people('lizardfolk')!.includes(n))).toBe(true);
-    // Every drawn country but the reference game's offers every playable people, the lizardfolk among them, and
-    // creation begins with the country's own (Creation.people).
-    expect(ReferenceSettlement.offers(home).ancestries).toBeUndefined();
+    expect(ReferenceSettlement.offers(home).ancestries).toEqual([...CompanySitters.peoples]);
     expect(Content.playableRaces).toContain('lizardfolk');
   });
   it('fights as one of its people in its first fight: its hide on it, its bite beside the blade (OR-2627, OR-2628)', () => {

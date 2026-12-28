@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 import { TalkScroll } from '../../web/reader/stage/talk-scroll';
 import { TalkLines } from '../../src/frame/talk-lines';
+import type { ReaderApp } from '../../web/reader/reader-app';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 
@@ -42,5 +43,20 @@ describe('a conversation\'s lines', () => {
     }));
     expect(html).toContain('Vance is quiet a long time.');
     expect(html).not.toMatch(/d20|<details|How it fell/);
+  });
+  // A child for whom no child's painting is left (OR-12900) had been a grown stranger, or an empty frame.
+  it('is held over the place itself, with nobody painted there, where whoever it is with has no painting of theirs', () => {
+    const drawn = (subject: object) => {
+      const wood = { id: 'region__old_woods', name: 'The old woods', kind: 'room' };
+      const screen = { path: [{ id: 'region', name: 'Marshfen', kind: 'region' }, wood], place: wood, dark: false,
+        region: { areas: [], terrain: 'forest', edges: [], within: {} }, expedition: { daylight: 'day' },
+        date: { short: '', long: 'the 25th of Haysel; summer' } };
+      const app = { menu: { talk: { subject: { kind: 'person', emblem: 'human', ...subject } } }, state: { frame: { screen } } };
+      return renderToStaticMarkup(createElement(TalkStage.Sitter, { app: app as unknown as ReaderApp }));
+    };
+    expect(drawn({ faceless: true })).toMatch(/class="sitter nobody".*paintings\//s);
+    expect(drawn({ faceless: true })).not.toContain('sitter-emblem');
+    // One known by their people's emblem keeps it.
+    expect(drawn({ emblem: 'goblin' })).toContain('sitter-emblem');
   });
 });

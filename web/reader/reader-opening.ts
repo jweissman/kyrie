@@ -395,7 +395,7 @@ export class ReaderOpening {
   }
   private ahead(seed: string) { return this.app.engine.request({ kind: 'ahead', seed }).catch(() => undefined); }
   // A new life's seed, the engine's (FreshSeeds): a world whose first town is the reference game's.
-  // A people asked in the address (?people=lizardfolk: a quick way in for testing a people) begins at its home.
+  // A people asked in the address (?people=lizardfolk: a quick way in for testing a people) begins in its country.
   // One the site made ahead, where it did, named without waiting on the engine's worker (KeptStart).
   private async fresh(): Promise<string> {
     const people = new URLSearchParams(globalThis.location?.search ?? '').get('people');

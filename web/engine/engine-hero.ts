@@ -14,12 +14,13 @@ import { Heroes, type HeroShown } from '../../src/presentation/hero-shown';
 
 // The life a making has come to, as the company's own page will show it once it has set out (HeroShown, DR-377): made
 // from the start its set-out asks for (DraftLife), with the trade and the pack its reason for coming gives it and as
-// its standing outfits it (WorldAssembler.assemble's own steps), so that its name, its scores and its weapon are the
+// its standing outfits it (WorldAssembler.assemble's own steps), and called as the family it comes home to is
+// (Origins.called), so that its name, its ways, its scores and its weapon are the
 // ones it has.
 export class EngineHero {
   static of(start: Starting, at: { face?: Face; origin?: NonNullable<Setting['origins']>[number] }): HeroShown {
     const chosen = start.party[0]!, { face, origin } = at;
-    const member = origin ? Standings.kit(Origins.member(origin, chosen, true)) : chosen;
+    const member = origin ? Standings.kit(Origins.called(Origins.member(origin, chosen, true), origin.family)) : chosen;
     const c = DraftLife.of(start.seed, member);
     const sheet = CharacterSheets.sheet(ItemCatalog.canon, c);
     const race = Content.race(ItemCatalog.canon, c.raceId)?.name ?? c.raceId;

@@ -3064,6 +3064,7 @@
     "test/small/site-door-last.test.ts": 2900,
     "test/small/trade-in-reach.test.ts": 2000,
     "test/small/scene-says-once.test.ts": 500,
-    "test/small/one-story.test.ts": 2600
+    "test/small/one-story.test.ts": 2600,
+    "test/small/peoples-who-sat.test.ts": 1800
   }
 }

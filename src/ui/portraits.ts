@@ -52,6 +52,13 @@ export class Portraits {
     const painting = sittings.painted(campaign, id) ? sittings.of(campaign, id) : undefined;
     return painting ? PresentationResources.likeness().portrait(painting) : undefined;
   }
+  // Someone's painting on their row, or that they would be painted and none left is theirs (TargetRow.faceless).
+  // campaign: where they are one person, of the peoples who are painted one by one.
+  static shown(portrait: Portrait | undefined, campaign: CampaignView | false | undefined, { id }: { id: string }):
+    Pick<TargetRow, 'portrait' | 'faceless'> {
+    if (portrait) { return { portrait }; }
+    return campaign && PresentationResources.sittings().painted(campaign, id) ? { faceless: true } : {};
+  }
   // A member of the company's one face, wherever they are drawn (their page, the roster, a fight, the scene they are
   // in): the likeness they were met in or chosen at creation, else the portrait of their calling (see MemberRow).
   static member(m: Pick<MemberRow, 'portrait' | 'face'>): Face | undefined {

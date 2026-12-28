@@ -33,6 +33,9 @@ export class CompanyPortraits {
   static readonly usable = this.all.filter(p => p.usable);
   // The peoples painted.
   static readonly peoples = new Set(this.usable.map(p => p.ancestry));
+  // Those with a beast's head, as looked at: whose portraits show somebody as neither a man nor a woman. No human
+  // child's painting is one of theirs (Sittings.fit).
+  static readonly beasts = new Set(this.usable.filter(p => p.presentation === 'neither').map(p => p.ancestry));
   // Backgrounds of birth or the court, painted as the aristocrat when there is no calling to paint.
   static readonly courtly = new Set(['aristocrat', 'noble', 'royalty', 'courtier']);
   // The general types, painted for those of no calling and never for a calling's own.
@@ -53,7 +56,9 @@ export class CompanyPortraits {
   // the player's own face: Mission 20's second round); the face given is added to it.
   static member(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }, taken = new Set<string>()): Face | undefined {
-    if (Sitters.folk.has(m.raceId)) { return this.sitter(m, said, taken); }
+    // A child met as a child stays so once they come along: in the painting they were met in, never a grown sitter's.
+    if (said.likeness && Likeness.sitter(said.likeness)?.years) { return undefined; }
+    if (CompanySitters.peoples.has(m.raceId)) { return this.sitter(m, said, taken); }
     // One met in one of these portraits keeps it once they have joined (Gesk, a lizardfolk met at Gatesend).
     const met = this.named(said.likeness);
     if (met) { taken.add(met.id); return this.face(met); }
@@ -68,7 +73,7 @@ export class CompanyPortraits {
   }
   // As the sitter they were met as or chose to be, else as the best of those who fit them and nobody of the company is
   // (DR-487): by the same name and calling at the making as on the road.
-  private static sitter(m: { id: string; name: string; classId?: string; backgroundId?: string },
+  private static sitter(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }, taken: Set<string>): Face | undefined {
     const id = said.likeness && Sitters.is(said.likeness) ? said.likeness
       : CompanySitters.of(this.joining(m, said), taken);
@@ -76,17 +81,17 @@ export class CompanyPortraits {
     taken.add(id);
     return this.sat(id);
   }
-  private static joining(m: { id: string; name: string; classId?: string; backgroundId?: string },
+  private static joining(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string; likeness?: string }): Joining {
     const sex = this.presentation({ ...said, name: m.name });
-    return { name: m.name, ...m.classId ? { classId: m.classId } : {},
+    return { name: m.name, raceId: m.raceId, ...m.classId ? { classId: m.classId } : {},
       ...m.backgroundId ? { backgroundId: m.backgroundId } : {}, ...sex ? { sex } : {}, key: m.name || m.id };
   }
   // The sitters a life could be given instead of its own (OR-12619), its own first; none of a people nobody has sat
   // for.
   static faces(m: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
     said: { pronoun?: string }): string[] {
-    return Sitters.folk.has(m.raceId) ? CompanySitters.ofCalling(this.joining(m, said)) : [];
+    return CompanySitters.peoples.has(m.raceId) ? CompanySitters.ofCalling(this.joining(m, said)) : [];
   }
   // A sitter as a face.
   static sat(id: string): Face {

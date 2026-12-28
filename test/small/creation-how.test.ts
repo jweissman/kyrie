@@ -29,7 +29,8 @@ describe('creation\'s first step', () => {
 describe('the promise of making a character', () => {
   it('names the steps the flow will ask of every life, and no other', () => {
     const hang = ['specialty', 'trade', 'card'];
-    for (const offers of [undefined, LifeOffers.reference(), LifeOffers.elsewhere()]) {
+    for (const offers of [undefined, LifeOffers.reference(), LifeOffers.elsewhere(['human']),
+      LifeOffers.elsewhere(['human', 'dwarf'])]) {
       const flow = new CreationFlow({ ...setting, ...offers ? { offers } : {} }, Creation.catalog());
       expect(CreationAsks.of(offers)).toEqual(flow.steps().map(s => s.id).filter(id => !hang.includes(id)));
     }

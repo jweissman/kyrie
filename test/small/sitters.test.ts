@@ -47,20 +47,42 @@ describe('a sitter for whoever they fit', () => {
     expect(LikenessWords.years({ role: 'the old keeper\'s apprentice' })).toBeUndefined();
   });
   // Wat, a boy of eight on the green, had been a bald young man (OR-11571).
-  it('is no child\'s, who is painted by an old master as a child while a painting of one hangs for nobody', () => {
-    const taken = new Set<string>(), wat = (at: { taken?: Set<string>; held?: Set<string> } = {}) =>
-      Likeness.of({ role: 'a boy of eight with a stick for a sword', name: 'Wat', sex: 'man', key: 'wat', ...at })!;
-    for (let i = 0; i < 3; i++) {
-      const id = wat({ taken });
-      expect([Likeness.sitter(id)!.sex, Likeness.sitter(id)!.age, taken.has(id)]).toEqual(['man', 'child', false]);
-      taken.add(id);
-    }
+  it('is no child\'s where it is grown: a child is painted as a child of near their years, or by nobody (OR-12900)', () => {
+    const boy = (role: string, at: { taken?: Set<string>; held?: Set<string>; near?: boolean } = {}) =>
+      Likeness.of({ role, name: 'Wat', sex: 'man', key: 'wat', ...at });
+    const wat = 'a boy of eight with a stick for a sword', taken = new Set<string>(), given: (string | undefined)[] = [];
+    for (let i = 0; i < 4; i++) { const id = boy(wat, { taken }); given.push(id); if (id) { taken.add(id); } }
+    // The small boy first, then the taller, two years older than he is; and then nobody, near or far.
+    expect(given).toEqual(['charm-giver', 'fifer', undefined, undefined]);
+    expect(boy(wat, { held: taken })).toBeUndefined();
+    expect(boy(wat, { taken, near: true })).toBeUndefined();
     // As the boy on the road in is, by the words his meeting gives him (OR-12166: a grown man with a moustache).
-    const road = 'a boy of ten with a hare in a snare';
-    expect(Likeness.sitter(Likeness.of({ role: road, name: 'the boy', sex: 'man', key: 'boy' })!)!.age).toBe('child');
-    // None shared with a child a country away; and nobody grown is given one.
-    expect(Likeness.sitter(wat({ held: taken }))!.age).toBe('young');
-    expect(Likeness.sitter(Likeness.of({ role: 'a young smith', sex: 'man', key: 'smith' })!)!.age).toBe('young');
+    expect(boy('a boy of ten with a hare in a snare')).toBe('fifer');
+    expect(Likeness.sitter(boy('a boy of fourteen, the miller\'s')!)!.age).toBe('young');
+    expect(LikenessWords.childhood({ role: 'nine years old, who keeps a coal in a tin' })).toBe(9);
+    expect(Likeness.of({ role: 'a Lifted boy of eleven', name: 'Ottie', key: 'ottie' })).toBe('fifer');
+    expect(Likeness.of({ role: 'a child with a stub of chalk', name: 'Nettie', key: 'nettie' })).toBeUndefined();
+    expect(LikenessWords.childhood({ role: 'the stoker Rudge\'s daughter, aged eight' })).toBe(8);
+    // One only said to be a child is one, and one who is somebody's child is of any years.
+    expect(boy('a child on a heap of iron')).toBe('charm-giver');
+    expect(LikenessWords.small({ name: 'Simkin', role: 'a digger\'s child of Glenwatch, come down for the old ore' })).toBe(false);
+    expect(LikenessWords.small({ name: 'the small boy', role: '' })).toBe(true);
+    expect(LikenessWords.small({ name: 'Moll', role: 'the child\'s mother' })).toBe(false);
+  });
+  // The boy with the pipe had hung for a carter or a fisher of nearly every country, and the girls for their wives.
+  it('is a child\'s for nobody grown, whatever their work, and every child\'s says their years', () => {
+    const kids = [...Likeness.sitters].filter(([, s]) => s.age === 'child');
+    expect(kids.filter(([, s]) => !s.years)).toEqual([]);
+    expect([...Likeness.sitters].filter(([, s]) => s.years && s.age !== 'child')).toEqual([]);
+    const child = new Set(kids.map(([id]) => id));
+    for (const role of ['the fifer', 'a carter', 'a fisher', 'a lad from the mill', 'a stranger', 'the farmer\'s wife']) {
+      for (const sex of ['man', 'woman'] as const) {
+        for (let i = 0; i < 20; i++) {
+          const by = Likeness.of({ role, sex, key: `${role} ${i}`, near: true });
+          expect(!!by && child.has(by), `${role}: ${by}`).toBe(false);
+        }
+      }
+    }
   });
   // The two sitters who are children: a small girl, for one of five to nine, and a taller, for one of ten to thirteen,
   // by the number their words say; and never a maid whose years nothing says, nor anybody's mother.
@@ -70,8 +92,12 @@ describe('a sitter for whoever they fit', () => {
     for (const role of ['a girl of ten or so', 'a girl of eleven, with a sandglass', 'a girl of thirteen']) {
       expect(girl(role), role).toBe('sitting-innocence');
     }
-    // Where the one of her years hangs for somebody else, she has no sitter: not the smaller girl, nor a grown one.
+    // Where the one of her years hangs for somebody else, she is the smaller girl; then nobody, and never a grown one.
+    const eleven = (taken: string[]) => Likeness.of({ role: 'a girl of eleven, with a sandglass', sex: 'woman', key: 'otty',
+      taken: new Set(taken) });
     expect(girl('a girl of eleven, with a sandglass', { taken: new Set(['sitting-innocence']) })).toBeUndefined();
+    expect(eleven(['sitting-innocence'])).toBe('sitting-child');
+    expect(eleven(['sitting-innocence', 'sitting-child'])).toBeUndefined();
     const others = ['a goose-girl', 'a girl of fifteen', 'the scullion', 'a daughter of the house', 'a girl', 'an apprentice',
       'a companion', 'the mother of a girl of eight', 'the mother of a girl of twelve'];
     for (const role of others) {
