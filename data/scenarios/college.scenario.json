@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "college",
+  "name": "The College of Dun Rì",
+  "about": "The College in the Tower of Doors, laid over the canon's city in every world after The Empty Seat, whose towers these are (data/imbar/shape.json's seats, `goings`). What it knows of the company it knows by the messenger (college-rider.scenario.json).",
+  "kind": "town",
+  "instances": 1,
+  "places": {
+    "city": {
+      "settlement": "seat:dun_ri"
+    }
+  },
+  "modules": [
+    {
+      "id": "college",
+      "bundle": "../goings-on/college/module.json",
+      "imports": {
+        "party": "@party",
+        "city": "@city",
+        "green": "@city.green",
+        "tower": "theemptyseat.doors_tower"
+      }
+    }
+  ],
+  "hooks": []
+}

@@ -1,0 +1,49 @@
+Module college_rider "A messenger from the College of Dun Rì" {
+  // The first of the messengers (data/rules/messengers.kyr; the owner, 27 December; OR-12577): once somebody of the
+  // company is of the fifth level the College of Dun Rì has heard of it, and a king's messenger is sent to ask it to come
+  // and lecture. The College is built when the city's country is (situation.kyr), and her answer is read there.
+  Entity party: group "Your company".
+  Place road "the road in from Dun Rìerdan" is room.
+  Person rider "Angharad Bevan" nowhere {
+    Role "a king's messenger from Dun Rìerdan". Ancestry human. Calling commoner. Level 2. Peaceable. Pronouns she.
+    Manner cheerful.
+    Arrives "A king's messenger comes in, mud to the knee, with a satchel under her arm.".
+    Greets "'I was half way to you,' says Angharad Bevan, 'and they called me back to say that you were here.'" when recalled(rider).
+    Greets again "'You found it, then,' says Angharad Bevan. 'Not everybody I ask does.'" when errandDone(rider).
+  }
+  Initially Assert speaksFor(rider, mages_college). Initially Assert comesBy(rider, road).
+  // A day for word of it to get there, and a day to ride.
+  Initially Set rides(rider) to 288.
+  // Never in a company's first days, however it began.
+  Rule college_hears when not sentTo(rider, party) and day(clock) >= 3 and memberOf(?m, party) and levelOf(?m) >= 5 {
+    Assert sentTo(rider, party).
+  }
+  Entity invited: fact "The College of Dun Rì, in the Tower of Doors at Dun Rìerdan, has asked you to come and lecture on the wild country.".
+  // The foe the company is known for, if it is for one, asked after at the door before she is seen.
+  Rule named_for heard near rider when addressed(rider, party) and not errandDone(rider) and not knows(party, invited) and knownFor(party, ?foe) once
+    says "'Which of you put down {?foe}?' somebody asks." { }
+  Topic errand with rider "Angharad Bevan asks for your answer" when addressed(rider, actor) and not replied(rider, ?a) and not recalled(rider) once {
+    Says "'Angharad Bevan, from Dun Rìerdan,' she says. 'The College of Dun Rì teaches the wild country, and nobody in it has been there, so it asks if you will come and lecture. I have two more letters to deliver today, so is it yes, no or later?'".
+    On discuss { Assert knows(actor, invited). }
+  }
+  Topic answer_yes with rider "Tell her you will come" answering errand when true {
+    Says "'Ask at Dun Rìerdan for the Tower of Doors,' says Angharad Bevan, writing it down. 'I will tell them to make up a room.' She takes a heel of bread for the road, and goes.".
+    On discuss { Assert replied(rider, said_yes). }
+  }
+  Topic answer_no with rider "Tell her no" answering errand when true {
+    Says "'No,' says Angharad Bevan, writing it down. 'Most people say they will think about it, and I have to ride out twice.' She shakes your hand, and goes.".
+    On discuss { Assert replied(rider, said_no). }
+  }
+  Topic answer_later with rider "Tell her later" answering errand when true {
+    Says "'Later,' says Angharad Bevan, writing it down. 'They will ask me when, and I shall say you did not know.' She goes, in no worse a temper than she came.".
+    On discuss { Assert replied(rider, said_later). }
+  }
+  Topic what_college with rider "Ask her what sort of college it is" when knows(actor, invited) and not errandDone(rider) once only {
+    Says "'It keeps a tower full of doors, and will not say where they go,' says Angharad Bevan. 'Morfudd Vaughan is Master, and you were her idea. Idwal Prothero was against it, and told me so on the stair, and I only carry the messages.'".
+  }
+  // The way there, for a company that said it would come: over the march, until the city's country is drawn, and then the
+  // College's own aim leads.
+  Objective lecture_go when replied(rider, said_yes) and not seatOf(mages_college, ?hall) until cameAsAsked(party, mages_college) toward road
+    "Go to the College of Dun Rì, and lecture there: ask at Dun Rìerdan for the Tower of Doors.".
+  Goal false.
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "source": "situation.kyr",
+  "rules": ["world", "bonds"],
+  "globals": ["party"],
+  "imports": ["party", "city", "green", "tower"],
+  "roles": {
+    "party": { "type": "group" },
+    "city": { "type": "place" },
+    "green": { "type": "place" },
+    "tower": { "type": "place" }
+  },
+  "canon": ["mages_college"],
+  "exports": { "towerfoot": "towerfoot", "hall": "hall", "vaughan": "vaughan" }
+}

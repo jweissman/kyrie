@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "college-rider",
+  "name": "A messenger from the College of Dun Rì",
+  "about": "The College's messenger (OR-12577), who comes into every first country by its northern march, the way to Dun Rìerdan, once somebody of the company is of the fifth level. The College she speaks for is built with the city (college.scenario.json).",
+  "instances": 1,
+  "places": {},
+  "modules": [
+    {
+      "id": "rider",
+      "bundle": "../goings-on/college/rider.module.json",
+      "imports": {
+        "party": "@party",
+        "road": "@region.edge_north"
+      }
+    }
+  ],
+  "hooks": [],
+  "lazy": "frame"
+}

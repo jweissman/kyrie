@@ -1,0 +1,243 @@
+Module college "The College of Dun Rì" {
+  Description "The College of Dun Rì teaches the wild country in a tower full of doors, out of forty books, and few of those who teach there have been about in it. Its Master sends for people who have, and lets them have the hall for an hour. One of her doctors is against it.".
+  // Where the messenger of rider.kyr came from (the owner, 27 December; OR-12577), built in the Tower of Doors the city's
+  // own story raised (data/goings-on/theemptyseat/site.kyr). What the messenger was told is read here by whoever sent
+  // her (replied, data/rules/messengers.kyr), from whatever module she was. A lecture is on the company's own doings, as the
+  // world keeps them: a foe put down, a perilous place gone into, a town that tells of it, and the road where there is
+  // nothing else. The words say no more of it than that.
+  Entity party: group "Your company".
+  Place city "Dun Rìerdan" is settlement.
+  Place green "the bell square" is room.
+  Place tower "the Tower of Doors" is building.
+  Place towerfoot "the foot of the Tower of Doors" is room within tower indoors.
+  Place hall "the lecture hall" is room within tower indoors.
+  Place guest "the room over the tower door" is room within tower indoors.
+  Passage tower_door "the tower door" is door between green and towerfoot.
+  Passage hall_door "the lecture hall door" is door between towerfoot and hall.
+  Passage guest_stair "the stair to the room over the door" is steps between towerfoot and guest opening when keepsRoom(party, guest) or at(party, guest) "A stair goes up to a room over the door, with a locked gate across it.".
+  Initially Assert seatOf(mages_college, towerfoot).
+
+  // The company's answer to the messenger, if she found it.
+  Query answered(a: bidanswer) means speaksFor(?m, mages_college) and sentTo(?m, party) and replied(?m, a).
+  Query heardBack() means answered(?a).
+  Query sent() means speaksFor(?m, mages_college) and sentTo(?m, party).
+  Query sought() means speaksFor(?m, mages_college) and sentTo(?m, party) and not calledOn(?m, party).
+  // Who has the hall: a company with somebody of the fifth level in it, asked or not.
+  Query practised() means memberOf(?x, party) and levelOf(?x) >= 5.
+  Relation lecturedOn(group, entity). Relation spentHall(group).
+
+  Person gwilym "Gwilym" at towerfoot {
+    Role "the student on the door". Ancestry human. Calling commoner. Level 1. Peaceable. Pronouns he. Manner cheerful.
+    Greets "'Gwilym,' says the student at the door. 'I keep the door and the board, and I am let off the early lecture for it.'".
+  }
+  Person vaughan "Morfudd Vaughan" at hall {
+    Role "the Master of the College". Ancestry human. Calling mage. Level 6. Peaceable. Pronouns she. Manner cheerful.
+    Greets again "'Tomorrow,' says Morfudd Vaughan. 'They have to write this one out first.'" when spentHall(party).
+    Greets again "'The hall is free,' says Morfudd Vaughan, 'and the second row has been asking for you.'" when cameAsAsked(party, mages_college) and not dark().
+  }
+  Person prothero "Idwal Prothero" at hall {
+    Role "a doctor of the College". Ancestry human. Calling mage. Level 4. Peaceable. Pronouns he. Manner acerbic.
+    Greets "'You are the ones who said no,' says Idwal Prothero, and shakes your hand. 'I have been quoting you.'" when answered(said_no) and not cameAsAsked(party, mages_college).
+    Greets "'So you are the visitors,' says Idwal Prothero. 'I spoke against it, and I shall be in the front row.'" when practised() and not cameAsAsked(party, mages_college).
+    Greets "'If you have come to hear a lecture, mine is on bears,' says Idwal Prothero. 'You need not sit in the front row. Nobody does.'" when not cameAsAsked(party, mages_college).
+  }
+  Person nia "Nia" at hall { Role "a student with ink on her cuffs". Ancestry human. Calling commoner. Level 1. Peaceable. Pronouns she.
+    Greets "'I am only copying,' says Nia, and covers the page with her sleeve." when not cameAsAsked(party, mages_college).
+  }
+
+  Observe foot_seen at towerfoot when true "The tower is hollow to the roof, and there are doors in its wall all the way up. Most of them have no stair.".
+  Observe board_yes at towerfoot as sign when answered(said_yes) and not cameAsAsked(party, mages_college) "The lecture board says: 'Visitors, on the wild country. Come early.'".
+  Observe board_no at towerfoot as sign when answered(said_no) and not cameAsAsked(party, mages_college) "The lecture board says: 'Visitors, on the wild country.' Somebody has written 'perhaps' after it.".
+  Observe board_later at towerfoot as sign when answered(said_later) and not cameAsAsked(party, mages_college) "The lecture board says: 'Visitors, on the wild country.' Where the day should be, it says 'later'.".
+  Observe board_nothing at towerfoot as sign when answered(said_nothing) and not cameAsAsked(party, mages_college) "The lecture board says: 'Visitors, on the wild country.' Where the day should be, there is a question mark.".
+  Observe board_bears at towerfoot as sign when not heardBack() and not cameAsAsked(party, mages_college) "The lecture board says: 'Idwal Prothero, on bears, out of three books.'".
+  Observe board_done at towerfoot as sign when cameAsAsked(party, mages_college) "The lecture board says: 'Visitors, on the wild country.' Underneath, in small letters, somebody has written 'more'.".
+  Observe hall_day at hall when not dark() "Benches go up on three sides of a table and a board. The second row is full, and nobody sits in the first.".
+  Observe hall_night at hall when dark() "The benches are dark. The two doctors have a lamp each, one at either end of the table.".
+  Observe guest_seen at guest when true "A narrow bed, a jug, and a window over the tower door. There is a second door, beside the bed, and it is nailed shut.".
+
+  // ── The people ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Topic doors with gwilym "Ask him about the doors" when true once {
+    Says "'There are ninety-one,' says Gwilym, 'and we are allowed to open six. Five of those are cupboards.'".
+  }
+  Topic whose_idea with gwilym "Ask him who gives the lectures" when true once {
+    Says "'The doctors do, out of the books,' says Gwilym. 'Morfudd Vaughan is Master, and she will have people in off the road as well. Idwal Prothero says it is a mistake, and comes to all of them.'".
+  }
+  Topic why_ask with vaughan "Ask her why she wants people off the road" when true once {
+    Says "'We have forty books on the wild country,' says Morfudd Vaughan, 'and thirty-nine were copied out of the other one. The man who wrote that one had a bad leg, and never left the city.'".
+  }
+  Topic why_not with prothero "Ask him why he is against it" when true once {
+    Says "'Last spring we had a man in who had met a bear,' says Idwal Prothero. 'He told it well, and four of the second row went out to find one. Three of them came home.'".
+  }
+
+  Topic copying with nia "Ask her what she is copying" when at(nia, hall) once {
+    Says "'The bear,' says Nia. 'It is the same bear in all three books, and it gets bigger.'".
+  }
+
+  // The Master speaks first, as the company comes into the hall, by its answer to the messenger.
+  Query unmet() means at(party, hall) and at(vaughan, hall) and alert(vaughan) and not acquainted(vaughan, party).
+  Rule master_yes heard at hall when unmet() and answered(said_yes)
+    says "'You came,' says Morfudd Vaughan. 'Idwal Prothero owes me two coin. Your room is over the door, and the hall is yours whenever it is light.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_no heard at hall when unmet() and answered(said_no)
+    says "'You said no,' says Morfudd Vaughan. 'I had it put up on the board as a perhaps. The hall is yours whenever it is light, if you have thought again.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_later heard at hall when unmet() and answered(said_later)
+    says "'Later, you said,' says Morfudd Vaughan. 'I told Idwal Prothero that it meant yes, and he told me that it meant no. The hall is yours whenever it is light.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_nothing heard at hall when unmet() and answered(said_nothing)
+    says "'You gave my messenger no answer,' says Morfudd Vaughan, 'and here you are, so I will call it a yes. The hall is yours whenever it is light.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_sought heard at hall when unmet() and sought()
+    says "'There is a messenger out looking for you,' says Morfudd Vaughan, 'with a letter that asks if you will come and lecture here. I will call her back. The hall is yours whenever it is light.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_unasked heard at hall when unmet() and not sent() and practised()
+    says "'You have been about in the wild country,' says Morfudd Vaughan, 'or you would not look at a bench like that. We teach it here, and I ask people in who have been. The hall is yours whenever it is light, if you would tell us about it.'" said by vaughan { Assert acquainted(vaughan, party). }
+  Rule master_early heard at hall when unmet() and not sent() and not practised()
+    says "'Come in and sit, if you like,' says Morfudd Vaughan. 'We teach the wild country here. When you have been about in it a while, come back, and I will ask you to tell the hall about it.'" said by vaughan { Assert acquainted(vaughan, party). }
+  // Whoever is out on the road with the College's letter is called back, once the company has come without it.
+  Rule called_back when sought() and acquainted(vaughan, party) and speaksFor(?m, mages_college) and sentTo(?m, party) { Assert recalled(?m). }
+  // The room was made up for a company that said it would come; for any other it is the thanks for a lecture.
+  Rule bed_made_up when answered(said_yes) and acquainted(vaughan, party) and not keepsRoom(party, guest) { Assert keepsRoom(party, guest). }
+
+  // ── The lecture ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  // An hour of the hall by daylight, once a day, spoken for with the Master; a thing told well is told once.
+  Rule hall_free_again when spentHall(party) and dark() { Retract spentHall(party). }
+  Kind lecturematter. Relation spokeOn(group, lecturematter) exclusive. Relation putTo(group, lecturematter).
+  Entity on_foe: lecturematter "a foe put down". Entity on_ground: lecturematter "a place gone into".
+  Entity on_deed: lecturematter "a time in a town". Entity on_road: lecturematter "the road".
+  Entity road_here: fact "the road to Dun Rìerdan".
+  Relation stamping(group). Relation thanking(group).
+  Query hallFree(c: group) means practised() and acquainted(vaughan, c) and not dark() and not spentHall(c) and at(c, hall) and alert(vaughan).
+  Query wentInto(c: group, g: place) means peril(g) and been(c, ?p) and within(?p, g).
+  // A town the company has been in that something is told of (noised), which a lecture here is not.
+  Query hadPartAt(c: group, t: place) means noised(?f, t, ?k) and distinct(?f, lecture_word) and been(c, ?p) and within(?p, t).
+  Query hasMatter(c: group) means (knownFor(c, ?f) and not lecturedOn(c, ?f)) or (wentInto(c, ?g) and not lecturedOn(c, ?g))
+    or (hadPartAt(c, ?t) and not lecturedOn(c, ?t)).
+  Action lecture_foe(actor: group, foe: group, site: place) "Lecture on your fight with {foe}" {
+    Speaker vaughan. Time 60 minutes.
+    Requires able(actor) and at(actor, site) and at(vaughan, site) and hallFree(actor) and knownFor(actor, foe) and not lecturedOn(actor, foe).
+    Resolve check(actor, performance, dc_fair).
+    On success { Assert lecturedOn(actor, foe). Assert spokeOn(actor, on_foe). Assert stamping(actor). }
+    On failure { Assert spokeOn(actor, on_foe). Assert thanking(actor). }
+    Result "You tell the hall about your fight with {foe}, from the first blow to the last. Half way through it the pens stop.".
+    Otherwise "You tell the hall about your fight with {foe}, and give away the end at the beginning. The pens go on all the way through, and somebody in the fourth row is asleep.".
+  }
+  Action lecture_ground(actor: group, ground: place, site: place) "Lecture on {ground}" {
+    Speaker vaughan. Time 60 minutes.
+    Requires able(actor) and at(actor, site) and at(vaughan, site) and hallFree(actor) and wentInto(actor, ground) and not lecturedOn(actor, ground).
+    Resolve check(actor, performance, dc_fair).
+    On success { Assert lecturedOn(actor, ground). Assert spokeOn(actor, on_ground). Assert stamping(actor). }
+    On failure { Assert spokeOn(actor, on_ground). Assert thanking(actor). }
+    Result "You draw {ground} on the board from the way in, as far as you went, and leave the rest of the board empty. They copy the empty part too.".
+    Otherwise "You draw {ground} on the board, rub out a passage, and draw it again on the other side. 'Is that left or right?' says somebody, and by the time it is settled the hour has gone.".
+  }
+  Action lecture_deed(actor: group, town: place, site: place) "Lecture on your time at {town}" {
+    Speaker vaughan. Time 60 minutes.
+    Requires able(actor) and at(actor, site) and at(vaughan, site) and hallFree(actor) and hadPartAt(actor, town) and not lecturedOn(actor, town).
+    Resolve check(actor, performance, dc_fair).
+    On success { Assert lecturedOn(actor, town). Assert spokeOn(actor, on_deed). Assert stamping(actor). }
+    On failure { Assert spokeOn(actor, on_deed). Assert thanking(actor). }
+    Result "You tell the hall about your time at {town}, with the names changed. A student at the back guesses one of them, and says so aloud.".
+    Otherwise "You tell the hall about your time at {town}, with the names changed, and half way through you forget which name you gave to whom.".
+  }
+  Action lecture_road(actor: group, site: place) "Lecture on the road you came by" {
+    Speaker vaughan. Time 60 minutes.
+    Requires able(actor) and at(actor, site) and at(vaughan, site) and hallFree(actor) and not hasMatter(actor) and not lecturedOn(actor, road_here).
+    Resolve check(actor, performance, dc_fair).
+    On success { Assert lecturedOn(actor, road_here). Assert spokeOn(actor, on_road). Assert stamping(actor). }
+    On failure { Assert spokeOn(actor, on_road). Assert thanking(actor). }
+    Result "You tell the hall about the road you came by: how long it is, and how steep, and where to sleep. The second row asks to have the inns again, slowly.".
+    Otherwise "You tell the hall about the road you came by. It turns out that most of them came by it.".
+  }
+  // The hall's answer, and the College's coin.
+  Rule hall_stamps heard near vaughan when stamping(party) says "The hall stamps its feet, which is how it claps." again "The hall stamps its feet." {
+    Retract stamping(party). Assert cameAsAsked(party, mages_college). Assert spentHall(party).
+    Increase quantity(party, gold) by 10. Increase standingWith(vaughan, party) by 1.
+    Assert noised(lecture_word, city, inn_talk).
+  }
+  Rule hall_thanks heard near vaughan when thanking(party) says "The hall says thank you, all together." {
+    Retract thanking(party). Assert cameAsAsked(party, mages_college). Assert spentHall(party).
+    Increase quantity(party, gold) by 5.
+  }
+  Entity lecture_word: fact "A company off the road lectured at the College of Dun Rì, and the doctors stayed to the end of it.".
+  Milestone m_lectured "gave a lecture at the College of Dun Rì" worth 150 when cameAsAsked(party, mages_college).
+
+  // ── Prothero's question ─────────────────────────────────────────────────────────────────────────────────────────────
+  // One for each kind of thing it may be told, the first time it is.
+  Rule prothero_stands when cameAsAsked(party, mages_college) and spokeOn(party, ?s) and not putTo(prothero, ?s) and together(prothero, party) and alert(prothero) {
+    Assert putTo(prothero, ?s). Assert addressed(prothero, party). Assert acquainted(prothero, party).
+  }
+  Relation heardOut(group).
+  Topic q_foe with prothero "Idwal Prothero has a question" when addressed(prothero, actor) and spokeOn(actor, on_foe) once {
+    Says "Idwal Prothero stands up in the front row. 'What was the quarrel,' he says, 'before you came?'".
+  }
+  Topic foe_unknown with prothero "Say that you do not know" answering q_foe when true {
+    Says "'Thank you,' says Idwal Prothero, and writes it down. 'There are forty books on this, and not one of them says that.'".
+    On discuss { Assert heardOut(prothero). Increase standingWith(prothero, actor) by 1. }
+  }
+  Topic foe_us with prothero "Say that it was them or you" answering q_foe when true {
+    Says "'I do not doubt it,' says Idwal Prothero. 'I asked what it was before that.' The second row looks at him, and at you, and writes down both.".
+    On discuss { Assert heardOut(prothero). }
+  }
+  Topic foe_him with prothero "Ask him what he would have done" answering q_foe when true {
+    Says "'Stayed at home,' says Idwal Prothero, and the hall stamps its feet for him. He bows to it, and then to you.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(nia, actor) by 1. }
+  }
+  Topic q_ground with prothero "Idwal Prothero has a question" when addressed(prothero, actor) and spokeOn(actor, on_ground) once {
+    Says "Idwal Prothero stands up, and points at the second row. 'Would you send one of these in there?' he says.".
+  }
+  Topic ground_yes with prothero "Say that you would" answering q_ground when true {
+    Says "'Which?' says Idwal Prothero. Every hand in the second row goes up, and he looks at them, and sits down.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(nia, actor) by 1. }
+  }
+  Topic ground_no with prothero "Say that you would not" answering q_ground when true {
+    Says "'Then tell them again,' says Idwal Prothero, 'because they have stopped writing and started packing.' You tell them again.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(prothero, actor) by 1. }
+  }
+  Topic ground_him with prothero "Say that he should go in front" answering q_ground when true {
+    Says "The hall stamps its feet until the lamp shakes. 'I have a weak chest,' says Idwal Prothero, and sits down.".
+    On discuss { Assert heardOut(prothero). }
+  }
+  Topic q_deed with prothero "Idwal Prothero has a question" when addressed(prothero, actor) and spokeOn(actor, on_deed) once {
+    Says "Idwal Prothero stands up in the front row. 'Did anybody there ask you to?' he says.".
+  }
+  Topic deed_unasked with prothero "Say that nobody did" answering q_deed when true {
+    Says "'Nobody ever does,' says Idwal Prothero. 'They stand about and hope.' He tells the second row to write that down.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(prothero, actor) by 1. }
+  }
+  Topic deed_asked with prothero "Say that they did, in the end" answering q_deed when true {
+    Says "'How long was that?' says Idwal Prothero, with his pen up. He wants it in hours, and you give it to him in hours.".
+    On discuss { Assert heardOut(prothero). }
+  }
+  Topic q_road with prothero "Idwal Prothero has a question" when addressed(prothero, actor) and spokeOn(actor, on_road) once {
+    Says "Idwal Prothero stands up in the front row. 'What can you tell us,' he says, 'that a carter could not?'".
+  }
+  Topic road_nothing with prothero "Say that he should ask a carter" answering q_road when true {
+    Says "'I have said so for eleven years,' says Idwal Prothero, and looks at Morfudd Vaughan. She writes down: a carter.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(prothero, actor) by 1. }
+  }
+  Topic road_unasked with prothero "Say that no carter was asked" answering q_road when true {
+    Says "The hall stamps its feet. 'One will be,' says Morfudd Vaughan, writing, and Idwal Prothero sits down.".
+    On discuss { Assert heardOut(prothero). Increase standingWith(vaughan, actor) by 1. }
+  }
+
+  // ── Afterwards ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Rule key_given heard near vaughan when heardOut(prothero) and cameAsAsked(party, mages_college) and not keepsRoom(party, guest) once
+    says "'The room over the door is yours, for as long as you want it,' says Morfudd Vaughan, and gives you the key." { Assert keepsRoom(party, guest). }
+  // Nia goes down first, and waits where he is not.
+  Relation waitsBelow(group). Relation caughtYou(group).
+  Rule nia_goes when heardOut(prothero) and not waitsBelow(nia) { Assert waitsBelow(nia). Assert at(nia, towerfoot). }
+  Rule nia_asks when waitsBelow(nia) and at(nia, towerfoot) and at(party, towerfoot) and not caughtYou(nia) {
+    Assert caughtYou(nia). Assert addressed(nia, party). Assert acquainted(nia, party).
+  }
+  Rule nia_back when caughtYou(nia) and not asks(nia, party) and dark() and at(nia, towerfoot) and not at(party, towerfoot) { Assert at(nia, hall). }
+  Topic q_nia with nia "Nia has a question" when addressed(nia, actor) and waitsBelow(nia) once {
+    Says "'Did you leave anything out?' says Nia, at the foot of the stair. 'Everybody who comes here does, and Doctor Prothero never asks it.'".
+  }
+  Topic nia_yes with nia "Tell her that you did" answering q_nia when true {
+    Says "She holds her pen over the page, and then puts it away. 'I will not ask what,' says Nia. 'I wanted to know if you would say so.'".
+    On discuss { Increase standingWith(nia, actor) by 1. }
+  }
+  Topic nia_no with nia "Tell her that you did not" answering q_nia when true {
+    Says "'The last one said that too,' says Nia, and writes it down all the same.".
+  }
+
+  Objective lecture_give when answered(said_yes) until cameAsAsked(party, mages_college) toward vaughan by hall "Give your lecture at the College, by daylight: Morfudd Vaughan has the hall.".
+  Goal false.
+}

@@ -23,7 +23,7 @@
       "exclude": ["drover"],
       "provinces": ["longman", "tolleth", "tessary", "skerrow", "strewnfield"],
       "towns": 0,
-      "standing": ["arcology", "bound-howe"],
+      "standing": ["arcology", "bound-howe", "college-rider"],
       "fix": { "undertown": { "store": "rats", "yard": "dead", "pit": "spiders" } },
       "facts": {
         "polity": "the Rì's southern march, kept for the Rì by a reeve at Porthalen",

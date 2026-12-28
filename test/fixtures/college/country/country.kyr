@@ -1,0 +1,33 @@
+Module country "A town with an inn, and Dun Rìerdan a day up the road" {
+  // What a drawn world gives the messenger and the College (test/college.test.ts), and no more: an inn that lets a bed,
+  // a room of one's own over it, the road the messenger comes in by, foes to be known for, an old place, and a city.
+  Place land "the country" is region within imbar.
+  Place town "Ashby" is settlement within land.
+  Place lane "the lane" is room within town outdoors.
+  Place taproom "the taproom" is room within town indoors.
+  Place loft "the loft" is room within town indoors.
+  Place road "the north march" is region within land outdoors.
+  Place fold "the fold" is region within land outdoors.
+  Place mine "the old mine" is site within land.
+  Place adit "the adit" is room within mine.
+  Passage inn_door "the inn door" is door between lane and taproom.
+  Passage loft_stair "the loft stair" is steps between taproom and loft.
+  Passage fold_lane "the fold lane" is path between lane and fold.
+  Passage mine_track "the mine track" is path between fold and adit.
+  Passage north_road "the north road" is road between lane and road taking 60 minutes.
+  Passage city_road "the city road" is road between road and green taking 60 minutes.
+  Initially Assert peril(mine).
+  Company party "You" of 1 at lane.
+  Initially Set quantity(party, gold) to 100. Initially Set quantity(party, rations) to 20.
+  Person wat "Wat" at taproom { Role "the innkeeper". Ancestry human. Peaceable. }
+  Entity bed: service "a bed". Initially Assert offers(wat, bed). Initially Assert serviceOf(bed, lodging).
+  Initially Set fee(bed) to 2.
+  Person rat "a rat" at fold { Role "a rat". Species rat. Level 1. }
+  Person bear "a brown bear" at fold { Role "a bear". Species bear. Level 4. }
+  // Dun Rìerdan, as a drawn country has it (test/dun-rierdan.test.ts holds the drawn one).
+  Place city "Dun Rìerdan" is settlement within land.
+  Place green "the bell square" is room within city outdoors.
+  Place tower "the Tower of Doors" is building within city.
+  Initially Assert seatOf(dun_ri, city).
+  Goal false.
+}

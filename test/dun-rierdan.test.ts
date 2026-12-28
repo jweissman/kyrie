@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
-import { ModuleWriter } from 'kyr-lang';
+import { Earned, ModuleWriter } from 'kyr-lang';
+import { Journey } from '../src/session/journey';
 import { PlaySession } from '../src/session/play-session';
+import { Pursuit } from '../src/session/pursuit';
 import { Countries } from '../src/world/countries';
 import { Foundings } from '../src/world/founding';
 import { Frontier } from '../src/world/frontier';
@@ -79,6 +81,10 @@ describe('Dun Rìerdan, the City of Seven Towers', () => {
       expect(world().one('at', 'x0ym1theemptyseat__herald')).toBe('x0ym1__s1_green');
       expect(world().related('seatOf', 'tower_of_the_ri').map(r => r.args[1])).toEqual(['x0ym1theemptyseat__ri_tower']);
       expect(world().test(ModuleWriter.call('within', 'x0ym1theemptyseat__oath_hall', 'x0ym1__s1'))).toBe(true);
+      // And the College in its tower, with the messenger who speaks for it in the first country (OR-12577).
+      expect(s.campaign.installed).toEqual(expect.arrayContaining(['rider', 'x0ym1college']));
+      expect(Seats.place(world(), 'mages_college')).toBe('x0ym1college__towerfoot');
+      expect(Seats.cell(world(), 'x0ym1college__hall')).toEqual([0, -1]);
       // In the city's country it points to the city; in the city it is still.
       expect(Seats.line(world(), 'dun_rierdan_waystone', 'x0ym1__edge_south'))
         .toBe(`It points toward ${City.name}, in this country.`);
@@ -87,4 +93,19 @@ describe('Dun Rìerdan, the City of Seven Towers', () => {
         .toBe(`It points north, toward ${City.name}.`);
     }
   }, 240000);
+  // The aim that leads to the march and the aim that leads to the hall are of two countries, and one errand: a page
+  // led along the first goes on to the second in the act that draws the city's country (Pursuit.ledOn).
+  it('is where the College\'s lecturer is led, over the march and on to its hall', async () => {
+    const { s, frontier } = await City.world('a1'), rider = 'rider__rider';
+    s.extend(frontier);
+    // The country's map had, as a company of the fifth level has it: before that no aim is held past the first hex.
+    Earned.grant(s.campaign);
+    s.campaign.commitWorld(s.campaign.world.apply([['sentTo', rider, 'party'], ['calledOn', rider, 'party'],
+      ['replied', rider, 'said_yes'], ['errandDone', rider]].map(([name, ...args]) =>
+      ({ kind: 'assert' as const, call: ModuleWriter.call(name!, ...args) }))));
+    Pursuit.follow(s.campaign, 'rider__lecture_go');
+    await Journey.of(s, false).play('>region__edge_north');
+    expect(s.campaign.installed).toContain('x0ym1college');
+    expect(s.campaign.tickState.current.following?.id).toBe('x0ym1college__lecture_give');
+  }, 120000);
 });

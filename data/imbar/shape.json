@@ -71,7 +71,8 @@
       "identity": "dun_ri",
       "name": "Dun Rìerdan",
       "goings": [
-        "empty-seat"
+        "empty-seat",
+        "college"
       ],
       "where": {
         "north": [

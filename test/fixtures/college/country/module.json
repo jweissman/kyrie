@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "source": "country.kyr",
+  "rules": ["world", "bonds"],
+  "globals": ["party"],
+  "canon": ["imbar", "dun_ri"],
+  "exports": { "party": "party", "road": "road", "city": "city", "green": "green", "tower": "tower" }
+}

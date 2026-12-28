@@ -63,6 +63,7 @@
     "guild_hall": "guild_hall",
     "herald": "herald",
     "guildkeeper": "guildkeeper",
-    "entry": "square"
+    "entry": "square",
+    "doors_tower": "doors_tower"
   }
 }
