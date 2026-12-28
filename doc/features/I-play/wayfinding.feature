@@ -490,3 +490,24 @@ Feature: Wayfinding and bearings
       (OR-12961). One reckoning of what is a town's own, read by both | cold14-1228's drawn pages, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game
+
+  @OR-13010 @P1 @defect
+  Scenario: A company whose one climber has fallen below a chain can still climb back
+    Wanted: A way once climbed can be climbed again: a warrior whose one climber had fallen below a chain had no way up it, and nowhere to rest until the climber came round
+    Spec: test/small/rope-way.test.ts
+    In: a shaft that wants climbing or a rope
+    Test: once climbed is climbed again with the means of it gone, and by nobody who has not climbed it
+    Status: closed (28 Dec, join-1229): a way once climbed is climbed again by the same company, whoever has fallen since (passages.kyr's climbed); a warrior shut below the chain, her climber fallen and nowhere to rest, plays on and walks home
+    When: M22-beta, Game
+
+  @OR-13011 @P2 @requirement
+  Scenario: Whoever lies senseless with their wounds bound comes round after some hours
+    Wanted: The SRD's stable creature comes round after one to four hours with one hit point; here nobody does but at a rest, so that a company on a level with nowhere to rest carries its fallen to the end of it
+    Status: open (28 Dec)
+    When: gamma, Game
+
+  @OR-13012 @P3 @requirement
+  Scenario: Anybody may try a climb, by a check, with a fall to pay for it
+    Wanted: A way that asks for climbing is shut to a company without a climber or a rope; the SRD lets anybody try it by a Strength check, and fall
+    Status: open (28 Dec)
+    When: gamma, Game

@@ -44,6 +44,20 @@ describe('a shaft that wants climbing or a rope', () => {
       expect(t.where()).toBe('t__rim');
     }
   });
+  // OR-13010: down a chain by the one of them who climbed, who fell there, a warrior stood in three rooms of a choir with
+  // no way up it and nowhere to rest until her climber came round.
+  it('once climbed is climbed again with the means of it gone, and by nobody who has not climbed it', async () => {
+    const t = await start(well(' needing climbing or rope', coil));
+    await take(t);
+    await t.perform('put_item(t__coil)');
+    expect(down(t).blocked).toBe('You would need climbing or a coil of rope.');
+    await take(t);
+    await t.perform('go(t__drop,t__foot)');
+    await t.perform('put_item(t__coil)');
+    expect(t.screen.exits.map(e => e.blocked)).toEqual([undefined]);
+    await t.perform('go(t__drop,t__rim)');
+    expect(t.where()).toBe('t__rim');
+  });
   it('wants the rope itself where a rope is all that will do: a ladder does not reach', async () => {
     const t = await start(well(' needing rope', ladder));
     await take(t);
