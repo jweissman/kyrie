@@ -68,7 +68,9 @@ export class Marks {
     if (c.note?.split(' · ').includes(ChoiceList.unexamined)) {
       marks.push({ kind: 'unlooked', said: 'Not looked at closely yet.' });
     }
-    if (exit?.warded && c.command) { marks.push({ ...this.ward, signs: [...exit.signs ?? [], this.company(here.screen)] }); }
+    if (exit?.warded && c.command) {
+      marks.push({ ...this.ward, signs: [...exit.signs ?? [], this.company(here.screen)] });
+    }
     else if (exit && c.command && exit.lurks) { marks.push({ kind: 'lurks', said: 'Something lies in wait in there.' }); }
     else if (exit && c.command && this.heard(exit)) { marks.push(this.met(act?.reckoned)); }
     const warned = this.warned(c, s, here);
