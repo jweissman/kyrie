@@ -1,0 +1,40 @@
+// What the Bear Left, played by the labels a player sees: one walk to each ending (specs/walks.json).
+Module bearsrind_first "What the Bear Left, the walks" {
+  Spec named "Who Has the Nose: Tam named, the share left, Sourlow's wheels burned openly" seed bearsrind from named {
+    Expect reached(e_named).
+    Expect bearFed(party) and taintGone(party) and afferyNames(party).
+    Expect told "whose nose chose it".
+  }
+  Spec share "The Bear's Share: the sow is fed, Affery keeps her secret" seed bearsrind from share {
+    Expect reached(e_share).
+    Expect not afferyNames(party).
+  }
+  Spec burned "Forty Wheels, Quietly: Sourlow's make burned by night" seed bearsrind from burned {
+    Expect reached(e_burned).
+    Expect dairWronged(party).
+  }
+  Spec best "A Good Wheel Spent: the sow shows which wheels are bad" seed bearsrind from best {
+    Expect reached(e_best).
+    Expect gaveBest(party) and knows(party, taint_known).
+  }
+  Spec smoke "Smoke: the sow driven out, the cub with her" seed bearsrind from smoke {
+    Expect reached(e_smoke).
+    Expect bearDriven(party).
+  }
+  Spec kill "What the Bear Left: Joss shoots the sow" seed s1 from kill {
+    Expect reached(e_rug).
+    Expect bearDead(party).
+  }
+  Spec thin "A Thin Table: nothing done about the bear" seed bearsrind from thin {
+    Expect reached(e_thin).
+    Expect taintGone(party) and not bearFed(party).
+  }
+  Spec pink "The Pink Rind: noon comes on the third day" seed bearsrind from pink {
+    Expect reached(e_pink).
+    Expect told "struck from the list".
+  }
+  Spec cub "The Cub in the Stable: Tam takes what the shot left" seed s1 from cub {
+    Expect reached(e_cub).
+    Expect bearDead(party) and cubTaken(party).
+  }
+}
