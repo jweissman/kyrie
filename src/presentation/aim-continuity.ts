@@ -78,7 +78,7 @@ export class AimContinuity {
     const cands = at.cands.filter(c => !c.held), grave = AimAnswer.grave;
     const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...AimCare.bed(campaign, screen, cands, { grave }) })
       : undefined;
-    if (care?.step) { return AimAnswer.interim(at.acts, care.step, care.said); }
+    if (care?.step) { return AimAnswer.needed(AimAnswer.interim(at.acts, care.step, care.said)); }
     const on = SnareRound.led(this.homeward(campaign, screen, at, at.acts),
       SnareRound.past(screen, at.cands, grave, Guarded.hostile.bind(Guarded, campaign)));
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), recall = CompanyRecall.of(campaign);
