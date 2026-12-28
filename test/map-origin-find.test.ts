@@ -4,6 +4,9 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Journey } from '../src/session/journey';
 import { PlayerView } from '../src/presentation/player-view';
 import { ScreenModel } from '../src/ui/screen-model';
+import { EngineHost } from '../web/engine/engine-host';
+import { RowLit } from '../src/frame/row-lit';
+import type { Frame } from '../src/creation/protocol';
 import { Played } from './support/played';
 
 // What the dead man's map marked, found, is said and seen through: the cross on the map had given a box the catalog
@@ -23,5 +26,18 @@ describe('the dead man\'s map, its cross dug', () => {
     const told = [...(event.perceptions ?? []).map(p => p.text), event.response ?? ''].join(' ');
     expect(told).toMatch(/a fold of paper: the drover's mark/);
     expect(xp()).toBeGreaterThan(before);
+  }, 120000);
+  // The box lay dug up at the company's feet, under "Time" beside a wait of an hour, and the page asked for somebody
+  // to come to a fight that was not there (impatient-presser-v3-9, P12 and P94; OR-12677).
+  it('leads to the box once it is dug up, before any help is asked for', async () => {
+    const host = new EngineHost(() => undefined);
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'map',
+      party: [{ name: 'Leofric', raceId: 'human', classId: 'warrior' }] });
+    await host.handle({ kind: 'travel', destination: 'region__s1_wood_stones' });
+    const page = await host.handle({ kind: 'perform', command: 'search(region__s1_wood_stones)' }) as Frame;
+    const place = page.question!.place!, row = place.rows.find(r => r.id === place.lit)!;
+    expect(row.command).toStartWith('take_item(origin__cache,');
+    expect(RowLit.bears(place, row, 'undertaking')).toBe(true);
+    expect(JSON.stringify(page.question!.told)).not.toContain('beyond you alone');
   }, 120000);
 });

@@ -1805,3 +1805,16 @@ Feature: Rows, lenses and the frame
     Status: closed (28 Dec, join-1229): the side panel's row pressed by the hand keeps no focus, so that Enter takes the
       lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it
     When: M22-beta, Game
+
+  @OR-12677 @P1 @defect
+  Scenario: What the aim waits on, once it lies at the company's feet, leads the page before any help is asked for
+    Wanted: The box that the dead man's map had marked was dug up, and lay only under "Time" beside a wait of an hour;
+      the page said "Your aim's fight is beyond you alone: ask Emeny Crane", and no fight was there |
+      impatient-presser-v3-9, P12 and P94, 28 December
+    Spec: test/map-origin-find.test.ts
+    In: the dead man's map, its cross dug
+    Test: leads to the box once it is dug up, before any help is asked for
+    Status: closed (28 Dec, join-1229): what the aim waits on, done here at no danger, comes before help, unless a band
+      or a keeper stands in the way, so that the box dug up leads the page in gold and no fight is spoken of; and such an
+      act gives its place among the four to nothing (RestingPage.stays), where the way to the town had put it under Time
+    When: M22-beta, Game
