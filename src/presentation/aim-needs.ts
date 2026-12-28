@@ -15,6 +15,7 @@ import { AimShutNow } from './aim-shut-now';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
+import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
@@ -24,7 +25,6 @@ import { LightSought } from './light-sought';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
-import { WayPast } from './way-past';
 import type { Recourse } from '../process';
 
 // What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
@@ -88,7 +88,7 @@ export class AimNeeds {
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
     const told = { ...AimInstead.said(c, said), stop: { said, held: true, hands: 'asked' as const },
-      ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
+      ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => Homeward.led(c.campaign, c.at)) };
     // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
     const way = AimMeanwhile.to(c, help.hand);

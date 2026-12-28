@@ -89,7 +89,7 @@ export class EngineWordFamilies {
     ['src/presentation/choice-price.ts', /endsWith\(fee\)/, 'shaping'],
     ['src/presentation/choice-wording.ts', / to \(\.\+\?\)\) to /, 'shaping'],
     ['src/presentation/choice-words.ts', /\(on\|for\|to/, 'shaping'],
-    ['src/presentation/company-bed.ts', /travel:/, 'requests'],
+    ['src/presentation/homeward.ts', /travel:/, 'requests'],
     ['src/presentation/company-knowledge.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/process/lights.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/campaign/role-requirements.ts', /ModuleParser\.predicate/, 'world-query'],

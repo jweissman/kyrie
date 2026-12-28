@@ -1,15 +1,15 @@
 import { EntityIndex, ObservationText } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
-import { CompanyBed } from '../../src/presentation/company-bed';
 import { Guarded } from '../../src/presentation/guarded';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { VisitedPlaces } from '../../src/presentation/visited-places';
 import type { Glance } from '../../src/presentation/glance-types';
+import { Knowing } from '../../src/presentation/knowing';
 
 // What the banner claims of the world, held to the world's one answer for it (OR-10190, OR-10191; the impatient
 // presser's first run, impatient-presser-v3-1), a walked check (ToldContract) and a spec's alike:
 // - the care: never "no way to a bed or a healer is known from here" where someone here gives a dressing or a bed
-//   (CompanyBed.here; P72: the shrine's priestess sold both, under Trade);
+//   (Knowing.caring; P72: the shrine's priestess sold both, under Trade);
 // - the seasoning: never "what is left of <a site> lies past … more hands, or more seasoning, first" (or a night under
 //   a roof, for a level earned: AimGrown.first) where no room of it left to go to lies past dwellers the company
 //   reckons could end it (Guarded.dreaded, the rows' own reckoning; P72-P79: said at the shrine of goblins the rows
@@ -26,7 +26,7 @@ export class BannerClaims {
   }
   private static cared(campaign: Campaign): string[] {
     const name = (id: string) => ObservationText.label(campaign.world, id).split(', ')[0]!;
-    return CompanyBed.here(campaign).map(h => `said no bed or healer is known, where ${name(h.who)} here gives ${
+    return Knowing.caring(campaign).map(h => `said no bed or healer is known, where ${name(h.who)} here gives ${
       ObservationText.label(campaign.world, h.service)}`);
   }
   private static seasoned(campaign: Campaign, said: string): string[] {
