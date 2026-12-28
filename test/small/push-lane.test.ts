@@ -68,6 +68,11 @@ describe('what runs when', () => {
       expect(workflow(name)).toContain('uses: ./.github/workflows/lanes.yml');
     }
   });
+  it('runs some specs by name in one job of their own, and no lane beside them', () => {
+    const asked = workflow('on-demand');
+    expect(asked).toContain("if: ${{ inputs.run == 'specs' }}");
+    expect(asked).toContain('fromJSON(\'["watched", "loops", "specs"]\')');
+  });
 });
 describe('the nightly contact sheets', () => {
   it('draws the key pages at a large desk\'s size too', () => {
