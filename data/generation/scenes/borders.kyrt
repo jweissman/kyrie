@@ -32,7 +32,7 @@
 // it went ({key}, {!when}: not the other ways' words) before it says its own part, and whoever hears it keeps the
 // company a bed that night for the tale (onTheHouse, OR-234); where its notice {notice} hangs at {place}, it comes
 // down. `home` that telling as an aim ({!aim}), in the town a life begins in: one of a country, by whichever way it
-// went ({!untold}: none of its tellings told yet), to whoever hears it {who}.
+// went ({!told}: one of its tellings told), to whoever hears it {who}.
 --- back
   Topic {topic} with {who} {!title} when stale({id}){!when} once only {
     Says {!says}.
@@ -43,7 +43,7 @@
 --- back
   }
 --- home
-  Objective {id}_back_{sid}_aim when stale({id}){!untold} toward {who} by {place} {!aim}.
+  Objective {id}_back_{sid}_aim when stale({id}) until {!told} toward {who} by {place} {!aim}.
 // A border's notice is made as a value (RegionBorders.notice, OR-8067); `after` the notice {notice} still hanging
 // once the country is seen through ({!when}, by which way: {key}), talked of as old news until it comes down.
 --- after
