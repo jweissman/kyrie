@@ -505,7 +505,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
       prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
       in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
-    Status: open (28 Dec): the deep's doors are among the fallen stones in the woods, five or more places from the green
+    Spec: test/small/village-crypt.test.ts, test/small/village.test.ts
+    In: the crypt under the village's church
+    Test: has another foe, another prize and other silver in each of the four countries the site hands out; and gives up
+      its prize and more silver than one can carry well
+    Status: closed (28 Dec, crypt-1231): the priest calls to whoever comes on the green, and the aim he gives is taken up
+      before the errand a life came on; the dead man's map, the lost sister and the wager lead to the founder's vault,
+      and the brothers' errand through it. One foe, one prize and one lot of silver are drawn for each country, each from
+      a table of village.kyrt
     When: M22-beta, World
 
   @OR-13291 @P1 @requirement
