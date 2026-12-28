@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { RowDepth } from '../../src/frame/row-depth';
 import { SceneTold, type ToldPart } from '../../src/frame/scene-told';
 import { FightBegun } from '../../src/presentation/fight-begun';
 import { Glance } from '../../src/presentation/glance';
-import { QuietPeople } from '../../src/presentation/quiet-people';
 import { AlikeLines } from '../../src/alike-lines';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -50,12 +50,20 @@ describe('a page says a thing once', () => {
     expect(need(['The yard is quiet.'], 'Weary', rest)).toEqual([rest]);
     expect(need(['The yard is quiet.'], 'Weary')).toEqual(['Weary.']);
   });
-  it('never says of somebody who speaks on it that they have nothing to say', async () => {
-    const t = await start(), quiet = (...said: string[]) => [...QuietPeople.of(t.screen, new Set(),
-      said.map(text => ({ text })))];
-    expect(quiet('Bask is asleep.')).toEqual(['t__bask']);
-    expect(quiet('‘Dear,’ says Bask.')).toEqual([]);
-    expect(quiet('Bask calls you over.')).toEqual([]);
+  it('never says of somebody who has just spoken that they have nothing to say', async () => {
+    const t = await Tiny.start(yard.replace('Goal false.', `
+  Relation heardOut(group).
+  Rule bask_speaks heard near bask when watch(clock) >= 1 and not heardOut(bask) says "'Dear,' says Bask." {
+    Assert heardOut(bask).
+  }
+  Goal false.`), { horizon: ['probing', 'inhabitants'] });
+    const g = Glanced.of(t.session), said: [boolean, boolean][] = [];
+    for (let n = 0; n < 3; n++) {
+      const told = JSON.stringify([g.leaf.presence, g.leaf.roll]);
+      said.push([/nothing to say to you now/.test(told), t.campaign.world.related('t__heardOut').length > 0]);
+      await g.perform('wait');
+    }
+    expect(said).toEqual([[true, false], [false, true], [true, true]]);
   });
   it('opens a fight on a line once, whichever stop it ends on', () => {
     expect(FightBegun.once(['The cantor comes at you.', 'It goes the wrong way. The cantor comes at you!']))

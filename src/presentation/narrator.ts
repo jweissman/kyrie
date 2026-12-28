@@ -127,8 +127,8 @@ export class Narrator {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];
-    const quiet = QuietPeople.of(screen, Spent.here(campaign, screen.elapsed), exchange?.lines),
-      who = told?.feedback.lit ? this.presence(screen, undefined, quiet).roll : undefined;
+    const quiet = QuietPeople.of(screen, Spent.here(campaign, screen.elapsed)), lately = this.lately(campaign, told),
+      who = told?.feedback.lit ? this.presence(screen, undefined, quiet, lately).roll : undefined;
     const echoed = new Set(LitPlace.told(GlanceLines.lighting(campaign, screen, told, who), exchange).map(l => l.text));
     // Nor is what it told again by another name, now that what it taught names it (a doorway seen from a tower, known
     // then for the ruin it is).
@@ -158,7 +158,7 @@ export class Narrator {
     const gone = told?.moved ? FeedbackSights.gone(told.feedback, t => !placed.includes(t)
       && !screen.observed.some(o => FictionalTime.prose(o.text) === t) && !renamed.has(t)) : [];
     const familiar = this.familiar(campaign, screen, known && !!told?.moved);
-    const seen = this.presence(screen, this.fought(campaign, told), quiet), presence = seen.lines
+    const seen = this.presence(screen, this.fought(campaign, told), quiet, lately), presence = seen.lines
       .filter(p => !echoed.has(Narration.sentence(p)) && !placed.includes(p) && !familiar.has(p));
     // How long a warning will wait follows what was told, the warning first (play 9 read the wait before the warning).
     const wait = screen.warned && exchange ? WarningWait.said(screen.warned, screen) : undefined;
@@ -343,11 +343,19 @@ export class Narrator {
     if (!fell.size) { return new Set(); }
     return new Set(campaign.live.filter(a => a.members.some(m => fell.has(m))).map(a => a.id));
   }
+  // "When my leg mends, I go down with you," said by him, had "Nicol Rook has nothing to say to you now" with it.
+  private static lately(campaign: CampaignView, told?: Told): Set<string> {
+    return new Set((told?.event.perceptions ?? []).flatMap(p => {
+      const [id, bound] = p.id.split('@'), rule = CompanySenses.rule(campaign, id!);
+      return rule?.anchor === 'near' ? [bound ?? rule.place ?? ''] : [];
+    }));
+  }
   // The roll of who is here is said apart (roll), for a page that shows them by their likenesses instead: the page
   // had known it by its words ("… is here.", "Here are …": AR-05). quiet: whom no row of the place reaches, told of
-  // after the rest in words that promise no talk (QuietPeople).
-  private static presence(screen: Screen, fought = new Set<string>(), quiet: ReadonlySet<string> = new Set()):
-    { lines: string[]; roll?: string } {
+  // after the rest in words that promise no talk (QuietPeople). lately: whoever has just had a line of their own, and
+  // is not said to have nothing to say.
+  private static presence(screen: Screen, fought = new Set<string>(), quiet: ReadonlySet<string> = new Set(),
+    lately: ReadonlySet<string> = new Set()): { lines: string[]; roll?: string } {
     const lines: string[] = [], named: { id: string; who: string; short: string; many: boolean }[] = [];
     for (const t of [...screen.people.filter(p => !p.companion && !(p.state && fought.has(p.id))), ...screen.things]) {
       // Their own line said, someone is still said to be here unless it names them (the Grand Tour's X02: a line near
@@ -380,7 +388,7 @@ export class Narrator {
     // In the dark they are heard, not seen: by what they are, close by.
     if (screen.dark) { return { lines: Strangers.heard(screen.people).map(who => `In the dark you can hear ${who} close by.`) }; }
     const roll = [this.roll(named.filter(n => !quiet.has(n.id))),
-      QuietPeople.said(named.filter(n => quiet.has(n.id)), screen)].filter(Boolean).join(' ');
+      QuietPeople.said(named.filter(n => quiet.has(n.id) && !lately.has(n.id)), screen)].filter(Boolean).join(' ');
     if (roll) { lines.push(roll); }
     // How long whoever warns the company off will wait (the Banns at Hessel's friction 23: the rest of a watch, and
     // nothing on the page said so).
