@@ -154,7 +154,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   small and often; a red main is mended or reverted at once. `gh run watch --interval 60`, one at a time.
 - **Runs asked for are few** (the owner, 21 and 28 December): some twenty runners serve every branch at once. A builder
   asks for the push's own three jobs and no more (`gh workflow run ci.yml --ref <branch>`, two minutes, where this
-  machine's slots are taken); the lead asks On demand for one lane, once for a batch of branches.
+  machine's slots are taken), or for some specs by name in one job (On demand's `specs`); the lead asks On demand for one
+  lane, once for a batch of branches.
 - **Helpers and machine load** (the owner, 26 December; DR-476, DR-343): four or five helpers most of the time, one or
   two building what lands next, the rest derisking what comes after; the lead alone lands. Every heavy run goes
   through `scripts/machine/heavy.sh` (three 5 GB slots). No edits in a tree while its suite runs; no poll loops; never
