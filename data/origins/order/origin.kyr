@@ -67,7 +67,7 @@ Module origin "The brothers' errand" {
   // Known, and not yet set down there: a clue to what is cut at the place, which is still to be gone to.
   Objective errand_known when not expects(priest, party) and not copied(party) and not setDown(party) and not writingRead(party) and (knows(party, history) or knows(party, fate)) toward delving "You know now what the old writing at {delving} should say. The brothers asked for it copied where it is cut: go there, and set it down.".
   // Read there, it is copied there: "go there" had been said to a company standing at the stone it had just read.
-  Objective errand_read when not expects(priest, party) and not copied(party) and not setDown(party) and writingRead(party) toward delving "You have read the old writing at {delving}. The brothers asked for it copied where it is cut: set it down there, before you go on.".
-  Objective errand_home when not copied(party) and setDown(party) toward priest "You have read and set down the old writing at {delving}. {priest} at {homename} should see it.".
+  Objective errand_read when not expects(priest, party) and not copied(party) and not setDown(party) and writingRead(party) toward delving "Copy the old writing at {delving} where it is cut, as the brothers asked, before you go on.".
+  Objective errand_home when not copied(party) and setDown(party) toward priest "Show {priest} at {homename} your copy of the old writing at {delving}.".
   Goal copied(party).
 }
