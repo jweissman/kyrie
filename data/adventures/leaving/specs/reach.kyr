@@ -1,9 +1,9 @@
 // Moved from test/reach-leaving.test.ts (OR-7495): a whole spec file on the push lane, into the adventure's own specs. The
 // company set down where the old spec set it (Put, its Placed.at), the war given where it says (Given).
 Module leaving_reach "The Leaving Supper, under the count" {
-  Spec weir_coin "the reversed nail in the eel-smokehouse plank gives up the count's coin" seed "reach-leaving" {
+  Spec weir_coin "the lowest plank of the eel-smokehouse gives up the count's coin" seed "reach-leaving" {
     Put party at weir.
-    Play "Pull the reversed nail from the eel-smokehouse plank".
+    Play "Look behind the lowest plank of the eel-smokehouse".
     Expect leaCoinFound(party).
   }
 

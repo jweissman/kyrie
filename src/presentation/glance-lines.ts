@@ -367,10 +367,11 @@ export class GlanceLines {
     return { text: warned ? looks : `${called}${what}. ${looks}` };
   }
   // Those just named by their kind are not called it again: "The centipedes are here, each a long, many-legged
-  // centipede" says long and many-legged (OR-12611).
+  // centipede" says long and many-legged (OR-12611), and "each a beetle as big as a hand", as big as a hand.
   private static unnamed(like: string, kind?: string): string {
     const [, words] = new RegExp(`^an? ((?:[\\w-]+, )+[\\w-]+) ${kind}\\.$`, 'i').exec(like) ?? [];
-    return words ? `${words.replace(/, ([\w-]+)$/, ' and $1')}.` : like;
+    const [, after] = new RegExp(`^an? ${kind} ((?:as|with|like|in|of|the size) .+)$`, 'i').exec(like) ?? [];
+    return words ? `${words.replace(/, ([\w-]+)$/, ' and $1')}.` : after ?? like;
   }
   // A sentence's first clause, whole: a comma between the words before its noun does not end it. "The forgotten
   // centipedes are here, each a long." had cut "A long, many-legged centipede" at its first comma, and "Each is a

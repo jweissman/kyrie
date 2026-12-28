@@ -73,7 +73,7 @@ export class CombatPresenter {
       case 'none': return `${about}${what}.`;
       case 'handed': return `${target} has ${this.thing(what)} now.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
-      case 'taken': return `${target} takes ${what}.`;
+      case 'taken': return `${target} takes ${this.thing(what)}.`;
       case 'one': return `${target} takes ${this.named(what)}.`;
       default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
     }
@@ -102,9 +102,10 @@ export class CombatPresenter {
     const said = what.toLowerCase();
     return Counted.several(said) ? said : Words.article(said);
   }
-  // A thing handed over, by its name's own article or owner, or an article given it.
+  // A thing handed over, by its name's own article or owner, or an article given it; an article that opens a name is
+  // small within a line ("You take An Aenean counting-coin.").
   private static thing(what: string): string {
-    return this.owned.test(what) ? what : this.named(what);
+    return !this.owned.test(what) ? this.named(what) : what.replace(/^(?:An?|The|Your) /, said => said.toLowerCase());
   }
   // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
@@ -128,7 +129,7 @@ export class CombatPresenter {
     const what = event.detail ?? '';
     if (this.gotten(event) === 'handed') { return { who: target, what: this.thing(what) }; }
     if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
-    if (this.taken(event)) { return { who: target, what }; }
+    if (this.taken(event)) { return { who: target, what: this.thing(what) }; }
     if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: this.named(what) }; }
     return { who: target, what: this.counted(event) };
   }
@@ -225,6 +226,14 @@ export class CombatPresenter {
     return by ? `${actor} turns on ${by}, and the ${blow} it was gathering is lost.`
       : `${actor} loses the ${blow} ${actor === SecondPerson.mark ? 'you were' : 'it was'} gathering.`;
   }
+  // An act that only readies its own holder's next is told by what it sets going: "gathers to charge", not "uses
+  // Prepare Charge" before it.
+  private static untold(id: string): boolean {
+    if (['melee', 'ranged'].includes(id)) { return true; }
+    const effects = Content.ability(id)?.effects ?? [];
+    return effects.length > 0 && effects.every(e => e.kind === 'apply' && e.target === 'self'
+      && !!Conditions.exact(Conditions.resolve(e.status))?.compel && !!this.told(e.status, 'begins'));
+  }
   // What a turn is lost to, and for how long yet.
   private static lostTo({ held, left }: { held?: string; left?: number }): string {
     if (!held) { return ''; }
@@ -248,7 +257,7 @@ export class CombatPresenter {
         const ability = Content.ability(event.command.ability)?.name ?? event.command.ability;
         if (event.source?.kind === 'trap') { return `${event.source.name ?? ability} triggers.`; }
         // A blow is told by its hit or miss, not as "uses Melee Attack" before it (register M19-121).
-        if (['melee', 'ranged'].includes(event.command.ability) && !event.source) { return ''; }
+        if (!event.source && this.untold(event.command.ability)) { return ''; }
         const carried = event.source?.kind === 'item' && ItemCatalog.carried(event.command.ability);
         return `${name} uses ${carried ? ItemNames.called(event.source!.name ?? ability)
           : event.source?.kind === 'item' ? event.source.name ?? ability : ability}.`;

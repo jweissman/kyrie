@@ -29,7 +29,7 @@ Module growing_room "A room that grows" {
   Item glass_linen "a roll of linen, warm from the glass" is bandages at third.
 
   Entity glass_seen: fact "A room of glass lies in {field}, down the last field.".
-  Entity grew_first: fact "The glass room has grown a room at its back.".
+  Entity grew_first: fact "The glass room has one more room at its back than it had.".
   Entity grew_second: fact "The glass room has grown a second room.".
   Entity grew_third: fact "The glass room has grown a cellar under its floor.".
   Entity grew_through: fact "The glass room's cellar has broken through to the way down.".

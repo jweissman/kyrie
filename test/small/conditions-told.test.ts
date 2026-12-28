@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import voiced from '../../data/voice/conditions.json';
 import { Canon } from '../../src/canon/canon';
 import { CombatPresenter } from '../../src/presentation/combat-presenter';
+import type { CombatEvent } from '../../src/model';
 import { ClauseLoad } from '../../src/presentation/clause-load';
 
 // A condition's beginning and ending told as what happens, never as the mechanic's name and duration (the cold
@@ -26,6 +27,14 @@ describe('a condition told', () => {
     const unsaid = Object.keys(Canon.conditions).flatMap(id => (['begins', 'ends'] as const)
       .filter(when => !CombatPresenter.told(id, when)).map(when => `${id} ${when}`));
     expect(unsaid).toEqual([]);
+  });
+  // "The pseudodragon uses Prepare Charge. The pseudodragon gathers to charge." (two readers, 28 December)
+  it('alone tells an act that only readies the next, and an act that does more is told by its name', () => {
+    const state = { combatants: [{ id: 'boar', name: 'The boar' }] } as never;
+    const uses = (ability: string) => CombatPresenter.format({ type: 'action', turn: 1,
+      command: { actor: 'boar', ability, target: 'boar' } } as unknown as CombatEvent, state);
+    expect(uses('prepare_charge')).toBe('');
+    expect(uses('charge')).toBe('The boar uses Charge.');
   });
   // Days in the coming on, it was first named on the character's own page (impatient-presser-v3-6, P127: OR-11592).
   it('names a sickness where it is caught, not when it is felt', () => {

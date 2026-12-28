@@ -5,6 +5,7 @@ import type { ToldLine } from './told-consequences';
 import { LastingTold } from './lasting-told';
 import { SecondPerson } from 'kyr-lang';
 import { Counted } from '../counted';
+import { Words } from './words';
 
 type Level = Extract<ActConsequence, { kind: 'level-ready' | 'level' }>;
 // What a command did to the company's bodies, told by the engine (BodyConsequences, OR-10210): a level earned, in the
@@ -22,13 +23,19 @@ export class ToldBodies {
   // party: the company's creatures, the player's first. ready: in the flow (a level earned, hit points moved).
   static of(party: readonly string[], left: readonly ActConsequence[]): { ready: ToldLine[]; updates: ToldLine[] } {
     const ready = left.flatMap((c): ToldLine[] => {
-      const text = this.flow(c, party);
-      return text ? [{ text: this.sentence(text), told: [c], folds: [] }] : [];
+      const alike = c.kind === 'level-ready' ? left.filter((x): x is Level => x.kind === c.kind && x.level === c.level) : [];
+      const text = alike.length < 2 ? this.flow(c, party) : alike[0] === c ? this.together(alike, party) : undefined;
+      return text ? [{ text: this.sentence(text), told: alike.length < 2 ? [c] : alike, folds: [] }] : [];
     });
     const moved = left.filter((c): c is Bodily => c.kind === 'experience' || c.kind === 'mana');
     const updates = moved.map(c => ({ text: this.sentence(this.said(c, this.you(party, c.who))), told: [c],
       folds: [], update: true as const }));
     return { ready, updates };
+  }
+  // Several with the same level earned at once, in one line: a company of four had been told it in four alike.
+  private static together(of: readonly Level[], party: readonly string[]): string {
+    return `${Words.listed(of.map(c => this.you(party, c.who) ? 'you' : c.name))} are ready for level ${of[0]!.level},`
+      + ' taken at the next sheltered rest';
   }
   private static flow(c: ActConsequence, party: readonly string[]): string | undefined {
     switch (c.kind) {

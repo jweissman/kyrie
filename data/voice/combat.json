@@ -56,7 +56,7 @@
         "side": "company"
       },
       "speech": true,
-      "text": "'That,' [say|says] {actor} through {their} teeth, 'is going to hurt in the morning.'"
+      "text": "'That,' [say|says] {actor}, teeth set, 'is going to hurt in the morning.'"
     },
     {
       "id": "hurt.kyr.proud.1",

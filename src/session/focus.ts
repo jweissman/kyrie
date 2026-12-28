@@ -112,6 +112,12 @@ export class Focusing {
     return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
       ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
+  // Whether one talked with has come along by it, with nothing more to be said to them: their talk had stood open after
+  // it on "Take your leave" alone, taken of somebody at the company's elbow. With more to say, it goes on.
+  private static joined(event: CampaignEvent, campaign: CampaignView, person: string): boolean {
+    return campaign.changed(event).changes.some(c => c.sign === '+' && c.name === 'travelsWith' && c.args[0] === person)
+      && !campaign.offered().some(op => op.speaker === person && !['talk_to', 'take_leave'].includes(op.schema ?? ''));
+  }
   private static turnedTo(person: string, elapsed: number, turned: string[]):
     { focus: Focus; conversation: Conversation } {
     return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
@@ -131,7 +137,8 @@ export class Focusing {
     if (focus.kind === 'opening') {
       return { focus: campaign.running ? { ...this.unarmed(focus), answered: true } : this.place };
     }
-    const ended = at.moved || at.fought || !campaign.running || schema === 'take_leave';
+    const ended = at.moved || at.fought || !campaign.running || schema === 'take_leave'
+      || (focus.kind === 'talk' && this.joined(event, campaign, focus.with));
     if (ended) { return { focus: this.place }; }
     const comer = this.comer(op, event, campaign);
     if (comer) {
