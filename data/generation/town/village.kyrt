@@ -36,7 +36,7 @@
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when true "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
-  Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. Behind him the wall has been broken in from the other side.".
+  Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
   Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
   Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
   Initially Assert leadsTo({t}_crypt_through, {w}).
