@@ -1,5 +1,6 @@
 import type { Offered, Runner, Said } from '../../src/cli/runner';
 import { RunnerOffer } from '../../src/cli/runner-offer';
+import { LeavesWalked } from './leaves-walked';
 import { TalkWay } from './talk-way';
 
 // An act found by its words as a player finds it: among what is offered, else under the talk of one of the people here
@@ -68,6 +69,10 @@ export class RunnerFind {
     return /^(.+)#talk$/.exec(o.id)?.[1] ?? /^talk_to\((.+)\)$/.exec(RunnerOffer.act(o))?.[1];
   }
   static async act(r: Runner, s: Said, label: RegExp): Promise<Said> {
+    // (A leave first: looked for among the people here, it would talk to each of them.)
+    const offered = TalkWay.rows(r.said()).some(x => label.test(x.label));
+    const left = offered ? undefined : await LeavesWalked.of(r, label.source);
+    if (left) { return left; }
     const { o } = await RunnerFind.find(r, s, label);
     if (!o) { throw new Error(`no ${label} among ${[...s.offer.primary, ...s.offer.rest].map(x => x.label).join(' | ')}`); }
     const done = await r.ask(JSON.stringify({ act: o.id }));

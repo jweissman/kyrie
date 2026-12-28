@@ -10,8 +10,9 @@ import { QuestionMenu } from '../../../src/frame/question-menu';
 // (OR-212, the focus contract of OR-177 for talk; BRIEF §5B): a tinker on a green with seven things to be asked, a
 // dog, a lantern to mend and a way off. Turned to, her talk drawer, as the page renders it and every page More… turns
 // to, draws her topics and nothing of the green's (the lantern and the dog recede) but, where a page has a row to
-// spare, the one row the green's own page would light (OR-13285); the turn back to the green on every page, and each of her
-// seven topics on one page or another. The continuity census holds the same of every drawer on every turn of its walks.
+// spare, the one row the green's own page would light (OR-13285); the turn back to the green on every page, and each of
+// her seven topics on one page or another. The continuity census holds the same of every drawer on every turn of its
+// walks.
 const green = `
   Place green "the green" is room outdoors.
   Place lane "the lane" is room outdoors.

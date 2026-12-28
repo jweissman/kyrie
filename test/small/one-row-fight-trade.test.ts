@@ -80,11 +80,12 @@ describe('the one row', () => {
     }
     expect(rows.length).toBeGreaterThan(20);
   }, 20000);
+  // (The way on from the talk and the turn to the place's rows stand in it, no leave: OR-13285.)
   it('is every row of a trader: the ware bought and the turn to trade in the talk, the things sold at the counter', async () => {
     const pages = await Pages.trade(), rows = pages.flatMap(Pages.chosen);
     expect(pages.flatMap(Pages.apart)).toEqual([]);
-    expect(rows.map(r => r.id)).toEqual(['t__levan/0:Buy', '(trade)', 't__levan#leave', 't__levan/0:Sell a torch — 1 coin',
-      't__levan/0:Sell a ten-foot pole — 1 coin', 't__levan/0:Sell a candle — 1 coin', '(trade-back)']);
+    expect(rows.map(r => r.id)).toEqual(['t__levan/0:Buy', '(trade)', 'company/0:Search here', 'talk:leave',
+      't__levan/0:Sell a torch — 1 coin', 't__levan/0:Sell a ten-foot pole — 1 coin', 't__levan/0:Sell a candle — 1 coin', '(trade-back)']);
   }, 20000);
   it('is not a tile in a class of its own, though it carries the act\'s mark', () => {
     const tile = '<div><button type="button" class="fight-tile" data-act="ability:melee">Attack</button></div>';

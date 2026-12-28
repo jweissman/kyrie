@@ -25,9 +25,9 @@ export class ZxHour {
   // the fever's town, a country away from the deep.
   static readonly life = { campaign: 'world', seed: ZxHour.world, opening: 'none',
     party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] };
-  // A talk's leave, never a reply that begins with the word (the wagoner's "Leave him to it" had been taken for it,
-  // and the hour stood in his talk to its end: OR-8748).
-  static readonly leave = /^Take your leave$|^Leave$/;
+  // A talk's leave, or the turn from it to the place's rows (OR-13285), never a reply that begins with the word (the
+  // wagoner's "Leave him to it" had been taken for it, and the hour stood in his talk to its end: OR-8748).
+  static readonly leave = /^Take your leave$|^Leave it there…$|^Leave$/;
   readonly pages: ZxPage[] = [];
   readonly walk: ZxWalk;
   constructor(readonly page: Page, readonly touch: boolean, readonly each?: (at: string) => Promise<void>) {
