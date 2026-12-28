@@ -82,7 +82,7 @@ describe('the old woods', () => {
     const held = () => { const h = ColourHoldings.holdings(t); return [h.green.size, h.draughts]; };
     expect(held()).toEqual([1, 0]);
     // Said without her name: in her own talk a row leaves it out, and "Have Sable steep your herbs" had lost its sense.
-    await t.play('^Have your herbs steeped$');
+    await t.play('^Have your herbs steeped for a draught$');
     expect([aims(), kinds(), coin(), held()]).toEqual([[], ['minor_healing_potion'], had, [0, 1]]);
     await days(t, 4);
     expect(aims()).toEqual([]);
