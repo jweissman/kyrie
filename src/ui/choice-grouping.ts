@@ -119,7 +119,7 @@ export class ChoiceGrouping {
     transfer_item: { slot: 'item', param: 'cargo', path: ['Give to', '{recipient}'], yours: ['Take it from {carrier}'] },
     put_item: { slot: 'item', param: 'cargo', path: ['Set down here'] },
     field_spell: { slot: 'member', param: 'caster', path: ['{technique}', 'on {recipient}'],
-      yours: ['{technique}', 'on {self}'], lone: ['{technique}'] },
+      yours: ['{technique}', 'on {self}'], lone: ['{technique}'], tells: 'technique' },
     prepare_spell: { slot: 'member', param: 'caster', path: ['Prepare spells', 'In place of {outgoing} ({tier})', '{incoming}'],
       tells: 'incoming', instead: 'outgoing' },
     raise_quality: { slot: 'member', param: 'member', path: ['Advance', 'Raise a quality', '{quality}'] },

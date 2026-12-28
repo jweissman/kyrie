@@ -314,3 +314,17 @@ Feature: Acts offered in a scene
       talking to ("'Ready,' says Payn Sallow, and leans on you again."), never the four of one who walks
       (test/small/held-and-along)
     When: M22-beta, Game
+
+  @OR-13159 @P1 @defect
+  Scenario: A caster's prayers have one account, from creation to the sheet
+    Wanted: made with "Aquatic Bolt, Shield of Faith and Cure Light Wounds by heart", and "What Gytha can do now" was
+      Comprehend Languages and Obscuring Mist, both under "Heal, cleanse, ward or raise at the usual cost" |
+      careful-reader-v3-15, P21, P34 and P37, 28 December
+    Spec: test/small/prayers-one-account.test.ts
+    In: what a caster can cast now
+    Test: is said spell by spell, each with its own line, and why each other waits
+    Status: closed (28 Dec, cold15-1229): creation names what every cleric knows beside what is chosen; each spell offered
+      says what it does (the spell's own words, on every row that casts one); and the page says of the rest "For a fight:
+      Aquatic Bolt and Shield of Faith. Nobody needs Cure Light Wounds now.", or that no slot is left till a rest
+      (SheetFacts.waiting)
+    When: M22-beta, Game
