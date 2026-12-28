@@ -10,8 +10,9 @@ import { ChoiceWords } from './choice-words'; import type { CastSaid } from './s
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
-import { RowPerson } from './row-person';
+import { RowPerson } from './row-person'; import { ToldApart } from './told-apart';
 
+type Move = CombatScreen['abilities'][number];
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
@@ -35,6 +36,9 @@ export interface Choice {
   // In a fight, what it does to a heavy blow gathered against the company, said on its row (FightStakes).
   // stakeBrief: in few words, for a row with no room for the whole.
   stake?: string; stakeBrief?: string;
+  // In a fight, others whom the choice says the same of as whom it is aimed at, given no row of their own (ToldApart):
+  // each still struck where it is itself picked out, on its card.
+  alike?: Choice[];
   // What it is done in place of (see Act.instead).
   instead?: string; versus?: string;
   // One question standing for many it folds (see Act.folds).
@@ -436,22 +440,25 @@ export class ChoiceList {
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
-    const fighters = [...c.foes, ...c.allies];
-    // With only one possible target there is nothing to choose: the choice names it and acts at once, in words (an
-    // arrow had stood between the two: OR-8547).
-    if (a.targets.length === 1) {
-      const t = a.targets[0]!, ahead = FightStakes.ahead(t);
+    const apart = ToldApart.of(c, a.targets);
+    // With only one possible target, or several all the same (ToldApart), there is nothing to choose: the choice names
+    // it and acts at once, in words (an arrow had stood between the two: OR-8547).
+    if (apart.length === 1) {
+      const t = apart[0]!.t, ahead = FightStakes.ahead(t);
       const joined = [...FightStakes.noted(ahead), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
       return { ...base, ...ahead, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
-    return { ...base, children: a.targets.map(t => {
-      const f = fighters.find(x => x.id === t.id), under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name);
-      const hp = f && `${f.hp}/${f.maxHp}`, ahead = FightStakes.ahead(t);
-      const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...under, t.against]
-        .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
-        ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
-    }) };
+    return { ...base, children: apart.map(({ t, tells, alike }) => ({ ...this.target(c, a, t, tells),
+      ...alike.length ? { alike: alike.map(o => this.target(c, a, o)) } : {} })) };
+  }
+  // Whom a move is aimed at, a row: by name, and what tells them from others called alike (ToldApart).
+  private static target(c: CombatScreen, a: Move, t: Move['targets'][number], tells = ''): Choice {
+    const f = [...c.foes, ...c.allies].find(x => x.id === t.id), ahead = FightStakes.ahead(t);
+    const under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name), hp = f && `${f.hp}/${f.maxHp}`;
+    const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...under, t.against].filter(Boolean).join(' · ');
+    return { id: `ability:${a.id}/${t.id}`, label: [this.aimed(c, t), tells].filter(Boolean).join(', '),
+      tone: a.spell ? 'spell' : 'ability', command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
+      ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
   }
   private static aimed(c: CombatScreen, t: { id: string; name: string }): string {
     const you = RowPerson.aimed(c, t.id);

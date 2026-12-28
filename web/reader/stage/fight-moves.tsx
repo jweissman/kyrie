@@ -113,11 +113,11 @@ export class FightMoves {
   // there are more than three, two at a time and More… (FightHand.whom).
   static Whom({ aiming, app, aim, room = 1, page = 0, turn }: { aiming: Aiming; app: ReaderApp; aim: (a?: Aiming) => void;
     room?: number; page?: number; turn?: (page: number) => void }) {
-    const paged = FightHand.whom([...aiming.targets], page);
+    const paged = FightHand.whom((aiming.choice.children ?? []).filter(t => t.command), page);
     return <>
       <div className="hand-menu whom" role="toolbar" aria-label="Whom"
         style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
-        {paged.shown.map(([id, t]) => <ChoiceRow.Button key={id} className="move whom-row"
+        {paged.shown.map(t => <ChoiceRow.Button key={t.id} className="move whom-row"
           data={{ action: 'whom', choice: t.id }} act={t.id} onClick={() => app.choose(t)}
           label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.stake ?? (FightMoves.ahead(t) || t.note?.split(' · ')[0] || ''))} />)}
       </div>
@@ -204,7 +204,9 @@ export class FightMoves {
   static take(app: ReaderApp, c: Choice, aim: (a?: Aiming) => void, open: (p?: string) => void) {
     if (c.disabled) { return; }
     if (c.command && !c.children) { open(); app.choose(c); return; }
-    const targets = new Map((c.children ?? []).flatMap(t => {
+    // Each picked out on its card, those the rows say the same of besides (Choice.alike: OR-12810).
+    const rows = (c.children ?? []).flatMap(t => [t, ...t.alike ?? []]);
+    const targets = new Map(rows.flatMap(t => {
       const id = t.id.split('/').pop();
       return id && t.command ? [[id, t] as [string, Choice]] : [];
     }));
