@@ -66,9 +66,9 @@ describe('the encyclopedia in the one register', () => {
     const chapter = { id: 'creatures', title: 'Creatures', lede: [], sections };
     const book = { chapters: [chapter], where: () => new Map() };
     const html = new EncyclopediaHtml(book as unknown as Encyclopedia).chapter(chapter as never);
-    expect(html).toMatch(/<div class="spread runs"><article class="item entry" id="species-long">/);
-    expect(html).toMatch(/<div class="spread"><article class="item entry" id="species-short1">/);
-    expect(html).toMatch(/<div class="spread"><article class="item entry" id="species-short3">/);
+    expect(html).toMatch(/<div class="spread runs"[^>]*><article class="item entry" id="species-long">/);
+    expect(html).toMatch(/<div class="spread"[^>]*><article class="item entry" id="species-short1">/);
+    expect(html).toMatch(/<div class="spread"[^>]*><article class="item entry" id="species-short3">/);
     expect(EncyclopediaHtml.css).toContain('.entries .spread.runs > .entry { break-inside: auto; }');
   });
   it('lays its head and its pages on the one paper, the plates\' keys before them', () => {
