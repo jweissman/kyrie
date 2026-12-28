@@ -74,7 +74,7 @@ describe('the first town\'s frame', () => {
       await walk.play(['^To the market-place', '^To the shrine', '^Talk to Rökkurvíg$']);
       expect(walk.holds('knows', 'party', 'region__s1_u_burial_chapter')).toBe(true);
       const before = walk.session.campaign.fighters[0]!.experience;
-      await walk.play(['^Take your leave', '^To the market-place', '^To the churchyard', '^Down to the crypt',
+      await walk.play(['^To the market-place', '^To the churchyard', '^Down to the crypt',
         '^To the ossuary', '^Put the grave-goods back']);
       expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers_job')).toBe(true);
       // Its experience the world's, and the Log's: no longer said in the flow (the owner, 29 November).

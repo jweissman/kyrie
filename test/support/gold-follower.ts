@@ -78,7 +78,7 @@ export class GoldFollower {
     const within = inside.find(c => Fold.mark(f.question?.marks?.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
     const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
-    const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
+    const leave = f.question?.talk ? rows.find(x => /^(take_leave\(|focus:place$)/.test(x.row.command ?? ''))?.row : undefined;
     return act ?? within ?? page ?? follow ?? leave;
   }
   private static drawn(f: Frame): string {

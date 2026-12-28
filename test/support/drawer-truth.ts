@@ -37,12 +37,18 @@ export class DrawerTruth {
       props: { query: new URLSearchParams() }, trade: () => undefined } as never;
     const html = renderToStaticMarkup(createElement(TalkStage.View, { app, talk: menu.talk }));
     const rows = /<div class="answer">(.*)/s.exec(html)?.[1] ?? '';
-    return new Set([...this.said(rows, menu.talk.leave.label).matchAll(/--tone-(\w+)/g)].map(m => m[1]!));
+    return new Set([...this.said(rows, this.ways(frame, id)).matchAll(/--tone-(\w+)/g)].map(m => m[1]!));
   }
-  // The drawer's rows less the leave, a way out that bears the aim's step beyond the talk (OR-9501), as a way bears
-  // where it goes: what is said to them is theirs, the place's gold is not.
-  static said(rows: string, leave: string): string {
-    const label = renderToStaticMarkup(createElement('span', null, leave)).slice(6, -7);
-    return rows.replace(/<li[^>]*>(?:(?!<li).)*?<\/li>/gs, li => li.includes(label) ? '' : li);
+  // The drawer's rows less the ways out of the talk, which bear the aim's step beyond it (OR-9501, OR-13285), as a way
+  // bears where it goes: what is said to them is theirs, the place's gold is not.
+  static said(rows: string, ways: string[]): string {
+    const labels = ways.map(w => renderToStaticMarkup(createElement('span', null, w)).slice(6, -7));
+    return rows.replace(/<li[^>]*>(?:(?!<li).)*?<\/li>/gs, li => labels.some(l => li.includes(l)) ? '' : li);
+  }
+  // The ways out of the talk with them that a page of it draws, by their words: the turn to the place or their leave,
+  // and the way on (TalkOnward).
+  static ways(frame: Frame, id: string, page = 0): string[] {
+    const q = MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false }).talk;
+    return q ? [q.talk.leave.label, ...q.onward ? [q.onward.label] : []] : [];
   }
 }

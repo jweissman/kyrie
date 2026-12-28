@@ -32,6 +32,7 @@ describe('the way back with the talk lens open', () => {
     expect(open.told).toEqual([{ kind: 'lens' }]);
     expect(open.done).not.toContain('aside');
   });
+  // The talk is left there, whatever its own row for it is (TalkQuestion.away, OR-13285).
   it('steps back first from what is nearer: a row unfolded, then a talk with someone, the lens left open', () => {
     const row = new Open({ talking: true, open: ['wares'] });
     ReaderApp.backOf(row.app);
@@ -39,7 +40,7 @@ describe('the way back with the talk lens open', () => {
     const frame = { question: { focus: { kind: 'talk', with: 'keeper' } } } as unknown as AppState['frame'];
     const talk = new Open({ talking: true, frame }, { leave: { id: 'leave' } });
     ReaderApp.backOf(talk.app);
-    expect([talk.done, talk.set, talk.told]).toEqual([['leave'], [], []]);
+    expect([talk.done, talk.set, talk.told]).toEqual([['talk:leave'], [], []]);
   });
   // A fight begun where the lens was open keeps it (the page's talk lens is the place's), and its page draws no rail.
   it('unfolds the aside in a fight, where no rail is drawn, the lens kept for the place after it', () => {

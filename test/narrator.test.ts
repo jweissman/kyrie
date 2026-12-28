@@ -70,9 +70,10 @@ describe('the narrator', () => {
     expect(kept).not.toMatch(/tells you what they have heard/);
   }, 60000);
   // The cold evaluation's Story had the widow of A widow's price "gone back to work before you have turned round" as
-  // the company took its leave: given no manner, she was grim by lot, on a step she never left. She lets it go as she
-  // takes everything now; and once she has gone in and shut the door, nobody is on the step to take leave of.
-  it('lets the widow on her step go as she is, and has no leave taken of her once she has gone in', async () => {
+  // the company took its leave: given no manner, she was grim by lot, on a step she never left. Her talk is over with
+  // whatever is done next now, and nothing is told of her as it ends (OR-13285); and once she has gone in and shut the
+  // door, nobody is on the step to talk to.
+  it('leaves the widow on her step as she is, nothing told of her as her talk ends, and nobody there once she has gone in', async () => {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
     const s = await PlaySession.start(w.path, 'thorn', w.source);
@@ -82,9 +83,9 @@ describe('the narrator', () => {
       .map(v => v.text);
     await Telling.take(s, /^Talk to the woman in black/);
     await Telling.take(s, /^Ask the woman in black what she is waiting for/);
-    const leave = await Telling.take(s, /^Take your leave of the woman in black/);
-    expect(leave.exchange!.lines.map(l => l.text)).toContain('The woman in black lifts a hand, once.');
-    expect(kept().at(-1)).toBe('The woman in black lifts a hand, once.');
+    const told = kept();
+    await Telling.take(s, /^Wait a while/);
+    expect([s.focus.kind, kept()]).toEqual(['place', told]);
     // Her price told as she is sat with (OR-9001), and the raiders' chief gone (as the kit's chief_gone rule has it):
     // she is told so, pays, and goes in.
     const c = s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };

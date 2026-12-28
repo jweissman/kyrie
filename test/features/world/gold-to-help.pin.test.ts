@@ -228,7 +228,8 @@ describe('World › The leave carries the aim on', () => {
     });
     expect(talks.map(t => t.who)).toContain('Hadrian');
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
-    expect(talks.find(t => t.who === 'Hadrian')!.gold.some(c => /^take_leave\(/.test(c))).toBe(true);
+    // (Its turn to the place, where the aim's next step is: OR-13285.)
+    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['focus:place']);
   }, 60000);
 });
 

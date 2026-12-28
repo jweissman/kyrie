@@ -2,7 +2,7 @@ import type { Runner, Said } from '../../src/cli/runner';
 import { RunnerFight } from '../../src/cli/runner-fight';
 import { RunnerFind } from './runner-find';
 import { KnownWays } from '../../src/presentation/known-ways';
-import { LeaveWalked } from '../../src/session/leave-walked';
+import { LeavesWalked } from './leaves-walked';
 
 // A kept play's line asked as it was meant, by what it does and to whom, not by where its row stood (MT-15: the
 // owner, 19 November). A line is its act's id, as the play sent it; where the world has more in it than when it was
@@ -34,9 +34,8 @@ export class AsMeant {
     }
     if (typeof act !== 'string') { return said; }
     const left = /^take_leave\(([^,)]+)/.exec(act)?.[1];
-    if (left && (AsMeant.left.get(r) ?? AsMeant.kept(r)).over(r.session.campaign, who => who === left)) {
-      return r.ask('{"look":true}');
-    }
+    const passed = left && await LeavesWalked.passed(r, who => who === left);
+    if (passed) { return passed; }
     for (const way of AsMeant.ways(r, act)) {
       const step = way.length > 1 ? await r.ask(JSON.stringify({ act: way[0] })) : undefined;
       if (step && 'error' in step) { continue; }
@@ -46,8 +45,6 @@ export class AsMeant {
     }
     return said;
   }
-  private static readonly left = new WeakMap<Runner, LeaveWalked>();
-  private static kept(r: Runner): LeaveWalked { const l = new LeaveWalked(); this.left.set(r, l); return l; }
   // Every line, as meant.
   static async play(r: Runner, lines: readonly string[]): Promise<(Said | { error: string })[]> {
     const out: (Said | { error: string })[] = [];
