@@ -419,6 +419,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
   nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
   where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **The page after a wait, a road or a night comes sooner.** How the fights about you would go is worked out while you
+  read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
+  a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
+  (OR-13220 to OR-13223; what is left is OR-13133).
 
 ## Next to land
 
