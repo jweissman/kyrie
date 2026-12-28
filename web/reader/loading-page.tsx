@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
-import { TitlePage } from './title-page';
+import { Backdrop } from './embers';
 import { ReaderOpening } from './reader-opening';
 import { PageFrame } from './page-frame';
 import { Typography } from '../../src/presentation/typography';
@@ -15,9 +15,10 @@ import { WhoYouAre } from '../../src/presentation/who-you-are';
 export class LoadingPage {
   static View({ app }: { app: ReaderApp }) {
     const s = app.state, heading = s.setting?.pitch.heading ?? app.savedGame?.title;
-    // Drawing a country after the title, and setting out from the choice of a life, in the title's own dark with its
-    // embers: one passage from the title into play, not a black page between, nor a blurred photograph while the world
-    // is drawn (TO-03, IG-05; the owner, 15 November: just embers, no background).
+    // Drawing a country after the title, and setting out from the choice of a life, under what stood behind the page
+    // before (the title's embers, or the sky they are let go into): one passage from the title into play, not a black
+    // page between, nor a blurred photograph while the world is drawn (TO-03, IG-05; the owner, 15 November: just
+    // embers, no background).
     // Setting out on a life whose opening its origin tells (OR-23): while the world is made, that opening's first page,
     // the chapter and why the company came, over its painting; not a checklist, nor a dark frame. When the world is
     // ready the opening's own first page is this one, the same words on the same painting, and goes on from it.
@@ -33,7 +34,7 @@ export class LoadingPage {
     }
     return (
       <div className={`opening loading sky-page${s.leaving ? ' leaving' : ''}`} data-mode="loading" aria-busy="true">
-        <TitlePage.Motes />
+        <Backdrop.View kind={Backdrop.standing()} />
         <main>
           {!s.leaving && heading && <h1>{heading}</h1>}
           <p className="stage" role="status" aria-live="polite">{s.leaving ? 'Setting out' : s.stage || 'Opening'}…</p>

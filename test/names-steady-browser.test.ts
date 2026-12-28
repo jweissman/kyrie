@@ -79,7 +79,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the names page', () => {
     await page.waitForTimeout(600);
     const hands = await page.evaluate(() => (window as unknown as { hands: string[] }).hands);
     expect(hands).toHaveLength(1);
-    // The embers go on before creation's curtain (OR-1800), by their own drift, which replaces nothing on the page.
+    // The sparks go on in the sky behind the page (OR-13303), by their own drift, which replaces nothing on the page.
     await Still.watch(page);
     const rows = page.locator('.composed-list [data-option]');
     for (let i = 0; i < await rows.count(); i++) { await rows.nth(i).hover(); await page.waitForTimeout(60); }

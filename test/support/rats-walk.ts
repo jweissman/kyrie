@@ -2,6 +2,7 @@ import type { Page } from 'playwright-core';
 import type { MonoDriver } from './mono-driver';
 import { LensPages } from './lens-pages';
 import { PlacePages } from './place-pages';
+import { SetOut } from './set-out';
 
 // Into a1's first fight on the page, as a player goes (test/fight-geometry-browser, scripts/performance/fight-press):
 // the salter's job, the corn-store, its cellar lit, the rat-runs, by the lenses. Begun on the earned stage (?earned).
@@ -21,7 +22,7 @@ export class RatsWalk {
   async rats() {
     const { page, d } = this;
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await this.to('region__s2_green');
     await d.talk();

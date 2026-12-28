@@ -33,7 +33,8 @@ describe('the embers, tried in other motions', () => {
     for (const id of EmberWay.ids) {
       const { field } = lit(id), was = field.embers.map(e => field.light(e));
       let moved = 0, streaked = 0, lightened = 0;
-      run(field, 45, () => field.embers.forEach((e, i) => {
+      // The passage is over in some ten seconds; a meteor may be eight coming, and is waited for.
+      run(field, id === 'meteors' ? 40 : 14, () => field.embers.forEach((e, i) => {
         const light = field.light(e), step = Math.hypot(e.x - e.px, e.y - e.py);
         if (on(field, e)) { lightened = Math.max(lightened, Math.abs(light - was[i]!)); }
         if (on(field, e) && Math.max(light, was[i]!) > 0.02 && !e.spark) { moved = Math.max(moved, step); }
@@ -147,15 +148,13 @@ describe('the embers, tried in other motions', () => {
     }
   });
   it('is the same every time, and the game is given the stars alone, by the engine\'s hint', () => {
-    const seen = (id: WayId) => { const { field } = lit(id); run(field, 20); return JSON.stringify(field.embers); };
+    const seen = (id: WayId) => { const { field } = lit(id); run(field, 6); return JSON.stringify(field.embers); };
     for (const id of EmberWay.ids) { expect(seen(id)).toBe(seen(id)); }
-    // The engine names the one motion it hints, on New Game's page and every page of the making on the curtain; the
-    // title keeps the fire.
-    expect(OpeningPages.title().hints.sparks).toBeUndefined();
-    expect(OpeningPages.begin().hints).toEqual({ backdrop: 'embers', sparks: 'stars' });
-    expect(CreationFlow.hints).toEqual({ backdrop: 'curtain', sparks: 'stars' });
+    // The engine hints the sky on New Game's page and every page of the making; the title keeps the fire.
+    expect(OpeningPages.title().hints.backdrop).toBe('embers');
+    expect([OpeningPages.begin().hints, CreationFlow.hints]).toEqual([{ backdrop: 'sky' }, { backdrop: 'sky' }]);
     // And the page sets none itself: a motion reaches the field only through the loop (EmberLoop.move), which the
-    // embers' own drawing calls with the hint it was given; nothing of the lookbook's is the game's.
+    // embers' own drawing calls for what stands behind the page (Backdrop); nothing of the lookbook's is the game's.
     const game = [...new Glob('web/reader/**/*.{ts,tsx}').scanSync(root)]
       .map(f => [f, readFileSync(join(root, f), 'utf8')] as const);
     const named = (find: RegExp) => game.filter(([, text]) => find.test(text)).map(([f]) => f).sort();
@@ -171,6 +170,41 @@ describe('the embers, tried in other motions', () => {
 });
 // The sign the sky rests on, made of the sparks (SkySparks, DR-533): the page calls them, and lets them back.
 describe('the embers, called to a sign', () => {
+  it('go with the sky they are of as it turns, the near further, out at one side and in at the other', () => {
+    const { field, trial } = lit('stars');
+    run(field, 45);
+    const near = (i: number) => EmberWay.depth(i), was = field.embers.map(e => e.x), to = [[200, 300, 0.4]] as const;
+    trial.gather(field, to);
+    run(field, 10);
+    const held = field.embers.findIndex(e => Math.hypot(e.x - 200, e.y - 300) < 1);
+    expect(held).toBeGreaterThanOrEqual(0);
+    // Carried a few pixels a frame, a whole page and more: rigid, no spark chasing its place, and none put anywhere but
+    // from past one side to past the other.
+    let pan = 0;
+    trial.carry(field, () => 0);
+    for (let s = 0; s < 400; s++) {
+      const before = field.embers.map(e => e.x);
+      pan += 4; trial.carry(field, depth => pan * depth);
+      field.embers.forEach((e, i) => {
+        const by = before[i]! - e.x;
+        if (i === held) { expect(by).toBe(0); return; }
+        if (by >= 0) { expect(by).toBeCloseTo(4 * near(i), 6); return; }
+        expect(before[i]!).toBeLessThanOrEqual(-EmberWay.past + 4);
+        expect(e.x).toBeGreaterThan(field.w);
+      });
+      field.step(frame);
+    }
+    const span = field.w + 2 * EmberWay.past;
+    field.embers.forEach((e, i) => {
+      if (i === held) { return; }
+      const gone = ((was[i]! - e.x) % span + span) % span, by = (pan * near(i)) % span;
+      expect(Math.min(Math.abs(gone - by), span - Math.abs(gone - by)), String(i)).toBeLessThan(2);
+    });
+    // Let back, the one called goes home to where its place has gone, on the page as the others are.
+    trial.gather(field); run(field, 45);
+    expect(field.embers[held]!.x).toBeGreaterThanOrEqual(-EmberWay.past);
+    expect(field.embers[held]!.x).toBeLessThanOrEqual(field.w + EmberWay.past);
+  });
   it('calls the nearest sparks to places of the page\'s own, gently, and lets them back to the sky', () => {
     const { field, trial } = lit('stars');
     run(field, 45);

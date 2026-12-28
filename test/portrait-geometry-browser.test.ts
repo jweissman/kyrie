@@ -9,6 +9,7 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Turned } from './support/turned';
+import { SetOut } from './support/set-out';
 
 // Portraits are true circles (OR-504, the owner's playtest of 24 November): wherever a face is drawn small, its box is
 // square and round, and its picture covers it. Measured on the first hour's pages that draw faces, at a laptop's
@@ -61,7 +62,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
       .flat();
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     faces.push(...await measure('creation'));
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await to('region__s2_green');
     await d.talk();

@@ -6,6 +6,7 @@ import { PlacePages } from '../test/support/place-pages';
 import { Rail } from '../test/support/rail';
 import { SheetHour } from './contact-sheet-hour';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { SetOut } from '../test/support/set-out';
 
 // The rail as the owner set it (27 November, late; OR-1880): in act I, at rest, the diamond dim beside the
 // compass; the compass taken up (the ways within the hex); the shrine's tower climbed, its view told as words alone;
@@ -19,7 +20,7 @@ export class SheetRail {
     const cam = SheetWalks.camera(run, page, 'rail', d), hour = new SheetHour(page, d, cam);
     await cam.step('rest-act-i', 'Act I at rest: the diamond dim, the compass', async () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     // A page after the four (OR-8724): Back the last of its rows, the rail without it; then back to the four by it.

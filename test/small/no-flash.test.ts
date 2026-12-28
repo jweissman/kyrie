@@ -87,7 +87,7 @@ class Sheets {
   // The pages before play and the stabs (the owner's play, 29 November: "Still seeing weird highlighting/backlights on
   // title and creation pages -- just the embers on darkness I think is fine"; OR-2516): by their rules' selectors.
   static readonly dark =
-    /title|creation|composed|curtain|\.ident|observatory|obs-|sky-|stages-rail|figure-card|begin-|set-out/;
+    /title|creation|composed|night|\.ident|observatory|obs-|sky-|stages-rail|figure-card|begin-|set-out/;
   // What is let be: the Atlas's own marks, whose tones are the mark and no light (GRAMMAR.md); and the book's paper, a
   // surface with its own grain and shading (folio.css), held to the page and lying behind nothing.
   static readonly kept = /indicator|prism|row-mark|folio-sheet/;

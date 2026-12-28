@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { EmberLoop } from '../reader/ember-loop';
-import { Backdrop } from '../reader/embers';
+import { Embers } from '../reader/embers';
 import { ZxEmbers } from '../reader/spectrum/zx-embers';
 import { ZxGrids } from '../reader/spectrum/zx-grid';
 import type { WayId } from '../reader/ember-way';
@@ -11,11 +11,11 @@ import type { Specimen, Variant } from './specimen';
 interface EmberSet extends Variant { trial?: WayId }
 
 // The embers alone and live (the owner, 28 December: "It would be interesting to explore some motion design with the
-// particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-532): creation's own backdrop
-// (Backdrop's curtain, the game's one field and loop), and nothing of a page over it. Each set is a motion the field
+// particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-532): the game's one field
+// and loop on the flat dark, and nothing of a page over it. Each set is a motion the field
 // may be given (EmberWay): the fire's is seen first, for a beat, so that the passage into the motion is seen; a
 // press on the dark gives the sparks back to the fire, and another takes them again. The stars are the game's since
-// DR-533 (New Game's page and the making's, by the engine's hint); the others are tried here alone.
+// DR-533 (behind New Game's page and the making's, among the night's own: Backdrop); the others are tried here alone.
 export class EmbersInstrument {
   // The classes its own markup may carry (test/lookbook): containers of the lookbook's, nothing of a page's.
   static readonly context = ['lookbook-instrument', 'lookbook-stage', 'lookbook-embers', 'zx-app', 'zx'];
@@ -66,7 +66,7 @@ export class EmbersInstrument {
     return <div className="lookbook-instrument" data-instrument="embers" data-set={tried.id} data-motion={moving ?? 'fire'}>
       <button type="button" className="lookbook-stage lookbook-embers" aria-pressed={!!moving} disabled={!tried.trial}
         aria-label={`${tried.title}: press to give the sparks back to the fire, or to take them again`}
-        onClick={() => take(!taken)}><Backdrop.View kind="curtain" /></button>
+        onClick={() => take(!taken)}><Embers.View /></button>
       <Instruments.Readout said={[['motion', moving ?? 'the fire\'s'], ['sparks', field.embers.length || undefined],
         ['streaks', field.embers.filter(e => e.spark).length], ['drawn', EmberLoop.running ? 'yes' : 'no (less motion '
           + 'asked for, or the page put away)'], ['the field\'s clock', `${Math.floor(field.t)} s`]]} />

@@ -15,6 +15,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 class WayOut {
   static readonly aside = '.aside [data-action="anew"]';
@@ -34,8 +35,7 @@ class WayOut {
       await page.waitForSelector('.zx [data-action="set-out-now"]', { timeout: 120000 });
       await page.click('.zx [data-action="set-out-now"]');
     } else {
-      await page.waitForSelector('[data-action="start"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
     }
     await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
       kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode), undefined, { timeout: 120000 });

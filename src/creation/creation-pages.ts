@@ -3,7 +3,7 @@ import type { CreationCard } from './creation-flow';
 // A step of making a life as the engine asks it (OR-2411), its cards a page at a time and its ways out, for every
 // client alike: the painted page had folded each step's cards four at a time (three and More… where there are more,
 // ComposedCreation.Options) and drawn Back, Another country and Set out now as marks of its own
-// (ComposedCreation.Mark), the Spectrum folding them again and adding Set out now itself (ZxCreation), as the place's
+// (EdgeMark), the Spectrum folding them again and adding Set out now itself (ZxCreation), as the place's
 // question does not need (PlaceQuestion pages its own rows).
 // page: the cards shown now by id, which page of how many (the one that holds the card chosen comes first, and More…
 // turns to the next, round again), and More… where there is more than a page.

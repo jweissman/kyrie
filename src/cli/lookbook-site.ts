@@ -54,7 +54,8 @@ export class LookbookSite {
     // Each token as it is first set (a narrower screen's own are set again below it).
     const type = [...new Map([...foundations.matchAll(/--type-([a-z-]+): ([^;]+);/g)].toReversed()
       .map(m => [m[1]!, m[2]!] as [string, string])).entries()].toReversed();
-    return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(), held: FrameCensus.kept().count, type,
+    return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(),
+      instruments: FrameCensus.instruments(), held: FrameCensus.kept().count, type,
       grammar: LookbookSite.grammar() };
   }
   // The colour grammar as AGENTS.md rules it, and the two rulings on where an Atlas colour may stand.

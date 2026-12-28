@@ -57,8 +57,10 @@ export interface CreationEntry {
 // rows over the sky they are signs of (the observatory), or as figures: borderless cards, each its small figure beside
 // its name, lit when considered and grey otherwise (the callings, where each has one: the owner, 28 November, evening);
 // or as a draw: the cards dealt, drawn large side by side (one at a time on a phone), each face down until a press
-// turns it over, its face and its two plain lines then as large as its name (CardDraw; the owner, 1 December).
-export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures' | 'draw';
+// turns it over, its face and its two plain lines then as large as its name (CardDraw; the owner, 1 December); or as
+// large cards, as large as the page gives them, the question over them and nothing beside them (how one presents: the
+// owner, 28 December, "a very simple screen -- basically just those three as large cards"; OR-13304).
+export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures' | 'draw' | 'large';
 export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialty' | 'minor' | 'before' | 'trade' | 'perk'
   | 'card' | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
@@ -103,12 +105,16 @@ export interface CreationStep {
   // review: the steps had looked alike, and nothing said how far through the player was): a hint every client draws
   // quietly (the page over its question, the terminal on the line before it).
   place?: { at: number; of: number };
+  // Where the page is to be the question and its cards alone, the words of the one small arrow that unfolds the rest of
+  // it: where the making stands, what the choice is for and how it is made, and the ways out (OR-13304). A client that
+  // draws no such page says the step whole.
+  fold?: string;
   // Its cards a page at a time, as the engine holds the page turned to (CreationPages, OR-2411); set by the engine's
   // making (EngineCreation.state) on every step.
   page?: StepPage;
   // Its ways out (CreationPages.edges, OR-2411): Back, or Another country at the first, and Set out now.
   edges?: CreationEdge[];
-  // What the step's page is drawn with (PageHints): the making's curtain behind it (CreationFlow.hints), and the stars
+  // What the step's page is drawn with (PageHints): the making's sky behind it (CreationFlow.hints), and the stars
   // it is read through where it asks the sky. Given every step by steps().
   hints?: PageHints;
 }
@@ -214,11 +220,11 @@ export class CreationFlow {
   // And the standing one is born to: a commoner is asked no calling (OR-8850), and the callings had stood there until
   // the engine answered, for a press meant for the step before to fall on.
   static readonly leading: CreationStepId[] = ['standing', 'calling', 'specialty', 'minor', 'before', 'presenting'];
-  // What every page of the making is drawn over, setting out's too (the owner, 27 November: "We shouldn't have the
-  // background, and especially it shouldn't pan/zoom, if it's going to be so low res; especially during creation, I'd
-  // prefer black curtain and embers"): the black curtain with the title's embers before it, never a painting (OR-1800).
-  // The embers as stars (DR-533, OR-535): the fire was let go at New Game, and the making stands under a still sky.
-  static readonly hints: PageHints = { backdrop: 'curtain', sparks: 'stars' };
+  // What every page of the making is drawn over, setting out's too (the owner, 28 December: "Maybe the 'cosmic'
+  // background should be for _every_ page in the painted creation flow"; OR-13303): the night sky its signs are read
+  // in, never a painting (OR-1800), into which New Game let the title's fire go (DR-533). It took the place of the
+  // black curtain and its embers (27 November).
+  static readonly hints: PageHints = { backdrop: 'sky' };
   // Where the making stands: the step asked now (the first until another), or setting out.
   current(): CreationStepId | 'go' {
     const ids = this.steps().map(x => x.id);
@@ -291,9 +297,9 @@ export class CreationFlow {
         ...CreationFlow.has(CardDraw.marked(c, CreationEntries.people(a, c.callings), a.difficult)) })) },
       // How one presents, second, before anything named for who one is (the owner, 19 November: "you can be a male
       // abbess"): a trade's word, an abbot or an abbess, is said for the one choosing it.
-      { id: 'presenting', ask: 'How do you present?', present: 'rows', all: true,
+      { id: 'presenting', ask: 'How do you present?', present: 'large', all: true, emblems: true, fold: 'The rest of the page',
         ...this.owned.has('presenting') ? { chosen: m.pronouns } : {},
-        cards: CreationFlow.presenting.map(([id, name, aside]) => ({ id, name, aside,
+        cards: CreationFlow.presenting.map(([id, name, aside]) => ({ id, name, aside, emblem: `as_${id}`,
           say: 'The words the world will speak of you in.' })) },
       // The sky they were born under (data/imbar/sky.json): a sign of Imbar's own months, which the world can read in
       // them. A page may draw it as a sky; the terminal names it. The owner, 14 November: the observatory (TO-04).

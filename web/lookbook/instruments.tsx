@@ -9,6 +9,7 @@ import { Attending } from '../reader/attending';
 import { CallingWheel } from '../reader/creation/calling-wheel';
 import { ComposedCreation } from '../reader/creation/composed-creation';
 import { Observatory } from '../reader/creation/observatory';
+import { Backdrop } from '../reader/embers';
 import { ReadTwice } from '../reader/creation/read-twice';
 import { SkyOpen } from '../reader/stage/sky-open';
 import { SkySense } from '../reader/stage/sky-sense';
@@ -130,7 +131,7 @@ export class Instruments {
       onChoose={choose} press={step?.press} whole={tried.whole} inset={!!tried.inset} zoom={zoom} onOut={out} />;
     return <div className="lookbook-instrument" data-instrument="sky" data-set={tried.id}>
       <div className="composed lookbook-stage">{tried.inset ? <div className="sky-window" data-region="sky">{sky}</div>
-        : sky}</div>
+        : <><Backdrop.View kind="sky" />{sky}</>}</div>
       <Instruments.Readout said={[['signs', signs.length], ['attended', lit], ['drawn up', zoom], ['taken', chosen],
         ['attention', att.phase]]} />
     </div>;

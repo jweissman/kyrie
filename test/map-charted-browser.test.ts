@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // The fresh playtest of 7 November: "A lone tower, on the map", in the Notes, opened the map on the town, the tower
 // neither chosen nor in sight; its mark, only heard of, had been given up under the town's card, the card that never
@@ -23,7 +24,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an aim\'s place, on the map from th
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     // Play begins in the town (Mission 20's amendment 1).
     await page.waitForSelector('.world-page.scale-scene', { timeout: 180000 });
     await driver.go('s2_green');

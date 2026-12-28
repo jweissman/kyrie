@@ -18,6 +18,11 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **A life's beginning:** it opens on the road into its town, with a perk chosen last (OR-10895, OR-153). The oubliette
   is for the perk that means it. A world made ahead is there at Play.
+- **Making a life:** New Game lets the title's fire go into the night sky, its sparks the stars (OR-535), and that sky,
+  in which the signs are read, stands behind every page of it (OR-13303). How one presents is asked by three large
+  cards, the rest of that page under one small arrow (OR-13304).
+- **The page's making:** short scales for its corners, inks, rings and times, and one atom for every pressed thing
+  (DR-535, DR-536); the lookbook holds the instruments live, to be tried alone (DR-530).
 - **The page:** a thing's acts, a lens, a bed and a camp are found from the one menu (OR-8539, OR-8543); the way the
   story asks for is always on the page (OR-10860); on a phone nothing is read through a slot (OR-10890).
 - **Fights:** a threshold of two rows, a heavy blow that is gathered and can be answered, a fight easily won told in a

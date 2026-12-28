@@ -141,14 +141,14 @@ html, body { overflow: hidden; }
 /* The embers are a field of particles drawn on a canvas (EmberField, EmberLoop; OR-2224): heat rising and cooling to
    the night's blue-white (OR-530), near and far, blown in the wind (OR-1803). Every colour of it within grey's range. */
 .motes canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Creation's curtain (the owner, 27 November: "black curtain and embers"; OR-1800), the frame's backdrop for every
-   page of the making: the dark the height of the screen, one flat dark, the embers going up before it. No folds caught
-   in bands of light (OR-2224), no light from below, no vignette (the owner's play, 29 November: "Still seeing weird
-   highlighting/backlights on title and creation pages -- just the embers on darkness I think is fine, we don't need
-   highlights as well"; OR-2516): the depth is the embers'. Still: nothing of it moves but the sparks, no painting and
-   nothing panned or zoomed. Neutral throughout. */
-.curtain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: #060607; }
-.curtain .motes { z-index: 1; }
+/* The night sky behind every page of the making (the owner, 28 December: "Maybe the 'cosmic' background should be for
+   _every_ page in the painted creation flow"; OR-13303), the frame's backdrop from its first step to setting out: the
+   one sky (SkyCanvas), on the night's flat dark. No light from below, no vignette, no glow and nothing that twinkles
+   (OR-2516, OR-2510): its stars are points, and the galaxy's band the only light in it. Nothing of it is panned or
+   zoomed but by the hand on the signs' ring. At New Game it comes up out of the dark, slowly, after the title's sparks
+   (Backdrop.Night, DR-533). */
+.night { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: var(--night); }
+.night[data-rising] { animation: fade-in 4s ease-in both; }
 /* The opening (OR-4852): the stab, going out to the dark; then the title cut to, whole and at once, its name, its rows
    and its rail never one before another and never faded; only the embers come up out of the dark behind it. Nothing
    of the page arrives by a fade, back from Options or anywhere else. */
@@ -204,12 +204,12 @@ html, body { overflow: hidden; }
 @keyframes rays-open { from { transform: scale(.32) rotate(-9deg); } to { transform: none; } }
 @keyframes words-struck { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ident-out { 0%, 99.9% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .title-page *, .sky-page *, .ident, .shell .ambient, .night { animation: none !important; }
   .motes { display: none; }
   .title-page * { transition: none !important; } }
 
-/* ---- Creation: the cards and almost nothing else (OWN-14). The whole screen, as the title is: the curtain behind it
-   and the embers before it (OR-1800), no painting. One question, at the same height on every page so that Continue does not move
+/* ---- Creation: the cards and almost nothing else (OWN-14). The whole screen, as the title is: the night sky behind it
+   (OR-13303), no painting (OR-1800). One question, at the same height on every page so that Continue does not move
    it; its cards centred beneath, all of one proportion; the chosen card's sentence, Details and Continue; Back and Set
    out now quiet words in the corners. What is longer than the screen scrolls, downward, with Continue kept in sight
    at the foot. ---- */

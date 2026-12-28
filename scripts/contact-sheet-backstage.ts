@@ -2,6 +2,7 @@
 import { MonoBrowser } from '../test/support/mono-browser';
 import type { ChoiceShape } from '../test/support/mono-driver';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { SetOut } from '../test/support/set-out';
 
 // The backstage as a life newly set out first sees it (the owner's play, 1 December: Notes "incomprehensible", the
 // character page busy and too spacey, the folio on dark glass): the first place, its notes and the character's page
@@ -16,7 +17,7 @@ export class SheetBackstage {
     const cam = SheetWalks.camera(run, page, 'backstage', d);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await cam.step('opening', 'The first place, set out on at once', async () => {
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     await cam.step('notes', 'Notes, at the start', () => d.mode('j'));

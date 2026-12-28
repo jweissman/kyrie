@@ -11,6 +11,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Turned } from './support/turned';
+import { SetOut } from './support/set-out';
 
 const at = (page: Page) => page.evaluate(() => {
   const on = document.querySelector<HTMLElement>('.sheet-key[aria-pressed="true"]');
@@ -28,7 +29,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the backstage tabs', () => {
     const { page, driver, errors } = await MonoBrowser.page(browser, { width: sizes[0][0], height: sizes[0][1] },
       { site, pointer: false, query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.settle();
     await driver.mode('j');

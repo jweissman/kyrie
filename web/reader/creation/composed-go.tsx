@@ -8,7 +8,7 @@ import { HeroPage } from '../hero-page';
 import { Heroes, type HeroShown } from '../../../src/presentation/hero-shown';
 import type { CreationState } from '../../engine/engine-creation';
 
-type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'sparks'>;
+type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop'>;
 // Setting out, the making's last page (the owner's play, 28 November, evening, OR-2256: "if the decision is set out or
 // change something, let those be the two actions"): the life made, shown whole as its own page will show it in play
 // (HeroPage, DR-377: "a clean way to preview the character during creation"), its likeness beside its name, its
@@ -38,9 +38,9 @@ export class ComposedGo {
           onConsider={ComposedGo.none} onChoose={app.opening.faced} />] : [],
         <ComposedRow.View key="change" option={{ id: 'change', name: c?.change.label ?? 'Change something' }}
           onConsider={ComposedGo.none} onChoose={() => change(true)} />];
-    const { className, attrs, rail, backdrop, sparks } = frame, shown = HeroPage.parts(hero);
+    const { className, attrs, rail, backdrop } = frame, shown = HeroPage.parts(hero);
     return { kind: 'creation', className: `${className ?? ''} hero-page`, ...attrs ? { attrs } : {}, rail,
-      ...backdrop ? { backdrop } : {}, ...sparks ? { sparks } : {}, body: 'hero-col composed-go',
+      ...backdrop ? { backdrop } : {}, body: 'hero-col composed-go',
       background: shown.background,
       header: <>{c && <StagesRail.View stages={c.stages} at="go" label="The making's stages" go={id => app.opening.to(id as never)} />}
         {shown.header}</>,

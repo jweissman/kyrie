@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The map is a thing to plan with (the play-structure investigation's PT-27: it could not be clicked), and the one
 // map (the owner, 4 November, late): play begins on it, and a place on it is chosen by pointing or by the keys, says
@@ -33,7 +34,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the map and the notes, to plan with
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 390, height: 844 },
       { site, pointer: true, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Play begins in the town (Mission 20's amendment 1): M raises the map, earned (OR-1245).
     await Rail.earn(page);

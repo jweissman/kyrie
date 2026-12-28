@@ -95,7 +95,7 @@ describe('the lookbook', () => {
     }
   });
   // The embers alone and live, in the motions they may be tried in (OR-13361, DR-532; the owner, 28 December: "they
-  // could scatter and become stars, or fall to become rain/meteors"): creation's own backdrop and nothing over it, a
+  // could scatter and become stars, or fall to become rain/meteors"): the game's one field and nothing over it, a
   // set for the fire's and one for each trial; the Spectrum's own embers in its dress; and the title's page with its
   // embers given a motion, reached from the lookbook alone. What each motion does is held headlessly
   // (test/small/ember-trials).
@@ -105,7 +105,7 @@ describe('the lookbook', () => {
     expect(EmbersInstrument.sets.flatMap(s => s.trial ?? []).sort()).toEqual([...EmberWay.ids].sort());
     for (const { id } of embers.variants!) {
       const html = LookbookSite.drawn(rows, r => embers.draw.mono!(r, { variant: id, told: () => undefined }));
-      expect(html).toContain('<div class="curtain" data-backdrop="curtain" aria-hidden="true"><div class="motes"');
+      expect(html).toContain('<div class="motes" aria-hidden="true"><canvas></canvas></div></button>');
       expect(html).toContain(`data-set="${id}" data-motion="fire"`);
       expect(html).toContain('class="lookbook-readout"');
       expect(html.includes('disabled=""')).toBe(id === 'fire');
@@ -168,6 +168,9 @@ describe('the lookbook', () => {
     expect(found.length, 'a page made outside the frame, or drawn by one client alone, is new: draw it by '
       + 'PageFrame.View (or both clients), or say why and hold it with bin/kyrie lookbook --census').toBeLessThanOrEqual(kept.count);
     expect(found.length, 'the census has fallen: write it with bin/kyrie lookbook').toBe(kept.count);
+    // An instrument a client may leave is no divergence: listed apart, and none of the count.
+    expect(FrameCensus.instruments().map(d => d.at)).toEqual(['lookbook:wheel', 'lookbook:sky', 'lookbook:night']);
+    expect(found.filter(d => FrameCensus.instruments().some(i => i.at === d.at))).toEqual([]);
     // The resting scene is drawn outside the frame today: the census sees it.
     expect(found.some(d => d.at === 'web/reader/stage/world-stage.tsx')).toBe(true);
   });

@@ -1,4 +1,3 @@
-import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
@@ -12,7 +11,7 @@ import { PageFrame, type PageParts } from '../page-frame';
 
 // What every step's page shares: the page's own classes and marks, its rail (back, another country, set out now) and
 // what stands over it (the life so far, signed).
-type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'sparks' | 'theme'>;
+type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'theme'>;
 import { ComposedOptions, type Offer } from './composed-options';
 import { Observatory } from './observatory';
 import { Signature } from './signature';
@@ -21,6 +20,8 @@ import { CallingStep } from './calling-step';
 import { ReadTwice } from './read-twice';
 import { ComposedGo } from './composed-go';
 import { StagesRail } from '../stages-rail';
+import { StepFold } from './step-fold';
+import { EdgeMark } from './edge-mark';
 import { Presses, type Press } from '../../../src/presentation/press';
 import { Attention, type AttentionEvent } from '../../../src/presentation/attention';
 import { Attending } from '../attending';
@@ -44,11 +45,11 @@ export class ComposedCreation {
     if (!s.setting || !s.catalog || !s.party[0]) { return null; }
     const steps = app.opening.steps(), ids = ComposedCreation.ids(app), i = ids.indexOf(at);
     const step = steps.find(x => x.id === at), next = () => app.opening.move('onward');
-    // The page's backdrop is the engine's hint, the step's or the making's (the curtain: OR-1800), drawn by the frame.
+    // The page's backdrop is the engine's hint, the step's or the making's (the sky: OR-13303), drawn by the frame.
     const hints = step?.hints ?? s.creation?.hints;
     // And its theme, where the engine lays the step on the folio (the callings' emblems: CreationFlow.hinted).
     const frame = { className: 'creation composed', attrs: { 'data-mode': 'create', 'data-page': step?.id ?? 'go',
-      'data-instrument': hints?.instrument }, backdrop: hints?.backdrop, sparks: hints?.sparks,
+      'data-instrument': hints?.instrument, 'data-present': step?.fold ? step.present : undefined }, backdrop: hints?.backdrop,
       ...hints?.theme === 'folio' ? { theme: 'folio' as const } : {},
       // The rail is marks (the owner, M21; M22's second review, OR-42: Back, Set out now and Another country had read
       // as loose links beside the menu), each named on asking; but setting out is said in its words, as the first
@@ -56,7 +57,7 @@ export class ComposedCreation {
       // no explanation", OR-120): the scene's Go glyph had stood for it.
       // Each the engine's way out where the making stands (CreationState.edges, OR-2411), sent by its act.
       rail: <nav className="creation-edge" aria-label="The choice of a life">
-        {(step?.edges ?? s.creation?.edges ?? []).map(e => <ComposedCreation.Mark key={e.id} id={e.glyph ?? ''}
+        {(step?.edges ?? s.creation?.edges ?? []).map(e => <EdgeMark.View key={e.id} id={e.glyph ?? ''}
           action={e.act === 'set-out' ? 'start' : e.act} label={e.label} {...e.glyph ? {} : { words: true }}
           go={app.opening.edge.bind(app.opening, e.act)} />)}
       </nav>,
@@ -64,13 +65,6 @@ export class ComposedCreation {
     // One page from the first step to setting out, never keyed by its step: a step's change is the same page with its
     // words changed, its root the node it was (FM-01: the page had been made again at every choice, and faded up).
     return <ComposedCreation.Step app={app} step={step} onward={next} frame={frame} />;
-  }
-  // words: the mark is its words, not a glyph.
-  static Mark({ id, action, label, words, go }: { id: string; action: string; label: string; words?: boolean;
-    go: () => void }) {
-    return <Pressable.View form="mark" className={`edge-mark ${action}${words ? ' worded' : ''}`}
-      data-control="creation-mark" data-action={action} aria-label={label} onClick={go}
-      glyph={words ? undefined : id}>{words && <span className="edge-word">{label}</span>}</Pressable.View>;
   }
   // The flow's steps as the composition asks them, in its order: every one, how you present among them.
   static ids(app: ReaderApp): string[] { return app.opening.steps().map(x => x.id); }
@@ -99,7 +93,7 @@ export class ComposedCreation {
     const first = (known(step?.chosen) ? step?.chosen : known(over) ? over : offer.options[0]?.id) ?? '';
     const [flare, flared] = useState<string>(), leaving = useRef(false);
     const [shown, show] = useState(step?.id), [opened, open] = useState<string>(), narrow = ComposedCreation.useNarrow();
-    const [changing, change] = useState(false), sky = step?.hints?.instrument === 'stars', drawing = sky && !!step?.all && !narrow;
+    const [changing, change] = useState(false), [unfolded, unfold] = useState(false), sky = step?.hints?.instrument === 'stars', drawing = sky && !!step?.all && !narrow;
     // What is attended, read, drawn up and taken: the one machine's (src/presentation/attention, OR-7180), the rows'
     // and the sky's alike; the step's page begins it again.
     const [att, send] = Attending.use(step?.id, offer.options.map(o => o.id), first, { instrument: drawing });
@@ -140,14 +134,23 @@ export class ComposedCreation {
         page={step.page} turn={app.opening.turn.bind(app.opening)} chosen={step.chosen} lit={lit} list
         consider={told.consider} choose={choose} read={told.read} press={step.press} after={told.after} /> });
     if (shown !== step?.id) {
-      show(step?.id); flared(undefined); open(undefined); change(false); leaving.current = false;
+      show(step?.id); flared(undefined); open(undefined); change(false); unfold(false); leaving.current = false;
     }
+    const stages = app.state.creation && step && <StagesRail.View stages={app.state.creation.stages} at={step.from ?? step.id}
+      label="The making's stages" go={id => app.opening.to(id as never)} />;
     // Setting out drawn in this same frame, the page the node it was (FM-01).
     if (!step) { return <PageFrame.View {...ComposedGo.parts({ app, frame, changing, change })} />; }
     // The callings' emblems, the step's instrument (CallingStep): its rows the same rows, read and taken the same way,
     // on the same page frame as every step's.
     if (step.hints?.instrument === 'emblems') {
       return <PageFrame.View kind="creation" {...frame} body="composed-step" column="composed-col" {...calling()} />;
+    }
+    // The question and its large cards alone, the rest of the page behind one small arrow (CreationStep.fold, OR-13304).
+    if (step.fold) {
+      return <PageFrame.View kind="creation" {...frame} body="composed-step" column="composed-col"
+        {...StepFold.parts({ step, rail: frame.rail, stages, open: unfolded, turn: () => unfold(!unfolded) })}
+        menu={<ComposedCreation.Options committed={app.state.waiting} offer={offer} chosen={step.chosen} lit={lit}
+          turn={ComposedGo.none} consider={consider} choose={choose} large />} />;
     }
     const held = Presses.held(step.press) ? step.press : undefined, card = step.cards.find(c => c.id === lit);
     // The entry says what is read; it takes nothing: a held choice is taken on the choice itself, by a hold or a second
@@ -166,9 +169,8 @@ export class ComposedCreation {
       column="composed-col"
       background={sky && !narrow && <>{sky && instrument(false)}
         {/* Back out to the twelve: the sky's own quiet word, never a row of the four (OR-8367). */}
-        {zoom && <ComposedCreation.Mark id="back" action="whole-sky" label="All twelve" words go={out} />}</>}
-      header={<>{app.state.creation && <StagesRail.View stages={app.state.creation.stages} at={step.from ?? step.id} label="The making's stages"
-        go={id => app.opening.to(id as never)} />}
+        {zoom && <EdgeMark.View id="back" action="whole-sky" label="All twelve" words go={out} />}</>}
+      header={<>{stages}
         <h1 className="ask">{Typography.curl(step.ask)}</h1>
         {sky && narrow && <div className="sky-window" data-region="sky">{instrument(true)}</div>}{step.present === 'draw'
           ? <DrawSpread.View step={step} lit={lit} consider={look} turn={id => app.opening.face(id)} choose={choose} />
@@ -258,9 +260,10 @@ export class ComposedCreation {
     return !!row && (keys ? row === document.activeElement : row.matches(':hover'));
   }
   // press: how the step's rows are taken (CreationStep.press), read: what a press does where a hold takes them.
-  static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, committed }: { committed?: string; offer: Offer; page?: StepPage; turn: () => void; chosen?: string; lit: string;
+  // large: its cards drawn large (CreationPresent 'large'), as large as the page gives them.
+  static Options({ offer, page, turn, chosen, lit, consider, choose, read, press, after, list, large, committed }: { committed?: string; offer: Offer; page?: StepPage; turn: () => void; chosen?: string; lit: string;
     consider: (id: string) => void; choose: (id: string) => void; read?: (id: string) => void; press?: Press;
-    after?: ReactNode; list?: boolean }) {
+    after?: ReactNode; list?: boolean; large?: boolean }) {
     // Never more than four at once, cards or rows (the owner, 15 and 16 November): the engine's page of them
     // (CreationPages, OR-2411: three and More… where there are more, the page that holds the choice first, More… the
     // engine's turn), unless the step's instrument shows them all at once (the sky's twelve).
@@ -274,7 +277,7 @@ export class ComposedCreation {
       onChoose={id => choose(id)} />);
     // A list is one of the four, its options set close together in it (creation's one dense menu: a people's names).
     return (
-      <div className={`composed-rows${shown.length > 7 && !list ? ' many' : ''}`} role="menu"
+      <div className={`composed-rows${large ? ' large-cards' : shown.length > 7 && !list ? ' many' : ''}`} role="menu"
         {...committed ? { 'aria-busy': true, 'data-committed': committed } : {}}>
         {list ? <div className="composed-list" data-list>{rows}</div>
           : rows}

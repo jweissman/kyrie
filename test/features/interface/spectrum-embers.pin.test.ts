@@ -27,7 +27,7 @@ describe('Interface › The Spectrum\'s embers', () => {
     const title = ZxPages.title(app('title')), begin = ZxPages.begin(app('begin'));
     expect([title.backdrop, begin.backdrop])
       .toEqual([OpeningPages.title().hints.backdrop, OpeningPages.begin().hints.backdrop]);
-    expect([title.backdrop, begin.backdrop]).toEqual(['embers', 'embers']);
+    expect([title.backdrop, begin.backdrop]).toEqual(['embers', 'sky']);
     for (const parts of [title, begin]) {
       expect(drawn(parts))
         .toMatch(/<canvas class="zx-embers" data-region="embers" data-sparks="\d+" aria-hidden="true"/);
@@ -42,12 +42,12 @@ describe('Interface › The Spectrum\'s embers', () => {
     const html = drawn(title);
     for (const over of ['zx-box', 'zx-console']) { expect(html.indexOf('zx-embers')).toBeLessThan(html.indexOf(over)); }
   });
-  // The fire let go (DR-533, OR-535): the engine hints the sparks as stars on New Game's page, and the Spectrum draws
+  // The fire let go (DR-533, OR-535): the engine hints the sky on New Game's page, and the Spectrum draws
   // the same passage as the machine would: from the tick it is told, each spark rises on to a row of its own and stays.
   it('lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still', () => {
     const begin = ZxPages.begin(app('begin'));
-    expect([ZxPages.title(app('title')).sparks, begin.sparks]).toEqual([undefined, OpeningPages.begin().hints.sparks]);
-    expect(begin.sparks).toBe('stars');
+    expect(drawn(ZxPages.title(app('title')))).not.toContain('data-stars');
+    expect(drawn(begin)).toContain('data-stars');
     for (const grid of [ZxGrids.of(1280, 800, 1), ZxGrids.of(390, 844, 3)]) {
       const since = 137, cells = (sparks: ZxSpark[]) => new Map(sparks.map(s => [s.id, s]));
       // As the fire lets go, every spark in the air is where the fire had it, in its own ink: nothing is put anywhere.
@@ -83,16 +83,16 @@ describe('Interface › The Spectrum\'s embers', () => {
       expect(JSON.stringify([...cells(ZxEmbers.stars(grid, since + 5000, since))])).toBe(JSON.stringify([...last]));
     }
     expect(drawn(begin)).toMatch(/<canvas class="zx-embers"[^>]* data-stars="\d+"/);
-    // The making's pages stand under the same sky (its curtain, the sparks stars), on the one clock; a page hinted the
-    // curtain with no stars has no embers, as before; and the title, come back to, has its fire again.
-    expect(ZxCreation.behind(CreationFlow.hints)).toEqual({ backdrop: 'curtain', sparks: 'stars' });
+    // The making's pages stand under the same sky, on the one clock; a page hinted the dark has none; and the title,
+    // come back to, has its fire again.
+    expect(ZxCreation.behind(CreationFlow.hints)).toEqual({ backdrop: 'sky' });
     const making: ZxParts = { kind: 'page', id: 'create:you:0', title: 'How do you present?', rows: [], lines: [], lit: 0,
       ...ZxCreation.behind(CreationFlow.hints) };
     const was = ZxEmbers.let;
     expect(was).toBeDefined();
     expect(drawn(making)).toMatch(/<canvas class="zx-embers"[^>]* data-stars="\d+"/);
     expect(ZxEmbers.let).toBe(was);
-    expect(drawn({ ...making, sparks: undefined })).not.toContain('zx-embers');
+    expect(drawn({ ...making, backdrop: 'dark' })).not.toContain('zx-embers');
     expect(drawn(ZxPages.title(app('title')))).not.toContain('data-stars');
     expect(ZxEmbers.let).toBeUndefined();
   });

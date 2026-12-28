@@ -359,9 +359,9 @@ Feature: Rows, lenses and the frame
     Sources: OR-535 (the owner's playtest, 25 Nov, OR-530's remainder: "the cooled sparks drift and settle into the
       observatory's own stars ... and creation's backdrop given as an engine hint"; the owner, 28 December: "Build
       star passage"; DR-533, asks/2026-12-28-the-star-passage.md)
-    Status: closed (28 Dec): the passage is one image. The engine hints how the embers move (PageHints.sparks: stars
-      on New Game's page and the making's curtain); the title's sparks are thrown out and come to rest as a sky that
-      stays through the making; the sky's instrument stands on the curtain's ground, and the sparks nearest the sign
+    Status: closed (28 Dec): the passage is one image. The engine hints the sky behind New Game's page and the
+      making's (PageHints.backdrop); the title's sparks are thrown out and come to rest among its stars and stay
+      through the making, turning as it turns; the sky's instrument stands on that one sky, and the sparks nearest the sign
       it rests on are called to that figure's stars (SkySparks), going on to another sign as it is read. The Spectrum
       draws the same hint in cells. What is left: OR-13363 (the phone's window), OR-13364 (a browser's proof)
 
@@ -373,7 +373,7 @@ Feature: Rows, lenses and the frame
       building the star passage, 28 December (DR-533)
     Status: open (28 Dec): acceptance: at 390 by 844 a spark stands at each star of the sign the window shows once it
       rests, and no spark is seen over the rows passing under the window
-    How: the window's ground left to the curtain while nothing is scrolled under it, or the window given the
+    How: the window's ground left to the page's sky while nothing is scrolled under it, or the window given the
       sparks called to it on a canvas of its own from the one field
     When: M22-beta, Game
 
@@ -614,13 +614,13 @@ Feature: Rows, lenses and the frame
       PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
     Status: open (29 Nov): the census's count only falls (test/lookbook); each page moved through the frame is
       one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
-      December, its page deleted (OR-9300); held at fourteen again the same day, the three instruments the Spectrum
-      does not draw counted (DR-530). The lookbook's template sheet (lookbook/template.html, DR-531) says of each
+      December, its page deleted (OR-9300); the three instruments the Spectrum does not draw
+      are listed apart, for a client may leave an instrument (DR-530). The lookbook's template sheet (lookbook/template.html, DR-531) says of each
       page whether the one frame made it: the resting scene, the held page and the character's are the three that
-      are their own. Thirteen the same day: the fight told by its end is drawn by the one frame (FightStage.Told:
+      are their own. Ten the same day: the fight told by its end is drawn by the one frame (FightStage.Told:
       its telling the narrative, its way on and the blows' word the menu), every box and every pixel as it was at
       four sizes (1280 by 800, 1024 by 600, 820 by 1180, 390 by 844), and its rows in the scene's own column.
-      Twelve: the place's glance page (PlaceStage.View) was drawn by nothing, and is deleted; its parts, which the
+      Nine: the place's glance page (PlaceStage.View) was drawn by nothing, and is deleted; its parts, which the
       resting scene draws, stay
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
       then the Book and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its

@@ -94,8 +94,8 @@ export class ZxCreation {
       rail: ZxCreation.edges(app, app.state.creation?.edges), lines: [{ text: ZxPages.plain((app.state.creation?.life ?? []).join(' ')) }],
       ...app.state.creation?.back ? { back: () => app.opening.move('back') } : {} };
   }
-  // What the engine hints stands behind a page of the making (PageHints): its curtain, and its embers as stars.
-  static behind(hints?: PageHints): Pick<ZxParts, 'backdrop' | 'sparks'> {
-    return { ...hints?.backdrop ? { backdrop: hints.backdrop } : {}, ...hints?.sparks ? { sparks: hints.sparks } : {} };
+  // What the engine hints stands behind a page of the making (PageHints): the sky.
+  static behind(hints?: PageHints): Pick<ZxParts, 'backdrop'> {
+    return hints?.backdrop ? { backdrop: hints.backdrop } : {};
   }
 }

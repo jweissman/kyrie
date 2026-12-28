@@ -52,7 +52,7 @@
   padding: calc(var(--safe-t) + 32px) var(--safe-r) var(--safe-b) var(--safe-l); }
 .composed .composed-col { position: relative; z-index: 1; width: min(460px, 100%); display: flex; flex-direction: column;
   gap: var(--s4); max-height: 100%; }
-/* No scrim behind the question and its rows: creation stands on the curtain's dark, no painting under its words
+/* No scrim behind the question and its rows: creation stands on the night's dark, no painting under its words
    (OR-1800), and a feathered pool behind them read as a light (OR-2516); nor a shadow about the question's letters or
    below the cards, which on the dark had stood as blotches about them. */
 .composed .ask { text-shadow: none; }
@@ -68,14 +68,14 @@
   .composed .composed-col { width: 100%; }
 }
 
-/* The observatory (see Observatory): the sky full behind the page, drifting to the sign considered (the rows answer at
-   once), the sign lit and the rest dim; chosen, it holds lit a moment. */
-/* Its ground the night's one flat dark: no glow of sky behind the instrument (OR-2516). */
-.observatory { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #07080c; }
-/* Over the making's curtain the ground is the curtain's own dark, so that its sparks, stars by then, stand under the
-   instrument's sky and its figures, and the sign it rests on is made of them (SkySparks, DR-533). The phone's window
-   keeps its ground: the rows pass under it. */
-.page-frame:has(.curtain) .observatory:not(.inset) { background: transparent; }
+/* The observatory (see Observatory): its signs over the page's own sky (the frame's .night, OR-13303), drifting to the
+   sign considered (the rows answer at once), the sign lit and the rest dim; chosen, it holds lit a moment. */
+.observatory { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+/* Where the page is read, the sky stands back behind its words: whole on the first page and on the sky's own step. */
+.night > .obs-canvas { transition: opacity .8s var(--ease); }
+:is(.composed:not([data-page="sign"], [data-present="large"]), .sky-page) .night > .obs-canvas { opacity: .6; }
+/* In a phone's window it has a sky of its own, on the night's one flat dark: no glow behind it (OR-2516). */
+.observatory.inset { background: var(--night); }
 .obs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .observatory svg { position: relative; }
 .observatory svg { width: 100%; height: 100%; display: block; }
@@ -145,6 +145,9 @@
 /* The signs not in view are points of the sky behind the list, small and dim; the one in view stands at its magnitudes. */
 .obs-sign .obs-star { opacity: .55; transition: opacity 500ms var(--ease); }
 .obs-sign .obs-star.b1 { opacity: .4; }
+/* Without their fine points, which had stood dim under the sentence and the rows (28 December). */
+.obs-glint { transition: opacity 500ms var(--ease); }
+.observatory:not(.whole) .obs-sign:not(.lit) .obs-glint { opacity: 0; }
 .obs-sign .obs-core { transform: scale(.5); transform-box: fill-box; transform-origin: center; transition: transform 500ms var(--ease); }
 .obs-sign.lit .obs-core { transform: none; }
 .obs-sign.lit .obs-star { opacity: 1; } .obs-sign.lit .obs-star.b1 { opacity: .78; }
@@ -167,7 +170,7 @@
 .composed[data-page="sign"] .composed-col { background: radial-gradient(closest-side, rgba(7, 8, 12, .55), transparent); }
 @media (prefers-reduced-motion: reduce) {
   .obs-ring, .obs-far, .obs-mid, .obs-band { transition: opacity 300ms; } .obs-drift { animation: none; }
-  .obs-sign line, .obs-sign .obs-star, .obs-figure, .obs-sign .obs-core { transition: none; }
+  .obs-sign line, .obs-sign .obs-star, .obs-figure, .obs-sign .obs-core, .obs-glint { transition: none; }
   .obs-lens, .observatory.zoomed .obs-sign, .observatory .obs-sign :is(line, .obs-figure, .obs-name) { transition: none; }
   /* Nothing slides: the view goes out and comes back where it was going (SkyDrift.useShown), a cross-fade through the
      sky's dark (OR-2511). */
@@ -458,7 +461,7 @@
   /* Held under the step's own top margin (64 px, where the game's mark stands): the ground the window's shadow lays
      there covers the rows gone up under it, so that none shows cut above the window. */
   .composed .sky-window { position: sticky; top: 0; box-shadow: inset 0 0 0 1px var(--ivory-16),
-    0 0 0 12px #07080c, 0 -52px 0 12px #07080c; }
+    0 0 0 12px var(--night), 0 -52px 0 12px var(--night); }
   .composed:has(.sky-window) .composed-step { scroll-padding-top: calc(clamp(150px, 22vh, 200px) + 24px); }
   /* The question over that ground while it stands above the window (it scrolls away; the rows go under). */
   .composed:has(.sky-window) .ask { z-index: 2; }
@@ -658,3 +661,43 @@
   background: var(--sign-night); border: 1px solid var(--ivory-16); border-radius: var(--radius-row); }
 :root .composed[data-page="sign"] .choice-row.choice-row[aria-current="true"]:not(.shut, [disabled]) {
   background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1.5px var(--touch); }
+
+/* ---- A step asked by large cards and little else (CreationPresent 'large', CreationStep.fold; the owner, 28 December,
+   of the man, the woman and neither: "basically just those three as large cards"; OR-13304): the question where every
+   step has it, its cards over the whole width of the page under it, each the one row held up as a card (its emblem, its
+   name, its few words, in the row's own states: row.css), and one small arrow under them, which unfolds the rest of the
+   page, in room kept for it, so that nothing moves as it opens. One layout at every size, its lengths the window's: the
+   cards stand side by side where each has 200 px, and one over another where they have not. ---- */
+.composed[data-present="large"] .composed-step { inset: 0; padding: 0; overflow: visible; }
+.composed[data-present="large"] .stages-rail { position: absolute; left: var(--safe-l); top: var(--safe-t); padding: 0; }
+.composed[data-present="large"] .ask { position: absolute; left: var(--safe-l); top: var(--page-top); width: auto; max-width: none;
+  padding: 0; }
+.composed[data-present="large"] .composed-col { position: absolute; left: var(--safe-l); right: var(--safe-r); width: auto;
+  top: calc(var(--page-top) + clamp(68px, 14vh, 112px)); bottom: calc(var(--safe-b) + clamp(48px, 8.5vh, 68px)); padding: 0;
+  overflow: visible; }
+.composed .composed-rows.large-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  grid-auto-rows: minmax(0, 1fr); gap: var(--row-gap) clamp(10px, 1.8vw, 24px); height: 100%; min-height: 0; max-height: 500px; }
+:root .composed .large-cards > .choice-row.choice-row { display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: clamp(2px, .5vh, 6px); height: 100%; min-height: 0; margin: 0; padding: clamp(6px, 1vh, 16px);
+  text-align: center; border: 1px solid var(--edge-strong); border-radius: var(--radius-panel); }
+:root .composed .large-cards > .choice-row.choice-row:is(:focus-visible, [data-considered]) { border-color: var(--touch); }
+.composed .large-cards > .choice-row > .row-mark { display: none; }
+:root .composed .large-cards > .choice-row.choice-row > .row-icons { order: -1; margin: 0 0 clamp(2px, .5vh, 10px); }
+:root .composed .large-cards > .choice-row.choice-row > .row-icons > .row-glyph { width: clamp(44px, 7.5vw, 96px); height: auto;
+  aspect-ratio: 1; margin: 0; stroke-width: 1.3; }
+:root .composed .large-cards > .choice-row.choice-row > .row-label { flex: none; font: var(--type-title);
+  padding-block: .15em; }
+:root .composed .large-cards > .choice-row.choice-row > .row-aside { flex: none; margin: 0; font: var(--type-lead);
+  color: var(--dim); }
+/* Unfolded, under the question: the sentence and how a card is taken on one line, or on two where one is too narrow. */
+.composed .fold-told { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 8px; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 0 14px; }
+.composed .fold-told > :is(.consider, .composed-how) { height: auto; min-height: 0; margin: 0; }
+/* The arrow in the middle of its foot, and the words there clear of it: no life's emblems gather there yet. */
+.composed .fold-mark { all: unset; position: absolute; left: 50%; bottom: var(--safe-b); transform: translateX(-50%);
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; z-index: 2;
+  transition: background var(--quick); }
+.composed .fold-mark > i { width: 22px; height: 13px; background: var(--sign) no-repeat 50% / contain; }
+.composed .fold-mark[aria-expanded="true"] > i { background-image: var(--sign-up); }
+.composed .fold-mark:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
+.composed[data-present="large"] .creation-edge { padding-right: var(--safe-r); }

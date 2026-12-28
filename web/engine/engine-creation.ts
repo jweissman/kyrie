@@ -24,7 +24,7 @@ import { Prologue } from '../../src/presentation/prologue';
 // life: the life as made so far, in a few sentences (CreationFlow.life), as setting out tells it.
 // at: the step asked now, or setting out ('go'); on: the step a card chosen there goes on to; back: the one before it,
 // where there is one (so that a client shows a press at once, before the engine's answer: see ReaderOpening.pressed).
-// hints: what every page of the making is drawn over, setting out's too (CreationFlow.hints: the curtain).
+// hints: what every page of the making is drawn over, setting out's too (CreationFlow.hints: the night sky).
 // review: what each step took, for setting out to show before the life begins and go back to (OR-1975).
 // made: how setting out is taken, the making's long hold, and how that is said (OR-2228: the owner, 28 November,
 // evening, "one final celebratory 'ultralong' press for 3-5 seconds or so to finalize our character").

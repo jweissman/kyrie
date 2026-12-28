@@ -14,8 +14,10 @@ import { Presses } from '../src/presentation/press';
 // stray "Details" button; the sign has its sky. Walked from the title to setting out, at a laptop's size and a
 // tablet's.
 class Shape {
+  // The rows, and not the three large cards one presents by, whose words stand one over another with no mark beside
+  // them (OR-13304, test/presenting-cards-browser).
   static rows(page: import('playwright-core').Page) {
-    return page.locator('.composed-rows > .composed-row').evaluateAll(es => es.map(e => {
+    return page.locator('.composed-rows:not(.large-cards) > .composed-row').evaluateAll(es => es.map(e => {
       const r = e.getBoundingClientRect(), mark = e.querySelector('.row-mark')?.getBoundingClientRect();
       const label = e.querySelector('.row-label')?.getBoundingClientRect(), aside = e.querySelector('.row-aside');
       const words = aside?.textContent ? aside.getBoundingClientRect() : undefined;

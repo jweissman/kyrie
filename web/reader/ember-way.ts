@@ -11,8 +11,8 @@ export type Station = readonly [number, number, number, number?];
 // to become rain/meteors"; DR-532, DR-533, and OR-535 before them: the cooled sparks settling into the sky). Each is
 // the same field, the same sparks and the same light (EmberField, EmberLoop): only what moves a spark differs, so a
 // spark is never put somewhere while it is seen, and the passage from the fire into a motion is the motion itself.
-// The stars are the game's: the engine hints them on New Game's page and the making's (PageHints.sparks), and the
-// frame gives them to the field (EmberLoop.move). The rest are tried in the lookbook alone, and no page hints them.
+// The stars are the game's: where the engine hints the sky behind a page (New Game's and the making's), the frame
+// gives them to the field (Backdrop, EmberLoop.move). The rest are tried in the lookbook alone, and no page hints them.
 //  - stars: the fire lets go; the sparks are thrown out from its heart, slow, and come to rest each at a place of
 //    its own, more of them high than low, keeping a little heat for good (a star's brightness);
 //  - turning: the same, and the whole sky turns slowly about a pole, each star carried round it;
@@ -22,6 +22,7 @@ export type Station = readonly [number, number, number, number?];
 //    fading before its end (never there at once: nothing flashes); two sparks are kept dark for it, so that no star
 //    is seen to go out;
 //  - sign: the stars, the nearest of them making a figure's own stars (a sign of the sky's, from the catalogue).
+// The stars are the one sky's (OR-13303): as it turns, or drifts, they go with it (carry), the near the further.
 // And under any of them a page may call sparks to places of its own (gather): the sky's instrument calls the nearest
 // to the stars of the sign it has come to (SkySparks), so that the figure asked about is made of the title's sparks.
 // Each spark is given the free place nearest it as the motion begins, so that the sparks spread to their places and
@@ -55,6 +56,14 @@ export class EmberWay implements EmberMotion {
   private places: number[] = [];
   // The sparks called to places of the page's own, by the spark's number.
   private readonly called = new Map<number, Station>();
+  // How far the sky had slid at each spark's depth as it was last carried, and how far it has gone from its place
+  // since, in the page's pixels.
+  private slid: number[] = [];
+  private gone: number[] = [];
+  // How far past a side a star goes out, and comes in at the other, in pixels: out of sight at both.
+  static readonly past = 40;
+  // How near a spark at rest among the stars is drawn at most: its core, and little of its glow.
+  static readonly point = 0.34;
   constructor(readonly id: WayId, private readonly figure: readonly FigureStar[] = []) {}
   // The field given a motion, or given back to its fire (no spark left a streak: the fire would throw it up).
   static set(field: EmberField, trial?: EmberWay) {
@@ -119,9 +128,38 @@ export class EmberWay implements EmberMotion {
       if (i >= 0) { this.called.set(i, at); }
     }
   }
+  // How deep in the sky a spark's star is (NightSky's depths, 0 far to 1 near), by its number: among the nearer.
+  static depth(i: number): number { return 0.5 + 0.35 * EmberWay.unit(i, 21); }
+  // How many spans of the page (its width, and a margin out of sight at each side) a point stands out past it: to the
+  // left, less than none.
+  private static out(field: EmberField, x: number): number {
+    return Math.floor((x + EmberWay.past) / (field.w + 2 * EmberWay.past));
+  }
+  // The stars go with the sky they are of, wherever it is turned to: slide says how far it has slid by now at a depth,
+  // in the page's pixels. A star is moved with its place, so nothing chases it; one called to a figure stays where it
+  // was called. Gone out past one side it comes in at the other.
+  carry(field: EmberField, slide: (depth: number) => number) {
+    if (this.began === undefined) { return; }
+    const span = field.w + 2 * EmberWay.past;
+    field.embers.forEach((e, i) => {
+      const now = slide(EmberWay.depth(i)), by = now - (this.slid[i] ?? now);
+      this.slid[i] = now;
+      if (!by) { return; }
+      this.gone[i] = (this.gone[i] ?? 0) + by;
+      const over = EmberWay.out(field, this.home(field, i)[0]);
+      if (this.called.has(i)) { this.gone[i] += over * span; return; }
+      e.x -= by; e.px -= by;
+      if (over && over === EmberWay.out(field, e.x)) { this.gone[i] += over * span; e.x -= over * span; e.px = e.x; }
+    });
+  }
   // Where the spark of this number stands now, and the heat it keeps there.
   station(field: EmberField, i: number): Station {
-    return this.called.get(i) ?? this.place(field, this.places[i] ?? i, this.kept(field, i));
+    return this.called.get(i) ?? this.home(field, i);
+  }
+  // Its own place in the sky, wherever that has gone.
+  private home(field: EmberField, i: number): Station {
+    const [x, ...rest] = this.place(field, this.places[i] ?? i, this.kept(field, i));
+    return [x - (this.gone[i] ?? 0), ...rest];
   }
   // A place by its number: where it is now, and the heat of the star that stands there (none, for a spark kept dark).
   private place(field: EmberField, i: number, dark: boolean): Station {
@@ -137,8 +175,11 @@ export class EmberWay implements EmberMotion {
       const a = 2 * Math.PI * (u(2) + (field.t - (this.began ?? field.t)) / EmberWay.turn);
       return [px + r * Math.cos(a), py + r * Math.sin(a), faint];
     }
-    // More of them high than low; a sign's own stars stand out from a fainter sky.
-    return [w * u(1), h * (0.02 + 0.92 * Math.pow(u(2), 1.35)), this.id === 'sign' ? faint * 0.6 : faint];
+    // More of them high than low, each drawn in to a point as it comes to rest, whatever it was as a spark: the night's
+    // own stars are points, and a soft disc among them, or behind a word, was no star of theirs (OR-13303). A sign's
+    // own stars stand out from a fainter sky.
+    return [w * u(1), h * (0.02 + 0.92 * Math.pow(u(2), 1.35)), this.id === 'sign' ? faint * 0.6 : faint,
+      EmberWay.point * (0.4 + 0.6 * u(3))];
   }
   // Drawn to its place and held by the air; the air's stirring dying away as the sky cools; its heat to the star's.
   private settle(field: EmberField, e: Ember, i: number, d: number) {

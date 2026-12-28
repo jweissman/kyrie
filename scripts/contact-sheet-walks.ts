@@ -5,6 +5,7 @@ import { MonoBrowser } from '../test/support/mono-browser';
 import { MonoDriver } from '../test/support/mono-driver';
 import { Rail } from '../test/support/rail';
 import { SheetCamera, type SheetMiss, type SheetShot } from './contact-sheet-camera';
+import { SetOut } from '../test/support/set-out';
 
 // reduced: the pages opened as for a player who asks for less motion (prefers-reduced-motion; S3-R2, TO-03).
 export interface SheetRun { browser: Browser; site: string; out: string; size: { width: number; height: number };
@@ -50,7 +51,7 @@ export class SheetWalks {
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'kept', driver);
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     for (const [key, name, said] of [['c', 'character', 'The Book: character'], ['i', 'pack', 'The Book: pack'],
       ['h', 'story', 'The Book: story'], ['j', 'notes', 'The Book: notes']] as const) {

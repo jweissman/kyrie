@@ -7,6 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // A lens's list is its acts and nothing else (the owner, 15 November: "some text interspersed in the action list; it
 // should basically never be the case; I think it's trying to be a category marker"): unfolded whole, the talk lens had
@@ -24,7 +25,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a lens', () => {
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false,
       query: '?world=a1&origin=lost' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]'); await driver.settle();
+    await SetOut.now(page); await driver.settle();
     await Rail.open(page, 'go'); await driver.settle();
     await page.locator('.glance .lens [data-act]').first().click(); await driver.settle();
     const stray: string[] = [];

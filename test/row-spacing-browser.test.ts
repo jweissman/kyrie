@@ -9,6 +9,7 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // One row model, one spacing (OR-505, the owner's playtest of 24 November): in every menu a page draws (each element
 // PageFrame marked its menu), the rows one over another stand the same distance apart, whatever group or list each is
@@ -78,7 +79,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     uneven.push(...await Rows.uneven(page, 'creation'));
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await Rows.to(page, d, 'region__s2_green');
     uneven.push(...await Rows.uneven(page, 'the green'));

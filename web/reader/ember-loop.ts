@@ -1,5 +1,7 @@
 import { EmberField, type Ember } from './ember-field';
 import { EmberWay, type FigureStar, type Station, type WayId } from './ember-way';
+import { NightSky } from './instrument/night-sky';
+import { SkyStand } from './creation/sky-stand';
 
 // The embers drawn (EmberField), on a canvas behind the page: one field for the page's whole life, so that the title,
 // how a life begins, the country being drawn and the pages of the choosing, each drawing them anew, carry the same
@@ -23,6 +25,8 @@ export class EmberLoop {
   // Sparks called to places of the page's own, in the canvas's pixels (EmberWay.gather), or let back to the sky: only
   // where the field has a motion (the fire's sparks are not held anywhere).
   static gather(to: readonly Station[] = []) { EmberLoop.way?.gather(EmberLoop.field, to); }
+  // Whether the fire has been let go into the sky's stars.
+  static get starred(): boolean { return EmberLoop.way?.id === 'stars'; }
   private static canvas?: HTMLCanvasElement;
   private static frame?: number;
   private static last?: number;
@@ -71,8 +75,14 @@ export class EmberLoop {
     const dt = EmberLoop.last === undefined ? 0 : (now - EmberLoop.last) / 1000;
     EmberLoop.last = now;
     EmberLoop.field.step(dt);
+    if (EmberLoop.starred) { EmberLoop.carry(now); }
     if (EmberLoop.canvas) { EmberLoop.draw(EmberLoop.canvas); }
   };
+  // The sparks, stars by then, go with the sky they are of (SkyStand), slid as its own stars are at their depths.
+  private static carry(now: number) {
+    const { w, h } = EmberLoop.field, { scale } = NightSky.frame(w, h, 1), { pan, t } = SkyStand.at(now, false);
+    EmberLoop.way!.carry(EmberLoop.field, depth => NightSky.slide(depth, pan, t) * scale);
+  }
   private static fit() {
     const c = EmberLoop.canvas;
     if (!c) { return; }

@@ -13,6 +13,8 @@
 /* In play it stands on the room's own ground: the place's painting is the place's, and shone through under the band. */
 .hero-page:not(.composed) { background: var(--ground); }
 .hero-page .sitter { grid-column: 1; grid-row: 1; }
+/* In the making its ground goes out into the sky behind the page (OR-13303), no edge between the two. */
+.composed.hero-page .sitter { background: none; mask-image: linear-gradient(to right, #000 70%, transparent); }
 /* The head and the rows stand whole; what is between gives way and scrolls where the page is short. */
 .hero-page .hero-col { grid-column: -2; grid-row: 1; position: relative; height: var(--frame-h); min-width: 0;
   box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; max-width: 46rem;
@@ -83,6 +85,7 @@
   .hero-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(16%, 1fr) auto; }
   .hero-page:not(:has(> .slot > .sitter)) { grid-template-rows: minmax(0, 1fr); }
   .hero-page .sitter { grid-row: 1; height: auto; min-height: 0; max-height: none; }
+  .composed.hero-page .sitter { mask-image: linear-gradient(to bottom, #000 70%, transparent); }
   .hero-page .hero-col { grid-column: 1; grid-row: 2; height: auto; max-height: calc(var(--frame-h) * .84); max-width: none;
     justify-content: flex-start; padding: 8px var(--safe-r) var(--safe-b) var(--safe-l); }
   .hero-page:not(:has(> .slot > .sitter)) .hero-col { grid-row: 1; max-height: none; padding-top: var(--safe-t); }

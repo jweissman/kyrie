@@ -3407,8 +3407,11 @@ granular interaction design thinking".
   draws a card by its painting, else its figure, else its glyph.
 - **What it holds is said under it** (attended, facing, drawn up, taken), in a tool's neutral words. The sets' links and
   that line are the lookbook's own and no control of the game's (DR-007 stands for the game's page).
-- **The census counts them.** The Spectrum draws none of the three, which the frame census had not seen: it is held at
-  14, from 11. Nothing new diverges; three that did are now counted.
+- ~~**The census counts them.** The Spectrum draws none of the three, which the frame census had not seen: it is held at
+  14, from 11. Nothing new diverges; three that did are now counted.~~ **The census lists them apart** (as it was joined
+  to main): the engine hints an instrument and says that a client may leave it, so the Spectrum, which reads the same
+  rows without one, diverges in nothing; and how many the lookbook shows is no measure of the pages a player meets. The
+  count is of those pages alone, and falls from 11 to 9.
 
 Trade-off: the opened sky's reading is a stand-in of the lookbook's until its fragment has a night (OR-13356), and an
 instrument's timings are still read from the source, not set in the page (OR-13357).
@@ -3444,11 +3447,11 @@ Trade-off, and a call that can be taken back: nothing of the three main flows' m
 ownership is a page-by-page change behind the contact sheet, and the browser suites that hold those pages are CI's;
 today's part is the measure, the ladder and the two ratchets.
 
-Two pages left the census the same day, fourteen to twelve. The fight told by its end is drawn by the one frame, its
-boxes and pixels as they were at four sizes, its rows in the scene's own column. The place's glance page was drawn
-by nothing, and is deleted (its rules in the sheets are OR-13362's). The resting scene and the place's page had
-shared one obstacle, which the scene still has: the telling and the rows are one component (GlanceStage), and the
-frame wants them apart, a narrative and a menu.
+Two pages left the census the same day, eleven to nine (as DR-530 now counts). The fight told by its end is drawn by
+the one frame, its boxes and pixels as they were at four sizes, its rows in the scene's own column. The place's
+glance page was drawn by nothing, and is deleted (its rules in the sheets are OR-13362's). The resting scene and the
+place's page had shared one obstacle, which the scene still has: the telling and the rows are one component
+(GlanceStage), and the frame wants them apart, a narrative and a menu.
 
 Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-530. Capability:
 IV-experience/rows.feature. Rows: OR-13358, OR-13359, OR-13360, OR-13362, OR-2540.
@@ -3461,7 +3464,7 @@ become rain/meteors etc. It would be interesting just to spend a lot of time wit
 be the _entire visual idea_ of the title page".
 
 - **One field, other motions.** The lookbook's embers instrument draws the game's one field (EmberField, EmberLoop,
-  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-533): thrown out and come to rest as
+  as the page has it) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-533): thrown out and come to rest as
   stars; the nearest settled into a sign's own stars; the sky turning about a pole; the lift gone and the sparks
   fallen as rain; stars, and a meteor now and then. The same sparks and the same light throughout; only the thing
   moving a spark differs.
@@ -3499,16 +3502,23 @@ IV-experience/title.feature. Rows: OR-13361, OR-535.
 The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-532 and
 the owner's ask of 25 November (OR-535: "the cooled sparks drift and settle into the observatory's own stars").
 
-- **The engine says how the embers move** (DR-006): `PageHints.sparks`, unsaid on the title (the fire) and `stars`
-  on New Game's page and on every page of the making that stands on the curtain. The frame passes it to the embers
-  it draws; no page sets a motion (test/small/ember-trials holds that a motion reaches the field through
-  EmberLoop.move alone, called by the embers' own drawing with the hint).
+- **The engine says what stands behind a page** (DR-006), and the embers move by it: the fire's on the title
+  (`backdrop: 'embers'`), the stars wherever the sky stands (`backdrop: 'sky'`: New Game's page and every page of the
+  making). No page sets a motion (test/small/ember-trials holds that a motion reaches the field through
+  EmberLoop.move alone, called by the embers' own drawing). ~~A hint of its own, `PageHints.sparks`~~, for as long as
+  the making had a curtain and not the sky.
+- **One sky, not two** (OR-13303, as it was joined to main): the night's own stars come up slowly behind the sparks,
+  over the four seconds after New Game, so that the sparks are seen to go first, and stand behind every page to
+  setting out. The sparks are among them, each drawn in to a point as it comes to rest, for the night's stars are
+  points (OR-2516). The ring of signs turned, or the sky left to its own drift, both go by one clock and one turning
+  (SkyStand), the near sparks a little further than the far, out at one side and in at the other. Those called to a
+  sign stay on it.
 - **The passage is the motion** (DR-532 stands): at New Game the sparks are thrown out from the fire as it stands
   and come to rest, each at the free place nearest it; the title's veil (its embers kept to the foot of the page) is
   drawn up off them over the same second and let down again on the way back, so no spark is there or gone at once.
   Back gives the sparks to the fire. One field carries it from page to page: a sky once settled stays settled.
-- **The sign is made of them.** Where the sky's instrument stands full behind the page, its ground is the curtain's,
-  so the sparks stand under its sky; once the sky rests on a sign, the sparks nearest that figure are called to its
+- **The sign is made of them.** Where the sky's instrument stands full behind the page, its ground is the page's own sky,
+  so the sparks stand under it; once the sky rests on a sign, the sparks nearest that figure are called to its
   stars, one each, cooling and drawing in as they land so that the instrument's mark is the star (no halo: OR-2516).
   The sky turned to another sign, they go to that one; the page left, home to their own places.
 - **Both dresses** (DR-005). The Spectrum, the page most players see first, draws the same hint as the machine
@@ -3518,8 +3528,8 @@ the owner's ask of 25 November (OR-535: "the cooled sparks drift and settle into
 
 Calls, each of which can be taken back: the stars and not the turning sky, rain or meteors, which stay the
 lookbook's trials (the making is read for minutes; a still sky is the one to read on); the sky begins at New Game's
-page, before the first page of the making, so that the passage is seen while there is little to read; the making's
-page on the folio (the callings' emblems) has no curtain and so no sky, as it had no embers; the sparks are called
+page, before the first page of the making, so that the passage is seen while there is little to read; ~~the making's
+page on the folio (the callings' emblems) has no curtain and so no sky~~ (every page has it, OR-13303); the sparks are called
 to the sign only when the sky has rested (two looks that agree), so they follow a reading and not a turning hand;
 the motions moved beside the field (web/reader/ember-way.ts), the lookbook importing them from the game.
 
@@ -3538,6 +3548,8 @@ look much more like stars" (asks/2026-12-28-the-star-passage.md).
   star's size is said by how far its points reach, never by a larger disc.
 - **Its colour a cast.** The sky's seven colours (SkyTexture.stars) are taken half way to white for the marks: a
   star to the eye is nearly white. The sky's dust keeps the full colours; it is points of one pixel.
+- **On the lit sign alone** where one is opened: the others, points of the sky behind the list, small and dim, have no
+  fine points, which had stood under the sentence and the rows.
 - **What stands** of the owner's word of 29 November (OR-2510, OR-2516): no halo, no gradient, no blur, no twinkle,
   no light behind the instrument. ~~OR-2517's "crisp discs … no rays"~~ is superseded in this alone: the mark has
   points, crisp as the figure's lines are, and spills no light on the page (test/features/interface/sky-drift.pin

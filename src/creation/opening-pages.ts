@@ -13,15 +13,11 @@ import { SerialPage } from './serial-page';
 // draws them in the one frame (the rows in its menu column), the terminal as numbered lines, and nothing on these
 // screens is a client's own: the title's Options and encyclopedia are its rail's marks, as the ways in are its rows.
 
-// What a client may draw a page with, and may leave: what stands behind it (the embers going up in the dark; the black
-// curtain with the embers before it, creation's; the dark alone; a country's painting), an instrument it is read
-// through (the stars; the callings' emblems), and a heading (the game's own name).
+// What a client may draw a page with, and may leave: what stands behind it (the embers going up in the dark; the night
+// sky, New Game's and creation's, which those embers are let go into; the dark alone; a country's painting), an
+// instrument it is read through (the stars; the callings' emblems), and a heading (the game's own name).
 // There is no placement hint: every page's rows stand in the frame's one column (the call on OR-382).
-export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
-// How a page's embers move, where it has them (DR-533, OR-535): unsaid, the fire's (heat rising and cooling, the
-// title's); stars, the fire let go: the sparks thrown out and come to rest as a still sky (New Game's page and the
-// making's, so that the sky the sign is asked under is the title's own sparks). A client draws it if it has embers.
-export type Sparks = 'stars';
+export type Backdrop = 'embers' | 'sky' | 'dark' | 'country';
 export type Instrument = 'stars' | 'emblems';
 // theme: the backstage's one folio (Folio.theme, OR-1073), which the frame applies to a page read rather than lived:
 // the dark table, its head a quiet line on it, and one parchment leaf of one size; a page without it is the title's. Or
@@ -34,7 +30,7 @@ export type Instrument = 'stars' | 'emblems';
 // is its own light application, the folio's form on the books' parchment (Folio.ink), its rubrics red; set once for
 // every page of the books, never page by page, while the title, play and Options keep the dark glass.
 export type Theme = 'folio' | 'spectrum' | 'books';
-export interface PageHints { backdrop?: Backdrop; sparks?: Sparks; instrument?: Instrument; heading?: 'name'; theme?: Theme;
+export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name'; theme?: Theme;
   present?: 'cards';
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // What a row before play does (OR-2410), the engine's to say and every client's to send as it is, never a row's id
@@ -158,10 +154,11 @@ export class OpeningPages {
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the settings, a save file, the crystal ball', act: { kind: 'options' } };
   static readonly rail: readonly PageRow[] = [SerialPage.mark, OpeningPages.tools, OpeningPages.book];
-  // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
+  // New Game (FirstChoice.step): its question over its rows, under the sky the title's fire is let go into, which every
+  // page of the making has too (DR-533, OR-13303); where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {
     const step = FirstChoice.step(where);
-    return { id: 'begin', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', sparks: 'stars' },
+    return { id: 'begin', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'sky' },
       rows: step.cards.map(c => ({ id: c.id, label: c.name,
         act: OpeningPages.beginning(c.id),
         say: `${c.say ?? c.line ?? ''}${c.id === 'set-out-now' && where.kept ? ' Hold it to set out.' : ''}`,

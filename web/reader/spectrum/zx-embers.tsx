@@ -9,13 +9,13 @@ export interface ZxSpark { id: number; col: number; row: number; ink: 'yellow' |
 
 // The embers in the Spectrum's own dress (the owner, 29 November, night: "Can we see the embers in zx somehow? …
 // Ideally it's already expressed as an engine hint ('render this page with these options, plus embers if you have
-// them')"; OR-4490): the engine's hint (PageHints.backdrop 'embers': the title, New Game) drawn as the machine would,
+// them')"; OR-4490): the engine's hint (PageHints.backdrop 'embers': the title's) drawn as the machine would,
 // sparks rising a whole cell at a time in red and yellow ink on the black paper, a few of them BRIGHT. Each spark a
 // character in a cell's attributes, never between cells, never translucent, never blinking: a spark is born yellow
 // and cools to red once as it rises, its BRIGHT its own for its whole life, and it goes out at the top. Slow (a cell
 // every ZxEmbers.ms), drawn under the box of words and never on the status or the console line, so never over the
 // words; still under reduced motion (the sparks as they stand, a tick that does not move). Where the page is hinted
-// no embers, none.
+// neither them nor the sky, none.
 export class ZxEmbers {
   static readonly ms = 420;
   // Ticks enough for every spark to have come to its row (the tallest screen's rise, twice over).
@@ -48,7 +48,7 @@ export class ZxEmbers {
     }
     return sparks;
   }
-  // The fire let go (PageHints.sparks 'stars', DR-533): from the tick it was (since), no spark goes out or is born
+  // The fire let go (PageHints.backdrop 'sky', DR-533): from the tick it was (since), no spark goes out or is born
   // anew. Each one in the air rises on, a cell a tick, to a row of its own and stays there, a star: one block, cooled
   // to white once and never back, its BRIGHT its own still. One waiting below comes up in its turn and does the same.
   // More stand high than low. A spark already above its row stays where it is.

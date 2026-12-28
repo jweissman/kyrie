@@ -1027,7 +1027,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-1785 | The conversation census took a `said_` or `tried_` latch for no consequence… | closed (27 Nov, on the branch): test/small/conversation-consequence | P2 |  |
 | OR-1786 | A chosen Mathematician could lose the perk that defines it (ES-F17): the… | closed (27 Nov, on the branch): test/small/mathematical-proof | P1 |  |
 | OR-1787 | The Empty Seat's and the corpus vignettes' content defects (ES-F05, F08, F10):… | closed (27 Nov, on the branch): test/small/theemptyseat-conversations | P2 |  |
-| OR-1800 | Creation stood on the country's painting, low in resolution, far, dark and… | closed (27 Nov): test/features/interface/creation-curtain.pin | P1 |  |
+| OR-1800 | Creation stood on the country's painting, low in resolution, far, dark and… | closed (27 Nov): test/features/interface/creation-sky.pin | P1 |  |
 | OR-1801 | The first page of creation was a menu of ancestries that the… | closed (27 Nov): test/features/character/ancestry-cards.pin | P1 |  |
 | OR-1802 | The encyclopedia's ancestry entries told how a people looks and lives together,… | closed (27 Nov): test/features/character/peoples-told.pin | P1 |  |
 | OR-1803 | The title stood still but for embers going straight up: "Why isn't… | closed (27 Nov): test/features/interface/embers-wind.pin | P2 |  |

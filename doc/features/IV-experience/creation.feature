@@ -34,15 +34,10 @@ Feature: Character creation
     In: three callings in the laboratory
     Test: each see acts the others do not
 
-  Scenario: hints the curtain for every page of the making, and the stars where the sky is asked
-    Spec: test/features/interface/creation-curtain.pin.test.ts
-    In: Interface › Creation behind its curtain
-    Test: hints the curtain for every page of the making, and the stars where the sky is asked
-
-  Scenario: is drawn by the frame, the embers before it, and no painting behind it
-    Spec: test/features/interface/creation-curtain.pin.test.ts
-    In: Interface › Creation behind its curtain
-    Test: is drawn by the frame, the embers before it, and no painting behind it
+  Scenario: is drawn by the frame on a flat dark, its stars and the title's sparks and no light, no painting behind it
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: is drawn by the frame on a flat dark, its stars and the title's sparks and no light, no painting behind it
 
   Scenario: hints cards for the ancestry alone, one card to each of its rows, none of them a choice
     Spec: test/features/character/ancestry-cards.pin.test.ts
@@ -906,10 +901,13 @@ Feature: Character creation
     Wanted: "Maybe the 'cosmic' background should be for _every_ page in the painted creation flow." Acceptance: every
       page of it at 1280 and 390 has the one sky, its words' contrast held, and nothing of it is a light behind words
       (DR-047) | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
-    Status: open (28 Dec)
-    Note: the star passage (DR-533, the same day) lets the title's sparks go into stars that stand behind every page
-      of the making with a curtain, a folio's step excepted; the sign's own sky (the instrument's texture) is still
-      its page's alone, so this row's one sky is not yet met
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › Creation under its sky
+    Test: hints the one sky for every page of the making, and the stars to read where the sky is asked
+    Status: closed (28 Dec): one sky behind New Game's page and every page of the making, setting out's too, in place
+      of the curtain and its embers. The title's fire is let go into it (OR-535, DR-533): its sparks come to rest among
+      the night's own stars and turn with them, one sky and not two (SkyStand). It stands where the signs' ring was left turned, whole on the first page and the sky's own, and at three fifths of
+      its strength where there is much to read. Looked at page by page at 1280x800, 390x844 and 844x390
     When: M22-beta, Game
 
   @OR-13304 @P2 @requirement
@@ -918,5 +916,9 @@ Feature: Character creation
       cards? I was imagining that even the menu action item could 'hide' beneath a little folding arrow." Acceptance:
       three large cards and the question, the rest of the menu folded under one small arrow, at 1280 and 390, by touch,
       pointer and keys | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
-    Status: open (28 Dec)
+    Spec: test/features/interface/creation-sky.pin.test.ts
+    In: Interface › How one presents, by three large cards
+    Test: shows the question and one small arrow; unfolded, the stages, the sentence, how it is made and the ways out
+    Status: closed (28 Dec): the question and three cards, and the rest under one arrow, Set out now among it, on this
+      page alone. By touch, pointer and keys at both sizes: test/presenting-cards-browser.test.ts
     When: M22-beta, Game

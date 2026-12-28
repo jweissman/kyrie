@@ -16,7 +16,7 @@ import type { Dress } from './lookbook-app';
 // game's own component in its states (each in its own page: specimen.html); and the palette, the type and the scale
 // as the page's own tokens and the engine's table of tones (Emphasis) give them.
 export interface Divergence { kind: 'page' | 'phase' | 'client'; at: string; what: string }
-export interface LookbookFacts { commit: string; divergences: Divergence[]; held: number;
+export interface LookbookFacts { commit: string; divergences: Divergence[]; instruments: Divergence[]; held: number;
   type: [string, string][]; grammar: string[] }
 export class LookbookPage {
   static readonly dressed: Record<Dress, string> = { mono: 'The painted page (mono)', spec: 'The Spectrum (spec)' };
@@ -112,6 +112,9 @@ export class LookbookPage {
       {kinds.map(([k, said]) => <div key={k}><h4>{said}</h4><ul className="lb-divergences">
         {facts.divergences.filter(d => d.kind === k).map(d => <li key={`${d.at}:${d.what}`}><code>{d.at}</code> {d.what}</li>)}
       </ul></div>)}
+      <h4>Instruments one client leaves, counted in none of these</h4>
+      <p>The engine hints an instrument and says that a client may leave it: the same rows are read without it.</p>
+      <ul className="lb-divergences">{facts.instruments.map(d => <li key={d.at}><code>{d.at}</code> {d.what}</li>)}</ul>
     </section>;
   }
   // A frame in both clients, at a desk's size and a phone's, each variant.

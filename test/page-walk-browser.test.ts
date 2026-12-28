@@ -11,6 +11,7 @@ import { MonoDriver } from './support/mono-driver';
 import { Chests } from './support/chests';
 import { PageCensus } from './support/page-census';
 import { PageRunner } from '../scripts/cold-play/page-runner';
+import { SetOut } from './support/set-out';
 
 // The page cold play's driver works the controls a player has (GR-24; cold play 9 had stopped measuring the game at
 // T32, its driver pressing rows under a lens or a view it never opened). A short walk in Iscoed as Set out now draws
@@ -115,7 +116,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
       { site, pointer: false, query: '?world=iscoed&origin=drove' });
     page.setDefaultTimeout(8000);
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
     await inTheDark(page, d);
     await outOfTheAdit(d);
@@ -156,7 +157,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
       { site, pointer: false, query: '?world=iscoed&origin=drove' });
     page.setDefaultTimeout(8000);
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]', { timeout: 180000 });
     await outOfTheAdit(d);
     // A town across the country among the map's rows, a page at a time (More places…): the map draws what the

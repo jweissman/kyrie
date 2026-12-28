@@ -31,9 +31,8 @@ Feature: The title and Play
     Test: is the same every time, and the game is given the stars alone, by the engine's hint
     Sources: OR-13365 (the owner, 28 December: "Build star passage"; DR-533,
       asks/2026-12-28-the-star-passage.md)
-    Status: closed (28 Dec): New Game lets the title's fire go into a sky. The engine says so (PageHints.sparks,
-      unsaid on the title, stars on New Game's page and the making's curtain), the frame passes it to the embers it
-      draws, and a motion reaches the field by no other way; the title's veil is drawn up off the sparks and let
+    Status: closed (28 Dec): New Game lets the title's fire go into a sky. The engine says so
+      (PageHints.backdrop: embers on the title, the sky on New Game's page and the making's), the frame draws it, and a motion reaches the field by no other way; the title's veil is drawn up off the sparks and let
       down again on the way back; Back gives them to the fire
 
   Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
@@ -198,10 +197,10 @@ Feature: The title and Play
     In: Interface › The first five seconds
     Test: offers nothing it cannot yet use: its two rows at most and the rail's three marks, each a way somewhere
 
-  Scenario: hangs the curtain with no light at all: the embers on a flat dark
+  Scenario: draws the embers on a flat dark, with no light at all behind them
     Spec: test/features/interface/embers-particles.pin.test.ts
     In: Interface › The embers, a field with depth
-    Test: hangs the curtain with no light at all: the embers on a flat dark
+    Test: draws the embers on a flat dark, with no light at all behind them
 
   @OR-4853 @P2 @direction
   Scenario: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out

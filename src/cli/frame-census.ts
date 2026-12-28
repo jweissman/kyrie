@@ -13,6 +13,10 @@ import { Ratchets } from '../../scripts/ratchet-ledger';
 // - a phase drawn with no page at all: a phase's page (ReaderApp's) whose file neither draws PageFrame.View, nor makes
 //   a page, nor hands it to the stage;
 // - a client's: a specimen one client draws and the other does not (Specimen.apart).
+// An instrument is none of these (instruments, below): the engine hints it and says that a client may leave it
+// (PageHints.instrument), so a client that reads the same rows without it diverges in nothing. The lookbook holds such
+// instruments alone since 28 December (DR-530), and how many it shows is no measure of the pages a player meets; they
+// are listed beside the count, each with why.
 // Its count is held by doc/lookbook/frame-census.json, which only falls (test/lookbook).
 export interface Divergence { kind: 'page' | 'phase' | 'client'; at: string; what: string }
 export class FrameCensus {
@@ -46,7 +50,12 @@ export class FrameCensus {
   }
   // A specimen drawn by one client alone, and why.
   static clients(): Divergence[] {
-    return Specimens.all.flatMap(s => Specimens.dresses.flatMap(d => s.draw[d] ? []
+    return FrameCensus.apart(false);
+  }
+  // The instruments of the lookbook that one client alone draws: listed, and no divergence.
+  static instruments(): Divergence[] { return FrameCensus.apart(true); }
+  private static apart(instrument: boolean): Divergence[] {
+    return Specimens.all.filter(s => (s.kind === 'instrument') === instrument).flatMap(s => Specimens.dresses.flatMap(d => s.draw[d] ? []
       : [{ kind: 'client' as const, at: `lookbook:${s.id}`, what: `${s.title}: drawn by ${d === 'mono' ? 'the Spectrum'
         : 'the painted page'} alone. ${s.apart?.[d] ?? ''}`.trim() }]));
   }

@@ -1,5 +1,5 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
-import type { Backdrop as Kind, Sparks } from '../../src/creation/opening-pages';
+import type { Backdrop as Kind } from '../../src/creation/opening-pages';
 import { CommitHold } from './commit-hold';
 import { Backdrop } from './embers';
 
@@ -31,10 +31,8 @@ export interface PageParts {
   // folio and the books both, so that the folio's form holds and the books' material is laid over it.
   theme?: 'folio' | 'books';
   // What stands behind the page as the engine hints it (PageHints.backdrop): drawn by the frame under whatever the page
-  // sets in its background (an instrument, the sky), never chosen by the page (creation's curtain, OR-1800).
+  // sets in its background (an instrument, the sky), never chosen by the page (creation's sky, OR-13303).
   backdrop?: Kind;
-  // And how its embers move, as the engine hints it (PageHints.sparks): the fire's unless said.
-  sparks?: Sparks;
 }
 export type Slot = 'background' | 'header' | 'narrative' | 'menu' | 'rail';
 export class PageFrame {
@@ -44,7 +42,7 @@ export class PageFrame {
     return { 'data-slot': name, ...name === 'menu' ? { 'data-menu': true } : name === 'rail' ? { 'data-rail': true } : {} };
   }
   static View({ kind, className, background, header, narrative, menu, rail, over, attrs, body, hidden, apart,
-    column, theme, backdrop, sparks }: PageParts) {
+    column, theme, backdrop }: PageParts) {
     const head = header && <div className="slot" {...PageFrame.slot('header')}>{header}</div>;
     const told = <>
       {narrative && <div className="slot" {...PageFrame.slot('narrative')}>{narrative}</div>}
@@ -56,7 +54,7 @@ export class PageFrame {
       <article className={`page-frame${className ? ` ${className}` : ''}`} id="page" data-page={kind}
         {...theme ? { 'data-theme': 'folio' } : {}} {...theme === 'books' ? { 'data-books': '' } : {}} {...attrs}>
         {(background || backdrop) && <div className="slot" {...PageFrame.slot('background')}>
-          <Backdrop.View kind={backdrop} sparks={sparks} />{background}</div>}
+          <Backdrop.View kind={backdrop} />{background}</div>}
         {apart && head}
         {body ? <main className={body} aria-hidden={hidden || undefined}>{slots}</main> : slots}
         {rail && <div className="slot" {...PageFrame.slot('rail')}>{rail}</div>}

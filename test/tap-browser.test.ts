@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // A tap commits, at once, everywhere (the owner's play of the live build, IG-07: "Long-click is a mess and doesn't work
 // at all. I click, and nothing happens"): a creation card is chosen by one click, or one tap on a tablet, and a
@@ -42,7 +43,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a tap commits', () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width, height },
       { site, pointer: touch, query: '?world=kite' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await d.enter();
     // A sustained act: done by one press, at once.

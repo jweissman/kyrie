@@ -47,6 +47,8 @@
      hand or the keys reads --touch, a role and no step of the ladder.) */
   --ivory-4: rgba(236, 230, 217, .04); --ivory-16: rgba(236, 230, 217, .16); --ivory-35: rgba(236, 230, 217, .35);
   --ivory-55: rgba(236, 230, 217, .55); --ivory-78: rgba(236, 230, 217, .78); --ivory-90: rgba(236, 230, 217, .9);
+  /* The night's flat dark, on which the one sky stands (OR-13303). */
+  --night: #07080c;
   --black-35: rgba(0, 0, 0, .35); --black-55: rgba(0, 0, 0, .55); --black-75: rgba(0, 0, 0, .75);
   /* Gold is where attention is: your choice, your aim, your turn, the way on. */
   --gold: #F2BD4C; --gold-glow: rgba(242, 189, 76, .16); --gold-line: rgba(242, 189, 76, .55);

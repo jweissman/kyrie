@@ -13,6 +13,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from '../test/support/mono-browser';
 import type { BrowserRun } from './startup-report';
+import { SetOut } from '../test/support/set-out';
 
 interface Seen { sent: { t: number; id: number; kind: string }[]; got: { t: number; kind: string; id?: number;
   stage?: string; step?: [number, number]; timing?: BrowserRun['timing'] }[] }
@@ -72,7 +73,7 @@ export class StartupBrowser {
     await page.waitForSelector('[data-mode="create"]', { timeout: 180000 });
     const toCreation = await page.evaluate(() => performance.now());
     if (dwell) { await page.waitForTimeout(dwell); }
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     const pressed = await page.evaluate(() => performance.now());
     await page.waitForSelector('[data-mode="explore"]', { timeout: 180000 });
     const placed = await page.evaluate(() => performance.now());
