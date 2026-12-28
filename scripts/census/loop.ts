@@ -10,14 +10,15 @@ import { MetNight } from './met-night';
 // town and goes down again (LoopWalk), counted in presses of the page. led: by the page's lit row alone, in the four
 // countries the site hands out and four others; read: by whoever turns each new place's pages and speaks to everybody
 // met before taking it, in the site's four. Held by ratchets (ratchets.json: loop.<reading>) and read every night.
-//   bun scripts/census/loop.ts [--most=300] [--from=loop.jsonl] [--update]     (every life, a country to a process)
-//   bun scripts/census/loop.ts [--most=300] talirawe:warrior s0:mage:read …    (those lives, a life to a line)
+//   bun scripts/census/loop.ts [--most=600] [--from=loop.jsonl] [--update]     (every life, a country to a process)
+//   bun scripts/census/loop.ts [--most=600] talirawe:warrior s0:mage:read …    (those lives, a life to a line)
 export interface LoopLife extends Round { life: string; read?: true }
 export class LoopCensus {
   static readonly site = ['talirawe', 'pufopude', 'fowigono', 'nuvabefu'];
   static readonly others = ['s0', 's4', 'kite', 'bakoru'];
   static readonly rising = ['closed', 'read closed'];
-  static readonly falling = ['presses', 'homecoming', 'read presses', 'nowhere'];
+  static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere'];
+  static readonly most = 600;
   static lives(seed: string): string[] {
     const at = [...this.site, ...this.others].indexOf(seed), callings = at % 2 ? ['mage', 'thief'] : ['warrior', 'cleric'];
     return callings.flatMap(c => [`${seed}:${c}`, ...this.site.includes(seed) ? [`${seed}:${c}:read`] : []]);
@@ -29,13 +30,19 @@ export class LoopCensus {
   }
   // closed: of a hundred lives, those that went down again; presses: to that, of a middling life that did; homecoming:
   // of those, from the town come home to until down again; nowhere: lives the page left with no way on, or led round.
-  // read closed, read presses: the same of whoever looks about.
+  // read closed, read presses: the same of whoever looks about, one who never closed it counted at the most walked, so
+  // that a life more that closes is never a worse reading; turning: of a hundred of their presses, those that did
+  // nothing but turn a page.
   static read(lives: readonly LoopLife[]): Record<string, number> {
     const led = lives.filter(l => !l.read), read = lives.filter(l => l.read);
     return { closed: this.share(led), presses: this.middle(led, l => l.stages.again!),
       homecoming: this.middle(led, l => l.stages.again! - l.stages.home!), 'read closed': this.share(read),
-      'read presses': this.middle(read, l => l.stages.again!),
+      'read presses': MetNight.median(read.map(l => l.stages.again ?? this.most)),
+      turning: Math.round(100 * this.sum(read, l => l.uses.turns) / Math.max(1, this.sum(read, l => l.presses))),
       nowhere: lives.filter(l => /^led nowhere|led round/.test(l.ended ?? '')).length };
+  }
+  private static sum(of: readonly LoopLife[], n: (l: LoopLife) => number): number {
+    return of.reduce((a, l) => a + n(l), 0);
   }
   private static share(of: readonly LoopLife[]): number {
     return Math.round(100 * this.closed(of).length / Math.max(1, of.length));
@@ -76,7 +83,7 @@ export class LoopCensus {
     return said.join('');
   }
   static async main(args: string[]): Promise<number> {
-    const named = args.filter(a => !a.startsWith('--')), most = Met.asked(args, 'most') ?? '300', from = Met.asked(args, 'from');
+    const named = args.filter(a => !a.startsWith('--')), most = Met.asked(args, 'most') ?? `${this.most}`, from = Met.asked(args, 'from');
     for (const life of named) { console.log(JSON.stringify(await this.life(life, Number(most)))); }
     if (named.length) { return 0; }
     const text = from ? readFileSync(from, 'utf8') : await this.walked(most);

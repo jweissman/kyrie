@@ -16,7 +16,7 @@ class Walked {
 describe('whether the loop closes, read every night', () => {
   it('counts the lives that went down again, and the presses of a middling one of them, reading ones apart', () => {
     expect(LoopCensus.read(Walked.lives)).toEqual({ closed: 50, presses: 50, homecoming: 15, 'read closed': 0,
-      'read presses': 0, nowhere: 1 });
+      'read presses': 600, turning: 7, nowhere: 1 });
   });
   it('fails a night on which fewer close, by more than a tenth, or one more is led nowhere, and says where each ended', () => {
     const now = LoopCensus.read(Walked.lives);
