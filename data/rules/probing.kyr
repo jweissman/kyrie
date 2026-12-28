@@ -29,7 +29,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   // Anything that can be handled can be tried, in the ways its look suits (and any its author adds); what it does
   // when tried is the author's (an observation, an event, a rule on tried). A try that finds nothing says so;
   // offering it never reveals anything. Something already undone (a trap gone off, a seal broken, a lid off) is not
-  // prodded, pried at, pushed or listened at. Nor is a trap made safe or gone off looked at closely, with nothing left to
+  // prodded, pried at, pushed or listened at, nor is a lock pushed at by whoever holds its key (OR-12909). Nor is a trap made safe or gone off looked at closely, with nothing left to
   // see: "Look closely at the hidden switch" had stood at the far end of its way, of a page that told of none (OR-12528).
   // Opening by hand wants lockwork; so a spell that tries it does whatever asks lockwork of whoever does it
   // (src/campaign/spell-answers.ts: Knock at a lock an act asks lockwork for, with no author's edit).
@@ -83,7 +83,7 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
     Time 2 minutes.
     Requires able(actor) and at(actor, site) and probeable(target) and reaches(actor, target) and not benighted(actor)
       and suits(target, pushing) and not tried(target, pushing)
-      and not undone(target).
+      and not undone(target) and not keyholder(actor, target).
     On success { Assert tried(target, pushing). }
     Result "You push at {target}, then pull.".
   }

@@ -12,17 +12,26 @@ export class ApartRows {
     const said = c.command ?? c.id, act = /^(\w+)\(/.exec(said)?.[1];
     return !act || this.own.has(act) ? said : this.lights.has(act) ? 'light' : act;
   }
+  // Two rows are one intention where they are one act, or two tries on one thing: "push and pull at the padlock on the
+  // adit gate" and "listen at the gated adit" had been two of the four, beside the way through it (OR-12909).
+  private static same(a: Choice, b: Choice): boolean {
+    return this.intention(a) === this.intention(b) || (!!this.tried(a) && this.tried(a) === this.tried(b));
+  }
+  // What a row tries by hand or ear (data/rules/probing.kyr).
+  private static tried(c: Choice): string | undefined {
+    return /^(?:look_closely|prod|pry|push|listen)\(([^,)]+)/.exec(c.command ?? '')?.[1];
+  }
   private static readonly own = new Set(['go', 'travel', 'talk_to', 'recruit', 'follow', 'change_thing']);
   private static readonly lights = new Set(['light_item', 'light_lamp', 'light_fire']);
   // The rows led, the page having room for so many, the second of an intention put after the row that takes its place:
   // the next of the led of another, or else the first of these others. Never one that stays (the aim's gold, a danger).
   static of(rows: Choice[], others: readonly Choice[],
     { room, stays }: { room: number; stays: (c: Choice) => boolean }): Choice[] {
-    const four = rows.slice(0, room), of = four.map(c => this.intention(c));
-    const gives = four.findLastIndex((c, i) => of.indexOf(of[i]!) !== of.lastIndexOf(of[i]!) && !stays(c));
+    const four = rows.slice(0, room);
+    const gives = four.findLastIndex(c => !stays(c) && four.some(o => o !== c && this.same(o, c)));
     const had = new Set(four.flatMap(c => [c.id, c.command ?? '']));
     const next = gives < 0 ? undefined : [...rows.slice(room), ...others]
-      .find(c => !of.includes(this.intention(c)) && !had.has(c.id) && !had.has(c.command ?? c.id));
+      .find(c => !four.some(o => this.same(o, c)) && !had.has(c.id) && !had.has(c.command ?? c.id));
     return !next ? rows : [...four.filter((_, i) => i !== gives), next, four[gives]!,
       ...rows.slice(room).filter(c => c !== next)];
   }
