@@ -14,6 +14,10 @@ export class FightRefresh {
       && a.ours === b.ours && !a.outcome && !b.outcome
       && a.exchanges.length === b.exchanges.length;
   }
+  // Whether a fight going on by itself, its one row the way to pause it, has ended in this frame, unasked.
+  static endedUnasked(was: Frame | undefined, now: Frame): boolean {
+    return !!was?.combat?.time?.running && !was.combat.outcome && !!now.combat?.outcome;
+  }
   // The cursor on the same row by its id where the row stands still; else the first.
   static cursor(was: Frame, now: Frame, keys: { cursor: number; view: View; open: string[] }): number {
     const { cursor, view, open } = keys;

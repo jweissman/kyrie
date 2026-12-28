@@ -2,13 +2,16 @@ import { CommitHold } from './commit-hold';
 import { PressTwice } from './press-twice';
 
 // A press is taken once, on the screen it was made on (IG-17, IG-18; the interaction research, doc/architecture/
-// mission-21/interaction/). Three guards every screen shares, the title, creation, the scene, talk and the fight:
+// mission-21/interaction/). Four guards every screen shares, the title, creation, the scene, talk and the fight:
 // - a key held down does its act once: the browser's repeats of Enter, Space or a digit are dropped (held, Enter had
 //   talked to the wagoner and then said the first reply and another, unread);
 // - a press begun on one screen and let go on the next does nothing there: the click is dropped before the page hears
 //   it (a reply that came while the hand was down had put another row under it);
 // - the hand that has not moved since the screen changed lights nothing: what it rests on was never pointed at
-//   (menu.css, :root[data-still]); it lights again as soon as it moves or presses.
+//   (menu.css, :root[data-still]); it lights again as soon as it moves or presses;
+// - a page that came by itself, a fight fought on that has ended, takes no press for a moment: one made then was meant
+//   for the page before (an Enter for "Pause combat" had taken "Go on", and how the fight was won was never seen:
+//   impatient-presser-v3-8, P44; OR-12812).
 // None of them decides anything of the game's: what a press does is still the engine's.
 export class PressGuard {
   // The screen the hand went down on (a frame in play, the phase before it), and where the hand was when it changed.
@@ -19,9 +22,17 @@ export class PressGuard {
   private static readonly stale = Symbol('changed under the hand');
   // How long after a press is let go its click may still come.
   static readonly linger = 600;
+  // How long a page that came by itself stands before it takes a press: long enough to see that it is another.
+  static readonly moment = 1000;
+  // The page's clock, a spec's own there.
+  static clock = () => performance.now();
+  private static came = Number.NEGATIVE_INFINITY;
+  static cameUnasked() { PressGuard.came = PressGuard.clock(); }
+  static early(): boolean { return PressGuard.clock() - PressGuard.came < PressGuard.moment; }
   static attach(screen: () => unknown) {
     window.addEventListener('pointerdown', () => {
-      PressGuard.began = screen(); delete document.documentElement.dataset.still;
+      PressGuard.began = PressGuard.early() ? PressGuard.stale : screen();
+      delete document.documentElement.dataset.still;
     }, true);
     // Let go without a click (off what it went down on): the press is over all the same, once a click would have come.
     // A touch's click comes after the browser's own pause, not at once (M22's second review: a finger held on the
@@ -32,6 +43,11 @@ export class PressGuard {
     }, true);
     window.addEventListener('pointermove', (e: PointerEvent) => { PressGuard.moved(e.clientX, e.clientY); }, true);
     window.addEventListener('click', (e: MouseEvent) => { PressGuard.clicked(e, screen()); }, true);
+    // Before the keys of either page hear it, the painted page's (ReaderKeys) or the Spectrum's (ZxKeys).
+    window.addEventListener('keydown', PressGuard.key, true);
+  }
+  private static key(this: void, e: KeyboardEvent) {
+    if (PressGuard.unmeant(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }
   private static clicked(e: MouseEvent, screen: unknown) {
     const stale = PressGuard.began !== undefined && PressGuard.began !== screen;
@@ -73,5 +89,10 @@ export class PressGuard {
   static once(go: () => void) { return { onClick: PressGuard.taken.bind(null, go) }; }
   private static taken(go: () => void) { go(); }
   // A key's repeat that would do something again: Enter, Space or a digit, held down.
-  static repeated(e: KeyboardEvent): boolean { return e.repeat && /^(Enter| |[1-9])$/.test(e.key); }
+  static repeated(e: KeyboardEvent): boolean { return e.repeat && PressGuard.does.test(e.key); }
+  // A key that does something, pressed as a page has just come by itself.
+  static unmeant(e: Pick<KeyboardEvent, 'key'>): boolean {
+    return PressGuard.early() && (PressGuard.does.test(e.key) || e.key === 'Escape');
+  }
+  private static readonly does = /^(Enter| |[1-9])$/;
 }

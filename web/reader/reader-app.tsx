@@ -266,6 +266,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     } else if (message.kind === 'frame') {
       BooksSeasoned.mark(message.frame);
       const combat = message.frame.combat, was = this.state.frame?.combat;
+      if (FightRefresh.endedUnasked(this.state.frame, message.frame)) { PressGuard.cameUnasked(); }
       const fight = combat ? was && !was.outcome ? this.state.fight
         : { seen: 0, hp: {}, first: true, bout: (this.state.fight?.bout ?? 0) + 1, began: Object.fromEntries(combat.allies.map(f => [f.id, f.hp])),
           ...ReaderApp.aimed(message.frame) } : undefined;
