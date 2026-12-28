@@ -203,6 +203,8 @@ export interface Glance {
   back?: string;
   // In a site, or at its door, each open way on not yet taken (exit ids: LeadsOn.onward, OR-10864).
   onward?: string[];
+  // The acts here that go on with one the company has begun (Acts.begun, OR-13284), by their commands.
+  begun?: string[];
   // Places left twice having done nothing there, with nothing new since (see CompanyRecall.idle): a way to one has
   // nothing new to give for now, and is drawn dim, though it can be taken (and is lit again when anything changes).
   idle?: string[];

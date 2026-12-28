@@ -37,7 +37,7 @@ export type { Leg } from './known-ways';
 // needs of the aim's journey across the country, which the map lays when it opens (see aimed).
 // about: of one beyond, how long it is by the ways known, near enough to say which of two lies nearer (FrameLeads).
 export interface Itinerary { id: string; to: string; name: string; legs: Leg[]; minutes: number; toward?: string;
-  beyond?: true; about?: number; site?: true; out?: true }
+  beyond?: true; about?: number; site?: true; out?: true; round?: true }
 
 type Destination = NonNullable<Screen['destinations']>[number];
 // Which places a list of journeys keeps (only), and how each is laid (lay: a plan, where none is said).
@@ -499,12 +499,12 @@ export class Itineraries {
       return this.indoors(campaign, byId, here);
     }
     const rooms = TownRooms.of(campaign.module, town.id);
-    return EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
+    const routes = EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
       // the country across its open land (roams, the town's rooms having been), most of an ordinary turn's routes.
-      .flatMap(r => this.route(campaign, r.id, { clear: true }) ?? []).filter(p => p.legs.length > 1)
-      .sort((a, b) => a.minutes - b.minutes);
+      .flatMap(r => this.route(campaign, r.id, { clear: true }) ?? []);
+    return TownRooms.walks(campaign.module, { town: town.id, here }, routes, id => this.country(campaign).been(id));
   }
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
   // old tree on the hill had been listed among the town's walks). But a place out of doors the company has been to
@@ -519,8 +519,8 @@ export class Itineraries {
     return { ...this.named(d, names), ...scale ? { scale } : {} };
   }
   private static named(d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
-    return { id: d.id, name: names.get(d.id)?.name ?? d.name, minutes: d.minutes,
-      ...d.toward ? { toward: d.toward } : {}, ...d.site ? { site: d.site } : {}, ...d.out ? { out: d.out } : {},
+    return { id: d.id, name: names.get(d.id)?.name ?? d.name, minutes: d.minutes, ...d.out ? { out: d.out } : {},
+      ...d.toward ? { toward: d.toward } : {}, ...d.site ? { site: d.site } : {}, ...d.round ? { round: true } : {},
       legs: this.told(d.legs, id => names.get(id)?.name ?? id), stops: d.legs.map(l => l.to) };
   }
   // The legs of a journey as the page tells them: by each way, to the place it comes to by its name, and one stretch

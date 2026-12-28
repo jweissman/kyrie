@@ -26,7 +26,7 @@ export class RestingPage {
   static readonly most = 4;
   private readonly kept = new Map<string, unknown>();
   // reserved: how many of the four a row of the question's own has taken (SpeechOwed).
-  constructor(readonly frame: Seen, readonly menu: MenuNode, private readonly reserved = 0) {}
+  constructor(readonly frame: Seen, readonly menu: MenuNode, readonly reserved = 0) {}
   // Every choice of the scene, whoever's or whatever's it is.
   get all(): Choice[] {
     return this.once('all', () => [...Attending.all(this.menu.choices),
@@ -75,11 +75,13 @@ export class RestingPage {
     });
   }
   // What gives its place among the four to nothing: the aim's gold or its way at a risk, what it waits on done here,
-  // a danger, what will not wait, and whoever has something new to say.
+  // a danger, what will not wait, whoever has something new to say, and an act begun here.
   stays(c: Choice): boolean {
     return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
-      || c === this.advance || this.risked(c);
+      || c === this.advance || this.risked(c) || this.begun(c);
   }
+  // Whether it goes on with an act the company has begun here (LeadsOn.begun).
+  begun(c: Choice): boolean { return !!c.command && !!this.frame.leaf.glance?.begun?.includes(c.command); }
   // The first that does here what the aim waits on. The box the map had marked, dug up a moment before, had given its
   // place to the way to the town, and lay under "Time" (impatient-presser-v3-9, P12 and P94; OR-12677).
   private get advance(): Choice | undefined {

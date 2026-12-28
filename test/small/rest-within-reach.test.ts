@@ -2,12 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { AskedRows } from '../support/asked-rows';
 import type { Frame } from '../../src/creation/protocol';
 
 // Going and waiting, within reach of the one menu at a place at rest (OR-1490, OR-1495): with no lens earned
 // (OR-1491), every way out of the place and every wait the company can make stands on one of the place's pages,
 // reached from its first by the rows a player presses (Something else…, a kind's row, More…, Back), never only in a
-// lens. At a yard first come to, where every way leads somewhere not yet seen, and again once one of them is known.
+// lens. The waits are behind the page's one row for time (OR-13284), all but the ten minutes, where an hour can be sat
+// out. At a yard first come to, where every way leads somewhere not yet seen, and again once one of them is known.
 const yard = `
   Place yard "the yard" is room outdoors.
   Place lane "the lane" is room outdoors.
@@ -31,7 +33,8 @@ const reached = (t: Tiny): Set<string> => {
     const n = next.pop()!;
     if (seen.has(n)) { continue; }
     seen.add(n);
-    for (const r of PlaceQuestion.drawn(MenuTree.question(framed, { kind: 'place', page: n })!.place!)) {
+    const drawn = PlaceQuestion.drawn(MenuTree.question(framed, { kind: 'place', page: n })!.place!);
+    for (const r of AskedRows.whole(framed, drawn)) {
       const turn = /^focus:page:(\d+)$/.exec(r.command ?? '');
       if (turn) { next.push(Number(turn[1])); } else if (r.command) { commands.add(r.command); }
     }
@@ -43,7 +46,7 @@ const missing = (t: Tiny): string[] => {
   // Each way within the hex as the scene's menu does it (its exit's row), never one into another hex (the map's).
   const ways = t.screen.exits.filter(e => !e.crosses)
     .map(e => framed.question!.resting!.choices.find(c => c.id === e.id)?.command ?? e.id);
-  const waits = t.screen.camp.map(a => a.command ?? a.label);
+  const waits = t.screen.camp.map(a => a.command ?? a.label).filter(c => c !== 'wait');
   return [...ways, ...waits].filter(c => !has.has(c));
 };
 describe('going and waiting at a place at rest', () => {
