@@ -141,10 +141,12 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Query eyeRoute(c: group, s: place, w: passage, d: place, a: ability) means connects(w, s, d)
     and not barredFor(w, c) and not closed(d) and not chart(c, d)
     and (visibleTo(w, c) or not distinct(a, greater_prying_eyes)).
+  // Asked last, once a caster and a spell are found: joined before them, it was read at every place a company came to.
+  Query nothingToScout(c: group, s: place, a: ability) means not eyeRoute(c, s, ?w, ?d, a).
   Action send_eyes(actor: group, caster: member, technique: ability, site: place) "Scout from {site} with {technique} ({caster})" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and eyeSpell(technique) and canCast(caster, technique) and eyeRoute(actor, site, ?w, ?d, technique).
+      and eyeSpell(technique) and canCast(caster, technique) and not nothingToScout(actor, site, technique).
     Resolve petition(technique, caster).
     On success {
       Assert surveying(actor, site, technique). Set surveyUntil(actor, site, technique) to watch(clock) + 1.
@@ -235,8 +237,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Action planar_gate(actor: group, caster: member, arrival: place, site: place) "Have {caster} open a Gate to {arrival}" {
     Time 1 minute.
     Description "Cross together to a known place on another plane.".
-    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, planar_gate) and gateArrival(actor, site, arrival)
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, planar_gate)
+      and at(actor, site) and gateArrival(actor, site, arrival)
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(planar_gate, caster, arrival).
     Result "The last of the company steps through. The gate shuts behind you.".
@@ -244,8 +246,8 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Action planar_gate_divine(actor: group, caster: member, arrival: place, site: place) "Have {caster} pray for a Gate to {arrival}" {
     Time 1 minute.
     Description "Cross together to a known place on another plane.".
-    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, planar_gate_divine) and gateArrival(actor, site, arrival)
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, planar_gate_divine)
+      and at(actor, site) and gateArrival(actor, site, arrival)
       and not lockedAgainstTravel(site) and not lockedAgainstTravel(arrival).
     Resolve invoke(planar_gate_divine, caster, arrival).
     Result "The last of the company steps through. The gate shuts behind you.".
