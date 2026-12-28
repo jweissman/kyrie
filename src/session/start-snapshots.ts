@@ -1,7 +1,7 @@
 import { PresentationResources, type Hung } from '../ports/presentation-resources';
 import { DangerSense } from '../presentation/danger-sense';
 import type { WrittenForecast } from '../presentation/forecast-scope';
-import { PlaySession, type SessionCheckpoint } from './play-session';
+import { PlaySession, type KeptCheckpoint } from './play-session';
 
 // Where snapshots are kept: a directory on disk (the terminal, the gate: StartSnapshotFiles), or the site's own files
 // (the page, fetched beside its scripts). content: the engine's and the data's content hash, which every key carries,
@@ -16,8 +16,7 @@ export interface SnapshotStore {
 // forecasts: what is reckoned already of the fights its first frame warns of, where the maker had it told once beside
 // the game; paintings: who in it hangs in what. Both are worked out of the world alone, and had been most of a first
 // screen (OR-11262: the forecasts, fought out by trial, 0.4 s of it, and the paintings 0.2).
-interface Snapshot { version: 4; ask: string; checkpoint: SessionCheckpoint; forecasts: WrittenForecast[];
-  paintings: Hung }
+interface Snapshot extends KeptCheckpoint { version: 5; ask: string; forecasts: WrittenForecast[]; paintings: Hung }
 
 // A world made ahead (the snapshot start, OR-2710; the owner, 29 November: "with all these framework and language
 // improvements we should start worlds in microseconds"). A world is deterministic by its seed and what it was drawn
@@ -27,7 +26,7 @@ interface Snapshot { version: 4; ask: string; checkpoint: SessionCheckpoint; for
 // in play knows which it was. Which starts are made ahead is the maker's (scripts/start-snapshots.ts), never play's.
 export class StartSnapshots {
   static store?: SnapshotStore;
-  static readonly version = 4;
+  static readonly version = 5;
   // The key of a start: the content hash, then a hash of the ask (its words, in order, as the caller gives them).
   static key(ask: unknown, content: string): string { return `${content}-${this.hash(JSON.stringify(ask))}`; }
   // The game kept for this ask, taken up; or none, and the caller draws it.
@@ -42,7 +41,7 @@ export class StartSnapshots {
   static async keep(ask: unknown, session: PlaySession, store = this.store): Promise<string | undefined> {
     if (!store?.write) { return undefined; }
     const key = this.key(ask, store.content);
-    const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), checkpoint: session.checkpoint(true),
+    const kept: Snapshot = { version: this.version, ask: JSON.stringify(ask), ...session.setDown(),
       forecasts: DangerSense.written(session.campaign),
       paintings: PresentationResources.sittings().written(session.campaign) };
     await store.write(key, JSON.stringify(kept));
@@ -56,9 +55,9 @@ export class StartSnapshots {
   }
   // Handed over (it was parsed for this alone), trusted and settled (this engine's, by its content hash, and kept
   // whole). One that will not open is no start: the world is drawn instead.
-  private static resumed({ checkpoint, forecasts, paintings }: Snapshot): PlaySession | undefined {
+  private static resumed({ checkpoint, facts, forecasts, paintings }: Snapshot): PlaySession | undefined {
     try {
-      const session = PlaySession.resume(checkpoint, { owned: true, trusted: true, settled: true });
+      const session = PlaySession.resume(checkpoint, { owned: true, trusted: true, settled: true, facts });
       DangerSense.given(session.campaign, forecasts);
       PresentationResources.sittings().given(session.campaign, paintings);
       return session;

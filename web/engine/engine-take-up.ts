@@ -4,6 +4,7 @@ import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import { OwedChecks } from '../../src/campaign/owed-checks';
+import { FallAwaited } from '../../src/campaign/fall-awaited';
 import { PlayCensus } from '../../src/presentation/play-census';
 import type { Request } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
@@ -115,7 +116,11 @@ export class EngineTakeUp {
     const steps = EngineTakeUp.page(c);
     while (FightBudget.unreckoned(() => !steps.next().done)) { yield; }
   }
+  // The bands whose fall something waits on, first: what the first fight reckoned reads of the module whole, and every
+  // module joined to it after carries (FallAwaited, OR-127). Read as the start was made, it had stood between Play and
+  // the first press answered, which reads none of it (OR-13225).
   private static *standing(session: PlaySession): Generator<void> {
+    yield void FallAwaited.of(session.campaign.module, '');
     yield AttentionReads.ready(session.campaign);
     yield* EngineTakeUp.cast(session);
   }

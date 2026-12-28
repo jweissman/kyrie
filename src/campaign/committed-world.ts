@@ -12,8 +12,9 @@ import { ModuleInstallations } from './module-installations';
 export class CommittedWorld {
   private viewed?: { state: WorldState; module: Module; world: World };
   private stale = false;
-  // restored: the module of a game read back, the game's own and nobody else's.
-  constructor(private declared?: Module, private restored = false) {}
+  // restored: the module of a game read back, the game's own and nobody else's; or that of one whose facts were read
+  // back each once (KeptFacts), the module's first ones the world's.
+  constructor(private declared?: Module, private restored: boolean | 'once' = false) {}
   // A campaign's first facts: the world its modules were joined into, begun in as it is and not in a copy of its every
   // fact (OR-9821); or, of an instance that is only a list of facts, those.
   begin(instance: CampaignInstance): WorldState {
@@ -59,7 +60,8 @@ export class CommittedWorld {
     const v = this.viewed, module = this.module;
     if (v && v.module === module && (this.stale || v.state === current.world)) { return v.world; }
     this.keep(current);
-    const world = new World(module, current.world);
+    const once = this.restored === 'once', world = new World(module, current.world, once);
+    if (once) { current.world = world.view as WorldState; this.restored = false; }
     if (this.restored) { this.holdOnce(current, world); }
     this.viewed = { state: current.world, module, world };
     return world;

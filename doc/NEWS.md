@@ -484,6 +484,8 @@ unchanged: would a player willingly make a fifth expedition?
   it and by whether somebody can be let go of what he is holding up (OR-13251).
 - **A checkout with nothing made says how to make it,** and a walk played in the terminal ends with the hour (OR-13250,
   OR-13249).
+- **The first press of a new life is answered sooner,** by about a quarter. The page brings the world while its engine is
+  still beginning, and nothing is read before that press that the press does not ask (OR-13225).
 
 ## Next to land
 

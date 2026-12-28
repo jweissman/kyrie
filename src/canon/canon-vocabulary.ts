@@ -14,10 +14,13 @@ export class CanonVocabulary implements Vocabulary {
   readonly id = 'canon';
   // The fantasy rules' macros (data/rules/voices.mercy), read at the first use a module makes of one.
   static readonly macros = MercyMacros.library(voices, 'data/rules/voices.mercy');
+  // The rules' standard verbs (FantasyVerbs: resolve, and the key of their edition) are read from the rules as the
+  // first of them is asked for, and not as a context is made: a game taken up, whose every module is read already, had
+  // read six files of rules for the name of the edition, a quarter of a second of a page that keeps no parses yet
+  // (OR-13225).
   static context(): VocabularyContext {
     return new VocabularyContext(new CanonVocabulary(), [], {
-      edition: { resolve: FantasyVerbs.resolve, key: FantasyVerbs.key }, bind: FantasyVerbs.forRules,
-      macros: CanonVocabulary.macros,
+      edition: FantasyVerbs, bind: FantasyVerbs.forRules, macros: CanonVocabulary.macros,
     });
   }
   constructor(private readonly local = new LocalKinds()) {}

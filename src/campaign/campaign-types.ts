@@ -6,6 +6,7 @@ import type { CampaignEvent } from '../record/command-event';
 import type { Fighter } from '../model';
 import type { WorldState } from 'kyr-lang';
 import type { PendingAction } from './campaign-tick';
+import type { WrittenFacts } from './kept-facts';
 
 // What a campaign is and leaves behind: its state and its save (the record of each command is src/record's).
 export interface ModuleStatus {
@@ -79,8 +80,9 @@ export interface CampaignSave {
 // and its creature facts checked against its creatures unless it was kept whole by this very engine, its facts kept
 // before it was written (settled: a world made ahead, StartSnapshots). A game kept in the browser is kept in two parts,
 // its state and its world (KeptGame), and is trusted but not settled: the parts may not be one game's.
+// facts: its facts, where it was written with them apart (KeptFacts), read back into it as it is taken up.
 // projected: of a settled save, the actors its projection had read (a country kept: OR-8418), where not all of them.
 export interface Restored { save: CampaignSave; owned?: boolean; trusted?: boolean; settled?: boolean;
-  projected?: readonly string[] }
+  facts?: WrittenFacts | undefined; projected?: readonly string[] }
 // Whether an install projects everyone once it is in; or asked before each long part of doing so (Campaign.install).
 export type Everyone = boolean | (() => Promise<void>);

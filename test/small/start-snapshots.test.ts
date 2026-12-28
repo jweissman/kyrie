@@ -7,7 +7,10 @@ import { Creation } from '../../web/engine/creation';
 import { EngineAhead } from '../../web/engine/engine-ahead';
 import { Runner } from '../../src/cli/runner';
 import { Journey } from '../../src/session/journey';
-import { PlaySession } from '../../src/session/play-session';
+import { PlaySession, type SessionCheckpoint } from '../../src/session/play-session';
+import type { WrittenFacts } from '../../src/campaign/kept-facts';
+import { FallAwaited } from '../../src/campaign/fall-awaited';
+import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Digest } from '../../src/session/digest';
 import { PresentationResources } from '../../src/ports/presentation-resources';
 import { DangerSense } from '../../src/presentation/danger-sense';
@@ -123,6 +126,40 @@ describe('a start made ahead', () => {
     const kept = JSON.parse(store.kept.get(key)!) as object, someone = made.campaign.module.entities[0]!.id;
     store.kept.set(key, JSON.stringify({ ...kept, paintings: [[someone, 'as-kept']] }));
     expect(sittings.of((await StartSnapshots.take(ask, store))!.campaign, someone)).toBe('as-kept');
+  }, 30000);
+  // OR-13225: the world's facts and its module's first ones, nearly all the same, were each written whole and read
+  // back, every name of each looked up to be held once, and then each fact.
+  it('holds each of its facts written once, and read back once, the game kept to the byte', async () => {
+    const store = new Memory(), made = await begun(), { save } = made.checkpoint();
+    const text = store.kept.get((await StartSnapshots.keep(ask, made, store))!)!;
+    const { checkpoint, facts } = JSON.parse(text) as
+      { checkpoint: SessionCheckpoint; facts: WrittenFacts };
+    expect([checkpoint.save.state.world.relations.length, facts.held]).toEqual([0, save.state.world.relations.length]);
+    const first = save.module.initial.filter(c => c.kind === 'assert').length;
+    expect(first).toBeGreaterThan(0);
+    expect((checkpoint.save.module.initial as unknown[]).filter(c => typeof c === 'number')).toHaveLength(first);
+    expect(new Set(facts.words).size).toBe(facts.words.length);
+    const taken = (await StartSnapshots.take(ask, store))!, { world, module } = taken.campaign;
+    const held = new Set(world.view.relations);
+    const still = module.initial.filter(c => c.kind === 'assert' && world.test(c.call));
+    expect(still.length).toBeGreaterThan(0);
+    expect(still.filter(c => !held.has(c.call))).toEqual([]);
+    expect(JSON.stringify(taken.checkpoint())).toBe(JSON.stringify(made.checkpoint()));
+    // The live game it was kept from is not changed by its being written.
+    expect(JSON.stringify(made.checkpoint().save)).toBe(JSON.stringify(save));
+  }, 30000);
+  it('reads nothing of its module whole before its first press, and that while the player reads', async () => {
+    const previous = EngineAhead.store, store = new Memory(), whole = spyOn(FallAwaited, 'whole');
+    const request = { campaign: Creation.generated, seed: 'ford', party };
+    const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(request)), await begun(), store))!;
+    await store.write('index', JSON.stringify({ content: store.content, seeds: { ford: { starts: [key] } } }));
+    EngineAhead.store = store;
+    try {
+      const session = await new EngineStarts(new Creation(), () => undefined).take(request);
+      expect(whole).not.toHaveBeenCalled();
+      Array.from(EngineTakeUp.reading(session));
+      expect(whole).toHaveBeenCalledTimes(1);
+    } finally { EngineAhead.store = previous; whole.mockRestore(); }
   }, 30000);
   it('is no start for other content, another ask, or a snapshot that will not read', async () => {
     const store = new Memory(), made = await begun();

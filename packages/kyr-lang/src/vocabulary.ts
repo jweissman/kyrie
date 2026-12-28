@@ -101,7 +101,12 @@ export class VocabularyContext {
     if (verbs.edition) { this.edition = verbs.edition; }
     this.bindVerbs = verbs.bind;
     if (verbs.macros) { this.macros = verbs.macros; }
-    if (verbs.edition && !verbs.edition.key) { throw new Error('A verb vocabulary needs its own nonempty edition'); }
+  }
+  // An edition's key, asked of it only as it is wanted: it may be made then, by reading the rules it is of (the
+  // setting's own standard verbs: OR-13225).
+  private static keyed(edition: BoundVerbs): string {
+    if (!edition.key) { throw new Error('A verb vocabulary needs its own nonempty edition'); }
+    return edition.key;
   }
   // The verbs a hazard's effect is read with, noted among what the reading asked, by their edition: a text that asks
   // none is one parse for every set of rules it is read beside (the kernel's own, read for a story of fewer rules, had
@@ -109,7 +114,7 @@ export class VocabularyContext {
   get verbs(): VerbResolver | undefined {
     this.asked(VocabularyContext.verbsAsked); return this.edition?.resolve;
   }
-  get verbKey(): string { return this.edition?.key ?? ''; }
+  get verbKey(): string { return this.edition ? VocabularyContext.keyed(this.edition) : ''; }
   get id(): string { return this.vocabulary.id; }
   fork(): VocabularyContext {
     const verbs: VocabularyVerbs = {};
@@ -118,8 +123,9 @@ export class VocabularyContext {
     if (this.macros) { verbs.macros = this.macros; }
     return new VocabularyContext(this.vocabulary.fork(), this.open, verbs);
   }
-  withVerbs(verbs: VerbResolver, edition: string): VocabularyContext {
-    return new VocabularyContext(this.vocabulary.fork(), this.open, { edition: { resolve: verbs, key: edition },
+  withVerbs(verbs: VerbResolver, key: string): VocabularyContext {
+    const edition = { resolve: verbs, key }; VocabularyContext.keyed(edition);
+    return new VocabularyContext(this.vocabulary.fork(), this.open, { edition,
       ...this.macros ? { macros: this.macros } : {} });
   }
   // This reading with a library of macros its modules may use (MercyMacros), its kinds and verbs as they were.
