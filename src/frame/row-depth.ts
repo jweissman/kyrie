@@ -267,8 +267,10 @@ export class RowDepth {
     if (kept && !this.wide(kept) && / about /.test(kept) && !/^ (?:to|of|for) /.test(t.slice(kept.length))) {
       return kept;
     }
-    return /^(Ask|Tell) ((?:\S+ ){1,4}?)(about|how|why|what|whether|where|who|if|when) /.exec(t)
-      ? t.replace(/^(Ask|Tell) (?:\S+ ){1,4}?(about|how|why|what|whether|where|who|if|when) /, '$1 $2 ') : undefined;
+    const bare = t.replace(/^(Ask|Tell) (?:\S+ ){1,4}?(about|how|why|what|whether|where|who|if|when) /, '$1 $2 ');
+    // A telling as long without the name keeps it: "Tell what the hill is waiting for, and that it is hers to decide"
+    // was told to nobody, and hers was no one's (OR-12865).
+    return bare === t || this.speech(t) && this.wide(bare) ? undefined : bare;
   }
   // "Ask Dai Probert to …" as "Ask Dai to …": of a run of names after the asking or telling, the first.
   private static named(t: string): string | undefined {

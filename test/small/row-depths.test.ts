@@ -62,6 +62,10 @@ describe('a row\'s intent', () => {
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
   });
+  it('keeps whom a thing is told to where the row is as long without them (OR-12865)', () => {
+    const told = 'Tell Posy what the hill is waiting for, and that it is hers to decide';
+    expect(RowDepth.intent(told)).toBe(told);
+  });
   it('names whoever is asked where the question says he, she or they (OR-12165)', () => {
     const cases: [string, string][] = [
       ['Sibyl Bywater: why she was left behind', 'Sibyl: why she was left behind'],
@@ -129,6 +133,10 @@ describe('a row\'s intent', () => {
       ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
+  });
+  it('keeps whom a thing is told to where the row is as long without them (OR-12865)', () => {
+    const told = 'Tell Posy what the hill is waiting for, and that it is hers to decide';
+    expect(RowDepth.intent(told)).toBe(told);
   });
 });
 
