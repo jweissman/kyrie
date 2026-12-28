@@ -8,7 +8,7 @@ import { AimPlaced } from './aim-placed';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
-import { HeldActs, type Held } from './held-acts';
+import { HeldActs, type Held } from './held-acts'; import { HeldWay } from './held-way';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
 import { Processes } from '../process';
@@ -254,9 +254,11 @@ export class HeldLead {
   }
   // The aim the command (a choice's id) takes up, where it is the step of the aim to follow, as the glance drew it.
   // The screen's aims are read only where the command moves some aim held on: most acts move none.
-  // A way is no aim's step (AimAdvances leads no way), so a leg of a journey asks no rows of the frame here.
+  // A way is no aim's step (AimAdvances leads no way) but as the page shown had it (HeldWay), so a leg of a journey
+  // asks no rows of the frame here.
   static taken(campaign: CampaignView, command: string, action?: Operator): string | undefined {
-    if (action?.movement) { return undefined; }
+    const way = HeldWay.taken(campaign, command);
+    if (way || action?.movement) { return way; }
     const held = Undertakings.held(campaign);
     if (Undertakings.followed(campaign, held)) { return undefined; }
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }

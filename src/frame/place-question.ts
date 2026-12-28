@@ -13,8 +13,10 @@ import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
 import { RowLit } from './row-lit';
 import { WayBack } from './way-back';
+import { WaysRow } from './ways-row';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { ThingAsked } from './thing-asked';
+import { TimeRow } from './time-row';
 import type { Owed } from '../presentation/speech-turns';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
@@ -70,9 +72,9 @@ export interface Elsewhere { id: string; label: string; command: string }
 // A question's pages, and how they are turned (PlaceQuestion.pager): the page shown, how many of the first page lead,
 // where Back goes from the first page (out of a focus; else the way the company came), how many pages next turns
 // through. lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages
-// each counted row of the first page turns to (DangerRows, OnwardRows).
+// each counted row of the first page turns to (DangerRows, OnwardRows). gathered: the ways More ways… asks for one of.
 interface Paging { pages: Page[]; page: number; promoted: number; out?: string; came?: Choice | undefined;
-  chain?: number; lensed?: boolean; counted?: number[] }
+  chain?: number; lensed?: boolean; counted?: number[]; gathered?: Choice[] }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -91,6 +93,11 @@ export class PlaceQuestion {
   // player class"): a hand mirror of its own, never the leader's calling emblem nor the talk lens's hooded head.
   static readonly glyph = 'yourself';
   static readonly yourself = PlaceRest.yourself;
+  // What asks by this id: which way (WaysRow), for how long (TimeRow), or what to do to a thing (ThingAsked).
+  private static opener(frame: Asked, menu: MenuNode, id: string): Choice | undefined {
+    return id === WaysRow.id ? WaysRow.opener(FourSeats.of(new RestingPage(frame, menu)).gathered)
+      : id === TimeRow.id ? TimeRow.opener(menu, new Set(frame.leaf.glance?.spent ?? [])) : ThingAsked.opener(menu, id);
+  }
   // owed: what the one who last spoke has yet to say, asked for by the row after the four (SpeechOwed).
   // An opener's focus asked in place of the four (OR-1301): the speaking door's riddle said (says), its words and tries
   // the rows, Back to the four; none where the opener is no longer here (answered, the door open), and the four come
@@ -98,7 +105,7 @@ export class PlaceQuestion {
   static asking(frame: Asked, id: string, page = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
-    const scene = menu.scene, opener = ThingAsked.opener(menu, id);
+    const scene = menu.scene, opener = this.opener(frame, menu, id);
     if (!opener) { return undefined; }
     // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
     // what it is said above its acts.
@@ -176,7 +183,7 @@ export class PlaceQuestion {
     if (!frame.leaf.glance?.offer || !frame.menu || frame.combat) { return undefined; }
     const page = new RestingPage(frame, frame.menu, reserved), seats = FourSeats.of(page);
     return this.pager(frame.menu, { ...PlaceRest.pages(page, seats), page: at, promoted: seats.promoted,
-      came: page.came, lensed: page.lensed });
+      came: page.came, lensed: page.lensed, gathered: seats.gathered });
   }
   // The question's pages turned by the frame's quiet control (OR-8098; the owner, 9 December: "we should _never_
   // show more than four items, even including 'Back' or 'something else...'"): never a row, and never counted in the
@@ -188,7 +195,7 @@ export class PlaceQuestion {
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
   private static pager(menu: MenuNode, at: Paging): PlaceAsked {
-    const { pages, promoted, out, came, counted = [] } = at, chain = at.chain ?? pages.length;
+    const { pages, promoted, out, came, counted = [], gathered = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
     const { from, last, own } = QuestionPages.run(n, { counted, chain, of: pages.length }), next = n ? n + 1 : from;
     const marks = PlaceMarks.of(menu, shown.rows), end = at.lensed && !n && !mine ? 0 : last;
@@ -212,10 +219,11 @@ export class PlaceQuestion {
       ...self ? { self } : {}, ...lens ? { lens } : {},
       marks: { ...marks, ...n ? {} : Object.fromEntries(QuestionPages.turnings(pages, { counted, chain })
         .map(([id, to]) => [id, this.held(menu, marks, to)])),
+        ...!n && gathered.length ? { [WaysRow.id]: this.held(menu, marks, [{ rows: gathered, label: '' }]) } : {},
         ...turn ? { [this.more]: this.held(menu, marks, pages.slice(next, last + 1)) } : {},
         ...back && !to ? { [back.id]: PlaceMarks.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
-      others: this.elsewhere(pages, n) };
+      others: this.elsewhere(menu, [...pages, { rows: gathered, label: '' }], n) };
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {
@@ -224,9 +232,11 @@ export class PlaceQuestion {
   // The rows the other pages hold that do something by a command (not a page turned, not the company's own page), each
   // once, in the pages' order: the waits and the ways a page after the four holds had been the page's alone, the
   // terminal listing only the page shown (the focus-parity baseline's "place row page, not terminal", 4 December).
-  private static elsewhere(pages: Page[], n: number): Elsewhere[] {
+  // And each way to let time pass, whichever page has the one row that asks for how long (TimeRow).
+  private static elsewhere(menu: MenuNode, pages: Page[], n: number): Elsewhere[] {
     const on = new Set(pages[n]!.rows.map(c => c.id)), seen = new Set<string>();
-    return pages.filter((_, i) => i !== n).flatMap(p => p.rows).flatMap(c => !c.command || on.has(c.id)
+    const waits = pages.some(p => p.rows.some(r => r.id === TimeRow.id)) ? TimeRow.all(menu) : [];
+    return [...pages.filter((_, i) => i !== n).flatMap(p => p.rows), ...waits].flatMap(c => !c.command || on.has(c.id)
       || /^(focus|view):/.test(c.command) || seen.has(c.command) || !seen.add(c.command) ? []
       : [{ id: c.id, label: c.label, command: c.command }]);
   }
