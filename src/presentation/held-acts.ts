@@ -1,6 +1,7 @@
 import { Marks } from './marks';
 import type { Screen } from './screen-types';
 import type { Continuance } from './aim-answer';
+import { AimBesides } from './aim-besides';
 import { AimSaid } from './aim-said';
 import { Engaged } from './engaged';
 import type { Glance, Promoted } from './glance-types';
@@ -43,9 +44,10 @@ export class HeldActs {
     // elsewhere in an adventure or at its way in, or one beside an aim that waits (OR-8125): at the way into the vale
     // of the Wray the barrow's rescue had come first, and a life the town had just sent there went back down the
     // barrow; and a commoner who had chosen the tower had been drawn off it, first of all, at every place it waited.
-    // And before the ways it leads by itself, where they are all there is (beside).
+    // And before the ways it leads by itself, where they are all there is (beside), and any other at a risk (OR-13097).
     const only = !!before && this.leading(kept, pull, screen);
-    const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why)), i = at < 0 ? kept.length : at;
+    const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why) || AimBesides.risks(a));
+    const i = at < 0 ? kept.length : at;
     // Nor, one that leads out of here, before what is next to ask whoever is spoken to (HeldLead.fold).
     const said = heard ? Math.max(i, kept.findLastIndex(a => a.why === 'talking') + 1) : i;
     const n = before || heard ? Math.min(said, Promotion.all - 1) : i;

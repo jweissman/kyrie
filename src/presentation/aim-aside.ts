@@ -13,7 +13,7 @@ import { AimMeans } from './aim-means'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { LightSought } from './light-sought';
 import { Guarded } from './guarded';
-import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
+import { AimBesides } from './aim-besides'; import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { HandsSought } from './hands-sought';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
@@ -437,7 +437,8 @@ export class AimAside {
   }
   // Led to at a risk, its row drawn with what it risks, in no gold: the page never names a way it does not offer
   // (OR-10562: a dragon challenged, "Attack Avarrax: your aim's way, at a risk", and no such row).
-  static led(acts: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
+  static led(given: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
+    const acts = AimBesides.risksLast(given, row);
     return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
       continuance: { kind: 'led', witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
   }
