@@ -12,9 +12,9 @@ import { Undertakings } from '../src/presentation/undertakings';
 // last level's, and the Company's house, a step apart.
 class Ledge {
   static readonly template = KyrTemplates.parse(readFileSync('data/generation/town/below.kyrt', 'utf8'));
-  static async start(kind: 'delver' | 'mourner', gear = '') {
+  static async start(kind: 'delver' | 'mourner', gear = '', fee = '0') {
     const values = { w: 'ledge', site: 'the old workings', name: 'Lambert', he: 'he', his: 'his', him: 'him',
-      calling: 'warrior', fee: '0', town: 'Oakhythe', folk: 'human', t: 'oak', first: 'far', last: 'bottom',
+      calling: 'warrior', fee, town: 'Oakhythe', folk: 'human', t: 'oak', first: 'far', last: 'bottom',
       house: 'house' };
     const lines = KyrTemplates.choose(this.template, 'ledge', values, { waiting: kind })
       .filter(s => s.group !== 'left').flatMap(s => KyrTemplates.fill(s.lines, values));
@@ -47,6 +47,18 @@ class Ledge {
 }
 
 describe('the companion on the ledge above the first deep', () => {
+  // A life whose last coin had gone on the road was told a price it had not got, and went down without them (OR-13001).
+  it('comes with a company that has not got the fee, for it out of the first coin they find', async () => {
+    const t = await Ledge.start('delver', '', '6'), purse = () => t.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
+    t.journey.coin(2);
+    await t.play('Ask Lambert whether he would come down with you');
+    expect(t.journey.latest).toContain("'Owe it me,' says Lambert. 'Out of the first we find.'");
+    await t.play('Ask Lambert to join');
+    expect([purse(), Ledge.holds(t, 'ledge_waiting_owed')]).toEqual([2, true]);
+    t.journey.coin(11);
+    await t.play('>p__far');
+    expect([purse(), Ledge.holds(t, 'ledge_waiting_owed')]).toEqual([5, false]);
+  });
   it('tells three stories, and its mother\'s face, found by the mark it told of, teaches the Searcher perk', async () => {
     const t = await Ledge.start('delver'), j = t.journey;
     await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join');
