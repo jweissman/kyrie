@@ -63,7 +63,7 @@ export class FightMoves {
         go={go} more={() => turn(leaf + 1)} room={room} said={said} /></div>;
     }
     const strike = sections.find(s => s.id === 'strike')?.choices[0];
-    const words = new Set(['away', 'words', 'orders'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []).map(c => c.id));
+    const words = new Set(['away', 'hurt', 'words', 'orders'].flatMap(id => sections.find(s => s.id === id)?.choices ?? []).map(c => c.id));
     return <div className="hand">
       <div className="hand-menu" role="toolbar" aria-label="What you can do">
         {(first?.rows ?? []).map(c => {

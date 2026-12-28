@@ -399,6 +399,8 @@ unchanged: would a player willingly make a fifth expedition?
   failing, is led back before a hard fight; and a ward is raised before one (OR-13070 to OR-13075).
 - **Whoever fought learns from it,** down at its end or not. The one who stood in front and fell had learnt nothing
   (OR-13018).
+- **Flee is close at hand when you need it:** the first row past your own best moves, once you are a blow from falling
+  (OR-13019).
 - **The first hour's lines are plainer.** Coin is taken, a mixed band falls once, and whoever calls out has their own
   words beside the call.
 

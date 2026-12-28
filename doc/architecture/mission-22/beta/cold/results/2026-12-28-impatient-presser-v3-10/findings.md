@@ -31,10 +31,11 @@ to, and twice that would have been the worst thing to do."
 9. **Lines given to people who could not act.** Who eats and who speaks are those on their feet and there (OR-13158).
 10. **Nothing learnt by whoever was down**, "the thing most likely to make me stop", though no failure by the judge's
     count. All who fought and live share what a fight teaches (OR-13018).
+11. **Flee, five presses deep at 2 of 15.** It is the first row under More… for whoever stands a blow from falling
+    (OR-13019).
 
 ## Left as it is
 
-- Flee, five presses deep on one's own turn at 2 of 15. The orders page between turns had offered it.
 - Her name and calling, first seen fifty presses in by whoever takes "A new life, at once".
 - Stock lines told twice in a page.
 

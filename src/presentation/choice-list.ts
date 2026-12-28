@@ -389,13 +389,17 @@ export class ChoiceList {
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
     const risen = FightStakes.risen(c.abilities);
-    const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
-      carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' }, dire = ['grave', 'deadly'];
+    const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', hurt: 'Get away', abilities: 'Abilities', spells: 'Spells',
+      carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' };
+    const grave = ['grave', 'deadly'].includes(c.danger ?? ''), hurt = c.allies.some(m => m.acting && m.hp <= m.maxHp / 4);
+    const flee = c.grind ? 'out' : hurt ? 'hurt' : grave ? 'away' : 'other';
     // A fight the company's blows barely bite, by the third round, offers its way out on the hand, saying why (out;
     // OR-1858: FightTurn); one reckoned grave or deadly among its other rows, not behind Other (away; OR-1391), its
-    // threshold having asked first. Neither above a move of the fighter's own (FightHand, OR-11154).
+    // threshold having asked first; or by whoever has the turn, at a quarter of their health or less (OR-13019: five
+    // presses down at 2 of 15, in a fight reckoned an easy one). Neither above a move of the fighter's own (FightHand,
+    // OR-11154).
     return Object.entries(titles).map(([id, title]): Section => {
-      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : a.id === 'flee' && (c.grind || dire.includes(c.danger ?? '')) ? c.grind ? 'out' : 'away'
+      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : a.id === 'flee' ? flee
         : this.kind(a)) === id)
         .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0)
           || this.last.indexOf(a.id) - this.last.indexOf(b.id));

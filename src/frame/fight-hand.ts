@@ -82,7 +82,8 @@ export class FightHand {
     const ordersFirst = more.filter(k => timed && k.id === this.kindId('orders'));
     const now = timed ? [...ordersFirst, ...out, ...on, ...named] : [...named, ...out, ...on];
     const later = more.filter(k => !arts.includes(k) && !ordersFirst.includes(k));
-    const all = [...strike.slice(0, 1), ...answer, ...now, ...arts, ...this.choices(sections, 'away'),
+    const hurt = this.choices(sections, 'hurt');
+    const all = [...strike.slice(0, 1), ...answer, ...now, ...arts, ...this.choices(sections, 'away'), ...hurt,
       ...later, ...this.choices(sections, 'words'), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];
@@ -90,7 +91,10 @@ export class FightHand {
       return { levels };
     }
     // More than four: the first three, and More… the fourth, holding the rest (its own pages, Back counted).
-    const first = all.slice(0, this.room - 1), rest = all.slice(this.room - 1);
+    // The way out of whoever stands a blow from falling is the first of the rest, one press past the moves of their own
+    // that would do most (OR-13019).
+    const first = all.slice(0, this.room - 1), after = all.slice(this.room - 1);
+    const rest = [...hurt.filter(c => after.includes(c)), ...after.filter(c => !hurt.includes(c))];
     levels[this.top] = [{ title: '', rows: [...first, { id: this.more, label: 'More…', tone: 'ability' }],
       to: { ...this.within(turns, first), [this.more]: this.rest } }];
     levels[this.rest] = this.paged('More', rest, this.within(turns, rest), this.top);
