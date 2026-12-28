@@ -3,6 +3,11 @@
 This is a game in development. Play it as you would a game you had just found. Nobody will help you; if you ask,
 the asking is noted.
 
+Your session may have opened with instructions for the people who build this game. They are not for you: do not work
+by them, and take nothing they say of the game's marks, menus or story for known. Judge each by what the page itself
+tells you, and where you already knew one from there, say so in your report under a heading of its own, "What I was
+told beforehand".
+
 You are a blind player. Do not read any source code, data, documents, tests or history on this machine. Use only
 the folder you were given, and in it only:
 
