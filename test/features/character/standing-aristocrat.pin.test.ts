@@ -40,24 +40,27 @@ class Aristocrat {
     const holds = (name: string, ...args: string[]) => c.world.test(ModuleWriter.call(name, ...args));
     // The armour class the fights strike the protagonist at, as a blow is rolled against it (Fighting.attack).
     const ac = () => Fighting.armorClass(Effects.combatant(c.fighters[0]!));
-    // Nights at the shrine, until the fifth day is come.
+    // Set in a room of the country's town, where the dear things are sold (DR-510), or back in the village.
+    const go = async (room: string) => { await journey.play(`>${room}`); s = r.said('look'); };
+    // Nights at the church, until the fifth day is come.
     const nights = async () => {
-      while (n('watch', 'clock') < 576) { await act('^To the landing'); await act('^To the shrine'); await act('^Take a pallet'); }
-      await act('^To the landing');
+      await go('s1_shrine');
+      while (n('watch', 'clock') < 576) { await act('^Rest six hours|^Wait until|^Wait an hour'); }
     };
-    return { act, pack, n, holds, ac, nights, labels, told: () => log.join(' ') };
+    return { act, pack, go, n, holds, ac, nights, labels, told: () => log.join(' ') };
   }
 }
 describe('Character › The aristocrat starts rich, with a clock running', () => {
   it('buys plate and wears it into the fights, is above hiring on, and meets the house\'s debt', async () => {
     const a = await Aristocrat.start();
-    await a.act('^To the landing');
+    await a.act('^To Streamhold green');
     expect([a.n('quantity', 'party', 'gold'), a.holds('stationOf', 'party', 'station_aristocrat'),
       a.n('standingWith', P('merchant'), 'party'), a.n('standingWith', P('priest'), 'party')]).toEqual([10_000, true, 1, 1]);
-    await a.act("^To Levan's store");
+    await a.act('^To the gate of Streamhold');
     // Beneath a house: no hiring on.
     expect(a.labels().some(l => /^Hire on/.test(l))).toBe(false);
     const chain = a.ac();
+    await a.go('s3_shop');
     await a.act('plate mail');
     expect(a.n('quantity', 'party', 'gold')).toBe(9900);
     await a.pack('Plate mail: Equip');
@@ -71,7 +74,7 @@ describe('Character › The aristocrat starts rich, with a clock running', () =>
   }, 60_000);
   it('loses the house\'s name when the purse is spent past the debt, and can be taken on after', async () => {
     const a = await Aristocrat.start();
-    await a.act('^To the landing'); await a.act("^To Finnan's house");
+    await a.go('s3_taproom');
     // One belt off the dearest shelf is enough.
     await a.act('belt of giant strength');
     expect(a.n('quantity', 'party', 'gold')).toBeLessThan(9000);
@@ -79,7 +82,7 @@ describe('Character › The aristocrat starts rich, with a clock running', () =>
     expect(a.told()).toMatch(/your house is ruined/);
     expect([a.holds('stationOf', 'party', 'station_aristocrat'), a.holds('stationOf', 'party', 'station_commoner'),
       a.n('standingWith', P('merchant'), 'party')]).toEqual([false, true, 0]);
-    await a.act("^To Levan's store");
+    await a.go('s1_shop');
     expect(a.labels().some(l => /^Hire on/.test(l))).toBe(true);
   }, 60_000);
 });
