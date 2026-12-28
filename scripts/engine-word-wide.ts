@@ -27,7 +27,6 @@ export class EngineWordWide {
     ['src/presentation/company-lodging.ts', /take_lodging/, 'act-by-spelling'],
     ['src/presentation/company-recall.ts', /\^wait/, 'act-by-spelling'],
     ['src/presentation/company-recall.ts', /\[\(\)\]/, 'command-grammar'],
-    ['src/presentation/company-recall.ts', /startsWith\(`\$\{place\}/, 'row-ids'],
     ['src/presentation/deeds.ts', /\^camp/, 'act-by-spelling'],
     ['src/presentation/doable-journeys.ts', /startsWith\(`\$\{t\}_`\)/, 'kind-by-name'],
     ['src/presentation/doable.ts', /\\w\+\\\(/, 'command-grammar'],
