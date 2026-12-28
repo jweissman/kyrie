@@ -438,14 +438,15 @@ export class Terminal {
       // fights it (see Foregone; BP-01).
       // Pressed on to its end (TerminalFight's end) is the same, from the turn it was asked for (HP-05).
       // Either stops where the engine's one rule says (PressOn), and says why.
-      let pressing = Foregone.is(turn.current?.screen, choice.id);
-      const pressed = new Pressing();
+      const foregone = new Foregone(turn.current?.screen, choice.id), pressed = new Pressing();
+      let pressing = false;
       // What came of each exchange since the company's last turn, told before it chooses again, as the page's fight
       // tells it (CombatTelling): only the hurts had shown between turns, the blows told after the fight.
       const told = new Map<Battle, number>(), rounds = new Map<Battle, number>();
       // What was perceived before it and after it, and what came of it, are the command's own telling (OR-9503).
       const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
-        const press = pressed.next(battle, pressing ||= Foregone.met(battle), BandNames.of(session.campaign));
+        const press = pressed.next(battle, pressing = foregone.through(battle, pressing),
+          BandNames.of(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
         const called = BandNames.of(session.campaign);
