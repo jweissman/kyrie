@@ -33,10 +33,10 @@ describe('World › The writing copied where it is cut', () => {
     // Further in, the barrow's mouth: the writing is not there, and the aim sends the company back to where it is.
     put('region__s1_ud_barrow_mouth');
     expect(offered()).toBe(false);
-    expect(aims()).toMatch(/You have read the old writing at the stair under the fallen stones\. .* set it down there/);
+    expect(aims()).toMatch(/Copy the old writing at the stair under the fallen stones where it is cut/);
     put('region__s1_ud');
     await j.play(copy.source);
-    expect(aims()).toMatch(/You have read and set down the old writing at the stair under the fallen stones\./);
+    expect(aims()).toMatch(/Show .+ your copy of the old writing at the stair under the fallen stones\./);
   }, 30000);
   it('says of what the makers feared below that it is found on the way down, after the way in', () => {
     const said = Object.values(DeepPurposes.all).flatMap(p => p.bane?.aim ? [p.bane.aim] : []);
