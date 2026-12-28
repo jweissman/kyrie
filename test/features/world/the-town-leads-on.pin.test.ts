@@ -52,6 +52,8 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
     'Take the east track from the edge of the old woods toward the Fendley marches.'],
   strawking: [/A KING IS WANTED AT NANTHAVER/, /[‘']That is Nanthaver, in the south hills,[’'] says/,
     'Take the south track from the edge of the old woods toward the Nanthaver country.'],
+  soulby: [/ALL DISTANCES FROM KETTERICK THORN/, /[‘']Ketterick Law, at Soulby, in the north hills,[’'] says/,
+    'Take the north track from the edge of the old woods toward the Soulby dale.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -84,6 +86,6 @@ describe('World › The town leads on', () => {
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
     ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],
     ["skirl"], ["leftoff"], ["longline"], ["gaddow"], ["drumble"],
-    ["crowle"], ["bounds"], ["strawking"]] as const)(
+    ["crowle"], ["bounds"], ["strawking"], ["soulby"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });

@@ -2904,6 +2904,17 @@ The owner, of `adventure/the-tuning-of-saint-orrin` and `adventure/strawking`: "
 
 Source: asks/2026-12-27-two-straw-kings.md. Adds to: DR-003, DR-034, DR-480. Capability: II-world/adventures.feature.
 
+### DR-489 · A deadline an adventure sets is spent by what is asked, and what an act costs is stood beside · 2026-12-27 · active
+
+The owner, of `adventure/soulby`: "I think there's a new adventure at `adventure/soulby` for a subagent to integrate if you haven't seen it yet." It is The Hill Goes Home, integrated whole. The calls made on it, each of which can be taken back:
+
+- **Its three days are spent.** What a person is asked to do takes hours, the kind way waits a night for its answer, and the bones are lifted after dark and laid before light. The quickest ending takes a night, where it had taken twelve steps of a morning.
+- **The cheapest way costs the thing people came for.** The hill comes to meet the bones by the straight way, over eleven rows of the damsons, unless a child walks in front of it or it has been sung to (the author's own idea). The rows are down afterwards, and can be stood up again.
+- **What was bought is told in the ending it was bought for** (the barn, the purse, the trees, the rope), and stands in the country afterwards.
+- **It lies in the north, as the Soulby dale,** heard of from the first town by a milestone.
+
+Source: asks/2026-12-27-soulby.md. Adds to: DR-003, DR-034, DR-045, DR-480. Capability: II-world/adventures.feature.
+
 ### DR-490 · Whoever plays through the service is made as the page makes them, and nothing of a room is public but by its DM · 2026-12-27 · active
 
 The owner: "Please integrate `play-qol-1227` and restart the local play service when you can too". What the branch settles, as it was read before it was taken in:

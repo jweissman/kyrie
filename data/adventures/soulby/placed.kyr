@@ -1,0 +1,9 @@
+Module soulby "The Hill Goes Home" {
+  // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
+  Entity party: group "Your company".
+  // What is said of Soulby in the country behind it: old news once the hill has come to where it was going, and where.
+  Entity word: fact "The talk of Soulby in the country behind it.".
+  Entity word_gone: fact "That the hill at Soulby got up and went.".
+  Entity word_sat: fact "That the hill sat down on Soulby.".
+  Entity word_still: fact "That the hill at Soulby has stopped, a mile from where it was.".
+}

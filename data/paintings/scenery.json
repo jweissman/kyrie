@@ -224,7 +224,15 @@
     "strawking__pond": "scene-valley-pond",
     "strawking__bridge": "scene-valley-bridge",
     "strawking__forge": "scene-forge",
-    "strawking__stone": ["scene-valley-stones", "scene-valley-night"]
+    "strawking__stone": ["scene-valley-stones", "scene-valley-night"],
+    "soulby__road": "scene-village-overview",
+    "soulby__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "soulby__churchyard": "scene-churchyard",
+    "soulby__orchard": "scene-valley-orchard",
+    "soulby__pasture": "scene-meadow-lane",
+    "soulby__flank": ["scene-valley", "scene-valley-night"],
+    "soulby__crown": "scene-heath",
+    "soulby__bed": "scene-valley-clearing"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

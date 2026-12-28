@@ -1,0 +1,41 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+## Glossary
+the hill is loose: atLarge() and not over()
+the hill is walking: state(hill, walking)
+the grave is known: knows(party, hill_follows)
+the waiting is known: knows(party, hill_waits)
+the tune is known: knows(party, pipe_known)
+Posy is told: posyTold(party)
+Posy is asking: posyAsked(party)
+Posy is willing: posyWilling(party)
+the pipe is with you: holding(party, soulby_pipe)
+the three verses are known: threeVerses()
+she may go: corwenLets(party)
+she is with you: holding(party, soulby_bones)
+the hour is known: knows(party, pace_known)
+---
+## Aims
+hill_see: Ask the sexton what the hill is following. It is a mile off its seat.; when the hill is loose; until the grave is known; toward corwen
+hill_wait: Ask Dorrit Sedgwick what the children skip to. The last line of it is not a joke.; when the hill is loose and the grave is known; until the waiting is known; toward dorrit
+hill_tune: Ask Dorrit how Orla hummed the last verse.; when the hill is loose and the grave is known and the waiting is known; until the tune is known; toward dorrit
+hill_tell: Tell Posy Ketterick what the hill waits for. It is hers to say, or not.; when the hill is loose and the grave is known and the tune is known and not posyPushed(party); until Posy is told; toward posy
+hill_ask: Go to Posy after dark, while she asks the hill.; when atLarge() and the tune is known and Posy is told and not posyPushed(party); until Posy is asking; toward posy
+hill_hear: Hear from Posy what the hill has said. It thinks the way it walks.; when atLarge() and Posy is asking; until Posy is willing; toward posy
+hill_lull: Ask Posy what she hums to the hill.; when atLarge() and Posy is willing; until knows(party, verse_tune); toward posy
+hill_hum: Ask the sexton what he is humming.; when atLarge() and Posy is willing and knows(party, verse_tune); until knows(party, verse_dig); toward corwen
+hill_pipe: Take Orla's pipe from the tomb on the crown.; when atLarge() and Posy is willing and the three verses are known; until the pipe is with you; toward crown
+hill_sing: Go and sing the hill still, with the three verses.; when the hill is walking and Posy is willing and the pipe is with you; until state(hill, still); toward flank
+hill_play: Have Posy play the verse Orla never sang, after dark.; when state(hill, still) and Posy is willing and the pipe is with you; until state(hill, gone); toward flank
+hill_told: Find Posy Ketterick in the hollow, where the hill was.; when state(hill, gone) and not posyPushed(party); until done(posy_after); toward posy
+hill_sat: Go up to the church, and speak to the sexton.; when state(hill, onvillage); until done(corwen_right); toward corwen
+bones_ask: Ask the sexton to let Orla Ketterick go home. The hill would follow her.; when the hill is loose and the grave is known; until she may go; toward corwen
+bones_take: Take Orla's bones from the churchyard after dark.; when the hill is loose and she may go; until she is with you; toward churchyard
+bones_lay: Lay Orla's bones in the Bed, before it is light.; when she is with you; until laidDown(party); toward bed
+bones_wait: Wait at the Bed for the hill to come home.; when state(hill, trailing) and laidDown(party); until state(hill, bedded); toward party
+bones_told: Tell the sexton that she is home.; when state(hill, bedded); until done(corwen_right); toward corwen
+bones_trees: Go to the orchard by day, and stand the fallen damsons up again.; when state(hill, bedded) and done(corwen_right) and treesDown(orchard); until treesStaked(orchard); toward orchard
+hour_ask: Ask the Survey's man how fast the hill is coming.; when the hill is loose; until the hour is known; toward yeldham
+hour_tell: Tell the reeve the hour the hill will come.; when the hill is walking and the hour is known; until reeveWarned(party); toward reeve

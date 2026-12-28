@@ -1,0 +1,97 @@
+{
+  "corwen": [
+    ">green",
+    ">churchyard",
+    "Ask Corwen whose grave",
+    "Ask Corwen about the torn"
+  ],
+  "dorrit": [
+    ">green",
+    "Ask Dorrit why she has",
+    "Ask Dorrit who never",
+    "Ask Dorrit how Orla"
+  ],
+  "verses": [
+    ">green",
+    ">churchyard",
+    "Ask Corwen whose grave",
+    "Ask Corwen about the torn",
+    "Ask Corwen what he is humming",
+    ">green",
+    "Ask Dorrit why she has",
+    "Ask Dorrit who never",
+    "Ask Dorrit how Orla",
+    ">flank",
+    "Ask Posy what she hums"
+  ],
+  "gentle": [
+    "Tell Posy what the hill is waiting"
+  ],
+  "push": [
+    "Tell Posy the hill will sit"
+  ],
+  "asked": [
+    "=21:00",
+    "Sit with Posy"
+  ],
+  "answered": [
+    "=day 2 21:00",
+    "Ask Posy what the hill said"
+  ],
+  "pipe": [
+    ">crown",
+    "Take Orla's pipe",
+    ">flank"
+  ],
+  "sing": [
+    "Sing the three"
+  ],
+  "play": [
+    "Have Posy play"
+  ],
+  "leave": [
+    ">churchyard",
+    "Tell Corwen the hill"
+  ],
+  "lift": [
+    ">churchyard",
+    "Take Orla's bones"
+  ],
+  "lay": [
+    ">bed",
+    "Lay Orla's bones"
+  ],
+  "leads": [
+    ">green",
+    "Ask Perrin where it is going",
+    ">flank",
+    "Ask Posy to walk"
+  ],
+  "warn": [
+    ">green",
+    "Ask Perrin how fast",
+    ">orchard",
+    "Tell Hepsibah the hour"
+  ],
+  "hush": [
+    ">orchard",
+    "Ask what she wants of you",
+    "Take the reeve's thirty"
+  ],
+  "barn": [
+    ">pasture",
+    "Pay Gerrold fifteen"
+  ],
+  "to_midnight": [
+    "=day 4 00:00"
+  ],
+  "to_morning": [
+    "=day 4 06:10"
+  ],
+  "fair_night": [
+    "=day 3 21:10"
+  ],
+  "dusk": [
+    "=21:00"
+  ]
+}

@@ -1,0 +1,81 @@
+---
+id: soulby
+title: The Hill Goes Home
+description: Soulby, where a hill that has stood still for six hundred years is following a dead shepherd's bones toward the village, and will arrive on the third night.
+---
+SITUATION road-scene at road
+[id road_scene] [when atLarge() or state(hill, trailing)] *The dale road comes over a rise, and the village is below, in its orchards. Beyond it stands a green hill with a thorn on top, which is not where the thorn in every painting of Soulby stands.*
+[id road_bedded] [when state(hill, bedded)] *The dale road comes over a rise, and the village is below, in its orchards. Beyond it stands a green hill with a thorn on top, where it stands in every painting of Soulby.*
+[id road_gone] [when state(hill, gone)] *The dale road comes over a rise, and the village is below, in its orchards. Beyond it there is a great deal of sky.*
+[id road_sat] [when state(hill, onvillage)] *The dale road comes over a rise, and the village is below, in its orchards. In the middle of it stands a green hill with a thorn on top and a church half way up.*
+[id road_track] [when state(hill, walking)] [as sign] *A track of torn hedge and turned turf crosses the fields from the hill's old hollow to the foot of the hill, a mile of it, as wide as a barn.*
+---
+SITUATION green-scene at green
+[id green_scene] [when not fairOpen() and not midnight()] *Tents for the Damson Fair stand on the green with their flaps tied back, and trestles, and a dozen barrels not yet broached.*
+[id green_fair] [when fairOpen() and not (reeveWarned(party) and fairNight())] *The Damson Fair is open. There are two hundred people between the tents, and the barrels have been broached.*
+[id green_fair_bell] [when fairOpen() and reeveWarned(party) and fairNight()] *The Damson Fair is open. The lanterns are lit between the tents, and hardly anybody is standing under them.*
+[id green_bell] [when reeveWarned(party) and fairNight() and state(hill, walking)] [as sound] *The church bell is ringing, for the Fair. People are going up the lane by twos and threes with their lanterns, and not coming back.*
+[id green_faces] [when fairOpen() and state(hill, walking)] [as sign] *Nobody is standing so as to face the hill.*
+[id green_under] [when standsBy(hill, green) and not state(hill, onvillage)] [as sign] *The green stops half way across, and goes up.*
+[id green_sat] [when state(hill, onvillage)] *The green goes up at the far end. Eleven chimneys are under there somewhere, and the church is half way up the slope, entire, at a slight angle.*
+[id green_after] [when midnight() and not state(hill, onvillage)] *The tents are down, and the grass on the green has gone yellow in squares where they stood.*
+[id green_dorrit] [when not dark()] *An old woman sits at a cottage door in the sun with a stool for company.*
+[id green_dorrit_dark] [when dark()] *An old woman sits at a cottage door with a lantern by her feet.*
+[id green_board_two] [when counted(hill) and day(clock) == dayCome(hill)] [as sign] *A painted board says that the Fair opens the day after tomorrow.*
+[id green_board_one] [when counted(hill) and day(clock) - dayCome(hill) == 1] [as sign] *A painted board says that the Fair opens tomorrow.*
+[id green_hill] [when state(hill, walking) and not standsBy(hill, green)] [as ambience] *Everyone who crosses the green looks once at the hill and then at the ground.*
+---
+SITUATION churchyard-scene at churchyard
+[id church_scene] *The yews are old and the grass is cut.*
+[id church_grave] [when not state(hill, trailing) and not state(hill, bedded)] *By the east wall a grave has been dug and filled and dug again, and the mound is bare.*
+[id church_empty] [when state(hill, trailing)] *By the east wall a grave stands open, with its corners cut as square as a drawer's.*
+[id church_turfed] [when state(hill, bedded)] *By the east wall new turf has been laid, very flat, over nobody.*
+[id church_rope] [when not ropeOff(churchyard)] *A hawser comes over the wall from the field and goes up the tower, taut as a harp-string.*
+[id church_rope_off] [when ropeOff(churchyard) and not ropeCut(party)] *A yard of frayed hawser hangs from the tower.*
+[id church_rope_cut] [when ropeCut(party)] *A yard of cut hawser hangs from the tower.*
+[id church_wall] [as sign] [when state(hill, walking)] *Over the wall you can see the track of the hill from end to end, and the hill at this end of it. It is as straight as a furrow, and it is coming here.*
+[id church_high] [as sign] [when state(hill, onvillage)] *Beyond the wall there is a slope where there was a lane. The bell moves in the tower, a little, once a minute.*
+---
+SITUATION orchard-scene at orchard
+[id orchard_scene] [when not treesDown(orchard)] *The damsons are green and hard, and the trees are in rows as straight as a drill. The grass between them is long, and warm, and has not seen a frost since Candlemas.*
+[id orchard_down] [when treesDown(orchard) and not treesStaked(orchard)] *Eleven rows of the damsons are down, from the gate to the hedge, all lying the one way like combed hair. On either side the rest stand as straight as a drill.*
+[id orchard_staked] [when treesStaked(orchard)] *Eleven rows of the damsons have been stood up again, and staked, and tied with tent-rope. They lean a little, all the one way.*
+[id orchard_hill] [when standsBy(hill, orchard)] [as sign] *At the far side the hedge has gone, and the hill is there instead.*
+[id orchard_open] [when state(hill, gone)] [as felt] *There is a wind in the orchard, from the west. It is a new one.*
+---
+SITUATION pasture-scene at pasture
+[id pasture_scene] *The pasture slopes up to a hedge.*
+[id pasture_barn] [when standsBy(hill, pasture) and not laidDown(party)] [as sign] *Half of Gerrold Bedlow's barn stands in the open, and the other half is under the hill.*
+[id pasture_barn_after] [when not standsBy(hill, pasture) and not (over() and barnPaid(party))] [as sign] *Where the hill stood there is a pale oblong of crushed grass, and Gerrold Bedlow's barn with its far wall pushed in.*
+[id pasture_barn_built] [when not standsBy(hill, pasture) and over() and barnPaid(party)] [as sign] *Gerrold Bedlow's barn has four new posts, and a door in the end where the hill was.*
+[id pasture_cow] [when standsBy(hill, pasture) and state(hill, walking)] [as ambience] *A cow stands in the barn's open end, looking at the hill with the look of an animal that has been reasonable for a week.*
+---
+SITUATION flank-scene at flank
+[id flank_scene] *The slope is grass over something warmer than earth. Sheep graze it. In the dark you can feel the whole hill breathing, once a minute, like a sleeper.*
+[id flank_hum] [when dark() and not state(hill, still)] [as sound] *Under the grass, very low, something hums three notes of a tune and begins again.*
+---
+SITUATION flank-night at flank
+> [id flank_sleep] [when dark() and hour(clock) >= 12 and state(hill, walking) and not fairNight()] Sleep on the hill's flank
+*It is warm, and it breathes once a minute, and you are asleep before you have counted ten. When you wake the thorn is against another piece of sky. The hill has gone a hundred yards and more in the night, and has not spilled you.*
+(Time until hour 6.) (Resolve recover(actor).) (Set lastSlept(actor) to day(clock) * 144 - 12.) (Retract weary(actor).)
+> [id flank_sleep_still] [when dark() and hour(clock) >= 12 and not (state(hill, walking) and not fairNight())] Sleep on the hill's flank
+*It is warm, and it breathes once a minute, and you are asleep before you have counted ten.*
+(Time until hour 6.) (Resolve recover(actor).) (Set lastSlept(actor) to day(clock) * 144 - 12.) (Retract weary(actor).)
+---
+SITUATION crown-scene at crown
+[id crown_scene] *A thorn grows alone on the top. At its roots a stone tomb stands open, its lid cracked across, with a little standing water in it.*
+[id crown_view] [when atLarge()] [as ambience] *From here you can see the whole dale, and a furrow across it like a rake-mark, and the church in front, dead in line with it.*
+[id crown_view_home] [when state(hill, bedded)] [as ambience] *From here you can see the whole dale, and a furrow that goes out across it like a rake-mark, and comes back.*
+---
+SITUATION bed-scene at bed
+[id bed_scene] [when not state(hill, bedded)] *A long green hollow, hill-shaped, lies in the turf. The grass in it is paler than the grass round it, and flat, and there is a smell of sheep and of something older, as of a room closed for a very long time.*
+[id bed_end] [when atLarge()] [as sign] *Wherever you look the hollow is empty and has the shape of a thing that was here.*
+[id bed_home] [when state(hill, bedded)] *Ketterick Law lies in its Bed, with a rim of pale grass showing round it, as a dish shows round a pudding.*
+---
+SITUATION orchard-stakes at orchard
+> [id stake_trees] [once] [when over() and treesDown(orchard) and not treesStaked(orchard) and not dark()] Stand the fallen damsons up again with Hepsibah Skelwith
+*It takes the two of you until your hands will not close. She holds each tree as one holds somebody who has been ill, and you drive the stake, and she ties it with a yard of tent-rope. She does not thank you. At the end of each row she writes down the number standing.*
+(5 hours) (Assert treesStaked(orchard).) (Hepsibah Skelwith likes you)
+---
+CHAPTER ch_third: The Third Night when fairNight() and state(hill, walking) and within(party, dale)
+*It is dark, and the fair lanterns are lit. A mile of turf is coming up the lane.*

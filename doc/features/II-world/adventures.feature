@@ -994,6 +994,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into strawking by its sign on the green
 
+  Scenario: leads a life from the first town into soulby by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into soulby by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1454,6 +1459,94 @@ Feature: Adventures and their endings
     Spec: data/adventures/strawking/specs/mare.kyr
     Test: under the Plain Day edict the steward says what he carries and is softened
 
+  Scenario: The damsons it walked over are stood up again, by whoever stays to do it
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: The damsons it walked over are stood up again, by whoever stays to do it
+
+  Scenario: The barn that was paid for is built again, with a door where the hill was
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: The barn that was paid for is built again, with a door where the hill was
+
+  Scenario: The reeve will not have her thirty crowns back
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: The reeve will not have her thirty crowns back
+
+  Scenario: A church half way up a hill is come to by the hill
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: A church half way up a hill is come to by the hill
+
+  Scenario: Posy Ketterick is in the hollow, and it is warm yet
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: Posy Ketterick is in the hollow, and it is warm yet
+
+  Scenario: A hill sung still may still be told, when everybody has got used to it
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: A hill sung still may still be told, when everybody has got used to it
+
+  Scenario: Dorrit Sedgwick is asked to Dun Rì, and has something to tell the next one
+    Spec: data/adventures/soulby/specs/after.kyr
+    Test: Dorrit Sedgwick is asked to Dun Rì, and has something to tell the next one
+
+  Scenario: Posy asks the hill on the first night and has its answer on the second: it goes, and she is not hurt by it
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Posy asks the hill on the first night and has its answer on the second: it goes, and she is not hurt by it
+
+  Scenario: Posy pushed into it plays the same evening, and the ending says who pushed her
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Posy pushed into it plays the same evening, and the ending says who pushed her
+
+  Scenario: The bones laid in the Bed bring the hill home by morning, the straight way, and the damsons are on it
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The bones laid in the Bed bring the hill home by morning, the straight way, and the damsons are on it
+
+  Scenario: A child walks in front of it, and not one tree is down
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: A child walks in front of it, and not one tree is down
+
+  Scenario: Posy asked it, it said yes, and the bones still went home: the ending knows
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Posy asked it, it said yes, and the bones still went home: the ending knows
+
+  Scenario: Who has the bones in the lanes at daybreak gives them back, and the hill turns to the churchyard again
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Who has the bones in the lanes at daybreak gives them back, and the hill turns to the churchyard again
+
+  Scenario: The reeve told the hour rings the bell, and the village is in the lane
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The reeve told the hour rings the bell, and the village is in the lane
+
+  Scenario: Nobody told the reeve the hour: the hill sits down on eleven cottages
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Nobody told the reeve the hour: the hill sits down on eleven cottages
+
+  Scenario: The three verses hold the hill where it is, on half a barn, and the day after the Fair it is there yet
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The three verses hold the hill where it is, on half a barn, and the day after the Fair it is there yet
+
+  Scenario: Sung to on the night of the Fair, it stays on the green, and the road goes round
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Sung to on the night of the Fair, it stays on the green, and the road goes round
+
+  Scenario: The way up the hill begins where the hill is, from day to day
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The way up the hill begins where the hill is, from day to day
+
+  Scenario: The reeve's thirty crowns and Gerrold's barn are both in the ending
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The reeve's thirty crowns and Gerrold's barn are both in the ending
+
+  Scenario: The reeve cuts her rope before the tower comes with it
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The reeve cuts her rope before the tower comes with it
+
+  Scenario: The sexton does not hand over the bones to someone who has not told him what the hill is doing
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: The sexton does not hand over the bones to someone who has not told him what the hill is doing
+
+  Scenario: Posy will not play the verse to a hill that is walking, or if she has not been told
+    Spec: data/adventures/soulby/specs/journeys.kyr
+    Test: Posy will not play the verse to a hill that is walking, or if she has not been told
+
   Scenario: nobody settles it by dark, and the Bounds are seven years off
     Spec: data/adventures/bounds/specs/after.kyr
     Test: nobody settles it by dark, and the Bounds are seven years off
@@ -1761,6 +1854,20 @@ Feature: Adventures and their endings
       and there is another; the gold leads through each knot to the Stone, and which knot is next is the player's
     How: the hiding places drawn with the seed; a sergeant met on the south road in the year that is not theirs; the
       green a year on, by a day's jump
+    When: M22-beta, World
+
+  @OR-12866 @P3 @requirement
+  Scenario: The Hill Goes Home's thin parts: the spring after it is only told, and the hill waits where it is until the company comes
+    Wanted: The Hill Goes Home's thin parts. The spring after a hill has gone, when the damsons freeze in the bloom and
+      Soulby sells apples, is told and cannot be stood in. The hill's three weeks begin when the company comes, however
+      late that is, so nobody ever comes on a Soulby that was left to itself. Who holds which verse is the same in every
+      world. None of the callings has a way of its own in it. Its orchard and its hill are painted by kind, and no
+      painting shows the hill where it has got to. No person has played it | its friction.md (adventure/soulby
+      83e3401adf), integrated 27 December
+    Status: open (27 Dec): mended as it was integrated: the kind way waits a night for its answer and what is asked of
+      people takes hours; the hill comes to the bones over the orchard, unless it is led round or has been sung to; one
+      way up it goes where it goes; the barn, the purse, the trees and the rope are told in the endings and stand after
+    How: the verses dealt to their holders with the seed; Soulby a spring on, by a day's jump
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

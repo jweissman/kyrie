@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Hill Goes Home",
+  "pitch": {
+    "heading": "The Hill Goes Home",
+    "text": "A green hill has stood by Soulby for six hundred years, and three weeks ago it began to walk. It is following a dead shepherd's bones. It will reach the village on the third night, and it is not angry."
+  },
+  "modules": [
+    {
+      "id": "soulby",
+      "bundle": "../adventures/soulby/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

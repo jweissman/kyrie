@@ -1547,3 +1547,12 @@ Feature: Authoring forms and their lint
     Wanted: a choice that cannot be taken back is asked again before it is done, from a scene. Kyr's `Grave` did it and no scene could say it, so each village built its count of three decrees by hand and spent one on a press | both friction.md of the Straw King (adventure/strawking, adventure/the-tuning-of-saint-orrin), 27 December
     Status: closed (27 Dec, strawking-1227): `> [grave: That is one Great Edict of your three.] …`, of an act or a talk. The budget itself needs no new rule: three of a kind held and one a choice needs, as the Edicts' beans are (doc/dev/authoring.md, 4)
     When: M22-beta, Instruments
+
+  @OR-12860 @P2 @requirement
+  Scenario: An ending says more where more holds
+    Spec: packages/kyr-lang/test/ending-also.test.ts
+    In: what an ending tells besides
+    Test: is told after its words, each where it holds, in the order written
+    Wanted: an ending's words may differ by one fact without another ending. Three of the hill's five endings differed by one relation, and what the company had bought was kept in the world and told in none of them | the friction.md of The Hill Goes Home (adventure/soulby), 27 December; and OR-405, OR-421 and OR-1115 before it
+    Status: closed (27 Dec, soulby-1227): `Ending x "…" when … "…" also when barnPaid(party) "…".`, which an ENDING page writes as its guarded lines, after the rest: `[when barnPaid(party)] *…*`; told as it is reached, each where it holds, and never after
+    When: M22-beta, Instruments
