@@ -353,6 +353,10 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-12662, OR-12663, OR-12665 to OR-12667, DR-500).
 - **Fewer rows that stand on every page.** Putting out your light for good is in the pack, a favour's answers are under
   the talk with whoever asked it, and the spells to prepare are on the caster's own page (OR-12932 to OR-12935, DR-501).
+- **What a blind reader stumbled on, mended.** The key that asks why gives the whole reason; a note names where you truly
+  learned a thing; asking somebody about work no longer changes the aim you follow; a talk opened asks nothing you did
+  not choose; and nobody says goodbye twice (OR-12950 to OR-12965).
+- **A page says what has changed, and not again** how the company stands or what was just read (OR-12911 to OR-12918).
 - **A portrait ends where the words begin,** and whoever is down in a fight can be read as down on a phone (OR-12670,
   OR-12671).
 
