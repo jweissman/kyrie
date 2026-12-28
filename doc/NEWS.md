@@ -464,6 +464,13 @@ unchanged: would a player willingly make a fifth expedition?
 - **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
   own town is the next thing the page leads to, and there is a bed for you there that night, with nothing to pay. Every
   town had such a talk but the one a life begins in, and none kept anything of it (OR-13244).
+- **A talk is over when it is over.** With the last thing said, or anything done that is not theirs, you stand in the place
+  again with nothing to press; and while it goes on, the way on from the place stands on its page (OR-13285).
+- **What you found is sold in one act,** to whoever here buys, saying how many things and the coin; and a talk led to for
+  what you have to ask opens on it (OR-13283).
+- **Bad odds are yours to choose.** Words that come off at a toss, and turn a band on you when they fail, are not led with
+  before a blow at a band you should beat; a fight that is no match is one press, and the way on goes round no danger that
+  lets you by (OR-13194, OR-13287, OR-13048).
 
 ## Next to land
 
