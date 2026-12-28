@@ -106,6 +106,7 @@ export class ReferenceOrigins {
       inn: [`region.${s.id}_taproom`, 'place'], keeper: [`region.${s.id}_innkeeper`, 'group'],
       indoor: [`region.${s.id}_inn_door`, 'passage'], told: [`region.${s.id}_wood_stones_known`, 'fact'],
       near: [`region.${s.id}_ud`, 'place'], door: [`region.${s.id}_wood_door`, 'fact'],
+      sent: [`region.${s.id}_wood_sent`, 'relation'],
       creditor: [`region.${s.id}_merchant`, 'group'] } };
   }
   // Come over the hills for work: the work is the crypt, told by whoever keeps the church before it is asked for
