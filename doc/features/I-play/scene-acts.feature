@@ -290,3 +290,14 @@ Feature: Acts offered in a scene
       by the state it leaves the thing in; every such state of a country's things, where the act breaks or clears one,
       is held to say what became of it. The barricade's was the one of 50 that did not
     When: M22-beta, Game
+
+  @OR-13155 @P1 @defect
+  Scenario: Of several foes alike, one that fled and one that fell are told apart, and what the fight cost is said
+    Wanted: "The centipede gets away. The fight is won: the centipede has fallen.", of two; and nothing of the blow the
+      company had taken, 14 of 15 on the sheet two pages on | impatient-presser-v3-10, P50 to P52, 28 December
+    Spec: test/small/one-fled-one-fell.test.ts
+    In: a fight fought in one press
+    Test: says of two of a kind that one fled and the other fell, and what it cost
+    Status: closed (28 Dec, cold15-1229): "One centipede gets away. The fight is won: the other has fallen. It cost you 1 HP
+      (14 left)." A fight whose blows are not told says at its end what each has lost and has left (FightSummed)
+    When: M22-beta, Game

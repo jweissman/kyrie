@@ -4,7 +4,7 @@
 import type { Typed } from './line-moments';
 import { CombatPresenter } from './combat-presenter';
 import { Words } from './words';
-import { FightEnd } from '../fight-end';
+import { FightSummed } from './fight-summed';
 import type { BattleState, CombatEvent } from '../model';
 import { SecondPerson } from 'kyr-lang';
 
@@ -27,40 +27,6 @@ export class Narration {
   // so).
   static tidied<L extends Tidied & { kind: string }>(lines: L[], fight: boolean): L[] {
     return this.told(lines, fight ? lines.length : 0, l => l.kind !== 'fight') as L[];
-  }
-  // Who fell, and which foes got away, each once, at the first; several of one name counted, by the event (fell, fled),
-  // never its words ("The beetle gets away." had been told twice over).
-  private static fallen(lines: Tidied[]): Tidied[] {
-    return this.counted(this.counted(lines, 'fell', 'fall'), 'fled', 'get away');
-  }
-  private static counted(lines: Tidied[], by: 'fell' | 'fled', what: string): Tidied[] {
-    const all = new Map<string, number>(), said = new Set<string>();
-    for (const l of lines) { if (l[by]) { all.set(l[by], (all.get(l[by]) ?? 0) + 1); } }
-    return lines.flatMap(l => {
-      const who = l[by];
-      if (!who) { return [l]; }
-      if (said.has(who)) { return []; }
-      said.add(who);
-      const k = all.get(who)!;
-      return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(who)))} ${what}.`,
-        l.run ? { run: l.run } : {}))];
-    });
-  }
-  // A fight won with every one of the other side fallen, all alike, says it once, at its end (FightEnd.felled): "The
-  // revenant falls." and "The fight is won over the revenant." said it twice, on a first hour's screen of two fights.
-  // One who yielded or got away keeps the falls and the end apart. By the events (fell, won), never by their words.
-  private static felled(lines: Owned[]): Owned[] {
-    let out: Owned[] = [], falls: Owned[] = [];
-    for (const l of lines) {
-      if (l.fell && !l.ours) { falls.push(l); }
-      const [first] = falls, k = falls.length;
-      if (l.won && first && k === l.won.over && falls.every(f => f.fell === first.fell)) {
-        const who = k === 1 ? first.fell! : Words.many(k, Words.bare(first.fell!)), told = new Set(falls);
-        out = out.filter(o => !told.has(o)); out.push({ ...l, text: FightEnd.felled(who, k > 1, l.won) });
-      } else { out.push(l); }
-      if (l.concluded) { falls = []; }
-    }
-    return out;
   }
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never
@@ -124,17 +90,17 @@ export class Narration {
     // that felled each of the company who fell, struck as the fight's own page closed (OR-8564: a foe's felling blow
     // had been told too, so that a fight of two wisps came back as seven lines; a foe's fall says it).
     if (!blows || clean.length <= 6) { return clean.map(l => this.made(l)); }
-    // The turning points (Typed: turning), who is down, who fell (foes alike counted: Narration.fallen), and the blow
+    // The turning points (Typed: turning), who is down, who fell (foes alike counted: FightSummed), and the blow
     // that felled one of the company (the next line their fall, or the one after it their fall of whom this one hit):
     // by each line's event, never its words. A line made from no event of the fight (what came at the company, a
     // rule's words) is no blow, and is told.
-    return this.fallen(this.felled(clean.filter((l, i) => !l.from || l.turning || l.concluded || !!l.down?.length
+    return FightSummed.of(clean, (l, i) => !l.from || l.turning || l.concluded || !!l.down?.length
       || (l.own && kept(l)) || !!clean[i + 1]?.ours
-      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt)))
+      || (!!clean[i + 2]?.ours && !!l.hit && l.hit === clean[i + 1]?.hurt),
       // Its dice the chronicle's alone, said without them as its event says it (bare: see retold), never cut out of its
       // words (OR-5203).
       // The fight told in one paragraph (ToldLines.paragraphs), and not a rule's words among it.
-      .map(l => ({ ...this.made(l.bare === undefined ? l : this.other(l.bare)), ...kept(l) ? {} : { run: 'fight' } })));
+      l => ({ ...this.made(l.bare === undefined ? l : this.other(l.bare)), ...kept(l) ? {} : { run: 'fight' } }));
   }
   // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
   static downed(down: string[]): string {
@@ -168,7 +134,7 @@ export class Narration {
     const out = { ...l, ...l.hurt ? { harm: true as const } : {} };
     delete out.own; delete out.from; delete out.turning; delete out.hit; delete out.hurt; delete out.retold;
     delete out.ours; delete out.undiced; delete out.bare; delete out.bout; delete out.names; delete out.used;
-    delete out.won;
+    delete out.won; delete out.left; delete out.cost;
     return out;
   }
   private static none(this: void): boolean { return false; }
@@ -206,5 +172,6 @@ export class Narration {
   }
 }
 // A line as it is tidied, and whether it is still the line it was made as (see told).
-// bare: its words without its dice, as a fight condensed says it (see retold).
-type Owned = Tidied & { own?: boolean; bare?: string };
+// bare: its words without its dice, as a fight condensed says it (see retold); cost: of a fight's end, what it cost
+// (FightSummed).
+export type Owned = Tidied & { own?: boolean; bare?: string; cost?: string };
