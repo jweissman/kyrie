@@ -160,15 +160,7 @@ DAIR. There is a good deal to be said for a quiet child.
 SCENE d-confront with dair
 * Tell Dair his autumn make is bitter in the rind [id d_confront; speaker Dair; when knows(party, taint_known) and not dairTold(party) and not taintGone(party) and not tasted(party); persuasion against the dairyman's pride 15, or 6 when knows(party, source_known); 30 minutes]
     success: *Dair puts the paddle down. 'Cut one,' you say, and he takes a plug-iron off the wall, and draws it from a wheel on the slate shelf, and breaks the plug and smells it, and puts the end on his tongue. He spits. He stands for a while with the iron in his hand. 'Forty,' he says. 'Forty wheels.' He looks at you. 'Who told you? No. Don't. It was the boy, wasn't it.' He sits on an upturned tub and puts his hands over his face. 'It was the herd,' he says into them. 'All autumn I've been so pleased.'* (dairTold) (learn source_known)
-    failure: *'My wheels,' says Dair, 'are the best in the march. My sister's boy has a gift for a story and no tact. Good day to you.' He picks up the paddle and sings quite loudly.* (dairRefused)
----
-SCENE d-plug with dair
-> [id d_plug] [once] [when dairRefused(party) and not dairTold(party) and not taintGone(party) and not tasted(party)] Take the plug-iron off Dair's wall, and cut one yourself
-*He stops singing. You draw the plug, and hold it out to him across the copper, and he takes it to show you.*
-DAIR. There. That is a.
-*He spits. He looks at the wheel, and then along the shelf, one after another, to the end.*
-DAIR. Forty. All autumn I have been so pleased.
-(30 minutes) (dairTold) (learn source_known)
+    failure: *'My wheels,' says Dair, 'are the best in the march. My sister's boy has a gift for a story and no tact. Good day to you.' He picks up the paddle and sings quite loudly.*
 ---
 SCENE d-after with dair
 > [id d_haul] [once] [if dairTold] [unless taintGone] [when not tasted(party)] Help Dair carry his autumn make down to the lime-kiln
