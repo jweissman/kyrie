@@ -2741,6 +2741,7 @@
    "heard": "East in the dales lies Harrowgill, under a cliff of black peat. Maud Ellerby, who won its sheepdog Trial fourteen years, died in the middle of a whistle, and her dog waits at her stone and will not eat. The Trial is held all the same, on the third day. The Rì's succession is open, and the Ash has written to Harrowgill, to the man who was always second, to ask how it is borne.",
    "skyline": "forty slate roofs in the bowl of a dale, and a black cliff over them with a bright line across its top",
    "far": "a champion's dog sits by a stone and waits for the end of a whistle, three days before the Trial",
+   "eponym": true,
    "after": {
     "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and there was nobody on it.",
     "told": "{keeper} hears you out about the dog. 'And he brought them all up,' {keeper} says. You say that he did, and the Reeve too, who argued. {keeper} whistles to the dog under the table, five notes, badly. It comes.",
