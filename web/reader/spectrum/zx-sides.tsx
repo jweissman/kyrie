@@ -105,7 +105,7 @@ export class ZxSides {
   // Where each part of a fight's telling stands, and its ink's kind: every kind the engine tells, by name, so that none
   // it comes to tell is left out here unsaid (OR-11900).
   private static readonly places: Record<FightKind, { at: ZxPlace; as: string }> = {
-    against: { at: 'told', as: 'stands' }, began: { at: 'told', as: 'began' }, known: { at: 'told', as: 'began' },
+    against: { at: 'told', as: 'stands' }, weight: { at: 'stands', as: 'stands' }, began: { at: 'told', as: 'began' }, known: { at: 'told', as: 'began' },
     law: { at: 'told', as: 'began' }, round: { at: 'told', as: 'round' }, blow: { at: 'told', as: 'blow' },
     latest: { at: 'told', as: 'latest' }, coming: { at: 'told', as: 'coming' }, reckoning: { at: 'stands', as: 'stands' },
     moment: { at: 'stands', as: 'stands' }, grind: { at: 'stands', as: 'stands' }, halted: { at: 'stands', as: 'stands' },

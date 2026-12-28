@@ -150,7 +150,8 @@ describe('the reference journey under Porthalen', () => {
     // what would help (beyond her while a fourth save of a kind in one fight failed whatever was thrown, as it did in
     // half of these; by the SRD each is thrown for: of 400 fights she wins 34 in the hundred, where it was 25); the
     // stair behind it shut to one it has not let by, and no rite known.
-    expect(walk.row('^Attack the keeper of the vault')?.aside).toMatch(/^Could be lost: A fight with it could be lost\./);
+    expect(walk.row('^Attack the keeper of the vault')?.aside).toMatch(
+      /^Could be lost: You may well lose to it\./);
     expect(walk.row('stair below the vault')).toBeUndefined();
     expect(walk.row('rite of the door')).toBeUndefined();
     await walk.play(['~Up to the undercroft']);

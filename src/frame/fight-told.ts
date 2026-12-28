@@ -9,14 +9,15 @@ import { RoundsTold } from '../ui/rounds-told';
 // next, the place's laws, or what the fight had cost). Each part is words to be drawn as they are, some under a label;
 // a dress chooses only where each stands and how, by an exhaustive list of the kinds, so that a kind added here is a
 // thing neither dress compiles without.
-// against: who stands there, at the fight's threshold; began: how it came to this; reckoning: how it is reckoned, as it
-// stands now; moment: how near what came at them is, before the first act, and how the fight is reckoned from there;
-// known: what the company's skills tell of the kinds it faces; law: a law of the place, by its name; round, blow,
-// latest: the rounds (RoundsTold); coming: what the other side means to do; grind, halted: the fight's turn, and why a
-// fight pressed on was handed back; after, cost, still: how it ended, what it cost, and the aim still to do; order: who
-// has yet to act. The clock of a fight in active time is no part of the telling (DR-482): who acts is said over the
-// rows, how near the rest are is drawn on them, and whose blow falls next is said on that foe (threat).
-export type FightKind = 'against' | 'began' | 'reckoning' | 'moment' | 'known' | 'law' | 'round' | 'blow' | 'latest'
+// against: who stands there, at the fight's threshold; weight: there, what they have and what they do (FightThreshold);
+// began: how it came to this; reckoning: how it is reckoned, as it stands now; moment: how near what came at them is,
+// before the first act, and how the fight is reckoned from there; known: what the company's skills tell of the kinds it
+// faces; law: a law of the place, by its name; round, blow, latest: the rounds (RoundsTold); coming: what the other
+// side means to do; grind, halted: the fight's turn, and why a fight pressed on was handed back; after, cost, still:
+// how it ended, what it cost, and the aim still to do; order: who has yet to act. The clock of a fight in active time
+// is no part of the telling (DR-482): who acts is said over the rows, how near the rest are is drawn on them, and whose
+// blow falls next is said on that foe (threat).
+export type FightKind = 'against' | 'weight' | 'began' | 'reckoning' | 'moment' | 'known' | 'law' | 'round' | 'blow' | 'latest'
   | 'coming' | 'grind' | 'halted' | 'after' | 'cost' | 'still' | 'order';
 // label: what the words are, said before them; danger: how grave the reckoning is; names: the order's, each by itself.
 export interface FightPart { kind: FightKind; text: string; label?: string; danger?: Danger; names?: string[] }
@@ -31,11 +32,12 @@ export class FightTold {
     seen: { read?: boolean; aim?: string } = {}): FightPart[] {
     if (!combat) { return []; }
     const c = combat, over = !!c.outcome, read = !!seen.read;
-    const order = this.order(c), moment = this.moment(c);
+    const order = this.order(c), moment = this.moment(c), weight = c.threshold?.weight;
     return [...c.threshold && !read ? [{ kind: 'against' as const, text: c.threshold.against }] : [],
       ...c.standing && !read ? [{ kind: 'reckoning' as const, text: c.standing.text, danger: c.standing.danger }] : [],
       ...opening.filter(Boolean).map(text => ({ kind: 'began' as const, text })),
       ...moment && !read ? [{ kind: 'moment' as const, text: moment }] : [],
+      ...weight && !read ? [{ kind: 'weight' as const, text: screen.dark ? weight.unseen : weight.said }] : [],
       ...!read && !over ? this.lines('known', c.known) : [],
       ...(c.laws ?? []).map(l => ({ kind: 'law' as const, label: l.name, text: l.text })),
       ...RoundsTold.lines(c.exchanges, new Set(c.allies.map(a => a.id))).map(({ kind, text }) => ({ kind, text })),

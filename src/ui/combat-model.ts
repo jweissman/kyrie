@@ -114,7 +114,7 @@ export class CombatModel {
     if (state.clock && !state.outcome) {
       screen.time = { ...this.tempo(battle, state, screen, told), ...moving ? { running: true } : {} }; return screen;
     }
-    const threshold = FightThreshold.of(screen);
+    const threshold = FightThreshold.of(screen, state);
     return threshold ? { ...screen, threshold } : screen;
   }
   // A feat sets a minimum slot. Say the actual price when only a higher one remains.

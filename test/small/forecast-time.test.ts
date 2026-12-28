@@ -61,8 +61,9 @@ describe('a fight reckoned before it is joined', () => {
     // won (OR-11144; twenty-four before, and eighteen until a guard put up a barrier, OR-11181): its odds sat on that
     // line, and were played to the most, until its stomp was weighed by all it holds (OR-10500); it was twenty-four
     // until the warriors' hit die was the SRD's d10 (OR-10655), and twelve while a guard was ready one turn in four
-    // and turned no heavy blow (OR-3304).
-    expect(DangerSense.played - from).toBe(30 + 102 + 72 + 48);
+    // and turned no heavy blow (OR-3304). Engaged in active time, as the page begins them (OR-13041), seventy-two for
+    // the wolf, thirty for the dog, which is no match for them so, and eighteen for the owlbear, far under its line.
+    expect(DangerSense.played - from).toBe(30 + 72 + 30 + 18);
   }, 30000);
 
   // The dog in the copse falls on the company as it comes (its forecast the fight joined's, made ahead: braced); the

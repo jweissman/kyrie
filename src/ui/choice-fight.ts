@@ -70,17 +70,19 @@ export class ChoiceFight {
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
   // As heard, or by its sign where it lies in wait and makes no sound, with why it changed (ForecastCause).
   private static hear(r: Reckoned, signed = false): string {
-    const by = ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
+    const by = r.apt ? ChoiceFight.apt : ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
     const said = signed ? by.replace('By the sound of it', 'By the look of it') : by;
     return r.cause ? ForecastCause.told(said, r.cause) : said;
   }
   // A hard fight the company would win less than three times in four: never said to be likely won, heard as met
   // (OR-10431; DangerSense's judge, by the odds its words claim).
   private static doubtful(r: Reckoned): boolean { return r.danger === 'hard' && (r.odds?.[0] ?? 1) < DangerSense.likely; }
+  // One that the one who plays may well fall in, as the same fight met is said (ReckonedWords).
+  static readonly apt = 'By the sound of it, you could beat what is in there, but you may well fall.';
   static readonly doubt = 'By the sound of it, you could beat what is in there, but it could go against you.';
   static readonly heard: Record<Danger, string> = {
     deadly: 'By the sound of it, what is in there is more than you can take.',
-    grave: 'By the sound of it, a fight with what is in there could be lost.',
+    grave: 'By the sound of it, you may well lose to what is in there.',
     hard: 'By the sound of it, you would likely beat what is in there, but you could fall.',
     fair: 'By the sound of it, you should beat what is in there.',
     slight: 'By the sound of it, what is in there is no match for you.' };
