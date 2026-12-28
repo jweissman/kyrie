@@ -207,6 +207,8 @@ import kept from '../ratchets.json';
 // and the evening he cost is not spent: held 595 -> 586, the rules the same by their names but for the favour's own.
 // What lingers held 230 -> 220 times, two townsfolk's nights and a tinker's works once fewer, the hill's weather twice
 // more.
+// batch-1227h: fifteen pastimes left half done are as they were first seen, a rule each solved once (OR-12905), and the
+// rule of the first place stood in, woken by every move and never held again, is asked once: rules 3,498 -> 3,477.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
