@@ -599,6 +599,11 @@ Feature: Spellcasting
     In: SRD alignment and signature spells
     Test: pins a grouped summon as side-owned high-level creatures
 
+  Scenario: Bear’s Endurance costs a slot even when a foe resists
+    Spec: test/high-magic.test.ts
+    In: damage and defences of the two spellbooks
+    Test: waives the Endurance save for allies and spends one slot even when a foe saves
+
   @OR-13227 @P2 @requirement
   Scenario: A willing friend takes a kind spell without a save
     Wanted: Of 159 spells that do not pass beside their SRD record, 154 differ in save, difficulty, target or duration
@@ -607,6 +612,8 @@ Feature: Spellcasting
       willing may resist, and each casting spends one slot. After it the 23 that differ on their target alone and the 20
       on their duration alone, by the target left out and the last tick | the SRD branch's closeout, as it was brought in
       (28 December)
+    Note: Both spellbooks now use team membership for the single target's willingness. A friend declining a spell
+      remains open. Next test a mixed group for Mass Bear’s Endurance, then target exclusions and expiry.
     Status: open (28 Dec)
     When: M22-beta, World
 

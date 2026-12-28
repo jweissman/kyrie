@@ -880,8 +880,9 @@
     "bears_endurance": {
       "name": "Bear’s Endurance",
       "kind": "spell",
-      "description": "Touch one companion to raise Constitution by four for a minute per level.",
-      "effects": [{"kind": "apply", "status": "srd_enduring", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "description": "Touch one creature to raise Constitution by four for a minute per level. Foes can resist with Will.",
+      "effects": [{"kind": "apply", "status": "srd_enduring", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "cost": 1,
       "spell": {"tradition": "divine", "level": 2, "school": "transmutation", "domain": "nature", "resistance": true},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:bears-endurance", "conversion": "srd35-westernesse-v1", "notes": "The Constitution bonus affects checks and saves. Maximum hit points are fixed when a fighter enters battle."}
