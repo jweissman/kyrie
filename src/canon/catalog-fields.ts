@@ -43,7 +43,7 @@ const fields = {
   domain: ['name', 'alignment', 'description', 'spellDomain', 'blessing', 'source'],
   material: ['name', 'kind', 'hardness', 'looks', 'source', 'passes'],
   habitat: ['name', 'orsino', 'covers', 'terrains', 'sites', 'forms', 'water', 'shore'],
-  variation: ['axis', 'name', 'word', 'says', 'kinds', 'attributes', 'health', 'abilities', 'traits', 'hint', 'habitats',
+  variation: ['innateSpells', 'axis', 'name', 'word', 'says', 'kinds', 'attributes', 'health', 'abilities', 'traits', 'hint', 'habitats',
     'abundance', 'resistances', 'types', 'weapon', 'material', 'temperament', 'type', 'source', 'hitDice', 'defenses',
     'attacks', 'armor', 'forgoes', 'unplaced', 'riders', 'damage', 'armorBonus', 'saves',
     'attackBonus', 'strikes', 'actions', 'portrait', 'scores'],

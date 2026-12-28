@@ -372,3 +372,8 @@ Feature: Creatures with lore
     In: a ring against the dragon
     Test: points the way until the ring is taken and lets the finder wear it
     Sources: OR-11451
+
+  Scenario: A dretch recovers its two spells after a night
+    Spec: test/daily-uses.test.ts
+    In: spell-like powers
+    Test: keeps separate powers through fights and restores each once per day

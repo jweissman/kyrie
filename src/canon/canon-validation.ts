@@ -153,6 +153,7 @@ export class CanonValidation {
       for (const a of (v.abilities ?? []).filter(a => !Canon.abilities[a])) { this.fail(where, `unknown ability ${a}`); }
       for (const t of (v.traits ?? []).filter(t => !Canon.traits[t])) { this.fail(where, `unknown trait ${t}`); }
       if (v.portrait && !CanonValidation.paintings.has(v.portrait)) { this.fail(where, `no plate ${v.portrait} cut yet`); }
+      for (const error of StatBlockCheck.powers(v.innateSpells, Canon.abilities)) { this.fail(where, error); }
       this.stated(where, v);
     }
   }

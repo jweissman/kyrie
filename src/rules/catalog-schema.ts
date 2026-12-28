@@ -1,3 +1,4 @@
+import type { InnateSpells } from './daily-uses';
 import type { Amount, Area, Effect, PerkCondition, PerkKind, PerkTier } from 'kyr-lang';
 import type { Modifiers } from './modifiers';
 import type { Defense } from './defenses';
@@ -242,6 +243,7 @@ export interface Statistics {
 export interface Overlay {
   // A named breed can share a body without inheriting its noun or description.
   name?: string;
+  innateSpells?: InnateSpells;
   axis: string; word: string; says: string; kinds: string[]; types?: string[]; habitats?: string[]; abundance?: number;
   // The temper and the type a kind made with it has (a great kind stands its ground; the skeletal are undead).
   temperament?: string; type?: string;

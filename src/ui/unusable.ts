@@ -2,7 +2,6 @@ import type { Battle } from '../battle';
 import type { Fighter } from '../model';
 import type { ArenaAbility } from 'kyr-lang';
 import { Effects } from '../effects';
-import { Fighting } from '../rules/fighting';
 import { Spellcasting } from '../rules/spellcasting';
 import { DailyUses } from '../rules/daily-uses';
 import { Conditions as ConditionSense } from '../ports/conditions';
@@ -19,9 +18,9 @@ export class Unusable {
   }
   private static why(actor: Fighter, a: ArenaAbility): string | undefined {
     const m = Effects.modifiers(actor), turns = actor.cooldowns?.[a.id] ?? 0;
-    if (!DailyUses.ready(actor, a)) { return 'used up until a rest'; }
+    if (!DailyUses.ready(actor, a)) { return actor.innateSpells?.[a.id] ? 'used up for the day' : 'used up until a rest'; }
     // Beyond the caster's level first: a third-level spell known at the first had said "no spell of its level left".
-    if ((a.spell?.level ?? a.level ?? 0) > Fighting.maxSpellLevel(actor.level)) { return 'beyond your level yet'; }
+    if (!Spellcasting.withinLevel(actor, a)) { return 'beyond your level yet'; }
     if (!Spellcasting.affordable(actor, a)) { return a.spell ? 'no spell of its level left to cast' : 'not enough power points'; }
     if (turns) { return `again in ${turns} ${turns === 1 ? 'turn' : 'turns'}`; }
     if (a.spell && m.noSpellcasting) { return 'no spell can be cast now'; }

@@ -60,8 +60,7 @@ export class AbilityUse {
   }
   private static targets(effect: Effect, targetId: string, expressions: Expressions,
     context: EffectContext): Fighter[] {
-    const actor = context.actor;
-    const all = context.recipients ?? context.fighters;
+    const actor = context.actor, all = context.recipients ?? context.fighters;
     if (effect.group && actor) {
       return SpellTargets.pick(effect, actor, targetId,
         { fighters: all, area: context.aim?.area, level: context.castingLevel });
@@ -78,8 +77,7 @@ export class AbilityUse {
       : candidates;
     const chained = actor && effect.chain
       ? Chain.targets(effect, chosen, { actor, context, expressions }) : chosen;
-    const eligible = chained.filter(f => Targeting.eligible(effect, f, actor, context.castingLevel));
-    return HitDicePool.held(effect, eligible);
+    return HitDicePool.held(effect, chained.filter(f => Targeting.eligible(effect, f, actor, context.castingLevel)));
   }
   private static conditionMet(effect: Effect, actor: Fighter | undefined, context: EffectContext,
     expressions: Expressions): boolean {
@@ -113,6 +111,8 @@ export class AbilityUse {
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
+    const power = !context.free && context.actor?.innateSpells?.[ability.id];
+    if (power) { context = { ...context, castingLevel: power.castingLevel }; }
     // Split audiences share a single spell and slot. A touch selects one branch. A mass casting has one
     // allowance of creatures across both sides, in encounter order, before any save or resistance roll.
     const split = Targeting.wounds(ability.effects);

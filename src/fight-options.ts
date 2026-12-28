@@ -7,7 +7,6 @@ import type { BattleAbilities } from './battle-abilities';
 import { Effects } from './effects';
 import { Parley } from './parley';
 import { Summoning } from './summoning';
-import { Fighting } from './rules/fighting';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Positions } from './rules/positions';
 import { Reach } from './rules/reach';
@@ -58,7 +57,7 @@ export class FightOptions {
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
-      && (a.spell ? Metamagic.slot(a) : a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
+      && Spellcasting.withinLevel(actor, a)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)
       && (FightOptions.placed(actor, a)
         || fighters.some(f => f.hp > 0 && f.team !== actor.team && FightOptions.open(f, a)))
