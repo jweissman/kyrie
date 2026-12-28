@@ -40,7 +40,8 @@ describe('Acid Splash', () => {
     expect(prepared.filter(id => Canon.abilities[id]?.spell?.level !== 0))
       .toEqual(['summon_monster', 'armor', 'short_step']);
     expect(Content.abilities.find(a => a.id === 'acid_splash')!.spell)
-      .toEqual({ subschool: 'creation', tradition: 'arcane', level: 0, school: 'conjuration' });
+      .toEqual({ subschool: 'creation', tradition: 'arcane', level: 0, school: 'conjuration', descriptors: ['acid'],
+        instantaneous: true });
   });
   it('reaches the hostile mage placed in the generated first-town undercroft', async () => {
     const t = await Tiny.start(Laboratory.text(), { seed: 'a' });
