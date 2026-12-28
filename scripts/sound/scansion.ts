@@ -48,22 +48,24 @@ export class Scansion {
     of.forEach((v, i) => { now = i && v === of[i - 1] ? now + 1 : 1; best = Math.max(best, now); });
     return best;
   }
-  // What a word ends on, from its beat: the vowel and everything after it.
-  private static rime(w: Said): string[] | undefined {
+  // What a word ends on, from its beat: the vowel and everything after it; and what the beat begins on.
+  private static rime(w: Said): { rime: string[]; onset: string } | undefined {
     const from = w.syllables.findLastIndex(s => s.stress === 1);
     if (from < 0 || w.leans) { return undefined; }
-    return w.syllables.slice(from).flatMap((s, k) => [...k ? s.onset : [], s.vowel, ...s.coda]);
+    return { onset: w.syllables[from]!.onset.join(' '),
+      rime: w.syllables.slice(from).flatMap((s, k) => [...k ? s.onset : [], s.vowel, ...s.coda]) };
   }
-  // Two words chime where one's rime is the other's, or is it with an ending on (land, lands; stand, lands).
+  // Two words chime where one's rime is the other's, or is it with an ending on (stand, lands).
   private static alike(a: string[], b: string[]): boolean {
     const [short, more] = a.length <= b.length ? [a, b] : [b, a], rest = more.slice(short.length);
     return short.length > 1 && short.every((s, i) => s === more[i]) && (!rest.length
       || (rest.length === 1 && ['Z', 'S', 'D', 'T'].includes(rest[0]!)));
   }
+  // A word said again, or said with an ending on, is no chime (stop, stops): the beat must begin on another sound.
   private static chimes(said: Said[]): [string, string][] {
-    const rimes = said.flatMap(w => { const rime = this.rime(w); return rime ? [{ w, rime }] : []; });
+    const rimes = said.flatMap(w => { const r = this.rime(w); return r ? [{ w, ...r }] : []; });
     return rimes.flatMap((a, i) => rimes.slice(i + 1).filter(b => b.w.at - a.w.at <= 5
-      && a.w.word.toLowerCase() !== b.w.word.toLowerCase() && this.alike(a.rime, b.rime))
+      && a.onset !== b.onset && this.alike(a.rime, b.rime))
       .map((b): [string, string] => [a.w.word, b.w.word]));
   }
 }

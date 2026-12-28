@@ -386,7 +386,7 @@ Feature: Lore, history and the codex
     Status: closed (28 Dec, narratology-1228): every sentence of the first hour is said by a pronouncing dictionary,
       scanned and counted (scripts/sound/sound-census.ts), against twelve books that are good in the mouth; held are
       its leaden sentences (1,195: 13 in a hundred of what is told, 2.5 in the books), its short sentences that jingle
-      (114) and its words kept back and said past their allowance (data/editorial/reserved-words.json: the unlovely,
+      (102) and its words kept back and said past their allowance (data/editorial/reserved-words.json: the unlovely,
       once an adventure, and the worn). Its vowels and consonants were found to be English's own; its rhythm is not
       (doc/reviews/2026-12-28-narratology.md §5). The lines the owner calls good and bad are OR-13001
     How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
@@ -638,3 +638,21 @@ Feature: Lore, history and the codex
     Status: closed (14 Dec, 636414a67): the owner's navigation of 14 December (asks/2026-12-14-encyclopedia-navigation.md (archived: docs-decisions-2026-12-28):
       no menu-driven navigation, the group view and top rail kept, a link to the front door), delivered by
       EncyclopediaOverlay and EncyclopediaHtml.within, met here since it had been only a note on OR-8504
+
+  @OR-13006 @P2 @requirement
+  Scenario: In the first hour a trace is told and its history is asked of somebody
+    Wanted: "Moving exposition into dialogue, let people carry the story and for the descriptive/environmental prose
+      voice itself to be less directly expository." In the first hour the narrator carries 78 in a hundred of the words
+      that tell history, age, making and custom, and speech is a fifth of the telling (`bun
+      scripts/census/exposition.ts`); one sentence, "The warlords who came after the Barrow-Kin made a fort of the
+      forecourt", stands in four tables (data/generation/deep/barrow.json:291, waterworks.json:294, deep.json:962,
+      singing.json:257). Wanted: the narrator tells the trace (the bank, the post-holes) and never who made it; seeing
+      it teaches the company a question; whoever would know has it to be asked, and so has something new to say
+      (DR-502, OR-7714). Acceptance: the four tables first, one seen and asked end to end in a spec; the narrator's
+      share of the first hour's marked exposition held by a count that only falls, from 78 toward 50 | the cloud
+      builder's review, 28 December (asks/2026-12-28-narratology.md; doc/reviews/2026-12-28-narratology.md §1)
+    Status: open (28 Dec)
+    How: an Observation that teaches a fact and a Topic that waits on it, no new concept (DR-023); the census prints
+      the worklist of the first twenty lines
+    When: M22-gamma, World
+

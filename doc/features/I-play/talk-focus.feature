@@ -327,5 +327,6 @@ Feature: Conversation held to its focus
     Status: closed (28 Dec, narratology-1228): whoever has been asked everything has no row and is told of as having
       nothing to say for now (Attending.opener; DR-500), till something new can be said to them; one who only greets is
       heard at the place, and no talk is opened (Focusing.sayable). Within a talk the leave still stands alone once the
-      last thing is asked, and what was asked can be asked again from there (DR-332)
+      last thing is asked, and what was asked can be asked again from there (DR-332). One still asked a deed in so many
+      words keeps their talk, which holds that deed (test/small/blue-teaches)
     When: M22-beta, Game

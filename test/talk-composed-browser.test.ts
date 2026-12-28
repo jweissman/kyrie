@@ -10,11 +10,13 @@ import { WholeLines } from './support/whole-lines';
 
 // The conversation page composes with a painting and without one (OR-1092, OR-1088, the owner, 26 November: its
 // composition had been borrowed from the portraits, the name set large over them, and broke without one). Nothing is
-// set over the painting but its credit and, since DR-422 (OR-11373), the card of who is spoken with: out of what is
-// read, on the line between likeness and words, its foot by the painting's, and on a narrow screen under the likeness,
-// at the head of the words; its name written as a row of the company is, no longer the page's heading. Without a
-// painting the likeness's column holds a plate, centred in it, on a wide screen, and on a narrow one the page is the
-// conversation alone, the emblem beside the name.
+// set over the likeness. The page is the place's own (DR-503, the owner, 28 December: "ideally conversation reads as
+// 'just' the scene page with the individual interlocutor sitting presented against the normal scene background"): on
+// a wide screen the place's painting over the whole page, whoever is spoken with in it, their name where the place's
+// stands on its own page (out of what is read: OR-11373), level with what is said and clear of it and of their face,
+// and no card on the line between likeness and words (DR-422's, which the owner would not have drawn); on a narrow
+// screen their name under the likeness, at the head of the words. Without a painting a plate stands in the place on a
+// wide screen, and on a narrow one the page is the conversation alone, the emblem beside the name.
 class Composed {
   static async read(page: Page) {
     return page.evaluate(() => {
@@ -26,6 +28,7 @@ class Composed {
       return { heading, name: name && getComputedStyle(name).fontSize, inDialogue: !!name?.closest('.dialogue'),
         overPainting: document.querySelectorAll('.sitter :is(h1, .n, .r, .when)').length,
         sitter: box('.talk .sitter')!, dialogue: box('.talk .dialogue')!, plate: box('.talk .sitter .plate'),
+        likeness: box('.talk .sitter > img')!, place: box('.talk .sitter .scene-surface'),
         seal: box('.talk .speaker .seal'),
         speaker: box('.talk .speaker'), first: box('.talk .lines .line') };
     });
@@ -58,8 +61,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       expect(parseFloat(painted.name!)).toBeLessThan(parseFloat(painted.heading));
       const card = painted.speaker!, words = painted.first!, line = painted.dialogue.x;
       if (width >= 1024) {
-        // On the line, and into the margin alone: clear of the words.
-        expect([card.x < line, card.x + card.w > line, card.x + card.w <= words.x]).toEqual([true, true, true]);
+        // The place over the whole page, behind whoever is spoken with and about what is said.
+        expect([painted.sitter.w, painted.place?.w]).toEqual([width, width]);
+        expect(painted.dialogue.x + painted.dialogue.w).toBeLessThan(width);
+        // Their name at the place's own corner: level with what is said, clear of it, and of their likeness.
+        expect([card.x + card.w <= line, Math.abs(card.y - painted.dialogue.y) <= 1, card.x + card.w <= words.x,
+          painted.likeness.y >= card.y + card.h - 1]).toEqual([true, true, true, true]);
       } else {
         expect(card.y).toBeGreaterThanOrEqual(painted.sitter.y + painted.sitter.h - 1);
         expect(card.y + card.h).toBeLessThanOrEqual(words.y + 1);

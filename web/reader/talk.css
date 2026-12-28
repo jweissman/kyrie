@@ -1,49 +1,52 @@
-/* ---- Someone spoken with: their painting as large as the stage allows, their name set on it, and beside it the
-   conversation, newest last; under it what you might say, numbered, and taking your leave, never scrolled away
-   (PT-42). The one page the owner and the cold evaluation both called right: kept, and lit. Where no painting fits
-   them, the page is theirs in type. ---- */
-.talk { display: grid; grid-template-columns: minmax(300px, 44%) minmax(0, 1fr); height: var(--frame-h); overflow: hidden;
-  position: relative; }
-/* The likeness's column: the painting to itself, nothing set over it but its painter's credit at its foot. Its edges
-   darkened into the room, so that a portrait on a light ground (107 of the 434: OR-1095) reads as a painting hung in a
-   dark room, not a lit slab beside the talk; one on a dark ground is hardly touched. */
-.sitter { position: relative; height: var(--frame-h); overflow: hidden; background: var(--deep); }
-.sitter > img { display: block; width: 100%; height: 100%; object-fit: cover; animation: settle-in 1s var(--ease) both; }
-.sitter::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 90% 80% at 50% 38%, transparent 48%, rgba(7, 8, 10, .62) 100%),
-    linear-gradient(180deg, transparent 72%, rgba(7, 8, 10, .78) 100%),
-    linear-gradient(270deg, rgba(18, 19, 24, .6), transparent 18%); }
-.sitter .credit { position: absolute; left: var(--safe-l); bottom: 18px; z-index: 1; margin: 0; font: 400 11.5px var(--do);
-  color: rgba(236, 230, 217, .78); }
+/* ---- Someone spoken with, in the place they are met in (DR-503; the owner, 28 December: "ideally conversation reads
+   as 'just' the scene page with the individual interlocutor sitting presented against the normal scene background").
+   The place's painting over the whole page, as the resting page has it; whoever is spoken with set in it, left of what
+   is said; their name where the place's stands on its own page, on the same ground; and what is said, newest last, with
+   what you might say under it and taking your leave, in the column the place's telling and rows stand in. No line is
+   drawn between the likeness and the words. ---- */
+.talk { position: relative; height: var(--frame-h); overflow: hidden;
+  --likeness-w: calc(100% - var(--menu-w) - var(--safe-x, var(--safe-r))); }
+/* The place, and whoever is spoken with in it. Nothing is set over the likeness but nothing: its painter's credit
+   stands at the page's foot on the page's ground, as a likeness's name does on the resting page (OR-10338). */
+.sitter { position: absolute; inset: 0; overflow: hidden; background: var(--deep); }
+/* The likeness under the head's foot, so that their name is never over their face (a wagoner's cap had gone under it). */
+.sitter > img { display: block; position: absolute; left: 0; bottom: 0; width: var(--likeness-w);
+  top: calc(var(--safe-y, var(--safe-t)) + 80px); object-fit: cover; animation: settle-in 1s var(--ease) both; }
+/* A painting of someone who could be them, hung in the place: its edges let go into it at either side and at its
+   head, so that a portrait on a light ground (107 of the 434: OR-1095) is a figure in the place and never a lit slab
+   with an edge; it stands on the page's foot, as one sat there would. */
+.sitter.hung > img {
+  -webkit-mask-image: linear-gradient(90deg, transparent 2%, #000 30%, #000 70%, transparent 98%),
+    linear-gradient(180deg, transparent 1%, #000 26%);
+  mask-image: linear-gradient(90deg, transparent 2%, #000 30%, #000 70%, transparent 98%),
+    linear-gradient(180deg, transparent 1%, #000 26%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.sitter .credit { position: absolute; left: calc(var(--safe-x, var(--safe-l)) - 5px); bottom: 18px; z-index: 1; margin: 0;
+  padding: 3px 5px; background: var(--ground); font: 400 11.5px var(--do); color: rgba(236, 230, 217, .78); }
 /* One of the talk page's own sitters, cut out of the black they were painted on, stands in the place they are met in
-   (OR-8557): its painting behind them, a little out of focus and lower than on the resting page, so that the person is
-   what is looked at; and they in the light of its hour. */
-.sitter.in-place > img { position: relative; }
-.sitter .scene-surface .scene-view .scenery { inset: -8px; }
-.sitter .scene-surface:not(.unlit) .scene-view .scenery img { filter: blur(2.5px) brightness(.62) saturate(.8); }
-/* Nobody is painted there: the place itself, as the resting page has it, for there is nobody to look at before it. */
+   (OR-8557), in the light of its hour. The place a little out of focus behind whoever is spoken with, so that the
+   person is what is looked at; with nobody painted there, as the resting page has it. */
+.sitter .scene-surface:not(.unlit) .scene-view .scenery img { filter: blur(1.2px) brightness(.86) saturate(.92); }
+.sitter .scene-surface .scene-view .scenery { inset: -6px; }
 .sitter.nobody .scene-surface:not(.unlit) .scene-view .scenery img { filter: none; }
 .sitter .scene-surface.at-evening ~ img { filter: brightness(.94) sepia(.08); }
 .sitter .scene-surface:is(.at-night, .unlit) ~ img { filter: brightness(.84) saturate(.88); }
-/* Unpainted: a plate in the painting's place, as the books' are: the emblem inked in a ruled frame of a portrait's
-   proportion, on the room's ground, a little light falling on it. */
-.sitter.unpainted { display: grid; place-items: center; border-right: 1px solid var(--edge);
-  background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(239, 230, 209, .07), transparent 70%), var(--surface); }
-.sitter.unpainted::after { display: none; }
-.sitter .plate { margin: 0; width: min(62%, 300px); aspect-ratio: 3 / 4; display: grid; place-items: center;
+/* Unpainted: a plate in the likeness's place, as the books' are: the emblem inked in a ruled frame of a portrait's
+   proportion, on the page's ground, standing in the place. */
+.sitter .plate { position: absolute; left: calc(var(--likeness-w) / 2); top: 56%; transform: translate(-50%, -50%);
+  margin: 0; width: min(24%, 300px); aspect-ratio: 3 / 4; display: grid; place-items: center;
   border: 1px solid var(--edge-strong); outline: 1px solid var(--edge); outline-offset: 6px;
   background: radial-gradient(ellipse at 50% 45%, rgba(239, 230, 209, .06), transparent 70%), var(--raised); }
 .sitter-emblem { width: 52%; height: auto; aspect-ratio: 1; fill: none; stroke: var(--accent-line); stroke-width: 1.2;
   stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-/* Who is spoken with: a card on the line between their likeness and what is said, over the painting's foot, clear of the
-   face, and a little way into the margin, never into the words (OR-11373). On the page's own ground, so that it is read
-   over any painting; as a row of the company is written, their name and what they are under it. */
-.speaker { position: absolute; z-index: 3; bottom: var(--safe-b); right: calc(100% - max(300px, 44%) - 20px);
-  display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: min(300px, 36%);
-  padding: 10px 18px 12px 16px; background: var(--ground); border: 1px solid var(--edge-strong); }
+/* Who is spoken with: their name and what they are where the place's name stands on its own page (rest.css's
+   .title-block: the same corner, the same ground, the title's type), clear of the likeness's face and of the words. */
+.speaker { position: absolute; z-index: 3; left: calc(var(--safe-x, var(--safe-l)) - 16px);
+  top: calc(var(--safe-y, var(--safe-t)) - 12px); display: flex; align-items: center; gap: 12px; box-sizing: border-box;
+  max-width: calc(var(--likeness-w) - var(--safe-x, var(--safe-l)) - 16px); padding: 12px 16px; background: var(--ground); }
 .speaker .said-of { min-width: 0; }
-.speaker .n { margin: 0; font: 400 20px/1.25 var(--do); letter-spacing: .01em; color: var(--ivory); text-wrap: balance; }
-.speaker .r { margin: 2px 0 0; font: 400 13.5px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
+.speaker .n { margin: 0; font: var(--t-title); letter-spacing: 0; color: var(--ivory); text-wrap: balance; }
+.speaker .r { margin: 6px 0 0; font: 400 13.5px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
 .speaker .seal { display: none; flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box;
   border: 1px solid var(--edge-strong); border-radius: 50%; fill: none; stroke: var(--accent-line); stroke-width: 1.4;
   stroke-linecap: round; stroke-linejoin: round; }
@@ -126,12 +129,19 @@
 /* On an upright screen the painting takes whatever the conversation leaves, down to a quarter of the stage, and the
    conversation sits under it at the foot, as tall as what is in it (M17-44). */
 @media (max-width: 1023px), (orientation: portrait) {
-  .talk { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(24%, 1fr) auto; }
-  .sitter { height: auto; min-height: 0; }
+  .talk { --likeness-w: 100%; }
+  .sitter { position: relative; inset: auto; height: auto; min-height: 0; }
+  /* Hung in the band, the place at either side of them. */
+  .sitter > img { top: auto; height: 100%; }
+  .sitter.hung > img {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent); }
   .talk .dialogue { height: auto; max-height: calc(var(--frame-h) * .76); min-height: 0; overflow: hidden; }
-  .sitter .credit { left: auto; right: var(--safe-r); bottom: 10px; }
+  /* The band's foot darkened into the page's ground under it, the painter's credit on that. */
+  .sitter::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 70%, rgba(7, 8, 10, .8) 100%); }
+  .sitter .credit { left: auto; right: var(--safe-r); bottom: 10px; padding: 0; background: none; }
   /* Unpainted, no band at all: the conversation is the page, its emblem small beside the speaker's name. */
-  .talk:has(.sitter.unpainted) { grid-template-rows: minmax(0, 1fr); }
   .talk .sitter.unpainted { display: none; }
   .talk:has(.sitter.unpainted) .speaker .seal { display: block; }
   .dialogue { width: 100%; max-width: 46rem; margin: 0 auto; padding: 20px var(--safe-r) var(--safe-b) var(--safe-l); }
@@ -159,9 +169,12 @@
 }
 
 @media (min-width: 1024px) and (orientation: landscape) {
-  /* What is said and what can be said back in the frame's menu column (OR-305), not a column of the page's own. */
-  .talk .dialogue { padding-left: max(clamp(24px, 4vw, 56px), calc(100% - var(--menu-r) - var(--menu-w) + var(--menu-inset)));
-    padding-right: calc(var(--menu-r) + var(--menu-inset)); }
+  /* What is said and what can be said back in the frame's menu column (OR-305), not a column of the page's own: on the
+     ground the place's telling stands on, at its corner, as tall as what is in it and no taller than the safe zone
+     (rest.css's .focus), the place seen about it. */
+  .talk .dialogue { position: absolute; z-index: 4; right: var(--safe-x, var(--safe-r)); top: calc(var(--safe-t) - 12px);
+    box-sizing: border-box; width: var(--menu-w); max-width: none; height: auto;
+    max-height: calc(var(--frame-h) - var(--safe-t) - var(--safe-b) + 24px); padding: 12px var(--menu-inset) 14px; }
 }
 /* The numbers a fold holds, beside its word (see TalkStage.span). */
 .more-talk > summary .fold-keys { margin-left: 10px; font: var(--t-key); letter-spacing: 0; color: var(--dim); }
@@ -202,13 +215,16 @@
 .talk .replies .asked .row-label, .talk .replies .choice-row.shut.shut .row-label, .talk .leave .row-label { color: var(--dim); }
 .talk .answering { color: var(--dim); }
 .talk .replies.answers { border-left: 0; padding-left: 0; }
+@media (min-width: 1024px) and (orientation: landscape) {
+  .talk .dialogue { scroll-padding: 14px 0; }
+  .talk .dialogue .answer { padding-bottom: 0; }
+}
 .mode-talk .corner { opacity: .16; transition: opacity .5s var(--ease); }
 .mode-talk .corner:hover, .mode-talk .corner:focus-visible { opacity: 1; }
 /* In a desk's low window (a laptop's 1366 by 650), the words begin nearer the top and stand closer, so that a greeting
    of a few lines and the four rows under it are seen whole: a net-maker's had put the leave 40 px under the foot
    (OR-11786). What is longer still opens at its first words and is scrolled to, as upright (DR-422). */
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 740px) {
-  .talk .dialogue { padding-top: 40px; }
   .talk .lines .line { margin-bottom: .55em; }
   .talk .lines .line.you { margin-top: 14px; }
   .talk .dialogue .answer { padding-top: 0; }
@@ -238,21 +254,22 @@
   .sitter[data-goes]:not(.unpainted) { position: relative; }
   .talk:has(.sitter:not(.unpainted))::before { content: ''; flex: none; position: sticky; top: 0; z-index: 1;
     height: var(--page-safe-t, 0px); margin-bottom: calc(-1 * var(--page-safe-t, 0px)); background: var(--ground); }
-  /* The card is a line across the page under the likeness, a little over a row high, and stays with it as what is said
-     goes by beneath; unpainted, it heads the page, the emblem beside the name. */
-  .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); right: auto; bottom: auto; flex: none;
-    max-width: none; padding: 7px var(--safe-r) 8px var(--safe-l); border-width: 0 0 1px; border-color: var(--edge); }
+  /* Their name is the first line of the page's ground under the likeness, a little over a row high, and stays with it
+     as what is said goes by beneath; no rule is drawn under it, nor between it and the likeness (DR-503). Unpainted,
+     it heads the page, the emblem beside the name. */
+  .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); left: auto; flex: none;
+    max-width: none; padding: 9px var(--safe-r) 6px var(--safe-l); }
   /* What goes by under it goes a line at a time, the telling's sign over it that more was said (foundations.css), never
      a line cut through its letters; and where the likeness has gone up with the page, at the head of the glass. */
   .talk[data-above] .speaker::after, .talk[data-above]:has(.sitter[data-goes])::before { content: ''; left: 0; right: 0;
     height: var(--cut-head, 14px); pointer-events: none; transform: scaleY(-1);
     background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
-  .talk .speaker::after { position: absolute; top: calc(100% + 1px); }
+  .talk .speaker::after { position: absolute; top: 100%; }
   .talk:has(.sitter[data-goes]) .speaker::after { display: none; }
   .talk[data-above]:has(.sitter[data-goes])::before { flex: none; position: sticky; top: 0; z-index: 1;
     margin-bottom: calc(-1 * var(--cut-head, 14px)); }
   .speaker .said-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-  .speaker .n { font-size: 18px; }
+  .speaker .n { font: 400 18px/1.25 var(--do); }
   .speaker .r { margin: 0; }
   .talk:has(.sitter.unpainted) .speaker { top: 0; }
   .talk:has(.sitter[data-goes]) .speaker { position: relative; top: auto; }
@@ -265,4 +282,4 @@
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */
-.talk { background: var(--ground); }
+@media (max-width: 1023px), (orientation: portrait) { .talk { background: var(--ground); } }

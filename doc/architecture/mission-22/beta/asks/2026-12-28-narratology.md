@@ -12,5 +12,5 @@ The owner's words, to a cloud builder. Word for word:
 
 The builder's reading: a review with its measures ([doc/reviews/2026-12-28-narratology.md](../../../../reviews/2026-12-28-narratology.md)),
 and with it the mends that are small enough to make at once. Rulings: DR-502 (a talk is never only its leave), DR-503
-(who is spoken with is named in the telling, and the talk is drawn in the place), DR-525 (prose is measured for its
-sound). Rows: OR-13000 to OR-13009.
+(a talk is drawn in the place, whoever is spoken with set in it, and no card on the line), DR-525 (prose is measured for its
+sound). Rows: OR-13000 to OR-13008.

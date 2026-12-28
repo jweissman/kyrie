@@ -148,33 +148,31 @@ export class TalkStage {
   static aspects(leaves: readonly Leaf[] | undefined): string {
     return [...new Set((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].join(' ');
   }
-  // The painting: someone who could be them, as large as the page allows, cropped to the face, with who painted it
-  // as far as the painting itself says. Where no painting fits them, the page is theirs in type: their name, large,
-  // and what they are, rather than a picture of someone they are not (the country's own painting behind the name of
-  // a minstrel read as "a different landscape each time instead of a face": the cold evaluation).
-  // A painting that cannot be had (images refused, or the page offline) leaves the page in type, as one that does not
-  // fit: the Bushweald play without images found a black slab, a broken picture and its painter's credit.
-  // Nothing is set over the painting (OR-1088, OR-1092, the owner, 26 November: the page had borrowed its composition
-  // from the portraits, its name set large over them, and broke without one, and over a light-ground portrait): the
-  // painting has its column to itself, its edges darkened into the room, and the painter's credit at its darkened
-  // foot. Unpainted, the column holds a plate, as a book's are (the people's emblem, or anyone's, inked in a ruled
-  // frame of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole,
-  // never a name alone (the owner, 5 and 7 November). One who would be painted, and has no painting left that is theirs
-  // (a child, OR-12900: TargetRow.faceless), is spoken with over the place's own painting, with nobody in it, as the
-  // Spectrum's page is; the plate is for whoever is known by their people's emblem, and for a place with no painting.
+  // The page is the place's own (DR-503; the owner, 28 December: "ideally conversation reads as 'just' the scene page
+  // with the individual interlocutor sitting presented against the normal scene background"): its painting over the
+  // whole page, as the resting page has it, and whoever is spoken with set in it, left of what is said. One of the talk
+  // page's own sitters, cut out of the black they were painted on, stands in it (OR-8557); a painting of someone who
+  // could be them is hung in it, its edges let go into the place, with who painted it as far as the painting says.
+  // A painting that cannot be had (images refused, or the page offline) leaves the plate, as one that does not fit: the
+  // Bushweald play without images found a black slab, a broken picture and its painter's credit.
+  // Nothing is set over the likeness (OR-1088, OR-1092, the owner, 26 November: the page had borrowed its composition
+  // from the portraits, its name set large over them, and broke without one, and over a light-ground portrait).
+  // Unpainted, a plate stands in the place, as a book's are (the people's emblem, or anyone's, inked in a ruled frame
+  // of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole, never a
+  // name alone (the owner, 5 and 7 November). One who would be painted, and has no painting left that is theirs (a
+  // child, OR-12900: TargetRow.faceless), is spoken with over the place with nobody in it, as the Spectrum's page is.
   static Sitter({ app }: { app: ReaderApp }) {
     const given = app.menu.talk!.subject.portrait, [failed, fail] = useState<string[]>([]);
-    // One of the talk page's own sitters is set in the place they are met in, its painting behind them (OR-8557).
     const src = [given?.cut, given?.large].find(p => p && !failed.includes(p)), portrait = src ? given : undefined;
-    const screen = app.state.frame!.screen;
+    const screen = app.state.frame!.screen, cut = !!src && src === given?.cut;
     if (!portrait && app.menu.talk!.subject.faceless && Scenery.seen(screen)) {
       return <div className="sitter nobody"><SceneSurface.Painted screen={screen} /></div>;
     }
     return (
-      <div className={`sitter${portrait ? '' : ' unpainted'}${src && src === given?.cut ? ' in-place' : ''}`}>
-        {src && src === given?.cut && <SceneSurface.Painted screen={screen} />}
+      <div className={`sitter${portrait ? '' : ' unpainted'}${cut ? ' in-place' : portrait ? ' hung' : ''}`}>
+        <SceneSurface.Painted screen={screen} />
         {portrait && <img src={src} alt="" decoding="async" onError={() => fail([...failed, src!])}
-          style={{ objectPosition: `50% ${src === portrait.cut ? portrait.focus - 8 : portrait.focus}%` }} />}
+          style={{ objectPosition: `50% ${cut ? portrait.focus - 8 : portrait.focus}%` }} />}
         {/* Credited where the painter is known; nothing said where not ("Painter unrecorded" read as a defect). */}
         {portrait?.credit && <p className="credit">{portrait.credit}</p>}
         {!portrait && <figure className="plate" aria-hidden="true">
@@ -182,11 +180,11 @@ export class TalkStage {
       </div>
     );
   }
-  // Who is spoken with, on a small card at the edge between their likeness and what is said (OR-11373; the owner, 25
-  // December: "literally on the gutter line/margin we could have a tiny station ID/quick persona card"): their name and
-  // what they are, as a row of the company says it. It heads the page and no longer the reading, whose first words are
-  // the first thing in it; where and when are the place's, a turn away, and the aside's. With no painting on a narrow
-  // screen, their emblem is small beside the name, the plate's.
+  // Who is spoken with heads the page where a place's name heads its own (DR-503, in place of OR-11373's card on the
+  // line between likeness and words, which the owner would not have drawn: 28 December): on the same ground, at the
+  // same corner, their name and what they are. It is out of the reading, whose first words are the first thing in it
+  // (the owner, 25 December); where and when are the place's, a turn away, and the aside's. With no painting on a
+  // narrow screen, their emblem is small beside the name, the plate's.
   static Speaker({ app, name, role }: { app: ReaderApp; name: string; role?: string }) {
     return (
       <header className="speaker">
