@@ -103,7 +103,7 @@ export class ZxPlay {
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
-      ...asked ? { paged: true } : {},
+      ...asked ? { paged: true } : {}, ...frame.revision !== undefined ? { offer: frame.revision } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
       ...ZxPlay.asked(frame),
       lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],

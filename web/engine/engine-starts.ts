@@ -10,6 +10,7 @@ import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { Scenarios } from '../scenarios';
 import { EngineAhead } from './engine-ahead';
 import { ParsePack } from './parse-pack';
+import { LifeLuck } from './life-luck';
 
 // What setting out asks for: the campaign (or the generated region), and who comes, and why.
 export type Starting = Omit<Extract<Request, { kind: 'begin' }>, 'kind'>;
@@ -33,6 +34,8 @@ export class EngineStarts {
   // alone (engine-worker.ts). Every other host, a spec's, a gate's or the terminal's, checks a life before it begins.
   static owes = false;
   readonly countries = new CountryCache(EngineStarts.countryStore);
+  // The dice of each life begun here (LifeLuck).
+  readonly luck = new LifeLuck();
   constructor(private readonly creation: Creation, private readonly post: (message: Message) => void) {}
   // The rules read while the title is up: from what the site's build parsed (ParsePack) where it has, and only then,
   // so that their verbs, parsed afresh, are not a fifth of a second of the engine's start before the title's first
@@ -152,7 +155,8 @@ export class EngineStarts {
     this.ready = undefined; this.waiting = key; this.saying = undefined;
     try {
       if (ready) { this.said('Placing its people'); }
-      return await (ready?.catch(() => this.start(r, true)) ?? this.afresh(r));
+      const session = await (ready?.catch(() => this.start(r, true)) ?? this.afresh(r)), luck = this.luck.of(r.seed);
+      return luck ? session.fortuned(luck) : session;
     } finally { this.waiting = undefined; }
   }
   // A start begun now, once the country's texts being read for the same reason are read: begun beside the reading,

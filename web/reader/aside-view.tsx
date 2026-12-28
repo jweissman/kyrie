@@ -9,6 +9,7 @@ import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
 import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { GameMark } from './game-mark';
+import { PressGuard } from './press-guard';
 import { HexGlance } from './hex-glance';
 import { HexHeld } from './hex-held';
 import { News } from './news';
@@ -39,6 +40,7 @@ export class AsideView {
   // so catches those of its own.
   static framed(app: ReaderApp, { name, over }: { name: string; over: boolean }, inside: ReactNode) {
     return <aside className="aside" data-region="aside" aria-label={name} onClickCapture={e => EncyclopediaOverlay.caught(app, e)}
+      onClick={PressGuard.unfocused}
       {...over ? { role: 'dialog', 'aria-modal': true } : {}}>{inside}</aside>;
   }
   // A page opened from it, by a row or by a name in the aim's words, puts it away where it covers play, so that what is

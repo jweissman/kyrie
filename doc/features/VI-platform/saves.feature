@@ -175,3 +175,30 @@ Feature: Saving and loading
     How: preserve content/build identity, portable checkpoints, principal/participant/actor/author separation and one
       play-service boundary now; prove an invited room and static bundle before accounts, billing or marketplace work
     Sources: doc/architecture/kyrhub-product-direction.md; the owner, 25 Dec
+
+  @OR-12673 @P2 @defect
+  Scenario: A kept life is played again past a journey that passed what the world held back
+    Wanted: The second life of a blind run, played again from its record, parted from the game at its eighth step: a
+      journey takes up nothing on its way, and is kept as its legs, and each leg played again had taken up a circus that
+      the journey had passed | the lead, 28 December, replaying impatient-presser-v3-9
+    Spec: test/drawn-replay.test.ts
+    In: a game in a generated world
+    Test: is replayed past a journey that passed what the world held back, taking up only what the record says
+    Status: closed (28 Dec, join-1229): a record that has each taking up as a step of its own is played again with those
+      and no others, past a journey as past any act; no kept life was lost by it, since a game goes on from its
+      checkpoint. The blind run's second life, of 56 steps, is played again whole
+    When: M22-beta, Instruments
+
+  @OR-12674 @P2 @defect
+  Scenario: Each life after the first in a world has dice of its own
+    Wanted: Whoever fell and began again in the same world as the same person missed the same beast with the same blows,
+      ten of ten at "3 in 5" over two lives: a world's draws are keyed by its seed, and a new life in it had them again
+      | impatient-presser-v3-9, 28 December
+    Spec: test/drawn-replay.test.ts
+    In: a game in a generated world
+    Test: has dice of its own in each life after the first, and is replayed with them
+    Status: closed (28 Dec, join-1229): the first life a page begins in a world has the world's own dice, each after it
+      has others, and so has every life in a world the site made ahead, where many begin (LifeLuck). The world and its
+      people are the same, and the life's record keeps its dice, so that it is replayed with them. The odds shown were
+      true: 10 or better needed, and the dice gave 8, 7, 8, 9, 1 and 1 in the second life
+    When: M22-beta, Game

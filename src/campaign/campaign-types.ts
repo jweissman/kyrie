@@ -19,6 +19,9 @@ export interface CampaignState {
   seed: string; world: WorldState; party: Fighter[]; creatures: Creature[];
   partyIds: string[]; inhabitants: Record<string, string[]>; elapsed: number; deadline: number;
   dreamLessons?: string[];
+  // What this life's draws are keyed by where they are not the first in their world: the world is the same, and its
+  // people's own numbers (HeadDrafts), but not the dice of whoever comes into it again (OR-12674).
+  luck?: string;
   // Minutes spent since the last whole watch (less than ten): small actions take minutes, not watches.
   minutes?: number;
   // What rules with words for again the company has heard once (see RuleTelling.of).

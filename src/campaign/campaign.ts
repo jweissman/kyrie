@@ -388,8 +388,10 @@ export class Campaign implements WatchHost {
   }
   private randomSeed(action: Operator, domain: string): string {
     const key = RandomStreams.action(this.installations, action);
-    return RandomStreams.command(this.current.seed, domain, key, this.record.ledger);
+    return RandomStreams.command(this.current.luck ?? this.current.seed, domain, key, this.record.ledger);
   }
+  // The dice of a life that is not the first in its world (CampaignState.luck).
+  fortuned(luck: string): void { this.current.luck = luck; }
   // What an act's draws are keyed by, if it is one of the world as it stands (CommandRecord).
   actKey(id: string) { const op = this.operator(id); return op && RandomStreams.action(this.installations, op); }
   // What it brings, added to the command's events.
@@ -407,7 +409,8 @@ export class Campaign implements WatchHost {
   commitWorld(world: World) { this.commit(world); } get canonless(): boolean { return !!this.current.canonless; }
   advanceWatch(combat: CombatEvent[], asleep = false) { return Installed.within(this.installation, () => {
       const elapsed = ++this.current.elapsed;
-      const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep, seed: this.current.seed };
+      const scene = { world: this.world, actors: this.live, player: this.playerActor, asleep,
+        seed: this.current.luck ?? this.current.seed };
       const lawful = !!this.definition && PlaneLaws.watch(this.creatures, combat, { ...scene, elapsed });
       if (FieldUse.advance(this.creatures, elapsed, combat, scene) || lawful) { this.refresh(); }
       if (this.definition) { this.commit(this.world.apply(CampaignTick.clock(this.world, this.current))); }

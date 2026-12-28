@@ -50,7 +50,7 @@ export interface TickHost extends RuleHost {
   readonly tickState: { definition: CampaignDefinition; creatures: CreatureStore;
     current: { seed: string; elapsed: number; minutes?: number; world: WorldState;
       pending?: Record<string, PendingAction>; waiting?: Record<string, number>; told?: string[];
-      standing?: Record<string, number> } };
+      standing?: Record<string, number>; luck?: string } };
   applyAction(action: Operator, success?: boolean): void; refreshProjection(): void; recordObservations(): void;
   commitWorld(world: World): void;
 }
