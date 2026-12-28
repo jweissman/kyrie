@@ -15,7 +15,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // (CharacterCompanies).
 //   bun scripts/contact-sheets.ts --walks character --sizes 1280x800,1440x900,390x844
 export class SheetCharacter {
-  // The page come to rest: every animation on it finished, or let go of (one cancelled had ended the phone's walk here).
+  // The page come to rest: every animation on it finished, or let go (one cancelled had ended the phone's walk here).
   static async still(page: Page): Promise<void> {
     await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => null))));
   }
