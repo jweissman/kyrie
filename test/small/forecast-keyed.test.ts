@@ -6,6 +6,7 @@ import { ForecastKeys } from '../../src/presentation/forecast-key';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { Tiny } from '../support/tiny';
 import { ItemCatalog } from '../../src/item-catalog';
+import type { KindsMade } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Creature } from '../../src/creature';
 import type { CreatureStore } from '../../src/creature-store';
@@ -27,6 +28,10 @@ const told = (campaign: Campaign, order: 'here first' | 'there first') => {
   });
   return { out, played: DangerSense.played - from };
 };
+// The campaign's kinds with one more, or one of its own made otherwise.
+const joined = (c: Campaign, id: string, made: object) => ItemCatalog.among(c.module.catalog as KindsMade, { items: {
+  [id]: { ...c.catalog.definition(id) ?? { description: 'A thing of the story.', category: 'gear', value: 1 }, ...made },
+} } as unknown as KindsMade);
 // One of the company under this condition alone, or none.
 const lit = (c: Campaign, who: string, id?: string) => {
   const store = (c as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire([who]);
@@ -110,6 +115,32 @@ describe('a forecast kept by what it depends on', () => {
     differs(ForecastKeys.of('seed', { laws: [], ground: 'stair', moment: 'sprung' }, fighters, campaign.catalog));
     const readied = fighters.map((c, i) => i ? c : { ...c, state: { ...c.state, learnedAbilities: ['sweep'] } });
     differs(ForecastKeys.of('seed', { laws: [], ground: 'stair' }, readied, campaign.catalog));
-    differs(ForecastKeys.of('seed', { laws: [], ground: 'stair' }, fighters, ItemCatalog.canon));
+    // And the sword in hand, made otherwise by the campaign's own modules.
+    const heavier = joined(campaign, 'longsword', { weapon: { damage: '3d12', type: 'slashing' } });
+    differs(ForecastKeys.of('seed', { laws: [], ground: 'stair' }, fighters, heavier));
+  }, 30000);
+
+  // A story taken up between two pages brings its own kinds of thing (its letter, its key): the rules numbered by the
+  // whole catalog, every forecast had been let go for them, 420 fights played again on a page of s4's mage (OR-13220).
+  it('stands as a story brings kinds nobody there is or holds, and is made again for one of theirs made otherwise',
+    async () => {
+      const campaign = await begun(), first = told(campaign, 'here first');
+      const by = (catalog: ItemCatalog) =>
+        told(Object.create(campaign, { catalog: { value: catalog } }) as Campaign, 'here first');
+      expect(first.played).toBeGreaterThan(0);
+      expect(by(joined(campaign, 'a_story_letter', { name: 'a letter' }))).toEqual({ ...first, played: 0 });
+      expect(by(joined(campaign, 'longsword', { weapon: { damage: '3d12', type: 'slashing' } })).played)
+        .toBeGreaterThan(0);
+      // Back to the rules it had, what was reckoned by them is there still.
+      expect(told(campaign, 'here first').played).toBe(0);
+    }, 30000);
+  // What works for its bearer unworn is a part of the fight: a black card in the pack, as one on.
+  it('is made again for a charm taken into the pack, and not for a thing of no use in a fight', async () => {
+    const campaign = await begun(), fighters = campaign.readout.creatures.slice(0, 2) as Creature[];
+    const charm = ItemCatalog.canon.ids.find(id => ItemCatalog.canon.get(id).charm)!;
+    const key = (definition: string) => ForecastKeys.id(ForecastKeys.of('seed', {}, fighters.map((c, i) => i ? c
+      : { ...c, state: { ...c.state, inventory: [...c.state.inventory ?? [], { id: 'found', definition }] } }) as
+      Creature[], campaign.catalog)), bare = ForecastKeys.id(ForecastKeys.of('seed', {}, fighters, campaign.catalog));
+    expect([key('rope') === bare, key(charm) === bare]).toEqual([true, false]);
   }, 30000);
 });
