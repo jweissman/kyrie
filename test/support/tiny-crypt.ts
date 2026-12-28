@@ -34,8 +34,8 @@ export class TinyCrypt {
       party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });
   }
   static readonly foe = 't__v_crypt_foe';
-  // How often each of the company would beat the crypt's foe alone, and all of them together, by the fights the page's own
-  // forecast plays.
+  // How often each of the company would beat the crypt's foe alone, and all of them together, by the fights the page's
+  // own forecast plays.
   static odds(t: Tiny, trials: number): { alone: number[]; together: number } {
     const sense = DangerSense as unknown as { setup(c: unknown, g: string): { id: string; ours: { id: string }[] };
       trial(s: object, n: number): { won: boolean } };
