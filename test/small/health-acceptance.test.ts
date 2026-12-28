@@ -18,14 +18,15 @@ const input = (): HealthInput => ({
 
 describe('the health meter\'s acceptance component', () => {
   it('only writes quality measurements that improve their existing limits', () => {
-    expect(QualityBaseline.improvements('ci', { start: 100, leg: 10 }, { start: 120, leg: 8, turn: 20, heap: null }))
-      .toEqual({ 'quality.ci.leg': { direction: 'min', value: 8 }, 'quality.ci.turn': { direction: 'min', value: 20 } });
+    expect(QualityBaseline.improvements('ci', { start: 100, page: 10 }, { start: 120, page: 8, case: 20, turn: 20, heap: null }))
+      .toEqual({ 'quality.ci.page': { direction: 'min', value: 8 }, 'quality.ci.case': { direction: 'min', value: 20 } });
   });
   it('reads the experience gate\'s readings by its own bands, never re-timed', () => {
-    const q = Acceptance.ofQuality({ turn: 141, leg: 107, slice: 33, start: null }, { turn: 94, leg: 53, slice: 32 },
-      'tonight');
-    expect(q.measures.map(m => [m.id, m.holds])).toEqual([['turn', true], ['leg', false], ['slice', false]]);
-    expect(QualityBands.band('turn', 94)).toBe(141);
+    // The milliseconds of a turn are only reported (OR-12855), and are no share of what is held.
+    const q = Acceptance.ofQuality({ case: 141, page: 107, slice: 33, start: null, turn: 900 },
+      { case: 94, page: 53, slice: 32, turn: 60 }, 'tonight');
+    expect(q.measures.map(m => [m.id, m.holds])).toEqual([['case', true], ['page', false], ['slice', false]]);
+    expect(QualityBands.band('case', 94)).toBe(141);
     expect(QualityBands.band('slice', 32)).toBe(32);
     const words = QualityBaseline.read().ci.wordsOnly;
     expect(words).toBe(0);
@@ -73,8 +74,8 @@ describe('the health meter\'s acceptance component', () => {
     const root = mkdtempSync(join(tmpdir(), 'kyrie-health-acceptance-'));
     try {
       mkdirSync(join(root, 'scripts/quality'), { recursive: true });
-      writeFileSync(join(root, Acceptance.quality), JSON.stringify({ ci: { turn: 94 }, local: { turn: 121 } }));
-      writeFileSync(join(root, 'q.json'), JSON.stringify({ turn: 150 }));
+      writeFileSync(join(root, Acceptance.quality), JSON.stringify({ ci: { case: 94 }, local: { case: 121 } }));
+      writeFileSync(join(root, 'q.json'), JSON.stringify({ case: 150 }));
       writeFileSync(join(root, 'w.json'), JSON.stringify({ at: '2026-11-28T08:00:00Z',
         rows: [{ id: 'a', label: 'A', kind: 'band', value: 1, ok: true }] }));
       const none = Acceptance.read(root, {});
