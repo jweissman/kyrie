@@ -159,8 +159,8 @@ describe('Hold One Season', () => {
     // Three days on, waited out at the West Gate and come back from with the light put out: the mark is there, but
     // nobody sees it without one. (A light is put out over a night waited out and lit again after, no longer burned dry
     // by waiting: the second fresh playtest of 7 November; so the company puts its own out. And with it out there is no
-    // dark to wait for: OR-11685.)
-    await j.play('The company: Put out your light for good', 'To the West Gallery, at the Neck');
+    // dark to wait for: OR-11685. It is put out where it is carried: OR-12932.)
+    await j.play('Put out your light for good', 'To the West Gallery, at the Neck');
     expect(j.holds('knows', 'party', 'season__water_falling')).toBe(false);
     await j.play('light a flask');
     expect(j.holds('knows', 'party', 'season__water_falling')).toBe(true);

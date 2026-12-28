@@ -22,12 +22,13 @@ export class CarriedFlame {
     return best ? { flame: { kind: this.kinds[best.c]!, who: best.who,
       ...best.left === undefined ? {} : { left: best.left * FictionalTime.minutesPerTick } } } : {};
   }
-  // Every flame that burns somewhere unlit, by whose pack it is in, for the pack to show (OR-6187: a torch lit is
-  // spent from the pack, and a lantern lit was shown there as if it were cold, the light said only in the provisions).
+  // Every flame borne, by whose pack it is in, for the pack to show (OR-6187: a torch lit is spent from the pack, and a
+  // lantern lit was shown there as if it were cold, the light said only in the provisions); out by day, and kept for
+  // the dark, where the pack had not shown it at all (OR-12932).
   static alight(view: PlayerSnapshot, unlit: boolean): Pick<Screen['expedition'], 'alight'> {
-    const all = unlit ? view.party.flatMap(m => m.conditions.filter(c => this.kinds[c] && this.kinds[c] !== 'conjured')
-      .map(c => ({ owner: m.id, kind: this.kinds[c]!, ...m.lasting?.[c] === undefined ? {}
-        : { left: m.lasting[c] * FictionalTime.minutesPerTick } }))) : [];
+    const all = view.party.flatMap(m => m.conditions.filter(c => this.kinds[c] && this.kinds[c] !== 'conjured')
+      .map(c => ({ owner: m.id, kind: this.kinds[c]!, ...unlit ? {} : { out: true as const },
+        ...m.lasting?.[c] === undefined ? {} : { left: m.lasting[c] * FictionalTime.minutesPerTick } })));
     return all.length ? { alight: all } : {};
   }
 }

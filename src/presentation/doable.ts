@@ -253,9 +253,9 @@ export class Doable {
     return out;
   }
   // A row of the company's gear held in the pack (Row.pack): what is done with a thing carried (set down, given across,
-  // put in, taken in hand), whose command the pack has under that thing; never one the four lead with, nor a spell
-  // prepared (gear to the offer, but a member's, not the pack's: CL-38's rows had gone with them).
-  private static readonly packing = /^(put_item|put_in|transfer_item|equip_item|unequip_item)\(/;
+  // put in, taken in hand, a light put out), whose command the pack has under that thing; never one the four lead with,
+  // nor a spell prepared (gear to the offer, but a member's, not the pack's: CL-38's rows had gone with them).
+  private static readonly packing = /^(put_item|put_in|transfer_item|equip_item|unequip_item|douse_light)\(/;
   // And a light by day, nowhere near the dark (ItemUses.unlit, the lead's call of 10 December): the pack's, under its
   // torch, never the place's, for every client alike (the page's question keeps it off the place's pages).
   private static inPack(r: Row, o: { type: string }, at: { packed?: Map<string, string>; screen: Screen }): Row {

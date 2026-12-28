@@ -105,7 +105,8 @@ export class ChoiceList {
   // the rest, and prepare spells.
   private static company(screen: Screen): Section[] {
     const lit = Kindling.choices(screen), tend = Tending.choices(screen);
-    const done = new Set([...lit, ...tend].map(c => c.command));
+    // What puts a light out is the pack's, with the light (PackAlight).
+    const done = new Set([...[...lit, ...tend].map(c => c.command), ...PackAlight.held(screen)]);
     const choices = [...lit, ...Wards.choices(screen), ...tend, ...this.flatten([...screen.camp,
       ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
     return choices.length ? [{ id: 'company', title: 'The company', tone: 'company', glyph: '○', choices }] : [];
@@ -346,9 +347,9 @@ export class ChoiceList {
   static pack(screen: Screen): Section[] {
     return [
       ...PackAlight.owners(screen).map(owner => {
-        const items = PackAlight.carried(screen, owner);
+        const items = PackAlight.carried(screen, owner), out = PackAlight.doused(screen, owner);
         return { id: `pack:${owner}`, title: RowPerson.is(screen, owner) ? 'You carry' : `${PackAlight.whose(screen, owner)} carries`, tone: 'item' as const, glyph: '○',
-          choices: [...PackAlight.rows(screen, owner),
+          choices: [...PackAlight.rows(screen, owner).map(r => out.length ? { ...r, children: this.flatten(out, r.id, 'item') } : r),
             ...Counted.together(items, i => i.kept ?? i.slot ?? '').map(({ item, count }) => this.item(item, count))] };
       }),
       ...this.tending(screen),
