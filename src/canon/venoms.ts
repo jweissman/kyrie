@@ -24,7 +24,7 @@ export class Venoms {
       breed.riders = { ...breed.riders, [weapon]: [...breed.riders?.[weapon] ?? [], harm,
         { kind: 'apply', status: dose, duration: 1, clock: 'world-time', target: 'enemy' }] };
       conditions[dose] = { name: 'Venom working',
-        description: 'The wound throbs. The venom may take hold again within a watch.',
+        description: `The wound throbs. The ${id.replaceAll('_', ' ')}’s venom may take hold again within a watch.`,
         lifetime: 'persistent', modifiers: {}, saveKind: 'poison', stacking: 'independent',
         begins: 'The wound on {target} throbs.', ends: 'The venom in {target} has run its course.',
         hooks: { onExpire: [{ ...harm, target: 'self' }] }, source: breed.source ?? { kyr: true } };

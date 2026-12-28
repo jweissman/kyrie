@@ -474,6 +474,12 @@ unchanged: would a player willingly make a fifth expedition?
 - **What an act came to is said in sentences.** "You find 10 coin (21 now)", "You pay 3 coin for a lantern", "You each
   gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
 
+- **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
+  whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
+  beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
+  the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
+  of the spell on it. What is left is OR-13226 to OR-13229.
+
 ## Next to land
 
 - **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
