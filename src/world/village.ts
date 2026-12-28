@@ -1,5 +1,4 @@
 import text from '../../data/generation/town/village.kyrt' with { type: 'text' };
-import type { Atlas } from './land/atlas';
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { ModuleSource, type PersonPart } from './kyr-values';
 import { ReferenceSettlement } from './reference-settlement';
@@ -19,11 +18,14 @@ export class Village {
   // The places of it a company can stand in, and who lives by keeping one: held by test/small/village.
   static readonly places = ['green', 'shop', 'shrine', 'taproom', 'smithy', 'wood_edge'] as const;
   // In a country whose first settlement is the village (Atlas.clear), it is a hamlet, and the settlement nearest it by
-  // road is the country's town, whatever ground each stands on.
-  static seated(atlas: Atlas): void {
-    const by = atlas.ways.filter(w => w.start === 0 || w.end === 0).sort((a, b) => a.cells.length - b.cells.length)[0];
+  // road is the country's town, whatever ground each stands on. Said once the country is laid, peopled and named, so
+  // that each keeps the name, the people and the past the land gave it.
+  static seated(region: Region): void {
+    const { ways, seats } = region.atlas!;
+    const by = ways.filter(w => w.start === 0 || w.end === 0).sort((a, b) => a.cells.length - b.cells.length)[0];
     const town = by ? by.start + by.end : 1;
-    atlas.seats.forEach((seat, i) => { seat.size = i === town ? 'town' : i ? seat.size : 'hamlet'; });
+    seats.forEach((seat, i) => { seat.size = i === town ? 'town' : i ? seat.size : 'hamlet'; });
+    region.settlements.forEach((s, i) => { s.size = seats[i]!.size; });
   }
   // The country's town, where it has a village.
   static town(region: Region): Settlement | undefined {

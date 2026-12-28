@@ -173,6 +173,7 @@ export class WorldAssembler {
     yield;
     const region = { ...StrategicAtlas.named(PlaceNames.render(RegionPeoples.settle(laid, RandomStreams.key(own, 'world')))),
       at, beyond: WorldGrid.beyond(seed, at) };
+    if (clear) { Village.seated(region); }
     // Every country knows what authored country lies beyond it, where one does.
     return { ...region, world: seed, beyond: Countries.beyond(region, seed, first ?? region.terrain) };
   }
@@ -262,7 +263,7 @@ export class WorldAssembler {
     { world?: string; taken?: string[]; clear?: boolean } = {}): Generator<void, Region> {
     const atlas = Atlases.make(RandomStreams.key(seed, 'world', 'land'), drawn.terrain,
       { tongue: PlaceNames.landTongue(drawn), taken: [drawn.name], ...StrategicAtlas.land(drawn) });
-    if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; Village.seated(atlas); }
+    if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; }
     yield;
     const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed, clear);
     yield;
