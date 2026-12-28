@@ -1959,6 +1959,26 @@ Feature: Architecture and layers
       back leaves none (DR-408) | split from OR-2330 | a review the owner
       passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384);
       asks/2026-12-24-arch-review-leverage.md
+    Spec: test/iscoed-reeve-book.test.ts
+    In: the reeve, told how Mardle counts the droves
+    Test: has the Rì's book off him and hands it on, and whoever saw it, or has had word of it, answers after a save
+    Spec: test/small/handed-on.test.ts
+    In: a thing handed on
+    Test: is not kept of an act refused, nor of one undone
+    Status: closed (28 Dec, book-handed-1229): the engine writes each hand a thing goes through as the act or the rule that
+      moves it becomes the world (handed-on.ts; dominion.kyr's handedOn), and that both, and whoever was by, have heard
+      of it. The reeve has the book off Mardle and hands it to Gwil Pryce in one command. After a save Ffion Wyn, of the
+      cold pans, says whose hands it came through and why, from shared relations alone; the innkeeper says what he said
+      before, until somebody who was on the green comes in of an evening. The kernel had no such record: a receipt says
+      that an act was done, and not whose hands a thing went through. What is left is OR-13176 and OR-13177
+    When: M22-gamma, Instruments
+
+  @OR-13176 @P3 @requirement
+  Scenario: A thing given out of a talk, that nobody was said to keep, says who gave it
+    Wanted: The record of a thing handed on has who had it from whoever kept or carried it (OR-11005). The reeve's
+      quarter-tally, a key given with a job and most of what people give are written `Give x to actor` with nobody
+      keeping them first, and leave no record. Acceptance: given in a topic, it was the speaker's; given by a rule, whoever
+      the rule is near; given by an act at a place, nobody's, and still none | book-handed-1229, 28 December
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 

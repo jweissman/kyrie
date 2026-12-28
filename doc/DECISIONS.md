@@ -3157,6 +3157,27 @@ fewer kinds of thing are added this week, and a country drawn that nobody has re
 Source: asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-505, DR-045, DR-428, DR-502. Capability:
 III-simulation/lasting-bonds.feature. Rows: OR-12940, OR-12941, OR-11005, OR-8136, OR-12647, OR-3180.
 
+### DR-508 · Each hand a thing goes through is kept as it is done, and word of it goes as any other word does · 2026-12-28 · active
+
+The reviews of 28 December ask that another story, written apart, be able to ask who handed a thing on, to whom and
+why, after a save. The builder's calls, each of which can be taken back:
+
+- **The engine writes it, and no author does** (dominion.kyr's `handedOn`: who had it, who has it now, the thing, the
+  handing). It is read as each act or rule becomes the world, so that two hands within one command are both kept. The
+  receipts of DR-115 were looked at first and are not it: a receipt says that an act was done, once.
+- **A handing has a name of its own**: the act or rule that did it, and its number. It is that name which is heard of
+  (`heardOf`, as a rumour is), so that the ways word already goes (`passesTo`, `overhears`) carry it with no new rule, and
+  somebody who saw the first hand knows nothing of the second.
+- **What it was for is the story's to say** (`handedFor`), in a fact another's person can repeat. Nothing guesses at it.
+- **What somebody says of a thing is what they last heard** (`saidToHave`), and may be out of date.
+- **The company is not said to have heard**: what it is told, it knows.
+
+Trade-off: a thing given on a busy green writes one fact for each who was by, fifteen of them in Porthalen. And a thing
+given out of a talk, which nobody was said to keep, still leaves no record (OR-13176).
+Source: asks/2026-12-28-arch-review-nine-steps.md, asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-115,
+DR-408, DR-506. Capability: VI-platform/layers.feature, III-simulation/witnesses.feature. Rows: OR-11005, OR-13176,
+OR-13177.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
