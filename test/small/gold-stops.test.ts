@@ -80,6 +80,22 @@ const shaft = `
   Objective levy when not been(party, sump) toward deep "Find what is at the bottom of the deep.".
   Company party "You" of 1 at forge.
   Goal false.`;
+// A door there locked by its keeper, with no act of the company's to open it: said from the next place on as it was at
+// the door, and never that nothing there bears on the aim (OR-12845).
+describe('an aim stopped by a door', () => {
+  it('is said to be shut there, and by what, where a door is what stops it', async () => {
+    const kept = bridge.replace('  Passage causeway', `  Relation let_up(group).
+  Passage stair "the gate-ward's stair" is stair between end and leads opening when let_up(party)
+    "The gate-ward's door is shut and locked.".
+  Passage causeway`);
+    const t = (await Tiny.start(kept, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    const said = 'The way toward the gatehouse leads is shut now. The gate-ward\'s door is shut and locked.';
+    await t.perform('go(t__causeway,t__end)');
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said]).toEqual([[], said]);
+    await t.perform('go(t__causeway,t__green)');
+    expect([t.gold.map(a => a.label), t.glance.need]).toEqual([[], [said]]);
+  });
+});
 describe('an aim that has come to a stop', () => {
   it('is not led back to where it stopped, and says so', async () => {
     const t = await start();
@@ -182,7 +198,7 @@ describe('an aim that has come to a stop', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
     const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
       over: () => [], called: () => undefined, wants: () => undefined, waits: () => undefined, ends: () => false,
-      within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
+      shut: () => undefined, within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
     const screen = { place: { id: 'road' }, exits: [{ id: 'exit:gate', destination: { id: 'gate' } }],
       destinations: [{ id: 'house' }, { id: 'town' }] } as unknown as Screen, stops = new AimStops(screen, ways);
@@ -195,7 +211,7 @@ describe('an aim that has come to a stop', () => {
   it('is led back through where only a risk held it, from the place past the risk', () => {
     const stop = { said: 'By the gate, at a risk.', held: true, risks: 'gate' }, ways = { from: () => ['landing', 'lodge'],
       been: () => true, falls: () => false, name: (p: string) => p, over: () => [], called: () => undefined,
-      wants: () => undefined, waits: () => undefined, ends: () => true,
+      wants: () => undefined, waits: () => undefined, shut: () => undefined, ends: () => true,
       within: (p: string, whole: string) => p === whole, stopped: (p: string) => p === 'landing' ? stop : undefined };
     const exits = [{ id: 'exit:landing', destination: { id: 'landing' } }], row = { choice: 'x', exit: 'exit:landing' };
     const said = (id: string) => new AimStops({ place: { id }, exits } as unknown as Screen, ways).said(row);
@@ -303,7 +319,7 @@ describe('a stop further on than the next room', () => {
     const ways = { from: (at: string) => on.slice(on.indexOf(at) + 1),
       over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, falls: () => false,
       name: (p: string) => p, called: () => undefined, wants: () => undefined, waits: () => undefined,
-      ends: () => false, within: (p: string, whole: string) => p === whole,
+      ends: () => false, shut: () => undefined, within: (p: string, whole: string) => p === whole,
       stopped: (p: string) => p === 'stair' ? stop : undefined };
     const behind = (id: string) => new AimStops({ place: { id }, exits: [] } as unknown as Screen, ways).behind()?.said;
     expect(['passage', 'chamber', 'stair'].map(behind)).toEqual([stop.said, stop.said, undefined]);

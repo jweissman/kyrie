@@ -41,9 +41,10 @@ export class AimStride {
   }
   // Where a row comes to: a way out's place, a walk's about the town, or the last place of a journey, which is named by
   // the whole it goes to (to Wrayford Bridge, its end under the gatehouse: the aim stopped there, and every street of
-  // the town had led back to it, eleven times in a cleric's last thirty moves).
+  // the town had led back to it, eleven times in a cleric's last thirty moves). To a town one step off along its road
+  // too, which is no journey of the page's own but one of the roads'.
   static to(screen: Screen, row: Pick<Candidate, 'exit' | 'choice'>): string | undefined {
-    const journey = [...screen.around ?? [], ...screen.destinations ?? []].find(d => row.choice === `travel:${d.id}`);
+    const journey = [...screen.around ?? [], ...screen.destinations ?? [], ...screen.roads ?? []].find(d => row.choice === `travel:${d.id}`);
     return screen.exits.find(e => e.id === row.exit)?.destination.id ?? journey?.stops?.at(-1) ?? journey?.id;
   }
 }

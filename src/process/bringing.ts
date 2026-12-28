@@ -1,9 +1,10 @@
-import { type Call, type Module, type Moved, type Wanted, Bearing, ModuleWriter } from 'kyr-lang';
+import { type Call, type Module, type Moved, type Predicate, type Wanted, Bearing, ModuleWriter } from 'kyr-lang';
 import { Handing } from './handing';
 import { ProcessMemo } from './process-memo';
 
 // One thing a rule or an act brings about, by where its rule or act stands in its module's list.
 type Brings = Pick<Moved, 'call' | 'way'> & { at: number };
+type Rule = NonNullable<Module['rules']>[number];
 type ByName = ReadonlyMap<string, readonly Brings[]>;
 
 // What a module's rules and acts bring about, by the name of what is moved: read once for a module, for every aim that
@@ -19,9 +20,29 @@ export class Bringing {
   // The rules that bring about any of these, in the module's order, each with those it does. A rule makes so what it
   // asserts, and what it teaches.
   static rules(module: Module, wanted: readonly Wanted[]): [number, Wanted[]][] {
-    return this.met(ProcessMemo.of(module, 'rules bring', () => this.byName((module.rules ?? []).map(rule =>
-      [...Handing.with(Bearing.moved(rule.effects)),
-        ...rule.teaches ? [{ call: ModuleWriter.call('knows', '?k', rule.teaches), way: 'up' as const }] : []]))), wanted);
+    return this.met(ProcessMemo.of(module, 'rules bring',
+      () => this.byName((module.rules ?? []).map(rule => this.made(rule)))), wanted);
+  }
+  private static made(rule: Rule): Pick<Moved, 'call' | 'way'>[] {
+    return [...Handing.with(Bearing.moved(rule.effects)),
+      ...rule.teaches ? [{ call: ModuleWriter.call('knows', '?k', rule.teaches), way: 'up' as const }] : []];
+  }
+  // What a rule asks, of the very things it is wanted for, each with those wants of it. A rule written of any thing (a
+  // lock opened by art: a change of it that wants lockwork, from the state it is in) had asked after any thing at all:
+  // the hanged men to be cut down from their rail, every act of the world that changes the state of anything would have
+  // furthered it, and nothing was ever waited for (OR-12845).
+  static asked(rule: Rule, wanted: readonly Wanted[]): [Predicate, Wanted[]][] {
+    const each = new Map<string, [Predicate, Wanted[]]>();
+    for (const w of wanted) {
+      const by = this.made(rule).find(m => this.meets(m.call, w) && Bearing.with(w, m));
+      const of = new Map(by?.call.args.flatMap((x, i) => x.startsWith('?') && !w.args[i]!.startsWith('?')
+        ? [[x, w.args[i]!] as const] : []));
+      const key = [...of].join(' '), had = each.get(key);
+      if (had) { had[1].push(w); continue; }
+      each.set(key, [of.size ? ModuleWriter.conditionCalls(rule.when,
+        c => ({ ...c, args: c.args.map(x => of.get(x) ?? x) })) : rule.when, [w]]);
+    }
+    return [...each.values()];
   }
   // The acts that do: only one that brings about this very thing (a fact, a place, a thing named), never one that tells
   // anyone anything ("knows(?actor, ?statement)"), which had made every fact a priest could tell the aim's.

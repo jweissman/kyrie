@@ -32,6 +32,7 @@ export class WaysOfAim {
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
       stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
       waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign),
+      shut: this.shut.bind(this, campaign, lead),
       ...lead.bar ? { wanted: lead.bar } : {} };
   }
   // Read once from each place for the aim's case at a glance: each row that bears on the aim is asked where it stops on
@@ -45,6 +46,9 @@ export class WaysOfAim {
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
     return def && AimWaits.ahead(campaign, def);
+  }
+  private static shut(campaign: Campaign, lead: AimLead, place: string): string | undefined {
+    return KnownWays.shut(campaign, place, new Set(lead.next.slice(0, 1)));
   }
   private static over(campaign: Campaign, lead: AimLead, from: string): string[] {
     const to = CompanyRecall.where(campaign, lead.next[0]!) ?? lead.next[0]!;

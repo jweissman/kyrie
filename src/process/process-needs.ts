@@ -28,8 +28,10 @@ export class ProcessNeeds {
     // debt's gold at the inn (M21's playability list, PL-21).
     const read = wanted.filter(w => !['at', 'quantity'].includes(w.name));
     for (const [at, met] of Bringing.rules(module, read)) {
-      const { when } = module.rules![at]!;
-      this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name)).map(c => sure ? c : { ...c, way: undefined }), met);
+      for (const [when, wants] of Bringing.asked(module.rules![at]!, met)) {
+        this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name))
+          .filter(c => !wants.some(w => this.undoes(c, w))).map(c => sure ? c : { ...c, way: undefined }), wants);
+      }
     }
     const placed = this.placed(of, wanted);
     this.byActs(module, [...read, ...placed], toward);
@@ -88,6 +90,12 @@ export class ProcessNeeds {
         .filter(c => ['knows', 'been', 'carries'].includes(c.name))
         .map(({ rest: _, ...c }) => Bringing.free(params, c)).filter(c => Bringing.named(c)), met);
     }
+  }
+  // What is wanted ended is never first brought about, though a rule that ends it asks that it be so: a thing that
+  // hangs is cut down, and not hung.
+  private static undoes(c: Wanted, wanted: Wanted): boolean {
+    return !!c.way && c.way === Bearing.turned(wanted.way) && c.name === wanted.name
+      && c.args.length === wanted.args.length && c.args.every((x, i) => x === wanted.args[i]);
   }
   private static step(toward: Map<Wanted, Wanted[]>, needs: Wanted[], brought: Wanted[]) {
     for (const c of needs) { toward.set(c, [...toward.get(c) ?? [], ...brought]); }

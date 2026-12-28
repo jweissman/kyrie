@@ -86,6 +86,24 @@ describe('an aim done only where somebody brings the company', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
   }, 30000);
 });
+// So too where a rule tells of any thing's state (probing.kyr's opened_by_art, of whatever lock is opened by a spell):
+// every act of the world that changes the state of anything had passed for a step of the aim, to be done now, and at
+// Wrayford after dark the aim led by the chapel to the starling, back to the gate and on to the burned toll-house, and
+// waited for nothing (OR-12845).
+const rail = leads.replace('Relation down(group).', `Entity rail: entity "the rail".
+  Entity hanging: condition "hanging". Entity cut_free: condition "cut down". Initially Assert state(rail, hanging).`)
+  .replace('Assert down(actor)', 'Assert state(rail, cut_free)')
+  .replace('when not down(party)', 'when state(rail, hanging)');
+describe('an aim on the state of a thing, done only where somebody brings the company', () => {
+  it('waits for the light in the dark, though a rule opens any lock by art', async () => {
+    const t = await (await Tiny.start(rail, { horizon: ['services', 'needs', 'probing'] })).follow('bury');
+    await t.play('To the arch');
+    expect(t.gold.map(a => a.label)).toEqual(['Ask Gault to let you up on the leads']);
+    assert(t, 'dark');
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.light });
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
+  }, 30000);
+});
 // An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the
 // shrine's pallet by). The review of 9 December: a blocking bodily need outranks an aim whose acts are still possible
 // but unwise now. Weary, with a bed to be had, the bed leads before the way out to the barrow, and says why; rested,
