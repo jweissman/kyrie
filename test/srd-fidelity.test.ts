@@ -191,11 +191,13 @@ describe('SRD fidelity rows', () => {
     expect(row.bonus).toMatchObject({ verdict: 'differs', ours: '23 / 22', theirs: '23 / 23' });
     expect(row.grades.resolution).toBe('fail');
   });
-  it('shows local weaknesses and keeps them off the SRD breeds', () => {
-    expect(CreatureFidelity.row('rat').defences.ours).toContain('vulnerability to poison');
-    for (const id of ['rat/cellar', 'rat/midden', 'rat/great', 'beetle/fire', 'bat/dire_bat']) {
-      expect(CreatureFidelity.row(id).defences.verdict, id).toBe('n/a');
+  it('shows local weaknesses, those the game gives an SRD breed said to be its own', () => {
+    expect(CreatureFidelity.row('rat').defences.verdict).toBe('differs');
+    for (const id of ['rat/cellar', 'rat/midden', 'rat/great']) {
+      expect(CreatureFidelity.row(id).defences, id)
+        .toEqual({ verdict: 'converted', ours: 'vulnerability to poison', theirs: '' });
     }
+    for (const id of ['beetle/fire', 'bat/dire_bat']) { expect(CreatureFidelity.row(id).defences.verdict, id).toBe('n/a'); }
   });
   it('names only creatures, spells and SRD entries there are', () => {
     const monsters = CreatureFidelity.monsters, spells = SpellFidelity.spells;

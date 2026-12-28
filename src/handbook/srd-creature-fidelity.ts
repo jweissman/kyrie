@@ -17,7 +17,7 @@ export interface Grades { structural: Grade; resolution: Grade; identity: Grade 
 // attacks, as the concordance records which a conversion carries; and its saves, as Westernesse rolls them (the score
 // and the level) against the SRD's three. Each exact, differs, orsino (no SRD value taken: Orsino's own), or engine
 // (the SRD's needs what Westernesse lacks).
-export type CreatureVerdict = 'exact' | 'differs' | 'orsino' | 'engine' | 'n/a';
+export type CreatureVerdict = 'exact' | 'converted' | 'differs' | 'orsino' | 'engine' | 'n/a';
 interface SrdMonster {
   name: string; hitDice: string; hp: number; ac: number;
   attacks: { name: string; count: number; dice: string; bonus: number; plus: number;
@@ -28,7 +28,9 @@ interface SrdMonster {
   resistance: Record<string, number>; immunity: string[]; sr?: number; regeneration?: number; cr: string;
   fastHealing?: number;
 }
-interface Entry { srd: string; carries?: Record<string, string>; notes?: string }
+// `own`: a defence the game gives the kind that its block has not, by name (a rat's weakness to poison: every kind of
+// harm has a use in the first dungeons, the owner's word of 25 December), shown beside the block's as converted.
+interface Entry { srd: string; carries?: Record<string, string>; own?: string[]; notes?: string }
 export interface Cell { verdict: CreatureVerdict; ours: string; theirs: string }
 export const creatureFields = ['hitDice', 'hp', 'scores', 'armour', 'attacks', 'bonus', 'hit', 'damage', 'energy', 'defences',
   'specials', 'saves'] as const;
@@ -58,7 +60,7 @@ export class CreatureFidelity {
       armour: this.cell(String(Fighting.armorClass(Effects.combatant(f))), String(21 - m.ac)),
       attacks: this.cell(this.blows(f), m.attacks.flatMap(a => Array(a.count).fill(a.dice)).sort().join(' ')),
       bonus: this.bonus(f, m), hit: this.hit(f, m), damage: this.damage(f, m), energy: this.extra(f, m),
-      defences: this.defences(f, m),
+      defences: this.defences(f, m, entry.own),
       specials: this.specials(f, entry, m),
       saves: this.saves(f, m) };
     return { id, srd: entry.srd, ...cells, grades: { structural: this.passes(cells, this.structural) ? 'pass' : 'fail',
@@ -135,7 +137,7 @@ export class CreatureFidelity {
     return this.cell(ours.join(', '), theirs.join(', '));
   }
   // Its defences as one line each side: reduction n/what passes, resistance kind n, immunity kind, regeneration n.
-  private static defences(f: Fighter, m: SrdMonster): Cell {
+  private static defences(f: Fighter, m: SrdMonster, own: string[] = []): Cell {
     const ours = KindDefenses.of(f), resistances = Effects.modifiers(f).resistances ?? {};
     const damage = BookOpposition.rules.damageTypes;
     const theirs = [...m.reduction.map(r => `reduction ${r.amount}/${r.unless.map(u => u.replace(' ', '_')).sort()
@@ -153,7 +155,9 @@ export class CreatureFidelity {
     for (const [type, amount] of Object.entries(resistances)) {
       if (amount === -0.5) { said.push('vulnerability to ' + type); }
     }
-    return this.cell([...new Set(said)].sort().join(', '), theirs.join(', '));
+    const all = [...new Set(said)].sort(), cell = this.cell(all.filter(x => !own.includes(x)).join(', '), theirs.join(', '));
+    return !all.some(x => own.includes(x)) ? cell
+      : { ...cell, ours: all.join(', '), verdict: cell.verdict === 'differs' ? 'differs' : 'converted' };
   }
   // Its special attacks: each the SRD gives it carried by the conversion (the concordance says how), and no ability of
   // Orsino's beside them.

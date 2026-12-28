@@ -31,7 +31,7 @@ The old a1 sample and six countries' dens in data/sources/srd35/encounters.json 
 | --- | ---: | ---: | --- |
 | Ghoul | 24 | 49 | Compare barrow paralysis with the base. Add ghoul fever, onset, cures and death consequences before replacing groups. |
 | Zombie | 23 | 34 | Compare the mound body's single action and slashing bypass. Check the local falling blow. |
-| Rat | 17 | 29 | Compare cellar and midden rats. Their fixed saves and poison response differ from the growing saves and local weakness of the base rat. |
+| Rat | 17 | 29 | Compare cellar and midden rats. Their fixed saves differ from the growing saves of the base rat. All of them take half again of poison, which is the game’s own and not the SRD’s. |
 | Beetle | 11 | 15 | Try the fire beetle beside a dark approach. Its glands should affect sight and remain useful when removed. |
 | Bat | 10 | 14 | Test a harmless bat as a sensory encounter. The dire bat is a different threat. |
 | Cave hound | 8 | 12 | Use the riding dog's bite as the reference. A trained war dog's trip depends on training. |

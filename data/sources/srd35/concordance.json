@@ -190,10 +190,12 @@
    "srd": "rat"
   },
   "rat/cellar": {
-   "srd": "rat"
+   "srd": "rat",
+   "own": ["vulnerability to poison"]
   },
   "rat/great": {
    "srd": "dire-rat",
+   "own": ["vulnerability to poison"],
    "carries": {
     "disease": "rider:filth_fever"
    },
@@ -201,6 +203,7 @@
   },
   "rat/midden": {
    "srd": "dire-rat",
+   "own": ["vulnerability to poison"],
    "carries": {
     "disease": "rider:filth_fever"
    },
