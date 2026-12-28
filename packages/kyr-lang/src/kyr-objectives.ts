@@ -13,8 +13,17 @@ export class KyrObjectives {
   static held(world: World): KyrAim[] {
     return (world.module.objectives ?? []).filter(o => world.test(o.when)).map(o => this.aim(o));
   }
-  // What of an aim's condition is to end for it to be done: what its author says it is for (until …), and all of it
-  // where nothing is said. The rest, no longer so, leaves the aim to lapse with nothing done.
+  // The part of an aim's condition that is to end for it to be done: the end its author names (until …), and all of it
+  // where none is named. The rest, no longer so, leaves the aim to lapse with nothing done.
   static ending(o: Objective): Predicate { return o.until ? Bearing.undone(o.until) : o.when; }
+  // The end of an aim whose author names none: the one thing its condition denies, the rest its guard. None where it
+  // denies nothing, or more than one thing (which of them it is, only its author can say).
+  static denied(o: Objective): Predicate | undefined {
+    const not = this.parts(o.when).flatMap(p => p.kind === 'not' ? [p.value] : []);
+    return not.length === 1 ? not[0] : undefined;
+  }
+  private static parts(p: Predicate): Predicate[] {
+    return p.kind === 'and' ? [...this.parts(p.left), ...this.parts(p.right)] : [p];
+  }
   private static aim(o: Objective): KyrAim { return { id: o.id, toward: [...o.toward ?? []] }; }
 }
