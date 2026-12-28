@@ -278,3 +278,15 @@ Feature: Acts offered in a scene
       "Fresh picked, the next time". Every text of a country that asks to be brought something is held to a row or a
       price that takes it; two sayings, a smith's and a herb-wife's, asked for what nothing took, and ask no more
     When: M22-beta, Game
+
+  @OR-13154 @P1 @defect
+  Scenario: An act that breaks or clears a thing says that it is broken or cleared
+    Wanted: "Pull the barricade down" answered "Splintered planks surround the barricade.", and the hymn-boards the same:
+      nothing said that it was down, or what that changed | impatient-presser-v3-10, P54 and P148, 28 December
+    Spec: test/small/broken-is-said-so.test.ts
+    In: a thing broken or cleared
+    Test: is said to be so by the page of the act, and what is clear for it
+    Status: closed (28 Dec, cold15-1229): "The barricade lies in splinters, and the way across is clear." A change is told
+      by the state it leaves the thing in; every such state of a country's things, where the act breaks or clears one,
+      is held to say what became of it. The barricade's was the one of 50 that did not
+    When: M22-beta, Game
