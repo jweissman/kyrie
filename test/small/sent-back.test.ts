@@ -123,9 +123,9 @@ describe('a company sent back', () => {
   // tazegoze's thief heard whoever held the way down, kept out of there, and came home twice to nobody who said so
   // (OR-13004; data/generation/town/notice.kyrt's returnholder).
   it('is one that came as near as the room beside whoever holds the way down, and no nearer', async () => {
-    const holder = KyrTemplates.group(TownReturn.template, 'returnholder', { t: 'ley', b: 'hounds', fromroom: 'hall' }, 'spec');
-    const held = [...holder, 'Measure ley_deepest(group). Initially Set ley_deepest(party) to 1. Relation deepLevelOf(place, place).',
-      'Initially Assert deepLevelOf(mouth, howe). Initially Assert deepLevelOf(hall, howe). Initially Assert barsFrom(hounds, hall).'];
+    const values = { t: 'ley', b: 'hounds', ledge: 'green', fromroom: 'hall', beside: 'at(party, mouth)' };
+    const held = [...KyrTemplates.group(TownReturn.template, 'returnholder', values, 'spec'),
+      'Measure ley_deepest(group). Initially Set ley_deepest(party) to 1. Initially Assert barsFrom(hounds, hall).'];
     const t = await SentBack.start(`${hounds('territorial')}\n${held.join('\n')}`);
     await t.play('To the mouth');
     await SentBack.home(t);
