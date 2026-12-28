@@ -513,7 +513,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: Warriors, clerics, thieves and mages, three of each with their own reasons, three or four of them about at any
       hour and each at a place of their own, so that another day or hour finds somebody else. Acceptance: over a drawn
       day and night each calling is met at least once, and never more than two for hire on a page
-    Status: open (28 Dec): the first town has one of each of eight callings, who stand where they were put
+    Spec: test/small/village.test.ts
+    In: the village a life begins in
+    Test: has each basic calling for hire in every part of the day, as somebody else each time
+    Spec: test/small/village-hours.test.ts
+    In: the hours those for hire keep
+    Test: bring one in from the fields as another goes, both told of where the company stands
+    Spec: test/village-folk.test.ts
+    In: the people of the village a life begins in
+    Test: who would come today, two at least of the four about, say for how much, and come with the next press
+    Status: closed (28 Dec, village-folk-2): twelve people, one of each calling at a place of their own in every part of the
+      day, two at least for no more than a new life has. Whoever keeps a door says where the four are. That somebody is
+      taken on by the 10th press is OR-13289's
     When: M22-beta, World
 
   @OR-13292 @P2 @requirement
