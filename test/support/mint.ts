@@ -29,7 +29,7 @@ export const foes = (t: Tiny, band = '3_guard') => Beside.foes(t.world, t.campai
 export const offered = (t: Tiny, name: string) => t.journey.choices().find(c => c.command?.startsWith(name))?.command;
 export const play = async (t: Tiny, ...ids: string[]) => {
   for (const id of ids) {
-    const raw = id.startsWith('go(') || id.startsWith('take_') || id.startsWith('explore(');
+    const raw = id.startsWith('go(') || id.startsWith('take_') || id.startsWith('talk_to(') || id.startsWith('explore(');
     const name = raw ? id : `t__mint_${id}`;
     const command = offered(t, name);
     expect(command, name).toBeDefined();

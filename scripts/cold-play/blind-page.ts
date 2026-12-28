@@ -16,15 +16,17 @@
 //     [--render painted|spectrum]   (the painted page unasked; the Spectrum is the page's own default)
 //   or, a deployed address opened in place of a build made here, as a stranger opens it: from the site's first page,
 //   in its own default dress (--render and --world only where given), nothing spared as it is spared automation:
-//     --at https://jweissman.github.io/kyrie/      (its revision read from its version.json, before the session begins)
-// The folder gets about.txt (revision, world, viewport, when), the brief (as brief.md, with common.md beside it),
-// play.sh, and the turns the session made (turns.txt); and once the session is over, transcript.json, the life as the
+//     --at https://jweissman.github.io/kyrie/      (its revision read from its version.json, before the session begins;
+//     with --world, from the game's own page, which reads it: BlindAddress)
+// The folder gets about.txt (revision, the world asked for and the one played, viewport, when), the brief (as
+// brief.md, with common.md beside it), play.sh, and the turns the session made (turns.txt); and once the session is over, transcript.json, the life as the
 // page keeps it (its world and its commands), for whoever plays it again. The runner waits for commands appended to
 // in.txt and answers each in out.txt.
 import { chromium, type Page } from 'playwright-core';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { SiteBuild } from '../../src/cli/site-build';
+import { BlindAddress } from './blind-address';
 
 interface Control { n: number; words: string; mark?: string; shut?: boolean; lit?: boolean }
 // Read in the page (installed there before it loads): what is drawn and visible, by its words; the colour of a
@@ -186,10 +188,9 @@ echo "The game did not answer in three minutes."
     const opt = BlindPage.option.bind(null, args);
     const at = opt('at', ''), render = opt('render', at ? '' : 'painted'), world = opt('world', at ? '' : 'iscoed');
     if (at) {
-      const url = new URL(at), told = await fetch(new URL('version.json', url));
+      const url = BlindAddress.page(at, world), told = await fetch(new URL('version.json', url));
       if (!told.ok) { throw new Error(`No version.json beside ${at}: ${told.status}`); }
       const { commit, built } = await told.json() as { commit: string; built: string };
-      if (world) { url.searchParams.set('world', world); }
       if (render) { url.searchParams.set('render', render); }
       return { url: String(url), about: [`revision: ${commit}`, `address: ${String(url)} (deployed; built ${built})`,
         `world: ${world || "the page's own draw"}`, `render: ${render || "the page's own default"}`] };
@@ -207,7 +208,10 @@ echo "The game did not answer in three minutes."
   private async keep(): Promise<void> {
     const kept = await this.page.evaluate('window.kyrieMono?.exportTranscript()').catch(() => undefined);
     if (kept) {
-      writeFileSync(join(this.dir, 'transcript.json'), typeof kept === 'string' ? kept : JSON.stringify(kept));
+      const text = typeof kept === 'string' ? kept : JSON.stringify(kept);
+      writeFileSync(join(this.dir, 'transcript.json'), text);
+      const about = join(this.dir, 'about.txt');
+      writeFileSync(about, BlindAddress.played(readFileSync(about, 'utf8'), text));
     }
   }
   static async main(args: string[]): Promise<void> {

@@ -112,6 +112,17 @@ describe('the hex the company is in', () => {
     expect(place(hex(t), 'stair')).toMatchObject({ here: true });
     expect(place(hex(t), 'hythe')).not.toHaveProperty('here');
   });
+  // The overturned cart is written in its town, eighty minutes down the pay road from the inn (careful-reader-v3-14,
+  // P101: "Here: Streamvillage"; OR-12961).
+  it('draws a room of the town that only a longer way than a street opens on as itself', async () => {
+    const t = await start(`Place cart "the overturned cart" is room within hythe outdoors.
+      Passage pay_road "the pay road" is path between inn and cart taking 80 minutes.`);
+    await go(t, 'inn_door', 'inn');
+    expect(place(hex(t), 'hythe')).toMatchObject({ here: true });
+    await go(t, 'pay_road', 'cart');
+    expect(place(hex(t), 'cart')).toMatchObject({ here: true, name: 'the overturned cart' });
+    expect(place(hex(t), 'hythe')).not.toHaveProperty('here');
+  });
   it('has the side walked out to on the rim, on the side it lies', async () => {
     const t = await start();
     await go(t, 'green_out', 't1');
