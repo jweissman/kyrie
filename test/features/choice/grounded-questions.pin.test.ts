@@ -46,8 +46,10 @@ describe('Choice › A question asked on grounds', () => {
     const region = WorldAssembler.region('fresh1', [0, 0]), t = ReferenceSettlement.of(region)!.id;
     const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     const topic = (id: RegExp) => text.split('\n').filter(l => /^\s*Topic /.test(l) && id.test(l));
-    expect(topic(new RegExp(`Topic ${t}_wood_asked `))).toEqual([expect.stringContaining(
-      `when knows(actor, ${t}_wood_seen) or been(actor, ${t}_wood_edge) once`)]);
+    // Of the healer, who is asked first who would come along (DR-510), but by a life sent there for work or a debt.
+    expect(topic(new RegExp(`Topic ${t}_wood_asked `))).toEqual([expect.stringMatching(new RegExp(
+      `when \\(toldMatter\\(\\w+, actor\\) or ${t}_wood_sent\\(actor, \\w+\\)\\) `
+      + `and \\(knows\\(actor, ${t}_wood_seen\\) or been\\(actor, ${t}_wood_edge\\)\\) once`))]);
     expect(text).toMatch(new RegExp(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`));
     for (const line of topic(/_rivals_asked /)) {
       expect(line).toMatch(/when \(knows\(actor, \w+_named\) or knows\(actor, \w+_rivals_out\)\)/);
@@ -55,7 +57,9 @@ describe('Choice › A question asked on grounds', () => {
     for (const line of topic(/_wall with /)) {
       expect(line).toMatch(/when knows\(actor, \w+_named\) and been\(actor, \w+\) and/);
     }
-    expect(topic(/_saying with /).every(l => /when knows\(actor, \w+_named\)/.test(l))).toBe(true);
+    // Asked of whoever keeps the house, after their own matter.
+    const named = /when (toldMatter\(\w+, actor\) and )?knows\(actor, \w+_named\)/;
+    expect(topic(/_saying with /).filter(l => !named.test(l))).toEqual([]);
   });
   // Known before the life began, from what the company brings (the brothers' letter, the dead man's map, a sister's
   // letter): said so, as anything found in a source is.
