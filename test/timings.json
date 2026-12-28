@@ -3086,6 +3086,6 @@
     "test/small/messengers.test.ts": 2300,
     "test/college.test.ts": 5500,
     "test/small/errand-held.test.ts": 3000,
-    "test/small/quiet-people-why.test.ts": 0
+    "test/small/quiet-people-why.test.ts": 2160
   }
 }
