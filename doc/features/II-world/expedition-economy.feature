@@ -384,9 +384,27 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   @OR-13285 @P2 @requirement
   Scenario: To leave somebody costs nothing
     Wanted: Whoever has said what they had to say is left by doing anything else on the page, their place's rows shown
-      under their last words; to take leave stays a row only where leaving is itself an answer. Acceptance: no press of
-      a reader's walk only ends a talk
-    Status: open (28 Dec): 38 of 762 commands took leave of somebody, and 44 began a talk
+      under their last words; to take leave stays a row only where leaving is itself an answer. Acceptance: a talk with
+      nothing left in it is over with its last word, and any act that is not theirs is one that ends it
+    Spec: test/small/talk-over.test.ts
+    In: a talk is over
+    Test: with anything done that is not hers, and not with what is refused
+    Status: closed (28 Dec, loop-talk-1229): 38 of 762 commands had taken leave of somebody. The world drops the talk
+      with the act that ended it (TalkOver), so a replay, a terminal and the page agree, and the act says whose talk it
+      was (CampaignEvent.parted). "Take your leave" is a row only where they wait on an answer; elsewhere "Leave it
+      there…" gives the place's rows and does nothing. On 17 blind plays replayed, 96 of 1,211 commands only left
+      somebody before, and 71 of 1,212 after; pages turned within a talk went from 34 to 39, rumours heard from 26 to
+      29, and the aims held at the end stayed 68. The press that is left is OR-13178
+    When: M22-beta, World
+
+  @OR-13178 @P2 @requirement
+  Scenario: A talk with more in it is left without a press that only leaves it
+    Wanted: Split from OR-13285. A company that has had what it came for, and leaves somebody with more to say, presses
+      "Leave it there…" and then what it came to do. The four rows are the talk's own, so the place's rows wait a press
+      away, but for the one way on where the page has a row to spare. The owner's × at the upper right of a talk
+      (OR-9744) takes the row's place and not its press; what would save the press is the place's rows beside the talk.
+      Acceptance: no press of a reader's walk only ends a talk
+    Status: open (28 Dec)
     When: M22-beta, World
 
   @OR-13286 @P1 @defect
