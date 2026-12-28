@@ -156,7 +156,7 @@ export class AimMeanwhile {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim), over = known && hands !== 'asked' ? `${said} ${known.said}` : said;
-    return known && (this.lying(aim) ? this.stays(told, over) : this.sent(aim, told, known.step, over));
+    return known && this.sent(aim, told, known.step, over);
   }
   // What lies here to be had comes before work elsewhere, or going to whoever would come: a life in the gallery of a
   // barrow's halls had been led out to ask a question in the town, over a burst coffer's coins at its feet, and came
