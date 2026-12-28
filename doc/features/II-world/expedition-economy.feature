@@ -547,6 +547,27 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: open (28 Dec): the four other settlements are villages and hamlets of 11 to 18 people
     When: M22-beta, World
 
+  @OR-13307 @P2 @defect
+  Scenario: Whoever hears of a deed is found by who they are, never by how their id is spelled
+    Wanted: What a work's end is told to (RegionHomecoming) is the teller when their id begins with the town's, else the
+      keeper; and where they stand is read by cutting their id at its last underscore. With the town moved to the next
+      settlement a teller of the village, or of either, is taken for a stranger. Acceptance: a buyer at the village's
+      gate, an innkeeper of the town and a story whose contact has moved each hear their own report, by a way the page
+      leads | the review of 28 December (asks/2026-12-28-first-expedition-and-the-second.md)
+    How: src/world/region-homecoming.ts (work, standing); the writer of the settlement knows its people by role already
+    Status: open (28 Dec): read in the source, not yet seen in play
+    When: M22-beta, World
+
+  @OR-13308 @P1 @requirement
+  Scenario: The advice to turn back is one promise, from the row to what comes after it
+    Wanted: Hurt, on an aim, before a band beyond it: the way back is the lit row; what is pressed is what is done and
+      what its receipt says; and the aim is still there, and said plainly, once the company is mended. A companion seen
+      to recover may change the advice; a thing nobody knows never does. Acceptance: one spec of the whole sequence,
+      with both changes | the review of 28 December
+    How: with OR-13282's first case; test/small/one-recourse holds the same of help sought against a stronger band
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
   @OR-13294 @P2 @requirement
   Scenario: A plot of land can be bought in the village, and a house put up on it
     Wanted: The plot is offered in the village by somebody whose it is, with its price; a house is put up on it by the rules
