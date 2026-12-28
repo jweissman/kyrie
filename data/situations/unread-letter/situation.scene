@@ -7,7 +7,7 @@ rules: core, bonds
 bound:
   home: the room, a place
   green: the green, a place
-  asker: somebody who goes with you
+  asker: somebody who goes with you, never lettered
 flags: told, calves, over
 ---
 // Two years in a coat, because asking anybody to read it was to say that one could not.

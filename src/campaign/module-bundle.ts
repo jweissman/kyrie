@@ -42,8 +42,9 @@ export interface BundleRequest {
   stagedBy?: string;
   // The query of that module's that brings it into the world, where it is not there from the start (AwaitedStagings).
   // found: the roles its staging leaves to be found as it comes in, its place first where that is one, each with the
-  // type it must be; filled: once it comes, who or what each is (FoundRoles).
-  awaits?: string; found?: Record<string, string>; filled?: Record<string, string>;
+  // type it must be; meets: the conditions its situation puts on them, by its roles' names; filled: once it comes, who
+  // or what each is (FoundRoles).
+  awaits?: string; found?: Record<string, string>; meets?: string[]; filled?: Record<string, string>;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
   // whole: the whole of which the module it is under is the head (AdventureHeads), compiled as itself, with no

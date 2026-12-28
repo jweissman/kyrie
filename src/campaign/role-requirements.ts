@@ -14,6 +14,10 @@ export class RoleRequirements {
         conditions: (spec.conditions ?? []).map(text => this.predicate(ModuleParser.predicate(text), imports)) };
     });
   }
+  // Whether a world has every one of them so, of what each role is bound to.
+  static met(world: World, conditions: readonly string[], imports: Record<string, string>): boolean {
+    return conditions.every(text => world.test(this.predicate(ModuleParser.predicate(text), imports)));
+  }
   private static value(value: Value, imports: Record<string, string>): Value {
     return ModuleWriter.calls(value, c => ({ ...c, args: c.args.map(id => imports[id] ?? id) }));
   }
