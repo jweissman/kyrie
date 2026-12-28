@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { ContestedOpening, Keepers, Processes } from '../process';
 import type { Continuance } from './aim-answer';
@@ -121,12 +121,11 @@ export class WayPast {
   // somebody there would have it so, who is there still, and the aim followed is not about it: no reason, then, to put
   // off the way out (OR-13190).
   private static turned(campaign: CampaignView, here: string): string | undefined {
-    const { world, playerActor } = campaign, { byId } = EntityIndex.of(campaign.module.entities);
-    const site = SiteOutsides.siteOf(byId, here), on = site && SiteRest.way({ campaign }, here, site);
-    if (!on || !playerActor || !world.relates('sentBack')) { return undefined; }
-    const aim = Undertakings.followed(campaign), about = aim && Processes.of(campaign, aim).about;
-    return on.some(p => !about?.has(p) && Keepers.bands(campaign, p).some(g => !about?.has(g)
-      && !Knowing.tolerates(campaign, g) && world.test(ModuleWriter.call('sentBack', playerActor, g)))) ? on[0] : undefined;
+    const { byId } = EntityIndex.of(campaign.module.entities), site = SiteOutsides.siteOf(byId, here);
+    const on = site ? SiteRest.way({ campaign }, here, site) : undefined, aim = Undertakings.followed(campaign);
+    const about = aim && Processes.of(campaign, aim).about;
+    return on?.some(p => !about?.has(p) && Keepers.turning(campaign, p).some(g => !about?.has(g)
+      && !Knowing.tolerates(campaign, g))) ? on[0] : undefined;
   }
   // Such a band where a way from here goes, for the mark its row bears wherever it is drawn, the only way or not: by
   // name where they were seen there ("The goblins are").
