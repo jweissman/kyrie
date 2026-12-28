@@ -921,3 +921,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: closed (27 Dec, cold13-1227): a page's name has a quarter of a letter between its lines, taken from the room
       round it, so that a name of one line stands where it did
     When: M22-beta, Game
+
+  Scenario: ends a likeness where the box of words begins, at a desk, and at the screen's side on a phone
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: ends a likeness where the box of words begins, at a desk, and at the screen's side on a phone
