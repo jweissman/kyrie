@@ -99,6 +99,17 @@ describe('a check tried once', () => {
       .flatMap(l => Object.values(l.levels).map(v => v.rows))].flat();
     expect(all.find(r => r.label.startsWith('Pay Hild'))).toMatchObject({ costs: 2, spends: 60 });
   });
+  // Half an hour is said too, and of an act of a story's own that cannot fail (OR-13181: a stove stoked and cabinets
+  // gone through, half an hour each, and neither row said it); never of ten minutes.
+  it('says on its row the half hour an act of a story takes, whatever comes of it', async () => {
+    const act = (id: string, minutes: number) => `
+      Action ${id}(actor: group, site: place) "Stoke the ${id}" { Requires able(actor) and at(actor, site).
+        Time ${minutes} minutes. Result "It roars.". }`;
+    const t = await Tiny.start(yard(false).replace(/}\s*$/, `}${act('stove', 30)}${act('grate', 10)}`),
+      { party, horizon: [] });
+    const spends = (name: string) => PlayerView.choices(t.campaign).find(r => r.choice.name === name)!.choice.spends;
+    expect([spends('Stoke the stove'), spends('Stoke the grate')]).toEqual([30, undefined]);
+  });
   // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
   it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {
     const t = await Tiny.start(yard(true).replace(/}\s*$/, `}
