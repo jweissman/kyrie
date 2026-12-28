@@ -12,7 +12,7 @@ export interface Playing { beat: Beat; seen: CombatScreen }
 // drawn without a window. Nothing changes its colour (DR-035).
 export class FightPlay {
   // A beat's length: shorter where many are to be shown (a fight fought on for some rounds), never so short as to be
-  // unread, the whole of them within a few seconds.
+  // unread, the whole of them within a few seconds. A fight that plays itself says its own (CombatScreen.watched).
   static readonly ms = { beat: 520, least: 180, whole: 3600 };
   static lasts(beats: number): number {
     return Math.max(FightPlay.ms.least, Math.min(FightPlay.ms.beat, FightPlay.ms.whole / Math.max(1, beats)));
@@ -25,7 +25,7 @@ export class FightPlay {
   static use(combat: CombatScreen, since?: FightSeen): Playing | undefined {
     const [, redraw] = useState(0), last = combat.exchanges.at(-1)?.n ?? -1;
     const all = FightPlay.still() ? [] : RoundBeats.of(combat, since);
-    const beat = all.find(b => b.n > (FightPlay.shown.get(since!) ?? -1)), ms = FightPlay.lasts(all.length);
+    const beat = all.find(b => b.n > (FightPlay.shown.get(since!) ?? -1)), ms = combat.watched?.beat ?? FightPlay.lasts(all.length);
     useEffect(() => {
       if (!beat || !since) { return undefined; }
       const on = (n: number) => { FightPlay.shown.set(since, n); redraw(x => x + 1); };
@@ -37,6 +37,13 @@ export class FightPlay {
       };
     }, [since, beat?.n, last]);
     return beat && { beat, seen: RoundBeats.at(combat, beat) };
+  }
+  // What of a fight that plays itself is one page to the hand and the keys (PressGuard, ZxScreen's lit row): its showing
+  // and its rows, whichever blow is being told. A press on Pause spanning a blow had been taken for one made on the
+  // page before, and the row the keys were on was let go at every blow. None, for any other fight.
+  static page(combat: CombatScreen | undefined): string | undefined {
+    const w = combat?.watched;
+    return w && !combat.outcome ? `watched:${w.showing}:${w.rows.map(r => r.id + r.label).join()}` : undefined;
   }
   // How one is drawn in a beat: leaning to the blow, struck by it, struck hard. Told apart from the beat before, so that
   // one struck twice running starts twice.

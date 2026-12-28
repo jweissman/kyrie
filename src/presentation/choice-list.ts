@@ -387,6 +387,7 @@ export class ChoiceList {
   static combat(c: CombatScreen): Section[] {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
+    if (c.watched) { return [{ id: 'clock', title: '', tone: 'ability', glyph: '▶', choices: c.watched.rows }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
     const risen = FightStakes.risen(c.abilities);
     const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', hurt: 'Get away', abilities: 'Abilities', spells: 'Spells',

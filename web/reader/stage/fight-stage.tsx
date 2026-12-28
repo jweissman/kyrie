@@ -26,11 +26,11 @@ import { Glyphs } from '../creation/glyphs';
 // stays: the last blows, how it ended and what it was worth, and how each side stands, until the player goes on.
 export class FightStage {
   // The fight at its threshold (OR-10899), until it is engaged or one of the company acts; then its page, come across
-  // from the right where it was engaged.
+  // from the right where it was engaged. One that plays itself has no threshold, and tells how it opened in its log.
   static View({ app }: { app: ReaderApp }) {
-    const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens;
+    const [engaged, engage] = useState(false), opens = FightMoves.hand(app).opens, fight = app.state.frame?.combat;
     return opens && !engaged ? <FightAtThreshold.View app={app} opens={opens} engage={() => { engage(true); }} />
-      : <FightStage.Fought app={app} across={engaged || !!app.state.frame?.combat?.time} />;
+      : <FightStage.Fought app={app} across={engaged || !!fight?.time && !fight.watched} />;
   }
   // The acts and the sides each say when more of them lies below (see Scrolled).
   static Fought({ app, across }: { app: ReaderApp; across: boolean }) {

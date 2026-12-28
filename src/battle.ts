@@ -39,7 +39,7 @@ export class Battle {
   // the way it came for certain (PT-10). Rounds begun, and how often the company has tried to run and been held.
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
-  private readonly moment?: Moment; private readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
+  private readonly moment?: Moment; readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
   private rounds = 0; private held = 0;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
