@@ -182,3 +182,24 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Status: closed (27 Dec, cold14-1228): its time is a minute. Ten minutes is still said on
       no row: what a try costs is OR-8144's
     When: M22-beta, World
+
+  @OR-13060 @P3 @defect
+  Scenario: No room of a deep is called as the middle of a town is
+    Wanted: "The landing", three levels under the ground, had beside it "To the landing at Streamvillage" |
+      impatient-presser-v3-9, P74, 28 December
+    Spec: test/small/deep-names.test.ts
+    In: a deep's rooms
+    Test: are none of them called as the heart of a town is, less the town's name
+    Status: closed (28 Dec, goldstops-1229): the cistern landing, and in the singing hall the lower landing
+    When: M22-beta, World
+
+  @OR-13061 @P2 @defect
+  Scenario: The water of a drowned level is told as one height by the place beside it and by the way in
+    Wanted: "The water has gone down … and it is still going", and three minutes later "Black water fills the cistern
+      to the top of the steps" | impatient-presser-v3-9, P73 to P76, 28 December
+    Spec: test/small/way-under-water.test.ts
+    In: a drowned level, going down
+    Test: is told as one height by the place and by the way in
+    Status: closed (28 Dec, goldstops-1229): the way is shut in words of its own once the water is on its way down:
+      "The water still stands deep between the pillars, and there is no way through yet."
+    When: M22-beta, World

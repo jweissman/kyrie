@@ -1377,3 +1377,14 @@ Feature: Start-up and loading
     Wanted: The time from the address to the studio's mark is not measured on Pages (OR-2083's remainder) | OR-2083
     Status: open (29 Nov): acceptance: a measure of the first frame with the mark on the deployed page, written here
     When: M22-beta, Instruments
+
+  @OR-13058 @P3 @defect
+  Scenario: The end of a life names the stones that stay in the country begun again
+    Wanted: "… and remembers you", and in the next life Emeny Crane said "A new face", as she should |
+      impatient-presser-v3-9, P84 and P97, 28 December
+    Spec: test/small/ending-page.test.ts
+    In: the end of a life
+    Test: says what the country begun again has of the life lost, and over whom
+    Status: closed (28 Dec, goldstops-1229): "… as it was on its first day, but for stones heaped where Leofric lies";
+      and the stones are over the one who plays, no more over somebody of the country who is alive in it again
+    When: M22-beta, Game

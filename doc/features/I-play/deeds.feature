@@ -19,3 +19,13 @@ Feature: Undertakings done that become Deeds, with their skills, perks, recognit
     How: acceptance: a deed asserted as a fact when earned; one legend held by a fragment that has done its deed, its
       change seen in play
     When: M23, Game
+
+  @OR-13057 @P3 @defect
+  Scenario: The account of a life says how many fights it won
+    Wanted: "You have won your first fight." was the account of a life that won three | impatient-presser-v3-9, P84,
+      28 December; OR-12808 before it had "You have won a fight"
+    Spec: test/small/deeds.test.ts
+    In: deeds
+    Test: are earned by thresholds of what is done, each said once, none for a fresh company
+    Status: closed (28 Dec, goldstops-1229): "You have won three fights."
+    When: M22-beta, Game

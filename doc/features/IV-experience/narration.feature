@@ -1078,3 +1078,35 @@ Feature: Narration
       act's words and no more, and a goer is told by their name alone, whichever of their describing lines holds; the
       adventures' and the towns' own goings were read, and each act that sends somebody off says so
     When: M22-beta, Game
+
+  @OR-13054 @P2 @defect
+  Scenario: An act's result is told, and not only the manner of it
+    Wanted: "Unsay the glyph" with eels at hand was told as "Emeny Crane reads the worn letters slowly, a finger on
+      each line. They hold together.", and not that the glyph was made safe | impatient-presser-v3-9, P28 and P70, 28
+      December
+    Spec: test/small/told-budget.test.ts
+    In: what a turn tells
+    Test: keeps a sentence for the act's own words after how it was done, whatever else is told
+    Status: closed (28 Dec, goldstops-1229): of three sentences one is kept for the act's own words (ToldLines.said)
+    When: M22-beta, Game
+
+  @OR-13056 @P2 @defect
+  Scenario: The call of somebody who gives the company an aim is told, whatever the way in was
+    Wanted: "Get Wilkin Pike up, and bring him out" stood among the aims of a player who had read only "Wilkin Pike, a
+      delver, is here": his call was held behind the snake slipped past on the way in | impatient-presser-v3-9, P32 and
+      P70, 28 December
+    Spec: test/small/arrival-keeps-consequences.test.ts
+    Test: tells the call that offers an aim before the signs seen on the way in
+    Status: closed (28 Dec, goldstops-1229): the words that offer an aim are never held for a look
+      (SceneBudget.arriving)
+    When: M22-beta, Game
+
+  @OR-13059 @P3 @defect
+  Scenario: A journey stopped by a warning says that it was warned off
+    Wanted: "You stopped short of the doorway." stood by itself, and the eels' warning under it was not read as the
+      reason | impatient-presser-v3-9, P117 to P119, 28 December
+    Spec: test/small/warned-in-other-words.test.ts
+    In: a band that warns the company
+    Test: is not told twice where a journey is really stopped by it
+    Status: closed (28 Dec, goldstops-1229): "You stopped short of the doorway, warned off.", and then the warning
+    When: M22-beta, Game
