@@ -620,6 +620,19 @@ Feature: Aims and the gold thread
     In: the aim followed and its next step
     Test: is never a room that would only bring about what is done already
 
+  @OR-13179 @P1 @defect
+  Scenario: At the door of a wood or a ruin, the gold goes to whoever the aim is toward
+    Wanted: An aim to ask somebody for something, who is known to be in a house beside the green, leads to that house from
+      the green. In the village it had led into the woods, since old stones may be seen there and to know of them ends
+      the aim, and at the wood's edge back to the house. Acceptance: outside a site, what the site could teach is no step
+      while whoever the aim is toward is known to be elsewhere
+    Spec: test/small/aim-lead.test.ts
+    In: the aim followed and its next step
+    Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much
+    Status: closed (28 Dec, village-along): two of the site's eight reading lives had gone up to the woods and back between
+      being hired with and the healer they had resolved to ask. The origin's own fact now says where the healer is
+    When: M22-beta, Game
+
   @OR-11001 @P1 @defect
   Scenario: The one way home past a band the company could not beat is led still, and says who is there
     Wanted: A hurt company deep in a site, whose only way home, or to a light, passes a band it reckons could end the
