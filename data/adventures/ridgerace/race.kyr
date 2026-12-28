@@ -47,27 +47,27 @@ Module ridgerace "The Ridge Race" {
     Otherwise "He does not hear you. You say it again, and he does not hear that either, and the minutes go by on the roofs like pigeons.".
   }
   Observe fenn_near within ridge as sign when running(party) and not raceWon(party) and not fennWon(party) and watch(clock) >= fennAt(onSlopeMark) - 3 "Ahead, on the Minster leads, a big figure in a tiler's apron is going up the spire as if it were stairs.".
-  Topic wish_pip with wickes "Ask that any child of Thackrow who can climb may run the Ridge" when raceWon(party) and at(wickes, cock_top) once {
+  Topic wish_pip with wickes "Ask that any child of Thackrow who can climb may run the Ridge" when raceWon(party) and not wished() and at(wickes, cock_top) once {
     Grave "The Wish is asked once, and the town has never said no.".
     Says "Mother Wickes spits out an apple pip, and for once she has nothing to say about it. 'The town has been asked,' she says at last. 'I shall tell it. You will want to peer down for the answer.'".
     On discuss { Assert wishPip(actor). }
   }
-  Topic wish_purse with wickes "Take the purse the Race keeps: forty crowns" when raceWon(party) and at(wickes, cock_top) once {
+  Topic wish_purse with wickes "Take the purse the Race keeps: forty crowns" when raceWon(party) and not wished() and at(wickes, cock_top) once {
     Grave "The Wish is asked once.".
     Says "'Forty,' says Mother Wickes. 'Sensible. The town will be relieved.' She counts it into your hands out of a sock.".
     On discuss { Increase quantity(actor, gold) by 40. Assert wishPurse(actor). }
   }
-  Topic wish_door with wickes "Ask that the town go to Dorcas Hollin's door, and ask her leave to run the Ridge through her house" when raceWon(party) and at(wickes, cock_top) and not hollinOpen(party) once {
+  Topic wish_door with wickes "Ask that the town go to Dorcas Hollin's door, and ask her leave to run the Ridge through her house" when raceWon(party) and not wished() and at(wickes, cock_top) and not hollinOpen(party) once {
     Grave "The Wish is asked once.".
     Says "Mother Wickes puts down her apple. 'Forty Races I have waited for a runner to ask that,' she says. 'Fenn will carry the chair.'".
     On discuss { Assert wishDoor(actor). Assert state(shutter, open). }
   }
-  Topic wish_fenn with wickes "Give the Wish to Fenn Peverel, for crossing the Gap" when raceWon(party) and at(wickes, cock_top) and fennHelped(party) once {
+  Topic wish_fenn with wickes "Give the Wish to Fenn Peverel, for crossing the Gap" when raceWon(party) and not wished() and at(wickes, cock_top) and fennHelped(party) once {
     Grave "The Wish is asked once, and not by you.".
     Says "Mother Wickes looks at you for some time. 'It has never been done,' she says. 'It is not forbidden. Nobody thought of it.' She leans over the rail and whistles down the spire, a note like a kettle.".
     On discuss { Assert wishFenn(actor). Assert state(shutter, open). }
   }
-  Topic wish_cup with wickes "Ask for nothing, and let the Cup go round the roofs" when raceWon(party) and at(wickes, cock_top) once {
+  Topic wish_cup with wickes "Ask for nothing, and let the Cup go round the roofs" when raceWon(party) and not wished() and at(wickes, cock_top) once {
     Grave "The Wish is asked once.".
     Says "'Nothing,' says Mother Wickes, and for a moment the old face is entirely blank. Then it creases. 'Nobody has asked for nothing since the sappers. Hold the rail.'".
     On discuss { Assert wishCup(actor). }

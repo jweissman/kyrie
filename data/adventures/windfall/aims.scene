@@ -1,0 +1,38 @@
+---
+id: windfall
+title: Windfall
+---
+// The orchard that walks, from the drift of apples on the road to the fourth morning: whose the axes are, why it walks,
+// the pear it is walking to, and the wheel at the sea-gate that washes its roots. Either of the last two stops it. The
+// causeway is dry for five hours, morning and evening, so there is a wait on each side of the wheel.
+
+## Glossary
+the orchard stands: not burning(party)
+the writ is read: knows(party, writ_known)
+the salt is known: knows(party, salt_known)
+the pear is seen: knows(party, pear_seen)
+the pear is explained: knows(party, kin_known) and knows(party, nance_known)
+the graft is known: knows(party, graft_known)
+the orchard is grafted: grafted(party)
+the gate is known: knows(party, gate_known)
+the way is known: knows(party, firm_way_known)
+the wheel is turned: flushed(party)
+the company is at the gate: within(party, seagate)
+---
+## Aims
+orchard_ask: Ask in Hythe where the orchard has gone. Its apples lie all down the road.; when been(party, road) and the orchard stands; until the writ is read; toward harrowby by taproom
+orchard_why: Ask the last grafter why the orchard walks. It is to be felled on the third night, unless somebody finds a reason against it.; when the writ is read and the orchard stands; until the salt is known; toward tamsin by lane
+orchard_lean: See what the orchard leans toward. Its trees all lean one way, to the churchyard at Hythe.; when the salt is known and the orchard stands; until the pear is seen; toward yard
+orchard_pear: Ask Tamsin about the pear in the churchyard.; when the salt is known and the pear is seen and the orchard stands; until the pear is explained; toward tamsin
+orchard_settle: Ask Tamsin what would settle the orchard.; when the pear is explained and the orchard stands; until the graft is known; toward tamsin
+orchard_tell: Tell Ellery that the orchard wants his pear.; when the graft is known and the orchard stands; until elleryTold(party); toward ellery
+orchard_cut: Ask Ellery for a cutting of Nance's pear.; when the graft is known and elleryTold(party) and the orchard stands; until scionGiven(party); toward ellery
+orchard_graft: Graft the cutting onto the Mother Tree.; when scionGiven(party) and the orchard stands; until the orchard is grafted; toward the Wardens' Orchard
+orchard_stop: Ask Tamsin about the salt in the roots. The orchard stands, and is drinking it still.; when the salt is known and the orchard is grafted; until the gate is known; toward tamsin
+orchard_bar: Ask Tamsin for the bar that turns the wheel.; when the gate is known and the orchard is grafted and not the wheel is turned; until holding(party, wf_bar); toward tamsin
+orchard_way: Ask Hobin Lunt for the safe way over the Gault.; when the gate is known and the orchard is grafted and holding(party, wf_bar) and not the wheel is turned; until the way is known; toward hobin
+orchard_ebb: Wait for the tide to leave the causeway.; when the orchard is grafted and holding(party, wf_bar) and the way is known and not ebb() and not the wheel is turned and not the company is at the gate; until ebb(); toward party
+orchard_wheel: Turn the wheel at the old sea-gate, before the tide comes back.; when the orchard is grafted and holding(party, wf_bar) and the way is known and ebb(); until the wheel is turned; toward sluice_house
+orchard_tide: Wait at the sea-gate for the next ebb. The tide is over the causeway.; when the wheel is turned and the company is at the gate and not ebb(); until ebb(); toward party
+orchard_back: Go back over the causeway to Hythe, while it is dry.; when the wheel is turned and the company is at the gate and ebb(); until not within(party, seagate); toward commons
+orchard_dawn: Stay in Hythe until the fourth morning.; when the wheel is turned and the orchard is grafted and not the company is at the gate; until dawn4(); toward party

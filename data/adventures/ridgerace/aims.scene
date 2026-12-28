@@ -1,0 +1,38 @@
+---
+id: ridgerace
+title: The Ridge Race
+---
+// The Race, from the roofs seen from the road to the Wish. The day before it is for the one house on the course that
+// the Ridge goes round, and for the man who goes round the Gap; the morning of it is the gable's, whatever is left.
+
+## Glossary
+the Race is to come: not raceOn(party)
+the day before the Race is left: not raceOn(party) and not hollinOpen(party) and watch(clock) < 150
+the law is known: knows(party, ridge_law)
+your name is down: entered(party)
+Fenn is heard of: knows(party, fenn_known)
+the shutter is seen: knows(party, window_known)
+Abel is heard of: knows(party, abel_known)
+Dorcas would be asked: hollinWants(party)
+Fenn has said why: fennOpened(party)
+the door is open: hollinOpen(party)
+the leads are next: not hollinOpen(party) or at(party, attic) or at(party, minster_leads) or at(party, cock_top)
+it is the morning of the Race: watch(clock) >= 150
+---
+## Aims
+ridge_ask: Ask the flag-keeper about the Ridge Race. All Thackrow is up on its roofs.; when been(party, road) and the Race is to come; until the law is known; toward wickes by market
+ridge_name: Give your name for the Race. Whoever touches the cock on the spire has a Wish of the town.; when the law is known and the Race is to come; until your name is down; toward wickes
+ridge_pip: Ask Pip Pickett who is favoured to win.; when your name is down and the day before the Race is left; until Fenn is heard of; toward pip
+ridge_walk: Walk the course today, as far as the Gap.; when your name is down and Fenn is heard of and the day before the Race is left; until the shutter is seen; toward bee_terrace by tithe_gable
+ridge_house: Ask whose house has the grey shutter. The runners' chalk marks go round it.; when your name is down and Fenn is heard of and the shutter is seen and the day before the Race is left; until Abel is heard of; toward wickes
+ridge_widow: Ask Dorcas Hollin about her shutter.; when your name is down and Fenn is heard of and Abel is heard of and the day before the Race is left; until hollinWants(party); toward dorcas by kitchen
+ridge_fenn: Ask Fenn why he goes round the Gap.; when your name is down and Fenn is heard of and Dorcas would be asked and the day before the Race is left; until Fenn has said why; toward fenn by taproom
+ridge_hat: Ask Fenn to come to Dorcas Hollin's door.; when your name is down and Dorcas would be asked and Fenn has said why and the day before the Race is left; until following(fenn, party); toward fenn
+ridge_door: Bring Fenn in at Dorcas Hollin's door.; when your name is down and Fenn has said why and following(fenn, party) and the Race is to come; until the door is open; toward dorcas
+ridge_night: Rest until morning. The flag falls at noon tomorrow.; when your name is down and the door is open and the Race is to come and not it is the morning of the Race; until it is the morning of the Race; toward party
+ridge_gable: Be at the barn gable before noon, for the flag. A runner late is not in the Race.; when your name is down and the Race is to come and it is the morning of the Race; until at(party, tithe_gable); toward tithe_gable
+ridge_flag: Wait on the gable for the flag.; when your name is down and the Race is to come and at(party, tithe_gable) and it is the morning of the Race; until raceOn(party); toward party
+ridge_slope: Get across the tanners' slope. The other runners are going round.; when running(party) and state(slope_block, choked); until state(slope_block, clear); toward tanners_slope
+ridge_through: Go through Dorcas Hollin's house. Its dormers are open to the Ridge again.; when running(party) and state(slope_block, clear) and not the leads are next and not grounded(party) and not fennWon(party); until at(party, attic); toward Mistress Hollin's attic
+ridge_run: Touch the cock on the Minster's spire. Keep to the roofs, and be there before Fenn Peverel.; when running(party) and state(slope_block, clear) and the leads are next and not grounded(party) and not fennWon(party); until raceWon(party); toward cock_top by minster_leads
+ridge_wish: Ask the town for your Wish.; when raceWon(party); until wishPip(party) or wishDoor(party) or wishPurse(party) or wishFenn(party) or wishCup(party); toward wickes

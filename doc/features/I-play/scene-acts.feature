@@ -339,3 +339,14 @@ Feature: Acts offered in a scene
     Status: closed (28 Dec, cold15-1229): "Let Naivara bind your wounds", "Bind Hilary Ellery's wounds, by Naivara"
       (Tending.said): whose they are is no longer said before a colon, which a narrow row leaves out
     When: M22-beta, Game
+
+  @OR-13210 @P2 @defect
+  Scenario: An aim to have a thing in hand is led to whoever sells it, and to the buying
+    Wanted: told to buy a rope of Bartle Moult, in his own rope-walk, the page said "Nothing here bears on your aim now"
+      and led off across the moor: only what somebody else wants kept for them was led to a shop | aims-1229, 28 December
+    Spec: test/small/fever-shop.test.ts
+    In: the fever's gold, with herbs sold in the town
+    Test: goes to the shop for what the company is to have in hand, and buys it
+    Status: closed (28 Dec, aims-1229): what an aim waits on the company holding is among its supplies
+      (ProcessSupplies.kinds)
+    When: M22-beta, Game

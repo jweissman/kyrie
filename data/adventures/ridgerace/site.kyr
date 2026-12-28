@@ -36,7 +36,7 @@ Module ridgerace "The Ridge Race" {
   Relation raceOn(group). Relation running(group). Relation entered(group). Relation grounded(group).
   Relation raceWon(group). Relation fennWon(group). Relation hollinOpen(group). Relation hollinWants(group).
   Relation forced(group). Relation fennStarted(group). Relation fennHelped(group). Relation wishFenn(group). Relation fennOpened(group). Relation pipTold(group). Relation cakeTaken(group).
-  Relation wishPip(group). Relation wishPurse(group). Relation wishDoor(group). Relation wishCup(group).
+  Relation wishPip(group). Relation wishPurse(group). Relation wishDoor(group). Relation wishCup(group). Query wished() means wishPip(party) or wishPurse(party) or wishDoor(party) or wishFenn(party) or wishCup(party).
   Measure onSlope(entity). Measure fennAt(entity).
   // What stands on the slope this Race Day is drawn when the module is installed: a placed world draws it too.
   Initially Set onSlope(onSlopeMark) to (1d4).
