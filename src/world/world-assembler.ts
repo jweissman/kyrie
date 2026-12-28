@@ -27,7 +27,8 @@ import { Composition, type KitEntry } from './compose/composition';
 import { RegionHeld } from './region-held';
 import { Atlases } from './land/atlas';
 import { Histories } from './history/histories';
-import { WorldGrid } from './world-grid'; import { ReferenceSettlement } from './reference-settlement';
+import { WorldGrid } from './world-grid'; import { Village } from './village';
+import { ReferenceSettlement } from './reference-settlement';
 import { StrategicAtlas } from './strategic-atlas'; import { ScenarioWord } from './scenario-word';
 import { Livelihoods } from './livelihoods'; import type { LazyUnit } from '../campaign/pending-placements';
 import { RegionWorks } from './region-works'; import { AdventureHeads } from './adventure-heads';
@@ -261,9 +262,9 @@ export class WorldAssembler {
     { world?: string; taken?: string[]; clear?: boolean } = {}): Generator<void, Region> {
     const atlas = Atlases.make(RandomStreams.key(seed, 'world', 'land'), drawn.terrain,
       { tongue: PlaceNames.landTongue(drawn), taken: [drawn.name], ...StrategicAtlas.land(drawn) });
-    if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; }
+    if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; Village.seated(atlas); }
     yield;
-    const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed);
+    const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed, clear);
     yield;
     const history = Histories.make(RandomStreams.key(seed, 'world', 'history'), drawn.terrain, atlas,
       { world: RandomStreams.key(world, 'world', 'history'), taken, arts: StrategicAtlas.arts(drawn) });

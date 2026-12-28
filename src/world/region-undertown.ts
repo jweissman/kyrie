@@ -24,6 +24,7 @@ import { RegionRecruits } from './region-recruits';
 import { Draw } from './land/draw';
 import { Communities } from './community/community';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 import { RegionGates } from './region-gates';
 import { RegionWoods } from './region-woods';
 import { WoodsCounsel } from './deep/woods-counsel';
@@ -278,6 +279,8 @@ export class RegionUndertown {
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
       : this.vaulted(s, { w, site: site.name }),
+      // And the first way down to it, under the church of the village beside them (OR-13290).
+      ...wooded ? Village.crypt(region, s, { w, site: site.name }) : [],
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
       ...wooded && s.cell !== undefined ? [ModuleSource.asserted({ generator: 'mint',
