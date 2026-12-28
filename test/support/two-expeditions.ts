@@ -193,7 +193,7 @@ export class TwoExpeditions {
     await this.act('^(Talk to|Ask) '); await this.act('^Buy a torch'); await this.maybe('^Buy a torch');
     await this.to('green'); await this.to('taproom');
     await this.act('^(Talk to .*come along|.*: whether .* would come along)'); await this.act('to join the company');
-    await this.act('how things are'); await this.answered();
+    await this.act('who would come along$'); await this.answered();
     await this.act('what work there is');
     this.told.job = this.said();
     this.trip = 'one';
@@ -242,12 +242,8 @@ export class TwoExpeditions {
   async second(choice: Exclude<Choice, 'main'>): Promise<void> {
     await this.to('green'); await this.maybe('^Light a torch');
     this.trip = 'two';
-    const back = TwoExpeditions.P('ud_barrow_back_stone');
     const fights = async () => choice !== 'bless' && await this.maybe('^Attack ');
-    for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
-      if (await fights()) { await this.lit(); continue; }
-      await this.act('^(Down to|To) the back-stone'); await this.lit();
-    }
+    await this.again(fights);
     if (await fights()) { await this.lit(); }
     if (this.wiped()) { return; }
     await this.maybe('^Lever the jammed counterweight'); await this.lit();
@@ -267,13 +263,21 @@ export class TwoExpeditions {
     // Said as he is set down there, unasked (OR-12371).
     this.told.owed = this.told.home;
   }
+  // Down to the back-stone by the way chalked, and on again from wherever it is broken off: a band in the way fought, a
+  // waymark seen, a companion's favour come to its hour (OR-11135).
+  private async again(fights: () => Promise<boolean>): Promise<void> {
+    const back = TwoExpeditions.P('ud_barrow_back_stone');
+    for (let i = 0; i < 4 && this.at() !== back && !this.wiped(); i++) {
+      if (await fights()) { await this.lit(); continue; }
+      await this.act('^(Down to|To) the back-stone'); await this.lit();
+    }
+  }
   // The board's own second trip, for the census: the next job taken, gone down to, done and paid.
   async next(): Promise<void> {
     await this.act('what work there is');
     this.trip = 'two';
     await this.to('green'); await this.maybe('^Light a torch');
-    // Set out on again if it is broken off on the way, by a companion's favour come to its hour (OR-11135).
-    await this.act('^Down to the back-stone'); await this.maybe('^Down to the back-stone'); await this.lit();
+    await this.again(() => this.maybe('^Attack '));
     await this.maybe('^Search (here|the )'); await this.maybe('tally-stick'); await this.maybe('^Attack'); await this.lit();
     await this.act(`^Out to ${this.name('green')}`);
     this.trip = 'town3';
