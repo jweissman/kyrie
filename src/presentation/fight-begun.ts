@@ -34,10 +34,13 @@ export class FightBegun {
   }
   // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
   // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2); and
-  // so in the story's entry of it (OR-10531).
+  // so in the story's entry of it (OR-10531). Whichever stop each ends on: "The cantor comes at you." had stood over
+  // "The cantor comes at you!" (OR-12975).
   static once(seen: readonly string[]): string[] {
-    return [...new Set(seen)].filter((l, _, all) => !all.some(o => o !== l && o.includes(l)));
+    return [...new Set(seen)].filter((l, i, all) => !all.some((o, j) => o !== l && o.includes(this.bare(l))
+      && (this.bare(o) !== this.bare(l) || j > i)));
   }
+  private static bare(line: string): string { return line.replace(/[.!]$/, ''); }
   // The checks an act made before any fight of its own, each as its roll is told (CombatPresenter's check).
   static rolls(campaign: CampaignView, event: CampaignEvent): string[] {
     return this.worded(campaign, this.before(event).filter(e => e.type === 'check'));

@@ -21,6 +21,8 @@ export class AlikeLines {
     if (!m) { return line; }
     const [, kind, stem, end, rest] = m as unknown as [string, string, string, string, string];
     const verb = end === 'ies' ? `${stem}y` : end === 's' ? stem : `${stem}${end.slice(0, -2)}`;
-    return `The ${Counted.plural(kind)} ${verb} ${rest}`;
+    // And what is said of it in the line is of them: "The pseudodragons paw the ground, gathering itself to charge"
+    // (OR-12981).
+    return `The ${Counted.plural(kind)} ${verb} ${rest.replace(/\bitself\b/g, 'themselves').replace(/\bits\b/g, 'their')}`;
   }
 }

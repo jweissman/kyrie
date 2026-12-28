@@ -132,7 +132,10 @@ export class Glance {
   // under it with their name gone into "They" (OR-11699).
   static came(glance: View, travel: { to: string; arrived: boolean; stopped?: string; by?: string;
     legs: { place: string; at: string }[] }, leaf?: Pick<Leaf, 'situation' | 'changed' | 'exchange'>): View {
-    const last = travel.legs.at(-1), { to, stopped, by } = travel; if (!last) { return glance; }
+    const last = travel.legs.at(-1), { to, stopped, by } = travel;
+    // Stopped before its first leg, it says so: "Out to the landing", pressed where something lay in wait on the way,
+    // had drawn the same page again with no word, press after press (OR-12974).
+    if (!last) { return stopped ? { ...glance, came: `You do not set out for ${to}. ${stopped}.` } : glance; }
     const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
     const drawn = !!by && !!leaf?.exchange?.lines.some(l => l.source === by);
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);

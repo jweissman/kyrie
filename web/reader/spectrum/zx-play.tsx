@@ -176,7 +176,7 @@ export class ZxPlay {
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths }));
     const joins = subject.recruit && RecruitSaid.line(subject.name, subject.recruit, frame.screen.purse.coin);
-    const ware = subject.recruit && [RecruitSaid.fight(subject.recruit), RecruitSaid.knows(subject.recruit)].filter(Boolean).join('. ');
+    const ware = subject.recruit && RecruitSaid.under(subject.recruit);
     // Who they are, under their name, as the painted page has it (OR-11907).
     const lines = [...ZxPlay.lines('who', subject.note ? [Words.role(subject.note)] : []),
       ...ZxPlay.said(t.lines, ZxPlay.heard, frame.screen), ...ZxPlay.lines('line', [joins, ware].filter((l): l is string => !!l))];
