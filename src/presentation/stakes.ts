@@ -10,10 +10,8 @@ import { CompanySenses } from './company-senses';
 // had been fourth of four alike, and the bridge one of twelve ways (Mission 17, the place by salience).
 export class Stakes {
   static of(campaign: CampaignView): Set<string> {
-    const w = campaign.world, ids = CompanySenses.household(campaign);
-    for (const o of (campaign.module.objectives ?? []).filter(x => w.test(x.when))) {
-      for (const id of Processes.of(campaign, o).about) { ids.add(id); }
-    }
+    const ids = CompanySenses.household(campaign);
+    for (const held of Processes.held(campaign)) { for (const id of held.about) { ids.add(id); } }
     return ids;
   }
   // The places an aim names only as where something else it names stands: those holding another thing it names, or
