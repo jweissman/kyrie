@@ -1,4 +1,4 @@
-import type { MemberRow } from '../presentation/screen-types';
+import type { Act, MemberRow } from '../presentation/screen-types';
 import type { Bearing, CharacterSheet, DevelopmentOption, SkillRow } from '../presentation/character-sheet';
 import type { DoesRow } from '../presentation/does-rows';
 import { Words } from '../presentation/words';
@@ -70,6 +70,28 @@ export class SheetFacts {
     return h && { kind: 'heart', head: `${Words.upper(Words.article(h.name))} at heart.`,
       text: (h.line ?? '').replace(/^You can /, 'Can ') };
   }
+  // Each spell they could cast at their level that is not offered now (acts: what is), and why not: kept for a fight,
+  // nobody the better for it, or no slot left before a rest. A cleric made with three prayers by heart read "What
+  // Gytha can do now", two she had not been told of and none of the three (careful-reader-v3-15, P34; OR-13159).
+  static waiting({ sheet: s, acts }: Pick<MemberRow, 'sheet' | 'acts'>): string[] {
+    const levels = s?.spellcasting?.levels ?? [], offered = this.cast(acts);
+    const held = levels.length ? s!.does.filter(d => d.kind === 'spell' && !d.yet && !offered.has(d.id)) : [];
+    const most = Math.max(0, ...levels.filter(l => l.ready).map(l => l.level));
+    const left = held.filter(d => d.level! <= most), spent = held.filter(d => d.level! > most);
+    return [this.names(left.filter(d => !d.afield), 'and', n => `For a fight: ${n}.`),
+      this.names(left.filter(d => d.afield), 'or', n => `Nobody needs ${n} now.`),
+      this.names(spent, 'or', n => `No slot is left for ${n} until a rest.`)].flatMap(x => x ?? []);
+  }
+  private static cast(acts: readonly Act[]): Set<string> {
+    return new Set(acts.flatMap(a => [...a.binds?.technique ? [a.binds.technique] : [],
+      ...this.cast(a.children ?? [])]));
+  }
+  private static names(of: readonly DoesRow[], by: 'and' | 'or', said: (names: string) => string): string | undefined {
+    const most = of.length > this.named ? this.named - 1 : of.length, more = of.length - most;
+    const names = [...of.slice(0, most).map(d => d.name), ...more ? [`${more} others`] : []];
+    return names.length ? said(Words.listed(names, by)) : undefined;
+  }
+  private static readonly named = 6;
   // An act's figures, on the page of its rule, which says already what it does and what the die must show: what it
   // throws, its average, its own difficulty where it is not their spells' (dc), what it spends and has left, and what
   // it waits on.

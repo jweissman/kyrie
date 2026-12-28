@@ -8,6 +8,7 @@ import { Callings } from '../ports/callings';
 import { Fighting } from '../rules/fighting';
 import { Amounts } from '../rules/amounts';
 import { DailyUses } from '../rules/daily-uses';
+import { OutsideFight } from '../rules/outside-fight';
 import { Repertoire } from '../rules/repertoire';
 import { MechanicsText } from './mechanics-text';
 import { SpellLines } from './spell-lines';
@@ -24,6 +25,8 @@ export interface DoesRow {
   id: string; name: string; kind: 'blow' | 'cantrip' | 'spell' | 'ability';
   // A spell's level; a spell of a level the member cannot cast yet is `yet: true`, and no fight offers it.
   level?: number; yet?: boolean;
+  // One that can be cast outside a fight, on one of the company it would do good (OutsideFight).
+  afield?: true;
   // What it throws, specialised to the member ("1d8+2 slashing", "1d6 per caster level, to 5d6 fire"), and its
   // average where its dice have one; or, where it throws nothing, what it does in a few words ("wards you lightly").
   dice?: string; average?: number; does?: string;
@@ -82,6 +85,7 @@ export class DoesRows {
     const thrown = this.thrown(a, values), dc = this.dc(a, values), cost = MechanicsText.price(a);
     const left = level ? undefined : DailyUses.left(f, a);
     return { id: a.id, name: a.name, kind, ...level ? { level } : {}, ...level > most ? { yet: true } : {},
+      ...a.spell && OutsideFight.safe(a.id) ? { afield: true as const } : {},
       ...thrown ?? { does: this.short(SpellLines.of(a)) }, ...cost && kind === 'ability' ? { cost } : {},
       ...left !== undefined ? { left } : {}, ...dc !== undefined ? { dc } : {}, ...this.needs(a, f),
       from: f.abilitySources?.[a.id] ? 'gear' : a.spell ? a.spell.tradition === 'divine' ? 'sign' : 'book' : 'calling',

@@ -5,6 +5,7 @@ import { HeroPage } from './hero-page';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
 import { SheetApart } from './sheet-apart';
+import { SheetFacts } from './sheet-facts';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
 
@@ -110,15 +111,16 @@ export class SheetMenu {
   // What waits to be decided of them: a development to spend, a spell to prepare, what they can do now.
   private static deciding(m: MemberRow, sections: Section[]): Door[] {
     const spend = this.of(sections, 'development'), prepare = this.of(sections, 'prepare'), acts = this.of(sections, 'acts');
-    const left = m.development?.left ?? 1;
+    const left = m.development?.left ?? 1, waits = SheetFacts.waiting(m);
     return [...spend.length ? [{ id: 'spend', study: 'development' as const,
       label: left === 1 ? 'Spend a development' : `Spend ${left} developments`,
       tone: 'member' as const, about: 'Taken at once, and for good.', children: spend,
       ...m.made ? { says: [m.made, 'Taken at once, and for good.'] } : {} }] : [],
     ...prepare.length ? [{ id: 'prepare', study: 'abilities' as const, label: 'Prepare another spell',
       tone: 'spell' as const, children: prepare }] : [],
-    ...acts.length === 1 && !acts[0]!.children ? acts
-      : acts.length ? [{ id: 'acts', label: `What ${m.name} can do now`, tone: 'member' as const, children: acts }] : []];
+    ...acts.length === 1 && !acts[0]!.children && !waits.length ? acts
+      : acts.length ? [{ id: 'acts', label: `What ${m.name} can do now`, tone: 'member' as const,
+        says: waits, children: acts }] : []];
   }
   // What the first page leads to, in the order it is wanted: the first thing to decide, then what they carry; the rest
   // after.

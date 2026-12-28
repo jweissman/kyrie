@@ -3093,6 +3093,7 @@
     "test/small/broken-is-said-so.test.ts": 1020,
     "test/small/one-fled-one-fell.test.ts": 726,
     "test/small/light-fallen.test.ts": 1464,
-    "test/small/who-eats.test.ts": 1441
+    "test/small/who-eats.test.ts": 1441,
+    "test/small/prayers-one-account.test.ts": 2189
   }
 }
