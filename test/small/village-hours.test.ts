@@ -22,16 +22,19 @@ const hand = (id: string, name: string, hours: number, from: string) => {
     `Entity ${id}_told: fact "'${name}, on the green.'".`,
     ...group('for_hire', { id, at: 'v_green', comes: `${comes}`, goes: `${goes}` })];
 };
-const village = [`Place v_green "the green" is room outdoors. Place v_shop "the gate" is room outdoors.
+const village = (...more: string[]) => [`Place v_green "the green" is room outdoors. Place v_shop "the gate" is room outdoors.
   Place elsewhere "somewhere else" is room. Passage v_way "the way to the gate" is path between v_green and v_shop.
   Person v_merchant "Mabel" at v_shop { Role "the trader". Ancestry human. Peaceable. Pronouns she. }
   Company party "You" of 1 at v_green. Initially Set quantity(party, rations) to 9. Initially Set quantity(party, gold) to 5.`,
 ...hand('ann', 'Ann', 0, 'v_green'), ...hand('bet', 'Bet', 1, 'elsewhere'),
-...['hours', 'who', 'told'].flatMap(g => group(g)), 'Goal false.'].join('\n');
+...['hours', 'who', 'told', ...more].flatMap(g => group(g)), 'Goal false.'].join('\n');
 class Day {
   static async begun() {
-    return Tiny.start(village, { horizon: ['inhabitants', 'belongings', 'bonds', 'services', 'needs'] });
+    return Tiny.start(village(), { horizon: this.horizon });
   }
+  private static readonly horizon = ['inhabitants', 'belongings', 'bonds', 'services', 'needs'];
+  // With whoever is on the green calling to one who comes by alone.
+  static async called() { return Tiny.start(village('calls'), { horizon: [...this.horizon, 'roles'] }); }
   static hour(t: Tiny): number { return t.world.number({ kind: 'call', name: 'hour', args: ['clock'] }); }
   static at(t: Tiny, ...who: string[]): string[] {
     return who.map(w => t.world.one('at', `t__${w}`)?.replace('t__', '') ?? 'nowhere');
@@ -74,6 +77,18 @@ describe('the hours those for hire keep', () => {
     expect(await Day.until(t, 13)).toEqual([comes]);
     expect(t.world.test({ kind: 'call', name: 'travelsWith', args: ['t__ann', 'party'] })).toBe(true);
     expect(Day.at(t, 'ann')).toEqual(['nowhere']);
+  });
+  it('find one who comes by alone: somebody on the green calls to them, once in a life, and never to two', async () => {
+    const calls = "'By yourself?' says Ann, and looks past you down the road.", t = await Day.called();
+    await t.play('>t__v_shop', '>t__v_green');
+    expect(Day.told(t)).toEqual([calls]);
+    await t.play('>t__v_shop', '>t__v_green');
+    expect(Day.told(t)).toEqual([]);
+    expect((await Day.until(t, 13)).sort()).toEqual([goes, comes]);
+    const two = await Day.called();
+    await two.perform('recruit(party,t__ann,t__v_green)');
+    expect(Day.told(two)).not.toContain(calls);
+    expect(await Day.until(two, 13)).toEqual([comes]);
   });
   it('are known to whoever keeps a place, who says who is about now', async () => {
     const t = await Day.begun(), asked = async () => {

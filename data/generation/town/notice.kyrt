@@ -77,8 +77,11 @@
     Says "{below}".
   }
 --- company
-  // The Company: asked about, joined by a fee or by the shrine-keeper's word.
-  Topic {t}_co_ask with {keeper} "Ask {{keeper}} about {co}" when knows(actor, {t}_site_named) and rankIn(actor, {t}_co) == 0 and not {t}_co_told(actor) once {
+  // The Company: asked about, joined by a fee or by the shrine-keeper's word. It takes nobody alone who has not been
+  // below: a life's first coin is for somebody to go down with (DR-510: a cleric paid ten to join, had two left, and
+  // could take nobody on).
+  Query {t}_co_takes(a: group) means {t}_deepest(a) >= 1 or (memberOf(?m, a) and memberOf(?n, a) and distinct(?m, ?n)).
+  Topic {t}_co_ask with {keeper} "Ask {{keeper}} about {co}" when knows(actor, {t}_site_named) and {t}_co_takes(actor) and rankIn(actor, {t}_co) == 0 and not {t}_co_told(actor) once {
     Says "'{coup} is who goes down into {site} and comes up again,' says {{keeper}}. 'Ten to join, or a word from {{priest}}. Members get the loft and the better work.'".
     On discuss { Assert {t}_co_told(actor). Assert knows(actor, {t}_site_named). }
   }
