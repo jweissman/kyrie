@@ -45,7 +45,7 @@ interface Read {
   failed: Map<string, Map<string, number>>; grown: number;
   // And how that try stands: how many times running, and what it turned on then (Tries). rested: the nights it has
   // slept and the days turned; till: when its last command was done.
-  tries: Map<string, Try>; rested: number; till: number;
+  tries: Map<string, Map<string, Try>>; rested: number; till: number;
   // And how many times each command came off where it was given (see undone).
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
@@ -133,7 +133,7 @@ export class CompanyRecall {
     const grown = r.grown + (last && this.grew(campaign.changed(last)) ? 1 : 0);
     const rests = last ? Tries.rests(campaign.changed(last), r.till, last) : 0;
     const tried = last?.result === 'failure' && from && !this.eased(campaign, last)
-      ? Tries.failed(r.tries.get(this.tried(from, last.action)), last, r, rests) : undefined;
+      ? Tries.failed(r.tries.get(from)?.get(last.action), last, r, rests) : undefined;
     return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went, rested: r.rested + rests,
       ...tried ? { tried } : {}, heard: new Set(last ? this.own(last) : []),
       ...from ? { from } : {}, ...came ? { came } : {},
@@ -153,9 +153,9 @@ export class CompanyRecall {
     const rests = Tries.rests(delta, r.till, event);
     if (here && event.result === 'failure') {
       r.failed.set(here, (r.failed.get(here) ?? new Map()).set(event.action, r.grown));
-      const tried = CompanyRecall.tried(here, event.action);
-      if (this.eased(campaign, event)) { r.tries.delete(tried); }
-      else { r.tries.set(tried, Tries.failed(r.tries.get(tried), event, r, rests)); }
+      const tries = r.tries.get(here) ?? new Map<string, Try>();
+      if (this.eased(campaign, event)) { tries.delete(event.action); }
+      else { r.tries.set(here, tries.set(event.action, Tries.failed(tries.get(event.action), event, r, rests))); }
     } else if (here) {
       r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action));
       const off = r.cameOff.get(here) ?? new Map<string, number>();
@@ -405,10 +405,9 @@ export class CompanyRecall {
   }
   // How a try that failed here stands: none where its failure eased it, which makes the next a fresh one.
   private trying(place: string, command: string): Try | undefined {
-    const at = `${place} `, { from, failed, done, tried } = this.lastly;
+    const { from, failed, done, tried } = this.lastly;
     if (failed && from === place && [...done].some(d => CompanyRecall.same(command, d))) { return tried; }
-    return [...this.r.tries]
-      .findLast(([k]) => k.startsWith(at) && CompanyRecall.same(command, k.slice(at.length)))?.[1];
+    return [...this.r.tries.get(place) ?? []].findLast(([act]) => CompanyRecall.same(command, act))?.[1];
   }
   // Whether it came off here once, and once only, before the last command: what it brought about and the world has
   // undone since is done again by it (the three cut down from the rail at Wrayford, taken with them, and put back on it
@@ -418,7 +417,6 @@ export class CompanyRecall {
     return [...this.r.cameOff.get(place) ?? []].filter(([done]) => CompanyRecall.same(command, done))
       .reduce((n, [, t]) => n + t, 0) === 1;
   }
-  private static tried(place: string, action: string): string { return `${place} ${action}`; }
   // Whether a command as the page offers it is one done: the same, or the same act with the page's arguments among the
   // engine's, in order (the page leaves out those its label does not show, the company first): "work_keep(innkeeper)"
   // is "work_keep(party,innkeeper)". Without it nothing offered in that form had ever counted as done. So with a
