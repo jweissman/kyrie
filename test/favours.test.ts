@@ -210,14 +210,15 @@ describe('a favour asked, and its answers', () => {
     expect(led('rest', 120).acts.map(a => [a.choice, !!a.continues])).toEqual([['cut', false], ['leave', false]]);
     expect(led('rest', 120)).toMatchObject({ continuance: { kind: 'led', witness: 'cut' } });
   });
-  // A bed is asked for in a talk, whose row says no time: at a shrine by night the one row was the priestess's, for her
-  // pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four worlds).
-  it('is led before a night\'s bed asked for in a talk, and before a rest led where no aim leads', async () => {
+  // A bed was asked for in a talk, whose row said no time: at a shrine by night the one row was the priestess's, for
+  // her pallet, and whoever had asked was dead in the morning (OR-12170: three led lives of the site's own four
+  // worlds). Its row is the bed itself now, and says until when (OR-13283): the answers stand before it as they did.
+  it('is led before a night\'s bed, and before a rest led where no aim leads', async () => {
     const answers = ["Hold Hob Ware's arm, and cut out the bite", 'Tell Hob Ware to put the glove back'];
-    const led = (at: Tiny) => Country.led(at).filter(l => !l.startsWith('Take ')).slice(0, 3);
+    const led = (at: Tiny) => Country.led(at).filter(l => !/^Take (Ansa|up)/.test(l)).slice(0, 3);
     const t = await Country.abed('black-hand');
     await t.play('To the inn');
-    expect(led(t)).toEqual([...answers, 'Talk to Ruth Coll about a bed']);
+    expect(led(t)).toEqual([...answers, 'Take a pallet by the fire']);
     await t.play('To the green', 'Take Ansa Pell on', ...Country.hours(2));
     // (The mine's aim, held and not taken up, is the way to it: one row since the village's pages, DR-510.)
     expect(Country.led(Country.hurt(t)).slice(0, 2)).toEqual(answers);
