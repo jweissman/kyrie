@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'bun:test';
+import { AimAside } from '../../src/presentation/aim-aside';
+import { AimGrown } from '../../src/presentation/aim-grown';
+import { CompanyLodging } from '../../src/presentation/company-lodging';
+import { GlanceLeads } from '../../src/presentation/glance-leads';
+import { GlancePage } from '../../src/presentation/glance-page';
 import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 
@@ -66,11 +71,18 @@ describe('a company held in below by what is beyond it', () => {
     expect([led(t)[0], t.gold]).toEqual(['To the foot of the winze', []]);
   });
   // "A night under a roof first, for you are ready for level 2": the only roof lay past them.
-  it('is told of no bed that only lies past it', async () => {
+  it('is told of no bed that only lies past it, nor of anything still to be found, and of a day waited for still', async () => {
     const t = await below('warrior', home);
+    const page = new GlancePage(t.campaign, t.screen, undefined, { kept: [], known: false, changed: [] });
+    const said = `${out}where the mud elementals are.`, day = 'Your aim waits for the third day.';
+    const told = (stands: string) => GlanceLeads.past({ acts: [], continuance: { kind: 'frontier', said: stands } }, page)
+      .continuance;
     LevelEarned.by(t.campaign);
+    for (const stands of [`The foot of the winze: ${AimGrown.first(CompanyLodging.earned(t.campaign))}`, AimAside.unfound]) {
+      expect(told(stands)).toMatchObject({ kind: 'led', said });
+    }
+    expect(told(day)).toMatchObject({ kind: 'frontier', said: day });
     t.follow('home');
-    expect([led(t), t.glance.need]).toEqual([['To the haulage way'],
-      [`${out}where the mud elementals are.`]]);
+    expect([led(t), t.glance.need]).toEqual([['To the haulage way'], [said]]);
   });
 });

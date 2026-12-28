@@ -2,8 +2,10 @@ import type { Aimed } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
+import { AimGrown } from './aim-grown';
 import { AimPenned } from './aim-penned';
 import { AimRelit } from './aim-relit';
+import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import { DoableJourneys } from './doable-journeys';
 import { EmptyBelow } from './empty-below';
@@ -73,10 +75,10 @@ export class GlanceLeads {
   }
   // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
   static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
-    // More hands, a level's night under a roof, or something not said where: none of it is had with the way out held
-    // (OR-13190).
-    const { stop, continuance: stands } = leads;
-    const moot = stands?.kind === 'frontier' && (!!stop?.hands || stands.said === AimAside.unfound);
+    // A level's night under a roof, or something not said where: neither is had with the way out held (OR-13190).
+    const { continuance: stands } = leads, earned = CompanyLodging.earned(campaign);
+    const wanted = [AimAside.unfound, ...earned ? [AimGrown.first(earned)] : []];
+    const moot = stands?.kind === 'frontier' && wanted.some(w => stands.said.endsWith(w));
     const { acts, continuance, said } = WayPast.led(campaign, screen, { ...s, cands: rows.cands, acts: leads.acts,
       continuance: stands, moot });
     return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
