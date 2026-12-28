@@ -1,7 +1,7 @@
 import { PresenterNode } from '../../src/presentation/presenter-graph';
-import { CompanyBed } from '../../src/presentation/company-bed';
+import { HomeTown } from '../../src/presentation/home-town';
 import { describe, expect, it, spyOn } from 'bun:test';
-import { WayPast } from '../../src/presentation/way-past';
+import { Homeward } from '../../src/presentation/homeward';
 import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { Tiny } from '../support/tiny';
 
@@ -61,15 +61,15 @@ describe('the way out of a site walked through', () => {
     const { oracle } = PresenterNode;
     try {
       PresenterNode.oracle = true;
-      expect(CompanyBed.home(t.campaign, undefined, false)).toBeUndefined();
+      expect(HomeTown.of(t.campaign, false)).toBeUndefined();
       await t.perform('go(t__lane,t__jetty)');
-      expect(CompanyBed.home(t.campaign, undefined, false)).toBe('t__town');
+      expect(HomeTown.of(t.campaign, false)).toBe('t__town');
       await t.perform('go(t__lane,t__green)');
-      expect(CompanyBed.home(t.campaign, undefined, false)).toBe('t__town');
+      expect(HomeTown.of(t.campaign, false)).toBe('t__town');
     } finally { PresenterNode.oracle = oracle; }
   });
   it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
-    const home = spyOn(WayPast, 'townward'), bed = spyOn(CompanyLodging, 'rest');
+    const home = spyOn(Homeward, 'led'), bed = spyOn(CompanyLodging, 'rest');
     try {
       const t = await walked(true, () => { home.mockClear(); bed.mockClear(); });
       expect(led(t)[0]).toMatch(/^leads Down to the stair/);

@@ -1,8 +1,7 @@
-import { AimBesides } from './aim-besides';
-import type { Continuance } from './aim-answer';
+import { AimAnswer, type Said } from './aim-answer';
 import { CompanyLodging, type Earned } from './company-lodging';
 import type { Promoted } from './glance-types';
-import { Promotion, type Candidate } from './promotion';
+import type { Candidate } from './promotion';
 import type { Screen } from './screen-types';
 
 // A level earned and not yet taken: it is taken at the next night under a roof (Advancement.train), and nothing led to
@@ -28,7 +27,7 @@ export class AimGrown {
   // inn, the way back out is not led again). A bed here is slept in before any way on goes out of it, unless the step
   // is known to lie about the town: led to for the night, the host had been left for the door the company came in by.
   static rested(earned: Earned | undefined, screen: Pick<Screen, 'exits'>, setting: () => { to?: string; out: boolean },
-    at: { acts: Promoted[]; cands: Candidate[] }): { acts: Promoted[]; continuance: Continuance } | undefined {
+    at: { acts: Promoted[]; cands: Candidate[] }): Said | undefined {
     if (!earned) { return undefined; }
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     if (gold && !(step?.exit ?? step?.kind === 'travel')) { return undefined; }
@@ -45,9 +44,7 @@ export class AimGrown {
   static bed(cands: Candidate[]): Candidate | undefined {
     return cands.find(c => !c.barred && c.whys.includes('night'));
   }
-  static led(acts: Promoted[], bed: Candidate, said: string): { acts: Promoted[]; continuance: Continuance } {
-    const led = CompanyLodging.letting(bed), others = AimBesides.of(acts).filter(a => a.choice !== led.choice);
-    return { acts: Promotion.continued([Promotion.gild(led), ...others].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: led.choice, need: true, said } };
+  static led(acts: Promoted[], bed: Candidate, said: string): Said {
+    return AimAnswer.before(acts, CompanyLodging.letting(bed), said);
   }
 }

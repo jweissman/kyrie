@@ -55,6 +55,10 @@ export class AimAnswer {
   static taking(row: Promoted, rest: Promoted[], said: string): Said {
     return this.needed(this.first({ ...row, aspects: ['undertaking'] }, this.plain(rest, row.choice), said));
   }
+  // What the company needs before any step of its aim: gold and first, what leads besides the aim after it, and why.
+  static before(acts: Promoted[], step: Candidate, said: string): Said {
+    return this.needed(this.first(Promotion.gild(step), AimBesides.of(acts), said));
+  }
   // What an answer says, drawn on the page with what is wanted.
   static needed(said: Said): Said { return { ...said, continuance: { ...said.continuance, need: true } }; }
   // None gold, and why. stop: that the aim goes no further from here, held or not (AimStops).

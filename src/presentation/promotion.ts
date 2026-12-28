@@ -402,9 +402,9 @@ export class Promotion {
     return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const },
       ...inside ? { inside } : {} };
   }
-  // The way out toward where the next true lead is, said as that (see WayPast.townward; OR-411).
+  // The way out toward where the next true lead is, said as that (see Homeward.led; OR-411).
   static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
-  // Led plain for one reason: that it is the way on (WayPast.townward), a bed (EmptyBelow), a snare's safe act
+  // Led plain for one reason: that it is the way on (Homeward.led), a bed (EmptyBelow), a snare's safe act
   // (SnareRound); or for that before its other reasons (whys: Laden).
   static ledFor(c: Candidate, why: Why, whys = [why]): Promoted { return this.promoted(c, why, whys); }
   // Where nothing is led with, the ways on, two at most, one not led and taken from here already first, then by the

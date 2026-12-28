@@ -1,13 +1,13 @@
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
-import { ContestedOpening, Keepers, Processes } from '../process';
+import { Keepers, Processes } from '../process';
 import type { Continuance } from './aim-answer';
-import { CompanyBed } from './company-bed';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
+import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
@@ -54,7 +54,7 @@ export class WayPast {
   // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
   // five times over (test/gold-rounds).
   private static lighter(campaign: CampaignView, here: string, seen: (id: string) => boolean): (id: string) => boolean {
-    const town = this.townly(campaign);
+    const town = HomeTown.rooms(campaign);
     return this.onward.bind(this, campaign, { here, town, seen });
   }
   private static onward(campaign: CampaignView, at: { here: string; town: (id: string) => boolean;
@@ -94,7 +94,7 @@ export class WayPast {
     if (!here || !this.enclosed(campaign, here)) { return []; }
     const by = `ways past|${Undertakings.followed(campaign)?.id ?? ''}|${here}|${waits}`;
     return PlayerRevision.of(campaign).reading(by, () => {
-      const town = this.townly(campaign);
+      const town = HomeTown.rooms(campaign);
       const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
       const lit = CompanyLight.wanted(campaign, here);
       return [...lit ? [this.to(campaign, here, this.lighter(campaign, here, lit),
@@ -226,53 +226,5 @@ export class WayPast {
   private static enclosed(campaign: CampaignView, id: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, space = byId.get(id)?.space;
     return space?.shelter === 'underground' || !!space?.depth || !!SiteOutsides.siteOf(byId, id);
-  }
-  // Whether a place is of the town the way out leads toward, a site's way out too (Glance.outward): of the first town,
-  // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
-  // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
-  // glasshouse in the old woods had stood for the town on seed owner10); nor a room of it held against the company,
-  // whose way to a healer from the mill's own grinding floor was "not known", standing in the town already (OR-11082).
-  static townly(campaign: CampaignView): (id: string) => boolean {
-    const { byId } = EntityIndex.of(campaign.module.entities), held = ContestedOpening.rooms(campaign);
-    return this.town.bind(this, { byId, held }, CompanyBed.home(campaign, byId, false));
-  }
-  private static town({ byId, held }: { byId: Map<string, Entity>; held: ReadonlySet<string> },
-    home: string | undefined, id: string): boolean {
-    if (held.has(id)) { return false; }
-    const line = Spatial.ancestry(byId, id), space = byId.get(id)?.space;
-    const at = line.findIndex(e => home ? e.id === home : e.space?.kind === 'settlement');
-    return space?.shelter !== 'underground' && !space?.depth && at >= 0 && !line.slice(0, at).some(e => e.space?.kind === 'site');
-  }
-  // The way home, toward the first town, where the notice, the help, the pay or the next lead is, as the page leads it
-  // when the aim has no step here (AimContinuity's).
-  // The way toward the first town (else the nearest); or what was led, where there is none. Also where nothing at all
-  // is led (see Glance): the next true lead, not nothing (OR-417). Its ground, not the workings under it: from the
-  // ossuary, under the town and so within it, the nearest of the town had been the charnel passage next door. Led as
-  // the way out (OR-411): somewhere true to go, where the notice, the pay owed or the next lead is, and said so by its
-  // icon; plain, on thorn's walk the way back up had been one of the fifteen turns with nothing marked.
-  static townward(campaign: CampaignView,
-    at: { acts: Promoted[]; cands: Candidate[]; out?: ReadonlySet<string> }): Promoted[] {
-    // Never a retreat drawn as worth a look (test/small/frontier): the way out of what the aim is about is led plain.
-    const way = this.homeward(campaign, at.cands);
-    const back = !!way && (way.whys.includes('retreat') || !!at.out?.has(way.exit ?? ''));
-    return way ? [back ? Promotion.ledFor(way, 'way') : Promotion.wayOut(way)] : at.acts;
-  }
-  static homeward(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
-    const here = Knowing.here(campaign), town = this.townly(campaign);
-    // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
-    const first = here && !town(here) ? this.first(campaign, here, town) : undefined;
-    // By a row that can be taken: at a portal half buried in scree, "Dig the portal out", with no shovel to dig, was
-    // all the page led with, and the open way back past the scree was not led by (OR-11720).
-    return first ? cands.find(c => !!c.exit && !c.barred && c.exit.endsWith(first)) : undefined;
-  }
-  // The way toward the town by a band met there that a company would likely beat, though one of them could fall in it,
-  // before any way further in (DR-397): in the old workings of s4, the goblins seen in the drift, a mage and her
-  // friends had been led from the crossing back to the stope three times over (OR-8125). Not for one alone.
-  static past(campaign: CampaignView, nearer: Promoted[], cands: Candidate[]): Promoted | undefined {
-    const further = new Set<Why>(['leads', 'onward', 'deeper', 'unvisited']);
-    if (!nearer.every(a => further.has(a.why))) { return undefined; }
-    const home = this.homeward(campaign, cands), here = home && Knowing.here(campaign);
-    const to = here && this.first(campaign, here, this.townly(campaign));
-    return to && Guarded.beyond(campaign, to) && !Guarded.dreaded(campaign, to) ? Promotion.wayOut(home) : undefined;
   }
 }

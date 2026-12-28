@@ -2,7 +2,6 @@ import type { CampaignView } from '../campaign-view';
 import { AimActing } from './aim-acting';
 import { AimAnswer, type Aimed, type Led } from './aim-answer';
 import { AimAside } from './aim-aside';
-import { AimCare } from './aim-care';
 import { AimInstead } from './aim-instead';
 import type { AimLead } from './aim-lead';
 import type { AimStand } from './aim-stand';
@@ -11,6 +10,7 @@ import { CompanyLight } from './company-light';
 import { DailyNeeds } from './daily-needs';
 import type { Promoted } from './glance-types';
 import { Guarded } from './guarded';
+import { Homeward, type Way } from './homeward';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { SnareRound } from './snare-round';
@@ -66,9 +66,8 @@ export class AimCase {
   get unlit(): Set<string> | undefined { return this.once('unlit', () => CompanyLight.of(this.campaign, this.screen).dark); }
   dark(c: Pick<Candidate, 'exit'>): boolean { return !!this.unlit?.has(this.to(c) ?? ''); }
   // The way toward a healer or a bed, or a bed alone.
-  care(cures = true): ReturnType<typeof AimCare.bed> {
-    return this.once(`care ${cures}`, () => AimCare.bed(this.campaign, this.screen, this.open,
-      { grave: AimAnswer.grave, cures }));
+  care(cures = true): Way {
+    return this.once(`care ${cures}`, () => Homeward.way(this.campaign, this.screen, this.open, cures));
   }
   // The first, as a row led for it, which says so where it goes toward a bed.
   get tended(): Candidate | undefined {

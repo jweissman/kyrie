@@ -15,6 +15,7 @@ import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
 import { HeldWay } from './held-way';
+import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
@@ -71,7 +72,7 @@ export class GlanceLeads {
     if (leads.acts.length) { return leads; }
     return { ...leads, acts: GlanceSituation.fallback([rows.near, rows.led],
       { ...reading.needs, leadable: rows.leadable, s },
-      cands => WayPast.townward(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
+      cands => Homeward.led(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
   }
   // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
   static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
