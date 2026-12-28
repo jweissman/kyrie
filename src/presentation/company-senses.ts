@@ -4,7 +4,7 @@ import { ModuleWriter, ObservationText, type Entity, type Objective,
   type Observation, type World } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import type { Ways } from '../process';
-import { ToldWitness } from '../record';
+import { ToldWitness, type CampaignEvent } from '../record';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
 import { CompanyRecall } from './company-recall';
@@ -220,18 +220,22 @@ export class CompanySenses {
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
   static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
-  // The rules whose words are somebody's own, said by them or heard near them, by who they are: read once for each
-  // module.
-  private static readonly speaking = new WeakMap<CampaignView['module'], Map<string, string[]>>();
-  static lines({ module }: CampaignView, who: string): readonly string[] {
-    let said = this.speaking.get(module);
-    if (!said) {
-      this.speaking.set(module, said = new Map());
-      for (const r of module.rules ?? []) {
-        const near = r.anchor === 'near' && r.place ? [r.place] : [];
-        for (const by of new Set([...r.by ? [r.by] : [], ...near])) { said.set(by, [...said.get(by) ?? [], r.id]); }
-      }
-    }
-    return said.get(who) ?? [];
+  // Whose words a rule's are: whoever says them, and whoever they are heard near (bound: whom it stood near).
+  private static whose(rule?: { by?: string; anchor?: string; place?: string }, bound?: string): string[] {
+    return [...rule?.by ? [rule.by] : [], ...rule?.anchor === 'near' ? [bound ?? rule.place ?? ''] : []];
+  }
+  // Who has just had words of their own in what an act showed.
+  static speakers(campaign: CampaignView, event?: CampaignEvent): Set<string> {
+    return new Set((event?.perceptions ?? []).flatMap(p => {
+      const [id, bound] = p.id.split('@');
+      return this.whose(this.rule(campaign, id!), bound);
+    }));
+  }
+  // Which of them the company has spoken with, or heard speak.
+  static spokenWith(campaign: CampaignView, who: ReadonlySet<string>): Set<string> {
+    const recall = CompanyRecall.of(campaign), talked = [...who].filter(id => recall.talkedTo(id));
+    if (talked.length === who.size) { return new Set(talked); }
+    const heard = (campaign.module.rules ?? []).filter(r => (r.by ?? r.anchor) && recall.saw(r.id));
+    return new Set([...talked, ...heard.flatMap(r => this.whose(r)).filter(id => who.has(id))]);
   }
 }

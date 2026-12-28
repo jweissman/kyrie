@@ -6,15 +6,15 @@ import { Tiny } from '../support/tiny';
 // Nobody says of themselves what their own words deny (OR-13152; impatient-presser-v3-10, P64 to P67 and P116): Hilary,
 // a mage hired with "I have read eleven books about whoever cut this", held out a letter on the next day: "I never
 // learned to read". Whoever a favour is asked by is found among the company; what its words claim of them is said by
-// its front matter (`asker: somebody who goes with you, never lettered`), and nobody of whom the rules say otherwise
+// its front matter (`asker: somebody who goes with you, never literate`), and nobody of whom the rules say otherwise
 // (data/rules/bonds.kyr) is found for it.
 class Said {
   // What each of the rules' words is denied by, where a favour's words say it of whoever asks.
-  static readonly denied: Record<string, RegExp> = { lettered: /never learned to read|cannot read/i,
+  static readonly denied: Record<string, RegExp> = { literate: /never learned to read|cannot read/i,
     vowed: /my wedding|my (?:wife|husband)\b/i };
   // And what says it of somebody who may be hired, or tells a story on the road.
   static readonly claimed: Record<string, RegExp> = {
-    lettered: /\bI (?:have |can |could )?(?:read|write|wrote|copy|copied)\b|[Cc]opying the|\bhas read\b/,
+    literate: /\bI (?:have |can |could )?(?:read|write|wrote|copy|copied)\b|[Cc]opying the|\bhas read\b/,
     vowed: /\b[Mm]y abbot|\b[Aa] (?:nun|monk)\b/ };
   // The callings the rules say it of.
   static callings(word: string): string[] {
@@ -62,7 +62,7 @@ class Said {
 describe('what is said by and of one who goes with the company', () => {
   it('is, in a favour, never what the rules say is not so of whoever asks it', async () => {
     const claims = Said.bricks.filter(b => b.asker.never);
-    expect(claims.map(b => [b.id, b.asker.never])).toEqual([['left-wedding', 'vowed'], ['unread-letter', 'lettered']]);
+    expect(claims.map(b => [b.id, b.asker.never])).toEqual([['left-wedding', 'vowed'], ['unread-letter', 'literate']]);
     for (const { id, asker } of claims) {
       for (const calling of Said.callings(asker.never!)) {
         expect([id, calling, await Said.asked(id, [calling])]).toEqual([id, calling, 'nobody']);

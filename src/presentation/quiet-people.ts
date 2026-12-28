@@ -1,14 +1,9 @@
-import type { CampaignView } from '../campaign-view';
 import { Counted } from '../counted';
-import type { CampaignEvent } from '../record';
 import { Attending } from './attending';
 import type { Choice } from './choice-list';
-import { CompanyRecall } from './company-recall';
-import { CompanySenses } from './company-senses';
 import { NamedIn } from './named-in';
 import { SceneModel } from './scene';
 import type { Screen } from './screen-types';
-import { Spent } from './spent';
 import { Typography } from './typography';
 import { Words } from './words';
 
@@ -26,22 +21,9 @@ export class QuietPeople {
   // mute: those no row reaches; spoken: those of them who have spoken with the company; lately: those with a line of
   // their own in what has just been told, who are not said to have nothing to say with it ("When my leg mends, I go
   // down with you," had "Nicol Rook has nothing to say to you now" after it).
-  private constructor(private readonly mute: ReadonlySet<string>, private readonly spoken: ReadonlySet<string>,
+  constructor(private readonly mute: ReadonlySet<string>, private readonly spoken: ReadonlySet<string>,
     private readonly lately: ReadonlySet<string>) {}
-  static read(campaign: CampaignView, screen: Screen, event?: CampaignEvent): QuietPeople {
-    const mute = this.of(screen, Spent.here(campaign, screen.elapsed)), recall = CompanyRecall.of(campaign);
-    const lately = this.speakers(campaign, (event?.perceptions ?? []).map(p => p.id));
-    return new QuietPeople(mute, new Set([...mute].filter(id => recall.talkedTo(id)
-      || CompanySenses.lines(campaign, id).some(line => recall.saw(line)))), lately);
-  }
   has(id: string): boolean { return this.mute.has(id); }
-  // Whose words these perceptions are: the rule's own speaker, or whoever it is heard near.
-  private static speakers(campaign: CampaignView, perceived: string[]): Set<string> {
-    return new Set(perceived.flatMap(p => {
-      const [id, bound] = p.split('@'), rule = CompanySenses.rule(campaign, id!);
-      return [...rule?.anchor === 'near' ? [bound ?? rule.place ?? ''] : [], ...rule?.by ? [rule.by] : []];
-    }));
-  }
   // Several are known in a row without their number: "Stand up to the robbers" is a word with "the two robbers", of
   // whom a life's first page had said that they had nothing to say to the company now.
   // spent: what the company has done here with nothing new to give for now (Spent.here), whose row is on no page.
