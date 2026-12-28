@@ -47,7 +47,7 @@ export class Laden {
   }
   // The places an errand goes to: through a door, or no more than half an hour across the town. From the woods above a
   // town, whose ground they are, its buyer an hour and a half off had stood before the aim's own step on eight pages
-  // running, for a twist of betony (OR-12907).
+  // running, for a twist of betony (OR-12908).
   private static readonly errand = 30;
   private static about(screen: Town['screen']): string[] {
     return [...screen.exits.filter(e => e.local).map(e => e.destination.id),

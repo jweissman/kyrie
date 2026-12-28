@@ -49,3 +49,18 @@ describe('listening at a door', () => {
     expect(ScreenModel.build(t.campaign).observed.map(o => o.text).join(' ')).toMatch(/nothing: not a breath/);
   });
 });
+// Kite's quarry adit, whose padlock the company held the key to: the way through it was a row, and "push and pull at
+// the padlock on the adit gate" another, on ten pages of a life (OR-12909).
+describe('a lock whose key the company holds', () => {
+  it('is not pushed and pulled at, and is by a company without it', async () => {
+    // By daylight: a push wants eyes on the thing.
+    const lit = passage(false).replace('Initially Assert unlit(passage).', '')
+      .replace('Tries listening.', 'Tries listening, pushing.');
+    const tries = async (key: string) => {
+      const t = await Tiny.start(lit + key, { horizon: ['probing', 'inhabitants'] });
+      return t.journey.choices().map(c => /^\w+/.exec(c.command)![0]);
+    };
+    expect(await tries('')).toContain('push');
+    expect(await tries(' Initially Assert keyholder(party, door).')).not.toContain('push');
+  });
+});
