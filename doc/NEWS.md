@@ -453,6 +453,11 @@ unchanged: would a player willingly make a fifth expedition?
   Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
   to an ending (OR-13200 to OR-13207, OR-13216 to OR-13218).
 - **Told to buy a thing, you are led to whoever sells it,** and to the buying (OR-13210).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
 
 ## Next to land
 
