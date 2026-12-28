@@ -1,4 +1,4 @@
-import { TalkServices } from '../campaign/talk-services';
+import { Services } from '../record';
 import type { Choice } from './choice-list';
 
 // What is said in a conversation, as attention holds it (the owner, 5 November: an innkeeper had stood with
@@ -11,7 +11,7 @@ export class TalkFocus {
   static readonly most = 3;
   static readonly flat = 3;
   // The kinds of act had of someone for coin or work (Choice.does, never the command's words).
-  static readonly services = TalkServices.names;
+  static readonly services = Services.names;
   // A bed had of someone, of the kinds above (Choice.does).
   static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest',
     'take_lodging_on_word', 'take_lodging_owed']);

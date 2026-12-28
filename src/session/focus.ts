@@ -1,6 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { ModuleWriter, type Operator } from 'kyr-lang';
-import { TalkOver } from '../campaign/talk-over';
+import type { Operator } from 'kyr-lang';
 import type { TalkLine } from '../frame/talk-lines';
 import type { Owed } from '../presentation/speech-turns';
 import type { Told as Opened } from '../presentation/prologue';
@@ -89,7 +88,9 @@ export class Focusing {
   }
   // Whether an act offered now is someone's: spoken by them, or done with them (bound to them).
   static theirs(op: Operator | undefined, person: string): boolean {
-    return !!op && TalkOver.theirs(op, person);
+    if (!op) { return false; }
+    return op.speaker === person || Object.entries(op.bindings ?? {}).some(([k, v]) => v === person
+      && !['actor', 'site'].includes(k));
   }
   // Whom an act of talk_to or take_leave is with, by the person it binds.
   static whom(op: Operator | undefined): string | undefined {
@@ -111,28 +112,17 @@ export class Focusing {
     return campaign.changed(event).changes.flatMap(c => c.sign === '+' && c.name === 'addressed' && c.args[1] === player
       ? [c.args[0]!] : []).find(who => !this.theirs(op, who) && this.there(campaign, who));
   }
-  // Whether the talk with somebody is over by it: the world has ended it (TalkOver). One who goes with the company the
-  // world holds no talk with (conversation_ends: they are where it is): theirs is over when nothing is left to say.
-  private static parted(event: CampaignEvent, campaign: CampaignView, person: string, op: Operator): boolean {
-    const { world } = campaign, player = campaign.playerActor ?? 'party';
-    if (world.relates('travelsWith') && world.test(ModuleWriter.call('travelsWith', person, player))) {
-      const had = campaign.history.filter(e => e !== event);
-      return !TalkOver.waits(world, op, { who: person, player, had })
-        && !TalkOver.more(campaign.offered(), op, { who: person, had });
-    }
-    return campaign.changed(event).changes.some(c => c.sign === '-' && c.name === 'addressed' && c.args[0] === person);
-  }
   private static turnedTo(person: string, elapsed: number, turned: string[]):
     { focus: Focus; conversation: Conversation } {
     return { focus: { kind: 'talk', with: person, page: 0, trading: false }, conversation: { with: person,
       since: elapsed, at: elapsed, lines: [], asked: [], turned, untold: { opening: true, exchange: true } } };
   }
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
-  // someone opens a conversation with them, or goes on with the one under way with them; going anywhere, a fight, the
-  // end, the long silence, or the last thing there was to say closes it (parted); an act that is the one talked with's
-  // goes on with it (asked); an act done aside (from the pack, the company's page) returns to the place. asking: what
-  // was asked in place of the four and asks still (SessionFocus.asks): a wrong word pressed on the speaking door leaves
-  // the company at the door.
+  // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
+  // a fight, the end, the long silence, or the last thing there was to say to them (CampaignEvent.parted: TalkOver)
+  // closes it; an act that is the one talked with's goes on with it (asked); an act done aside (from the pack, the
+  // company's page) returns to the place. asking: what was asked in place of the four and asks still
+  // (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
     moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
     heard?: string[]; asking?: string }):
@@ -142,7 +132,7 @@ export class Focusing {
     if (focus.kind === 'opening') {
       return { focus: campaign.running ? { ...this.unarmed(focus), answered: true } : this.place };
     }
-    if (at.moved || at.fought || !campaign.running) { return { focus: this.place }; }
+    if (at.moved || at.fought || !campaign.running || schema === 'take_leave') { return { focus: this.place }; }
     const comer = this.comer(op, event, campaign);
     if (comer) {
       const { focus: to, conversation } = this.turnedTo(comer, event.elapsed, []);
@@ -157,7 +147,7 @@ export class Focusing {
     }
     if (at.asking) { return { focus: { kind: 'place', asking: at.asking } }; }
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
-      || this.parted(event, campaign, focus.with, op!) || !this.there(campaign, focus.with)) {
+      || event.parted?.includes(focus.with) || !this.there(campaign, focus.with)) {
       return { focus: this.place };
     }
     const asked = [...was.asked, at.asked ?? at.command];
