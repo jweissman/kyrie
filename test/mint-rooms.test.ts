@@ -1,3 +1,5 @@
+import { AimWaits } from '../src/presentation/aim-waits';
+import { Undertakings } from '../src/presentation/undertakings';
 import { describe, expect, it } from 'bun:test';
 import key from '../data/generation/deep/mint.json';
 import book from '../data/generation/deep/mint-bonds.json';
@@ -126,5 +128,8 @@ describe('Senn and the dead carter', () => {
     expect(into()).toEqual([]);
     // The page says so and what it waits for, and never that it is still to be found (OR-12492, OR-12954).
     expect(t.glance.continuance?.said).toMatch(/^Your aim waits\. That wants four of the tenth level\./);
+    // And the count of led lives holds to nothing that only waits, by what it is and not by its words (OR-12678).
+    const held = Undertakings.held(t.campaign).find(o => o.id === 't__mint_waits')!;
+    expect(AimWaits.idle(t.campaign, held)).toBe(true);
   });
 });

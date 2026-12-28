@@ -67,12 +67,12 @@ export class Held {
     this.tried.add(`follow:${now.id}`);
     return this.waits(now.id) ? undefined : now;
   }
-  // Whether an aim only waits, on no day that is to be reckoned (AimWaits.meanwhile): there is nothing to hold to.
+  // Whether an aim only waits, on no day that is to be reckoned (AimWaits.idle): there is nothing to hold to.
   // Eight lives of sixteen had held to a dead carter's burial, which wants the tenth level, for a third of all they
   // walked (OR-12499). One that waits for a day or an hour is held to, since the page has the time to pass for it.
   private waits(id: string): boolean {
     const c = this.h.s.campaign, def = Undertakings.held(c).find(o => o.id === id);
-    return !!def && AimWaits.ahead(c, def) === AimWaits.meanwhile;
+    return !!def && AimWaits.idle(c, def);
   }
   // Whether all that is left of one taken up only waits, at whatever part of it that began: seven lives of sixteen,
   // sent by a daughter to her dead father's cart, had stood there sixty presses each for want of the tenth level

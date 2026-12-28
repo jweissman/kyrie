@@ -1019,3 +1019,16 @@ Feature: Testing instruments
       and about.txt ends with the world played, by the life's own word. returner-v3-2 was misreported alike (talirawe
       asked for, nuvabefu played)
     When: M22-beta, Instruments
+
+  @OR-12678 @P2 @defect
+  Scenario: The count of led lives holds to nothing that only waits, by what the aim is and not by its words
+    Wanted: Main's nightly read ten aims of a hundred lost and twenty-two presses of a hundred empty, eight of the ten
+      the dead carter's penny, which waits for the tenth level: the count knew a waiting aim by its sentence, and the
+      sentence had been bettered the night before (OR-12954) | main's nightly 52253267251, 28 December
+    Spec: test/mint-rooms.test.ts
+    In: Senn and the dead carter
+    Test: wait, for a company the signpost turns back, and lead it into nothing
+    Status: closed (28 Dec, join-1229): whether an aim only waits is asked of the aim (AimWaits.idle), by the page and by
+      the count, never of its words; s4's warrior, who had held to the penny for sixty presses with nothing gold, lets go
+      of it at once, and none of the lives' other nine aims comes to a press with nothing toward it
+    When: M22-beta, Instruments

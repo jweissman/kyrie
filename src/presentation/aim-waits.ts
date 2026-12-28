@@ -198,6 +198,10 @@ export class AimWaits {
   static only(campaign: CampaignView, def: Objective): boolean {
     return !!def.toward?.includes(campaign.playerActor ?? 'party');
   }
+  // Whether it only waits, on no day that is to be reckoned: nothing is to be done for it, whatever it says of itself.
+  static idle(campaign: CampaignView, def: Objective): boolean {
+    return this.only(campaign, def) && this.hour(campaign, def) === undefined;
+  }
   // What stands, said: how long until its day, and the coin it wants then.
   static dueSaid(campaign: CampaignView, def: Objective): string | undefined {
     const { due } = Processes.of(campaign, def).waitsOn;
@@ -213,7 +217,7 @@ export class AimWaits {
   static readonly meanwhile = 'Your aim waits: there is nothing to do for it yet.';
   static ahead(campaign: CampaignView, def: Objective): string | undefined {
     const comes = this.hour(campaign, def);
-    if (comes === undefined) { return this.only(campaign, def) ? this.stands(def) : undefined; }
+    if (comes === undefined) { return this.idle(campaign, def) ? this.stands(def) : undefined; }
     if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
     const [, hour] = FictionalTime.at(comes).split(', ');
     return `Your aim waits until ${hour}, ${FictionalTime.spoken(comes - campaign.elapsed)} from now.`;
