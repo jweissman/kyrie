@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { ToldOfCensus } from '../../scripts/census/told-of';
+import { ToldOfPage } from '../../scripts/census/told-of-page';
 import { JustTold } from '../../src/frame/just-told';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
@@ -54,7 +54,7 @@ const at = async () => {
 };
 describe('whom a page has just told of', () => {
   it('has them first on the page it turns to, and the rest in the order they had', async () => {
-    const { f, rows } = await at(), read = ToldOfCensus.read(f)!, told = [...read.named, ...read.behind];
+    const { f, rows } = await at(), read = ToldOfPage.read(f)!, told = [...read.named, ...read.behind];
     expect(told.length).toBeGreaterThan(1);
     const theirs = rows.slice(0, told.length), before = past(untold(f), n => untold(f, n));
     expect(theirs.filter(r => !told.some(name => r.label.includes(name)))).toEqual([]);
@@ -63,7 +63,7 @@ describe('whom a page has just told of', () => {
     expect(read.presses.every(p => p <= 1 + Math.ceil(told.length / 3))).toBe(true);
   });
   it('says nobody is here whom no row reaches, and tells of them as having nothing to say', async () => {
-    const { f } = await at(), read = ToldOfCensus.read(f)!, said = JustTold.words(f.question!.told!);
+    const { f } = await at(), read = ToldOfPage.read(f)!, said = JustTold.words(f.question!.told!);
     expect(read.none).toEqual([]);
     expect(said).toContain('Elspie and Payn have nothing to say to you now.');
     expect(said).not.toMatch(/(?:Elspie|Payn)[^.]* (?:is|are) here/);

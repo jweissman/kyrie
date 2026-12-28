@@ -3,7 +3,7 @@ import { KyrTemplates, type KyrSection } from '../src/world/kyr-template';
 import { OriginPrologue } from '../src/world/origin-prologue';
 import { PlayerView } from '../src/presentation/player-view';
 import { Tiny } from './support/tiny';
-import { ToldOfCensus } from '../scripts/census/told-of';
+import { ToldOfPage } from '../scripts/census/told-of-page';
 import { MenuTree } from '../src/frame/menu-tree';
 import type { Frame } from '../src/creation/protocol';
 
@@ -68,7 +68,7 @@ describe('whoever was met on the way in', () => {
         const t = await Road.start(section);
         if (!await Road.act(t, way)) { continue; }
         const page = Road.page(t);
-        expect([way, ToldOfCensus.read(page)!.none]).toEqual([way, []]);
+        expect([way, ToldOfPage.read(page)!.none]).toEqual([way, []]);
         if (page.question!.place!.rows.some(r => r.label === `Talk to the ${who}`)) { first.push(way); }
       }
       expect([who, first.length]).toEqual([who, 2]);
