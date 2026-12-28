@@ -12,6 +12,8 @@
   // The town's inn, where whoever was met goes on to, is the origin's own (the region's taproom: see Origins.write).
   // What was done on the way in, once; and whether whoever was met there has been answered, one way or another.
   Relation wayIn(entity). Relation answered(group).
+  // What the company did there it knows of itself (witnessed), and has from nobody: an answer said to someone teaches
+  // as their telling, and "the boy told you" stood under the hare the company had bought of him (OR-12952).
 --- road carter 2
   // A carter whose wheel has gone off the crown of the road into the ditch: lead the horse while he heaves, ask a
   // share of the load for it, walk on; or, while his back is to you, take something off it. What was done goes into
@@ -84,7 +86,7 @@
   }
   Topic carter_leave with carter "Leave him to it" when state(cart, ditched) and not wayIn(cart_left) once {
     Says "The wagoner says nothing. He turns back to his wheel.".
-    On discuss { Assert wayIn(cart_left). Assert answered(actor). Assert knows(actor, cart_left). }
+    On discuss { Assert wayIn(cart_left). Assert knows(actor, cart_left). Assert witnessed(actor, cart_left). Assert answered(actor). }
   }
   // A question, not an answer: it settles nothing (Prologue.answering takes what asserts answered).
   Topic ask_wagoner with carter "Ask the wagoner what he is carrying, and where" when state(cart, ditched) once {
@@ -128,17 +130,17 @@
   }
   Topic poacher_hold with poacher "Hold the boy for the keeper" when not answered(actor) once {
     Says "The keeper comes up through the bracken, takes the hare and the boy's ear in one hand, and gives you two coin. 'There's few on this road would,' he says. The boy looks back at you once, going.".
-    On discuss { Assert answered(actor). Assert wayIn(hare_given). Assert knows(actor, hare_given). Increase quantity(actor, gold) by 2. }
+    On discuss { Assert answered(actor). Assert wayIn(hare_given). Assert knows(actor, hare_given). Assert witnessed(actor, hare_given). Increase quantity(actor, gold) by 2. }
   }
   Topic poacher_buy with poacher "Buy the hare for a coin" when not answered(actor) and quantity(actor, gold) >= 1 once {
     // The hare is a day's eating, given as rations: said so, where it had been put in the player's hands and was then
     // nowhere in the pack (round 12, B: T24-19).
     Says "The boy looks at the coin, then takes it. He is gone into the bracken before the whistle comes again. The hare goes into the pack, a day's eating.".
-    On discuss { Assert answered(actor). Assert wayIn(hare_bought). Assert knows(actor, hare_bought). Decrease quantity(actor, gold) by 1. Give rations to actor. }
+    On discuss { Assert answered(actor). Assert wayIn(hare_bought). Assert knows(actor, hare_bought). Assert witnessed(actor, hare_bought). Decrease quantity(actor, gold) by 1. Give rations to actor. }
   }
   Topic poacher_leave with poacher "Leave the boy to it" when not answered(actor) once {
     Says "Some way behind you, a dog gives tongue. Somebody yells.".
-    On discuss { Assert answered(actor). Assert wayIn(hare_left). Assert knows(actor, hare_left). }
+    On discuss { Assert answered(actor). Assert wayIn(hare_left). Assert knows(actor, hare_left). Assert witnessed(actor, hare_left). }
   }
   // Whatever came of it, the boy turns up in {home}, unless the keeper has him; one who stood in the road for him is
   // owed, and paid. He is off the road at once, as what is said of him says: he had been told as here, under the
@@ -204,15 +206,15 @@
   Rule robbers_go when answered(party) and peaceable(robbers) and at(robbers, {approach}) { Retract at(robbers, {approach}). }
   Topic pedlar_pay with pedlar "Pay the robbers three coin" when not answered(actor) and quantity(actor, gold) >= 3 once {
     Says "The one with the lantern weighs your coin, tosses the lantern into the ditch beside the pedlar, and they go. The pedlar thanks you, and gives you a flask of lamp oil out of the pack for what you paid.".
-    On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
+    On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Assert witnessed(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
   }
   Topic pedlar_share with pedlar "Help yourself to the pack" when not answered(actor) once {
     Says "'Now there's a sensible face,' says the one with the lantern, and lets you have it. You go on into {home} with it. Behind you the pedlar watches you go, and says nothing.".
-    On discuss { Assert answered(actor). Assert wayIn(pack_shared). Assert knows(actor, pack_shared). Give lantern to actor. }
+    On discuss { Assert answered(actor). Assert wayIn(pack_shared). Assert knows(actor, pack_shared). Assert witnessed(actor, pack_shared). Give lantern to actor. }
   }
   Topic pedlar_leave with pedlar "Leave the pedlar to them" when not answered(actor) once {
     Says "Nobody stops you, and you walk on past.".
-    On discuss { Assert answered(actor). Assert wayIn(pack_left). Assert knows(actor, pack_left). }
+    On discuss { Assert answered(actor). Assert wayIn(pack_left). Assert knows(actor, pack_left). Assert witnessed(actor, pack_left). }
   }
   Rule pedlar_goes_on when answered(party) and at(pedlar, {approach}) and not at(party, {approach}) {
     Retract at(pedlar, {approach}). Assert at(pedlar, {inn}).
@@ -278,11 +280,11 @@
   }
   Topic gatherer_basket with gatherer "Take her basket and go" when not answered(actor) once {
     Says "The dogs let you, since you are not the one in the tree. You fill your hands with herbs from the grass. 'I know your face now,' the gatherer calls after you.".
-    On discuss { Assert answered(actor). Assert wayIn(basket_taken). Assert knows(actor, basket_taken). Give herbs to actor. }
+    On discuss { Assert answered(actor). Assert wayIn(basket_taken). Assert knows(actor, basket_taken). Assert witnessed(actor, basket_taken). Give herbs to actor. }
   }
   Topic gatherer_leave with gatherer "Leave her up the tree" when not answered(actor) once {
     Says "'Mind how you go,' says the gatherer. A little way on, you can still hear the dogs.".
-    On discuss { Assert answered(actor). Assert wayIn(tree_left). Assert knows(actor, tree_left). }
+    On discuss { Assert answered(actor). Assert wayIn(tree_left). Assert knows(actor, tree_left). Assert witnessed(actor, tree_left). }
   }
   // Left to it, the dogs tire of the tree by the time the company is in {home}, and she comes down.
   Rule dogs_go when answered(party) and peaceable(dogs) and at(dogs, {approach}) and not at(party, {approach}) { Retract at(dogs, {approach}). }
@@ -343,11 +345,11 @@
   }
   Topic woodcutter_price with woodcutter "Ask a coin to help carry him" when not answered(actor) once {
     Says "The woodcutter looks at you for some time. Then she finds a coin and holds it out. You carry one end of the door as far as the first houses, and nobody says anything on the way but him.".
-    On discuss { Assert answered(actor). Assert wayIn(brother_hired). Assert knows(actor, brother_hired). Increase quantity(actor, gold) by 1. }
+    On discuss { Assert answered(actor). Assert wayIn(brother_hired). Assert knows(actor, brother_hired). Assert witnessed(actor, brother_hired). Increase quantity(actor, gold) by 1. }
   }
   Topic woodcutter_leave with woodcutter "Leave her to pull him" when not answered(actor) once {
     Says "She puts the rope back over her shoulder. The door scrapes along the road behind you for a while, and then you are out of hearing.".
-    On discuss { Assert answered(actor). Assert wayIn(brother_left). Assert knows(actor, brother_left). }
+    On discuss { Assert answered(actor). Assert wayIn(brother_left). Assert knows(actor, brother_left). Assert witnessed(actor, brother_left). }
   }
   Rule woodcutter_goes_on when answered(party) and at(woodcutter, {approach}) and not at(party, {approach}) {
     Retract at(woodcutter, {approach}). Assert at(woodcutter, {inn}). Retract at(brother, {approach}). Assert at(brother, {inn}).

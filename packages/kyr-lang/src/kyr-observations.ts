@@ -10,7 +10,8 @@ import { QueryIndex } from './query-index';
 
 // A line the company perceives where it stands: its id (one near a variable, id@entity), its words, what it describes,
 // and whether its watch was sure of it.
-export interface KyrSeen { id: string; text: string; about?: string; sure?: true }
+// sign: written as a sign of what it is about (`as sign`).
+export interface KyrSeen { id: string; text: string; about?: string; sure?: true; sign?: true }
 // How a line set against a difficulty is noticed: missed, told, or told for sure.
 export type Noticing = 'missed' | 'told' | 'sure';
 
@@ -50,7 +51,7 @@ export class KyrObservations {
       && this.noticed(world, o.about ?? (o.anchor === 'near' ? o.place : undefined), actor));
     const told: KyrSeen[] = [...placed.filter(o => (o.anchor ?? 'at') === 'at'),
       ...placed.filter(o => (o.anchor ?? 'at') !== 'at')].map(o => ({ id: o.id,
-      text: ObservationText.render(o.text, world, true, this.first(world, o)), ...o.about ? { about: o.about } : {},
+      text: ObservationText.render(o.text, world, true, this.first(world, o)), ...o.about ? { about: o.about } : {}, ...o.aspect === 'sign' ? { sign: true as const } : {},
       ...noticing.get(o.id) === 'sure' ? { sure: true as const } : {} }));
     for (const o of lines.variable.filter(x => this.reaches(reading, x))) {
       told.push(...this.each(world, actor, o, stands));

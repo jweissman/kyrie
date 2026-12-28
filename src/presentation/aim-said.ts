@@ -40,9 +40,10 @@ export class AimSaid {
       ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
   }
   private static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
-  // An aim by its first clause, as a title: what the aim is, before what it says of it.
+  // An aim by its first clause, as a title: what the aim is, before what it says of it. A comma or a point within a
+  // number ends no clause ("Follow your aim to keep 9", of 9,000 coin: OR-12953).
   static title(aim: string): string {
-    return /^[^,;:.!?]+/.exec(aim)?.[0]?.trim() ?? aim;
+    return /^(?:[^,;:.!?]|(?<=\d)[,.:](?=\d))+/.exec(aim)?.[0]?.trim() ?? aim;
   }
   // An aim as a row's words: its title, cut where a clause joins before the row would cut it mid-word (M22's second
   // review, OR-45: "Follow: Your father went out by the road between Mistshaw and …").
@@ -58,11 +59,13 @@ export class AimSaid {
     const sought = / for ((?:your|his|her|their|the|a|an) [^,;]+)$/.exec(title.slice(0, asked));
     // Only where it begins with what to do: an aim that says how things stand ("The toll-boy is in the lockup for a
     // toll he says he paid") had read "The for a toll he says he paid" (the atlas census, AT-01).
-    const verb = title.split(' ')[0]!, told = AimSaid.stating.test(verb);
-    if (sought && !told && `${verb} for ${sought[1]}`.length <= room) { return `${verb} for ${sought[1]}`; }
+    // How things stand is never cut at its first joint, which begins what it says of whatever it is about: "The old
+    // stones lie" says another thing than where they lie (OR-12953). Whoever has no room for it ends it in an ellipsis.
+    const verb = title.split(' ')[0]!, does = this.doing(title);
+    if (sought && does && `${verb} for ${sought[1]}`.length <= room) { return `${verb} for ${sought[1]}`; }
     // Never inside a question it has begun: "Find out why the survey outpost on Tethys IV went silent" had read "…why
     // the survey outpost" (the owner's Tethys, 15 December). Cut before its word, or not at all.
-    const joints = [...title.matchAll(AimSaid.joints)]
+    const joints = [...title.matchAll(AimSaid.joints)].slice(does ? 0 : 1)
       .map(m => m.index!).filter(i => i >= 12 && i <= room && i <= asked);
     return joints.length ? title.slice(0, joints.at(-1)) : title;
   }
@@ -105,7 +108,6 @@ export class AimSaid {
     'save', 'search', 'see', 'seek', 'sell', 'send', 'set', 'settle', 'show', 'shut', 'slay', 'sleep', 'smoke',
     'spare', 'speak', 'spring', 'stand', 'stay', 'steal', 'stop', 'swim', 'take', 'talk', 'taste', 'tell', 'test',
     'throw', 'track', 'turn', 'visit', 'wait', 'wake', 'walk', 'warn', 'watch', 'win', 'work', 'write']);
-  static readonly stating = /^(?:the|a|an|your|his|her|their|our|my|this|that|these|those|someone|something)$/i;
   // Where a clause joins: a preposition, or a question's word ("Ask at the customs-house how many head …").
   static readonly joints =
     / (?:between|with|by|from|to|and|for|at|in|on|under|over|past|toward|how|what|who|where|whether|why) /g;

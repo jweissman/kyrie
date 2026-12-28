@@ -25,6 +25,8 @@ export interface GroundsAt { readonly campaign: CampaignView; readonly screen: S
   readonly ops: Map<string, Operator> }
 type Made = Omit<Ground, 'aspect'>;
 type Known = PlayerSnapshot['knowledge'][number]['source'];
+// What a question waits on: a thing known, a place been, somebody's having told how things are.
+interface Rest { kind: 'knows' | 'been' | 'told'; on: string }
 export class GroundRules {
   static at(campaign: CampaignView, screen: Screen): GroundsAt {
     return { campaign, screen, ops: this.operators(campaign) };
@@ -76,7 +78,10 @@ export class GroundRules {
     lurks: ['perception', 'latent'], warned: ['testimony', 'immediate'] };
   private static danger(marks: readonly Mark[], whys: readonly Why[]): Made | undefined {
     const m = marks.find(x => this.marked[x.kind]);
-    if (m) { const [source, signal] = this.marked[m.kind]!; return { source, signal, said: m.said, ...m.signs ? { signs: m.signs } : {} }; }
+    if (m) {
+      const [source, signal] = this.marked[m.kind]!;
+      return { source, signal, said: m.said, ...m.signs ? { signs: m.signs } : {} };
+    }
     if (whys.includes('warned')) { return { source: 'testimony', signal: 'immediate', said: 'you were warned' }; }
     return whys.includes('danger') ? { source: 'perception', signal: 'immediate', said: 'a danger before you' }
       : undefined;
@@ -176,13 +181,13 @@ export class GroundRules {
   // A topic's knowledge: a question put on grounds the company holds (TopicGrounds: a fact known, a place been; or the
   // one asked has told it what the matter is, or has asked it something), or one an aim it holds puts; else a question
   // anyone may put to anyone, which may tell something and no more.
+  // Somebody's having told how things are is the ground of a question that waits on it, whoever they are, and of no
+  // other: "Tolman told you how things are" had stood beside a question about towers, of one asked only whether she
+  // would come along (OR-12952).
   static topic(at: GroundsAt, op: Operator, subject?: string): Made | undefined {
     const who = op.speaker ?? subject, name = who ? this.name(at, who) : 'they';
     const held = this.grounds(op.requires).map(g => this.held(at, g)).find(Boolean);
     if (held) { return held; }
-    if (who && this.knowing(at).told(who)) {
-      return { source: 'testimony', signal: 'inferred', said: `${name} told you how things are`, from: name };
-    }
     // An answer to what the one spoken with has just asked the company: its own words, put because it was asked.
     if (who && this.knowing(at).asks(who)) { return { source: 'testimony', signal: 'immediate', said: `${name} asked you`, from: name }; }
     const aim = who ? this.aimFor(at, who) : undefined;
@@ -193,16 +198,22 @@ export class GroundRules {
     return who ? this.courtesy('perception', `${name} may tell you something`) : undefined;
   }
   // The grounds a topic's condition asks of whoever puts it, positively, as TopicGrounds reads them for its row's
-  // words: its knowing a fact, its having been somewhere.
-  static grounds(p: Predicate, negated = false): { kind: 'knows' | 'been'; on: string }[] {
+  // words: its knowing a fact, its having been somewhere, somebody's having told it how things are.
+  static grounds(p: Predicate, negated = false): Rest[] {
     if (p.kind === 'not') { return this.grounds(p.value, !negated); }
     if (p.kind === 'and' || p.kind === 'or') { return [...this.grounds(p.left, negated), ...this.grounds(p.right, negated)]; }
     const c = p as Call, [a, b] = c.args ?? [];
+    if (p.kind === 'call' && !negated && c.name === 'toldMatter' && b === 'actor' && a) { return [{ kind: 'told', on: a }]; }
     return p.kind === 'call' && !negated && (c.name === 'knows' || c.name === 'been') && a === 'actor' && b
       && !b.startsWith('?') && b !== 'site' ? [{ kind: c.name, on: b }] : [];
   }
   // A ground the company holds, in the words its row says it by: who told it, what it read, seen for itself, been.
-  private static held(at: GroundsAt, g: { kind: 'knows' | 'been'; on: string }): Made | undefined {
+  private static held(at: GroundsAt, g: Rest): Made | undefined {
+    if (g.kind === 'told') {
+      const name = this.name(at, g.on);
+      return this.knowing(at).told(g.on)
+        ? { source: 'testimony', signal: 'inferred', said: `${name} told you how things are`, from: name } : undefined;
+    }
     if (g.kind === 'been') {
       return this.knowing(at).visited.has(g.on) ? { source: 'memory', signal: 'inferred', fact: g.on,
         said: `you have been to ${CompanySenses.label(at.campaign, g.on).split(', ')[0]}` } : undefined;
@@ -210,12 +221,15 @@ export class GroundRules {
     const k = this.knowing(at).knows(g.on) ? this.view(at).knowledge.find(x => x.id === g.on) : undefined;
     if (!k) { return undefined; }
     const by = k.from?.split(', ')[0], said = k.source === 'heard' && by ? `${by} told you some of it`
-      : this.came(k.source ?? 'did', by) ?? 'known';
+      : this.came(k.source ?? 'did', by, k.where?.split(', ')[0]) ?? 'known';
     return { ...this.source(k.source), signal: 'inferred', said, fact: g.on, ...by ? { from: by } : {} };
   }
   // How a thing was come to be known, by whom or what: words that stand by themselves, for a phone draws them alone at
-  // its foot (OR-12072: "seen for yourself").
-  static came(source: Known, by?: string): string | undefined {
+  // its foot (OR-12072: "seen for yourself"). What was seen somewhere is told by what was seen there, never as the
+  // thing itself seen (OR-12952: "you saw it yourself", of a wolf killed twenty winters ago), but where it is a sight.
+  static came(source: Known, by?: string, where?: string): string | undefined {
+    if (where && source === 'seen') { return `you know it from what you saw at ${where}`; }
+    if (where && (source === 'heard' || source === 'read')) { return `you ${source} it at ${where}`; }
     switch (source) {
       case 'heard': return by ? `${by} told you` : 'you heard it said';
       case 'found': return by ? `you had it from ${by}` : 'you found it yourself';

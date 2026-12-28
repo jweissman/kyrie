@@ -62,7 +62,8 @@ export interface PlayerSnapshot {
   elapsed: number; running: boolean; location?: { id: string; name: string } & SceneMetadata;
   // Minutes past the watch (fewer than ten).
   minutes?: number;
-  observations: { id: string; text: string; sure?: true }[];
+  // about: whom or what it is of; sign: written as a sign of it (`as sign`).
+  observations: { id: string; text: string; sure?: true; about?: string; sign?: true }[];
   present: PresentEntity[]; party: PartyMember[];
   resources?: { id: string; name: string; amount: number }[];
   items?: { id: string; name: string; description: string; owner: string;
@@ -71,6 +72,8 @@ export interface PlayerSnapshot {
   // What the company knows, and how: seen with its own eyes, done by it, found in a source, or heard from someone; and
   // when.
   knowledge: { id: string; text: string; source?: 'seen' | 'did' | 'found' | 'heard' | 'read'; from?: string; at?: number;
+    // Where the company was, for what was seen there, or overheard, and given it by nobody.
+    where?: string;
     // Heard from someone, and since seen or found for itself: a report borne out.
     confirmed?: true;
     // Heard from someone or read, and told against by something else it knows.
