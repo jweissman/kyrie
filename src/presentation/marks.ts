@@ -1,4 +1,6 @@
+import { Counted } from '../counted';
 import { FictionalTime } from '../time';
+import { Words } from './words';
 import type { Mark } from './glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import { Patience } from './patience';
@@ -66,7 +68,7 @@ export class Marks {
     if (c.note?.split(' · ').includes(ChoiceList.unexamined)) {
       marks.push({ kind: 'unlooked', said: 'Not looked at closely yet.' });
     }
-    if (exit?.warded && c.command) { marks.push(this.ward); }
+    if (exit?.warded && c.command) { marks.push({ ...this.ward, signs: [...exit.signs ?? [], this.company(here.screen)] }); }
     else if (exit && c.command && exit.lurks) { marks.push({ kind: 'lurks', said: 'Something lies in wait in there.' }); }
     else if (exit && c.command && this.heard(exit)) { marks.push(this.met(act?.reckoned)); }
     const warned = this.warned(c, s, here);
@@ -85,6 +87,13 @@ export class Marks {
   static get ward(): Mark {
     return { kind: 'lurks', danger: 'deadly', ask: true, brief: ChoiceList.chances.deadly,
       said: 'By every sign, the first fights in there are more than you can take.' };
+  }
+  // How many they are and how practised, which is what such a way is reckoned against.
+  private static company({ party }: Pick<Screen, 'party'>): string {
+    const up = party.filter(m => m.hp > 0), top = Math.max(1, ...up.map(m => m.level)), level = Words.ordinals[top - 1];
+    const alike = up.every(m => m.level === top), of = `of the ${level ?? `${top}th`} level`;
+    return up.length < 2 ? `You are alone, and ${of}.`
+      : `There are ${Counted.words[up.length] ?? up.length} of you, ${alike ? '' : 'the strongest '}${of}.`;
   }
   // A fight it begins, as the company reckons it: an attack on someone it could fight, or a challenge taken up. It is
   // asked again only when it could be lost, or could fell the one who plays (asks).

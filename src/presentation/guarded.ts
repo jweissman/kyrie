@@ -117,8 +117,19 @@ export class Guarded {
   // The ways from here, each such way in told by it (ExitRow.warded), for the row to say so and to ask before it is
   // taken (Marks): led to by nothing, it had stood in the blue of the shop beside it, and whoever tried every way of
   // the first town was dead in the menagerie at their eighth act (OR-12231).
-  static doors(campaign: CampaignView, exits: ExitRow[]): ExitRow[] {
-    return exits.map(e => this.warded(campaign, e.destination.id) ? { ...e, warded: true } : e);
+  static doors(campaign: CampaignView, exits: ExitRow[], seen: readonly { id: string; text: string }[] = []): ExitRow[] {
+    return exits.map(e => {
+      if (!this.warded(campaign, e.destination.id)) { return e; }
+      const signs = this.signs(campaign, e, seen);
+      return { ...e, warded: true, ...signs.length ? { signs } : {} };
+    });
+  }
+  // What stands here to say so of that way (`Observe … of` it, or of where it leads, `as sign`: the Mint's signpost), in
+  // the words the company reads there.
+  private static signs(campaign: CampaignView, e: ExitRow, seen: readonly { id: string; text: string }[]): string[] {
+    const of = new Set((campaign.module.observations ?? []).filter(o => o.aspect === 'sign' && !!o.about
+      && [e.id, e.destination.id].includes(o.about)).map(o => o.id));
+    return seen.filter(s => of.has(s.id)).map(s => s.text);
   }
   private static roofed(place?: Entity): boolean {
     return ['indoors', 'underground'].includes(place?.space?.shelter ?? '');

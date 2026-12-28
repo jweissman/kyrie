@@ -322,7 +322,7 @@
   Passage mint_enter "the threshold of {boss}’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
   Query mint_looked() means been(party, mint_stone).
   Observe mint_toll at mint_stone as fixture when true "A toll road runs under the tree roots, down to the door of {house}.".
-  Observe mint_warning at mint_stone as sign when not mint_alarm() "{warning}".
+  Observe mint_warning at mint_stone of mint_1 as sign when not mint_alarm() "{warning}".
   Observe mint_map at mint_stone as sign when not mint_aided() "{aid}".
   Topic mint_homecoming with {patron} "{return}" when mint_41_solved() once {
     Says "{thanks}".
@@ -387,7 +387,7 @@
     Says "‘That’s him, gap tooth and all,’ says Senn. ‘The stone king sits past the hall of six, behind a lead shutter. Roll it into his mouth.’".
     On discuss { Assert knows(actor, mint_debt). }
   }
-  Observe mint_warning at mint_stone as sign when not mint_alarm() "A signpost says, ‘Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops march on {town} in six hours.’".
+  Observe mint_warning at mint_stone of mint_1 as sign when not mint_alarm() "A signpost says, ‘Turn back, if you are fewer than four or below the tenth level. Go in, and Orra’s troops march on {town} in six hours.’".
   Relation mint_freed(). Relation mint_burial().
   Action mint_erase "Roll the carter’s penny into the king’s mouth" at mint_6 {
     Requires mint_1_solved() and mint_6_solved() and not mint_freed().

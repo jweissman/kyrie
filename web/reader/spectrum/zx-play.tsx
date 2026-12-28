@@ -18,6 +18,7 @@ import { ZxRows, type Depths, type ZxRow } from './zx-rows';
 import { PlaceQuestion } from '../../../src/frame/place-question';
 import type { Question } from '../../../src/frame/talk-question';
 import { RailMarks } from '../../../src/frame/rail-marks';
+import { MarkAsked } from '../../../src/frame/mark-asked';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
 import { ZxTold } from './zx-told';
@@ -42,11 +43,12 @@ export class ZxPlay {
     const mark = Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)), tone = ZxRows.tone(mark);
     // Chosen once, it asks to be chosen again; what it asks is said whole with the scene (ZxParts.asked).
     const asks = !!Grave.armed(c, app.state.frame?.question);
+    const why = tone ? MarkAsked.said(at.depths?.[c.id]?.asked, Guidance.shown(app)) : undefined;
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226), its words
     // under the row's in place of an aside, as the painted page says them; a press of it alone reads it.
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
     return { id: c.id, label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
-      ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
+      ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {}, ...why ? { why: ZxPages.plain(why) } : {},
       ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : price ? { price } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
       ...asks ? { say: ZxPlay.again, ...line.say ? { kept: line.say } : {} } : line };

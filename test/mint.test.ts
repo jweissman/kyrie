@@ -63,7 +63,9 @@ describe('the Mint of the Dead', () => {
     expect([way('t__mint_1')?.warded, way('t__town_taproom')?.warded]).toEqual([true, undefined]);
     const [ways] = Marks.on(t.screen, [ChoiceList.ways(t.screen.exits)]);
     const row = ways!.choices.find(c => c.command?.startsWith('go(t__mint_enter'))!;
-    expect(row.marks?.filter(m => m.ask)).toEqual([Marks.ward]);
+    // With the signs it is read by, for whoever asks why (OR-12950).
+    expect(row.marks?.filter(m => m.ask)).toEqual([{ ...Marks.ward, signs: [expect.stringContaining('Turn back, if you are fewer'),
+      'You are alone, and of the first level.'] }]);
     const { primary, rest } = new Runner(t.session).said().offer;
     expect(RunnerOffer.flat([...primary, ...rest]).find(o => RunnerOffer.act(o).startsWith('go(t__mint_enter'))?.aside)
       .toContain('more than you can take');

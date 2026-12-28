@@ -138,6 +138,8 @@ export interface ExitRow {
   lurks?: boolean;
   // The way into a site whose first fights are each beyond the company (Guarded.warded).
   warded?: boolean;
+  // What stands here to say so of that way: a signpost's words (Guarded.signs).
+  signs?: string[];
   // Nearer the way down than the others from here, by the makers' sign where the ways part (leadsDeeper; OR-11172).
   deeper?: boolean;
   // A way about the settlement or site the company is in (a lane to the hall, a shaft to the level below), however

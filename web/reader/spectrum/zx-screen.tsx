@@ -114,8 +114,8 @@ export class ZxScreen {
     const shown = { ...paged, rows: paged.rows.map(r => r.id === 'zx-more' ? { ...r, ...to(paged.page + 1) }
       : r.id === 'zx-earlier' ? { ...r, ...to(paged.page - 1) } : ZxScreen.pressed(r, press)) };
     useEffect(() => { if (parts.keeps) { Object.assign(kept, { by: parts.keeps, page: paged.page }); } });
-    const latest = useRef<ZxNow>({ parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page });
-    latest.current = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page };
+    const now: ZxNow = { parts, rows: shown.rows, lit, armed, pages: shown.pages, page: shown.page, said }, latest = useRef(now);
+    latest.current = now;
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
     // A screen drawn, or a page of it turned, under a hand at rest.
     useLayoutEffect(() => { PressGuard.rest(); }, [page]);
@@ -130,7 +130,7 @@ export class ZxScreen {
     const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
       read: (row, n) => ZxKeys.read(row, n, { light, arm, say }), ...taken ? { taken } : {},
-      said: late ? CommitHold.said : said ?? considered ?? '' }} />;
+      said: late ? CommitHold.said : said ?? considered ?? '', ...said && !late ? { asked: said } : {} }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const shaking = ZxJuice.steps(parts.shake, ZxJuice.shake.length, ZxJuice.ms.shake), shaken = ZxJuice.shake[shaking];
@@ -243,7 +243,7 @@ export class ZxScreen {
   // next screen; OR-7182): the line of what is under way set over the rows had moved them down a line under the still
   // pointer, and the row above the one pressed had taken the light.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
-    at: { lit: number; armed?: string; said: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
+    at: { lit: number; armed?: string; said: string; asked?: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
       taken?: { id: string; n: number }; pressed?: string } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
@@ -254,9 +254,9 @@ export class ZxScreen {
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
       </ol>
       {parts.under}
-      {!parts.named && <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />}
-      {!grid.phone && !parts.named && !(parts.field && ZxGrids.low(grid)) && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
-        .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>}
+      {!parts.named && <ZxSaid.View said={at.said} asked={at.asked} rows={shown.rows} fixed={!!parts.field} />}
+      {!grid.phone && !parts.named && !(parts.field && ZxGrids.low(grid)) && <p className="zx-foot">{ZxScreen.foot(parts, shown)
+        .map(k => <span key={k} className={`zx-foot-item${k === ZxScreen.asks && !ZxKeys.why(parts, shown.rows[at.lit]) ? ' off' : ''}`}>{k}</span>)}</p>}
     </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as
@@ -319,16 +319,18 @@ export class ZxScreen {
     const d = parts.diamond;
     return <button type="button" className={`rail-mark zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
-      onPointerEnter={() => say(ZxKeys.why(parts))} onPointerLeave={() => say(undefined)}
-      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.why(parts))}>{d?.tone ? '◆' : ''}</button>;
+      onPointerEnter={() => say(ZxKeys.held(parts))} onPointerLeave={() => say(undefined)}
+      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</button>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
   // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is
-  // offered on the pages that have a diamond, and asks nothing on the rest (the title's, the serial's: OR-11199).
-  static foot(parts: ZxParts, pages: number): string[] {
+  // offered where it answers (ZxKeys.why), and asks nothing on the rest (the title's, the serial's: OR-11199): last, its
+  // room kept on a page with any row it answers of, and drawn while such a row is lit, so that no key moves (OR-12950).
+  static readonly asks = 'D why';
+  static foot(parts: ZxParts, { rows, pages }: { rows: readonly ZxRow[]; pages: number }): string[] {
     const n = Math.min(parts.rows.length, ZxRows.most);
     return [...n > 1 ? ['Q A move', 'ENTER take'] : n ? ['ENTER takes'] : [], ...pages > 1 ? ['O P page'] : [],
-      ...parts.back ? ['ESC back'] : [], ...parts.diamond ? ['D why'] : [], 'M sound'];
+      ...parts.back ? ['ESC back'] : [], 'M sound', ...rows.some(r => ZxKeys.why(parts, r)) ? [ZxScreen.asks] : []];
   }
   // How many rows a page of the screen shows: the grid's four, or every row where they are a page the engine has paged
   // already (PlaceQuestion, TalkQuestion, TradeQuestion, a step of the making): the frame pages only what no engine

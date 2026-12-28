@@ -16,20 +16,23 @@ class Keys {
   static rule(selector: string): string {
     return [...ColourCensus.rules(Keys.css)].find(r => r.selector === selector)?.body ?? '';
   }
-  // A screen with all there is to say of its keys: rows to move among, pages, a way back, a diamond.
+  // A screen with all there is to say of its keys: rows to move among, pages, a way back, a row marked.
   static parts(): ZxParts {
-    return { kind: 'scene', id: 's', lines: [], back: () => undefined, diamond: { words: [] },
-      rows: Array.from({ length: 9 }, (_, i) => ({ id: `r${i}`, label: `Row ${i + 1}`, go: () => undefined })) };
+    return { kind: 'scene', id: 's', lines: [], back: () => undefined, diamond: { words: [] }, lit: 0,
+      rows: Array.from({ length: 9 }, (_, i) => ({ id: `r${i}`, label: `Row ${i + 1}`, go: () => undefined,
+        ...i ? {} : { tone: 'gold', why: 'This is the next step of the aim you follow.' } })) };
   }
   static chars(cells: number): number { return cells * 2 - 2; }
 }
 
 describe('Interface › The Spectrum\'s keys said whole', () => {
   it('says each key and what it does as one, narrower than the fight\'s actions, and wraps between them', () => {
-    const items = ZxScreen.foot(Keys.parts(), 3), desk = ZxGrids.of(1280, 800, 1);
-    expect(items).toEqual(['Q A move', 'ENTER take', 'O P page', 'ESC back', 'D why', 'M sound']);
-    // D asks what the diamond holds: a page without one (the serial's) offers no such key (OR-11199).
-    expect(ZxScreen.foot({ ...Keys.parts(), diamond: undefined, rows: [] }, 1)).toEqual(['ESC back', 'M sound']);
+    const { rows } = Keys.parts(), items = ZxScreen.foot(Keys.parts(), { rows, pages: 3 }), desk = ZxGrids.of(1280, 800, 1);
+    expect(items).toEqual(['Q A move', 'ENTER take', 'O P page', 'ESC back', 'M sound', 'D why']);
+    // D asks why the lit row is marked: a page with no row to ask of (the serial's) offers no such key (OR-11199), nor
+    // one whose rows and diamond have nothing to answer (OR-12950).
+    expect(ZxScreen.foot({ ...Keys.parts(), diamond: undefined, rows: [] }, { rows: [], pages: 1 })).toEqual(['ESC back', 'M sound']);
+    expect(ZxScreen.foot(Keys.parts(), { rows: rows.slice(1), pages: 1 })).not.toContain('D why');
     const narrowest = Math.min(Keys.chars(ZxGrids.field(desk).actions.width),
       Keys.chars(ZxGrids.place(desk, true, 10).width));
     expect(Math.max(...items.map(k => k.length))).toBeLessThanOrEqual(narrowest);
@@ -43,6 +46,6 @@ describe('Interface › The Spectrum\'s keys said whole', () => {
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts: Keys.parts() }));
     expect(html).toContain('<p class="zx-foot"><span class="zx-foot-item">Q A move</span>'
       + '<span class="zx-foot-item">ENTER take</span>');
-    expect(html).toContain('<span class="zx-foot-item">M sound</span></p>');
+    expect(html).toContain('<span class="zx-foot-item">M sound</span><span class="zx-foot-item">D why</span></p>');
   });
 });

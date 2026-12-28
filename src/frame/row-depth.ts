@@ -5,6 +5,7 @@ import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
 import { ChoiceList, type Choice } from '../presentation/choice-list';
 import { ChoicePrice } from '../presentation/choice-price';
+import { MarkAsked, type Asked } from './mark-asked';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
 // they're long at all, and have the full title somewhere else … deep explanations of the action, but the high-level
@@ -31,7 +32,9 @@ import { ChoicePrice } from '../presentation/choice-price';
 //   to read never does the act. A row with nothing more says none, and no client draws a way to it.
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
 export type More = 'press' | 'beside';
-export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More }
+// - asked: what a marked row answers when the player asks why it is marked (MarkAsked), whole.
+export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More;
+  asked?: Asked[] }
 // What a row stakes, as its act says it.
 export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'>;
 // What of a depth a second look is said from.
@@ -57,9 +60,9 @@ export class RowDepth {
     const why = this.why(leaves), intent = this.intent(title), stakes = this.stakes(intent, staked);
     // What stands on the row itself is not said again beneath it.
     const says = this.beyond(intent, title.split(' · ').filter(s => !stakes.includes(s)).join(' · '));
-    const more = !!says || why.length > 0, stake = stakes.join(' · ');
+    const more = !!says || why.length > 0, stake = stakes.join(' · '), asked = MarkAsked.of(leaves);
     return { intent, title, ...says ? { says } : {}, ...stake ? { stake } : {}, ...why.length ? { why } : {},
-      ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
+      ...asked.length ? { asked } : {}, ...more ? { more: Presses.held(press) ? 'press' as const : 'beside' as const } : {} };
   }
   // One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {

@@ -65,13 +65,13 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(said({ source: 'perception', said: 'a closer look would tell you something' }))
       .toBe('To learn: a closer look would tell you something');
   });
-  // Asked of a page with nothing to say, and left standing once an aim was taken up there (OR-12763).
+  // Asked of a page as it stood, and left standing once an aim was taken up there (OR-12763).
   it('is what a key said only while the page it was said of stands', () => {
     const go = () => undefined, landing = { id: 'go', label: 'To the landing', go };
     const parts = (rows: ZxRow[], words: string[] = []) => ({ rows, diamond: { words } }) as unknown as ZxParts;
-    const asked = parts([{ id: 'aim', label: 'Take up this aim', go }, landing]);
+    const asked = parts([{ id: 'aim', label: 'Take up this aim', go }, landing], ['to learn']);
     const kept = ZxSaid.keeps(ZxKeys.why(asked, asked.rows[0]), asked);
-    expect(ZxSaid.still(kept, parts([...asked.rows]))).toBe('Nothing stands out here.');
+    expect(ZxSaid.still(kept, parts([...asked.rows], ['to learn']))).toBe('Here: to learn.');
     expect(ZxSaid.still(kept, parts([{ ...landing, tone: 'undertaking' }], ['your aim']))).toBeUndefined();
   });
   it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
