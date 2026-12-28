@@ -1091,6 +1091,17 @@ Feature: Aims and the gold thread
     Status: closed (28 Dec, meets-1229): a quarter or less, or the last one
     When: M22-beta, Game
 
+  @OR-13075 @P2 @defect
+  Scenario: A ward on the page is raised before a fight there that somebody could fall in
+    Wanted: Talirawe's mage and another, six hit points and five, were led first to bats that the row itself said could
+      fell her friend, with Mage Armor the third row; both died there at the twenty-seventh move | OR-11772
+    Spec: test/small/readied.test.ts
+    In: a hard fight ahead
+    Test: that somebody could fall in, led here, comes after a ward on the page beside it (OR-13075)
+    Status: closed (28 Dec, meets-1229): the ward is the first row wherever it stands beside such a fight; taken as led,
+      she wins, her friend is tended, and both are alive at sixty moves
+    When: M22-beta, Game
+
   @OR-13073 @P2 @defect
   Scenario: Whoever dealt with what lived in a ruin has answered for it by saying so
     Wanted: Only the reply to the one thing more that is asked had ended "Take word of Palelake to Sable", so that a
