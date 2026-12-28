@@ -4,8 +4,9 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import type { Told } from '../../src/frame/menu-tree';
 import { TalkQuestion } from '../../src/frame/talk-question';
 
-// To leave somebody costs nothing (OR-13285): a talk is over with the last thing said in it, or with anything done that
-// is not theirs, and no row of it does nothing but end it, except where they wait on an answer.
+// To leave somebody is no act of its own (OR-13285): a talk is over with the last thing said in it, or with anything done
+// that is not theirs. A page of it turns to the place's own rows, which does nothing, and where it has a row to spare it
+// has the way on too.
 const shop = (more = '') => `
   Place shop "the shop" is room indoors.
   Place lane "the lane" is room outdoors.
@@ -20,6 +21,7 @@ const shop = (more = '') => `
   Goal false.`;
 const road = 'Topic road with mabel "Ask Mabel about the road" when true once { Says "\'Long,\' says Mabel.". }';
 const third = 'Topic mill with mabel "Ask Mabel about the mill" when true once { Says "\'Shut,\' says Mabel.". }';
+const more = (what: string) => `Topic ${what} with mabel "Ask Mabel about the ${what}" when true once { Says "'No,' says Mabel.". }`;
 class Talk {
   static async with(more = '', horizon: string[] = []) {
     const t = await Tiny.start(shop(more), { horizon });
@@ -57,16 +59,21 @@ describe('a talk is over', () => {
   });
 });
 describe('the rows of a talk', () => {
-  it('end with the one the place would light, and past her last page the turn to the place', async () => {
-    const t = await Talk.with(`${road} ${third}`), first = Talk.rows(t), then = Talk.rows(t, 1);
-    expect([first.length, first.at(-1)]).toEqual([4, 'Something else… (1 of 2)']);
-    expect([then.length, then.at(-1)]).toEqual([3, TalkQuestion.away.label]);
-    expect([...first, ...then].some(l => /leave of|Take your leave/.test(l))).toBe(false);
-    const lit = Talk.question(t).talk!.talk.leave.command!, done = t.campaign.history.length;
-    await t.session.command({ key: 'focus:place' });
-    expect([t.session.focus.kind, Talk.open(t), t.campaign.history.length]).toEqual(['place', true, done]);
-    t.look();
-    expect(Talk.question(t).place!.rows.map(r => r.command)).toContain(lit);
+  it('turn to the place on every page, and lead on from her where one has a row to spare', async () => {
+    const away = TalkQuestion.away.label, two = await Talk.with(road), three = await Talk.with(`${road} ${third}`);
+    const on = Talk.question(two).talk!.onward!;
+    expect(Talk.rows(two)).toEqual(['Ask about the well', 'Ask about the road', on.label, away]);
+    expect(Talk.rows(three)).toEqual(['Ask about the well', 'Ask about the road', 'Ask about the mill', away]);
+    const five = await Talk.with(`${road} ${third} ${more('fair')} ${more('ford')}`);
+    expect([0, 1, 2].map(p => Talk.rows(five, p).slice(-2)))
+      .toEqual([1, 2, 3].map(n => [away, `Something else… (${n} of 3)`]));
+    expect([0, 1, 2].map(p => Talk.rows(five, p).length)).toEqual([4, 4, 4]);
+    // The turn does nothing: she is addressed still, and the way on is the row the place's page lights.
+    const done = two.campaign.history.length;
+    await two.session.command({ key: 'focus:place' });
+    expect([two.session.focus.kind, Talk.open(two), two.campaign.history.length]).toEqual(['place', true, done]);
+    two.look();
+    expect(Talk.question(two).place!.rows.map(r => r.command)).toContain(on.command);
   });
   it('are the leave where she waits on an answer', async () => {
     const t = await Talk.with(`${road} Initially Assert asks(mabel, party).`);
@@ -82,7 +89,8 @@ describe('the rows of a talk', () => {
 const news = (id: string) => `Entity ${id}: fact "${id}".
   Observe ${id}_heard near mabel as hearsay when acquainted(mabel, party) and not addressed(mabel, party) and not knows(party, ${id}) "{mabel} has news for you: 'It is ${id}.'" teaches ${id}.`;
 describe('what is said as a talk ends', () => {
-  const heard = (t: Tiny) => (t.campaign.history.at(-1)!.perceptions ?? []).filter(p => /_heard$/.test(p.id)).map(p => p.text);
+  const heard = (t: Tiny) => (t.campaign.history.at(-1)!.perceptions ?? []).filter(p => /_heard$/.test(p.id))
+    .map(p => p.text);
   it('is one thing she had kept, told as the company goes or where it stays, and once', async () => {
     const t = await Talk.with(`${road} ${news('hail')} ${news('sleet')}`);
     expect(heard(t)).toEqual([]);
@@ -91,6 +99,14 @@ describe('what is said as a talk ends', () => {
     expect([t.journey.holds('knows', 'party', 'hail'), t.journey.holds('knows', 'party', 'sleet')]).toEqual([true, false]);
     const told = t.leaf.exchange!.lines.map(l => l.text);
     expect(told.findIndex(l => l.includes('As you go'))).toBe(told.length - 1);
+    // One an act: with somebody's news where the company comes to, hers keeps till it is with her again.
+    const ned = `Person ned "Ned" at lane { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
+      Initially Assert acquainted(ned, party).`;
+    const between = await Talk.with(`${road} ${news('hail')} ${ned} ${news('sleet').replaceAll('mabel', 'ned')}`);
+    await between.perform('go(t__door,t__lane)');
+    expect(heard(between)).toEqual(["Ned has news for you: 'It is sleet.'"]);
+    await between.perform('go(t__door,t__shop)');
+    expect(heard(between)).toEqual(["Mabel has news for you: 'It is hail.'"]);
     const stays = await Talk.with(`${road} ${news('hail')}`);
     await stays.play('Knock on the crate');
     expect(heard(stays)).toEqual(["Mabel has news for you: 'It is hail.'"]);

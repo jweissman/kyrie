@@ -8,10 +8,10 @@ import type { MenuNode } from './menu-tree';
 import { type PlaceAsked, PlaceQuestion } from './place-question';
 import { RowLit } from './row-lit';
 
-// The way on from a talk (OR-13285), in the place of "Take your leave", which did nothing but end it: the row the
-// place's page would light were the talk over, and its marks there. To do it ends the talk (TalkOver), as anything else
-// on the page does, reached by Back. None where the place has nothing safe to light but what is theirs, a page to turn,
-// or an hour to wait that no aim asks for: the talk is then left for the place's own rows (TalkQuestion.away).
+// The way on from a talk (OR-13285), where its page has a row to spare: the row the place's page would light were the
+// talk over, and its marks there. To do it ends the talk (TalkOver), so that the company goes on at one press, where it
+// had taken its leave first. None where the place has nothing safe to light but what is theirs, a page to turn, or an
+// hour to wait that no aim asks for: the talk is then left for the place's own rows alone (TalkQuestion.away).
 export interface Onward { row: Choice; leaves: Leaf[] }
 export class TalkOnward {
   static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, who: string): { place: PlaceAsked; row: string } | undefined {

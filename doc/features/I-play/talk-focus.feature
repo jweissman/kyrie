@@ -14,10 +14,10 @@ Feature: Conversation held to its focus
     In: Interface › Speech kept with its turn
     Test: keeps what was told by the command that caused it, the same after a save, a restore and the world gone on, with nothing told twice
 
-  Scenario: draws her topics alone, every one within reach over its pages, and the way on from her on each
+  Scenario: draws her topics alone, every one within reach over its pages, and the turn to the green on each
     Spec: test/features/interface/talk-focus.pin.test.ts
     In: Interface › A conversation held to its focus
-    Test: draws her topics alone, every one within reach over its pages, and the way on from her on each
+    Test: draws her topics alone, every one within reach over its pages, and the turn to the green on each
 
   Scenario: says three things of a long answer in the talk, and the rest as Rudd is asked to go on
     Spec: test/features/interface/speech-in-turns.pin.test.ts
