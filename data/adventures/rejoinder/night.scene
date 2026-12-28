@@ -6,7 +6,7 @@ title: Rejoinder
 // Watch 84 is ten at night. Cairn three at 87 and 89, cairn fourteen at 92 and 97, the last voice at cairn forty at
 // 120. The Rim hears the small voices; a cairn hears its own.
 CHAPTER c_day: Return Night when watch(clock) >= 0 and within(party, country)
-*It is the last day of summer, and by tonight the Reply will give back the year. Rejoinder is being very quiet about it.*
+*It is the last day of summer, and by tonight the Reply will give back the year. Rejoinder is being quiet about it.*
 ---
 CHAPTER c_dusk: Dusk when hour(clock) >= 19 and day(clock) == 1 and within(party, country)
 *The lamps go out along the Rim, one by one, so that people can hear. The villagers come down in ones and twos, each to a number, as to a pew.*

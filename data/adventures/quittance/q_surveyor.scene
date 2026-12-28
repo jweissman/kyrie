@@ -95,7 +95,7 @@ IANTHE (to nobody, and then, to you, and quickly, as the lighter swings out). Mi
 *It is: a clean copy of a page of the Roll, with the Guild's stamp. The lighter goes down the brown river toward a bend it will take twenty minutes to reach. On the top step you are left with a stamped sheet, and a coat that was your own.*
 (30 minutes) (pay 8 gold) (sd_gone) (sd_end_exiled) (Set arc(ianthe) to 1.) (Retract at(ianthe, corbett_study).) (Retract at(ianthe, sd_lantern).) (Retract at(ianthe, guild_hall).) (ianthe to nowhere) (Retract at(tobias, pargeter_front).) (Retract at(tobias, hill_street).) (Retract at(tobias, belvedere).) (Retract at(tobias, sd_lantern).) (tobias to nowhere) (+1 sd_extract)
 > [id sd_forge] [if you are at corbett_study] [if sd_survey is blank] [if you know sd_unwritten] [unless sd_caught] "Add one word to the Pargeters' survey, in Ianthe's hand: PASSED"
-*You copy her P from the plan beside it, and her S, and the flourish under the D that is not a D. The word looks back at you from the page in a hand so like hers that you check it for her ink. It is very quiet in the study, and Septimus Corbett is asleep with the pipe in his mouth. In the morning she will read what she has written.*
+*You copy her P from the plan beside it, and her S, and the flourish under the D that is not a D. The word looks back at you from the page in a hand so like hers that you check it for her ink. It is quiet in the study, and Septimus Corbett is asleep with the pipe in his mouth. In the morning she will read what she has written.*
 (check deception hard) (20 minutes) (sd_survey is forged) (sd_end_forged) (sd_slighted_guild) (Decrease regard(city) by 1 or to nothing.) (tobiasWilling)
 OTHERWISE:
 *A wooden leg thumps twice on the boards behind you.*

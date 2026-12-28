@@ -90,7 +90,7 @@ Module quittance "Quittance" {
   // The kinds are declared here so that the adventure that gives one and the adventure that asks for it can be written
   // apart. The adventure that gives a thing declares its Item (at nowhere) and Gives it; the one that asks for it asks
   // holding(actor, kind).
-  Kind forged_writ "a writ of the Lamprey & River Office, not quite" is treasure worth 0 weighing 0 described "A sheet of Lamprey & River foolscap, correctly watermarked with a fish, correctly signed by a captain who did not sign it. The seal is excellent. The paper is very slightly the wrong shade of wet.".
+  Kind forged_writ "a writ of the Lamprey & River Office, not quite" is treasure worth 0 weighing 0 described "A sheet of Lamprey & River foolscap, correctly watermarked with a fish, correctly signed by a captain who did not sign it. The seal is excellent. The paper is slightly the wrong shade of wet.".
   Kind tench_ledger "the Ledger of the Unpaid" is treasure worth 0 weighing 1 described "A long narrow account-book in a boy's careful hand: eleven hundred names, each with the date of the Burning against it and a sum claimed, and a column headed PAID that is empty from top to bottom.".
   Kind roll_extract "an extract of the Surveyors' Roll" is treasure worth 0 weighing 0 described "A clean copy of one page of the Roll, with the Guild's stamp: the Cinder Ward, and against it, in the Roll's own hand, DECLINED. Beneath it is the date, which is Reckoning.".
   Kind cellar_key "the Exchange cellar key" like cell_key described "A black iron key with a stamped bird for a bow. It is warm to the hand, and does not seem to cool.".

@@ -288,7 +288,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert offstage(dowager). Assert offstage(steward). Retract away(fenwick). Retract jabezBusy(jabez). }
   Rule fenwick_home when revelsDone(wapshotts) and day(clock) > revelsDay(wapshotts) + 1 and not warrantFenwick(wapshotts) and travels(fenwick) and (not crateCome(wapshotts) or backFromSarn(wapshotts)) { Retract travels(fenwick). Assert offstage(fenwick). }
   Rule hench_leaves near hench when henchGoes(hench) and revelsDone(wapshotts) and day(clock) > revelsDay(wapshotts) and travels(hench)
-    says "Hench leaves with the Dowager's household in the morning, his trunk on the back of her carriage, in a new black coat. He shakes hands with everyone in the backyard, formally, and with Bucephalus, and goes. The wardrobe wagon is very quiet. On its steps, folded, is the Margravine's green spangle, on a note: FOR THE RAVEN." {
+    says "Hench leaves with the Dowager's household in the morning, his trunk on the back of her carriage, in a new black coat. He shakes hands with everyone in the backyard, formally, and with Bucephalus, and goes. The wardrobe wagon is quiet. On its steps, folded, is the Margravine's green spangle, on a note: FOR THE RAVEN." {
     Retract travels(hench). Assert offstage(hench). }
   Rule sallow_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and sallowAtRevels(sallow) and not offstage(sallow) { Assert offstage(sallow). }
   Rule neb_goes_after when revelsDone(wapshotts) and rivalSallow() and day(clock) > revelsDay(wapshotts) and not exhibit(neb) and not offstage(neb) { Assert offstage(neb). }

@@ -68,7 +68,7 @@ SITUATION table-scene at table
 [id board_lapsed] [when lapsed(party) and not emptied(party)] *The Table is a floor of sockets cut in the valley bottom, eight by eight. Six red stones stand on it, and nothing else.*
 [id board_bare] [when emptied(party)] *The Table is a floor of empty sockets, eight by eight, and rain stands in some of them.*
 [id team_waits] [when at(clegg, table) and not over()] [as feature] *Twelve oxen stand yoked to a sledge at the board's edge.*
-[id nudge_told] [if nightMoved] [as sign] *The stone you moved stands a hand's breadth out of its socket. The night is very quiet.*
+[id nudge_told] [if nightMoved] [as sign] *The stone you moved stands a hand's breadth out of its socket. The night is quiet.*
 > [id draw] [when at(clegg, site) and not over()] [if reeveAllows] [if you know book_known] Have Clegg draw the stone home from the Cut, as Hetty's book says
 *Clegg walks the stone out of the Cut and down the long diagonal, the oxen leaning into the sledge, nine tons going over the turf like a ship over a swell. The Moot has come down to watch. Nobody speaks. He sets it in its socket and takes his hat off to it.*
 (2 hours) (ledDraw)

@@ -119,7 +119,7 @@ Module silent_lord "The silent lord" {
   }
   Observe cup_dog at hall as sign when cup_set(house) and not cup_done(house) "The old dog has come in from the kennels, which it has not done in nine nights, and is sitting by your chair with its muzzle on your knee, looking at the cup and not at you.".
   Observe cup_smell at hall as sign noticed by rites when cup_set(house) and not cup_done(house) "Almonds, and under them a cold green bitterness, as the physic-garden smells in spring. The chaplain's herb, in a dose that was not meant for a headache: monkshood, in the wine." teaches cup_poisoned.
-  Observe cup_cook at hall as sign when cup_set(house) and not cup_done(house) and not cross(cook) "The cook has put her head out of the screens passage, and is looking at the cup, and at you, and shaking it, very slightly, from side to side.".
+  Observe cup_cook at hall as sign when cup_set(house) and not cup_done(house) and not cross(cook) "The cook has put her head out of the screens passage, and is looking at the cup, and at you, and shaking it, slightly, from side to side.".
   Discovery cup_poisoned "The cup set before you at supper is monkshood in wine, and someone in the keep wished you to drink it.".
   Action drink_cup "Drink the wine from the cup you were given" at hall {
     Requires cup_set(house) and not cup_done(house).

@@ -3,7 +3,7 @@ id: larum
 title: The Quiet in the Sky
 ---
 SITUATION march-scene at march_road
-[id march_scene] [when not visitedBefore(march_road)] *At the head of a long bare valley, a hamlet of turf-roofed houses, and above it a high pass full of a white cloud that does not move. It is very quiet. The road comes up beside a beck going white over stones and stops being a road at the first wall, as if it had set the hamlet down there and gone back. Above the roofs two shoulders of black rock stand up into the cloud, and between them a snowfield goes up into it and does not come out. Sheep. A chapel tower. Smoke going straight up.*
+[id march_scene] [when not visitedBefore(march_road)] *At the head of a long bare valley, a hamlet of turf-roofed houses, and above it a high pass full of a white cloud that does not move. It is quiet. The road comes up beside a beck going white over stones and stops being a road at the first wall, as if it had set the hamlet down there and gone back. Above the roofs two shoulders of black rock stand up into the cloud, and between them a snowfield goes up into it and does not come out. Sheep. A chapel tower. Smoke going straight up.*
 [id march_again] [when visitedBefore(march_road)] *The valley road below Larum, the beck beside it, the turf roofs ahead, and above them the Pass going up into its standing cloud.*
 ---
 SITUATION street-scene at larum_street

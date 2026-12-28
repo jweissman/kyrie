@@ -14,4 +14,4 @@ COMES:
 *The harpoons come down level, and the divers walk at you in a row.*
 ---
 SITUATION whelm-after-raid at guildhall
-[if admittance is at guildhall] [when whelmRaided(admittance)] *No Admittance sits in the mayor's chair with her arm bound up in weed, and no crown. The Guildhall is very quiet. Nobody looks at you.*
+[if admittance is at guildhall] [when whelmRaided(admittance)] *No Admittance sits in the mayor's chair with her arm bound up in weed, and no crown. The Guildhall is quiet. Nobody looks at you.*

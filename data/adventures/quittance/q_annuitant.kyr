@@ -81,7 +81,7 @@ Module quittance "Quittance" {
     Resolve check(actor, deception, dc_hard).
     On success { Assert an_forged(actor). Set an_status(party) to 3. }
     On failure { Assert an_forged(actor). Assert an_slighted_cray(actor). Set an_status(party) to 4. Decrease regard(sovereign) by 1 or to nothing. }
-    Result "There is a stack of spoiled certificates under the counter, because the Sovereign's physicians cannot keep from beginning with 'I hereby'. You choose one, and a pen, and the hand of a man who has been signing the same form since the Burning, and put it on the Oakes file where a clerk will find it in the morning. It is a good hand. It is very slightly the wrong shade of doctor.".
+    Result "There is a stack of spoiled certificates under the counter, because the Sovereign's physicians cannot keep from beginning with 'I hereby'. You choose one, and a pen, and the hand of a man who has been signing the same form since the Burning, and put it on the Oakes file where a clerk will find it in the morning. It is a good hand. It is slightly the wrong shade of doctor.".
     Otherwise "You have the certificate on the file for as long as it takes Cray to come back from the stairs. He reads it in the doorway without coming in. 'Dr Ibbotson,' he says, 'has been dead for four years. He does not sign with a flourish on the L.' He tears it along its fold, with great precision, and strikes the Oakes line through. 'Monday has been brought forward.'".
   }
   // The wording, read and laid before him.

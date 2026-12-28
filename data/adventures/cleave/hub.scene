@@ -18,7 +18,7 @@ SITUATION daughters-still at hub
 ---
 SITUATION warm-egg
 > [id warm_egg] [if egg is cold] [if cassiaYields] [when at(egg, site) and following(hesper, actor)] Sit Hesper down under the hub with the egg-case in her apron
-*Hesper lowers herself onto the silk like a woman sitting down in her own church. The ring of daughters opens, very slightly, in one place. The oldest one taps the silk twice with a foreleg, and lets down a thread across Hesper's knees, and Hesper takes the egg-case off its hook with both hands and puts it in her apron.*
+*Hesper lowers herself onto the silk like a woman sitting down in her own church. The ring of daughters opens, slightly, in one place. The oldest one taps the silk twice with a foreleg, and lets down a thread across Hesper's knees, and Hesper takes the egg-case off its hook with both hands and puts it in her apron.*
 HESPER. Well. Here we are again.
 (time 1) (egg is warming) (Set eggStart() to watch(clock).) (Retract following(hesper, actor).) (hesper to site)
 > [id sit_up] [if egg is warming] [when at(egg, site)] Sit up with Hesper through the dark

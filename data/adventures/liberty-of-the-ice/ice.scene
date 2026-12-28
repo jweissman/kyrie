@@ -18,7 +18,7 @@ SITUATION low-scene at freezeland_low
 [id low_again] [when not iceGone() and visitedBefore(freezeland_low)] *The lower end of Freezeland Street: the clanking press, the Frozen Lamb, the ribboned booth of the Ice Chapel.*
 ---
 SITUATION arches-scene at under_arches
-[when not iceGone()] *Under the arches of Pellam Bridge the ice is bluer and older, heaved up into ridges where the river came against the starlings and froze standing. It is very quiet here after the Fair: a drip somewhere, the bridge over you like a roof of stone. A rope ladder hangs down the face of the third starling from a hatch high up in its side.*
+[when not iceGone()] *Under the arches of Pellam Bridge the ice is bluer and older, heaved up into ridges where the river came against the starlings and froze standing. It is quiet here after the Fair: a drip somewhere, the bridge over you like a roof of stone. A rope ladder hangs down the face of the third starling from a hatch high up in its side.*
 ---
 SITUATION hay-foot-scene at hay_foot
 [when not iceGone()] *The foot of Hay Stairs, on the Bankside shore of the ice. Above you Hay Wharf stands up out of the river on its piles, and on it a long blind warehouse with a door in its river-wall, low down, that someone has barred, and painted on its gable in white: J. HARKER. WOOL.*
@@ -27,7 +27,7 @@ SITUATION ox-scene at ox_roast
 [when not iceGone()] *The ox roast: a whole ox on an iron spit over a fire of sea-coal laid on a hearth of bricks, so that the ice will not melt under it, which it is doing all the same, slowly; the hearth has sunk a hand's breadth into a pool of its own making and the Butchers' Company's men stand round it arguing. The smell is extraordinary. Slices are a penny, on bread.*
 ---
 SITUATION reach-head-scene at reach_head
-[id reach_head_scene] [when not iceGone() and not dark()] *Past the last booth the Fair stops as if at a wall, and there is only ice: grey, wide, and very quiet, with the river showing black through it in places like a vein. A line of sledge-marks goes away down the middle of the Reach, and people keep to it. Far down, a hulk sits locked in the ice at an angle, with her masts gone.*
+[id reach_head_scene] [when not iceGone() and not dark()] *Past the last booth the Fair stops as if at a wall, and there is only ice: grey, wide, and quiet, with the river showing black through it in places like a vein. A line of sledge-marks goes away down the middle of the Reach, and people keep to it. Far down, a hulk sits locked in the ice at an angle, with her masts gone.*
 [id reach_head_night] [when not iceGone() and dark()] *The head of the Reach, at night. Behind you the noise and lights of the Fair; in front of you nothing, grey under the stars, and a cold that comes up off the river and through your boots.*
 ---
 SITUATION black-reach-scene at black_reach

@@ -3,7 +3,7 @@ id: hollins
 title: Behind the Wainscot
 ---
 CHAPTER ch_bootscrape: Bootscrape when at(party, ?p) and bootRoom(?p) and not within(party, house)
-*Bootscrape lives on a giant's doorstep and makes a living from what falls out of the letterbox. It has done so since before the oldest grandmother in it was born, and has never told a carter what it knows. Four days ago a wagon the size of an inn came over the moor, and a woman as tall as a church tower got down from it and walked up the step and put a key in the door, and since then the village has been very quiet, and has watched the chimney.*
+*Bootscrape lives on a giant's doorstep and makes a living from what falls out of the letterbox. It has done so since before the oldest grandmother in it was born, and has never told a carter what it knows. Four days ago a wagon the size of an inn came over the moor, and a woman as tall as a church tower got down from it and walked up the step and put a key in the door, and since then the village has been quiet, and has watched the chimney.*
 ---
 CHAPTER ch_ratcatcher: I. The Ratcatcher when within(party, house)
 *Inside, the house is a country. It is cold, as it has been since the Going, except where she has lit fires, and dim, except where she has opened shutters; and everywhere, in the walls, in the grate, on the shelves, the people who came in by the letterbox are going about their lives without a sound, listening, as they have listened every day since Thursday, for the floor to shake.*

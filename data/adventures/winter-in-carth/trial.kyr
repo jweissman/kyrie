@@ -62,7 +62,7 @@ Module gaunt "A Winter in Carth" {
       and stayingAtCarth(actor) and not testifiedCarth(actor).
     Time 2.
     On success { Assert testifiedCarth(actor). Increase hawiseReasons(hawise) by 1. }
-    Result "You stand up behind the rope and give your name and show your clean tally, and the Lady Penitentiary says, 'Speak,' and you tell the Consistory of Gaunt about Carth: the house with no fire in it; the dark; the hand in the ash; the child's cough, and what was done for her, and by whom; the old man in the byre on his hurdle, and the old woman who goes through to him at night. The Chapter House is very quiet. Beside the stone chair the Wood-reeve has gone grey. When you have done, the Lady Penitentiary says, 'Thank you,' in a voice you have not heard her use, and writes nothing.".
+    Result "You stand up behind the rope and give your name and show your clean tally, and the Lady Penitentiary says, 'Speak,' and you tell the Consistory of Gaunt about Carth: the house with no fire in it; the dark; the hand in the ash; the child's cough, and what was done for her, and by whom; the old man in the byre on his hurdle, and the old woman who goes through to him at night. The Chapter House is quiet. Beside the stone chair the Wood-reeve has gone grey. When you have done, the Lady Penitentiary says, 'Thank you,' in a voice you have not heard her use, and writes nothing.".
   }
   Action testify_road "Stand as a witness, and tell the Consistory what Hern said on the road" at chapter_house {
     Requires sitting() and trialOpen(consistory) and not verdictGiven(consistory) and shriven()

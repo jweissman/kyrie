@@ -21,7 +21,7 @@ Pronouns it. Lair rv_landing.
 State rv_cp_watching blocking "The Counterpoise stands before the black door with its pans held level, and nothing goes by it that has not been weighed.".
 Guards rv_pound_door.
 WARNS:
-*The pointer in the Counterpoise's face swings to you and stops. Both pans tilt, very slightly, toward the nearest of you, and the grey pebble in the left one rolls to the edge and does not fall.*
+*The pointer in the Counterpoise's face swings to you and stops. Both pans tilt, slightly, toward the nearest of you, and the grey pebble in the left one rolls to the edge and does not fall.*
 COMES:
 *The Counterpoise steps off its mark. The sound is that of a very heavy thing being exact.*
 ---

@@ -203,7 +203,7 @@ Module quittance "Quittance" {
     Requires able(actor) and company(actor) and at(actor, vault_door) and state(ds_vault_lock, ds_sealed).
     Time 2 minutes.
     On success { Increase ds_wrong(actor) by 1. }
-    Result "The slot is silent for so long that you think it has gone. Then it exhales, very slightly, through its seams. It was not offended. It was disappointed.".
+    Result "The slot is silent for so long that you think it has gone. Then it exhales, slightly, through its seams. It was not offended. It was disappointed.".
   }
   Action ds_say_guess(actor: group) "Say to the door the words you suppose a notary would have written there" {
     Requires able(actor) and company(actor) and at(actor, vault_door) and state(ds_vault_lock, ds_sealed) and capable(actor, lore)

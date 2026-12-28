@@ -176,7 +176,7 @@ THESSALY. If my father knew, I would be locked in until the wedding and married 
 (learn thessaly_icicle) (Assert icicleAsked(thessaly).)
 > [id thessaly_kept] [once] [when icicleAsked(thessaly) and not thessalyAlly(thessaly) and not thessalyBetrayed(thessaly)] Tell Thessaly you'll not sell her
 THESSALY (CONT'D). On the ice, that's only words.
-*She smiles, very slightly.*
+*She smiles, slightly.*
 THESSALY. But I'll believe it till you prove otherwise, which is more than I do for most.
 *She takes something off a ribbon round her neck: a small brass key.*
 THESSALY. My father's desk, in the counting-house. He gave it me when I was twelve to keep his sermons in. He's forgotten.

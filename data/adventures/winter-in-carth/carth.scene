@@ -91,13 +91,13 @@ SITUATION released-scene at house_place
 SCENE annis-morning with annis
 > [id annis_morning] [once] [when morningDue(carth_vigil) and vigilBroken(carth_vigil)] Ask Annis what will happen to them now
 ANNIS. Nothing. Nothing happens. That's what happens.
-*She is cutting bread very thin.*
+*She is cutting bread thin.*
 ANNIS. We give back the twenty. We haven't got it; it went to the Fabric for the rent. So the Fabric has us out at Lady Day anyway, and the Penitentiary has us for twenty shillings, and we go to the Row and do penances for the people that paid for this one.
 *She puts the knife down.*
 ANNIS. You'd think somebody had arranged it.
 > [id annis_kept] [once] [when morningDue(carth_vigil) and vigilOn()] Ask Annis whether the vigil was kept
 ANNIS. Kept. Twenty-four. Sixteen to go.
-*She does not thank you or blame you. She is cutting bread very thin.*
+*She does not thank you or blame you. She is cutting bread thin.*
 ANNIS. He'll be back tonight. And the next. You've a city to go to.
 *Then, not looking up:*
 ANNIS. If you see the man that's sorry, in Gaunt, you might tell him it's cold.

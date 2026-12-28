@@ -9,7 +9,7 @@ Module larum "The Quiet in the Sky" {
     says "A short blade from behind, close, by someone small who waited. A fuller's widow with red hands who read the ballad every night and asked the way up dressed as a picker. The Runners bring the sledges down to the Coming-in." teaches widow_suspected { }
   Discovery runner_girl "On the day Halvard fell, the Runners say, a new picker came out with the sledges whom nobody knew, a woman, and she did not come back to the Scrapes with the others at the Hour; or so they say to strangers.".
   Topic runners_newcomer with runners "Ask the Runners whether anyone new came out with the sledges the day Halvard fell" when (knows(actor, widow_suspected) or knows(actor, halvard_fell)) and not knows(actor, runner_girl) once {
-    Says "The Runners look at each other. 'New?' says the scarred man. 'Nobody new.' A woman beside him says, too quickly, 'Nobody,' and the scarred man looks at her, and she looks at the lamp. 'There was a picker that day,' says a boy at the back, 'that didn't come back at the Hour with—' and somebody kicks him. 'Nobody new,' says the scarred man again, and gets up and goes out, and the warren is very quiet.".
+    Says "The Runners look at each other. 'New?' says the scarred man. 'Nobody new.' A woman beside him says, too quickly, 'Nobody,' and the scarred man looks at her, and she looks at the lamp. 'There was a picker that day,' says a boy at the back, 'that didn't come back at the Hour with—' and somebody kicks him. 'Nobody new,' says the scarred man again, and gets up and goes out, and the warren is quiet.".
     On discuss { Assert knows(actor, runner_girl). }
   }
   // Told privately, with proof, Torold knows his friend will not get up.

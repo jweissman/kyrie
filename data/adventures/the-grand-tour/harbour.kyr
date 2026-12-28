@@ -125,7 +125,7 @@ Module sennet "The Grand Tour" {
   }
   Relation pumphreyRelents(group). Relation pumphreyDeposit(group).
   Topic pumphrey_bethan with pumphrey "Have Old Bethan tell Mr. Pumphrey about his grandmother" when bethanFriend(bethan) and hapennyWish(hapenny) and at(bethan, ?p) and at(pumphrey, ?p) and not pumphreyRelents(pumphrey) once {
-    Says "Old Bethan puts her hands on her hips. 'Josiah Pumphrey,' she says, loud enough for the Quay. 'Your gran, Hester Pumphrey, sold cockles to the sea-folk on those stairs before you were breeched, and sat on the top step to do it, and nobody fined her, and you used to sit in her lap and pull their hair.' The Quay has gone very quiet. The Harbourmaster has gone the colour of a boiled crab. 'That,' he says, 'is neither here nor there.' He looks at the Bylaws. He looks at the plate. 'An hour,' he says. 'Under my eye. For the child. And if she bites anyone it is on your heads.'".
+    Says "Old Bethan puts her hands on her hips. 'Josiah Pumphrey,' she says, loud enough for the Quay. 'Your gran, Hester Pumphrey, sold cockles to the sea-folk on those stairs before you were breeched, and sat on the top step to do it, and nobody fined her, and you used to sit in her lap and pull their hair.' The Quay has gone quiet. The Harbourmaster has gone the colour of a boiled crab. 'That,' he says, 'is neither here nor there.' He looks at the Bylaws. He looks at the plate. 'An hour,' he says. 'Under my eye. For the child. And if she bites anyone it is on your heads.'".
     On discuss { Assert pumphreyRelents(pumphrey). }
   }
   Action argue_pumphrey(actor: group, site: place) "Argue with Mr. Pumphrey, in front of the whole Quay, that a child going shopping is not a person of the sea" with pumphrey {
