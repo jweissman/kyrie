@@ -3079,6 +3079,30 @@ Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-p
 I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047, OR-13093, OR-13094,
 OR-13095, OR-13097.
 
+### DR-505 · The gains are made to hold across a whole interaction, and one slot of five is the language's · 2026-12-28 · active
+
+From a review the owner passed on "if it helps with sequencing". The batch in hand lands first, since its last branch is
+the family the review puts second; then, in this order:
+
+- **What is offered first is the same on every client.** The runner's own fault first (OR-12567), then scripted walks
+  that give their commands as they are carried (OR-9750).
+- **A followed undertaking has one answer that outlives a step into the next room** (OR-12660, OR-8751): the place, the
+  hour, whether it can be done now, and what to do next, each said apart.
+- **One of the five builders is the language's, always.** Its measure is an author who can say from the source and the
+  inspector alone why a story went as it did, and rename a stage without changing it (OR-12937). Until now the language
+  had been worked on where a story or an engine row needed it.
+- **Reads are taken away before anything more is put off** (OR-12938, OR-12624), then the reopened room (OR-12124).
+- **The passage that joins two rooms** stays a study (DR-483), and **who handed a thing on, and why** (OR-11005) follows
+  what people think of you (DR-485).
+- **The blind return with the bell** is read on the deployed page as soon as the batch is there (OR-12647).
+
+The lead's calls, which can be taken back: the order; that a rule's conditions are left in the order they are written
+until a second rule is found slow for it (OR-11285), the first being mended and held by a spec. Trade-off: a builder kept
+for the language is one fewer on what a player sees this week.
+
+Source: asks/2026-12-28-arch-review-nine-steps.md. Adds to: DR-483, DR-475, DR-476. Capability:
+VI-platform/layers.feature, V-language/authored-patterns.feature. Rows: OR-12567, OR-12660, OR-12937, OR-12938, OR-12124, OR-11005, OR-12647.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

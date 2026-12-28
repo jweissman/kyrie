@@ -96,6 +96,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Spectrum, played', () => {
     await reference(page);
     await walk.toTheStair();
     expect(await ZxWalkAt.stood(walk)).toMatch(/stair/i);
+    // Nor does a hint end in the middle of a name, more said before it (OR-12679).
+    expect(walk.cut).toEqual([]);
     // Nothing runs off the side of a phone.
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await walk.filtered()).length).toBeGreaterThan(2);

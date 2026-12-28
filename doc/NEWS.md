@@ -412,6 +412,8 @@ unchanged: would a player willingly make a fifth expedition?
   the one that fell are told apart (OR-13155).
 - **A press is answered sooner.** Names are found by their letters, and the page of each way on is read ahead.
 - **A new life at once says who you are,** first of all: "You are Mabel, a warrior." (OR-13013).
+- **Small truths of the page.** A flurry's blows are counted and not told one by one, a hint never ends in the middle of
+  a name (OR-12679), and a client that reads rows by their order is led out by the only way there is (OR-12567).
 
 ## Next to land
 

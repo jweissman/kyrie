@@ -1,4 +1,4 @@
-import { useLayoutEffect, type RefObject } from 'react';
+import { useLayoutEffect, useState, type RefObject } from 'react';
 
 // The room a line under the rows keeps for what a press costs, risks or asks (OR-11206, the wanderer's run of 24
 // December: cut at two lines, it had lost a dark card's price, that the wolves were more than the company could take,
@@ -14,6 +14,16 @@ export class SaidRoom {
   static useLines(at: RefObject<HTMLElement | null>) {
     useLayoutEffect(() => { if (at.current) { SaidRoom.lines(at.current); } });
   }
+  // The clauses of a line that its room holds whole, the last let go until they do ("To learn: Sibyl Bywater may tell
+  // you something · A companion: Sibyl Bywate…" had ended in the middle of her name; OR-12679). least: how many stay
+  // whatever the room, the last of them ending in an ellipsis where it must.
+  static useWhole(at: RefObject<HTMLElement | null>, words: string, least: number): string {
+    const clauses = words.split(' · '), [kept, keep] = useState({ words, n: clauses.length });
+    const n = kept.words === words ? kept.n : clauses.length;
+    useLayoutEffect(() => { if (n > Math.max(1, least) && SaidRoom.over(at.current)) { keep({ words, n: n - 1 }); } });
+    return clauses.slice(0, n).join(' · ');
+  }
+  private static over(el: HTMLElement | null): boolean { return !!el && el.scrollHeight > el.clientHeight + 1; }
   private static lines(el: HTMLElement) {
     const own = getComputedStyle(el), line = parseFloat(own.lineHeight);
     const room = el.clientHeight - parseFloat(own.paddingTop) - parseFloat(own.paddingBottom);

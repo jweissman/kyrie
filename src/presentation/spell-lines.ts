@@ -67,7 +67,7 @@ export class SpellLines {
         for (const effect of group) { clauses.push(`${this.lays([effect], new Set(), true)} ${this.hitDice(effect)}`); }
       } else { clauses.push(this.lays(group, named, whole || !clauses.length)); }
     }
-    clauses.push(...rest.map(e => this.other(e, named)));
+    clauses.push(...this.others(rest, named));
     const said = clauses.filter(Boolean).join(', and ');
     return said.charAt(0).toUpperCase() + said.slice(1);
   }
@@ -138,6 +138,16 @@ export class SpellLines {
       ? ` unless ${MechanicsText.conditionName(excluded)}`
       : spared && laid.every(e => e.targetWithoutTrait === spared) ? ` unless ${spared}` : '';
     return `${timed && spans.length === 1 ? `${said} ${this.lasting(spans[0]!)}` : said}${except}`;
+  }
+  // Weapon blows alike are counted: a monk's flurry had been told a blow at a time, "A weapon blow at one foe, and a
+  // weapon blow at one foe, and …", four times over (OR-12679).
+  private static others(rest: Effect[], named: Set<string>): string[] {
+    const said = rest.map(e => this.other(e, named));
+    return said.flatMap((clause, i) => {
+      const n = rest[i]!.kind === 'attack' ? said.filter(o => o === clause).length : 1;
+      if (n === 1) { return [clause]; }
+      return said.indexOf(clause) < i ? [] : [clause.replace('a weapon blow', `${this.numbers[n] ?? n} weapon blows`)];
+    });
   }
   private static other(e: Effect, named: Set<string>): string {
     const to = named.has(e.target) ? this.pronoun(e.target) : this.who(e);

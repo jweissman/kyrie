@@ -53,12 +53,21 @@ export class ZxWalk {
   // charcoal-burners' clearing, the way down to the stair on the ways' page: OR-7129).
   // each: called as each page is come to (a contact sheet's picture of it). walked: each place and the row taken there.
   readonly walked: string[] = [];
+  // The hints under the rows that ended in the middle of who may be met on the way, more said before it: that is let
+  // go whole (SaidRoom.useWhole; OR-12679).
+  readonly cut: string[] = [];
+  private async hinted() {
+    this.cut.push(...await this.page.locator('.zx-said-now').evaluateAll(els => els
+      .filter(e => e.scrollHeight > e.clientHeight + 1 && / · A companion: /.test(e.textContent))
+      .map(e => e.textContent)));
+  }
   async toTheStair(each?: (i: number, template: string) => Promise<void>): Promise<string[]> {
     const seen: string[] = [], tried = new Set<string>();
     for (let i = 0; i < 40; i++) {
       await this.page.waitForSelector('.zx:not([aria-busy]) .zx-row', { timeout: 60000 });
       const place = await this.place(), rows = await this.rows(), template = await this.template();
       seen.push(template ?? '');
+      await this.hinted();
       await each?.(i, template ?? '');
       if (ZxWalk.stair(place)) { return seen; }
       const pick = ZxWalk.unread(rows, place, tried) ?? ZxWalk.pick(rows, place, template, tried);

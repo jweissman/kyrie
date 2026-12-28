@@ -77,10 +77,13 @@ export class RunnerOffer {
     // The map's journeys are not counted: its row says no number (the owner, 25 November: "Why is the map sending
     // you a notification?"), and an ordinary turn lays none but the aim's (Itineraries.charted). The pack's are.
     const more = pack.length ? { pack: pack.length } : {};
-    // What leaves last of all (Leaving: the engine's one rule): a way out the four led with is the rest's last.
+    // What leaves last of all (Leaving: the engine's one rule): a way out the four led with is the rest's last, but
+    // where a way out is all they led with: in a gate-passage its portcullis bars, the page's one row is the runner's
+    // first too (OR-12567).
     const ways = Leaving.ways(screen), keptLead = Leaving.keptLead(g);
-    return { offer: { primary: primary.filter(o => !Leaving.is(o, ways, keptLead)), ...grouped,
-      rest: Leaving.last([...grouped.rest, ...primary.filter(o => Leaving.is(o, ways, keptLead))],
+    const on = primary.filter(o => !Leaving.is(o, ways, keptLead)), first = on.length ? on : primary;
+    return { offer: { primary: first, ...grouped,
+      rest: Leaving.last([...grouped.rest, ...primary.filter(o => !first.includes(o))],
         o => Leaving.is(o, ways, keptLead)),
       ...Object.keys(more).length ? { more } : {} },
       under: [...under, ...folded, ...pack], journeys: [...grouped.lenses.journeys ?? [], ...folded], pack };

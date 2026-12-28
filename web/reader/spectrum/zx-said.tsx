@@ -12,12 +12,19 @@ interface ZxKept { words: string; page: string; away?: true }
 // long as the page stands. In the fight's region, fixed by the grid, two lines and no more.
 export class ZxSaid {
   static View({ said, asked, rows, fixed }: { said: string; asked?: string; rows: readonly ZxRow[]; fixed: boolean }) {
-    const at = useRef<HTMLParagraphElement>(null);
+    const at = useRef<HTMLParagraphElement>(null), now = useRef<HTMLSpanElement>(null);
     SaidRoom.useLines(at);
+    const whole = SaidRoom.useWhole(now, said, ZxSaid.least(said, rows));
     return <p className="zx-said" aria-live="polite" ref={at}>
       {!fixed && <SaidRoom.View said={[...new Set([...ZxSaid.room(rows), ...asked ? [asked] : []])]} className="zx-said-room" />}
-      <span className="zx-said-now">{said}</span>
+      <span className="zx-said-now" ref={now}>{whole}</span>
     </p>;
+  }
+  // How many of the clauses said stay whatever the room: what the lit row costs or risks, and the first that is said
+  // after it (its aim, before who may be met on the way); and all of what a key had said.
+  static least(said: string, rows: readonly ZxRow[]): number {
+    const row = rows.find(r => ZxRows.said(r) === said), costs = row?.say?.split(' · ').length ?? 0;
+    return row ? costs + 1 : said.split(' · ').length;
   }
   // The words a key had said, and how they are said.
   static use(parts: ZxParts): [string | undefined, (words?: string) => void, string | undefined] {
