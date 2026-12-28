@@ -105,6 +105,7 @@ export class EngineWordFamilies {
     ['src/presentation/strangers.ts', /named\.test/, 'name-in-words'],
     ['src/presentation/ground-words.ts', /\^Ask /, 'word-review'],
     ['src/presentation/guarded.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/presentation/guarded.ts', /row\.startsWith\('To '\)/, 'shaping'],
     ['src/presentation/held-acts.ts', /follow:|travel:/, 'requests'],
     ['src/presentation/held-acts.ts', /aim\.text\.indexOf\(name\)/, 'shaping'],
     ['src/presentation/information-view.ts', /ModuleWriter\.call/, 'world-query'],
