@@ -33,6 +33,8 @@ import { ItemNames, type VocabularyContext } from 'kyr-lang';
 import { ModuleSource, ModuleWriter, type Observation, type Predicate } from './kyr-values';
 import type { Region, Settlement, Site } from './region-writer';
 import { RegionKey } from './region-key';
+import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 
 // The makers' works in a generated region, as Kyr, from their plans (data/generation/works). Every work has its
 // outside: how it looks and the name cut over it. One a scenario has not taken is written whole: its rooms and ways,
@@ -131,10 +133,13 @@ export class RegionWorks {
       where: RegionSites.where(RegionGeography.seats(region).find(s => s.site === site)!, region) };
   }
   // The settlements whose people tell of a work: the nearest, and its neighbour along the road (or the nearest again).
+  // The village a life begins in tells of its own woods and what lies under them; what stands farther off is told of
+  // in the country's town (DR-510: whoever sat at the healer's fire had been asked of three towers at once).
   static towns(region: Region, site: Site): [Settlement, Settlement] {
-    const town = RegionGeography.near(region, site);
+    const town = RegionGeography.near(region, site), away = Village.town(region);
     const road = RegionGeography.roads(region).find(r => r.from.id === town.id || r.to.id === town.id);
-    return [town, road ? (road.from.id === town.id ? road.to : road.from) : town];
+    const next = road ? (road.from.id === town.id ? road.to : road.from) : town;
+    return [town, next].map(s => away && ReferenceSettlement.is(region, s) ? away : s) as [Settlement, Settlement];
   }
   // The treasure a work holds, from its makers' (Orsino's junk and gems): a common thing and a rich one, by kind and
   // by name, drawn for the work.
