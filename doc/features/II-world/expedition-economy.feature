@@ -394,7 +394,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       was (CampaignEvent.parted). "Take your leave" is a row only where they wait on an answer; elsewhere "Leave it
       there…" gives the place's rows and does nothing. On 17 blind plays replayed, 96 of 1,211 commands only left
       somebody before, and 71 of 1,212 after; pages turned within a talk went from 34 to 39, rumours heard from 26 to
-      29, and the aims held at the end stayed 68. The press that is left is OR-13178
+      29, and the aims held at the end stayed 68. Six lives that take the lit row for 120 steps, on five countries,
+      hear the same 2 rumours and hold the same 13 aims as before, for they begin no talk. The press that is left is
+      OR-13178
     When: M22-beta, World
 
   @OR-13178 @P2 @requirement
