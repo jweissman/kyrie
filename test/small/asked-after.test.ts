@@ -39,6 +39,7 @@ const wick = `
   Initially Assert wordGoes(wick, holm).`;
 const party = [{ name: 'Tam', raceId: 'human' as const, classId: 'warrior' as const },
   { name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as const }];
+const ways = ['coin_down', 'plead_need', 'press_for'];
 class Village {
   static async start(more: string, hurt = true): Promise<Tiny> {
     const t = await Tiny.start(`${holm}${more}`, { party, horizon: ['care', 'needs', 'services', 'belongings'] });
@@ -69,6 +70,17 @@ class Village {
     const frame = { screen: t.screen, leaf: t.leaf } as Frame;
     return (QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label.split(' · ')[0]!);
   }
+  static async kept(): Promise<Tiny> {
+    const t = await Village.start(`${ruth} Initially Assert manner(hob, manner_grim).`);
+    expect(await Village.ask(t, 'Hob Ware')).toBe('‘Who is asking?’ says Hob Ware.');
+    return t;
+  }
+  static won(t: Tiny): string[] { return t.campaign.offered().filter(o => ways.includes(o.schema ?? '')).map(o => o.name); }
+  static async by(t: Tiny, schema: string): Promise<string> {
+    await t.perform(t.campaign.offered().find(o => o.schema === schema)!.id);
+    return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
+  }
+  static coin(t: Tiny): number { return t.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] } as never); }
 }
 describe('asking after a healer', () => {
   it('is asked of nobody by a company that is whole, and of anybody by one with somebody laid low', async () => {
@@ -93,8 +105,43 @@ describe('asking after a healer', () => {
   it('is answered in the manner of the one asked', async () => {
     const glad = await Village.start(`${ruth} Initially Assert manner(hob, manner_cheerful).`);
     expect(await Village.ask(glad, 'Hob Ware')).toBe('‘Ruth Coll, at the shrine,’ says Hob Ware. ‘Say I sent you.’');
-    const short = await Village.start(`${ruth} Initially Assert manner(hob, manner_grim).`);
+    const short = await Village.start(`${ruth} Initially Assert manner(hob, manner_grim). Initially Assert wonOver(hob, party).`);
     expect(await Village.ask(short, 'Hob Ware')).toBe('‘Ruth Coll,’ says Hob Ware, and nods toward the shrine.');
+  });
+});
+// The close-mouthed keep a known answer back, and are won three ways (DR-524, OR-13324): by a coin, by the need
+// plainly told, by a hard word. One way is tried; a word that misses ends it with them.
+describe('an answer kept back', () => {
+  it('is kept by one close-mouthed, who tells nothing and sends nobody on, and is won three ways', async () => {
+    const t = await Village.kept();
+    expect([Village.told(t), Village.won(t)]).toEqual([[],
+      ['Put a coin down for Hob Ware', 'Tell Hob Ware the need plainly', 'Press Hob Ware for it']]);
+    // Each a row of the talk with him, the two words saying how they look.
+    await t.play('Talk to Hob Ware');
+    const frame = { screen: t.screen, leaf: t.leaf } as Frame;
+    const rows = (QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label);
+    expect(rows.map(r => r.split(' · ')[0])).toEqual(['Put a coin down for Hob Ware', 'Tell Hob Ware the need plainly',
+      'Press for it', 'Take your leave']);
+    expect(rows.slice(1, 3).every(r => / · (likely|an even chance|unlikely|sure|beyond you)$/.test(r))).toBe(true);
+  });
+  it('is bought for a coin, which he keeps, and he answers that company from then on', async () => {
+    const t = await Village.kept(), had = Village.coin(t);
+    expect(await Village.by(t, 'coin_down')).toContain('‘Ruth Coll,’ says Hob Ware, and nods toward the shrine.');
+    expect([Village.coin(t), Village.told(t), Village.won(t)]).toEqual([had - 1, [['t__ruth', 't__shrine']], []]);
+  });
+  it('is won by the need plainly told, or lost by it: then he is asked no more, and another may be', async () => {
+    const won = await Village.kept();
+    won.journey.roll('pass');
+    expect(await Village.by(won, 'plead_need')).toContain('nods toward the shrine');
+    const lost = await Village.kept();
+    lost.journey.roll('fail');
+    expect(await Village.by(lost, 'plead_need')).toContain('‘Not my trouble,’ says Hob Ware.');
+    expect([Village.told(lost), Village.won(lost), Village.asked(lost)]).toEqual([[], [], ['Ask Ansa Pell after a healer']]);
+  });
+  it('is pressed out of him by a hard word', async () => {
+    const t = await Village.kept();
+    t.journey.roll('pass');
+    expect(await Village.by(t, 'press_for')).toContain('nods toward the shrine');
   });
   it('sends the company on to the keeper of the road\'s talk, and the keeper has heard of the next town\'s healer', async () => {
     const t = await Village.start(wick);

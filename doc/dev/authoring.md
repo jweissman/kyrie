@@ -551,6 +551,10 @@ off then; a line of theirs for it is a `Farewell`. Long answers are said three t
 - **Questions.** A topic put `once` is a question; topics `answering` it are its answers, offered under "Your answer".
   A question whose condition is `addressed(nell, actor)` is put by the person when greeted. An action with their
   `Speaker` that `Requires asks(nell, actor)` is an answer that may not come off (manual §5).
+- **Trials.** A `Riddle` is a question put by someone with its answers, one said `rightly`. An answer may be tried
+  instead: `Answer lift "Lift it" by check(actor, brawn, dc_fair) "It comes up." otherwise "It stays.".` Each is a
+  row with its odds; the trial is met once, solved where the check is made and answered wrong where not; `Again`
+  gives a second try on new grounds. Three ways at most, by three faculties (test/small/trial.test.ts).
 - **Promises.** `Promise id "…" to person kept when … broken when …`, made by an act or topic asserting
   `promiseMade(id)`; it stands as an aim until kept or broken (manual, "A promise made").
 - **A person with much to say** goes in a `.persona` file: front matter (person, name, at, role, people, pronouns,

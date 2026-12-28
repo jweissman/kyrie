@@ -61,9 +61,10 @@ export class CountryLines {
     yield RegionFellows.lines(region);
     yield RegionTraffic.lines(region);
     // Finding a place is its own reward, once: a makers' work more than a cave (the owner, 1 November: hex crawling
-    // encouraged, exploration rewarded).
+    // encouraged, exploration rewarded). Said by the name the company knows it by: "found Marsh Hold" had named a
+    // walled keep on its rise to one who had only walked up to it (the narration audit, 28 December).
     yield region.sites.map(w => ModuleSource.milestone({ generator: 'region-writer', construct: 'Milestone' },
-      { id: `${w.id}_reached`, title: `found ${w.name}`, worth: w.work ? 20 : 10,
+      { id: `${w.id}_reached`, title: `found {${w.id}}`, worth: w.work ? 20 : 10,
         when: ModuleWriter.call('been', 'party', w.id) }));
     if (region.calendar) { yield RegionWeather.lines(region, region.calendar); }
     yield RegionTracts.lines(region);

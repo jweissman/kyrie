@@ -216,7 +216,9 @@ Kyr <: KyrEffect {
   RiddleEnd = RiddleWrong RiddleSolved "}"
   RiddleAsks = "Asks" string RiddleTeaches
   RiddleTeaches = "teaches" ident "."
-  RiddleAnswer = "Answer" ident string RiddleSays
+  // An answer is said, one of them rightly; or tried by a check, right where the check is made (a trial).
+  RiddleAnswer = "Answer" ident string RiddleReply
+  RiddleReply = RiddleBy | RiddleSays
   RiddleSays = RiddleRight? string "."
   RiddleRight = "rightly"
   RiddleRecall = "Recall" ident string RiddleBy
