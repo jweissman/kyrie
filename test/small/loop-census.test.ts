@@ -22,7 +22,10 @@ describe('whether the loop closes, read every night', () => {
     const now = LoopCensus.read(Walked.lives);
     expect(LoopCensus.short(now, now)).toEqual([]);
     expect(LoopCensus.short(now, { ...now, closed: 60, nowhere: 0 })).toEqual(['closed: 50, kept 60', 'nowhere: 1, kept 0']);
-    expect(LoopCensus.table(Walked.lives, now, now)).toContain('| s4 thief | 9 | 12 |  |  |  | 4 | 3 | fell at the_hall |');
+    const table = LoopCensus.table(Walked.lives, now, now);
+    expect(table).toContain('| s4 thief |  | 9 | 12 |  |  |  |  |  | 4 | 3 | fell at the_hall |');
+    // And the opening's milestones beside their budget (DR-510): 600 presses where a middle life never came to one.
+    expect(table).toContain('| company | 10 | 600 | 600 |');
   });
   it('gives every country its lives: the site\'s four led and read, the others led', () => {
     expect(LoopCensus.lives('talirawe')).toEqual(['talirawe:warrior', 'talirawe:warrior:read', 'talirawe:cleric', 'talirawe:cleric:read']);
