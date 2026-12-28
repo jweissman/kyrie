@@ -90,7 +90,7 @@ export class AimLeading {
   // left of it, to what would open that (AimMeans.opener); never where what it waits on past there is itself beyond the
   // company (the road-grant in Porthalen's press, that wants lore: Unread), as a crowbar bought would show it.
   static lead(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
-    const step = AimClears.led(campaign, stand.here, this.step(campaign, stand, def));
+    const step = AimClears.led({ campaign }, stand.here, this.step(campaign, stand, def));
     return Processes.of(campaign, def).waitsOn.barred.length ? step
       : AimMeans.opener(campaign, stand, step, at => this.step(campaign, at, def));
   }
@@ -308,7 +308,7 @@ export class AimLeading {
     held = false): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
     const way = site ? SiteRest.way({ campaign }, stand.here, site) : undefined, first = way?.[0];
-    const clears = way && AimClears.lead(campaign, stand.here, aim, way);
+    const clears = way && AimClears.lead({ campaign }, stand.here, aim, way);
     if (clears) { return clears; }
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
     // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led). So

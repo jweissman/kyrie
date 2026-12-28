@@ -63,7 +63,7 @@ export class Travel {
     const done: Journeyed = { to: destination, legs: [], arrived: false };
     let legs: Leg[] = [];
     for (let guard = 0; guard < 120; guard++) {
-      const plan = legs.length ? undefined : JourneyLaid.of(t.campaign, destination);
+      const plan = legs.length ? undefined : JourneyLaid.of(t, destination);
       if (!legs.length && !plan?.legs.length) {
         done.arrived = this.at(t.campaign, destination);
         // Toward a place whose way is not known, as far as the edge of the country it is said to lie in.
@@ -79,7 +79,7 @@ export class Travel {
       // where none is known does the journey stop (the owner's trust contracts, G: six of seven stops left on 6–8 hex
       // journeys were the way going round water, nothing for the player to decide).
       if (legs.some(l => Overland.found(t.campaign, l))) {
-        const round = JourneyLaid.of(t.campaign, destination)?.legs.length;
+        const round = JourneyLaid.of(t, destination)?.legs.length;
         if (!round) { done.stopped = this.unforeseen; break; }
         const last = done.legs.at(-1);
         if (last) {

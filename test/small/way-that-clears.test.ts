@@ -32,8 +32,8 @@ const works = `
   Relation brought(group).
   Objective glass when not brought(party) toward works "Bring the reading-glass up out of {works}.".
   Goal false.`;
-const start = async (kyr = works, horizon = ['needs', 'probing']) =>
-  (await Tiny.start(kyr, { horizon })).follow('glass');
+const start = async (kyr = works, packages = ['needs', 'probing']) =>
+  (await Tiny.start(kyr, { horizon: packages })).follow('glass');
 const golds = (t: Tiny) => t.gold.map(a => a.label);
 const said = (t: Tiny) => SceneTold.wanted(t.glance).join(' ');
 
