@@ -92,8 +92,9 @@ export class Marks {
   }
   // How many they are and how practised, which is what such a way is reckoned against.
   private static company({ party }: Pick<Screen, 'party'>): string {
-    const up = party.filter(m => m.hp > 0), top = Math.max(1, ...up.map(m => m.level)), level = Words.ordinals[top - 1];
-    const alike = up.every(m => m.level === top), of = `of the ${level ?? `${top}th`} level`;
+    const up = party.filter(m => m.hp > 0), top = up.reduce((n, m) => Math.max(n, m.level), 1);
+    const level = Words.ordinals[top - 1], alike = up.every(m => m.level === top);
+    const of = `of the ${level ?? `${top}th`} level`;
     return up.length < 2 ? `You are alone, and ${of}.`
       : `There are ${Counted.words[up.length] ?? up.length} of you, ${alike ? '' : 'the strongest '}${of}.`;
   }

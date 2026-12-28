@@ -282,6 +282,14 @@ export class Undertakings {
     const a = id.split('_'), b = of.split('_');
     return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
+  // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
+  // heard of.
+  static taken(campaign: CampaignView, by: string, arisen: readonly { id: string }[]): Set<string> {
+    if (!arisen.length || !campaign.operator(by)?.topic) { return new Set(); }
+    const aims = this.held(campaign).filter(o => arisen.some(a => a.id === o.id));
+    const heard = new Set(Processes.heard(campaign, aims, campaign.playerActor ?? '').map(o => o.id));
+    return new Set(aims.map(o => o.id).filter(id => !heard.has(id)));
+  }
   // The one of these aims that is known of by what another's own story taught (…teaches story: the sister's pin says
   // what she went down for, and bringing that up is the country's aim, held from then).
   static opened(campaign: CampaignView, by: string, arisen: readonly Objective[]): Objective | undefined {
