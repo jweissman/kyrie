@@ -168,11 +168,13 @@ Module world_roles "What people are at heart" {
   // Whoever will not deal with a company for what the one who leads it is (soured: cold_sours in
   // data/generation/town/settlement.kyrt, OR-11386) is brought round by coin, by an afternoon's work or a day's hire
   // (labour.kyr), or by what a calling notices in the house (show_wrong); a debt or a quarrel is not. Once brought
-  // round, they stay so, and think the better of it: but not for the price of what it broke (OR-12574).
+  // round, they stay so until something else is done, and think the better of it: but not for the price of what it
+  // broke (OR-12574). One who had put it on their prices takes it off them again (services.kyr's eased_item).
   Relation turnedAway(group).
   Rule turned_away when soured(?g, ?c) and not turnedAway(?c) and not knowsForced(?g, ?c, ?t) { Assert turnedAway(?c). }
   Rule brought_round when sweetened(?g, ?c) and soured(?g, ?c) {
-    Retract soured(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
+    Retract soured(?g, ?c). Retract sweetened(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
+    If haggledUp(?g), Assert smoothedOver(?g, ?c).
     If not knowsForced(?g, ?c, ?t), Increase standingWith(?g, ?c) by 1.
   }
   // The same change as a checked ruling or a favour. Only a refusal rooted in prejudice
@@ -220,7 +222,7 @@ Module world_roles "What people are at heart" {
     Called "Pay {townkeeper} for the damage" when knowsForced(townkeeper, actor, ?t).
     Called "Pay {townkeeper} for the trouble" when witnessedAttack(townkeeper, actor, ?v).
     Requires able(actor) and at(actor, site) and at(townkeeper, site) and able(townkeeper) and soured(townkeeper, actor)
-      and quantity(actor, gold) >= 3.
+      and quantity(actor, gold) >= 3 and not hasTheirs(actor, townkeeper).
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 3. Increase quantity(townkeeper, gold) by 3.
       Assert sweetened(townkeeper, actor). }
@@ -274,8 +276,11 @@ Module world_roles "What people are at heart" {
   // be intimidating, or make you annoyed at me"). It is seen by whoever is there, and where it was broken and not
   // picked, heard a room or a street away. One of them answers it, the same turn, by who they are; and what is kept is
   // the act: who knows of it, and when it was done (passages.kyr's knowsForced and forcedOn), never a mood.
-  // - Whose it was (keyholder) comes first. One who holds their ground will not deal with the company until it is paid
-  //   for, as a house cold to it will not (soured). One who does not gives way: a bed, or a coin off all they sell.
+  // - Whose it was (keyholder) comes first, and answers by their disposition (people.kyr's leans; OR-13170). One stern
+  //   will not deal with the company until it is paid for, as a house cold to it will not (soured). One greedy deals,
+  //   and puts it on the price of everything until then. One easy or curious laughs it off the first time, and thinks
+  //   the better of the company. One timid gives way, as anybody does whom it outmatches and who is not stern: a bed,
+  //   or a coin off all they sell.
   // - Its owner away, somebody steady goes and tells them, unless the company is known to them.
   // - And with nobody to tell them, somebody who can pick a lock offers to show how, to a company that cannot.
   // Whoever does not care does nothing.
@@ -285,28 +290,33 @@ Module world_roles "What people are at heart" {
   Query bystander(g: group, c: group) means talks(g) and not company(g) and not following(g, c) and not hostile(g, c)
     and not severalOf(g).
   Query knowsNear(g: group, c: group, t: entity) means knowsForced(g, c, t) and (perceives(g, c) or carriesTo(g, c)).
-  Query steady(g: group) means capable(g, intimidation) or manner(g, manner_proud) or manner(g, manner_grim).
+  Query cowed(g: group, c: group) means leans(g, lean_timid) or (outmatched(g, c) and not leans(g, lean_stern)).
   Query wares(g: group) means sells(g, ?good) or soldBy(?w, g).
-  Query givesBed(g: group, c: group) means outmatched(g, c) and not steady(g) and letsBed(g) and not onTheHouse(g, c).
-  Query givesPrice(g: group, c: group) means outmatched(g, c) and not steady(g) and not letsBed(g) and wares(g)
-    and not haggledDown(g).
+  Query givesBed(g: group, c: group) means cowed(g, c) and letsBed(g) and not onTheHouse(g, c).
+  Query givesPrice(g: group, c: group) means cowed(g, c) and not letsBed(g) and wares(g) and not haggledDown(g).
   Query givesWay(g: group, c: group) means givesBed(g, c) or givesPrice(g, c).
-  // What they say to it, by how they carry themselves.
-  Relation forcedTell(manner, fact).
+  Query forcedBefore(g: group, c: group, t: entity) means knowsForced(g, c, ?u) and distinct(?u, t) and keyholder(g, ?u).
+  Query forgives(g: group, c: group, t: entity) means leans(g, lean_timid)
+    or ((leans(g, lean_easy) or leans(g, lean_curious)) and not forcedBefore(g, c, t)).
+  // What they say to it, by how they carry themselves: letting it be (forgivenTell), or not (forcedTell).
+  Relation forcedTell(manner, fact). Relation forgivenTell(manner, fact).
   Entity forced_plain: fact "'That is in my keeping. Nothing here until it is paid for.'".
   Entity forced_proud: fact "'Under my nose! Nothing for you until it is paid for.'".
   Entity forced_grim: fact "'I had a key,' and nothing else until it is paid for.".
-  Entity forced_cheerful: fact "'Well, that is one way! Three coin.'".
+  Entity forced_cheerful: fact "'Well, that is one way!'".
   Entity forced_acerbic: fact "'You might have knocked. Three coin.'".
-  Entity forced_compassionate: fact "'You had only to ask me,' and a hand held out for three coin.".
+  Entity forced_compassionate: fact "'You had only to ask me.'".
   Entity forced_stoic: fact "'Three coin,' and not a word more.".
-  Entity forced_jovial: fact "'Ha! My grandfather's, that. Three coin, for his memory.'".
+  Entity forced_jovial: fact "'Ha! My grandfather never could get that open.'".
+  Entity forced_curious: fact "'Do that again, slower.'".
   Initially Assert forcedTell(manner_proud, forced_proud). Initially Assert forcedTell(manner_grim, forced_grim).
-  Initially Assert forcedTell(manner_cheerful, forced_cheerful). Initially Assert forcedTell(manner_acerbic, forced_acerbic).
-  Initially Assert forcedTell(manner_compassionate, forced_compassionate). Initially Assert forcedTell(manner_stoic, forced_stoic).
-  Initially Assert forcedTell(manner_jovial, forced_jovial).
+  Initially Assert forcedTell(manner_acerbic, forced_acerbic). Initially Assert forcedTell(manner_stoic, forced_stoic).
+  Initially Assert forgivenTell(manner_cheerful, forced_cheerful). Initially Assert forgivenTell(manner_jovial, forced_jovial).
+  Initially Assert forgivenTell(manner_compassionate, forced_compassionate).
   Query tellsForced(g: group, w: fact) means (manner(g, ?m) and forcedTell(?m, w))
-    or (not manner(g, ?n) and not distinct(w, forced_plain)).
+    or (not (manner(g, ?n) and forcedTell(?n, ?x)) and not distinct(w, forced_plain)).
+  Query tellsForgiven(g: group, w: fact) means (manner(g, ?m) and forgivenTell(?m, w))
+    or (not (manner(g, ?n) and forgivenTell(?n, ?x)) and not distinct(w, forced_curious)).
   Rule forced_seen when justForced(?t, ?c) and company(?c) and bystander(?g, ?c) and perceives(?g, ?c) and not knowsForced(?g, ?c, ?t) {
     Assert knowsForced(?g, ?c, ?t).
   }
@@ -318,13 +328,24 @@ Module world_roles "What people are at heart" {
   Rule forced_yielded when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and givesWay(?o, ?c) {
     Retract justForced(?t, ?c). Assert backsDown(?o, ?c).
   }
+  Rule forced_forgiven when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and not refusesService(?o, ?c)
+    and forgives(?o, ?c, ?t) and tellsForgiven(?o, ?w) says "{?o} comes to look at {?t}. {?w}" {
+    Retract justForced(?t, ?c). Assert acquainted(?o, ?c).
+    If not leans(?o, lean_timid) and not knowsYou(?o, ?c), Increase standingWith(?o, ?c) by 1.
+  }
+  Rule forced_priced when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and not refusesService(?o, ?c)
+    and leans(?o, lean_greedy) and wares(?o) and not haggledWith(?o, ?c)
+    says "{?o} comes to look at {?t}. 'That goes on the price of everything.'" {
+    Retract justForced(?t, ?c). Assert soured(?o, ?c). Assert haggledWith(?o, ?c). Assert haggledUp(?o).
+    If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
+  }
   Rule forced_refused when justForced(?t, ?c) and keyholder(?o, ?t) and knowsNear(?o, ?c, ?t) and not refusesService(?o, ?c)
     and tellsForced(?o, ?w) says "{?o} comes to look at {?t}. {?w}" {
     Retract justForced(?t, ?c). Assert refusesService(?o, ?c). Assert soured(?o, ?c).
     If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
   }
   Rule forced_told when justForced(?t, ?c) and keyholder(?o, ?t) and able(?o) and not company(?o) and not knowsNear(?o, ?c, ?t)
-    and not refusesService(?o, ?c) and knowsNear(?g, ?c, ?t) and steady(?g) and not knowsYou(?g, ?c)
+    and not refusesService(?o, ?c) and knowsNear(?g, ?c, ?t) and leans(?g, lean_stern) and not knowsYou(?g, ?c)
     says "{?g} has seen you at {?t}, and goes to tell {?o}." {
     Retract justForced(?t, ?c). Assert knowsForced(?o, ?c, ?t). Assert refusesService(?o, ?c). Assert soured(?o, ?c).
     If knowsYou(?o, ?c), Decrease standingWith(?o, ?c) by 1.
@@ -339,6 +360,38 @@ Module world_roles "What people are at heart" {
   }
   Rule forced_over when justForced(?t, ?c) { Retract justForced(?t, ?c). }
   Rule forced_quiet when justLoud(?t, ?c) { Retract justLoud(?t, ?c). }
+  // Who comes along (OR-13170): one for hire, stern or timid, who knows of a thing forced will not till it is put right
+  // (people.kyr's shuns), and says so once. One easy or curious who knows of it, or who saw robbers put down, wants
+  // nothing for coming.
+  Relation shunned(group, group) private.
+  Rule hire_shuns when soured(?o, ?c) and company(?c) and knowsForced(?g, ?c, ?t) and keyholder(?o, ?t) and hire(?g) > 0
+    and not refusesService(?g, ?c) and shuns(?g, ?c) and bystander(?g, ?c) and perceives(?g, ?c) and not shunned(?g, ?c)
+    says "'Put that right with {?o} first,' says {?g}." { Assert shunned(?g, ?c). }
+  Query likesIt(g: group, c: group) means (knowsForced(g, c, ?t) and (leans(g, lean_easy) or leans(g, lean_curious)))
+    or (answeredFight(g, c, ?v) and robs(?v)).
+  Rule hire_waived when likesIt(?g, ?c) and willing(?g, ?c) and hire(?g) > 0 and together(?g, ?c)
+    says "'Keep the coin,' says {?g}. 'I want to see what you do next.'" { Set hire(?g) to 0. }
+  // A keeper's own thing in the company's hands (belongings.kyr's owner_objects, who makes an enemy of it): whoever
+  // keeps a town's inn, shop or shrine answers by their disposition too (OR-13171, of OR-12682). One cowed lets it go. One stern is an
+  // enemy until it is handed back. Anybody else has it back or is paid its worth, and deals no more till then.
+  Query hasTheirs(c: group, o: group) means objected(o, ?i) and owns(o, ?i) and carries(c, ?i).
+  Query keepsHouse(g: group) means hearsTalk(g, ?town, ?talk).
+  Rule taken_let_go when objected(?o, ?i) and owns(?o, ?i) and hostile(?o, ?c) and carries(?c, ?i) and keepsHouse(?o)
+    and cowed(?o, ?c) says "{?o} looks at you, and lets it go." { Retract hostile(?o, ?c). Retract owns(?o, ?i). }
+  Rule taken_asked when objected(?o, ?i) and owns(?o, ?i) and hostile(?o, ?c) and carries(?c, ?i) and keepsHouse(?o)
+    and not leans(?o, lean_stern) says "'Put it back, or pay for it.'" {
+    Retract hostile(?o, ?c). Assert refusesService(?o, ?c). Assert soured(?o, ?c).
+  }
+  Action pay_worth(actor: group, townkeeper: group, ownthing: item, form: itemkind, site: place) "Pay {townkeeper} {worth(form)} coin for {ownthing}" {
+    Speaker townkeeper.
+    Time 2 minutes.
+    Requires able(actor) and at(actor, site) and at(townkeeper, site) and able(townkeeper) and soured(townkeeper, actor)
+      and objected(townkeeper, ownthing) and owns(townkeeper, ownthing) and carries(actor, ownthing) and itemKind(ownthing, form)
+      and quantity(actor, gold) >= worth(form).
+    On success { Decrease quantity(actor, gold) by worth(form). Increase quantity(townkeeper, gold) by worth(form).
+      Retract owns(townkeeper, ownthing). Assert sweetened(townkeeper, actor). }
+    Result "{townkeeper} counts it twice.".
+  }
   // An attack before somebody (OR-12681), read off who saw whom fall on whom (conflict.kyr's witnessedAttack). Each who
   // saw it answers it for themselves, once, by who they are: the same turn, or when the company is next before them, and
   // one of them in a watch. What is kept is the attack and who has answered it, never a mood.
@@ -346,8 +399,8 @@ Module world_roles "What people are at heart" {
   //   a bed, or a coin off, where they have one to give.
   // - The company set upon: they saw it, and think the better of it. It never closes a door.
   // - One the fallen answered to, or who answered to them, will not deal with the company until it answers for them.
-  // - One it outmatches gives way, as over a thing forced; one who does not, and sells or lets a bed, will not deal with
-  //   it until the trouble is paid for.
+  // - One timid, or whom it outmatches, gives way, as over a thing forced; one who does not, and sells or lets a bed,
+  //   will not deal with it until the trouble is paid for; nor will anybody for hire.
   // - And one who holds their ground, with no door to shut, goes and tells whoever the fallen answers to.
   // A bout (yields) is nobody's business; and whoever does not care does nothing.
   Relation answeredFight(group, group, group) private. Measure fightAnswered(group) private.
@@ -386,7 +439,7 @@ Module world_roles "What people are at heart" {
     Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert refusesService(?g, ?c).
     If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
   }
-  Rule fight_refused when sawWrong(?g, ?c, ?v) and (letsBed(?g) or wares(?g)) and (steady(?g) or not outmatched(?g, ?c))
+  Rule fight_refused when sawWrong(?g, ?c, ?v) and ((letsBed(?g) or wares(?g)) and not cowed(?g, ?c) or hire(?g) > 0)
     and not refusesService(?g, ?c) says "'Not before my eyes,' says {?g}. 'Make it good.'" {
     Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert refusesService(?g, ?c). Assert soured(?g, ?c).
     If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
@@ -394,7 +447,7 @@ Module world_roles "What people are at heart" {
   Rule fight_yielded when sawWrong(?g, ?c, ?v) and givesWay(?g, ?c) {
     Assert answeredFight(?g, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1. Assert backsDown(?g, ?c).
   }
-  Rule fight_told when sawWrong(?g, ?c, ?v) and steady(?g) and not knowsYou(?g, ?c) and serves(?v, ?p) and able(?p)
+  Rule fight_told when sawWrong(?g, ?c, ?v) and leans(?g, lean_stern) and not knowsYou(?g, ?c) and serves(?v, ?p) and able(?p)
     and not together(?p, ?c) and not company(?p) and not refusesService(?p, ?c) and not answeredFight(?p, ?c, ?v)
     says "{?g} has seen {?v} struck, and goes to tell {?p}." {
     Assert answeredFight(?g, ?c, ?v). Assert answeredFight(?p, ?c, ?v). Set fightAnswered(?c) to watch(clock) + 1.
