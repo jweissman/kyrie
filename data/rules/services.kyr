@@ -155,8 +155,6 @@ Module world_services "Lodging, goods and camping" {
   // than its wares, each "Haggle with Soveliss for a lantern" (OR-1852, cold round A1).
   Relation haggledWith(group, group). Relation haggledDown(group). Relation haggledUp(group).
   Relation haggledItem(item). Relation haggled(group, good).
-  // Asked again once a turn's other rules have written, so that a price somebody says has moved is the price on the page.
-  Rules settle.
   Query haggleable(m: group, site: place) means (soldBy(?w, m) and forSale(?w) and at(?w, site) and price(?w) > 1)
     or (sells(m, ?g) and quantity(m, ?g) >= 1 and goodsPrice(m, ?g) > 1).
   Action haggle_wares(actor: group, merchant: group, site: place) "Haggle with {merchant}" {

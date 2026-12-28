@@ -79,7 +79,7 @@
     "roles": {
       "bonds": "roleOf, standingWith, warmTo, esteemed, firstWord: what a keeper is at heart, whom they are warm to, and the trouble they tell",
       "care": "needsCare: hurts seen to",
-      "services": "onTheHouse, haggledDown, haggledUp, smoothedOver: what a house gives whoever showed it what was wrong, and what it puts on its prices for a thing broken",
+      "services": "onTheHouse, haggledDown, haggledUp, smoothedOver, haggledItem, easedItem, goodsPrice, haggled, eased: what a house gives whoever showed it what was wrong, and the prices it names over a thing broken",
       "belongings": "valuable, worth, dealerPays, objected, owns: a find looked over, and a keeper's own thing taken",
       "exploring": "anyHurt: whether anyone has a hurt to see to",
       "inhabitants": "outmatched, servesUnder: whether whoever saw a thing forced or a fight gives way, what falls on anybody, and whom the fallen answered to",
