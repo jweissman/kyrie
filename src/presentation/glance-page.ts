@@ -19,6 +19,7 @@ import type { Situation } from './promotion';
 import { SceneModel, type Scene } from './scene';
 import type { Screen } from './screen-types';
 import { Threshold } from './threshold';
+import { Undertakings } from './undertakings';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -76,6 +77,12 @@ export class GlancePage {
   }
   get rows(): Rows { return this.once('rows', () => GlanceRows.of(this)); }
   get leads(): Leads { return this.once('leads', () => GlanceLeads.of(this)); }
+  // The page as it would be with one of the aims held followed: worked out beside this one, and shown to nobody.
+  following(id: string): GlancePage {
+    const aims = this.screen.aims?.map(a => a.id === id ? { ...a, followed: true as const } : a);
+    return new GlancePage(Undertakings.as(this.campaign, id), { ...this.screen, ...aims ? { aims } : {} }, this.told,
+      this.telling);
+  }
   // What is made, taken through each pass in turn.
   through<T>(passes: readonly GlancePass<T>[], start: T): T {
     return passes.reduce((made, pass) => pass.of(made, this), start);

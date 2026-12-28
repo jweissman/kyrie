@@ -12,8 +12,9 @@ export class ChoiceKind {
   // Those called by how long they last ("Wait an hour", "Rest six hours"), whose time is not said beside them again
   // (OR-11686).
   static readonly spans = new Set(['wait_hour', 'rest']);
-  // The turning of the day, the time lens's: the waits, and a night's or six hours' rest.
-  static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp']);
+  // The turning of the day, the time lens's: the waits, a night's or six hours' rest, and the half hour the night sky
+  // is watched for.
+  static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp', 'watch_sky']);
   // Care of the company's own, though its action binds the place it is taken at (roles.kyr's hour, OR-11095): it
   // stands with the wounds tended one by one, not among what is done at the place.
   static readonly care = new Set(['see_to_hurts']);
