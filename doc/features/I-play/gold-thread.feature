@@ -1277,11 +1277,13 @@ Feature: Aims and the gold thread
   @OR-13149 @P1 @defect
   Scenario: More hands are wanted still from along the road to them
     Wanted: Sent out of the toll-house at Winebridge for a hand to hire in Glenwatch, a warrior was told an hour along
-      the road that Winebridge was an hour from there, nothing gold, and led back to it in the morning without one |
-      the night's held lane, kite's warrior, 28 December
+      the road that Winebridge was an hour from there, nothing gold, and led back to it in the morning without one; and
+      a thief, told there of the rats his aim waited on, set it aside for other work and was never led back to it | the
+      night's held lane, kite's warrior and thief, 28 December
     Spec: test/small/hands-from-afar.test.ts
     In: more hands wanted before a fight that whoever plays may well fall in
     Test: are wanted still where the way back goes to the outside of the site alone
     Status: closed (28 Dec, goldstops2-1229): from afar the aim leads to the outside of a site, and what stopped it
-      within is asked of the way on from there too (AimStops.further)
+      within is asked of the way on from there too (AimStops.further); and is what an aim set aside there is kept to
+      have waited on (AimAgain.waited)
     When: M22-beta, Game

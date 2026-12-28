@@ -54,6 +54,12 @@ export class WaysOfAim {
     const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } }));
     return lead?.next.length ? AimLeading.along(campaign, lead, place) : [];
   }
+  // Where along its way from here, or here, the page has said that the aim is held, and it stands so: from afar, into
+  // the site its step is in too (further).
+  static halt(campaign: Campaign, here: string): string | undefined {
+    const on = this.onward(campaign, here), within = on.length ? this.onward(campaign, on.at(-1)!) : [];
+    return [here, ...on, ...within].find(place => this.stopped(campaign, place)?.held);
+  }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
     return def && AimWaits.ahead(campaign, def);

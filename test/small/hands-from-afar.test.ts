@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
+import { AimAgain } from '../../src/presentation/aim-again';
+import { AimAside } from '../../src/presentation/aim-aside';
 import { AimStops } from '../../src/presentation/aim-stops';
 import type { Screen } from '../../src/presentation/screen-types';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
@@ -8,7 +10,7 @@ import { Tiny } from '../support/tiny';
 // it is wanted at to where they are. In a barrow's long passage, an offering of coins beside her, a cleric sent out for
 // a hand was told that the barrow was still to be explored, nothing gold (OR-13147); and an hour along the road from a
 // toll-house, how far off the toll-house was, and led back to it (OR-13149).
-const adit = (more = '') => `
+const adit = (more = '', band = 'goblin. Level 1. Numbers 2') => `
   Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
   Place bank "the old bank" is region outdoors.
   Place workings "the workings" is site.
@@ -19,7 +21,7 @@ const adit = (more = '') => `
   Passage track "the track" is path between bank and mouth taking 60 minutes.
   Passage way_in "the way in" is path between mouth and adit.
   Passage arch "the arch" is path between adit and hall.
-  Person band "the band" at hall { Role "a band". Species goblin. Level 1. Numbers 2. Temperament territorial.
+  Person band "the band" at hall { Role "a band". Species ${band}. Temperament territorial.
     Lair hall. }
   Initially Assert drawable(band).
 ${DeepSounds.beside({ id: 'band', room: 'hall', temperament: 'territorial' }, ['adit']).join('\n')}
@@ -35,11 +37,15 @@ const party = [{ name: 'Sib', raceId: 'human' as const, classId: 'mage' as const
   { name: 'Car', raceId: 'human' as const, classId: 'warrior' as const }];
 const wants = 'The way on, to the low hall, goes into a fight you may not come out of: more hands, or more seasoning, first.'
   + ' Hob, at the green, might come along.';
-const stood = async (...ways: string[]) => {
-  const t = await Tiny.start(adit('Item torc is aquamarine at mouth.'),
-    { horizon: ['conflict', 'inhabitants', 'probing', 'services'], party: party as never });
+const come = async (kyr: string, ...ways: string[]) => {
+  const t = await Tiny.start(kyr, { horizon: ['conflict', 'inhabitants', 'probing', 'services'],
+    party: party as never });
   t.follow('find');
   for (const way of ['go(t__road,t__bank)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)', ...ways]) { await t.perform(way); }
+  return t;
+};
+const stood = async (...ways: string[]) => {
+  const t = await come(adit('Item torc is aquamarine at mouth.'), ...ways);
   return { gold: t.gold.map(a => a.label), said: t.glance.continuance?.said };
 };
 describe('more hands wanted before a fight that whoever plays may well fall in', () => {
@@ -51,6 +57,13 @@ describe('more hands wanted before a fight that whoever plays may well fall in',
   });
   it('are led to from along the road, out of sight of the place', async () => {
     expect(await stood('go(t__way_in,t__mouth)', 'go(t__track,t__bank)')).toEqual({ gold: ['Enter Holm'], said: wants });
+  });
+  // Told out of the toll-house that his aim waited on the rats in its warehouse, a thief took up other work there, and
+  // was never led back: nothing was kept of what it had waited on.
+  it('are what the aim waits on as it is set aside there, asked again of where it was stopped', async () => {
+    const t = await come(adit('', 'bear. Numbers 3'), 'go(t__way_in,t__mouth)', 'go(t__track,t__bank)');
+    const kept = spyOn(AimAside, 'kept').mockImplementation((_c, from) => from === 't__adit' ? wants : undefined);
+    try { expect(AimAgain.waited(t.campaign)).toEqual({ from: 't__adit', hands: 2 }); } finally { kept.mockRestore(); }
   });
   // From another country the aim leads to the outside of the site alone, and what stopped it lies within.
   it('are wanted still where the way back goes to the outside of the site alone', () => {
