@@ -1,3 +1,4 @@
+import type { Module } from 'kyr-lang';
 import type { Expander, PlaySession } from '../../src/session/play-session';
 import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
@@ -7,7 +8,9 @@ import { PlayCensus } from '../../src/presentation/play-census';
 import type { Request } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import { Itineraries } from '../../src/presentation/itinerary';
-import { Acts } from '../../src/process';
+import { FightBudget } from '../../src/presentation/fight-budget';
+import { Supposed } from '../../src/campaign/supposed';
+import type { CampaignView } from '../../src/campaign-view';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenViews } from '../../src/presentation/screen-views';
@@ -85,11 +88,12 @@ export class EngineTakeUp {
     const { screen } = this.reach();
     if (screen) { yield* EngineTakeUp.beside(session, screen, this.stoodAt(session)); }
   }
-  // The ways on nobody of the company has walked, each asked as if it stood where the way leads (Acts.ahead): once for
-  // each place, since what is slow of it is the first asking.
-  private stood?: { session: PlaySession; at: Set<string> };
-  private stoodAt(session: PlaySession): Set<string> {
-    if (this.stood?.session !== session) { this.stood = { session, at: new Set() }; }
+  // The ways on nobody of the company has walked, the page of each read as if it stood where the way leads (Supposed):
+  // once for each place, since what is slow of it is the first asking, and again once something is taken up (a module
+  // joined is another world's, and nothing read of the one before is kept: KeptReading).
+  private stood?: { module: Readonly<Module>; at: Set<string> };
+  private stoodAt({ campaign: { module } }: PlaySession): Set<string> {
+    if (this.stood?.module !== module) { this.stood = { module, at: new Set() }; }
     return this.stood.at;
   }
   private static *beside(session: PlaySession, screen: Screen, stood: Set<string>): Generator<void> {
@@ -97,8 +101,14 @@ export class EngineTakeUp {
       if (visited || blocked || stood.has(id)) { continue; }
       stood.add(id);
       yield;
-      Acts.ahead(session.campaign, id);
+      yield* EngineTakeUp.supposed(new Supposed(session.campaign, id));
     }
+  }
+  // The page of a place the company does not stand at, but for its dangers, which are reckoned a fight at a time
+  // (DangerAhead): a page that waits on one is read as far as that, and the rest left to the step.
+  private static *supposed(c: CampaignView): Generator<void> {
+    const steps = EngineTakeUp.page(c);
+    while (FightBudget.unreckoned(() => !steps.next().done)) { yield; }
   }
   private static *standing(session: PlaySession): Generator<void> {
     yield AttentionReads.ready(session.campaign);
@@ -138,20 +148,25 @@ export class EngineTakeUp {
     yield* EngineTakeUp.standing(session);
     yield HexBoundary.ready(c.module);
     yield EngineTakeUp.sorted();
-    // What the screen is built from, each in a turn of its own: what is offered, what is perceived, and what its rows
-    // ask of the world.
+    const screen = yield* EngineTakeUp.page(c);
+    yield;
+    yield* EngineTakeUp.beside(session, screen, stood);
+    // The game is kept next (EngineHost.rest), and a press made then waits for it.
+    yield* JoinOrder.ahead(c);
+  }
+  // What a page is built from, each part in a turn of its own: what is offered, what is perceived, what its rows ask of
+  // the world, the screen, the rooms' plan the frame lays beside it (a place taken up has it laid out again), and what
+  // is told.
+  private static *page(c: CampaignView): Generator<void, Screen> {
     yield void c.offered();
     yield void PlayerView.observe(c);
     yield void ScreenModel.rows(c);
     const screen = ScreenModel.build(c);
     yield;
-    // And the rooms' plan, which the frame lays beside its screen: a place taken up has it laid out again.
     void ScreenViews.paged(c, screen);
     yield;
     Narrator.leaf(c, screen);
-    yield* EngineTakeUp.beside(session, screen, stood);
-    // The game is kept next (EngineHost.rest), and a press made then waits for it.
-    yield* JoinOrder.ahead(c);
+    return screen;
   }
   // Two names compared as their language sorts them: the first such comparing in a worker builds the tables it is made
   // by, 8 ms of a life's first way (31 on a busy machine), where the ways on are sorted by name (OR-5350).

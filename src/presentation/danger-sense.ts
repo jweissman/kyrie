@@ -76,6 +76,7 @@ export class DangerSense {
   }
   // With why it changed told, by band and question (ForecastCause), kept with the game's forecasts.
   private static caused(campaign: CampaignView, band: string, set: Sides, reckoning: Reckoning): Reckoning {
+    FightBudget.told();
     const party = this.standing(campaign, campaign.readout.partyIds, true);
     return ForecastCause.on(this.scope.causes, band, set, { reckoning, party });
   }
@@ -400,15 +401,13 @@ export class DangerSense {
   }
   // Each fight played out, kept by its seed (which names the fighters as they stand: see setup), so that a fight
   // played ahead while the player reads (step, advance) is not played again when the reckoning is asked at the act.
-  // What fights not yet played may be played now (step's; none counted otherwise).
-  private static budget?: FightBudget;
   // The nth fight of a forecast, seeded by its random identity (`${seed}:${n}`) and kept by its whole key (where it is
   // fought, who can do what, under which rules): a fight played ahead where the company would stand otherwise than it
   // does is not the one it fights.
   private static trial(set: Sides, n: number): Trial {
     const tried = this.scope.tried, at = `${set.id}:${n}`, kept = tried.get(at, set.canon);
     if (kept) { return kept; }
-    if (this.budget?.spent()) { throw FightBudget.pending; }
+    FightBudget.play();
     DangerSense.played++;
     return tried.set(at, set.canon, this.fought(set.ours, set.foes, { seed: `${set.key.seed}:${n}`, plain: n % 2 === 1 },
       set.place));
@@ -424,15 +423,11 @@ export class DangerSense {
   // At most so many fights, and no more of them once `ms` is gone: a fight is two milliseconds or forty, by who is in
   // it and whether this process has played one like it. None: only who would fight, and where, is read (setup).
   static step(campaign: CampaignView, group: string, fights = 1, ms = Infinity): boolean {
-    try {
-      const set = this.setup(campaign, group);
-      this.budget = new FightBudget(fights, ms);
+    const set = this.setup(campaign, group);
+    return FightBudget.within(new FightBudget(fights, ms), () => {
       if (set) { this.forecast(set); this.braced(campaign, group, set); }
       return true;
-    } catch (e) {
-      if (e === FightBudget.pending) { return false; }
-      throw e;
-    } finally { this.budget = undefined; }
+    }) ?? false;
   }
   // The fight a band falls on the company with as it comes into its room (Engagement: an assault, opening on the
   // moment it gives), made ahead as Campaign.encounterBattle would make it there, and its forecast played as the fight

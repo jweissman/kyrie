@@ -3,13 +3,32 @@
 export class FightBudget {
   private played = 0;
   private readonly until: number;
-  constructor(private readonly most: number, ms: number) { this.until = performance.now() + ms; }
+  constructor(private readonly most: number, ms: number, private readonly apart = false) {
+    this.until = performance.now() + ms;
+  }
   // Whether it is spent, asked before each fight; not, and the fight is played.
   spent(): boolean {
     if (this.played >= this.most || (this.played > 0 && performance.now() > this.until)) { return true; }
     this.played++;
     return false;
   }
+  // The budget a reckoning is made within, where one is (none counted otherwise): what it was asked, or none where it
+  // came to a fight past it.
+  private static open?: FightBudget;
+  static within<T>(budget: FightBudget, reckon: () => T): T | undefined {
+    const outer = this.open;
+    this.open = budget;
+    try { return reckon(); } catch (e) {
+      if (e === this.pending) { return undefined; }
+      throw e;
+    } finally { this.open = outer; }
+  }
+  // A fight about to be played (DangerSense.trial).
+  static play(): void { if (this.open?.spent()) { throw this.pending; } }
+  // A page read ahead of the step that comes to it (EngineTakeUp.supposed), which plays no fight and tells no danger:
+  // each telling of a band's says how it differs from the one before (ForecastCause), and this is told to no one.
+  static unreckoned<T>(read: () => T): T | undefined { return this.within(new FightBudget(0, 0, true), read); }
+  static told(): void { if (this.open?.apart) { throw this.pending; } }
   // What a reckoning stopped for its budget throws. Made when first thrown, not as the module is loaded: an error made
   // at the engine's start captures the stack it is made on, the whole engine's script, and where a debugger is attached
   // (the browser lane's) that stack's places were worked out by parsing the 22 MB again (OR-7110).
