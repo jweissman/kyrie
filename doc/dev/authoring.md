@@ -664,7 +664,10 @@ tables, and state what they `provides` and `claims`. A slot's three are asked to
 (`?home`) is one thing throughout them, and nothing to the next slot, so what a later slot needs is bound by a slot of
 its own; a slot may name only those before it (OR-10485).
 **Adventures** are installed as provinces of the first country
-(`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). The reference game itself
+(`data/adventures/countries.json`; `bin/kyrie countries --diff` shows what a change moves). What is told of one at home
+once it is over stands there too, as its `after`: `talk`, `told`, and under `by` each way it may go with the `endings`
+that are that way; an ending no way names falls to the first two. The adventure's own files say nothing of it
+(OR-13245). The reference game itself
 (the first town, its woods and the first deep) is mostly generated: `src/world/reference-settlement.ts`,
 `data/generation/town/` and `deep/`, and `data/origins/reference.kyrt` for what each reason opens there.
 
