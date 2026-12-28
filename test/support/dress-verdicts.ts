@@ -91,7 +91,7 @@ export class DressVerdicts {
   static readonly talk = new ToldFields<TalkAsked>().all({
     both: ['talk', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
     'engine: the rows are made of them': ['trading', 'owed', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
-      'services', 'wares', 'short', 'opens'],
+      'services', 'wares', 'short', 'opens', 'onward'],
   });
   static readonly choice = new ToldFields<Choice>().all({
     both: ['label', 'children', 'note', 'disabled', 'grave', 'press', 'marks', 'spent', 'priced', 'focus', 'odds', 'harm',
