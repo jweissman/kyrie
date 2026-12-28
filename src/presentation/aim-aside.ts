@@ -336,7 +336,8 @@ export class AimAside {
     return SiteRest.past(CompanySenses.label(campaign, site), this.wanted(campaign));
   }
   private static wanted(campaign: CampaignView): { first: string; alone: boolean } {
-    return { first: AimGrown.first(CompanyLodging.earned(campaign)), alone: CompanySaid.alone(campaign) };
+    const { partyIds } = campaign.readout;
+    return { first: AimGrown.first(CompanyLodging.earned(campaign)), alone: CompanySaid.alone(partyIds) };
   }
   // That site, gone into already; none where the step is something known within it.
   private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
