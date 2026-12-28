@@ -37,8 +37,11 @@ main.reading > article.entry > h1 { display: flex; align-items: center; gap: 12p
 main.reading > article.entry > .seen { margin: .5em 0 .9em; font-size: 1.14em; line-height: 1.5; text-wrap: balance; }
 main.reading .painting { max-width: 100%; max-height: 18em; margin: 4px auto 12px; }
 main.reading > article.entry > :is(.statblock, .painting):first-of-type { margin-top: 0; }
+.chapter-text :is(.spread, .scroll), .printed-index .letter-list { content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--tall, 700) * 1px); }
 @media (max-width: 760px) {
   .entries > .spread, main.reading > article.entry { columns: 1; }
+  .chapter-text .spread { contain-intrinsic-block-size: auto calc(var(--tall) * 2px); }
   .spread + .spread { margin-top: 0; border-top: 0; }
   .entries p, main.reading p { hyphens: manual; } }
 `;
@@ -49,6 +52,14 @@ main.reading > article.entry > :is(.statblock, .painting):first-of-type { margin
   static weight(e: Entry): number {
     const told = [...e.seen ?? [], ...e.text ?? [], ...(e.parts ?? []).flat(), ...e.rules ?? []].join(' ').length;
     return 220 + told + (e.facts?.length ?? 0) * 55 + (e.painting ? 700 : 0) + (e.levels ? 2400 : 0);
+  }
+  // How tall a spread, or a table of these rows, is likely to stand, for the browser to lay out only what is near the
+  // screen (content-visibility) and still know how long the page is (OR-12418).
+  static tall(entries: readonly Entry[]): number {
+    return Math.round(entries.reduce((n, e) => n + EncyclopediaManual.weight(e), 0) / 3.5);
+  }
+  static rows(rows: readonly (readonly string[])[]): number {
+    return 40 + rows.reduce((n, r) => n + 12 + 22 * Math.ceil(r.join(' ').length / 90), 0);
   }
   static spreads(entries: readonly Entry[], room = EncyclopediaManual.room): Entry[][] {
     const out: Entry[][] = [];

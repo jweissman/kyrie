@@ -30,8 +30,9 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // calibration holds the fights to them (ForecastCalibration, OR-10211).
 // cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
+// never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
-  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string }
+  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -59,7 +60,7 @@ export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; i
 interface Played { seed: string; plain?: boolean }
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number;
-  apt?: boolean }
+  apt?: boolean; never?: boolean | undefined }
 export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
@@ -372,7 +373,7 @@ export class DangerSense {
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
       worst: ReckonSample.worst(won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), apt: ReckonSample.mortal(played, ReckonSample.apt),
-      sure: FightOdds.easy(won.length, played.length),
+      sure: FightOdds.easy(won.length, played.length), never: LedFight.settled(played, this.trials),
       ...held ? { held } : {}, ...this.bite(played),
       mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };
   }
@@ -571,7 +572,8 @@ export class DangerSense {
       + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
-    ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {} };
+    ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {},
+    ...!alone && fight.never !== undefined ? { never: fight.never } : {} };
   }
   // The share of fights won a band's words claim (see Reckoning): each word's own line, as judge draws them.
   private static odds(danger: Danger, likely: boolean, grave: number): readonly [number, number] {

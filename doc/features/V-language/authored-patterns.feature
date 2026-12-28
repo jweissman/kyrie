@@ -336,7 +336,8 @@ Feature: Generated stories that play authored patterns with local people, places
       towns that could lean on the rule held 365 endings unlike one another. The name chose in 197, and in 189 of them
       another way goes on into the same aim. In eight, of five pairs, the name was the only tie, and there the story now
       says so (`Objective x after y`; kyr-lang 0.26.2): in Bounds, child_hear and child_carry, stone_elder and stone_put;
-      in Longline, tell_knots and tell_merrin; in the Straw King, up_knots and up_custom, wall_ask and wall_loaf.
+      in Longline, tell_knots and tell_merrin; in the Straw King, up_knots and up_custom, wall_ask and wall_loaf. So do
+      the two jobs of whoever told of a ruin, its treasure and its vermin (OR-13140; renewal.kyrt), held at once.
       One fault went with the rule: the installation had counted as a word, so that any two aims of one word were alike
     How: What a walk is held to by is still a name (OR-12945)
     When: M22-beta, Instruments

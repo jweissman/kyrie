@@ -1409,6 +1409,6 @@ Feature: Start-up and loading
     In: Set out now
     Test: says first who you are, on the page shown while the world is made as on the opening's own; and not of a life made
     Status: closed (28 Dec, join-1229): a life set out with at once is told first who it is, "You are Mabel, a warrior.",
-      with why the company came; so says the page shown while the world is made; a life made step by step, whose name was
-      just given, is not told it
+      with why the company came; so says the page shown while the world is made, and of a life set out with from a step of
+      creation before its name; a life made step by step, whose name was just given, is not told it
     When: M22-beta, Game

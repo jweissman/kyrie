@@ -1,3 +1,4 @@
+import { EntityIndex } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { AimAnswer, type Answer, type Ended } from './aim-answer';
 import { AimAside } from './aim-aside';
@@ -96,10 +97,14 @@ export class AimGold {
   // Whether a way goes toward where what the aim waits on lies hidden, is to be learned or is to be come to, which the
   // glance reads and the lead may not (a1's cross under the door-stone, outside the site gone into past it:
   // test/gold-thread; a hold's rooms each to be been in, in the glance's order: test/small/aim-lead's survey).
-  // And where one the aim names stands (the rats of a job to clear them, back in their runs: test/small/idle-aim).
+  // And where one the aim names stands (the rats of a job to clear them, back in their runs: test/small/idle-aim); of
+  // the places it names, those not yet been to: from the middle of a bridge, the hall over it the aim, the gold had
+  // turned back to its near end, which the aim is told by (OR-13146).
   // Never on to one held by what could end the company, nor toward it: the page there leads back (OR-12558).
   private static sought({ campaign, screen, lead, here }: AimCase, to: string): boolean {
-    const named = campaign.module.objectives?.find(o => o.id === lead.aim)?.toward ?? [];
+    const { byId } = EntityIndex.of(campaign.module.entities), recall = CompanyRecall.of(campaign);
+    const named = (campaign.module.objectives?.find(o => o.id === lead.aim)?.toward ?? [])
+      .filter(id => !byId.get(id)?.space || !recall.been(id));
     const waits = Undertakings.waits(campaign), there = new Set([...waits.searched, ...AimAdvances.taughtAt(campaign),
       ...waits.reached, ...named.flatMap(id => CompanyRecall.whereabouts(campaign, screen, id) ?? [])]
       .filter(id => !Guarded.hostile(campaign, id)));

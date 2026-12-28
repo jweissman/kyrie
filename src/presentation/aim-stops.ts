@@ -38,7 +38,14 @@ export class AimStops {
           ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }
     }
-    return undefined;
+    return from < 0 ? undefined : this.further(on);
+  }
+  // Nor from afar toward the outside of a site within which it was stopped so: sent out of a toll-house for a hand to
+  // hire in the town, an hour along the road a warrior was told how far off the toll-house was, and led back to it
+  // (OR-13149).
+  private further(on: readonly string[]): Ended | undefined {
+    return this.ways.further(on.at(-1) ?? this.screen.place.id).flatMap(place => this.ways.stopped(place) ?? [])
+      .find(stop => this.holds(stop));
   }
   // What the page has named already as barring the way from here to the aim's step (OR-11542: up the stair from the
   // hall under Palelake, where black water had barred the way, the page said that Palelake was still to be explored,
@@ -58,9 +65,9 @@ export class AimStops {
   // stair, and from the landing of the Numbered House, one room on they were "still to be explored"). Along the whole
   // of that way, and not to its first room alone: two rooms off, they were so again (OR-12842).
   behind(): Ended | undefined {
-    const here = this.screen.place.id, on = new Set([...this.ways.over(here), ...this.ways.from(here)]);
+    const here = this.screen.place.id, from = this.ways.from(here), on = new Set([...this.ways.over(here), ...from]);
     return [...on].flatMap(place => (place !== here && this.ways.stopped(place)) || [])
-      .find(stop => this.holds(stop));
+      .find(stop => this.holds(stop)) ?? this.further(from);
   }
   private holds({ held, risks, last }: Stop): boolean {
     return held && risks !== this.screen.place.id && (!last || (this.sooner?.() ?? true));

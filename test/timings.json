@@ -3113,6 +3113,7 @@
     "test/small/standing-ahead.test.ts": 6200,
     "test/small/aims-ended-told.test.ts": 600,
     "test/small/given-things-said.test.ts": 600,
-    "test/small/why-aim.test.ts": 900
+    "test/small/why-aim.test.ts": 900,
+    "test/small/book-pages-light.test.ts": 1500
   }
 }

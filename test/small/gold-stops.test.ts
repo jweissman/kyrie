@@ -95,6 +95,33 @@ describe('an aim stopped by a door', () => {
     await t.perform('go(t__causeway,t__green)');
     expect([t.gold.map(a => a.label), t.glance.need]).toEqual([[], [said]]);
   });
+  // Its keeper asked once, who let the company up and sent it down again: asked of the bridge from the town, that was
+  // still to be done, and after each thing heard about the gatehouse the gold went back to a page with none (Wrayford's
+  // sergeant, OR-13191).
+  it('is not led back to for what was done there and is led to there no more', async () => {
+    const heard = (word: string) => `  Topic ${word} with smith "Ask {smith} about ${word}" when true once {
+    Says "'Shut,' says {smith}.". On discuss { Assert ${word}_told(actor, house). } }\n`;
+    const kept = bridge.replace('  Passage causeway', `  Relation let_up(group). Relation coal_told(group, place).
+  Relation tin_told(group, place).
+  Passage stair "the gate-ward's stair" is stair between end and leads opening when let_up(party)
+    "The gate-ward's door is shut and locked.".
+  Action ask_up "Ask the clerk to let you up on the leads" at end { Requires not let_up(actor).
+    On success { Assert let_up(actor). Assert at(actor, leads). } }
+  Action sent_down "Go down, as you are told" at leads { Requires let_up(actor).
+    On success { Retract let_up(actor). Assert at(actor, end). } }
+${heard('coal')}${heard('tin')}  Passage causeway`).replace('when not paid(party)', 'when not paid(party) until at(seal, end)');
+    const t = (await Tiny.start(kept, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    await t.perform('go(t__causeway,t__end)');
+    expect(t.gold.map(a => a.label)).toEqual(['Ask the clerk to let you up on the leads']);
+    await t.play('Ask the clerk to let you up on the leads');
+    await t.play('Go down, as you are told');
+    expect(t.gold).toEqual([]);
+    for (const go of ['causeway,t__green', 'forgedoor,t__forge']) { await t.perform(`go(t__${go})`); }
+    for (const word of ['coal', 'tin']) {
+      await t.play(`Ask the smith about ${word}`);
+      expect([word, t.gold.map(a => a.exit)]).toEqual([word, []]);
+    }
+  });
 });
 describe('an aim that has come to a stop', () => {
   it('is not led back to where it stopped, and says so', async () => {
@@ -196,7 +223,7 @@ describe('an aim that has come to a stop', () => {
   // the journey to the House was gold again, and out of it, and in, until the walk was stopped (OR-417).
   it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
-    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
+    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, further: () => [], falls: () => false, name: (p: string) => p,
       over: () => [], called: () => undefined, wants: () => undefined, waits: () => undefined, ends: () => false,
       shut: () => undefined, within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
@@ -210,7 +237,8 @@ describe('an aim that has come to a stop', () => {
   // the shaft head, past the wolf, "To the shaft head: your aim's way, at a risk", and nothing gold for four pages).
   it('is led back through where only a risk held it, from the place past the risk', () => {
     const stop = { said: 'By the gate, at a risk.', held: true, risks: 'gate' }, ways = { from: () => ['landing', 'lodge'],
-      been: () => true, falls: () => false, name: (p: string) => p, over: () => [], called: () => undefined,
+      been: () => true, further: () => [], falls: () => false, name: (p: string) => p,
+      over: () => [], called: () => undefined,
       wants: () => undefined, waits: () => undefined, shut: () => undefined, ends: () => true,
       within: (p: string, whole: string) => p === whole, stopped: (p: string) => p === 'landing' ? stop : undefined };
     const exits = [{ id: 'exit:landing', destination: { id: 'landing' } }], row = { choice: 'x', exit: 'exit:landing' };
@@ -317,7 +345,7 @@ describe('a stop further on than the next room', () => {
   it('is said from two rooms off, with no way back to it among the rows', () => {
     const stop = { said: 'More hands first.', held: true }, on = ['chamber', 'stair', 'foot'];
     const ways = { from: (at: string) => on.slice(on.indexOf(at) + 1),
-      over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, falls: () => false,
+      over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, further: () => [], falls: () => false,
       name: (p: string) => p, called: () => undefined, wants: () => undefined, waits: () => undefined,
       ends: () => false, shut: () => undefined, within: (p: string, whole: string) => p === whole,
       stopped: (p: string) => p === 'stair' ? stop : undefined };

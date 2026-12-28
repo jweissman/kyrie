@@ -16,6 +16,7 @@ import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
+import { WaysOfAim } from './ways-of-aim';
 import { Words } from './words';
 
 type Waited = NonNullable<NonNullable<AimCase['campaign']['following']>['waited']>[string];
@@ -28,10 +29,13 @@ type Waited = NonNullable<NonNullable<AimCase['campaign']['following']>['waited'
 export class AimAgain {
   // What the aim followed waits on as it is set aside, from here, how many the company were, and whether whoever would
   // go asked more than they had (HandsSought.waits); none where it stands open. And whether one set aside waits on it
-  // still: not once there is the coin (hired).
+  // still: not once there is the coin (hired). Or from further on, where the page said so: told at the bridge, out of
+  // the toll-house, that his aim waited on the rats in its warehouse, a thief took up other work there, and was never
+  // led back, with nothing kept of what it had waited on (OR-13149).
   static waited(campaign: AimCase['campaign']): Waited | undefined {
-    const from = Knowing.here(campaign);
-    return from && AimAside.kept(campaign, from) ? { from, hands: campaign.readout.partyIds.length,
+    const here = Knowing.here(campaign), kept = here && AimAside.kept(campaign, here);
+    const from = kept ? here : here && WaysOfAim.halt(campaign, here);
+    return from && (kept || AimAside.kept(campaign, from)) ? { from, hands: campaign.readout.partyIds.length,
       ...HandsSought.waits({ campaign }, from) ? { dear: true } : {} } : undefined;
   }
   static waits(campaign: AimCase['campaign'], id: string, was: Waited | undefined): boolean {

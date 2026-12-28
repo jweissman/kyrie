@@ -74,6 +74,20 @@ describe('a job taken up', () => {
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__living');
   }, 30000);
+  // His takings fetched out of a toll-house, his rats there still to be smoked out, a warrior had been led by nothing
+  // for forty pages (OR-13140). Which part is the next step is its author's to say, and never read off a name.
+  it('leads on, once done, to its next step taken on meanwhile, as its author says, and to nothing where none is said', async () => {
+    const done = async (hatch: string) => {
+      const kyr = town.replace('Goal false.', `Objective rats_job_floor when heard(party) toward shop "See to the floor.".
+        Objective ${hatch} when heard(party) toward shop "See to the hatch.".\n  Goal false.`);
+      const t = await Tiny.start(kyr, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+      await t.play('Talk to Holgar', 'about the rats in the corn-store', 'for news', 'Take your leave');
+      Pursuit.follow(t.campaign, 't__rats_job_aim'); t.look();
+      await t.play('To the corn-store', 'Clear the rats out');
+      return Undertakings.followed(t.campaign)?.id;
+    };
+    expect([await done('hatch after rats_job_aim'), await done('rats_job_hatch')]).toEqual(['t__hatch', undefined]);
+  }, 30000);
   it('is not a rumour among several that a question gave rise to', async () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();

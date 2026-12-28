@@ -3,6 +3,7 @@ import { Knowing } from './knowing';
 import { type Entity, ModuleWriter, EntityIndex, Spatial, WorldMemo }
   from 'kyr-lang';
 import { Itineraries } from './itinerary';
+import { AimActing } from './aim-acting';
 import { AimAdvances } from './aim-advances';
 import { AimChain } from './aim-chain';
 import { AimMeans } from './aim-means';
@@ -206,7 +207,12 @@ export class AimLeads {
     const { mightBy, waitsOn: { supply } } = Processes.of(campaign, def);
     const might = new Set([...mightBy, ...AimChain.schemas(PlayerRevision.of(campaign), def),
       ...supply.sold.length ? ['buy_item'] : [], ...supply.grown.length ? ['gather'] : []]);
-    const rows = Acts.at(campaign, place, might).map(action => ({ action, choice: { id: action.id } }));
+    // Never one done there already that the page there would lead no more (GlanceReading.done): the sergeant asked once
+    // to let them up on Wrayford's leads, and sent them down again, his locked door had been gone back to after each
+    // thing done in the town, and the page beside it led nothing (OR-13191).
+    const recall = CompanyRecall.of(campaign), rows = Acts.at(campaign, place, might)
+      .filter(a => !recall.did(place, a.id) || AimActing.stands(campaign, recall, place, a))
+      .map(action => ({ action, choice: { id: action.id } }));
     return AimAdvances.of(campaign, rows).size > 0;
   }
 }

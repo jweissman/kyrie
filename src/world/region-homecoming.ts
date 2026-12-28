@@ -29,9 +29,11 @@ export class RegionHomecoming {
       && c.call.args[1] === values.rich ? [c.call.args[0]!] : [])[0];
     const near = this.near(region, site, at.taken), to = { w, far, hearer, town: values.town! };
     const { keeper, keeperat } = values as { keeper: string; keeperat: string };
+    // Of the two things asked, each the next step of the other once it is paid (OR-13140); alone, of nothing.
+    const lived = this.lived(region, site, at.plan, kyr);
     return [...this.declared('told', { ...to, keeper, keeperat, hearerat: this.standing(region, hearer),
       known: near.map(n => n.known).join(' '),
-      ...this.lived(region, site, at.plan, kyr),
+      ...lived, fetched: treasure ? `after ${w}_fetched ` : '', smoked: lived.dweller ? `after ${w}_smelt ` : '',
       ...treasure ? { wanted: 'yes', treasure, kept: kyr.holder(treasure) ?? treasure,
         lies: kyr.room(treasure) ?? far, rich: values.rich!, richname: values.richname!,
         price: values.richworth! } : {} }),

@@ -75,12 +75,24 @@ describe('Set out now', () => {
       const { unmet, member, origin } = await host.handle({ kind: 'creation' }) as CreationState;
       const out = await host.handle({ kind: 'set-out', rolled: true, apart: true }) as Frame, [first] = out.leaf.prologue!.beats;
       const name = out.screen.party[0]!.name;
-      expect([member.classId, first!.slice(0, unmet.length + 1)]).toEqual(['warrior', `You are ${name}, a warrior. `]);
+      expect([member.classId, first!.slice(0, unmet!.length + 1)]).toEqual(['warrior', `You are ${name}, a warrior. `]);
       const waited = ReaderOpening.told(setting, origin)?.beats ?? [];
       expect(waited.length ? WhoYouAre.beats(waited, unmet)[0] : first).toBe(first!);
       const made = Now.host().host;
       await made.handle({ kind: 'world', seed: Now.seed }); await made.handle({ kind: 'creation' });
+      const named = await made.handle({ kind: 'creation', step: 'name', value: 'Ada' } as never) as CreationState;
+      expect(named.unmet).toBeUndefined();
       const own = await made.handle({ kind: 'set-out', apart: true }) as Frame;
-      expect(own.leaf.prologue!.beats[0]).toBe(first!.slice(unmet.length + 1));
+      expect(own.screen.party[0]!.name).toBe('Ada');
+      expect(own.leaf.prologue!.beats[0]).not.toMatch(/^You are /);
     }, 120000);
+  // "Set out now" is on every step of creation too, and before the name's nobody has been told whose life it is.
+  it('says it of a life set out with from a step of creation that comes before its name', async () => {
+    const { host } = Now.host();
+    await host.handle({ kind: 'world', seed: Now.seed }); await host.handle({ kind: 'creation' });
+    const at = await host.handle({ kind: 'creation', step: 'presenting', value: 'she' } as never) as CreationState;
+    expect(at.unmet).toMatch(/^You are \S+, an? \w+\.$/);
+    const out = await host.handle({ kind: 'set-out', apart: true }) as Frame;
+    expect(out.leaf.prologue!.beats[0]).toStartWith(`You are ${out.screen.party[0]!.name}, `);
+  }, 120000);
 });

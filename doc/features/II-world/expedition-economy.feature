@@ -322,3 +322,83 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       of it, it burns no further while they are down (FieldUse.held) and is alight again when they are up. A conjured
       light still hangs on
     When: M22-beta, World
+
+  @OR-13280 @P1 @requirement
+  Scenario: The loop closes for whoever follows the page, wherever a life begins
+    Wanted: A life that takes the page's lit row goes down into a ruin, comes home, uses the town and goes down again,
+      in every country the site hands out and in countries drawn at random, whatever its calling and standing. Read by
+      a measure of its own beside the quality gate's (the share that close it within 120 steps, the steps at the
+      middle, and where each of the others stopped), a ratchet that only rises. Acceptance: 95 lives of 100, and none
+      stopped for want of a way on
+    Status: open (28 Dec): of the 17 lives the blind players had, 16 closed it, in 24 to 107 steps, 63 at the middle,
+      and from the town back to the ruin in 5 to 60; one fell in the first ruin. Of seven others begun by hand five
+      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286)
+    When: M22-beta, World
+
+  @OR-13281 @P1 @requirement
+  Scenario: The loop closes for a reader who looks about
+    Wanted: A scripted reader who opens each fold of a page once, speaks once to everyone met and asks what is marked,
+      and only then takes the lit row, goes round the loop inside a sitting. Its presses to the first ruin, home, a
+      service and the ruin again are kept as numbers that only fall, so that a blind play is no longer the first to
+      say that a town is long. Acceptance: round within 100 presses of setting out
+    Status: open (28 Dec): of 17 blind plays 2 went round, at their 117th and 144th commands; 31 commands in 100
+      opened, turned or closed a page or a fold
+    When: M22-beta, World
+
+  @OR-13282 @P1 @requirement
+  Scenario: The game knows where the company is in its outing
+    Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (hurt,
+      laden, out of light, done), at home and what is owed there. The page, the lead, the aside and the terminal ask it,
+      and the rules that each found out their own part are deleted as it answers for them (AimNeeds' weary, hurt,
+      hungry and laden, AimCare, AimHurt, DailyNeeds, the lead to a buyer). Acceptance: no other file of
+      src/presentation decides that the company should go home, and there are fewer lines than before
+    Status: open (28 Dec): 47 files of the lead's rules, about 6,800 lines with what they lean on, and none that says it
+    When: M22-beta, World
+
+  @OR-13283 @P1 @requirement
+  Scenario: Coming home is one page: the hurt seen to, the finds sold, whoever waits told, and what is next
+    Wanted: A company home from a ruin sees on one page what is owed there: a healer and a bed at their price, what was
+      found and what it would fetch, sold together in one press, who waits to hear of it, and two or three things to set
+      out on next, one of them not the ruin they left. Acceptance: hurt, laden and tired to whole, paid and on the road
+      again within 8 presses, on the page's four countries
+    Status: open (28 Dec): about thirty commands in the two blind plays that did it; a sale is a press for each thing, and
+      the store's goods stand on nine pages of four
+    When: M22-beta, World
+
+  @OR-13284 @P1 @requirement
+  Scenario: What the company is in the middle of stands first, and no fold stands within a fold
+    Wanted: Of a town's four rows, first what has been begun in this place (the wax to be searched), then who is here,
+      what the town does for a company, and the ways out; one press reaches any of them. Acceptance: no menu of a town
+      two folds deep on the page's four countries, and an act begun at a place on its first page until it is done or
+      left
+    Status: open (28 Dec): "People, ways, things and time" held "Ways", which held "Things"; the search the reader was
+      in the middle of stood behind "People and time" while three ways out had the first rows; 67 commands in town turned
+      a page
+    When: M22-beta, World
+
+  @OR-13285 @P2 @requirement
+  Scenario: To leave somebody costs nothing
+    Wanted: Whoever has said what they had to say is left by doing anything else on the page, their place's rows shown
+      under their last words; to take leave stays a row only where leaving is itself an answer. Acceptance: no press of
+      a reader's walk only ends a talk
+    Status: open (28 Dec): 38 of 762 commands took leave of somebody, and 44 began a talk
+    When: M22-beta, World
+
+  @OR-13286 @P1 @defect
+  Scenario: In the raiders' hold of kite the page leads in and out again and then nowhere
+    Wanted: A monk of kite, following the lit row, went into the raiders' cave alone, was led home to Brookfast for a
+      companion and back, and was then led into the cave and out of it five times, each for another reason ("Out to
+      Joygate", "Set out for the cave", "To the foot of Lonelyhill"), and stopped at its mouth after 61 steps: "You
+      have been everywhere in the cave that you know a way to. What your aim waits on is still to be found." The way
+      on is led where there is one; where there is none, the page says what else there is to do and where
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13287 @P1 @defect
+  Scenario: Whoever follows the page into the first ruin with one companion is not led to their death there
+    Wanted: Of 24 lives led by the lit row two fell in the first ruin on the first day: a cleric of talirawe and a hired
+      mage of six health, led on to "Attack the old wolf" two rooms in, and a thief of s4, alone by then with the lit
+      row still going deeper. What the page leads a company to fight it can expect to win, and where it cannot the page
+      leads round, or home for more hands
+    Status: open (28 Dec)
+    When: M22-beta, World
