@@ -34,8 +34,7 @@ export class Village {
   private static readonly made = { generator: 'village', construct: 'Person' };
   static lines(region: Region, s: Settlement): string[] {
     const values = { t: s.id, town: s.name };
-    return [...KyrTemplates.group(this.template, 'smithy', values, 'village'),
-      ...KyrTemplates.group(this.template, 'fields', values, 'village'), ...this.smith(region, s)];
+    return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s)];
   }
   // The smith: arms and armour, up to plate, and whatever arms are brought back.
   private static smith(region: Region, s: Settlement): string[] {

@@ -7,9 +7,6 @@
   Place {t}_smithy "the smithy" is room within {t} outdoors.
   Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
   Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them hang a few blades and a coat of rings, oiled against the wet.".
-// Where whoever is not about at this hour is: at work or asleep, in no place the page shows.
---- fields
-  Place {t}_fields "the fields of {town}" is room within {t} outdoors.
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
 // broken wall through to the deep (OR-13290). The stair is open from the first day: nobody has to be asked.
 --- crypt
@@ -25,7 +22,7 @@
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when true "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. Behind him the wall has been broken in from the other side.".
-  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall, from somewhere large." teaches {t}_crypt_through.
+  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
   Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
   Initially Assert leadsTo({t}_crypt_through, {w}).
   Milestone {t}_crypt_reached "found the founder's vault under the church" worth 25 when been(party, {t}_crypt_vault).
@@ -55,7 +52,8 @@
   Item {t}_crypt_lamps "a pair of silver lamp-stands" is {t}_crypt_lamp_kind at {t}_crypt_vault.
   Item {t}_crypt_lead "a lead coffin-plate" is {t}_crypt_lead_kind at {t}_crypt_vault.
 // ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
-// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise in the fields.
+// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise at work or asleep, where the page
+// does not show them.
 // "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or
 // {she} their name as they present, {at} where they stand by their hours and {from} where they are as the life begins.
 --- warrior kindling 1 if green

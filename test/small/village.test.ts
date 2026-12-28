@@ -24,7 +24,7 @@ describe('the village a life begins in', () => {
     for (const seed of seeds) {
       const { region, s, t, all } = written(seed);
       const places = all(`^\\s*Place ${t}_(\\w+) .* is room within ${t}(?: outdoors)?\\.$`).map(([p]) => p!);
-      expect([seed, places.filter(p => !['fields', 'room', 'approach'].includes(p)).sort()])
+      expect([seed, places.filter(p => !['room', 'approach'].includes(p)).sort()])
         .toEqual([seed, Village.places.filter(p => p !== 'wood_edge').sort()]);
       const stand = Village.places.map(p => `${t}_${p}`), hands = VillageFolk.of(region, s);
       const keepers = all(`^\\s*Person (${t}_\\w+) .* at (${t}_\\w+) \\{`).filter(([who, at]) => stand.includes(at!)

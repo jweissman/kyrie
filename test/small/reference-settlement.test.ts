@@ -51,7 +51,7 @@ describe('the reference game\'s settlement', () => {
       `${t}_veteran`]);
     expect(own.filter(p => p.startsWith(`${t}_hire_`))).toHaveLength(12);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t}[ .]`, 'gm'))].map(m => m[1]!);
-    expect(places.sort()).toEqual([`${t}_crypt`, `${t}_crypt_bones`, `${t}_crypt_vault`, `${t}_fields`, `${t}_green`,
+    expect(places.sort()).toEqual([`${t}_crypt`, `${t}_crypt_bones`, `${t}_crypt_vault`, `${t}_green`,
       `${t}_room`, `${t}_shop`, `${t}_shrine`, `${t}_smithy`, `${t}_taproom`, `${t}_ud`].sort());
     // Its night names no inn, for it has none (OR-12504).
     expect(text).toMatch(new RegExp(`Observe ${t}_night .*"\\w+ is shuttered for the night\\. A lamp burns in \\w+'s house\\."`));

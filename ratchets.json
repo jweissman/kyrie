@@ -330,7 +330,7 @@
   "kyr-writers.files.src/world/settlement-writer.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/town-matters.ts": {"direction":"min","value":1},
   "kyr-writers.files.src/world/tract-values.ts": {"direction":"min","value":1},
-  "kyr-writers.templates": {"direction":"min","value":78},
+  "kyr-writers.templates": {"direction":"min","value":79},
   "label-lint": {"direction":"min","value":492},
   "loop.closed": {"direction":"max","value":100},
   "loop.homecoming": {"direction":"min","value":31},
