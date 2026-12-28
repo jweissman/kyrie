@@ -39,7 +39,7 @@ export interface Typed {
   // fates: what became of each of the company in a fight it ran from, as a sentence of its own (FightFates), said
   // though a fall it names was told.
   down?: string[]; fates?: string;
-  // won: the end of a fight the company won, how many it was won over and whether unhurt (Narration.felled).
+  // won: the end of a fight the company won, how many it was won over and whether unhurt (FightSummed.felled).
   won?: { over: number; unhurt?: true };
   // bout: of a command of several fights (OR-8700), which one an end's line ends or a gain's came of, its end's place
   // among the command's; given only where there are several, so that each fight's end is its own, never one fight's
@@ -51,6 +51,9 @@ export interface Typed {
   // when its blows are not (a fall, the end, a flight made good, experience or a level, a foe beaten into yielding);
   // hit: whom its strike hit; hurt: who took its damage. A fight is condensed by these, never by its words (OR-5203).
   from?: CombatEvent['type']; turning?: true; hit?: string; hurt?: string;
+  // ours whom its harm or healing was to, how much, and what they have left: what a fight told by its turning points
+  // cost the company (FightSummed.cost).
+  left?: { who: string; lost: number; hp: number };
   // retold: the line as the act's telling says it, from its event (CombatPresenter.retold): made, its words as made,
   // and to, as told; never rewritten from its words (OR-5203).
   retold?: { made: string; to: string };
@@ -158,7 +161,13 @@ export class LineMoments {
   private static fought(e: CombatEvent, state: BattleState): Typed {
     return { from: e.type, ...this.turning(e) ? { turning: true as const } : {},
       ...e.type === 'attack' && e.success ? { hit: this.called(state, e.target) } : {},
-      ...e.type === 'damage' ? { hurt: this.called(state, e.target) } : {} };
+      ...e.type === 'damage' ? { hurt: this.called(state, e.target) } : {}, ...this.left(e, state) };
+  }
+  private static left(e: CombatEvent, state: BattleState): Typed {
+    if (e.type !== 'damage' && e.type !== 'heal') { return {}; }
+    const ours = state.combatants.find(f => f.id === e.target && f.team === 'fighters' && !f.summoner);
+    return ours ? { left: { who: this.called(state, e.target), lost: e.type === 'damage' ? e.amount : -e.amount,
+      hp: e.hp } } : {};
   }
   // A turning point of a fight: a fall, the end, a flight made good, experience or a level, a foe beaten into yielding.
   static turning(e: CombatEvent): boolean {
