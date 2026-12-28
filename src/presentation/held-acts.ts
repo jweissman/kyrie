@@ -48,7 +48,11 @@ export class HeldActs {
     // barrow; and a commoner who had chosen the tower had been drawn off it, first of all, at every place it waited.
     // And before the ways it leads by itself, where they are all there is (beside), and any other at a risk (OR-13097).
     const only = !!before && this.leading(kept, pull, screen);
-    const at = kept.findIndex(a => only || !before ? a.tier > 0 : before.has(a.why) || AimBesides.risks(a));
+    // Nor before what the page says will not wait, in gold, or what else answers it: a man bitten had asked for his
+    // hand to be seen to, and "To the moor", an errand's, was led over the seeing to it.
+    const need = continuance?.need && kept.find(a => a.continues)?.why;
+    const at = kept.findIndex(a => only || !before ? a.tier > 0 && a.why !== need
+      : before.has(a.why) || AimBesides.risks(a));
     const i = at < 0 ? kept.length : at;
     // Nor, one that leads out of here, before what is next to ask whoever is spoken to (HeldLead.fold).
     const said = heard ? Math.max(i, kept.findLastIndex(a => a.why === 'talking') + 1) : i;
