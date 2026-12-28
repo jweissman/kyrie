@@ -219,9 +219,7 @@ export class QuantityExpeditions {
       const here = this.here(s);
       been.add(here);
       trip.approach.deepest = Math.max(trip.approach.deepest, this.depth(s, here));
-      const at = { place, been, tried, most, avoided, sought, shunned, met, arrival };
-      const next = this.next(s, at)
-        ?? (await QuantityCaution.rally(s, tried, id => this.act(s, id)) ? this.next(s, at) : undefined);
+      const next = this.next(s, { place, been, tried, most, avoided, sought, shunned, met, arrival });
       if (!next) { trip.approach.turned = met.n > 1 ? 'beyond' : 'nothing on'; return; }
       tried.add(next);
       if (next.startsWith('attack(')) { trip.approach.attacks++; }

@@ -141,21 +141,14 @@ export class QuantityCaution {
   private static strength({ campaign: { readout } }: PlaySession): number {
     return readout.creatures.reduce((n, k) => n + (readout.partyIds.includes(k.id) ? k.state.hp : 0), 0);
   }
-  // Tended until no one is below three fifths (or such a part), or there is nothing more to tend with, or a tending
-  // mends nothing: whether it is mended.
-  static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>, part = 0.6): Promise<boolean> {
-    for (let tend = this.tend(s); tend && !QuantityCare.whole(s, part); tend = this.tend(s)) {
+  // Tended until no one is below three fifths, or there is nothing more to tend with, or a tending mends nothing:
+  // whether it is mended.
+  static async mend(s: PlaySession, act: (id?: string) => Promise<unknown>): Promise<boolean> {
+    for (let tend = this.tend(s); tend && !QuantityCare.whole(s, 0.6); tend = this.tend(s)) {
       const before = this.strength(s);
       if (!await act(tend) || this.strength(s) <= before) { break; }
     }
-    return QuantityCare.whole(s, part);
-  }
-  // Too hurt to draw out what is heard ahead (ahead), the company tends itself with what it carries for that, and looks
-  // again, before it turns for home (OR-13006): nuvabefu's warrior, at eleven of fifteen before the stair's head, had
-  // carried home the draught that took eighteen of the twenty-two coin of the first outing.
-  static async rally(s: PlaySession, tried: Set<string>, act: (id?: string) => Promise<unknown>): Promise<boolean> {
-    const heard = Journey.of(s).choices().some(c => c.command.startsWith('draw_out(') && !tried.has(c.command));
-    return heard && !QuantityCare.whole(s) && this.mend(s, act, 0.75);
+    return QuantityCare.whole(s, 0.6);
   }
   // Whoever of the company stands now, by id.
   static standing(s: PlaySession): Set<string> {
