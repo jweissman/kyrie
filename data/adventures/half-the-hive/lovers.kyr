@@ -42,7 +42,7 @@ Module hume "Half the Hive" {
     On discuss { Assert knows(actor, eben_secret). }
   }
   Topic eben_told with eben "Tell Eben that Linnet means to stay behind for him" when knows(actor, linnet_secret) and not ebenKnows(eben) and not leavingBegun() once {
-    Says "He puts the blade down on the bench, very carefully, as if it might go off. 'Stay,' he says. 'Linnet. Give the Mother to Pim?' And then, getting it: 'For me. So I could finish this.' He looks up the Stair and for a moment you think he will knock it down. 'The stupid,' he says. 'The stupid, stupid,' and then he laughs, and sits down on the bench with his burnt hands over his face, and laughs until it is not laughing.".
+    Says "He puts the blade down on the bench, carefully, as if it might go off. 'Stay,' he says. 'Linnet. Give the Mother to Pim?' And then, getting it: 'For me. So I could finish this.' He looks up the Stair and for a moment you think he will knock it down. 'The stupid,' he says. 'The stupid, stupid,' and then he laughs, and sits down on the bench with his burnt hands over his face, and laughs until it is not laughing.".
     On discuss { Assert ebenKnows(eben). }
   }
   Topic eben_old_comb with eben "Ask Eben for some old dark comb" when knows(actor, brock_truce) and not holding(actor, old_comb) once {

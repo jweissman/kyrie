@@ -20,7 +20,7 @@ Role "a brown bear, loose, with a yard of broken chain dragging" when bearLoose(
 Peaceable. Pronouns he.
 ---
 SITUATION stake-scene at bear_stake
-[id stake_scene] [if absolute is at bear_stake] [when not bearLoose(absolute) and not bearDead(absolute)] *The bear-stake, at the edge of the Fair: an iron stake hammered into the ice, a ring, a chain, and on the end of it a brown bear the size of a cart, swaying from foot to foot in a leather muzzle, very slowly, like a man who has been waiting a long time for a coach.*
+[id stake_scene] [if absolute is at bear_stake] [when not bearLoose(absolute) and not bearDead(absolute)] *The bear-stake, at the edge of the Fair: an iron stake hammered into the ice, a ring, a chain, and on the end of it a brown bear the size of a cart, swaying from foot to foot in a leather muzzle, slowly, like a man who has been waiting a long time for a coach.*
 [id stake_empty] [when bearLoose(absolute)] *The bear-stake: an iron stake in the ice, a ring, and a yard of broken chain.*
 ---
 SCENE hester-absolute with hester
@@ -97,5 +97,5 @@ EVENT bear_walks when bearLent(absolute) and searchNight() and secondDay() and n
 (Assert searchersDiverted(lisk).) (Assert bearWalked(absolute).) (Assert happened(ev_bear_walks).)
 ---
 EVENT bear_walks_heard when happened(ev_bear_walks) and inPellam() and not heardNews(ev_bear_walks)
-*At ten, out on the Reach, Hester Mabb walks her bear past Harker's searchers on a long chain, very slowly, humming, and Absolute stands up on his hind legs in their lanterns and looks at them; and the searchers decide, all three, that the drowned can wait, and go back to Hay Wharf to sit by Fowke's brazier, and stay there.*
+*At ten, out on the Reach, Hester Mabb walks her bear past Harker's searchers on a long chain, slowly, humming, and Absolute stands up on his hind legs in their lanterns and looks at them; and the searchers decide, all three, that the drowned can wait, and go back to Hay Wharf to sit by Fowke's brazier, and stay there.*
 (Assert heardNews(ev_bear_walks).)

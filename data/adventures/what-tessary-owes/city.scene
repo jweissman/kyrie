@@ -20,7 +20,7 @@ SITUATION landgate-scene at landgate
 SITUATION withies-scene at withies
 [id withies_scene] [when not dark() and not visitedBefore(withies)] *The Withies stand on piles over a backwater of the Ossel: tarred houses on stilts, joined by boardwalks that sway, every one with a ladder down to a boat and a row of eel-traps drying on the rail. Washing hangs between the houses. So do red coats, a good many of them, airing. A girl is mending a net with a soldier's bayonet.*
 [id withies_scene_again] [when not dark() and visitedBefore(withies)] *The Withies: swaying boardwalks, eel-traps on the rails, red coats airing between the stilt-houses.*
-[id withies_night] [when dark()] *Lamps in the stilt-houses, and the backwater black under the boardwalks. Somebody is singing a marching song very slowly in one of the houses, and stops, and starts again.*
+[id withies_night] [when dark()] *Lamps in the stilt-houses, and the backwater black under the boardwalks. Somebody is singing a marching song slowly in one of the houses, and stops, and starts again.*
 ---
 // The Watersteps: the sea-stair at the end of the Withies, where the called leave their boots.
 SITUATION steps-scene at tideline_steps
@@ -124,7 +124,7 @@ SITUATION marrable-scene at marrable_room
 *A small house of the Terraces, the smallest, with no garden to speak of. Inside it is a soldier's house: everything square, everything put away. On a table, a pile of papers weighted down with a pistol-butt with no pistol.*
 ---
 SITUATION chapel-scene at chapel
-*A whitewashed chapel the size of a boat-shed. Over the altar the saint is painted holding a pair of scales level, very carefully, with the face of someone who has been asked to hold them for a long time. Votive weights hang on cords from the ceiling, brass and lead and stone, hundreds of them, each the weight of a promise someone wanted kept.*
+*A whitewashed chapel the size of a boat-shed. Over the altar the saint is painted holding a pair of scales level, carefully, with the face of someone who has been asked to hold them for a long time. Votive weights hang on cords from the ceiling, brass and lead and stone, hundreds of them, each the weight of a promise someone wanted kept.*
 ---
 SITUATION chandlery-scene at chandlery
 *Rope in coils from the rafters like sleeping eels, and the whole shop smells of tar and wet hemp. Lanterns, oilskins, hooks, rations in tins; and behind a counter worn into a dip by elbows, a chandler in a leather apron, splicing something and not looking at his hands.*

@@ -10,7 +10,7 @@ Module lowwater_company_specs "Low Water, the cleric's office" {
     Expect measure approach(bowl) = 1.
     Expect reflectedStilled(bowl).
     Expect officeSaid(party).
-    Expect told "own voice, once, very quietly: the name".
+    Expect told "own voice, once, quietly: the name".
     Expect no choice "Say the office of the dead over the Reflected".
   }
 

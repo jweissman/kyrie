@@ -128,7 +128,7 @@ Module corrow "Let One Remember" {
     Says "'A fortress the mage-lords cannot touch,' says Esk, pleasantly, pouring you something. 'My king has enemies with better mages than his. A mountain on a chain of iron that no spell will bite, drifting gently north into his country on the winds God sends, is an answer to a prayer.' He smiles. 'I pay the runners a little to help the winds. Nobody is harmed. It is a free country; I am told so daily.'".
   }
   Topic esk_limit with esk "Tell Esk of Harrow what the Registry reckons" when knows(actor, cut_limit) and paying(esk) {
-    Says "Esk sets the cup down very carefully. 'Into the sky,' he says. 'Not north. Up.' For a moment he is only a tired man with two daughters at home. 'Then I stop. Of course I stop. I'll send to Ruth Teake tonight.' He looks at the red-inked maps on his wall a long time. 'And you are the only ones who know this?' It is a courteous question, and he is already thinking about what else the answer is worth.".
+    Says "Esk sets the cup down carefully. 'Into the sky,' he says. 'Not north. Up.' For a moment he is only a tired man with two daughters at home. 'Then I stop. Of course I stop. I'll send to Ruth Teake tonight.' He looks at the red-inked maps on his wall a long time. 'And you are the only ones who know this?' It is a courteous question, and he is already thinking about what else the answer is worth.".
     On discuss { Retract paying(esk). Assert withdrawnFrom(esk). }
   }
   // The Hartmark does not stop because Ruth does. Esk pays for a result and not for a person: if the runners put down their

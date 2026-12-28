@@ -263,7 +263,7 @@
 --- anselm plain 1 unless station
 >> comes cleric
   Topic {t}_anselm_join with {t}_anselm "Ask {{t}_anselm} to come and see where the coins come from" when been(party, {t}_stones_under) once {
-    Says "'Under the hill,' says {{t}_anselm}, very quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
+    Says "'Under the hill,' says {{t}_anselm}, quietly. 'I should like to see what the dead keep. I will come, if you will have a clerk who prays badly when he is frightened.'".
     On discuss { Assert willing({t}_anselm, actor). Set hire({t}_anselm) to 0. }
   }
 --- death laidout 1

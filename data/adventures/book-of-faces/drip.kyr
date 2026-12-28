@@ -387,7 +387,7 @@ Module ombra "The Book of Faces" {
       and not dr_nobody_moved(party) and not dr_nobody_unhooded(party) and not dr_kitchen_shut(party).
     Time 3.
     On success { Spend dr_supper_kind from actor. Assert dr_nobody_moved(party). Assert dr_nobody_seated(party). }
-    Result "You do not say anything clever. You put the bowl on the three-legged stool, and the stool where the fire is, and you say, 'Sit.' She looks at the bowl as if it were a message. Then she sits, for the first time in twelve years, and eats the barley with a tin spoon, very slowly, and does not look up, and you stand by the door while she does it and look at the rain. At the end of it she says, without turning: 'Nobody has ever brought me a hot dinner. They bring me soup to give away.' It is not thanks. She has put her hands flat on her knees, which is nearer.".
+    Result "You do not say anything clever. You put the bowl on the three-legged stool, and the stool where the fire is, and you say, 'Sit.' She looks at the bowl as if it were a message. Then she sits, for the first time in twelve years, and eats the barley with a tin spoon, slowly, and does not look up, and you stand by the door while she does it and look at the rain. At the end of it she says, without turning: 'Nobody has ever brought me a hot dinner. They bring me soup to give away.' It is not thanks. She has put her hands flat on her knees, which is nearer.".
   }
   Action dr_nobody_joke(actor: group, site: place) "Tell the Saint, quite gravely, about the Assessor of Weights, whom the clerks must call the Pound" with nobody {
     Requires privateHours() and not masked(actor) and not dr_nobody_moved(party)

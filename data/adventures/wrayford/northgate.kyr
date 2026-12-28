@@ -52,7 +52,7 @@ Module wrayford "The Third Night" {
     On success { Decrease quantity(actor, rations) by 1. Assert winHelped(actor). }
     On failure { Assert winRefused(actor). }
     Result "You put it down behind a pile of shirts, where the children can see it and she cannot, and go out while she is lifting the paddle. Through the window you see the eldest girl look at it, and look at her mother's back, and say nothing at all, and cut it.".
-    Otherwise "She turns round before your hand is off it. 'Take that away,' she says, very quietly. 'Take it away, and don't come back with it.'".
+    Otherwise "She turns round before your hand is off it. 'Take that away,' she says, quietly. 'Take it away, and don't come back with it.'".
   }
   Action bring_washing(actor: group, carrier: member, bundle: item, site: place) "Give Win Fenner {bundle} to wash, at a shilling" at fenner_copper before win {
     Requires memberOf(carrier, actor) and ownedItem(bundle, carrier) and itemKind(bundle, washing_kind) and not winHelped(actor)

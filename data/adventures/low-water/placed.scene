@@ -13,7 +13,7 @@ SITUATION halm-tray at dig
 ---
 SCENE halm-tray-ask with halm
 > [id halm_tray_ask] [once] [when exchangeLot()] Ask Halm where the bell-teeth on the cloth came from
-*'A cart,' says Halm, without looking round from the tray. 'Last week, from a Founders' Exchange in the north, a factor who buys by the pound and sells to the Collegium by the ring. They always have the stuff that rings.' He picks up a tooth and flicks it; the note goes on and on. 'Twelve. Each a voice, each pitched to the next. They come out of a wheel, and a wheel with twelve teeth missing is a wheel that has stopped doing something.' He puts it down very carefully. 'I paid double. I paid for it. I'd like, if you have any idea where the wheel is, to have it back where it belongs, and to have never been paid for it.'*
+*'A cart,' says Halm, without looking round from the tray. 'Last week, from a Founders' Exchange in the north, a factor who buys by the pound and sells to the Collegium by the ring. They always have the stuff that rings.' He picks up a tooth and flicks it; the note goes on and on. 'Twelve. Each a voice, each pitched to the next. They come out of a wheel, and a wheel with twelve teeth missing is a wheel that has stopped doing something.' He puts it down carefully. 'I paid double. I paid for it. I'd like, if you have any idea where the wheel is, to have it back where it belongs, and to have never been paid for it.'*
 ---
 SITUATION halm-bare-cloth at dig
 [when routed(ring) and not exchangeLot()] *On a clean cloth at the edge of the dig, laid out and left, there is nothing. A tin tag lies on it, with NORTH on it in a factor's hand, and no sack.*

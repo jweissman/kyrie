@@ -45,7 +45,7 @@ Module whaleface "A Face for the Whale" {
     Requires state(netline, fast) and following(carys, actor) and following(mererid, actor) and hauling() == 0 and hour(clock) >= 18.
     Time 10 minutes.
     On success { Assert towing(actor). Assert state(netline, towed). }
-    Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, very slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
+    Result "Carys lifts the line. It takes her weight, and then the whole mere's, and she says nothing, and does not breathe. Over the water, slowly, the whale lifts its head. Then it follows. It comes after the lead boat down the mere at the pace of an oar, level, enormous, hung over the water on its own face, and behind it come all the boats, with their lamps, in a line.".
   }
   Observe at_dusk at still as sign when state(netline, fast) and hour(clock) < 18 "The afternoon breeze is still ruffling the open mere. A face would not hold on it: the netters cast at night, and so must you.".
   Action ease_line(actor: group) "Let Carys ease the line out of the reeds, as she would a cast" {

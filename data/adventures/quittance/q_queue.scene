@@ -129,7 +129,7 @@ SCENE qu-flu-ask with qu_fluellen
 *'Number nine, Cutler's Row,' says Mr Fluellen, 'freehold, four hundred pounds, with a view.' From further down the line, at about the volume of a remark not meant to be overheard, a stout woman in curl-papers says, 'He was my lodger.' 'The first floor,' Fluellen says, without turning, 'was in my keeping.' 'A pound a quarter,' the woman says. 'And a clock that was mine.'*
 (Assert qu_asked(qu_fluellen).) (learn d_unpaid_ledger)
 > [id qu_flu_full] [once] [when qu_asked(qu_fluellen) and not qu_done(qu_fluellen)] Allow the house at four hundred pounds, and let the landlady make what she can of it
-*'Four hundred,' says Mr Fluellen, and takes a step back, and looks at the stout woman, who has stopped speaking. A sound goes through the line like a rustle in a hedge. 'I do not think,' he says, after a time, very quietly, 'that I could take that.' He leaves the claim on the floor, and walks to the wall, and stands there with his collar up.*
+*'Four hundred,' says Mr Fluellen, and takes a step back, and looks at the stout woman, who has stopped speaking. A sound goes through the line like a rustle in a hedge. 'I do not think,' he says, after a time, quietly, 'that I could take that.' He leaves the claim on the floor, and walks to the wall, and stands there with his collar up.*
 (Assert qu_done(qu_fluellen).) (qu_slighted_dead) (Decrease qu_regard(actor) by 1 or to nothing.)
 > [id qu_flu_refuse] [once] [when qu_asked(qu_fluellen) and not qu_done(qu_fluellen)] Refuse the claim, and tell him he is not the householder
 MR FLUELLEN (and his chin goes up, and he looks past you at the arch, with the particular expression of a man who has lost a house for the second time). I see. I had expected rather more of the Phoenix.

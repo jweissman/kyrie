@@ -517,7 +517,7 @@ Module ombra "The Book of Faces" {
     Requires able(wr_ullin) and wr_hired(actor) and not wr_ullin_settled().
     Time 1 minute.
     On success { Retract peaceable(wr_ullin). Assert assails(wr_ullin, actor). }
-    Result "'Ah,' says Lord Ullin, very quietly. 'It is you.' He lifts the sword out of the rack. 'Dacre Ullin,' says Lord Ullin, which is the Guild's way, and the practice ring is suddenly a good deal smaller.".
+    Result "'Ah,' says Lord Ullin, quietly. 'It is you.' He lifts the sword out of the rack. 'Dacre Ullin,' says Lord Ullin, which is the Guild's way, and the practice ring is suddenly a good deal smaller.".
   }
   Rule wr_ullin_falls when dead(wr_ullin) and wr_hired(party) and not wr_ullin_dead(party)
     says "He falls in the lamplight, with the practice-sword still in his hand, and says one word that you do not catch. It is not an oath. It is, you think, a name." { Assert wr_ullin_dead(party). Increase wr_hire(party) by 1. }

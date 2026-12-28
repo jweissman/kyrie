@@ -40,7 +40,7 @@ SITUATION square-reading at measures_square
 ---
 SCENE auditor-heard-verdict with auditor
 > [id auditor_heard_verdict] [once only] [when verdictInestimable(ammerlin)] Tell the Auditor what the Council entered in the ledger
-*'I heard,' says the voice. 'At noon. A young man on the rim of your fountain, reading.' The rings in the water widen, very slowly, and settle, and widen. 'Thirty days, the order says. The ell and the hour and the name.' A long silence. 'It is the second time. I did not think I would hear it again.' The cold in the room is less, as if a window had been opened somewhere far off. 'Inestimable is not a figure I can close. Your Office knew that when it wrote it.' Another silence. 'Tell them it is received.'*
+*'I heard,' says the voice. 'At noon. A young man on the rim of your fountain, reading.' The rings in the water widen, slowly, and settle, and widen. 'Thirty days, the order says. The ell and the hour and the name.' A long silence. 'It is the second time. I did not think I would hear it again.' The cold in the room is less, as if a window had been opened somewhere far off. 'Inestimable is not a figure I can close. Your Office knew that when it wrote it.' Another silence. 'Tell them it is received.'*
 ---
 EVENT ward_taken when verdictSettle(ammerlin) and hour(clock) == 0 and not wardGiven(ammerlin)
 *At midnight, from the bottom of the Bowl, a sound like a great many people breathing in. In the morning the Mere stands at the fourth step of the Ward landing, as it stood when the oldest people in the Ward were children, perfectly still; and Tench Row is under it to the eaves; and in the windows of Tench Row, under the water, the lamps are lit.*

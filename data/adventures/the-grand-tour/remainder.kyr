@@ -194,7 +194,7 @@ Module sennet "The Grand Tour" {
     Requires holding(actor, pharos_lens) and not steadied(remainder).
     Time 6.
     On success { Spend pharos_lens from actor. Assert steadied(remainder). Assert befell(remainder_steadied). Retract at(divider, rem_deck). Assert at(divider, nowhere_slack). }
-    Result "The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, very slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
+    Result "The ring takes the lens as a hand takes a hand. A moment after, the green glass catches a light that has no source, and the whole of the ruled sky turns, slowly, and finds a point in it to be arranged about. On the count-room's chart, a hundred feet below, a pin stops. Orrel Sabe lays down his slate. He does not count.".
   }
   // ── The Divider ────────────────────────────────────────────────────────────────────────────────────────────────
   // The slack is thin and thinning, and a company that lingers in it is a thing the count has not yet divided. After

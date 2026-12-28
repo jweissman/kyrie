@@ -111,7 +111,7 @@ Module pentrice "Gosse's Company" {
     Otherwise "You correct the spelling, and in correcting it make it worse, and the metre goes on limping.".
   }
   Relation triedSpell(group).
-  Event gammage_reads near gammage when keeps(gammage, note_gammage) and noteFair(gammage) "Dame Gammage reads it with a nut halfway to her mouth, and the nut stays there. She reads it again. Then she folds it very small and puts it down the front of her dress, and looks at you, and for a moment the big ribboned face is entirely unguarded. 'The Owl,' she says. 'Four o'clock.' Then: 'Go away.' You go. Behind you she has started, very quietly, to cry, or to laugh; you cannot tell which." then {
+  Event gammage_reads near gammage when keeps(gammage, note_gammage) and noteFair(gammage) "Dame Gammage reads it with a nut halfway to her mouth, and the nut stays there. She reads it again. Then she folds it very small and puts it down the front of her dress, and looks at you, and for a moment the big ribboned face is entirely unguarded. 'The Owl,' she says. 'Four o'clock.' Then: 'Go away.' You go. Behind you she has started, quietly, to cry, or to laugh; you cannot tell which." then {
     Assert gammageGulled(gammage). }
   Event gammage_scorns near gammage when keeps(gammage, note_gammage) and not noteFair(gammage) "Dame Gammage reads it, and looks at the seal, and at you, and laughs out loud, not kindly. 'Ambrose Swale never wrote a word in his life that didn't scan,' she says. 'This is Jem Pudding's spelling. Tell him he's a cruel little man, and tell him I'll be in the yard on his night with a bag of something harder than nuts.'" then {
     Assert gullExposed(gammage). Increase slight(gammage) by 1. }

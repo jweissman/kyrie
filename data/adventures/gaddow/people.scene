@@ -276,7 +276,7 @@ ORRIN BRAY. It runs from the mere sluice to the pound at Old Nan, through my gat
 ORRIN BRAY. A bargain. I'd have taken a loaf.
 (pay Orrin Bray 8 gold) (brayDeal)
 > [id b_roof] [once] [if you know orchard_known] [when done(b_leat) and not brayDeal(actor)] Promise Orrin Bray that he will see the Orchard from his roof
-ORRIN BRAY (very slowly). The roof?
+ORRIN BRAY (slowly). The roof?
 *He looks up at the steps. He looks at the roof. He looks at you.*
 ORRIN BRAY. The whole cut, from the mere to the Steps, on a night, with a tree of fire at the end of it. I've thought of it every Wassail since I was a boy. (beat) Done. The gate is yours. If you'd just put it where I can see.
 (brayDeal) (Assert promiseMade(bray_roof).)

@@ -14,7 +14,7 @@ SITUATION street-scene at sx_street
 [id street_lullday] [when lullday() and not weekReturned(lull_country) and not dark()] *The board by the pump says, in chalk, LULLDAY, and underneath, in another hand, BACK BY MIDNIGHT.*
 ---
 SITUATION taproom-scene at sx_taproom
-*The Waiting Woman's taproom is low and long, with a settle by the fire and a window at the end that looks up the road to the stone. Everybody who sits down sits facing that window. On the wall is the inn's old sign, taken down and kept indoors: a young woman at a window, in fresh paint, her face very carefully done.*
+*The Waiting Woman's taproom is low and long, with a settle by the fire and a window at the end that looks up the road to the stone. Everybody who sits down sits facing that window. On the wall is the inn's old sign, taken down and kept indoors: a young woman at a window, in fresh paint, her face carefully done.*
 ---
 SITUATION yard-scene at rooke_yard
 *A carter's yard: two carts, a heap of harness, a grey mare in a stall with her head over the door, and against the wall, under a sack, something with four legs that somebody has been making and unmaking.*
@@ -121,7 +121,7 @@ SIMEON. The law is love. What is done for love holds; what is not, ravels. A wag
 SIMEON. I have had twenty years out here to doubt it and I have not managed to. Go and see. Bring me back what you see, and I'll tell you how it proves me right.
 (learn simeon_doctrine)
 > [id simeon_hester] [if you know hester_sick] [when not simeonToldHester(simeon)] Tell Simeon Eddowes that Hester Lindsell is dying
-*Simeon is still for a long moment. Then he takes off his spectacles and folds them, very carefully, as if they might break.*
+*Simeon is still for a long moment. Then he takes off his spectacles and folds them, carefully, as if they might break.*
 SIMEON. Hester Lumb. Lindsell. Yes.
 *He puts the spectacles down on a gloss.*
 SIMEON. When we were twenty, her count and mine, I asked her to walk up the Tump with me, and she went up it with Tobias Lindsell instead. He was the better man. I have held that for sixty years and it has never once ravelled.

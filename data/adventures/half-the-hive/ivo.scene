@@ -29,7 +29,7 @@ LEAVES:
 IVO. I'll be on the cushions, (beat) being decorative. Come and fetch me if you want anything found.
 ---
 EVENT ivo_at_gallow_hollow when travelsWith(ivo, party) and at(party, gallow_hollow) and not ivoRemarked(gallow_hollow)
-*Ivo, who has talked since the linden wood, stops talking. After a while he says, very quietly,*
+*Ivo, who has talked since the linden wood, stops talking. After a while he says, quietly,*
 IVO. I used to come and sit on the knoll when I was a boy. I never once came in.
 (Assert ivoRemarked(gallow_hollow).)
 ---

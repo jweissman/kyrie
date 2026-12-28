@@ -12,7 +12,7 @@ Module skeel "Fair Weather" {
   }
   Discovery ferrar_need "Ferrar and Daughters bought the Constancy's grain on credit; if she is wreck, the firm is ruined. If she is not, Skeel goes hungry through the winter.".
   Topic give_matthew_letter with constance "Give Constance Ferrar her brother's letter" when carries(actor, matthew_letter) and constanceCome(constance) once {
-    Says "She knows the hand before she has it out of the oilskin. She reads it standing, once, fast, the way she reads everything, and then again very slowly, and then she sits down on the nearest thing, which is a lobster-pot, and holds it in her lap. 'I shall bring you something foolish,' she says, aloud. She laughs, which is worse than anything. 'He would have, too. Last year it was a monkey.' She folds the letter along its folds. 'Dunn says there will be the Holm light to steer by,' she reads. She looks up at you. 'There was no Holm light. Was there.'".
+    Says "She knows the hand before she has it out of the oilskin. She reads it standing, once, fast, the way she reads everything, and then again slowly, and then she sits down on the nearest thing, which is a lobster-pot, and holds it in her lap. 'I shall bring you something foolish,' she says, aloud. She laughs, which is worse than anything. 'He would have, too. Last year it was a monkey.' She folds the letter along its folds. 'Dunn says there will be the Holm light to steer by,' she reads. She looks up at you. 'There was no Holm light. Was there.'".
     On discuss { Spend letter_matthew from actor. Assert constanceMoved(constance). Assert knows(actor, matthew_known). }
   }
   Relation constanceMoved(group).

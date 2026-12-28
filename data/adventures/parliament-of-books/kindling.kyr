@@ -65,7 +65,7 @@ Module calamy "A Parliament of Books" {
   Query spared() means rhuleAdvocate(rhule) or canonKindling(abery) or heardAtFire(party) or ((almanackKept(almanack) or almanackSawAsh(almanack) or askedLeave(almanack)) and almanackPleads(almanack)) or almanackGone(almanack).
   Relation almanackPleads(group).
   Rule kindling_spares at ashpit when kindlingLit(ashpit) and watch(clock) >= litAt(ashpit) + 6 and not kindlingDone(ashpit) and spared()
-    says "And nobody throws an almanack on the fire. People look at the little books in their hands and put them back in their aprons, and Moll Garrow lights her lantern first, her almanack held to her chest. Three thousand small voices say, all at once, very quietly, 'Thank you,' and then, because they cannot help it, 'High water at the Hithe, half past six.'" {
+    says "And nobody throws an almanack on the fire. People look at the little books in their hands and put them back in their aprons, and Moll Garrow lights her lantern first, her almanack held to her chest. Three thousand small voices say, all at once, quietly, 'Thank you,' and then, because they cannot help it, 'High water at the Hithe, half past six.'" {
     Assert kindlingDone(ashpit). Assert almanacksSpared(ashpit). }
   Rule kindling_burns at ashpit when kindlingLit(ashpit) and watch(clock) >= litAt(ashpit) + 6 and not kindlingDone(ashpit) and not spared()
     says "And Calamy throws the old year on the fire, as its grandmothers did. Three thousand penny almanacks burn, and the sound is one small voice everywhere at once, crying out, and crying out, and then not. People light their lanterns and go home fast, not looking at each other." {

@@ -62,7 +62,7 @@ SERGEANT. Clerk's hand. Gentleman's paper. Your carters don't write like that.
 ---
 // ── Win Fenner ────────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION wash-scene at fenner_copper
-*A wash-house with a copper boiling in the corner and the windows streaming. Lines of other people's shirts. Four children at the table doing nothing very quietly. A woman with red arms is at the copper with a paddle, her back to the door.*
+*A wash-house with a copper boiling in the corner and the windows streaming. Lines of other people's shirts. Four children at the table doing nothing quietly. A woman with red arms is at the copper with a paddle, her back to the door.*
 ---
 PERSON win: Win Fenner, at fenner_copper
 Role "a laundress, Dunstan Fenner's widow". Ancestry human. Peaceable. Pronouns she. Manner stoic.

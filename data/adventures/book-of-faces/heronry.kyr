@@ -70,7 +70,7 @@ Module ombra "The Book of Faces" {
     Grave "A Writ let go cannot be taken up again.".
     Time 1 minute.
     On success { Assert hr_consent(actor). Assert hr_engaged(actor). }
-    Result "'Let it go,' she repeats, in a flat voice; then she nods, once, very slowly, like a woman accepting a verdict. 'I'll sign for the Heronry when he asks. I'll not sink his weight for him.' She is crying, quite quietly, without making any noise about it. 'Thirty years,' says Mistress Withy. 'It's only a pool, isn't it. It's only mud.'".
+    Result "'Let it go,' she repeats, in a flat voice; then she nods, once, slowly, like a woman accepting a verdict. 'I'll sign for the Heronry when he asks. I'll not sink his weight for him.' She is crying, quite quietly, without making any noise about it. 'Thirty years,' says Mistress Withy. 'It's only a pool, isn't it. It's only mud.'".
   }
   Action hr_hold_fast(actor: group, site: place) "Tell her to hold it, whatever it costs" with withy {
     Description "The Writ stands, if a heron does. It does not feed six hundred.".
@@ -140,7 +140,7 @@ Module ombra "The Book of Faces" {
   // dried it; and a Writ let go for the Drip is not held but traded. Left alone, the Weight is sunk. Each of the four
   // that is not neglect ends the Round, since the matter has been decided by someone with a hand in it.
   Rule hr_ninth_heron at heron_pool when day(clock) == 8 and hour(clock) >= 20 and not hr_decided(party) and state(heron, hr_standing)
-    says "At the Ninth Bell, in the heron pool, an old white heron is standing to the knee with her head on her shoulder, as she has stood every dusk for twenty-two years but eleven. Halloran, at the edge with the Weight on its chain, lets it swing twice on the chain. Then he lowers the Weight, very carefully, into the bag, and takes off his cowl, and sits on his theodolite. 'Well,' he says to nobody. 'There she is.'" {
+    says "At the Ninth Bell, in the heron pool, an old white heron is standing to the knee with her head on her shoulder, as she has stood every dusk for twenty-two years but eleven. Halloran, at the edge with the Weight on its chain, lets it swing twice on the chain. Then he lowers the Weight, carefully, into the bag, and takes off his cowl, and sits on his theodolite. 'Well,' he says to nobody. 'There she is.'" {
     Assert hr_decided(party). Assert hr_writ_held(party). Assert hr_reeds_kept(party). Assert roundDone(party, r_heronry). }
   Rule hr_ninth_wording at heron_pool when day(clock) == 8 and hour(clock) >= 20 and not hr_decided(party) and hr_wording_pressed(party) and not ci_reeds_drawn(party)
     says "At the Ninth Bell a young heron has come into the pool, grey, ungainly, to the knee, and stands as if somebody had told it where. Halloran lets it stand. He reads the stone once more by his lantern, and puts the Weight back in its bag, and writes in his book, in a very small hand, a single line, which reads, if anyone looks: A HERON." {
@@ -174,7 +174,7 @@ Module ombra "The Book of Faces" {
   Discovery hr_strike_known "Old Gorrell's pigeons have not left the loft for eleven days, and three hundred letters wait at the Post for them.".
   Species hr_falcon_kind "a peregrine falcon" like falcon temperament wary described "A falcon the grey of slate and the length of a forearm, barred under, with a black moustache and an eye with all the interest of a coin. She stoops at three hundred feet and does not miss, and has no opinion about pigeons except that they exist.".
   Topic hr_garrity_cold with garrity "Speak to Old Gorrell" when publicHours() and not masked(actor) {
-    Says "Old Gorrell turns his good ear, very carefully, away. 'Can't hear a thing,' he says, with deep contentment, to a pigeon. 'Not a thing. Old age.'".
+    Says "Old Gorrell turns his good ear, carefully, away. 'Can't hear a thing,' he says, with deep contentment, to a pigeon. 'Not a thing. Old age.'".
   }
   Topic hr_garrity_strike with garrity "Ask Old Gorrell why the birds will not fly" when not (publicHours() and not masked(actor)) once {
     Says "'Off their feed,' says Gorrell. 'The damp, I'd say, only it never was the damp, in forty years. They go up to the board and they sit, and they look at the sky, and they come back in as if they'd been slapped. Eleven days. Three hundred letters sat in the Post, and Dunnage says it's the pigeons' fault, and I say, Dunnage, I'd send them by the *boy* if you'd lend me one.' He lowers the bird. 'It's not the damp. I've never heard a thing on that roof. Not a thing.'".

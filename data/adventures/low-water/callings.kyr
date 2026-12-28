@@ -23,7 +23,7 @@ Module lowwater "Low Water" {
       and hasCalling(c, calling_cleric) and awake(c) and approach(bowl) >= 1 and not reflectedStilled(bowl).
     Time 4.
     On success { Assert reflectedStilled(bowl). Assert officeSaid(actor). Decrease approach(bowl) by 2. }
-    Result "{c} says it standing at the water's edge, bareheaded, in the low plain voice of someone who has said it over a great many beds. It is not the hymn; it has no verses. It has names, and {c} gives them whatever names there are: a girl with a basket, if she is there, and the rest as the rest, the diggers, the dyers, a woman with a rod under the wrong arm. They stand and hear it. When {c} says the last line they do not come apart and they do not lie down. They go out like lamps in a row. Then, from the black water, in {c}'s own voice, once, very quietly: the name.".
+    Result "{c} says it standing at the water's edge, bareheaded, in the low plain voice of someone who has said it over a great many beds. It is not the hymn; it has no verses. It has names, and {c} gives them whatever names there are: a girl with a basket, if she is there, and the rest as the rest, the diggers, the dyers, a woman with a rod under the wrong arm. They stand and hear it. When {c} says the last line they do not come apart and they do not lie down. They go out like lamps in a row. Then, from the black water, in {c}'s own voice, once, quietly: the name.".
   }
   // ── A companion's choice ────────────────────────────────────────────────────────────────────────────────────────
   // Isaura Vant, travelling with the company, sees her own figure among the Reflected. What she is told decides what

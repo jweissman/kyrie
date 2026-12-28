@@ -89,6 +89,6 @@ Module bound_howe "The Bound Howe" {
   Action restore_torc(actor: group, site: place) "Lay the king's torc back on his neck" {
     Requires able(actor) and at(actor, site) and at(actor, throne) and holding(actor, king_torc) and able(king) and not bound_broken(actor) and not torc_restored().
     On success { Spend king_torc from actor. Assert torc_restored(). Assert tolerates(king, actor). }
-    Result "The torc goes back on the king's neck with a small sound like a latch. The sword, which had begun to rise, goes down across his knees. 'Who keeps the bound?' he says, very quietly, to nobody. The cold goes out of the room.".
+    Result "The torc goes back on the king's neck with a small sound like a latch. The sword, which had begun to rise, goes down across his knees. 'Who keeps the bound?' he says, quietly, to nobody. The cold goes out of the room.".
   }
 }

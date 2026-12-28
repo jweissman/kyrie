@@ -34,7 +34,7 @@ EVENT heard_margery once when rings() >= 1 and voice() >= 5 and potPieces() > 0 
 ---
 // ── When the cutters come ──────────────────────────────────────────────────────────────────────────────────────
 EVENT cutters_home when fogged() and fogAt() > 0 and watch(clock) >= fogAt() + 18 and tier() == 0 and bellScore() + extraScore() >= 5
-*They come in at the second hour of the dark, out of the white, one and then four and then all of them, walking with their lanterns shut and their heads up, like men listening for a name. Kit Hasket is the fourth. Nobody says anything. Jonas Hasket goes down on one knee at the stile, very quietly, as though he had dropped something, and then gets up again.*
+*They come in at the second hour of the dark, out of the white, one and then four and then all of them, walking with their lanterns shut and their heads up, like men listening for a name. Kit Hasket is the fourth. Nobody says anything. Jonas Hasket goes down on one knee at the stile, quietly, as though he had dropped something, and then gets up again.*
 (Set tier() to 4.)
 ---
 EVENT cutters_hurt when fogged() and fogAt() > 0 and watch(clock) >= fogAt() + 18 and tier() == 0 and bellScore() + extraScore() >= 3

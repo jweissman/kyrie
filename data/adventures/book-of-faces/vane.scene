@@ -46,7 +46,7 @@ SITUATION give-vane-book with vane
 > [id give_vane_book] [unless vaneHolds] [when carries(actor, book_of_faces)] Give Orsolya Hart the Book of Faces
 *She takes it in both hands and does not open it.*
 ORSOLYA (she says) (and her face does something quite complicated). Ninety years of names. I have wanted to hold this since I was nineteen.
-*Then she does open it, at random, and reads a line, and says, very quietly,*
+*Then she does open it, at random, and reads a line, and says, quietly,*
 ORSOLYA. Oh, they are so small.
 (2 minutes) (vaneHolds) (Spend book_of_faces from actor.) (book_of_faces to candid_room)
 // The second beat. A person who has been agreed with for eleven years is moved by a refusal that stays in the room.

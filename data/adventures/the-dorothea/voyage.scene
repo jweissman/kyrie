@@ -86,7 +86,7 @@ SITUATION deck-day-two at deck
 ---
 // ── Fog in the Sound ────────────────────────────────────────────────────────────────────────────────────────────
 EVENT fog_rolls once when at(hull, sound) and progress(hull) >= 22
-*It comes down the Sound from the sea like a wall being let fall: first the headlands go, then the bow, then the hand on the rail. Bascom says 'Rune,' very quietly, and Rune is already at the lead.*
+*It comes down the Sound from the sea like a wall being let fall: first the headlands go, then the bow, then the hand on the rail. Bascom says 'Rune,' quietly, and Rune is already at the lead.*
 (Assert fog(hull).) (Assert troubled(hull).) (Set fogAt(hull) to watch(clock).)
 ---
 SITUATION fog-deck at deck

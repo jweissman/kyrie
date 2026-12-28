@@ -34,7 +34,7 @@ Module sennow "The Looking-Water" {
   Rule water_turns at mid when at(party, mid) and turned() and not knows(party, lowersky_known)
     says "The tarn tips. Under the keel lies a floor of stars, a long way down. The oar-drip falls into it and makes no ring." teaches lowersky_known { }
   Rule idris_looks at mid when at(party, mid) and at(idris, mid) and turned() and knows(party, lowersky_known) and not knows(party, idris_saw)
-    says "Idris looks down at last. 'That is not in the tables,' he says. 'A red star, moving.' Then, very quietly: 'There you are.'" teaches idris_saw { }
+    says "Idris looks down at last. 'That is not in the tables,' he says. 'A red star, moving.' Then, quietly: 'There you are.'" teaches idris_saw { }
   Rule siblings_aboard at mid when knows(party, idris_saw) and at(party, mid) and at(idris, mid) and at(tegwen, mid) and turned() and not siblingsMet(party)
     says "Tegwen finds her brother's sleeve without looking, and he lets her keep it. 'Your window is dark,' says Idris. 'Because I am not in it,' says Tegwen. 'I am here.'" {
     Assert siblingsMet(party).

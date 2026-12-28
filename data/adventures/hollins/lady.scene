@@ -43,7 +43,7 @@ EVENT leave_lady when nearLady(party) and not together(lady, party)
 (no longer nearLady) (no longer stilled)
 ---
 EVENT lady_glimpses when nearLady(party) and not stilled(party) and watch(clock) > nearSince(party) and glimpsedOn(lady) != dayN(hollins) and not ladyKnows(lady) and ladyUp()
-*The Lady stops. Her head comes round, slowly, enormous, and her milky eyes go over the place where you are, and past it, and back. 'Dorothea,' she says, very quietly. 'There is something on the floor. Tell me there is nothing on the floor.' And Mrs Pyecroft's small dry voice, from her shoulder: 'Rats, Miss Whitbread. I have a man in. It will be seen to.' The Lady closes her eyes. 'Make it stop, Dorothea,' she says. 'Whatever you have to do. I cannot bear to see things.'*
+*The Lady stops. Her head comes round, slowly, enormous, and her milky eyes go over the place where you are, and past it, and back. 'Dorothea,' she says, quietly. 'There is something on the floor. Tell me there is nothing on the floor.' And Mrs Pyecroft's small dry voice, from her shoulder: 'Rats, Miss Whitbread. I have a man in. It will be seen to.' The Lady closes her eyes. 'Make it stop, Dorothea,' she says. 'Whatever you have to do. I cannot bear to see things.'*
 (Set glimpsedOn(lady) to dayN(hollins).) (Increase fright(lady) by 1.)
 ---
 SCENE honor-go with honor

@@ -98,7 +98,7 @@ EVENT mo_door_honoured once when mo_door_stood(party) and mo_honoured(party) and
 (mo_door_told) (Set moDoor(party) to 1.)
 ---
 EVENT mo_door_calm once when mo_door_stood(party) and mo_brothers_stand(party) and moKept(party) >= 7 and not mo_door_told(party)
-*The crowd comes up the steps, and finds a man standing in the door, and on either side of him, in the rain, in undyed wool, with their hoods back and their hands in their sleeves, the Bare Brothers: all of them, nine abreast, with Brother Amery at the end. There is a moment when the whole front of the crowd wavers like a held note. Then, somewhere at the back, someone sits down on the wet steps; and then another; and by the time the lamps are lit for the Drawing there are four thousand people sitting down in the rain, very quietly, as though they had been asked, and nobody has asked.*
+*The crowd comes up the steps, and finds a man standing in the door, and on either side of him, in the rain, in undyed wool, with their hoods back and their hands in their sleeves, the Bare Brothers: all of them, nine abreast, with Brother Amery at the end. There is a moment when the whole front of the crowd wavers like a held note. Then, somewhere at the back, someone sits down on the wet steps; and then another; and by the time the lamps are lit for the Drawing there are four thousand people sitting down in the rain, quietly, as though they had been asked, and nobody has asked.*
 (mo_door_told) (Set moDoor(party) to 3.)
 ---
 EVENT mo_door_goes_round once when mo_door_stood(party) and (moKept(party) >= 7 or mo_brothers_stand(party)) and not mo_door_told(party)

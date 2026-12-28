@@ -56,7 +56,7 @@ EVENT fate_kit_cellar when verdictGiven(wray) and kitTaken(kit) and not kitHange
 (Assert spread(fate_kit).) (Retract kitTaken(kit).) (kit to carters_yards)
 ---
 EVENT fate_hal when verdictGiven(wray) and halTakesBlame(hal) and not spread(fate_hal)
-*Hal Hulme comes out of the cellar when the captain has gone, and stands blinking in the Market, and his father is waiting for him at the Guildhall door, and they go home together up the Mercer Steps, very slowly, not talking.*
+*Hal Hulme comes out of the cellar when the captain has gone, and stands blinking in the Market, and his father is waiting for him at the Guildhall door, and they go home together up the Mercer Steps, slowly, not talking.*
 (Assert spread(fate_hal).)
 ---
 EVENT fate_hal_told_cut when verdictGiven(wray) and halToldFather(hal) and reeveRelease(wray) and not halTakesBlame(hal) and not spread(fate_hal)
