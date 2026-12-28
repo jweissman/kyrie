@@ -17,9 +17,12 @@ export class LoopCensus {
   static readonly site = ['talirawe', 'pufopude', 'fowigono', 'nuvabefu'];
   static readonly others = ['s0', 's4', 'kite', 'bakoru'];
   static readonly rising = ['closed', 'read closed'];
-  static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere', 'unmet'];
   // The opening's budget (DR-510, the owner's counts): the presses the middle life is to come to each milestone in.
+  // Each is held as the loop's own readings are, of whoever looks about (DR-522): a night on which the first fight came
+  // later had been green, the milestones drawn in its table and compared with nothing.
   static readonly budget = { company: 10, down: 20, fight: 30, prize: 50, full: 70 } as const;
+  static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere', 'unmet',
+    ...Object.keys(this.budget).map(m => `to ${m}`)];
   static readonly most = 600;
   static lives(seed: string): string[] {
     const at = [...this.site, ...this.others].indexOf(seed), callings = at % 2 ? ['mage', 'thief'] : ['warrior', 'cleric'];
@@ -35,14 +38,15 @@ export class LoopCensus {
   // read closed, read presses: the same of whoever looks about, one who never closed it counted at the most walked, so
   // that a life more that closes is never a worse reading; turning: of a hundred of their presses, those that did
   // nothing but turn a page. unmet: of a hundred needs brought home or found there (a mending, a sale: TownNeeds), by
-  // those that went down again, the needs they still had.
+  // those that went down again, the needs they still had. to company, to down and on: the opening's milestones.
   static read(lives: readonly LoopLife[]): Record<string, number> {
     const led = lives.filter(l => !l.read), read = lives.filter(l => l.read);
     return { closed: this.share(led), presses: this.middle(led, l => l.stages.again!),
       homecoming: this.middle(led, l => l.stages.again! - l.stages.home!), 'read closed': this.share(read),
       'read presses': MetNight.median(read.map(l => l.stages.again ?? this.most)),
       turning: Math.round(100 * this.sum(read, l => l.uses.turns) / Math.max(1, this.sum(read, l => l.presses))),
-      nowhere: lives.filter(l => /^led nowhere|led round/.test(l.ended ?? '')).length, unmet: this.unmet(this.closed(led)) };
+      nowhere: lives.filter(l => /^led nowhere|led round/.test(l.ended ?? '')).length, unmet: this.unmet(this.closed(led)),
+      ...Object.fromEntries(Object.entries(this.opening(lives, true)).map(([m, n]) => [`to ${m}`, n])) };
   }
   private static unmet(of: readonly LoopLife[]): number {
     const left = this.sum(of, l => l.needs?.unmet.length ?? 0), had = this.sum(of, l => l.needs?.met.length ?? 0);
@@ -74,10 +78,17 @@ export class LoopCensus {
     return Object.fromEntries(Object.keys(this.budget).map(m =>
       [m, MetNight.median(of.map(l => l.stages[m as keyof typeof LoopCensus.budget] ?? this.most))]));
   }
+  // How many of the lives never came to a milestone at all, which a middle life says nothing of.
+  private static missed(lives: readonly LoopLife[], read: boolean, m: string): string {
+    const of = lives.filter(l => !!l.read === read);
+    return `${of.filter(l => l.stages[m as keyof typeof LoopCensus.budget] === undefined).length} of ${of.length}`;
+  }
   private static opened(lives: readonly LoopLife[]): string[] {
     const led = this.opening(lives, false), read = this.opening(lives, true);
-    return ['### The opening, in presses at the middle life', '', '| Milestone | Budget | Led | Reading |', '|---|---|---|---|',
-      ...Object.entries(this.budget).map(([m, most]) => `| ${m} | ${most} | ${led[m]} | ${read[m]} |`), ''];
+    return ['### The opening, in presses at the middle life', '',
+      '| Milestone | Budget | Led | Never, led | Reading | Never, reading |', '|---|---|---|---|---|---|',
+      ...Object.entries(this.budget).map(([m, most]) => `| ${m} | ${most} | ${led[m]} | ${this.missed(lives, false, m)} | ${
+        read[m]} | ${this.missed(lives, true, m)} |`), ''];
   }
   static table(lives: readonly LoopLife[], now: Record<string, number>, kept: Record<string, number>): string {
     const stages = ['company', 'down', 'fight', 'prize', 'full', 'home', 'served', 'again'] as const;
