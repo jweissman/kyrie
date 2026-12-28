@@ -3135,6 +3135,7 @@
     "test/features/interface/creation-sky.pin.test.ts": 2155,
     "test/presenting-cards-browser.test.ts": 40000,
     "test/small/least-weighed.test.ts": 5000,
-    "test/small/talk-not-its-leave.test.ts": 2040
+    "test/small/talk-not-its-leave.test.ts": 2040,
+    "test/small/sound.test.ts": 1768
   }
 }

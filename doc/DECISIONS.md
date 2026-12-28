@@ -763,6 +763,18 @@ Source: asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28)
 Encyclopedia lines are written directly ("Humans learn quickly and speak Common, the language of traders"). Prose is linted with a denylist of fixations and reserved words used at most once per adventure, and needs "something deeper… analyzing prosody or at least vowels and consonants" against "tin-eared" doggerel.
 Source: asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisions-2026-12-28). Capability: II-world/lore.feature. Rows: OR-8554, OR-8555.
 
+### DR-525 · Prose is measured for its sound: beats, shut syllables and breath, against books that are good in the mouth · 2026-12-28 · active
+
+"our prose has monstrous mouthfeel and very little phonaesthetics -- we should try to find ways to measure sonority, but I feel like that requires extensive NLP if not modelling vocal tracts? But maybe there's some baseline checks we can do (we should have a list of gross/banned words but maybe there's more there)". A cloud builder's calls, each of which can be taken back:
+
+- **A pronouncing dictionary is enough.** It says each word's sounds and its stress; a sentence's beats, its shut syllables and its consonants are then counted (scripts/sound). No model of a voice is used.
+- **A measure is kept only where it tells the game's prose from prose that is good in the mouth,** twelve books read the same way (four of Dunsany's, Morris, Malory, Stevenson, Kipling, Grahame, MacDonald, Conrad). The share of long vowels, of consonants that sound of themselves and of hissing ones did not, and hold nothing: the game's sounds are English's own. Its rhythm is not: what is told in a first hour has 0.47 beats to the syllable against 0.41, and 15 syllables to the sentence against 28.
+- **Held, each only falling:** leaden sentences (half their syllables beats, three beats in ten shut by two consonants: 13 in a hundred of the first hour's telling, 2.5 in the books); short sentences that jingle by accident; and the words kept back, said past their allowance.
+- **Two lists of words kept back** (data/editorial/reserved-words.json, the owner's to add to and strike from): the unlovely, once an adventure, as DR-227 has it; and the worn, found by counting (ledger, tally, chalk, slate, clerk, wax, seal, brass, bronze, wet, damp), a few times an adventure.
+- **The trade-off:** the plain-prose ratchets all take away (no long sentence, no list, no simile), and what they leave is short and all beats; this count is the first that asks for air. Where it and clause-load disagree over a sentence, clause-load holds, and the count is brought down by the word chosen.
+
+Source: asks/2026-12-28-narratology.md. Adds to: DR-227, DR-017. Capability: II-world/lore.feature, IV-experience/voices.feature. Rows: OR-8555, OR-9502, OR-13001, OR-13002.
+
 ### DR-239 · The Hologram Mage: a paragon quest of light and sound · 2026-12-14 · held
 
 An illusions guru waits in a labyrinth modelled on the *maze* dimension, which only a light mage and a sound mage together can pass. It opens the Hologram Mage path, whose *simulacrum* is "a 9th level spell, sort of a greater illusion", departing from the SRD on purpose. (M24)

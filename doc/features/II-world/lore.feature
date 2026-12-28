@@ -380,9 +380,41 @@ Feature: Lore, history and the codex
   @OR-8555 @P2 @direction
   Scenario: Prose linted for its sound, not only its words
     Wanted: Prose's mouthfeel is uniformly horrendous: tin-eared, grimy doggerel. Beyond a denylist of fixations and words reserved to at most once an adventure, something deeper: an experiment analysing prosody (stress, rhythm, vowel and consonant texture), read against lines the owner calls good and bad, then a census held by a ratchet | the owner, 13 December, night (asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/sound.test.ts
+    In: the sound of the prose
+    Test: is no worse in what every first hour meets than it was
+    Status: closed (28 Dec, narratology-1228): every sentence of the first hour is said by a pronouncing dictionary,
+      scanned and counted (scripts/sound/sound-census.ts), against twelve books that are good in the mouth; held are
+      its leaden sentences (1,195: 13 in a hundred of what is told, 2.5 in the books), its short sentences that jingle
+      (114) and its words kept back and said past their allowance (data/editorial/reserved-words.json: the unlovely,
+      once an adventure, and the worn). Its vowels and consonants were found to be English's own; its rhythm is not
+      (doc/reviews/2026-12-28-narratology.md §5). The lines the owner calls good and bad are OR-13001
     How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
     When: M22-beta, World
+
+  @OR-13001 @P2 @requirement
+  Scenario: The sound census is tuned to lines the owner has called good and bad
+    Wanted: The census of the prose's sound (OR-8555) was set against twelve books, since no line of the game's has yet
+      been called good, and one alone bad ("Then stand where the ladder lands."). Thirty lines of each, read aloud by
+      the owner (OR-4023's passages are the place to begin), kept as a table; the census's faults read against them,
+      one that calls a good line bad dropped or mended, and what the good lines share that no measure sees written
+      down | the cloud builder's review, 28 December (asks/2026-12-28-narratology.md); OR-8555's remainder
+    Status: open (28 Dec)
+    How: `bun scripts/sound/sound-census.ts --show=leaden` and `--show=jingles` give the sixty to be read first
+    When: M22-gamma, World
+
+  @OR-13002 @P2 @requirement
+  Scenario: The first hour's telling is brought within the books' range for leaden sentences
+    Wanted: Thirteen in a hundred of the sentences the first hour tells are all beats and shut syllables ("This pay loft
+      has two drain boards: reeds poke through one marked with waves, and water runs under the other"), against 2.5 in
+      twelve books and 4.7 in the heaviest of them; what is said is within it (4.7). Acceptance: the first hour's
+      telling at 5 in a hundred or under, by rewriting and never by the count's bounds | the cloud builder's review,
+      28 December (asks/2026-12-28-narratology.md)
+    Status: open (28 Dec)
+    How: an editor's pass down `bun scripts/sound/sound-census.ts --show=leaden --top=200`, the tables of
+      data/generation first; a light syllable between two beats is the usual cure (an article, a preposition, a longer
+      word in place of two short), and the ratchet sound.leaden lowered with each
+    When: M22-gamma, World
 
   @OR-8584 @P2 @requirement
   Scenario: The frame's book pages deleted, the one encyclopedia standing
