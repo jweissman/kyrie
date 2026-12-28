@@ -192,7 +192,7 @@ describe('World › The reference loop', () => {
     const come = P('ud_barrow_newcomers');
     await down(() => c.world.one('at', come) === at());
     expect(c.world.one('at', come)).toBe(at()!);
-    expect(s.scene.lines.join(' ')).toMatch(/whoever lives here came after you went/);
+    expect(s.scene.lines.join(' ')).toMatch(/Something else has moved in since/);
     expect(rows(s).some(x => /^Attack /.test(x.label))).toBe(true);
     // Past the newcomers, and down: the second level, deeper than the first trip, and its bone hounds met.
     // The portal stone across the stair down: its jammed counterweight levered free.

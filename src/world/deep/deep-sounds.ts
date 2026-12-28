@@ -13,7 +13,7 @@ export class DeepSounds {
     savage: 'You hear breathing in {room}. It stops when you stop.',
     // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it (the follow-up
     // review met a banshee as a fight the moment its room was entered, with breathing for its warning).
-    'savage:undead': 'Cold air comes out of {room}. Something in there breathes out, and never breathes in.',
+    'savage:undead': 'Cold air comes out of {room}. Something in there breathes out and never breathes in.',
     'savage:elemental': 'In {room} the air moves like weather, and stops when you stop.',
     'savage:aberration': 'You hear a slow, wet sound in {room}. It stops when you stop.',
     'savage:construct': 'From {room} comes stone grinding on stone, once.',

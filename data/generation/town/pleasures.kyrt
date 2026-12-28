@@ -353,8 +353,8 @@
   // ask Trader 2 where she comes from. The answer names the place and why to go, and leads there (leadsTo) as a thing
   // known, never as gold. Besides {s}, {town} and {r} (the waterside's): {t} the first town, {home} its name, {dealer}
   // Trader 2.
-  Entity {t}_ws_seen: fact "Of an afternoon a girl rows in to {home} with a basket of eels, and pulls away along the shore.".
-  Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A little boat comes in to the quay with a girl at the oars. She hands a basket of eels ashore and pulls away along the shore." teaches {t}_ws_seen.
+  Entity {t}_ws_seen: fact "Of an afternoon a girl rows in to {home} with a basket of eels.".
+  Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A girl rows in to the quay with a basket of eels." teaches {t}_ws_seen.
   Entity {t}_ws_heard: fact "At {town}, {{r}} lends a boat to anyone who will bail it, and the children chalk riddles on the shed doors.".
   Initially Assert leadsTo({t}_ws_heard, {s}_waterside).
   Topic {t}_ws_asked with {dealer} "Ask {{dealer}} where the girl with the eels rows in from" when knows(actor, {t}_ws_seen) once {

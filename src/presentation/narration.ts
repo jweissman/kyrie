@@ -46,21 +46,29 @@ export class Narration {
         l.run ? { run: l.run } : {}))];
     });
   }
-  // A fight won with every one of the other side fallen, all alike, says it once, at its end (FightEnd.felled): "The
-  // revenant falls." and "The fight is won over the revenant." said it twice, on a first hour's screen of two fights.
+  // A fight won with every one of the other side fallen says it once, at its end (FightEnd.felled): "The revenant
+  // falls." and "The fight is won over the revenant." said it twice, on a first hour's screen of two fights; and so do
+  // several kinds, three at most ("Two gnolls fall. The cur falls. The fight is won over Gnoll and the rest.").
   // One who yielded or got away keeps the falls and the end apart. By the events (fell, won), never by their words.
   private static felled(lines: Owned[]): Owned[] {
     let out: Owned[] = [], falls: Owned[] = [];
     for (const l of lines) {
       if (l.fell && !l.ours) { falls.push(l); }
-      const [first] = falls, k = falls.length;
-      if (l.won && first && k === l.won.over && falls.every(f => f.fell === first.fell)) {
-        const who = k === 1 ? first.fell! : Words.many(k, Words.bare(first.fell!)), told = new Set(falls);
-        out = out.filter(o => !told.has(o)); out.push({ ...l, text: FightEnd.felled(who, k > 1, l.won) });
+      const k = falls.length, kinds = this.kinds(falls);
+      if (l.won && k && k === l.won.over && kinds.length <= 3) {
+        const told = new Set(falls);
+        out = out.filter(o => !told.has(o));
+        out.push({ ...l, text: FightEnd.felled(Words.listed(kinds), k > 1, l.won) });
       } else { out.push(l); }
       if (l.concluded) { falls = []; }
     }
     return out;
+  }
+  // Who fell, each kind once and counted, in the order they fell: "two gnolls", "the cur".
+  private static kinds(falls: Owned[]): string[] {
+    const all = new Map<string, number>();
+    for (const f of falls) { all.set(f.fell!, (all.get(f.fell!) ?? 0) + 1); }
+    return [...all].map(([who, k]) => k > 1 ? Words.many(k, Words.bare(who)) : who.replace(/^an? /i, 'the '));
   }
   // The words alone, tidied (a fight's page, the story's entry, which give no kinds): see told.
   // Each line once; but a fight's blows told alike are each a blow (two of a kind said by their kind, OR-7456): never

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ToldLines } from '../../src/presentation/told-lines';
 import { Tiny } from '../support/tiny';
 
 // A trouble somebody of a town knows of is brought up to a company that has not asked (OR-11113; data/rules/bonds.kyr:
@@ -42,6 +43,11 @@ describe('a trouble somebody knows of', () => {
     expect(t.journey.latest).toContain('Ned calls you over');
     expect(t.journey.latest).toContain('Nobody grinds at the mill');
     expect(Troubled.rows(t)).toContain('Resolve to go out to the mill about the grinding');
+  });
+  // "Aiden calls you over." had stood by itself, and his words under it read as said by one who was not there.
+  it('is told in one paragraph with the call', async () => {
+    const t = await (await Troubled.start()).perform('go(t__lane,t__green)');
+    expect(ToldLines.paragraphs(t.leaf.exchange!.lines).map(l => l.text)).toEqual(['Ned calls you over. ‘Nobody grinds at the mill,’ says Ned.']);
   });
   // It is what the page offers to take up while the company is in the town that told it, and its own errand after.
   it('is offered before the company\'s own errand in the town that told it, and after it once gone from there', async () => {

@@ -68,7 +68,7 @@ export class DeepCarried {
     }
     return things.length ? [...lines, ...this.dropped(at, things)] : lines;
   }
-  static readonly said = 'What they had brought down with them lies where they fell.';
+  static readonly said = 'What they carried lies where they fell.';
   // A stone of its own, its kind declared beside it (Stones.drawn).
   private static stone(g: ReturnType<typeof Stones.drawn>, item: string, beyond: string): string[] {
     const q = this.q;

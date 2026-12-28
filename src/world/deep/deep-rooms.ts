@@ -147,7 +147,7 @@ export class DeepRooms {
     own?: { id?: string; key: string; pairs?: Hoard[] }): string[] {
     const [lying, gathered, name] = new Draw(own ? `${own.key}:coins` : `${room}:coins`).pick(own?.pairs ?? this.hoards);
     return this.section('coins', { id: own?.id ?? `${room}_coins`, room, lying, gathered, name, coin: String(coin),
-      count: String(Counted.words[coin] ?? coin) });
+      count: (Counted.words[coin] ?? String(coin)).toLowerCase() });
   }
   // What the earlier party left at their camp, of what a company carries against the worst (hoards.json#left), none of
   // it dearer than its depth allows (Stones.dearest).
