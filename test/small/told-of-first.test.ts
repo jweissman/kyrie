@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { ToldOfPage } from '../../scripts/census/told-of-page';
 import { JustTold } from '../../src/frame/just-told';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { FourSeats } from '../../src/frame/four-seats';
+import { PlaceRest } from '../../src/frame/place-rest';
+import { RestingPage } from '../../src/frame/resting-page';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -61,6 +64,15 @@ describe('whom a page has just told of', () => {
     expect(rows.slice(told.length).map(r => r.id))
       .toEqual(before.map(r => r.id).filter(id => !theirs.some(r => r.id === id)));
     expect(read.presses.every(p => p <= 1 + Math.ceil(told.length / 3))).toBe(true);
+  });
+  it('gives them the places its own rows leave empty', async () => {
+    const { f, first } = await at(), read = ToldOfPage.read(f)!, names = [...read.four, ...read.named, ...read.behind];
+    const page = new RestingPage({ ...f, told: f.question!.told } as never, MenuTree.kept(f));
+    const four = first.rows.slice(0, 1), seats = { ...FourSeats.of(page), four, kept: PlaceRest.kept(page, four) };
+    const { pages } = PlaceRest.pages(page, seats), shown = pages[0]!.rows.slice(1);
+    expect(shown.length).toBe(page.room - 1);
+    expect(shown.filter(r => !names.some(n => r.label.includes(n)))).toEqual([]);
+    expect(pages.slice(1).flatMap(p => p.rows).filter(r => pages[0]!.rows.includes(r))).toEqual([]);
   });
   it('says nobody is here whom no row reaches, and tells of them as having nothing to say', async () => {
     const { f } = await at(), read = ToldOfPage.read(f)!, said = JustTold.words(f.question!.told!);

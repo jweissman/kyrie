@@ -1828,3 +1828,12 @@ Feature: Rows, lenses and the frame
       or a keeper stands in the way, so that the box dug up leads the page in gold and no fight is spoken of; and such an
       act gives its place among the four to nothing (RestingPage.stays), where the way to the town had put it under Time
     When: M22-beta, Game
+
+  @OR-13014 @P3 @defect
+  Scenario: Whoever a page has just told of takes a place its rows leave empty
+    Wanted: Somebody the page has just told of stands in an empty place of the first page, and is not left behind the turn
+    Spec: test/small/told-of-first.test.ts
+    In: whom a page has just told of
+    Test: gives them the places its own rows leave empty
+    Status: closed (28 Dec, join-1229): whoever the page has just told of takes the places its first page leaves empty, and stands behind no turn (PlaceRest.pages); the Master of the college of Dun Ri had spoken, and the page of two rows had her on the next
+    When: M22-beta, Game

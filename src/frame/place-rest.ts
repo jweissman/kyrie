@@ -42,20 +42,25 @@ export class PlaceRest {
   // lens's, on pages of their own under their heading, last of the place's. Nor is the way the company came among them
   // again, put off the four: it is the fourth row already. chain: how many pages lead before the company's own.
   static pages(page: RestingPage, seats: Seats): { pages: Page[]; chain: number; counted: number[] } {
-    const { frame, menu, room, came } = page, { four, bumped, kept } = seats;
+    const { frame, menu, room, came } = page, { bumped, kept } = seats;
     const late = bumped.filter(c => c.command !== came?.command);
     const rest = [...late, ...kept.filter(c => !this.apart(c) && c.command !== came?.command)];
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
-    const here = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
+    const here = seats.four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
     const runs = [seats.danger, QuestionPages.counted(seats.ways, 'Ways from here')];
-    const whole = !runs.flat().length && four.length + others.length <= room;
-    const told = whole ? [] : JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four, rest: others,
-      marks: PlaceMarks.of(menu, others) });
+    const whole = !runs.flat().length && seats.four.length + others.length <= room;
+    const all = whole ? [] : JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four: seats.four,
+      rest: others, marks: PlaceMarks.of(menu, others) });
+    // Whoever the page has just told of has any place the four leave empty, and is behind no turn (OR-13014: the Master
+    // of a college spoke, and the page of two rows had her on the next).
+    const near = all.filter(t => !t.thing).slice(0, Math.max(0, room - seats.four.length)).map(t => t.row);
+    const told = all.filter(t => !near.includes(t.row)), four = [...seats.four, ...near];
     const base = whole ? [{ rows: [...four, ...others], label: '' }]
-      : this.turned(frame, menu, { four, rest: others, bumped: late, told });
+      : this.turned(frame, menu, { four, told, rest: others.filter(c => !near.includes(c)),
+        bumped: late.filter(c => !near.includes(c)) });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
     return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted };
