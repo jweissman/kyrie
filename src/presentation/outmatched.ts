@@ -4,12 +4,13 @@ import { type Call, type Objective, type Predicate, World, ModuleWriter, Observa
 import { Undertakings } from './undertakings';
 import { Acquaintance } from './acquaintance';
 import { DangerSense } from './danger-sense';
+import { Guarded } from './guarded';
 import { CompanyRecall } from './company-recall';
 import { Strangers } from './strangers';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { PlayerRevision } from './player-revision';
-import { type Hand, type Recourse, Recourses } from '../process';
+import { type Hand, Processes, type Recourse, Recourses } from '../process';
 
 // A fight an aim leads to that is beyond the company, as the company itself reckons it (DangerSense: grave or
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
@@ -31,8 +32,14 @@ export class Outmatched {
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: contested).
+  // For someone with a friend beside them, never one the aim does not name who only stands where they do and does not
+  // mind them there: Aud, with Aled let out, had been led on past her gear for Kell beside the heap, and come back for
+  // it from the far side of the mill (OR-13141).
   static outmatches(campaign: CampaignView, o: Objective): boolean {
-    return Recourses.bands(campaign, o).some(id => DangerSense.beyond(campaign, id));
+    const here = Knowing.here(campaign), { about } = Processes.of(campaign, o);
+    const by = here && !Recourses.alone(campaign) && !Guarded.fallOn(campaign, here) ? here : undefined;
+    return Recourses.bands(campaign, o).some(id => (about.has(id) || !by || CompanyRecall.where(campaign, id) !== by)
+      && DangerSense.beyond(campaign, id));
   }
   // Which of a contested opening's aims leads (its drama is followed without being taken up): the first it holds, but
   // one whose fight the company reckons beyond it (grave or deadly) where a later aim it holds is not (the mill's yard,
