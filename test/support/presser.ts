@@ -2,6 +2,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { Frame } from '../../src/creation/protocol';
 import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { Focusing } from '../../src/session/focus';
+import { ScreenViews } from '../../src/presentation/screen-views';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
@@ -38,7 +39,10 @@ export class Presser extends HonestPlayer {
     try { await super.journey(command); } finally { this.journeying = false; }
   }
   question(): Question {
-    const { screen, leaf } = this.glanced;
+    const { leaf } = this.glanced;
+    // With what the page of a talk lays on it, the counters of whoever is talked with: without them a trader's wares
+    // stood among what is said to them, two to a page.
+    const screen = ScreenViews.drawn(this.s.campaign, this.glanced.screen, ScreenViews.drawing(this.s.focus));
     const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
     return MenuTree.question(frame, this.s.focus, this.s.conversation, this.s.campaign);
   }
