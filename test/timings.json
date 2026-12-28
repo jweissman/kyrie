@@ -2975,6 +2975,7 @@
     "test/room-country-lives.test.ts": 2020,
     "test/room-files.test.ts": 6910,
     "test/small/aim-ended.test.ts": 4200,
+    "test/small/aim-kept.test.ts": 2400,
     "test/small/condition-read-by-name.test.ts": 3700,
     "test/road-people-after.test.ts": 6900,
     "test/small/seen-in-joined-country.test.ts": 1950,

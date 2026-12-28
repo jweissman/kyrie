@@ -48,3 +48,41 @@ Feature: First Aims, nested and optional
     Spec: test/small/rows-say-whom.test.ts
     In: the old ways under a town
     Test: say of the flag's letters only what every company finds so
+
+  @OR-13015 @P2 @defect
+  Scenario: An aim that ends is said to have ended, and is kept among what the company meant to do
+    Wanted: a prince goes down the stair under their town, which is the deed their seat was to be won by, and no line says
+      the aim is met; the shrine-keeper's question, answered, is on no page after | careful-reader-v3-15, P99 to P128, 28
+      December
+    Spec: test/small/aim-kept.test.ts
+    In: an aim ended
+    Test: is kept, met or past, on the page of what the company means to do
+    Status: closed (28 Dec, join-1229): the prince's aim ends as the deed is done, and "Your aim is met." is said on that
+      stair; the shrine-keeper's question is an aim until the name is known, and is met by it; "What you mean to do" keeps
+      the last three ended ("Met: …", "Past doing: …"); one ended by nothing on the record is said to be over
+    When: M22-beta, Game
+
+  Scenario: A prince's seat is won aloud (OR-13015)
+    Spec: test/small/aim-kept.test.ts
+    In: a prince's seat
+    Test: is said to be won as the company goes down under its town
+
+  @OR-13016 @P2 @defect
+  Scenario: An aim nobody took up is never called the company's own
+    Wanted: with no aim followed, a candle's foot read "Your aim: Kill the hollow's wolf" of a wolf the company had promised
+      to see to and never set out after, and the line that pulls next said its words bare | careful-reader-v3-15, P124 to
+      P127, 28 December
+    Spec: test/small/aim-kept.test.ts
+    In: an aim held and not followed
+    Test: is the ground of a row that serves it, as one held, the one about this place first
+    Status: closed (28 Dec, join-1229): a row's foot and the line that pulls next say "An aim you hold: …" where the company
+      follows none, the one about where it stands first, and nothing pulls beside an aim the act itself put forward; a way
+      is said to be for the aim that names where it goes, never for whichever is first
+    When: M22-beta, Game
+
+  @OR-13017 @P2 @requirement
+  Scenario: A prince's seat is won by a deed done in the deep, never by the first step onto its stair
+    Wanted: the deed that wins the seat is something done below (a foe put down, a thing brought up, a door opened), and the
+      town hears what it was; it is now the first step onto the stair under the stones, the greatest disappointment of a
+      blind life that had come eighty presses for it | careful-reader-v3-15, P124, 28 December
+    When: M22-gamma, World

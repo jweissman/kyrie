@@ -1,5 +1,6 @@
 import type { Screen } from './screen-types';
 import { Typography } from './typography';
+import { Words } from './words';
 
 // The aim as a client says it at rest, one rule for the page and the terminal: the aim followed, said as followed;
 // with none followed, the company's own errand (or the first aim held), offered to follow by its title, and never
@@ -38,6 +39,11 @@ export class AimSaid {
     const same = !!linked && linked !== text && Typography.plain(linked) === Typography.plain(text);
     return { text, ...same ? { linked } : {},
       ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
+  }
+  // What pulls next, once an aim has ended (Succession): an aim held and never taken up is said as one held, for bare
+  // under "Your aim is met." it had read as the company's own (OR-13016).
+  static pulls(next: { text: string; aim?: string }): string {
+    return next.aim ? `An aim you hold: ${next.text}` : Words.upper(next.text);
   }
   static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
   // Why the aim waits, in short, for a page after the one that told it whole: its first sentence, and of one that names

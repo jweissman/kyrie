@@ -15,7 +15,7 @@ export class AimMet {
   // by that next alone (OR-12076).
   // events: the act, and the journey's legs it ended (ToldConsequences.units).
   static of(before: PlayerSnapshot, after: PlayerSnapshot, events: () => readonly CampaignEvent[]):
-    Pick<ActionFeedback, 'met' | 'turned' | 'past'> {
+    Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'over'> {
     const was = before.followed, now = after.objectives ?? [];
     // Held still and another followed in its place, that is said: an errand taken had put the lamp under the stones
     // before the dead man's map, and no line said so (OR-12608).
@@ -32,8 +32,11 @@ export class AimMet {
     if (next && mine && AimSaid.title(mine) === AimSaid.title(next)) { return {}; }
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
-    return ended === 'met' ? { met: on ? { on } : {} }
-      : { ...ended === 'lapsed' ? { past: true } : {}, ...on ? { turned: { on } } : {} };
+    if (ended === 'met') { return { met: on ? { on } : {} }; }
+    // One that ended by nothing the record can name, and none followed after it, is said to be over all the same: the
+    // page had dropped it without a word (OR-13015).
+    const over = !kept && !ended && !on && after.running !== false;
+    return { ...ended === 'lapsed' ? { past: true } : {}, ...on ? { turned: { on } } : {}, ...over ? { over: true } : {} };
   }
   // What a word with somebody gave the company to do, another aim followed or none: said to be an aim, for its own
   // words had been a promise made and no more ("Say you will kill it for him", the careful reader's P79, OR-12955). A
@@ -49,10 +52,12 @@ export class AimMet {
   // Met and led on in one sentence where the next bids something done ("Your aim is met: now bring the crown up out of
   // the barrow."): the two had been two sentences that each began "Your aim", on eighteen pages of four first hours.
   // One that lapsed is said to have, before what is followed now: the chance is gone, and nothing was won.
-  static lines({ given, ...on }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'given'>): ExchangeLine[] {
+  static lines({ given, ...on }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'over' | 'given'>): ExchangeLine[] {
     return [...this.followed(on), ...(given ?? []).map(aim => ({ text: `An aim to take up: ${aim}`, kind: 'change' as const }))];
   }
-  private static followed({ met, turned, past }: Pick<ActionFeedback, 'met' | 'turned' | 'past'>): ExchangeLine[] {
+  private static followed({ met, turned, past, over }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'over'>):
+    ExchangeLine[] {
+    if (over) { return [{ text: 'Your aim is over.', kind: 'change' }]; }
     const now = met?.on ?? turned?.on;
     if (past) { return [{ text: `Your aim is past doing.${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
     const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`

@@ -89,7 +89,7 @@
   // all: it tells what is under them (the place's name, which the herb-wife's old sayings and the shrine-keeper's own
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, under the beeches. Nobody in {town} goes there.".
-  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones in the old woods.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a
@@ -492,7 +492,7 @@
   Entity {t}_wood_seen: fact "The headland stands out into the sea beyond the strand at {town}.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
-  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the headland.".
   // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, and not in
   // winter; some nights after the conger is killed a young one comes in on the tide; rain shows the ledges to anyone;
@@ -716,7 +716,7 @@
   Entity {t}_wood_seen: fact "Beyond the last staithe at {town} the fen goes out flat to an island of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
-  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the island in the fen.".
   // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, and not in winter;
   // some nights after the pike is killed a young one comes up the runs into the mere; rain shows the runs to anyone;
@@ -942,7 +942,7 @@
   Entity {t}_wood_seen: fact "Above the last roofs of {town} the fell goes up to a shoulder of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
-  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
+  Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones on the shoulder of the fell.".
   // The fell goes on without the company, by the world's own clock: the thyme grows back, and not in winter;
   // some nights after the bear is killed a young one comes up the trod into the cave; rain shows the trod to anyone;

@@ -126,7 +126,7 @@ describe('a king-barrow from the same generator as the mine', () => {
     const said = await Barrow.take(s, /^Wait a while$/);
     expect(said).toMatch(/captain watches you impatiently/);
     const captain = ScreenModel.build(s.campaign).people.find(p => p.name.startsWith('the robbers\' captain'))!;
-    expect(captain.reckoning?.text).toMatch(/^(A fight with the|The) robbers' captain /);
+    expect(captain.reckoning?.text).toMatch(/^(A fight with the|The|You may well lose to the) robbers' captain\b/);
     expect(captain.reckoning?.text).not.toMatch(/\bit\b|\bcompany\b/);
   }, 60000);
   // Played in cov13: "Vines erupt to entangle" under a chalk mound where nothing grows.

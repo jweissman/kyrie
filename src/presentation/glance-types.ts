@@ -279,7 +279,9 @@ export type Signal = 'immediate' | 'latent' | 'distant' | 'inferred' | 'uncertai
 // company knows (GroundRules.courtesy).
 export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string;
   // What a danger is read from, each whole: said when the player asks why (MarkAsked).
-  signs?: readonly string[]; courtesy?: true }
+  signs?: readonly string[]; courtesy?: true;
+  // Of an aim held that is not the one followed: said as one held, never as the company's own (RowDepth.why).
+  held?: true }
 // A claim the engine could make and the company has no grounds for: by the witness's id, the aspect, the words it is
 // drawn by, and why it is unjustified.
 export interface Unjustified { id: string; aspect: Aspect; label: string; why: string }

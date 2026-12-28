@@ -4,6 +4,7 @@ import type { Screen } from '../presentation/screen-types';
 import type { Glance } from '../presentation/glance-types';
 import type { Focus } from '../session/focus';
 import { Illumination } from '../ui/illumination';
+import { AimSaid } from '../presentation/aim-said';
 import { Typography } from '../presentation/typography';
 import { Words } from '../presentation/words';
 import { ToldLines } from '../presentation/told-lines';
@@ -152,7 +153,7 @@ export class SceneTold {
       ...g.changed.length ? [{ kind: 'changed' as const, lines: g.changed }] : [],
       ...told && !struck ? [this.happened(told, { said: !leaf.moved, ...leaf.moved && leaf.glanced
         ? { unsaid: leaf.glanced.unsaid ?? [] } : {} })] : [],
-      ...g.next ? [{ kind: 'next' as const, text: Words.upper([g.next.text, g.next.at].filter(Boolean).join(' · ')) }] : [],
+      ...g.next ? [{ kind: 'next' as const, text: [AimSaid.pulls(g.next), g.next.at].filter(Boolean).join(' · ') }] : [],
       ...this.perk(at),
     ]);
   }

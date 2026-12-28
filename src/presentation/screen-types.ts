@@ -334,6 +334,8 @@ export interface Screen {
     about?: Named[] }[];
   // What the company has seen through, and when (see SeenThrough).
   done: string[];
+  // The aims that have ended, met or past doing, the latest first (SeenThrough.aims).
+  ended?: { id: string; text: string; how: 'met' | 'past' }[];
   // What the company has done that the game remembers, once each (see Deeds).
   deeds?: { id: string; title: string; text: string }[];
   // The game's own surfaces the company has earned (Earned: the lenses, the map, the encyclopedia, the journal), which

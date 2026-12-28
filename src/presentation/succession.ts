@@ -25,7 +25,12 @@ export class Succession {
     return next ? { next } : {};
   }
   static of(campaign: CampaignView, screen: Screen, told: Told): Successor | undefined {
-    if (told.feedback.closed) { return this.consequence(campaign, screen) ?? this.lead(campaign, screen); }
+    // Nothing beside an aim the act itself put forward, told in its notes ("To take up: …"): the seat won on the first
+    // stair had offered the way down below it, and then an old promise about a wolf (OR-13016).
+    if (told.feedback.closed) {
+      const put = !!told.feedback.offered?.length;
+      return this.consequence(campaign, screen) ?? (put ? undefined : this.lead(campaign, screen));
+    }
     // And the thing that consequence is for, just taken with no aim followed: where it is to be taken now, once.
     const done = campaign.operator(told.event.action);
     return !Undertakings.followed(campaign) && this.takes.includes(done?.schema ?? '') && done?.bindings?.find

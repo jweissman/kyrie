@@ -137,7 +137,10 @@ export class RowDepth {
   }
   // A colour's word, which its ground is said after: more of a thing where the ground is how it is known already ("To
   // learn more: Beatrix told you some of it"; "To learn: Beatrix told you" was a broken line, OR-11652).
-  private static means(g: Pick<Ground, 'aspect' | 'source' | 'fact'>): string {
+  // An aim held and not followed is said as one held: a candle's foot had read "Your aim: Kill the hollow's wolf" of a
+  // wolf nobody had set out after (OR-13016).
+  private static means(g: Pick<Ground, 'aspect' | 'source' | 'fact' | 'held'>): string {
+    if (g.held) { return 'an aim you hold'; }
     const known = g.aspect === 'knowledge' && (!!g.fact || g.source === 'testimony');
     return `${Emphasis.word(g.aspect)}${known ? ' more' : ''}`;
   }
