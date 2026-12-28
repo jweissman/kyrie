@@ -14,7 +14,9 @@ Ontology atlas "the Atlas" {
   Form Tone(red: integer, green: integer, blue: integer).
   // What an opportunity is to the company, in words, and its colour where it has one. Ordered: the first toned aspect
   // an act has is its colour (the followed aim's gold strictly first, then a danger seen, then the most particular).
-  Form Aspect(tone: Tone?, sign: string, plain: string, emblem: string?) named ordered.
+  // asked: what a mark of it says of the act it is on, in a sentence, said before the ground it is known by when the
+  // player asks why a row is marked (src/frame/mark-asked.ts; OR-12950).
+  Form Aspect(tone: Tone?, sign: string, plain: string, emblem: string?, asked: string) named ordered.
   // What keeps an aspect's promise: a kind of thing that comes of the act it is drawn on (src/campaign/act-answers.ts
   // names them all: the engine's typed consequences, and what the thing acted on answers with), any one of an aspect's.
   // Every judge of a promise kept reads this and nothing else (src/cli/runner-fidelity.ts; OR-10740, DR-369). An
@@ -37,13 +39,13 @@ Tone red red 255 green 107 blue 69.
 Tone violet red 180 green 156 blue 255.
 // Knowledge's blue, deep: beside a line the company knows for sure (its watch beat the line by five or more: Sure).
 Shade deep_blue tone blue marks "sure" red 51 green 102 blue 230.
-Aspect undertaking "your aim" tone gold sign "✦" plain "*".
-Aspect danger "danger" tone red sign "⚠" plain "!".
-Aspect payoff "to gain" tone green sign "¤" plain "$".
-Aspect knowledge "to learn" tone blue sign "ℹ" plain "i".
-Aspect wonder "uncanny" tone violet sign "✧" plain "~".
-Aspect companionship "a companion" sign "&" plain "&" emblem "companion".
-Aspect exploration "worth a look" sign "◇" plain "+".
+Aspect undertaking "your aim" tone gold sign "✦" plain "*" asked "This is the next step of the aim you follow.".
+Aspect danger "danger" tone red sign "⚠" plain "!" asked "There is danger in this.".
+Aspect payoff "to gain" tone green sign "¤" plain "$" asked "There is something to be gained by this.".
+Aspect knowledge "to learn" tone blue sign "ℹ" plain "i" asked "There is something to be learned by this.".
+Aspect wonder "uncanny" tone violet sign "✧" plain "~" asked "There is something uncanny in this.".
+Aspect companionship "a companion" sign "&" plain "&" emblem "companion" asked "Somebody may be found by this who would go with you.".
+Aspect exploration "worth a look" sign "◇" plain "+" asked "This goes somewhere you have not been.".
 // A danger is met: whoever is there roused, talked round, warned off or fought, or the harm of it taken.
 Keeps danger_met aspect danger by "confronted".
 Keeps danger_fought aspect danger by "fight-ended".

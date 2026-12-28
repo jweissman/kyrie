@@ -7,9 +7,10 @@ import { PressTwice } from '../press-twice';
 // The Spectrum's keys, on the window before anything under it, for as long as its screen is up: Q and A (or the
 // arrows) move the light, Enter or Space take the lit row (a held row's first press reads it and arms it, the second
 // takes it: Press), O and P (or left and right) turn the pages of a long list, Escape goes back, D says why the lit
-// row is marked and what the diamond holds; the digits 1 to 9 take a row of the page shown, unseen (no digit is
+// row is marked, whole, and pressed again puts it away; the digits 1 to 9 take a row of the page shown, unseen (no digit is
 // drawn: the owner, 29 November). Nothing under the screen hears them.
-export interface ZxNow { parts: ZxParts; rows: ZxRow[]; lit: number; armed?: string; pages: number; page: number }
+// said: what a key has said under the rows, while it stands (ZxSaid).
+export interface ZxNow { parts: ZxParts; rows: ZxRow[]; lit: number; armed?: string; pages: number; page: number; said?: string }
 export interface ZxSet {
   light: (n: number) => void; arm: (id?: string) => void; say: (s?: string) => void; turn: (page: number) => void;
   // A held row taken by Enter again: committed as a hold commits it, then taken (ZxRows.Row, HeldPress).
@@ -54,7 +55,11 @@ export class ZxKeys {
     const page = /^(ArrowRight|p|P)$/.test(key) ? 1 : /^(ArrowLeft|o|O)$/.test(key) ? -1 : 0;
     if (page && now.pages > 1) { set.turn(now.page + page); set.light(0); set.say(undefined); return true; }
     if (key === 'Escape' && now.parts.back) { now.parts.back(); return true; }
-    if ((key === 'd' || key === 'D') && now.parts.diamond) { set.say(ZxKeys.why(now.parts, now.rows[now.lit])); return true; }
+    if (key === 'd' || key === 'D') {
+      const why = ZxKeys.why(now.parts, now.rows[now.lit]);
+      if (why) { set.say(now.said === why ? undefined : why); }
+      return !!why || !!now.parts.diamond;
+    }
     return /^[1-9]$/.test(key);
   }
   private static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
@@ -72,14 +77,17 @@ export class ZxKeys {
   static read(row: ZxRow, n: number, set: Pick<ZxSet, 'light' | 'arm' | 'say'>) {
     set.light(n); set.arm(row.id); set.say(ZxRows.again(row));
   }
-  // What the diamond holds, as the engine says it, in a line; asked by the key of a marked row lit, why that row is
-  // marked first (the key had answered "Nothing stands out here." under a row lit in gold, and again under a red one:
-  // careful-reader-v3-11, P47, P111).
-  static why(parts: ZxParts, lit?: ZxRow): string {
-    const words = parts.diamond?.words ?? [], own = lit && this.marked(lit) ? ZxRows.said(lit) : '';
-    const here = words.length ? `Here: ${words.join('; ')}.` : '';
-    return [own, here].filter(Boolean).join(' · ')
-      || (parts.rows.some(r => this.marked(r)) ? 'Nothing else stands out here.' : 'Nothing stands out here.');
+  // What the key that asks why answers of the row lit: why it is marked, whole, in the engine's words (ZxRow.why), else
+  // what the diamond holds; and nothing where there is neither, so that the key is not offered there (ZxScreen.foot). It
+  // had said again the line that stood under the row already, and pressed twice seemed dead (careful-reader-v3-14, P44,
+  // P45, P108; OR-12950); and before that "Nothing stands out here." (careful-reader-v3-11, P47, P111; v3-14, P34).
+  // Not in a fight, whose line under the rows is two lines and no more.
+  static why(parts: Pick<ZxParts, 'diamond' | 'field'>, lit?: Pick<ZxRow, 'why'>): string | undefined {
+    return parts.field ? undefined : lit?.why ?? ZxKeys.held(parts);
   }
-  private static marked(row: ZxRow): boolean { return !!row.tone || !!row.tones?.length; }
+  // What the diamond holds, as the engine says it, in a line.
+  static held(parts: Pick<ZxParts, 'diamond'>): string | undefined {
+    const words = parts.diamond?.words ?? [];
+    return words.length ? `Here: ${words.join('; ')}.` : undefined;
+  }
 }

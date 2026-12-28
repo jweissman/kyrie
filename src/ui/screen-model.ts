@@ -118,7 +118,7 @@ export class ScreenModel {
       path: here ? passages.path(here) : [], place: passages.place(here),
       prose: scene.prose, fresh: scene.fresh, observed: view.observations, dark,
       exits: here ? Guarded.doors(campaign, Headings.of(world.module, passages.path(here), here, passages.exits(here,
-        grouped.exits, { ...(view.spatial ? { spatial: view.spatial } : {}), visited }))) : [],
+        grouped.exits, { ...(view.spatial ? { spatial: view.spatial } : {}), visited })), view.observations) : [],
       // A kind's painting is of its kind, as an emblem is (the menagerie, 6 November): two dogs here are both dogs.
       people: Portraits.joined([...rows.filter(r => ['person', 'creature', 'animal'].includes(r.kind)), ...companions],
         campaign, party, Emblems.has.bind(Emblems)),

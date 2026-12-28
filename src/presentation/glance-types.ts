@@ -90,7 +90,8 @@ export type MarkKind = 'one-way' | 'grave' | 'fight' | 'trap' | 'unlooked' | 'he
 // ask: the page asks again before it is done.
 // danger: a fight's, as reckoned, so that an easy one is not drawn as a deadly one is.
 // brief: the same in the fewest words that are still true (a fight's odds), for a row with no room for the whole.
-export interface Mark { kind: MarkKind; said: string; brief?: string; ask?: boolean;
+// signs: what the company reads it from, each whole (a signpost's words, how many they are).
+export interface Mark { kind: MarkKind; said: string; brief?: string; ask?: boolean; signs?: readonly string[];
   danger?: 'slight' | 'fair' | 'hard' | 'grave' | 'deadly' }
 export type Tier = 0 | 1 | 2 | 3 | 4;
 export interface Promoted {
@@ -275,7 +276,8 @@ export type Signal = 'immediate' | 'latent' | 'distant' | 'inferred' | 'uncertai
 // fact or the one it came from, where there is one. courtesy: said of whoever or whatever is there, whatever the
 // company knows (GroundRules.courtesy).
 export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string;
-  courtesy?: true }
+  // What a danger is read from, each whole: said when the player asks why (MarkAsked).
+  signs?: readonly string[]; courtesy?: true }
 // A claim the engine could make and the company has no grounds for: by the witness's id, the aspect, the words it is
 // drawn by, and why it is unjustified.
 export interface Unjustified { id: string; aspect: Aspect; label: string; why: string }

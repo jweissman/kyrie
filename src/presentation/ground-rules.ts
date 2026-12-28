@@ -76,7 +76,7 @@ export class GroundRules {
     lurks: ['perception', 'latent'], warned: ['testimony', 'immediate'] };
   private static danger(marks: readonly Mark[], whys: readonly Why[]): Made | undefined {
     const m = marks.find(x => this.marked[x.kind]);
-    if (m) { const [source, signal] = this.marked[m.kind]!; return { source, signal, said: m.said }; }
+    if (m) { const [source, signal] = this.marked[m.kind]!; return { source, signal, said: m.said, ...m.signs ? { signs: m.signs } : {} }; }
     if (whys.includes('warned')) { return { source: 'testimony', signal: 'immediate', said: 'you were warned' }; }
     return whys.includes('danger') ? { source: 'perception', signal: 'immediate', said: 'a danger before you' }
       : undefined;

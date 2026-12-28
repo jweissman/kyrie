@@ -17,6 +17,7 @@ export class Emphasis {
   // no stylesheet (the terminal's true colour); coral, given in OKLCH, is its sRGB. Held to the tokens by a spec.
   static get rgb(): Readonly<Record<string, readonly [number, number, number]>> { return this.atlas.rgb; }
   static get words(): Readonly<Record<Aspect, string>> { return this.atlas.words; }
+  static get asked(): Readonly<Record<Aspect, string>> { return this.atlas.asked; }
   // The shades the Atlas gives its marks, by what each marks (Shade: a line known for sure, deep blue), as rgb is
   // each tone's colour: for a client with no stylesheet.
   static get shades(): Readonly<Record<string, Shade>> { return this.atlas.shades; }

@@ -10,6 +10,8 @@ export interface Reach { aspect: Aspect; places: number; by?: string }
 export interface Shade { id: string; tone: string; rgb: readonly [number, number, number] }
 export interface Atlas {
   tones: Readonly<Record<Aspect, string>>; words: Readonly<Record<Aspect, string>>;
+  // What a mark of each says of the act it is on, asked why (MarkAsked).
+  asked: Readonly<Record<Aspect, string>>;
   rgb: Readonly<Record<string, readonly [number, number, number]>>; precedence: readonly Aspect[];
   iconed: readonly Aspect[]; order: readonly Aspect[];
   signs: Readonly<Record<Aspect, AspectSigns>>; reach: readonly Reach[];
@@ -24,7 +26,7 @@ export class AtlasRead {
     if (!atlas) { this.read.set(text, atlas = text ? this.made(MercyOntologies.read(text)) : this.none); }
     return atlas;
   }
-  private static readonly none: Atlas = { tones: {}, words: {}, rgb: {}, precedence: [], iconed: [], order: [],
+  private static readonly none: Atlas = { tones: {}, words: {}, asked: {}, rgb: {}, precedence: [], iconed: [], order: [],
     signs: {}, reach: [], shades: {}, keeps: {} };
   private static made(o: MercyOntology): Atlas {
     const aspects = o.instances.Aspect, tones = o.instances.Tone;
@@ -33,6 +35,7 @@ export class AtlasRead {
     return {
       tones: Object.fromEntries(toned.map(a => [a.id, String(a.fields.tone)])),
       words: Object.fromEntries(aspects.map(a => [a.id, a.name ?? a.id])),
+      asked: Object.fromEntries(aspects.map(a => [a.id, String(a.fields.asked)])),
       rgb: Object.fromEntries(tones.map(t => [t.id, [t.fields.red, t.fields.green, t.fields.blue].map(Number) as
         [number, number, number]])),
       precedence: toned.map(a => a.id), iconed: iconed.map(a => a.id), order: [...toned, ...iconed].map(a => a.id),

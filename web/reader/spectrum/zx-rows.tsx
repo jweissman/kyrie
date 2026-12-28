@@ -31,6 +31,8 @@ export interface ZxRow {
   // cut (ZxSaid): what a press of it costs or risks, a card's sentence. more: what is said after it where there is room
   // (why it bears its colour).
   say?: string; more?: string;
+  // Why it bears its colour, whole, in the engine's words (MarkAsked): what D answers of it, and none where it bears none.
+  why?: string;
   // What it would say were it not asking to be chosen again: its room is kept, so that no row moves as it asks.
   kept?: string;
   // Under its words, quieter; and its price, at the right (dear: more than the purse holds).
@@ -42,7 +44,7 @@ export interface ZxRow {
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.
-export type Depths = Record<string, Pick<Depth, 'intent' | 'title' | 'says' | 'why' | 'stake'>> | undefined;
+export type Depths = Record<string, Pick<Depth, 'intent' | 'title' | 'says' | 'why' | 'stake' | 'asked'>> | undefined;
 export class ZxRows {
   // The keys that take a row: 1 to 9, unseen.
   static readonly most = 9;
