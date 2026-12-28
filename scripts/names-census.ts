@@ -74,6 +74,8 @@ export class NamesCensus {
     } else {
       for (const l of region.land ?? []) { this.add(out, [seed, `region-land (${l.form})`, l.id], l.name); }
     }
+    // An inn's sign is two words of plain English, and no name made of meaning.
+    for (const s of region.settlements) { for (const w of s.inn.split(/\s+/)) { people.add(w); } }
     // And every other place the country's text names, by what its name says beyond the names above. A person called
     // for a place ("the reeve of Oakhythe") does not make the place's name a person's.
     const counted = new Set(out.map(n => n.name));
