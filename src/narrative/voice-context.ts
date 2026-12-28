@@ -156,6 +156,10 @@ export class VoiceContext {
     }
     return false;
   }
+  // Whether they go with the company, one of it or led by it: they are not left by it.
+  static along(campaign: CampaignView, actor: string, company: string): boolean {
+    return this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company);
+  }
   private static holds(campaign: CampaignView, name: string, ...args: string[]): boolean {
     return campaign.world.module.relations.some(r => r.name === name)
       && campaign.world.test(ModuleWriter.call(name, ...args));
