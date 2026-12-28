@@ -256,7 +256,8 @@ export class SettlementWriter {
   // letter was for "the priest of Lugh", and Vance, the priestess of Lugh, read it).
   static called(region: Region, s: Settlement): string {
     const i = region.settlements.indexOf(s), f = Foundings.of(region, i), h = Foundings.table.holy[f.holy];
-    return this.titled(Foundings.fill(h.role, { ...this.words(s), cult: RegionFaith.cults(region)[i]!.name }),
+    const role = ReferenceSettlement.is(region, s) ? 'priest of the church of {cult}' : h.role;
+    return this.titled(Foundings.fill(role, { ...this.words(s), cult: RegionFaith.cults(region)[i]!.name }),
       this.said(s, 'priest', f));
   }
   // A townsperson's people, as a Person says it.
