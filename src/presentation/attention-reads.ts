@@ -4,6 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Module, Operator } from 'kyr-lang';
 import { Acts } from '../process';
 import { AimLeads } from './aim-leads';
+import { AskedAbout } from './asked-about';
 import { CompanyRecall } from './company-recall';
 import { Deals } from './deals';
 import { GlanceLines } from './glance-lines';
@@ -40,6 +41,7 @@ export class AttentionReads {
   static ready(campaign: CampaignView): void {
     const families = campaign.operators.families;
     this.fixed(campaign.module); Acts.teaching(campaign.module); families.ready(families.marvels(campaign));
+    AskedAbout.ready(campaign.module);
   }
   // The signs perceived here and not seen before, by whom or what they are of ('' for the place's own), as the whole
   // perception has them (ArrivalAttention.signs), from what is sensed and what is in view alone.
