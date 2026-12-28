@@ -28,7 +28,7 @@ to, and twice that would have been the worst thing to do."
 7. **A fight whose end contradicted itself.** Of several foes alike, the one that fled and the one that fell are told
    apart, and the cost is said (OR-13155).
 8. **The candle out, then burnt out.** A light falls with whoever bears it, is said to, and burns no further (OR-13156).
-9. **Lines given to people who could not act.** Who eats and who speaks are those on their feet and there (OR-13158).
+9. **Lines given to people who could not act.** Who eats and who speaks are those on their feet and there (OR-13157, OR-13158).
 10. **Nothing learnt by whoever was down**, "the thing most likely to make me stop", though no failure by the judge's
     count. All who fought and live share what a fight teaches (OR-13018).
 11. **Flee, five presses deep at 2 of 15.** It is the first row under More… for whoever stands a blow from falling

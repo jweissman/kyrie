@@ -239,7 +239,7 @@ describe('World › The banner said true, back at the shrine', () => {
     // Re-pinned 28 December: twenty did, before what lies in a room was had on the way through it (OR-13070).
     expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_ud_haulage_/),
       back: ['travel:region__s1_wood_top', []],
-      down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
+      down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', need: true, said: ImpatientWalk.tended }, []] });
   }, 120000);
 });
 

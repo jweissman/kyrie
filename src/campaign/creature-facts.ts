@@ -99,7 +99,7 @@ export class CreatureFacts {
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }
       changes.push(...this.perks(world, actor, members, scope));
       if (scope.has.has('skillOpen')) { changes.push(...this.schooling(world, members, scope)); }
-      if (scope.has.has('temperament')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }
+      if (scope.has.has('warning')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }
     }
     return changes.filter(c => c.kind === 'assert' ? !world.holds(World.key(c.call)) :
       c.kind === 'retract' ? world.holds(World.key(c.call)) :

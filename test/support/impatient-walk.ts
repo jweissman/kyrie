@@ -56,7 +56,7 @@ export class ImpatientWalk {
     const back: [string | undefined, string[]] = [led?.said ?? to,
       BannerClaims.breaches(c, this.glance(j))];
     Wounded.company(c, m => /Wenna/.test(m.name) ? 0 : 4);
-    j.roll('fail'); await j.play('Tend Wenna Hale'); j.roll();
+    j.roll('fail'); await j.play("Bind Wenna Hale's wounds"); j.roll();
     return { at, back, down: [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))] };
   }
 }

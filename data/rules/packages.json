@@ -29,7 +29,7 @@
     "dominion": {},
     "probing": {},
     "inhabitants": {
-      "conflict": "assails, routed, yielded: a band falls on the company, and how it ended",
+      "conflict": "assails: a band falls on the company",
       "dominion": "captured: whom a seizing creature has taken",
       "care": "levelOf: a band outmatched would rather bargain (OR-8103)"
     },
@@ -63,8 +63,7 @@
     "elements": {
       "care": "ability, canCast: a spell that looses an element",
       "probing": "burning: fire's try",
-      "inhabitants": "drawable: who comes to a great sound",
-      "conflict": "routed: one put to flight does not come"
+      "inhabitants": "drawable: who comes to a great sound"
     },
     "devotion": {},
     "venturing": {
@@ -83,8 +82,8 @@
       "services": "onTheHouse, haggledDown: what a house gives whoever showed it what was wrong",
       "belongings": "valuable, worth, dealerPays: a find looked over",
       "exploring": "anyHurt: whether anyone has a hurt to see to",
-      "inhabitants": "outmatched, temperament, servesUnder: whether whoever saw a thing forced or a fight gives way, what falls on anybody, and whom the fallen answered to",
-      "conflict": "witnessedAttack, robs, routed, yields: a fight as those who saw it answer it"
+      "inhabitants": "outmatched, servesUnder: whether whoever saw a thing forced or a fight gives way, what falls on anybody, and whom the fallen answered to",
+      "conflict": "witnessedAttack, robs, yields: a fight as those who saw it answer it"
     },
     "figments": {
       "probing": "looking, listening, prodding, pushing: the ways a figment is tried"

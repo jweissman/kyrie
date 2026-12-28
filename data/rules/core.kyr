@@ -95,6 +95,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Relation sees(group, entity).
   Relation closed(place). Relation indoors(place). Relation settled(place).
   Relation peaceable(group).
+  // How a creature that lives somewhere answers those who come into it (inhabitants.kyr says each); of nobody else.
+  Kind temperament. Relation temperament(group, temperament). Entity temper_obedient: temperament "obedient".
   // A company told of a band before it goes to meet it (the deep's newcomers, as a town has it) meets it ready, as one
   // that drew it out and waited for it does (inhabitants.kyr's awaits; Environment), for as long as the band stands.
   Relation forewarned(group, group).
@@ -254,16 +256,19 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Query perceives(o: group, s: group) means at(o, ?p) and at(s, ?p) and alert(o) and not unseen(s, o).
   // Whether a band lets a company be for now, so that no fight with it is ahead: a peaceable one, one that has given the
   // company its word while the word holds (OR-11081; its terms: inhabitants.kyr), or one the company lies hidden from.
-  Relation admits(group, group).
+  Relation admits(group, group). Relation routed(group). Relation yielded(group, group).
   Query letsBe(g: group, c: group) means peaceable(g) or admits(g, c) or unseen(c, g).
   Measure quantity(entity, good). Measure watch(clock). Measure encounterXp(group).
   Goal false.
   // Someone who means the company no good where it is: a long wait or a rest is broken off when one arrives.
   Query threatened(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not peaceable(?o)
     and not allied(?o, a) and not tolerates(?o, a).
-  // And has not let it be: in front of them it sits out no hours, though it may wait some minutes (OR-13020).
-  Query onGuard(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not letsBe(?o, a)
-    and not allied(?o, a) and not tolerates(?o, a).
+  // One with a temper of its own that has not let the company be: in front of them it sits out no hours, though it may
+  // wait some minutes (OR-13020). Not whoever else stands there unmarked (a yard-hand, a fence at a barrow), nor one that
+  // keeps the post it was set and does nothing else, nor one beaten already (routed, yielded: see conflict.kyr).
+  Query onGuard(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and temperament(?o, ?t) and distinct(?t, temper_obedient)
+    and distinct(?o, a) and not letsBe(?o, a) and not allied(?o, a) and not tolerates(?o, a)
+    and not routed(?o) and not yielded(?o, a).
   // Waiting mends no one, and says so: only rest does (FH-14: a wait had healed nothing and said nothing of it).
   Action wait(actor: group) "Wait a while" {
     Description "A few minutes. Waiting mends no wound; rest does.".
