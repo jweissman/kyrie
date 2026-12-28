@@ -15,7 +15,8 @@ describe('Choice & Consequence › Nothing offered that cannot be paid for', () 
   it('leads a trader with Trade only for a trade worth making, draws nothing dearer than the purse', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
-    for (const step of ['To the landing at Streamhold', 'To Levan\'s store']) { await j.step(step); }
+    // Levan is the trader at the village's gate since 28 December (DR-510).
+    await j.play('>s1_shop');
     const r = new Runner(j.session), talk = () => r.ask(JSON.stringify({ act: 'talk:region__s1_merchant' }));
     // A torch, a candle and two rations carried, and nothing found to sell: what Levan says leads, and Trade, bearing
     // no colour, stands after it where there is room (DR-405; until 24 December it had waited a page down).
@@ -28,15 +29,14 @@ describe('Choice & Consequence › Nothing offered that cannot be paid for', () 
     const lit = labels(said(await talk()));
     expect(lit).not.toContain('Trade');
     expect(lit.filter(l => /^Buy (a torch|a candle)/.test(l))).toHaveLength(1);
-    // An empty purse at Finnan's: a penny a hand at Morwen's table is read as short, and not drawn; only a counter's
-    // dear wares are kept, for its own page.
-    await j.step('To the landing at Streamhold');
-    await j.step('To Finnan\'s house');
+    // An empty purse at the town's inn: a penny a hand at Morwen's table is read as short, and not drawn; only a
+    // counter's dear wares are kept, for its own page.
+    await j.play('>s3_taproom');
     j.coin(0);
     const c = j.campaign;
-    expect(CoinReading.read(c).some(s => s.action.schema === 'region__s1_cards_sit')).toBe(true);
+    expect(CoinReading.read(c).some(s => s.action.schema === 'region__s3_cards_sit')).toBe(true);
     const withheld = Withheld.rows(c, PlayerFrame.of(c).rows).filter(w => w.wanting?.startsWith('It costs'));
-    expect(withheld.some(w => w.action.schema === 'region__s1_cards_sit')).toBe(false);
+    expect(withheld.some(w => w.action.schema === 'region__s3_cards_sit')).toBe(false);
     expect(withheld.every(w => Withheld.browsed.has(w.action.schema ?? ''))).toBe(true);
     expect(j.choices().some(o => /deal you in/.test(o.label))).toBe(false);
   }, 60000);

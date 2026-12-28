@@ -345,8 +345,9 @@ export class RegionWriter {
       // And what its inns keep shut (the shops' and the shrines' are the country's: CountryLines).
       ...region.settlements.flatMap(t => RegionShut.inn(region, t, home)),
       ...RegionTies.lines(region), ...RegionThreads.lines(region), ...RegionMarket.letters(region),
-      // And one of each calling who would come along, where the town has nobody of it already (DR-487; TownHires).
-      ...TownHires.lines(region, home, company.start?.place));
+      // And one of each calling who would come along, where the town has nobody of it already (DR-487; TownHires): the
+      // village's town has them in the country's own lines, whoever begins there (CountryLines).
+      ...home === Village.town(region) ? [] : TownHires.lines(region, home, company.start?.place));
     lines.push(...this.told('company', { name: company.size > 1 ? 'Your company' : 'You', size: `${company.size}`,
       at: company.start ? StockOpenings.place(company.start) : `${region.settlements[0]!.id}_green`,
       coin: `${company.coin ?? 12}` }));

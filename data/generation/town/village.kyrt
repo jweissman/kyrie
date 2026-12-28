@@ -58,7 +58,7 @@
 // {she} their name as they present, {at} where they stand by their hours and {from} where they are as the life begins.
 --- warrior kindling 1 if green
 >> called a farmer's son
-  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he. }
+  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Carries shortsword. Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he. }
   Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
     Says "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Six coin, and I'm yours.'".
     On discuss { Assert willing({id}, actor). }

@@ -203,7 +203,12 @@ export class TwoExpeditions {
     await this.maybe('^Search here'); await this.maybe('^Collect a hooded lantern');
     await this.down();
     await this.maybe('^Hide in the cleft|^Wait until first light');
+    await this.out();
+  }
+  // Out to the green, and on again from wherever a band in the way stopped the company short of it.
+  private async out(): Promise<void> {
     await this.act(`^Out to ${this.name('green')}`);
+    for (let i = 0; i < 4 && this.at() !== TwoExpeditions.P('green') && await this.maybe('^Out to '); i++) { /* */ }
   }
   // The return: met at the board, paid, and what the Company stands asked; then the one taken.
   async back(choice: Choice): Promise<void> {
