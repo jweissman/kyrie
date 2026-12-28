@@ -74,10 +74,10 @@ describe('whom a page has just told of', () => {
     expect(shown.filter(r => !names.some(n => r.label.includes(n)))).toEqual([]);
     expect(pages.slice(1).flatMap(p => p.rows).filter(r => pages[0]!.rows.includes(r))).toEqual([]);
   });
-  it('says nobody is here whom no row reaches, and tells of them as having nothing to say', async () => {
+  it('says nobody is here whom no row reaches, and tells of them as taking no notice', async () => {
     const { f } = await at(), read = ToldOfPage.read(f)!, said = JustTold.words(f.question!.told!);
     expect(read.none).toEqual([]);
-    expect(said).toContain('Elspie and Payn have nothing to say to you now.');
+    expect(said).toContain('Elspie and Payn take no notice of you.');
     expect(said).not.toMatch(/(?:Elspie|Payn)[^.]* (?:is|are) here/);
   });
 });
