@@ -16,6 +16,7 @@ import { CompanyRecall } from './company-recall';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
 import { Homeward } from './homeward';
+import { Laden } from './laden';
 import { Means } from './means';
 import type { Screen } from './screen-types';
 import type { Shut } from './shut';
@@ -50,10 +51,17 @@ export class AimContinuity {
       acting: new Set(AimActing.of(campaign, screen, lead, cands).map(c => c.choice)),
       along: new Set(AimLeading.along(campaign, lead, screen.place.id)) };
   }
+  // Hurt, toward a healer or a bed; carrying more than it can, toward who would buy it (Laden.full).
   private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
-    const actor = campaign.playerActor;
-    return AimHurt.homeward(actor, screen, acts, () => AimHurt.tended(actor, screen, at.cands)
-      ?? Homeward.way(campaign, screen, at.cands.filter(c => !c.held)).bed);
+    const hurt = !!AimHurt.low(campaign.playerActor, screen);
+    return hurt || Laden.full(campaign)
+      ? AimHurt.homeward(acts, this.back.bind(this, { campaign, screen, at, hurt })) : acts;
+  }
+  private static back({ campaign, screen, at, hurt }: { campaign: CampaignView; screen: Screen; at: Led;
+    hurt: boolean }) {
+    const cands = at.cands.filter(c => !c.held);
+    return !hurt ? Homeward.toward(campaign, cands)
+      : AimHurt.tended(campaign.playerActor, screen, at.cands) ?? Homeward.way(campaign, screen, cands).bed;
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const lead = AimLeading.at(campaign, screen);

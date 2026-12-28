@@ -353,8 +353,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   @OR-13282 @P1 @requirement
   Scenario: The game knows where the company is in its outing
     Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (down,
-      hurt, weary, hungry, a level earned, out of light, done), at home and what is owed there, a sale among it: what
-      the company carries sends nobody home. The page, the lead and the aside ask it, and one search finds the row it
+      hurt, weary, hungry, a level earned, out of light, done, or a pack that will hold no more: OR-13340), at home and
+      what is owed there, a sale among it: a share of a pack sends nobody home. The page, the lead and the aside ask it, and one search finds the row it
       goes home by. The rules that each found out their own part are deleted as it answers for them (AimNeeds' down,
       weary, hurt, hungry and grown, AimCare, AimHurt, AimGrown, CompanyBed). DailyNeeds keeps its words and asks the
       outing for its reason; the routes past a band (WayPast) and who sells a light stay. Hurt begins at half below and
@@ -363,6 +363,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       by which row, held by a small spec, and there are fewer lines than before. In order: the one search, and no more
       unless it comes out smaller; then the reasons; then what is owed at home (OR-13283)
     Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go
+    When: M22-beta, World
+
+  @OR-13340 @P1 @requirement
+  Scenario: A pack that will hold no more is a reason to turn back
+    Spec: test/small/full-pack.test.ts
+    In: a pack that will hold no more
+    Test: is a reason to turn back, said with who buys, the errand kept and led to again once it is sold
+    Status: closed (28 Dec, fullpack-1): four readers of eight went on from the founder's silver into the deep after
+      their own errand, laden, and were home at the 100th press to the 241st. Whoever carries more than they can, of
+      what a buyer known at home would take off them, is led home from wherever they stand, and told why and who buys;
+      the errand is followed still, and led to once it is sold. It bars nothing, a pack of what nobody buys sends
+      nobody, and an aim that will not wait comes first. The four go down again at 68, 67, 62 and 59 presses
     When: M22-beta, World
 
   @OR-13283 @P1 @requirement

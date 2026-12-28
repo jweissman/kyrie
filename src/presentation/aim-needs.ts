@@ -152,6 +152,8 @@ export class AimNeeds {
     const told = AimWaits.led(c.campaign, c.at);
     return told?.continuance.kind === 'frontier' && AimWaits.hence(c.campaign) ? AimMeanwhile.until(c, told) : told;
   }
+  // More carried than can be, the way home to whoever would buy it (Laden.back).
+  static full(c: AimCase): Answer | undefined { return Laden.back(c); }
   // Short of coin, the way to whoever would buy what the company carries (Laden).
   static laden(c: AimCase): Answer | undefined { return Laden.step(c); }
 }

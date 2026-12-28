@@ -90,7 +90,7 @@ export class Homeward {
   // out", with no shovel to dig, was all the page led with, and the open way past it was not led by (OR-11720).
   static toward(campaign: CampaignView, cands: readonly Candidate[]): Candidate | undefined {
     const first = this.first(campaign);
-    return first ? cands.find(c => !!c.exit && !c.barred && c.exit.endsWith(first)) : undefined;
+    return first ? cands.find(c => c.exit === `exit:${first}` && !c.barred) : undefined;
   }
   private static first(campaign: CampaignView): string | undefined {
     const here = Knowing.here(campaign), town = HomeTown.rooms(campaign);
@@ -143,7 +143,7 @@ export class Homeward {
     const avoid = new Set(screen.exits.filter(e => at.has(e.id)).map(e => e.destination.id));
     const first = here && WayPast.round(campaign, here, HomeTown.rooms(campaign),
       { avoid, risky: true, ...shuns ? { shuns } : {} });
-    return first ? ways.find(c => !c.barred && !this.risky(c) && c.exit!.endsWith(first)) : undefined;
+    return first ? ways.find(c => c.exit === `exit:${first}` && !c.barred && !this.risky(c)) : undefined;
   }
   // At a risk that is no fight: a fight met on the way is the band's to say.
   private static risky(c: Candidate): boolean {
