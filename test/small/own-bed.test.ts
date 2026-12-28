@@ -25,7 +25,8 @@ describe('one\'s own bed', () => {
     expect(rows(t)).toContain(bed);
   });
   it('is up the ladder in the loft the Company has for its own, the ladder open to it once it has joined', async () => {
-    const t = await T.start();
+    // Been below once: the Company takes nobody alone who has not (DR-510).
+    const t = await T.start(undefined, undefined, ['Initially Set oak_deepest(party) to 1.']);
     await t.play('?^Ask Finnan how things are', '^Ask Finnan what work there is$', '^Ask Finnan about');
     expect(T.told(t)).toContain('Members get the loft and the better work.');
     const loft = () => t.screen.exits.find(e => /oak_room$/.test(e.destination.id));
