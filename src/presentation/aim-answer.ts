@@ -12,7 +12,8 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 //   frontier: nothing offered acts on it: what stands is said (what bars the way, that the place has given what it
 //             had), never a silent nothing; need: said with the needs too (a keeper beyond the way: Guarded).
 // need: said with the needs as well, where what stands is the company's own need (AimWaits: a bed, weary).
-export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true }
+// risk: what is led with is the aim's way on, at a risk (AimAside.led).
+export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true; risk?: true }
   | { kind: 'frontier'; said: string; need?: true };
 
 // What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do (Stop).

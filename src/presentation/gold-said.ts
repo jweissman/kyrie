@@ -1,6 +1,5 @@
 import { AimContinuity, type Continuance } from './aim-continuity';
 import type { Promoted } from './glance-types';
-import { Guarded } from './guarded';
 
 // What the page says where the gold stops (OR-8094; the gold's contract: never a stop without a word).
 export class GoldSaid {
@@ -10,7 +9,7 @@ export class GoldSaid {
   // So where the aim's way on is a row at a risk (AimAside.led), which is never gold: that it is that row. A plate gone
   // over at a cost had stood plain among finds and ways, and nothing on the page said it was the aim's (OR-13143).
   static stops(k: Continuance): boolean {
-    return (k.kind === 'frontier' || (k.kind === 'led' && !!k.said?.startsWith(Guarded.on)))
+    return (k.kind === 'frontier' || (k.kind === 'led' && !!k.risk))
       && !!k.said?.trim() && k.said !== AimContinuity.unfollowed;
   }
   // What of the continuance the page draws among the needs: its words where they are a need, help, or a stop; and

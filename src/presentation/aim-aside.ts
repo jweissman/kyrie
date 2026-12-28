@@ -440,7 +440,7 @@ export class AimAside {
   static led(given: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
     const acts = AimBesides.risksLast(given, row);
     return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
-      continuance: { kind: 'led', witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
+      continuance: { kind: 'led', risk: true, witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
   }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never
   // that the site is still to be explored.
