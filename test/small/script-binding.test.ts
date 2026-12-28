@@ -23,6 +23,22 @@ describe('the binding of every script', () => {
         .toEqual([`sloop.scene:${at + 1}:${rows[at]!.indexOf('listend') + 1} listend binds to nothing`]);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
+  // `toward the Wardens' Orchard`, by the whole name the folder's Kyr gives it: a place so named had been led to in
+  // play, and the lint said that it bound to nothing (OR-13219).
+  it('binds an aim toward a place by the name the folder\'s Kyr declares it by', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'script-binding-'));
+    try {
+      writeFileSync(join(dir, 'site.kyr'), 'Module trees "The Trees" {\n  Place trees "the trees" is settlement.\n'
+        + '  Place grove "the Wardens\' Orchard" is room within trees outdoors.\n}\n');
+      const file = join(dir, 'aims.scene');
+      const aim = (toward: string) => writeFileSync(file, `---\nid: trees\ntitle: The Trees\ncompany: You\n---\n## Aims\n`
+        + `see_trees: See the trees.; when been(party, trees); toward ${toward}\n`);
+      aim('the Wardens\' Orchard');
+      expect(SceneLint.compiled([file])).toEqual([]);
+      aim('the Wardens\' Barn');
+      expect(binds(dir).map(f => f.message.split(':')[0])).toEqual(['wardens_barn binds to nothing']);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
   it('binds a place set within the canon its manifest names', () => {
     expect(binds('data/adventures/candlewing')).toEqual([]);
   });

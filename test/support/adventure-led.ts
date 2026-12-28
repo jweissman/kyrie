@@ -22,7 +22,7 @@ export class AdventureLed {
   readonly did: string[] = [];
   aimless = 0;
   private constructor(private readonly id: string, readonly journey: Journey, private readonly player: HonestPlayer) {}
-  static async start(adventure: string, calling = 'warrior', passes?: RegExp): Promise<AdventureLed> {
+  static async start(adventure: string, calling = 'warrior', passes?: RegExp, seed = 'alone'): Promise<AdventureLed> {
     const c = countries.countries.find(x => x.bundle.startsWith(`${adventure}/`))!, id = `p${c.id}`, dir = `alone/${id}`;
     const source = new OverlayBundleSource(NodeBundleSource.shared, {
       [`${dir}/host.kyr`]: `Module host "A host for one adventure" {\n${host}\n}`,
@@ -32,7 +32,7 @@ export class AdventureLed {
         modules: [{ id: 'host', bundle: 'module.json' }, { id, bundle: `../../data/adventures/${c.bundle}`,
           imports: { party: 'host.party' }, chapter: true }],
         party: [{ name: 'Mira', raceId: 'human', classId: calling }] }) });
-    const session = await PlaySession.start(source.resolve(`${dir}/alone.campaign.json`), 'alone', source);
+    const session = await PlaySession.start(source.resolve(`${dir}/alone.campaign.json`), seed, source);
     const player = new HonestPlayer(session, passes);
     player.perks = true;
     const led = new AdventureLed(id, Journey.of(session, true), player);

@@ -1,0 +1,38 @@
+---
+id: weatherdrove
+title: The Weather Drove
+---
+// From the open barrels of Wickering to the word that turns the Widow: where the cloud is and who has her, the letter
+// that was never sent, the smoke she will not walk through and the salt it is burned for. Which way she goes at the
+// end is the company's to say, so she is seen close first. The Professor's gun is an aim for whoever has read its line.
+
+## Glossary
+the Widow waits: not state(glass, shattered) and not called(party) and not reached(the_cup)
+the Widow is called: called(party) and not reached(the_wandering)
+the two are willing: dorcasWilling(party) and fidelisWilling(party)
+the water is known: knows(party, water_days)
+the cloud is known: knows(party, widow_at_ridge)
+the drove is known: knows(party, drove_waits)
+the Widow is seen: knows(party, widow_old)
+the gun is seen to: not state(gun, loaded) or not knows(party, gun_line)
+the letter is had: holding(party, wd_letter)
+the smoke is known: knows(party, smoke_known)
+the salt is known: knows(party, salt_at_risk)
+the fires burn: state(fires, blazing)
+the turn is said: turnedGardens(party) or turnedSea(party)
+---
+## Aims
+drove_ask: Ask the Reeve about the water. Every barrel in Wickering stands open, and every one is dry.; when been(party, road) and the Widow waits; until the water is known; toward muckle by cistern
+drove_where: Ask the Reeve where the drove is. It should have brought the rain by now.; when the water is known and the Widow waits; until the cloud is known; toward muckle by cistern
+drove_late: Ask the drove-mistress why she waits.; when the cloud is known and the Widow waits; until the drove is known; toward dorcas by drove_camp
+drove_gun: Tell the Professor where his gun points.; when the drove is known and knows(party, gun_line) and the Widow waits; until state(gun, swung); toward maundy
+drove_glass: See the cloud in the glasshouse. It is up on the ridge, among the lemon trees.; when the drove is known and the gun is seen to and the Widow waits; until the Widow is seen; toward widow by terrace
+drove_grower: Ask the lemon-grower why he keeps her.; when the Widow is seen and the drove is known and the gun is seen to and the Widow waits and not the two are willing; until knows(party, widow_came_in); toward fidelis by gallery
+drove_desk: Ask Fidelis about the letter on his desk.; when knows(party, widow_came_in) and knows(party, letter_seen) and the drove is known and the gun is seen to and the Widow waits and not the two are willing and not warmWay(party); until the letter is had; toward fidelis by gallery
+drove_letter: Take Thea's letter to the Shales. It is for somebody called D, and she was born one of them.; when the letter is had and the drove is known and the gun is seen to and the Widow waits; until warmWay(party); toward dorcas by drove_camp
+drove_tell: Tell Fidelis who D is.; when warmWay(party) and the gun is seen to and the Widow waits; until fidelisWilling(party); toward fidelis by gallery
+drove_smoke: Ask at the salt pans about the smoke. It leans off the east ridge, and a cloud will not walk through it.; when the two are willing and the smoke is known and the fires burn and the gun is seen to and the Widow waits; until the salt is known; toward ysolde by pan_house
+drove_salt: Help the pan-hands cover the salt. The fires are lit to keep the rain off it.; when the two are willing and the salt is known and the fires burn and the Widow waits and the gun is seen to; until saltCovered(party); toward heaps
+drove_walk: Bring Dorcas and Nettle up to the glasshouse.; when the two are willing and not the fires burn and the Widow waits and the gun is seen to; until walked(party); toward dorcas by drove_camp
+drove_still: Keep still while they call the Widow.; when walked(party) and the Widow waits; until called(party); toward terrace
+drove_turn: Say which way the Widow is to go.; when the Widow is called; until the turn is said; toward dorcas
