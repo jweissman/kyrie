@@ -117,8 +117,8 @@ describe('the widow\'s price on iscoed', () => {
     f = await act(offered(f, 'region__s1_u_hand#talk'));
     expect(host.played!.transcript.steps.slice(-2).map(x => x.command))
       .toEqual(['talk_to(region__s1_u_hand)', 'region__s1_u_hand_ask']);
+    // Come along, with no more to say, he has no leave to be taken of: the talk is over with the joining.
     f = await act(row(f, /to join the company/));
-    f = await act(row(f, /^Take your leave/));
     expect(host.played!.campaign.readout.partyIds).toHaveLength(2);
     expect(gold(f)).toEqual(['Set out for a great long mound with a door of stone']);
     // Followed in gold, the map's set-out taken as the map takes it (a journey to the gold's destination), to the hold.
