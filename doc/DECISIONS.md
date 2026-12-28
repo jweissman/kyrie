@@ -3117,13 +3117,13 @@ grew to 141 commits. What is changed:
   the gold that a shared rule reaches, not only those nearest the change.
 - **Until the blind plays pass, the first hour gets mends and cuts,** and no new rule of guidance. New stories land
   outside it.
-- **Two of the five builders read,** every page of three named countries (s0, nuvabefu, talirawe) to its end.
+- **Two of the five builders read** the pages of a life to its end, round the loop, wherever it was drawn (DR-508).
 - **What is made next is one choice carried whole**: a player makes it, an author can change it in Kyr, somebody written
   apart answers it, and it is there after a resuming (OR-12940, OR-11005, OR-8136, OR-12647).
 
-Whether passing in those three countries is the bar of beta, or passing in any country drawn stays it, is the owner's.
-The gate's own scope (planning.json) names two routes of one country; the blind plays have been sent to any. Trade-off:
-fewer kinds of thing are added this week, and a country drawn that nobody has read may still show a fault.
+Trade-off: fewer kinds of thing are added this week, and a country drawn that nobody has read may still show a fault. A
+question put here to the owner, whether three named countries should be the bar, was the wrong one and is withdrawn: the
+bar is the loop, wherever a life begins (DR-508).
 
 Source: asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-505, DR-045, DR-428, DR-502. Capability:
 III-simulation/lasting-bonds.feature. Rows: OR-12940, OR-12941, OR-11005, OR-8136, OR-12647, OR-3180.
@@ -3151,6 +3151,47 @@ Trade-off: the scroll bar's length is an estimate until a page has been read thr
 
 Source: asks/2026-12-28-encyclopedia-pass.md. Adds to: DR-256, DR-493, DR-027. Capability: I-play/the-book.feature,
 I-play/fights.feature. Rows: OR-12939, OR-12418, OR-12419, OR-12920.
+
+### DR-508 · The loop is the bar, and the page is laid out by where the company is in it · 2026-12-28 · active
+
+The owner: the goal is "a performant, architecturally-sound, engaging, meaningful play experience that achieves what to
+my mind the bare minimum adventuring loop: enter a world, find a dungeon, return to town, use services, set out for
+open-ended quests/investigations", and that this "is still _really_ challenging in the current system … seems like the
+core playability knot we need to unravel".
+
+What was measured the same day, on the lives of the 17 blind plays kept with their records:
+
+- **Led by the page's lit row alone, the loop closes.** Of those 17 lives 16 went down, came home, used the town and
+  went down again, in 24 to 107 steps, 63 at the middle. One company fell in its first ruin. Of seven more, begun by
+  hand and followed for up to 260 steps, five went round four to seven times, one fell and one was led nowhere.
+- **Read by a player, it seldom does.** Of the 17, 11 went down, 7 came home, 3 used a service and 2 went down again, at
+  their 117th and 144th commands. On 762 commands replayed beside the page, 23 in 100 took the lit row, 31 opened, turned
+  or closed a page or a fold, and 11 began or ended a talk. Coming home cost the two who did it about thirty commands.
+- **Nothing in the game knows of the loop.** The gold is how the aim followed goes on from here; to be hurt, laden, weary
+  or out of light is an interruption to it, each found out by a rule of its own. So the light lay on a room beyond a
+  dying company, the store's page is the same for whoever comes in laden as for whoever is setting out, and what a
+  player is in the middle of stands behind a fold.
+
+What is ruled:
+
+- **Beta's bar is the loop,** in any country a life may begin in. It is read three ways: by the page alone at every
+  landing, by a scripted reader who opens each fold and speaks to everyone once, and by blind plays, which are said by how
+  far round they came as well as passed or failed. Beta is not closed on a calendar day.
+- **One reading of the outing** (OR-13282): where the company is of it (making ready, below, on the way home and why, at
+  home and what is owed there), read once from the world. The rules that each find out their own part of it ask it
+  instead, and those it answers for are deleted in the landing that replaces them. It is no new rule of guidance.
+- **The page is laid out by it.** Making ready: what the company lacks and the way there. Below: the way on, and home by
+  one row once there is a reason. At home: the hurt seen to, the finds sold together, whoever waits told, and what to set
+  out on next (OR-13283). What is in hand stands first, and no fold stands within a fold (OR-13284).
+- **The order:** the measure; coming home; the town's page; the talk that costs two presses beside what is said
+  (OR-13285); beside them the lives in which it does not close at all (OR-13286, OR-13287).
+
+Trade-off: beta is not closed on 30 December. New stories already written still land, as DR-480 has it, but none is
+begun for beta, and the page of a town changes under every walk that is pinned to it.
+
+Source: asks/2026-12-28-the-loop-is-the-goal.md. Adds to: DR-032, DR-136, DR-267, DR-428, DR-429. Amends: DR-374, DR-506.
+Capability: II-world/expedition-economy.feature. Rows: OR-13280, OR-13281, OR-13282, OR-13283, OR-13284, OR-13285,
+OR-13286, OR-13287, OR-9867.
 
 ## Done
 
