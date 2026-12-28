@@ -197,8 +197,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Gone from it, or no longer seen by it (the lights in the dome, seen only after dark, at sunrise: OR-8041), it warns
   // the company no longer, and does not come on.
   // Left where it stands for the place the company had come in from (core.kyr's wentBack), it has sent the company
-  // back (conflict.kyr's sentBack). Gone on past, it has not.
-  Query backedOff(c: group, g: group) means wentBack(c, ?p) and at(g, ?p) and not together(g, c).
+  // back (conflict.kyr's sentBack). Gone on past, it has not. One it had drawn out (draw_out), and left standing there
+  // by any way but into its own place, has too: the way out is seldom the last way it had come in by (OR-13002).
+  Query gonePast(c: group, g: group) means lair(g, ?l) and at(c, ?l).
+  Query backedOff(c: group, g: group) means at(g, ?p) and not together(g, c)
+    and (wentBack(c, ?p) or (awaits(c, g) and not gonePast(c, g))).
   Rule temper_let_go when warned(?g, ?c) and (not together(?g, ?c) or not sees(?c, ?g)) {
     Retract warned(?g, ?c). If backedOff(?c, ?g), Assert sentBack(?c, ?g). If not backedOff(?c, ?g), Retract sentBack(?c, ?g).
   }
