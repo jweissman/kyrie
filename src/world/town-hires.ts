@@ -37,15 +37,20 @@ export class TownHires {
     return this.of(region, s, start).map(x => x.values.id!);
   }
   // Somebody else looking for work in the town, of another calling than the inn's traveller, for one who comes alone
-  // and is of the traveller's own (RegionRecruits.alone): in the town itself, the first of these it has.
+  // and is of the traveller's own (RegionRecruits.alone): in the town itself, the first of these it has; in the
+  // village, of those about as a life begins, one who will come that day for what it has (VillageFolk.today).
   private static readonly beside = ['warrior', 'monk', 'cleric', 'thief', 'ranger', 'bard', 'mystic', 'mage'];
   static other(region: Region, s: Settlement, start?: string): Looking | undefined {
-    const theirs = RegionRecruits.calling(s, region);
-    const all = this.of(region, s, start).filter(x => x.calling !== theirs && RegionRecruits.table.where[x.place]);
+    const theirs = RegionRecruits.calling(s, region), village = ReferenceSettlement.is(region, s);
+    const { where, village: there } = RegionRecruits.table, said = village ? there : where;
+    const found = village ? VillageFolk.of(region, s).filter(x => !x.hours && VillageFolk.today(x.section))
+      : this.of(region, s, start);
+    const all = found.filter(x => x.calling !== theirs && said[x.place]);
     const one = this.beside.flatMap(c => all.find(x => x.calling === c) ?? [])[0];
-    return one && { id: one.values.id!, name: one.name, called: KyrTemplates.said([one.section], 'called')[0]!, at: one.at,
-      where: KyrTemplates.fill([RegionRecruits.table.where[one.place]!], { merchant: s.merchant,
-        shop: ReferenceSettlement.is(region, s) ? 'store' : SettlementWriter.trade(s).shop })[0]! };
+    if (!one) { return undefined; }
+    const words = { merchant: s.merchant, shop: SettlementWriter.trade(s).shop };
+    return { id: one.values.id!, name: one.name, called: KyrTemplates.said([one.section], 'called')[0]!, at: one.at,
+      where: KyrTemplates.fill([said[one.place]!], words)[0]! };
   }
   private static of(region: Region, s: Settlement, start = `${s.id}_green`): Hire[] {
     // The village a life begins in has its own, who keep hours (VillageFolk).

@@ -24,8 +24,8 @@ export class RegionRecruits {
   // The callings, their classes and what each says brings them, and the rest of what is said of the inn's traveller:
   // the author's (data/generation/scenes/travellers.json).
   static readonly table = travellers as { callings: Record<string, { class: string; brings: string }>;
-    near: Record<string, string[]>; passing: string; where: Record<string, string>; hire: string; hiring: string;
-    hiringat: string };
+    near: Record<string, string[]>; passing: string; where: Record<string, string>; village: Record<string, string>;
+    hire: string; hiring: string; hiringat: string };
   // The people of whoever a drawn country has for hire: the one the sitters are painted of, so that whoever joins a
   // company is painted as one of them (DR-487: "a people nobody has sat for is not offered"). A town's other people
   // are of whatever people they were drawn.
