@@ -1500,3 +1500,14 @@ Feature: Fights that cost
     Status: closed (27 Dec, cold14-1228): the foes are read from the words of the aims held and of what is known,
       never whoever would not fight the company, nor whoever a job turns on and does not name
     When: M22-beta, Game
+
+  @OR-13162 @P2 @defect
+  Scenario: "Fight on" says that the player's own turn is fought for them too
+    Wanted: "Fight on" spent the player's turn on a Cleave they had not chosen, and had not said it would |
+      impatient-presser-v3-10, P90, 28 December
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
+    Status: closed (28 Dec, cold15-1229): its note is "everyone by their own tactics, until something changes"
+      (FightPace.on); its name and what it does are as they were
+    When: M22-beta, Game

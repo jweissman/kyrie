@@ -46,7 +46,7 @@ describe('the gold with one of the company down', () => {
     const t = await down();
     expect(t.screen.party.find(m => m.name === 'Thea')?.hp).toBe(0);
     expect(row(t, /^Bind Thea's wounds/)).toBeDefined();
-    expect(gold(t)).toEqual(['Tend Thea: bind the wounds']);
+    expect(gold(t)).toEqual(['Bind Thea\'s wounds']);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Thea is down: the wounds bound before anything else.' });
   });
   it('leads to a rest once the wounds are bound, where she comes round whatever the roll', async () => {
@@ -131,7 +131,7 @@ describe('one of the company down, with no aim followed', () => {
     try { lease.creatures[1]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
     t.campaign.refreshProjection();
     t.look();
-    expect(gold(t)).toEqual(['Tend Thea: bind the wounds']);
+    expect(gold(t)).toEqual(['Bind Thea\'s wounds']);
     t.campaign.forced = 'fail';
     await t.play(t.gold[0]!.label);
     t.campaign.forced = undefined;

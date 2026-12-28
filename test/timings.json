@@ -1573,7 +1573,7 @@
     "test/small/fight-outcome.test.ts": 376,
     "test/small/fight-over-no-intent.test.ts": 925,
     "test/small/fight-over-stays-over.test.ts": 2171,
-    "test/small/fight-pace.test.ts": 207,
+    "test/small/fight-pace.test.ts": 837,
     "test/small/fight-portraits.test.ts": 1849,
     "test/small/fight-reckoned-after.test.ts": 5160,
     "test/small/fight-record-kept.test.ts": 430,
@@ -1945,7 +1945,7 @@
     "test/small/pin-remembered-favour.test.ts": 2474,
     "test/small/place-facets.test.ts": 141,
     "test/small/place-marks.test.ts": 441,
-    "test/small/place-one-page-after.test.ts": 1600,
+    "test/small/place-one-page-after.test.ts": 3300,
     "test/small/place-shapes.test.ts": 2600,
     "test/places-named-apart.test.ts": 3750,
     "test/small/planar-laws.test.ts": 4756,
@@ -3094,6 +3094,7 @@
     "test/small/one-fled-one-fell.test.ts": 726,
     "test/small/light-fallen.test.ts": 1464,
     "test/small/who-eats.test.ts": 1441,
-    "test/small/prayers-one-account.test.ts": 2189
+    "test/small/prayers-one-account.test.ts": 2189,
+    "test/small/whose-wounds.test.ts": 2158
   }
 }

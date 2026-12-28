@@ -8,7 +8,7 @@ import { Wounded } from './support/wounded';
 
 // Whoever acts for the company is named, in the row and in what is told, while the one who plays lies senseless
 // (OR-12803): a warrior at 0 of 12 had been told "You ask Colin Brook to come with you", and he "gets up against you";
-// and "Tend yourself: bind the wounds" was the minstrel's to do.
+// and "Tend yourself: bind the wounds" (now "Let Odile bind your wounds") was the minstrel's to do.
 const cistern = `
   Place stair "the foot of the stair" is room.
   Place gallery "the gallery" is room.
@@ -38,9 +38,9 @@ describe('the acts of a company whose own player is down', () => {
     expect(rows(await begun([]))).toContain('Talk to Colin Brook');
   });
   it('are tended by whoever would make the check, who need not be the first', async () => {
-    const said = rows(await begun(['Sabine'])).find(r => r.includes('bind the wounds'));
-    expect(said).toBe('Let Odile tend you: bind the wounds');
-    expect(rows(await begun(['Aelric'])).find(r => r.includes('bind the wounds'))).toMatch(/^Tend Aelric: bind the wounds/);
+    const said = rows(await begun(['Sabine'])).find(r => r.includes('wounds'));
+    expect(said).toBe('Let Odile bind your wounds');
+    expect(rows(await begun(['Aelric'])).find(r => r.includes('wounds'))).toMatch(/^Bind Aelric's wounds/);
   });
   it('are told of them, and what is done to the player is done to "you"', async () => {
     const t = await begun(['Sabine']);

@@ -328,3 +328,14 @@ Feature: Acts offered in a scene
       Aquatic Bolt and Shield of Faith. Nobody needs Cure Light Wounds now.", or that no slot is left till a rest
       (SheetFacts.waiting)
     When: M22-beta, Game
+
+  @OR-13160 @P2 @defect
+  Scenario: A row that binds wounds says whose they are
+    Wanted: two rows, "Bind the wounds" and "Bind the wounds, by Naivara", of two lying there: whose is said on neither
+      | impatient-presser-v3-10, P101, 28 December
+    Spec: test/small/whose-wounds.test.ts
+    In: a row that binds the wounds of one who has fallen
+    Test: says so still where there is room only for its short words
+    Status: closed (28 Dec, cold15-1229): "Let Naivara bind your wounds", "Bind Hilary Ellery's wounds, by Naivara"
+      (Tending.said): whose they are is no longer said before a colon, which a narrow row leaves out
+    When: M22-beta, Game

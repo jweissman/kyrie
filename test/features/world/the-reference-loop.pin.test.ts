@@ -255,7 +255,7 @@ describe('World › The reference loop', () => {
     if (under(c, 1 / 2)) {
       // What they fled comes after them, and stops the way out where it does: gone on with, not fought.
       for (let i = 0; i < 4 && at() !== P('green'); i++) { await act(`^Out to ${heart}`); }
-      await maybe('^Tend .*: bind the wounds'); await to('shrine'); await act(rest); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
+      await maybe('^Bind .* wounds'); await to('shrine'); await act(rest); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
       await act('^Light a ');
       // The journey stops where someone has moved in since the night before: dealt with, and on room by room.
       await say(`travel:${P('ud_halls_stair_foot')}`); await lit();
@@ -269,7 +269,7 @@ describe('World › The reference loop', () => {
     expect(at()).toMatch(new RegExp(`^${P('ud_grave')}_`));
     // And a rope left in the king's chimney: the next trip goes down to the third level in one act, its legs walked.
     // (Whoever fell in the fight for the room is bound up, and the rope taken from them, if they had it.)
-    await lit(); await maybe('^Attack '); await lit(); await maybe('^Tend .*: bind'); await maybe('^Take a coil of rope');
+    await lit(); await maybe('^Attack '); await lit(); await maybe('^Bind .* wounds'); await maybe('^Take a coil of rope');
     await act("^Climb the king's chimney and leave a rope");
     // Seen hanging by a light (a torch gone out as the rope went up had left it unknown).
     await lit();

@@ -36,7 +36,7 @@ const bound = async (keeper: boolean, more = ''): Promise<Tiny> => {
   try { lease.creatures[1]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
   t.campaign.refreshProjection();
   t.follow('home');
-  expect(t.gold.map(a => a.label)).toEqual(['Tend Thea: bind the wounds']);
+  expect(t.gold.map(a => a.label)).toEqual(['Bind Thea\'s wounds']);
   t.campaign.forced = 'pass';
   await t.play(t.gold[0]!.label);
   t.campaign.forced = undefined;
