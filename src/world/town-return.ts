@@ -101,7 +101,8 @@ export class TownReturn {
       fromname: this.room(at, link.a), stair: link.name, foot: link.b,
       footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
       lost: `${at.t}_overdue`, lostname: at.overdue, hand: `${at.t}_cohand`, handname: at.hand,
-      handcalling: at.calling, folk: at.folk, witness: at.witness ?? 'A charcoal-burner' };
+      beyond: `${first.id}_beyond`, handcalling: at.calling, folk: at.folk,
+      witness: at.witness ?? 'A charcoal-burner' };
   }
   private static room(at: Pick<ReturnTown, 'layout'>, id: string): string {
     return at.layout.levels.flatMap(l => l.rooms).find(r => r.id === id)?.name ?? 'the deep';

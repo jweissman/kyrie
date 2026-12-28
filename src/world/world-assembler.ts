@@ -27,7 +27,8 @@ import { Composition, type KitEntry } from './compose/composition';
 import { RegionHeld } from './region-held';
 import { Atlases } from './land/atlas';
 import { Histories } from './history/histories';
-import { WorldGrid } from './world-grid'; import { ReferenceSettlement } from './reference-settlement';
+import { WorldGrid } from './world-grid'; import { Village } from './village';
+import { ReferenceSettlement } from './reference-settlement';
 import { StrategicAtlas } from './strategic-atlas'; import { ScenarioWord } from './scenario-word';
 import { Livelihoods } from './livelihoods'; import type { LazyUnit } from '../campaign/pending-placements';
 import { RegionWorks } from './region-works'; import { AdventureHeads } from './adventure-heads';
@@ -172,6 +173,7 @@ export class WorldAssembler {
     yield;
     const region = { ...StrategicAtlas.named(PlaceNames.render(RegionPeoples.settle(laid, RandomStreams.key(own, 'world')))),
       at, beyond: WorldGrid.beyond(seed, at) };
+    if (clear) { Village.seated(region); }
     // Every country knows what authored country lies beyond it, where one does.
     return { ...region, world: seed, beyond: Countries.beyond(region, seed, first ?? region.terrain) };
   }
@@ -263,7 +265,7 @@ export class WorldAssembler {
       { tongue: PlaceNames.landTongue(drawn), taken: [drawn.name], ...StrategicAtlas.land(drawn) });
     if (clear && atlas.seats[0]) { atlas.clear = [atlas.seats[0].cell]; }
     yield;
-    const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed);
+    const region = RegionRecruits.distinct(Livelihoods.seat(drawn, atlas, seed), seed, clear);
     yield;
     const history = Histories.make(RandomStreams.key(seed, 'world', 'history'), drawn.terrain, atlas,
       { world: RandomStreams.key(world, 'world', 'history'), taken, arts: StrategicAtlas.arts(drawn) });

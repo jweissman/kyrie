@@ -37,11 +37,14 @@ export class RegionRecruits {
     .map(([k, v]) => [k, v.brings]));
   // Each settlement's traveller follows a different calling, where the country has callings enough: two pilgrims in
   // one country would have the same things to say.
-  static distinct(region: Region, seed: string): Region {
+  static distinct(region: Region, seed: string, village = false): Region {
     const tables = GenerationSetting.tables as unknown as { travellerCalling: { groups: Record<string, string[]> } };
     const pool = tables.travellerCalling.groups[region.terrain] ?? [];
     if (!pool.length) { return region; }
-    const order = new Draw(`${seed}:${RegionKey.of(region)}:callings`).shuffle(pool);
+    const drawn = new Draw(`${seed}:${RegionKey.of(region)}:callings`).shuffle(pool);
+    // The village a life begins in has one of the basic callings at its fire (DR-510): the first drawn of them.
+    const basic = village && drawn.find(c => ['warrior', 'cleric', 'thief', 'mage'].includes(this.classes[c] ?? ''));
+    const order = basic ? [basic, ...drawn.filter(c => c !== basic)] : drawn;
     return { ...region, settlements: region.settlements.map((s, i) => ({ ...s, calling: order[i % order.length]! })) };
   }
   // Why the company has come, said as it arrives, as a module of its own so it stands apart from the town: each
