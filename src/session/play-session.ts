@@ -2,7 +2,8 @@ import { DreamOpponents } from '../campaign/dream-opponents';
 import { OpenCommand, type Receipt, type Spent } from './open-command';
 import type { CreatureGenerationContext } from '../content';
 import { Costs, type Stage } from '../costs';
-import { Campaign, type CampaignSave } from '../campaign/campaign';
+import { Campaign, type CampaignSave } from '../campaign/campaign'; import { KeptFacts } from '../campaign/kept-facts';
+import type { Restored } from '../campaign/campaign-types';
 import type { CampaignEvent } from '../record';
 import type { Assembly } from '../campaign/load-cache';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -60,6 +61,8 @@ export interface SessionCheckpoint {
   version: 1 | 2; transcript: Transcript; save: CampaignSave; focus?: Focus; conversation?: Conversation;
   said?: [number, Said][]; lens?: Lens }
 
+// A checkpoint whose save's facts are written apart from it, where they could be (PlaySession.setDown).
+export interface KeptCheckpoint { checkpoint: SessionCheckpoint; facts?: Restored['facts'] }
 // The game between commands, as a host marks it before an act it will tell (see PlaySession.mark).
 export interface SessionMark {
   campaign: ReturnType<Campaign['mark']>; steps: number; receipts: number; focus: ReturnType<SessionFocus['mark']>;
@@ -157,7 +160,7 @@ export class PlaySession {
   }
   // handed: the checkpoint is the session's own from now on (owned), and was kept by this engine (trusted).
   // settled: kept whole by this engine, its facts as it kept them (see Restored).
-  static resume(checkpoint: SessionCheckpoint, handed: { owned?: boolean; trusted?: boolean; settled?: boolean } = {})
+  static resume(checkpoint: SessionCheckpoint, handed: Omit<Restored, 'save' | 'projected'> = {})
     : PlaySession {
     KeptRecord.checkpoint(checkpoint);
     const { focus, conversation } = checkpoint, focused = checkpoint.version === 2 && focus
@@ -238,6 +241,12 @@ export class PlaySession {
     return { version: 2, transcript: this.transcript, save: this.spend('checkpoint', () => this.campaign.save(true, live)),
       focus, ...conversation ? { conversation } : {}, ...said.length ? { said } : {},
       ...this.lens ? { lens: this.lens } : {} };
+  }
+  // The game to be written whole and read back by this engine alone (StartSnapshots): its facts apart from it, each
+  // once (KeptFacts); resume is handed both.
+  setDown(): KeptCheckpoint {
+    const checkpoint = this.checkpoint(true), { save, facts } = KeptFacts.written(checkpoint.save);
+    return { checkpoint: { ...checkpoint, save }, ...facts ? { facts } : {} };
   }
   // The game as it stands between commands, to be taken back to whole (retract): marked by a host before an act whose
   // frame it builds after the session has ended the command (ActWhole, the page's engine), so that an act whose

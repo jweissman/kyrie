@@ -1,4 +1,5 @@
 import { AssetCatalog } from './asset-catalog';
+import { BattleRoll } from '../battle-roll';
 import { Config } from '../ports/config';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -16,6 +17,7 @@ import { OpeningPages } from '../creation/opening-pages';
 import { Identity } from '../presentation/identity';
 import { WorldDoor } from './world-door';
 import { Scenarios } from '../../web/scenarios';
+import { CanonRuntime } from '../canon/canon-runtime';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
 import { CatalogContext } from '../item-catalog';
 
@@ -44,6 +46,9 @@ export class SiteBuild {
     // The adventures' heads, for the engine to hold: a page makes none (OR-9541).
     await HeadsMade.sure(this.root);
     await AssetCatalog.write(this.root);
+    // Its catalog's abilities each lowered and found sound here, once, and not by each page (CanonRuntime.built,
+    // BattleRoll.built).
+    BattleRoll.whole();
     const files = dirs.length ? await AssetCatalog.files(this.root, ['data', ...dirs]) : undefined;
     const result = await Bun.build({ entrypoints: [join(this.root, 'web/engine/engine-worker.ts')], target: 'browser',
       format: 'iife', minify, plugins: [...SiteBuild.browser,
@@ -52,6 +57,7 @@ export class SiteBuild {
         KYRIE_ENGINE_COMMIT: JSON.stringify(BuildStamp.committed),
         // The engine's and the data's content hash, which the worlds made ahead are kept by (EngineAhead, OR-2711).
         KYRIE_CONTENT: JSON.stringify(StartSnapshotFiles.hash(this.root)),
+        KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
         // What there is to choose from, computed here rather than in the worker as it starts (Creation.catalog); not
         // for a build with fixtures, whose campaigns are its own.
         KYRIE_CATALOG: dirs.length ? 'undefined' : JSON.stringify(await SiteBuild.catalog()) } });

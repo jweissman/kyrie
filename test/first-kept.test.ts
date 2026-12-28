@@ -11,7 +11,7 @@ import { FirstKept, type AheadIndex } from '../web/engine/first-kept';
 // opening told apart and without, the frame kept is the one the page's engine host tells for the same start, byte for
 // byte but for its timing, in a process of its own as the page's worker is (test/support/first-walk). And the first
 // press on that frame, asked of the engine behind its start, is answered as the same press after it is.
-interface Walked { said: string; pressed: string; held: string; order: string[] }
+interface Walked { said: string; under: string; pressed: string; held: string; order: string[] }
 describe('the first frame kept beside a world made ahead', () => {
   let dir = '', index: AheadIndex;
   beforeAll(() => {
@@ -34,8 +34,10 @@ describe('the first frame kept beside a world made ahead', () => {
       expect(r.exitCode).toBe(0);
       const own = JSON.parse(r.stdout.toString().trim().split('\n').at(-1)!) as Walked;
       expect(FirstKept.said(kept!.frame)).toBe(own.said);
+      // And the one it tells asked behind the frame kept, the life's own page never made (OR-13225).
+      expect(own.under).toBe(own.said);
       expect(own.held).toBe(own.pressed);
-      expect(own.order.slice(0, 3)).toEqual(['world', 'creation', 'set-out']);
-      expect(own.order).toHaveLength(4);
+      expect(own.order.slice(0, 2)).toEqual(['world', 'set-out']);
+      expect(own.order).toHaveLength(3);
     }, 120000);
 });

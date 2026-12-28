@@ -999,6 +999,37 @@ Feature: Start-up and loading
     Sources: OR-10400
     When: M22-beta, Instruments
 
+  @OR-13225 @P1 @requirement
+  Scenario: The first press on a kept frame waits for nothing that neither its start nor itself reads
+    Spec: test/small/read-when-idle.test.ts
+    In: the catalog's abilities, found sound as the engine was built
+    Test: are those the build lowered, the same to the letter, and no rule is read for them or for a vocabulary
+    Sources: the coordinator, 28 December: the browser lane's `ahead` answered its first press in 1,432, 1,465, 1,528
+      and 1,562 ms on runners of usual speed, against 1,500, so that a nightly was red about every second night
+    Status: closed (28 Dec, firstpress-1231): between Play and that press the worker had fetched the start, 19 MB, once
+      it had begun and heard which seed; made the life's own page, answered to nobody; read the rules and their parses,
+      which only a world drawn asks; lowered the catalog's 760 abilities and looked each over; written every fact of the
+      world twice and looked up every name in each; and read what falls to a band's fall. The page fetches the start as
+      it names the seed and hands it over (SiteSnapshots.given); a start's facts are written once, apart from its save
+      (KeptFacts), 12.8 MB; the build lowers the abilities (WorkerAbilities); the rest waits until the engine has been
+      asked nothing for two seconds (EngineLull), or until the player reads. The kept frame is still held the same as
+      the engine's own. AHEAD
+    When: M22-beta, Instruments
+
+  Scenario: The start is fetched by the page while its engine's script is read
+    Spec: test/small/kept-start.test.ts
+    In: the start a kept first frame is of
+    Test: is read by the worker from what it was handed, and fetched there only where that did not come
+    Sources: OR-13225
+    When: M22-beta, Instruments
+
+  Scenario: A start's facts are written once and read back once
+    Spec: test/small/start-snapshots.test.ts
+    In: a start made ahead
+    Test: holds each of its facts written once, and read back once, the game kept to the byte
+    Sources: OR-13225
+    When: M22-beta, Instruments
+
   @OR-8385 @P1 @requirement
   Scenario: A life made at creation for a seed made ahead comes into its kept country, never drawn again
     Spec: test/engine-ahead.test.ts

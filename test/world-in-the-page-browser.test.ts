@@ -27,7 +27,7 @@ import kept from './world-in-the-page.json';
 // `ahead`, a world made ahead, 0.42 s on this machine; `start`, a world drawn, 4.2 s): the row's aim is within twice.
 const seed = 'pufopude', runs = 4;
 // catalog: the worker's first answer (its script begun); telling: the set-out's own time in the worker; acting: the
-// first press's, there.
+// first press's, there. Behind a frame kept no life is asked, and its creation is said as -1 (FirstKept.behind).
 interface Run { total: number; answered: number; catalog: number; telling: number; acting: number; world: number;
   creation: number; setOut: number; page: number; title: number }
 // begun: the engine's own phases of the first frame drawn (Frame.timing; none of a kept one).

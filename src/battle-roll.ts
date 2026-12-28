@@ -64,8 +64,28 @@ export class BattleRoll {
     // The catalog's abilities, never changed, are found sound once, not again for every fight (a forecast's trials
     // are a dozen fights: OR-114); a fight's own (what the company carries to use up) are looked at every time.
     if (BattleRoll.sound.get(abilities) === abilities.length) { return; }
+    BattleRoll.sounded(abilities, abilityIds, BattleRoll.built ? BattleRoll.ours() : undefined);
+    if (abilities === Parley.worded(Content.abilities)) { BattleRoll.sound.set(abilities, abilities.length); }
+  }
+  // Whether the catalog's abilities were found sound as this engine was built (whole, asked by SiteBuild.engine, which
+  // builds none where one is not): said by the page's worker alone (WorkerAbilities). Each of some four hundred had
+  // been looked at by the first fight that a page reckons, between Play and the first press answered (OR-13225).
+  static built = false;
+  // Every ability of the catalog looked at, as the first fight of a process looks at them.
+  static whole(): void {
+    const ours = Parley.worded(Content.abilities);
+    BattleRoll.sounded(ours, BattleRoll.ided(ours).abilityIds);
+  }
+  private static mine?: { of: ArenaAbility[]; set: ReadonlySet<ArenaAbility> };
+  private static ours(): ReadonlySet<ArenaAbility> {
+    const of = Parley.worded(Content.abilities);
+    if (BattleRoll.mine?.of !== of) { BattleRoll.mine = { of, set: new Set(of) }; }
+    return BattleRoll.mine.set;
+  }
+  // but: those found sound already, by whoever built this engine.
+  private static sounded(abilities: ArenaAbility[], abilityIds: string[], but?: ReadonlySet<ArenaAbility>): void {
     for (const ability of abilities) {
-      if (BattleRoll.found.has(ability)) { continue; }
+      if (BattleRoll.found.has(ability) || but?.has(ability)) { continue; }
       // A power whose doing is the world's has none of its own, and is never a move here (Battle.usable).
       if (!ability.effects.length && ability.id !== 'wait' && ability.id !== Parley.id && !ability.world) {
         throw new Error(`Empty ability ${ability.id}`);
@@ -77,6 +97,5 @@ export class BattleRoll {
       ability.effects.forEach(effect => Effects.validate(effect, abilityIds));
       if (!ability.effects.some(e => BattleRoll.teaches(e))) { BattleRoll.found.add(ability); }
     }
-    if (abilities === Parley.worded(Content.abilities)) { BattleRoll.sound.set(abilities, abilities.length); }
   }
 }

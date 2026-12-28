@@ -38,9 +38,10 @@ export class World<D extends WorldDefinition = Module> {
   // installation declares (withModule).
   private came: readonly Entity[] = [];
   private static readonly signatures = new WeakMap<WorldDefinition, Signatures>();
-  constructor(readonly module: D, state: WorldState = { relations: [], measures: [] }) {
+  // own: the state's facts handed over, to be this world's as they are and not a copy of each.
+  constructor(readonly module: D, state: WorldState = { relations: [], measures: [] }, own = false) {
     this.byName = new ForkedMap(); this.measuresByName = new ForkedMap();
-    for (const call of state.relations) { this.add(World.key(call), World.copy(call)); }
+    for (const call of state.relations) { this.add(World.key(call), World.taking(call, own)); }
     for (const m of state.measures) { this.put(World.key(m.call), { call: World.copy(m.call), value: m.value }); }
   }
   private static fork<D extends WorldDefinition>(from: World<D>, begun?: object): World<D> {

@@ -479,6 +479,8 @@ unchanged: would a player willingly make a fifth expedition?
   beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
   the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
   of the spell on it. What is left is OR-13226 to OR-13229.
+- **The first press of a new life is answered sooner,** by about a quarter. The page brings the world while its engine is
+  still beginning, and nothing is read before that press that the press does not ask (OR-13225).
 
 ## Next to land
 

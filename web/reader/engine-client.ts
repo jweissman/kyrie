@@ -1,4 +1,4 @@
-import type { Envelope, Message, Request } from '../../src/creation/protocol';
+import type { Envelope, Handed, Message, Request } from '../../src/creation/protocol';
 import { Timings } from './timings';
 import { FlightRecorder } from './flight-recorder';
 import { EngineWatchdog, type Watched } from './engine-watchdog';
@@ -76,6 +76,10 @@ export class EngineClient {
       if (this.worker) { this.worker.postMessage(envelope); } else { this.queued.push(envelope); }
     });
   }
+  // What the page fetched for the engine (KeptStart): sent at once, whatever is held behind a start, which reads it.
+  readonly hand = (handed: Handed): void => {
+    this.worker?.postMessage(handed, handed.bytes ? [handed.bytes] : []);
+  };
   // The clock the worker's times are on: the page's performance.now() plus its timeOrigin is the same instant.
   private static now(): number { return performance.timeOrigin + performance.now(); }
   private started(worker: Worker) {

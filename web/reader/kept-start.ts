@@ -2,28 +2,42 @@ import type { AheadIndex, FirstAnswers } from '../engine/first-kept';
 import { FirstKept } from '../engine/first-kept';
 import { SiteSnapshots } from '../engine/site-snapshots';
 import type { SnapshotStore } from '../../src/session/start-snapshots';
-import type { Frame } from '../../src/creation/protocol';
+import type { Frame, Handed } from '../../src/creation/protocol';
 import { FlightRecorder } from './flight-recorder';
+
+// A store that gives a file's bytes unread too (the site's).
+type Fetched = SnapshotStore & { bytes?(key: string): Promise<ArrayBuffer | undefined> };
 
 // The first frame of a world made ahead, as the page has it (FirstKept, OR-10400): the seed a new life begins in named
 // from the site's own index, before the engine's worker has begun, and the engine's answers for it fetched while the
 // title is up. Only a site built with them, of this very build's content, has any (a page read from a file has none);
 // where there is none for what is asked, the page waits on the engine as it always did.
 export class KeptStart {
-  private static store: SnapshotStore | undefined = SiteSnapshots.open();
+  private static store: Fetched | undefined = SiteSnapshots.open();
   private static index?: Promise<AheadIndex | undefined>;
   private static named?: Promise<string | undefined>;
   private static readonly fetched = new Map<string, Promise<FirstAnswers | undefined>>();
   // Another store (a spec's), nothing of the last one's kept.
-  static from(store: SnapshotStore | undefined): void {
+  static from(store: Fetched | undefined): void {
     this.store = store; this.index = this.named = this.held = undefined; this.fetched.clear();
   }
   // Whether the engine's own first frame, once it came, said what the kept one had (never anything else: a spec's).
   static held?: boolean;
-  // Asked as the page starts, where a new life may be the first thing chosen: the seed named and its frame fetched.
-  static ready(apart: boolean): void {
+  // Asked as the page starts, where a new life may be the first thing chosen: the seed named and its frame fetched, and
+  // its start, for the engine (hand).
+  static ready(apart: boolean, hand: (handed: Handed) => void): void {
     this.named ??= this.pool().then(pool => FirstKept.seed(pool));
-    void this.named.then(seed => { if (seed) { void this.first(seed, apart); } });
+    void this.named.then(seed => { if (seed) { void this.first(seed, apart); void this.start(seed, hand); } });
+  }
+  // The start the engine will be asked for, 13 MB, fetched while its worker's script is still being read, and handed to
+  // it: fetched by the worker, once it had begun and heard which seed, it had been waited for by the first press
+  // (OR-13225).
+  private static async start(seed: string, hand: (handed: Handed) => void): Promise<void> {
+    const { store } = this, given = (await this.read())?.seeds[seed]?.starts[0];
+    if (!given || !store?.bytes) { return; }
+    hand({ given, coming: true });
+    const bytes = await store.bytes(given).catch(() => undefined);
+    hand({ given, ...bytes ? { bytes } : {} });
   }
   // The seed a new life begins in, each named once; none where the site made none ahead (the engine rolls one).
   static async seed(): Promise<string | undefined> {

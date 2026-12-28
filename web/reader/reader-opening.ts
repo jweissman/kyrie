@@ -26,7 +26,7 @@ export class ReaderOpening {
   async boot() {
     const app = this.app, query = app.props.query;
     // Where a new life may be the first thing chosen, its first frame is fetched while the engine begins (KeptStart).
-    if (!FirstChoice.continues(this.kept()) && this.unasked()) { KeptStart.ready(this.apart()); }
+    if (!FirstChoice.continues(this.kept()) && this.unasked()) { KeptStart.ready(this.apart(), app.engine.hand); }
     try {
       const catalog = await app.engine.request<Catalog>({ kind: 'catalog' });
       app.setState({ catalog });
@@ -441,12 +441,12 @@ export class ReaderOpening {
     return !['campaign', 'world', 'terrain', 'people', 'stock', 'origin'].some(k => this.app.props.query.has(k));
   }
   // Set out now on a world whose first frame was told as the site was built (OR-10400): the engine's answers, kept, are
-  // drawn as its own are, and the engine is asked the same behind them. What is pressed meanwhile is asked of it after
-  // (EngineClient.start). Its own frame says the same, and the page stands as it is; should it ever not, the engine's
-  // is drawn.
+  // drawn as its own are, and the engine is asked for the same start behind them. What is pressed meanwhile is asked of
+  // it after (EngineClient.start). Its own frame says the same, and the page stands as it is; should it ever not, the
+  // engine's is drawn.
   private async told(seed: string, first: FirstAnswers) {
     const app = this.app, { setting, creation, frame } = first;
-    const own = app.engine.start(ask => FirstKept.asked({ seed, apart: this.apart() }, ask));
+    const own = app.engine.start(ask => FirstKept.behind({ seed, apart: this.apart() }, ask));
     own.catch(() => undefined);
     this.unmet = creation.unmet;
     app.setState({ campaign: 'world', seed, setting, party: [creation.member], editing: -1, origin: creation.origin,
@@ -455,7 +455,7 @@ export class ReaderOpening {
     if (frame.leaf.prologue) { PrologueStage.standing(); }
     await this.enter(Promise.resolve(frame), 'title', true);
     try {
-      const engine = (await own).frame, same = KeptStart.same(engine, frame);
+      const engine = await own, same = KeptStart.same(engine, frame);
       // The engine's words of its start, sent while the page was in play, are not left to be told under a later act.
       if (app.state.stage && !app.state.pending) { app.setState({ stage: '' }); }
       if (!same && app.state.frame === frame) { app.setState({ frame: engine }); }
