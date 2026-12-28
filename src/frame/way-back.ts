@@ -13,7 +13,9 @@ export class WayBack {
   // up again) has its going among them, and is still the way back.
   static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode): Choice | undefined {
     const id = frame.leaf.glance?.back, exit = id ? frame.screen.exits.find(e => e.id === id) : undefined;
-    if (!exit) { return undefined; }
+    // None from a hand of cards or a riddle sat down to: its moves are the four, and the way out is a page further
+    // (OR-6160: come to the inn from the landing, the way back had stood in the hand's fourth place).
+    if (!exit || (frame.screen.engaged && !frame.screen.warned)) { return undefined; }
     const way = this.going(menu, exit.id);
     return way && { id: this.id, label: `Back to ${Typography.plain(exit.destination.name)}`, tone: 'way',
       command: way.command! };
