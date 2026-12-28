@@ -770,6 +770,12 @@ Feature: Aims and the gold thread
     Test: leads to someone it was only told would come, before other work, and says who and where
     Sources: OR-11544
 
+  Scenario: Somebody told of who is not where they were said to be is looked for there once, and the page leads there no more
+    Spec: test/small/told-and-gone.test.ts
+    In: somebody told of who is not where they were said to be
+    Test: is looked for there once, and not again
+    Sources: OR-12948; DR-510
+
   Scenario: The way to the hands an aim waits on is led from each room on the way out to them
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop

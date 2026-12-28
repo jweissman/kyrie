@@ -298,7 +298,7 @@
     "test/drove-return.test.ts": 41514,
     "test/drowned-stair.test.ts": 16348,
     "test/dun-rierdan.test.ts": 59000,
-    "test/economy-teeth.test.ts": 33000,
+    "test/economy-teeth.test.ts": 69000,
     "test/eelbell.test.ts": 50788,
     "test/effects.test.ts": 757,
     "test/emblems.test.ts": 902,
@@ -2660,8 +2660,8 @@
     "data/adventures/muster/specs": 2632,
     "test/features/world/every-origin-finds-the-deep.pin.test.ts": 51392,
     "test/features/world/gold-to-the-counter.pin.test.ts": 1738,
-    "test/features/world/gold-to-the-deep-coast.pin.test.ts": 457000,
-    "test/features/world/gold-to-the-deep.pin.test.ts": 130000,
+    "test/features/world/gold-to-the-deep-coast.pin.test.ts": 153000,
+    "test/features/world/gold-to-the-deep.pin.test.ts": 189000,
     "test/features/world/openings-in-the-hex.pin.test.ts": 29211,
     "test/features/world/settled-encounters.pin.test.ts": 7056,
     "test/features/world/the-barrow-in-the-dark.pin.test.ts": 33991,
@@ -3147,6 +3147,7 @@
     "test/small/village-hours.test.ts": 4200,
     "test/village-folk.test.ts": 15000,
     "test/small/village-trade.test.ts": 4400,
-    "test/small/village-crypt.test.ts": 8000
+    "test/small/village-crypt.test.ts": 8000,
+    "test/small/told-and-gone.test.ts": 3000
   }
 }
