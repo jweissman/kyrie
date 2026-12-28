@@ -130,10 +130,16 @@ class Source {
   static row(t: string): string {
     return /action: '([^']+)'/.exec(t)?.[1] ?? /data=\{\{ (\w+)/.exec(t)?.[1] ?? '(unnamed)';
   }
-  static async scan(read: (src: string) => string[]): Promise<Record<string, string[]>> {
+  // A file's controls: its buttons written out, and those it draws by the one atom (Pressable, OR-13297), each named
+  // where it stands; the atom's own button is the atom, and names none.
+  static controls(src: string, file: string): string[] {
+    const own = file.endsWith('/pressable.tsx') ? [] : Source.tags(src, '<button');
+    return [...own, ...Source.tags(src, '<Pressable.View')].map(t => Source.button(t));
+  }
+  static async scan(read: (src: string, file: string) => string[]): Promise<Record<string, string[]>> {
     const out: Record<string, string[]> = {};
     for await (const f of new Glob('web/reader/**/*.tsx').scan('.')) {
-      const kinds = read(await Bun.file(f).text());
+      const kinds = read(await Bun.file(f).text(), f);
       if (kinds.length) { out[f] = kinds; }
     }
     return out;
@@ -146,7 +152,7 @@ class Source {
 
 describe('the page\'s own controls', () => {
   it('are the allowed set, by name, file by file', async () => {
-    const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
+    const drawn = await Source.scan(Source.controls);
     expect(Source.sorted(drawn)).toEqual(Source.sorted(Object.fromEntries(Object.entries(allowed)
       .map(([f, ks]) => [f, ks.map(([k]) => k)]))));
     expect(Object.values(allowed).flat().filter(([, w]) => !why[w])).toEqual([]);
@@ -172,7 +178,7 @@ describe('the page\'s own controls', () => {
   // 46 with the character sheet read and not pressed (OR-8545, 28 December): a thing carried chosen in the grid and a
   // rule read in place are rows of the frame's menu (SheetMenu).
   it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 46 now', async () => {
-    const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
+    const drawn = await Source.scan(Source.controls);
     expect(Object.values(drawn).flat().length).toBe(46);
   });
   it('make rows of the one row of no kind not named', async () => {

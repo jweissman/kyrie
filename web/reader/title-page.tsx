@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
@@ -10,7 +11,6 @@ import { BeginMenu } from './begin-menu';
 import { PressGuard } from './press-guard';
 import { OpeningPages, type PageRow } from '../../src/creation/opening-pages';
 import { Embers } from './embers';
-import { Glyphs } from './creation/glyphs';
 import { PageActs } from './page-acts';
 
 type Beat = 'ident' | 'reveal' | 'ready';
@@ -82,10 +82,9 @@ export class TitlePage {
   // A mark of the title's rail (OpeningPages.rail): the engine's row drawn as play's rail draws its book, its emblem in
   // a quiet round, its words said to a pointer and a reader, sending its act. Neutral: it is no opportunity.
   static mark(app: ReaderApp, row: PageRow, item: (way: string) => Record<string, unknown>) {
-    return <button type="button" key={row.id} className="rail-mark title-mark" data-control="title-mark"
+    return <Pressable.View form="mark" key={row.id} className="title-mark" data-control="title-mark"
       data-action={row.id} {...item(row.id)} aria-label={row.said ?? row.label}
-      {...PressGuard.once(PageActs.take(app, row))}>
-      {row.glyph && <Glyphs.View id={row.glyph} className="rail-glyph" />}</button>;
+      glyph={row.glyph} {...PressGuard.once(PageActs.take(app, row))} />;
   }
   static focus(way: string) {
     if (!document.activeElement || document.activeElement === document.body) {

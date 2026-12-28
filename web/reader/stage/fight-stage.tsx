@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CombatScreen } from '../../../src/presentation/screen-types';
 import type { ReaderApp } from '../reader-app';
@@ -318,7 +319,7 @@ export class FightStage {
   // The fight's own book, its log, opened and put away from its head or its end: an instrument like the book's (OR-94's
   // allowed set), which reads what happened and does nothing in the world.
   static LogMark({ log, show, words }: { log: boolean; show: (on: boolean) => void; words: string }) {
-    return <button type="button" className="quiet-word fight-log-toggle" data-action="fight-log" aria-pressed={log}
-      onClick={() => show(!log)}>{words}</button>;
+    return <Pressable.View form="word" className="fight-log-toggle" data-action="fight-log" aria-pressed={log}
+      onClick={() => show(!log)}>{words}</Pressable.View>;
   }
 }

@@ -85,7 +85,7 @@
    faintly about them, and its name beneath; the one considered in the entry's warm light. */
 .observatory.whole { pointer-events: none; }
 .observatory.whole .obs-sign { pointer-events: auto; cursor: pointer; }
-.observatory.whole .obs-name { font-size: 72px; fill: rgba(236, 230, 217, .5); }
+.observatory.whole .obs-name { font-size: 72px; fill: var(--ivory-55); }
 .observatory.whole .obs-sign line { stroke: rgba(214, 222, 240, .5); stroke-width: 7; }
 .observatory.whole .obs-sign .obs-star { opacity: .9; }
 .observatory.whole .obs-sign .obs-star.b1 { opacity: .6; }
@@ -123,8 +123,8 @@
 .observatory.zoomed .obs-sign.lit .obs-figure { stroke: rgba(226, 206, 166, .62); }
 .obs-far circle { opacity: .55; }
 .obs-mid > g > circle:last-child { opacity: .8; }
-.obs-near circle { fill: rgba(236, 230, 217, .55); }
-.obs-arc { fill: none; stroke: rgba(236, 230, 217, .05); stroke-width: 1; }
+.obs-near circle { fill: var(--ivory-55); }
+.obs-arc { fill: none; stroke: var(--ivory-4); stroke-width: 1; }
 /* The sky is panned, not swung: each layer turns the way the ring does by a share of it, the farther the less, so that the
    stars slide past one another as a camera moves through them (the owner, 15 November), in the sky's one drift; and the
    far field drifts of itself, imperceptibly, as a sky does. */
@@ -209,7 +209,7 @@
 }
 .obs-name { fill: rgba(236, 230, 217, 0); font: 600 15px/1 var(--do); letter-spacing: var(--track-label); text-transform: uppercase;
   transition: fill 500ms var(--ease); }
-.obs-sign.lit .obs-name { fill: rgba(236, 230, 217, .78); }
+.obs-sign.lit .obs-name { fill: var(--ivory-78); }
 .composed[data-page="sign"] .ask { width: max-content; max-width: min(90vw, 760px); }
 /* On a phone the sign's question is set as every other step's, not one line wider than the screen (M22's review: the
    question had gone off the page). */
@@ -227,7 +227,7 @@
 /* A card committed at a step whose next hangs on it, while the engine answers (ReaderState.waiting): that row stays
    taken (row.css's [data-taken]), the others quiet, and no press is taken until the answer comes. */
 .composed-rows[data-committed] { pointer-events: none; }
-.composed-rows[data-committed] .composed-row:not([data-taken]) { opacity: .4; transition: opacity 120ms ease; }
+.composed-rows[data-committed] .composed-row:not([data-taken]) { opacity: .4; transition: opacity var(--quick) var(--ease); }
 /* Where the making stands (the engine's stages, OR-2256; its phases, OR-2480; OR-1136's line before it): a rail over the
    question apart from the menu, each phase its name in the label role over a dot for each of its steps, in neutral ink
    and told by weight alone: a fine ring ahead, a dot where done, a larger ivory dot where it stands. Never a short
@@ -276,17 +276,17 @@
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; perspective: 1200px; }
 .creation-cards .card { all: unset; box-sizing: border-box; width: 100%; aspect-ratio: 5 / 7; cursor: pointer;
   display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; align-items: center;
-  padding: 16px 10px 18px; border: 1px solid rgba(236, 230, 217, .18); border-radius: 6px; color: var(--dim);
+  padding: 16px 10px 18px; border: 1px solid var(--ivory-16); border-radius: var(--radius-control); color: var(--dim);
   background: rgba(17, 18, 22, .97);
-  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px rgba(236, 230, 217, .08);
+  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px var(--edge);
   transition: color var(--quick), border-color var(--quick), box-shadow var(--quick); }
 .creation-cards .card .card-glyph { width: 46%; height: auto; max-height: 100%; fill: none; stroke: currentColor;
   stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .creation-cards .card b { margin-top: 10px; font: 500 12px/1.3 var(--do); letter-spacing: var(--track-label);
   text-transform: uppercase; color: var(--ivory); text-align: center; }
 .creation-cards .card span { margin-top: 5px; font: italic 400 13.5px/1.35 var(--told); text-align: center; color: var(--dim); }
-.creation-cards .card:is([data-considered], :focus-visible) { color: var(--ivory); border-color: rgba(236, 230, 217, .5);
-  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px rgba(236, 230, 217, .2); }
+.creation-cards .card:is([data-considered], :focus-visible) { color: var(--ivory); border-color: var(--ivory-55);
+  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px var(--edge-strong); }
 /* Turned over: the card goes edge-on, and its page comes up from the edge (a cut for one who asks for less motion). */
 .creation-cards .card.turning { animation: card-turn 200ms ease-in both; }
 @keyframes card-turn { to { transform: rotateY(90deg); } }
@@ -301,7 +301,7 @@
 .composed .creation-book { position: absolute; left: 10%; top: calc(var(--page-top) + 76px); z-index: 1;
   width: min(40vw, 500px); bottom: calc(var(--safe-b) + 64px); display: flex; flex-direction: column; min-height: 0; }
 :root .composed .creation-book .book-page.book-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
-  padding: 0; border-radius: 2px; }
+  padding: 0; border-radius: var(--radius); }
 .creation-book .book-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 18px clamp(20px, 2.6vw, 36px) 14px; scrollbar-width: thin; }
 .creation-book .book-running { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 6px;
@@ -365,17 +365,17 @@
 .composed .creation-entry .entry-take { margin-top: 14px; }
 @media (orientation: portrait), (max-width: 899px) {
   .composed .composed-rows > .creation-entry { display: block; margin-top: 10px; padding-top: 12px;
-    border-top: 1px solid rgba(236, 230, 217, .12); }
+    border-top: 1px solid var(--edge); }
 }
 .creation-cards .card[data-press="hold"] { position: relative; overflow: hidden; }
 .creation-cards .card[data-press="hold"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
-  pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 160ms var(--ease);
-  background: rgba(236, 230, 217, .1); border-bottom: 2px solid rgba(236, 230, 217, .85); }
+  pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform var(--quick) var(--ease);
+  background: var(--edge); border-bottom: 2px solid var(--ivory-90); }
 .creation-cards .card[data-press="hold"][data-holding]::after { transform: scaleY(1); transition: transform var(--hold, 650ms) linear; }
 .creation-cards .card[data-press="hold"][data-committed]::after { transform: scaleY(1); transition: none; }
 .obs-sign .obs-hold { fill: none; stroke: var(--accent, #d9b46a); stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: 1;
   opacity: 0; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center;
-  transition: stroke-dashoffset 160ms var(--ease), opacity 160ms var(--ease); pointer-events: none; }
+  transition: stroke-dashoffset var(--quick) var(--ease), opacity var(--quick) var(--ease); pointer-events: none; }
 .obs-sign[data-holding] .obs-hold { opacity: .9; stroke-dashoffset: 0; transition: stroke-dashoffset var(--hold, 650ms) linear; }
 .obs-sign[data-committed] .obs-hold { opacity: .9; stroke-dashoffset: 0; transition: none; }
 @media (max-aspect-ratio: 5/6) { .obs-sign .obs-hold { stroke-width: 12; } }
@@ -433,7 +433,7 @@
 .creation-book .book-pages > .book-leaf.book-out { justify-content: center; }
 .creation-book .book-leaf.after { order: 2; }
 .creation-book .book-leaf { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: 3px; font: 500 12px/1.2 var(--do);
+  min-height: 36px; padding: 4px 8px; cursor: pointer; border-radius: var(--radius-mark); font: 500 12px/1.2 var(--do);
   letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
 .creation-book .book-leaf:is(:hover, :focus-visible) { background: var(--choice-ground-hot); }
 .creation-book .book-leaf .leaf-glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
@@ -448,8 +448,8 @@
 /* On a phone the sky is an instrument set in the page (OR-1976): a window under the question on the top of the turning
    ring, the signs overhead large in it, turned by a finger drawn across it and turning to the sign the rows are on. */
 .composed .sky-window { position: relative; z-index: 1; height: clamp(150px, 22vh, 200px);
-  margin: 2px var(--safe-r) 12px var(--safe-l); border-radius: 10px; overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14); }
+  margin: 2px var(--safe-r) 12px var(--safe-l); border-radius: var(--radius-row); overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--ivory-16); }
 .composed .sky-window .observatory.inset { position: absolute; inset: 0; }
 /* And it stays in view while the rows are read (OR-7181: a row tapped low on the list scrolled its entry into view, and
    the window with the sign the rows had turned it to went above the screen, 200 to 570 px): held at the top of the
@@ -457,7 +457,7 @@
 @media (max-width: 760px) {
   /* Held under the step's own top margin (64 px, where the game's mark stands): the ground the window's shadow lays
      there covers the rows gone up under it, so that none shows cut above the window. */
-  .composed .sky-window { position: sticky; top: 0; box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .14),
+  .composed .sky-window { position: sticky; top: 0; box-shadow: inset 0 0 0 1px var(--ivory-16),
     0 0 0 12px #07080c, 0 -52px 0 12px #07080c; }
   .composed:has(.sky-window) .composed-step { scroll-padding-top: calc(clamp(150px, 22vh, 200px) + 24px); }
   /* The question over that ground while it stands above the window (it scrolls away; the rows go under). */
@@ -495,18 +495,18 @@
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .draw-spread > li { min-width: 0; }
 .draw-card { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; flex-direction: column;
-  gap: 10px; padding: 10px 10px 14px; border: 1px solid rgba(236, 230, 217, .2); border-radius: 6px; color: var(--ivory);
+  gap: 10px; padding: 10px 10px 14px; border: 1px solid var(--edge-strong); border-radius: var(--radius-control); color: var(--ivory);
   background: rgba(17, 18, 22, .97);
-  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px rgba(236, 230, 217, .08);
+  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px var(--edge);
   transition: border-color var(--quick), box-shadow var(--quick); position: relative; overflow: hidden; }
-.draw-card:is([data-considered], :focus-visible) { border-color: rgba(236, 230, 217, .6);
-  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px rgba(236, 230, 217, .24); }
-.draw-card[aria-current] { border-color: rgba(236, 230, 217, .85); }
-.draw-card .draw-back, .draw-card .draw-picture { display: block; width: 100%; aspect-ratio: 16 / 25; border-radius: 3px; }
-.draw-card .draw-back { display: grid; place-items: center; border: 1px solid rgba(236, 230, 217, .22);
+.draw-card:is([data-considered], :focus-visible) { border-color: var(--touch);
+  box-shadow: inset 0 0 0 5px rgba(8, 9, 12, .7), inset 0 0 0 6px var(--edge-strong); }
+.draw-card[aria-current] { border-color: var(--ivory-90); }
+.draw-card .draw-back, .draw-card .draw-picture { display: block; width: 100%; aspect-ratio: 16 / 25; border-radius: var(--radius-mark); }
+.draw-card .draw-back { display: grid; place-items: center; border: 1px solid var(--edge-strong);
   background: repeating-linear-gradient(45deg, rgba(236, 230, 217, .13) 0 1px, transparent 1px 12px),
     repeating-linear-gradient(-45deg, rgba(236, 230, 217, .13) 0 1px, transparent 1px 12px), rgb(12, 13, 16); }
-.draw-card .draw-back i { width: 28%; aspect-ratio: 1; border: 1px solid rgba(236, 230, 217, .45); transform: rotate(45deg);
+.draw-card .draw-back i { width: 28%; aspect-ratio: 1; border: 1px solid var(--ivory-55); transform: rotate(45deg);
   background: rgb(12, 13, 16); }
 /* The face a card (CardFace, foundations.css): of a card's proportions wherever the room for it is squarer, narrower
    and centred within it, the back the same, so that a card turned over keeps its size. */
@@ -521,8 +521,8 @@
   color: var(--ivory); }
 .draw-card .draw-lines dd { margin: 0; font: 400 15px/1.4 var(--told); color: var(--ivory); text-wrap: pretty; }
 .draw-card[data-press="hold"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
-  pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform 160ms var(--ease);
-  background: rgba(236, 230, 217, .1); border-bottom: 2px solid rgba(236, 230, 217, .85); }
+  pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; transition: transform var(--quick) var(--ease);
+  background: var(--edge); border-bottom: 2px solid var(--ivory-90); }
 .draw-card[data-press="hold"][data-holding]::after { transform: scaleY(1); transition: transform var(--hold, 650ms) linear; }
 .draw-card[data-press="hold"][data-committed]::after { transform: scaleY(1); transition: none; }
 @media (max-height: 860px) and (min-width: 900px) {
@@ -586,7 +586,7 @@
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   --a: calc(var(--at) + var(--wheel-turn)); --d: calc(.5 + .5 * cos(var(--a)));
   transform: translate(calc(sin(var(--a)) * var(--rx)), calc(cos(var(--a)) * var(--ry))) scale(calc(.4 + .6 * var(--d)));
-  opacity: calc(.26 + .74 * var(--d) * var(--d)); transition: opacity 160ms var(--ease); }
+  opacity: calc(.26 + .74 * var(--d) * var(--d)); transition: opacity var(--quick) var(--ease); }
 .wheel-emblem img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none;
   -webkit-user-drag: none; filter: brightness(1.45) saturate(.85); }
 /* An emblem with no painting of its own (CallingWheel.Face): its figure, at the emblem's size; or its line glyph, in
@@ -599,7 +599,7 @@
 .wheel-emblem[data-considered]:not([data-front]) { opacity: calc(.62 + .38 * var(--d)); }
 /* Held, a line fills under it in ink (the press's own fill, --hold), as under a row's mark. */
 .wheel-emblem[data-press="hold"]::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: -2px; height: 2px;
-  background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 160ms var(--ease); }
+  background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--quick) var(--ease); }
 .wheel-emblem[data-press="hold"][data-holding]::after { transform: scaleX(1); transition: transform var(--hold, 650ms) linear; }
 .wheel-emblem[data-press="hold"][data-committed]::after { transform: scaleX(1); transition: none; }
 /* The name under the front emblem fades in slowly once the wheel has come round (a new name each turn: it is keyed by
@@ -649,12 +649,12 @@
    pressed deepen in the same night's ink; the words the page's ivory. */
 .composed[data-page="sign"] { --sign-night: #0B0E18; --sign-night-lit: #182033; --sign-night-press: #222B42; }
 :root .composed[data-page="sign"] .choice-row.choice-row:not(.shut, [disabled], [aria-disabled="true"]) {
-  background-color: var(--sign-night); box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .16); }
+  background-color: var(--sign-night); box-shadow: inset 0 0 0 1px var(--ivory-16); }
 :root .composed[data-page="sign"] .choice-row.choice-row:is(.sel, :focus-visible, [data-considered]):not(.shut, [disabled]) {
-  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1px rgba(236, 230, 217, .32); }
+  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1px var(--ivory-35); }
 :root .composed[data-page="sign"] .choice-row.choice-row:is(:active, [data-taken]):not(.shut, [disabled]) {
   background-color: var(--sign-night-press); }
 :root .composed[data-page="sign"] .creation-entry { box-sizing: border-box; padding: 12px 14px;
-  background: var(--sign-night); border: 1px solid rgba(236, 230, 217, .16); border-radius: var(--choice-radius); }
+  background: var(--sign-night); border: 1px solid var(--ivory-16); border-radius: var(--radius-row); }
 :root .composed[data-page="sign"] .choice-row.choice-row[aria-current="true"]:not(.shut, [disabled]) {
-  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1.5px rgba(236, 230, 217, .6); }
+  background-color: var(--sign-night-lit); box-shadow: inset 0 0 0 1.5px var(--touch); }

@@ -115,6 +115,26 @@ describe('the design system, held by the stylesheets', () => {
       .flatMap(d => d.value.replace(/url\([^)]*\)/g, '').match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/gi) ?? []);
     expect(written.length).toBeLessThanOrEqual(COLOURS_WRITTEN);
   });
+  // Shape, the dark about a word, and the keys' ring, each a short scale of the foundations' (DR-514; the census had
+  // found twenty corners, twenty text shadows and eight rings). A corner is square, round, inherited or a step of the
+  // scale; a shadow under a word is none, a halo, or one of the few kept by name below; a ring is the one ring.
+  it('writes no corner of its own: every radius is square, round or a step of the scale', () => {
+    // (Or a step less a hairline: a leaf set inside a face, its corner the face's within its edge.)
+    const step = /^(0|50%|inherit|var\(--radius(-\w+)?\)( (0|var\(--radius\)))*|calc\(var\(--radius-row\) - 1px\))$/;
+    const own = declared.filter(d => d.name === 'border-radius' && !step.test(d.value.trim()));
+    expect(own.map(d => d.value)).toEqual([]);
+  });
+  it('sets the dark about a word by a halo, and writes out no more than the shadows kept', () => {
+    const halo = /^(none|var\(--halo(-wide|-soft)?\))$/;
+    const own = declared.filter(d => d.name === 'text-shadow' && !halo.test(d.value.trim()));
+    expect(own.length).toBeLessThanOrEqual(SHADOWS_WRITTEN);
+  });
+  it('rings where the keys stand with the one ring', () => {
+    const rings = rules.filter(r => /:focus-visible/.test(r.selector) && !/:hover/.test(r.selector))
+      .flatMap(r => [...r.body.matchAll(/(?:^|[;\s])outline\s*:\s*([^;]+)/g)].map(m => m[1]!.trim()))
+      .filter(v => v !== 'none' && v !== '0');
+    expect([...new Set(rings)]).toEqual(['var(--focus)']);
+  });
   it('keeps the widths a page turns at from growing', () => {
     expect(Sheets.turns().size).toBeLessThanOrEqual(TURNS);
   });
@@ -156,4 +176,6 @@ describe('the design system, held by the stylesheets', () => {
 const LOOK_FONT_LITERALS = 5;
 // The declarations that set a word's face or size by hand, the colours written out and the widths the media queries
 // turn at, as the census of 28 December counted them.
-const FONTS_BY_HAND = 608, COLOURS_WRITTEN = 478, TURNS = 26;
+const FONTS_BY_HAND = 608, COLOURS_WRITTEN = 346, TURNS = 26;
+// The shadows under a word still written out: the place's name ringed in the ground, and a title's pale light.
+const SHADOWS_WRITTEN = 2;

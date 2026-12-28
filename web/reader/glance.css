@@ -112,7 +112,7 @@ ol.led > li.focus-said, .unfolded-group > .focus-said { margin: 6px 0 10px; font
 @media (max-width: 699px) { .corner-keys .corner .corner-label { display: none; } .corner-keys .corner { padding: 0 11px; } }
 
 /* A sheet raised over the glance. */
-.glance-page .shade { position: absolute; inset: 0; z-index: 5; background: rgba(0, 0, 0, .55);
+.glance-page .shade { position: absolute; inset: 0; z-index: 5; background: var(--black-55);
   animation: shade-in var(--settle) var(--ease) both; }
 @keyframes shade-in { from { opacity: 0; } }
 .drawer { position: absolute; z-index: 6; top: 0; right: 0; bottom: 0; width: min(38rem, 100%); display: flex; flex-direction: column;
@@ -133,7 +133,7 @@ ol.led > li.focus-said, .unfolded-group > .focus-said { margin: 6px 0 10px; font
 .drawer .aim .label { display: block; margin-bottom: 6px; }
 @media (max-width: 699px), (orientation: portrait) {
   .drawer { top: auto; left: 0; width: auto; max-height: 86%; border-left: 0; border-top: 1px solid var(--accent-line);
-    box-shadow: 0 -20px 60px rgba(0, 0, 0, .6); animation-name: drawer-up; }
+    box-shadow: 0 -20px 60px var(--black-55); animation-name: drawer-up; }
   @keyframes drawer-up { from { transform: translateY(24px); opacity: 0; } }
 }
 @media (max-width: 699px) {
@@ -196,7 +196,7 @@ ol.led > li.focus-said, .unfolded-group > .focus-said { margin: 6px 0 10px; font
 @media (max-width: 899px), (orientation: portrait) {
   .glance { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(84px, 1fr) auto; }
   .glance > .do-col { max-height: calc(var(--frame-h) * .6); border-left: 0; border-top: 1px solid var(--accent-line);
-    box-shadow: 0 -18px 40px rgba(0, 0, 0, .45); }
+    box-shadow: 0 -18px 40px var(--black-55); }
   .glance > .told-col { padding-bottom: 18px; }
 }
 /* Several aims at once, one note: a line each, the follow beside it, small (PD-11). */

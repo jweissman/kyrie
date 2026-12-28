@@ -87,7 +87,7 @@
 :root [data-sheet="pack"] .kit { border: 0; }
 [data-sheet="pack"] .sheet-menu > ol { padding-top: 8px; border-top: 1px solid var(--edge); }
 :root [data-sheet="pack"] .gear-choice { appearance: none; position: relative; display: grid; align-self: stretch;
-  width: 100%; height: 100%; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: 2px;
+  width: 100%; height: 100%; box-sizing: border-box; padding: 0; margin: 0; border: 0; border-radius: var(--radius);
   color: var(--ink); background: var(--raised); text-align: left; cursor: pointer; }
 :root [data-sheet="pack"] .gear-choice::before, :root [data-sheet="pack"] .gear-choice::after { display: none; }
 :root [data-sheet="pack"] .gear-choice:is(.sel, :hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }

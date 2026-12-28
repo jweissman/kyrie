@@ -1,3 +1,4 @@
+import { Pressable } from '../reader/pressable';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Frame } from '../../src/creation/protocol';
 import type { Aspect } from '../../src/presentation/glance-types';
@@ -125,7 +126,14 @@ export class Elements {
       about: 'A calling\'s small figure as the engine names it, in the ink it is given, at icon scale: 32 and 64 pixels, '
         + 'never larger than its cell.',
       draw: { mono: r => Elements.figures(r) },
-      apart: { spec: 'The Spectrum draws no figure: the calling is its name.' } }];
+      apart: { spec: 'The Spectrum draws no figure: the calling is its name.' } },
+    { id: 'pressable', kind: 'element', tier: 'atom', title: 'What is pressed and is no row', height: 150,
+      variants: [{ id: 'rest', title: 'At rest' }, { id: 'pressed', title: 'Pressed' }, { id: 'shut', title: 'Shut' }],
+      about: 'A rail\'s round mark and a quiet word, each drawn by the one atom (Pressable): the mark a glyph in a '
+        + 'circle of 44 pixels, lit where it is pressed or open; the word in the meta type, gold under the hand. The '
+        + 'Spectrum\'s marks are its own: a cell of the machine\'s graphics, or a word in its capitals.',
+      draw: { mono: (_, { variant }) => Elements.pressed(variant ?? 'rest'),
+        spec: (_, { variant }) => Elements.zxPressed(variant ?? 'rest') } }];
   static diamond(r: LookbookRowSet, variant: string): ReactNode {
     const app = Elements.app(Elements.railed(r.frames.scene, Elements.diamonds[variant] ?? []));
     return <Elements.Mono><div className="scene-rail lookbook-rail"><Folded.Mark app={app} open={false} /></div>
@@ -135,6 +143,18 @@ export class Elements {
     const app = LookbookApp.of({ frame: Elements.railed(r.frames.scene, Elements.diamonds[variant] ?? []) }, 'spec');
     return <ZxScreen.View parts={{ kind: 'page', id: `diamond:${variant}`, lines: [], rows: [],
       diamond: ZxPlay.head(app, app.state.frame!).diamond }} />;
+  }
+  static pressed(variant: string): ReactNode {
+    const state = { pressed: { 'aria-pressed': true, className: 'pressed' }, shut: { disabled: true } }[variant] ?? {};
+    return <Elements.Mono><div className="scene-rail lookbook-rail"><Pressable.View form="mark" glyph="someone"
+      aria-label="Someone here" {...state} /></div>
+    <Pressable.View form="word" {...state}>What has happened</Pressable.View></Elements.Mono>;
+  }
+  // The Spectrum's own, which no atom of the painted page draws: a mark a cell of its graphics, and a mark of words.
+  static zxPressed(variant: string): ReactNode {
+    const rail = [{ id: 'the_book', glyph: 'the_book', label: 'The book', on: variant === 'pressed', go: Elements.still },
+      { id: 'options', label: 'Options', go: Elements.still }];
+    return <ZxScreen.View parts={{ kind: 'page', id: `pressable:${variant}`, lines: [], rows: [], rail }} />;
   }
   static placeMark(frame: Frame): ReactNode {
     return <Elements.Mono><Stage.When frame={frame} app={Elements.app(frame)} /></Elements.Mono>;

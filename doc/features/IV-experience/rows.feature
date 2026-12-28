@@ -668,9 +668,32 @@ Feature: Rows, lenses and the frame
     Status: open (28 Dec): acceptance: one atom draws every pressable that is no row, in three forms and no more (a
       mark, a word, a way on), each a specimen of the lookbook's atoms in every state; the count of buttons written
       out (test/small/buttons-written.test.ts, 46) at the atom's own and the row's
+    Note: the atom is Pressable (web/reader/pressable.tsx, DR-514), in two forms, a mark and a quiet word; eight
+      are drawn by it and 39 are written out, in 27 files (OR-13309)
     How: the atom from the rail's mark and the quiet word as they are drawn today, pixel for pixel; a file at a
       time, the count lowered with each
     When: M22-beta, Game
+
+  @OR-13308 @P2
+  Scenario: draws the foundations' scales from the page's own tokens, each defined in the foundations
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: draws the foundations' scales from the page's own tokens, each defined in the foundations
+    Sources: OR-13308 (the owner, 28 December: "if you identify things that _aren't_ in the design system, you could
+      try to migrate them in"; DR-514, asks/2026-12-28-design-system-polish.md)
+    Status: closed (28 Dec): the lookbook's first rung shows the corners, the ink's ladder and the shade's, the three
+      halos, the ring and the two times, each swatch reading its token and none a value of the lookbook's
+
+  @OR-13309 @P2
+  Scenario: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
+    Spec: test/small/buttons-written.test.ts
+    In: the buttons of the page
+    Test: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
+    Sources: OR-13309 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button"; DR-514; the first of OR-13297's forms)
+    Status: closed (28 Dec): Pressable draws the title's marks, the making's edge marks, the scene rail's three and the
+      folded lenses' diamond, and the two quiet words that are pressed; a specimen of the lookbook's atoms in three
+      states; no button of the painted page bears rail-mark or quiet-word by hand
 
   @OR-13298 @P2
   Scenario: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
@@ -1978,6 +2001,47 @@ Feature: Rows, lenses and the frame
       differ in the embers alone, which drift (0.14% to 0.42% of their pixels). No name kept as an alias: nothing
       outside the sheets read one
 
+  @OR-13305 @P2
+  Scenario: writes no corner of its own: every radius is square, round or a step of the scale
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: writes no corner of its own: every radius is square, round or a step of the scale
+    Sources: OR-13305 (the owner, 28 December: "go through the design system as a whole and find ways to add polish
+      broadly"; DR-514, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: 87 corners in 20
+      values)
+    Status: closed (28 Dec): six steps in the foundations (--radius, -mark, -control, -row, -panel, -pill); every
+      corner of the page's sheets is one of them, square or round, and a leaf set inside a face a step less a hairline
+
+  @OR-13306 @P2
+  Scenario: sets the dark about a word by a halo, and writes out no more than the shadows kept
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: sets the dark about a word by a halo, and writes out no more than the shadows kept
+    Sources: OR-13306 (DR-514, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: twenty text
+      shadows each saying "legible over a painting" in different numbers)
+    Status: closed (28 Dec): three halos in the foundations (--halo, --halo-wide, --halo-soft); every text shadow is
+      one of them or none, but two outlines of four shadows, counted
+
+  @OR-13307 @P2
+  Scenario: rings where the keys stand with the one ring
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: rings where the keys stand with the one ring
+    Sources: OR-13307 (DR-514, asks/2026-12-28-design-system-polish.md)
+    Status: closed (28 Dec): an outline drawn at :focus-visible is the foundations' (--focus, at --focus-gap or the
+      place's own inset), on the page, the aside, the book's board, a fight's card and the resting rail
+
+  @OR-13310 @P3 @requirement
+  Scenario: A lifted thing's shadow and a thing's layer are steps of a scale
+    Wanted: box shadows are written 106 times in 65 values with five by a token, and z-index 113 times in 17 values
+      to 2147483000 with none | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md,
+      §5); left by DR-514, which gave corners, halos, the ring and ink their scales
+    Status: open (28 Dec): acceptance: a short scale of lifts and one of layers in the foundations, the sheets snapped
+      to them, and a spec that refuses a value outside each (test/design-constraints.test.ts)
+    How: as the corners were (DR-514): count, name the steps from what is drawn most, snap, look at the contact sheet;
+      the two drawers' cast shadows are pinned by test/small/no-flash and move with that spec
+    When: M22-beta, Instruments
+
   @OR-13289 @P3 @requirement
   Scenario: A word is set by its role, never by hand
     Wanted: 57 declarations set a word by a role token and 608 by hand; the ten core pages draw 59 text styles in 26
@@ -2009,6 +2073,8 @@ Feature: Rows, lenses and the frame
       foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
     Status: open (28 Dec): acceptance: the colours written out (test/design-constraints.test.ts) under 150; a ladder
       of named steps for ivory and for black; the inks read by role names that the books' paper binds
+    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-514: ivory at ten named
+      strengths, black at three) and 106 alphas name a step; gradients' stops and the grounds' near-blacks are next
     How: after OR-13288; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
     When: M22-beta, Instruments
 

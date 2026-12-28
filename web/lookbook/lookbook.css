@@ -208,3 +208,17 @@ html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
     justify-self: end; margin-left: 0; margin-right: var(--menu-edge); }
   :root[data-sides="exchanged"] .fight .turn > .worn-said { left: 0; right: var(--menu-edge); }
 }
+/* The foundations' short scales (Scales): a row to a scale, a chip to a step, each drawn from the page's own token. */
+.lb-scales { display: grid; gap: var(--s4); }
+.lb-scale > h4 { margin: 0 0 var(--s2); font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--dim); }
+.lb-scale > div { display: flex; flex-wrap: wrap; gap: var(--s4); padding: var(--s3); border-radius: var(--radius-control); }
+.lb-scale.over > div { background: var(--faint); }
+.lb-chip { margin: 0; display: grid; gap: var(--s1); justify-items: start; }
+.lb-chip > span { display: grid; place-items: center; width: 56px; height: 40px; }
+.lb-chip.wide > span { width: 150px; }
+.lb-chip figcaption { font: var(--type-aside); color: var(--dim); }
+.lb-scale.over .lb-chip figcaption code { color: var(--ground); }
+.lb-time { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--ivory); transform: translateX(-52px);
+  transition: transform var(--quick) var(--ease); }
+.lb-chip:hover .lb-time { transform: translateX(52px); }
+

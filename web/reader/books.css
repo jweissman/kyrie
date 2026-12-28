@@ -82,7 +82,7 @@
 [data-books].book-page .rows > li { position: relative; }
 [data-books].book-page .book-peek { visibility: hidden; position: absolute; z-index: 3; left: 0; right: 0; top: calc(100% + 4px);
   margin: 0; padding: 10px 14px; background: #E2D3B4; color: var(--ink); border: 1px solid var(--edge-strong);
-  border-radius: 3px; box-shadow: 0 6px 18px rgba(60, 40, 20, .2); font: 400 var(--fs-caption)/1.45 var(--told);
+  border-radius: var(--radius-mark); box-shadow: 0 6px 18px rgba(60, 40, 20, .2); font: 400 var(--fs-caption)/1.45 var(--told);
   pointer-events: none; }
 @media (hover: hover) { [data-books].book-page .rows > li:hover > .book-peek { visibility: visible; } }
 [data-books].book-page .rows > li:has(:focus-visible) > .book-peek { visibility: visible; }

@@ -3560,3 +3560,32 @@ look much more like stars" (asks/2026-12-28-the-star-passage.md).
 
 A call that can be taken back: points and not a drawn glow, since the glow was the thing the owner had removed.
 
+### DR-514 · Short scales for shape, ink, shade, the dark about a word, the ring and time; one pressable · 2026-12-28 · active
+
+The owner: "go through the design system as a whole and find ways to add polish broadly; and also if you identify
+things that _aren't_ in the design system, you could try to migrate them in. Try to make sure everything gets a
+slight touchup" (asks/2026-12-28-design-system-polish.md).
+
+- **Corners** (foundations.css): square (`--radius`), then `--radius-mark` 3, `--radius-control` 6, `--radius-row` 10,
+  `--radius-panel` 14 and `--radius-pill`; round is 50%. Twenty values became these; a sheet writes no corner of its
+  own (test/design-constraints.test.ts).
+- **Ink and shade:** ivory at named strengths (`--ivory-4`, `--edge`, `--ivory-16`, `--edge-strong`, `--ivory-35`,
+  `--ivory-55`, `--touch`, `--ivory-78`, `--ivory-90`, `--ivory`) and black at three (`--black-35`, `--black-55`,
+  `--black-75`). 106 alphas written by hand name a step; a word's colour was never moved to a weaker one. Gradients
+  keep their own stops. The colours written out fell from 478 to 346 (OR-13291 stays open: its acceptance is 150).
+- **The dark about a word** over a painting: `--halo`, `--halo-wide`, `--halo-soft`; twenty text shadows became
+  these three, and two outlines of four shadows are kept and counted.
+- **The ring:** where the keys stand is `outline: var(--focus)` at `--focus-gap`, one ring in the accent, on every
+  page that had drawn its own.
+- **Time:** a transition of 60 to 170 ms is `--quick`, and an easing keyword on one is `--ease`. Longer movements
+  (a sky's drift, a card's turn, a page's arrival) keep their own times; they are choreography, each pinned by a spec.
+- **One pressable** (web/reader/pressable.tsx, `Pressable`): the button that is no row, in two forms so far, a rail's
+  mark and a quiet word. Eight of the 46 written out are drawn by it; the count is 39 (test/small/buttons-written).
+  The page's allowed controls (test/small/page-controls) read its uses where they stand, by name, as before.
+- **The lookbook** shows the scales on its first rung, each swatch drawn from the page's token (web/lookbook/scales.tsx),
+  and the pressable among its atoms.
+
+Calls that can be taken back: the nearest step took each value, so some corners moved a pixel or two (a 7 px or 8 px
+control is 6, a 9 px row is 10) and some faint washes by a hundredth; three values pinned by specs were left as
+written (two drawers' cast shadows and the sky's cross-fade). Box shadows and layers have no scale yet (OR-13310).
+

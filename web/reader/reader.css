@@ -22,9 +22,9 @@ button { cursor: pointer; }
 a { color: inherit; }
 p { margin: 0 0 .7em; text-wrap: pretty; hyphens: auto; }
 ::selection { background: var(--accent-glow); color: var(--ivory); }
-kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--edge-strong); border-radius: 2px; padding: 2px 5px;
+kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--edge-strong); border-radius: var(--radius); padding: 2px 5px;
   margin-left: 8px; vertical-align: 1px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); }
 .label { font: 500 11px/1.2 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 * { scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
@@ -37,7 +37,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .act { all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: inline-flex; align-items: center;
   flex-wrap: wrap; gap: 2px 10px; min-height: 44px; padding: 9px 16px 9px 34px; font: 500 15.5px/1.3 var(--do);
   color: var(--ivory); background: linear-gradient(90deg, var(--touch-glow), transparent 75%) no-repeat 0 0 / 0% 100%,
-  var(--raised); border: 1px solid var(--edge); border-radius: 2px; -webkit-tap-highlight-color: transparent;
+  var(--raised); border: 1px solid var(--edge); border-radius: var(--radius); -webkit-tap-highlight-color: transparent;
   user-select: none; transition: background-size var(--settle) var(--ease), border-color var(--quick), color var(--quick); }
 .act::before { content: ''; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
   border: 1.5px solid var(--dim); transform: rotate(45deg); transition: background var(--quick), border-color var(--quick),
@@ -102,7 +102,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .journal .aims .aim-pick { all: unset; flex: 1 1 auto; min-width: 0; cursor: pointer; }
 .journal .aims .aim-card.aim-card[data-considered] { background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent);
   border-color: color-mix(in oklab, var(--ivory) 30%, transparent); }
-.journal .aims .aim-card:has(.aim-pick:focus-visible) { outline: 1px solid color-mix(in oklab, var(--ivory) 50%, transparent); }
+.journal .aims .aim-card:has(.aim-pick:focus-visible) { outline: var(--focus); }
 /* The rest of what the company could take up, under the aim it follows, smaller and in sight (Mission 20). */
 .book-page:has(.journal) { max-width: 62rem; }
 .journal .aims-more h3 { margin-top: 22px; }
@@ -177,8 +177,8 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 /* The marks, under the keys: each the row's own short line in its tone. */
 .help dl.marks { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--edge); }
-.help .mark-swatch { display: inline-block; width: 3px; height: 16px; border-radius: 2px; vertical-align: middle; }
-.help .mark-swatch.neutral { background: rgba(236, 230, 217, .32); }
+.help .mark-swatch { display: inline-block; width: 3px; height: 16px; border-radius: var(--radius); vertical-align: middle; }
+.help .mark-swatch.neutral { background: var(--ivory-35); }
 .help .mark-icon { width: 16px; height: 16px; vertical-align: middle; color: var(--ivory); fill: currentColor; }
 .help div { display: contents; }
 .help dt kbd { font: 500 13px var(--do); color: var(--ink); margin: 0; }

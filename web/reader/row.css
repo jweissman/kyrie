@@ -162,7 +162,7 @@
   mask: linear-gradient(to right, #000 calc(var(--fill) - 12%), transparent var(--fill));
   background: linear-gradient(to right, color-mix(in oklab, var(--accent, #d9b46a) 30%, transparent),
     color-mix(in oklab, var(--accent, #d9b46a) 16%, transparent));
-  transition: --fill 160ms var(--ease); }
+  transition: --fill var(--quick) var(--ease); }
 :root .choice-row.choice-row[data-press="hold"][data-holding]::after { --fill: 112%;
   transition: --fill var(--hold, 650ms) linear; }
 @media (prefers-reduced-motion: reduce) {

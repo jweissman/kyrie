@@ -37,7 +37,12 @@ and none is defined that nothing reads (`test/design-constraints.test.ts` holds 
 | Type, the pages' | `--type-heading` `--type-ask` `--type-prose` `--type-body` `--type-lead` `--type-control` `--type-note` `--type-kicker` | a page's heading; its question; prose over a painting; the body; a chosen thing's sentence; a control; a note; the small capitals |
 | Tracking | `--track-kicker` `--track-control` `--track-label` | capitals' letter-spacing |
 | Space | `--s1` … `--s6` | the 4 px grid: 4, 8, 12, 16, 24, 32 |
-| Surfaces | `--panel-ground` `--panel-edge` `--panel-radius` `--panel-shadow` `--panel-blur` `--choice-ground` `--choice-edge` (each with `-hot`) `--choice-radius` `--choice-h` `--radius` | one panel over a painting; one choice row; a key's corner |
+| Surfaces | `--panel-ground` `--panel-edge` `--panel-shadow` `--panel-blur` `--choice-ground` `--choice-edge` (each with `-hot`) `--choice-h` | one panel over a painting; one choice row; a key's corner |
+| Corners | `--radius` `--radius-mark` `--radius-control` `--radius-row` `--radius-panel` `--radius-pill` | square; a mark, 3; a control, 6; a row, 10; a panel, 14; a pill. Round is 50%. A sheet writes no other (DR-514) |
+| Ink's ladder | `--ivory-4` `--edge` `--ivory-16` `--edge-strong` `--ivory-35` `--ivory-55` `--touch` `--ivory-78` `--ivory-90` `--ivory` | ivory by strength: a wash, an edge, a firmer one, a strong one, then the strengths marks and words are set at |
+| Shade | `--black-35` `--black-55` `--black-75` | black under a lifted thing and over a painting |
+| Halo | `--halo` `--halo-wide` `--halo-soft` | the dark about a word over a painting: close, close and wide, soft |
+| Ring | `--focus` `--focus-gap` | where the keys stand: one ring in the accent |
 | Depth | `--shadow-lift` `--shadow-stage` `--glow-chosen` `--glow-go` `--glow-step` | lifted, the stage, chosen, the way on, the followed step |
 | Plates | `--plate-far` `--plate-creating` `--plate-scene` | a painting behind play; behind the choice of a life; the opening's |
 | Frames | `--corner` `--corner-w` `--ring` | gold corners; a portrait's ring |
