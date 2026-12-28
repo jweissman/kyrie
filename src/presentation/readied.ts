@@ -13,6 +13,9 @@ import { Promotion, type Candidate } from './promotion';
 // Before all of these, a lasting ward the page would have raised before going on (Wards, OR-2662), the aim's own way
 // too: that stood in gold above the ward, so that whoever followed the page went down unwarded (OR-11120). Not where a
 // danger stands here: it, the aim's way and the ways on hold the page's rows, and the ward would stand on none of them.
+// But where the fight led here is one that somebody could fall in, and the ward is on the page beside it, the ward is
+// raised first: talirawe's mage had been led to the bats at the winze head with Mage Armor the third row, and died
+// there with Clarice Wade (OR-13075).
 // And where the aim's gold is a way on, or a step of its own here, past a danger that should be won, that danger is
 // dealt with first and the gold stands next to it (OR-11334, DR-397: what a company would likely win is led to). Once
 // the page knew the aim's next step nearly everywhere, sixteen led lives had 19 fights in their first hundred moves
@@ -24,6 +27,11 @@ export class Readied {
   private static readonly onward: ReadonlySet<Why> = new Set([...this.on, 'advance']);
   private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
   static led(acts: Promoted[], cands: readonly Candidate[] = []): Promoted[] {
+    const led = this.before(acts, cands), [first] = led;
+    const ward = first?.why === 'danger' && this.hard(first) ? led.find(a => a.why === 'ward') : undefined;
+    return ward ? [ward, ...led.filter(a => a !== ward)] : led;
+  }
+  private static before(acts: Promoted[], cands: readonly Candidate[]): Promoted[] {
     const [first, ...rest] = acts, here = acts.some(a => a.why === 'danger');
     const ward = first?.exit && !here ? rest.find(a => a.why === 'ward') : undefined;
     if (ward) { return [ward, ...acts.filter(a => a !== ward)]; }
@@ -46,6 +54,7 @@ export class Readied {
     return c && Promotion.ledFor(c, 'unlooked');
   }
   private static has(a: Promoted, kind: 'fight' | 'trap'): boolean { return a.marks.some(m => m.kind === kind); }
+  private static hard(a: Promoted): boolean { return a.marks.some(m => m.kind === 'fight' && m.danger === 'hard'); }
   private static asks(a: Promoted): boolean {
     return a.marks.some(m => (m.kind === 'fight' || m.kind === 'trap') && !!m.ask);
   }
