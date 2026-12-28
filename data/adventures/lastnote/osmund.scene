@@ -9,8 +9,11 @@ Plans 14 steps.
 OSMUND (he says). The draw's on the green. The ale is Hobbet's. I'd not.
 AGAIN:
 OSMUND. Still here.
+Greets again "Osmund Thirsk is on the fold wall with his arms along the top of it. He does not look round." when at(osmund, highfold) and not slid(party).
+Greets again "Osmund Thirsk has his boots on. The cup in front of him is empty." when slid(party) and wickReleased(party).
+Greets again "Osmund Thirsk is at the end of the table with his boots off. He is listening to something, and it is not you." when slid(party) and not wickReleased(party).
 FAREWELL:
-OSMUND. Mind the Scar track, if you go up. It's wet in the wrong places.
+OSMUND. Mind yourself on the fell. It's wet in the wrong places.
 ---
 SCENE osmund-talk with osmund
 > [id osmund_crooks] [once] Ask Osmund about the ribbons on the crooks
@@ -18,8 +21,8 @@ OSMUND. Fourteen gold on hers. Thirteen silver on mine.
 *He turns the cup a quarter turn on the table.*
 OSMUND. Forty-one Trials I have stood at the line, and I know the back of Maud Ellerby's head better than I knew my wife's. Two points. Three. A dog that sneezed. She never said well run. She nodded, over the wall, like that.
 *He shows you: one short dip of the chin.*
-(learn osmund_second)
-> [id osmund_dog] [once] Ask Osmund about her dog
+(time 1) (learn osmund_second)
+> [id osmund_dog] [once] [when not wickReleased(party)] Ask Osmund about her dog
 OSMUND. Fettle. Nine years old, off a bitch that wouldn't work for anyone else, either. He sits at her Stone and he'll not eat. Cob Hallam took him a bacon rind, and he looked at the rind and then at Cob as though they had both said something coarse.
 (learn fettle_waits)
 > [id osmund_heard] [once] [if you know osmund_second] [if you know fettle_waits] Ask Osmund where he was when she died
@@ -38,13 +41,23 @@ OSMUND. I can give you the Out. I had it off the dale for forty years, a note at
 *He lifts the boxwood to his mouth. Three notes climb, and a long one falls away, like a gate swinging open on a hillside.*
 OSMUND. Again. No, lower in the throat. There.
 (time 6) (learn out_known)
-> [id osmund_scar] [once] [when evidence() and not osmundVouches(party)] Tell Osmund what you found on the Scar
+> [id osmund_scar] [once] [when evidence() and not osmundVouches(party) and not reeveMoved(party) and not slid(party)] Tell Osmund what you found on the Scar
 *He is already nodding before you have finished.*
 OSMUND. The ewes went up on Friday. Hefted ewes don't go up. They go where the grass is. They go up when the ground does something. Maud saw that, and she went and told Hobbet.
 *He puts the cup down at last, hard.*
 OSMUND. He told her it had been going to fall since his grandfather's time. I'll speak for you. He's known me longer than he's liked me.
 (osmundVouches)
-> [id osmund_trial] [once] [if you know osmund_heard] Ask Osmund if he will run Fettle in the Trial
+> [id osmund_trial] [once] [if you know osmund_heard] [when not wickReleased(party) and not slid(party)] Ask Osmund if he will run Fettle in the Trial
 OSMUND (a short, dry noise that was once a laugh). I've waited forty-one years for that dog's mistress to be out of the Run. I'll not run her dog.
 *He looks at the whistle on his lace.*
 OSMUND. But I'd stand on the wall, if the dog went. I'd like to see it done right.
+> [id osmund_run] [once] [when slid(party) and wickReleased(party) and at(osmund, taproom)] Ask Osmund what he made of the Run
+*He turns the cup a quarter turn on the table.*
+OSMUND. Well run.
+*He says it to the crook with the fourteen gold ribbons. Then, to you, one short dip of the chin.*
+(spokenOf)
+> [id osmund_after] [once] [when slid(party) and not wickReleased(party) and at(osmund, taproom)] Ask Osmund if the dog has come down
+OSMUND. No. The Stone sang last night. I was at my east wall.
+*His thumb moves on the cup.*
+OSMUND. He'll have heard it. I'd the first two parts in my mouth, and I did what I did the last time. I listened.
+(spokenOf)

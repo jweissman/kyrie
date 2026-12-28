@@ -5,45 +5,145 @@ title: The Last Note
 CHAPTER c_first: The Dale when watch(clock) >= 0 and within(party, country)
 *Harrowgill is three days from its Trial and four from the funeral tea, and has decided to hold both at once.*
 ---
-CHAPTER c_trial: The Trial when trialOpen() and within(party, country)
+CHAPTER c_trial: The Trial when trialOpen() and within(party, country) and not slid(party)
 *A fine rain has begun, and the horn blows for the first run. Four hundred people have sat down to watch a dog go round a field.*
 ---
-CHAPTER c_run: The Lady's Run when runHour() and within(party, country)
+CHAPTER c_run: The Lady's Run when runHour() and within(party, country) and not wickReleased(party) and not slid(party)
 *At three the horn blows twice.*
 ---
-EVENT ra1 heard within country once when trialOpen() and runA() == 1
+EVENT ra1 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 1
 *The first dog out is a Wrayford bitch, who takes the wrong flock. It is, everybody agrees, an excellent flock. She is disqualified, and does not seem to mind.*
 ---
-EVENT ra2 heard within country once when trialOpen() and runA() == 2
+EVENT ra2 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 2
 *The first dog out is called Biscuit, and runs the whole course in a perfect circle, with the judges at its centre.*
 ---
-EVENT ra3 heard within country once when trialOpen() and runA() == 3
+EVENT ra3 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 3
 *A dog from the next dale takes three ewes through the gate in four minutes flat, and stops, and looks back at his handler for the praise, and is still looking when the sheep have wandered off.*
 ---
-EVENT ra4 heard within country once when trialOpen() and runA() == 4
+EVENT ra4 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 4
 *The first run is clean, and cold, and fast. A man in the third row says something under his breath about a boy from Thackdale who has never made a mistake and never will.*
 ---
-EVENT ra5 heard within country once when trialOpen() and runA() == 5
+EVENT ra5 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 5
 *The first dog goes out on the wrong side and brings the flock in the right way round, by a route the judges have no mark for. The Reeve's horn, which is tuned to disasters, blows twice by mistake.*
 ---
-EVENT ra6 heard within country once when trialOpen() and runA() == 6
+EVENT ra6 within country once when trialOpen() and not runs(party) and not slid(party) and runA() == 6
 *A very old dog works the course at a walk, and the judges give it full marks for patience, and the crowd stands.*
 ---
-EVENT rb1 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 1
+EVENT rb1 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 1
 *Osmund Thirsk's grey bitch, Quill, brings seven ewes through the pen like a man closing a gate behind him. Osmund is not at the rope. Somebody else walks her to the pen, and she looks round for him twice.*
 ---
-EVENT rb2 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 2
+EVENT rb2 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 2
 *A girl of nine takes her father's dog round and wins her class, and is told in the tea-tent by nine people, one at a time, that the course was easy.*
 ---
-EVENT rb3 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 3
+EVENT rb3 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 3
 *Two dogs run the pen at once, because of a misread draw, and finish together. The judges cannot separate them, and give it up and go and eat.*
 ---
-EVENT rb4 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 4
+EVENT rb4 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 4
 *A ewe gets out of the pen, goes across the field to the tea-tent, and is given a bun. The Reeve asks that the incident not be minuted.*
 ---
-EVENT rb5 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 5
+EVENT rb5 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 5
 *A short silence on the course is followed by a long, rising roar. The Dipper's lad has dropped a keg on the judge's table.*
 ---
-EVENT rb6 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 6
+EVENT rb6 within country once when trialOpen() and not runs(party) and not slid(party) and hour(clock) >= 13 and runB() == 6
 *The drover who has come to hire the winner is seen taking notes on a dog that is not on the card. He thinks nobody has noticed.*
+---
+// ── The Lady's Run ──────────────────────────────────────────────────────────────────────────────────────────────
+// At three, if Fettle has been let go. Down on the Long Allotment he gathers the dale, a beat at a time; up on the High
+// Fold he works the flock, and it is fifty minutes before he has them in. How it is seen from where the company stands
+// is said first.
+EVENT run_from_stone once when runBegins() and at(party, stone)
+*From the foot of the Stone you have all of it, very small, and the sound of it late.*
+---
+EVENT run_from_taproom once when runBegins() and at(party, taproom)
+*The horn comes through the wall of the Dipper, and you are out on the green before it has done.*
+(party to green)
+---
+EVENT run_from_field once when runBegins() and at(party, allotment) and not reeveMoved(party)
+*You are on the end of a bench, between a judge and a boy with a bun.*
+---
+EVENT run_gather heard within country once when runBegins() and not reeveMoved(party)
+*At three the Reeve's horn blows for the Lady's Run, and the Long Allotment stands to see a dog work an empty field. He is not on the field. He comes down off the fell like water poured from a jug, flat out and silent, and takes the flock at the far fence, sixty ewes that have not stood together all week, and brings them in a wide curve down the course, and then does not stop.*
+(runs) (Set runAt(party) to watch(clock).)
+---
+EVENT run_takes heard within country once when runs(party) and not reeveMoved(party) and watch(clock) > runAt(party) and not gathered(party)
+*He goes up the hedge at the three hundred. He takes the Dipper's ale-tent, and a dozen children, and a pair of judges, and the Reeve, who tries to argue with him and is circled until he walks.*
+(hobbet to highfold)
+---
+EVENT run_you once when runs(party) and not reeveMoved(party) and watch(clock) > runAt(party) and at(party, allotment)
+*Then he comes back for you. You are on your feet and in the lane before you have thought of anything to say to him.*
+(party to highfold)
+---
+EVENT run_gathered heard within country once when runs(party) and not reeveMoved(party) and watch(clock) > runAt(party) + 1
+*Fettle is not herding the crowd. He is gathering it, as one gathers anything in front of weather: wide, low, patient, with his eyes on the hill behind. It is five minutes before anyone understands that nothing he does is a game, and by then there are four hundred people on the fold road and a collie working the back of the line, and the ewes at the head of it going up as if they had known all along.*
+(gathered)
+---
+EVENT run_high heard within country once when runBegins() and reeveMoved(party)
+*At three the Reeve's horn blows on the High Fold for the Lady's Run, and a dog that nobody had seen arrive comes down off the Whistling Stone and works the flock round the whole shoulder of the fell, wide and silent, for fifty minutes. Nobody on the fold wall says a word.*
+(runs) (Set runAt(party) to watch(clock).)
+---
+EVENT run_penned heard within country once when runs(party) and reeveMoved(party) and watch(clock) > runAt(party) + 4
+*When he brings the last ewe into the pen and lies down at the gate, facing the Scar, the sound that comes up out of three hundred people is not applause.*
+(gathered)
+---
+EVENT run_off_the_stone when runs(party) and state(fettle, up)
+(Retract state(fettle, up).) (Assert state(fettle, away).)
+---
+// The Home, whistled at the end of the work: the note Maud never got to. It is the end of the Run.
+EVENT home_tamsen heard within country once when homeDue() and releasedByTamsen(party)
+*Tamsen Ellerby is on the fold wall with the bone in her hand. She has not whistled to him in three years. When the last of them is over the wall and the Scar is a held breath behind him, she puts the bone to her mouth and gives him the Home: five notes falling, the last one short. It does not shake.*
+*Fettle stops dead in the heather, turns his head, and comes in across the fold at a run, through the whole dale, who part for him without being asked, and puts his whole weight against her knees.*
+(homeSung)
+---
+EVENT home_you heard within country once when homeDue() and releasedByYou(party) and at(party, highfold)
+*When the last of them is over the wall you find the bone in your hand, and you whistle the Home, as you were shown: five notes falling, the last one short. Fettle stops dead in the heather and turns his head. For a moment he is not sure of the mouth. Then he comes in across the fold, low and fast, and sits against your boots with his ribs going, looking at the Scar.*
+(homeSung)
+---
+EVENT home_across heard within country once when homeDue() and releasedByYou(party) and not at(party, highfold)
+*You find the bone in your hand, and you whistle the Home across the dale, as you were shown. A whistle carries a mile on a still day. Up on the fold Fettle stops dead in the heather and turns his head. For a moment he is not sure of the mouth. Then he lies down where he is, looking at the Scar.*
+(homeSung)
+---
+// ── The Scar ────────────────────────────────────────────────────────────────────────────────────────────────────
+// Whoever is on the face of it in its last hour is shaken off.
+EVENT scar_shivers when runHour() and not slid(party) and (at(party, crack) or at(party, scarfoot))
+*The ground drops a hand's breadth under you, and stops. You go down the sheep track without looking for it, and do not stop until the Stone.*
+(party to stone)
+---
+EVENT scar_missed once when scarGoes() and not within(party, country)
+(missedIt)
+---
+EVENT scar_from_stone once when scarGoes() and at(party, stone)
+*You see it from the Stone, side on.*
+---
+EVENT scar_from_taproom once when scarGoes() and at(party, taproom)
+*In the taproom the back windows go black, from the bottom up.*
+---
+EVENT scar_empty heard within country once when scarGoes() and reeveMoved(party)
+*At four the Scar lets go. It does it all at once, with a sound like a barn door the size of the sky, and a slope of black peat the length of the dale slides over the beck and over the Long Allotment and stops against the Dipper's back wall. The flags are under it. The tea-tent is under it.*
+(slid) (Set slidAt(party) to watch(clock).)
+---
+EVENT scar_gathered heard within country once when scarGoes() and gathered(party) and not reeveMoved(party)
+*At four the Scar lets go. From the fold road it looks quite slow: the face leans out, and the crack opens like a mouth, and a slope of black peat goes down over the beck and the Long Allotment and into the lane behind the Dipper, and stops. The Reeve's bunting is under it. A cloud of brown dust goes up and drifts over the fold road, and comes down on four hundred people sitting in the heather with their children on their laps, being counted by a dog.*
+(slid) (Set slidAt(party) to watch(clock).)
+---
+EVENT scar_falls heard within country once when scarGoes() and not gathered(party) and not reeveMoved(party)
+*At four the Scar lets go. The sound reaches the dale a moment after the movement, and by then it is too late to do anything but watch. The peat goes down over the beck and the Long Allotment and the lane behind the Dipper like a tide coming over a flat, black and unhurried, and in front of it a great many people, dressed for the Trial, begin to run.*
+(slid) (Set slidAt(party) to watch(clock).)
+---
+// Whoever is on the grass runs, and is not let off.
+EVENT scar_runs once when slid(party) and at(party, allotment)
+*You are on the grass, and you run. The peat takes your legs in the lane, and rolls you, and sets you down against the Dipper's wall.*
+(Assert strikes(peat, party).) (party to green)
+---
+EVENT scar_dust heard within country once when slid(party) and reeveMoved(party) and gathered(party)
+*A cloud of fine brown dust goes up into the evening and comes down on the High Fold, on three hundred people and a dog, and nobody is under it at all.*
+---
+EVENT scar_dust_alone heard within country once when slid(party) and reeveMoved(party) and not gathered(party)
+*A cloud of fine brown dust goes up into the evening and comes down on the High Fold, on three hundred people, and nobody is under it at all.*
+---
+EVENT dog_home once when slid(party) and wickReleased(party)
+(fettle to kitchen) (Retract state(fettle, up).) (Retract state(fettle, away).) (Assert state(fettle, home).)
+---
+// Whoever was out of the dale is told when they are back in it.
+EVENT told_late once when missedIt(party) and within(party, country)
+*A boy with a hurdle on his back meets you on the road. 'It came down,' he says. 'At four, on the third day.' He looks back at the dale, to see whether it is still so.*
 ---
