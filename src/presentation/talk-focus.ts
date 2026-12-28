@@ -30,6 +30,33 @@ export class TalkFocus {
   // own acts), and a topic is not displaced by it (the owner's forty-step play, 17 November: "Ask them to stay here"
   // had taken a conversation's second place).
   static readonly orders = new Set(['hold_here']);
+  // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). It never takes the place of
+  // a thing to ask and never makes a page fold. One likely to land (Choice.looks) is favoured: it stands after what
+  // is asked where the page has room. The rest are within the fold where there is one already, the likeliest first.
+  static readonly asides = new Set(['praise', 'jest', 'hearten']);
+  private static readonly lands = ['sure', 'likely', 'an even chance', 'unlikely', 'beyond you'];
+  static aside(this: void, c: Choice | 'trade'): boolean { return c !== 'trade' && TalkFocus.asides.has(c.does ?? ''); }
+  static favoured(this: void, c: Choice | 'trade'): boolean {
+    return c !== 'trade' && TalkFocus.aside(c) && (c.looks === 'sure' || c.looks === 'likely');
+  }
+  private static byTheWay(fresh: Choice[]): { favoured: Choice[]; rest: Choice[] } {
+    const words = fresh.filter(TalkFocus.aside).sort((a, b) =>
+      TalkFocus.lands.indexOf(a.looks ?? 'beyond you') - TalkFocus.lands.indexOf(b.looks ?? 'beyond you'));
+    return { favoured: words.filter(TalkFocus.favoured), rest: words.filter(c => !TalkFocus.favoured(c)) };
+  }
+  // A talk's rows in their order, the words by the way kept from making a fold of a page that had none: where the rest
+  // fits the page (room), a favoured word takes a row left free and the others wait till something has been asked.
+  // With nothing left to ask, they are all kept, for the pages after the leave (TalkQuestion's rested); and with
+  // nothing ever to ask (a counter and no question), the likeliest one stands on the page.
+  static unforced(order: (Choice | 'trade')[], room: number, asked: readonly string[]): (Choice | 'trade')[] {
+    const plain = order.filter(c => !TalkFocus.aside(c)), words = order.filter(TalkFocus.aside);
+    if (plain.length > room || !words.length) { return order; }
+    const said = plain.filter((c): c is Choice => c !== 'trade'), free = room - plain.length;
+    if (said.length && said.every(c => asked.includes(c.id) || !!c.again)) { return order; }
+    const likely = words.filter(TalkFocus.favoured).slice(0, free);
+    const kept = new Set(said.length || likely.length ? likely : words.slice(0, Math.min(free, 1)));
+    return order.filter(c => !TalkFocus.aside(c) || kept.has(c));
+  }
   static of(all: Choice[],
     at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[];
       coloured?: string[] }) {
@@ -41,7 +68,8 @@ export class TalkFocus {
     // What is refused (a try spent, a way barred: "Orsik will not serve you") goes with what was asked: it had held a
     // conversation's second place beside topics that could be taken (the owner's play, 17 November).
     const spent = said.filter(c => at.asked.includes(c.id) || !!c.again || !!c.disabled);
-    const fresh = said.filter(c => !spent.includes(c)), heard = new Set(at.heard ?? []);
+    const unsaid = said.filter(c => !spent.includes(c)), words = TalkFocus.byTheWay(unsaid);
+    const fresh = unsaid.filter(c => !TalkFocus.aside(c)), heard = new Set(at.heard ?? []);
     // What they wait to be answered, first of all (OR-12933). What pays the company next: someone marked as having
     // something for it says what (see Owed). Then its journey told, which they have asked for, or asked to be told of
     // (bonds.kyr's tell_outing).
@@ -74,9 +102,10 @@ export class TalkFocus {
     // short keeps it.
     const few = ranked.slice(0, room), front = few.filter(c => led.includes(c));
     const marked = few.filter(c => !led.includes(c) && marks(c));
-    const rest = said.filter(c => few.includes(c) && !front.includes(c) && !marked.includes(c));
+    const rest = fresh.filter(c => few.includes(c) && !front.includes(c) && !marked.includes(c));
     const salient = [...front, ...TalkFocus.stood([...marked, ...rest], at.heard)];
-    return { answers, salient, more: [...ranked.slice(room), ...spent], services,
+    // The words by the way after all there is to ask, and before what was asked already.
+    return { answers, salient, more: [...ranked.slice(room), ...words.favoured, ...words.rest, ...spent], services,
       opened: new Set(opened.map(c => c.id)) };
   }
   // Under what is led now, what stood on the page before keeps the order it stood in (heard, as it was drawn), each in

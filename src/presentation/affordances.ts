@@ -243,8 +243,8 @@ export class Affordances {
     // they sell; the page had led with "Talk to Adrik — your aim" for as long as he had an answer to repeat.
     // Nor a ware: a talk led for the debt had been led for a ten-foot pole, and one who followed the page bought the
     // shop out a pole at a time (the gold walker, amendment 6). A sale the aim waits on is serving's (see advances).
-    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again
-      && !/^(buy|sell)_/.test(r.schema.get(c.command!) ?? ''));
+    // Nor a word by the way, nor a healer asked after (Leaves.aside).
+    const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again && !Leaves.aside(r.schema.get(c.command!)));
     const person = s.kind === 'person', sent = this.sent(fresh, screen, r), talked = Leaves.talked(s.id, { leaves, fresh, r });
     // Someone the aim followed names leads, and family while the company's own errand is followed; someone another aim
     // names, or family while a job is, after it (the owner, 4 November: a sister marked first while the rats job was).
@@ -393,7 +393,7 @@ export class Affordances {
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
-      ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : [],
+      ...cure ? [{ why: 'hurt' as const, note: ChoicePrice.priced(cure), choice: cure }] : Leaves.asked(leaves, r),
       ...Home.offered(leaves, r), ...sale ? [{ why: 'spoils' as const, note: ChoicePrice.priced(sale), choice: sale }] : [],
       ...lesson ? [{ why: 'means' as const, choice: lesson, note: `a lesson in ${lesson.lesson ?? ''}` }] : [],
       ...kit ? [{ why: 'means' as const, choice: kit, note: `the way in: ${ChoicePrice.priced(kit)}` }] : []];

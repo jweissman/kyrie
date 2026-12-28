@@ -61,6 +61,9 @@ export class AimCare {
     if (at.bed) {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
     }
+    // Nobody here tends them and no way to anybody who would is known: somebody here is asked where one is (DR-528).
+    const ask = CompanyBed.asking(open);
+    if (ask) { return { step: ask, said: `${who} ${is} down, and no healer is known: somebody here may know of one.` }; }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
   }
   // The way toward a healer or a bed, for one of the company down (of; see CompanyBed.way), else the first way toward
