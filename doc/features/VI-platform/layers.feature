@@ -1962,10 +1962,7 @@ Feature: Architecture and layers
     Spec: test/iscoed-reeve-book.test.ts
     In: the reeve, told how Mardle counts the droves
     Test: has the Rì's book off him and hands it on, and whoever saw it, or has had word of it, answers after a save
-    Spec: test/small/handed-on.test.ts
-    In: a thing handed on
-    Test: is not kept of an act refused, nor of one undone
-    Status: closed (28 Dec, book-handed-1229): the engine writes each hand a thing goes through as the act or the rule that
+    Status: closed (28 Dec, book-handed-1229; the record itself: test/small/handed-on.test.ts): the engine writes each hand a thing goes through as the act or the rule that
       moves it becomes the world (handed-on.ts; dominion.kyr's handedOn), and that both, and whoever was by, have heard
       of it. The reeve has the book off Mardle and hands it to Gwil Pryce in one command. After a save Ffion Wyn, of the
       cold pans, says whose hands it came through and why, from shared relations alone; the innkeeper says what he said
