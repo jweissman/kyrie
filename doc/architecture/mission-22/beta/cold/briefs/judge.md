@@ -16,3 +16,7 @@ is merely understandable is not good. Find every failure the log shows, even whe
 3. Read the counts (counts.json, when the script has written it) and say where they disagree with your scores.
 4. Write `judge.md` in the folder: the fourteen scores with a sentence each citing presses, the line `TOTAL: n / 100`
    (the sum over 56, as a hundred), and one paragraph: what would most raise this run.
+5. The marks in `report.md` are the player's own, and no part of your score. Since 27 December 2026 a player gives two in
+   the place of one "Clarity": whether it followed what happened (`followed` in cold/window.json), and whether it could
+   find and judge what to do (`found`). A run before that has its one (`clarity`), and keeps it: never read the one as
+   either of the two.

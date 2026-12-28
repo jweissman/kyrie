@@ -11,9 +11,11 @@ import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
 import { ThingAsked } from './thing-asked';
+import type { ToldPart } from './scene-told';
 import { WayBack } from './way-back';
 
-export type Seen = Pick<Frame, 'screen' | 'leaf'>;
+// told: what the page tells, where it tells the place (SceneTold).
+export type Seen = Pick<Frame, 'screen' | 'leaf'> & { told?: readonly ToldPart[] };
 
 // The resting page in the making, as the passes that seat its four rows (FourSeats) and the rows past them (PlaceRest)
 // read it: what the engine offers here, the way back, how many rows are left for acts, and which row is the aim's gold

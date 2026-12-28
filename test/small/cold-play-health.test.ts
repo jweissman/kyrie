@@ -32,6 +32,15 @@ describe('cold-play evidence', () => {
     expect(said).toContain('7/8, 7/8');
     expect(said).toContain('through jkl');
   });
+  it('reads the two marks a player gives in the place of clarity, and an older run\'s one as it was (OR-12666)', () => {
+    const scored = (note: object) => Played.run('abc', '> press Enter', '# PASSED RUN', { passed: true, ...note })!;
+    const older = scored({ clarity: 7, continuation: 8 }), newer = scored({ followed: 8, found: 6, continuation: 7 });
+    expect(older.scores).toEqual([7, 8]);
+    expect(newer.scores).toEqual([8, 6, 7]);
+    expect(scored({ followed: 8, continuation: 7 }).scores).toBeUndefined();
+    const said = Played.describe('careful-reader', [older, newer, newer]);
+    expect(said).toContain('clarity/continuation out of ten 7/8, followed/found/continuation out of ten 8/6/7, 8/6/7');
+  });
   it('counts the judge\'s own list of failures, and none of what the judge would do about them (OR-11281)', () => {
     const judged = (text: string) => Played.run('abc', '> press Wait', text, {})?.failures;
     expect(judged('# FAILED RUN\n## The score\n1. a mark\n## Failures of the basic elements\n1. P1\n2. P2\n'
