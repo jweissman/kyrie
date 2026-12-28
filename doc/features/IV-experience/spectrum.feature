@@ -946,3 +946,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Test: keeps its room once put away, so that no row moves from under the hand
     Status: closed (28 Dec, cold14-1228): the answer's room is kept for as long as the page stands, whether it is said or not
     When: M22-beta, Game
+
+  Scenario: ends a likeness where the box of words begins, at a desk, and at the screen's side on a phone
+    Spec: test/features/interface/spectrum-portrait.pin.test.ts
+    In: Interface › The Spectrum's likenesses
+    Test: ends a likeness where the box of words begins, at a desk, and at the screen's side on a phone

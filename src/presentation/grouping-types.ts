@@ -83,6 +83,9 @@ export interface GroupingContext {
   // door, OR-527): what it would know after it that it does not now.
   // And whether a telling would move whoever hears it to act (Knowing.sways: CL-31).
   teaches?: (action: Operator) => boolean; sways?: (action: Operator) => boolean;
+  // Who of the company waits on this act as an answer to what they asked of it, away from where they asked it
+  // (Processes.asked): it is said to them (OR-12933).
+  waits?: (action: Operator) => string | undefined;
   // How the company knows enough to put a topic, in a few words (TopicGrounds, OR-1680).
   ground?: (action: Operator) => string | undefined;
   // Grouped for a list of the rows alone (ScreenModel.rows, OR-9570): what a row says beside its words (its time but

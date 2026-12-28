@@ -1,16 +1,29 @@
-import type { ItemRow, Screen } from './screen-types';
+import type { Act, ItemRow, Screen } from './screen-types';
 import type { Choice } from './choice-list';
 import { FictionalTime } from '../time';
 
 type Alight = NonNullable<Screen['expedition']['alight']>[number];
-// A flame burning in the dark, shown in the pack of whoever carries it, with what it has left (OR-6187: a torch lit is
-// spent from the pack, a lantern lit stood there as if cold, and the light was said only in the provisions). A lantern
-// carried is said to be lit on its own row; a torch or a candle, spent as it is lit, has a row of its own. Neither is
-// a thing to do anything with here: putting a light out is the company's own act.
+// A flame borne, shown in the pack of whoever carries it, with what it has left (OR-6187: a torch lit is spent from the
+// pack, a lantern lit stood there as if cold, and the light was said only in the provisions). A lantern carried is said
+// to be lit on its own row; a torch or a candle, spent as it is lit, has a row of its own. By day it is out, and kept
+// for the dark. Putting it out for good is done there, with the light it is of (OR-12932): a row of the company's own,
+// it had stood on two pages of three, wherever they were, for an act that spends the light and is seldom wanted.
 export class PackAlight {
   static rows(screen: Screen, owner: string): Choice[] {
     return this.of(screen, owner).filter(a => !this.vessel(screen, a)).map((a, i) => ({
-      id: `alight:${owner}:${a.kind}:${i}`, label: `A lit ${a.kind}`, tone: 'item' as const, note: this.note(a) }));
+      id: `alight:${owner}:${a.kind}:${i}`, label: a.out ? `A ${a.kind} kept for the dark` : `A lit ${a.kind}`,
+      tone: 'item' as const, ...a.out ? this.left(a) && { note: this.left(a)! } : { note: this.note(a) } }));
+  }
+  // The commands that put a light out, each held in a pack here, and so no row of the place's.
+  static held(screen: Screen): Set<string> {
+    return new Set(this.owners(screen).filter(o => this.of(screen, o).length)
+      .flatMap(o => this.doused(screen, o)).flatMap(a => a.command ?? []));
+  }
+  // The act that puts out the light one of them carries, among the company's own.
+  static doused(screen: Screen, owner: string): Act[] {
+    const ref = screen.party.find(m => m.id === owner)?.ref;
+    return ref === undefined ? [] : [...screen.camp, ...screen.unplaced].flatMap(a => a.children ?? [a])
+      .filter(a => a.does === 'douse_light' && a.binds?.carrier === ref);
   }
   // A lantern carried that burns: what it has left, in place of its own note.
   static lit(screen: Screen, item: ItemRow): string | undefined {
@@ -29,7 +42,7 @@ export class PackAlight {
   static carried(screen: Screen, owner: string): ItemRow[] {
     return screen.items.filter(i => i.owner === owner).map(i => {
       const lit = this.lit(screen, i);
-      return lit ? { ...i, kept: lit } : i;
+      return lit ? { ...i, kept: lit, acts: [...i.acts, ...this.doused(screen, owner)] } : i;
     });
   }
   private static of(screen: Screen, owner: string): Alight[] {
@@ -43,6 +56,9 @@ export class PackAlight {
     return a.kind === 'lantern' && screen.items.some(i => i.owner === a.owner && i.kind === 'lantern');
   }
   private static note(a: Alight): string {
-    return a.left === undefined ? 'alight' : `alight · ${FictionalTime.spoken(a.left / FictionalTime.minutesPerTick)} left`;
+    return [a.out ? 'ready for the dark' : 'alight', this.left(a)].filter(Boolean).join(' · ');
+  }
+  private static left(a: Alight): string | undefined {
+    return a.left === undefined ? undefined : `${FictionalTime.spoken(a.left / FictionalTime.minutesPerTick)} left`;
   }
 }

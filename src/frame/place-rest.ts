@@ -10,6 +10,7 @@ import { Spent } from '../presentation/spent';
 import { DangerRows } from './danger-rows';
 import type { Seats } from './four-seats';
 import type { MenuNode } from './menu-tree';
+import { JustTold, type Told } from './just-told';
 import { PlaceMarks } from './place-marks';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
@@ -51,8 +52,10 @@ export class PlaceRest {
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
     const runs = [seats.danger, QuestionPages.counted(seats.ways, 'Ways from here')];
     const whole = !runs.flat().length && four.length + others.length <= room;
+    const told = whole ? [] : JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four, rest: others,
+      marks: PlaceMarks.of(menu, others) });
     const base = whole ? [{ rows: [...four, ...others], label: '' }]
-      : this.turned(frame, menu, { four, rest: others, bumped: late });
+      : this.turned(frame, menu, { four, rest: others, bumped: late, told });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
     return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted };
@@ -105,10 +108,10 @@ export class PlaceRest {
   // (the ways from here first, then who is here, what is at hand, yourself), and within each what is worth doing
   // first: a way an aim names, then each row whose mark bears an opportunity, then a way to somewhere not yet been,
   // each in the order the glance's offer ranks its rest, then the rest as the scene has them; yourself the person
-  // lens's.
+  // lens's. Before them all, whom the page has just told of (DR-500).
   private static turned(frame: Seen, menu: MenuNode,
-    at: { four: Choice[]; rest: Choice[]; bumped: Choice[] }): Page[] {
-    const { rows, groups } = this.flat(frame, menu, at.rest, at.bumped);
+    at: { four: Choice[]; rest: Choice[]; bumped: Choice[]; told: Told[] }): Page[] {
+    const { rows, groups } = this.flat(frame, menu, at.rest, at);
     // The four, then ways, people and things, each under its heading and beginning where the last page has room (the
     // lead's call, 28 December: a page for each kind had left a third of the places' pages part empty, OR-8658).
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
@@ -118,18 +121,25 @@ export class PlaceRest {
     return groups.reduce<Page[]>((pages, g, i) =>
       QuestionPages.onward(pages, rows.slice(g.at, groups[i + 1]?.at), g.label), first);
   }
-  // The page after the four: bumped (one of the four put off by a speaker's rest asked for) at its head, then each kind
-  // in its order under its heading, what is worth doing first within it (see turned).
-  private static flat(frame: Seen, menu: MenuNode, all: Choice[], bumped: Choice[] = []):
+  // The page after the four: whom the page has just told of (told), then bumped (one of the four put off by a speaker's
+  // rest asked for), each under its kind's heading where somebody is told of; then each kind in its order under its
+  // heading, what is worth doing first within it (see turned).
+  private static flat(frame: Seen, menu: MenuNode, all: Choice[],
+    { bumped, told }: { bumped: Choice[]; told: Told[] } = { bumped: [], told: [] }):
     { rows: Choice[]; groups: Group[] } {
-    const rest = all.filter(c => !bumped.includes(c)), worth = this.worth(frame, menu, rest);
-    const rows = [...bumped], groups: Group[] = [];
+    const lead = [...told.map(t => t.row), ...bumped.filter(c => !told.some(t => t.row === c))];
+    const rest = all.filter(c => !lead.includes(c)), worth = this.worth(frame, menu, rest);
+    // Somebody told of is under who is here, whatever their row does (a hand of cards at a woman's table).
+    const who = told.filter(t => !t.thing).length;
+    const heads = lead.map((c, at) => ({ label: this.kinds[at < who ? 1 : this.rank(c)]!.label, at }));
+    const rows = [...lead], groups: Group[] = !told.length ? []
+      : heads.filter((h, i) => h.label !== heads[i - 1]?.label);
     for (const k of this.kinds) {
       const of = rest.map((c, i) => ({ c, i, w: this.standing(worth, c) })).filter(x => this.kind(x.c) === k.id)
         .sort((a, b) => a.w[0] - b.w[0] || a.w[1] - b.w[1] || this.waits(a.c) - this.waits(b.c) || a.i - b.i)
         .map(x => x.c);
       if (!of.length) { continue; }
-      groups.push({ label: k.label, at: rows.length });
+      if (groups.at(-1)?.label !== k.label) { groups.push({ label: k.label, at: rows.length }); }
       rows.push(...of);
     }
     return { rows, groups };

@@ -9,6 +9,8 @@ export interface Talk { subject: SceneSubject; replies: Choice[]; leave: Choice 
 export interface Examined { subject: SceneSubject; groups: { title: string; choices: Choice[] }[]; back: Choice }
 
 export class Attending {
+  // Said on the row of a talk with one who has asked something of the company, and waits (Choice.awaited).
+  static readonly waits = 'waits for your answer';
   // Each choice by the kind of act it is (Choice.does), never by its command's words (the architecture review's P0).
   static talking(c: Choice): boolean { return c.does === 'talk_to'; }
   static leaving(c: Choice): boolean { return c.does === 'take_leave'; }
@@ -38,7 +40,8 @@ export class Attending {
       // talk drawn as that blow (OR-698, cold plays 1 and 4). But one with words of their own for what has changed
       // since is talked to for those (Anew).
       if (rest.every(c => c.does === 'attack' && !c.children) && !(s.anew && talk)) { return { ...s, choices: [...deeds, ...rest] }; }
-      return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person', opens: 'talk',
+      const waits = this.all(rest).some(c => c.awaited) ? { note: this.waits } : {};
+      return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person', opens: 'talk', ...waits,
         ...talk?.command ? { command: talk.command, does: 'talk_to' } : {}, children: rest.length ? rest : [] }, ...deeds] };
     }
     if (s.kind === 'thing' && s.choices.length) {

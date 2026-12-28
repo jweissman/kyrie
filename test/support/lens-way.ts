@@ -37,7 +37,9 @@ export class LensWay {
     const act = event?.action ?? 'look';
     return Object.entries(lenses).flatMap(([lens, asked]) => {
       const reached = this.reached(asked);
-      const has = (a: Promoted) => reached.has(a.choice) || (!!a.command && reached.has(a.command));
+      // An opener is reached by the act it leads to too: a lens draws one of a thing's as what it opens (LensDrawn),
+      // and "Cut the three down from the rail" under Look was "Look at the river rail", its gold on it (OR-12930).
+      const has = (a: Promoted) => reached.has(a.choice) || [a.command, a.for].some(c => !!c && reached.has(c));
       const full = led.filter(has).length >= LensKept.most;
       const lost = [...gold.filter(a => !has(a)).map(a => `the aim's step "${a.label}"`),
         ...ways.length && !ways.some(has) ? [`every way out (${ways.map(a => `"${a.label}"`).join(', ')})`] : [],

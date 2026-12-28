@@ -41,6 +41,8 @@ export interface Act {
   // does now (CL-67). news: it is for whatever they have heard lately, nothing the company has cause to ask, so that it
   // stands after what else there is to say to them (TalkFocus) and bears no colour.
   folds?: string[]; news?: true;
+  // An answer to what one who goes with the company asked of it, which they wait for (GroupingContext.waits).
+  awaited?: true;
   // What kind of act it is (its action's schema: talk_to, take_lodging, look_closely…), whether or not it can be done
   // now: what the page goes by, never the command's or the label's words (the architecture review's P0).
   does?: string;
@@ -391,9 +393,9 @@ export interface Screen {
     // The flame it goes by there, if one burns: its kind, who carries it, and the minutes it has left (see the stage's
     // glow, which rises with it and draws in as it runs down).
     flame?: { kind: 'lantern' | 'torch' | 'candle' | 'conjured'; who: string; left?: number };
-    // Each flame burning somewhere unlit, by whose pack it is in (owner: the member's id), its minutes left: the pack
-    // shows it (see CarriedFlame.alight).
-    alight?: { owner: string; kind: 'lantern' | 'torch' | 'candle' | 'conjured'; left?: number }[] };
+    // Each flame borne, by whose pack it is in (owner: the member's id), its minutes left, and whether it is out, as
+    // the light of day has it: the pack shows it (see CarriedFlame.alight).
+    alight?: { owner: string; kind: 'lantern' | 'torch' | 'candle' | 'conjured'; left?: number; out?: true }[] };
   unplaced: Act[];
   // The places the company knows the way to and could set out for, more than a step away, with the legs of the way;
   // and those it could set out toward, as far as the wild country a place is said to lie in.

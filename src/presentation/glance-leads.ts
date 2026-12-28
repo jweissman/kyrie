@@ -93,8 +93,9 @@ export class GlanceLeads {
   static folded(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
     const { acts, continuance } = leads;
     const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = held;
-    // Nor offered where it has stood here unchosen as long as any row may, and something else leads.
-    if (pull?.choice.startsWith('follow:') && held.acts.length && LedUnchosen.stood(campaign, screen.place.id, pull)) {
+    // Nor offered before a danger, or where it has stood here unchosen as long as any row may, if something else leads.
+    if (pull?.choice.startsWith('follow:') && held.acts.length
+      && (HeldLead.fronted(campaign, screen, pull) || LedUnchosen.stood(campaign, screen.place.id, pull))) {
       return { ...leads, acts: held.acts };
     }
     return { ...leads, ...held, aside: HeldActs.aside({ acts: held.acts, continuance }, held.pull, screen) };

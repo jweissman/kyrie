@@ -2,10 +2,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColdPlay } from './cold-play';
 
-interface Annotation { depth?: string; families?: number[]; passed?: boolean; clarity?: number; continuation?: number }
+// followed, found: the two marks a player gives since 27 December 2026 (briefs/common.md: whether it followed what
+// happened, and whether it could find and judge what to do), in the place of the one of clarity, which had asked both
+// and had stood at 5 or 6 in every run (DR-500). A run before that keeps its one, read as it was.
+interface Annotation { depth?: string; families?: number[]; passed?: boolean; clarity?: number; followed?: number;
+  found?: number; continuation?: number }
 interface Run {
   revision: string; inputs: number; failures: number; depth: string; families: number[];
-  scores?: [number, number];
+  scores?: number[];
 }
 
 // Keep the two styles of play separate. The unit is an attempted input, even one that produced no response.
@@ -23,10 +27,9 @@ export class Played {
       Number.isInteger(f) && f >= 1 && f <= this.names.length)
       ? tags : [];
     const run: Run = { revision, inputs, failures, depth: note.depth ?? 'unknown', families };
-    if (!failed && note.clarity !== undefined && note.continuation !== undefined
-      && [note.clarity, note.continuation].every(n => n >= 0 && n <= 10)) {
-      run.scores = [note.clarity, note.continuation];
-    }
+    const two = note.followed !== undefined || note.found !== undefined;
+    const marks = [...two ? [note.followed, note.found] : [note.clarity], note.continuation];
+    if (!failed && marks.every((n): n is number => n !== undefined && n >= 0 && n <= 10)) { run.scores = marks; }
     return run;
   }
   // The numbered lines of the judge's own list of failures alone: under its heading of them, or, where it has none,
@@ -51,10 +54,13 @@ export class Played {
       const count = i === this.names.length ? missing : labels.filter(f => f === i + 1).length;
       return count ? [`${name} ${this.rate(now, count)}`] : [];
     });
-    const scores = now.flatMap(r => r.scores ? [r.scores.join('/')] : []);
+    const scores = (['clarity/continuation', 'followed/found/continuation'] as const).flatMap((marks, i) => {
+      const said = now.flatMap(r => r.scores?.length === i + 2 ? [r.scores.join('/')] : []);
+      return said.length ? [`, ${marks} out of ten ${said.join(', ')}`] : [];
+    });
     return `${kind} (${now.length} runs) ${this.rate(now)} findings per 100 inputs${trend}`
       + (families.length ? ` [${families.join(', ')}]` : '') + `, reached ${now.map(r => r.depth).join(', ')}`
-      + (scores.length ? `, clarity/continuation out of ten ${scores.join(', ')}` : ', no scores')
+      + (scores.join('') || ', no scores')
       + ` through ${now.at(-1)!.revision}`;
   }
   private static text(dir: string, file: string): string {

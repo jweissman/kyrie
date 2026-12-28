@@ -11,6 +11,9 @@ import { GlanceStage } from '../../web/reader/stage/glance';
 import { Paging } from '../../src/frame/paging';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { ToldWalk } from '../support/told-walk';
+import { ToldContract } from '../support/told-contract';
+import { LensWay } from '../support/lens-way';
+import { PlayerView } from '../../src/presentation/player-view';
 import { LensKept } from '../../src/presentation/lens-kept';
 import type { Candidate } from '../../src/presentation/promotion';
 
@@ -63,6 +66,24 @@ describe('a lens opened', () => {
     }
     // Both of a lens's forms, its rows and by focus.
     expect([...forms].sort()).toEqual([false, true]);
+  });
+  // What the lens draws in a thing's place is what its look opens onto, and the check of a lens knows the aim's step
+  // there by the act the look leads to (Promoted.for): the three on Wrayford's rail, a grave act its look alone leads
+  // to, cut down under Look with the aim's gold on the row, had been counted a step the lens did not reach (talirawe's
+  // hero ranger, turn 67; OR-12930).
+  it('reaches a grave step of the aim\'s by the act its look leads to', async () => {
+    const grave = adit.replace(/Change lift.*lifted\./, '').replace('  Objective', `  Action cut "Cut the prop away" at adit {
+    Grave "The roof comes down behind you, and it cannot be put back.".
+    Requires state(prop, fallen). On success { Retract state(prop, fallen). Assert state(prop, lifted). }
+    Result "The prop goes, and the drift is open.". }
+  Objective`);
+    const t = await Tiny.start(grave, { horizon: ['conflict', 'probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+    t.follow('out');
+    const step = t.glance.offer!.primary.find(o => o.continues)!;
+    expect([step.choice, step.command, step.for]).toEqual(['t__prop#look', undefined, 't__cut(party,t__adit)']);
+    expect(drawn(t, { exploring: 'look' }, 'things').rows).toContain('t__prop/0:Cut the prop away');
+    expect(LensWay.breaches(t.campaign, { screen: t.screen, snapshot: PlayerView.observe(t.campaign),
+      now: ToldContract.acts(t.screen), moved: false })).toEqual([]);
   });
   // The kept take a lens's places on its first page only: on the others its own rows keep theirs, so that what pages
   // keeps its pages (the drove landing's ways by quarter had gone from three pages to four: test/lens-rows-valid).

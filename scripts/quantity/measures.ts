@@ -157,7 +157,8 @@ export class QuantityMeasures {
       why: 'a fetch to a place with nothing to do there (OR-310); may only fall', read: 'nowhere' },
     { id: 'handed', label: '8. First-town aims handed out, not uncovered (%)', kind: 'down',
       why: 'a first town\'s jobs are found by looking and asking (a question of the right person, a search, a check), '
-        + 'not given out constantly (the owner, 24 November); may only fall', read: 'handed' },
+        + 'not given out constantly (the owner, 24 November), whom a notice says to ask no job (DR-499); may only fall',
+      read: 'handed' },
     { id: 'dungeon', label: '9. Minutes from the first town to the first dungeon', kind: 'band', floor: 15, ceiling: 180,
       why: 'the opening dungeon (the nearest site of two levels or more, each with a boss and a cache) is near and '
         + 'unmistakable (OR-311): not the town itself, not a day off', read: 'minutes' },

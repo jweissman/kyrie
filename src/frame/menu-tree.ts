@@ -128,16 +128,17 @@ export class MenuTree {
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk, frame) } : asked; }
     const on = asked.focus.page ?? 0;
-    // Only a settled fight reaches ofFocus. Go on keeps this very frame, so ask the resting rows and
-    // their depths now, even while the outcome is still on screen (OR-10331).
-    const rest = { screen: frame.screen, leaf: frame.leaf, menu };
-    const place = menu && (asked.focus.asking && PlaceQuestion.asking(rest, asked.focus.asking, on)
-      || PlaceQuestion.of(rest, on, asked.focus.owed));
     // What the scene tells, in order (OR-2413: SceneTold), for every client alike; asked of a fight's last frame too,
     // which the page goes on from (OR-9892, OR-9932: the toll-silver's coin, Morrow's yield, his riders' going and Aled
     // staying by his mill had been told nowhere after Go on), never of a fight still under way.
     const told = menu && !(frame.combat && !frame.combat.outcome)
       ? { told: SceneTold.of({ ...frame, subjects: menu.scene.subjects }, asked.focus) } : {};
+    // Only a settled fight reaches ofFocus. Go on keeps this very frame, so ask the resting rows and
+    // their depths now, even while the outcome is still on screen (OR-10331). Whom the scene tells of leads the pages
+    // past the four (DR-500: JustTold).
+    const rest = { screen: frame.screen, leaf: frame.leaf, menu, ...told };
+    const place = menu && (asked.focus.asking && PlaceQuestion.asking(rest, asked.focus.asking, on)
+      || PlaceQuestion.of(rest, on, asked.focus.owed));
     // The lenses are the resting menu's (worked out with it), asked wherever the place is, whether or not its four are:
     // the page draws a lens from the question alone, and at the corn-store, its four not asked, had drawn none.
     const lenses = menu ? menu.lenses ?? {} : {}, lensed = Object.keys(lenses).length ? { lenses } : {};

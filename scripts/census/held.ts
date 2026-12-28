@@ -17,7 +17,8 @@ import { Met } from './met';
 //   lost      the first press that gave nothing toward it: where, why, the rows shown and what stood said (never a
 //             favour's, whose answer is all that was asked);
 //   untrue    the first that said it waits, or is beyond them, over an act there that would have moved it on;
-//   ended     over, waits (all that is left of it only waits, on no day), stopped (the page led nowhere, or round:
+//   ended     over (an aim said to be met, the page gone on to its next part, which is taken up in its turn, among
+//             them), waits (all that is left of it only waits, on no day), stopped (the page led nowhere, or round:
 //             why), left where it was after so many presses, or fell;
 //   told      as it was over, what the page told: its end acknowledged, or what was to come of a favour come;
 //   after     and what the page led on to.
@@ -80,6 +81,10 @@ export class Held {
     const own = Undertakings.held(this.h.s.campaign).filter(o => taken.own(o.id));
     return own.length > 0 && own.every(o => this.waits(o.id));
   }
+  // Whether one taken up has come to its end: over, or gone on from its own end to a next part that does not only wait.
+  private over(taken: Undertaken): boolean {
+    return taken.over || taken.wentOn(this.h.glanced) && !this.idle(taken);
+  }
   // What stands offered here to take up, of those not yet tried: a favour's answer, a question that gives work, an aim.
   private offered(): string | undefined {
     const c = this.h.s.campaign, held = new Set(Undertakings.held(c).map(o => o.id));
@@ -94,12 +99,12 @@ export class Held {
   private static stem(command: string): string { return command.replace(/^(\w+\()(\w+).*$/, '$1$2'); }
   private async hold(taken: Undertaken, most: number): Promise<void> {
     const at = this.moves, noted = await this.follow(taken);
-    const walk = await HeldWalk.of(this.h, taken, most, () => taken.over || this.idle(taken));
+    const walk = await HeldWalk.of(this.h, taken, most, () => this.over(taken) || this.idle(taken));
     const { presses, stopped, untrue } = walk, kept: HeldTo['kept'] = {}, { running } = this.h.s.campaign;
     const lost = taken.kind === 'favour' ? undefined : walk.lost, { id, kind, of, promised } = taken;
     for (const p of presses) { kept[p.kept] = (kept[p.kept] ?? 0) + 1; }
     this.moves += presses.length;
-    const ended: Ended = taken.over ? 'over' : !running ? 'fell' : stopped ? 'stopped' : this.idle(taken) ? 'waits' : 'left';
+    const ended: Ended = this.over(taken) ? 'over' : !running ? 'fell' : stopped ? 'stopped' : this.idle(taken) ? 'waits' : 'left';
     this.undertaken.push({ id, kind, of, promised, at, ...noted ? { noted } : {}, presses: presses.length, kept,
       ...lost ? { lost: Held.press(lost, lost.rows.join(' / '), lost.said) } : {},
       ...untrue ? { untrue: Held.press(untrue, untrue.passed ?? '') } : {},

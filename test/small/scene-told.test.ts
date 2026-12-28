@@ -17,6 +17,7 @@ const yard = `
   Observe beaten at yard when true "The yard is beaten earth, and sacks are stacked by the mill door.".
   Company party "You" of 1 at yard.
   Person bask "Bask" at yard { Role "a corn-factor". Ancestry human. Peaceable. Pronouns he. }
+  Topic bask_corn with bask "Ask Bask about the corn" when at(actor, yard) once { Says "'Dear,' says Bask.". }
   Thing cart "the miller's cart" at yard { State waiting "The miller's cart is here.". }
   Goal false.`;
 const asked = (t: Tiny, frame: Partial<Frame> = {}) =>

@@ -240,3 +240,13 @@ Feature: Acts offered in a scene
       open the most, taken from the count | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
     Status: open (27 Dec)
     When: M22-gamma, Game
+
+  @OR-12668 @P3 @requirement
+  Scenario: A wait or a way past the four is not reached by paging through everything before it
+    Wanted: the waits stand last of a place's pages, and from Elara's taproom "Wait until first light" is seven presses
+      off, by five turns named in turn "Ways", "People", "Next page", "Things" and "Time"; both readers of the find test
+      gave it as their longest search, and said that a turn named by a person does not say that ways and waits are
+      behind it too. Acceptance: with no new row, control or colour, any row of a place within four presses of its first
+      page, measured over the kept games of blind play | the find test of DR-500, 27 December
+    Status: open (27 Dec)
+    When: M22-beta, Game

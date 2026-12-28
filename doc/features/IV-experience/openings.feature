@@ -330,6 +330,8 @@ Feature: Openings
       reading (the reference loop's walk), the beta gate naming the measure, and the cuts themselves
     Note: 27 December (DR-481, OR-12350): the verbs are held on a page, the most on any one (10) and the middle one's
       (6). Over all four hours they are said and held to nothing: 38, for the game has more in it to do
+    Note: 28 December (DR-501): the two had come to read 13 and 7, and read 10 and 5 with four rows gone to whom or what
+      they are of, and 30 over all four hours
     Note: what simplicity means, 14 December: "primarily information architecture, interaction design and economics
       (ie making five quasi-abstract resources to gate things, limiting actions per day with fatigue). Counting verbs
       is not the worst way to think about whether there's unification possible at the prose/narrative level" | the

@@ -11,6 +11,7 @@ import type { Promoted } from '../../src/presentation/glance-types';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ProcessAsks } from '../../src/process/process-asks';
+import { ToldConsequences } from '../../src/presentation/told-consequences';
 import type { Glanced } from './glanced';
 import { HonestPlayer } from './honest-player';
 
@@ -99,6 +100,18 @@ export class Undertaken {
     const c = this.session.campaign;
     return this.kind === 'favour' ? !this.ends.length || this.ends.some(e => c.world.test(e))
       : !Undertakings.held(c).some(o => this.own(o.id));
+  }
+  // Whether its own aim is met, as the record has it and the page says it ("Your aim is met: now find the bottom of the
+  // barrow"), and the page has gone on to the next part of it, which is an undertaking of its own from then (Held takes
+  // it up in its turn): the first level's far side come to, it had been written left there for the bottom still to
+  // find, and the bottom then held to again (OR-12931). Never one led on for the same end ("Your aim now: You have the
+  // bell. Take it to Finnan"), which is over with its last part; nor where the page follows another aim, the next part
+  // dropped, which is a thread lost and is read as one.
+  wentOn(g: Glanced): boolean {
+    const now = g.screen.aims?.find(a => a.followed)?.id, c = g.campaign;
+    return this.kind === 'aim' && now !== this.id && this.own(now)
+      && !Undertakings.held(c).some(o => o.id === this.id)
+      && c.history.some(e => ToldConsequences.all(e).some(x => x.kind === 'aim' && x.aim === this.id && x.ended === 'met'));
   }
   serves(a: Promoted, followed: string | undefined): boolean {
     if (this.kind === 'favour') { return !!a.command?.includes(`${this.id}__`); }

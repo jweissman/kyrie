@@ -63,8 +63,9 @@ export interface Choice {
   // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
   // lesson: what a lesson teaches, by name (see Act.lesson).
   // kindles: it lights the dark the company stands in (Kindling).
-  answer?: boolean; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true; lesson?: string;
-  kindles?: true;
+  // awaited: an answer to what one of the company asked of it (Act.awaited).
+  answer?: boolean; awaited?: true; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true;
+  lesson?: string; kindles?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -105,7 +106,8 @@ export class ChoiceList {
   // the rest, and prepare spells.
   private static company(screen: Screen): Section[] {
     const lit = Kindling.choices(screen), tend = Tending.choices(screen);
-    const done = new Set([...lit, ...tend].map(c => c.command));
+    // What puts a light out is the pack's, with the light (PackAlight).
+    const done = new Set([...[...lit, ...tend].map(c => c.command), ...PackAlight.held(screen)]);
     const choices = [...lit, ...Wards.choices(screen), ...tend, ...this.flatten([...screen.camp,
       ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
     return choices.length ? [{ id: 'company', title: 'The company', tone: 'company', glyph: '○', choices }] : [];
@@ -329,6 +331,7 @@ export class ChoiceList {
       ...ChoiceKind.of(a),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
+      ...a.awaited ? { awaited: true } : {},
       ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
       ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.news ? { news: true } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
@@ -346,9 +349,9 @@ export class ChoiceList {
   static pack(screen: Screen): Section[] {
     return [
       ...PackAlight.owners(screen).map(owner => {
-        const items = PackAlight.carried(screen, owner);
+        const items = PackAlight.carried(screen, owner), out = PackAlight.doused(screen, owner);
         return { id: `pack:${owner}`, title: RowPerson.is(screen, owner) ? 'You carry' : `${PackAlight.whose(screen, owner)} carries`, tone: 'item' as const, glyph: '○',
-          choices: [...PackAlight.rows(screen, owner),
+          choices: [...PackAlight.rows(screen, owner).map(r => out.length ? { ...r, children: this.flatten(out, r.id, 'item') } : r),
             ...Counted.together(items, i => i.kept ?? i.slot ?? '').map(({ item, count }) => this.item(item, count))] };
       }),
       ...this.tending(screen),

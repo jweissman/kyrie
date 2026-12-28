@@ -282,7 +282,7 @@ export class ChoiceGrouping {
       ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...ChoiceGrouping.stakes(choice),
+      ...ChoiceGrouping.stakes(choice), ...context.waits?.(action) ? { awaited: true as const, deed: false } : {},
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context);
@@ -379,9 +379,11 @@ export class ChoiceGrouping {
   }
   private static fallback(out: Grouped, row: Row, context: GroupingContext, leaf: Partial<Act>) {
     // What it changes, or else what it asks of something in view (the words on a casket, right or wrong, are all
-    // pressed on the casket), or else whatever it is done with.
-    const changed = [...row.action.success].flatMap(c => c.call.args).find(id => context.present.has(id))
-      ?? this.named(row.action.requires).find(id => context.present.has(id));
+    // pressed on the casket), or else whatever it is done with. An answer to what one who goes with the company asked
+    // of it, away from where they asked, is said to them, in their talk (OR-12933): the two of it had been rows of
+    // every page for the hours it waits.
+    const by = context.waits?.(row.action), changed = by ?? [...row.action.success].flatMap(c => c.call.args)
+      .find(id => context.present.has(id)) ?? this.named(row.action.requires).find(id => context.present.has(id));
     const bindings = Object.entries(row.action.bindings ?? {});
     const subject = changed ?? bindings.find(([k, v]) => k !== 'actor' && k !== 'site' && context.present.has(v))?.[1];
     // Said whole ("Lift it — Bran takes the weight"): a name of parts had opened on its second (PB-29).
@@ -397,7 +399,7 @@ export class ChoiceGrouping {
     // The spell names the change directly, even when its subject also has a conversation.
     const petition = ['petition', 'rite', 'convey'].includes(row.action.resolve?.name ?? '');
     if (subject && !petition) {
-      ActTree.insert(this.slot(out.targets, subject), path, whole, keys);
+      ActTree.insert(this.slot(out.targets, subject), by ? ['Talk', ...path] : path, whole, by ? ['Talk', ...keys] : keys);
     } else if (onWay && !petition) {
       this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf,
         keys: this.under(onWay, keys, context) });

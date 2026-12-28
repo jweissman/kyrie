@@ -56,6 +56,38 @@ describe('an undertaking held to from the page', () => {
       by: 'held, in the Notes alone; the page follows t__vigil' });
     expect(walk.lost!.rows).toContain('*To the shrine');
   }, 20_000);
+  // The first level's far side reached, and the bottom still to find: the one aim is met, as the page says, and the
+  // page goes on to the other, which is held to in its turn. It had been written left short of its end, and so had the
+  // bottom after it (s0's warrior and four more of sixteen lives; OR-12931).
+  const stair = (...aims: string[]) => Tiny.start(`Place mouth "the mouth" is room outdoors.
+  Place first "the first level" is room outdoors. Place last "the bottom" is room outdoors.
+  Passage stair "the stair" is path between mouth and first. Passage shaft "the shaft" is path between first and last.
+  Company party "You" of 1 at mouth.
+  Relation paid(group). ${aims.join(' ')}
+  Objective vigil when not been(party, last) toward last "Sit the vigil at the bottom.".`, { horizon: ['conflict'] });
+  const read = (t: Tiny, first: Undertaken) => {
+    const { glanced } = new HonestPlayer(t.session);
+    return [first.over, first.wentOn(glanced), glanced.screen.aims?.find(a => a.followed)?.id];
+  };
+  it('is over as its own aim is met and the page goes on to its next part, and not where the page follows another', async () => {
+    const t = await stair('Objective old_barrow_down when not been(party, first) toward first "Find the way through the first level.".',
+      'Objective old_barrow_bottom when been(party, first) and not been(party, last) toward last "Find the bottom.".');
+    Pursuit.follow(t.campaign, 't__old_barrow_down');
+    const down = Undertaken.now(new HonestPlayer(t.session).glanced)!;
+    expect(read(t, down)).toEqual([false, false, 't__old_barrow_down']);
+    await t.play('To the first level');
+    expect(read(t, down)).toEqual([false, true, 't__old_barrow_bottom']);
+    Pursuit.follow(t.campaign, 't__vigil');
+    expect(read(t, down)).toEqual([false, false, 't__vigil']);
+  }, 20_000);
+  it('is not over where its first aim is led on to another for the same end', async () => {
+    const t = await stair('Objective old_wager_go when not been(party, first) until paid(party) toward first "Bring the bell out of the first level.".',
+      'Objective old_wager_back when been(party, first) and not paid(party) until paid(party) toward mouth "Take the bell to Finnan.".');
+    Pursuit.follow(t.campaign, 't__old_wager_go');
+    const wager = Undertaken.now(new HonestPlayer(t.session).glanced)!;
+    await t.play('To the first level');
+    expect(read(t, wager)).toEqual([false, false, 't__old_wager_back']);
+  }, 20_000);
   // The perk a level brings is asked for first on every page until it is taken, before the aim's own row, and a led
   // life held to never took one: the rest of it was read so.
   it('is gone on with by a player who takes the perk the page asks for first, and by no other', async () => {

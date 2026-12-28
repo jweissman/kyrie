@@ -144,6 +144,9 @@ describe('the quantity gate', () => {
     // Another story's aim seen through in the same act says nothing of it: by its own acts, a question to anyone.
     expect(QuantityWalks.come('pricePatron__chief_price', false, [done('gate__gate_claim', 'investigated')], never))
       .toBe('handed');
+    // A job had by asking of what a notice says is uncovered, though it follows the notice's own aim (DR-499).
+    expect(QuantityWalks.come('region__s1_u_rats_job_aim', false, [done('region__s1_u_rats_on_notice', 'handed')],
+      () => true)).toBe('investigated');
     expect(QuantityWalks.come('drove__west_aim', true, [], () => true)).toBe('own');
     expect(QuantityWalks.come('gate__gate_aim', false, [], () => true)).toBe('investigated');
   });

@@ -2992,8 +2992,39 @@ Two calls of the lead's own, under the owner's "in general don't defer to me; us
   where, for the first of its jobs that can be done, till a first job is taken. Every other job stays a lead in the Notes.
   With none, a company that had just read of three jobs stood on the green with nothing led to. It is given only to a
   company that holds no other aim: the owner's ruling that a story's aims are not crowded by a notice (OR-74) stands.
+  The world gate's count of the first town's jobs handed out leaves it out, since it hands out no job but says whom to
+  ask for one; counted in, it read 17 in a hundred against 14 (28 December, the lead's call, which can be taken back).
 
 Source: the lead, under DR-359. Adds to: DR-286, DR-415. Capability: I-play/first-aims.feature.
+
+### DR-500 · Whom a page has just told of is the first thing behind its turn, and nobody is said to be here whom no row reaches · 2026-12-27 · active
+
+The lead's call on the study of why blind players' clarity stays at six (doc/design/2026-12-27-why-clarity-stays-at-six.md), each part of which can be taken back. On 817 pages of thirteen blind plays, two in three of the people a page said were here had no row among its four, and one in four had none on any page.
+
+- **The page behind the turn begins with whom this page has just told of** and has no row for among its four, in the order they are told of; then a thing told of that has a find in it. After them the order is as it was, the ways first (the owner's playtest of 27 November), and where nobody told of is behind the turn nothing changes.
+- **Nobody is said to be here whom no row reaches.** Somebody met on the road and helped has a word for the company there, and so a row. Whoever has nothing but goodbye, or has had done with them what there was to do, is told of as having nothing to say to you now; at an occasion of the company's own (a hand of cards), when nobody else can be spoken to, they are not told of. That such a person is not talked to stands (the owner, 9 November).
+- **The turn keeps its name,** by the kinds of row behind it ("Ways, people, things and time ›": OR-11202). One that called it by those told of, and by how many rows more ("Oswy Hart, Wat and 9 more ›"), was built and tried, and nobody found more by it.
+- **A player's one mark of clarity is two:** whether they followed what happened, and whether they could find and judge what to do. Older runs keep their one.
+
+Over the same pages, played again on the code before and after (scripts/census/told-of.ts, people alone): 982 told of as here before, 346 among the four, 397 behind the turn and 239 on no page; 760 after, 362 among the four, 398 behind the turn, and nobody without a row. A row behind the turn was 3.2 presses off in the mean and is 2.1; 130 of the 397 were on the page the turn goes to, and 368 of the 398 are.
+
+What a test of finding said (two blind readers, twelve kept pages, 27 December): both the old page and the new had every row found, twelve of twelve; the old took 38 presses and the new 29. Every first press was the turn, whatever it was called, but on the page that says its person has nothing to say, where nothing was pressed. The order and those words, and not the turn's name, saved the presses. A reader sent to find somebody already believes that they can be found, so this does not measure whether a player who is not sent looks behind the turn at all.
+
+Source: the lead, under DR-359. Adds to: DR-005, DR-006, DR-267. Capability: I-play/scene-acts.feature.
+### DR-501 · An act stands with whom or what it is of, and with the place only when it is of the place · 2026-12-28 · active
+
+Calls of the lead's builder, under DR-359, to bring the most verbs on one page back to ten and the middle page's to six:
+
+- **A light is put out for good in the pack** (OR-12932), on the row of the light and in the pack of whoever carries it,
+  as a light by day already was. It spends the light, and is seldom wanted.
+- **A favour's answers are rows where it is asked, and after that are said in talk with whoever asked** (OR-12933), as is
+  anything said to somebody that is too long for a row (QuestionTitle). The talk's row says "waits for your answer".
+- **The spells to prepare are the caster's page's alone** (OR-12934): the place's row only opened that page.
+- **An aim to take up is not offered before a danger** that it has nothing to do with (OR-12935), while anything else is
+  led: it is offered a step away, and is in the Notes throughout.
+
+Each can be taken back by itself. Source: the lead's builder, under DR-359. Adds to: DR-267, DR-481. Capability:
+IV-experience/rows.feature.
 
 ## Done
 

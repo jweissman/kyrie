@@ -362,6 +362,16 @@ Feature: Companions and hirelings
     In: a companion asks a favour of the company
     Test: a debt paid is settled on the road; one left has a man with an adze behind it
 
+  Scenario: Away from where it was asked, a favour is answered in talk with whoever asked it (OR-12933)
+    Spec: test/favours.test.ts
+    In: where and by whom a favour is answered
+    Test: is answered, once they have gone on from there, in talk with whoever asked, whose row says so
+    Sources: DR-501
+    Status: closed (28 Dec, gate-1228). Its two answers had been rows of every page for the five hours it waits, 66 pages
+      and 68 of the 164 of four first hours. They are among the first four where it is asked; after, the talk's row says
+      that whoever asked "waits for your answer", their talk opens on both, and a step that would run past the hour is
+      still led after them
+
   Scenario: A favour left undone by its hour costs the company whoever asked it (OR-11135)
     Spec: test/favours.test.ts
     In: a companion asks a favour of the company

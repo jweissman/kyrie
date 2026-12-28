@@ -825,6 +825,17 @@ Feature: Testing instruments
       100, 78 and 2, with eighteen still held to when the walk let them go and four cut off by a death, nothing untrue
       said and no life stopped. A share of a hundred as small as those lost may rise by three before a night is red
 
+  Scenario: An aim that the record has met is over, though the page goes on to its next part (OR-12931)
+    Spec: test/held-walk.test.ts
+    In: an undertaking held to from the page
+    Test: is over as its own aim is met and the page goes on to its next part, and not where the page follows another
+    Sources: OR-11282
+    Status: closed (28 Dec, gate-1228). The way through the barrow's first level was met after twelve presses, and written as
+      let go of unfinished after sixty, for the page had gone on at once to the level below. Sixteen lives read 79 in a
+      hundred come to their end (52 of 66), where the same world had read 65 (35 of 54). Of the 14 others, 12 were still
+      held to at the sixtieth press, all but one in the barrow or the old workings under the first town, whose first
+      level alone took s4's warrior some 75 presses and three nights' beds; and 2 are mages who fell in a fight
+
   Scenario: What the specs' own play breaches of the telling is summed, one fault once
     Spec: test/small/watched.test.ts
     In: every press the specs make, watched
@@ -985,4 +996,26 @@ Feature: Testing instruments
     Status: closed (27 Dec, cold14-1228): with a world asked for the kit opens the game's own page, which reads it,
       and about.txt ends with the world played, by the life's own word. returner-v3-2 was misreported alike (talirawe
       asked for, nuvabefu played)
+
+  @OR-12666
+  Scenario: A blind player marks apart whether they followed what happened, and whether they could find what to do
+    Spec: test/small/cold-play-health.test.ts
+    In: cold-play evidence
+    Test: reads the two marks a player gives in the place of clarity, and an older run's one as it was (OR-12666)
+    Wanted: one mark of clarity asked both, and stood at 5 or 6 in thirteen runs of thirteen, whatever was mended. Two
+      marks, each with what a 5, a 7 and a 9 mean, in the brief every player is given; a run before them read as it was
+      | the lead, 27 December (DR-500)
+    Status: closed (27 Dec, find-1228): briefs/common.md and scripts/cold-play/prompt.md ask the two; cold/window.json
+      takes them as followed and found, and scripts/health/played.ts shows them beside the older runs' one
+    When: M22-beta, Instruments
+
+  @OR-12667
+  Scenario: Whoever a page says is here has a row on a page of it, and those its turn does not name are counted
+    Spec: test/told-of-census.test.ts
+    In: whoever a page says is here
+    Test: has a row on a page of it, and those the turn does not name are no more than the count kept
+    Wanted: a census kept as a script, with a cheap spec that holds: nobody told of as here who has no row, and a ratchet
+      for those neither among the four nor named on the turn | the lead, 27 December (DR-500)
+    Status: closed (27 Dec, find-1228): scripts/census/told-of.ts plays the kept games of blind play again on the code
+      as it stands; the spec holds the first steps of one of them (told-of.behind in ratchets.json)
     When: M22-beta, Instruments

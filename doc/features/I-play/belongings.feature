@@ -15,6 +15,15 @@ Feature: Belongings with a history
     In: a thing given
     Test: keeps the oil ready in daylight and burns it when the company enters the dark
 
+  Scenario: A light is put out for good in the pack of whoever carries it, and is no row of the place's (OR-12932)
+    Spec: test/small/pack-alight.test.ts
+    In: the pack in the dark
+    Test: puts it out there, by day as in the dark, and never among the place's own
+    Sources: DR-501
+    Status: closed (28 Dec, gate-1228). "Put out your light for good" spends the light, is seldom wanted, and was a row on
+      103 pages of the 164 of four first hours. A flame borne is in the pack by day too, out and kept for the dark, and a
+      lantern has the act on its own row
+
   Scenario: Legendary staves and elite weapons can be found and equipped
     Spec: test/item-gaps.test.ts
     In: what the item audit found the runtime left undone

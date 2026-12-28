@@ -104,6 +104,11 @@ export class Processes {
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }
   // Where that end stands as the answer to what one who goes with the company has asked of it; none, where it is none.
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
+  // Who waits on that answer, away from where they asked: it is said to them.
+  static awaits(campaign: ProcessSource, action: Operator): string | undefined {
+    const at = this.asked(campaign, action);
+    return at?.here ? undefined : at?.by;
+  }
   // The troubles near where the company stands (Troubles), none in a place that is an adventure's own (story).
   static troubles(campaign: ProcessSource, here: string, story?: string): Troubles {
     return story ? Troubles.none : Troubles.at(campaign, here, this.situations(campaign));

@@ -20,6 +20,7 @@ import { QuantityDays, type Lived } from './days';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { ActConsequence } from '../../src/record/act-consequence';
 import { Processes } from '../../src/process';
+import { LeadAims } from '../../src/process/lead-aims';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects
 // make: Indicator), whether none was coloured, and the coloured rows the glance attests nothing for (Attest). A turn in
@@ -134,7 +135,8 @@ export class QuantityWalks {
     // out, the combat place under the town being within it (QuantityPlaces.place).
     const inTown = !!events && !!st.town && NoviceCountry.containing(c, here, 'settlement')?.id === st.town
       && !QuantityPlaces.place(c, here);
-    // Not the life's own errand, its origin's (the drove's, on iscoed), which is what it came for.
+    // Not the life's own errand, its origin's (the drove's, on iscoed), which is what it came for; nor whom to ask
+    // about what a notice says (LeadAims, DR-499), which hands out no job: the job is had by the asking.
     const origin = st.s.transcript.drawn?.origin;
     for (const o of held.filter(x => !st.aims.has(x.id))) {
       const own = Stakes.own(o) || (!!origin && o.id.startsWith(`${origin}__`));
@@ -142,17 +144,19 @@ export class QuantityWalks {
       const line = this.come(o.id, own, finished, () => !!events && this.investigated(c, events));
       st.aims.set(o.id, { id: o.id, key: DifferenceCensus.key(o.id), kind: this.kind(o.when), text: o.text,
         travelled: 0, done: false, arrived: false, ...anchor ? { anchor } : {}, ...events ? { line } : {},
-        ...inTown && line !== 'own' ? { town: line } : {} });
+        ...inTown && line !== 'own' && !LeadAims.lead(c, o) ? { town: line } : {} });
     }
   }
   // How an aim was come by: the life's own; or, where it comes as another of its story is seen through in the same
   // act, as that one was, for it is that one's next part (OR-9000: the old ways going on, said as the quarry's job is
   // paid, follow from the den cleared below, not from a job handed out at the counter; thorn's u_onward_sought_pit had
-  // been read as handed out by the paying, a question no stranger is offered); or by the acts that gave it.
+  // been read as handed out by the paying, a question no stranger is offered). The acts that gave it come first: the
+  // rats' job, had by asking of what a notice says, is uncovered, though the notice's own aim ends with the asking and
+  // was handed out (DR-499).
   static come(id: string, own: boolean, finished: AimRead[], investigated: () => boolean): AimRead['line'] {
     if (own) { return 'own'; }
-    return finished.find(a => a.line && a.id.split('__')[0] === id.split('__')[0])?.line
-      ?? (investigated() ? 'investigated' : 'handed');
+    return investigated() ? 'investigated'
+      : finished.find(a => a.line && a.id.split('__')[0] === id.split('__')[0])?.line ?? 'handed';
   }
   static readonly looking = new Set(['search', 'look_closely', 'examine']);
   // Whether the acts that gave an aim were investigation: a check, a search, a look closer, or a question asked of

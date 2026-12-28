@@ -2,6 +2,7 @@ import type { Choice } from '../presentation/choice-list';
 import type { SceneSubject } from '../presentation/scene';
 import { Attending } from '../presentation/attending';
 import { Typography } from '../presentation/typography';
+import { JustTold } from './just-told';
 import { SceneTold, type ToldPart } from './scene-told';
 import type { Question } from './talk-question';
 
@@ -21,7 +22,7 @@ export class RowsTold {
     if (!told || !place || !resting || !at.place || place.says) {
       return { question, ...before ? { things: before } : {} };
     }
-    const seen = { ...before?.place === at.place ? before.at : {} }, page = this.words(told), lines: string[] = [];
+    const seen = { ...before?.place === at.place ? before.at : {} }, page = JustTold.words(told), lines: string[] = [];
     for (const s of resting.scene.subjects.filter(x => x.kind === 'thing' && x.says?.length)) {
       const line = SceneTold.sentences(s.says![0]!)[0];
       if (!line) { continue; }
@@ -37,12 +38,6 @@ export class RowsTold {
     const own = Attending.all(s.choices), ids = new Set(own.map(c => c.id));
     const acts = new Set(own.flatMap(c => c.command ?? []));
     return rows.some(r => ids.has(r.id) || (!!r.drawnAs && ids.has(r.drawnAs)) || (!!r.command && acts.has(r.command)));
-  }
-  // What the page says as it is drawn, less what is kept for a deliberate look.
-  private static words(told: readonly ToldPart[]): string {
-    return told.flatMap(p => p.kind === 'setting' ? p.look ? [] : [...p.lines, ...p.presence]
-      : p.kind === 'happened' ? p.lines.map(l => l.text) : 'lines' in p ? p.lines : 'text' in p ? [p.text] : [])
-      .map(t => Typography.curl(t)).join(' ');
   }
   // After the place and what came of what was done, before what pulls next and what an act chosen asks.
   private static with(told: readonly ToldPart[], lines: string[]): ToldPart[] {

@@ -234,3 +234,23 @@ describe('a perk taken as a level comes', () => {
     expect(way()).toBe(false);
   });
 });
+
+describe('an aim to take up, with a danger here', () => {
+  // With grave-robbers before the thief, five ways of meeting them on the page, it had asked beside them whether to go
+  // out to Magot about a heifer (the census of the page's verbs, 28 December; OR-12935).
+  it('waits till it is settled, or a step away, but not one that is about them', async () => {
+    const wolves = (aim = '') => start(town.replace('  Objective job', `
+  Person wolves "the wolves" at chapel { Role "wolves, thin and bold". Species wolf. Numbers 2. Level 1. }${aim}
+  Objective job`));
+    const aims = (t: Tiny) => [four(t).length > 0, ...four(t).filter(l => l.startsWith('Resolve to'))];
+    const t = await wolves(), rats = 'Resolve to ask Mik about the rats';
+    expect(aims(t)).toEqual([true, rats]);
+    await t.perform('go(t__chapel_door,t__chapel)');
+    expect(aims(t)).toEqual([true]);
+    await t.perform('go(t__chapel_door,t__green)');
+    expect(aims(t)).toEqual([true, rats]);
+    const about = await wolves('\n  Objective pack when not asked(party) toward wolves "Drive the wolves out of the chapel.".');
+    await about.perform('go(t__chapel_door,t__chapel)');
+    expect(aims(about)).toEqual([true, 'Resolve to drive the wolves out of the chapel']);
+  });
+});

@@ -5,6 +5,7 @@ import { AimAsked } from '../src/presentation/aim-asked';
 import { Promotion, type Candidate } from '../src/presentation/promotion';
 import { QuestionMenu } from '../src/frame/question-menu';
 import { Glanced } from './support/glanced';
+import { TalkQuestion } from '../src/frame/talk-question';
 import { Tiny } from './support/tiny';
 import type { CreatureStore } from '../src/creature-store';
 
@@ -68,6 +69,12 @@ class Country {
     return t.play('Take Hob Ware on', this.hour, 'To the moor', this.hour);
   }
   static hours(n: number): string[] { return Array.from({ length: n }, () => this.hour); }
+  // What can be said to Hob Ware, as his talk opens, but the leave.
+  static said(t: Tiny): string[] {
+    const focus = { kind: 'talk' as const, with: 't__hob', page: 0, trading: false };
+    return TalkQuestion.of({ screen: t.screen, leaf: t.leaf }, focus, undefined, t.campaign).talk!.rows
+      .filter(c => c.tone !== 'way' && c.command !== 'focus:place').map(c => c.label.split(' · ')[0]!);
+  }
   static along(t: Tiny, who = 'hob'): boolean { return t.journey.holds('travelsWith', who, 'party'); }
   static standing(t: Tiny): number { return t.journey.measure('standingWith', 'hob', 'party'); }
   static fallen(t: Tiny): number {
@@ -273,6 +280,20 @@ describe('a favour asked, and its answers', () => {
   }, 20_000);
 });
 describe('where and by whom a favour is answered', () => {
+  // Its two answers had been rows of every page for the five hours a favour waits, 66 pages and 68 of the 164 of four
+  // first hours, among the company's own and with no word of who waited on them (the census of the page's verbs, 28
+  // December; OR-12933). What is said to somebody and is too long for a row is said in talk with them (QuestionTitle).
+  it('is answered, once they have gone on from there, in talk with whoever asked, whose row says so', async () => {
+    const t = await Country.asked('black-hand'), answers = ["Hold Hob Ware's arm, and cut out the bite", 'Tell Hob Ware to put the glove back'];
+    const rows = () => QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []).choices.map(c => [c.label.split(' · ')[0]!, c.note]);
+    const talk = () => rows().filter(([l]) => l === 'Talk to Hob Ware');
+    expect([rows().filter(([l]) => answers.includes(l!)).length, talk()]).toEqual([2, [['Talk to Hob Ware', undefined]]]);
+    await t.play('To the green');
+    expect([rows().filter(([l]) => answers.includes(l!)).length, talk()]).toEqual([0, [['Talk to Hob Ware', 'waits for your answer']]]);
+    expect(Country.said(t)).toEqual([...answers, 'Ask about the bite']);
+    await t.play('Tell Hob Ware to put the glove back');
+    expect(talk()).toEqual([['Talk to Hob Ware', undefined]]);
+  }, 20_000);
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',
       'warm-egg': 'the nest', 'hares-in-the-wall': 'his father', 'white-horse': 'the woman at the fair',
@@ -300,13 +321,15 @@ describe('where and by whom a favour is answered', () => {
     expect([over, back, keep].map(offers)).toEqual([true, false, true]);
     await t.play('To the mine');
     // Neither in front of whoever would fall on them: in the robbers' camp they had been the page's eleventh and
-    // twelfth verb (OR-12586). And with nobody there, one row of it on the page, the other said to him in talk.
+    // twelfth verb (OR-12586). And with nobody there, both said to him in talk (OR-12933).
     expect([over, back, keep].map(offers)).toEqual([false, false, false]);
     t.journey.put('wolves', 'green');
     t.look();
     expect([over, back, keep].map(offers)).toEqual([false, true, true]);
     const page = QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []).choices.map(c => c.label);
-    expect([back, keep].map(l => page.includes(l))).toEqual([true, false]);
+    expect([back, keep].map(l => page.includes(l))).toEqual([false, false]);
+    // His talk leaves out his name where it is only the one spoken to.
+    expect(Country.said(t)).toEqual(['Give two hours to go back to the wall', keep, 'Ask about his father']);
     // Answered at the last of its hours, what comes of it comes after a while, not in the same breath.
     await t.play(...Country.hours(3), back);
     expect(t.journey.latest).toContain("comes back with a child's shoe");
