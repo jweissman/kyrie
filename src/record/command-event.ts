@@ -31,6 +31,8 @@ export interface CampaignEvent {
   // Who said the words after it: its transition's (Transitions.speaker), kept with what was told so that every
   // client reads it from the record (OR-2501's durable telling), never from the act looked up again.
   speaker?: string;
+  // Whose talk with the company was over with it, by no leave taken of them (TalkOver, OR-13285).
+  parted?: string[];
   // An activity broken off before it had run its course (a wait, a rest, a search), by what came: the response says
   // what broke it off.
   cut?: true;

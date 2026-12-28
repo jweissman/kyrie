@@ -80,7 +80,9 @@ export class Perceptions {
       this.after(host.module, { before: seen.before, after: seen.before, player, happenings: [] })) : undefined;
     if (opened?.changes.length) { host.commitWorld(host.world.apply(opened.changes)); }
     let world = host.world, perceived = this.after(host.module, { ...seen, player }), answered = false;
-    if (seen.parting?.length && !this.newsIn(host.module, perceived)) { perceived = [...perceived ?? [], ...seen.parting]; }
+    if (seen.parting?.length && !this.newsIn(host.module, perceived)) {
+      perceived = [...perceived ?? [], ...seen.parting];
+    }
     const all = [...opened?.told ?? [], ...perceived ?? []], noted: Changed[] = [...opened?.noted ?? []];
     let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {

@@ -204,17 +204,23 @@ export class TalkQuestion {
       page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
-    const asks = traded?.rows ?? this.talking(out, salient, focused.more), beside = traded || asks.length > 3 ? undefined
-      : context.onward?.(who);
-    // The way on from it before the turn to the place, where the page has a row to spare.
-    const rows = this.named(beside ? asks.flatMap(r => r === talk.leave ? [beside.row, r] : [r]) : asks, campaign);
-    const hidden = traded?.hidden ?? later
-      .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
-    return { ...out, ...beside ? { onward: rows.find(r => r.id === beside.row.id)! } : {},
-      ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
-      marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
+    const { beside, ...named } = this.leading(traded?.rows ?? this.talking(out, salient, focused.more),
+      { talk, campaign, ...traded ? {} : { onward: context.onward } });
+    const hidden = traded?.hidden ?? later.filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
+    return { ...out, ...named, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {},
+      marks: this.marks(named.rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, talk, replies, beside),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  // Its rows as they are named, and the way on from it (beside) before the turn to the place, where the page has a row
+  // to spare.
+  private static leading(asks: Choice[], { talk, campaign, onward }: { talk: Talk; campaign?: CampaignView;
+    onward?: ((who: string) => Onward | undefined) | undefined }):
+    Pick<TalkAsked, 'rows' | 'onward'> & { beside?: Onward } {
+    const beside = asks.length > 3 ? undefined : onward?.(talk.subject.id);
+    if (!beside) { return { rows: this.named(asks, campaign) }; }
+    const rows = this.named(asks.flatMap(r => r === talk.leave ? [beside.row, r] : [r]), campaign);
+    return { rows, onward: rows.find(r => r.id === beside.row.id)!, beside };
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;
