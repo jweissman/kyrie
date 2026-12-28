@@ -46,7 +46,7 @@ const led: Led[] = [
   // A knot at a time, and which is next the player's (OR-12783): the Lady's, the drummer's, the race and the tin, in
   // the year its world draws; then the barn, and the Stone, where burning and untying are the player's to choose.
   { adventure: 'strawking', from: 'the village street', to: 'whoever tied a knot, each given their own back',
-    until: ['lay_out', 'return_knots'], answers: 'Untie each knot', reached: ['e_sworn'], pauses: 9,
+    until: ['lay_out', 'return_knots'], answers: 'Untie each knot', reached: ['e_sworn'], pauses: 8,
     first: ['up_cake', 'up_knots', 'up_custom', 'lady_ask', 'lady_ears', 'drum_mill', 'drum_ismay', 'drum_seeks', 'drum_head',
       'drum_ass', 'drum_needs', 'drum_kit', 'race_ask', 'race_pond', 'race_dare', 'race_told', 'race_say'],
     last: ['tin_harp', 'tin_tin', 'tin_dai', 'tin_read', 'bean_tinker', 'bell_sit', 'up_hear', 'race_barn', 'race_chair',
