@@ -753,10 +753,10 @@ Feature: Narration
     Test: plays "likely" clear of its line where the one who plays could fall, as where nobody would
     Status: closed (28 Dec, forecast-1229): where the one who plays was sure to fall one time in ten, the reckoning
       stopped playing for the line "likely" turns on along with the one it need not play for (ReckonSample.settled), and
-      said it on ten fights won of twelve. Of 462 fights drawn from s0, pufopude,
-      nuvabefu and talirawe, by a warrior alone, with a mage and by three, whole and hurt, 26 were told as better than
-      they were by five points or more and 23 as worse; now 7 and 3 (with OR-13041 and OR-13042). A company hurt was told
-      wrongly no oftener than a whole one: the word was wrong, for both
+      said it on ten fights won of twelve. Of 462 fights drawn from s0, pufopude, nuvabefu and talirawe, by a warrior
+      alone, with a mage and by three, whole and hurt, 26 were told as better than they were by five points or more and
+      23 as worse; now 7 and 3 (with OR-13041 and OR-13042). A company hurt was told wrongly no oftener than a whole one:
+      the word was wrong, for both
     When: M22-beta, Game
 
   @OR-13041 @P1 @defect
@@ -778,13 +778,15 @@ Feature: Narration
     Spec: test/small/forecast-says-doubt.test.ts
     In: a hard fight's forecast
     Test: says you may well fall where you do in one fight in four or more, and no hope before it
-    Spec: test/small/forecast-calibrated.test.ts
-    In: a fight's forecast, held to the fights it forecasts
-    Test: says the one who plays may well fall in the drowned cistern, and not that they would likely win
     Status: closed (28 Dec, forecast-1229): "you could beat it, but you may well fall" (ReckonedWords), a line the
       reckoning is played clear of (ReckonSample.apt); and "you may well lose to it" for a fight lost one time in four or
       more, which "could be lost" had been said of. The same is said of a fight heard from the next room (ChoiceFight)
     When: M22-beta, Game
+
+  Scenario: The drowned cistern's water elemental is said as the fights with it go
+    Spec: test/small/forecast-calibrated.test.ts
+    In: a fight's forecast, held to the fights it forecasts
+    Test: says the one who plays may well fall in the drowned cistern, and not that they would likely win
 
   @OR-13046 @P2 @direction
   Scenario: A forecast says what a turn's guard is worth against a foe who gathers heavy blows
