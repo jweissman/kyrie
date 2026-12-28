@@ -216,7 +216,7 @@ Module hessel "The Banns at Hessel" {
     Says "Ismay's pen stops. 'On the Circus steps,' she says. 'I'd come out to see them take her down the hill. I do, most mornings.' She looks at the ink on her finger as if it had written something without her. 'He looked up, and I waved. I've never waved at anybody in my life. I don't know why I did it.' Then, very low: 'And Grandmother went down the Parade on her own, faster than the mail coach, because I waved.' Then she laughs, helplessly, with her hand over her mouth.".
   }
   Topic ismay_kit_told with ismay "Tell Ismay that Kit Danby keeps her violet pressed in his book" when knows(actor, kit_violet) and not ismayKnowsViolet(ismay) once {
-    Says "Ismay goes white and then red, and puts her pen down very carefully. 'The violet,' she says. 'I dropped it on the Parade. In the spring. He picked it up and gave it back and I said keep it. I said keep it.' She looks at you. 'He kept it?' Then, because she is herself: 'Why are you telling me this? What do you want?'".
+    Says "Ismay goes white and then red, and puts her pen down carefully. 'The violet,' she says. 'I dropped it on the Parade. In the spring. He picked it up and gave it back and I said keep it. I said keep it.' She looks at you. 'He kept it?' Then, because she is herself: 'Why are you telling me this? What do you want?'".
     On discuss { Assert ismayKnowsViolet(ismay). Assert knows(actor, ismay_loves_kit). }
   }
   Relation ismayKnowsViolet(group).

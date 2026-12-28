@@ -26,7 +26,7 @@ Module tinker_apprentice "An apprentice at the bench" {
     Resolve check(actor, insight, dc_fair).
     On success { Assert seen(actor). Assert trued(actor). }
     On failure { Assert seen(actor). }
-    Result "You see it as he turns the crank: the wheel is not round on its axle. He has glued its hub while it sat crooked, and it rubs on one side and leaves the strings on the other. When you say so Tomos stares at it, and then at you, and then very quietly says a word his mistress would not like.".
+    Result "You see it as he turns the crank: the wheel is not round on its axle. He has glued its hub while it sat crooked, and it rubs on one side and leaves the strings on the other. When you say so Tomos stares at it, and then at you, and then quietly says a word his mistress would not like.".
     Otherwise "You watch it go round and round and grind, and cannot for the life of you see why. Neither can Tomos. You agree that it is a very stupid instrument.".
   }
   // Steadied, he finds it and puts it right himself.
@@ -49,7 +49,7 @@ Module tinker_apprentice "An apprentice at the bench" {
   Topic tomos_trade with tomos "Ask Tomos how he came to the bench" when true once {
     Says "'My mam traded Mistress Ffowc a pig for the first year,' says Tomos. 'I do the kettles. I'm not let near the clocks yet.' He looks at the hurdy-gurdy. 'I'm not let near that either, really. She said to leave it.'".
   }
-  Observe after_steadied at market when state(gurdy, true) and steadied(party) and at(tomos, market) "Tomos lifts a hand to you from the bench without stopping work. He has the hurdy-gurdy's drone going under everything he does now, very quietly, for the pleasure of it.".
+  Observe after_steadied at market when state(gurdy, true) and steadied(party) and at(tomos, market) "Tomos lifts a hand to you from the bench without stopping work. He has the hurdy-gurdy's drone going under everything he does now, quietly, for the pleasure of it.".
   Observe after_fetched at market when state(gurdy, true) and fetched(party) and at(tomos, market) "Tomos is scouring a kettle with great attention and does not look up when you pass.".
   // The bench is shut by evening, whatever came of it.
   Rule shuts heard at market when at(tomos, market) and hour(clock) >= 17 and not closedUp(party) says "The tinker's bench on the square is packed into its box and the awning rolled. Tomos carries the hurdy-gurdy home under his arm." { Assert closedUp(party). Retract at(tomos, market). Retract at(eira, market). }

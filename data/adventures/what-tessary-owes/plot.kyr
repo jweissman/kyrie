@@ -208,7 +208,7 @@ Module tessary "What Tessary Owes" {
     Requires able(actor) and company(actor) and at(actor, site) and at(board, site) and inSession() and carries(actor, sault_letter)
       and not boardSawBid(ossel).
     On success { Assert boardSawBid(ossel). Assert saultExposed(ossel). }
-    Result "You read them the Factor's letter: I will take up the note and with it the Muster, and Tessary will be governed by someone who can count. Factor Sault does not interrupt. When you have finished she stands up, quite unhurried, and looks round the chamber at each of them, and at the public bench. 'Every word,' she says. 'Somebody should.' And walks out. Dauntry of Rope sits for a moment, and then, very slowly, as if testing whether it is allowed, takes his eyes off her empty chair.".
+    Result "You read them the Factor's letter: I will take up the note and with it the Muster, and Tessary will be governed by someone who can count. Factor Sault does not interrupt. When you have finished she stands up, quite unhurried, and looks round the chamber at each of them, and at the public bench. 'Every word,' she says. 'Somebody should.' And walks out. Dauntry of Rope sits for a moment, and then, slowly, as if testing whether it is allowed, takes his eyes off her empty chair.".
   }
   // Someone they cannot call a liar: the Board is the debtor, and the Valuer may state a debtor's affairs to it.
   Relation boardHeardTally(place).

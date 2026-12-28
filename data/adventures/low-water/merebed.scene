@@ -10,7 +10,7 @@ SITUATION mud-scene at mudflats
 ---
 SITUATION edge-scene at mere_edge
 [id edge_scene] [when not wardEmpty(ammerlin)] *The Mere: still, dark, very clear, with the whole Bowl upside down in it, terraces and Sounding and the Rim. It is cold enough to ache. The water's edge is a line of drying weed, and a hand further out than it was this morning.*
-[id edge_pond] [when wardEmpty(ammerlin)] *What is left of the Mere is a pond you could throw a stone across. In the middle of it, the water is turning, very slowly, round and round, like water above a drain.*
+[id edge_pond] [when wardEmpty(ammerlin)] *What is left of the Mere is a pond you could throw a stone across. In the middle of it, the water is turning, slowly, round and round, like water above a drain.*
 ---
 // The dig.
 SITUATION dig-scene at dig

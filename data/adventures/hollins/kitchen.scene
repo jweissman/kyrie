@@ -12,7 +12,7 @@ EVENT dumbwaiter_friend when haspFriend(hasp) and state(dumbwaiter_box, worked)
 ---
 SITUATION kitchen-scene at kitchen_floor
 [id kitchen_scene] *The kitchen of Hollins is a stone barn of a room, flagged, with a range along one wall like the front of a foundry, black and cold, its oven doors big enough to drive a cart into. A table runs down the middle that a village could shelter under, and does: there are tents under it. Along the far wall, the stone sink, high up, with a brass tap over it, and from the tap a drop forms, slowly, and falls, and forms. By the door a box of wood hangs in a shaft in the wall, on ropes: the dumbwaiter. Somebody has chalked on the flagstones, in a fair round hand: KEEP OFF THE OPEN AFTER NINE.*
-[id kitchen_lady] [if lady is at kitchen_floor] [as ambience] *The Lady sits at the great table eating bread and butter off a plate, very slowly, and from under the table the tents have emptied and nobody breathes.*
+[id kitchen_lady] [if lady is at kitchen_floor] [as ambience] *The Lady sits at the great table eating bread and butter off a plate, slowly, and from under the table the tents have emptied and nobody breathes.*
 [id kitchen_cat] [if bishop is at kitchen_floor] [when prowling()] [as sign] *Something grey comes round the end of the range in the dark, low and slow, and stops, with its tail twitching; and its eyes catch what light there is, two lamps the size of cartwheels, a long way up.*
 ---
 SITUATION sink-scene at sink

@@ -14,5 +14,5 @@ Module pellam "The Liberty of the Ice" {
     Otherwise "You try, with chalk, and get the sums tangled, and Mr. Quarle very kindly corrects you, and the factors laugh, and the Company goes up a penny.".
   }
   Relation exposeTried(group). Relation harkerShort(group).
-  Observe quarle_sad near quarle when quarleRuined(quarle) "Mr. Quarle sits by his tub with his board turned face down, watching the water freeze, very slowly, as if it were the only thing in the world that had never let him down.".
+  Observe quarle_sad near quarle when quarleRuined(quarle) "Mr. Quarle sits by his tub with his board turned face down, watching the water freeze, slowly, as if it were the only thing in the world that had never let him down.".
 }

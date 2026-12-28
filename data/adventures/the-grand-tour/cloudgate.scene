@@ -152,7 +152,7 @@ PRUE. Send him down. I'll have his eyebrows off in a week.
 ---
 SCENE jem-told-place with jem
 > [id jem_told_place] [once] [when jemPlace(jem) and not jemFree(jem)] Tell the footman there is a place for him below
-*He stares at you. Then, very slowly, he takes off his green coat, and folds it, and lays it on a gilt chair, and puts his white gloves on top of it.*
+*He stares at you. Then, slowly, he takes off his green coat, and folds it, and lays it on a gilt chair, and puts his white gloves on top of it.*
 JEM (he says). I'll go down on the four o'clock, (beat) with my eyes shut.
 *He looks round the drawing room, at all of it, and at the white windows. Then he looks at you, and lowers his voice.*
 JEM. There's a thing I never told. Who would I have told?

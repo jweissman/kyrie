@@ -16,7 +16,7 @@ SITUATION move-release
 ---
 // Or the Alderman has seen his own face that morning, painted as it is, and taken it for a portrait of his burden.
 EVENT release_carried_portrait when moved(motion_release) and portraitHung(wray) and not honoriaLobbies(honoria) and not clauseRelease(wray)
-*Gidley has been looking all the while past the speakers to the easel at the end of the hall, where Tom Lumley's Bench sits round its model bridge with his own face in the middle of it. Now he stands, and wipes his eyes, and says that a Company which bears the crossing can bear this, and that he votes for the motion; and Alderman Pocock, who owes him money, votes with him, and so does Alderman Dunch, who owes Pocock. It passes, three to two. At the easel, Tom Lumley puts his brushes away very carefully, so as not to be seen laughing.*
+*Gidley has been looking all the while past the speakers to the easel at the end of the hall, where Tom Lumley's Bench sits round its model bridge with his own face in the middle of it. Now he stands, and wipes his eyes, and says that a Company which bears the crossing can bear this, and that he votes for the motion; and Alderman Pocock, who owes him money, votes with him, and so does Alderman Dunch, who owes Pocock. It passes, three to two. At the easel, Tom Lumley puts his brushes away carefully, so as not to be seen laughing.*
 (Assert clauseRelease(wray).)
 ---
 EVENT release_carried when moved(motion_release) and honoriaLobbies(honoria) and not clauseRelease(wray)

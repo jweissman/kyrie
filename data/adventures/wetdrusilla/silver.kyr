@@ -50,8 +50,8 @@ Module wetdrusilla "Wet Drusilla" {
     Requires able(actor) and company(actor) and at(actor, deck) and at(sunniva, deck) and leg() == 4 and sung(actor) and ninth() > 0 and not scattered(actor) and not refused(actor) and warmth() >= 1.
     Time 5 minutes.
     On success { Assert scattered(actor). }
-    Result "Sunniva Cleat goes down the rope ladder onto the Silver alone, with the bag. She walks out forty paces over the sky. She opens it, and holds it up, and the wind off the salt takes what is in it, not in a cloud but in a long grey ribbon, low over the brine, going out. Then she says something nobody can hear, and begins, very quietly, to sing the eighth verse.".
-    Result "Sunniva Cleat goes down the rope ladder onto the Silver alone, with the bag. It hangs light on her arm. She walks out forty paces over the sky and opens it, and the wind takes what is left in a short grey ribbon. Then she says something nobody can hear, and begins, very quietly, to sing the eighth verse." when ashesLost(actor).
+    Result "Sunniva Cleat goes down the rope ladder onto the Silver alone, with the bag. She walks out forty paces over the sky. She opens it, and holds it up, and the wind off the salt takes what is in it, not in a cloud but in a long grey ribbon, low over the brine, going out. Then she says something nobody can hear, and begins, quietly, to sing the eighth verse.".
+    Result "Sunniva Cleat goes down the rope ladder onto the Silver alone, with the bag. It hangs light on her arm. She walks out forty paces over the sky and opens it, and the wind takes what is left in a short grey ribbon. Then she says something nobody can hear, and begins, quietly, to sing the eighth verse." when ashesLost(actor).
   }
   Relation paidHands(group).
   Relation graced(group).

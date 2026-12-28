@@ -7,7 +7,7 @@ SCENE florian-vote with florian
 > [id florian_vote] [once] [if party is at assembly] [if sat] [when florianDigging(florian) and not florianStopped(florian)] Tell Florian Mottram that the Assembly is two words from granting the petal, and he is digging up a vote
 *Florian stops, with the pick in the air. He looks round at the Assembly, at the hundred still shapes on their tiers, at the Speaker, all of them listening to a word you can feel in the floor.*
 HONOURABLE. Oh. Oh, I say. Is it a vote? In the middle of a vote?
-*He puts the pick down, very carefully, as if it might go off.*
+*He puts the pick down, carefully, as if it might go off.*
 HONOURABLE (he says) (going red). One doesn't. Papa would. One doesn't.
 *Behind him Miss Sone looks at him, for a moment, as if she had never seen him before.*
 (Assert florianStopped(florian).)

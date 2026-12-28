@@ -23,7 +23,7 @@ SITUATION rector-pleased at rector_study
 ---
 SCENE perrin-brother-taken with perrin
 > [id perrin_brother_taken] [once] [when aubreyTaken(aubrey) and not aubreyFreed(aubrey) and not perrinWantsUp(perrin)] Tell Perrin Halyard that his brother is in the Watch-house, for pushing him
-*He does not say anything. He puts the drowned book down on the weed, very carefully, open, so as not to lose his place, and then he looks at the oar splinted to his leg as if it were somebody else's. 'He'll say yes,' he says at last. 'He'll say yes to all of it, because he thinks it's true. The idiot. The great kind idiot.' He reaches for the oar. 'Get me up those stairs.'*
+*He does not say anything. He puts the drowned book down on the weed, carefully, open, so as not to lose his place, and then he looks at the oar splinted to his leg as if it were somebody else's. 'He'll say yes,' he says at last. 'He'll say yes to all of it, because he thinks it's true. The idiot. The great kind idiot.' He reaches for the oar. 'Get me up those stairs.'*
 (Assert perrinWantsUp(perrin).)
 ---
 EVENT aubrey_released when aubreyTaken(aubrey) and not aubreyFreed(aubrey) and (perrinUp(party) or rectorExposed(quance))

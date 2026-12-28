@@ -91,7 +91,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On discuss { Assert booked(actor, turn_voices). }
   }
   Rule voices_triumph near ringpost when triumph(party) and booked(party, turn_voices)
-    says "You give the house itself back to itself: the innkeeper, the priest, the man who sells eels, the Colonel at the top of his voice; and then, at the end, very quietly, Mumchance, who never speaks, saying 'Again.' The tent comes apart. In the wings Mumchance has his hand over his eyes." {
+    says "You give the house itself back to itself: the innkeeper, the priest, the man who sells eels, the Colonel at the top of his voice; and then, at the end, quietly, Mumchance, who never speaks, saying 'Again.' The tent comes apart. In the wings Mumchance has his hand over his eyes." {
     Assert turnPaid(party). Increase regard(mumchance) by 1. }
   Rule voices_fair near ringpost when fairTurn(party) and booked(party, turn_voices)
     says "You do the town's voices, and the house knows every one, and laughs at its neighbours, which is the safest kind of laugh there is." { Assert turnPaid(party). }

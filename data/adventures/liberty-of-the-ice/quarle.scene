@@ -28,7 +28,7 @@ EVENT quarle_night when (hour(clock) >= 19 or hour(clock) < 9) and not at(quarle
 (quarle to calf_taproom)
 ---
 SITUATION tub-scene at freezeland_low
-[id tub_scene] [if quarle is at freezeland_low] [when not quarleCream(quarle)] *By the printing booth a man in a scorched coat has set up a trestle and a wooden tub, and a board: THE PERPETUAL FROST COMPANY. SHARES FIVE COIN. THE RIVER KEPT FOR EVER. A small crowd watches the tub, in which, very slowly, as they watch, a skin of ice is forming on the water.*
+[id tub_scene] [if quarle is at freezeland_low] [when not quarleCream(quarle)] *By the printing booth a man in a scorched coat has set up a trestle and a wooden tub, and a board: THE PERPETUAL FROST COMPANY. SHARES FIVE COIN. THE RIVER KEPT FOR EVER. A small crowd watches the tub, in which, slowly, as they watch, a skin of ice is forming on the water.*
 [id cream_scene] [if quarle is at freezeland_low] [when quarleCream(quarle)] *Mr. Quarle's tub has a new board: QUARLE'S FROST-CREAM, A PENNY. A queue of children reaches to the Frozen Lamb.*
 ---
 SCENE quarle-salts with quarle

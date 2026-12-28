@@ -47,7 +47,7 @@ SITUATION hx-pew-box
 // The quiet way: Father Culver reads her register to the congregation.
 SCENE hx-culver-register with culver
 > [id hx_culver_register] [once] [if you know hx_register_known] [if hx_hierophant is at nave] Show Father Culver the Hierophant's register
-*Father Culver reads it standing up, all of it, Edric's line twice. Then he walks to the front pew and reads it aloud, every name and every OWED, to the widows in undyed wool. By the end two of them are crying and one has gone out. 'They are not owed,' he says to Sister Ondine, very quietly. 'They are missed. It is a different column.' She looks at him a long time, gathers her wool round her, and goes out onto the road south. The soldiers go after her.*
+*Father Culver reads it standing up, all of it, Edric's line twice. Then he walks to the front pew and reads it aloud, every name and every OWED, to the widows in undyed wool. By the end two of them are crying and one has gone out. 'They are not owed,' he says to Sister Ondine, quietly. 'They are missed. It is a different column.' She looks at him a long time, gathers her wool round her, and goes out onto the road south. The soldiers go after her.*
 (hxHierophantGone) (Retract at(hx_hierophant, nave).) (Retract at(hx_blank_bearers, nave).) (Assert befell(hierophant_broken).)
 ---
 // The hard way: she will not be moved by force without her people standing up.

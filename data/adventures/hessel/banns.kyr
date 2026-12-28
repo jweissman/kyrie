@@ -40,7 +40,7 @@ Module hessel "The Banns at Hessel" {
     Requires inPause() and at(rupert, ebba_nave) and (rupertBrave(rupert) or rupertConfessed(rupert) and pyneReady(pyne)) and not bannsStopped(ebbas).
     Time 2 minutes.
     On success { Assert bannsStopped(ebbas). Assert bannsWithdrawn(ebbas). Assert stoppedByRupert(ebbas). Assert rupertSpoke(rupert). }
-    Result "Rupert Wenlock looks back at you. Then, very slowly, he stands up in the Wenlock pew, with his pill-box in his hand, and says in a voice that cracks on the first word and then does not: 'I do. I know cause. I have a wife. Her name is Hetty and she makes bonnets in Quay Lane and we have a son called Jack. I'm sorry, Miss Cherrett. I'm so sorry. I should have said it the first time.' He sits down. Then, from the back of the church, where the servants and the chairmen stand, a man's voice says, 'Well done, sir,' and it is Big Lanyon.".
+    Result "Rupert Wenlock looks back at you. Then, slowly, he stands up in the Wenlock pew, with his pill-box in his hand, and says in a voice that cracks on the first word and then does not: 'I do. I know cause. I have a wife. Her name is Hetty and she makes bonnets in Quay Lane and we have a son called Jack. I'm sorry, Miss Cherrett. I'm so sorry. I should have said it the first time.' He sits down. Then, from the back of the church, where the servants and the chairmen stand, a man's voice says, 'Well done, sir,' and it is Big Lanyon.".
   }
   Relation rupertSpoke(group).
   Action hetty_speaks "Bring Hetty Quiney forward with the baby" at ebba_nave {

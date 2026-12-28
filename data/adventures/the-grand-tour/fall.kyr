@@ -25,7 +25,7 @@ Module sennet "The Grand Tour" {
   }
   Relation accused(group).
   Rule accusation_holds at promenade when accused(party) and rectorFree() and (perrinHere() or twoWitnesses()) and lanternNight()
-    says "Nobody laughs. Somebody says the name of Jem Tuttle, the footman who went down, and somebody says that Mother Kittiwake has been telling the winch-house about the eleven o'clock basket since the fourth day; and the Rector looks round the faces of Cloudgate one by one, and sees in them that it is believed. 'Well,' she says, and sets her glass down on the rim of the Balustrade, very carefully. The Dowager says, 'Take her,' without raising her voice, and four Halyard footmen do." {
+    says "Nobody laughs. Somebody says the name of Jem Tuttle, the footman who went down, and somebody says that Mother Kittiwake has been telling the winch-house about the eleven o'clock basket since the fourth day; and the Rector looks round the faces of Cloudgate one by one, and sees in them that it is believed. 'Well,' she says, and sets her glass down on the rim of the Balustrade, carefully. The Dowager says, 'Take her,' without raising her voice, and four Halyard footmen do." {
     Assert rectorExposed(quance). Assert rectorTaken(quance). Assert at(quance, offstage). Assert rectorLostPetals(quance). }
   Rule accusation_fails at promenade when accused(party) and rectorFree() and not perrinHere() and not twoWitnesses() and lanternNight() and not laughed(party)
     says "There is a silence; and then the Rector laughs, delightedly, and Cloudgate laughs with her, because she is laughing. 'My dear,' she says, 'what a story. You must write it down.' She raises her glass to you. Over its rim, for a moment, her eyes are not laughing at all." {

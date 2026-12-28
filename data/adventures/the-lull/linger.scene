@@ -68,7 +68,7 @@ SITUATION row-scene at weavers_row
 [id row_dark] [when folded()] *Weavers' Row in the dark. Through the long windows, if you put a light up to them, you see people asleep in their beds with their hands open on the covers, and they do not wake when the light goes over their faces.*
 ---
 SITUATION spurling-scene at spurling_shop
-[id spurling_scene] [when lullOpen()] *A chandlery that has nothing to sell and is full: candles hung in bunches from the beams by their wicks, spurling and beeswax and some green ones that smell of bay, and a girl at a bench dipping them, very slowly, with her tongue between her teeth.*
+[id spurling_scene] [when lullOpen()] *A chandlery that has nothing to sell and is full: candles hung in bunches from the beams by their wicks, spurling and beeswax and some green ones that smell of bay, and a girl at a bench dipping them, slowly, with her tongue between her teeth.*
 [id spurling_dark] [when folded()] *The chandlery in the dark, the candles hanging in their bunches. Somebody is asleep at the bench with her head on her arms.*
 ---
 SITUATION piran-scene at piran_shop

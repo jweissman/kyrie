@@ -52,7 +52,7 @@ Module sennet "The Grand Tour" {
     Requires not petalTaken(earth_petal) and (capable(actor, digging) or craft(actor, craft_earth)).
     Time 6.
     On success { Assert dugOut(actor). Give earth_petal to actor. Assert petalTaken(earth_petal). }
-    Result "You dig, and swear at the rock in a whisper because it seems wrong to swear aloud; and after an hour the petal comes out of the floor in your hands, heavy as a sleeping cat, and the Assembly does not move. Not a hair. You go up the tunnel with it with the back of your neck crawling. Behind you, very slowly, something has begun to turn its head.".
+    Result "You dig, and swear at the rock in a whisper because it seems wrong to swear aloud; and after an hour the petal comes out of the floor in your hands, heavy as a sleeping cat, and the Assembly does not move. Not a hair. You go up the tunnel with it with the back of your neck crawling. Behind you, slowly, something has begun to turn its head.".
   }
   // ── The Minutes ───────────────────────────────────────────────────────────────────────────────────────────────────
   Kind geode_kind "a geode from the Minutes" is treasure worth 4 weighing 2 described "A round grey stone the size of an apple, from a fallen layer of the Minutes of the Slow Assembly, that rattles a little when you shake it. Chert says it is an amendment, abandoned, and hollow inside, and that it took longer to grow than your whole kind has had names.".

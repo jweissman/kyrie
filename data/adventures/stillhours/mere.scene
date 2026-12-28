@@ -81,7 +81,7 @@ EVENT shore_reunion heard at shore once when walkDone() and eddaWent(party) and 
 *Orrin Sellow stands up off his root, which takes some time. Edda Wendle is standing in the shallows with a chalk in her hand. Neither speaks. He is ninety-three. She is sixty-six.*
 ORRIN (says Edda at last). You walk slowly.
 ORRIN (says Orrin). I was trying to be caught.
-*Tibyl, beside them, looks at the sky very carefully, and hums.*
+*Tibyl, beside them, looks at the sky carefully, and hums.*
 ---
 ENDING both: The Chalk on the Step when watch(clock) >= 204 and eddaWent(party) and tibylGone(party)
 *In Haywad that evening the first door on the Way has a new stander, who is a stranger from the Stile, who has not stood still in her life, and holds anyway. Rogot Lantry lights a lamp in his window for nobody and swears at it. At the Mere the Sellow has lain down in rows, and in the crown of the oldest tree three people share one stove. Edda Wendle has found it, at last, quite easy to be still. It is the other thing she is bad at, and she is learning it from a man of ninety-three.*

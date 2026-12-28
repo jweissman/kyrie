@@ -88,7 +88,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Slay raiders. Assert raidersBeaten(party). Assert greenhalghSaved(party). }
     On failure { Assert companyBroken(party). }
     Result "They have sacks in their hands and the sacks go down, and for a minute it is a muddy business at a gate in the dusk. Then there are four men on the ground, and a farmer in the door with a dog, who has not moved.".
-    Otherwise "They put the sacks down very carefully. Then they are not four men with sacks any more. Nobody at Sallowfield hears about it for two days.".
+    Otherwise "They put the sacks down carefully. Then they are not four men with sacks any more. Nobody at Sallowfield hears about it for two days.".
   }
   Relation raidersBeaten(group).
 }

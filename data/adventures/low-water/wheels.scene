@@ -27,7 +27,7 @@ SITUATION unborn-scene at w_unborn
 [id unborn_done] [when complete(reckoner) or broken(reckoner)] *The seventh wheel has stopped. The little gates are shut, every one, and there is no sound in the room at all. You had not known how loud the bright notes were until they were gone.*
 ---
 SITUATION face-scene at w_unborn_face
-*The face of the seventh wheel, close: not a face at all but a dial, a great disc of grey stone ringed with marks, and a pointer of bronze going round it very slowly, and in the middle of the dial a single word in the oldest marks, cut so deep you could put your hand in it.*
+*The face of the seventh wheel, close: not a face at all but a dial, a great disc of grey stone ringed with marks, and a pointer of bronze going round it slowly, and in the middle of the dial a single word in the oldest marks, cut so deep you could put your hand in it.*
 ---
 THING dial: the seventh wheel's dial, at w_unborn_face
 TURNING. The bronze pointer goes round the dial so slowly you can only see it move by looking away and back.

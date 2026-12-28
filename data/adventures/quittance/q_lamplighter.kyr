@@ -226,7 +226,7 @@ Module quittance "Quittance" {
     On discuss { Assert ll_handed(hob). }
   }
   // The Furnace Wharf: the child in the lamp.
-  Observe ll_nan_sign at round_furnace when state(ll_lamp_f, occupied) and not knows(party, ll_nan_hid) "From the lamp-house comes the sound of someone breathing very carefully, and then of someone not breathing at all." teaches ll_nan_hid.
+  Observe ll_nan_sign at round_furnace when state(ll_lamp_f, occupied) and not knows(party, ll_nan_hid) "From the lamp-house comes the sound of someone breathing carefully, and then of someone not breathing at all." teaches ll_nan_hid.
   Topic ll_t_nan with nan "Ask Nan why she is in the lamp" when state(ll_lamp_f, occupied) once {
     Says "'Mr Tansy said it's the last one,' says Nan. 'He told my father. If I'm in it he can't, and then it isn't. He taught me to hold the pole.'".
   }

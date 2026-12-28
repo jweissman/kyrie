@@ -148,7 +148,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "THE BISHOP. The great tortoise is led in on a cabbage, and the Steward leans forward and reads the crowned wheel on his shell, and looks at the Colonel, and says nothing." {
     Assert masqueTold(methuselah). Increase revelsScore(wapshotts) by 1. }
   Rule inv_lion at revels_hall when masqueTold(wapshott) and lionHere(neb) and not masqueTold(neb)
-    says "A LION OF BARBARY, OF THE LINE OF NEBUCHADNEZZAR. And the old blind lion walks the length of the hall on no chain at all, very slowly, with Billie Ostrander's hand on his mane, and lies down at the foot of the Dowager's dais and puts his chin on his paws. 'A lion,' says the Dowager, quite softly. 'At last.'" {
+    says "A LION OF BARBARY, OF THE LINE OF NEBUCHADNEZZAR. And the old blind lion walks the length of the hall on no chain at all, slowly, with Billie Ostrander's hand on his mane, and lies down at the foot of the Dowager's dais and puts his chin on his paws. 'A lion,' says the Dowager, quite softly. 'At last.'" {
     Assert masqueTold(neb). Increase revelsScore(wapshotts) by 2. }
   Rule inv_glimmer_kept at revels_hall when masqueTold(wapshott) and exhibit(glimmer) and not masqueTold(glimmer)
     says "THE GLIMMER, A FOX OF THE FENS THAT BURNETH COLD. The lamps are lowered, and in the dark a small pale fox walks along the edge of the stage with her brush alight, and the green boards whiten where she steps." {
