@@ -38,10 +38,12 @@ describe('a question led with', () => {
         'Marina: whether she would come along'],
       ['Ask whether she would come along', 'Talk to Alison Holt', 'Ask whether she would come along',
         'Talk to Alison Holt'],
-      // Short enough already, or no question: as it was.
+      // Short enough already: as it was. Anything else said to somebody that is too long is within the talk with them.
       ['Ask Wat about Father', 'Talk to Wat', 'Ask Wat about Father', 'Ask Wat about Father'],
-      ['Talk to the factor — sell the bronze crown', 'Talk to the factor', 'Sell the bronze crown',
-        'Talk to the factor — sell the bronze crown']];
+      ['Talk to the factor — sell the crown', 'Talk to the factor', 'Sell the crown',
+        'Talk to the factor — sell the crown'],
+      ['Talk to the factor — show him the bronze crown', 'Talk to the factor', 'Show the factor the bronze crown',
+        'Talk to the factor']];
     for (const [full, talk, question, title] of cases) {
       const said = QuestionTitle.of(full, talk, question);
       expect(said).toBe(title);
