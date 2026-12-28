@@ -62,6 +62,9 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   (26 December; OR-11698, a builder's call that can be taken back): where no row of the page leaves the place, the way
   back among them, the last of the four is a way out (FourSeats.leaves). At Wrayford's Market Cross the page had been
   one printed sheet to read, and its twelve ways were all the lens's.
+- **A find before the way on** (28 December; OR-13070, a builder's call that can be taken back): where the first of the
+  four would be a way out of the place, what lies there for the taking comes before it, and the gold stands second
+  (FindsFirst). It is so once: gone on from, the find stands second.
 - **Owed speech** takes a slot, at a place and in a talk alike (today it can make five).
 - **The client's own rows** (a lens's Leave it and More…, a fight's More…, Back and Not now, the inline look, the told
   column's pull) become the engine's question's rows, or go.

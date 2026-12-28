@@ -12,6 +12,7 @@ import { AimWaits } from './aim-waits';
 import { CompanyBed } from './company-bed';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { FindsFirst } from './finds-first';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
@@ -235,10 +236,9 @@ export class AimMeanwhile {
     return [...acts.filter(a => !a.exit), ...ways.filter(a => !this.asks(a)), ...ways.filter(a => this.asks(a))];
   }
   private static asks(a: Promoted): boolean { return a.marks.some(m => !!m.ask); }
-  // A treasure lying here, or loose coin, to be had by one act at no risk (never a buyer's offer, which stands, nor the
-  // way to one).
+  // A treasure lying here, or loose coin (FindsFirst).
   private static lying({ open }: AimCase): boolean {
-    return open.some(c => !c.barred && !c.sale && !['way', 'travel'].includes(c.kind) && !c.marks.length && c.whys.includes('spoils'));
+    return open.some(c => FindsFirst.lies(c));
   }
   // Someone the company stands beside who could go with it, by their talk's row; what is gold in it is the asking them
   // along (the thread census, s4: the talk with the one at the stair gold, and no row in it).
