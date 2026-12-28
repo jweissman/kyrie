@@ -32,11 +32,12 @@ describe('the resting page\'s four rows', () => {
     const screen = ScreenModel.build(t.campaign), leaf = Narrator.leaf(t.campaign, screen), frame = { screen, leaf };
     return new RestingPage(frame, MenuTree.of(frame));
   };
-  it('are seated by each claim once, the offer cut before any takes a place, the ways on after a danger and a way out last', () => {
+  it('are seated by each claim once, the offer cut before any takes a place, the ways on after a danger and a way out, the ways gathered last', () => {
     const names = FourSeats.passes.map(p => p.name);
     expect(new Set(names).size).toBe(names.length);
     expect(names.indexOf('cut')).toBeLessThan(Math.min(...['gilt', 'next', 'out', 'danger'].map(n => names.indexOf(n))));
-    expect(names.slice(-3)).toEqual(['danger', 'onward', 'leaves']);
+    // The ways gathered behind one row, once all that has a place has it (WaysRow).
+    expect(names.slice(-4)).toEqual(['danger', 'onward', 'leaves', 'gathered']);
   });
   it('are never more than the page has room for, the aim\'s step among them, and none of them again after', async () => {
     const at = await page(), seats = FourSeats.of(at), four = seats.four.map(c => c.id);

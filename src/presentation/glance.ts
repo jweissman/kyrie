@@ -25,7 +25,7 @@ import { Surfaces } from './surfaces';
 import { TellingPoints } from './telling-points';
 import { Threshold } from './threshold';
 import { Undertakings } from './undertakings';
-import { WaysLed } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
+import { HeldWay } from './held-way'; import { WaysLed } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
 import { Words } from './words';
 
 export type { Host, Telling };
@@ -47,7 +47,7 @@ export class Glance {
     return LedPages.with(Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(page.lines), acts, ways, offer, ...WaysLed.aimed(page, leads.continuance),
       ...TellingPoints.said(page), ...Threshold.leads(campaign, screen, reading.named),
-      ...LeadsOn.onward(campaign, screen, page.recall), lenses,
+      ...LeadsOn.onward(campaign, screen, page.recall), ...LeadsOn.begun(campaign, screen), lenses,
       ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands, reading.idle, leads.continuance), ...page.sensed.length ? { sensed: page.sensed } : {},
       why: Promotion.why(leadable, s, offer.primary, page.recourses),
@@ -59,6 +59,7 @@ export class Glance {
       () => { const stop = screen.engaged ? undefined : leads.stop;
         LedAgain.led({ campaign, here: page.here, wants: this.wants(page) }, acts, cands,
           WaysOfAim.met(campaign, page.here, stop));
+        HeldWay.led(campaign, leads.pull);
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.

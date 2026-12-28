@@ -5,6 +5,8 @@ import { Focusing } from '../../src/session/focus';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import { AskedRows } from './asked-rows';
 import { HonestPlayer } from './honest-player';
 
 // What a press of the page is for: a row taken that does something in the world; a page or a fold turned, or a trade
@@ -37,10 +39,12 @@ export class Presser extends HonestPlayer {
     this.uses.goes++; this.journeying = true;
     try { await super.journey(command); } finally { this.journeying = false; }
   }
-  question(): Question {
+  private framed() {
     const { screen, leaf } = this.glanced;
-    const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
-    return MenuTree.question(frame, this.s.focus, this.s.conversation, this.s.campaign);
+    return MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
+  }
+  question(): Question {
+    return MenuTree.question(this.framed(), this.s.focus, this.s.conversation, this.s.campaign);
   }
   private use(command: string): Use {
     const op = this.op(command);
@@ -89,13 +93,23 @@ export class Presser extends HonestPlayer {
     if (talk.trading !== trade) { return trade ? talk.opens : 'focus:trade:off'; }
     return talk.page.at + 1 < talk.page.of ? `focus:page:${talk.page.at + 1}` : undefined;
   }
-  // At the place: a row of its first page (what it leads with) is turned back to, any other looked for page by page.
+  // At the place: the page that holds the row turned to a press at a time, by the pages' own turns: on through its run,
+  // back to the first from one before it, or out of the company's own.
   private along({ place }: Question, command: string): string | undefined {
     if (!place) { return undefined; }
-    const { at, of } = place.page, { acts } = this.glanced.glance;
-    const led = acts.some(a => a.command === command || a.for === command);
-    if (led || !place.others?.some(o => o.command === command)) { return at ? 'focus:page:0' : undefined; }
-    return at + 1 < of ? `focus:page:${at + 1}` : undefined;
+    // One of several that a row asks for (how long to wait, which way): asked, then its own More… (AskedRows).
+    const { at, of, own = of } = place.page, frame = this.framed(), { focus } = this.s;
+    if (focus.kind === 'place' && focus.asking) {
+      const on = place.others?.some(o => o.command === command) && place.rows.find(r => r.id === PlaceQuestion.more);
+      return on ? on.command : 'focus:place';
+    }
+    const holds = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!.rows
+      .find(r => r.command === command || AskedRows.behind(frame, r).some(b => b.row.command === command));
+    const to = Array.from({ length: of }, (_, n) => n).find(holds);
+    if (to === undefined) { return at ? 'focus:page:0' : undefined; }
+    if (to === at) { return holds(at)!.command; }
+    const next = to < at ? at >= own ? 0 : at - 1 : to >= own && at < own ? own : at + 1;
+    return `focus:page:${next}`;
   }
   async turn(command: string): Promise<void> {
     this.uses[/^take_leave\(|^focus:place$/.test(command) ? 'leaves' : 'turns']++;

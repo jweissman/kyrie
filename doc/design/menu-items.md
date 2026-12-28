@@ -80,6 +80,21 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   out and turns to a page of them, Back its fourth. It is a kind of row, not a turn to the rest of the page, so rule 4
   stands for everything else. It never takes the place of the aim's gold, of a danger or of the way back. A way into an
   adventure only heard of is none of these ways: it comes after the place's own, a lens away (OR-10726, OR-11022).
+- **Letting time pass is one row** (28 December; OR-13284, after OR-8658's time mark): Wait…, or Wait or rest… where one
+  can sleep, asks for how long in place of the four, three ways and Back. Ten minutes are asked only where no hour can
+  be sat out, and until dark not behind a rest; the night sky is one of the ways, once a night.
+- **A place is two pages where that can be** (28 December; OR-13284, DR-510): of a place with more rows than two pages
+  hold, the ways the first page does not lead with are behind one row of that page, More ways…, which names them and
+  asks which, in place of the four (WaysRow). So a row of the place is one press from its first page, and no fold is
+  within another. Where it would not make it two, the pages stay as they were.
+- **A village's house gives its way out** (28 December; OR-13284, DR-510): where every house is a step from one green, a
+  walk by way of the green is no row of a house, but where the aim or a need goes by it. The green has them all. A town
+  with lanes keeps its walks.
+- **An aim to take up and its way are one row** (28 December; OR-13284): where all the page would say is "Take up this
+  aim", and its step is a way out of here, that way is the row, the aim's words its note, and going by it takes the aim
+  up. A row that says what is resolved ("Resolve to ask Owain…") stays a row of its own: a way has no place for it.
+- **What the company has begun here** (28 December; OR-13284) comes first of the rows that may give their places, after
+  the aim's gold and what will not wait, until it is done or can be done no more (FourSeats.begun).
 - **A list on the Spectrum** (rule 10; OR-9020): its entries turned within the list four at a time, the rows beside it
   (the turn to the trade's other side, Back) under every page of it, never paged away among its entries.
 - **What the turn past the four leads to first** (the lead, 27 December; DR-500): on a client that draws no lenses, and

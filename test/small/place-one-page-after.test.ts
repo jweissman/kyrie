@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { AskedRows } from '../support/asked-rows';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { TimeRow } from '../../src/frame/time-row';
+import { WaysRow } from '../../src/frame/ways-row';
 import { Itineraries } from '../../src/presentation/itinerary';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -52,6 +55,13 @@ const cellar = `
 const framed = (t: Tiny) => MenuTree.framed({ screen: Itineraries.charted(t.campaign, t.screen), leaf: t.leaf } as
   unknown as Frame);
 const page = (t: Tiny, n: number) => MenuTree.question(framed(t), { kind: 'place', page: n }).place!;
+// The ways past the four: those the first page's More ways… asks for one of (WaysRow), then those on the page after.
+const waysPast = (t: Tiny, frame = framed(t)) => {
+  const at = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!, first = at(0);
+  return [...AskedRows.whole(frame, first.rows.filter(r => r.id === WaysRow.id)),
+    ...Array.from({ length: first.page.of - 1 }, (_, i) => at(i + 1).rows).flat()]
+    .filter(r => r.tone === 'way' && r.id !== PlaceQuestion.back);
+};
 describe('the rest past the four', () => {
   it('is one list four at a time, by kind, the ways first: no page under a page, no other place of the town', async () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
@@ -72,13 +82,15 @@ describe('the rest past the four', () => {
     expect(all.flatMap(p => p.rows.slice(0, -1)).filter(r => r.id.startsWith('place:kind:')
       || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
     expect(after.groups?.[0]).toEqual({ label: 'Ways from here', at: 0 });
-    // Every way of the square's own is on a page; the back yard, two steps off by the lane, is on none.
-    const drawn = new Set([...first.rows, ...all.flatMap(p => p.rows)].flatMap(r => [r.id, r.command ?? '']));
+    // Every way of the square's own is on a page, or named by More ways… on the first; the back yard, two steps off by
+    // the lane, is on none.
+    const drawn = new Set(AskedRows.whole(framed(t), [...first.rows, ...all.flatMap(p => p.rows)])
+      .flatMap(r => [r.id, r.command ?? '']));
     expect(t.screen.exits.map(e => e.id).filter(id => !drawn.has(id))).toEqual([]);
     expect((t.screen.around ?? []).map(d => d.id)).toContain('t__yard');
     expect(drawn.has('travel:t__yard')).toBe(false);
     // The arrow of a page turned on to never falls to a line of its own (OR-12480; a phone's sheets, 27 December).
-    const turns = [first, ...all].flatMap(p => [...p.controls, ...p.rows]).map(r => r.label).filter(l => l.endsWith('›'));
+    const turns = [first, ...all].flatMap(p => [...p.controls, ...p.rows, ...p.lens ? [p.lens] : []]).map(r => r.label).filter(l => l.endsWith('›'));
     expect(turns.length).toBeGreaterThan(0);
     expect(turns.filter(l => !l.endsWith('\u00a0›'))).toEqual([]);
   });
@@ -101,8 +113,7 @@ describe('the rest past the four', () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
     await t.play('To the quay');
     await t.play('To the square');
-    const n = page(t, 0).page.of, rows = Array.from({ length: n - 1 }, (_, i) => page(t, i + 1)).flatMap(p => p.rows);
-    const ways = rows.filter(r => r.tone === 'way');
+    const ways = waysPast(t);
     const quay = ways.findIndex(r => r.id === 'exit:t__quay');
     const fresh = (id: string) => t.screen.exits.some(e => e.id === id && !e.visited);
     // Unless the four hold it, the quay stands behind every way not yet taken on the page.
@@ -134,7 +145,7 @@ describe('the rest past the four', () => {
     const under = Array.from({ length: first.page.of }, (_, n) => page(t, n)).slice(1).flatMap((q, i) =>
       q.rows.map((r, at) => ({ r, page: i + 1, head: (q.groups ?? []).findLast(g => g.at <= at)?.label })));
     const heads = (does: RegExp) => [...new Set(under.filter(x => does.test(x.r.does ?? '')).map(x => x.head))];
-    expect(heads(/^(wait|rest|camp)/)).toEqual(['Time']);
+    expect([under.filter(x => x.r.id === TimeRow.id).map(x => x.head), heads(/^(wait|rest|camp)/)]).toEqual([['Time'], []]);
     expect(heads(/look_/)).toEqual(['Things here']);
     expect(under.filter(x => x.page >= own && !!x.r.binds?.site)).toEqual([]);
   });
@@ -148,19 +159,17 @@ describe('the rest past the four', () => {
     const held = t.screen.exits.map(e => e.id).filter(id => !four.has(id)).at(-1)!;
     const f = framed(t), aimed = [held, 'travel:t__yard'];
     const leaf = { ...f.leaf, glance: { ...f.leaf.glance!, aimed } } as Frame['leaf'];
-    const after = MenuTree.question({ ...f, leaf }, { kind: 'place', page: 1 }).place!;
-    expect(after.rows.slice(0, 2).map(r => r.id).sort()).toEqual([held, 'travel:t__yard'].sort());
+    // After the way of the first page that gave its place to More ways….
+    expect(waysPast(t, { ...f, leaf }).slice(1, 3).map(r => r.id).sort()).toEqual([held, 'travel:t__yard'].sort());
   });
   // A way the act just done told of by name (Glance.pointed, TellingPoints) leads the ways past the four, as the
   // hill-path after Look up at the hill (OR-8006: it had stood eighteenth of twenty-one); the four are the offer's.
   it('leads its ways with the one the act just done told of', async () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });
-    const four = page(t, 0).rows.slice(0, 4).map(r => r.id);
     await t.perform('t__look_quay(party,t__square)');
     expect(t.glance.pointed).toEqual(['exit:t__quay']);
-    const after = page(t, 1);
-    expect(four.includes('exit:t__quay') || after.rows[0]?.id === 'exit:t__quay').toBe(true);
-    expect(page(t, 0).rows.slice(0, 4).map(r => r.id).filter(id => id.startsWith('exit:')))
-      .toEqual(four.filter(id => id.startsWith('exit:')));
+    const first = page(t, 0), led = first.rows.map(r => r.id);
+    expect(led.includes('exit:t__quay') || waysPast(t)[0]?.id === 'exit:t__quay').toBe(true);
+    expect(led.slice(0, first.promoted)).toEqual(t.glance.offer!.primary.slice(0, first.promoted).map(o => o.choice));
   });
 });

@@ -1,0 +1,37 @@
+import type { Choice } from '../presentation/choice-list';
+import { OnwardRows } from './onward-rows';
+import { QuestionPages } from './question-pages';
+
+// The place as it stands before its ways are gathered: the four, how many rows the page has for acts, every row past
+// them in the order the rest has it (its one row for time among them), which of those are ways to be gone by at a
+// press, and which of the four never give way.
+interface Standing { four: readonly Choice[]; room: number; rest: readonly Choice[]; ways: readonly Choice[];
+  stays: readonly Choice[] }
+
+// A place of more rows than two pages hold has the ways its first page does not lead with behind one row of that page,
+// More ways…, which names them and asks for one of them in place of the four (DR-510, OR-13284: the green of a
+// village, seven ways from it, had been four pages, the last of them turned to for the smithy). So every row of the
+// place is one press from its first page, and no fold is inside another. Only where that does make it two: a place of
+// more yet keeps its flat pages (OR-7989).
+export class WaysRow {
+  static readonly id = OnwardRows.id;
+  // Asked for on two pages at most: two and More…, then three.
+  static readonly most = 2 * QuestionPages.acts - 1;
+  private static readonly fewest = 2;
+  // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it.
+  static laid({ four, room, rest, ways, stays }: Standing): { off: Choice[]; gathered: Choice[] } | undefined {
+    if (rest.length <= QuestionPages.acts) { return undefined; }
+    const may = four.length < room ? [] : four.filter(c => !stays.includes(c));
+    const off = may.findLast(c => ways.includes(c)) ?? may.at(-1);
+    const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - QuestionPages.acts);
+    const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
+    return (four.length >= room && !off) || wants > this.most || past.length < wants ? undefined
+      : { off: off ? [off] : [], gathered: past.slice(0, wants) };
+  }
+  static row(gathered: readonly Choice[]): Choice {
+    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:ask:${this.id}`, note: OnwardRows.named(gathered) };
+  }
+  static opener(gathered: readonly Choice[]): Choice | undefined {
+    return gathered.length ? { ...this.row(gathered), focus: 'Which way?', children: [...gathered] } : undefined;
+  }
+}
