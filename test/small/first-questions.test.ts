@@ -24,7 +24,7 @@ describe('the first questions in a town', () => {
       expect(said.flatMap(a => a.questions).join(' | ')).not.toMatch(/old quarry|old drain|rats|noises/);
     }
     j.put('party', 'lab__low_taproom');
-    await j.play('Ask Eamon what the matter is');
+    await j.play('Ask Eamon how things are');
     expect(asked(j, 'lab__low_taproom').join(' | ')).toMatch(/old drain/);
     // The notice read says whom to ask: the merchant's rats are asked of him then, unasked what the matter is.
     expect(asked(j, 'lab__low_shop').join(' | ')).not.toMatch(/rats/);

@@ -9,7 +9,7 @@ import { TownTally } from '../src/world/town-tally';
 // jobs are drawn, each a different kind on the first level and a level further on after; rank in the Company is a
 // measure of the world, had by a fee or a vouching and risen by the deeds it records; and a delver is called on, a
 // duty left a shirking the board holds against them until it is paid off.
-const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan what the matter is';
+const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan how things are';
 describe('the tally-board', () => {
   // "Below the drowned cistern is under the cisterns, the old hands say" (the second outings, 27 December, OR-12510).
   it('says what is below a level by where it is, where that is all it is called', () => {

@@ -124,7 +124,8 @@ describe('a row\'s intent', () => {
     + 'verb (OR-2271: the golden walk\'s three wide intents)', () => {
     const cases: [string, string][] = [
       ['Ask Dai Probert to join the company', 'Ask Dai to join the company'],
-      ['Holgar: what the matter is in Porthalen', 'Ask what the matter is'],
+      ['Holgar: how things are in Porthalen', 'Ask how things are in Porthalen'],
+      ['Sukey Bell: how things are in Cotter\'s Cross', 'Ask how things are'],
       ['Tell Holgar the fuel boat is at the quay', 'Tell Holgar of the fuel boat']];
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }

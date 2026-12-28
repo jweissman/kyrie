@@ -242,7 +242,7 @@ export class ZxHour {
     // The keeper turned to, asked what the matter is (work is asked after once it is said: OR-423), what they ask
     // unasked answered (it holds the talk until it is), then work.
     await this.find(/^(Talk to|Ask) [A-Z][\w-]*$/);
-    await this.find(/what the matter is/);
+    await this.find(/how things are/);
     await this.take(/^Say you are going up/, 3);
     const asked = await this.find(/what work there is/);
     await this.look('the board\'s first job');

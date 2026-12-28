@@ -19,7 +19,7 @@ class Board {
   static key(kind: TallyKind): string {
     return Array.from({ length: 80 }, (_, i) => `k${i}`).find(k => TownTally.jobs(T.town(k))[0]!.kind === kind)!;
   }
-  static readonly matter = '?^Ask Finnan what the matter is';
+  static readonly matter = '?^Ask Finnan how things are';
   static async taken(kind: TallyKind): Promise<{ t: Tiny; player: HonestPlayer; work: Undertaken }> {
     const t = await T.start(this.key(kind), 30);
     await t.play(this.matter);

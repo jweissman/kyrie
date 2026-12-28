@@ -52,7 +52,7 @@ describe('Character › A bond with the keeper', () => {
     await act('^Talk to Samwise|^Samwise: ');
     expect(labels().some(l => /short of|come with you|join the company/.test(l))).toBe(false);
     expect(s.bonds).toBeUndefined();
-    await act('what the matter is');
+    await act('how things are');
     await act('what the shrine is short of');
     expect(told()).toMatch(/The bell went the night the last keeper did\. Ask Finnan who had it/);
     expect(standing('priest')).toBe(1);
@@ -71,7 +71,7 @@ describe('Character › A bond with the keeper', () => {
     expect(standing('priest')).toBe(3);
     // Oil for the lamp, bought of Levan; Levan asked how the store keeps.
     await to('green'); await to('shop');
-    await act('what the matter is');
+    await act('how things are');
     const rations = () => w().number(ModuleWriter.call('goodsPrice', P('merchant'), 'rations'));
     expect(rations()).toBe(2);
     await act('^Ask Levan how the store keeps');

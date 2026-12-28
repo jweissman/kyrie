@@ -16,7 +16,7 @@ describe('the danger ahead', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'a1', '--as', 'human/warrior/Wenna']));
     const s = journey.session;
     for (const re of [/^Take the causeway/, /^Take the door of the Lucky Phoenix/,
-    /^Ask Eamon what the matter is/]) {
+    /^Ask Eamon how things are/]) {
       await Played.leg(s, PlayerView.choices(s.campaign).find(c => re.test(c.choice.name))!.choice.id);
     }
     const bands = Outmatched.ahead(s.campaign);

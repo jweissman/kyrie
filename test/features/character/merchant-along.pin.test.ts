@@ -15,7 +15,7 @@ describe('Character › A town\'s merchant got to know, and asked along', () => 
     for (const step of ['To the landing at Riverview', 'To Mik\'s salt-house']) { await j.step(step); }
     // Nothing of them asked before Mik has said what the matter is: no grounds for it.
     expect(j.offers('Ask Mik where home was')).toBe(false);
-    await j.step('Ask Mik what the matter is');
+    await j.step('Ask Mik how things are');
     for (const ask of ['Ask Mik where home was', 'Ask Mik where next', 'Ask Mik about the trade']) {
       expect(j.offers('Ask Mik to come along')).toBe(false);
       const said = (await j.step(ask)).replace(/^.*?(?=‘|')/s, '');

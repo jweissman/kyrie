@@ -88,7 +88,7 @@ export class TallyTown {
       'Person oak_priest "Samwise" at oak_shrine { Role "priestess". Ancestry human. Peaceable. Pronouns she. }',
       'Person oak_merchant "Levan" at oak_green { Role "keeper of the store". Ancestry human. Peaceable. Pronouns he. }',
       // What the matter is, asked of the keeper: where asking for work begins (OR-423), as TownMatters writes it.
-      'Topic oak_innkeeper_matter with oak_innkeeper "Ask {oak_innkeeper} what the matter is in Oakhythe" when not '
+      'Topic oak_innkeeper_matter with oak_innkeeper "Ask {oak_innkeeper} how things are in Oakhythe" when not '
         + 'toldMatter(oak_innkeeper, actor) once { Says "\'Rain on the thatch.\'". On discuss { Assert '
         + 'toldMatter(oak_innkeeper, actor). } }',
       ...second ? ['Place oak_ud_one_beyond "the workings beyond" is room within oak_ud_one.',
