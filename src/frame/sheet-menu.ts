@@ -124,7 +124,10 @@ export class SheetMenu {
   // after.
   private static doors(screen: Screen, m: MemberRow, sections: Section[], notes?: Notes): Door[] {
     const things = this.things(screen, this.of(sections, `pack:${m.id}`)), deciding = this.deciding(m, sections);
-    const aims = Surfaces.has(screen, 'the_journal') ? [] : Notebook.all(notes).filter(n => n.kind === 'matter');
+    const kept = !Surfaces.has(screen, 'the_journal');
+    const aims = kept ? Notebook.all(notes).filter(n => n.kind === 'matter') : [];
+    // And those ended, so that none goes from the page without a word (SeenThrough.aims).
+    const ended = kept ? (screen.ended ?? []).map(e => `${e.how === 'met' ? 'Met' : 'Past doing'}: ${e.text}`) : [];
     return [...deciding.slice(0, 1),
       ...m.sheet || things.length ? [{ id: 'carries', inventory: {}, label: `What ${m.name} carries`,
         tone: 'item' as const, children: things }] : [],
@@ -132,8 +135,8 @@ export class SheetMenu {
       ...m.sheet ? [{ id: 'read', study: 'abilities' as const, label: 'Abilities and qualities', tone: 'member' as const, children: this.read(m) }] : [],
       ...m.sheet && screen.party.some(p => p.hp > 0) ? [{ id: 'rehearsal', label: HeroPage.rehearse,
         tone: 'company' as const, children: [] }] : [],
-      ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
-        says: aims.flatMap(n => this.aimed(n)), children: aims.flatMap(n => this.noted(n)) }] : []];
+      ...aims.length || ended.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
+        says: [...aims.flatMap(n => this.aimed(n)), ...ended], children: aims.flatMap(n => this.noted(n)) }] : []];
   }
   // An aim on the one page they share: whether it is followed, its whole words, and each of its parts.
   private static aimed(n: Note): string[] {

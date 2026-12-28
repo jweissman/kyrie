@@ -87,9 +87,13 @@ export class Undertakings {
   // offered 36 set-outs by distance alone).
 // Whether a place come to is one the aim followed names, or lies within one (said there on arriving: Glance).
   static bears(campaign: CampaignView, screen: Pick<Screen, 'aims'>, here: string): boolean {
+    const aim = screen.aims?.find(a => a.followed);
+    return !!aim && this.about(campaign, aim, here);
+  }
+  static about(campaign: CampaignView, { places = [] }: { places?: string[] }, here: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const around = new Set([here, ...Spatial.ancestry(byId, here).map(e => e.id)]);
-    return (screen.aims?.find(a => a.followed)?.places ?? []).some(p => around.has(p));
+    return places.some(p => around.has(p));
   }
     static aimed(campaign: CampaignView): { followed: string[]; held: string[] } {
     const held = this.held(campaign), followed = this.followed(campaign, held);

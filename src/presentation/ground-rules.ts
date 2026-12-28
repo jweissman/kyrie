@@ -68,10 +68,12 @@ export class GroundRules {
     return { source, signal, said, courtesy: true };
   }
   // The aim followed, the company's own choosing (else its own errand, as the opening's charge leads it, or an aim it
-  // holds): its next step here, or a way toward it.
+  // holds, one about where it stands first): its next step here, or a way toward it.
   private static aim(at: GroundsAt, c: Claim): Made | undefined {
-    const aims = at.screen.aims ?? [], aim = aims.find(a => a.followed) ?? aims.find(a => a.own) ?? aims[0];
-    return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: aim.text };
+    const aims = at.screen.aims ?? [], own = aims.find(a => a.followed) ?? aims.find(a => a.own);
+    const aim = own ?? aims.find(a => Undertakings.about(at.campaign, a, at.screen.place.id)) ?? aims[0];
+    return aim && { source: 'memory', signal: c.continues ? 'immediate' : 'latent', said: aim.text,
+      ...own ? {} : { held: true } };
   }
   private static readonly marked: Partial<Record<Mark['kind'], [Source, Signal]>> = {
     fight: ['perception', 'immediate'], trap: ['perception', 'immediate'], heard: ['perception', 'distant'],
@@ -111,8 +113,10 @@ export class GroundRules {
     const lead = who ? at.screen.leads?.find(l => l.ask.includes(who)) : undefined;
     if (lead) { return { source: 'memory', signal: 'latent', said: `a lead you hold: ${lead.text}` }; }
     const to = c.command && /^(?:go|travel)/.test(c.command) ? c.command : undefined;
-    const aim = (c.subject ? this.aimFor(at, c.subject) : undefined)
-      ?? at.screen.aims?.find(a => (to && a.places?.some(p => to.includes(p))) || !a.followed);
+    // The one that names the way's own place before any other held: the arch to a hall to be swept had been said to be
+    // for a wolf (OR-13016).
+    const aims = at.screen.aims ?? [], aim = (c.subject ? this.aimFor(at, c.subject) : undefined)
+      ?? aims.find(a => to && a.places?.some(p => to.includes(p))) ?? aims.find(a => !a.followed);
     return aim && { source: 'memory', signal: 'latent', said: `an aim you hold: ${aim.text}` };
   }
   private static learnt(at: GroundsAt, c: Claim, whys: readonly Why[]): Made | undefined {

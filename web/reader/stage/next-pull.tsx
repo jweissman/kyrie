@@ -1,6 +1,6 @@
 import type { Successor } from '../../../src/presentation/glance-types';
 import { Typography } from '../../../src/presentation/typography';
-import { Words } from '../../../src/presentation/words';
+import { AimSaid } from '../../../src/presentation/aim-said';
 
 // As an aim followed is seen through, the one thing that pulls next (see Succession, M21's PL-06): said once under
 // what came of it, and offered, never followed for the player. The deed's consequence (the yoke, to be hung over the
@@ -9,6 +9,6 @@ import { Words } from '../../../src/presentation/words';
 export class NextPull {
   static View({ next }: { next: Successor }) {
     return <p className="next-pull" data-id="next">
-      {Typography.curl(Words.upper(next.text))}{next.at ? <span className="at">{` · ${next.at}`}</span> : null}</p>;
+      {Typography.curl(AimSaid.pulls(next))}{next.at ? <span className="at">{` · ${next.at}`}</span> : null}</p>;
   }
 }

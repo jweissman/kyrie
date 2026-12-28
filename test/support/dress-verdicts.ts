@@ -112,7 +112,7 @@ export class DressVerdicts {
     'painted only: the compass is the places lens; the Spectrum lists the ways as rows': ['compass'],
   });
   static readonly screen = new ToldFields<Screen>().all({
-    both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'expedition', 'engaged', 'warned',
+    both: ['clock', 'place', 'path', 'date', 'weather', 'party', 'purse', 'bonds', 'aims', 'ended', 'expedition', 'engaged', 'warned',
       'dark', 'destinations', 'roads', 'mapped', 'chart', 'region', 'hex', 'trade'],
     'engine: what the rows, the notes and the telling are made of': ['title', 'elapsed', 'running', 'prose', 'observed',
       'exits', 'people', 'things', 'items', 'camp', 'knowledge', 'done', 'surfaces', 'deadlines', 'capabilities', 'fresh',

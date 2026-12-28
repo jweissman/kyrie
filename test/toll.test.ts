@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
+import { DangerSense } from '../src/presentation/danger-sense';
 import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
 import { Played } from './support/played';
@@ -75,7 +76,7 @@ describe('the lord\'s toll at the bridge', () => {
   it('tells a lone warrior the toll-house is beyond him, and leads with the toll, not a fight', async () => {
     const s = await Toll.start(), screen = ScreenModel.build(s.campaign);
     const keepers = screen.people.filter(p => /^tollKeepers__(chief|keepers)$/.test(p.id));
-    expect(keepers.map(p => p.reckoning?.danger)).toEqual(['deadly', 'deadly']);
+    expect(keepers.map(p => DangerSense.grave.has(p.reckoning!.danger))).toEqual([true, true]);
     const led = Narrator.leaf(s.campaign, screen).glance!.acts;
     expect(led.slice(0, 2).map(a => a.command)).toEqual([expect.stringMatching(/__pay_toll\(/),
       expect.stringMatching(/__talk_toll\(/)]);

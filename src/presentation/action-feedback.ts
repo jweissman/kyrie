@@ -103,6 +103,8 @@ export interface ActionFeedback {
   given?: string[];
   // The aim followed, past doing: what it stood on has gone (AimsConcluded).
   past?: true;
+  // The aim followed, over by nothing the record can name, with none followed in its place (AimMet).
+  over?: true;
   // Light brought by it to where the company stood in the dark (LitPlace).
   lit?: true;
 }

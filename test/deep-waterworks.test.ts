@@ -70,13 +70,13 @@ describe('the Water-Wardens\' cisterns from the same generator as the mine', () 
     expect(Cisterns.names(s)).toContain('Tear the bronze plate from the gate');
     expect(Cisterns.names(s).some(n => n.startsWith('Take the gate of the deep cistern'))).toBe(false);
     await Cisterns.take(s, /^Tear the bronze plate from the gate$/);
-    expect(Cisterns.names(s)).toContain('Take the gate of the deep cistern to the landing');
+    expect(Cisterns.names(s)).toContain('Take the gate of the deep cistern to the cistern landing');
   }, 90000);
   it('drains the deep cistern while the springs turn the great wheel and its rods are coupled', async () => {
     const { s, deep, room } = await Cisterns.world('thorn');
     Cisterns.clear(s, deep.id);
     Cisterns.enter(s, room('cistern_landing'));
-    await Cisterns.take(s, /^Search the landing$/);
+    await Cisterns.take(s, /^Search the cistern landing$/);
     expect(Cisterns.seen(s)).toContain('Black water fills the cistern to the top of the steps.');
     Cisterns.enter(s, room('gatehouse_race_head'));
     expect(await Cisterns.take(s, /^Swing the master sluice-gate across/)).toContain('something great is turning');

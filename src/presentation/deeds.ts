@@ -29,10 +29,11 @@ export class Deeds {
     { id: 'fellowship', title: 'Fellowship', text: 'Three of you go together.', of: 'party', atLeast: 3 },
     { id: 'well_found', title: 'Well found', text: 'You hold a hundred coin.', of: 'coin', atLeast: 100 }];
   // What has been seen through, and the deeds, as the screen carries them.
-  static seen(campaign: CampaignView, view: PlayerSnapshot): Pick<Screen, 'done' | 'deeds'> {
+  static seen(campaign: CampaignView, view: PlayerSnapshot): Pick<Screen, 'done' | 'deeds' | 'ended'> {
     const done = SeenThrough.of(campaign), { won, camps } = this.counts(campaign);
     const coin = view.resources?.find(r => r.id === 'gold')?.amount ?? 0;
-    return { done, deeds: this.earned({ won, camps, done: done.length, coin,
+    const ended = SeenThrough.aims(campaign, view);
+    return { done, ...ended.length ? { ended } : {}, deeds: this.earned({ won, camps, done: done.length, coin,
       visited: view.map.places.filter(p => p.visited).length, party: campaign.readout.partyIds.length }) };
   }
   static earned(doings: Doings): Deed[] {
