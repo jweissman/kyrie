@@ -249,7 +249,7 @@ describe('the rest of a site held beyond the company', () => {
     const over = await at('head');
     await over.play('To a spy-crack', 'To the hall');
     expect(golden(over)).toEqual([]);
-    expect(over.glance.continuance?.said).toBe('What is left of the hold lies past more than the company can take as it stands: '
+    expect(over.glance.continuance?.said).toBe('What is left of the hold lies past more than you can take as you stand: '
       + 'more hands, or more seasoning, first.');
   });
   // Nor is a room told of, further into the site than any way known, only said to have no known way to it (OR-11791):
@@ -261,7 +261,7 @@ describe('the rest of a site held beyond the company', () => {
   Company party`), { horizon: ['probing', 'inhabitants'] });
     await t.follow('jar').play('To the hall', 'To a spy-crack', 'To the hall', 'To the passage', 'To the hall');
     expect(golden(t)).toEqual([]);
-    expect(t.glance.continuance?.said).toBe('What is left of the hold lies past more than the company can take as it stands: '
+    expect(t.glance.continuance?.said).toBe('What is left of the hold lies past more than you can take as you stand: '
       + 'more hands, or more seasoning, first.');
   });
   // Nor held by the band that stands before the way on: from the robbers' camp, the burned men before the barrow's

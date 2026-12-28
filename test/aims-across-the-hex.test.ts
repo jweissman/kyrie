@@ -81,7 +81,7 @@ describe('an aim across the hex', () => {
     c.refreshProjection();
     const held = Undertakings.held(c).filter(o => /_sought$/.test(o.id)).map(o => ({ id: o.id,
       end: /"name":"been","args":\["[^"]+","([^"]+)"/.exec(JSON.stringify(o.when))?.[1] })).filter(o => o.end);
-    const kept = held.filter(o => Guarded.over(c, o.end!)), beyond = /what keeps it is more than the company can take/;
+    const kept = held.filter(o => Guarded.over(c, o.end!)), beyond = /what keeps it is more than (the company|you) can take/;
     expect(kept.length).toBeGreaterThan(0);
     for (const o of kept) {
       const said = await r.ask(JSON.stringify({ follow: o.id })) as Said;
@@ -183,7 +183,7 @@ describe('an adventure heard of in the first town', () => {
       const drawn = ScreenModel.build(c);
       const screen = { ...drawn, exits: drawn.exits.map(e => ({ ...e, visited: e.destination.id !== way })) };
       const glance = Narrator.leaf(c, screen).glance!;
-      const far = /what keeps it is more than the company can take/.test(glance.continuance?.said ?? '');
+      const far = /what keeps it is more than (the company|you) can take/.test(glance.continuance?.said ?? '');
       led[far ? 'warned' : 'other'].push(glance.acts.some(a => HeldActs.to(a) === way));
     }
     expect(led.other).toContain(true);

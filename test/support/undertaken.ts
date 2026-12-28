@@ -158,9 +158,9 @@ export class Undertaken {
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     / stands? in your aim's way/, /^The way toward .+ is shut now\. /,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
-    /^The way on, to .+ is held by/, /as it stands: /, /(beyond (it|them|you)|there), and (beyond|you could)/,
-    / here (are|is) (beyond the company|no fight to begin)/,
-    /what keeps it is more than the company can/, /your aim's way\b.*, at a risk\.$/i, /that try did not come off/,
+    /^The way on, to .+ is held by/, /as (it stands|you stand): /, /(beyond (it|them|you)|there), and (beyond|you could)/,
+    / here (are|is) (beyond (the company|you)|no fight to begin)/,
+    /what keeps it is more than (the company|you) can/, /your aim's way\b.*, at a risk\.$/i, /that try did not come off/,
     / warns? you off/, / is down[,:]? /];
   private static readonly empty = [AimAside.unfound, AimAside.idled, AimWaits.now, /nothing here goes on along it now/,
     /(is|are) still to be explored/, /^You have been everywhere in /, /^You do not know the way to/,
