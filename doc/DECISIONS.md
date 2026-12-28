@@ -3217,6 +3217,37 @@ instrument's timings are still read from the source, not set in the page (OR-132
 Source: asks/2026-12-28-lookbook-instruments.md. Adds to: DR-240, DR-399. Capability: IV-experience/paintings.feature.
 Rows: OR-13293, OR-13294, OR-13295, OR-13288.
 
+### DR-510 · One template: the frame owns the page, and the design system is read as a ladder · 2026-12-28 · active
+
+The owner: "I would love to see 'exactly one' page-level template, as well as menu-action item component and button,
+and see everything else reuse it or provide content for it ... especially the main flows (combat/conversation/resting
+scene) should definitively be variations of an identical template. Ideally our design system itself builds up this way,
+from foundations to atoms all the way to fully built-out templates ... the outer frames should be owned, and everything
+passed inside should be uniform/drawn from design system organisms".
+
+Measured the same day, from the pages as they are drawn (lookbook/template.html): at a desk the rows stand in one
+column, 643 px across and 481 wide, on a place at rest, a conversation and the making; a fight is the same column at
+the left, the character's page a narrower one, Options a pixel off; on a phone every page but the title has the one
+column. So the pages are one template already in what a player sees, and not in how it is made: the frame's slots lay
+nothing out, and eight sheets each place their rows by the frame's tokens in a rule of their own.
+
+- **The frame owns the layout,** and a page names an arrangement and fills the slots (OR-13296). A fight's menu at
+  the left is an arrangement of the one frame, never a page's own grid. This adds to DR-026 (every screen an engine
+  page) and to OR-305 (the frame owns the menu's place), which had stopped at tokens.
+- **The resting scene is the first page owed to the frame** (OR-2540): of the three main flows it alone makes its own
+  page.
+- **One row, one button** (OR-13297). The row is one already. The 46 buttons written out by hand are held by a count
+  that only falls, until one atom draws them.
+- **The lookbook is the ladder** (OR-13298): foundations, atoms, organisms (the instruments among them), templates.
+  A thing joins the game by its rung, and a page is given organisms, never markup of its own.
+
+Trade-off, and a call that can be taken back: nothing of the three main flows' markup was moved today. The frame's
+ownership is a page-by-page change behind the contact sheet, and the browser suites that hold those pages are CI's;
+today's part is the measure, the ladder and the two ratchets.
+
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-509. Capability:
+IV-experience/rows.feature. Rows: OR-13296, OR-13297, OR-13298, OR-2540.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

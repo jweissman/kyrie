@@ -7,6 +7,7 @@ import { Hands } from './hands';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
 import { LookbookRegions } from './regions';
+import { TemplateSheet } from './template-sheet';
 import rows from './rows.generated.json';
 
 // A specimen's page (specimen.html#<id>/<client>/<variant>[/outline]): the one thing drawn, by the game's component
@@ -61,3 +62,5 @@ class SpecimenMain {
   }
 }
 SpecimenMain.start();
+// The template's own page (template.html) is measured by the same script, where it is the page.
+TemplateSheet.start();

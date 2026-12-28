@@ -83,6 +83,11 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(SidesPage.View, { commit: SiteBuild.commit() })),
       { title: 'The sides exchanged', base: '../', script: LookbookSite.sizing });
   }
+  // The one template, measured (DR-510): drawn in the browser by the specimens' own script, from the pages as they are.
+  static template(): string {
+    return LookbookSite.document('<div id="template" class="lookbook colours template"></div>',
+      { title: 'The one template, measured', base: '../', script: '<script src="lookbook/lookbook.js"></script>' });
+  }
   // A page of the site's: the game's stylesheets in the game's order, the lookbook's after them, from the site's root.
   static document(body: string, at: { title: string; base: string; script: string }): string {
     const sheets = [...SiteBuild.sheets, 'lookbook/lookbook.css'].map(s => `<link rel="stylesheet" href="${s}">`).join('');
@@ -109,6 +114,7 @@ export class LookbookSite {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
     await writeFile(join(out, 'colours.html'), LookbookSite.colours());
     await writeFile(join(out, 'sides.html'), LookbookSite.sides());
+    await writeFile(join(out, 'template.html'), LookbookSite.template());
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
       { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
   }

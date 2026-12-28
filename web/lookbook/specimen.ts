@@ -13,6 +13,9 @@ export interface Specimen {
   // What it is, where it may appear, and what it must never do, in a sentence or two.
   about: string;
   kind: 'frame' | 'element' | 'instrument';
+  // Where an element stands on the ladder from the foundations to the templates: an atom is one thing with nothing
+  // of the page's inside it (a row, a mark); an organism is several working together (the menu, the rail).
+  tier?: 'atom' | 'organism';
   // Its states or cases, each drawn in a page of its own (a row at rest, considered, held...).
   variants?: Variant[];
   // How high an element's page is at a desk (its iframe's height in the lookbook), in CSS pixels.
