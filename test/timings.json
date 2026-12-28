@@ -297,7 +297,7 @@
     "test/drove-resumed.test.ts": 17965,
     "test/drove-return.test.ts": 41514,
     "test/drowned-stair.test.ts": 16348,
-    "test/dun-rierdan.test.ts": 44984,
+    "test/dun-rierdan.test.ts": 59000,
     "test/economy-teeth.test.ts": 33000,
     "test/eelbell.test.ts": 50788,
     "test/effects.test.ts": 757,
@@ -3082,6 +3082,7 @@
     "test/small/why-answers.test.ts": 390,
     "test/death-remembered.test.ts": 3500,
     "test/small/head-fit-once.test.ts": 500,
-    "test/small/messengers.test.ts": 2300
+    "test/small/messengers.test.ts": 2300,
+    "test/college.test.ts": 5500
   }
 }

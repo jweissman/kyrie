@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "source": "rider.kyr",
+  "rules": ["world"],
+  "globals": ["party"],
+  "imports": ["party", "road"],
+  "roles": {
+    "party": { "type": "group" },
+    "road": { "type": "place" }
+  },
+  "canon": ["mages_college"],
+  "exports": { "rider": "rider" }
+}

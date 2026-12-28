@@ -3933,6 +3933,14 @@
    "text": "1bf8zw7oqppa1",
    "made": "3gtg20ni6tcxd"
   },
+  "data/goings-on/college/rider.kyr": {
+   "text": "1fbegjtv05iux",
+   "made": "3a0uzywedwjua"
+  },
+  "data/goings-on/college/situation.kyr": {
+   "text": "1j04uvazvznwd",
+   "made": "2iochego5l9wz"
+  },
   "data/goings-on/disputation/situation.kyr": {
    "text": "1qydkcbo799ii",
    "made": "2jgb90j232h4k"
@@ -4142,7 +4150,7 @@
    "made": "refused 1emhvdj92go4g"
   },
   "data/origins/order/origin.kyr": {
-   "text": "k4rkzhmikw73",
+   "text": "2uu2y6x521nmm",
    "made": "refused 2i2s6j06lhvkf"
   },
   "data/origins/pans/origin.kyr": {
@@ -4166,8 +4174,8 @@
    "made": "n86k4e9td2rz"
   },
   "data/rules/arcana.kyr": {
-   "text": "32mwg8nqr06ci",
-   "made": "wirey1p51ecl"
+   "text": "2s6fpvitym8o2",
+   "made": "37kxc90v8xn4g"
   },
   "data/rules/belief.kyr": {
    "text": "enlwhi9odrea",
@@ -4182,8 +4190,8 @@
    "made": "2h4kdn9rw6c3g"
   },
   "data/rules/canon.kyr": {
-   "text": "3gxamdbf6kpgw",
-   "made": "33qbdlry9mxxv"
+   "text": "2ip2xbz530pw8",
+   "made": "2ablt2cfbem77"
   },
   "data/rules/care.kyr": {
    "text": "324yvofgdx0fh",
@@ -4202,8 +4210,8 @@
    "made": "1efd5l0f7afto"
   },
   "data/rules/discovery.kyr": {
-   "text": "39yurg9ywgjis",
-   "made": "1dot4iok6nvc2"
+   "text": "1giuagecfmggp",
+   "made": "3fet1d88vahv6"
   },
   "data/rules/dominion.kyr": {
    "text": "1f8feucljwfrq",
@@ -4244,6 +4252,10 @@
   "data/rules/making.kyr": {
    "text": "mll9uzrzo0jh",
    "made": "14ro39b8jfqkq"
+  },
+  "data/rules/messengers.kyr": {
+   "text": "2p61spdwgbcy0",
+   "made": "1pkz368tigfnx"
   },
   "data/rules/minds.kyr": {
    "text": "2xwvtveh2k8dq",
