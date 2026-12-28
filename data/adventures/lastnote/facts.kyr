@@ -21,6 +21,7 @@ Module lastnote "The Last Note" {
   Relation tamsenTrust(group). Relation tamsenCame(group). Relation tamsenStays(group). Relation tamsenGone(group).
   Relation wickReleased(group). Relation releasedByTamsen(group). Relation releasedByYou(group).
   Relation gathered(group). Relation homeSung(group). Relation slid(group).
+  Relation runs(group). Measure runAt(group). Relation missedIt(group). Relation spokenOf(group).
   Relation fatedTamsen(group). Relation fatedOsmund(group). Relation fatedHobbet(group). Relation fatedFettle(group).
 
   Query evidence() means (knows(party, scar_crack) and knows(party, beck_dry)) or (knows(party, scar_crack) and knows(party, ewes_gone)) or (knows(party, beck_dry) and knows(party, ewes_gone)).

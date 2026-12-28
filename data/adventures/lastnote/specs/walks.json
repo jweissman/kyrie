@@ -20,7 +20,8 @@
     "^(Out to|To) the green"
   ],
   "humming": [
-    "=day 1 21:30",
+    "=day 1 21:20",
+    "Wait a while",
     "Into the Ellerby cottage",
     "Tell Tamsen that you heard"
   ],
@@ -31,6 +32,7 @@
     "Listen at it"
   ],
   "tamsenWhistles": [
+    "Wait a while",
     "Whistle the Out and the Lift"
   ],
   "youWhistle": [

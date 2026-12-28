@@ -9,8 +9,14 @@ Plans 14 steps.
 TAMSEN (she says). If you're from the Reeve, I've said I'll do the funeral tea. If you're from the Trial, no. If you're here to look at her chair, there is a queue. You are not in it.
 AGAIN:
 TAMSEN. Still not the queue.
+Greets again "Tamsen Ellerby has her back against the yard wall, and the carpet-bag between her feet." when at(tamsen, yard).
+Greets again "Tamsen Ellerby is sitting on a carpet-bag at the side of the road, looking down it." when at(tamsen, road).
+Greets again "Tamsen Ellerby is standing at the Stone with one hand in her pocket. 'I said I'd stand here,' she says. 'I'm standing.'" when at(tamsen, stone).
+Greets again "Tamsen Ellerby is on the fold wall with one hand in her pocket, and does not take her eyes off the fell." when at(tamsen, highfold).
+Greets again "'You needn't knock,' says Tamsen Ellerby. She has put the bag under the table." when at(tamsen, kitchen) and wickReleased(party).
+Greets again "Tamsen Ellerby is at the table with the bone whistle in front of her. She has not unpacked." when at(tamsen, kitchen) and slid(party) and not wickReleased(party).
 FAREWELL:
-TAMSEN. Door's behind you. Mind the step.
+TAMSEN. Mind the step.
 ---
 SCENE tamsen-talk with tamsen
 > [id tam_who] [once] Ask Tamsen who she is
@@ -20,37 +26,47 @@ TAMSEN. The granddaughter. The one who left the fold. Everyone has told me what 
 TAMSEN. She woke me at five. Nine years. 'Out of bed, Tam, the dog's waiting.' I stood in the fold with a bone in my teeth until my lips cracked, and she said, 'Again.' Fourteen Trials. She never said well done. Not to him, not to me, not to the sheep.
 *A pause.*
 TAMSEN. He came in, though. Whatever I whistled, however I had it wrong. It's hard to hate a dog coming in.
-(learn tam_maud)
-> [id tam_letter] [once] [if you know tam_hessel] Ask Tamsen about the letter under the clock
+(time 1) (learn tam_maud)
+> [id tam_letter] [once] [if you know tam_hessel] [when not tamsenCame(party)] Ask Tamsen about the letter under the clock
 TAMSEN. A fiddler at the Hessel baths heard me at the Fair. Second flute, three months, board, a bed with sheets. I can play eleven tunes with no sheep in any of them.
-*She shuts the bag.*
-TAMSEN. The coach is the third morning, at nine. I wrote yes before she died. I haven't unwritten it.
-> [id tam_dog] [once] [if you know fettle_waits] Ask Tamsen about Fettle
-TAMSEN. They want me to fetch him. I won't. He'll not come for me. I haven't whistled to him in three years.
 *She looks at the bag.*
+TAMSEN. The coach is the third morning, at nine. I wrote yes before she died. I haven't unwritten it.
+> [id tam_dog] [once] [if you know fettle_waits] [when not wickReleased(party)] Ask Tamsen about Fettle
+TAMSEN. They want me to fetch him. I won't. He'll not come for me. I haven't whistled to him in three years.
+*She looks at her hands.*
 TAMSEN. I am the one who stopped.
-> [id tam_phrase] [once] [if you know phrase_whole] Tell Tamsen that Fettle is waiting for the end of the phrase
+> [id tam_phrase] [once] [if you know phrase_whole] [when not wickReleased(party)] Tell Tamsen that Fettle is waiting for the end of the phrase
 *She stops folding.*
 TAMSEN. The Home.
 *She says it as one says the name of a street one has moved out of.*
 TAMSEN. It isn't a command, you know. It never was. The Out sends him away, and the Lift turns him, and when the work is done you whistle the Home, and it means that's enough. It means come in. It means you did it.
+(time 1) (tamsenTrust)
+> [id tam_never] [once] [if tamsenTrust] [when not wickReleased(party)] Ask Tamsen if it was ever whistled to her
 *A breath.*
 TAMSEN. She never whistled it to me. She hummed it, when she thought I was asleep.
-(tamsenTrust)
-> [id tam_hum] [once] [if you know home_heard] [if tamsenTrust] Tell Tamsen that you heard her humming in the yard
+> [id tam_hum] [once] [if you know home_heard] [if tamsenTrust] [when not wickReleased(party)] Tell Tamsen that you heard her humming in the yard
 *She goes red to the ears, and then white, and then she shrugs, as at a thing that has happened to someone else.*
 TAMSEN. It's five. Down, down, down, down, and a short one. It never comes right at the end because I have never heard her do the end. Only the five. Here.
 *She whistles it, very softly, through her teeth. You have it.*
 (time 1) (learn home_known)
-> [id tam_whistle] [once] [if you know home_known] [if tamsenTrust] Ask Tamsen if you might borrow her grandmother's whistle
-TAMSEN. You'll do it badly.
-*She takes the tin from the dresser. The bone whistle has two sets of marks on it: the deep ones, and under them, smaller, a child's.*
-TAMSEN. Bring it back. Or don't.
+> [id tam_whistle] [once] [if you know home_known] [if tamsenTrust] [when not tamsenCame(party) and not wickReleased(party) and not slid(party) and not at(tamsen, road)] Ask Tamsen if you might borrow her grandmother's whistle
+*She fetches the tin from the dresser. The bone whistle has two sets of marks on it: the deep ones, and under them, smaller, a child's.*
+TAMSEN. You'll do it badly. Bring it back. Or don't.
 (+1 maud_whistle)
-> [id tam_come] [once] [if you know home_known] [if tamsenTrust] [when not tamsenCame(party)] Ask Tamsen to come up to the Stone
+> [id tam_come] [once] [if you know home_known] [if tamsenTrust] [when not tamsenCame(party) and not wickReleased(party) and not slid(party) and not holding(party, maud_whistle)] Ask Tamsen to come up to the Stone
 TAMSEN. No.
-*She picks up the carpet-bag and puts it down on the chair.*
+*She picks up the carpet-bag, and puts it down again.*
 TAMSEN. I'm not whistling it. I'll stand there. If I stand there, it will be because she would have hated a stranger doing it on a borrowed bone.
-*She takes the whistle from the tin and puts it in her pocket, and goes out past you and up the yard. You see her on the fell path from the door, not looking back.*
+*She takes the whistle from its tin and puts it in her pocket, and goes out past you. You see her on the fell path, not looking back.*
 TAMSEN. The coach goes without me. There's another on Friday.
-(Assert at(tamsen, stone).) (tamsenCame) (tamsenStays)
+(tamsenCame) (tamsenStays)
+> [id tam_give] [once] [when holding(party, maud_whistle) and not tamsenCame(party) and not wickReleased(party) and not slid(party)] Give Tamsen the whistle back, and ask her to come up to the Stone
+TAMSEN. No.
+*She takes it out of your hand all the same, and puts it in her pocket, and goes past you. You see her on the fell path, not looking back.*
+TAMSEN. The coach goes without me. There's another on Friday.
+(-1 maud_whistle) (tamsenCame) (tamsenStays)
+> [id tam_after] [once] [when slid(party) and wickReleased(party)] Ask Tamsen if he is eating
+TAMSEN. A bacon rind. He looked at it, and then he looked at me.
+*Fettle's tail moves once, on Maud Ellerby's chair.*
+TAMSEN. I said well done. To the pair of them. It's not hard. You just say it.
+(spokenOf)
