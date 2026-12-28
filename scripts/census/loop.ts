@@ -17,7 +17,7 @@ export class LoopCensus {
   static readonly site = ['talirawe', 'pufopude', 'fowigono', 'nuvabefu'];
   static readonly others = ['s0', 's4', 'kite', 'bakoru'];
   static readonly rising = ['closed', 'read closed'];
-  static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere'];
+  static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere', 'unmet'];
   // The opening's budget (DR-510, the owner's counts): the presses the middle life is to come to each milestone in.
   static readonly budget = { company: 10, down: 20, fight: 30, prize: 50, full: 70 } as const;
   static readonly most = 600;
@@ -34,14 +34,19 @@ export class LoopCensus {
   // of those, from the town come home to until down again; nowhere: lives the page left with no way on, or led round.
   // read closed, read presses: the same of whoever looks about, one who never closed it counted at the most walked, so
   // that a life more that closes is never a worse reading; turning: of a hundred of their presses, those that did
-  // nothing but turn a page.
+  // nothing but turn a page. unmet: of a hundred needs brought home or found there (a mending, a sale: TownNeeds), by
+  // those that went down again, the needs they still had.
   static read(lives: readonly LoopLife[]): Record<string, number> {
     const led = lives.filter(l => !l.read), read = lives.filter(l => l.read);
     return { closed: this.share(led), presses: this.middle(led, l => l.stages.again!),
       homecoming: this.middle(led, l => l.stages.again! - l.stages.home!), 'read closed': this.share(read),
       'read presses': MetNight.median(read.map(l => l.stages.again ?? this.most)),
       turning: Math.round(100 * this.sum(read, l => l.uses.turns) / Math.max(1, this.sum(read, l => l.presses))),
-      nowhere: lives.filter(l => /^led nowhere|led round/.test(l.ended ?? '')).length };
+      nowhere: lives.filter(l => /^led nowhere|led round/.test(l.ended ?? '')).length, unmet: this.unmet(this.closed(led)) };
+  }
+  private static unmet(of: readonly LoopLife[]): number {
+    const left = this.sum(of, l => l.needs?.unmet.length ?? 0), had = this.sum(of, l => l.needs?.met.length ?? 0);
+    return Math.round(100 * left / Math.max(1, left + had));
   }
   private static sum(of: readonly LoopLife[], n: (l: LoopLife) => number): number {
     return of.reduce((a, l) => a + n(l), 0);
@@ -78,9 +83,10 @@ export class LoopCensus {
     const stages = ['company', 'down', 'fight', 'prize', 'full', 'home', 'served', 'again'] as const;
     return [`### Whether the loop closes, in ${lives.length} lives`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
-      `| Life | ${stages.join(' | ')} | Turned | Talk left | Ended |`, `|---|${'---|'.repeat(stages.length + 3)}`,
+      `| Life | ${stages.join(' | ')} | Turned | Talk left | Still wanted | Ended |`, `|---|${'---|'.repeat(stages.length + 4)}`,
       ...lives.map(l => `| ${l.life}${l.read ? ', reading' : ''} | ${stages.map(k => l.stages[k] ?? '').join(' | ')} | ${
-        l.uses.turns} | ${l.uses.leaves} | ${l.ended ?? ''} |`), '', ...this.opened(lives)].join('\n');
+        l.uses.turns} | ${l.uses.leaves} | ${l.needs?.unmet.join(', ') ?? ''} | ${l.ended ?? ''} |`), '',
+      ...this.opened(lives)].join('\n');
   }
   private static async walked(most: string): Promise<string> {
     const said: string[] = [], seeds = [...this.site, ...this.others];
