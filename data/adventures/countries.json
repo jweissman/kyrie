@@ -588,7 +588,7 @@
    "name": "the Lull",
    "topic": "the Lull, in the north of the country",
    "terrain": "forest",
-   "rumour": "'Up in the north of the country there's a hamlet called Sixways,' says {keeper}, 'and above it a stone, and past the stone a valley you can only walk into one day in seven. The other six the road goes round a hill and back. The Lull, they call it. They don't work in there: whatever's done there without meaning it comes apart at sunset, bread and money and all. And if you sleep a night in it, you lose a week out here. Word from Dun Rì is that the succession is open and the Ash is advancing. Dorcas Trewin says a road open one day in seven will not wait for a royal settlement.'",
+   "rumour": "'Up in the north there's a hamlet called Sixways,' says {keeper}, 'and above it a stone, and past the stone a valley you can only walk into one day in seven. The other six the road goes round a hill and back. The Lull, they call it. They don't work in there: whatever's done there without meaning it comes apart at sunset, bread and money and all. And if you sleep a night in it, you lose a week out here. Word from Dun Rì is that the succession is open and the Ash is advancing. Dorcas Trewin says a road open one day in seven will not wait for a royal settlement.'",
    "heard": "Up in the north of the country, above the hamlet of Sixways, a road goes down from a standing stone one day in seven into the Lull, a valley where whatever is done without meaning it comes apart at sunset, and a night slept is a week gone outside. The Rì's succession is open as the Ash advances. Dorcas Trewin says the road will not wait for a royal settlement.",
    "skyline": "a bare green hill with a standing stone on it, and a road that goes round the hill and comes back",
    "far": "there is a valley you can walk into one day in seven, where nothing done without meaning lasts the day",
@@ -600,7 +600,7 @@
     "seen": "A pedlar's handcart stands on {heart}, with a bolt of good cloth on it half unravelled into thread.",
     "ask": "innkeeper",
     "about": "the unravelled cloth",
-    "says": "'Lull cloth,' says {who}. 'It is woven past Sixways, up in the north, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'"
+    "says": "'Lull cloth,' says {who}. 'It is woven north of Sixways, in a valley you can walk into one day in seven. Anything made there without meaning it comes apart at sunset.'"
    }
   },
   {
