@@ -47,7 +47,7 @@ describe('the counters here, drawn by a talk', () => {
       expect(QuestionAsked.drawn(t.session, talked).screen).toBe(talked.screen);
     })).toBe(0);
   });
-  it('leads with taking leave when a trader has only old answers and nothing useful to trade', async () => {
+  it('leads with the way out of the talk when a trader has only old answers and nothing useful to trade', async () => {
     const site = probe.replace('Goal false.', 'Topic yard_news with dace "Ask Dace about the yard" when true { '
       + 'Says "The yard is quiet." again "Still quiet.". } Goal false.');
     const t = await Tiny.start(site, { horizon: ['services'] });
@@ -55,7 +55,10 @@ describe('the counters here, drawn by a talk', () => {
     await Played.perform(t.session, `talk_to(${dace})`);
     const first = asked(t).question.talk!;
     const news = first.rows.find(r => r.command?.endsWith('__yard_news'))!;
+    // The news was all there was: the talk is over with it (OR-13285), and turned to again he has only the old.
     await Played.perform(t.session, news.command!);
+    expect(t.session.focus.kind).toBe('place');
+    await Played.perform(t.session, `talk_to(${dace})`);
     const done = asked(t).question.talk!;
     expect(done.trades).toBe(true);
     expect(done.rows[0]?.command).toBe(done.talk.leave.command);

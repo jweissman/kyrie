@@ -132,7 +132,6 @@ describe('a row of the four titled by a question', () => {
     // Asked, with nothing more of his that bears on it, it is led for no longer.
     await t.perform('talk_to(t__captain)');
     await t.perform('t__captain_ship');
-    await t.perform('take_leave(t__captain)');
     expect(gold('place')).toEqual([]);
   });
   // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,
@@ -211,7 +210,7 @@ describe('a row of the four titled by a question', () => {
     expect(labels()).toEqual(['Say you have come for herbs', 'Say you would rather not say', 'Ask about the well',
       'Take your leave']);
     await t.perform(t.campaign.offered().find(a => a.name.startsWith('Say you would rather'))!.id);
-    expect(labels()).toEqual(expect.arrayContaining(['Ask about the well', 'Take your leave']));
+    expect(labels()).toEqual(expect.arrayContaining(['Ask about the well', 'Leave it there…']));
     expect(labels()).toHaveLength(4);
   });
   // The row is the talk, marked as the talk in every client: the page's four (Question.marks.led, which

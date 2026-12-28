@@ -23,6 +23,7 @@ import type { CampaignView } from '../campaign-view';
 import { ScreenViews } from '../presentation/screen-views';
 import { LensQuestion, type LensAsked } from './lens-question';
 import { FightHand } from './fight-hand';
+import { type Onward, TalkOnward } from './talk-onward';
 
 // The resting scene's menu, as the frame holds it (OR-1071; the owner, 26 November: "we definitely need to move
 // everything to scanning one tree"): the engine works it out once a frame, and every client reads it, never building
@@ -114,6 +115,14 @@ export class MenuTree {
     const armed = ArmedRow.of(focus.armed, asked);
     return armed ? { ...asked, armed, ...asked.told ? { told: SceneTold.asking(asked.told, armed) } : {} } : asked;
   }
+  // The way on from a talk, in the words its row has at the place.
+  private static onward(frame: Told, kept: MenuNode | undefined, who: string): Onward | undefined {
+    const menu = kept ?? this.kept(frame), on = TalkOnward.of(frame, menu, who);
+    if (!on) { return undefined; }
+    const { rows, depths } = RowDepths.placed(frame, on.place, this.opened(menu, []));
+    const row = rows.find(r => r.id === on.row)!, label = depths?.[row.id]?.title ?? row.label;
+    return { row: { ...row, label }, leaves: on.place.marks[row.id] ?? [] };
+  }
   private static rested(menu: MenuNode): Pick<Question, 'marks' | 'ways' | 'resting' | 'books'> {
     const { marks, ways, books, ...kept } = menu, resting: Resting = { ...kept };
     delete (resting as MenuNode).lenses;
@@ -123,7 +132,8 @@ export class MenuTree {
     { focus, conversation, campaign }: { focus: Focus; conversation?: Conversation; campaign?: CampaignView }):
     Question {
     if (focus.kind === 'opening') { return { focus, opening: OpeningQuestion.of(focus) }; }
-    const asked = TalkQuestion.of(frame, focus, conversation, campaign);
+    const asked = TalkQuestion.of(frame, focus, { conversation, campaign,
+      onward: this.onward.bind(this, frame, menu) });
     // Each row with its three depths (OR-2223: RowDepths), for every client alike; at the place, what a speaker still
     // owes (OR-2103) asked after the four.
     if (asked.focus.kind !== 'place') { return asked.talk ? { ...asked, talk: RowDepths.talked(asked.talk, frame) } : asked; }
