@@ -629,8 +629,8 @@ Feature: Aims and the gold thread
     Spec: test/small/aim-lead.test.ts
     In: the aim followed and its next step
     Test: is whoever it is toward, where the company was told they are, and no wood beside the way that could teach as much
-    Status: closed (28 Dec, village-along): two of the site's eight reading lives had gone up to the woods and back between
-      being hired with and the healer they had resolved to ask. The origin's own fact now says where the healer is
+    Status: closed (28 Dec, village-hired): two of the site's eight reading lives had gone up to the woods and back on the
+      way to the healer they had resolved to ask. Their work has been the church's since, so the fragment holds it
     When: M22-beta, Game
 
   @OR-11001 @P1 @defect

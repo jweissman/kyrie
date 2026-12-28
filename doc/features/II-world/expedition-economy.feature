@@ -509,9 +509,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       50th, a full pack by the 70th. Acceptance: the middle life of each night's reading inside all five
     Status: open (28 Dec): the reading is written (test/support/milestones.ts). In the first country read, a reader took
       somebody on at 24, went down at 38, fought at 107 and had a prize at 150; the lit row did so at 18, 6, 22 and 34.
-      In the village (28 Dec, village-along), the eight readers of the site's four countries take somebody on at 10 to 12
-      and at 11 at the middle, one press over. Each turned the road's second page, which holds Wait… and at most one act
-      more. Six are under ground within 30 presses, four of those by 18; two are still in the healer's house at 30
+      In the village (28 Dec, village-hired), six of the site's eight readers were read again, two not: at the middle
+      somebody is taken on at 11, one press over, and the rest are inside: down at 12, a fight at 17, a prize at 30, a full
+      pack at 34 or 35. Each turned the road's second page, which held Wait… and at most one act more
     When: M22-beta, World
 
   @OR-13290 @P1 @requirement
