@@ -219,7 +219,7 @@ Module college "The College of Dun Rì" {
 
   // ── Afterwards ──────────────────────────────────────────────────────────────────────────────────────────────────────
   Rule key_given heard near vaughan when heardOut(prothero) and cameAsAsked(party, mages_college) and not keepsRoom(party, guest) once
-    says "'The room over the door is yours, for as long as you want it,' says Morfudd Vaughan, and gives you the key." { Assert keepsRoom(party, guest). }
+    says "'The room over the door is yours as long as you want it,' says Morfudd Vaughan, and gives you the key." { Assert keepsRoom(party, guest). }
   // Nia goes down first, and waits where he is not.
   Relation waitsBelow(group). Relation caughtYou(group).
   Rule nia_goes when heardOut(prothero) and not waitsBelow(nia) { Assert waitsBelow(nia). Assert at(nia, towerfoot). }
