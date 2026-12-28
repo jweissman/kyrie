@@ -1,0 +1,43 @@
+---
+id: candlewing
+title: The Candlewing Road
+---
+// One night of the year at Wennock, from the lanterns being hung to the far shore: what white light does to the moths,
+// a glass they do not see, and the Warden who has walked in front of them for fifty-one years and never crossed. Too
+// late for the glass, the Reeve is asked to hold her lamps; refused, there are the wicks. Whoever would have Ennor stay
+// ashore, or lets the lanterns burn, has their own end of it.
+
+## Glossary
+the lanterns hang white: state(lamps, strung)
+the Fete is explained: knows(party, fete_known)
+the Hush is explained: knows(party, reeve_hush)
+the white is known: knows(party, pale_known)
+the glass is known: knows(party, amber_recipe)
+there is time to blow: timeToBlow()
+the shades are made: shadesMade(party)
+the lanterns are safe: not state(lamps, strung) and not state(lamps, lit_white)
+the plan is known: knows(party, plan_known)
+Ennor has said yes: ennorAccepted(party)
+Ennor waits to cross: ennorAccepted(party) and not ennorStays(party) and not ennorCrossed(party) and not ennorLost(party)
+the host has come over: passed(wennock)
+the choice is open: not orchardTold(party) and not orchardKept(party)
+---
+## Aims
+wing_ask: Ask on the green about the lanterns. A hundred are being hung, by men who look at the sky.; when been(party, road) and the lanterns hang white; until the Fete is explained; toward dammary by green
+wing_hush: Ask the Reeve why Wennock sits in the dark.; when the Fete is explained and the lanterns hang white; until the Hush is explained; toward dammary
+wing_moths: Ask at the wood's edge about the moths.; when the Fete is explained and the Hush is explained and the lanterns hang white; until the white is known; toward pennet by edge
+wing_glass: Tell the glassblower that white light draws them.; when the white is known and the lanterns hang white and there is time to blow; until the glass is known; toward oswin by glasshouse
+wing_sand: Dig a sack of white sand on the mere shore.; when the glass is known and the lanterns hang white and there is time to blow and not the shades are made; until holding(party, mere_sand); toward shore
+wing_blow: Take the sand to Oswin, and eight coin.; when the glass is known and holding(party, mere_sand) and the lanterns hang white and there is time to blow; until the shades are made; toward oswin
+wing_hang: Hang the amber glass before the seventh bell.; when the shades are made and the lanterns hang white; until not state(lamps, strung); toward green
+wing_hold: Ask the Reeve to hold the lamps. There is no time now to blow another glass before the seventh bell.; when the white is known and the lanterns hang white and not there is time to blow and not the shades are made and not reeveCross(party); until reeveHolds(party); toward dammary
+wing_wicks: Pull the wicks from the lanterns, before the bell.; when reeveCross(party) and the lanterns hang white and not the shades are made; until not state(lamps, strung); toward green
+wing_warden: Ask the Warden about tonight. She walks in front of the moths, and has for fifty-one years.; when the lanterns are safe and not crossHour(); until the plan is known; toward ennor by cottage
+wing_read: Tell Ennor you will read the road for her.; when the lanterns are safe and the plan is known and not crossHour() and not ennorStays(party); until Ennor has said yes; toward ennor
+wing_wait: Wait for ten o'clock, when the oaks light up.; when the lanterns are safe and Ennor waits to cross and not risingHour(); until risingHour(); toward party
+wing_rise: See the host rise, at the edge of the wood.; when the lanterns are safe and Ennor waits to cross and risingHour() and not overHour(); until knows(party, rising_seen); toward edge
+wing_green: See the host come over the green.; when the lanterns are safe and Ennor waits to cross and knows(party, rising_seen) and not the host has come over; until the host has come over; toward green
+wing_shore: Be at the shore by midnight, with Ennor.; when Ennor waits to cross and the host has come over and state(waterroad, unseen); until at(party, shore); toward shore
+wing_midnight: Wait on the shingle for the road to light.; when Ennor waits to cross and the host has come over and at(party, shore) and not shoreHour(); until shoreHour(); toward party
+wing_cross: Lead Ennor over the water, stone by stone.; when Ennor waits to cross and the host has come over and state(waterroad, lit); until at(party, orchard); toward orchard
+wing_say: Settle whether Wennock is to hear of this.; when at(party, orchard) and ennorCrossed(party) and the choice is open; until orchardKept(party) or orchardTold(party); toward orchard

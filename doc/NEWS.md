@@ -437,6 +437,11 @@ unchanged: would a player willingly make a fifth expedition?
   sixty-eight stories out, eleven in the worst (OR-13237).
 - **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
   that names no skill there is lists those there are (OR-13235, OR-13236).
+- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
+  Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
+  Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
+  to an ending (OR-13200 to OR-13207, OR-13216 to OR-13218).
+- **Told to buy a thing, you are led to whoever sells it,** and to the buying (OR-13210).
 
 ## Next to land
 

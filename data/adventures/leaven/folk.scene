@@ -77,7 +77,7 @@ HAWIN. The carters went round the north end in the year of the Long Rains and th
 (learn holin_known) (learn famine_known)
 ---
 SITUATION lay-wager with hawin
-> [when knows(actor, odds_known) and not wagered(actor)] Lay ten coin on the Mild Intention at nine to four
+> [when knows(actor, odds_known) and not wagered(actor) and mile() < 1] Lay ten coin on the Mild Intention at nine to four
 *Hawin writes your name under the nine, in small letters, with the air of a man recording a death in advance.*
 HAWIN. Thirty-two on the Corsey landing, (beat) if you have the baker's face to show me.
 (-10 gold) (wagered)

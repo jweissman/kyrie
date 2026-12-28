@@ -1,0 +1,28 @@
+---
+id: pitchpass
+title: The Pitch of the Glass
+---
+// The mirror's way over the mountain, a thing at a time: the work asked about, the hum explained, the mule moved, the
+// keeper heard, the pipes set to the glass, and then the Cut, the Saddle and the sun. Whoever packs the crate or stops
+// the pipes instead goes straight on to the Cut.
+
+## Glossary
+the mirror is whole: not state(crate, shattered)
+the train is on this side: not crossed(party) and not state(crate, shattered)
+the work is known: knows(party, wind_known) and knows(party, mirror_known)
+the note is known: knows(party, note_known)
+Gnomon walks: state(gnomon, walking)
+the Cut is still to be quieted: state(stops, plain) and not wrapped(party) and not hobAgrees(party)
+the chord is known: knows(party, chord_known)
+Lintern helps: hobHelps(party)
+---
+## Aims
+pitch_ask: Ask the muleteer at Stairfoot for work.; when been(party, road) and the train is on this side; until the work is known; toward yard
+pitch_hum: Ask the glass-grinder why the crate hums. Whatever has a note in it must keep out of the Cut while the wind blows.; when the work is known and the train is on this side; until the note is known; toward nesta
+pitch_stair: Take the mules past the fourth turn. Gnomon stops there, for a ration or a song.; when the work is known and the note is known and the train is on this side; until Gnomon walks; toward turns
+pitch_keeper: Ask the keeper of the Cut about its pipes.; when the work is known and the note is known and Gnomon walks and the Cut is still to be quieted and the train is on this side; until the chord is known; toward cairn
+pitch_tell: Tell Lintern what note the glass gives.; when the note is known and Gnomon walks and the chord is known and the Cut is still to be quieted and the train is on this side; until Lintern helps; toward lintern
+pitch_set: Set the Cut's pipes to the note of the glass.; when the note is known and Gnomon walks and the chord is known and Lintern helps and the Cut is still to be quieted and the train is on this side; until state(stops, tuned); toward cairn
+pitch_cross: Lead the train through the Cut.; when the work is known and Gnomon walks and not the Cut is still to be quieted and the train is on this side; until crossed(party); toward cut_mouth
+pitch_lift: Lift the mirror to the sun, at the Cold Saddle.; when crossed(party) and the mirror is whole; until unveiled(party); toward saddle
+pitch_answer: Wait on the Saddle for the tower's answer.; when unveiled(party) and the mirror is whole; until answered(party); toward saddle

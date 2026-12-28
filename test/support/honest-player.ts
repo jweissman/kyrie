@@ -150,7 +150,9 @@ export class HonestPlayer {
       this.log.push(`  does: ${act.label}`);
       await this.perform(act.command);
     } else {
-      await this.perform(lead.command);
+      // A look led for one of several acts within it (Promoted.for) is opened for that one, gold as the page draws it
+      // there: sent to sink the lamps, it had sent them off on their wagon, the first of the look's rows (OR-13209).
+      await this.perform(/#look$/.test(lead.choice) ? lead.for ?? lead.command : lead.command);
     }
     return true;
   }

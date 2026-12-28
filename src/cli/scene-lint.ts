@@ -77,11 +77,14 @@ export class SceneLint {
   static compiled(files: readonly string[]): Finding[] {
     const texts = files.map(file => ({ file, text: readFileSync(file, 'utf8') }));
     const context = CanonVocabulary.context(), dir = dirname(files[0]!);
-    for (const kyr of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.kyr')).sort() : []) {
-      try { ModuleParser.parseWithin(context, readFileSync(join(dir, kyr), 'utf8')); } catch { /* the Kyr lint's */ }
+    const own = (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.kyr')).sort() : [])
+      .map(f => readFileSync(join(dir, f), 'utf8'));
+    for (const kyr of own) {
+      try { ModuleParser.parseWithin(context, kyr); } catch { /* the Kyr lint's */ }
     }
     try {
-      const { modules: lowered, shut } = SceneLowering.lower(texts, SceneTexts.phrases(this.root));
+      // What they name is found there too, as the module's loading finds it (`toward the Wardens' Orchard`).
+      const { modules: lowered, shut } = SceneLowering.lower(texts, SceneTexts.phrases(this.root), undefined, own);
       const compiled = lowered.flatMap(m => {
         // An opening's slots ({held}, {held_lying}) filled as the world fills them for a life (PersonaLint.filled).
         try { ModuleParser.parseWithin(context, PersonaLint.filled(dirname(m.file), m.kyr)); return []; } catch (e) {

@@ -2510,3 +2510,132 @@ Feature: Adventures and their endings
     Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
     In: a neighbour on trial, staged
     Test: his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it
+
+  @OR-13200 @P2 @defect
+  Scenario: The Ringing at Bell Landing has an aim, from the bell heard to the bell-piece given
+    Wanted: it declared no aim, so the page led a company round Bell Landing and never to Mara Venn, and to no ending;
+      twenty-one installed adventures were so | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): three aims, each handing on to the next (what rings there, a promise of its own
+      for the market, the bell-piece given); the bell is restored at the ninth press
+    When: M22-beta, World
+
+  @OR-13201 @P2 @defect
+  Scenario: Sennow has an aim, from the kitchen's talk of tonight to the lamp riveted with its hood on
+    Wanted: it declared no aim: a led company heard everybody out and walked between the inn and the shore past ten
+      o'clock, with nobody on the water; and the Hart's rising could be worked out in the kitchen, or anywhere | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): eight aims, a step each; brother and sister both go out, and the hood is cut, at
+      the twenty-fifth press. The rising is worked out at the works, where the bearing is
+    When: M22-beta, World
+
+  @OR-13202 @P2 @defect
+  Scenario: The Seventh Dark has an aim, from the Warden's house to the gleaning at dawn
+    Wanted: it declared no aim: a led company slept through the one dark night of the year it had paid to see | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): one aim at a time through the evening, the walk, the lamps and the lilies, to
+      the lamps drowned and the lilies gleaned, at the fiftieth press. Who comes to the night not knowing what the oil is
+      for is led to Mattock Ibbotson instead, which no led life has yet played
+    When: M22-beta, World
+
+  @OR-13203 @P2 @defect
+  Scenario: The Pitch of the Glass has an aim, from Marta's yard to the tower's answer
+    Wanted: it declared no aim: a led company took Dunstan Lathe's forty crowns to lose the mirror it was hired to carry
+      | the lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): nine aims, a step each: the work, the hum, the mule, the pipes, the Cut, the
+      Saddle and the sun; the tower answers at the eighteenth press. Whoever packs the crate or stops the pipes instead is
+      led straight on to the Cut
+    When: M22-beta, World
+
+  @OR-13204 @P2 @defect
+  Scenario: Windfall has an aim, from the apples on the road to the fourth morning
+    Wanted: it declared no aim: a company at Hythe had nothing to lead it to the grafter, the pear or the wheel, and the
+      orchard was felled on the third night | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): one aim at a time through the writ, the salt, the pear, the graft and the wheel,
+      with a wait for the ebb on each side of the causeway; both banks, its best ending, comes at the thirtieth press
+    When: M22-beta, World
+
+  @OR-13205 @P2 @defect
+  Scenario: The Ridge Race has an aim, from the flag-keeper to one Wish asked of the town
+    Wanted: it declared no aim; and in a drawn country, where its ending does not close the game, a winner could ask one
+      Wish after another, the purse among them, though each says that the Wish is asked once | the lead's brief, 28
+      December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): the day before the Race goes to the shuttered house and to Fenn Peverel, the
+      Race goes through the house, and the Wish is the player's, once (wished); a Wish is asked at the twenty-eighth press
+    When: M22-beta, World
+
+  @OR-13206 @P2 @defect
+  Scenario: A Whale on Skelder Moor has an aim, from the hill with a ribcage to her rising
+    Wanted: it declared no aim; and the iron in her side was one even throw, which the page leads to twice and no more, so
+      that a company that failed both was led nowhere | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): an aim for each thing that would hold her or hurt her, and for the village
+      asleep on her; with the man who threw the iron there, it is drawn without a throw. She rises whole at the
+      forty-first press
+    When: M22-beta, World
+
+  @OR-13207 @P2 @defect
+  Scenario: The Candlewing Road has an aim, from the lanterns on the green to the far shore
+    Wanted: it declared no aim, on the one night of the year it is about | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): amber glass before the bell or, too late for that, the lamps held or their wicks
+      pulled; then the Warden's road read for her over the water. The far shore's choice, at the twenty-sixth press, is
+      the player's
+    When: M22-beta, World
+
+  @OR-13216 @P2 @defect
+  Scenario: The Mild Intention has an aim, from the man on the bollard to the lights of Corsey
+    Wanted: it declared no aim; a company short of the fifteen coin for a berth had one throw to stand in for it, which
+      the page leads to twice and no more; and ten coin could be laid on the crossing once it was made | the lead's brief,
+      28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): the baker's errand, the Mother's rye, water and peat, the pilot's deaf ear, the
+      stretches of the Pan, and the Weatherwife's share. The baker lends the fare out of his forty, and pays the rest at
+      Corsey; the slate is shut once the sloop has sailed. Two pots, one for each shore, at the twenty-ninth press
+    When: M22-beta, World
+
+  @OR-13217 @P2 @defect
+  Scenario: Act Three at Lowlight has an aim, from the lantern lane to the end of the play
+    Wanted: it declared no aim, on one night in thirty-one years; sixty presses alone came to no end of it, or to the
+      Bore | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): word sent down to the drummer, his apple-peel shown to his wife, and she brought
+      past her rope to the stage: the play is finished at the twenty-third press. Where the sea is two hours early there
+      is no time for that by any way, and the company is led back behind the rope to see the Bore in
+    When: M22-beta, World
+
+  @OR-13218 @P2 @defect
+  Scenario: The Weather Drove has an aim, from the open barrels of Wickering to the word that turns the Widow
+    Wanted: it declared no aim, with a gun to be fired on the third evening | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): Thea's letter taken to her sister, the salt covered so that the fires go out,
+      and the three of them brought together to call. It rains at the thirtieth press; which way the Widow goes is the
+      player's to say, and she has been seen close by then
+    When: M22-beta, World
