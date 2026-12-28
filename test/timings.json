@@ -3113,6 +3113,8 @@
     "test/small/whose-wounds.test.ts": 2158,
     "test/small/standing-ahead.test.ts": 6200,
     "data/adventures/bearsrind/specs": 18200,
-    "test/come-late.test.ts": 8100
+    "test/come-late.test.ts": 10800,
+    "test/small/carried-kind.test.ts": 1500,
+    "data/adventures/lastnote/specs": 23000
   }
 }
