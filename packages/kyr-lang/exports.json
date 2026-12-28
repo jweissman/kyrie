@@ -1,5 +1,5 @@
 {
- "version": "0.26.0",
+ "version": "0.26.1",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -280,7 +280,7 @@
   "SituationRoles": "interface { at?, drawn, imports, optional?, types }",
   "SituationSpec": "interface { at?, begins?, done, id, incidents, left?, span?, title, turn? }",
   "Situations": "class { static actions, static at, static begins, static body, static done, static head, static incident, static left, static lint, static lower, static made, static of, static parse, static parts, static resolved, static tail, static toward, static turn, static when }",
-  "Socket": "interface { any?, id, name, optional?, type }",
+  "Socket": "interface { any?, id, name, never?, optional?, type }",
   "SourceFile": "interface { path, text }",
   "Span": "interface { column, file?, line }",
   "Spatial": "class { static addEscorts, static addSearches, static ancestry, static kinds, static lowerExit, static modes, static placeFacts, static scope, static terrace, static validate, static visible }",
