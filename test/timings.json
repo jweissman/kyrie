@@ -3086,6 +3086,8 @@
     "test/small/head-fit-once.test.ts": 500,
     "test/small/messengers.test.ts": 2300,
     "test/college.test.ts": 5500,
-    "test/small/errand-held.test.ts": 3000
+    "test/small/errand-held.test.ts": 3000,
+    "test/small/back-from-a-band.test.ts": 5110,
+    "test/small/finds-first.test.ts": 2830
   }
 }
