@@ -808,6 +808,14 @@ Feature: Narration
     Status: open (28 Dec)
     When: M22-beta, Game
 
+  @OR-13048 @P3 @direction
+  Scenario: A fight that is no match for the company is played through as it was reckoned
+    Wanted: A fight easily won is one act (Foregone), played through by rounds, where its forecast is of the fight that
+      Engage begins (OR-13041). By rounds the 20 bands told as no match are still won 99 times in a hundred, 91 at the
+      least; played through engaged, the word and the fight are one | forecast-1229, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
   @OR-10212 @P1 @requirement
   Scenario: An act offered does something or says why not; a told event is never told again as new
     Spec: test/small/told-identity.test.ts
