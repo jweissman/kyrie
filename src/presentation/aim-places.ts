@@ -71,6 +71,13 @@ export class AimPlaces {
     }
     return held;
   }
+  // Of the journeys toward what the aim names, those to its own places, where there are any, and none to the town they
+  // are by: on the Maing road, bound for the turf-hut on Fenvillage Moss, a cleric was led to Fenvillage, with the
+  // hut's own journey on the page below it (OR-12903).
+  static straight<T extends { id: string }>(going: T[], named: ReadonlySet<string>): T[] {
+    const own = going.filter(d => named.has(d.id));
+    return own.length ? own : going;
+  }
   private static addressed({ campaign, screen }: At): Set<string> {
     const def = Undertakings.followed(campaign);
     return def ? Stakes.addresses(campaign, def, id => CompanyRecall.whereabouts(campaign, screen, id)) : new Set();

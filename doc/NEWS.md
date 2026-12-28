@@ -320,6 +320,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **The gold does not send you back and forth.** It leaves a door of a place till last where there is more to see
   inside, says which way is lit, and advises rest only where rest can be had. A warning is said once. A lost sister is
   looked for until there is word of her (OR-12830 to OR-12837).
+- **Whoever would go with you is the nearest one who would.** Told that a fight is beyond you alone, you are sent to
+  the helper a step away, not to one in the next town. A caster for hire is said in a line, by their greatest spells.
+  The gold goes straight to where your aim is, not to the town beside it (OR-12901 to OR-12903).
 
 ## Next to land
 
