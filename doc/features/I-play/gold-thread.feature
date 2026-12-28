@@ -468,7 +468,7 @@ Feature: Aims and the gold thread
     In: a job taken up
     Test: is followed, the gold on its way, and the aim it was taken over is followed again once it is done
     Sources: OR-7985 (cold play gold-follower-1, 7 Dec: the rats job from Holgar "another aim", the gold back to the
-      salt-house)
+      salt-house); since OR-12955, once the player follows it, never for the asking
 
   Scenario: can be set aside for any aim held, by the Follow rows of the company's menu (OR-7985)
     Spec: test/small/gold-follows-the-job.test.ts
@@ -1019,3 +1019,38 @@ Feature: Aims and the gold thread
   Scenario: The weapon said at the making is the one worn, shown and struck with at the first blow
     Spec: test/promises-played.test.ts
     Test: is the one said at the making, worn, shown and struck with at the first blow
+
+  @OR-12953 @P2 @defect
+  Scenario: An aim's row is never cut inside a number, nor to a sentence with another meaning
+    Wanted: "Follow your aim to keep 9", of 9,000 coin, and "Follow your aim: The old stones lie" |
+      careful-reader-v3-14, P33 and P80, 27 December
+    Spec: test/small/aim-short.test.ts
+    In: an aim as a row says it
+    Test: cuts no number in two, and leaves how things stand with what it says of them
+    Status: closed (27 Dec, cold14-1228): a comma or a point within a number ends no clause, and an aim that says how
+      things stand is not cut at its first joint
+    When: M22-beta, Game
+
+  @OR-12954 @P2 @defect
+  Scenario: An aim led on to its own next part is not said to be met, and one that waits says what for
+    Wanted: "Your aim is met: now lay the dead carter to rest. Your aim waits: there is nothing to do for it yet",
+      beside a panel that said where his penny goes and that it wants four of the tenth level | careful-reader-v3-14,
+      P101, 27 December
+    Spec: test/small/aim-met-said.test.ts
+    In: an aim met
+    Test: is not said to be met where what is followed now is the same undertaking's next part
+    Status: closed (27 Dec, cold14-1228): the cart now says "Your aim waits. That wants four of the tenth level."
+    When: M22-beta, Game
+
+  @OR-12955 @P2 @defect
+  Scenario: What the company follows is the player's to change: a job asked for is told as an aim, and followed by its row
+    Wanted: Asking an innkeeper what work there was took the gold off the aim followed, and agreeing to kill a wolf
+      neither did nor said that it was an aim now | careful-reader-v3-14, P58 and P79, 27 December; it takes back
+      OR-7985's half that a job taken up is followed over the life's own errand
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: is said to be an aim, and never followed for the asking: its row on the page follows it
+    Status: closed (27 Dec, cold14-1228): "An aim to take up: Kill the hollow's wolf for Garrick Thorne." is said as
+      the job is taken, and the scene has the row to resolve on it; a company that follows nothing follows it at once,
+      as before
+    When: M22-beta, Game

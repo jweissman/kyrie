@@ -3076,6 +3076,8 @@
     "test/small/told-of-first.test.ts": 808,
     "test/small/oracle-walks-others-first.test.ts": 1040,
     "test/small/one-way-one-row.test.ts": 1200,
-    "test/small/rows-say-whom.test.ts": 700
+    "test/small/rows-say-whom.test.ts": 700,
+    "test/small/blind-address.test.ts": 2,
+    "test/small/why-answers.test.ts": 390
   }
 }

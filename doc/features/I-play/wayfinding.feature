@@ -471,3 +471,14 @@ Feature: Wayfinding and bearings
     Status: closed (27 Dec, cold13-1227): the pennant is drawn after every sign, to the right of the aim's own, or to its
       left where another stands in the way there
     When: M22-beta, Game
+
+  @OR-12961 @P3 @defect
+  Scenario: A room of a town an hour and more down a road from it is drawn as itself
+    Wanted: "Here: Streamvillage" at the overturned cart, an hour and twenty minutes from it | careful-reader-v3-14,
+      P101, 27 December
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: draws a room of the town that only a longer way than a street opens on as itself
+    Status: closed (27 Dec, cold14-1228): only a way of ten minutes or less is a street of the town; the meadow, the
+      mill and the orchards of a circus's towns are drawn as themselves by it too
+    When: M22-beta, Game

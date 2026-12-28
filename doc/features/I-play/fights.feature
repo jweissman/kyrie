@@ -1477,3 +1477,14 @@ Feature: Fights that cost
     Wanted: N12. (A requirement) T, the fight's quick key, does nothing on the fight's end. The impatient player pressed T after the last blow, and the page stayed (o019→o020, o128→o129→o130): `Go on` is the one row and T is not offered. Wanted: the fight's own quick key, held through a fight, takes its one way on at the end, as Enter does; or the page says Go on is the key. A wanted scenario of fights' feature file | cold play impatient-presser-1, 7 Dec: P19, P119–P120
     Status: open (7 Dec)
     When: M22-beta, Game
+
+  @OR-12956 @P2 @defect
+  Scenario: Whoever an aim or a thing known names, and would fight, can be rehearsed
+    Wanted: A rehearsal offered the red dragon alone, a wolf just agreed to be killed not among its foes |
+      careful-reader-v3-14, P84, 27 December
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: brings to mind whoever an aim or a thing known names, and would fight
+    Status: closed (27 Dec, cold14-1228): the foes are read from the words of the aims held and of what is known,
+      never whoever would not fight the company, nor whoever a job turns on and does not name
+    When: M22-beta, Game

@@ -86,6 +86,13 @@ describe('Senn and the dead carter', () => {
     await play(t, 'shown');
     expect(told(t)).toContain('Roll it into his mouth');
   });
+  // The careful reader's P49: ten minutes over it, and all her questions of the innkeeper took none (OR-12962).
+  it('is a notice of seven words at first, read in a minute', async () => {
+    const t = await start('town_taproom');
+    await play(t, 'notice');
+    expect(told(t)).toContain('Father walks again');
+    expect(t.screen.clock).toBe('Day 1, 8:01 a.m.');
+  });
   it('are told of till the grave is dug, and Senn is at the inn after', async () => {
     const t = await start('mint_1', near);
     await play(t, '1_try0', 'go(t__deep', '6_try1', 'erase', 'go(t__deep', 'go(t__mint_enter');

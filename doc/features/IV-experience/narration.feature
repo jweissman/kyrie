@@ -1061,3 +1061,18 @@ Feature: Narration
     Spec: test/small/rows-say-whom.test.ts
     In: a place
     Test: is written with a small article, for a sentence to say it in
+
+  @OR-12951 @P1 @defect
+  Scenario: Whoever an act sends off is told of once, and never by what they have just sold
+    Wanted: "The boy pockets the coins and is gone into the bracken", and then "The boy, a boy of ten with a hare in a
+      snare goes off." | careful-reader-v3-14, P42, 27 December
+    Spec: test/small/gone-off.test.ts
+    In: whoever goes off while the company stays
+    Test: is told once, by the act whose own words tell it, where a rule sends them on what it wrote
+    Spec: test/small/gone-off.test.ts
+    In: whoever goes off while the company stays
+    Test: is told by their name alone, without what they were as they went
+    Status: closed (27 Dec, cold14-1228): whoever a silent rule moves for what the act itself wrote is told of by the
+      act's words and no more, and a goer is told by their name alone, whichever of their describing lines holds; the
+      adventures' and the towns' own goings were read, and each act that sends somebody off says so
+    When: M22-beta, Game

@@ -19,9 +19,9 @@
 //     --at https://jweissman.github.io/kyrie/      (its revision read from its version.json, before the session begins;
 //     with --world, from the game's own page, which reads it: BlindAddress)
 // The folder gets about.txt (revision, the world asked for and the one played, viewport, when), the brief (as
-// brief.md, with common.md beside it), play.sh, and the turns the session made (turns.txt); and once the session is over, transcript.json, the life as the
-// page keeps it (its world and its commands), for whoever plays it again. The runner waits for commands appended to
-// in.txt and answers each in out.txt.
+// brief.md, with common.md beside it), play.sh, and the turns the session made (turns.txt); and once the session is
+// over, transcript.json, the life as the page keeps it (its world and its commands), for whoever plays it again. The
+// runner waits for commands appended to in.txt and answers each in out.txt.
 import { chromium, type Page } from 'playwright-core';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

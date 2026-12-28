@@ -15,10 +15,11 @@ import { ZxRows } from '../../web/reader/spectrum/zx-rows';
 import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
 import { Tiny } from '../support/tiny';
 
-// The key that asks why answers wherever the page offers it (OR-12950; careful-reader-v3-14, P44, P45, P108): on the road
-// into Streamvillage, the gold on "To Elara's house", and at the Mint's red way in, "D why" had said again the line that
-// stood under the row, and nothing on the page changed. It says what the colour says of the act, how that is known, and
-// of a danger the signs it is read from; pressed again it is put away; and where it would say nothing it is not offered.
+// The key that asks why answers wherever the page offers it (OR-12950; careful-reader-v3-14, P44, P45, P108): on the
+// road into Streamvillage, the gold on "To Elara's house", and at the Mint's red way in, "D why" had said again the
+// line that stood under the row, and nothing on the page changed. It says what the colour says of the act, how that
+// is known, and of a danger the signs it is read from; pressed again it is put away; and where it would say nothing
+// it is not offered.
 const road = `
   Place lane "the lane" is room outdoors.
   Place hall "the hall" is room indoors.
@@ -78,7 +79,8 @@ describe('the key that asks why', () => {
       acts: [{ id: 'go(down,mint)', label: 'Go', command: 'go(down,mint)', does: 'go' }] } as unknown as ExitRow;
     const at = (...levels: number[]) => ({ people: [], things: [], exits: [exit], elapsed: 8, camp: [], unplaced: [],
       party: levels.map((level, i) => ({ id: `m${i}`, name: `M${i}`, hp: 5, level })) }) as unknown as Screen;
-    const signs = (screen: Screen) => Marks.on(screen, [ChoiceList.ways(screen.exits)])[0]!.choices[0]!.marks![0]!.signs;
+    const marked = (screen: Screen) => Marks.on(screen, [ChoiceList.ways(screen.exits)])[0]!.choices[0]!;
+    const signs = (screen: Screen) => marked(screen).marks![0]!.signs;
     expect(signs(at(1, 1))).toEqual([post, 'There are two of you, of the first level.']);
     expect(signs(at(3, 1))?.at(-1)).toBe('There are two of you, the strongest of the third level.');
     expect(signs(at(1))?.at(-1)).toBe('You are alone, and of the first level.');

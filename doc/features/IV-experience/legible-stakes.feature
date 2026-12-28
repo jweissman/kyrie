@@ -36,5 +36,6 @@ Feature: What is shifting surfaced when causes collide, without flattening them
   @OR-8144 @P2 @requirement
   Scenario: A risky row's odds and cost said in one pattern
     Wanted: Every row with a check or a cost says both in one pattern after its label ("Wrench out the bar · likely · 10 minutes"),
-      the same on every client, and on a phone the count and odds stay visible (the dialect's counter rule) | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
+      the same on every client, and on a phone the count and odds stay visible (the dialect's counter rule); a try of ten
+      minutes said no time at all to careful-reader-v3-14 (P72, a watch on a man's sword hand) | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)

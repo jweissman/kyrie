@@ -1004,4 +1004,18 @@ Feature: Testing instruments
       for those neither among the four nor named on the turn | the lead, 27 December (DR-500)
     Status: closed (27 Dec, find-1228): scripts/census/told-of.ts plays the kept games of blind play again on the code
       as it stands; the spec holds the first steps of one of them (told-of.behind in ratchets.json)
+
+  @OR-12963 @P3 @defect
+  Scenario: A blind session plays the world it is asked for, and says the one it played
+    Wanted: about.txt said tovenalu and the life was pufopude's: the world asked for was put on the front page's
+      address, whose doors carry nothing on | careful-reader-v3-14, 27 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: opens the game's own page where a world is asked for, and the front page where none is
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: says the world the life was played in, once, whatever was asked for
+    Status: closed (27 Dec, cold14-1228): with a world asked for the kit opens the game's own page, which reads it,
+      and about.txt ends with the world played, by the life's own word. returner-v3-2 was misreported alike (talirawe
+      asked for, nuvabefu played)
     When: M22-beta, Instruments

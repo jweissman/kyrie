@@ -926,3 +926,17 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-portrait.pin.test.ts
     In: Interface › The Spectrum's likenesses
     Test: ends a likeness where the box of words begins, at a desk, and at the screen's side on a phone
+
+  @OR-12950 @P1 @defect
+  Scenario: The key that asks why answers at every row it is offered at, and is offered at no other
+    Wanted: The foot said "D why" on every page, and pressing it changed nothing: the reason stood under the row
+      already, or there was none, and at the mint's red row the signs were cut | a dead control, careful-reader-v3-14,
+      P44, P45 and P108, 27 December
+    Spec: test/small/why-answers.test.ts
+    In: the key that asks why
+    Test: changes what the page says at every row it is offered at, and is offered at no other
+    Status: closed (27 Dec, cold14-1228): the engine keeps each row's reason whole (the aim with its words, who told
+      it, the signs a danger is read from and how many the company are), D says it over the rows, and the foot names
+      the key only where the lit row has one; read on every page kind that shows the foot (scene, talk, trade, book,
+      cards, fight). The painted page has no such key
+    When: M22-beta, Game

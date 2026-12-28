@@ -1,0 +1,183 @@
+> look
+> look
+> shot
+> look
+> press Westernesse
+> shot
+> press The encyclopedia
+> look
+> shot
+> press #4
+> look
+> shot
+> look
+> key Escape
+> shot
+> press New Game
+> look
+> shot
+> press Create a character
+> look
+> press A woman
+> look
+> press The Sower
+> press The Hart
+> press More
+> look
+> hold The Lantern
+> look
+> shot
+> press Hero
+> press Aristocrat
+> press Prince
+> hold Aristocrat
+> look
+> shot
+> hold Averil
+> look
+> press Keen-eyed
+> press Diviner
+> press More
+> look
+> press Haggler
+> press Mathematician
+> press More
+> press More
+> press More
+> hold Haggler
+> shot
+> press More
+> press More
+> press More
+> press Set out
+> look
+> shot
+> press Go on
+> look
+> press Go on
+> look
+> shot
+> press The party and your aim
+> shot
+> press See your aims
+> shot
+> key d
+> look
+> press Follow your aim to hire
+> look
+> press Averil
+> shot
+> press Abilities
+> look
+> press Back
+> press What Averil carries
+> press Back
+> press Back to the scene
+> press Buy the hare
+> shot
+> press Go on
+> shot
+> key d
+> look
+> shot
+> key d
+> look
+> press Time
+> look
+> press Back
+> press To Elara's house
+> look
+> shot
+> press Read a torn notice
+> look
+> press Ask Elara about the old woods
+> look
+> shot
+> press Say you are going up to the old stones
+> look
+> press Say you know no one here
+> look
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask how things are
+> press Ask what work there is
+> press Ask who drew the map
+> press Ask about Senn
+> press Ask about the Company
+> press Take your leave
+> shot
+> press Ask whether she would
+> press Ask Tolman to join
+> press Ask about the towers
+> press Take your leave
+> press Ways, people
+> press People
+> press Talk to Garrick
+> press Ask about the Blackwater wolf
+> press Take your leave
+> press Watch Garrick
+> press Ask Garrick Thorne about his hand
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Ask why he will not go
+> press Say you will kill it
+> press See your aims
+> shot
+> press Follow your aim to lay the dead
+> key Escape
+> press Rehearse a fight
+> shot
+> press Choose a remembered
+> press Red dragon
+> shot
+> press Back to the company
+> press Back
+> press Back
+> press Back to the scene
+> press Take your leave
+> press Ways, people
+> press To the landing
+> shot
+> press Ways, people
+> press To the shrine
+> shot
+> press Talk to Hadrian
+> press Tell Hadrian what troubles
+> press Ask about burying
+> press Trade
+> press Back
+> press Take your leave
+> press To the overturned cart
+> shot
+> press Talk to Senn
+> press Ask about her father
+> press Take your leave
+> press Ways, people
+> key a
+> key a
+> shot
+> key d
+> look
+> press Back
+> press Resolve to kill
+> press To the landing
+> press Ways, people
+> press Back
+> press Collect the carter
+> shot
+> press To Cedric
+> press Talk to Cedric
+> press Trade
+> shot
+> press Buy
+> key p
+> key p
+> key p
+> key p
+> key p
+> key p
+> shot

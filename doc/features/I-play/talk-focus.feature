@@ -296,3 +296,14 @@ Feature: Conversation held to its focus
       leaves the place's page only what happened and what the rules say (EngineAside.heard); 12 on 565 pages to 2, a
       joining said once more by the page after its talk, and a foe still on its way
     When: M22-beta, Game
+
+  @OR-12958 @P2 @defect
+  Scenario: A talk opened by a row that says only whom it is with asks nothing
+    Wanted: "Talk to Hadrian" opened on "You ask Hadrian what lies under the fallen stones" | careful-reader-v3-14,
+      P95, 27 December
+    Spec: test/small/question-asked-at-a-press.test.ts
+    In: a row of the four titled by a question
+    Test: is not asked by a row that says only whom it talks to
+    Status: closed (27 Dec, cold14-1228): a question too long for its row leaves the row the talk's, and is then the
+      talk's first row, to be asked there; one the row is titled by is asked at the press, as before
+    When: M22-beta, Game
