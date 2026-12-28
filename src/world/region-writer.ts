@@ -460,6 +460,8 @@ export class RegionWriter {
         // And each place of the village and its crypt, for whoever is told of somebody there (TownHires.other).
         ...ReferenceSettlement.is(region, s) ? [...Village.exported(s), `${s.id}_ud`, `${s.id}_ud_named`,
           `${s.id}_wood_stones`, `${s.id}_wood_stones_known`, `${s.id}_wood_door`, `${s.id}_ud_story`, `${s.id}_ud_bane`,
+          // Whether a life has come to ask of the wild (woods.kyrt's `sent`), said by its reason.
+          `${s.id}_wood_sent`,
           // Its second door, the vent's head in the woods, where the lost sister went in (OR-7353).
           `${s.id}_wood_top`, ...this.vented(region, s), ...RegionGates.ways(region, s)] : []];
     }),
