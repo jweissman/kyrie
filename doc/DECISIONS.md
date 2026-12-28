@@ -2992,6 +2992,8 @@ Two calls of the lead's own, under the owner's "in general don't defer to me; us
   where, for the first of its jobs that can be done, till a first job is taken. Every other job stays a lead in the Notes.
   With none, a company that had just read of three jobs stood on the green with nothing led to. It is given only to a
   company that holds no other aim: the owner's ruling that a story's aims are not crowded by a notice (OR-74) stands.
+  The world gate's count of the first town's jobs handed out leaves it out, since it hands out no job but says whom to
+  ask for one; counted in, it read 17 in a hundred against 14 (28 December, the lead's call, which can be taken back).
 
 Source: the lead, under DR-359. Adds to: DR-286, DR-415. Capability: I-play/first-aims.feature.
 

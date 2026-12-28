@@ -20,6 +20,7 @@ import { QuantityDays, type Lived } from './days';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { ActConsequence } from '../../src/record/act-consequence';
 import { Processes } from '../../src/process';
+import { LeadAims } from '../../src/process/lead-aims';
 
 // A turn as the Atlas drew it: its rows' colours by tone (the runner's rows, each by the one indicator its aspects
 // make: Indicator), whether none was coloured, and the coloured rows the glance attests nothing for (Attest). A turn in
@@ -134,7 +135,8 @@ export class QuantityWalks {
     // out, the combat place under the town being within it (QuantityPlaces.place).
     const inTown = !!events && !!st.town && NoviceCountry.containing(c, here, 'settlement')?.id === st.town
       && !QuantityPlaces.place(c, here);
-    // Not the life's own errand, its origin's (the drove's, on iscoed), which is what it came for.
+    // Not the life's own errand, its origin's (the drove's, on iscoed), which is what it came for; nor whom to ask
+    // about what a notice says (LeadAims, DR-499), which hands out no job: the job is had by the asking.
     const origin = st.s.transcript.drawn?.origin;
     for (const o of held.filter(x => !st.aims.has(x.id))) {
       const own = Stakes.own(o) || (!!origin && o.id.startsWith(`${origin}__`));
@@ -142,7 +144,7 @@ export class QuantityWalks {
       const line = this.come(o.id, own, finished, () => !!events && this.investigated(c, events));
       st.aims.set(o.id, { id: o.id, key: DifferenceCensus.key(o.id), kind: this.kind(o.when), text: o.text,
         travelled: 0, done: false, arrived: false, ...anchor ? { anchor } : {}, ...events ? { line } : {},
-        ...inTown && line !== 'own' ? { town: line } : {} });
+        ...inTown && line !== 'own' && !LeadAims.lead(c, o) ? { town: line } : {} });
     }
   }
   // How an aim was come by: the life's own; or, where it comes as another of its story is seen through in the same
