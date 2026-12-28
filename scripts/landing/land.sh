@@ -2,9 +2,9 @@
 # Land a commit on main from a spare worktree, so the working tree it was made in stays free (Mission 22, 19 November).
 # Waits for main's push lane and Pages to be idle (a run dispatched or scheduled is never waited on: the night's is a
 # group of its own, which no push cancels, and had held a landing for its fifty minutes), rebases onto main there
-# and gates it with check:fast if main moved, runs the type-aware lint CI runs (check:fast's is not), pushes, and
-# watches its own run by head sha; it says which register rows cite a spec the landing changes, to be read again
-# (scripts/spec-citers.ts). One landing at a time, whoever runs it (a lock): two at once shared the spare tree and
+# and gates it with check:fast if main moved, pushes, and watches its own run by head sha (whose first job lints the
+# whole tree: linted here too, a landing had waited four minutes for what its push says in one, DR-521); it says which
+# register rows cite a spec the landing changes, to be read again (scripts/spec-citers.ts). One landing at a time, whoever runs it (a lock): two at once shared the spare tree and
 # one's checkout swallowed the other's.
 #   scripts/landing/land.sh [commit]          default the branch checked out where it is run from
 # Settings, by environment: KYRIE_LAND_TREE (the spare worktree, default /var/tmp/kyrie/wt-land), KYRIE_LAND_LOCK
@@ -30,8 +30,6 @@ for i in $(seq 1 40); do
       env -u KYRIE_BROWSER bun run check:fast > "$logs/land-fast.log" 2>&1 || { echo "GATE RED after rebase"; exit 1; }
       continue
     fi
-    [ -n "${linted:-}" ] || { bun run lint > "$logs/land-lint.log" 2>&1 \
-      || { echo "LINT RED"; tail -5 "$logs/land-lint.log"; exit 1; }; linted=1; }
     # (It reads the generated files, which a tree checked out where main had not moved was never given.)
     [ -f data/generation/formulas.generated.json ] || bash scripts/bootstrap-artifacts.sh > "$logs/land-bootstrap.log" 2>&1
     # The rows citing a spec this landing changes, to be read again (MT-19, pattern 4): told, never a bar.
@@ -50,14 +48,14 @@ for i in $(seq 1 40); do
     done
     [ -n "$id" ] || { echo "CI RUN NOT FOUND $h"; exit 1; }
     # The run's own conclusion, read after the watch: a watch broken off by the network had read as red.
-    gh run watch "$id" --interval 60 > /dev/null 2>&1
+    gh run watch "$id" --interval 20 > /dev/null 2>&1
     # Red only on a conclusion that is one: an empty answer (a call that failed) or a run not yet concluded is read
     # again, watched again where it still runs (13 December: a green run read as red, and the queue stopped).
     c=""
     for i in $(seq 1 10); do
       c=$(gh run view "$id" --json status,conclusion -q 'if .status == "completed" then .conclusion else "" end' 2>/dev/null)
       [ -n "$c" ] && break
-      gh run watch "$id" --interval 60 > /dev/null 2>&1 || sleep 30
+      gh run watch "$id" --interval 20 > /dev/null 2>&1 || sleep 30
     done
     green=0; [ "$c" = success ] && green=1
     [ "$green" = 1 ] && echo "CI GREEN $h" || echo "CI RED $h (${c:-unread})"
@@ -86,6 +84,6 @@ for i in $(seq 1 40); do
   fi
   id=$(gh run list --branch main --limit 8 --json databaseId,status,event \
     -q '[.[] | select(.status!="completed" and .event!="workflow_dispatch" and .event!="schedule")][0].databaseId')
-  gh run watch "$id" --interval 60 > /dev/null 2>&1
+  gh run watch "$id" --interval 20 > /dev/null 2>&1
 done
 echo "GAVE UP WAITING"
