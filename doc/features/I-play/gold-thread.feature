@@ -1161,3 +1161,63 @@ Feature: Aims and the gold thread
     Test: is answered by that word itself, before the one thing more is replied to
     Status: closed (28 Dec, meets-1229)
     When: M22-beta, World
+
+  @OR-13141 @P2 @defect
+  Scenario: In a contested opening the gold goes by nothing where the company stands for one there who minds nobody at it
+    Wanted: Aled let out, the gold went by the gear in the wheel cellar, for Kell beside it was reckoned beyond the
+      two of them, up through the mill, into the wet pen and out again, and down to the cellar for it last, thirty
+      minutes and six rooms more | main's full lane, test/features/world/the-contested-opening, 28 December
+    Spec: test/small/contested-aim.test.ts
+    In: the first of a contested opening's aims
+    Test: leads beside someone beyond the company who minds nobody at it
+    Status: closed (28 Dec, goldstops2-1229): for a company of two or more, a band that an aim does not name, that
+      stands where they stand and lets them be, is no reason to go by the aim (Outmatched.outmatches); one alone is
+      still led to a friend first. The order is as it was, gear before the way up
+    When: M22-beta, Game
+
+  @OR-13142 @P1 @defect
+  Scenario: Where the room that comes first is behind a bar that can be worked at here, that work is the gold's step
+    Wanted: At an adit's crossing the first room left was behind a barricade; the page led by the old stope beside it
+      and turned back there for the head of the winze, over and over, until the mage fell | main's full lane,
+      test/adventures-entered, s4's mage, 28 December; from OR-13052
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to by the bar across the way to the first of them, where it can be worked at here
+    Status: closed (28 Dec, goldstops2-1229): the bar is the step before the next room beside it (AimLeading.deeper);
+      the same mage drags the barricade apart at her 28th move and goes on to the Delvers' hall with no turning back
+    When: M22-beta, Game
+
+  @OR-13143 @P2 @defect
+  Scenario: Where the aim's way on is a row at a risk, the page says which row it is
+    Wanted: At a shaft head the way over a pressure plate stood plain among the four, no row gold and no word that it
+      was the aim's, and so did the way to the back-stone in a barrow | the night's held lane, talirawe's and s0's
+      clerics, held.silent 2, 28 December
+    Spec: test/small/risk-told.test.ts
+    In: the aim's way on, where it is at a risk
+    Test: is said on the page that offers it, and on every page while no row is gold
+    Status: closed (28 Dec, goldstops2-1229): what the engine led by was never drawn; it is told as any stop of the
+      gold is (GoldSaid.stops), "Your aim's way on is to the back-stone, at a risk."
+    When: M22-beta, Game
+
+  @OR-13144 @P1 @defect
+  Scenario: Where the aim's way on is kept back for the fight in there, the page says so, and what is wanted first
+    Wanted: In the counting-room of Winebridge, the strongroom she was after behind the next door, a warrior was told
+      six times that the place was still to be explored, and led out and in again until nothing was led | the night's
+      held lane, kite's warrior, 28 December
+    Spec: test/small/shunned-way.test.ts
+    In: the aim's way on, its row kept back for the fight in there
+    Test: is said to be that, and what is wanted first, where the first few fights say otherwise
+    Status: closed (28 Dec, goldstops2-1229): the row was kept back by all of the fights reckoned, and the page's
+      words read by the first few, which said she should win; both read the row now (AimLed.shunned). She is told of
+      the fight, and led to Caradoc, who would go with her
+    When: M22-beta, Game
+
+  @OR-13145 @P3 @defect
+  Scenario: A promise that waits on somebody not met yet says that it does
+    Wanted: Promised that the seven names would be cast on the bell, a cleric was told "what it waits on is still to be
+      found", and led to other work, on five pages of the same small town, the bell-founder who would cut them on a
+      green she had not been to; so of the bell's hum | the night's held lane, s0's cleric, 28 December; as before
+      goldstops-1229 too
+    Status: open (28 Dec): acceptance: an aim that only somebody unmet can move on says that it waits on someone the
+      company has yet to meet, and leads to the places of that town not yet been to before other work
+    When: M22-beta, Game
