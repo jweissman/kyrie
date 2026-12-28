@@ -48,10 +48,23 @@ export class Village {
       parts: [['Role', `the smith at ${s.name}`], ['Ancestry', 'human'], ['Peaceable'], ['Pronouns', as], ...sells] }),
     { who: id, coin: 100, generator: 'village', deals: RegionShops.dealing(id, 'arms'), treasure: false });
   }
-  // What lies under its church, and opens into the deep under its woods ({w}): one foe and one prize, drawn.
+  // What lies under its church, and opens into the deep under its woods ({w}): one foe, one prize and one lot of
+  // silver, each drawn from its table (crypted), and the foe's own sign in the priest's words ({heard}).
   static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
+    const drawn = this.crypted(region), heard = KyrTemplates.said(drawn, 'heard')[0]!;
+    const values = { t: s.id, town: s.name, ...at, heard };
+    return drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt'));
+  }
+  // What of it a life's reason leads to (ReferenceOrigins.under), and the church's own door.
+  static exported(s: Settlement): string[] {
+    return [...this.places, 'crypt_vault', 'crypt_founder', 'crypt_way', 'crypt_through', 'crypt_told', 'shrine_door']
+      .map(x => `${s.id}_${x}`);
+  }
+  // The crypt's sections as this country draws them. The salt was chosen so that the four countries the site hands out
+  // (LoopCensus.site) have no foe, prize or silver in common (test/small/village-crypt), as FirstDeep's are.
+  static readonly salt = 'crypt:1467';
+  static crypted(region: Region): KyrSection[] {
     const groups = ['crypt', 'foe', 'prize', 'silver'], own = this.template.sections.filter(x => groups.includes(x.group));
-    return KyrTemplates.choose({ ...this.template, sections: own }, `${RegionKey.of(region)}:${s.id}:crypt`)
-      .flatMap((x: KyrSection) => KyrTemplates.declared(x.lines, { t: s.id, town: s.name, ...at }, 'village crypt'));
+    return KyrTemplates.choose({ ...this.template, sections: own }, `${region.world ?? RegionKey.of(region)}:${this.salt}`);
   }
 }
