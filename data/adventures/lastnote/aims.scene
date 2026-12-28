@@ -25,6 +25,7 @@ the wind is up: eveningWind()
 the night is come: hour(clock) >= 21 or hour(clock) < 1
 you have the bone: holding(party, maud_whistle)
 he is let go: wickReleased(party)
+Osmund is in the Dipper: at(osmund, taproom)
 the Scar is down: slid(party)
 it is spoken of: spokenOf(party)
 ---
@@ -48,4 +49,5 @@ note_bone: Whistle Fettle all three parts at the Stone.; when he is waiting and 
 note_whistle: Whistle Fettle the first two parts, and leave the Home to Tamsen.; when he is waiting and the Lift is heard and the Out is learned and she has come; until he is let go; toward stone
 note_fold: Go up to the High Fold, where the Trial is.; when there is time and he is let go and the hill is seen to; until been(party, highfold); toward highfold
 note_run: Be in the dale at three on the third day. He has the Lady's Run to do.; when there is time and he is let go; until the Scar is down; toward party
-note_after: Ask Osmund what he made of it.; when the Scar is down; until it is spoken of; toward taproom
+note_down: Let them come down off the fell. Osmund will be in the Dipper when he has finished looking at it.; when the Scar is down and not Osmund is in the Dipper; until Osmund is in the Dipper; toward party
+note_after: Ask Osmund what he made of it.; when the Scar is down and Osmund is in the Dipper; until it is spoken of; toward taproom
