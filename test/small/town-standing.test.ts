@@ -11,17 +11,23 @@ import { StandingTown as S } from '../support/standing-town';
 const provider = S.nature('provider'), teacher = S.nature('teacher', 'idealist'), counselor = S.nature('counselor', 'idealist');
 const k = 't__oak_priest', shrine = 't__oak_shrine';
 describe('the path to companionship with the first town', () => {
+  // The gift and the repair paid for in one life of a keeper's: the gift's worth to them, and where the coin goes.
+  const paid = async (who = provider, edit?: (l: string) => string) => {
+    const t = await S.start(who, edit);
+    await S.asked(t);
+    const total = () => S.coin(t, 'party') + S.coin(t, k) + S.fabric(t);
+    const before = total(), purse = S.coin(t, k), stood = S.standing(t);
+    await t.play('^Give Samwise 5 coin for the shrine');
+    const raised = S.standing(t) - stood;
+    await t.play('^Pay Samwise 10 coin to have the thatch mended');
+    return { raised, coin: { kept: total() === before, purse: S.coin(t, k) - purse, fabric: S.fabric(t) } };
+  };
+  let whole: ReturnType<typeof paid> | undefined;
+  const provided = () => whole ??= paid();
   it('raises the keeper by a gift as her role esteems it: a provider by two, a teacher by one', async () => {
-    const gift = async (who = provider, edit?: (l: string) => string) => {
-      const t = await S.start(who, edit);
-      await S.asked(t);
-      const before = S.standing(t);
-      await t.play('^Give Samwise 5 coin for the shrine');
-      return S.standing(t) - before;
-    };
-    expect([await gift(provider), await gift(teacher)]).toEqual([2, 1]);
+    expect([(await provided()).raised, (await paid(teacher)).raised]).toEqual([2, 1]);
     // Broken: the esteem taken out of the gift, the provider is raised as the teacher is.
-    expect(await gift(provider, l => l.replace(/(Assert oak_gave\(actor\)\. Increase standingWith\(oak_priest, actor\) by 1\.) If esteemed\(oak_priest, deed_gift\), Increase standingWith\(oak_priest, actor\) by 1\./, '$1'))).toBe(1);
+    expect((await paid(provider, l => l.replace(/(Assert oak_gave\(actor\)\. Increase standingWith\(oak_priest, actor\) by 1\.) If esteemed\(oak_priest, deed_gift\), Increase standingWith\(oak_priest, actor\) by 1\./, '$1'))).raised).toBe(1);
   });
   it('rises for one who esteems an honest answer and not for one who does not', async () => {
     const answer = async (who: typeof provider) => {
@@ -52,17 +58,9 @@ describe('the path to companionship with the first town', () => {
     expect(S.standing(t)).toBe(1);
   });
   it('carries the coin of a gift whole to the shrine\'s purse, and of a repair to its fabric', async () => {
-    const run = async (edit?: (l: string) => string) => {
-      const t = await S.start(provider, edit);
-      await S.asked(t);
-      const total = () => S.coin(t, 'party') + S.coin(t, k) + S.fabric(t);
-      const before = total(), purse = S.coin(t, k);
-      await t.play('^Give Samwise 5 coin for the shrine', '^Pay Samwise 10 coin to have the thatch mended');
-      return { kept: total() === before, purse: S.coin(t, k) - purse, fabric: S.fabric(t) };
-    };
-    expect(await run()).toEqual({ kept: true, purse: 5, fabric: 10 });
+    expect((await provided()).coin).toEqual({ kept: true, purse: 5, fabric: 10 });
     // Broken: the gift's coin not put in the shrine's purse, the coin is no longer whole.
-    expect((await run(l => l.replace(' Increase quantity(oak_priest, gold) by 5.', ''))).kept).toBe(false);
+    expect((await paid(provider, l => l.replace(' Increase quantity(oak_priest, gold) by 5.', ''))).coin.kept).toBe(false);
   });
   it('mends the thatch a few hours after it is paid for, as anyone at the shrine sees', async () => {
     const t = await S.start(provider);
