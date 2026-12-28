@@ -3073,6 +3073,7 @@
     "test/small/home-round-a-snare.test.ts": 1700,
     "data/adventures/soulby/specs": 24000,
     "test/told-of-census.test.ts": 9440,
-    "test/small/told-of-first.test.ts": 808
+    "test/small/told-of-first.test.ts": 808,
+    "test/small/oracle-walks-others-first.test.ts": 1040
   }
 }
