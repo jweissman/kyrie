@@ -33,7 +33,7 @@ export class FightPace {
   static on(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>, opened: boolean): Choice[] {
     const won = this.decided(c);
     return won || opened ? [{ id: 'fight:through', label: won ? 'Press on to the end' : 'Fight on', tone: 'ability',
-      command: 'fight:through', note: won ? 'as good as won' : 'until something changes' }] : [];
+      command: 'fight:through', note: won ? 'as good as won' : 'everyone by their own tactics, until something changes' }] : [];
   }
   // As good as won: every foe standing at half or less, every one of the company at more than half.
   static decided(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>): boolean {

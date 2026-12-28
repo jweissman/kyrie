@@ -195,7 +195,9 @@ export class PlaceQuestion {
     const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    const named = n ? pages[next]?.label : QuestionPages.ahead(pages.slice(next, last + 1));
+    // By every kind it turns to, from a later page as from the first: "Ways ›" had turned to a chest to break open, a
+    // way's trap over it (impatient-presser-v3-10, P39; OR-13161).
+    const named = !n || pages[next]?.label ? QuestionPages.ahead(pages.slice(next, last + 1)) : undefined;
     const turn: Choice | undefined = next <= last ? { id: this.more, label: named ? `${named}\u00a0›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',

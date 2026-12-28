@@ -16,10 +16,11 @@ export class Hand {
     const by = Acting.of(party);
     return by ? rows.map(r => ({ ...r, label: this.led(r, r.label, by) })) : rows;
   }
-  // A row's words with that one before them ("Aelric: talk to Colin Brook"), unless they say already who does it.
+  // A row's words with that one before them ("Aelric: talk to Colin Brook"), unless they say already who does it, as
+  // the binding of wounds does ("Let Odile bind your wounds": Tending).
   static led(row: Row, words: string, by: string | undefined): string {
     return !by || !row.command || row.tone === 'way' || row.moves || ChoiceKind.time.has(row.does ?? '')
-      || /^focus:(?!talk:|ask:)|^view:/.test(row.command) || words.includes(by) || words.includes(': ') ? words
+      || row.does === 'bind_wounds' || /^focus:(?!talk:|ask:)|^view:/.test(row.command) || words.includes(by) || words.includes(': ') ? words
       : `${Words.upper(by)}: ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
   }
   // An act as it is told, of whoever did it: "Aelric asks Colin Brook to come with you."; the company's own as it is.
