@@ -6,7 +6,7 @@ import { CompanyBed } from './company-bed';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import type { Screen } from './screen-types';
-import { Leaves } from './leaves';
+import { Leaves } from './leaves'; import { Marks } from './marks';
 import type { Candidate } from './promotion';
 import type { Choice } from './choice-list';
 import { TalkFocus } from './talk-focus';
@@ -201,10 +201,16 @@ export class CompanyLodging {
   static mends(c: Pick<Candidate, 'kind' | 'does'>): boolean {
     return (c.kind === 'rest' || c.kind === 'camp') && c.does !== 'rest_unfed';
   }
-  static rest<P>(cands: Candidate[], needs: { hurt: Set<string>; settled: boolean },
+  // The rest that rests here, and none beside a danger, which will not wait for it: a thief hurt under the Delvers'
+  // hall lay down again by the mud elementals that had broken her first rest, led to it by the way home, which had
+  // asked nothing of who stood there, and never got up (OR-13287). The one rule, for whoever leads a company to rest.
+  static resting(cands: readonly Candidate[], { people }: Partial<Pick<Screen, 'people'>>): Candidate | undefined {
+    return people?.some(p => Marks.threat(p)) ? undefined : cands.find(c => this.mends(c));
+  }
+  static rest<P>(cands: Candidate[], needs: { hurt: Set<string>; settled: boolean; threat?: boolean },
     promote: { gild(c: Candidate): P; wayOut(c: Candidate): P }): P[] {
     if (!needs.hurt.size || !needs.settled) { return []; }
-    const rest = cands.find(c => !c.barred && this.mends(c));
+    const rest = needs.threat ? undefined : cands.find(c => !c.barred && this.mends(c));
     if (rest) { return [promote.gild(rest)]; }
     const way = cands.find(c => !c.barred && !!c.exit && c.kind === 'way');
     return way ? [promote.wayOut(way)] : [];
