@@ -3099,6 +3099,7 @@
     "test/small/no-long-wait-before-harm.test.ts": 1300,
     "test/small/risks-last.test.ts": 510,
     "test/small/quiet-people-why.test.ts": 2160,
-    "test/small/no-inn-named.test.ts": 2671
+    "test/small/no-inn-named.test.ts": 2671,
+    "test/small/claims-agree.test.ts": 2517
   }
 }
