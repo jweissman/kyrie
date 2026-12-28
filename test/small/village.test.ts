@@ -42,6 +42,13 @@ describe('the village a life begins in', () => {
     for (const hours of VillageFolk.hours.keys()) {
       expect(hands.filter(h => h.hours === hours).map(h => h.calling).sort()).toEqual([...VillageFolk.callings].sort());
     }
+    // Two at least of the four about at any hour will come that day, for no more than a new life has (OR-13291).
+    for (const seed of seeds) {
+      const all = VillageFolk.of(written(seed).region, written(seed).s);
+      const today = all.filter(h => VillageFolk.today(h.section)).map(h => h.hours);
+      const few = [...VillageFolk.hours.keys()].filter(n => today.filter(h => h === n).length < 2);
+      expect([seed, few]).toEqual([seed, []]);
+    }
     expect(new Set(hands.map(h => h.name)).size).toBe(12);
     expect(new Set(hands.map(h => h.section.option)).size).toBe(12);
   });
