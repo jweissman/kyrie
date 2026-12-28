@@ -19,9 +19,9 @@ export class QuietPeople {
   static of(screen: Screen, spent: ReadonlySet<string> = new Set()): ReadonlySet<string> {
     const scene = Attending.place(SceneModel.build(screen));
     const rows = Attending.all([...scene.subjects.flatMap(s => s.choices), ...scene.near, ...scene.far, ...scene.you])
-      .filter(r => !!r.command && this.left(r, spent)).map(r => Typography.curl(r.label));
+      .filter(r => !!r.command && this.left(r, spent)).map(r => new NamedIn(Typography.curl(r.label)));
     return new Set(scene.subjects.filter(s => s.kind === 'person' && !s.state && !s.choices.some(c => this.left(c, spent))
-      && !rows.some(r => NamedIn.of(Counted.unnumbered(s.name)).test(r))).map(s => s.id));
+      && !rows.some(r => r.says(Counted.unnumbered(s.name)))).map(s => s.id));
   }
   private static left(c: Choice, spent: ReadonlySet<string>): boolean {
     return !spent.has(c.id) && !(c.command && spent.has(c.command));

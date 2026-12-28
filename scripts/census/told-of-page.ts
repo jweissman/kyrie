@@ -20,13 +20,13 @@ export class ToldOfPage {
     const place = frame.question?.place, told = frame.question?.told, out = { four: [], named: [], behind: [], none: [],
       presses: [] } as ToldOf;
     if (!place || place.page.at || !told) { return undefined; }
-    const said = Sentences.split(JustTold.words(told)).filter(x => this.here.test(x)).join(' ');
-    const turn = Typography.curl(PlaceQuestion.drawn(place).find(r => r.id === PlaceQuestion.more)?.label ?? '');
+    const said = new NamedIn(Sentences.split(JustTold.words(told)).filter(x => this.here.test(x)).join(' '));
+    const turn = new NamedIn(Typography.curl(PlaceQuestion.drawn(place)
+      .find(r => r.id === PlaceQuestion.more)?.label ?? ''));
     for (const s of SceneModel.build(frame.screen).subjects.filter(x => x.kind === 'person' && !x.state)) {
-      const name = NamedIn.of(s.name);
-      if (!name.test(said)) { continue; }
+      if (!said.says(s.name)) { continue; }
       const page = this.page(frame, s);
-      const at = page < 0 ? 'none' : !page ? 'four' : name.test(turn) ? 'named' : 'behind';
+      const at = page < 0 ? 'none' : !page ? 'four' : turn.says(s.name) ? 'named' : 'behind';
       out[at].push(s.name);
       if (page > 0) { out.presses.push(page + 1); }
     }
@@ -40,6 +40,6 @@ export class ToldOfPage {
   }
   // A row that does something to them, or says their name.
   private static reaches(s: SceneSubject, row: { label: string; command?: string }): boolean {
-    return new RegExp(`\\b${s.id}\\b`).test(row.command ?? '') || NamedIn.of(s.name).test(Typography.curl(row.label));
+    return new RegExp(`\\b${s.id}\\b`).test(row.command ?? '') || new NamedIn(Typography.curl(row.label)).says(s.name);
   }
 }
