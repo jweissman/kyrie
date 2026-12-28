@@ -55,10 +55,22 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
     When: M22-beta, Game
 
   @OR-12682 @P3 @requirement
-  Scenario: A thing taken or mended before somebody is answered by who they are
+  Scenario: A thing taken before its owner is answered by who they are
     Wanted: Every owner says "That is mine" and is the company's enemy, a child or a captain alike (belongings.kyr's
-      owner_objects), and nobody looks up at a thing set right. Acceptance: one thing taken before three owners is
-      answered three ways, one of them without a fight; and a broken thing of somebody's, mended before them, is thanked
-      | the builder's study, 27 December
-    Status: open (27 Dec)
+      owner_objects). Acceptance: one thing taken before three owners is answered three ways, one of them without a
+      fight | the builder's study, 27 December
+    Spec: test/small/disposition.test.ts
+    In: a thing taken from whoever keeps a house
+    Test: makes an enemy of one who is stern, is let go by one who is timid, and is asked for by anybody else
+    Status: closed (28 Dec, disposition-1229): whoever keeps a town's inn, shop or shrine lets it go if they are timid or
+      outmatched, asks for it back or for its worth if they are not stern, and is an enemy if they are (roles.kyr). The
+      other owners, a captain and his hoard among them, are enemies as before. Something set right before them is OR-13171
+    When: M22-gamma, Game
+
+  @OR-13171 @P3 @requirement
+  Scenario: A broken thing of somebody's, mended before them, is thanked
+    Wanted: Nobody looks up at a thing set right. Acceptance: a broken thing of somebody's, mended before them, is thanked,
+      and a thing the company broke itself and then mended is paid for by it | the builder's study, 27 December (of
+      OR-12682)
+    Status: open (28 Dec)
     When: M22-gamma, Game

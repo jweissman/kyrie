@@ -108,9 +108,11 @@ Feature: Voices and dialogue
       every world, greeted and answered in it. Acceptance: over ten countries the first innkeeper has four manners or
       more, drawn by the country, and the page's voice and the rules (roles.kyr's forcedTell) read the same one | the
       builder's reading of who answers for a thing forced, 27 December
-    Status: open (27 Dec)
-    How: RegionShut says each keeper's manner as a fact already; draw it by the country there, and re-read the specs that
-      quote a keeper's greeting
+    Spec: test/small/things-kept-shut.test.ts
+    In: what a town's keepers keep shut
+    Test: is by keepers of three manners in each town, and not the same three in every country
+    Status: closed (28 Dec, disposition-1229): RegionShut draws the three manners by the country's key and the town's, none
+      alike in one town, and says them as facts, which the page's voice and the rules both read
     When: M22-gamma, World
 
   @OR-12762 @P3 @defect

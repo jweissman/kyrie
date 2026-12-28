@@ -3079,6 +3079,35 @@ Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-p
 I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047, OR-13093, OR-13094,
 OR-13095, OR-13097.
 
+### DR-504 · A disposition is read from who somebody is, and is what an act before them is answered by · 2026-12-28 · active
+
+"It would be nice if people had a disposition in addition to a temperament, and a specific idea about you that depended
+on your actions. If I break something in front of you, it could be intimidating, or make you annoyed at me." The
+builder's calls, each of which can be taken back:
+
+- **Five, and never declared** (people.kyr's `leans`). Stern: proud or grim, or able to face people down. Curious: one
+  who knows lore, locks or a stage. Easy: cheerful or jovial. Timid: compassionate. Greedy: whoever is left. An author
+  writes a manner and a calling, as before.
+- **The idea stays the act** (DR-485). Nothing new is kept of anybody but whose thing was asked for back, and who has
+  refused to come along. No page names a disposition.
+- **One thing broken, four answers.** Laughed off, once; put on the price of everything; a bed or a coin off, out of
+  fear; the door shut. Paying for the damage ends the second and the last.
+- **A stranger with no coin** has a bed on their word from an easy host, and from nobody else.
+- **A thing taken from whoever keeps an inn, a shop or a shrine** makes an enemy of one who is stern alone. The timid
+  let it go; the rest will have it back, or its worth. Handed back, it settles the taking and not the box it was in.
+- **Who comes along.** Somebody for hire who is stern or timid will not, until it is put right with whose it was. One
+  who is easy or curious, or who saw robbers put down, comes for nothing.
+- **Word goes round a deep.** Folk whose stronger neighbour the company felled lay down their arms, unless they are
+  stern; whoever has moved in since has heard nothing.
+- **A town's three keepers have three manners, by the country's draw** (OR-12683), so that no two first towns answer
+  alike.
+
+Trade-off: breaking a box before a timid priest pays, in a bed for the night, and a first deep whose captain is felled
+first has one fight fewer.
+Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md, under DR-359. Adds to: DR-485. Capability:
+III-simulation/temperament.feature, III-simulation/witnesses.feature, IV-experience/voices.feature. Rows: OR-12575,
+OR-12682, OR-12683, OR-13170, OR-13171, OR-13172, OR-13173, OR-13174.
+
 ### DR-505 · The gains are made to hold across a whole interaction, and one slot of five is the language's · 2026-12-28 · active
 
 From a review the owner passed on "if it helps with sequencing". The batch in hand lands first, since its last branch is

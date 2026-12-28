@@ -372,9 +372,9 @@ Module world_roles "What people are at heart" {
   // What they know of the company is asked first, so that nothing asks this again where nobody knows anything of it.
   Rule hire_waived when (knowsForced(?g, ?c, ?t) or answeredFight(?g, ?c, ?v)) and likesIt(?g, ?c) and willing(?g, ?c)
     and hire(?g) > 0 and together(?g, ?c)
-    says "'Keep the coin,' says {?g}. 'I want to see what you do next.'" { Set hire(?g) to 0. }
+    says "'Keep the coin,' says {?g}. 'This I want to see.'" { Set hire(?g) to 0. }
   // A keeper's own thing in the company's hands (belongings.kyr's owner_objects, who makes an enemy of it): whoever
-  // keeps a town's inn, shop or shrine answers by their disposition too (OR-13171, of OR-12682). One cowed lets it go.
+  // keeps a town's inn, shop or shrine answers by their disposition too (OR-12682). One cowed lets it go.
   // One stern is an enemy until it is handed back. Anybody else has it back or is paid its worth, and deals no more
   // till then. Had back, it settles that and nothing else: what a broken thing put on their prices stays on them.
   Relation askedBack(group, item) private.
