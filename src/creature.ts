@@ -20,6 +20,8 @@ export interface ConditionInstance {
   by?: string; barrier?: number; absorbs?: Record<string, number>; tempHp?: number; images?: number;
   waits?: boolean; dispellable?: true; casterLevel?: number;
   dispelGroup?: string;
+  // A physical grip depends on the continued presence of the creature named by "by".
+  grapple?: true;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
   // The save its holder makes again on each turn it loses to it, a success ending it (see ShakingOff).

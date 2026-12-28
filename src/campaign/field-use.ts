@@ -10,6 +10,7 @@ import type { CampaignActor } from './definition';
 import { ModuleWriter, type World, type ArenaAbility } from 'kyr-lang';
 import { Content } from '../content';
 import { EffectShadows } from '../ports/effects';
+import { WeaponMagic } from '../rules/weapon-magic';
 import { Spellcasting } from '../rules/spellcasting';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
@@ -75,7 +76,8 @@ export class FieldUse {
       if (c.state.hp > 0 && !dead) { return []; }
       const revive = Content.abilities.find(a => a.id === RuleConstants.combat.ids.raising)?.effects.find(e => e.kind === 'revive');
       const percent = revive && 'percent' in revive ? Math.min(revive.percent ?? 50, 100) : 50;
-      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp)); c.state.conditions = [];
+      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp));
+      c.state.conditions = c.state.conditions.filter(s => WeaponMagic.carried(s, c));
       lease.commit([c]);
       return [{ type: 'revive', turn: 0, actor: id, target: id, detail: 'returned to life', amount: c.state.hp }];
     } finally { lease.release(); }

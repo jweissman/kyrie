@@ -57,7 +57,7 @@ export interface Modifiers {
   // Orsino's flee status: a foe so marked leaves the fight when the next round begins.
   flee?: boolean;
   // Orsino's invisible: no one picks it out as the one foe they go for, unless they see the invisible (truesight).
-  invisible?: boolean; seeInvisible?: boolean; ignoreConcealment?: boolean;
+  invisible?: boolean; seeInvisible?: boolean; darkvision?: boolean; ignoreConcealment?: boolean;
   // A lineage's way with the dice and with learning (Orsino's rerollNaturalOnes and xpMultiplier): a natural 1 on a
   // d20 thrown again, once, the second standing (the SRD's halfling luck); experience gained multiplied (1.1: a tenth
   // more).
@@ -74,7 +74,8 @@ export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduc
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent'
   | 'spellPenetration' | 'missChance' | 'weaponPenalty';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
-  | 'noMissiles' | 'flee' | 'invisible' | 'seeInvisible' | 'ignoreConcealment' | 'rerollNaturalOnes' | 'untargetable'
+  | 'noMissiles' | 'flee' | 'invisible' | 'seeInvisible' | 'darkvision' | 'ignoreConcealment'
+  | 'rerollNaturalOnes' | 'untargetable'
   | 'rerollConcealment';
 
 export class ModifierSet {
@@ -85,7 +86,8 @@ export class ModifierSet {
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
   static readonly broadSaves = ['fortitude', 'reflex', 'will'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
-    'controlledActions', 'noMissiles', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable',
+    'controlledActions', 'noMissiles', 'flee', 'invisible', 'seeInvisible', 'darkvision', 'ignoreConcealment',
+    'rerollNaturalOnes', 'untargetable',
     'rerollConcealment'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
     'resistances', 'immune', 'barrier', 'absorbs', 'tempHp', 'reduces', 'onTurnEnd', 'force', 'resist', 'images',

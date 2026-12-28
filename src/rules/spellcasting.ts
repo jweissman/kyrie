@@ -95,11 +95,13 @@ export class Spellcasting {
     for (let i = minimum; i < ready.length; i++) { if (ready[i]!.length) { return i; } }
     return undefined;
   }
-  // How many casts of a spell the ready slots allow: those of its level or higher.
+  // A spell draws on ready slots or the innate pool. A daily limit can further restrict either.
   static casts(caster: Caster, ability: Spell): number {
     if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
     const slots = (caster.ready ?? []).slice(Math.max(0, Metamagic.slot(ability) - 1));
-    return Math.min(SpellModes.available(caster, ability.id), slots.reduce((n, r) => n + r.length, 0));
+    const ready = DailyUses.innate(caster, ability) ? Infinity : slots.reduce((n, r) => n + r.length, 0);
+    return Math.max(0, Math.min(SpellModes.available(caster, ability.id), DailyUses.left(caster, ability) ?? Infinity,
+      ready));
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
@@ -147,11 +149,13 @@ export class Spellcasting {
   }
   static spend(caster: Caster, ability: Spell) {
     if (!SpellModes.available(caster, ability.id)) { throw new Error('Insufficient experience or caster level'); }
+    if (!DailyUses.ready(caster, ability)) { throw new Error(`No daily uses for ${ability.id}`); }
+    const slot = ability.spell && this.needsSlot(ability) && !DailyUses.innate(caster, ability);
+    const i = slot ? this.slotFor(caster, ability) : undefined;
+    if (slot && i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
     DailyUses.spend(caster, ability);
     if (!ability.spell) { caster.mana -= ability.cost ?? 0; return; }
-    if (!this.needsSlot(ability) || caster.innate?.includes(ability.id ?? '')) { return; }
-    const i = this.slotFor(caster, ability);
-    if (i === undefined) { throw new Error(`No ready slot for ${ability.id}`); }
+    if (i === undefined) { return; }
     const xp = SpellModes.price(ability.id);
     if (xp) { caster.experience! -= xp; }
     // The slot that named it, where one of that level did. Otherwise take the first ready.

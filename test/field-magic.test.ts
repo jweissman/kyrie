@@ -111,6 +111,30 @@ describe('magic on a particular weapon', () => {
     expect(storeOf(t).get(owner).state.ready![2]).toEqual([]);
     expect(offered(t, act)).toBeUndefined();
   });
+  it('raises the carrier with the same charged wand and the blade’s remaining enchantment', () => {
+    const s = armed('greater_magic_weapon');
+    enchant(s, 'greater_magic_weapon');
+    const wand = { id: 'rod', definition: 'wand_of_lightning', charges: 3 };
+    const lease = s.acquire(['hero']);
+    try {
+      const hero = lease.creatures[0]!;
+      hero.state.inventory!.push(wand);
+      hero.state.hp = 0;
+      hero.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
+      lease.commit([hero]);
+    } finally { lease.release(); }
+    const restored = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+    expect(FieldUse.raise(restored, 'hero')).toHaveLength(1);
+    expect(FieldUse.raise(restored, 'hero')).toEqual([]);
+    expect(wield(restored).weapon.enhancement).toBe(4);
+    FieldUse.advance(restored, 0, []);
+    Items.transfer(restored, { id: 'rod' }, 'hero', 'other');
+    Items.transfer(restored, { id: 'a', worn: true }, 'hero', 'other');
+    expect(restored.get('other').state.inventory).toContainEqual(expect.objectContaining(wand));
+    expect(restored.get('other').state.conditions).toContainEqual(expect.objectContaining({ source: 'a', remaining: 101 }));
+    expect(restored.get('hero').state.conditions).toEqual([]);
+    expect(restored.get('hero').state.inventory!.map(i => i.id)).toEqual(['b']);
+  });
   it('follows the blade between hands, passes the unicorn’s guard and expires', () => {
     for (const id of ['magic_weapon', 'magic_weapon_divine', 'greater_magic_weapon', 'greater_magic_weapon_divine']) {
       const greater = id.startsWith('greater'), n = greater ? 4 : 1;

@@ -79,3 +79,19 @@ These counts measure demand. Each candidate still needs an appropriate local bod
 Across these groups, 70 unpaired creatures lack at least one ability score. Teach saves and effect
 eligibility about absent scores before claiming parity for constructs, vermin or undead. For perception,
 207 specify darkvision at 60 feet. Test a changed detection outcome in darkness before expanding that list.
+
+### Shared rules tested on the branch
+
+| Boundary | Evidence | Next failure to test |
+| --- | --- | --- |
+| Personal and stored spells | fight-carried compares a mage’s Fireball, an ifrit’s Fireball, a scroll and a Lightning wand against a pixie. daily-uses checks the smaller of the innate pool and an individual power’s allowance. | Author a per-kind level and daily allowance independent of encounter rank. Check two powers on the same monster across rest. |
+| Objects | field-magic reloads a fallen carrier, raises them and hands off a three-charge wand and an enchanted blade. The blade loses a watch as usual. | Items.drop ends the enchantment and Items.take rebuilds from the definition. Give a loose world object one durable instance before recall or teleport. Test theft and failed recall. |
+| Temporary places | high-field-magic tests a saved circle through its final watch. The exit and crossing disappear. | Keep one traveller inside an expiring room. Move occupants and loose gear to a safe existing place exactly once, then reload. |
+| Creature identity | raised checks Animate Dead through a battle commit. field-magic checks the same carrier after shrine revival. | Soul binding lasts one fight. Persist the soul separately from the body, with a release path. Exercise simultaneous claims on one soul before Clone. Simulacrum needs its own inventory and controller. |
+| Physical holds | fell-owlbear tests rank independence, Ox-Shouldered and release on death. A spell grip uses a separate clock. | The defender still uses Hit Dice plus Strength as an approximation. Add size and base attack, reciprocal restrictions, escape and constriction on a maintained grip. |
+| Darkness | long-centipede tests a mixed party at muster. The long centipede, fire beetle and sound-sighted bat avoid the combat penalty. | Only members marked by the encounter are affected. Test a foe outside detection range, then inside, with cover and changing light. Keep invisibility and shared illumination separate. |
+
+These tests add no monster mappings. Keep the placement and grade counts above until a source comparison
+or an actual encounter changes them. The most reusable next monster proof is a spell-like ability with
+its own limits. The next world proof is loose-item custody, shared by summoning an object and by emptying
+a temporary room.

@@ -1,3 +1,4 @@
+import { Spellcasting } from '../src/rules/spellcasting';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/battle';
@@ -54,6 +55,20 @@ describe('uses a day', () => {
     expect(rested.some(e => e.type === 'gain' && e.detail === 'uses' && e.amount === 3)).toBe(true);
     expect(s.get('foe').state.daily).toBeUndefined();
     expect(fight(s, 'breathe_fire', 'day2', 30).used).toBeGreaterThan(0);
+  });
+  it('counts innate casts independently of slots and rejects overspending without changing either pool', () => {
+    const spell = { id: 'fireball', spell: { level: 3 }, uses: 2 };
+    const user = { level: 1, innate: ['fireball'], mana: 0, ready: [['open']], slots: [1] };
+    expect(Spellcasting.casts(user, spell)).toBe(2);
+    Spellcasting.spend(user, spell);
+    expect(Spellcasting.casts(user, spell)).toBe(1);
+    Spellcasting.spend(user, spell);
+    expect(Spellcasting.casts(user, spell)).toBe(0);
+    expect(() => Spellcasting.spend(user, spell)).toThrow('No daily uses');
+    expect(user).toMatchObject({ slots: [1], daily: { cast: 2, used: { fireball: 2 } } });
+    const student = { ...user, innate: [], daily: {} };
+    expect(() => Spellcasting.spend(student, spell)).toThrow('No ready slot');
+    expect(student.daily).toEqual({});
   });
   it('a ghoul casts its powers (touch, curse, drain) from its spells a day (2 + its level), then claws, until it rests', () => {
     const s = store('ghoul', 3);

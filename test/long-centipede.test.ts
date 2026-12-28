@@ -1,3 +1,4 @@
+import { Muster } from '../src/muster';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
@@ -42,6 +43,17 @@ const bite = (seed: string): Fighter | undefined => {
   }
   return undefined;
 };
+it('darkvision spares its bearer alone when the company has no light', () => {
+  const party = ['centipede/long', 'beetle/fire', 'bat', 'human'].map(raceId =>
+    c.createCreature(ItemCatalog.canon, raceId.replace('/', '_'), { raceId }));
+  const fight = (dark: string[]) => new Muster(ItemCatalog.canon, party,
+    party.map(k => ({ creatureId: k.id, team: 'fighters' })), { dark }).fighters;
+  const lit = fight([]), dark = fight(party.map(k => k.id));
+  expect(dark.map(f => f.statuses.some(s => s.id === 'in_the_dark'))).toEqual([false, false, false, true]);
+  expect(dark.map((f, i) => Fighting.toHit(Effects.combatant(f)) - Fighting.toHit(Effects.combatant(lit[i]!))))
+    .toEqual([0, 0, 0, -2]);
+});
+
 describe('the long centipede by the SRD\'s numbers', () => {
   it('is the same centipede at every rank: 4, AC 7, a bite of 1d6, saves +2, +2, +0, without Orsino\'s venom', () => {
     const ranks = [1, 2, 5].map(level => sheet(c.createCreature(ItemCatalog.canon, `k${level}`, { raceId: 'centipede/long', level })));
