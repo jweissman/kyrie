@@ -122,6 +122,12 @@ Module pans "The cold pans" {
     Says "'Burning,' says Ffion, 'and my rakers back at them, and paid.' She counts four coin into your hand. 'For the third. {trader} won't forget it, and nor will I.'".
     On discuss { Increase quantity(actor, gold) by 4. }
   }
+  // The Rì's toll on her salt is counted in the same book as the droves. Whose hands it has come through she has from
+  // having stood by, or from word of it, and never from what another story keeps for itself (OR-11005): the shared
+  // record of a thing handed on (handedOn, handedFor: data/rules/dominion.kyr), and what she has heard of it.
+  Entity book: thing "The Rì's tally-book".
+  Relation bookSaid(group).
+  Rule ffion_book when addressed(ffion, party) and saidToHave(ffion, ?now, book) and handedOn(?had, ?took, book, ?h) and heardOf(ffion, ?h) and handedFor(book, ?took, ?why) and distinct(?now, ?took) and not bookSaid(party) says "'{?took} had the book off {?had},' says Ffion. '{?why}. Now {?now} has it, and my salt is in it too.'" { Assert bookSaid(party). }
   Topic ffion_left with ffion "Ask Ffion how her pans go" when fuelled(party) and not shared(party) once {
     Says "'Cold,' says Ffion. 'What fuel there was went to {trader}. My rakers have gone up the river road to look for work.' She does not look at you.".
   }
