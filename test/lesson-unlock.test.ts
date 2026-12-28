@@ -24,14 +24,14 @@ describe('a lesson at the drill-yard', () => {
     for (const to of [/^To the landing at/, /^Into the Lucky Phoenix/, /^To the drill-yard/]) {
       s = await Yard.act(r, s, to);
     }
-    s = await Yard.act(r, s, /^Ask Ebba for a lesson$/);
+    s = await Yard.act(r, s, /^Ask Ebba about a lesson$/);
     expect(s.scene.lines.join(' ')).toMatch(/Come back when you have done something out there.*Then 20 coin/);
     expect([...s.offer.primary, ...s.offer.rest].some(o => /^Train /.test(o.label))).toBe(false);
     const store = (j.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire(j.campaign.readout.partyIds);
     try { lease.creatures[0]!.state.experience = 300; lease.commit(lease.creatures); } finally { lease.release(); }
     j.campaign.refreshProjection();
-    s = await Yard.act(r, r.said() as Said, /^Ask Ebba for a lesson$/);
+    s = await Yard.act(r, r.said() as Said, /^Ask Ebba about a lesson$/);
     expect(s.scene.lines.join(' ')).toMatch(/You have earned a lesson\. Come back with 20 coin/);
     j.coin(25);
     // The lesson is had of her under her Trade (the talk's question: OR-1451).
