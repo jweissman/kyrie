@@ -5,6 +5,8 @@ import { LookbookSite } from '../src/cli/lookbook-site';
 import { FrameCensus } from '../src/cli/frame-census';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
+import { EmbersInstrument } from '../web/lookbook/embers-instrument';
+import { EmberTrial } from '../web/lookbook/ember-trial';
 import { Instruments } from '../web/lookbook/instruments';
 import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
@@ -37,13 +39,15 @@ describe('the lookbook', () => {
   // No parallel drawing (AGENTS.md: one projection): every component a specimen draws is the game's, imported from the
   // clients' own files; and the only markup of the lookbook's own is the containers the components' stylesheets read.
   it('draws every element by the game\'s own component, by import', () => {
-    const context = [...Elements.context, ...Instruments.context];
-    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx', 'web/lookbook/instruments.tsx']) {
+    const context = [...Elements.context, ...Instruments.context, ...EmbersInstrument.context];
+    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx', 'web/lookbook/instruments.tsx',
+      'web/lookbook/embers-instrument.tsx']) {
       const text = read(file), drawn = [...text.matchAll(/<([A-Z]\w*)\.\w+/g)].map(m => m[1]!);
       const imported = new Map([...text.matchAll(/import \{([^}]+)\} from '([^']+)'/g)]
         .flatMap(m => m[1]!.split(',').map(n => [n.replace(/type /, '').trim(), m[2]!] as const)));
       // An instrument is held live by a component of the lookbook's (Instruments.Wheel), which draws the game's.
-      const own = drawn.filter(c => !['Elements', 'Instruments'].includes(c) && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
+      const mine = ['Elements', 'Instruments', 'EmbersInstrument'];
+      const own = drawn.filter(c => !mine.includes(c) && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
       expect(own, `${file} draws a component not of the clients'`).toEqual([]);
       const classes = [...text.matchAll(/className="([^"]+)"/g)].flatMap(m => m[1]!.split(/\s+/));
       expect(classes.filter(c => !context.includes(c)), `${file} draws markup of its own`).toEqual([]);
@@ -86,6 +90,31 @@ describe('the lookbook', () => {
       expect(s.kind).toBe('instrument');
       for (const v of s.variants ?? []) { expect(drawn(s.id, v.id)).toContain('class="lookbook-readout"'); }
     }
+  });
+  // The embers alone and live, in the motions they may be tried in (OR-13299, DR-511; the owner, 28 December: "they
+  // could scatter and become stars, or fall to become rain/meteors"): creation's own backdrop and nothing over it, a
+  // set for the fire's and one for each trial; the Spectrum's own embers in its dress; and the title's page with its
+  // embers given a motion, reached from the lookbook alone. What each motion does is held headlessly
+  // (test/small/ember-trials).
+  it('draws the embers alone, a set for each motion they may be tried in, and the title with each', () => {
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet, embers = Specimens.find('embers')!;
+    expect(embers.variants!.map(v => v.id)).toEqual(['fire', 'stars', 'sign', 'turning', 'rain', 'meteors']);
+    expect(EmbersInstrument.sets.flatMap(s => s.trial ?? []).sort()).toEqual([...EmberTrial.ids].sort());
+    for (const { id } of embers.variants!) {
+      const html = LookbookSite.drawn(rows, r => embers.draw.mono!(r, { variant: id, told: () => undefined }));
+      expect(html).toContain('<div class="curtain" data-backdrop="curtain" aria-hidden="true"><div class="motes"');
+      expect(html).toContain(`data-set="${id}" data-motion="fire"`);
+      expect(html).toContain('class="lookbook-readout"');
+      expect(html.includes('disabled=""')).toBe(id === 'fire');
+    }
+    expect(LookbookSite.drawn(rows, r => embers.draw.spec!(r, { told: () => undefined }))).toContain('class="zx-embers"');
+    const title = Specimens.find('title')!, page = LookbookSite.page(LookbookSite.facts());
+    for (const motion of ['stars', 'sign', 'meteors', 'rain'] as const) {
+      expect(Specimens.read(Specimens.moved(title, motion).replace(/^[^#]*/, '')).motion).toBe(motion);
+      expect(page).toContain(`src="${Specimens.moved(title, motion)}"`);
+    }
+    expect(Specimens.read('#title/mono/-/-/-/-/lightning').motion).toBeUndefined();
+    expect(read('web/lookbook/lookbook.css')).toContain('html[data-embers] .title-page[data-mode="title"] .motes');
   });
   // The ladder and the template (OR-13298, DR-510; the owner, 28 December: "from foundations to atoms all the way to
   // fully built-out templates", "exactly one page-level template"): the lookbook is read in that order, every element

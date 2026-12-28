@@ -17,3 +17,23 @@ Verbatim, the owner's, while the lookbook's instruments and the tokens' one home
 > thought it would be neat for them to be a design element: they could scatter and become stars, or fall to become
 > rain/meteors etc. It would be interesting just to spend a lot of time with them especially if they're going to be
 > the _entire visual idea_ of the title page
+
+## The reading
+
+- **"Exactly one page-level template"** was measured before anything was moved: every frame drawn at a desk's size
+  and a phone's, the place of its menu read from the page (lookbook/template.html). The pages are one template to
+  the eye already (one column of rows on a place, a conversation and the making; the same column at the left in a
+  fight) and not in the making of them: the frame's slots lay nothing out, and eight sheets place their own rows.
+- **"Menu-action item component and button"**: the row is one (ChoiceRow, written once). The button is not: 46 are
+  written out by hand in 29 files. A count holds them until one atom draws them.
+- **"From foundations to atoms all the way to fully built-out templates"** is the lookbook's order now, in four
+  rungs, the instruments among the organisms.
+- **"Scatter and become stars, or fall to become rain/meteors"**: each is a motion of the one field of sparks, tried
+  live and alone in the lookbook and on the title's page, the fire's first so that the passage is seen. An older
+  ask is the same thought (OR-535, 25 November: the cooled sparks settling into the observatory's own stars).
+- **"Spend a lot of time with them"**: the instrument is the place for it; the game is given no motion yet.
+
+## What it became
+
+DR-510 and DR-511. Rows: OR-13298 (the ladder and the template measured, met), OR-13296 (the frame places the menu),
+OR-13297 (one button), OR-13299 (the embers in other motions, met); OR-2540 and OR-535 noted.

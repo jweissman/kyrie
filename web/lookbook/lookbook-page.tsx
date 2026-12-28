@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { PageFrame } from '../reader/page-frame';
 import { Emphasis } from '../../src/presentation/emphasis';
 import type { Aspect } from '../../src/presentation/glance-types';
+import type { TrialId } from './ember-trial';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
 import type { Dress } from './lookbook-app';
@@ -48,7 +49,8 @@ export class LookbookPage {
           The sets above each are the ones it may be tried with (a step&apos;s cards, from the same rows); what it
           holds is said in the line under it. Each is drawn at a desk&apos;s width and a phone&apos;s, and opens alone
           in a window of any size.</p>
-        {instruments.map(s => <LookbookPage.Instrument key={s.id} specimen={s} />)}</section>
+        {instruments.map(s => <LookbookPage.Instrument key={s.id} specimen={s} />)}
+        <LookbookPage.Moved title={Specimens.find('title')!} /></section>
         <LookbookPage.Tier id="templates" n={4} name="Templates" says="The one frame, and every page as a filling of
           it: the same slots, given a place, a conversation, a fight, a step of a life." />
         <LookbookPage.Frame frames={frames} />
@@ -84,6 +86,20 @@ export class LookbookPage {
       <figure className="lb-phones"><figcaption>{LookbookPage.dressed.spec}, a phone</figcaption>
         <LookbookPage.Screen specimen={scene} dress="spec" size="phone" outline /></figure></div>
     </section>;
+  }
+  // The title with its embers in a motion of the lookbook's, a trial: the fire's for a beat, then the motion.
+  static readonly moved: [TrialId, string][] = [['stars', 'Scattered, and become stars'], ['sign', 'Settled into a sign'],
+    ['meteors', 'Stars, and a meteor now and then'], ['rain', 'Fallen, as rain']];
+  static Moved({ title }: { title: Specimen }) {
+    return <article className="lb-specimen" id="embers-title"><h4>The title, its embers in a motion</h4>
+      <p>A trial: the game&apos;s own title page, its embers let up from the foot of the page and given a motion of the
+        lookbook&apos;s after a beat of the fire&apos;s. The game has no switch for it.</p>
+      <div className="lb-pair">{LookbookPage.moved.map(([motion, name]) => <figure key={motion}>
+        <figcaption>{name} · <a href={Specimens.moved(title, motion)} target="_blank" rel="noreferrer">alone</a></figcaption>
+        <div className="lb-screen lb-desk" style={{ '--w': 1280, '--h': 800 } as CSSProperties}>
+          <iframe src={Specimens.moved(title, motion)} title={`The title: ${name}`} width={1280} height={800}
+            loading="lazy" /></div></figure>)}</div>
+    </article>;
   }
   static Census({ facts }: { facts: LookbookFacts }) {
     const kinds: [Divergence['kind'], string][] = [['page', 'Pages made outside the frame'],
@@ -135,6 +151,9 @@ export class LookbookPage {
         <iframe className="lb-instrument" src={at} title={`${s.title}, at a desk`} style={high} loading="lazy" />
         <iframe className="lb-instrument lb-narrow" src={at} title={`${s.title}, on a phone`} style={high}
           loading="lazy" /></div>
+      {s.draw.spec && <><p className="lb-variant">{LookbookPage.dressed.spec}, its own</p><div className="lb-stages">
+        <iframe className="lb-instrument" src={Specimens.href(s, 'spec', first)} title={`${s.title}, the Spectrum's`}
+          style={high} loading="lazy" /></div></>}
       {Specimens.dresses.filter(d => !s.draw[d]).map(d => <p key={d} className="lb-apart">{LookbookPage.dressed[d]}:
         {' '}{s.apart?.[d] ?? 'Not drawn by this client.'} (a divergence)</p>)}
     </article>;

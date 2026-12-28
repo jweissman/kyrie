@@ -359,7 +359,12 @@ Feature: Rows, lenses and the frame
       and settle into the observatory's own stars, by asking the sign first in a built life or by keeping the sparks
       as creation's backdrop until the sky; and creation's backdrop given as an engine hint (OpeningPages' backdrop
       for creation's steps), not chosen by the page | the owner's playtest, 25 Nov (OR-530's remainder)
-    Status: open (25 Nov)
+    Status: open (25 Nov): the motion is tried in the lookbook since 28 December (OR-13299, DR-511: the sparks thrown
+      out and come to rest as stars, the nearest making a sign's own; `lookbook/specimen.html#embers/mono/sign`), and
+      the game is given none of it yet
+    How: the trial's motion moved to the page's own (EmberTrial beside EmberField) and begun by the engine's hint
+      at the step that asks the sign; the observatory's faint field brought up under the settled sparks, which
+      stand at its named stars
     When: M22-beta, page, title, creation
 
   @OR-1247 @P3 @requirement

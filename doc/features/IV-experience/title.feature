@@ -9,6 +9,20 @@ Feature: The title and Play
     In: Interface › The embers varied
     Test: sends a few sparks up together now and then, from one place, coming up out of the dark
 
+  @OR-13299 @P2
+  Scenario: puts no spark anywhere while it is seen, and brings no light at once
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, tried in other motions
+    Test: puts no spark anywhere while it is seen, and brings no light at once
+    Sources: OR-13299 (the owner, 28 December: "It would be interesting to explore some motion design with the
+      particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-511,
+      asks/2026-12-28-one-template-and-the-embers.md)
+    Status: closed (28 Dec): the lookbook's fourth instrument (web/lookbook/embers-instrument.tsx): the game's one
+      field of sparks alone on the flat dark, the fire's motion and five trials of the lookbook's (EmberTrial: stars,
+      a sign's own stars, a sky turning, rain, stars and a meteor), each begun from the fire after a beat and given
+      back at a press; the title's page with its embers in each (`lookbook/specimen.html#title/mono/-/-/-/-/stars`).
+      The field has a seam for a motion (EmberField.motion) and the game sets none
+
   Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
     Spec: test/features/interface/play.pin.test.ts
     In: Interface › Ways in

@@ -3446,6 +3446,46 @@ today's part is the measure, the ladder and the two ratchets.
 Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-509. Capability:
 IV-experience/rows.feature. Rows: OR-13296, OR-13297, OR-13298, OR-2540.
 
+### DR-511 · The embers are a material: tried in other motions in the lookbook, the game given none yet · 2026-12-28 · active
+
+The owner: "It would be interesting to explore some motion design with the particles (in title and creation pages). I
+always thought it would be neat for them to be a design element: they could scatter and become stars, or fall to
+become rain/meteors etc. It would be interesting just to spend a lot of time with them especially if they're going to
+be the _entire visual idea_ of the title page".
+
+- **One field, other motions.** The lookbook's embers instrument draws the game's one field (EmberField, EmberLoop,
+  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial): thrown out and come to rest as
+  stars; the nearest settled into a sign's own stars; the sky turning about a pole; the lift gone and the sparks
+  fallen as rain; stars, and a meteor now and then. The same sparks and the same light throughout; only the thing
+  moving a spark differs.
+- **The passage is the motion.** A trial begins from the fire as it stands, and a press gives the sparks back. No
+  spark is put anywhere while it is seen and no light is there at once: measured headlessly a frame at a time, no
+  light changes by more than four parts in a hundred between frames (test/small/ember-trials). So "nothing flashes"
+  holds in every motion.
+- **No light is added** (DR-047 stands): each motion is the embers on darkness and nothing else.
+- **The game is given none of them** (DR-234): the field has a seam for a motion and the page sets none; the trials
+  and the title's page with its embers in a motion are reached from the lookbook alone.
+
+Seen on the title's page at 1280 by 800, stills and exposures of four to six seconds:
+
+- **Stars** read as a night sky at once, and the name stands well on them. Ninety sparks make a thin sky.
+- **A sign** reads as a figure from eleven sparks, on a phone best of all. Centred, it stands behind the name; it
+  needs a place of its own on the title.
+- **Rain** reads in motion and not in a still, and it crosses the name and the row all the while, the thing the
+  slower fire was chosen to stop (OR-4853). It suits a page with no rows.
+- **A meteor** is an event, one every three to eight seconds: better as an answer to an act than as weather.
+- **The turning sky** moves five pixels a second at the page's edge: the quietest, and the one to live with longest.
+
+Calls, each of which can be taken back: the trials live under web/lookbook, the game's bundle carrying none of them;
+the title's mask (its embers kept to the foot of the page, clear of the name) is lifted in the trial alone, since a
+sky is the whole dark; each spark takes the free place nearest it, since by a place of its own number every spark
+crossed the page; two sparks are kept dark for the meteors, so that no star is seen to go out. The lead's
+recommendation: the stars, with a sign settling out of them, as the passage from the title into the making (OR-535),
+begun by New Game; the fire kept as the title's resting state.
+
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-047, DR-234, DR-509. Capability:
+IV-experience/title.feature. Rows: OR-13299, OR-535.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
