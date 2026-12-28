@@ -34,10 +34,18 @@ describe('the head of a page', () => {
   it('has each measure of a fit kept by the part it is written on, never handed down to all within it', () => {
     const at = join(import.meta.dir, '../../web/reader'), css = readFileSync(join(at, 'rest.css'), 'utf8');
     const written = readFileSync(join(at, 'stage/head-yield.ts'), 'utf8').match(/(?<=write\(\w+, ')--[\w-]+/g) ?? [];
-    // Those the page is told, once a fit: the bar's height as it ends (--bar-h), the rail's foot; and the telling's.
-    const page = new Set(['--bar-h', '--rail-foot', '--told']);
+    // Those the page is told, once a fit: the bar's height as it ends (--bar-h), and the rail's foot.
+    const page = new Set(['--bar-h', '--rail-foot']);
     const measures = [...new Set(written)].filter(name => !page.has(name)).sort();
-    expect(measures).toEqual(['--bar-now', '--head-h', '--head-w', '--need']);
+    expect(measures).toEqual(['--bar-now', '--head-h', '--head-w', '--need', '--told-high']);
     for (const name of measures) { expect(css).toContain(`@property ${name} { syntax: '*'; inherits: false; }`); }
+  });
+  // How tall the telling stands had been written as --told, the name of the book face, and every font under it that
+  // asked for the face was refused (OR-12925).
+  it('writes no measure under the name of a face', () => {
+    const at = join(import.meta.dir, '../../web/reader'), faces = readFileSync(join(at, 'foundations.css'), 'utf8');
+    const written = readFileSync(join(at, 'stage/head-yield.ts'), 'utf8').match(/(?<=write\([\w.]+, ')--[\w-]+/g) ?? [];
+    expect(written.length).toBeGreaterThan(4);
+    expect(written.filter(name => new RegExp(`${name}:`).test(faces))).toEqual([]);
   });
 });

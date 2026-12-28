@@ -686,7 +686,7 @@
   /* All that is told, as far as three tenths of the screen, the head giving way (HeadYield), never less than its
      newest paragraph. */
   .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col {
-    min-height: max(min(var(--newest, 0px), 46dvh), min(var(--told, 0px), 30dvh)); }
+    min-height: max(min(var(--newest, 0px), 46dvh), min(var(--told-high, 0px), 30dvh)); }
   /* The telling's own square keeps its padding on a phone (a rule above sets the column's sides to nothing, for the
      panel's box it no longer has). */
   .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { padding: 12px 14px; }
@@ -735,6 +735,7 @@
    not from a size. Each measure is the part's it is written on, and nothing within it is styled again for it; the bar's
    height is the page's (--bar-h), but while a fit is tried, theirs who stand by it (--bar-now; OR-12923). ---- */
 @property --need { syntax: '*'; inherits: false; }
+@property --told-high { syntax: '*'; inherits: false; }
 @property --head-w { syntax: '*'; inherits: false; }
 @property --head-h { syntax: '*'; inherits: false; }
 @property --bar-now { syntax: '*'; inherits: false; }
