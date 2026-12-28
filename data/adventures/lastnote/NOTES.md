@@ -2,6 +2,24 @@
 
 What it is for, who comes to it, and what is open.
 
+A champion handler dies in the middle of a whistle, and her dog waits at her stone for the end of it. The phrase has
+three parts, each held by somebody who keeps it back for a reason of their own: the rival who heard her die from
+across the dale (the Out), the stone she cut to sing at evening (the Lift), and the granddaughter who left the fold
+(the Home). Under it a peat-face is moving, and the Trial's crowd is to sit below it. The phrase, finished, means
+"gather everything", and the dog does. (The story and what it cost to write are kept on the branch
+adventure/last-note, 2ba78b4ed3.)
+
+- **Its days.** They are counted from the one the company comes on. The Trial is on the third: the walls fill at one,
+  the Lady's Run is at three, and the Scar comes down at four. Tamsen's coach leaves that morning at nine. The Stone
+  sings when the evening wind rises, and she hums in the yard after nine at night.
+- **Where the company stands.** The Run and the Scar are told to a company in the dale, a first line of their own to
+  one at the Stone, in the taproom or on the field. The dog brings a company on the field up with the rest. One that
+  was away is told by a boy with a hurdle, and one on the Allotment at four, with nobody to fetch it, is struck.
+- **Its ends** turn on two things: whether the Reeve is brought to move the field (by persuasion, by lore, or by
+  Osmund's word), and whether anybody finishes the phrase, Tamsen or the company with a borrowed bone.
+- **What stands after it.** Osmund says what he made of the Run. Tamsen says it was well done. The Reeve gives up the
+  drove-master's purse. The course path, the sheep track and the fold road are under the peat.
+
 ## Before you hand it in
 
 ```

@@ -441,6 +441,11 @@ unchanged: would a player willingly make a fifth expedition?
   read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
   a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
   (OR-13220 to OR-13223; what is left is OR-13133).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
 
 ## Next to land
 

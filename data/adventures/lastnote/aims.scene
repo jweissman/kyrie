@@ -28,6 +28,7 @@ he is let go: wickReleased(party)
 Osmund is in the Dipper: at(osmund, taproom)
 the Scar is down: slid(party)
 it is spoken of: spokenOf(party)
+the purse is given up: done(hob_purse)
 ---
 ## Aims
 note_dog: Ask in the Dipper about the dog on the board. It says that Fettle is still to be confirmed.; when he is waiting; until the dog is known of; toward taproom
@@ -51,3 +52,4 @@ note_fold: Go up to the High Fold, where the Trial is.; when there is time and h
 note_run: Be in the dale at three on the third day. He has the Lady's Run to do.; when there is time and he is let go; until the Scar is down; toward party
 note_down: Let them come down off the fell. Osmund will be in the Dipper when he has finished looking at it.; when the Scar is down and not Osmund is in the Dipper; until Osmund is in the Dipper; toward party
 note_after: Ask Osmund what he made of it.; when the Scar is down and Osmund is in the Dipper; until it is spoken of; toward taproom
+note_purse: Ask the Reeve what becomes of the drove-master's purse. It was for the winner's pups.; when he is let go and it is spoken of; until the purse is given up; toward hobbet
