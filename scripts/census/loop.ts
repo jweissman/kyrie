@@ -18,6 +18,8 @@ export class LoopCensus {
   static readonly others = ['s0', 's4', 'kite', 'bakoru'];
   static readonly rising = ['closed', 'read closed'];
   static readonly falling = ['presses', 'homecoming', 'read presses', 'turning', 'nowhere'];
+  // The opening's budget (DR-510, the owner's counts): the presses the middle life is to come to each milestone in.
+  static readonly budget = { company: 10, down: 20, fight: 30, prize: 50, full: 70 } as const;
   static readonly most = 600;
   static lives(seed: string): string[] {
     const at = [...this.site, ...this.others].indexOf(seed), callings = at % 2 ? ['mage', 'thief'] : ['warrior', 'cleric'];
@@ -61,13 +63,24 @@ export class LoopCensus {
       ...this.falling.filter(k => now[k]! > (kept[k] ?? Infinity) * (1 + MetNight.slack))];
     return out.map(k => `${k}: ${now[k]}, kept ${kept[k] ?? 'none'}`);
   }
+  // The presses of the middle life at each milestone, one that never came to it counted at the most walked.
+  static opening(lives: readonly LoopLife[], read: boolean): Record<string, number> {
+    const of = lives.filter(l => !!l.read === read);
+    return Object.fromEntries(Object.keys(this.budget).map(m =>
+      [m, MetNight.median(of.map(l => l.stages[m as keyof typeof LoopCensus.budget] ?? this.most))]));
+  }
+  private static opened(lives: readonly LoopLife[]): string[] {
+    const led = this.opening(lives, false), read = this.opening(lives, true);
+    return ['### The opening, in presses at the middle life', '', '| Milestone | Budget | Led | Reading |', '|---|---|---|---|',
+      ...Object.entries(this.budget).map(([m, most]) => `| ${m} | ${most} | ${led[m]} | ${read[m]} |`), ''];
+  }
   static table(lives: readonly LoopLife[], now: Record<string, number>, kept: Record<string, number>): string {
-    const stages = ['down', 'fight', 'home', 'served', 'again'] as const;
+    const stages = ['company', 'down', 'fight', 'prize', 'full', 'home', 'served', 'again'] as const;
     return [`### Whether the loop closes, in ${lives.length} lives`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `| Life | ${stages.join(' | ')} | Turned | Talk left | Ended |`, `|---|${'---|'.repeat(stages.length + 3)}`,
       ...lives.map(l => `| ${l.life}${l.read ? ', reading' : ''} | ${stages.map(k => l.stages[k] ?? '').join(' | ')} | ${
-        l.uses.turns} | ${l.uses.leaves} | ${l.ended ?? ''} |`), ''].join('\n');
+        l.uses.turns} | ${l.uses.leaves} | ${l.ended ?? ''} |`), '', ...this.opened(lives)].join('\n');
   }
   private static async walked(most: string): Promise<string> {
     const said: string[] = [], seeds = [...this.site, ...this.others];

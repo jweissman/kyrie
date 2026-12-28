@@ -1,11 +1,13 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { Focusing } from '../../src/session/focus';
+import { Milestones, type Milestone } from './milestones';
 import { Presser, type Use } from './presser';
 
 export type Stage = 'down' | 'fight' | 'home' | 'served' | 'again';
 export interface Round {
-  // The presses made when each stage of the loop was first come to, and what every press was for.
-  stages: Partial<Record<Stage, number>>; presses: number; uses: Record<Use, number>;
+  // The presses made when each stage of the loop, and each milestone of the opening (Milestones), was first come to;
+  // and what every press was for.
+  stages: Partial<Record<Stage | Milestone, number>>; presses: number; uses: Record<Use, number>;
   // Why it ended short of going down again: the company fell, or the page led nowhere, or round.
   ended?: string;
 }
@@ -17,20 +19,21 @@ export interface Round {
 export class LoopWalk {
   private readonly player: Presser;
   private readonly stages: Round['stages'] = {};
+  private readonly milestones: Milestones;
   private readonly seen = new Set<string>();
   private readonly met = new Set<string>();
   // Taken in a town: what mends, feeds, beds, buys or sells.
   static readonly services = /^(sell|buy|take_healing|take_lodging|take_bed|sleep|rent|take_pallet|have_)/;
   static readonly pressing = new Set(['danger', 'dark', 'helpless', 'answer', 'warned', 'retreat']);
   constructor(readonly s: PlaySession, private readonly reads = false) {
-    this.player = new Presser(s); this.player.perks = true;
+    this.player = new Presser(s); this.player.perks = true; this.milestones = new Milestones(s);
     this.player.onAct = command => {
       if (/^attack\(/.test(command)) { this.come('fight'); }
       if (this.stages.home !== undefined && this.where() === 'town' && LoopWalk.services.test(command)) { this.come('served'); }
     };
   }
   get log(): readonly string[] { return this.player.log; }
-  private come(stage: Stage): void { this.stages[stage] ??= this.player.presses; }
+  private come(stage: Stage | Milestone): void { this.stages[stage] ??= this.player.presses; }
   // A ruin stood in (a site's room, below or under a roof: the woods are a site too, and open), whatever town it lies
   // by; a town; or the country between.
   where(): 'site' | 'town' | 'land' {
@@ -40,14 +43,20 @@ export class LoopWalk {
   }
   async round(most: number): Promise<Round> {
     let ended: string | undefined;
-    while (this.stages.again === undefined && !ended) {
+    while (!ended && (this.stages.again === undefined || this.opening())) {
       ended = await this.next(most);
       const at = this.where();
       if (at === 'site') { this.come(this.stages.served === undefined ? 'down' : 'again'); }
       if (at === 'town' && this.stages.down !== undefined) { this.come('home'); }
+      this.milestones.reached().forEach(m => this.come(m));
     }
     return { stages: this.stages, presses: this.player.presses, uses: this.player.uses, ...ended ? { ended } : {} };
   }
+  // Whether the opening is still being read, the loop once closed: a milestone not come to, in its first presses.
+  private opening(): boolean {
+    return this.player.presses < LoopWalk.opened && (['company', 'fight', 'prize', 'full'] as const).some(m => this.stages[m] === undefined);
+  }
+  static readonly opened = 120;
   private async next(most: number): Promise<string | undefined> {
     const { player: p } = this, { screen, glance } = p.glanced;
     if (!this.s.campaign.running || screen.party.every(m => m.hp <= 0)) { return `fell at ${screen.place.id}`; }
