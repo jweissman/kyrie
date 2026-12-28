@@ -8,10 +8,11 @@
 // test/small/cycles lets only shrink, as the layers' baseline does.
 //   bun scripts/cycles.ts            the cycles, each by its folders, with the imports between them counted
 //   bun scripts/cycles.ts --write    the baseline written from today's edges
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { Ratchets } from './ratchet-ledger';
 import { RatchetEdges } from './ratchet-edges';
+import { Texts } from './texts';
 
 export class Cycles {
   static readonly root = join(import.meta.dir, '..');
@@ -27,7 +28,7 @@ export class Cycles {
     const out = new Set<string>();
     for (const file of this.seen.flatMap(d => this.files(join(this.root, d)))) {
       const rel = relative(this.root, file), from = this.unit(rel);
-      for (const spec of this.specs(readFileSync(file, 'utf8'))) {
+      for (const spec of this.specs(Texts.read(file))) {
         const target = normalize(join(dirname(rel), spec)).replace(/\.(tsx?|js)$/, '');
         const to = this.unit(`${target}.ts`);
         if (from && to && to !== from) { out.add(`${rel} -> ${target}`); }

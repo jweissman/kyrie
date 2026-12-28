@@ -9,9 +9,10 @@
 // beside a value for inspection (ModuleSource's, SceneValues'): held by a ratchet that only falls (ratchets.json's
 // generated-kyr.<area>, test/small/generated-kyr), a fall written back by --write.
 //   bun scripts/census/generated-kyr.ts [--list] [--json] [--write]
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { Ratchets } from '../ratchet-ledger';
+import { Texts } from '../texts';
 
 interface Site { file: string; line: number; word: string; text: string }
 export class GeneratedKyr {
@@ -56,7 +57,7 @@ export class GeneratedKyr {
   static readonly english = new RegExp(String.raw`^\$\{[^}]*\}(?:'s|\s+(?:has|have|cannot|speaks|needs|must|is over|`
     + String.raw`is put|is toward|is instead|is no))`);
   static sites(file: string): Site[] {
-    const out: Site[] = [], lines = readFileSync(file, 'utf8').split('\n');
+    const out: Site[] = [], lines = Texts.read(file).split('\n');
     for (const [i, raw] of lines.entries()) {
       const code = this.code(raw);
       if (this.diagnostic.test(code)) { continue; }
@@ -70,7 +71,7 @@ export class GeneratedKyr {
   }
   // Each line of an area's code that names a Kyr template: a template filled as text.
   static templates(dir: string): Site[] {
-    return this.walk(join(this.root, dir)).sort().flatMap(f => readFileSync(f, 'utf8').split('\n').flatMap((raw, i) =>
+    return this.walk(join(this.root, dir)).sort().flatMap(f => Texts.read(f).split('\n').flatMap((raw, i) =>
       /\.kyrt\b/.test(this.code(raw)) ? [{ file: relative(this.root, f), line: i + 1, word: 'kyrt', text: raw.trim() }]
         : []));
   }

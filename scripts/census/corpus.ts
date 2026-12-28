@@ -1,8 +1,9 @@
 // The world's data as the content pipelines read it (item-pipeline, spell-pipeline, creature-pipeline): every file of
 // data/ through which a life can come by content, read once, and the parts of each that name things as code and
 // never as words in prose or speech. No world is assembled.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { Texts } from '../texts';
 
 export interface CorpusText { path: string; text: string }
 export interface CorpusCall { name: string; args: string[]; path: string }
@@ -25,7 +26,7 @@ export class Corpus {
       const full = join(dir, name), path = relative(join(this.root, 'data'), full);
       if (statSync(full).isDirectory()) { this.walk(full, out); continue; }
       if (!/\.(json|kyr|kyrt|scene)$/.test(name) || this.apart.some(r => r.test(path))) { continue; }
-      out.push({ path, text: readFileSync(full, 'utf8') });
+      out.push({ path, text: Texts.read(full) });
     }
     return out;
   }

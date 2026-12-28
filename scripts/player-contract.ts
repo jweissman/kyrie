@@ -11,9 +11,10 @@
 // folders (beneath) import none of it, in themselves nor through what they import (above), so that a fall is a
 // dependency gone and never a campaign's file under another name (OR-10487).
 //   bun scripts/player-contract.ts [--list]      --list: each file, with the modules of src/campaign it imports
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { Layers } from './layers';
+import { Texts } from './texts';
 
 export class PlayerContract {
   static files(): string[] {
@@ -26,7 +27,7 @@ export class PlayerContract {
     return [...new Set(targets.filter(t => t.startsWith('src/campaign/')))].sort();
   }
   static census(): Record<string, string[]> {
-    return Object.fromEntries(this.files().map(f => [f, this.reached(f, readFileSync(join(Layers.root, f), 'utf8'))] as const)
+    return Object.fromEntries(this.files().map(f => [f, this.reached(f, Texts.read(join(Layers.root, f)))] as const)
       .filter(([, to]) => to.length));
   }
   // The contracts, and the names each exports.
@@ -42,7 +43,7 @@ export class PlayerContract {
   };
   // Those that stand beneath the campaign (src/process reads the campaign's view, so it is not one).
   static readonly beneath: readonly string[] = ['src/record', 'src/time'];
-  static exported(contract: string, text = readFileSync(join(Layers.root, contract, 'index.ts'), 'utf8')): string[] {
+  static exported(contract: string, text = Texts.read(join(Layers.root, contract, 'index.ts'))): string[] {
     return [...text.matchAll(/^export (?:type )?\{([^}]*)\} from/gm)]
       .flatMap(m => m[1]!.split(',').map(n => n.trim()).filter(Boolean)).sort();
   }
@@ -59,7 +60,7 @@ export class PlayerContract {
     // A set is gone through to its end, what is added to it on the way included.
     for (const file of read) {
       if (!existsSync(join(Layers.root, file))) { continue; }
-      const text = readFileSync(join(Layers.root, file), 'utf8');
+      const text = Texts.read(join(Layers.root, file));
       out.push(...this.reached(file, text).map(to => `${file} -> ${to}`));
       for (const spec of Layers.imports(text)) {
         const to = normalize(join(dirname(file), spec)).replace(/\.ts$/, '');
@@ -70,7 +71,7 @@ export class PlayerContract {
   }
   // The player's files that read a contract, each with what it imports of them.
   static readers(): Record<string, string[]> {
-    return Object.fromEntries(this.files().map(f => [f, this.contracted(f, readFileSync(join(Layers.root, f), 'utf8'))] as const)
+    return Object.fromEntries(this.files().map(f => [f, this.contracted(f, Texts.read(join(Layers.root, f)))] as const)
       .filter(([, to]) => to.length));
   }
   static count(): Record<string, number> {

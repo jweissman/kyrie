@@ -39,6 +39,7 @@ import { SpellPipeline } from './census/spell-pipeline';
 import { CreaturePipeline } from './census/creature-pipeline';
 import { ScriptKyr } from './census/script-kyr';
 import { WeaknessCensus } from './census/weakness';
+import { Texts } from './texts';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -57,6 +58,7 @@ if (import.meta.main) {
       console.log(`RATCHETS MOVED ON BOTH SIDES, the stricter kept; measure again:\n  ${commands.join('\n  ')}`);
     }
   } else if (command === 'update' && args.length === 0) {
+    Texts.keep();
     const counts = SpecHorizons.census();
     const empty = EmptyWords.count();
     PerkForms.reread();

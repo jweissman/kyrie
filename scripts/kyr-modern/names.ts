@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { KyrScan } from './scan';
+import { Texts } from '../texts';
 
 // Where a name is written: in the corpus's Kyr (read as KyrScan masks it, so that words and comments do not count),
 // and outside it, in everything a replay, a spec or the engine reads it by (the engine's and the specs' sources, the
@@ -15,7 +15,7 @@ export class KyrNames {
   private static outsideTokens?: Set<string>;
   static corpus(root = '.'): Corpus[] {
     return [...new Glob(this.kyr).scanSync(root)].sort().map(file => {
-      const text = readFileSync(`${root}/${file}`, 'utf8');
+      const text = Texts.read(`${root}/${file}`);
       return { file, text, masked: KyrScan.masked(text) };
     });
   }
@@ -24,7 +24,7 @@ export class KyrNames {
     if (this.outsideText === undefined) {
       const files = this.outside.flatMap(g => [...new Glob(g).scanSync({ cwd: root, dot: false })])
         .filter(f => !f.endsWith('bundles.generated.json') && !f.includes('node_modules/') && !f.includes('kyr-modern'));
-      this.outsideText = [...new Set(files)].map(f => readFileSync(`${root}/${f}`, 'utf8')).join('\n');
+      this.outsideText = [...new Set(files)].map(f => Texts.read(`${root}/${f}`)).join('\n');
     }
     return this.outsideText;
   }
@@ -47,7 +47,7 @@ export class KyrNames {
   static readonly scripts = 'data/**/*.{scene,persona}';
   static scripted(root = '.'): Corpus[] {
     return [...new Glob(this.scripts).scanSync(root)].sort().map(file => {
-      const text = readFileSync(`${root}/${file}`, 'utf8');
+      const text = Texts.read(`${root}/${file}`);
       return { file, text, masked: text.replace(/\*[^*\n]*\*/g, ' ') };
     });
   }

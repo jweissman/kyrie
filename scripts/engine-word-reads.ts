@@ -21,9 +21,9 @@
 // read any more.
 //   bun scripts/engine-word-reads.ts [--list | --doc]
 import { Glob } from 'bun';
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EngineWordFamilies, type Family, type WordReadClass } from './engine-word-families';
+import { Texts } from './texts';
 
 export interface WordRead { at: string; line: string; family?: string; class?: WordReadClass }
 
@@ -56,7 +56,7 @@ export class EngineWordReads {
     const out: WordRead[] = [];
     for (const dir of this.folders) {
       for (const f of [...new Glob(dir.endsWith('.ts') ? dir : `${dir}/**/*.ts`).scanSync(root)].sort()) {
-        readFileSync(join(root, f), 'utf8').split('\n').forEach((text, i) => {
+        Texts.read(join(root, f)).split('\n').forEach((text, i) => {
           const line = text.trim();
           if (line.startsWith('//') || !this.caught(line)) { return; }
           const named = EngineWordFamilies.named(f, line);

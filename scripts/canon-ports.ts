@@ -7,10 +7,10 @@
 // port's count may only fall (test/small/canon-ports, against ratchets.json). A
 // member no class names is counted as unclassified, which holds at none: classify a new read before it lands.
 //   bun scripts/canon-ports.ts [--write]
-import { readFileSync } from 'node:fs';
 import { Glob } from 'bun';
 import { Layers } from './layers';
 import { Ratchets } from './ratchet-ledger';
+import { Texts } from './texts';
 
 export type Port = 'rule constants' | 'resolution' | 'character ontology' | 'fantasy rules' | 'unclassified';
 export class CanonPorts {
@@ -40,7 +40,7 @@ export class CanonPorts {
     for (const file of [...new Glob('src/**/*.ts').scanSync('.')].sort()) {
       if (!this.generic(file)) { continue; }
       // A read is code, not a comment's word for it (the rule constants' port had counted its own comment as a read).
-      const code = readFileSync(file, 'utf8').split('\n').map(l => l.replace(/^\s*\/\/.*$/, '')).join('\n');
+      const code = Texts.read(file).split('\n').map(l => l.replace(/^\s*\/\/.*$/, '')).join('\n');
       for (const m of code.matchAll(/\bCanon\.(\w+)/g)) {
         out.push({ port: this.portOf(m[1]!), member: m[1]!, file });
       }

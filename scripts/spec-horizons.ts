@@ -12,9 +12,10 @@
 // test/small/spec-horizons (the specs on a horizon do not fall; those on the whole shared rules do not rise).
 //   bun scripts/spec-horizons.ts           the readings
 //   bun scripts/spec-horizons.ts --files   and each file's tier
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { Glob } from 'bun';
+import { Texts } from './texts';
 
 export type Tier = 'none' | 'horizon' | 'rules' | 'world' | 'corpus';
 export class SpecHorizons {
@@ -41,7 +42,7 @@ export class SpecHorizons {
     if (kept) { return kept; }
     if (this.harness.has(file)) { return 'none'; }
     seen.add(file);
-    const text = readFileSync(join(this.root, file), 'utf8');
+    const text = Texts.read(join(this.root, file));
     const own = this.own(text), imported = this.support(file, text).filter(f => !seen.has(f))
       .map(f => this.of(f, seen));
     const tier = [own, ...imported].reduce((a, b) => this.dearer(a, b));
