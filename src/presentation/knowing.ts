@@ -324,12 +324,20 @@ export class Knowing {
   static toldAt(campaign: CampaignView, who: string): string | undefined {
     return this.tellings.of(campaign.world, campaign.playerActor ?? 'party').get(who);
   }
+  // Every place it was told somebody is to be found in.
+  static toldPlaces(campaign: CampaignView): Set<string> {
+    return new Set(this.tellings.of(campaign.world, campaign.playerActor ?? 'party').values());
+  }
   private static readonly tellings = new PresenterNode<string, Map<string, string>>('told where',
     { read: Knowing.tellsWhere });
+  // Or by somebody it asked (services.kyr's toldWhere: "Ask Hob Ware after a healer"; DR-528): where it was told, never
+  // where they stand now (OR-880).
   private static tellsWhere(this: void, w: World, actor: string): Map<string, string> {
-    return new Map(DeclaredReads.optional(w, 'tellsWhere').filter(({ args: [fact] }) =>
+    const asked = DeclaredReads.optional(w, 'toldWhere').filter(r => r.args[0] === actor)
+      .map(r => [r.args[1]!, r.args[2]!] as const);
+    return new Map([...asked, ...DeclaredReads.optional(w, 'tellsWhere').filter(({ args: [fact] }) =>
       w.test(ModuleWriter.call('knows', actor, fact!)) && !w.test(ModuleWriter.call('stale', fact!)))
-      .map(r => [r.args[1]!, r.args[2]!]));
+      .map(r => [r.args[1]!, r.args[2]!] as const)]);
   }
   static postedLeads(campaign: CampaignView): readonly string[] {
     return this.posts.of(campaign.world, campaign.playerActor ?? 'party');

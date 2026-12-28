@@ -1,3 +1,4 @@
+import { TalkFocus } from './talk-focus';
 import type { Why } from './glance-types';
 import { Aspects } from './aspects';
 import { Attending } from './attending';
@@ -26,6 +27,18 @@ export class Leaves {
   static talked(id: string, { leaves, fresh, r }: { leaves: Choice[]; fresh: readonly Choice[]; r: Reading }): boolean {
     const word = r.named.has(id) && r.greeted?.has(id) && fresh.some(c => !r.done.has(c.command!));
     return this.stowing(leaves) || (r.talked.has(id) && !word);
+  }
+  // Somebody to ask after a healer, for a company with someone hurt that knows of none (services.kyr's ask_after;
+  // DR-528): the reason their talk is led for, and the act within it.
+  // What is said to somebody that no talk is led for as new: a ware, a word by the way (TalkFocus.asides: a captain
+  // who had hailed the company was led to in gold for "Praise Captain Morrow's work"), a healer asked after (asked).
+  static aside(schema = ''): boolean {
+    return /^(buy|sell)_/.test(schema) || TalkFocus.asides.has(schema) || schema === 'ask_after';
+  }
+  static asked(leaves: Choice[], r: Reading): { why: Why; note: string; choice: Choice }[] {
+    const ask = r.needs.hurt.size > 0 && leaves.find(c => r.schema.get(c.command!) === 'ask_after'
+      && r.args.get(c.command!)?.includes('want_healer'));
+    return ask ? [{ why: 'hurt', note: 'may know of a healer', choice: ask }] : [];
   }
   // With no talk to open, the act that has someone join, where they could: one that enlists them outright first (the
   // rope thrown at Wenna's feet, OR-7728; Reading.enlists), else one not a risk, else any.

@@ -291,8 +291,9 @@ describe('where and by whom a favour is answered', () => {
     await t.play('To the green');
     expect([rows().filter(([l]) => answers.includes(l!)).length, talk()]).toEqual([0, [['Talk to Hob Ware', 'waits for your answer']]]);
     expect(Country.said(t)).toEqual([...answers, 'Ask about the bite']);
+    // Answered, he has nothing more to be asked, and no row (DR-502).
     await t.play('Tell Hob Ware to put the glove back');
-    expect(talk()).toEqual([['Talk to Hob Ware', undefined]]);
+    expect(talk()).toEqual([]);
   }, 20_000);
   it('can be asked about before it is answered, once', async () => {
     const about: Record<string, string> = { 'tin-bird': 'the tin bird', 'dark-lamp': 'his uncle', 'black-hand': 'the bite',

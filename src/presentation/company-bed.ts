@@ -1,5 +1,6 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
 import type { CampaignView } from '../campaign-view';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
@@ -47,10 +48,26 @@ export class CompanyBed {
       // Or worked for, by a company with no coin (s0's Wenna, down at the shrine, had no bed known to her there).
       ?? this.had(open, /^work_keep\(/)
       ?? open.find(c => healers.has(this.to(c, ways) ?? ''))
+      ?? this.told(campaign, open, ways, healers)
       ?? open.find(c => c.kind === 'travel' && !!home && this.to(c, ways) === home)
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
         label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);
   }
+  // The way toward a healer the company was told of when it asked after one (services.kyr's toldWhere; DR-528): its
+  // first step from here by the ways it knows, else toward the place one way on from the nearest it has been in
+  // (KnownWays.told), as an aim is led to a place only told of.
+  private static told(campaign: CampaignView, open: Candidate[], ways: Map<string, string>, healers: Set<string>):
+    Candidate | undefined {
+    const told = [...Knowing.toldPlaces(campaign)].filter(p => healers.has(p)), here = Knowing.here(campaign);
+    if (!here || !told.length || told.includes(here)) { return undefined; }
+    const first = KnownWays.first(campaign, here, id => told.includes(id), { able: true })
+      ?? told.flatMap(p => KnownWays.told(campaign, p)?.to ?? [])
+        .flatMap(next => KnownWays.first(campaign, here, id => id === next, { able: true }) ?? [])[0];
+    return first ? open.find(c => this.to(c, ways) === first) : undefined;
+  }
+  // Somebody here to ask where one is, in talk with them: nobody tends the company where it stands, and it knows of
+  // nobody who would.
+  static asking(open: Candidate[]): Candidate | undefined { return this.had(open, /^ask_after\(/); }
   // A candidate that is, or within its talk leads to, such an act (what it is led for, or any reason it is led: a
   // talk with the priestess led for her pallet holds her dressing too), as the step for it. One reading of the care
   // to be had, the act's own, for the banner, the gold and the talk's rows alike (impatient-presser-v3-1, P72: the

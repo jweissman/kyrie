@@ -177,14 +177,14 @@ export class TalkQuestion {
     const salient = TalkFocus.told([...first, ...care, ...own, ...wanted, ...news]);
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
-    const order = TalkPages.after(past, asked, leads && bears
+    const order = TalkFocus.unforced(TalkPages.after(past, asked, leads && bears
       ? [...TalkPages.fronted(salient, care, bearing), ...focused.more]
-      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]);
+      : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]), room - Number(trades && !leads), asked);
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
     const spent = !salient.length && !leads && !focused.answers.length && !on && !past.length && order.length > 0
-      && order.every(c => c !== 'trade' && TalkPages.spent(asked, c));
+      && order.every(c => c !== 'trade' && (TalkPages.spent(asked, c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
