@@ -227,11 +227,6 @@ import kept from '../ratchets.json';
 // again with each day and each place come to: 3,397 -> 3,400.
 // danger-1229 (OR-13020, 28 December): the waits of hours ask who stands where the company does, so the three offered
 // are grounded again at each place come to: groundings 2,366 -> 2,447, whole 609 -> 680, nothing 1,889 -> 1,899.
-// narratology-1228 (OR-13319, OR-13308, OR-13304, 28 December): asking anybody after a healer or a bed is six rules
-// (the five answers and the one kept back), and a word that warms four, each asked once as the world begins and never
-// woken over a walk where nobody is asked and nothing is praised: 3,400 -> 3,410. Their seven acts (to ask after, the
-// three words, the three ways an answer kept back is won) are grounded eleven times over the walk, each time to
-// nothing: groundings 2,447 -> 2,458, nothing 1,899 -> 1,910, whole as it was.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();
