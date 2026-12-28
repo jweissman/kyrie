@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { HeldActs } from '../../src/presentation/held-acts';
 import { KnownWays } from '../../src/presentation/known-ways';
 import { Village } from '../../src/world/village';
 import { WorldAssembler } from '../../src/world/world-assembler';
@@ -58,6 +59,15 @@ describe('the crypt under the village\'s church', () => {
     const way = KnownWays.way(t.campaign, 't__road', id => id === 't__v_crypt_vault');
     expect(way?.legs.map(leg => leg.to)).toEqual(
       ['t__v_green', 't__v_shrine', 't__v_crypt', 't__v_crypt_bones', 't__v_crypt_vault']);
+  });
+  // Two aims done in one place are one intention until one is taken up (OR-13284; the page's rows, test/village-pages):
+  // on the green "Resolve to look for your sister", gone into the vault, stood over "To the church of Arawn", led for
+  // the priest's word.
+  it('is one place for the priest\'s word and an errand of one\'s own to the same vault', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `Initially Assert knows(party, v_crypt_founder).
+      Objective sister when not been(party, v_crypt_vault) toward v_crypt_vault "Look for your sister in the vault.".`);
+    await t.play('To the green');
+    expect([...HeldActs.own(t.screen, 't__sister').aims].sort()).toEqual(['t__sister', 't__v_crypt_go']);
   });
   // A slab with a beast on it is not slipped past, however quiet the company (fills): the gold had gone by the beast.
   it('has nobody past its foe to the vault but over it', async () => {
