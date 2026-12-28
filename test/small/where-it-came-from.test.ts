@@ -72,6 +72,7 @@ const ways = `
   Topic come with tolman "Ask Tolman whether she would come along" when true once { Says "I would.".
     On discuss { Assert willing(tolman, actor). Assert toldMatter(tolman, actor). } }
   Topic towers with tolman "Ask Tolman about the towers" when true once { Says "Round.". }
+  Topic road with tolman "Ask Tolman about the road" when toldMatter(tolman, actor) once { Says "Long.". }
   Topic quarrel with tolman "Ask Tolman about the taxes" when toldMatter(garrick, actor) once { Says "High.". }
   Goal false.`;
 // What the page says a question rests on, as its row draws it.
@@ -139,6 +140,7 @@ describe('where what is known came from', () => {
       t.campaign.module.actions.find(a => a.id === `t__${id}`)!)?.said;
     await t.play('To the lane', 'To the taproom', 'Ask Tolman whether');
     expect([why('towers'), why('quarrel')]).toEqual(Array(2).fill('Tolman may tell you something'));
+    expect(why('road')).toBe('you have talked with Tolman');
     await t.play('Ask Garrick what the matter is');
     expect([why('towers'), why('quarrel')]).toEqual(['Tolman may tell you something', 'Garrick told you how things are']);
   });
