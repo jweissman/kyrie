@@ -9,6 +9,8 @@ interface Version { from: string; list: string; domain?: string; level: number }
 // A second list can teach the same spell at a different level. Inherit its actual delivery, including
 // the shapes assigned by the rules, and keep the two spellbooks and their slot costs separate.
 export class SpellVersions {
+  // The spell another list's version is made from; a spell that is no version is its own.
+  static from(id: string): string { return (versions as Record<string, Version>)[id]?.from ?? id; }
   static add(all: Record<string, Ability>, rules: RuleConstantsDomain) {
     // Classify the original before giving another list its own copy.
     for (const [descriptor, ids] of Object.entries(descriptors)) {

@@ -274,9 +274,9 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Time 1 minute.
     Description "Store one return journey for the company, replacing any earlier token.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
-      and canCast(caster, refuge) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
+      and canCast(caster, refuge_token) and settled(site) and not closed(site) and not lockedAgainstTravel(site)
       and not returnToken(caster, site).
-    Resolve petition(refuge, caster).
+    Resolve petition(refuge_token, caster).
     On success { Assert returnToken(caster, site). }
     Result "{caster} binds a token to {site}.".
   }

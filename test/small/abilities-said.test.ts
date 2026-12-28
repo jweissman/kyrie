@@ -30,7 +30,8 @@ describe('every catalog ability as an effect sentence', () => {
     // 866 including 21 new list entries and 36 overrides of Orsino spells.
     // Four SRD entries and the lesser step of a Gatekeeper.
     // Thirty-nine wizard titles and seven more shared with other lists.
-    expect(census.total).toBe(904);
+    // 1000 with the high wards, the symbols, the images, the shadow castings, the confinements and the planar bargains.
+    expect(census.total).toBe(1000);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

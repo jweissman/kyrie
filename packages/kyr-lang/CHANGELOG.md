@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.24.0: an effect may fall on a fallen foe (`target: 'dead enemy'`), last some rounds of a sustained casting and not others (`during`), and be won by an opposed check on a hit (`contest`).
 - 0.23.0: a spell group can share a pool of current hit points or include its caster. An area can act on entry.
 - 0.22.0: a typed `dismiss` effect sends a summoned enemy home.
 - 0.21.0: a generator may say of a person what they carry (`PersonPart`'s `Carries`), and the Kyr of a person's parts is written by the language (`PersonParts.kyr`); `SecondPerson.other` says of one by name what was written of "you", and `SecondPerson.third` a verb as it is said of them.

@@ -1,5 +1,5 @@
 {
- "version": "0.23.0",
+ "version": "0.24.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -114,7 +114,7 @@
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
   "Earned": "class { static act, static every, static grant, static has, static lenses, static now, static of, static perks, static surfaces }",
   "Earning": "interface { learning, level?, own?, perks? }",
-  "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
+  "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { id, over?, text, title, when }",
   "Endings": "class { static actions, static concluded, static lower, static over, static parse, static rank, static reached, static tail, static when }",
@@ -315,7 +315,7 @@
   "SymbolTable": "class { act, declarations, lookup, references, referencesTo, resolve, shadowing, static of, unresolved }",
   "SymbolWithin": "type { namespace: SymbolNamespace; name: string; } | { fact: number; }",
   "Takes": "interface { cost, duration?, minutes?, until?, watches }",
-  "Target": "type 'enemy' | 'ally' | 'self' | 'dead ally' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy' | 'random enemies' | 'creature' | 'it' | 'here'",
+  "Target": "type 'enemy' | 'ally' | 'self' | 'dead ally' | 'dead enemy' | 'enemies' | 'allies' | 'party' | 'all' | 'random enemy' | 'random enemies' | 'creature' | 'it' | 'here'",
   "TemplatedPredicates": "class { static of, static stand, static topic }",
   "Term": "type { ref: string; } | { number: number; } | { roll: string; }",
   "TextHash": "class { static of }",

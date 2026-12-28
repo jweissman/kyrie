@@ -7,12 +7,12 @@
     "animate_animal", "animate_dead", "control_undead"
   ],
   "binding": [
-    "trap_the_soul",
-    "imprisonment", "binding",
+    "imprisonment",
     "halt_undead",
     "entangle", "thorn_whip"
   ],
   "calling": [
+    "planar_gate",
     "lesser_planar_binding", "planar_binding", "greater_planar_binding",
     "summon_lich", "the_siege_door", "the_widows_bell"
   ],
@@ -20,10 +20,13 @@
     "apocalypse", "chaos_bolt", "chaos_storm", "chaotic_surge", "overwhelming_chaos"
   ],
   "charm": [
+    "symbol_of_persuasion",
     "charm", "charm_aura", "charm_monster", "charming_glance", "flirt",
     "lovebomb", "mass_charm"
   ],
   "compulsion": [
+    "symbol_of_stunning",
+    "binding",
     "antipathy", "sympathy",
     "symbol_of_sleep", "mind_fog", "suggestion", "mass_suggestion",
     "aid", "bless", "calm_emotions", "command", "confuse",
@@ -36,6 +39,7 @@
     "sleep", "sweet_whisper", "symbol_of_insanity", "touch_of_serenity"
   ],
   "creation": [
+    "heroes_feast",
     "acid_fog", "fog_cloud", "incendiary_cloud",
     "acid_arrow", "acid_splash", "armor", "blade_barrier", "cloudkill",
     "obscuring_mist", "obscuring_mist_divine"
@@ -46,6 +50,7 @@
     "hex", "pain", "scourge"
   ],
   "death": [
+    "symbol_of_death",
     "soul_bind",
     "circle_of_death", "undeath_to_death",
     "death_wave", "deathtouch", "destroy_undead", "destruction", "disrupt_undead",
@@ -55,18 +60,20 @@
     "turn_undead"
   ],
   "detection": [
+    "discern_location",
     "prying_eyes", "greater_prying_eyes", "arcane_sight", "greater_arcane_sight",
-    "scrying",
     "see_invisibility",
     "detect_secret_doors", "enlightenment", "mind_reading", "revelation", "second_sight",
     "true_sight"
   ],
   "dispelling": [
+    "banishment",
     "dismissal",
     "remove_curse", "mages_disjunction",
     "demorph", "dispel_magic", "disruption", "greater_dispel_magic", "magebane"
   ],
   "drain": [
+    "symbol_of_weakness",
     "enervation",
     "touch_of_fatigue", "ray_of_exhaustion",
     "cathexis", "dismal_ray", "energy_drain_spell", "heartrend", "horrid_wilting",
@@ -89,6 +96,7 @@
     "smite"
   ],
   "fear": [
+    "symbol_of_fear",
     "scare",
     "dirge", "fear_cone", "terror"
   ],
@@ -110,6 +118,7 @@
     "magic_missile"
   ],
   "foresight": [
+    "moment_of_prescience",
     "augury", "count_the_teeth", "foresight", "foretelling", "greater_augury",
     "minor_foretelling", "scent_of_iron", "the_readers_margin", "true_strike"
   ],
@@ -170,6 +179,7 @@
     "major_deflection", "major_reflection", "minor_deflection", "perfect_turning", "rampart_of_glass",
     "reflection", "spellcatchers_knot", "spellturning"
   ],
+  "scrying": ["scrying", "greater_scrying"],
   "shadow": [
     "shadow_conjuration", "greater_shadow_conjuration", "shades", "shadow_evocation", "greater_shadow_evocation", "project_image", "shadow_walk",
     "create_darkness", "darkbolt", "gloom", "knotted_shadow", "shadow_bind",
@@ -189,6 +199,8 @@
     "tempest"
   ],
   "summoning": [
+    "storm_of_vengeance",
+    "trap_the_soul",
     "hornet_swarm", "second_watch", "summon_elemental", "summon_elemental_arcane", "summon_greater_elemental",
     "summon_monster", "summon_monster_divine", "summon_monster_ii", "summon_monster_ii_divine", "summon_monster_iii",
     "summon_monster_iii_divine", "summon_monster_iv", "summon_monster_iv_divine", "summon_monster_ix", "summon_monster_ix_divine",
@@ -198,7 +210,7 @@
   ],
   "teleportation": [
     "astral_projection",
-    "refuge", "teleportation_circle", "teleport",
+    "refuge_token", "teleportation_circle", "teleport",
     "greater_teleport", "word_of_recall",
     "dimension_door", "maze", "plane_shift", "short_step"
   ],
@@ -207,6 +219,7 @@
     "haste", "quicksilver_soles", "slow", "the_stolen_minute", "time_stop"
   ],
   "transformation": [
+    "limited_wish", "wish", "miracle", "ethereal_jaunt", "etherealness",
     "statue",
     "baleful_polymorph", "polymorph_any_object",
     "animal_growth",
@@ -225,6 +238,8 @@
     "borrowed_pulse", "false_life", "major_false_life", "vital_boost"
   ],
   "warding": [
+    "spell_immunity", "greater_spell_immunity", "holy_aura", "unholy_aura", "shield_of_law", "cloak_of_chaos",
+    "dimensional_lock",
     "repulsion",
     "prismatic_wall", "prismatic_sphere", "mages_private_sanctum",
     "protection_from_arrows", "magic_circle_evil", "magic_circle_good", "magic_circle_law", "globe_of_invulnerability_lesser", "protection_from_spells",

@@ -1,4 +1,5 @@
 import { Wikilinks } from 'kyr-lang';
+import { SpellVersions } from '../canon/spell-versions';
 import type { Entry, Section } from './model';
 import type { Chapter, Where } from './encyclopedia';
 
@@ -177,9 +178,17 @@ export class EncyclopediaLinks {
     const family = unit.key ? EncyclopediaLinks.families[unit.key] : undefined;
     const of = family ? ids.filter(id => family.some(f => id.startsWith(f))) : ids;
     if (family && !of.length) { return null; }
-    // A perk or feat has the name of the technique it gives (Second Wind, a calling's and a perk's): the technique's.
-    const techniques = of.filter(id => id.startsWith('ability:')), gifts = of.filter(id => id.startsWith('trait:'));
-    const one = techniques.length === 1 && techniques.length + gifts.length === of.length ? techniques : of;
-    return one.length === 1 ? one[0]! : undefined;
+    // A perk or feat has the name of the technique it gives (Second Wind, a calling's and a perk's), a condition that
+    // of the spell that lays it (Slow): the technique's, the spell's.
+    const techniques = of.filter(id => id.startsWith('ability:'));
+    const gifts = of.filter(id => id.startsWith('trait:') || id.startsWith('condition:'));
+    const one = techniques.length && techniques.length + gifts.length === of.length ? techniques : of;
+    return one.length === 1 ? one[0]! : EncyclopediaLinks.sameSpell(one);
+  }
+  // One spell on more lists than one (dispel_magic, dispel_magic_divine) is one spell: the entry its versions are made
+  // from. Anything else of one name is not settled.
+  private static sameSpell(ids: string[]): string | undefined {
+    const from = new Set(ids.map(id => `ability:${SpellVersions.from(id.replace(/^ability:/, ''))}`));
+    return from.size === 1 ? [...from].find(id => ids.includes(id)) : undefined;
   }
 }

@@ -7,15 +7,17 @@ import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
-  // The short effect template cannot express a group limit, alternate harm or a conditional escape.
+  // Told whole on its row too: its targets are not the template's one word.
   static detailed(ability: ArenaAbility) {
     return Targeting.wounds(ability.effects) || !!Volley.burst(ability.effects, ability.area)
       || ability.effects.some(e => e.kind === 'dismiss' || e.rolledHitDice || e.targetHp);
   }
+  // The short effect template cannot express a group limit, alternate harm, a conditional escape or what seeing
+  // through a shadow leaves of it.
   static complex(ability: ArenaAbility): boolean {
     return !!Volley.burst(ability.effects, ability.area) || !!(ability.world && ability.spell)
       || (ability.effects[0]?.kind === 'enervate' && Targeting.wounds(ability.effects))
-      || !!ability.spell?.sustain || !!ability.spell?.zoneDuration
+      || !!ability.spell?.sustain || !!ability.spell?.zoneDuration || !!ability.spell?.shadow
       || ability.effects.some(e =>
         (e.kind === 'remove' && e.dispel && e.dispel !== true) || e.targetHitDice?.casterMinus !== undefined ||
         e.save?.lesserStatus || e.rolledHitDice ||

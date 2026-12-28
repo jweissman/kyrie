@@ -40,6 +40,9 @@ export class EncyclopediaEmblems {
     [/dominat|fascinat|taunt/i, 'charm'], [/enfeebl|sapped|weary/i, 'drain'],
     [/toxic|fever|infect/i, 'venom'], [/frozen/i, 'frost'], [/scald/i, 'fire'],
     [/maul|swing|blow|stab|coils|crushing/i, 'harm'],
+    // Shut away or outside the world: as a body held is; a meal shared, and what is known before it comes.
+    [/buried|stasis|sphere|cage|prison|soul.bound/i, 'move'], [/slumber/i, 'sleep'], [/immunity/i, 'ward'],
+    [/ethereal|double|prescient/i, 'sight'], [/feast/i, 'heal'], [/\brain\b/i, 'frost'],
     // What a body is, said of its kind (a creature's traits): its covering a ward, its stuff a made thing's.
     [/shell|scale|hide|plated/i, 'ward'], [/metal|wood|brittle|clay|bone/i, 'craft']];
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.

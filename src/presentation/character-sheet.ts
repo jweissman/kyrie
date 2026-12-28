@@ -324,6 +324,7 @@ export class CharacterSheets {
       ...m.spellPenetration ? [{ label: 'Against spell resistance', value: `${this.signed(m.spellPenetration)} on the throw` }] : [],
       ...m.criticalRangeIncrease ? [{ label: 'A telling blow', value: `on ${20 - m.criticalRangeIncrease} or more` }] : [],
       ...m.concealment ? [{ label: 'Hard to place', value: `${m.concealment} blows in a hundred go wide` }] : [],
+      ...m.invisible ? [{ label: 'Unseen', value: 'no foe who cannot see the invisible can single them out' }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   // A kind of harm and by how much: a tenth's proof and a third's had read alike (the staves' census, OR-10498).

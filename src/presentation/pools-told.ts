@@ -13,6 +13,12 @@ export class PoolsTold {
   private static readonly grows: [RegExp, string][] = [
     [/^(\d+) \+ floor\(#level \/ (\d+)\) \+ #shield$/, '$1 (1 more every $2 levels, and what a shield is worth)'],
     [/^min\((\d+), (\d+) \* #castingLevel\)$/, '$2 a caster level (to $1)']];
+  // A cap on the casting level, in words: one a level to so many, or one every so many.
+  static capped(formula: string): string {
+    return formula.replace(/floor\(cappedLevel\((\d+)\) \/ (\d+)\)/g, (_, most: string, by: string) =>
+      `1 per ${by} caster levels, to ${Math.floor(Number(most) / Number(by))}`)
+      .replace(/cappedLevel\((\d+)\)/g, '1 per caster level, to $1');
+  }
   private static grown(formula: string): string | undefined {
     const [way, words] = this.grows.find(([to]) => to.test(formula)) ?? [];
     return way && formula.replace(way, words!);

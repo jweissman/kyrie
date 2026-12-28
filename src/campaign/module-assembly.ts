@@ -314,8 +314,11 @@ export class ModuleAssembly {
       ? { ...r.when, left: { kind: 'and', left: r.when.left, right: came } } : { kind: 'and', left: r.when, right: came } });
   }
   private static references(module: Module, cast: SituationManifest['creatures']) {
+    // An author's own place or thing keeps its name where a spell has the same one (a flood refuge, a painted screen):
+    // the spell is then not one a companion is treated with there, as it is not declared below.
     if (module.relations.some(r => r.name === 'fieldUsable')) {
-      for (const ability of Content.abilities.filter(a => FieldUse.safe(a.id))) {
+      const named = new Set(module.entities.filter(e => e.type !== 'ability').map(e => e.id));
+      for (const ability of Content.abilities.filter(a => FieldUse.safe(a.id) && !named.has(a.id))) {
         module.initial.push({ kind: 'assert', call: ModuleWriter.call('fieldUsable', ability.id) });
       }
     }

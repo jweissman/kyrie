@@ -305,7 +305,7 @@ export class MechanicsText {
         : `takes ${Math.round(-r * 100)}% more ${type}`);
     }
     for (const [type, n] of Object.entries(m.resist ?? {})) { out.push(`−${n} ${type} per blow`); }
-    for (const type of m.immune ?? []) { out.push(`immune to ${type}`); }
+    for (const type of (m.immune ?? []).filter(t => (m.resistances?.[t] ?? 0) < 1)) { out.push(`immune to ${type}`); }
     if (m.noActions) { out.push('cannot act'); }
     if (m.noSpellcasting) { out.push('cannot cast spells'); }
     if (m.changeAllegiance) { out.push('fights for the other side'); }
@@ -359,9 +359,7 @@ export class MechanicsText {
     // A die every so many caster levels, to a cap (Vampiric Touch's roll(min(floor(#castingLevel / 2), 10), 6)).
     const every = amount.expression.match(this.every);
     if (every) { return `1d${every[3]} per ${every[1]} caster levels, to ${every[2]}d${every[3]}`; }
-    if (/cappedLevel/.test(amount.expression)) {
-      return amount.expression.replace(/cappedLevel\((\d+)\)/g, '1 per caster level, to $1');
-    }
+    if (/cappedLevel/.test(amount.expression)) { return PoolsTold.capped(amount.expression); }
     const thrown = this.thrown(amount.expression, actor);
     if (thrown) { return thrown; }
     // The SRD's difficulty (Cone of Cold's), where no caster is named: "15 + the casting score's modifier + half the

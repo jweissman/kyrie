@@ -330,7 +330,7 @@ describe('SRD durations and resolution grades', () => {
       'telekinetic_sphere', 'symbol_of_sleep', 'symbol_of_pain', 'mind_fog',
       'eyebite', 'suggestion', 'mass_suggestion', 'baleful_polymorph',
       'polymorph_any_object', 'mislead', 'project_image', 'persistent_image',
-      'permanent_image', 'enervation', 'dismissal', 'refuge',
+      'permanent_image', 'enervation', 'dismissal', 'refuge_token',
       'teleportation_circle', 'screen', 'mages_private_sanctum', 'scrying',
       'teleport', 'shadow_walk',
       'burning_hands', 'holy_aura', 'unholy_aura', 'shield_of_law', 'cloak_of_chaos', 'heroes_feast',

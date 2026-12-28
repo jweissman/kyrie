@@ -28,7 +28,8 @@ describe('Mage Armor, by the SRD\'s resolution', () => {
   it('is cast on the caster or a companion, never a foe, a first-level conjuration', () => {
     const b = battle(), armor = Content.abilities.find(a => a.id === 'armor')!;
     expect(b.legalCommands().filter(x => x.ability === 'armor').map(x => x.target).sort()).toEqual(['mage', 'warrior']);
-    expect(armor.spell).toEqual({ subschool: 'creation', tradition: 'arcane', level: 1, school: 'conjuration' });
+    expect(armor.spell).toEqual({ subschool: 'creation', tradition: 'arcane', level: 1, school: 'conjuration',
+      descriptors: ['force'] });
   });
   it('armours the unarmoured mage as a mail coat would, and adds nothing to the warrior\'s own; no hit points more', () => {
     const b = battle(), bare = ac(b, 'mage'), mailed = ac(b, 'warrior');

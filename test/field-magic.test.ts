@@ -49,7 +49,7 @@ describe('arcane passages and privacy', () => {
   });
   it('pays on inscription and returns through a single-use token without draining the circle', async () => {
     const t = await road(false, 1, 17);
-    await prepare(t, 'refuge');
+    await prepare(t, 'refuge_token');
     await press(t, 'bind_refuge(');
     await prepare(t, 'teleportation_circle');
     await press(t, 'draw_circle(');
