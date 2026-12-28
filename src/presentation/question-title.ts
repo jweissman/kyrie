@@ -25,6 +25,9 @@ export class QuestionTitle {
   // ("Ask Eogan what is out in the country round", or "Ask what…" as it stands under the talk).
   static of(full: string, talk: string | undefined, question: string): string {
     const nobody = this.unnamed(full, question);
+    // Something told to somebody not yet met, too long for a row after their talk, is told within it: "Talk to Absalom
+    // Gosse — tell Gosse you will take service with his company for the season" had been one row (OR-12906).
+    if (talk && full !== question && full.length > this.room && /^Tell /.test(question)) { return talk; }
     if ((full.length <= this.room && !nobody) || !/^Ask /.test(question)) { return full; }
     const who = talk && /^Talk to (.+)$/.exec(talk)?.[1];
     if (!who) { return full; }

@@ -4,7 +4,8 @@
 // least a few pleasant activities available in every generated town" (the Pleasant Activities List, doc/design/pleasant.md (archived: docs-prune-2026-12-28);
 // Fun Fridays, doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)). Each is one group, anchored only to the green, which every settlement has:
 // an invitation (the thing as first seen), two or three steps (its Changes), and an aftermath on coming back (a rule
-// noting the company has gone, and what the green shows after). {s} is the settlement's id, {town} its name. The
+// noting the company has gone, and what the green shows after). Left half done, it goes back to how it was first seen
+// (its _let rule): come back to, a step's own line had been told as if it were done again (OR-12905). {s} is the settlement's id, {town} its name. The
 // first town's own pump, fiddle and cards (neighbours.kyrt) are kept as they are; these are their kin elsewhere.
 --- pump
   // Repairing things (#217), working on machines (#38): the pump on the green, mended with a woman who knows how.
@@ -19,6 +20,7 @@
   }
   Relation {s}_pl_pump_left(group) private.
   Rule {s}_pl_pump_gone when state({s}_pl_pump, drawing) and not at(party, {s}_green) and not {s}_pl_pump_left(party) { Assert {s}_pl_pump_left(party). }
+  Rule {s}_pl_pump_let when not state({s}_pl_pump, stiff) and not state({s}_pl_pump, drawing) and not at(party, {s}_green) { Assert state({s}_pl_pump, stiff). }
   Observe {s}_pl_pump_after at {s}_green when {s}_pl_pump_left(party) "A girl fills a bucket at the pump. It draws clear, first time.".
 --- fiddle
   // Playing a musical instrument (#65): an old man's fiddle, lent on the green.
@@ -33,6 +35,7 @@
   }
   Relation {s}_pl_fiddle_left(group) private.
   Rule {s}_pl_fiddle_gone when state({s}_pl_fiddle, played) and not at(party, {s}_green) and not {s}_pl_fiddle_left(party) { Assert {s}_pl_fiddle_left(party). }
+  Rule {s}_pl_fiddle_let when not state({s}_pl_fiddle, offered) and not state({s}_pl_fiddle, played) and not at(party, {s}_green) { Assert state({s}_pl_fiddle, offered). }
   Observe {s}_pl_fiddle_after at {s}_green when {s}_pl_fiddle_left(party) "On the bench by the well the old man is humming your tune, sharp note and all.".
 --- cards
   // Playing cards (#40): a hand on a doorstep with an old woman who cheats.
@@ -47,6 +50,7 @@
   }
   Relation {s}_pl_cards_left(group) private.
   Rule {s}_pl_cards_gone when state({s}_pl_cards, won) and not at(party, {s}_green) and not {s}_pl_cards_left(party) { Assert {s}_pl_cards_left(party). }
+  Rule {s}_pl_cards_let when not state({s}_pl_cards, patience) and not state({s}_pl_cards, won) and not at(party, {s}_green) { Assert state({s}_pl_cards, patience). }
   Observe {s}_pl_cards_after at {s}_green when {s}_pl_cards_left(party) "On the doorstep the old woman lays out patience. A second hand lies dealt, face down, for you.".
 --- skittles
   // Playing lawn sports (#141): skittles in the grass with the men of the place.
@@ -61,6 +65,7 @@
   }
   Relation {s}_pl_skittles_left(group) private.
   Rule {s}_pl_skittles_gone when state({s}_pl_skittles, felled) and not at(party, {s}_green) and not {s}_pl_skittles_left(party) { Assert {s}_pl_skittles_left(party). }
+  Rule {s}_pl_skittles_let when not state({s}_pl_skittles, set) and not state({s}_pl_skittles, felled) and not at(party, {s}_green) { Assert state({s}_pl_skittles, set). }
   Observe {s}_pl_skittles_after at {s}_green when {s}_pl_skittles_left(party) "Your mark is chalked on the skittles board now. One of the men raises a hand.".
 --- dog
   // Playing with pets (#264), being with animals (#52): sitting with an old dog by the wall. What the sky is doing is the
@@ -74,6 +79,7 @@
   }
   Relation {s}_pl_dog_left(group) private.
   Rule {s}_pl_dog_gone when state({s}_pl_dog, asleep) and not at(party, {s}_green) and not {s}_pl_dog_left(party) { Assert {s}_pl_dog_left(party). }
+  Rule {s}_pl_dog_let when not state({s}_pl_dog, lying) and not state({s}_pl_dog, asleep) and not at(party, {s}_green) { Assert state({s}_pl_dog, lying). }
   Observe {s}_pl_dog_after at {s}_green when {s}_pl_dog_left(party) "The old dog by the wall lifts its head when it sees you, and thumps its tail twice.".
 --- hens
   // Being with animals (#52): the hens on the green, fed by hand.
@@ -86,6 +92,7 @@
   }
   Relation {s}_pl_hens_left(group) private.
   Rule {s}_pl_hens_gone when state({s}_pl_hens, tame) and not at(party, {s}_green) and not {s}_pl_hens_left(party) { Assert {s}_pl_hens_left(party). }
+  Rule {s}_pl_hens_let when not state({s}_pl_hens, scratching) and not state({s}_pl_hens, tame) and not at(party, {s}_green) { Assert state({s}_pl_hens, scratching). }
   Observe {s}_pl_hens_after at {s}_green when {s}_pl_hens_left(party) "The brown hen comes across to you at a trot, and looks at your hands.".
 --- tag
   // Doing things with children (#240): a game of tag on the green.
@@ -98,6 +105,7 @@
   }
   Relation {s}_pl_tag_left(group) private.
   Rule {s}_pl_tag_gone when state({s}_pl_tag, caught) and not at(party, {s}_green) and not {s}_pl_tag_left(party) { Assert {s}_pl_tag_left(party). }
+  Rule {s}_pl_tag_let when not state({s}_pl_tag, playing) and not state({s}_pl_tag, caught) and not at(party, {s}_green) { Assert state({s}_pl_tag, playing). }
   Observe {s}_pl_tag_after at {s}_green when {s}_pl_tag_left(party) "A child runs past, taps your arm, and runs off laughing. 'You're it!'".
 --- gossip
   // Having a lively talk (#105), being with friends (#72): an hour on the bench with the women of the place.
@@ -110,6 +118,7 @@
   }
   Relation {s}_pl_bench_left(group) private.
   Rule {s}_pl_bench_gone when state({s}_pl_bench, heard) and not at(party, {s}_green) and not {s}_pl_bench_left(party) { Assert {s}_pl_bench_left(party). }
+  Rule {s}_pl_bench_let when not state({s}_pl_bench, full) and not state({s}_pl_bench, heard) and not at(party, {s}_green) { Assert state({s}_pl_bench, full). }
   Observe {s}_pl_bench_after at {s}_green when {s}_pl_bench_left(party) "On the bench by the well the two women shift along to make room for you.".
 --- kite
   // Doing things with children (#240), being outdoors (#3): a kite that will not go up.
@@ -122,6 +131,7 @@
   }
   Relation {s}_pl_kite_left(group) private.
   Rule {s}_pl_kite_gone when state({s}_pl_kite, flying) and not at(party, {s}_green) and not {s}_pl_kite_left(party) { Assert {s}_pl_kite_left(party). }
+  Rule {s}_pl_kite_let when not state({s}_pl_kite, grounded) and not state({s}_pl_kite, flying) and not at(party, {s}_green) { Assert state({s}_pl_kite, grounded). }
   Observe {s}_pl_kite_after at {s}_green when {s}_pl_kite_left(party) "High over the roofs a paper kite hangs on the wind. Somewhere below it a boy is holding on.".
 --- needle
   // Helping someone (#151): an old man who cannot thread his needle.
@@ -134,6 +144,7 @@
   }
   Relation {s}_pl_needle_left(group) private.
   Rule {s}_pl_needle_gone when state({s}_pl_needle, mended) and not at(party, {s}_green) and not {s}_pl_needle_left(party) { Assert {s}_pl_needle_left(party). }
+  Rule {s}_pl_needle_let when not state({s}_pl_needle, squinting) and not state({s}_pl_needle, mended) and not at(party, {s}_green) { Assert state({s}_pl_needle, squinting). }
   Observe {s}_pl_needle_after at {s}_green when {s}_pl_needle_left(party) "The old man on his doorstep holds up a needle as you pass. It is threaded already.".
 --- puppies
   // Being with animals (#52): a box of puppies.
@@ -146,6 +157,7 @@
   }
   Relation {s}_pl_puppies_left(group) private.
   Rule {s}_pl_puppies_gone when state({s}_pl_puppies, asleep) and not at(party, {s}_green) and not {s}_pl_puppies_left(party) { Assert {s}_pl_puppies_left(party). }
+  Rule {s}_pl_puppies_let when not state({s}_pl_puppies, boxed) and not state({s}_pl_puppies, asleep) and not at(party, {s}_green) { Assert state({s}_pl_puppies, boxed). }
   Observe {s}_pl_puppies_after at {s}_green when {s}_pl_puppies_left(party) "One puppy in the box by the door stops climbing when it sees you.".
 --- hopscotch
   // Playing games (#129): a hopscotch chalked on the stones.
@@ -158,6 +170,7 @@
   }
   Relation {s}_pl_hop_left(group) private.
   Rule {s}_pl_hop_gone when state({s}_pl_hop, won) and not at(party, {s}_green) and not {s}_pl_hop_left(party) { Assert {s}_pl_hop_left(party). }
+  Rule {s}_pl_hop_let when not state({s}_pl_hop, chalked) and not state({s}_pl_hop, won) and not at(party, {s}_green) { Assert state({s}_pl_hop, chalked). }
   Observe {s}_pl_hop_after at {s}_green when {s}_pl_hop_left(party) "The hopscotch is chalked longer now. It goes up to twelve.".
 --- riddles
   // Solving riddles (#244): an old woman who asks one of everyone. Stopped for, the riddle is an engagement
@@ -209,6 +222,7 @@
   }
   Relation {s}_pl_garland_left(group) private.
   Rule {s}_pl_garland_gone when state({s}_pl_garland, hung) and not at(party, {s}_green) and not {s}_pl_garland_left(party) { Assert {s}_pl_garland_left(party). }
+  Rule {s}_pl_garland_let when not state({s}_pl_garland, loose) and not state({s}_pl_garland, hung) and not at(party, {s}_green) { Assert state({s}_pl_garland, loose). }
   Observe {s}_pl_garland_after at {s}_green when {s}_pl_garland_left(party) "Your garland hangs on a door, wilting a little. Nobody has taken it down.".
 --- washing
   // Singing (#82), working with others (#164): a washing song at the trough.
@@ -221,6 +235,7 @@
   }
   Relation {s}_pl_washing_left(group) private.
   Rule {s}_pl_washing_gone when state({s}_pl_washing, sung) and not at(party, {s}_green) and not {s}_pl_washing_left(party) { Assert {s}_pl_washing_left(party). }
+  Rule {s}_pl_washing_let when not state({s}_pl_washing, scrubbing) and not state({s}_pl_washing, sung) and not at(party, {s}_green) { Assert state({s}_pl_washing, scrubbing). }
   Observe {s}_pl_washing_after at {s}_green when {s}_pl_washing_left(party) "At the trough a woman hums your way of the chorus, and stops when she sees you.".
 --- conkers
   // Playing games (#129): conkers, with a boy who has never lost.
@@ -233,6 +248,7 @@
   }
   Relation {s}_pl_conkers_left(group) private.
   Rule {s}_pl_conkers_gone when state({s}_pl_conkers, struck) and not at(party, {s}_green) and not {s}_pl_conkers_left(party) { Assert {s}_pl_conkers_left(party). }
+  Rule {s}_pl_conkers_let when not state({s}_pl_conkers, swinging) and not state({s}_pl_conkers, struck) and not at(party, {s}_green) { Assert state({s}_pl_conkers, swinging). }
   Observe {s}_pl_conkers_after at {s}_green when {s}_pl_conkers_left(party) "The boy with the conkers has a new one. He holds it up as you pass: this one has never lost either.".
 --- ws_waterside
   // The waterside's own, written apart from the green's draw (groups ws_*, not in RegionPleasures' pool) for every
