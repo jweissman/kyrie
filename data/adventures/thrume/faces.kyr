@@ -31,5 +31,5 @@ Module thrume "Thrume" {
     Result "You are lifted, one at a time, by the belt, and set down in a wooden hall that smells of resin, and put to bed on a pillow stuffed with sheepswool. Wenna sits over you like a roof. 'You are the guests,' she says. 'You have to be quiet and not be eaten. Grandfather is the thane and he sits in the chair and cries.' A pause. 'Not really. He pretends he is looking at the ceiling.' She counts you off on one finger the size of a loaf, singing under her breath, and gets it wrong, and begins again: 'Hollin, Orrab, Gur-and-Gwen, Bellow walks and will not stop, Marl lies down and Thrume lies last: count it, count it, count it fast.' The Rememberer, at the pillar, says without turning, in a voice like wind in a flue: 'Wenna. Put them down.' You are put down. Wenna is not sorry. 'Come back tomorrow,' she says. 'You can be the dragon.'".
   }
   Relation skarnAsked(group).
-  Objective settle_wage when knows(party, gods_wage) and not paidSettled(paid) and not paidLaid(paid) "The Paid stand at the pay-window in the Delving, waiting for a wage that was never handed over.".
+  Objective settle_wage when knows(party, gods_wage) until paidSettled(paid) or paidLaid(paid) "The Paid stand at the pay-window in the Delving, waiting for a wage that was never handed over.".
 }

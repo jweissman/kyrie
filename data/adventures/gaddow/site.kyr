@@ -205,7 +205,7 @@ Module gaddow "The Orchard on the Water" {
   Objective open_pond when firstWater() and ducksMoved(party) and not state(pocket_duchess, raised) toward pond "The ducks are off the Duchess's pocket. Raise the hatch.".
   Objective take_up when free() and water(cut) >= 3 and not orchardHead(party) toward duchess "There are three lockfuls in the cut. Take the Mrs Applewhite up to the head basin.".
   Objective ask_hands when handsNext() and not reeveHands(party) toward head "Without Edda Poll's plan the pockets stay shut. Ask in Upper Gaddow for hands to carry the shells up.".
-  Objective to_carry when aground() and reeveHands(party) and not nightOver() and not handCarried(party) toward duchess "The Wassail Society comes down to the bottom lock with barrows at five on Wassail Night. Be there to load them.".
+  Objective to_carry when aground() and reeveHands(party) and not nightOver() until handCarried(party) toward duchess "The Wassail Society comes down to the bottom lock with barrows at five on Wassail Night. Be there to load them.".
   Objective ask_low when lateNow() and not lowAgreed(party) toward perdita "The boat will not be up by midnight. Ask Perdita Quinnell whether the Orchard could go off where it lies.".
   Objective board_out when free() and boardReady() and not knows(party, perdita_sight) toward perdita "It is ten o'clock. Tell Perdita Quinnell so.".
   Objective light_trunk when free() and lightable() and not trunkLit(party) toward perdita "The Orchard goes up at ten on Wassail Night. Be with Perdita Quinnell when it does.".

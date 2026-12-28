@@ -172,8 +172,8 @@ Module halcyon "Tethys: The Ship That Answered" {
   // with its way shut by the clamp, and nothing led to lifting it.
   Objective clamped when not knows(party, okafor_timers) and not asked(party) until not state(shuttle, clamped) toward malvane "Get Malvane's clamp off your shuttle's hatch.".
   Objective word when state(shuttle, clamped) and not knows(party, okafor_timers) and asked(party) toward ops "Ask Chief Okafor, in operations, about the Gloriana.".
-  Objective bargain when state(shuttle, clamped) and knows(party, okafor_timers) toward malvane "Tell Malvane what Okafor told you.".
-  Objective outpost when knows(party, outpost_dark) and not state(shuttle, clamped) and not knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".
+  Objective bargain when knows(party, okafor_timers) until not state(shuttle, clamped) toward malvane "Tell Malvane what Okafor told you.".
+  Objective outpost when knows(party, outpost_dark) and not state(shuttle, clamped) until knows(party, relay_found) toward lab "Find out why the survey outpost on Tethys IV went silent.".
   Objective report when knows(party, relay_found) and not reported(party) toward ops "Tell Okafor, in operations, who is making the Gloriana talk.".
   Observe lab_dark at lab when not powered(lab) "The lab is dark but for the red standby light on the core, and frost on the inside of the glass.".
   // The log teaches what it says, however the core was woken: the three acts had each asserted both facts (OR-11271).

@@ -56,8 +56,8 @@ Module corrow "Let One Remember" {
   // What the company can see it is up against.
   Objective drift_seen when knows(party, arrived) and not crashed(hightown) and not lost(hightown) and not bitten(hightown) and not grounded(hightown) toward party "Hightown is drifting north on every gale, toward the lake it was lifted out of, and midwinter is coming.".
   Objective ask_number when knows(party, jobs_known) and filing(ruth) and not knows(party, cut_limit) "The runners are filing another link off the tail. Nobody has asked the Registry how many can go.".
-  Objective tell_ruth when knows(party, cut_limit) and filing(ruth) "Ruth Teake believes there are twenty links to spare. There are not.".
-  Objective tell_aron when knows(party, method_known) and not roster(aron) and not crashed(hightown) and not grounded(hightown) "The engineers of the Concord Warden's office wrote how to bring the mountain down: let one remember at a time. Aron Fennimore, in Hightown, does not know it.".
+  Objective tell_ruth when knows(party, cut_limit) until not filing(ruth) "Ruth Teake believes there are twenty links to spare. There are not.".
+  Objective tell_aron when knows(party, method_known) and not crashed(hightown) and not grounded(hightown) until roster(aron) "The engineers of the Concord Warden's office wrote how to bring the mountain down: let one remember at a time. Aron Fennimore, in Hightown, does not know it.".
   Objective rim_now when gathering(grounders) "The Grounders are gathering on Hightown's rim to tell everyone to look down.".
   // How it stands, told once, wherever the company is.
   Entity ending_told: fact "How it stood at midwinter.".

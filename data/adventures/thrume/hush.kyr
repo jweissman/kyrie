@@ -47,5 +47,5 @@ Module thrume "Thrume" {
   Kind abbess_eye "the Abbess's Eye, a closed lid of warm red stone the size of a shield" is treasure worth 0 weighing 3.
   Item the_eye "the Abbess's Eye" is abbess_eye in pedestal owned by abbess.
   Objective free_col when knows(party, col_gone) and knows(party, hush_named) and not freed(col) "Col Dunmore is in Hush.".
-  Objective take_eye when knows(party, mouth_known) and inside(the_eye, pedestal) "The Abbess keeps the Eye; the Heart-Tomb's door needs it.".
+  Objective take_eye when knows(party, mouth_known) until not inside(the_eye, pedestal) "The Abbess keeps the Eye; the Heart-Tomb's door needs it.".
 }
