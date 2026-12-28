@@ -4,12 +4,15 @@ import type { ItemCatalog } from '../item-catalog';
 // Where something met in play is in the encyclopedia (M19-147: nothing in play led to it): a creature by its base kind
 // (a great rat is a rat), by the id of its entry and the name of its kind to search by where it has none of its own.
 export class EncyclopediaEntry {
-  // And what it looks like, as its kind varies (see Bestiary.creature), for whoever says it.
-  static creature(catalog: ItemCatalog, raceId: string): { id: string; name: string; looks?: string } | undefined {
+  // And what it looks like, as its kind and it itself vary (see Bestiary.creature), for whoever says it: a church cat
+  // out of its grave had been told as "A lean tabby cat on a wall-top" (OR-13290).
+  static creature(catalog: ItemCatalog, raceId: string, varied: readonly string[] = [])
+    : { id: string; name: string; looks?: string } | undefined {
     if (!catalog.isSpecies(raceId)) { return undefined; }
     const base = this.catalogued(catalog, Bestiary.resolve(raceId).split('/')[0]!),
-      kind = catalog.creature(raceId);
-    return { id: `species-${base.replace(/_/g, '-')}`, name: kind.name, ...kind.looks ? { looks: kind.looks } : {} };
+      kind = catalog.creature(raceId), as = [raceId, ...varied].join('/');
+    const { looks } = varied.length && catalog.isSpecies(as) ? catalog.creature(as) : kind;
+    return { id: `species-${base.replace(/_/g, '-')}`, name: kind.name, ...looks ? { looks } : {} };
   }
   // A module's own kind (Species manticore_kind "a manticore" like chimera) has no entry of its own, the book being
   // written from the catalogs alone: it is found under the kind it is like, up the variantOf chain, as its portrait

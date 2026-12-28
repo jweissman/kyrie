@@ -24,4 +24,11 @@ describe('a species written like another', () => {
     const t = await Tiny.start(gallery(''), { horizon: ['inhabitants'] });
     expect(t.screen.people.find(p => p.id === 't__tender')!.entry?.looks).toMatch(/^A brown rat of the barns/);
   });
+  // A church cat out of its grave had been told of as "A lean tabby cat on a wall-top" (OR-13290).
+  it('looks dead first, where it is the dead of its kind', async () => {
+    const t = await Tiny.start(gallery('').replace('Species engine_kind. Numbers', 'Species cat. Variant zombie. Numbers'),
+      { horizon: ['inhabitants'] });
+    const { looks } = t.screen.people.find(p => p.id === 't__tender')!.entry!;
+    expect(looks).toStartWith('Dead flesh walking');
+  });
 });

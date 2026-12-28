@@ -29,6 +29,9 @@
   Passage {t}_crypt_arch "the low arch into the bone-house" is path between {t}_crypt and {t}_crypt_bones.
   Passage {t}_crypt_slab "the cracked slab before the founder's vault" is path between {t}_crypt_bones and {t}_crypt_vault.
   Passage {t}_crypt_breach "the hole broken in the vault's far wall" is path between {t}_crypt_vault and {w} taking 5 minutes.
+  // Whoever is among the bones holds the slab, and nobody goes by them to the vault while they stand; one come up from the
+  // deep, on its other side, is let by (data/generation/deep/rooms.kyrt, holder).
+  Initially Assert barsFrom({t}_crypt_foe, {t}_crypt_bones). Initially Assert fills({t}_crypt_foe, {t}_crypt_slab).
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
@@ -42,7 +45,12 @@
   Entity {t}_crypt_way: fact "A trapdoor in the floor of the church at {town} goes down to its crypt.".
   Initially Assert established({t}_crypt_founder). Initially Assert established({t}_crypt_way).
   Initially Assert leadsTo({t}_crypt_founder, {t}_crypt_vault). Initially Assert leadsTo({t}_crypt_way, {t}_crypt).
-  Initially Assert leadsVia({t}_crypt_way, {t}_crypt_stair).
+  Initially Assert leadsVia({t}_crypt_way, {t}_shrine_door). Initially Assert leadsVia({t}_crypt_way, {t}_crypt_stair).
+  // And through its rooms, as anyone there says: a life come for the vault, or for what is past it, is led on from the
+  // church. A lost sister's had been told in the church that the place was still to be explored.
+  Initially Assert leadsVia({t}_crypt_founder, {t}_crypt_arch). Initially Assert leadsVia({t}_crypt_founder, {t}_crypt_slab).
+  Initially Assert leadsVia({t}_crypt_through, {t}_crypt_arch). Initially Assert leadsVia({t}_crypt_through, {t}_crypt_slab).
+  Initially Assert leadsVia({t}_crypt_through, {t}_crypt_breach).
   Milestone {t}_crypt_reached "found the founder's vault under the church" worth 25 when been(party, {t}_crypt_vault).
   // The first thing a new life is told in {town}, unasked, by whoever keeps the church: from its door to a company on the
   // green, or to its face inside. It is a trouble brought up (bringsUp: data/rules/bonds.kyr), so that the page offers it
@@ -55,47 +63,71 @@
   Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
-  Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys whatever is found.".
+  Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
   Objective {t}_crypt_on when knows(party, {t}_crypt_through) and not {t}_crypt_silver() and not been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
 --- foe rat
 >> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
   Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
-    Role "a grey rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "a rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The rat lies across the founder's slab.".
+    Warns "The rat sits up on a heap of skulls and shows you its teeth.".
+    Comes "The rat comes down off the skulls at you.".
   }
 --- foe cat
 >> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
   Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
-    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The cat sits on the founder's slab.".
+    Warns "The cat gets up, one end at a time, and arches its back at you.".
+    Comes "The cat comes for you. Its tail stays behind.".
   }
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
   Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
-    Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The web is strung across the founder's slab.".
+    Warns "The web shakes. The spider has come to the middle of it.".
+    Comes "The spider drops off its web at you.".
   }
 --- foe centipede
 >> heard There are feet under my floor at prayers. A great many, and all in step.
   Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
-    Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The centipede lies in coils on the founder's slab.".
+    Warns "Skulls rattle, one after another, as the centipede comes up through them.".
+    Comes "The centipede runs at you, every foot in step.".
   }
 --- foe badger
 >> heard Something has dug its way into my crypt, and it snores all through the sermon.
   Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
-    Role "an old badger, bedded down in somebody's ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "an old badger, bedded down in a heap of ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The badger's bed is against the founder's slab.".
+    Warns "The snoring stops.".
+    Comes "The badger comes out of its bed at you, low and quick.".
   }
 --- foe adder
 >> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
   Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
-    Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The adder lies along the founder's slab.".
+    Warns "The adder lifts its head out of the skull and hisses.".
+    Comes "The adder strikes at you.".
   }
 --- foe beetle
 >> heard A red light goes round my crypt after dark, and nobody is carrying it.
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
-    Role "a black beetle the size of a cat, with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "a beetle with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The beetle stands on the founder's slab.".
+    Warns "Two red lamps turn round and look at you. There is a beetle behind them.".
+    Comes "The red lamps come at you across the floor.".
   }
 --- foe owl
->> heard Something white came up my crypt steps at me without a sound, and took the candle.
+>> heard Something flew up my crypt steps at me without a sound, and took the candle.
   Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
-    Role "a white owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+    Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The owl sits over the founder's slab.".
+    Warns "The owl turns its head all the way round to look at you.".
+    Comes "The owl comes off its nest at you without a sound.".
   }
 --- prize cloak
   Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.

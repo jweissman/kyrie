@@ -24,13 +24,13 @@ describe('the reference game\'s start', () => {
     const loaded = await Origins.load(base);
     const offered = Origins.choices(loaded, region, placements, CanonVocabulary.context());
     expect(offered.map(o => o.id).sort()).toEqual(['debt', 'lost', 'map', 'order', 'wager', 'wanderer']);
-    // Every reason a life has leads under the stones: the map's cross, the sister, the old writing, the debt's pay.
-    // By the deep place's name under the woods, the old dead or the old workings as it is (OR-1940); the sister, by the
-    // name of the deep's second door, which she went in by (OR-11565).
-    for (const o of offered.filter(x => ['map', 'order', 'wager'].includes(x.id))) {
-      expect([o.id, /under the beeches|the fallen stones/.test(o.choice)]).toEqual([o.id, true]);
+    // Every reason a life has leads under the village's church, the first way down (DR-510, OR-13290): the map's
+    // cross, the sister and the wager to the founder's vault; the old writing, by the deep place's name past the vault,
+    // the old dead or the old workings as it is (OR-1940).
+    for (const o of offered.filter(x => ['map', 'lost', 'wager'].includes(x.id))) {
+      expect([o.id, o.choice.includes("the founder's vault")]).toEqual([o.id, true]);
     }
-    expect(offered.find(o => o.id === 'lost')!.choice).toContain(RegionUndertown.purpose(region)!.woods!.top);
+    expect(offered.find(o => o.id === 'order')!.choice).toContain(RegionUndertown.called(region, town));
     const t = town.id, text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     // Its keeper counts off none of the country's old places, nor tells of the countries beyond.
     expect(text).not.toContain(`Topic ${t}_country_asked `);
