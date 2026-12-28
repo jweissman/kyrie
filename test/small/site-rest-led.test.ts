@@ -160,7 +160,7 @@ describe('the rest of a site', () => {
       await t.perform(`go(region__${s})`);
       read.push([t.gold.map(a => a.label), t.glance.continuance?.said]);
     }
-    const first = 'beyond the company as it is; more hands, or more seasoning, first.';
+    const first = 'beyond you as you are; more hands, or more seasoning, first.';
     const from = `Your aim waits: The wolf hollow: the wolf of the hollow is there, and ${first}`;
     const more = 'There is more of the old woods to be seen first.';
     expect(read).toEqual([[['To the wolf hollow'], undefined],
@@ -176,7 +176,7 @@ describe('the rest of a site', () => {
       await t.perform(`go(region__${s})`);
       read.push([t.glance.lead?.next, t.gold.map(a => a.label), t.glance.continuance?.said]);
     }
-    const left = 'What is left of the old woods lies past more than the company can take as it stands: more hands, or more '
+    const left = 'What is left of the old woods lies past more than you can take as you stand: more hands, or more '
       + 'seasoning, first.';
     expect(read).toEqual([[['region__ride'], ['To the old ride'],
       'Nothing here is known to hold what your aim waits on: the old woods are still to be explored.'],
@@ -209,7 +209,7 @@ describe('a site no company like this one has business in', () => {
     const first = 'more hands, or more seasoning, first. Look for either at Holm.';
     expect(read).toEqual([['t__rise', ['Into the king\'s howe'], undefined],
       ['t__court', ['Out to the heather rise'],
-        `What is left of the king's howe lies past more than the company can take as it stands: ${first}`],
-      ['t__rise', ['Enter Holm'], `What is left of the king's howe lies past more than the company can take as it stands: ${first}`]]);
+        `What is left of the king's howe lies past more than you can take as you stand: ${first}`],
+      ['t__rise', ['Enter Holm'], `What is left of the king's howe lies past more than you can take as you stand: ${first}`]]);
   });
 });

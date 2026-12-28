@@ -107,7 +107,7 @@ describe('an aim set aside because it waited', () => {
     const t = await waiting();
     await t.play('Ring the smith\'s bell over them');
     expect(gold(t)).toEqual([again]);
-    expect(t.glance.continuance?.said).toBe('The hall of bones is open to the company as it is: the barrow can be tried again.');
+    expect(t.glance.continuance?.said).toBe('The hall of bones is open to you as you are: the barrow can be tried again.');
   }, 30000);
   // OR-12489: shut in the Lull's dark, s0's warrior was led to take up a barrow a country off, and told, once he had,
   // that there was no way there from here.

@@ -181,7 +181,7 @@ describe('World › One thread of gold to the help', () => {
     const deep: string[] = [], job = f.screen.aims!.find(a => a.followed)!.places![0]!;
     const waits = () => { const at = f.leaf.glance?.continuance; return at && 'said' in at && at.need ? at.said : undefined; };
     expect(job).toMatch(/^region__s1_ud_haulage_/);
-    for (let acts = 0; acts < 30 && f.screen.place.id !== job && !/more than the company can take/.test(waits() ?? ''); acts++) {
+    for (let acts = 0; acts < 30 && f.screen.place.id !== job && !/more than (the company|you) can take/.test(waits() ?? ''); acts++) {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
         ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command);

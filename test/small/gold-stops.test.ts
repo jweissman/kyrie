@@ -168,7 +168,7 @@ describe('an aim that has come to a stop', () => {
       expect(led()).toEqual([]);
     }
     expect(t.glance.continuance?.said)
-      .toMatch(/^What is left of Tallow Deep lies past more than the company can take as it stands/);
+      .toMatch(/^What is left of Tallow Deep lies past more than you can take as you stand/);
   });
   it('is not led back to for a place in it that no known way comes to, by a walk or a journey', async () => {
     const t = (await Tiny.start(bridge, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');

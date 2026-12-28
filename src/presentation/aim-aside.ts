@@ -20,7 +20,8 @@ import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
-import { AimWaits } from './aim-waits'; import { CompanySenses } from './company-senses';
+import { AimWaits } from './aim-waits'; import { CompanySaid } from './company-said';
+import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { SupplySought } from './supply-sought'; import { WaysRound } from './ways-round';
@@ -226,8 +227,7 @@ export class AimAside {
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
     if (on) {
-      const first = AimGrown.first(CompanyLodging.earned(campaign));
-      return SiteRest.held(CompanySenses.label(campaign, on), first);
+      return SiteRest.held(CompanySenses.label(campaign, on), this.wanted(campaign));
     }
     const name = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site')?.name ?? 'this place', are = Counted.several(name) ? 'are' : 'is';
@@ -333,7 +333,10 @@ export class AimAside {
     if (!site || !SiteRest.dreaded({ campaign }, stand.here, site)) { return undefined; }
     // Never said as "nothing more is open", which is untrue beside a way open from here into a room of it not yet been
     // to (OR-10211; impatient-presser-v3-2, P33/P45).
-    return SiteRest.past(CompanySenses.label(campaign, site), AimGrown.first(CompanyLodging.earned(campaign)));
+    return SiteRest.past(CompanySenses.label(campaign, site), this.wanted(campaign));
+  }
+  private static wanted(campaign: CampaignView): { first: string; alone: boolean } {
+    return { first: AimGrown.first(CompanyLodging.earned(campaign)), alone: CompanySaid.alone(campaign) };
   }
   // That site, gone into already; none where the step is something known within it.
   private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
