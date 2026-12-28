@@ -117,6 +117,11 @@ export class LedUnchosen {
     }
     return n >= this.after || (!!by && this.carried(by, log, key));
   }
+  // Whether a row once led the page here and the company went on from here without it (FindsFirst).
+  static left(campaign: Pick<CampaignView, 'history'>, here: string, row: Row): boolean {
+    const key = this.key(row), pages = [...this.logs.get(campaign.history)?.values() ?? []];
+    return pages.some((at, i) => at.here === here && [...at.shown][0] === key && (pages[i + 1]?.here ?? here) !== here);
+  }
   // Nor from place to place for ever: passed over by as many decisions running on the way through several places, it
   // rests for as many, wherever they are made ("Resolve to get Lambert Pendle up", thirteen turns running about another
   // town: OR-12182). What is said in a talk counts too: the row stood by each question put to Corin Lindsell.

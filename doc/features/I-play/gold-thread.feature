@@ -1104,4 +1104,16 @@ Feature: Aims and the gold thread
     Status: closed (28 Dec, goldstops-1229): a journey whose first leg there is no coming back by is not led
       (JourneyLaid.halts), and the way out goes past what one of them could fall to before what is beyond them all; the
       cleric's life goes on to the next town
+
+  @OR-13070 @P2 @defect
+  Scenario: What lies here for the taking is had before the page leads the company on
+    Wanted: With a gold way on on nearly every page, a find was the second row and never led to: s0's warrior went
+      through a king's treasury past his torc, a golden idol, a ring of protection and a mantle of charisma, and over
+      sixteen led lives things were taken up 59 times on the morning of 25 December and 22 that evening | OR-11772
+    Spec: test/small/finds-first.test.ts
+    In: what lies here for the taking
+    Test: is led before the way on, and the way on, still gold, after it
+    Test: is led once: gone on from, it stands second to the way on from then
+    Status: closed (28 Dec, meets-1229): FindsFirst puts a find that is nobody's, had by one act at no risk, before a
+      way out of the place, never beside a danger, in the dark or with somebody down
     When: M22-beta, Game
