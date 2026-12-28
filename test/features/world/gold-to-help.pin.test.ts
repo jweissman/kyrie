@@ -82,8 +82,14 @@ describe('World › Gold to the help', () => {
     // Heard in the dark on the way down, and nothing more: nobody has said her name (Strangers).
     const asked = /ask whoever you heard, at the stair under the fallen stones/;
     expect(f.leaf.glance?.need?.some(n => asked.test(n))).toBe(true);
-    f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
-    expect(gold()).toContain('Talk to someone');
+    // A room only stood in unlit, a light to hand, is still to be seen, so the light is first (OR-13286); lit, and in
+    // at the doorway once more, she is led back to whoever it was.
+    for (const c of ['go(region__s1_ud_in,region__s1_ud)', 'light_item(region__party_1__torch)',
+      'go(region__s1_ud_in,region__s1_ud_gatehouse_mouth)', 'go(region__s1_ud_in,region__s1_ud)']) {
+      f = await host.handle(MenuModel.request(c)) as Frame;
+      if (c.startsWith('light')) { expect(gold()).toEqual(['Into the doorway']); }
+    }
+    expect(gold()).toEqual([expect.stringMatching(/^Talk to /)]);
   }, 120000);
 });
 

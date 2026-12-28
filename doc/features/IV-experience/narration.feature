@@ -824,11 +824,13 @@ Feature: Narration
       least; played through engaged, the word and the fight are one | forecast-1229, 28 December
     Spec: test/small/foregone-fight.test.ts
     In: a foregone fight
-    Test: is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns
-    Status: closed (28 Dec, ledout-1229): the page, the terminal, the runner and the walks that follow the page engage
+    Test: is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns; and is fought by a
+      company of two blow for blow as its reckoning fights it
+    Status: closed (28 Dec, aimsled-1231): the page, the terminal, the runner and the walks that follow the page engage
       it at its first turn (Pressing.turn), and it stays one act till it is handed back. Each fight a command brings is
       reckoned for itself (Foregone.through): one that fell on the company after a foregone one had been fought out with
-      it unasked
+      it unasked. Whoever plays fights their own turns in it as the reckoning does, not by the word "strike" to the
+      company, by which no heavy blow was turned: two warriors of pufopude fell so to eels that were no match for them
     When: M22-beta, Game
 
   @OR-10212 @P1 @requirement

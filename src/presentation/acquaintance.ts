@@ -6,6 +6,7 @@ import { CompanyLight } from './company-light';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { DangerSense } from './danger-sense';
+import { Guarded } from './guarded';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
 import { LightSought } from './light-sought';
@@ -25,12 +26,16 @@ export class Acquaintance implements Acquainted {
   where(who: string): string | undefined { return CompanyRecall.where(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
   held(): string | undefined { return AimAside.keeper(this.campaign, { place: { id: this.here } })?.room; }
-  // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest).
+  // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest). A
+  // room with somebody in it beyond the company opens no more of it than its door had: from the door of the Delvers'
+  // hall, a bear inside, s4's thief was told to ask for a hand, and from beside the bear led on past it, alone and
+  // hurt, to the mud elementals' own room (OR-13287).
   spent(): string | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
     if (!next || !['toward', 'deeper', 'here'].includes(lead.source)) { return undefined; }
     const at = { campaign: this.campaign }, site = SiteOutsides.siteOf(this.places, next);
-    return site && SiteRest.goneInto(at, site) && !SiteRest.first(at, this.here, site) ? site : undefined;
+    const among = !!site && Guarded.dreaded(this.campaign, this.here);
+    return site && SiteRest.goneInto(at, site) && (among || !SiteRest.first(at, this.here, site)) ? site : undefined;
   }
   // The site the aim goes into, never been in: at the way in, or in a house an hour from it at most. Said in a taproom,
   // of a town across the country, it held the setting out up; and let be in the town below the stones, it was said at
@@ -51,12 +56,14 @@ export class Acquaintance implements Acquainted {
     return KnownWays.way(this.campaign, this.here, id => places.has(id), { able: true })?.legs.at(-1)?.to;
   }
   // In the open alone: once within, the aim goes on. Led up from the undercroft for one at the landing, a warrior had
-  // not come to the vault a room off. Nor where something else holds the aim there, which the page says (AimMeanwhile).
+  // not come to the vault a room off. Within, only from beside somebody beyond the company (spent). Nor where something
+  // else holds the aim there, which the page says (AimMeanwhile).
   away(by: string): boolean {
     const { shelter = '' } = this.places.get(this.here)?.space ?? {};
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
     const on = lead && AimLeading.along(this.campaign, lead, this.here)[0];
-    return !!on && !['indoors', 'underground'].includes(shelter) && on !== by
+    const open = !['indoors', 'underground'].includes(shelter) || Guarded.dreaded(this.campaign, this.here);
+    return !!on && open && on !== by
       && !AimAside.otherwise(this.campaign, this.here);
   }
   onward(): readonly string[] | undefined {
