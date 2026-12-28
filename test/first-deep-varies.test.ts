@@ -34,13 +34,15 @@ describe('the first dungeon over the page\'s seed pool', () => {
         .toEqual([true, true, true, true]);
     }
   });
-  it('lets the lost sister in by another door than the dead man\'s map marks', () => {
+  // The dead man's map, the bell of the wager and the lost sister had each led to a door of the woods' deep of its own.
+  it('is come to under the village\'s church by each reason that leads to it, the deep beyond by the brothers\' alone', () => {
     // How the life comes into the town is the origin's own (Origins); only where it is sent is asked here.
     const by = { arriving: () => ({ start: {}, approach: ['region.road', 'place'] as [string, string] }),
       approach: () => ({}) } as unknown as Arrive;
     for (const { region, s } of seeds) {
-      const [map, lost] = (['map', 'lost'] as const).map(o => ReferenceOrigins.bind(o, region, by)!.imports!.delving![0]);
-      expect([map, lost]).toEqual([`region.${s.id}_wood_stones`, `region.${s.id}_wood_top`]);
+      const sent = (['map', 'lost', 'wager', 'order'] as const)
+        .map(o => ReferenceOrigins.bind(o, region, by)!.imports!.delving![0].replace(`region.${s.id}_`, ''));
+      expect(sent).toEqual(['crypt_vault', 'crypt_vault', 'crypt_vault', 'ud']);
     }
   });
   it('tells each the way up its own approach, and the woods write it', () => {
