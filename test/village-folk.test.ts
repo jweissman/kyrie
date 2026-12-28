@@ -54,6 +54,17 @@ class Met {
       && (o.topic || o.schema === 'ask'));
     return [...new Set(theirs.map(o => o.topic ? o.name : 'news'))];
   }
+  // A row of a talk, its pages turned until it is come to: the lost sister is asked after first, where she is.
+  async turned(said: Said, label: RegExp) {
+    for (let page = said, k = 0; k < 4; k++) {
+      const rows = Met.rows(page), found = rows.find(x => label.test(x.label));
+      const more = rows.find(x => x.label.startsWith('Something else'));
+      if (found) { return found; }
+      if (!more) { break; }
+      page = await this.act(more.id);
+    }
+    throw new Error(`no row of the talk is ${label}`);
+  }
   static rows(s: Said) { return [...s.offer.primary, ...s.offer.rest]; }
   static told(s: Said): string { return s.scene.lines.join(' '); }
 }
@@ -68,7 +79,7 @@ describe('the people of the village a life begins in', () => {
     expect(new Set(about.map(x => x.at)).size).toBe(4);
     for (const [place, who] of Object.entries(keepers)) {
       m.to(place);
-      const row = Met.rows(await m.talk(`${t}_${who}`)).find(x => /who would come along$/.test(x.label))!;
+      const row = await m.turned(await m.talk(`${t}_${who}`), /who would come along$/);
       expect([who, m.asks(`${t}_${who}`).filter(x => x !== 'news')]).toEqual([who, [`Ask ${m.name(`${t}_${who}`)} who would come along`]]);
       const said = Met.told(await m.act(row.id));
       for (const x of about) {
