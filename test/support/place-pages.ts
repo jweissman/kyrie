@@ -20,6 +20,11 @@ export class PlacePages {
   static readonly turn = `${PlacePages.more}, ${PlacePages.back}, ${PlacePages.self}, ${PlacePages.kind}`;
   // The most pages turned in seeking, past any place's chain of pages (Iscoed's green: twelve, and its own three).
   static readonly most = 24;
+  // A talk's pages turned (Something else…) till one shows this, if any does.
+  static async talk(by: { click(s: string): Promise<unknown>; settle(): Promise<unknown> }, page: Page, shown: string) {
+    const more = '[data-action="more-talk"]', has = async (s: string) => await page.locator(s).count() > 0;
+    for (let n = 0; n < 12 && !await has(shown) && await has(more); n++) { await by.click(more); await by.settle(); }
+  }
   static async seek(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
     // Back to the first page. A page for each kind, each kind's rows paging within it (PlaceRest.turned, the lead's
     // call of 10 December), so a town's green runs to a dozen pages (its people nine pages on, the old woman's riddle

@@ -178,9 +178,7 @@ export class MonoDriver {
       await this.pressAsked(PlacePages.came); return;
     }
     // In a conversation, what is not among the few things salient is under Something else.
-    for (let pages = 0; pages < 12 && !await has(shown) && await has('[data-action="more-talk"]'); pages++) {
-      await this.click('[data-action="more-talk"]');
-    }
+    await PlacePages.talk(this, this.page, shown);
     // At a place at rest, what is not among its four is on a page after them, turned by Something else… (OR-1490).
     if (!await has(shown) && await this.turns()) {
       await PlacePages.seek(this.page, shown, () => this.settle());
@@ -448,6 +446,8 @@ export class MonoDriver {
       read.add(page); await this.click('[data-action="more-talk"]'); await this.settle();
       state = await this.inspect(); index = state.choices.findIndex(test);
     }
+    // It is on the second page or the third where a keeper has more to say than to sell.
+    if (index < 0) { await PlacePages.talk(this, this.page, '[data-action="trade"]'); }
     if (index < 0 && (await this.page.locator('[data-action="trade"]').count()) > 0) {
       await this.click('[data-action="trade"]');
       state = await this.inspect(); index = state.choices.findIndex(test);
