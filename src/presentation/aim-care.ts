@@ -48,7 +48,7 @@ export class AimCare {
     const tend = open.find(c => c.kind === 'tend' && down.some(d => !d.bound && c.choice === `mend:${d.m.id}`));
     if (tend) { return { step: tend, said: `${who} ${is} down: the wounds bound before anything else.` }; }
     // A rest that rests (CompanyLodging.mends): else the way to a bed or a healer, where a ration is to be had.
-    const rest = down.every(d => d.bound) && open.find(c => CompanyLodging.mends(c));
+    const rest = down.every(d => d.bound) && CompanyLodging.resting(open, screen);
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
     // Never carried past a band that would fall on the company (see past): what stands is said.
     if (at.past) { return { said: `${who} ${is} down, and the way to a healer lies through ${at.past}.` }; }
