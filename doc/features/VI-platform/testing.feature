@@ -1070,6 +1070,6 @@ Feature: Testing instruments
       which sends them off on their wagon: the page had the other in gold | aims-1229, 28 December
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through seventhdark from the fen road to the gleaning at dawn
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): HonestPlayer.step plays Promoted.for where the lead is a look
     When: M22-beta, Instruments
