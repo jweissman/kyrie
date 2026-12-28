@@ -154,7 +154,7 @@ DORRIT. So I am going. Somebody ought to tell the next one.
 ---
 // ── Posy Ketterick, nine ───────────────────────────────────────────────────────────────────────────────────────
 PERSON posy: Posy Ketterick, at flank
-Role "a child of the Ketterick blood". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+Role "a girl of nine, of the Ketterick blood". Ancestry human. Pronouns she. Manner stoic. Peaceable.
 Greets again "Posy Ketterick is sitting in the hollow with her blanket round her. 'It was here,' she says." when state(hill, gone).
 Greets again "'Shh,' says Posy Ketterick, and listens. 'No,' she says. 'It is nothing.'" when state(hill, onvillage).
 *A girl of nine sits on the slope with her knees drawn up and a blanket round her, and her ear, when you come near, is against the turf.*

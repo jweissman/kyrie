@@ -656,8 +656,9 @@ origins, not adventures.
 **Paintings.** A place is painted by what kind of place it is, read from the words of its name and id
 (`data/paintings/scenery.json`, read by `src/ui/scene-kinds.ts` and `src/ui/scenery.ts`). Name places as what they are.
 An author's own choice goes under `places` in `scenery.json`. Indoors and underground places are painted from within. A
-person's portrait is chosen by calling (`Role`), not by name: portraits show callings. Commission a painting only for a
-calling the corpus lacks. The owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they
+person's portrait is chosen by calling (`Role`), not by name: portraits show callings. A child's Role says the years
+("a girl of nine"), or a grown sitter is painted. Commission a painting only for a calling the corpus lacks. The
+owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they
 fit: record what a new one shows and the callings it sits for in `data/paintings/seen.json` (and a child's years, the
 fewest and the most: a child sits only for somebody whose words say a number between them), cut it out with
 `python3 scripts/sitters-cut.py`, look at the copy over light and dark, and count what goes against people's words with
