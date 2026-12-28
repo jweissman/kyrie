@@ -65,10 +65,10 @@
       "sign": "Something stands in the way that has no business there: an ordinary-looking thing that hums when you come near it.",
       "seen": "The humming thing is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
       "ways": [
-        { "id": "spring", "label": "Knock it over with the pole, from well back", "needing": "pole", "to": "drawn" },
-        { "id": "unsay", "label": "Say the quieting words over it", "needing": "lore", "to": "made_safe" },
-        { "id": "rite", "label": "Bless it, and carry it aside while the blessing holds", "needing": "rites", "to": "made_safe" },
-        { "id": "lift", "label": "Lift it whole, slowly, and set it down out of the way", "needing": "brawn", "to": "made_safe" }
+        { "id": "spring", "label": "Knock the humming thing over with the pole", "needing": "pole", "to": "drawn" },
+        { "id": "unsay", "label": "Talk the humming thing quiet", "needing": "lore", "to": "made_safe" },
+        { "id": "rite", "label": "Bless the humming thing, and carry it aside", "needing": "rites", "to": "made_safe" },
+        { "id": "lift", "label": "Lift the humming thing whole out of the way", "needing": "brawn", "to": "made_safe" }
       ]
     }
   }
