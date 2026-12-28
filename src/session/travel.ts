@@ -3,8 +3,8 @@ import type { CampaignEvent } from '../record';
 import { ModuleWriter, ObservationText, EntityIndex, type WorldRule } from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
-import { Itineraries, type Itinerary, type Leg } from '../presentation/itinerary';
-import { Guarded } from '../presentation/guarded';
+import type { Leg } from '../presentation/itinerary';
+import { JourneyLaid } from '../presentation/journey-laid';
 import { KnownWays } from '../presentation/known-ways';
 import { Ways } from '../process';
 import { Overland } from '../presentation/overland';
@@ -63,7 +63,7 @@ export class Travel {
     const done: Journeyed = { to: destination, legs: [], arrived: false };
     let legs: Leg[] = [];
     for (let guard = 0; guard < 120; guard++) {
-      const plan = legs.length ? undefined : this.laid(t.campaign, destination);
+      const plan = legs.length ? undefined : JourneyLaid.of(t.campaign, destination);
       if (!legs.length && !plan?.legs.length) {
         done.arrived = this.at(t.campaign, destination);
         // Toward a place whose way is not known, as far as the edge of the country it is said to lie in.
@@ -79,7 +79,7 @@ export class Travel {
       // where none is known does the journey stop (the owner's trust contracts, G: six of seven stops left on 6–8 hex
       // journeys were the way going round water, nothing for the player to decide).
       if (legs.some(l => Overland.found(t.campaign, l))) {
-        const round = this.laid(t.campaign, destination)?.legs.length;
+        const round = JourneyLaid.of(t.campaign, destination)?.legs.length;
         if (!round) { done.stopped = this.unforeseen; break; }
         const last = done.legs.at(-1);
         if (last) {
@@ -90,19 +90,6 @@ export class Travel {
       }
     }
     return done;
-  }
-  // The way a journey sets out by: the quickest known, but gone round a way there is no coming back by, before which a
-  // journey stops, where there is a way round it (OR-11321: a walk had been led to an ore pass and refused, over and
-  // over). Asked here alone, of the one journey set out on: the map's forty ask no such thing.
-  private static laid(campaign: Campaign, destination: string): Itinerary | undefined {
-    const quick = Itineraries.plan(campaign, destination);
-    if (!quick?.legs.some(l => Ways.single(campaign.world, l))) { return quick; }
-    const roam = quick.legs.some(l => Overland.reckoned(l.passage));
-    for (const clear of [true, false]) {
-      const round = Guarded.round(campaign, quick.legs[0]!.from, quick, { clear, roam });
-      if (round) { return { ...quick, legs: round.legs, minutes: round.minutes }; }
-    }
-    return quick;
   }
   // One leg, as the page would take it: why the journey stops there, if it does.
   // Its way, and whether the company is held where it lies, are all a leg asks of what is on offer: those two alone are

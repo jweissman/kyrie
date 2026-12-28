@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
+import { JourneyLaid } from '../../src/presentation/journey-laid';
 
 // The one way home, or to a light, past a band the company reckons could end it, which it has met there (WayPast,
 // OR-11001). On s0 a monk of two hit points, the long gallery's dwellers between him and the stair, was led back down
@@ -182,5 +183,52 @@ describe('the one way to a light past such a band', () => {
     expect(t.gold).toEqual([]);
     expect(t.glance.need).toContain('The way to a light is by the old drain, where Captain Rook is.');
     expect(t.glance.acts[0]!.marks).toContainEqual(expect.objectContaining({ kind: 'fight', ask: true }));
+  });
+});
+
+// At the head of an ore pass, a grey render come into the room behind and mud elementals heard at the pass's foot:
+// talirawe's cleric was led home by the pass, the nearer way, feet first in among what was beyond the four of them, and
+// none got up; and before that by a journey that would not set out down it, five times over (OR-13053).
+const pass = (stope: boolean) => `
+  Place town "Hythe" is settlement.
+  Place green "the green" is room within town outdoors.
+  Place stope "the old stope" is room underground 1 down.
+  Place head "the shaft head" is room underground 1 down.
+  Place top "the head of the pass" is room underground 1 down.
+  Place bin "the ore bin" is room underground 2 down.
+  Place far "the far side" is room underground 2 down.
+  Passage adit "the adit" is stair between green and stope taking 30 minutes.
+  Passage drive "the drive" is path between stope and head taking 30 minutes.
+  Passage gap "the gap" is path between head and top taking 10 minutes.
+  Passage chute "the ore pass" is shaft between top and bin taking 1 minutes one way.
+  Passage drift "the drift" is stair between bin and green taking 5 minutes.
+  Person render "the grey render" at head { Role "a beast". Species wolf. Numbers 1. Level 3. Temperament territorial.
+    Lair head. }
+  Person mud "the mud elementals" at far { Role "what lies in the bin". Species ghoul. Numbers 5. Level 6.
+    Temperament territorial. Lair bin. }
+  Person dead "the restless dead" at far { Role "what walks the stope". Species ghoul. Numbers 5. Level 6.
+    Temperament territorial. Lair stope. }
+  Rule in_the_bin when at(party, top) and at(mud, far) { Retract at(mud, far). Assert at(mud, bin). }
+  ${stope ? 'Rule in_the_stope when at(party, top) and at(dead, far) { Retract at(dead, far). Assert at(dead, stope). }' : ''}
+  Company party "You" of 4 at bin.
+  Initially Set quantity(party, rations) to 6.
+  Goal false.`;
+describe('two ways home, each past a band', () => {
+  const top = async (stope: boolean): Promise<Tiny> => {
+    const t = await Tiny.start(pass(stope), { party: ['Wenna', 'Thea', 'Tam', 'Rook'].map(name => ({ ...party[0]!, name })), seed: 'shock0',
+      horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants'] });
+    for (const place of ['green', 'stope', 'head', 'top']) { await Below.go(t, place); }
+    return t;
+  };
+  it('is led by the one that one of them could fall to, not the nearer among what is beyond them all', async () => {
+    const t = await top(false);
+    expect(Below.led(t)).toEqual(['To the shaft head']);
+    expect(t.glance.need).toEqual(['The way out is by the shaft head, where the grey render is.']);
+  });
+  it('is led down no drop in among them, where the other way is beyond them further on', async () => {
+    const t = await top(true);
+    expect(Below.led(t)).toEqual(['To the shaft head']);
+    expect(t.glance.need?.join(' ')).toContain('The way out is by the ore bin, where something waits');
+    expect(JourneyLaid.halts(t.campaign, 't__green')).toBe(true);
   });
 });
