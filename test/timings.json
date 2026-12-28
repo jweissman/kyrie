@@ -3123,6 +3123,8 @@
     "test/small/book-trial.test.ts": 4500,
     "test/small/standing-led.test.ts": 5500,
     "test/small/carried-kind.test.ts": 1500,
-    "data/adventures/lastnote/specs": 23000
+    "data/adventures/lastnote/specs": 23000,
+    "test/small/told-at-home.test.ts": 2608,
+    "test/small/spent-try.test.ts": 4142
   }
 }

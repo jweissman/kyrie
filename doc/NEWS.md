@@ -449,6 +449,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **What has failed twice is not lost.** The page led you to try a thing twice, and never again, and said that nothing could
   be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
   have somebody along, or a tool, that makes it likelier (OR-13212).
+- **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
+  own town is the next thing the page leads to; every town had such a talk but the one a life begins in (OR-13244).
 
 ## Next to land
 
