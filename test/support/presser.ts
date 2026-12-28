@@ -2,6 +2,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import type { Frame } from '../../src/creation/protocol';
 import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { Focusing } from '../../src/session/focus';
+import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
 import { HonestPlayer } from './honest-player';
@@ -76,10 +77,11 @@ export class Presser extends HonestPlayer {
     this.glanced.look();
     return true;
   }
-  // In a talk: the trade opened for a thing bought or sold, else its next page; or the talk left, where it is none of
-  // theirs.
+  // In a talk: the trade opened for what is had of them for coin or work (a thing bought or sold, a haggle, a bed not
+  // drawn among what is said), else its next page; or the talk left, where it is none of theirs. Looked for among what
+  // is said, a haggle had been seventeen pages of an innkeeper's talk, turned to the last and not found.
   private within(talk: NonNullable<Question['talk']>, command: string): string | undefined {
-    const op = this.op(command), trade = /^(buy|sell)/.test(command);
+    const op = this.op(command), trade = /^(buy|sell)/.test(command) || TalkFocus.services.has(op?.schema ?? '');
     if (!Focusing.theirs(op, talk.talk.subject.id)) {
       return talk.trading ? 'focus:trade:off'
         : talk.rows.find(r => r.command?.startsWith('take_leave('))?.command ?? 'focus:place';
