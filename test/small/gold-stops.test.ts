@@ -196,7 +196,7 @@ describe('an aim that has come to a stop', () => {
   // the journey to the House was gold again, and out of it, and in, until the walk was stopped (OR-417).
   it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
     const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
-    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, name: (p: string) => p,
+    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, further: () => [], falls: () => false, name: (p: string) => p,
       over: () => [], called: () => undefined, wants: () => undefined, waits: () => undefined, ends: () => false,
       shut: () => undefined, within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
       stopped: (p: string) => p === 'landing' ? held : undefined };
@@ -210,7 +210,8 @@ describe('an aim that has come to a stop', () => {
   // the shaft head, past the wolf, "To the shaft head: your aim's way, at a risk", and nothing gold for four pages).
   it('is led back through where only a risk held it, from the place past the risk', () => {
     const stop = { said: 'By the gate, at a risk.', held: true, risks: 'gate' }, ways = { from: () => ['landing', 'lodge'],
-      been: () => true, falls: () => false, name: (p: string) => p, over: () => [], called: () => undefined,
+      been: () => true, further: () => [], falls: () => false, name: (p: string) => p,
+      over: () => [], called: () => undefined,
       wants: () => undefined, waits: () => undefined, shut: () => undefined, ends: () => true,
       within: (p: string, whole: string) => p === whole, stopped: (p: string) => p === 'landing' ? stop : undefined };
     const exits = [{ id: 'exit:landing', destination: { id: 'landing' } }], row = { choice: 'x', exit: 'exit:landing' };
@@ -317,7 +318,7 @@ describe('a stop further on than the next room', () => {
   it('is said from two rooms off, with no way back to it among the rows', () => {
     const stop = { said: 'More hands first.', held: true }, on = ['chamber', 'stair', 'foot'];
     const ways = { from: (at: string) => on.slice(on.indexOf(at) + 1),
-      over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, falls: () => false,
+      over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, further: () => [], falls: () => false,
       name: (p: string) => p, called: () => undefined, wants: () => undefined, waits: () => undefined,
       ends: () => false, shut: () => undefined, within: (p: string, whole: string) => p === whole,
       stopped: (p: string) => p === 'stair' ? stop : undefined };

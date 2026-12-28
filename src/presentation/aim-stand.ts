@@ -24,6 +24,8 @@ export interface Standing {
 export interface AimWays {
   // The places on the known way from one place to the step, the first first (AimLeading.along).
   from(place: string): readonly string[];
+  // The places on from a place that way comes to, as the aim leads there: into the site it is the way in to.
+  further(place: string): readonly string[];
   been(place: string): boolean;
   // Whether a place is another, or lies in it.
   within(place: string, whole: string): boolean;
