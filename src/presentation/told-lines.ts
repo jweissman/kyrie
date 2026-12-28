@@ -21,15 +21,19 @@ export class ToldLines {
     const shown = lines.filter(l => l.kind !== 'roll');
     const counted = shown.filter(l => l.kind !== 'fight' && l.kind !== 'speech' && ToldLines.kept.includes(l.kind))
       .reduce((n, l) => n + Sentences.split(l.text).length, 0);
+    // The act's own words, where they follow how it was done (a skill's feat), have a sentence kept for them: a glyph
+    // unsaid with eels at hand was "They hold together", and not that it was made safe (OR-13054).
+    const outcome = shown.findIndex(l => !ToldLines.kept.includes(l.kind) && !!l.source?.startsWith('act:'));
     let left = Math.max(1, room - counted), first = true;
-    return shown.flatMap(l => {
+    return shown.flatMap((l, i) => {
       if (ToldLines.kept.includes(l.kind)) { return [l]; }
       // A line that is the word of something the act did (its consequences) is said, and said whole.
-      const owed = !!l.consequences?.length;
-      if (left <= 0 && !owed) { return []; }
+      const owed = !!l.consequences?.length, before = i < outcome && l.kind === 'telling';
+      if (left <= 0 && !owed && i !== outcome) { return []; }
       // The first line of it whole, however little room: a gauge's reading after a gate wound up is the line's second
       // sentence (Low Water on a phone had lost it).
-      const parts = Sentences.split(l.text), kept = first || owed ? parts : parts.slice(0, left);
+      const parts = Sentences.split(l.text);
+      const kept = owed || first && !before ? parts : parts.slice(0, Math.max(1, before ? left - 1 : left));
       left -= kept.length; first = false;
       return [kept.length === parts.length ? l : { ...l, text: kept.join(' ') }];
     });

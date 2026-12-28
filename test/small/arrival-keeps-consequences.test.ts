@@ -32,6 +32,12 @@ it('tells the call that offers an aim before the signs seen on the way in', () =
     [{ parts: [{ text: 'The stair comes down into a hall.' }] }], [], [], SceneBudget.arriving({}, [scuffed, call], noted)).unsaid;
   expect(unsaid([{ kind: 'offered', text: 'Get Payn Sallow up.' }])).toEqual([scuffed.text]);
   expect(unsaid([{ kind: 'learned', text: 'Level 2' }])).toEqual([call.text]);
+  // Nor behind the act's own words, where the way in was itself something done (a great snake slipped past: OR-13056).
+  const past: ExchangeLine = { text: 'One at a time, low and downwind, you slip past the snake. It does not stir.',
+    kind: 'telling', source: 'act:slip_past' };
+  expect(SceneBudget.typed([{ parts: [{ text: 'The stair comes down into a hall.' }] }], [], [],
+    SceneBudget.arriving({}, [past, scuffed, call], [{ kind: 'offered', text: 'Get Payn Sallow up.' }])).unsaid)
+    .toEqual([scuffed.text]);
 });
 // Nor the words of what stops the company there, to be answered before anything else: the king's rising in his barrow,
 // come to in the dark, had been held behind what his level was for, told as the step's own words (24 December).
