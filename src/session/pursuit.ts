@@ -119,11 +119,13 @@ export class Pursuit {
   // edge, the company goes on after whoever sawed the pawl's pin; nothing had been followed, with the story half done.
   // Or the one part of the same job still to be done, taken on while the other was followed: his takings fetched for a
   // herbalist out of a toll-house, a warrior had his rats there still to smoke out, and was led by nothing for forty
-  // pages, the page's one row to a place two days off (OR-13140).
+  // pages, the page's one row to a place two days off (OR-13140). A job has a name of its own in its aims' ids, past
+  // the story's: any other aim of the story held was never chosen, and is not followed for them.
   private static meanwhile(campaign: Campaign, followed: string, held: readonly Objective[]): Objective | undefined {
-    const parts = held.filter(o => Undertakings.part(o.id, followed));
+    const story = Undertakings.story(followed), job = followed.slice(story.length + 2).includes('_');
+    const parts = job ? held.filter(o => Undertakings.part(o.id, followed)) : [];
     if (parts.length === 1) { return parts[0]; }
-    const story = Undertakings.story(followed), [other, ...more] = this.of(story, held);
+    const [other, ...more] = this.of(story, held);
     return other && !more.length && this.of(story, Processes.past(campaign)).length ? other : undefined;
   }
   private static of(story: string, aims: readonly Objective[]): Objective[] {
