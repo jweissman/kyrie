@@ -3,14 +3,15 @@ import { Tiny } from '../../support/tiny';
 import { TalkTruth } from '../../support/talk-truth';
 import type { Frame } from '../../../src/creation/protocol';
 import { MenuTree } from '../../../src/frame/menu-tree';
+import { TalkQuestion } from '../../../src/frame/talk-question';
 import { QuestionMenu } from '../../../src/frame/question-menu';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › A conversation held to its focus
 // (OR-212, the focus contract of OR-177 for talk; BRIEF §5B): a tinker on a green with seven things to be asked, a
 // dog, a lantern to mend and a way off. Turned to, her talk drawer, as the page renders it and every page More… turns
-// to, draws her topics and nothing of the green's (the lantern, the dog, the way off recede), her leave-taking on every
-// page, and each of her seven topics on one page or another. The continuity census holds the same of every drawer on
-// every turn of its walks.
+// to, draws her topics and nothing of the green's (the lantern and the dog recede) but the way on, the one row the
+// green's own page would light (OR-13285), on every page, past the last the turn to the green, and each of her seven
+// topics on one page or another. The continuity census holds the same of every drawer on every turn of its walks.
 const green = `
   Place green "the green" is room outdoors.
   Place lane "the lane" is room outdoors.
@@ -32,14 +33,16 @@ const green = `
   }
   Goal false.`;
 describe('Interface › A conversation held to its focus', () => {
-  it('draws her topics alone, every one within reach over its pages, and her leave-taking on each', async () => {
+  it('draws her topics alone, every one within reach over its pages, and the way on from her on each', async () => {
     const t = await Tiny.start(green);
     const frame = MenuTree.framed({ title: '', screen: t.screen, entries: [], leaf: t.leaf, opening: [], chronicle: [],
       transcript: { steps: [] } } as unknown as Frame);
-    const pages = TalkTruth.pages(frame, 't__tinker')!;
+    const { pages, leave } = TalkTruth.drawn(frame, 't__tinker')!;
     expect(pages.length).toBeGreaterThan(1);
-    expect(pages.every(p => p.some(a => a.endsWith('#leave')))).toBe(true);
-    expect(pages.flat().filter(a => /lantern|mend|lane|dog/.test(a))).toEqual([]);
+    const turned = pages.map(p => p.includes(TalkQuestion.away.id));
+    expect([leave, pages.every(p => p.includes(leave)), turned.lastIndexOf(false)])
+      .toEqual(['exit:t__lane', true, pages.length - 2]);
+    expect(pages.flat().filter(a => a !== leave && /lantern|mend|lane|dog/.test(a))).toEqual([]);
     // What is done about her stands beside talking to her at the green, never among what is said to her (OR-8659).
     expect(pages.flat().filter(a => /ladder/.test(a))).toEqual([]);
     expect(QuestionMenu.drawn(frame, 'here', []).choices.map(c => c.label)).toContain("Steady the tinker's ladder");

@@ -69,10 +69,16 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 - **The client's own rows** (a lens's Leave it and More…, a fight's More…, Back and Not now, the inline look, the told
   column's pull) become the engine's question's rows, or go.
 - **AGENTS.md's "there are no lenses"** (27 November) is amended by rule 7.
-- **A talk's leave before its Something else…** (the lead, 21 December; OR-9020): in a talk the leave is its way back,
-  but it stands before the turn to the talk's next page, the turn last. Moving the leave fourth, after Something else…,
-  raised the repetition census's wanderer (told 23 to 30): a walker that presses the last row asks the talk round again
-  instead of leaving it. Rule 3 holds for a talk in this order: at most four, the leave and the turn counted.
+- **The way on from a talk** (DR-508, OR-13285; the lead, 28 December): a talk has no row that only ends it. Whoever has
+  said all there was is left with the last of it, and anything done that is not theirs leaves them too. Where "Take your
+  leave" stood is the row the place's page would light with the talk closed, in the place's own words, never a danger nor
+  a mere wait; past the last page of what can be said, and on any page with a row to spare, "Leave it there…" gives the
+  place's own rows and does nothing. Where the place has nothing safe to light, that row stands in its stead, before the
+  turn to the talk's next page. "Take your leave" is a row only where they wait on an answer, and leaving is one. At most
+  four, all of them counted.
+- **The way on before Something else…** (the lead, 21 December; OR-9020): the turn to the talk's next page stands after
+  the way out of it. Moving the leave fourth raised the repetition census's wanderer (told 23 to 30): a walker that
+  presses the last row asks the talk round again.
 - **A focus asked in place of the four** (a riddle's words: OR-1301, OR-9020) turns its pages by a counted More… row,
   never a control beside the rows: two of its words, More… and Back where a page follows, three and Back on the last.
 - **More ways… on the first page** (the lead's brief, 28 December; OR-10864): in a room of a site, each open way on not
@@ -97,7 +103,7 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 | A fight's kind of move | up to four moves, More…, Back, the page's own | at most four at every level, More… and Back counted, the engine's (rule 9) |
 | Creation's steps | three cards and a counted More… | kept; the sky's signs and a card draw a list (rule 10) |
 | The map's More places… | paged within its room | kept, counted; the map is hidden for now |
-| A talk's Something else… or Ask again… | among the talk's rows | counted, at most four with the owed speech |
+| A talk's Something else… or Ask again… | among the talk's rows | counted, at most four with the owed speech; the last page turns to the place, "Leave it there…" |
 
 ## How it is held
 

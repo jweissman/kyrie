@@ -36,15 +36,15 @@ const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[]
 describe('a shopkeeper\'s talk', () => {
   it('has Trade on its first page, after what there is to say, and every page counted', async () => {
     const { rows, press } = await start(store());
-    expect(rows()).toEqual(['Ask about the halls', 'Trade', 'Take your leave', 'Something else… (1 of 3)']);
+    expect(rows()).toEqual(['Ask about the halls', 'Trade', 'Leave it there…', 'Something else… (1 of 3)']);
     expect(await press('Something else…')).toEqual(['Ask how things are', 'Ask how the store keeps',
-      'Take your leave', 'Something else… (2 of 3)']);
-    expect(await press('Something else…')).toEqual(['Ask about the rain', 'Take your leave', 'Something else… (3 of 3)']);
+      'Leave it there…', 'Something else… (2 of 3)']);
+    expect(await press('Something else…')).toEqual(['Ask about the rain', 'Leave it there…', 'Something else… (3 of 3)']);
     expect((await press('Something else…'))[1]).toBe('Trade');
   });
   it('has it there after an answer cut short, asked to go on with on the first page alone', async () => {
     const { rows, press } = await start(store());
-    expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Trade', 'Take your leave',
+    expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Trade', 'Leave it there…',
       'Something else… (1 of 3)']);
     expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask how things are', 'Ask how the store keeps']);
     expect(rows()).toHaveLength(4);
