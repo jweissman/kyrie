@@ -84,7 +84,7 @@ bin/kyrie play data/campaigns/lanternwell.campaign.json "To the square" "Ask Mau
 [To the square] A square of trodden earth, and a well. A lid of grey boards, weighted with stones, covers the well. Maud, a well-keeper, is here.
 [Ask Maud why the well is covered] Maud taps the lid with her stick. ‘Something answers when you call down it. Lift it if you must.’
 [Lift the lid off the well] You lean over the dark, and the well says your name back to you. The lid lies aside; cold air rises from the well, and far down something answers your breath.
--- watch 1, at lanternwell__square
+-- watch 1, at lanternwell__square, 8:10 a.m.
 ```
 
 (The ending's epilogue is told before the lid's new state; harmless here, but an author who wants the change seen first

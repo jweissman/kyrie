@@ -45,7 +45,7 @@ export class WhyTool {
       const fact = asked && WhyFact.resolved(j.campaign.world, asked);
       const played = fact ? await WhyFact.play(j, all, fact) : undefined;
       if (!asked) { for (const step of all) { await j.step(step); } }
-      print(`-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}`);
+      print(PlayTool.stands(j));
       const lines = fact ? await WhyFact.report(j, sources, fact, played!)
         : sources ? await WhyPlacement.report(sources, started.report, what) : ['Nothing is known of how it was placed.'];
       for (const line of lines) { print(line); }

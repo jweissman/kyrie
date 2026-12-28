@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { Kyrie } from '../../src/Kyrie';
+import { MadeFirst } from '../../src/boot/made-first';
 import { Config } from '../../src/ports/config';
 
 // Kyrie, the one composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28)
@@ -52,5 +53,18 @@ describe('Kyrie booted', () => {
       .map(f => relative(root, f)).filter(f => !roots.has(f))
       .filter(f => /from\s+['"][./]*(?:src\/)?Kyrie['"]|import\(['"][./]*(?:src\/)?Kyrie['"]\)/.test(readFileSync(join(root, f), 'utf8')));
     expect(importing).toEqual([]);
+  });
+});
+// A checkout whose generated files are not made yet says so, and how they are made, before anything of the engine is
+// asked for (Lot Forty-One's friction, OR-13250): it had ended in a module not found, whatever was run.
+describe('a checkout without its generated files', () => {
+  it('is told the one command that makes them, and one that has them nothing', () => {
+    const [script] = /scripts\/\S+/.exec(MadeFirst.wanting(import.meta.dir) ?? '') ?? [];
+    expect(existsSync(join(root, script!))).toBe(true);
+    expect(MadeFirst.wanting(root)).toBeUndefined();
+  });
+  it('is told so first, by a tool or by a spec', () => {
+    const preloads = [...readFileSync(join(root, 'bunfig.toml'), 'utf8').matchAll(/^preload = \["([^"]+)"/gm)].map(m => m[1]);
+    expect(preloads).toEqual(['./src/boot/made-first.ts', './src/boot/made-first.ts']);
   });
 });

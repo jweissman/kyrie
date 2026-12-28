@@ -21,6 +21,7 @@ import { readFile } from 'node:fs/promises';
 import type { CreatureGenerationContext } from '../content';
 import { ItemCatalog } from '../item-catalog';
 import { Stopwatch } from '../stopwatch';
+import { FictionalTime } from '../time';
 import type { CountryCache } from '../campaign/country-cache';
 import { Journey } from '../session/journey';
 import { SingleModule } from '../campaign/single-module';
@@ -247,6 +248,11 @@ export class PlayTool {
     const counted = bare !== name || measures.some(m => m.name === bare || m.name.endsWith(`__${bare}`));
     return `${probe}: ${counted ? j.measure(bare, ...args) : j.holds(bare, ...args) ? 'yes' : 'no'}`;
   }
+  // Where a walk played leaves the company, and when: the watch a step waits by, and the hour a story is written to
+  // (its author counted watches from the morning by hand: Lot Forty-One's friction, OR-13249).
+  static stands(j: Journey): string {
+    return `-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}, ${FictionalTime.clock(j.watch())}`;
+  }
   static async main(args: string[], print: (line: string) => void = console.log): Promise<number> {
     const o = this.parse(args);
     if (!o.campaign && !o.world && !o.part) { print(this.usage); return 1; }
@@ -263,7 +269,7 @@ export class PlayTool {
         print(`[${t.label}] ${t.page}`);
       }
     }
-    print(`-- watch ${j.watch()}, at ${j.at(j.campaign.playerActor ?? 'party') ?? 'nowhere'}`);
+    print(PlayTool.stands(j));
     for (const p of o.probes) {
       try { print(this.probe(j, p)); } catch (e) { print(`! ${p}: ${(e as Error).message}`); failed = 1; }
     }
