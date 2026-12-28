@@ -132,7 +132,7 @@
     "temperament": "territorial",
     "refuge": "root",
     "fears": "knell",
-    "heard": "One low note comes out of {room}, and there are more voices in it than you can count.",
+    "heard": "One low note comes out of {room}, of more voices than you can count.",
     "words": {
       "Warns": "Behind the humming stone the wall of the last hall stands up out of itself and is a figure, as tall as the hall, made of every singer at once; it opens a mouth that is all their mouths, and the note gets louder.",
       "Flinches": "You ring the dirge bell over the singers in their stone, as they rang it over their dead. The Unsung stops; the note in it falters, and it goes back from you into the root of the hill."

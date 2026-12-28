@@ -261,9 +261,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // Someone who means the company no good where it is: a long wait or a rest is broken off when one arrives.
   Query threatened(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not peaceable(?o)
     and not allied(?o, a) and not tolerates(?o, a).
-  // And has not let it be: in front of them it sits out no hours, though it may wait some minutes (OR-13020: "Wait until
-  // dark" had stood beside grave-robbers nobody had talked round; a wait broken off when such a one arrives had asked
-  // nothing of one who was there as it began).
+  // And has not let it be: in front of them it sits out no hours, though it may wait some minutes (OR-13020).
   Query onGuard(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not letsBe(?o, a)
     and not allied(?o, a) and not tolerates(?o, a).
   // Waiting mends no one, and says so: only rest does (FH-14: a wait had healed nothing and said nothing of it).

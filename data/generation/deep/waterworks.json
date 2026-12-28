@@ -156,7 +156,7 @@
     "temperament": "territorial",
     "refuge": "source",
     "fears": "oath",
-    "heard": "Everywhere here water drips. In {room} it has stopped, as if to listen.",
+    "heard": "Everywhere here water drips. In {room} it has stopped.",
     "words": {
       "Warns": "The still water does not move, and then the whole of it looks at you. You can feel it reading you as the Wardens read it.",
       "Flinches": "You read the Wardens' oath aloud, and the still water shudders from end to end as if a wind had gone over it, and draws back from the words into the source behind the pool."
