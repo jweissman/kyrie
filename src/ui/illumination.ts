@@ -1,6 +1,5 @@
 import type { Act, Screen } from '../presentation/screen-types';
-import { Content } from '../content';
-import { Conditions } from '../ports/conditions';
+import { Lights } from '../process';
 
 // Which of a member's acts give the company light: a spell whose effect lays a condition that grants it (Light).
 // Marked as the screen is built, so that the page can offer it in the dark without reading the catalogs (a mage in a
@@ -18,8 +17,6 @@ export class Illumination {
   private static gives(a: Act): boolean {
     const act = a.does === 'field_spell' ? a : a.children?.[0];
     const technique = act?.does === 'field_spell' ? act.binds?.technique : undefined;
-    const ability = technique ? Content.abilities.find(x => x.id === technique) : undefined;
-    return !!ability?.effects.some(e => e.kind === 'apply'
-      && !!Conditions.of(e.status)?.grants?.includes('light'));
+    return !!technique && Lights.shines(technique);
   }
 }

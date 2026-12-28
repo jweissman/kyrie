@@ -3,6 +3,7 @@ import { Counted } from '../counted';
 import { Keepers, Ways } from '../process';
 import { AimGrown } from './aim-grown';
 import type { AimLead } from './aim-lead';
+import { CompanyRecall } from './company-recall';
 import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -21,8 +22,9 @@ interface Wanted { first?: string; alone?: boolean }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
 // stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
-// drops: how many rooms of it are down a drop there is no coming back by.
-interface Rest { way?: string[]; shunned: number; drops: number; risk?: boolean; over?: string;
+// drops: how many rooms of it are down a drop there is no coming back by. clear: nothing on the way is any of these, or
+// shut for want of anything.
+interface Rest { way?: string[]; clear?: true; shunned: number; drops: number; risk?: boolean; over?: string;
   stuck?: { thing: string; at: string } }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
@@ -50,6 +52,11 @@ export class SiteRest {
   static way(at: Read, here: string, site: string): string[] | undefined {
     return this.of(at, here, site).way;
   }
+  // The same, only where nothing on it is a danger, nor shut to the company for want of anything.
+  static clear(at: Read, here: string, site: string): string[] | undefined {
+    const { way, clear } = this.of(at, here, site);
+    return clear && way;
+  }
   // Whether nothing of the site is left to go to only because what is left lies past dwellers the company reckons
   // could end it, or a snare that would fell any of it (Stranded.shuns): what "more hands, or more seasoning" claims,
   // one reading with the rows' reckoning of them. Where no known way from here goes into the rest of it at all (from
@@ -61,12 +68,33 @@ export class SiteRest {
   }
   // What shuts the way on to all that is left of the site a lead is in, or goes to whole, and where it was stood
   // before: a stair behind a pivot-door was a bar at the stair's head alone, and the next room had nothing for the aim.
-  // Or that is gone into from here (mouth), where the aim goes to here (goal).
+  // Or that is gone into from here (mouth), where the aim goes to here (goal). Or that holds what the lead goes to, by
+  // no way the company knows (holding): wherever it stands, for where no way it knows goes there from here the rest is
+  // read from a room of it been to (within).
   static stuck(at: Read, here: string, { source, next }: AimLead, goal?: string): Rest['stuck'] {
-    const byId = EntityIndex.of(at.campaign.module.entities).byId;
+    const { byId } = EntityIndex.of(at.campaign.module.entities);
     const site = source === 'here' ? SiteOutsides.siteOf(byId, here) ?? this.mouth(at, here, goal)
-      : source === 'toward' ? next.find(id => byId.get(id)?.space?.kind === 'site') : undefined;
-    return site ? this.of(at, here, site).stuck : undefined;
+      : !['toward', 'beyond'].includes(source) ? undefined
+        : next.find(id => byId.get(id)?.space?.kind === 'site') ?? this.holding(at, here, next);
+    const from = site && this.within(at, here, site);
+    return from ? this.of(at, from, site).stuck : undefined;
+  }
+  // The site gone into that a place the lead goes to is a room of, never come to and by no way known: the still heart
+  // of the old halls, a stair behind a pivot-door from every room of them seen. Sent home from that door for a crowbar,
+  // s1's cleric had the errand forgotten at the landing, and went back in and out again, twice (OR-12987).
+  private static holding(at: Read, here: string, next: readonly string[]): string | undefined {
+    const { campaign } = at, { byId } = EntityIndex.of(campaign.module.entities);
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const place = next.map(id => CompanyRecall.where(campaign, id) ?? id).find(id => id !== here && !been.has(id));
+    const site = place && SiteOutsides.siteOf(byId, place);
+    return site && this.goneInto(at, site)
+      && !KnownWays.way(campaign, here, id => id === place, { barred: true, roam: true }) ? site : undefined;
+  }
+  private static within({ campaign }: Read, here: string, site: string): string | undefined {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    if (SiteOutsides.siteOf(byId, here) === site
+      || KnownWays.way(campaign, here, id => SiteOutsides.siteOf(byId, id) === site, { able: true })) { return here; }
+    return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
   }
   // From there, once the company has what opens it: where that is stood before.
   static reopened(at: Read, here: string, { source }: AimLead, goal?: string): string | undefined {
@@ -125,7 +153,7 @@ export class SiteRest {
           : !this.door({ campaign }, here, room) ? undefined
             : this.further({ campaign }, room, site) ? doors : out;
       if (!last) {
-        return { way: legs, shunned: shunned.length, drops: drops.length,
+        return { way: legs, clear: true, shunned: shunned.length, drops: drops.length,
           ...this.feared({ campaign }, [...risky, ...shunned]) };
       }
       read.add(room);
@@ -208,7 +236,7 @@ export class SiteRest {
   }
   // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with, or
   // cannot come to it.
-  private static sealed({ campaign }: Read, leg: Leg): boolean {
+  static sealed({ campaign }: Read, leg: Leg): boolean {
     const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
     return !!ways.length && ways.every(w => w.barred
       && (!w.bars || !Shut.workable(campaign, leg.from, w.bars)));

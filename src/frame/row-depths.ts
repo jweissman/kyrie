@@ -26,7 +26,9 @@ export class RowDepths {
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
     const party = frame.screen.party, by = Acting.of(party), rows = Hand.rows(place.rows, party);
     rows.forEach((r, i) => {
-      const led = i < place.promoted ? primary[i]?.choice : undefined, title = led && titles.get(led);
+      // One of the four put after a row of its own (a perk asked between: DR-346) is that one still, in its words.
+      const led = (i < place.promoted ? primary[i] : primary.find(p => p.choice === r.id))?.choice;
+      const title = led && titles.get(led);
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
       const depth = RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r));
       depths[r.id] = depth;

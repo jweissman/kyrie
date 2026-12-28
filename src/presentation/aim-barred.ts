@@ -75,8 +75,16 @@ export class AimBarred {
   static dear(c: AimCase): Answer | undefined {
     const acts = c.bearing.some(x => !x.exit && x.kind !== 'travel');
     const said = AimMeans.dear(c.campaign, c.lead) ?? (acts ? undefined : SupplySought.dear(c));
-    const told = said && AimInstead.said(c, said);
+    const told = said ? AimInstead.said(c, said) : acts ? undefined : this.unsold(c);
     return told ? AimMeanwhile.barred(c, { ...told, acts: AimMeanwhile.passing(c, told.acts) }) : undefined;
+  }
+  // What shuts the aim's way on where it was stood before, which nobody known sells what would open for the coin there
+  // is: that, from outside too, and no way back in to it (OR-12987: said at the door alone, whatever was done on the
+  // way home had led the company in to it again).
+  private static unsold(c: AimCase): Said | undefined {
+    const { bar, source } = c.lead;
+    return bar && source !== 'means' && source !== 'here' ? AimAnswer.stands(AimInstead.besides(c), c.stops.still(bar),
+      { need: true, stop: { held: false, bar } }) : undefined;
   }
   // Nothing of the site the aim goes to left open to the company (SiteRest): no way into it, nor further in, is
   // its step, and what else there is to do leads, or the way out toward the town (OR-2430).

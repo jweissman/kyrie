@@ -14,6 +14,7 @@ import type { Knowing } from './knowing';
 import { Leaves } from './leaves';
 import { Means } from './means';
 import type { Candidate } from './promotion';
+import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 import { Words } from './words';
 
@@ -64,17 +65,21 @@ export class LightSought {
   // (from a town to a farm, through the old workings or by the lane). The way out from under a roof or the ground to
   // the open wants no light, and what is asked of is the way on from there: s7's cleric, in the lit mouth of a barrow
   // with a dark stair above it, was to be told so of every errand he had in the town.
-  static ahead(campaign: Campaign, here: string): string | undefined {
+  // Where the way is led by stages, the next of them too, from a place the company has been to (then): sent from the
+  // adit's mouth for a light, a company had it forgotten one field off, and was led back to the mouth, five times
+  // (OR-12987).
+  static ahead(campaign: Campaign, here: string, then = true): string | undefined {
     const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: here } }));
     const way = lead ? AimLeading.along(campaign, lead, here) : [], end = way.at(-1);
     const dark = lead && CompanyLight.shade(campaign, [here, ...way], lead.next);
     const to = lead?.next.find(id => dark?.has(id));
     if (!dark || !end || to) { return to; }
+    const been = then && end !== here && VisitedPlaces.of(campaign, campaign.playerActor ?? 'party').has(end);
     const out = this.open(campaign, here) ? -1 : way.findIndex(id => this.open(campaign, id));
     const into = way.slice(out + 1).find(id => dark.has(id)), from = way[out] ?? here;
     const round = !!into && !dark.has(end)
       && WayPast.clear(campaign, from, id => id === end, { shuns: this.into.bind(this, dark) });
-    return round ? undefined : into;
+    return round ? undefined : into ?? (been ? this.ahead(campaign, end, false) : undefined);
   }
   private static into(dark: ReadonlySet<string>, leg: { to: string }): boolean { return dark.has(leg.to); }
   private static open(campaign: Campaign, place: string): boolean {

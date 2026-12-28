@@ -476,7 +476,10 @@ export class AimLeading {
   }
   // Toward a place in a site by the ways known: there, where they go there; else as far as they go into that site, to
   // the nearest room of it the company knows of and has not been in (the well-room beyond the hall, from the porch):
-  // the room the aim waits on is said, never the way to it through rooms not yet seen.
+  // the room the aim waits on is said, never the way to it through rooms not yet seen. Of those, one with nothing on
+  // the way that the company has nothing to open, where there is one (SiteRest.clear): beside a fall of rock that
+  // wanted a shovel, the wheel of the shaft one room back to be worked with the bar in hand, s12's cleric had been sent
+  // to buy the shovel, and at the way out was led in again to the wheel (OR-12987).
   static toward(campaign: CampaignView, from: string, to: string): string[] {
     const known = this.way(campaign, from, to);
     if (known.length) { return known; }
@@ -484,7 +487,9 @@ export class AimLeading {
     const recall = CompanyRecall.of(campaign);
     const legs = site ? KnownWays.way(campaign, from, id => AimSought.site(byId, id) === site && !recall.been(id),
       { barred: true })?.legs : undefined;
-    return legs ? [from, ...legs.map(l => l.to)] : [];
+    const shut = legs?.some(l => SiteRest.sealed({ campaign }, l));
+    const round = shut ? SiteRest.clear({ campaign }, from, site!) : undefined;
+    return legs ? [from, ...round ?? legs.map(l => l.to)] : [];
   }
   // Where each place's ways go, read once for each world (PlayerRevision.once).
   private static joins(campaign: CampaignView): Map<string, string[]> {

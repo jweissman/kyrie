@@ -1527,6 +1527,7 @@
     "test/small/ending-page.test.ts": 428,
     "test/small/engine-prebuilt.test.ts": 1675,
     "test/small/engine-word-reads.test.ts": 470,
+    "test/small/errand-held.test.ts": 3000,
     "test/small/event-delta.test.ts": 1000,
     "test/small/introduced-in-play.test.ts": 1800,
     "test/small/every-adventure-placed.test.ts": 227,
