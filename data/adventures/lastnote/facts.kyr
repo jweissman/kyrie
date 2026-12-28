@@ -16,6 +16,12 @@ Module lastnote "The Last Note" {
   Discovery beck_dry "The beck that rises at the foot of Slipe Scar has stopped. Its bed is dry stones, and a little way up the wet begins again behind a bank of peat.".
   Discovery scar_crack "A crack the width of a forearm runs along the peat-face of Slipe Scar, and it is wider than it was. A dropped stone is a long time reaching the bottom. Everything below it, the Long Allotment first, lies in the line of the fall.".
   Discovery scar_told "The Reeve has been told that Slipe Scar is moving.".
+  Discovery osmund_wall "Osmund Thirsk will not run Maud Ellerby's dog. He would stand on the wall to see it run by somebody else.".
+  Discovery tam_fold "Tamsen Ellerby is Maud's granddaughter, and left the fold. Everybody tells her what her grandmother would have wanted.".
+  Discovery tam_yes "Tamsen wrote yes to the Hessel band before her grandmother died, and has not taken it back.".
+  Discovery tam_stopped "Tamsen has not whistled to Fettle in three years. She says he will not come for her.".
+  Discovery tam_hummed "Maud Ellerby never whistled the Home to Tamsen. She hummed it, when she thought the girl was asleep.".
+  Entity seat_witness: fact "Osmund Thirsk will stand at Dun Rì beside whoever is not seated, and tell them how it is borne.".
 
   Relation osmundVouches(group). Relation osmundAsked(group). Relation reeveWaved(group). Relation reeveMoved(group).
   Relation tamsenTrust(group). Relation tamsenCame(group). Relation tamsenStays(group). Relation tamsenGone(group).

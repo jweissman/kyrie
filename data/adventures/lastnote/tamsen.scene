@@ -22,6 +22,7 @@ SCENE tamsen-talk with tamsen
 > [id tam_who] [once] Ask Tamsen who she is
 TAMSEN. The granddaughter. The one who left the fold. Everyone has told me what she would have wanted. Not one of them was there when she wanted it.
 *She folds a shirt as though it had spoken.*
+(learn tam_fold)
 > [id tam_gran] [once] Ask Tamsen about her grandmother
 TAMSEN. She woke me at five. Nine years. 'Out of bed, Tam, the dog's waiting.' I stood in the fold with a bone in my teeth until my lips cracked, and she said, 'Again.' Fourteen Trials. She never said well done. Not to him, not to me, not to the sheep.
 *A pause.*
@@ -31,10 +32,12 @@ TAMSEN. He came in, though. Whatever I whistled, however I had it wrong. It's ha
 TAMSEN. A fiddler at the Hessel baths heard me at the Fair. Second flute, three months, board, a bed with sheets. I can play eleven tunes with no sheep in any of them.
 *She looks at the bag.*
 TAMSEN. The coach is the third morning, at nine. I wrote yes before she died. I haven't unwritten it.
+(learn tam_yes)
 > [id tam_dog] [once] [if you know fettle_waits] [when not wickReleased(party)] Ask Tamsen about Fettle
 TAMSEN. They want me to fetch him. I won't. He'll not come for me. I haven't whistled to him in three years.
 *She looks at her hands.*
 TAMSEN. I am the one who stopped.
+(learn tam_stopped)
 > [id tam_phrase] [once] [if you know phrase_whole] [when not wickReleased(party)] Tell Tamsen that Fettle is waiting for the end of the phrase
 *She stops folding.*
 TAMSEN. The Home.
@@ -44,6 +47,7 @@ TAMSEN. It isn't a command, you know. It never was. The Out sends him away, and 
 > [id tam_never] [once] [if tamsenTrust] [when not wickReleased(party)] Ask Tamsen if it was ever whistled to her
 *A breath.*
 TAMSEN. She never whistled it to me. She hummed it, when she thought I was asleep.
+(learn tam_hummed)
 > [id tam_hum] [once] [if you know home_heard] [if tamsenTrust] [when not wickReleased(party)] Tell Tamsen that you heard her humming in the yard
 *She goes red to the ears, and then white, and then she shrugs, as at a thing that has happened to someone else.*
 TAMSEN. It's five. Down, down, down, down, and a short one. It never comes right at the end because I have never heard her do the end. Only the five. Here.
