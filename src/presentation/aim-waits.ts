@@ -109,6 +109,12 @@ export class AimWaits {
     return this.places(campaign, def).filter(x => x.at === here).flatMap(x => x.wants)
       .find(id => EntityIndex.of(campaign.module.entities).byId.has(id) && CompanyRecall.where(campaign, id) !== here);
   }
+  // Whether every act that would bring what it waits on about is somebody's whom the company does not know.
+  static unmet(campaign: CampaignView, def: Objective): boolean {
+    const process = Processes.of(campaign, def), by = process.advancesBy;
+    const acts = campaign.module.actions.filter(a => by.has(a.id) && process.advancedBy(a));
+    return acts.length > 0 && acts.every(a => !!a.speaker && !CompanyRecall.where(campaign, a.speaker));
+  }
   // The aim waiting: the bed, or the wait for the light, gold, said with why; else what stands said, and nothing
   // toward the aim's place led, since nothing is to be had there now (Holgar's salt-house, four times).
   static led(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }):
