@@ -2012,6 +2012,7 @@ Feature: Adventures and their endings
     Status: open (28 Dec): mended as it was integrated: its days are the company's own; the Run and the Scar are told by
       where the company stands; the Reeve says whom he would listen to; the purse is given up; the days after stand
     How: the hour after the Scar as a place to dig in, with whoever was on the wall; Cob Hallam at the Stone by day
+    When: M22-beta, World
 
   @OR-13245 @P1 @requirement
   Scenario: Every written story can be told of at home: twenty-five say nothing of what comes after them
