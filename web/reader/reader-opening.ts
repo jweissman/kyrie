@@ -253,8 +253,11 @@ export class ReaderOpening {
   // In a generated region a company may set out as one, and find the rest on the road.
   readonly alone = () => { this.preset(this.app.state.party.slice(0, 1)); };
   readonly begin = () => { void this.setOut(); };
+  // Who sets out at once, unchosen, as their opening says it (WhoYouAre); nobody, of a life made step by step.
+  unmet: string | undefined;
   async setOut() {
     const starting = this.starting();
+    this.unmet = undefined;
     this.app.setState({ phase: 'loading', stage: 'Setting out', error: '', leaving: true, approach: undefined });
     clearTimeout(this.readyTimer);
     await this.rising();
@@ -425,6 +428,7 @@ export class ReaderOpening {
     try {
       const setting = await app.engine.request<Setting>({ kind: 'world', seed, ...this.stock() });
       const creation = await app.engine.request<CreationState>({ kind: 'creation' });
+      this.unmet = creation.unmet;
       app.setState({ campaign: 'world', seed, setting, party: [creation.member], editing: -1, origin: creation.origin,
         named: false, creation });
       await this.rising({ setting, origin: creation.origin, seed });
@@ -444,6 +448,7 @@ export class ReaderOpening {
     const app = this.app, { setting, creation, frame } = first;
     const own = app.engine.start(ask => FirstKept.asked({ seed, apart: this.apart() }, ask));
     own.catch(() => undefined);
+    this.unmet = creation.unmet;
     app.setState({ campaign: 'world', seed, setting, party: [creation.member], editing: -1, origin: creation.origin,
       named: false, creation });
     await this.rising({ setting, origin: creation.origin, seed });

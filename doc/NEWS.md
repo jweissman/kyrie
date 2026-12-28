@@ -411,6 +411,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **A light falls with whoever bears it,** and is said to (OR-13156); and of several foes alike, the one that fled and
   the one that fell are told apart (OR-13155).
 - **A press is answered sooner.** Names are found by their letters, and the page of each way on is read ahead.
+- **A new life at once says who you are,** first of all: "You are Mabel, a warrior." (OR-13013).
 
 ## Next to land
 

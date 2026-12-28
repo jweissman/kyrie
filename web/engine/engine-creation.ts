@@ -12,7 +12,10 @@ import { CreationPortrait, type Portrait } from '../../src/creation/creation-por
 import { CreationPages, type CreationEdge } from '../../src/creation/creation-pages';
 import type { Stage } from '../../src/presentation/stages';
 import type { HeroShown } from '../../src/presentation/hero-shown';
+import type { Screen } from '../../src/presentation/screen-types';
 import { EngineHero } from './engine-hero';
+import { WhoYouAre } from '../../src/presentation/who-you-are';
+import { Prologue } from '../../src/presentation/prologue';
 
 // Where making a life stands, as the engine holds it for any client: every step as it now is (its question, its
 // cards, the four it leads with first, which is chosen), whom the choices have made so far, why they came, and the
@@ -31,6 +34,8 @@ export interface CreationState {
   hints: PageHints; review: Reviewed[]; made: { press: Held; how: string; taken: string };
   // The ways out of setting out's own page, the review (CreationPages.edges, OR-2411): each step carries its own.
   edges: CreationEdge[];
+  // Who sets out should nothing be chosen, said (WhoYouAre): told on the opening's first page of whoever does.
+  unmet: string;
   // The life made so far, an instrument beside the making; its stages, a rail apart from the menu; and setting out's
   // second act, the steps to change among (CreationPortrait, OR-2256).
   // learn: a caster's row that opens the choice of its first spells, given until then (CreationSpells).
@@ -75,7 +80,8 @@ export class EngineCreation {
       // Where the life begins as it stands now (CreationFlow.circumstance, drawn by who the life is), never what a
       // start made ready at an earlier choice left behind: the page and the terminal had told two origins for a life.
       member: structuredClone(flow.member), ...origin ? { origin } : {},
-      country: this.at!.seed, at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
+      unmet: this.unmet(), country: this.at!.seed,
+      at: flow.current(), on: flow.next(), life: flow.life(), hints: CreationFlow.hints,
       review: flow.review(),
       made: { press: CreationReview.made, how: CreationReview.hows.made, taken: CreationReview.setting },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
@@ -135,12 +141,26 @@ export class EngineCreation {
     const origins = this.flow?.setting.origins ?? [], chosen = this.flow?.circumstance();
     return (origins.find(o => o.id === chosen && o.opening?.dark) ?? origins.find(o => o.opening?.dark))?.opening;
   }
+  // Who sets out where nothing is chosen, as their opening says it (WhoYouAre).
+  unmet(): string {
+    const { member, setting, catalog } = this.made(), calling = catalog.callings.find(c => c.id === member.classId);
+    return WhoYouAre.line(CreationDefaults.named(member, setting), calling?.name ?? member.classId ?? '');
+  }
+  // The opening of a life set out with unchosen, and of no other begun or taken up since (it is known by its name).
+  private out: { name: string; line: string } | undefined;
+  // Or the lines told over the dark while the world was drawn, held as its pages (Prologue.darkly, OR-10160).
+  introduced(opening: ReturnType<typeof Prologue.of>, screen: Screen) {
+    return Prologue.introduced(opening ?? Prologue.darkly(screen, this.told()),
+      screen.party[0]?.name === this.out?.name ? this.out?.line : undefined);
+  }
   // What a set-out begins: the life drawn whole (rolled) or as it stands, coming for the reason an address names
   // (a tester's, ?origin=) where the country holds it, as if chosen; and who died in it before (memorial).
   setting(origin: string | undefined, rolled?: boolean, memorial?: Memorial): Starting {
     const flow = this.made();
     if (origin && flow.setting.origins?.some(o => o.id === origin)) { flow.choose('origin', origin); }
-    return { ...rolled ? this.rolled() : this.starting(), ...memorial ? { memorial } : {} };
+    const starting = rolled ? this.rolled() : this.starting();
+    this.out = rolled ? { name: starting.party[0]!.name!, line: this.unmet() } : undefined;
+    return { ...starting, ...memorial ? { memorial } : {} };
   }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).
   rolled(): Starting { this.made().rolled(); return this.starting(); }

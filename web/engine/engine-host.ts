@@ -489,9 +489,8 @@ export class EngineHost {
     // tells it apart, before the first place (OWN-17), the chapter heads that, and the place does not say it again,
     // nor why the company came, nor how it came in; the story begins with it, once.
     const chapter = Prologue.title(campaign, screen);
-    // Or the lines told over the dark while the world was drawn, held as its pages (Prologue.darkly, OR-10160).
     const prologue = opening && this.apart
-      ? Prologue.of(campaign, screen, chapter) ?? Prologue.darkly(screen, this.made.told()) : undefined;
+      ? this.made.introduced(Prologue.of(campaign, screen, chapter), screen) : undefined;
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on a
     // copy. The map's own question (TravelQuestion) is asked of its chart, never of a frame.
     const leaf: Leaf = { ...this.session!.spend('narrate', () => Narrator.shown(campaign, screen, this.told,

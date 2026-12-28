@@ -61,7 +61,7 @@ class Said {
 }
 describe('what is said by and of one who goes with the company', () => {
   it('is, in a favour, never what the rules say is not so of whoever asks it', async () => {
-    const claims = Said.bricks.filter(b => b.asker.never);
+    const claims = Said.bricks.filter(b => b.asker.never).sort((a, b) => a.id.localeCompare(b.id));
     expect(claims.map(b => [b.id, b.asker.never])).toEqual([['left-wedding', 'vowed'], ['unread-letter', 'literate']]);
     for (const { id, asker } of claims) {
       for (const calling of Said.callings(asker.never!)) {

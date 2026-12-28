@@ -36,8 +36,8 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
       'SCENE THE CELL at cell', '* Wait [1 minute]', '    *Nothing.*'];
     expect(lower([...head, ...cast].join('\n'))).toMatch(/^trap\.scene:14:27: aggressive: no temperament the rules hold \(say savage or territorial;/);
     expect(lower([...head, ...cast].join('\n').replace('aggressive', 'wary'))).toBe('lowered');
-    // The cast's list is the rules' own: each temper_<word> of data/rules/inhabitants.kyr, and no other.
-    const rules = readFileSync(join(root, 'data/rules/inhabitants.kyr'), 'utf8');
+    // The cast's list is the rules' own: each temper_<word> of data/rules/{core,inhabitants}.kyr, and no other.
+    const rules = ['core', 'inhabitants'].map(m => readFileSync(join(root, `data/rules/${m}.kyr`), 'utf8')).join('\n');
     const held = [...rules.matchAll(/Entity temper_(\w+): temperament/g)].map(m => m[1]!).sort();
     expect([...SceneCast.tempers].sort()).toEqual(held);
   });

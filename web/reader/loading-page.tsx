@@ -7,6 +7,7 @@ import { PageFrame } from './page-frame';
 import { Typography } from '../../src/presentation/typography';
 import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
 import { PrologueStage } from './stage/prologue-stage';
+import { WhoYouAre } from '../../src/presentation/who-you-are';
 
 // While the engine draws the country or finds where you left off: what it is doing, said once. Setting out from the
 // choice of a life, only that, over the country chosen in: the country's question ("Who comes to Acornweald?") had
@@ -60,7 +61,8 @@ export class LoadingPage {
     const s = app.state;
     if (s.phase !== 'loading' || !s.leaving || !app.opening.apart()) { return undefined; }
     const opening = ReaderOpening.told(s.setting, app.opening.origin(), s.party[0]?.perk);
-    return opening?.beats.length && (opening.dark || s.approach) ? opening : undefined;
+    return opening?.beats.length && (opening.dark || s.approach)
+      ? { ...opening, beats: WhoYouAre.beats(opening.beats, app.opening.unmet) } : undefined;
   }
   // What the engine is doing while the company sets out, step by step as it reports each beginning (M19-49): no
   // share of the whole is guessed at.
