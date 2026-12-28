@@ -1,86 +1,58 @@
-# Mission 22-beta: the close
+# Mission 22-beta: what closes it
 
-**A draft, written 26 December 2026** on main at 5512079211. It is finished on the 30th. Where it says *to be read on
-the last revision*, the figure comes from the last whole nightly of main and the last blind runs, all of one revision.
-`bun scripts/health/last-night.ts <nightly> <push run>` takes those runs in, and
-`bun scripts/planning-instruments.ts exit --write` then says each condition by them. The conditions are
-[BRIEF.md](BRIEF.md) §11's. The sprint is [sprint-2026-12-28-beta.md](sprint-2026-12-28-beta.md).
+**Written again 28 December 2026** round the loop, on the owner's word ([DR-508](../../../DECISIONS.md)). Beta is not
+closed on a calendar day. It is closed when the readings below are met, all of one revision of main, or when this page
+says plainly which are not and the owner takes that as enough. The first draft, of 26 December, asked whether a sprint
+had ended; this one asks whether a player gets round.
 
-## What is said at the close
+## The bar
 
-**The sprint is closed. Mission 22-beta is not called closed.** Two conditions hold (5 and 6). Two hold more narrowly
-than they are worded (1 and 2). Three are not met (3, 4 and 7).
+**Enter a world, find a dungeon, come home, use the town, set out again for something of one's own choosing**, wherever
+the life begins. Three ways of reading it, each harder than the one before:
 
-The sprint set its own rule. Beta closes when three blind runs in a row pass and score above 60, with conditions 1 and
-3 met or said plainly to be unmet (OR-9867). On version 3 of the [rubric](../../../cold-play/rubric.md), 21 runs have
-been played, and none has passed.
+| Read by | What must hold | On 28 December | Row |
+|---|---|---|---|
+| The page alone, its lit row pressed each time (nightly, `scripts/census/loop.ts`) | Nine lives in ten go down a second time, and none is led nowhere, in the site's four countries and four others | Of 17 lives drawn for blind plays, 16. Of seven begun by hand, five: one fell, one was led nowhere | OR-13280, OR-13286, OR-13287 |
+| A scripted reader who turns each new place's pages and speaks to everybody met once (the same census) | All eight lives go down a second time, and home costs eight presses, not thirty | To be read by the first whole night | OR-13281, OR-13283, OR-13284, OR-13285 |
+| A blind player with the page and no help | Three plays in a row go down, come home, use the town and set out again by their own choosing, and pass the [rubric](../../../cold-play/rubric.md) above 60 | Of 17: down 11, home 7, a service 3, down again 2. None passed | OR-9867 |
 
-If three runs in a row pass before the 30th, this section and conditions 4 and 7 are written again. Runs played by the
-close: *to be read on the last revision*.
+What stands between the first reading and the third is the page of a town: 31 commands in 100 only opened, turned or
+closed something, and the lit row was taken 23 times in 100. So the order of work is the measure, coming home, the
+town's page, the talk, and then one reading of the outing that the page is laid out by (OR-13282).
 
-## The seven conditions
+## The seven conditions, read by it
 
-Three answers are kept apart (DR-467): what the structure proves, what was measured, and what independent play has
-shown. No person has accepted any condition, and none is said to have.
+[BRIEF.md](BRIEF.md) §11's conditions stand. Three answers are kept apart (DR-467): what the structure proves, what was
+measured, and what independent play has shown. No person has accepted any condition, and none is said to have.
 
-| Condition | Structure | Measured | Independent play | At the draft |
-|---|---|---|---|---|
-| 1. Defects | No P0 or P1 is live among the 340 rows declared. | Two of the closed P1 rows, OR-7614 and OR-1138, have a proving spec that failed on main's last browser run. | The last two blind runs met 2 and 9 basic failures. All they filed at P0 or P1 is closed. | Holds for known rows only |
-| 2. Trust | A command that fails at any phase changes nothing (test/command-faults, test/command-atomicity). The clients agree on focus and on what they decide. The gold and the kept walks are followed from two seeds. | The Atlas census finds no colour without a ground in the first act. It does not read later acts. | Both last runs failed on trust: an aim that ended with no word, and gold that circled. The rows filed for both are closed. Neither run has been played again. | Holds in structure; not yet shown in play |
-| 3. Speed | Each budget has a reading. | Three targets are met of twelve. See below. | A world drawn in the page took about 6 s to appear. | **Not met** |
-| 4. Played quality | One scripted warrior on one seed trades, descends, retreats, recovers, sells and descends again. | The world gate read 39 of its 48 numbers in band. | 0 of 21 runs passed. | **Not met** |
-| 5. Authors | The oubliette is its script alone. Mercy's forms have 134 uses. Deem's output was sampled and judged once, over fifty settlements. | A timed favour was written in Tethys with no native file changed (OR-11669). | Not asked. | Holds. The corpus review covers 27 works; there are 63 adventures |
-| 6. Another setting | Tethys begins, plays, is kept and is taken up again with none of the first setting's canon. | No import goes the wrong way between layers, and no leak is known. | Not asked. | Holds. Its debt is named below |
-| 7. Independent acceptance | Blind runs are kept, and what they find is filed. | 135 rows filed, 128 closed. | 0 of 21 runs passed. | The brief's words are met: blind runs are repeated, and what they find becomes tests. The bar set for them, three passes above 60, is **not met** |
+| Condition | What it asks of the loop | Now |
+|---|---|---|
+| 1. Defects | None at P0 or P1 on the way round | **Not met.** OR-13286 and OR-13287 are live |
+| 2. Trust | The page's word is kept: the gold goes somewhere, an aim says how it ended | Structure holds; the last blind plays each found a breach. Most of what they named is mended, not landed |
+| 3. Speed | An act, a turn and a leg quick enough that the town is not tedious | **Not met.** See below |
+| 4. Played quality | A blind player gets round and would go again | **Not met** |
+| 5. Authors | A story is reached from the loop and told of at home | Holds in structure; each adventure's way there and home is walked as it comes in (DR-480) |
+| 6. Another setting | Tethys begins, plays, is kept and taken up again with none of the first setting's canon | Holds |
+| 7. Independent acceptance | Blind plays judged by how far round they came as well as passed or failed | **Not met** |
 
-Condition 4 also asks that conversation and combat be distinctly stronger than alpha, and that the world gesture beyond
-its valley. No instrument reads either. One conversation was judged by play and by reading aloud (OR-149). No
-comparison with alpha was made.
-
-Beside the gate for condition 1 stand 53 live P1 rows of the same slice. They are wanted, not broken.
+Condition 4 also asks that conversation and combat be distinctly stronger than alpha. No instrument reads either.
 
 ## Speed
 
-The readings are from nightly 51989231327, at 79405209ad, on 26 December, but where another is named. A runner's speed
-varies. The browser's two failing figures are already corrected for it.
+Read from nightly 52253267251 of main, 28 December, headless unless another place is named. A runner's speed varies.
 
-| Measure | Target | At the draft | | At the close |
-|---|---|---|---|---|
-| A press acknowledged in the browser, p95 | 100 ms | 22 ms at 1280, 20 at 390 | met | *to be read on the last revision* |
-| A prepared world, to its first frame | 1.5 s | 0.17 s | met | *to be read on the last revision* |
-| An ordinary act settled, p95, at 1280 | 300 ms | 320 as read; inside the bound once corrected | met | *to be read on the last revision* |
-| An ordinary act settled, p95, at 390 | 300 ms | 322 | unmet | *to be read on the last revision* |
-| The first press on a prepared world | 1.5 s | 1.66 s | unmet | *to be read on the last revision* |
-| A world drawn in the page | 1.5 s | 5.3 to 5.6 s | unmet | *to be read on the last revision* |
-| Coming back to a local file | 1.5 s | 8.1 to 8.3 s (nightly 51919295452, a slow runner) | unmet | *to be read on the last revision* |
-| A new life to its first frame, headless | 1 s | 3.72 s | unmet | *to be read on the last revision* |
-| A new life to its first act, headless | 1.5 s | 3.87 s; 4.84 pressed at once | unmet | *to be read on the last revision* |
-| A decision, median | 15 ms | 21 ms | unmet | *to be read on the last revision* |
-| A turn with no journey, median | 30 ms | 89 ms; p95 280 | unmet | *to be read on the last revision* |
-| One leg of a journey, median | 5 ms | 21 ms | unmet | *to be read on the last revision* |
+| Measure | Target | Read | |
+|---|---|---|---|
+| A prepared world, to its first way ahead, headless | 1.5 s | 1.06 s | met |
+| A new life to its first frame | 1 s | 4.5 s | unmet |
+| A new life to its first act | 1.5 s | 4.6 s; 5.7 pressed at once | unmet |
+| A decision, median | 15 ms | 20 ms | unmet |
+| A turn with no journey, median | 30 ms | 87 ms; p95 226 | unmet |
+| One leg of a journey, median | 5 ms | 15 ms | unmet |
 
-The turn is slower than it was: its kept p95 is 119 ms, and the last reading is 280.
-
-## What independent play has shown
-
-- **Version 3, the rendered page:** 21 runs, 21 failed. One basic failure fails a run, and a failed run has no score.
-  For five of them the judge said what they would have scored: 46, 46, 52, 54 and 55.
-- **Version 2, the terminal without a page:** 27 rounds, from 29 to 48, the median 39. They are of older builds, and
-  they are not evidence for the page.
-- **The last careful reader** (26 December, at 79405209ad) met its two failures within its first 50 presses. It gave
-  clarity 6 of 10 and its wish to go on 7. It met no fight, and it never came back from an expedition.
-- **The last impatient presser** met nine basic failures. The first was gold that circled.
-- **The owner's last verdict** is of 29 November: fun 2 of 10, and no fifth expedition.
-- **The last three runs at the close:** *to be read on the last revision*.
-
-## What main's checks say
-
-- Each push runs the push lane: 2,157 of 2,948 spec files. It is green.
-- The whole suite, the gates and the browser specs run at night. All thirty scheduled nights from 27 November to 26
-  December ended red, each with at least one job failing.
-- At the last reading the world gate had nine numbers out of band. Among them: 12 of 20 lives that wander do not come
-  to the first dungeon in their first hour, and one led life of three met no fight at the places made for fighting.
-- The last whole nightly before the close: *to be read on the last revision*.
+The site hands a new life a country made ahead, so what a player waits for first is the prepared world, not the drawn
+one. A drawn start under a second is not reached by trimming: the turn's profile is flat (OR-12624), and only work done
+once and kept changes it (OR-7850).
 
 ## What gamma takes over, and why
 
@@ -124,6 +96,9 @@ speeds the deployed build meets. Today the first two are no, and the third is th
 
 ## To finish this page
 
-1. Read one whole nightly of main, with main still while it runs. Its page must reach main.
-2. Play the careful reader and the impatient presser again on the deployed build of that revision.
-3. Fill the blanks from those alone. Then read the seven verdicts again, and change any that moved.
+1. Land the loop's measure, and keep its first whole night as the ratchet.
+2. Land coming home, the town's page and the talk, each read against that night.
+3. Play the careful reader, the impatient presser and a second outing blind, on the deployed build of that revision.
+4. Read one whole nightly of main with main still. `bun scripts/health/last-night.ts <nightly> <push run>` takes it in,
+   and `bun scripts/planning-instruments.ts exit --write` says each condition by it.
+5. Write the three readings and the seven verdicts again from those alone.
