@@ -1906,6 +1906,7 @@
     "test/small/own-hex.test.ts": 1037,
     "test/small/owned-names.test.ts": 1320,
     "test/small/pack-alight.test.ts": 1000,
+    "test/small/pack-scripts.test.ts": 500,
     "test/small/page-acts.test.ts": 375,
     "test/small/page-commanded.test.ts": 840,
     "test/small/page-controls.test.ts": 17,
