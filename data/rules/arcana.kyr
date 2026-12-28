@@ -277,7 +277,10 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule card_spares_no_more when spares(?c, ?b) and not sparing(?c, ?b) { Retract spares(?c, ?b). }
   // ---- 0, the Fool: a place is never learnt (been forgotten once it is left: every return is a first coming); its
   // gift carried is the catalog's (a quality, and a hand laid down for nothing at a card table).
-  Rule fool_forgets when company(?c) and holding(?c, the_fool) and been(?c, ?p) and not at(?c, ?p) { Retract been(?c, ?p). }
+  // But not a perilous site, nor what lies in one, nor a place somebody told the company of: an aim met by coming there
+  // was held again at every step out of it, and a led life went up and down one stair sixty presses (OR-12971).
+  Query foolKeeps(c: group, p: place) means peril(p) or (within(p, ?s) and peril(?s)) or (knows(c, ?f) and leadsTo(?f, p)).
+  Rule fool_forgets when company(?c) and holding(?c, the_fool) and been(?c, ?p) and not at(?c, ?p) and not foolKeeps(?c, ?p) { Retract been(?c, ?p). }
   // ---- II, the High Priestess: she cannot lie (deception renounced: no lie is told). Her gift waits (OR-6239).
   Initially Assert cardWithholds(arcanum_priestess, deception).
   // ---- III, the Empress: the company's rations go further, each meal holding it half a day longer (woken by the

@@ -73,4 +73,15 @@ describe('Character › The Major Arcana', () => {
     for (const x of [t, none]) { await x.play('To the lane'); }
     expect([holds(t, 'been', 'party', 't__yard'), holds(none, 'been', 'party', 't__yard')]).toEqual([false, true]);
   }, 30000);
+  // A stair of a perilous place, and a place told of, are kept: "go down the stair" was met on it and held again at the
+  // first step off it, and a led life went up and down one stair sixty presses (OR-12971).
+  it('the Fool: keeps a perilous place, and one the company was told of', async () => {
+    const t = await holding(['the_fool'], 'Place hole "the hole" is room outdoors. '
+      + 'Passage sill "the sill" is door between lane and hole. Initially Assert peril(hole). Entity word: fact "The lane is here.". '
+      + 'Initially Assert established(word). Initially Assert knows(party, word). Initially Assert leadsTo(word, lane).');
+    for (const to of ['To the lane', 'To the hole', 'To the lane', 'To the yard']) { await t.play(to); }
+    expect(['yard', 'lane', 'hole'].filter(p => holds(t, 'been', 'party', `t__${p}`))).toEqual(['yard', 'lane', 'hole']);
+    await t.play('To the lane');
+    expect(holds(t, 'been', 'party', 't__yard')).toBe(false);
+  }, 30000);
 });
