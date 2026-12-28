@@ -352,12 +352,12 @@ Module belongings "What the company carries" {
     and buysKind(buyer, ?form) and not wearable(?form) and not consumable(?form) and not lightsUp(?form)
     and (valuable(?form) or not tradeOf(?form, ?trade)) and not wantedElsewhere(?form, buyer).
   Query foundSpares(actor: group, buyer: group) means foundSpare(?a, actor, buyer) and foundSpare(?b, actor, buyer) and distinct(?a, ?b).
-  Action sell_finds(actor: group, buyer: group, site: place) "Sell {buyer} what you found" {
+  Action sell_finds(actor: group, buyer: group, site: place) "Sell {buyer} the things you found" {
     Time 10 minutes.
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and not refusesService(buyer, actor) and foundSpares(actor, buyer).
     On success { Assert sellsUp(actor, buyer). }
-    Result "{buyer} looks over what you have found, a thing at a time, and counts out the coin for it.".
+    Result "{buyer} looks over the things you found, one at a time, and counts out the coin for it.".
   }
   // A dealer without the coin for a treasure still says what it is worth, and whether to wait or go elsewhere.
   Action appraise(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Show {ware} to {buyer}" {
