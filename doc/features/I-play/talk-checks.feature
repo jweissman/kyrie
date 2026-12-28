@@ -17,3 +17,22 @@ Feature: Checks put in conversation
     Status: open (24 Nov)
     How: 0 of 1 pins met; open: a question put in conversation is a check, its outcome said by the one asked
     When: M22-beta, feature map
+
+  @OR-13004 @P2 @requirement
+  Scenario: A check in a talk is seen for what it is before it is made, and what it came to is said in the talk
+    Wanted: "think about how to introduce structured checks and questions to the player in conversation". Today a row
+      that is a check says only how it looks ("likely", "an even chance"), in the words of any row; what it came to is
+      a toast over the likeness ("Coax the goat down: missed, woodcraft 7 against 13"), out of what is said; and a
+      question put to the company stands among what could be asked of them, under "Your answer". Wanted, as
+      doc/reviews/2026-12-28-narratology.md §4 draws it: a row that is a check says by what it is made and how it
+      looks, in its aside ("by your word · likely"), the engine's hint and never the page's; what it came to is a
+      line of what is said, in the telling's type, with the figures after it, and no toast in a talk; a question put
+      to the company is told as theirs ("The keeper waits for your answer.") over its answers, which are all of the
+      menu while it stands; and what the company notices unasked (a lie, a thing held back) is a line of the talk said
+      of whoever noticed it. Acceptance: one talk with each of the four, looked at in photographs at 1280 and 390 |
+      the owner, 28 December (asks/2026-12-28-narratology.md); DR-503
+    Status: open (28 Dec)
+    How: the odds and the faculty are ChoiceWording's and the check's own; the line is Toasts.rolled's words, told by
+      TalkQuestion among its lines; the question's title is QuestionTitle's (OR-12933)
+    When: M22-gamma, Game
+
