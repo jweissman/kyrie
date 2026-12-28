@@ -1299,5 +1299,5 @@ Feature: Aims and the gold thread
     Test: is led through unseen where one of it moves quietly, at the odds its row says
     Status: closed (28 Dec, goldstops2-1229): what is left to see past a room they were turned back from puts off the
       way out no longer (WayPast.turned); beside those who hold it, the row that goes through unseen leads before the
-      door (WayPast.unseen); and the page says who holds the way out in place of a bed or more hands that lie past them
+      door (WayPast.unseen); and the page says who holds the way out in place of a bed that only lies past them
     When: M22-beta, Game
