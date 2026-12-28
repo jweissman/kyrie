@@ -29,10 +29,18 @@ Feature: Words that change bonds, chances and what is going on
 
   @OR-12577 @P2 @direction
   Scenario: A royal messenger at the safe-house, with an invitation to lecture at the college at Dun Ri
+    Spec: test/college.test.ts
+    In: a messenger from the College of Dun Rì
+    Test: is told yes: the room is ready, the hall is had, and a doctor has a question
     Wanted: "a royal messenger that can be sent to your safe-house once your reach level five and invites you to come to
       the college at Dun Ri as a lecturer". The first of a kind of trigger: what the company has become is heard of
       somewhere, and somebody is sent. Acceptance: once somebody of the company is of the fifth level the messenger sets
       out, arrives where the company sleeps, says who sent them and why, waits for an answer, and the college knows the
       company when it comes | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
-    Status: open (27 Dec)
+    Status: closed (28 Dec, messenger-1229): a king's messenger is sent from the third day, once somebody of the company
+      is of the fifth level. She comes in as the company wakes in a bed of its own or an inn's, says who sent her, and
+      takes yes, no or later home, or that there was no answer. The College stands at the tower's foot at Dun Rìerdan
+      (data/goings-on/college), and its Master answers what was said, and a company nobody had asked. A lecture is given
+      on a foe put down, a ground walked or a town the company helped; one of the hall asks a question, and there is a
+      room to keep. How somebody is sent, comes and goes home is shared (data/rules/messengers.kyr), for the next one.
     When: M22-gamma, World

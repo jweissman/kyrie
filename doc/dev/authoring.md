@@ -548,6 +548,12 @@ workbench.
 written only where the town has nobody of it. A person of the town who would come along says so in their own section
 (`>> comes ranger`), and is counted first.
 
+**Somebody sent to find the company** (`data/rules/messengers.kyr`; its head says how to write one). The shared rules
+bring them by the road, in to the company as it wakes in a bed, and home again with its answer. A messenger is then a
+`Person` who is nowhere, three facts (`speaksFor`, `comesBy`, `rides`), a rule of when the company has been heard of
+that asserts `sentTo(them, party)`, and a question with its answers. `data/goings-on/college/rider.kyr` is the first;
+`test/small/messengers.test.ts` has the smallest, a boy with a bill.
+
 **Story-shapes** (DR-396). The choice an adventure turned on, taken out of it as a library situation whose people and
 places are roles, can be met anywhere. A first town may draw one (the `shape` group of
 `data/generation/town/uneasy.kyrt`), and the land grows them:
