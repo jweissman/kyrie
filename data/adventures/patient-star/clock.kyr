@@ -14,9 +14,9 @@ Module season "The Patient Star" {
   Observe unbound_world near party when unbound(ghessil) "Something is wrong with yesterday. You know you did things in it; you cannot say what.".
   // The endings the world provides (The Keeping and the Masonry, How it can end); others are the party's.
   Relation rebound(place). Relation exiled(place). Relation seated(place).
-  Objective long_clock when knows(party, corbel_seen) and not docked(corbel_site) and not rebound(corbel_site) and not exiled(corbel_site) "Something is coming down the light toward the Pit, two metres a day. When it docks, the growth beneath will drill for the stone that sings.".
-  Objective find_stone when knows(party, tone_below) and not knows(party, way_found) and not carries(party, ithmar) "Under the Pit, something sounds once an hour. Saro wants it; the mother-church wants it; the king says it is his.".
-  Objective end_it when carries(party, ithmar) and not rebound(corbel_site) and not exiled(corbel_site) "You carry Ithmar. The Masonry knows it. Bind it tighter, cast out what its heart belongs to, or seat it and let the past go.".
+  Objective long_clock when knows(party, corbel_seen) and not docked(corbel_site) until rebound(corbel_site) or exiled(corbel_site) "Something is coming down the light toward the Pit, two metres a day. When it docks, the growth beneath will drill for the stone that sings.".
+  Objective find_stone when knows(party, tone_below) until knows(party, way_found) or carries(party, ithmar) "Under the Pit, something sounds once an hour. Saro wants it; the mother-church wants it; the king says it is his.".
+  Objective end_it when carries(party, ithmar) until rebound(corbel_site) or exiled(corbel_site) "You carry Ithmar. The Masonry knows it. Bind it tighter, cast out what its heart belongs to, or seat it and let the past go.".
   // ── The endings (second pass) ────────────────────────────────────────────────────────────────────────────────────
   // Three claimants want the Pit and the stone that sings, and the claims exclude one another. The Crown (Warden Aske,
   // the Coverers) will cover the Pit: the Corbel stops, the plateau keeps its past, and everyone standing in the

@@ -36,7 +36,7 @@
   }
   // Told so, the company may take it up, and be paid (OR-12187).
   Relation {w}_sent().
-  Objective {w}_rid when {w}_sent() and able({comers}) toward {comers} by {lair} "Deal with {{comers}} at {{w}}.".
+  Objective {w}_rid when {w}_sent() until not able({comers}) toward {comers} by {lair} "Deal with {{comers}} at {{w}}.".
   Objective {w}_purse when {w}_sent() and not able({comers}) until cleared({w}) toward {keeper} by {keeperat} "Tell {{keeper}} the {they} {are} dealt with.".
   Topic {w}_thanks with {keeper} "Tell {{keeper}} the {they} at {site} {are} dealt with" when at({comers}, {lair}) and not able({comers}) and not cleared({w}) once {
     Says "{{keeper}} goes to the back and comes out with a purse. 'From the shepherds, for whoever did it.'".

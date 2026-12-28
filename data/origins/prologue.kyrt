@@ -191,12 +191,12 @@
     Resolve check(actor, intimidation, dc_fair).
     On success { Assert answered(actor). Assert wayIn(pack_saved). Assert knows(actor, pack_saved). Give lantern to actor. Retract at(robbers, {approach}). }
     On failure { Assert answered(actor). Assert wayIn(pack_saved). Assert knows(actor, pack_saved). Retract peaceable(robbers). Assert assails(robbers, actor). }
-    Result "They look at you, and at each other. They drop the lantern in the road and go off over the field without hurrying. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it. It's the least of what they'd have had.'".
+    Result "They look at you, and at each other. They drop the lantern in the road and go off over the field without hurrying. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it. There's no oil in it.'".
     Otherwise "They look at each other and laugh. 'Two of us,' says the bigger, and puts the lantern down.".
   }
   // The bout, won: they break and run, and the lantern is the pedlar's to give. Lost: the company is the worse for it
   // (the hurt is the fight's own), and they go with a fistful of the pack.
-  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them get up and run over the field, the smaller holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'You earned it the hard way.'" said by pedlar {
+  Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them get up and run over the field, the smaller holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'There's no oil in it.'" said by pedlar {
     Retract at(robbers, {approach}). Give lantern to party.
   }
   Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at {{inn}}, both.'" said by pedlar {
@@ -209,7 +209,7 @@
     On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Assert witnessed(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
   }
   Topic pedlar_share with pedlar "Help yourself to the pack" when not answered(actor) once {
-    Says "'Now there's a sensible face,' says the one with the lantern, and lets you have it. You go on into {home} with it. Behind you the pedlar watches you go, and says nothing.".
+    Says "'Now there's a sensible face,' says the one with the lantern, and lets you have it, burnt dry. You go on into {home} with it. Behind you the pedlar watches you go, and says nothing.".
     On discuss { Assert answered(actor). Assert wayIn(pack_shared). Assert knows(actor, pack_shared). Assert witnessed(actor, pack_shared). Give lantern to actor. }
   }
   Topic pedlar_leave with pedlar "Leave the pedlar to them" when not answered(actor) once {
@@ -319,7 +319,7 @@
     State hurt "The shirt round the brother's leg is red.". State bandaged "His leg is properly bandaged.".
     Greets "'It was a very good bet,' he says, and shuts his eyes.".
   }
-  Initially Assert suits(brother, treating).
+  Initially Assert suits(brother, treating). Initially Assert kin(woodcutter, brother).
   Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). Retract suits(brother, treating). }
   Observe meeting near woodcutter when not answered(party) "A woodcutter is dragging her wounded brother home, on a door pulled by a rope. His leg is tied up in a shirt. 'He went down underground for a bet,' she says. 'Something down there had hold of him.'".
   Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
@@ -340,7 +340,7 @@
     Resolve check(actor, mending, dc_fair).
     On success { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). Assert state(brother, bandaged). Retract suits(brother, treating). Give lantern to actor. }
     On failure { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). }
-    Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you the lantern he took down with him.".
+    Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you his lantern, burnt dry.".
     Otherwise "You do what you can. It is still bleeding when you have done, though not as much. The woodcutter picks up her rope. 'Well, you stopped,' she says.".
   }
   Topic woodcutter_price with woodcutter "Ask a coin to help carry him" when not answered(actor) once {
