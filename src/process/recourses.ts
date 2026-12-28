@@ -78,7 +78,7 @@ export class Recourses {
     const { first, dear } = this.sought(from, known), bar = this.bar(from, aim, known, first);
     if (!bar) { return undefined; }
     const alone = bar.by === 'band' && bar.why === 'beyond' && this.grounds(from, aim).alone;
-    const led = this.led(from, first, known), hand = led && alone ? this.near(led, known) : led;
+    const led = this.led(from, first, known), hand = led && (alone || bar.by === 'site') ? this.near(led, known) : led;
     return this.kept(from, { of: aim.id, ...bar, ...hand ? { hand } : alone && dear ? { dear } : {} });
   }
   // Whoever holds the place the company stands in against its going on (Demands; OR-5903), and the act that meets them.

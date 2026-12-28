@@ -418,14 +418,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       mage of six health, led on to "Attack the old wolf" two rooms in, and a thief of s4, alone by then with the lit
       row still going deeper. What the page leads a company to fight it can expect to win, and where it cannot the page
       leads round, or home for more hands
-    Spec: test/small/way-past-a-band.test.ts, test/small/foregone-fight.test.ts
+    Spec: test/small/way-past-a-band.test.ts, test/small/foregone-fight.test.ts, test/small/gold-site-rest.test.ts
     In: the one way home past a band
-    Test: comes before no rest beside whoever could end the company; and a foregone fight is engaged as it was reckoned
-    Status: closed (28 Dec, ledout-1229): two causes. The wolf was "no match", said of the fight Engage begins, and was
+    Test: comes before no rest beside whoever could end the company; a foregone fight is engaged as it was reckoned; and
+      gold back from what is beyond the company leads one alone past nobody beyond them, where a hand is to be had
+    Status: closed (28 Dec, aimsled-1231): three causes. The wolf was "no match", said of the fight Engage begins, and was
       then fought by rounds, where its gathered spring struck her dead: such a fight is engaged now (OR-13048). The
       thief, hurt, was led to lie down again by the mud elementals that had broken her first rest: the way home past a
       band (WayPast.better) had asked nothing of who stood there. No rest is led to beside a danger, by whatever leads
-      to one (CompanyLodging.resting)
+      to one (CompanyLodging.resting). And told from the door of a hall with a bear in it to ask for a hand, she was led
+      on past the bear from beside it: a room with somebody beyond the company in it opens no more of a site to one
+      alone (Acquaintance.spent). Both lives walked again: the cleric stands after 90 presses, the thief after 100
     When: M22-beta, World
 
   @OR-13288 @P1 @requirement

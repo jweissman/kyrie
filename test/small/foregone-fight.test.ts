@@ -6,8 +6,13 @@ import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
 import { EngineHost } from '../../web/engine/engine-host';
 import type { Frame, Message } from '../../src/creation/protocol';
-import type { Battle } from '../../src/battle';
+import { Battle } from '../../src/battle';
 import { ReadyClock } from '../../src/ready-clock';
+import { CompanyCommand } from '../../src/campaign/company-command';
+import { CreatureStore } from '../../src/creature-store';
+import { CompanyFight } from '../../src/company-fight';
+import { PlainBlows } from '../../src/presentation/plain-blows';
+import { Pressing } from '../../src/pressing';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
@@ -59,5 +64,29 @@ describe('a foregone fight', () => {
     expect([foregone.through(first, false), foregone.through(first, true), foregone.through(first, false)])
       .toEqual([true, true, false]);
     expect(foregone.through(next, true)).toBe(false);
+  });
+  // Whoever plays fights their own turns there as the reckoning fought them. Pressed on by a word to the company,
+  // "strike", a warrior of pufopude and her friend turned no blow the eels gathered, and both fell in a fight that was
+  // no match for them (OR-13048).
+  it('is fought by a company of two blow for blow as its reckoning fights it', async () => {
+    const t = await Tiny.start(`Place race "the race" is room.
+  Person eels "the eels" at race { Role "eels". Species eel. Numbers 2. Level 1. Temperament territorial. Lair race. }
+  Company party "You" of 2 at race.`, { horizon: ['inhabitants', 'conflict'],
+      party: ['Wenna', 'Elswith'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+    const c = t.campaign, row = PlayerView.choices(c).find(r => r.action.schema === 'attack')!;
+    const { participants, options } = c.encounterOf(row.action.id);
+    const ours = new Set(c.partyIds), acts = (b: Battle) => b.events.flatMap(e => e.type === 'action' ? [e.command] : []);
+    const begun = (seed: string) => {
+      const b = Battle.encounter(new CreatureStore(c.catalog, structuredClone([...c.readout.creatures])), participants,
+        { seed, ...options });
+      b.you = c.partyIds[0]; b.offerTime = true; b.rights = CompanyCommand.of(c);
+      return b;
+    };
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      const pressed = begun(seed), reckoned = begun(seed);
+      await CompanyFight.through(pressed, b => Promise.resolve(Pressing.turn(b)));
+      PlainBlows.fight(reckoned, ours, false);
+      expect([seed, acts(pressed)]).toEqual([seed, acts(reckoned)]);
+    }
   });
 });
