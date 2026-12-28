@@ -3319,14 +3319,15 @@ minutes from end to end and some fifty of a runner's.
 - **A landing waits for its own gate and the push's check, and for nothing else.** The gate is what it was, on the
   machine: check:fast and test:small on the tree as it will stand on main.
 - **The push's check is three jobs of about a minute:** lint and types with the ultrafast specs; the small worlds within
-  their budget, the cheapest first; the page booted. What cannot be done in that is the night's.
+  their budget, the cheapest first; the page booted. A builder may ask for those three on a branch in place of a
+  heavy slot here (`gh workflow run ci.yml --ref <branch>`), and for no more. What cannot be done in that is the night's.
 - **The whole suite is run every night on main,** with the language's corpus, the images, the player contracts and every
   small world. A red night is a red main, mended first thing: the price is a red found the next morning and not before
   the landing, among a day's landings.
 - **The nightly is last night's run and no other.** What a person asks for, of any branch, is On demand's
   (on-demand.yml), one lane or several by name, the suite among them.
-- **A branch starts no run by itself,** and a builder asks for none: one lane, On demand, where a change is of a kind the
-  gate cannot see, and the lead says so.
+- **A branch starts no run by itself,** and a builder asks for the push's three jobs at most: one lane, On demand, where a
+  change is of a kind the gate cannot see, and the lead says so.
 - **A spec too dear to keep as it is** is made cheaper, put lower or retired, the dearest first (OR-13306); one that
   flakes goes to the quarantine the day it does.
 

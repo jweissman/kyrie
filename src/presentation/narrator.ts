@@ -571,7 +571,7 @@ export class Narrator {
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"
-  // "Coin: 22 → 21" reads "−1 coin (21 now)" (NarratorWords).
+  // "Coin: 22 → 21" reads "You give up 1 coin (21 left)" (NarratorWords).
   static resource(t: Tally): string { return NarratorWords.resource(t); }
   // What was learned, as much of it as can be acted on (NarratorWords.gist).
   static gist(fact: string): string { return NarratorWords.gist(fact); }

@@ -7,10 +7,10 @@ import type { Tally } from './action-feedback';
 export class NarratorWords {
   // A line as words, whatever its quotes were curled to.
   static plain(text: string): string { return text.replace(/[‘’]/g, '\'').replace(/[“”]/g, '"').trim(); }
-  // "Coin: 22 → 21" reads "−1 coin (21 now)".
+  // "Coin: 22 → 21" reads "You give up 1 coin (21 left)", a sentence as a toast is (OR-13302).
   static resource(t: Tally): string {
     const delta = t.to - t.from;
-    return `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${t.name.toLowerCase()} (${t.to} now)`;
+    return `You ${delta > 0 ? 'gain' : 'give up'} ${Math.abs(delta)} ${t.name.toLowerCase()} (${t.to} ${delta > 0 ? 'now' : 'left'})`;
   }
   // "Coin: 22 → 21", as a count's change is listed where its words are its own line.
   static listed(t: Tally): string { return `${t.name}: ${t.from} → ${t.to}`; }

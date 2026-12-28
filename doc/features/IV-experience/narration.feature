@@ -1205,5 +1205,12 @@ Feature: Narration
       from the act (found, earned, sold for, given, paid, spent, lost, eaten), and what is left is said after it where it
       is said now. Acceptance: no toast of any act of the golden walk or the led lives begins with a sign, and each has a
       verb that is true of its act | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
-    Status: open (28 Dec)
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: says how coin came: found, earned, given or gained, and never by a sign
+    Status: closed (28 Dec, toast-1228): every toast that says what came to the company is a sentence with a verb:
+      "You find 10 coin (21 now)", "You are given", "You earn" and "You gain" by the act, sold for and paid for,
+      "You eat a ration (2 left)", "You each gain 22 experience", "Ama joins the company"; what is left is said after
+      it, where it was. No toast of any act begins with a sign, the golden walk's and the led lives' being the same
+      one wording, and the log's count reads as a sentence too
     When: M22-beta, Game
