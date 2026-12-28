@@ -129,8 +129,8 @@ Feature: Voices and dialogue
     Wanted: "'It's not as if anything is keeping me here'", said by a woodcutter with her wounded brother in the house |
       careful-reader-v3-15, P79, 28 December
     Spec: test/small/greeted-by-sight.test.ts
-    In: somebody who joins the company, one of their own family there
-    Test: says that they will not be long
+    In: a greeting
+    Test: is never of nothing to keep them, with one of their family there
     Status: closed (28 Dec, untils-1229): the tie is written (kin), and read where they join (VoiceContext.kinHere)
     When: M22-beta, Game
 
@@ -139,7 +139,7 @@ Feature: Voices and dialogue
     Wanted: a lantern was put in the reader's hands on the road, and was "a lamp, and no oil for it" underground |
       careful-reader-v3-15, P40 and P127, 28 December
     Spec: test/small/given-things-said.test.ts
-    In: whoever gives or finds a lantern
-    Test: says that it is dry, where no oil comes with it
+    In: a thing given
+    Test: that burns oil, and comes with none, is said to have none
     Status: closed (28 Dec, untils-1229): the pedlar's, the woodcutter's, the merchant's and the lodger's
     When: M22-beta, Game

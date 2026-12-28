@@ -296,8 +296,8 @@ Feature: Jobs, debts and payoffs
     Wanted: the lost hand's tally-stick, sold for a coin where the board pays for its return | the quantity's
       expeditions, 28 December
     Spec: test/small/given-things-said.test.ts
-    In: a job to bring a thing back
-    Test: is for a thing worth nothing over a counter
+    In: a thing given
+    Test: that the board pays for is worth nothing over a counter
     Status: closed (28 Dec, untils-1229): worth 0, as the drover's tally is; oil and chalk given for a job stay wares, a coin
       or two to buy again
     When: M22-beta, Game
