@@ -18,8 +18,11 @@ const input = (): HealthInput => ({
 
 describe('the health meter\'s acceptance component', () => {
   it('only writes quality measurements that improve their existing limits', () => {
-    expect(QualityBaseline.improvements('ci', { start: 100, page: 10 }, { start: 120, page: 8, case: 20, turn: 20, heap: null }))
-      .toEqual({ 'quality.ci.page': { direction: 'min', value: 8 }, 'quality.ci.case': { direction: 'min', value: 20 } });
+    const kept = { start: 100, page: 10 }, read = { start: 120, page: 8, case: 20, turn: 20, heap: null };
+    expect(QualityBaseline.improvements('ci', kept, read)).toEqual({ 'quality.ci.page': { direction: 'min', value: 8 } });
+    // One not held yet begins to be where it is named (--only=case), and no reported one ever does.
+    expect(QualityBaseline.improvements('ci', kept, read, ['case', 'turn'])).toEqual({
+      'quality.ci.page': { direction: 'min', value: 8 }, 'quality.ci.case': { direction: 'min', value: 20 } });
   });
   it('reads the experience gate\'s readings by its own bands, never re-timed', () => {
     // The milliseconds of a turn are only reported (OR-12855), and are no share of what is held.

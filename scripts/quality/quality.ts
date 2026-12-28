@@ -288,7 +288,7 @@ export class Quality {
     }
     if (update) {
       Ratchets.update(QualityBaseline.improvements(env, baseline[env],
-        Object.fromEntries(Object.entries(read).map(([m, r]) => [m, r.value]))));
+        Object.fromEntries(Object.entries(read).map(([m, r]) => [m, r.value])), only));
       await QualityBaseline.write();
     }
     // Cold play is the health scorecard's (scripts/health): reported here, never failing the gate (the owner).
