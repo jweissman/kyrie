@@ -148,11 +148,13 @@ export class QuantityWalks {
   // How an aim was come by: the life's own; or, where it comes as another of its story is seen through in the same
   // act, as that one was, for it is that one's next part (OR-9000: the old ways going on, said as the quarry's job is
   // paid, follow from the den cleared below, not from a job handed out at the counter; thorn's u_onward_sought_pit had
-  // been read as handed out by the paying, a question no stranger is offered); or by the acts that gave it.
+  // been read as handed out by the paying, a question no stranger is offered). The acts that gave it come first: the
+  // rats' job, had by asking of what a notice says, is uncovered, though the notice's own aim ends with the asking and
+  // was handed out (DR-499).
   static come(id: string, own: boolean, finished: AimRead[], investigated: () => boolean): AimRead['line'] {
     if (own) { return 'own'; }
-    return finished.find(a => a.line && a.id.split('__')[0] === id.split('__')[0])?.line
-      ?? (investigated() ? 'investigated' : 'handed');
+    return investigated() ? 'investigated'
+      : finished.find(a => a.line && a.id.split('__')[0] === id.split('__')[0])?.line ?? 'handed';
   }
   static readonly looking = new Set(['search', 'look_closely', 'examine']);
   // Whether the acts that gave an aim were investigation: a check, a search, a look closer, or a question asked of
