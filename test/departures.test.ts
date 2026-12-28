@@ -17,10 +17,10 @@ import type { PlaySession } from '../src/session/play-session';
 // never again. Now (OR-9342) each return from a level with a way on down that the board has not chalked is met by
 // its keeper's chalk, and the next departure goes down to it in one act. About a minute and a half, two lives of five
 // expeditions: CI's suite and the night's.
-// And on s2 (27 December, OR-12304), whose company is turned back at the foot of the stair by the same band, trip after
-// trip: it had set out again as it had come, the town with nothing to say of it (a return of eight had been let by here
-// until then). Each such return is answered at the inn before the next departure: how the band is gone in on, and, sent
-// back by it again, the Company's old hand for half her hire.
+// And on s2 (27 December, OR-12304), whose company was turned back at the foot of the stair by the same band, trip
+// after trip: it had set out again as it had come, the town with nothing to say of it (a return of eight had been let
+// by here until then). Each such return is answered at the inn before the next departure: how the band is gone in on,
+// and, sent back by it again, the Company's old hand for half her hire.
 interface Departure { secured: Set<string>; company: string[]; levels: string; facts: Set<string>; bands: number;
   unanswered: string[] }
 interface Life { seed: string; trips: Trip[]; departures: Departure[]; told: string[] }
@@ -82,11 +82,15 @@ describe('a return to the first town', () => {
   });
   it('sent back by who stands in the way, is answered before the next departure', () => {
     expect(lives.flatMap(l => l.departures.flatMap(d => d.unanswered))).toEqual([]);
-    const twice = lives.filter(l => l.told.some(x => /^'So it was .+ again,'/.test(x)));
-    expect(twice.length).toBeGreaterThan(0);
-    for (const l of twice) {
+    const again = (l: Life) => l.told.some(x => /^'So it was .+ again,'/.test(x));
+    const sent = lives.filter(l => l.told.some(x => x.includes('sent you back,')));
+    // Some life is sent back by a band and told how to go in on it, and is not sent back by that band again: what the
+    // town says is of use. (28 December, OR-13005: none of these three is now sent back twice by one band, s2 among
+    // them; the hand at half her hire, which this had asked of one of them, is test/small/sent-back's.)
+    expect(sent.some(l => !again(l))).toBe(true);
+    for (const l of lives.filter(again)) {
       // Named the first time and answered; and the second, a hand is offered whom the company could pay.
-      expect(l.told.some(x => x.includes('sent you back,'))).toBe(true);
+      expect(sent).toContain(l);
       expect(new Set(l.departures.map(d => d.company.length)).size).toBeGreaterThan(1);
     }
   });
