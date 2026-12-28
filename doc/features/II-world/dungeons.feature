@@ -157,10 +157,10 @@ Feature: Dungeons and sites
     In: World › The stones in sight
     Test: leads the herb-wife's word straight to the stones and down, not round by the shrine
 
-  Scenario: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+  Scenario: leads every life creation offers on s0 down under the village within twelve moves
     Spec: test/features/world/every-origin-finds-the-deep.pin.test.ts
     In: World › Every life finds the deep
-    Test: leads every life creation offers on s0 to the stair under the fallen stones within twelve moves
+    Test: leads every life creation offers on s0 down under the village within twelve moves
 
   Scenario: has someone to take on, and a lantern and food to be found by searching
     Spec: test/features/world/the-ledge-below-the-vault.pin.test.ts
