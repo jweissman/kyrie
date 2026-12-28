@@ -2512,9 +2512,9 @@
     "summon_monster_iii": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede or large viper to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
@@ -2713,9 +2713,9 @@
     "summon_monster_iii_divine": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede or large viper to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede, large viper or dretch to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper", "fiend/dretch"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "conjuration", "domain": "nature"},
@@ -2724,9 +2724,9 @@
     "summon_monster_iv_divine": {
       "name": "Summon Monster IV",
       "kind": "spell",
-      "description": "Call mephit or archon to fight beside you for one round per caster level.",
+      "description": "Call a mephit (including ooze and water mephits) or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 4, "school": "conjuration", "domain": "law"},
@@ -5924,9 +5924,9 @@
     "summon_monster_iv": {
       "name": "Summon Monster IV",
       "kind": "spell",
-      "description": "Call mephit or archon to fight beside you for one round per caster level.",
+      "description": "Call a mephit (including ooze and water mephits) or an archon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "mephit", "from": ["mephit", "archon", "mephit/ooze_mephit", "mephit/water_mephit"], "level": 7, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},

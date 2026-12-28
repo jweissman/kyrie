@@ -10,12 +10,13 @@ import { Fighting } from './fighting';
 import { AbilityIndex } from './ability-index';
 import { Repertoire } from './repertoire';
 import type { Attribute } from '../creature';
-import { DailyUses, type Daily } from './daily-uses';
+import { DailyUses, type Daily, type InnateSpells } from './daily-uses';
 
 // What a caster carries for spells: slots by spell level, the spell prepared in each, and which are still ready.
 // innate: a creature's own powers by its kind (a ghoul's paralysing touch, a vampire's drain), cast without slots.
 interface Caster { experience?: number;
   slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
+  innateSpells?: InnateSpells;
   level?: number; daily?: Daily; channel?: { spell: string; remaining: number } }
 interface Spell { id?: string; cost?: number; spell?: { level: number }; uses?: number }
 
@@ -88,6 +89,10 @@ export class Spellcasting {
     }
     return creature;
   }
+  static withinLevel(actor: Fighter, ability: ArenaAbility): boolean {
+    return !!actor.innateSpells?.[ability.id]
+      || (ability.spell ? Metamagic.slot(ability) : ability.level ?? 0) <= Fighting.maxSpellLevel(actor.level);
+  }
   static needsSlot(ability: Spell): boolean { return Metamagic.slot(ability) > 0; }
   // The level index of the ready slot a spell would spend, if any: the lowest of its level or higher that is ready.
   static slotFor(caster: Caster, ability: Spell): number | undefined {
@@ -134,7 +139,8 @@ export class Spellcasting {
     delete actor.channel;
     const duration = ability.spell?.sustain ?? 1;
     const turns = typeof duration === 'number' ? duration
-      : Lasting.at(duration, CastingLevel.of(actor, ActorValues.hitDice(actor)));
+      : Lasting.at(duration, actor.innateSpells?.[ability.id]?.castingLevel
+        ?? CastingLevel.of(actor, ActorValues.hitDice(actor)));
     const remaining = (prior?.remaining ?? turns) - 1;
     if (remaining > 0) {
       actor.channel = { spell: ability.id, level: ability.spell!.level,
@@ -142,8 +148,9 @@ export class Spellcasting {
     }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !this.weapon.includes(ability.id)) {
-      // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
-      const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
+      // Only spells sharing the creature's pool have the extra wait between casts.
+      const pooled = actor.innate?.includes(ability.id) && !actor.innateSpells?.[ability.id];
+      const rests = ability.spell && pooled ? ability.spell.level * 2 : 0;
       actor.cooldowns[Metamagic.original(ability.id)] = Math.max(ability.cooldown ?? 0, rests) + 1;
     }
   }

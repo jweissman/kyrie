@@ -74,9 +74,9 @@ export class Tactics {
     // Words (Parley) are no blow, and score nothing.
     const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
-    const area = Positions.area(ability);
-    const group = ability.effects.find(e => e.group);
-    const caught = group ? SpellTargets.pick(group, actor, command.target, { fighters: state.combatants, area })
+    const area = Positions.area(ability), group = ability.effects.find(e => e.group);
+    const caught = group ? SpellTargets.pick(group, actor, command.target, {
+      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
       : area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
     const target = group ? caught?.find(f => f.team !== actor.team) ?? aimed : aimed;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;

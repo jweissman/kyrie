@@ -39,7 +39,7 @@ export interface DoesRow {
   // The difficulty a foe saves against, where it is resisted: the one a cast rolls against (AbilityUse).
   dc?: number;
   // Where it comes from: the weapon in hand, the calling, a spellbook (arcane), a god's sign (divine), a thing worn.
-  from: 'weapon' | 'calling' | 'book' | 'sign' | 'gear';
+  from: 'weapon' | 'calling' | 'book' | 'sign' | 'gear' | 'innate';
   // The rule in full, read in place (the page's one disclosure).
   text: string;
   // Its school's or domain's emblem (SpellSchools), drawn in ink beside it, never a colour.
@@ -69,7 +69,8 @@ export class DoesRows {
     const order = { blow: 0, ability: 1, cantrip: 2, spell: 3 } as const;
     const does = [blow, ...acts.sort((x, y) => order[x.kind] - order[y.kind] || (x.level ?? 0) - (y.level ?? 0))];
     const slots = this.slots(f, does);
-    const known = this.known(c, held.filter(a => !f.abilitySources?.[a.id] && (a.spell?.level ?? 0) <= most));
+    const known = this.known(c, held.filter(a => !f.innateSpells?.[a.id]
+      && !f.abilitySources?.[a.id] && (a.spell?.level ?? 0) <= most));
     return { does, known, ...slots ? { spellcasting: slots } : {} };
   }
   // The spells known, the greatest first and those cast at will last; of a level, those chosen before the one every
@@ -82,13 +83,15 @@ export class DoesRows {
   }
   private static row(a: ArenaAbility, f: Fighter, values: Record<string, number>, most: number): DoesRow {
     const level = a.spell?.level ?? 0, kind = a.spell ? level ? 'spell' : 'cantrip' : 'ability';
+    const power = f.innateSpells?.[a.id];
+    if (power) { values = { ...values, castingLevel: power.castingLevel }; }
     const thrown = this.thrown(a, values), dc = this.dc(a, values), cost = MechanicsText.price(a);
-    const left = level ? undefined : DailyUses.left(f, a);
-    return { id: a.id, name: a.name, kind, ...level ? { level } : {}, ...level > most ? { yet: true } : {},
+    const left = level && !power ? undefined : DailyUses.left(f, a);
+    return { id: a.id, name: a.name, kind, ...level ? { level } : {}, ...level > most && !power ? { yet: true } : {},
       ...a.spell && OutsideFight.safe(a.id) ? { afield: true as const } : {},
       ...thrown ?? { does: this.short(SpellLines.of(a)) }, ...cost && kind === 'ability' ? { cost } : {},
       ...left !== undefined ? { left } : {}, ...dc !== undefined ? { dc } : {}, ...this.needs(a, f),
-      from: f.abilitySources?.[a.id] ? 'gear' : a.spell ? a.spell.tradition === 'divine' ? 'sign' : 'book' : 'calling',
+      from: power ? 'innate' : f.abilitySources?.[a.id] ? 'gear' : a.spell ? a.spell.tradition === 'divine' ? 'sign' : 'book' : 'calling',
       text: MechanicsText.full(a, values), ...SpellSchools.field([a.id]) };
   }
   // What it waits on, as the fight's hand reads it (Battle.usable: a condition held or not, a weapon that sets
