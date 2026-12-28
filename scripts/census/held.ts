@@ -4,6 +4,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { ProcessAsks } from '../../src/process/process-asks';
 import { FirstHour } from '../../test/support/first-hour';
+import { GoldOnPage, type GoldTold } from '../../test/support/gold-told';
 import { HeldWalk, type Press } from '../../test/support/held-walk';
 import { HonestPlayer } from '../../test/support/honest-player';
 import { Undertaken, type Kept } from '../../test/support/undertaken';
@@ -22,6 +23,8 @@ import { Met } from './met';
 //             why), left where it was after so many presses, or fell;
 //   told      as it was over, what the page told: its end acknowledged, or what was to come of a favour come;
 //   after     and what the page led on to.
+// And of the whole life, its pages with an aim followed: those a row bore the gold on (gold), those that said why none
+// did (said), and those that did neither (silent), each such by where it was and the rows it had (OR-13051).
 //   bun scripts/census/held.ts [--moves=160] [--most=60] [--callings=warrior,mage] [s0 s1 …]   (a life to a line, JSON)
 export type Ended = 'over' | 'waits' | 'stopped' | 'left' | 'fell';
 export interface HeldTo {
@@ -29,16 +32,29 @@ export interface HeldTo {
   kept: Partial<Record<Kept, number>>; lost?: string; untrue?: string; ended: Ended; why?: string; told?: string;
   after?: string;
 }
-export interface HeldLife { life: string; moves: number; undertaken: HeldTo[]; stopped?: string; fell?: true }
+export interface HeldLife { life: string; moves: number; undertaken: HeldTo[]; stopped?: string; fell?: true;
+  gold?: Partial<Record<GoldTold, number>>; silent?: string[] }
 export class Held {
   private readonly h: HonestPlayer;
   private readonly tried = new Set<string>();
+  private readonly gold: Partial<Record<GoldTold, number>> = {};
+  private readonly silent: string[] = [];
   readonly undertaken: HeldTo[] = [];
   moves = 0;
   stopped: string | undefined;
   private constructor(s: ConstructorParameters<typeof HonestPlayer>[0]) {
     this.h = new HonestPlayer(s);
     this.h.perks = true;
+    this.h.pages = this.page.bind(this);
+  }
+  // Each page before it is answered, as it is drawn.
+  private page(): void {
+    const frame = this.h.glanced.frame(), told = GoldOnPage.read(frame);
+    if (!told) { return; }
+    this.gold[told] = (this.gold[told] ?? 0) + 1;
+    if (told === 'silent') {
+      this.silent.push(`${frame.screen.place.id}: ${frame.question?.place?.rows.map(r => r.label).join(' / ') ?? ''}`);
+    }
   }
   static async life(seed: string, calling: string, moves: number, most: number): Promise<HeldLife> {
     const { s } = await FirstHour.made(calling, undefined, seed), held = new Held(s);
@@ -47,6 +63,7 @@ export class Held {
       if (taken) { await held.hold(taken, Math.min(most, moves - held.moves)); } else { await held.step(); }
     }
     return { life: `${seed} ${calling}`, moves: held.moves, undertaken: held.undertaken,
+      gold: held.gold, ...held.silent.length ? { silent: held.silent } : {},
       ...held.stopped ? { stopped: held.stopped } : {}, ...s.campaign.running ? {} : { fell: true as const } };
   }
   private async step(): Promise<void> {

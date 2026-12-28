@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import type { CreatureStore } from '../../src/creature-store';
 import { SceneTold } from '../../src/frame/scene-told';
+import { NeedStood } from '../../src/presentation/need-stood';
+import type { Promoted } from '../../src/presentation/glance-types';
 import { Tiny } from '../support/tiny';
 
 // Why the gold stops is told once, and again when it changes or the company comes in to a site (NeedStood, OR-12834):
@@ -35,6 +37,25 @@ describe('why the gold stops', () => {
     // From the cell, all else of it seen; each page led by it, and the first of them telling it.
     expect(led).toEqual([0, 0, 1, 1, 1, 1, 1, 1, 1, 1]);
     expect(told).toEqual([0, 0, 1, 0, 0, 0, 0, 0, 1, 0]);
+  });
+});
+
+// But while no row is gold it is said on, in short, on every page: at the edge of a drowned hall it had been told on
+// the first page of eleven, and the player did not know whether to wait, fight or go back (impatient-presser-v3-9, P74
+// to P84; OR-13051). A page with a gold row says it once, as before.
+describe('why no row is gold', () => {
+  const why = 'The way on will be open in 40 minutes. The eels will not let you wait here.';
+  const act = (continues: boolean) => ({ choice: 'go', label: 'Go on', continues }) as unknown as Promoted;
+  it('is said on in its first sentence once it has been told, for as long as none is', () => {
+    expect(NeedStood.still([act(false)], [why], [why])).toBe('The way on will be open in 40 minutes.');
+    // Of one that says what is in the way, and what is wanted: what is wanted.
+    const past = 'What is left of the barrow lies past more than you can take: more hands, or more seasoning, first.';
+    expect(NeedStood.still([], [past], [past])).toBe('Your aim waits: more hands, or more seasoning, first.');
+    expect(NeedStood.still([act(true)], [why], [why])).toBeUndefined();
+    // Told whole on this page, or nothing to tell.
+    expect([NeedStood.still([], [why], []), NeedStood.still([], [], [])]).toEqual([undefined, undefined]);
+    expect(SceneTold.wanted({ need: [why], stood: [why], still: 'The way on will be open in 40 minutes.' }))
+      .toEqual(['The way on will be open in 40 minutes.']);
   });
 });
 

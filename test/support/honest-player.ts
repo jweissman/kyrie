@@ -43,6 +43,8 @@ export class HonestPlayer {
   // left be, it is asked for on every page after, before the aim's own row, and the rest of a life was read so (the led
   // lives held to, 26 December). The walks pinned by what they are led to leave it.
   perks = false;
+  // Told of each page before it is answered, for a count of what the pages have (scripts/census/held.ts).
+  pages?: () => void;
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
   // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112),
   // or with several answers to one who asks.
@@ -69,6 +71,7 @@ export class HonestPlayer {
   // Takes the page's lead, once; false when the page leads with nothing new.
   async step(): Promise<boolean> {
     this.arrived = undefined;
+    this.pages?.();
     const perk = this.perks ? this.g.glance.offer?.primary.find(o => o.command?.startsWith('take_perk(')) : undefined;
     if (perk?.command) {
       this.log.push(`  perk: ${perk.label}`);

@@ -238,6 +238,8 @@ export interface Glance {
   // Of those, what the pages before this one have told already and nothing has changed since (NeedStood): no client
   // says it again (SceneTold.wanted), but for a look.
   stood?: string[];
+  // Why no row is gold, told already and so still: said on in short, on every page while none is (NeedStood.still).
+  still?: string;
   // Each barred way on in a site, what it needs and who has it, typed (see Threshold.leads, Means).
   leads?: import('./means').Lead[];
   // After an act: what was attempted, what came of it, what it changed, and the act it made relevant (REV-05).

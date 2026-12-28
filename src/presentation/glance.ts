@@ -62,7 +62,7 @@ export class Glance {
         LedUnchosen.led(campaign, page.here, offer.primary, cands); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
-  private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'after'> {
+  private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'still' | 'after'> {
     const { campaign, screen, told, reading, rows: { cands } } = page, wants = this.wants(page);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred),
       !!reading.needs.dark || !!reading.needs.shops), ...wants.state, ...wants.bars, ...wants.gold,
@@ -70,11 +70,13 @@ export class Glance {
     // What holds one who can only lie there is said for as long as it does (the owner's trap, 11 November).
     const held = page.leads.acts.some(a => a.why === 'helpless');
     const stood = NeedStood.of(campaign, page.here, held ? { ...wants, state: [] } : wants);
+    // Not over a hand of cards, whose moves are no steps of it.
+    const still = screen.engaged && !screen.warned ? undefined : NeedStood.still(page.leads.acts, wants.gold, stood);
     const aim = this.aim(page), after = told && this.after(page, told);
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = page.arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     return { ...aim ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {},
-      ...stood.length ? { stood } : {}, ...after ? { after } : {} };
+      ...stood.length ? { stood } : {}, ...still ? { still } : {}, ...after ? { after } : {} };
   }
   // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
   private static wants({ campaign, screen, reading, helped, leads: { acts, continuance, past } }: GlancePage): Wants {
@@ -137,11 +139,13 @@ export class Glance {
     // had drawn the same page again with no word, press after press (OR-12974).
     if (!last) { return stopped ? { ...glance, came: `You do not set out for ${to}. ${stopped}.` } : glance; }
     const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
-    const drawn = !!by && !!leaf?.exchange?.lines.some(l => l.source === by);
+    // Under a warning it is said to be that, whose words follow: "You stopped short of the doorway." alone, and then
+    // "The eels would still have you gone", had read as no reason (impatient-presser-v3-9, P117; OR-13059).
+    const why = by ? leaf?.exchange?.lines.find(l => l.source === by) : undefined;
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
     const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
-      : stopped ? `You stopped short of ${to}.${drawn || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
+      : stopped ? `You stopped short of ${to}${why?.halts ? ', warned off' : ''}.${why || told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the
