@@ -15,7 +15,7 @@ import { PlayerView } from '../../src/presentation/player-view';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import { Attending } from '../../src/presentation/attending';
 import { SceneModel } from '../../src/presentation/scene';
-import type { Choice } from '../../src/presentation/choice-list';
+import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { WorldStage } from '../../web/reader/stage/world-stage';
 import places from '../menu-places.json';
@@ -99,8 +99,15 @@ export class MenuCensus {
     return [...new Set(acts.filter(a => !DoableJourneys.beyond(frame.screen, { command: a.command, exit: a.choice })
       && !far.has(a.command ?? a.choice)
       && !spent.has(a.choice) && !(a.command && spent.has(a.command))
-      && !far.has(a.choice) && !MenuCensus.reached(ids, a))
+      && !far.has(a.choice) && !MenuCensus.reached(ids, a) && !MenuCensus.prepared(frame, a))
       .map(a => `${a.choice} (${a.label})`))];
+  }
+  // The spells to prepare are the caster's own page's and no row of the place's (OR-12934): reached where that page,
+  // one press away by the book, has the row that opens them.
+  private static prepared(frame: Frame, a: { choice: string }): boolean {
+    const member = /^prepare:([^/]+)\//.exec(a.choice)?.[1];
+    return !!member && ChoiceList.all(QuestionMenu.drawn(frame, 'company', [], { member }).sections)
+      .some(c => c.label === 'Prepare another spell');
   }
   // How many presses each act of the place's question is from its first page, by the rows and the turns the page itself
   // draws (never the turn to the lenses' rest, PlaceAsked.lens, which it does not); by command.
