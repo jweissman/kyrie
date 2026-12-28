@@ -44,6 +44,14 @@ Feature: Two rules met coherently: side effects and secondary collisions
       fragment corpus beside the reference (`bun scripts/kyr-oracle.ts oracle.jsonl --check`: 0 differ)
     Note: one that says something waits for the first watch (OR-8030)
 
+  Scenario: The reference agrees where the company's own step brings on a rule that moves another (OR-12936)
+    Spec: test/small/oracle-walks-others-first.test.ts
+    In: the reference beside the host
+    Test: agrees where the company's own step brings on a rule that moves another
+    Status: closed (28 Dec, gate-1228). Neither the host nor the reference was wrong: the check asked after each company
+      in the order of the file, and Rook, written before the party, had come up to the yard by the fragment's own rule as
+      the party came into the vault. One that no way takes there is asked after again once the others are walked
+
   @OR-8155 @P3 @direction
   Scenario: Rules classified by what they are
     Wanted: Derived (stratified, monotone views), reactive (once, on a triggering event), constraints (checked at admission,

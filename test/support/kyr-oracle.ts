@@ -126,17 +126,28 @@ export class KyrOracle {
   // A step the host took that is not the fragment's act: where it moved one of the fragment's companies (a way, or
   // several on one itinerary), the reference walks it there by the kernel's go, the fewest ways first; where none
   // takes it there, the two differ. A step that moves nobody (the host's wait) is the host's alone.
+  // One that no way takes there is asked again once the others are walked: the fragment's own rule may have put it there
+  // as they came in (Rook, brought up to the yard by the company's coming to the vault, and written before it in the
+  // file: OR-12936).
   private walk(world: World, label: string) {
     this.hosted = true;
-    for (const g of this.module.entities.filter(e => e.type === 'group').map(e => e.id)) {
-      const there = this.where(this.own(world, `${this.module.id}__`), g), here = this.where(this.own(this.run.world), g);
-      if (!there || there === here) { continue; }
-      this.hosted = false;
-      const path = this.path(g, there);
-      if (!path && this.unseen(label)) { this.differs = "the host's own act"; this.left = true; return; }
-      if (!path) { this.differs = `${label}: the host took ${g} to ${there}, which no way of the reference reaches`; return; }
-      this.run = path;
+    const groups = this.module.entities.filter(e => e.type === 'group').map(e => e.id);
+    for (const g of groups.filter(x => this.astray(world, x))) {
+      const there = this.astray(world, g);
+      if (!there) { continue; }
+      if (this.unseen(label)) { this.differs = "the host's own act"; this.left = true; return; }
+      this.differs = `${label}: the host took ${g} to ${there}, which no way of the reference reaches`; return;
     }
+  }
+  // Where the host has a company that the reference has elsewhere and walks there by no way; none where it stands there
+  // already, or is walked there now.
+  private astray(world: World, g: string): string | undefined {
+    const there = this.where(this.own(world, `${this.module.id}__`), g), here = this.where(this.own(this.run.world), g);
+    if (!there || there === here) { return undefined; }
+    this.hosted = false;
+    const path = this.path(g, there);
+    if (path) { this.run = path; }
+    return path ? undefined : there;
   }
   // Whether a company taken where no way of the reference reaches was taken by what the reference cannot see: a host's
   // act that is no way's walk (a talk that brings someone in), or a way opened by an earlier act of the host's alone
