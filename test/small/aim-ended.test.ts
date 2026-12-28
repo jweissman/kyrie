@@ -120,3 +120,26 @@ describe('an aim met by a milestone', () => {
     });
   }
 });
+// An aim to go out to somebody about their trouble, met by hearing of it from them: "Your aim is met." had stood under
+// their good day, in three of eight led lives, with the trouble not yet spoken of (OR-12972).
+describe('an aim to go to somebody about their trouble', () => {
+  it('is met when they tell it, and not by their greeting', async () => {
+    const t = (await Tiny.start(`
+      Place hut "the hut" is room indoors.
+      Company party "You" of 1 at hut.
+      Person fisher "Ivel" at hut { Role "a fisher". Ancestry human. Peaceable. Pronouns he. }
+      Entity trouble: fact "A green lamp hung over the door, and is gone.".
+      Topic fisher_lamp with fisher "Ask Ivel about the lamp" when true once { Says "'It is gone,' says Ivel.".
+        On discuss { Assert knows(party, trouble). Assert toldBy(party, fisher, trouble). } }
+      Objective out when not heardFrom(party, fisher) toward hut "Go out to Ivel about the green lamp.".
+      Goal false.`, { horizon: [] })).follow('out');
+    const said = () => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
+    const press = (name: string) => t.perform(PlayerView.choices(t.campaign)
+      .find(c => c.choice.name.startsWith(name))!.choice.id);
+    await press('Talk to Ivel');
+    expect([ended(t), said()]).toEqual([[], []]);
+    await press('Ask Ivel about the lamp');
+    expect(ended(t).map(e => e.slice(0, 2))).toEqual([['t__out', 'met']]);
+    expect(said()).toEqual(['Your aim is met.']);
+  });
+});

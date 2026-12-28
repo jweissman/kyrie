@@ -10,6 +10,9 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation trusts(group, group).
   Relation learnedFrom(group, source, fact).
   Relation toldBy(group, group, fact).
+  // Whether they have told the company anything: an aim to go out to somebody about their trouble is met by that, and
+  // no longer by their good day (OR-12972).
+  Query heardFrom(c: group, teller: group) means toldBy(c, teller, ?f).
   Relation publicPlace(place).
   Relation testimony(group, source).
   // A teller can share a rumour without the company already knowing what to ask about.
