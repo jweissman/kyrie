@@ -24,7 +24,7 @@ import { FightHelp } from '../presentation/fight-help'; import { Givers } from '
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
-import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { PerkWord } from './perk-word'; import { Exposure } from './exposure';
+import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { ItemKnown } from '../presentation/item-known'; import { Skies } from './skies';
 import { Words } from '../presentation/words';
@@ -32,7 +32,7 @@ import { ScreenBeside } from './screen-beside'; import { MemberSheets } from './
 import { Stakes } from '../presentation/stakes';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
 import { ScreenKnowledge } from './screen-knowledge';
-import { ScreenPrices } from './screen-prices';
+import { ScreenPrices } from './screen-prices'; import { FindsRow } from './finds-row';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
 import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
@@ -82,10 +82,10 @@ export class ScreenModel {
     const view = PlayerView.observe(campaign), world = campaign.world, entities = ObservationText.presented(world);
     const names = new KnownNames(campaign), prices = ScreenPrices.items(world), knowing = frame.knowing;
     const present = new Set(view.present.map(p => p.id)), foresight = knowing.foresight;
-    const passageOf = this.passageOf(world, view.location?.id ?? ''), fees = ScreenPrices.fees(campaign), catalog = campaign.catalog;
+    const passageOf = this.passageOf(world, view.location?.id ?? ''), finds = new FindsRow(campaign, frame.rows), catalog = campaign.catalog;
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
-    const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
-      tell: PerkWord.tell.bind(PerkWord, campaign, ScreenModel.tell), news: knowing.news(frame.rows), bearer,
+    const grouped = ChoiceGrouping.group(Withheld.rows(campaign, finds.rows), { present, names, prices, passageOf,
+      ...finds.words(ScreenModel.tell), news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
       ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),

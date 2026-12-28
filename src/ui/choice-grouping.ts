@@ -5,6 +5,7 @@ import { PurchaseCompare } from './purchase-compare'; import { PronounWords } fr
 import { ActionTime } from '../time';
 import { Provocation } from '../process';
 import { ChoiceFight } from './choice-fight';
+import { FindsRow } from './finds-row';
 import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
@@ -99,11 +100,7 @@ export class ChoiceGrouping {
     take_out: { slot: 'target', param: 'find', path: ['Take {find} from {box}', 'for {recipient}'] },
     put_in: { slot: 'target', param: 'box', path: ['Put in', '{cargo}'] },
     search: { slot: 'camp', path: ['Search here'] },
-    ...ChoiceTries.rules, ...ArcanaRows.rules,
-    // What it fetches is said before it is sold (the follow-up review sold a lamp and learned its price after).
-    sell: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {sellfee} coin'] },
-    sell_valuable: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
-    sell_ware: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
+    ...ChoiceTries.rules, ...ArcanaRows.rules, ...FindsRow.sales,
     open_door: { slot: 'target', param: 'door', path: ['Open'] },
     close_door: { slot: 'target', param: 'door', path: ['Close'] },
     unlock_door: { slot: 'target', param: 'door', path: ['Unlock with {key}'] },
@@ -430,6 +427,7 @@ export class ChoiceGrouping {
       key === 'goodsfee' ? String(data.context.fees?.get(`${data.b.seller}:${data.b.goods}`) ?? 0) :
       key === 'sellfee' ? String(data.context.fees?.get(`pays:${data.b.buyer}:${data.b.form}`) ?? 0) :
       key === 'worthfee' ? String(data.context.fees?.get(`worth:${data.b.form}`) ?? 0) :
+      key === 'finds' || key === 'findsfee' ? String(data.context.fees?.get(`${key}:${data.b.buyer}`) ?? 0) :
       key === 'hirefee' ? ` — ${data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0} coin`.replace(/^ — 0 coin$/, '') :
       key === 'them' || key === 'their' ? PronounWords.of(data.context.world, data.b.companion, key) :
       key === 'versus' ? PurchaseCompare.said(this.compared(data)) :
