@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Glance } from '../../src/presentation/glance';
 import { HeldActs } from '../../src/presentation/held-acts';
 import { KnownWays } from '../../src/presentation/known-ways';
 import { Village } from '../../src/world/village';
@@ -84,6 +85,25 @@ describe('the crypt under the village\'s church', () => {
     const rows = await walk(t, x => x.where() === 't__v_crypt');
     expect(rows.slice(1)).toEqual(['Talk to Hob', 'Talk to Hob', 'Set out for the crypt']);
     expect(t.campaign.readout.partyIds.length).toBe(2);
+  });
+  // Set out for the vault from the road, a life is stopped on the green by the priest's call: "Go on to the founder's
+  // vault" had been first there, over Hob, and in the dark of the crypt first and gold, over the torch (OR-12949).
+  it('is gone on to, a journey stopped short of it, after what the aim asks first: somebody at hand, a light lit', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand} ${TinyCrypt.hob}
+      Item brand "a torch" is torch at v_green.`);
+    const bound = { id: 't__v_crypt_vault', name: "the founder's vault", minutes: 9 };
+    const led = () => {
+      const { acts, offer } = Glance.held(t.glance, { bound }, t.screen);
+      expect(acts.filter(a => a.continues)).toEqual([acts[0]!]);
+      return [acts, offer!.primary].map(rows => rows.slice(0, 2).map(a => a.label));
+    };
+    await t.play('To the green');
+    await t.perform(t.campaign.offered().find(o => o.schema === 'take_item')!.id);
+    await walk(t, x => !!x.glance.need?.length);
+    const on = "Go on to the founder's vault";
+    expect(led()).toEqual([['Talk to Hob', on], ['Talk to Hob', on]]);
+    await walk(t, x => x.where() === 't__v_crypt');
+    expect(led()).toEqual([['Light a torch', on], ['Light a torch', on]]);
   });
   it('has somebody asked for who is on the green, and not one only told of there', async () => {
     const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand}
