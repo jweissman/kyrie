@@ -104,13 +104,14 @@ Module bounds "The Bumping at Fendley" {
 
   // What there is to do. The two ways to the truth stand side by side: the child, whom Tobias told; and the stone, which
   // those who were bumped on it remember. Nothing here says where it is before the company has put that together.
+  // Several are held at once: after says which of them a company goes on into when the one it follows is over.
   Query asked() means free() and knows(party, tobias_dead).
   Query seeking() means asked() and not knows(party, tobias_moved).
   Objective bounds_ask when free() and not abed(party) and at(rector, green) until knows(party, tobias_dead) toward green "Ask the Rector why you are wanted. She has sent out from Fendley for a stranger.".
   Objective bounds_ask_after when free() and not abed(party) and not at(rector, green) until knows(party, tobias_dead) toward rector "Ask the Rector why you are wanted. She has sent out from Fendley for a stranger, and gone on with her parish.".
   Objective bounds_scones when free() and eve() and proved() and hour(clock) < 21 until sconesDone(party) or hour(clock) >= 21 toward kitchen "Help Hester Saler with the scones. Fendley walks its Bounds in the morning, and she has a spare bed.".
   Objective bounds_bed when abed(party) or free() and eve() and sconesDone(party) until theDay() and hour(clock) >= 6 toward kitchen "Take a bed at the Salers' house. Fendley walks its Bounds in the morning.".
-  Objective child_last when asked() until knows(party, tobias_last) toward rector "Ask the Rector for Tobias's last words. He knew where every stone stood, and told nobody.".
+  Objective child_last after child_cross when asked() until knows(party, tobias_last) toward rector "Ask the Rector for Tobias's last words. He knew where every stone stood, and told nobody.".
   Objective child_wands when asked() and knows(party, tobias_last) until knows(party, wand_exists) toward mabyn "Ask Mabyn Undler about her two wands. Her grandfather said to look at the child.".
   Objective child_cross when asked() and knows(party, wand_exists) and (at(osmund, green) or at(osmund, ford)) until bumped(party) toward osmund "Have Osmund Tollow bump you. Mabyn will not say the rest to anyone who does not know what it is like.".
   Objective child_tell when asked() and knows(party, wand_exists) and bumped(party) until mabynTrust(party) toward mabyn "Tell Mabyn how it was to be bumped.".
@@ -120,11 +121,11 @@ Module bounds "The Bumping at Fendley" {
   Objective stone_hob when seeking() until knows(party, clue_garlic) or knows(party, tobias_moved) toward hob "Ask Hob Pelling about his own bump. He is the oldest man in Fendley, and it was on the Kneeler.".
   Objective stone_hester when seeking() and knows(party, clue_garlic) until knows(party, clue_spire) or knows(party, tobias_moved) toward hester "Ask Hester Saler about her own bump. It was on the Kneeler too, and she lives down the lane.".
   Objective stone_osmund when seeking() and knows(party, clue_spire) until knows(party, clue_wheel) or knows(party, tobias_moved) toward osmund "Ask Osmund Tollow about his own bump. He has the book by heart, and it does not say.".
-  Objective stone_elder when seeking() and knows(party, clue_wheel) until knows(party, elder_gatepost) or knows(party, tobias_moved) toward elder_corner "See whether the stone by the elder fits. Three people remember the Kneeler, by garlic, by the spire and by the wheel.".
+  Objective stone_elder after stone_hester when seeking() and knows(party, clue_wheel) until knows(party, elder_gatepost) or knows(party, tobias_moved) toward elder_corner "See whether the stone by the elder fits. Three people remember the Kneeler, by garlic, by the spire and by the wheel.".
   Objective stone_put after stone_elder when seeking() and knows(party, clue_garlic) and knows(party, clue_spire) and knows(party, clue_wheel) and knows(party, elder_gatepost) until knows(party, where_known) or knows(party, tobias_moved) toward elder_corner "Put the three memories together. The stone by the elder fits none of them.".
   Objective stone_dig when seeking() and knows(party, where_known) until dug(party) or knows(party, tobias_moved) toward culvert_corner "Go and dig in the culvert corner. All three memories of the Kneeler meet there.".
   Objective told_elder when asked() and knows(party, tobias_moved) until knows(party, elder_gatepost) toward elder_corner "Look at the stone by the elder. Tobias Undler put it there, in the Kneeler's place.".
-  Objective told_rector when asked() and knows(party, elder_gatepost) until knows(party, gatepost_sold) toward rector "Tell the Rector that it is a gatepost. The stone by the elder has a hinge-hole in it.".
+  Objective told_rector after told_wat when asked() and knows(party, elder_gatepost) until knows(party, gatepost_sold) toward rector "Tell the Rector that it is a gatepost. The stone by the elder has a hinge-hole in it.".
   Objective told_moved when asked() and knows(party, gatepost_sold) and moved() until rectorKnows(party) toward rector "Tell the Rector that the stone was moved. She will not say it at the ford on a hole in a stone.".
   Objective told_wat when asked() and knows(party, elder_dug) until knows(party, stone_new) toward wat "Show Wat Atery the tin whistle. It lay under the stone by the elder, and it is Warsh's. He is at the ford.".
   Objective told_sibba when asked() and knows(party, elder_gatepost) and knows(party, old_quarrel) and not holding(party, ud_wand) until knows(party, sibba_knew) toward sibba "Ask Sibba Atery if that is the Kneeler, by the elder. She has disputed it all her life.".
