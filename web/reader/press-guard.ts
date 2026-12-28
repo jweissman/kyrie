@@ -29,6 +29,12 @@ export class PressGuard {
   private static came = Number.NEGATIVE_INFINITY;
   static cameUnasked() { PressGuard.came = PressGuard.clock(); }
   static early(): boolean { return PressGuard.clock() - PressGuard.came < PressGuard.moment; }
+  // A row or mark of the party's aside pressed by the hand keeps no focus: Enter then takes the page's lit row, as the
+  // page says, where it had pressed the aside's own row again and nothing came of it (impatient-presser-v3-9, P71, P73;
+  // OR-12676). Pressed by the keys (a click with no detail), it is still theirs.
+  static unfocused(this: void, e: { detail: number; target: EventTarget }) {
+    if (e.detail) { (e.target as Element).closest<HTMLElement>('button, a[href]')?.blur(); }
+  }
   static attach(screen: () => unknown) {
     window.addEventListener('pointerdown', () => {
       PressGuard.began = PressGuard.early() ? PressGuard.stale : screen();

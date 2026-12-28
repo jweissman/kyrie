@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Request } from '../../../src/creation/protocol';
 import type { AttentionState } from '../../../src/presentation/attention';
 import type { ZxRow } from './zx-rows';
@@ -25,15 +25,23 @@ export class ZxAttention {
     const id = rows[i]?.id;
     if (id && !ZxAttention.own(id)) { void ZxAttention.tell?.({ kind: 'attention', event: { kind: 'attend', id } }); }
   }
-  static use(rows: readonly ZxRow[], lit: number, light: (n: number) => void): void {
-    const moved = useRef(false), first = useRef(lit);
+  // at: the row lit, the one the screen's offer lights, and the offer itself. A new offer on a screen that stands
+  // (anew) lights its own row, and is told as a screen drawn anew is.
+  static use(rows: readonly ZxRow[], at: { lit: number; first: number; offer?: number | undefined },
+    anew: (n: number) => void, light: (n: number) => void): void {
+    const moved = useRef(false), first = useRef(at.lit), drawn = useRef(at.offer);
+    useLayoutEffect(() => {
+      if (drawn.current === at.offer) { return; }
+      drawn.current = at.offer; moved.current = false; first.current = at.first;
+      anew(at.first);
+    }, [at.offer]);
     useEffect(() => {
       void ZxAttention.offered(rows).then(i => { if (i >= 0 && !moved.current) { light(i); } });
-    }, []);
+    }, [at.offer]);
     useEffect(() => {
-      if (!moved.current && lit === first.current) { return; }
+      if (!moved.current && at.lit === first.current) { return; }
       moved.current = true;
-      ZxAttention.lit(rows, lit);
-    }, [lit]);
+      ZxAttention.lit(rows, at.lit);
+    }, [at.lit]);
   }
 }

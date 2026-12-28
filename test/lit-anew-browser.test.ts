@@ -1,0 +1,76 @@
+/// <reference lib="dom" />
+// Enter takes the lit row, so the light is the page's own offer. On a page that stands while an act is done, the light
+// had stayed at the height it was, on whatever row had moved up there: a way back past the gold, a shop an hour and
+// more away (impatient-presser-v3-9; OR-12675). After every press it is on the row the engine lights. Opt in with
+// KYRIE_BROWSER=1.
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { Page } from 'playwright-core';
+import { SiteBuild } from '../src/cli/site-build';
+import { MonoBrowser } from './support/mono-browser';
+
+interface Now { mode: string; pending: boolean; lit?: string; armed?: string }
+class Light {
+  static now(page: Page): Promise<Now> {
+    return page.evaluate(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect());
+  }
+  static idle(page: Page) {
+    return page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): Now } })
+      .kyrieMono.inspect().pending, null, { timeout: 60000 });
+  }
+  // The rows drawn, and the one the light is on.
+  static rows(page: Page) {
+    return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.zx-row')].map(r => ({ id: r.dataset.row!,
+      n: r.dataset.n!, lit: r.classList.contains('lit') })));
+  }
+}
+
+describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands while acts are done', () => {
+  let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    site = await mkdtemp(join(tmpdir(), 'kyrie-lit-')); await SiteBuild.site(site, {}); browser = await MonoBrowser.launch();
+  }, 300000);
+  afterAll(async () => { await browser?.close(); await rm(site, { recursive: true, force: true }); }, 60000);
+  it('is on the row the engine lights, after every press', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?world=pufopude&render=spectrum' });
+    await MonoBrowser.scripted(page, 'pufopude', 'map');
+    const seen: string[] = [], done = new Set<string>();
+    for (let n = 0; n < 24; n++) {
+      await Light.idle(page);
+      const now = await Light.now(page), rows = await Light.rows(page);
+      // A grave row chosen once asks again, and has the light until it is answered.
+      if (now.mode === 'explore' && now.lit && !now.armed) {
+        const on = rows.find(r => r.lit)?.id;
+        expect([n, on]).toEqual([n, now.lit]);
+        seen.push(now.lit);
+      }
+      // An act done where the company stands, where one is offered that has not been; else what is lit.
+      const ways = /^(?:go|travel|focus|place|lens|attack|ascend|descend)/;
+      const act = rows.find(r => !r.lit && !done.has(r.id) && !ways.test(r.id));
+      if (act) { done.add(act.id); await page.keyboard.press(act.n); } else { await page.keyboard.press('Enter'); }
+      await page.waitForTimeout(80);
+    }
+    expect(seen.length).toBeGreaterThan(8);
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+  // A page opened from the party's aside by the hand: the aside's row had kept the focus, and Enter pressed it again, so
+  // that nothing came of it (impatient-presser-v3-9, P71, P73; OR-12676).
+  it('is what Enter takes on a page the aside opened', async () => {
+    const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
+      { site, query: '?world=pufopude&render=spectrum' });
+    await MonoBrowser.scripted(page, 'pufopude', 'map');
+    if (!await page.locator('.aside').count()) { await page.click('[data-action="aside"]'); }
+    await page.click('.aside >> text=See your aims'); await Light.idle(page);
+    expect((await Light.now(page)).mode).not.toBe('explore');
+    // Its last row is the way back.
+    await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
+      .mode === 'explore', null, { timeout: 2000 });
+    expect(errors).toEqual([]);
+    await page.close();
+  }, 300000);
+});
