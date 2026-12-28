@@ -181,7 +181,7 @@ export class GroundRules {
     const held = this.grounds(op.requires).map(g => this.held(at, g)).find(Boolean);
     if (held) { return held; }
     if (who && this.knowing(at).told(who)) {
-      return { source: 'testimony', signal: 'inferred', said: `${name} told you what the matter is`, from: name };
+      return { source: 'testimony', signal: 'inferred', said: `${name} told you how things are`, from: name };
     }
     // An answer to what the one spoken with has just asked the company: its own words, put because it was asked.
     if (who && this.knowing(at).asks(who)) { return { source: 'testimony', signal: 'immediate', said: `${name} asked you`, from: name }; }

@@ -32,7 +32,7 @@ class Shrine {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
     await this.walk(s, [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
-      /^Ask Fargrim what the matter is/, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
+      /^Ask Fargrim how things are/, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
       /^Take the shrine porch in Brookvillage/]);
     // The wall seen, from the room above it, as asking after it needs (OR-1680: the walled stair is asked of by one
     // who has stood at it, never on the place's name alone).

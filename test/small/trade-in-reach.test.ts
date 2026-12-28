@@ -14,7 +14,7 @@ const store = (more = '') => `
     Sells torch for 1 coin from 6. Sells rope for 1 coin from 2. }
   Topic halls with ziven "Ask Ziven about the halls" when true
     { Says "'My uncle went down,' says Ziven. 'He came out humming. He hummed till he died. I have his stone.'". }
-  Topic matter with ziven "Ask Ziven what the matter is" when true { Says "'Trade is slow,' says Ziven.". }
+  Topic matter with ziven "Ask Ziven how things are" when true { Says "'Trade is slow,' says Ziven.". }
   Topic keeps with ziven "Ask Ziven how the store keeps" when true { Says "'It keeps,' says Ziven.". }
   Topic rain with ziven "Ask Ziven about the rain" when true { Says "'Rain by dark,' says Ziven.". }
   ${more}
@@ -37,7 +37,7 @@ describe('a shopkeeper\'s talk', () => {
   it('has Trade on its first page, after what there is to say, and every page counted', async () => {
     const { rows, press } = await start(store());
     expect(rows()).toEqual(['Ask about the halls', 'Trade', 'Take your leave', 'Something else… (1 of 3)']);
-    expect(await press('Something else…')).toEqual(['Ask what the matter is', 'Ask how the store keeps',
+    expect(await press('Something else…')).toEqual(['Ask how things are', 'Ask how the store keeps',
       'Take your leave', 'Something else… (2 of 3)']);
     expect(await press('Something else…')).toEqual(['Ask about the rain', 'Take your leave', 'Something else… (3 of 3)']);
     expect((await press('Something else…'))[1]).toBe('Trade');
@@ -46,7 +46,7 @@ describe('a shopkeeper\'s talk', () => {
     const { rows, press } = await start(store());
     expect(await press('Ask about the halls')).toEqual(['Ask Ziven to go on', 'Trade', 'Take your leave',
       'Something else… (1 of 3)']);
-    expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask what the matter is', 'Ask how the store keeps']);
+    expect((await press('Something else…')).slice(0, 2)).toEqual(['Ask how things are', 'Ask how the store keeps']);
     expect(rows()).toHaveLength(4);
   });
   it('is come back to from the goods, Trade on its page still, and once everything has been asked', async () => {
@@ -67,7 +67,7 @@ describe('a shopkeeper\'s talk', () => {
         { Says "'Dark by six.'". On discuss { Assert knows(party, rains). } }`;
     const first = async (paying: string[]) =>
       (await start(store(blue), { weighty: ['t__matter'], paying })).rows().slice(0, 2);
-    expect(await first([])).toEqual(['Ask what the matter is', 'Ask about the dark']);
+    expect(await first([])).toEqual(['Ask how things are', 'Ask about the dark']);
     expect(await first(['t__halls'])).toEqual(['Ask about the halls', 'Ask about the dark']);
   });
 });

@@ -197,7 +197,7 @@ describe('the boundary stones', () => {
     const { w, s } = await Town.start('quarrel', 'ash'), town = w.report.placements.find(p => p.scenario === 'quarrel')!.bindings.town!;
     GeneratedWorld.put(s, `${town}_taproom`);
     await Played.leg(s, 'wait');
-    await Town.act(s, /what the matter is/);
+    await Town.act(s, /how things are/);
     expect(Town.said(await Town.act(s, /about the stones$/))).toContain('A stride of my garden');
     await Town.act(s, /back door of the inn/);
     expect(Town.said(await Town.act(s, /^Search/))).toContain('The stones were moved');
@@ -216,7 +216,7 @@ describe('the boundary stones', () => {
     await Played.leg(s, 'wait');
     // Offered first, when the stones are asked about; then taken.
     expect(PlayerView.choices(s.campaign).some(c => /five coin and say nothing$/.test(c.choice.name))).toBe(false);
-    await Town.act(s, /what the matter is/);
+    await Town.act(s, /how things are/);
     await Town.act(s, /about the stones$/);
     await Town.act(s, /five coin and say nothing$/);
     GeneratedWorld.put(s, `${town}_taproom`);

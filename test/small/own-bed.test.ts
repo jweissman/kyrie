@@ -26,7 +26,7 @@ describe('one\'s own bed', () => {
   });
   it('is up the ladder in the loft the Company has for its own, the ladder open to it once it has joined', async () => {
     const t = await T.start();
-    await t.play('?^Ask Finnan what the matter is', '^Ask Finnan what work there is$', '^Ask Finnan about');
+    await t.play('?^Ask Finnan how things are', '^Ask Finnan what work there is$', '^Ask Finnan about');
     expect(T.told(t)).toContain('Members get the loft and the better work.');
     const loft = () => t.screen.exits.find(e => /oak_room$/.test(e.destination.id));
     expect(loft()?.blocked).toBe('The stair is for those who have a room here.');

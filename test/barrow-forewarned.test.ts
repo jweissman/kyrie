@@ -41,7 +41,7 @@ describe('the king-barrow, asked about before setting out', () => {
   it('is told what its king cannot abide, and the company knows it', async () => {
     const { r, c } = await Barrow.begin();
     await Barrow.take(r, /^Into the Stone Horn/);
-    await Barrow.take(r, /what the matter is/);
+    await Barrow.take(r, /how things are/);
     expect(Barrow.aims(r)).not.toContain(jar);
     // The saying asked after, by one the innkeeper has told of the barrow (OR-370: the bane's aim is uncovered by
     // asking further, not given with the first answer).
@@ -55,7 +55,7 @@ describe('the king-barrow, asked about before setting out', () => {
   it('leads to the jar below, and with it carried the king gives the crown up without a fight', async () => {
     const { r, c } = await Barrow.begin();
     await Barrow.take(r, /^Into the Stone Horn/);
-    await Barrow.take(r, /what the matter is/);
+    await Barrow.take(r, /how things are/);
     said(await r.ask(JSON.stringify({ act: 'region__w8_rumour' })));
     said(await r.ask(JSON.stringify({ act: 'region__w8_saying' })));
     Barrow.enter(c, 'region__w8_halls_embalmers');

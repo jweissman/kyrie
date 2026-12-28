@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { RowDepth } from '../../src/frame/row-depth';
 import traffic from '../../data/generation/scenes/traffic.json';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionNews } from '../../src/world/region-news';
@@ -39,6 +40,16 @@ describe('what the matter is in a town', () => {
         const kyr = ModuleSource.text(SettlementWriter.lines(s, i, r)).join('\n');
         expect([s.id, /under the town/.test(kyr)]).toEqual([s.id, !i]);
       });
+    }
+  });
+  // "Ask what the matter is" was read as the answer to something missed: no page had said that anything was (OR-12770).
+  it('is asked by a question that supposes nothing, and names the town on its row', () => {
+    for (const { r, s } of [...others.slice(0, 6), ...countries.map(r => ({ r, s: r.settlements[0]! }))]) {
+      const asked = ModuleSource.text(SettlementWriter.lines(s, r.settlements.indexOf(s), r)).join('\n')
+        .match(/(?<=_matter with \w+ ")[^"]*/g)!.map(l => l.replace(/\{\w+\}/, 'Marian'));
+      expect(asked).toEqual(Array.from({ length: 3 }, () => `Ask Marian how things are in ${s.name}`));
+      const row = RowDepth.intent(asked[0]!), named = `Ask how things are in ${s.name}`;
+      expect(row).toBe(RowDepth.wide(named) ? 'Ask how things are' : named);
     }
   });
   it('is said in a sentence, who says it, and the rest', () => {

@@ -35,7 +35,7 @@ describe('the path to companionship with the first town', () => {
   });
   it('asks a question of the company unasked, by the keeper\'s nature, once she knows its face', async () => {
     const t = await S.start(teacher);
-    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is');
+    await t.play('?^Talk to Samwise', '^Ask Samwise how things are');
     expect(S.labels(t).some(l => /what troubles you/.test(l))).toBe(false);
     await t.play('^Ask Samwise what the shrine is short of');
     expect(S.told(t)).toMatch(/'You have not sat down since you came in,' says Samwise\. 'What is it\?'/);
@@ -45,7 +45,7 @@ describe('the path to companionship with the first town', () => {
     const t = await S.start(provider);
     await t.play('?^Talk to Samwise');
     expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
-    await t.play('^Ask Samwise what the matter is');
+    await t.play('^Ask Samwise how things are');
     expect(S.labels(t)).toContain('Ask Samwise what the shrine is short of');
     await t.play('^Ask Samwise what the shrine is short of');
     expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
@@ -165,7 +165,7 @@ describe('the path to companionship with the first town', () => {
   it('lets Trader 1 take a coin off every ware at two', async () => {
     const t = await S.start(provider);
     const price = () => t.world.number({ kind: 'call', name: 'goodsPrice', args: ['t__oak_merchant', 'rations'] });
-    await t.play('To the green', 'To Levan\'s store', '?^Talk to Levan', '^Ask Levan what the matter is',
+    await t.play('To the green', 'To Levan\'s store', '?^Talk to Levan', '^Ask Levan how things are',
       '^Ask Levan how the store keeps');
     expect([S.standing(t, 'merchant'), S.holds(t, 'grateful', 't__oak_merchant', 'party')]).toEqual([1, false]);
     await t.play('?^Take your leave', '>t__oak_ud', '>t__oak_green', 'To Levan\'s store', '?^Talk to Levan',
@@ -182,7 +182,7 @@ describe('what the shrine is short of, asked once the bell hangs again', () => {
     const t = await S.start(teacher);
     await t.play('To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green', 'To the shrine of Lugh');
     await t.play('?^Talk to Samwise', '^Give Samwise the bell from under the stones');
-    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is');
+    await t.play('?^Talk to Samwise', '^Ask Samwise how things are');
     expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
     expect(S.labels(t)).toContain('Give Samwise 5 coin for the shrine');
   });

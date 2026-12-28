@@ -193,7 +193,7 @@ export class TwoExpeditions {
     await this.act('^(Talk to|Ask) '); await this.act('^Buy a torch'); await this.maybe('^Buy a torch');
     await this.to('green'); await this.to('taproom');
     await this.act('^(Talk to .*come along|.*: whether .* would come along)'); await this.act('to join the company');
-    await this.act('what the matter is'); await this.answered();
+    await this.act('how things are'); await this.answered();
     await this.act('what work there is');
     this.told.job = this.said();
     this.trip = 'one';
