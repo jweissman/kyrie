@@ -4,12 +4,14 @@ import type { Press } from '../../../src/presentation/press';
 import { Typography } from '../../../src/presentation/typography';
 import { HeldPress } from '../held-press';
 import { ComposedRow } from './composed-row';
+import { Figures } from './figures';
+import { Glyphs } from './glyphs';
 
 // What the wheel is told by its page: the step's cards in the engine's order, the one attended (lit, the menu's lit
 // row) and the one the wheel has turned to (facing), the one taken while the engine answers, and the three operations
 // of the menu's own rows: attending to a card (look), reading it at a press (read), and taking it (choose), at a hold
-// where the engine holds the choice (press).
-export interface Wheeled { cards: CreationCard[]; lit: string; facing: string; taken?: string;
+// where the engine holds the choice (press). label: what the cards are, said to a reader (the callings, where unsaid).
+export interface Wheeled { cards: CreationCard[]; lit: string; facing: string; taken?: string; label?: string;
   look: (id: string) => void; read: (id: string) => void; choose: (id: string) => void; press?: Press }
 
 // The callings as an instrument (the owner, 2 December: "Consider presenting the class emblems as figures arranged on
@@ -24,11 +26,11 @@ export interface Wheeled { cards: CreationCard[]; lit: string; facing: string; t
 // under the hand that is over it, which would carry the emblem away from it. The turn is one property the stylesheet
 // eases (--wheel-turn), the shorter way round; none for one who asks for less motion.
 export class CallingWheel {
-  static View({ cards, lit, facing, taken, look, read, choose, press }: Wheeled) {
+  static View({ cards, lit, facing, taken, look, read, choose, press, label = 'The callings' }: Wheeled) {
     const n = cards.length, at = Math.max(0, cards.findIndex(c => c.id === facing));
     const turn = CallingWheel.useTurn(at, n), front = cards[at];
     return <div className="calling-wheel" data-region="instrument" data-facing={front?.id}
-      role="group" aria-label="The callings" style={{ '--wheel-turn': `${turn}turn` } as CSSProperties}>
+      role="group" aria-label={label} style={{ '--wheel-turn': `${turn}turn` } as CSSProperties}>
       <div className="wheel-ring">
         {cards.map((c, i) => <CallingWheel.Emblem key={c.id} card={c} i={i} n={n} at={at} lit={lit === c.id}
           taken={taken === c.id} told={{ look, read, choose, press }} />)}
@@ -56,8 +58,16 @@ export class CallingWheel {
       {...taken ? { 'data-taken': true } : {}} aria-label={`${card.name}: what it is`}
       onMouseEnter={come} {...pressed} onMouseLeave={() => window.clearTimeout(dwell.current)}
       style={{ ...pressed.style as CSSProperties, '--at': `${i / n}turn`, zIndex: near } as CSSProperties}>
-      {card.art && <img src={`paintings/${card.art}`} alt="" draggable={false} />}
+      <CallingWheel.Face card={card} />
     </button>;
+  }
+  // The picture an emblem is drawn by, whichever its card has: the owner's painted emblem (a calling's), else its
+  // figure at the design system's whole size, else its line glyph. A card with none of them stands as an empty place
+  // on the ring, named when the wheel faces it.
+  static Face({ card }: { card: CreationCard }) {
+    if (card.art) { return <img src={`paintings/${card.art}`} alt="" draggable={false} />; }
+    if (card.figure) { return <Figures.View figure={card.figure} size="whole" className="wheel-figure" />; }
+    return card.emblem ? <Glyphs.View id={card.emblem} className="wheel-glyph" /> : null;
   }
   // The wheel's turn, in turns, accumulated so that it goes to the emblem the shorter way round and never spins back
   // through the whole ring (from the last to the first is one step on, not five back).

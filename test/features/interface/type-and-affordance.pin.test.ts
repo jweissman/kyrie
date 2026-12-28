@@ -27,7 +27,9 @@ describe('Interface › Type and affordance on the paper', () => {
     const sized = rules.flatMap(r => [...r.body.matchAll(/font(?:-size)?:([^;]*)/g)]
       .map(m => [r.selector, m[1]!.trim()]));
     expect(sized.filter(([, v]) => /\d(px|rem|em)\b/.test(v!.split('/')[0]!) && !/var\(--fs-/.test(v!))).toEqual([]);
-    expect(folio).toMatch(/--fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;/);
+    // The four are the foundations' (OR-13288), set in the folio alone.
+    expect(readFileSync('web/reader/foundations.css', 'utf8'))
+      .toMatch(/--fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;/);
     const measured = rules.filter(r => /max-width: (\d+)ch/.test(r.body))
       .map(r => Number(/max-width: (\d+)ch/.exec(r.body)![1]));
     expect(measured.length).toBeGreaterThan(0);

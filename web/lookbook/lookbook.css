@@ -53,6 +53,33 @@ html[data-specimen] .zx .lookbook-box { position: static; width: auto; height: a
 html[data-specimen] .lookbook-rail { position: static; display: flex; gap: 8px; }
 html[data-specimen] .lookbook-figures p { display: flex; align-items: end; gap: 18px; color: var(--ivory); }
 html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var(--dim); }
+/* An instrument alone (Instruments): the sets it may be tried with, the instrument filling the rest of its window, and
+   the line of what it holds. The lookbook's own words in the neutral ink of a tool, apart from the game's. */
+html[data-kind="instrument"] #specimen { display: flex; flex-direction: column; height: 100%; }
+.lookbook-sets { flex: none; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 8px 14px;
+  border-bottom: 1px solid var(--edge); font: 500 13px/1.5 var(--do); color: var(--dim); }
+.lookbook-sets b { font-weight: 600; color: var(--ivory); }
+.lookbook-sets a { color: var(--dim); text-decoration: none; }
+.lookbook-sets a:hover { color: var(--ivory); }
+.lookbook-sets a[aria-current] { color: var(--ivory); text-decoration: underline; text-underline-offset: 4px; }
+.lookbook-instrument { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
+html[data-specimen] .lookbook-instrument .lookbook-stage { flex: 1 1 auto; min-height: 0; position: relative;
+  inset: auto; overflow: hidden; }
+/* The wheel has the whole stage, a little in from its edges; the sky's window stands at its head, as on a phone. */
+html[data-specimen] .lookbook-instrument .lookbook-stage .calling-wheel { position: absolute; inset: 20px 20px 16px;
+  height: auto; }
+html[data-specimen] .lookbook-instrument .lookbook-stage .sky-window { position: relative; top: auto; }
+.lookbook-instrument .lookbook-head { position: absolute; left: 24px; top: 12px; }
+.lookbook-readout { flex: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; padding: 8px 14px;
+  border-top: 1px solid var(--edge); font: 400 12.5px/1.5 ui-monospace, monospace; color: var(--dim); }
+.lookbook-readout b { font-weight: 400; color: var(--ivory); }
+/* An instrument on the lookbook's page: live at a desk's width, and beside it at a phone's. */
+.lookbook .lb-stages { display: flex; gap: 16px; margin: 0 0 12px; }
+.lookbook iframe.lb-instrument { flex: 1 1 auto; min-width: 0; display: block; border: 1px solid var(--edge-strong);
+  background: #0A0B0E; }
+.lookbook iframe.lb-instrument.lb-narrow { flex: none; width: 390px; }
+@media (max-width: 1100px) { .lookbook .lb-stages { flex-direction: column; }
+  .lookbook iframe.lb-instrument.lb-narrow { max-width: 100%; } }
 /* The frame's regions, outlined over the page (LookbookRegions): a tool's dashed line and its name, neutral. */
 .lookbook-regions { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; }
 .lookbook-region { position: absolute; box-sizing: border-box; border: 2px dashed #EFE6D1;

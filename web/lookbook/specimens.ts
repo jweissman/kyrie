@@ -2,13 +2,15 @@ import type { Dress } from './lookbook-app';
 import type { Specimen } from './specimen';
 import { Frames } from './frames';
 import { Elements } from './elements';
+import { Instruments } from './instruments';
 
-// Every specimen of the lookbook, the frames then the elements, and where each is drawn: its page (specimen.html) by
-// its id, the client and the variant, in the address's hash (#scene/mono, #rows/spec/held), and outlined where asked.
+// Every specimen of the lookbook, the frames, the elements, then the instruments, and where each is drawn: its page
+// (specimen.html) by its id, the client and the variant, in the address's hash (#scene/mono, #rows/spec/held), and
+// outlined where asked.
 // Two trials are drawn over a page's own dress, here and nowhere in the game: the Atlas's colours in another hand
 // (Hands), and the page with its sides exchanged (SidesPage).
 export class Specimens {
-  static readonly all: Specimen[] = [...Frames.all, ...Elements.all];
+  static readonly all: Specimen[] = [...Frames.all, ...Elements.all, ...Instruments.all];
   static readonly dresses: Dress[] = ['mono', 'spec'];
   static find(id: string): Specimen | undefined { return Specimens.all.find(s => s.id === id); }
   static href(s: Specimen, dress: Dress, variant?: string, outline = false): string {

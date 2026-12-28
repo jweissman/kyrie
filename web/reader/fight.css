@@ -119,11 +119,11 @@
    under it, opened, the one kind chosen. Aiming, the bar gives way to a line saying whom to choose, on the field. */
 /* Turning a kind's page, Back and Not now are quiet words beside the moves, not boxes (OR-05): no act, navigation. */
 .fight .moves .move.quiet { cursor: pointer; min-height: 40px; padding: 8px 2px; background: transparent; color: var(--dim);
-  border: 0; font: var(--t-aside); }
+  border: 0; font: var(--type-aside); }
 .fight .moves .move.quiet:hover, .fight .moves .move.quiet:focus-visible { color: var(--ivory); outline: none; }
 /* Drawn by the one row (OR-94), and still a quiet word: no ground, no edge, no mark. */
 :root .fight .moves .move.quiet.choice-row.choice-row { min-height: 40px; padding: 8px 2px; background: transparent; border: 0;
-  box-shadow: none; color: var(--dim); font: var(--t-aside); width: auto; }
+  box-shadow: none; color: var(--dim); font: var(--type-aside); width: auto; }
 :root .fight .moves .move.quiet.choice-row.choice-row > .row-mark { display: none; }
 :root .fight .moves .move.quiet.choice-row.choice-row:is(:hover, :focus-visible) { color: var(--ivory); outline: none; }
 /* ---- Mission 21, step 5: the fight's own composition. ---- */
@@ -140,9 +140,9 @@
 .fight .hand-menu { display: grid; grid-auto-rows: min-content; align-content: start; gap: 6px; }
 .fight .hand-detail { contain: size; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid;
   grid-template-rows: minmax(0, 1fr) auto; }
-.fight .hand-note { margin: 6px 0 0; min-height: 1.4em; font: var(--t-aside); color: var(--dim); }
+.fight .hand-note { margin: 6px 0 0; min-height: 1.4em; font: var(--type-aside); color: var(--dim); }
 .fight .hand-detail .aiming { display: grid; align-content: start; justify-items: start; gap: var(--s3); }
-.fight .hand-say { margin: 0; font: var(--t-choice); color: var(--ivory); }
+.fight .hand-say { margin: 0; font: var(--type-choice); color: var(--ivory); }
 /* Whom, in the menu's place (OR-1563): the hand's height kept, one row's room for each of the hand's rows (its tracks,
    set by FightMoves.Whom), the targets in the first of them, so that nothing beside the hand moves while it is asked;
    on a phone too, where taking only their own room had dropped them 104 px with two foes to four rows (28 December). */
@@ -170,8 +170,8 @@
 .fight-told { position: relative; height: var(--frame-h); display: grid; align-items: start; justify-items: end;
   padding: max(var(--safe-t, 84px), 84px) var(--safe-x, 28px) var(--safe-y, 24px); }
 .fight-told-col { width: var(--panel-w, min(30rem, 100%)); display: grid; gap: 10px;
-  font: var(--t-tell, 400 17px/1.55 var(--told)); color: var(--ivory); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
-.fight-told .told-end { margin: 0; font: var(--t-tell-lead, 400 19px/1.5 var(--told)); }
+  font: var(--type-tell, 400 17px/1.55 var(--told)); color: var(--ivory); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+.fight-told .told-end { margin: 0; font: var(--type-tell-lead, 400 19px/1.5 var(--told)); }
 .fight-told .after { margin: 0; color: var(--dim); }
 .fight-told .aftermath p { margin: 0; }
 .fight-told-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 8px 0 0; }
@@ -192,7 +192,7 @@
      against six they had been under the window's foot, two rows' room between. Drawn there, so that nothing moves. */
   .fight .hand-detail[data-empty="1"] { transform: translateY(calc(-1 * var(--choice-h) - 6px)); }
   .fight .hand-detail[data-empty="2"] { transform: translateY(calc(-2 * var(--choice-h) - 12px)); }
-  :root .fight .hand-menu .choice-row.choice-row { padding: 0 14px 0 22px; font: var(--t-choice); }
+  :root .fight .hand-menu .choice-row.choice-row { padding: 0 14px 0 22px; font: var(--type-choice); }
 }
 /* On a narrow or upright screen the field is no box of its own: the company, the foes and the telling stand in the
    sides as they did, which scroll together. */

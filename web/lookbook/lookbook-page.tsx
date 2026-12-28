@@ -20,6 +20,7 @@ export class LookbookPage {
   static readonly dressed: Record<Dress, string> = { mono: 'The painted page (mono)', spec: 'The Spectrum (spec)' };
   static View({ facts }: { facts: LookbookFacts }) {
     const frames = Specimens.all.filter(s => s.kind === 'frame'), elements = Specimens.all.filter(s => s.kind === 'element');
+    const instruments = Specimens.all.filter(s => s.kind === 'instrument');
     const scene = frames.find(s => s.id === 'scene')!;
     return <PageFrame.View kind="lookbook" className="lookbook" theme="folio"
       header={<p className="label folio-head">Kyrie · the lookbook · {facts.commit}</p>}
@@ -35,6 +36,12 @@ export class LookbookPage {
           <a href="lookbook/sides.html"> a page of their own</a>.</p>{frames.map(s => <LookbookPage.Screens key={s.id} specimen={s} />)}</section>
         <section id="elements"><h2>The elements</h2>{elements.map(s => <LookbookPage.Element key={s.id} specimen={s} />)}
         </section>
+        <section id="instruments"><h2>The instruments</h2><p>Each of the page&apos;s instruments alone and live, by the
+          game&apos;s own component and wiring, with nothing of the page about it: press, hold, drag and turn it here.
+          The sets above each are the ones it may be tried with (a step&apos;s cards, from the same rows); what it
+          holds is said in the line under it. Each is drawn at a desk&apos;s width and a phone&apos;s, and opens alone
+          in a window of any size.</p>
+        {instruments.map(s => <LookbookPage.Instrument key={s.id} specimen={s} />)}</section>
         <LookbookPage.Palette grammar={facts.grammar} />
         <LookbookPage.Type type={facts.type} />
         <section id="terrains"><h2>The terrains</h2><p>Each terrain&apos;s representative hex, its paintings by light and
@@ -93,6 +100,19 @@ export class LookbookPage {
           style={{ height: `${s.height ?? 200}px` }} loading="lazy" />
           : <p className="lb-apart">{s.apart?.[d] ?? 'Not drawn by this client.'} (a divergence)</p>}</figure>)}
       </div>)}</article>;
+  }
+  // An instrument live, at a desk's width and a phone's, its sets within its own page; and why a client draws none.
+  static Instrument({ specimen: s }: { specimen: Specimen }) {
+    const first = Specimens.pages(s)[0], at = Specimens.href(s, 'mono', first), high = { height: `${s.height ?? 480}px` };
+    return <article className="lb-specimen" id={`instrument-${s.id}`}><h3>{s.title}</h3><p>{s.about}</p>
+      <p className="lb-variant"><a href={at}>Open it alone</a> · {s.variants?.length ?? 1} sets</p>
+      <div className="lb-stages">
+        <iframe className="lb-instrument" src={at} title={`${s.title}, at a desk`} style={high} loading="lazy" />
+        <iframe className="lb-instrument lb-narrow" src={at} title={`${s.title}, on a phone`} style={high}
+          loading="lazy" /></div>
+      {Specimens.dresses.filter(d => !s.draw[d]).map(d => <p key={d} className="lb-apart">{LookbookPage.dressed[d]}:
+        {' '}{s.apart?.[d] ?? 'Not drawn by this client.'} (a divergence)</p>)}
+    </article>;
   }
   static Palette({ grammar }: { grammar: string[] }) {
     const aspects = Object.entries(Emphasis.tones) as [Aspect, string][];

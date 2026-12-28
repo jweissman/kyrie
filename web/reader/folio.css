@@ -17,11 +17,7 @@
    (once, until the books became their own parchment, OR-8507); what made it a folio is its form, a page read rather
    than lived, not its paper. */
 [data-theme="folio"] { --folio-paper: #0D1014; --folio-x: clamp(20px, 5vw, 72px);
-  /* One strict type scale on the page (OR-5145): a page's title, a card's or a section's subtitle, the body, and the
-     caption every label, kicker and how is set in; no other size. */
-  --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px;
   color: var(--ink); color-scheme: dark; }
-@media (max-width: 640px) { [data-theme="folio"] { --fs-title: 28px; --fs-subtitle: 19px; } }
 .shell:has([data-theme="folio"]) .ambient { display: none; }
 .shell:has([data-theme="folio"]) { background: var(--folio-paper); }
 :root .shell .frame > [data-theme="folio"], :root .shell.scene-full .book-frame[data-theme="folio"] {

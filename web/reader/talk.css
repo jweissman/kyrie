@@ -164,7 +164,7 @@
     padding-right: calc(var(--menu-r) + var(--menu-inset)); }
 }
 /* The numbers a fold holds, beside its word (see TalkStage.span). */
-.more-talk > summary .fold-keys { margin-left: 10px; font: var(--t-key); letter-spacing: 0; color: var(--dim); }
+.more-talk > summary .fold-keys { margin-left: 10px; font: var(--type-key); letter-spacing: 0; color: var(--dim); }
 
 /* On a phone a sale says what it fetches: what cannot be undone is said at its second press (Armed), and had stood in
    the price's place. */

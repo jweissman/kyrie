@@ -21,7 +21,7 @@ class Sheets {
   // The custom properties that are gold, by name or by being defined as one (--blue: var(--gold) is gold); one bound to
   // gold only on the aim's own tone (a row whose mark is the followed step's: IG-15) is the aim's.
   static golds(rules: Rule[]): Set<string> {
-    const gold = new Set(['--gold', '--gold-glow', '--gold-line', '--gold-bright', '--gold-deep']);
+    const gold = new Set(['--gold', '--gold-glow', '--gold-line']);
     for (let grew = true; grew;) {
       grew = false;
       for (const r of rules) {
@@ -129,16 +129,26 @@ describe('the design system, held by the stylesheets', () => {
     const bare = new Set(declared.flatMap(d => [...d.value.matchAll(/var\((--[\w-]+)\s*\)/g)].map(m => m[1]!)));
     expect([...bare].filter(n => !defined.has(n) && !scripted.has(n))).toEqual(['--folio-table']);
   });
-  // The foundations name nothing that is used nowhere: a token no sheet reads and no script names is a promise the
-  // page does not keep, and the next page to need its role writes the value out again. The sixteen idle on
-  // 28 December are listed; one put to use, or taken out, leaves the list, and none joins it.
-  it('keeps the foundations’ idle tokens from growing, and the list of them true', () => {
+  // The foundations name nothing that is used nowhere (OR-13288): a token no sheet reads and no script names is a
+  // promise the page does not keep, and the next page to need its role writes the value out again. Twenty were idle
+  // on 28 December and were taken out; none is added.
+  it('names no token in the foundations that nothing reads', () => {
     const read = new Set([...declared.flatMap(d => [...d.value.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]!)),
       ...Sheets.elsewhere(), ...Sheets.scripted()]);
     const idle = [...new Set(declared.filter(d => d.file === 'foundations.css' && d.name.startsWith('--'))
       .map(d => d.name))].filter(n => !read.has(n));
-    expect(idle.filter(n => !IDLE.includes(n))).toEqual([]);
-    expect(IDLE.filter(n => !idle.includes(n))).toEqual([]);
+    expect(idle).toEqual([]);
+  });
+  // One home (OR-13288): a token of the whole page is set in the foundations, and what a size asks of it in the scale;
+  // no other sheet sets one on the root, and the type's roles are one list under one prefix (--type-*).
+  it('sets the page’s tokens in the foundations alone, the type’s roles under one prefix', () => {
+    const rooted = rules.filter(r => /^(:root|html)$/.test(r.selector) && /(^|;)\s*--[\w-]+\s*:/.test(r.body));
+    expect([...new Set(rooted.map(r => r.file))].sort()).toEqual(['foundations.css', 'scale.css']);
+    const older = declared.filter(d => /^--t-[a-z]/.test(d.name) || /var\(--t-[a-z]/.test(d.value));
+    expect(older.map(d => `${d.file} ${d.name}`)).toEqual([]);
+    const roles = new Set(declared.filter(d => d.file === 'foundations.css' && d.name.startsWith('--type-'))
+      .map(d => d.name));
+    expect(roles.size).toBe(15);
   });
 });
 // The design system's prototype sheet still sets a few sizes by hand (a lens tab's glyph, an unfolded act, a phone's
@@ -147,5 +157,3 @@ const LOOK_FONT_LITERALS = 5;
 // The declarations that set a word's face or size by hand, the colours written out and the widths the media queries
 // turn at, as the census of 28 December counted them.
 const FONTS_BY_HAND = 608, COLOURS_WRITTEN = 478, TURNS = 26;
-const IDLE = ['--gold-bright', '--gold-deep', '--wash', '--river', '--display', '--text', '--type-mark', '--type-word',
-  '--track-word', '--card-ground', '--card-chosen', '--card-quiet', '--veil', '--plate-near', '--ring-chosen', '--slow'];

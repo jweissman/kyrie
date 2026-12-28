@@ -52,7 +52,7 @@ export class LookbookSite {
   static facts(): LookbookFacts {
     const foundations = readFileSync(join(SiteBuild.root, 'web/reader/foundations.css'), 'utf8');
     // Each token as it is first set (a narrower screen's own are set again below it).
-    const type = [...new Map([...foundations.matchAll(/--type-([a-z]+): ([^;]+);/g)].toReversed()
+    const type = [...new Map([...foundations.matchAll(/--type-([a-z-]+): ([^;]+);/g)].toReversed()
       .map(m => [m[1]!, m[2]!] as [string, string])).entries()].toReversed();
     return { commit: SiteBuild.commit(), divergences: FrameCensus.divergences(), held: FrameCensus.kept().count, type,
       grammar: LookbookSite.grammar() };

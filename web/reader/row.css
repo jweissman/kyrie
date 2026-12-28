@@ -14,7 +14,6 @@
      not flicker);
    - shut: half light, and nothing it does.
    Nothing on the press path changes a box's size or place (IG-08). ---- */
-:root { --row-hover: 7%; --row-lit: 13%; --row-press: 26%; --row-out: 140ms; }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map, .composed, .enc-overlay) .choice-row.choice-row {
   background-color: transparent; border-color: transparent; outline: none; background-image: none; animation: none;
   transition: background-color var(--row-out) var(--ease), color var(--row-out) var(--ease); }
@@ -59,7 +58,6 @@
 /* ---- How an opportunity stands (mission-22/indicator-appendix.md): one value for each condition, wherever it is drawn
    (a row's mark, a pip, a way, the rail, the place's mark); set by data-condition from Indicator.condition. The hue is
    never changed by it. ---- */
-:root { --cond-afar: .45; --cond-idle: .45; --cond-idle-lit: .85; }
 [data-condition="afar"]:is(.pip, .pip-icon), :is(.choice-row[data-condition="afar"], [data-condition="afar"] > .choice-row)
   > .row-mark {
   opacity: var(--cond-afar); }

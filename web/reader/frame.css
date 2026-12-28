@@ -86,7 +86,6 @@ html, body { overflow: hidden; }
 /* The title's composition (OR-12571; the owner, 27 December: "a very simple layout"): the name, and the ways in under it
    in words, about the screen's middle, and nothing else on it but the rail's marks. The name stands where it does with
    one way in or two. */
-:root { --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px); }
 .title-menu.simple { width: auto; margin-top: calc((100vh - var(--title-name) * 1.1 - var(--title-gap) - var(--title-way) * 2) / 2); }
 .title-page[data-mode="title"] .title-main { align-self: start; }
 .title-menu.simple .mark { margin: 0 0 var(--title-gap); font: 400 var(--title-name)/1.1 var(--told); letter-spacing: -.02em;
@@ -232,7 +231,7 @@ html, body { overflow: hidden; }
   background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
 :is(.creation-edge .edge-mark, .edge-mark.whole-sky) .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 /* Setting out, in its words (OR-120): the same quiet round drawn long about them, never a glyph alone. */
-:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--t-aside);
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--type-aside);
   letter-spacing: .04em; white-space: nowrap; }
 /* The life chosen so far, its emblems in a small row in the corner, the likeness last once it is settled. */
 .signature { position: absolute; right: var(--safe-r); bottom: var(--safe-b); margin: 0;
