@@ -550,7 +550,12 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: A plot of land can be bought in the village, and a house put up on it
     Wanted: The plot is offered in the village by somebody whose it is, with its price; a house is put up on it by the rules
       a home of one's own already has. Acceptance: a life buys the plot, builds and sleeps there
-    Status: open (28 Dec): a home can be had by the houses rules, and none is offered near where a life begins
+    Spec: test/small/village-trade.test.ts
+    In: the trade of the village a life begins in
+    Test: sells ground by the green, and the smith puts a house on it, slept in as one's own and built on to
+    Status: closed (28 Dec, village-trade-2): the smith has the ground for sale at 30 coin, a board at the smithy
+      saying so, and puts a house up on it for 60; its bed is the company's own, its chest keeps what is left there, and
+      a still-room or a cellar is built on to it as to the loft
     When: M22-beta, World
 
   @OR-13295 @P2 @requirement

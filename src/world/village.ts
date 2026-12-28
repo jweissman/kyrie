@@ -5,6 +5,7 @@ import { ReferenceSettlement } from './reference-settlement';
 import { RegionKey } from './region-key';
 import { RegionShops } from './region-shops';
 import { SettlementWriter } from './settlement-writer';
+import { Foundings } from './founding';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import type { Region, Settlement } from './region-writer';
@@ -33,8 +34,9 @@ export class Village {
   }
   private static readonly made = { generator: 'village', construct: 'Person' };
   static lines(region: Region, s: Settlement): string[] {
-    const values = { t: s.id, town: s.name };
-    return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s)];
+    const values = { t: s.id, town: s.name, heart: Foundings.of(region, region.settlements.indexOf(s)).heart };
+    return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s),
+      ...KyrTemplates.group(this.template, 'plot', values, 'village')];
   }
   // The smith: arms and armour, up to plate, and whatever arms are brought back.
   private static smith(region: Region, s: Settlement): string[] {
