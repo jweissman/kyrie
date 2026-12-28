@@ -11,7 +11,7 @@ import { Endings, ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
-import { Consequences } from './consequences';
+import { Consequences } from './consequences'; import type { Done } from './handed-on';
 import { RuleWakes } from './rule-wakes';
 import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
@@ -42,7 +42,8 @@ export interface RuleHost {
   readonly world: World; readonly module: Module; readonly playerActor?: string | undefined;
   readonly partyIds?: readonly string[];
   readonly tickState?: { readonly current: RuleTold };
-  commitPaid(world: World): void;
+  // done: the act or the rule whose world it is, where one is, by which a thing it hands on is kept (HandedOn).
+  commitPaid(world: World, done?: Done): void;
 }
 export interface TickHost extends RuleHost {
   readonly playerActor: string | undefined;
@@ -381,7 +382,7 @@ export class CampaignTick {
         host.playerActor);
       // The world itself is kept, not a copy of its facts, which the next reading of the world would build again
       // from every fact (Mission 15's profile: most of a command's time in a country of several regions).
-      host.commitPaid(next);
+      host.commitPaid(next, { rule: rule.id });
       if (!rule.say && !CampaignTick.witness) { continue; }
       CampaignTick.witness?.(instance, next.changes(prior));
       const told = host.tickState?.current;

@@ -1,6 +1,18 @@
 Module dominion "Who holds what, how a power stands toward a company, and how its agents go about the land" {
   Kind byway.
   Relation holds(group, place). Relation keeps(group, entity). Relation covets(group, entity).
+  // A thing handed on (OR-11005, DR-508): who had it, who has it now, the thing, and the handing itself, which is what
+  // word goes of (heardOf: discovery.kyr's). Written by the engine as an act or a rule gives something kept or carried
+  // into other hands (src/campaign/handed-on.ts), each in its turn, two in one command as well, and none by an act
+  // refused or undone; so no story writes it, and any may ask it. Both who had it and who has it have heard of it, and
+  // whoever stood by; anyone else when word comes to them (belief.kyr). keeps says who has a thing now, and this how
+  // it came to them. What it was handed to somebody for, the story that hands it on may say (handedFor), in words that
+  // another's can repeat.
+  Kind handing. Relation handedOn(group, group, entity, handing). Relation handedFor(entity, group, fact).
+  // Who has a thing, as far as somebody has heard: the last hand they know of, which may not be the last there was.
+  Measure handingNumber(handing).
+  Query saidToHave(w: group, g: group, t: entity) means handedOn(?a, g, t, ?h) and heardOf(w, ?h)
+    and not (handedOn(g, ?b, t, ?k) and heardOf(w, ?k) and handingNumber(?k) > handingNumber(?h)).
   // Those who take prisoners rather than kill (the lord's riders, a reeve's men), and whom they have taken: what
   // happens to a company beaten by them is theirs to say (see Mercy).
   Relation takesPrisoners(group). Relation captured(group, group).

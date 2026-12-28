@@ -64,6 +64,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'keeps', 'able', 'awake',
   // Who else stood by as the company struck a band (Witnesses, OR-11928): what they make of it is told as they act.
   'witnessedAttack',
+  // How a thing kept came to whoever has it, and what for (dominion.kyr, OR-11005): the act or the rule that handed it
+  // on tells it in its own words.
+  'handedOn', 'handedFor', 'handingNumber',
   // And who knows the company forced a thing, and when it did (roles.kyr, passages.kyr; OR-12574): one of them answers
   // it in words, the same turn, and the rest say nothing.
   'knowsForced', 'forcedOn',
