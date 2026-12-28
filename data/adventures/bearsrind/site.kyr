@@ -1,0 +1,74 @@
+Module bearsrind "What the Bear Left" {
+  Description "Something has eaten the best cheeses in the Quarn Drift for nine nights and left the rest. The Rì's Factor tastes at noon on the third day, and the woman who would have known which wheels are sound has lost her nose, and told nobody.".
+  Place country "the Quarn Edge" is region within imbar.
+  Place quarn "Quarn" is settlement within country.
+  Place drift "the Quarn Drift" is site within country.
+  Place road "the road into Quarn" is room within quarn outdoors.
+  Place green "Quarn green" is room within quarn outdoors.
+  Place milkhouse "Sourlow's milk-house" is building within quarn.
+  Place byre "Sourlow's byre-yard" is room within quarn outdoors.
+  Place mouth "the rindhouse" is room within drift.
+  Place upper "the upper gallery" is room within drift.
+  Place gut "the lower gallery" is room within drift.
+  Place ledge "the Hind Ledge" is room within drift.
+  Place den "the den" is room within drift.
+
+  Passage road_to_green "the street" is road between road and green taking 5 minutes.
+  Passage milk_door "the milk-house door" is door between green and milkhouse.
+  Passage byre_gate "the byre gate" is path between milkhouse and byre taking 5 minutes.
+  Passage drift_path "the path up to the Drift" is path between green and mouth taking 15 minutes.
+  Passage upper_door "the plank door" is door between mouth and upper.
+  Passage gut_steps "the cut steps down" is steps between upper and gut taking 10 minutes.
+  Passage ledge_way "the wet passage" is path between gut and ledge taking 10 minutes.
+  Passage den_crawl "the crawl" is path between ledge and den taking 10 minutes
+    opening when knows(party, bear_seen) "The passage past the ledge is low, and what is at the end of it is not for company without a reason.".
+
+  Measure taintSource(). Initially Set taintSource() to (1d3).
+  Relation bearFed(group). Relation bearDriven(group). Relation bearDead(group). Relation gaveBest(group). Relation cubTaken(group).
+  Relation tamPicked(group). Relation noseOpen(group). Relation tamTrusts(group). Relation dairTold(group). Relation dairWronged(group).
+  Relation taintGone(group). Relation afferyNames(group). Relation jossWith(group). Relation tasted(group).
+  Query bearSettled(g: group) means bearFed(g) or bearDriven(g) or bearDead(g).
+  Relation firstRaid(group). Relation secondRaid(group).
+
+  Discovery bear_seen "Something broad-footed with claws has been through the Drift: prints in the lees, and a shelf-board stripped to splinters. It left a cub's prints beside its own.".
+  Discovery nose_clue "Affery Blaise raps each rind with a knuckle and listens. She never lifts one to her face. Her apprentice walks behind her and does.".
+  Discovery tam_nose "Tam Sourlow does the smelling in the Drift, and Affery Blaise raps the rind and says what he has nodded to.".
+  Discovery nose_gone "Affery Blaise has had no sense of smell since the winter fever, and has told nobody but nobody.".
+  Discovery pink_rind "The Sourlow autumn make on the east shelves is furred with a pink bloom, and nothing has touched a wheel of it.".
+  Discovery taint_known "Sourlow's autumn wheels are tainted: bitter in the rind, and the bear will not eat them.".
+  Discovery source_known "The Sourlow milk is turned by what the cows have been given.".
+  Discovery share_custom "Each autumn Affery Blaise set one sound wheel on the Hind Ledge for whatever lives below the Drift. It is called the bear's share. This year there was none.".
+  Discovery tasting_known "Imelda Quist, the Rì's Cheese-Factor, will taste what Quarn has at noon on the third day, in the rindhouse.".
+  Discovery bear_bounty "Joss Marrick will take the Rì's eight crowns for a bear, and thinks it is a favour to the town.".
+  Discovery dair_nephew "Tam Sourlow is Dair Sourlow's sister's boy, and Dair got him his place.".
+
+  Objective find_it when knows(party, tasting_known) and not taintGone(party) and not tasted(party) toward mouth "Something is eating the Drift's best wheels, and the Factor tastes at noon on the third day.".
+
+  Rule first_raid when day(clock) >= 2 and not firstRaid(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party) { Assert firstRaid(party). }
+  Rule second_raid when day(clock) >= 3 and not secondRaid(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party) { Assert secondRaid(party). }
+  Rule noon_tasting when day(clock) >= 3 and hour(clock) >= 12 and not tasted(party) { Assert tasted(party). }
+
+  Observe road_scene at road when true "The road comes up between two stone walls to a few grey roofs. Above the town the hill is cut open at one place by a black doorway with a lamp over it. A smell comes down the road that is sour, nutty and a little like a wet dog.".
+  Observe green_scene at green when not tasted(party) "Quarn green is a slope of trampled grass with trestles on it for the Tasting. Under the largest a woman in a plain brown coat is eating curds off a board with her fingers.".
+  Observe milk_scene at milkhouse when true "A long cold room with slate shelves, tubs of curd, and a copper the size of a bath. Everything is wet and scrubbed.".
+  Observe byre_one at byre when taintSource() == 1 "The herd has been moved to the Ember Meadow since the first frost. Along its hedge there is a dark spreading shrub with red berries. Some of the cows have cropped it to the stems." teaches source_known.
+  Observe byre_two at byre when taintSource() == 2 "The yard's old well has a new bucket, and the water in it smells of iron and something worse. The trough under the pump has a pink scum on its rim." teaches source_known.
+  Observe byre_three at byre when taintSource() == 3 "A sack of cattle-cake is open by the door, bought this autumn from a carter who did not come back. It is grey at the seams, and the cows have been fed it by the shovel." teaches source_known.
+  Observe mouth_scene at mouth when true "A doorway cut into the hill, with a lamp over it and a stone sink beside it. Inside, a vaulted room has racks of wheels, a bench, and a hundred small brass tools hung on nails. It is cold and damp, and smells of cellars.".
+  Observe mouth_rap at mouth when at(affery, mouth) "Affery Blaise goes down the nearest rack rapping each rind with a knuckle and listening. She never lifts one to her face. Tam walks behind her and does." teaches nose_clue.
+  Observe upper_scene at upper when true "A long gallery cut into the rock, with shelves from floor to roof. The wheels are the size of drums, and the air is thick and wet.".
+  Observe upper_gaps at upper when not firstRaid(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party) "There are gaps in the middle shelves, with splinters and rind-flakes in front of them.".
+  Observe upper_gaps2 at upper when firstRaid(party) and not secondRaid(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party) "A second night has opened the shelves further. The whole middle rack is gone, and the boards are bitten through.".
+  Observe upper_gaps3 at upper when secondRaid(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party) "Three nights have cleared everything from the middle of the gallery to the stone. Wheels are still being taken, one by one, from the top of the rack.".
+  Observe upper_prints at upper when true "In the lees on the floor there are broad prints with claws. Beside them, here and there, are smaller ones." teaches bear_seen.
+  Observe upper_pink at upper when true "The east shelves hold wheels with a pink bloom on the rind: Sourlow's autumn make, forty of them. Nothing has been taken from them, not even sniffed." teaches pink_rind.
+  Observe gut_scene at gut when true "Water runs down the wall into a stone gutter. The steps end here at a wider gallery that was once a lead drift. The old rail-bed shows in the floor.".
+  Observe ledge_scene at ledge when not bearFed(party) "A shelf of rock at the end of the wet passage, as wide as a table, worn smooth in the middle. Something has been sitting on it. The hollow is the size of a person, and the rock is warm.".
+  Observe ledge_fed at ledge when bearFed(party) "The ledge has been wiped clean. A rind-ring lies in the middle, where the wheel was." .
+  Observe den_scene at den when not bearDriven(party) and not bearDead(party) "The crawl opens into a dry chamber floored with old straw and wheel-boards. A sow bear lies on her side with her back to you, and a cub sleeps against her belly. She is awake." teaches bear_seen.
+  Observe den_empty at den when bearDriven(party) "The chamber is empty. Straw has been dragged to the passage. Only the cub's smell is left." .
+  Observe den_dead at den when bearDead(party) and not cubTaken(party) "The sow lies where she fell. The cub sits against her, and will not move."
+  .
+
+  Hazard mauling "the sow's charge" means { Deal (2d6) physical damage to ally unless dexterity save against (13). }
+}
