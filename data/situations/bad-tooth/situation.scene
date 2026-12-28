@@ -18,7 +18,7 @@ you are by the green: at(you, home) or at(you, green) or (at(you, ?p) and connec
 the tooth is out: drawn(asker)
 a tooth is out: wrong(asker)
 the tooth stays in: refused(asker)
-the face goes down: drawn(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+the face goes down: drawn(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
 the face goes up: not drawn(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
 it is over: over(asker)
 it is settled: drawn(asker) or wrong(asker) or refused(asker) or over(asker)
@@ -36,7 +36,7 @@ SCENE THE ANSWER with asker
     *{asker} does hit him. The smith has had worse, and gives {them asker} the tooth in a twist of paper.*
     (the tooth is out) (pay 3 gold) ({asker} is obliged to you)
 * Draw {asker}'s tooth yourself [brawn against a good root 13; when nobody has answered; 10 minutes]
-    success: *It comes on the third pull, and you both sit down on the floor.* (the tooth is out) ({asker} is obliged to you)
+    success: *It comes on the third pull, and you both sit down hard.* (the tooth is out) ({asker} is obliged to you)
     failure: *You get a tooth. It is not the tooth.* (a tooth is out) ({asker} disliked that)
 * Tell {asker} the tooth will settle [when nobody has answered]
     *{asker} nods, carefully.*

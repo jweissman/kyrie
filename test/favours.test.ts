@@ -58,7 +58,7 @@ class Country {
     t.campaign.refreshProjection();
     return t.look();
   }
-  private static staged(brick: string): string {
+  static staged(brick: string): string {
     return `Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
     and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
     asker bound to ?who.${this.towns.includes(brick) ? ' green bound to green.' : ''} }`;
@@ -340,6 +340,16 @@ describe('where and by whom a favour is answered', () => {
     await tooth.play('To the mine');
     const smith = tooth.journey.offers("Pay the smith, and hold Hob Ware's hand");
     expect([smith, tooth.journey.offers("Draw Hob Ware's tooth yourself")]).toEqual([false, true]);
+  }, 20_000);
+  // "Hilary Ellery has had a carter read the letter, out loud, in the road" came four rooms down a dungeon (OR-12985).
+  it('comes back on the road where it is of the road, and not under a roof', async () => {
+    const t = await Country.start(`${Country.staged('unread-letter')} Place cave "the cave" is room underground.
+  Passage crack "the crack" is path between moor and cave taking 10 minutes.`);
+    const carter = 'a carter read the letter, out loud, in the road';
+    await t.play('Take Hob Ware on', Country.hour, 'To the moor', Country.hour, 'To the cave', ...Country.hours(5));
+    expect(t.journey.latest).not.toContain(carter);
+    await t.play('To the moor');
+    expect(t.journey.latest).toContain(carter);
   }, 20_000);
   it('is not answered by, nor comes back on, whoever lies senseless, until they wake', async () => {
     const t = await Country.asked('hares-in-the-wall'), keep = 'Tell Hob Ware the wall will keep';

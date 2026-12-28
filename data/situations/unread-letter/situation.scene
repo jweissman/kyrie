@@ -17,7 +17,7 @@ nobody has answered: not told(asker) and not calves(asker) and not over(asker) a
 it is read: told(asker)
 it is read kindly: calves(asker)
 it has sunk in: told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
-somebody else reads it: not told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+somebody else reads it: not told(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
 it is over: over(asker)
 it is settled: told(asker) or calves(asker) or over(asker)
 ---
