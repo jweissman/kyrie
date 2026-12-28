@@ -516,6 +516,23 @@ Feature: Start-up and loading
       country restored settled registers as projected the kits' actors, never projected before it was kept, so a
       narrower re-reading leaves their facts unwritten (tried: 3,100 facts fewer); first the country's projection kept
       as it stands at its keeping
+    Note: what a fresh start is made of (28 Dec, speed-1228; scripts/performance/start-stages.ts, five runs on one
+      machine, p50 and p95): asking where it begins 149 and 178 ms, the country drawn 962 and 1508, the world composed 1613
+      and 2515, the first frame told 409 and 422: 3232 and 4593 to the first frame, 4452 and 6222 to a press made at
+      once upon it (the first act 173, the take-up between them 1060). By part, on the golden walk's country: its writers
+      360 to 400, its region drawn 100, its files and places read back and filed 270, its kits placed 75; twelve modules
+      installed 740 to 790 (the region 285, the canon 140, the company 125); the campaign made 360 to 380 (358 creatures
+      120, prepared 120 to 150, the town peopled 55, the joined check 44 to 51, which the page leaves until after its
+      frame). One cut was left worth making: the places a kit is placed among are read from the lines that say a place or
+      a way, not from all of a stock opening's (test/inn-count-held), 2972 to 2916 ms to the first frame, six runs a side
+      in turn, the page and the world the same by digest. Deem copies its whole table of functions at every call a formula
+      makes, 19,000 times a start; looked up instead, 2916 to 2876, which is a change to that package. The rest is flat.
+      Of what is made, the first town holds a sixth: 1,329 of 8,352 entities, 459 of 1,167 rules, 149 of 358 creatures
+      (s0 1,140 of 14,313; kite 1,237 of 13,609). Were all that grows with the country cut to the town's share, which is
+      the most that rooms and countries written later could give (OR-11174), about 0.85 s would go, and the frame would
+      come at 2.3 s. So no fresh start comes under a second by that alone; a world made ahead does (nightly 51989231327:
+      `ahead` 651 ms, `aheadFirst` 907, against start 3722 and first 3866), and what is left to win is to
+      have one made ahead for more of those who begin
     Note: a company one way off a green has no story made for its first page (26 Dec, framed-1226;
       test/placements-a1). Of 14 seeds, a1, kite, a3 and orrery made six to nine there, for a way offered to the
       green; left out, nothing the page or the terminal says changed but the town's plan, which was laid out again round
