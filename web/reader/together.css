@@ -57,6 +57,11 @@
 /* (The folio sets its paragraphs to the left.) */
 .together.together .about p { text-align: center; }
 /* Backstage: a line under the name, and each of them chosen where they stand, the whole of their place to press. */
+/* The words are three lines of a phone's narrow places ("human", "cleric"), as high as their shoulders: the ground's dark
+   rises as high as the words do, and they stand that much higher over them (OR-12672: names on white collars). */
+.company-table .together { --row: calc(var(--stand) + 24px); }
+.company-table .together::after { background: linear-gradient(180deg, transparent min(52%, 100% - 112px),
+  color-mix(in srgb, var(--ground) 80%, transparent) min(76%, 100% - 68px), var(--ground) min(94%, 100% - 34px)); }
 :is(.company-table, .roster) .together .about { grid-template: "name" auto "line" auto / minmax(0, 1fr); padding-bottom: 12px; }
 :is(.company-table, .roster) .together .line { grid-area: line; margin: 0; font: 400 13px/17px var(--do); color: var(--dim);
   text-wrap: balance; font-variant-numeric: tabular-nums; }
