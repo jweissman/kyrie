@@ -267,7 +267,8 @@ export class RegionUndertown {
     // What a site placed in the country has from being placed (see RegionSites): that it is named, and found. It
     // lies within the town, under it, so that going down into it is going in, not a journey across the country.
     const plan = DeepSites.plan(region, site, { purpose, wooded });
-    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan })
+    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan,
+      tally: { town: t, fee: TownTally.fee.bind(TownTally) } })
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
     const beside = DeepSites.beside(plan.purpose, plan.layout), depths = this.depths(plan.layout);

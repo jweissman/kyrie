@@ -57,6 +57,17 @@ describe('a deep\'s plan', () => {
     }
     expect(second).toBeGreaterThan(5);
   });
+  // OR-11180: said where each is placed, by the depth of its level, to the town that keeps a tally of it and no other.
+  it('says of each of them what it is worth to the town that keeps a tally of it', () => {
+    const region = { name: 'plan1', key: 'plan1', sites: [] } as unknown as Region;
+    const at = { purpose: DeepPurposes.of('bone')!, wooded: true }, plan = DeepSites.plan(region, site, at);
+    const worth = (kept: { tally?: { town: string; fee: (level: number) => number } }) => ModuleSource.text(
+      DeepSites.lines(region, site, { ...at, values, rivals: false, plan, ...kept })).filter(l => l.includes('_worth('));
+    expect(worth({ tally: { town: 't', fee: l => TownTally.fee(l) } }).map(l => l.trim())).toEqual(plan.bands.map(b =>
+      `Initially Set t_worth(${b.id}) to ${[2, 5, 10, 20][Math.min(b.level, 3)]}.`));
+    expect(new Set(plan.bands.map(b => b.level)).size).toBeGreaterThan(3);
+    expect(worth({})).toEqual([]);
+  });
   it('is made without a line written, its levels with what they were for, their landmark and their gate', () => {
     const region = { name: 'plan0', key: 'plan0', sites: [] } as unknown as Region;
     const { layout, bands } = DeepSites.plan(region, site, { purpose: DeepPurposes.of('bone')!, wooded: true });

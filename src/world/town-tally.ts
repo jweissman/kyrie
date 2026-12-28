@@ -41,6 +41,7 @@ export class TownTally {
     'the Chalk Company', 'the Stair Company', 'the Company of the Long Rope'];
   // What a band of each depth is worth to the standing bounty, the first level first (deeper is as the deepest).
   static readonly fees = [2, 5, 10, 20];
+  static fee(level: number): number { return this.fees[Math.min(level, this.fees.length - 1)]!; }
   // What a job pays at each depth (its least and most), and the warden's.
   static readonly pays: [number, number][] = [[10, 16], [20, 30], [40, 60]];
   static readonly warden = 150;
@@ -137,8 +138,6 @@ export class TownTally {
       ...this.put(shared, 'company', { priestname: at.priestName }),
       ...this.put(shared, 'duty', { room: duty.id, roomname: duty.name, levelname: second.name }),
       ...this.put(shared, 'bounty', {}),
-      ...at.bands.flatMap(b => this.put(shared, 'band', { b: b.id,
-        fee: String(this.fees[Math.min(b.level, this.fees.length - 1)]) })),
       ...jobs.flatMap((j, i) => this.posted(shared, j, jobs[i - 1], this.said(at, j, { co, levels, rooms }))),
       ...at.overdue ? TownReturn.lines({ ...at, co, overdue: at.overdue.lost, hand: at.overdue.hand,
         folk: at.overdue.folk, calling: at.overdue.calling, undead: at.overdue.undead,

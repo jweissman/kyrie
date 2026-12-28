@@ -187,4 +187,21 @@ describe('the tally-board', () => {
       /Rule oak_co_delver heard at oak_taproom when rankIn\(party, oak_co\) == 1 and not lowly\(party\)/);
   });
 });
-
+describe('the standing bounty', () => {
+  // OR-11180: a rule had been written here for each band of the deep, forty-two on s0 and sixty on s4.
+  it('pays by one rule that names no band, each once, what it is said to be worth', async () => {
+    const tallies = (bands: number) => TownTally.lines({ ...T.town(T.quiet), bands: Array.from({ length: bands },
+      (_, i) => T.bands.map(b => ({ ...b, id: `${b.id}${i}` }))).flat() }).filter(l => /^\s*Rule \w+_tally/.test(l));
+    expect([tallies(1).length, tallies(1)]).toEqual([1, tallies(9)]);
+    // Two of them gone at once, one of the two killed after it was driven off; and one that nobody has a price on.
+    const t = await T.start(T.quiet, 30, ['Initially Set oak_worth(oak_rats) to 2.', 'Initially Set oak_worth(oak_ghouls) to 5.',
+      'Initially Set oak_worth(oak_wyrm) to 10.',
+      'Rule spec_gone when at(party, oak_green) once { Slay oak_rats. Slay oak_shades. Assert routed(oak_ghouls). }',
+      'Rule spec_after when at(party, oak_shrine) once { Slay oak_ghouls. }']);
+    // Owed in the moment after, as the rules are asked in their order; and no more for the ghouls once they are killed.
+    const owed = async (...doors: string[]) => { await t.play(...doors); return T.n(t, 't__oak_owed', 'party'); };
+    expect([await owed('^To the green', '^To the shrine'), await owed('^To the green', '^To the shrine')]).toEqual([7, 7]);
+    expect(T.holds(t, 'dead', 't__oak_ghouls')).toBe(true);
+    expect(['rats', 'ghouls', 'wyrm'].map(b => T.n(t, 't__oak_worth', `t__oak_${b}`))).toEqual([0, 0, 10]);
+  });
+});

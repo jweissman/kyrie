@@ -47,6 +47,10 @@
   Item {room}_ore{n} {!name} is {kind} at {room}.
 --- levels
   Relation deepLevelOf(place, place).
+--- worth
+  // What a band is worth, put down or driven off, to the town that keeps a tally of the deep it is in ({town}): said of
+  // it here, where it is placed, and read by the town's one rule (notice.kyrt's bounty).
+  Initially Set {town}_worth({id}) to {coin}.
 --- hungry
   // Below is hungry work (OR-5442; doc/design/economy-1201.md (archived: docs-prune-2026-12-28): in five expeditions to the first dungeon not one ration
   // was eaten, every meal the inn's supper). Gone down into the deep, the company eats within the hour, whenever it

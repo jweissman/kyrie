@@ -782,8 +782,8 @@ Feature: Dungeons and sites
       December, s0 with the second level and all below left out:** 296 KB of the deep's 644, 338 of 13,386 entities,
       168 of 1,185 rules; no start or turn shorter than the readings differ among themselves (half a second of six, the
       machine busy). It pays once a dungeon has many more levels. What ties the town to them: 124 declarations outside
-      the levels name something on them (a tally rule for each band, OR-11180; the jobs; the overdue hand; the brother
-      of whoever waits at the stair)
+      the levels name something on them (a tally rule for each band, none since OR-11180; the jobs; the overdue hand; the
+      brother of whoever waits at the stair)
     How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
       measures (OR-8490) say whether it is worth its cost
     Note: three other costs of the start that a profile had named, read again (26 Dec, frame-1226: twenty starts each of
@@ -799,7 +799,21 @@ Feature: Dungeons and sites
     Wanted: The town's tally writes a rule for each band of its dungeon (42 on s0, 60 on s4: notice.kyrt's band), and
       the hail of the overdue another. Acceptance: what a band is worth is a fact said of it, where it is placed, and
       one rule reads it; ten seeds pay what they pay now | OR-11174's reading, 25 December
-    Status: open (25 Dec)
+    Spec: test/tally-board.test.ts
+    In: the standing bounty
+    Test: pays by one rule that names no band, each once, what it is said to be worth
+    Status: closed (28 Dec, bounty-1230): the deep says of each band it places what it is worth to the town that keeps a
+      tally of it (sites.kyrt's worth), and the town's one rule owes that once, naming no band. s0 to s9, 482 bands of
+      them, pay what they paid, band by band and all together, put down or driven off, and every other entity, rule,
+      act, aim, observation and first fact of the ten countries is word for word what it was: 21 to 63 rules fewer. The
+      keeper's hail of a first return still has two rules for each band of the first level, since each names its own
+    When: M22-beta, World
+
+  Scenario: Every band of a deep says what it is worth to the town above it
+    Spec: test/small/deep-plan.test.ts
+    In: a deep's plan
+    Test: says of each of them what it is worth to the town that keeps a tally of it
+    Sources: OR-11180
     When: M22-beta, World
 
   Scenario: offers a detour for the ring against the dragon drawn below the works
