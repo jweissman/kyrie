@@ -16,9 +16,9 @@ export interface Round {
 }
 
 // The bare loop (DR-508): a ruin gone down into, home again, something of the town used, and down again, in presses of
-// the page. Led by the page alone; or read by whoever looks about first: each new place's pages turned through once,
-// everybody met turned to once and asked what is marked, each door of a town gone in by once, and only then the lit row
-// taken.
+// the page. Led by the page alone; or read by whoever looks about first: each new place's pages turned through once and
+// their own company's as it changes, everybody met turned to once and asked what is marked, each door of a town gone in
+// by once, and only then the lit row taken.
 export class LoopWalk {
   private readonly player: Presser;
   private readonly stages: Round['stages'] = {};
@@ -80,10 +80,15 @@ export class LoopWalk {
   // Whoever looks about: the pages past the first turned through where they have not been, and each person not yet met
   // turned to, and asked whatever of theirs is marked.
   private async look(): Promise<void> {
-    const { player: p } = this, here = p.glanced.screen.place.id, of = p.question().place?.page.of ?? 1;
-    if (!this.seen.has(here)) {
-      this.seen.add(here);
-      for (let page = 1; page < of; page++) { await p.turn(`focus:page:${page}`); }
+    const { player: p } = this, { place: { id: here }, party } = p.glanced.screen;
+    const { of, own = of } = p.question().place?.page ?? { of: 1 };
+    // The company's own pages, behind their row of the rail wherever they stand: read once, and again when who is in it
+    // or how far they have come is other than it was. Until 28 December they were turned at each new place (OR-13289).
+    const us = `the company: ${party.map(m => `${m.name} ${m.level}`).join(', ')}`;
+    for (const [read, from, to] of [[here, 1, own], [us, own, of]] as const) {
+      if (this.seen.has(read)) { continue; }
+      this.seen.add(read);
+      for (let page = from; page < to; page++) { await p.turn(`focus:page:${page}`); }
     }
     for (let i = 0; i < 12; i++) {
       const who = this.s.campaign.offered().filter(o => o.schema === 'talk_to').map(o => Focusing.whom(o))
