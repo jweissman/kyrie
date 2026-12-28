@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { BlindAddress } from '../../scripts/cold-play/blind-address';
+import { BlindPage } from '../../scripts/cold-play/blind-page';
 
 // The blind kit's own word of the world it played (careful-reader-v3-14: about.txt said tovenalu, the life pufopude;
 // OR-12963): asked for at the site's front page, whose doors carry no address on, it was dropped there.
@@ -16,5 +17,13 @@ describe('a blind session', () => {
     const said = BlindAddress.played(about, '{"seed":"pufopude"}');
     expect(said).toBe(`${about}played: pufopude\n`);
     expect(BlindAddress.played(said, '{"seed":"pufopude"}')).toBe(said);
+  });
+  // Two misses in one round were one line of the session's, and the player reported a blow that nothing came of
+  // (impatient-presser-v3-9, P45 and P146); the page had drawn both.
+  it('says a line the page draws twice running as drawn twice', () => {
+    const miss = 'You strike at the crocodile with the battleaxe and miss.';
+    expect(BlindPage.said({ controls: [{ n: 1, words: 'Strike', lit: true }],
+      order: [{ text: miss }, { text: miss }, { text: 'The crocodile snaps.' }, { control: 1 }] }))
+      .toBe(`${miss}  (drawn 2 times)\nThe crocodile snaps.\n  [#1] Strike  (lit)`);
   });
 });

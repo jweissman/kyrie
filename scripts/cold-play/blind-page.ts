@@ -93,14 +93,20 @@ export class BlindPage {
   // The page as it reads: its words, and each control where it stands, as [#n] with its words, the colour of its mark
   // named, (not now) where it cannot be pressed yet and (lit) where the page's own light stands on it. The #n is this
   // listing's, not a key of the page's: a digit drawn on a row is the page's own (press it with key).
-  private static said(s: Seen): string {
-    const byN = new Map(s.controls.map(c => [c.n, c]));
-    return s.order.map(o => {
+  // A line the page draws again at once is said to stand there so many times: dropped, a second miss had read as a blow
+  // that nothing came of (impatient-presser-v3-9, P45 and P146; OR-13044).
+  static said(s: Seen): string {
+    const byN = new Map(s.controls.map(c => [c.n, c])), out: { line: string; times: number }[] = [];
+    for (const line of s.order.map(o => {
       if (o.text) { return o.heading ? `== ${o.text}` : o.text; }
       const c = byN.get(o.control!)!;
       const signs = [c.mark, c.shut && 'not now', c.lit && 'lit'].filter(Boolean).map(w => `  (${w})`).join('');
       return `  [#${c.n}] ${c.words}${signs}`;
-    }).filter((l, i, all) => l !== all[i - 1]).join('\n');
+    })) {
+      const last = out.at(-1);
+      if (last?.line === line) { last.times++; } else { out.push({ line, times: 1 }); }
+    }
+    return out.map(({ line, times }) => times > 1 ? `${line}  (drawn ${times} times)` : line).join('\n');
   }
   // A control pressed by its visible words (exactly, else the one they begin, else the one they are in), or its number.
   async press(what: string, held = false): Promise<string> {
