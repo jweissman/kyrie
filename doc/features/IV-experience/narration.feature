@@ -822,7 +822,13 @@ Feature: Narration
     Wanted: A fight easily won is one act (Foregone), played through by rounds, where its forecast is of the fight that
       Engage begins (OR-13041). By rounds the 20 bands told as no match are still won 99 times in a hundred, 91 at the
       least; played through engaged, the word and the fight are one | forecast-1229, 28 December
-    Status: open (28 Dec)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns
+    Status: closed (28 Dec, ledout-1229): the page, the terminal, the runner and the walks that follow the page engage
+      it at its first turn (Pressing.turn), and it stays one act till it is handed back. Each fight a command brings is
+      reckoned for itself (Foregone.through): one that fell on the company after a foregone one had been fought out with
+      it unasked
     When: M22-beta, Game
 
   @OR-10212 @P1 @requirement
