@@ -103,7 +103,7 @@ export class Scrolled {
   }
   // A measure written on what is drawn, and only where it is another than was written: the same four written again a
   // moment after a page had settled had it laid out once more for nothing (OR-12346).
-  private static write(el: HTMLElement, name: string, px: number): void {
+  static write(el: HTMLElement, name: string, px: number): void {
     const value = `${px}px`;
     if (el.style.getPropertyValue(name) !== value) { el.style.setProperty(name, value); }
   }
