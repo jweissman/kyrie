@@ -113,8 +113,8 @@ describe('World › The tally-board', () => {
     expect(told()).toMatch(/The jobs on the tally-board pay better, all of them under the woods/);
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
-    // What the matter is, asked first: a stranger asks after work once the keeper has said it (OR-423).
-    await act('how things are');
+    // Who would come along, asked first: a stranger asks after work once the keeper has been asked it (OR-423, DR-510).
+    await act('who would come along');
     await answered();
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
     const done: string[] = [];
