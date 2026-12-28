@@ -105,11 +105,11 @@ export class AimActing {
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     const act = PlayerFrame.of(campaign).row(command)?.action;
     return act ? this.stands(campaign, recall, here, act)
-      : TriedAgain.worth(campaign, here, command) || this.repeats(campaign, command);
+      : TriedAgain.worth(PlayerFrame.of(campaign), here, command) || this.repeats(campaign, command);
   }
   // The same of an act at any place, the company there or not (AimLeads.there).
   static stands(campaign: CampaignView, recall: CompanyRecall, place: string, act: Operator): boolean {
-    return TriedAgain.worth(campaign, place, act.id, act) || this.repeats(campaign, act.id)
+    return TriedAgain.worth(PlayerFrame.of(campaign), place, act.id, act) || this.repeats(campaign, act.id)
       || (recall.undone(place, act.id) && this.wanted(campaign, act))
       || AimChain.steps(PlayerRevision.of(campaign), act);
   }

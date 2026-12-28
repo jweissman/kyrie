@@ -1,7 +1,7 @@
 import type { CampaignEvent } from '../record';
 import type { WorldDelta } from 'kyr-lang';
 import { Checks, type Check } from '../rules/checks';
-import { FictionalTime } from '../time/fictional-time';
+import { FictionalTime } from '../time';
 
 // Tries that did not come off, and when each is worth another (OR-13212). One fresh try is led as the company stands
 // (OR-241: "or a fresh try"); failed twice, the try is spent, for led on it went round (the gold-follower had levered

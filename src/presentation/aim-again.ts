@@ -49,11 +49,12 @@ export class AimAgain {
   // (TriedAgain): what the aim waits on then is a night, or somebody who does it better (OR-13212).
   static spent(campaign: AimCase['campaign'], here: string): Waited['tried'] {
     const { rows } = PlayerFrame.of(campaign), aims = AimLeads.advances(campaign, rows);
-    const row = rows.find(r => aims.has(r.choice.id) && TriedAgain.spent(campaign, here, r.action.id, r.action));
+    const frame = PlayerFrame.of(campaign);
+    const row = rows.find(r => aims.has(r.choice.id) && TriedAgain.spent(frame, here, r.action.id, r.action));
     return row && { act: row.action.id, label: row.choice.name.split(' · ')[0]! };
   }
   static waits(campaign: AimCase['campaign'], id: string, was: Waited | undefined): boolean {
-    if (was?.tried) { return TriedAgain.spent(campaign, was.from, was.tried.act); }
+    if (was?.tried) { return TriedAgain.spent(PlayerFrame.of(campaign), was.from, was.tried.act); }
     return !!was && !!AimAside.kept(Undertakings.as(campaign, id), was.from) && !this.hired(campaign, id, was);
   }
   // Whoever would go along for it now, having asked more than they had when it was set aside: the coin earned since.
