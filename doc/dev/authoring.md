@@ -208,7 +208,9 @@ Action heave "Put your shoulder to the wheel" at road before cart {
   be put again whatever its words: write `once only` where its subject can go.
 - `for 12 gold` sets a price, paid to the one it is `with`, or spent.
 - `Resolve check(actor, persuasion, dc_fair).` makes it a check; `On failure { … }` and `Otherwise "…"` say what a
-  failure does and tells.
+  failure does and tells. One an aim turns on is led twice, and then again once the company has slept or its chance is
+  better (somebody who does it better, a tool, a difficulty eased); until then the page says that it failed, and leads
+  to other work. So a check needs no second way written only against a stop.
 - `Speaker nell.` names who answers, for an act that is a word said to someone.
 - `Make { Place shelter "a lean-to" is room within site. … }` in `On success`, `On failure` or `On discuss` puts a
   place, a way or a thing in the world that was not there (manual, "`Make { … }`"). People are not made: `Bring` someone
