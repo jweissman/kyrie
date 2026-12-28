@@ -347,7 +347,6 @@ export class DangerSense {
   // most often.
   private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
     const played: Trial[] = [], line = this.lost(set);
-    let never: boolean | undefined;
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
     // (ReckonSample). A fight that sits near a line is played to the most; one far from all of them is said after a
@@ -360,10 +359,9 @@ export class DangerSense {
       for (let trial = 0; trial < this.trials; trial++) {
         played.push(this.trial(set, played.length));
       }
-      never ??= LedFight.never(played);
       if (ReckonSample.settled(played, line, mortality)) { break; }
     }
-    return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality), never };
+    return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality) };
   }
   // What the fights played say: how often the company won them, and of those won, how it came out of them.
   private static sum(played: readonly Trial[], ours: Creature[], mortality: number): Fight {
@@ -375,7 +373,7 @@ export class DangerSense {
       hurt: won.length ? DangerSense.worse(won.map(t => t.hurt)) : 1, ...frail ? { frail } : {},
       worst: ReckonSample.worst(won.map(t => t.hurt)), harmed: won.some(t => t.harmed),
       mortal: ReckonSample.mortal(played, mortality), apt: ReckonSample.mortal(played, ReckonSample.apt),
-      sure: FightOdds.easy(won.length, played.length),
+      sure: FightOdds.easy(won.length, played.length), never: LedFight.settled(played, this.trials),
       ...held ? { held } : {}, ...this.bite(played),
       mended: played.reduce((n, t) => n + (t.mended ?? 0), 0) / (played.length || 1) };
   }
