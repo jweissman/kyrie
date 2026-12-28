@@ -14,9 +14,9 @@ import type { Screen } from './screen-types';
 // Down in a site with neither, or where the step is a journey, the way to a healer or a bed leads, room by room, until
 // they are mended: the way on had led as before, and s0's monk, at two of nine with her friend at four of twelve, was
 // led from the restless dead into the revenant's hall (OR-11151). Elsewhere the way on leads, its row saying what is
-// known of what waits there. And a friend one blow from falling, under a quarter of theirs, is the company's hurt too:
-// an heir led straight back from the healer with Hob at one of twelve went down with him into the hall of the bones,
-// and neither came up (OR-11106).
+// known of what waits there. And a friend one blow from falling, a quarter of theirs left or less, is the company's
+// hurt too: an heir led straight back from the healer with Hob at one of twelve went down with him into the hall of
+// the bones, and neither came up (OR-11106).
 // And under three quarters, where what is left of the aim's site lies only past a fight the one who plays could fall in
 // (AimStand.braces): s0's monk at six of nine had been left with "your aim's way, at a risk" the first of her rows, and
 // fell at the foot of the stair (the first hour, 24 December). Read the same in every room, so that she is led out, and
@@ -94,11 +94,13 @@ export class AimHurt {
   private static short(me: Screen['party'][number] | undefined): boolean {
     return !!me && me.hp > 0 && me.hp * 4 < me.maxHp * 3;
   }
-  // Whether the one who plays stands under half their hit points; else who of the company stands under a quarter.
+  // Whether the one who plays stands under half their hit points; else who of the company stands at a quarter or less,
+  // or at their last one: a mage at one of four had been led straight down again (OR-13072).
   private static low(actor: string | undefined, screen: Pick<Screen, 'party'>): true | string | undefined {
     const me = this.me(actor, screen);
     if (me && me.hp > 0 && me.hp * 2 < me.maxHp) { return true; }
-    return screen.party.find(m => m !== me && m.hp > 0 && m.hp * 4 < m.maxHp)?.name.split(', ')[0];
+    return screen.party.find(m => m !== me && m.hp > 0 && m.hp < m.maxHp
+      && (m.hp === 1 || m.hp * 4 <= m.maxHp))?.name.split(', ')[0];
   }
   // With no aim followed, hurt so and a way on what leads: the way toward a healer or a bed first (bed: that of
   // AimContinuity, as for one of the company down), plain, since gold is an aim's alone (OR-10542: at four of
