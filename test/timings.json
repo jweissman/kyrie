@@ -709,7 +709,7 @@
     "test/iscoed-cold-two.test.ts": 20401,
     "test/iscoed-fen-boat.test.ts": 22322,
     "test/iscoed-opening.test.ts": 90940,
-    "test/iscoed-reeve-book.test.ts": 10643,
+    "test/iscoed-reeve-book.test.ts": 12530,
     "test/iscoed-roads.test.ts": 53977,
     "test/iscoed-sea-gate.test.ts": 92731,
     "test/item-catalog.test.ts": 537,
@@ -3112,6 +3112,7 @@
     "test/small/prayers-one-account.test.ts": 2189,
     "test/small/whose-wounds.test.ts": 2158,
     "test/small/standing-ahead.test.ts": 6200,
-    "test/small/disposition.test.ts": 5200
+    "test/small/disposition.test.ts": 5200,
+    "test/small/handed-on.test.ts": 2400
   }
 }
