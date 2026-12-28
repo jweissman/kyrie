@@ -52,7 +52,7 @@
     Says "'The others laughed at me,' says {name}. 'My mother swore the vein runs on under the bottom of it all. Nobody believed her.'".
     On discuss { Assert knows(actor, {w}_wt_story3). }
   }
-  Objective {w}_wt_sought when knows(party, {w}_wt_story2) and travelsWith({w}_waiting, party) and not {w}_wt_found(party) toward {first} "Find the last face {name}'s mother worked, by its hammer and star.".
+  Objective {w}_wt_sought when knows(party, {w}_wt_story2) and travelsWith({w}_waiting, party) until {w}_wt_found(party) toward {first} "Find the last face {name}'s mother worked, by its hammer and star.".
   // The paragon quest: {his} mother's last face, found only by the mark {he} told of; reading it teaches {him} to find
   // what was put away (the Searcher perk).
   Action {w}_wt_quest(actor: group, member: member, site: place) "Search the far wall for the hammer and star with {name}" {
@@ -97,7 +97,7 @@
     Says "'The bottom,' says {name}. 'He told the whole taproom so. That is why the rest came up without him.'".
     On discuss { Assert knows(actor, {w}_wt_story3). }
   }
-  Objective {w}_wt_sought when travelsWith({w}_waiting, party) and not {w}_wt_saved(party) toward {last} "Find {name}'s brother below, and bring him up.".
+  Objective {w}_wt_sought when travelsWith({w}_waiting, party) until {w}_wt_saved(party) toward {last} "Find {name}'s brother below, and bring him up.".
   // The paragon quest: the lamp, found by its blue glass; keeping watch where he last stood teaches {him} the Watchful
   // perk.
   Action {w}_wt_quest(actor: group, member: member, site: place) "Look for the blue glass with {name}" {

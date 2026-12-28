@@ -13,6 +13,8 @@ export class TalkWay {
   static talking(s: Said): boolean {
     return TalkWay.rows(s).some(o => /^(take_leave\(|focus:place$|focus:trade:)/.test(o.does ?? ''));
   }
+  // A row that leaves the talk: the turn to the place's own rows, or the leave of somebody who waits on an answer.
+  static leaves(o: Offered): boolean { return /^(take_leave\(|focus:place$)/.test(o.does ?? o.id); }
   static async find(r: Runner, s: Said, match: (o: Offered) => boolean,
     { depth = 0, stay = false }: { depth?: number; stay?: boolean } = {}):
     Promise<{ said: Said; o?: Offered }> {

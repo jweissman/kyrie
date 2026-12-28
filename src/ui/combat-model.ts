@@ -158,7 +158,10 @@ export class CombatModel {
     CombatScreen['exchanges'] {
     const earlier = battle.previous ? this.exchanged(battle.previous.battle, called, said) : [];
     const state = this.called(battle.state, called), before = RoundsTold.before(battle);
-    const own = CombatTelling.exchanges(battle.events, state, said).map(t => ({ ...t, round: t.round + before,
+    // Coin and experience a blow of a rehearsal would have won are not told: nobody has them after it (DR-482, DR-507).
+    const events = !battle.rehearsed ? battle.events
+      : battle.events.filter(e => e.type !== 'gain' || !['gold', 'experience'].includes(e.detail));
+    const own = CombatTelling.exchanges(events, state, said).map(t => ({ ...t, round: t.round + before,
       ...t.struck ? { struck: this.struck(t.struck, state) } : {} }));
     return FightRecord.kept(battle, [...earlier, ...RoundsTold.onset(battle), ...own].map((t, n) => ({ ...t, n })));
   }
@@ -353,7 +356,8 @@ export class CombatModel {
     // A fixed pool names the recipients. A rolled pool shows eligible creatures before the roll.
     const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
     const group = ability.effects.find(e => e.group);
-    const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
+    const picked = group ? SpellTargets.pick(group, actor, id, {
+      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
       : area ? Positions.caught(actor, id, area, state.combatants).filter(f => Targeting.reaches(actor, f)) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
     const focus = !!Volley.burst(effects, area) || !!(group?.group && 'hitPoints' in group.group);

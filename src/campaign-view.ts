@@ -56,7 +56,15 @@ export interface CampaignView {
   operator(id: string): Operator | undefined;
   offered(): readonly Operator[];
   offeredOf(schemas: ReadonlySet<string>): readonly Operator[] | undefined;
+  // What the dice of an act are keyed by, were it done next.
+  fieldSeed(action: Operator): string;
   // The rules it is played under, a reading made within them; and the mode its glances' grounds are drawn in.
   within<T>(run: () => T): T;
   readonly grounds?: 'production' | 'census' | 'strict';
 }
+
+// What a page leads with, as the company is foreseen by it (StandingAhead): an act, or a way somewhere, by where it
+// goes and the minutes it takes.
+export type LedAhead = Readonly<{ act?: Operator | undefined; to?: string | undefined; minutes?: number }>;
+// lasting: whether a spell is a ward that lasts, as the page leads one (Tending.ward).
+export type Foresight = Readonly<{ lasting: (technique: string) => boolean; led: readonly LedAhead[] }>;

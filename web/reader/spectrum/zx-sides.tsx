@@ -17,6 +17,7 @@ import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
 import { ZxPainting } from './zx-painting';
 import { FightHand } from '../../../src/frame/fight-hand';
+import { FightPlay } from '../stage/fight-play';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 import { FightTold, type FightKind, type FightPart } from '../../../src/frame/fight-told';
 
@@ -44,7 +45,7 @@ export class ZxSides {
       : ZxTree.hand(app, FightHand.asked(frame, app.menu.sections), { path, go });
     // Past the threshold, what was reckoned and known there is not told again: it had filled the log round after round.
     const read = !!combat.time || path.length > 0;
-    return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
+    return <ZxScreen.View parts={{ kind: 'fight', id: FightPlay.page(combat) ?? `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),

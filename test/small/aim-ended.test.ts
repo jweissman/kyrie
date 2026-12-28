@@ -45,6 +45,36 @@ describe('an aim ended, written out and by its names', () => {
     });
   }
 });
+// Its author not saying, its end is the one thing its condition denies: met as the act brings that about, by its own
+// hand or by a rule that answers it, and said nothing of where the hour brought it or its guard went (OR-13180:
+// a lamp hung, a man brought home and a road asked after had each ended with "Your aim is over: …").
+describe('an aim that denies one thing, and says no more', () => {
+  const one = (aim: string, rule = '') => beacon(aim).replace('Goal false.', `Relation smoke(place). ${rule} Goal false.`);
+  const by = async (kyr: string, act: string) => {
+    const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'] })).follow('signal');
+    await t.perform(PlayerView.choices(t.campaign).find(c => c.choice.name.startsWith(act))!.choice.id);
+    return { ended: ended(t), said: (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l)) };
+  };
+  const over = { ended: [], said: ['Your aim is over: light the beacon for the watch.'] };
+  for (const aim of ['posted(gate) and not lit(leads)', 'watchKept() and not beaconLit()']) {
+    it(`is met by that, brought about by the act: ${aim}`, async () => {
+      expect(await by(one(aim), 'Light the beacon')).toEqual({ ended: [['t__signal', 'met', 't__lit(t__leads)']],
+        said: ['Your aim is met.'] });
+    });
+    it(`is only over where its guard goes: ${aim}`, async () => {
+      expect(await by(one(aim), 'Send the watch home')).toEqual(over);
+    });
+  }
+  it('is met by what a rule does in answer to the act, and not by what a rule does at its hour', async () => {
+    const smoke = (when: string) => one('posted(gate) and not smoke(leads)',
+      `Rule rises when ${when} and not smoke(leads) { Assert smoke(leads). }`);
+    expect((await by(smoke('lit(leads)'), 'Light the beacon')).ended).toEqual([['t__signal', 'met', 't__smoke(t__leads)']]);
+    expect(await by(smoke('watch(clock) >= 1'), 'Light the beacon')).toEqual(over);
+  });
+  it('is only over where it denies two things, and its author has not said which it is for', async () => {
+    expect(await by(one('posted(gate) and not lit(leads) and not smoke(leads)'), 'Light the beacon')).toEqual(over);
+  });
+});
 // Another taken up while the first may still be done: no act ended it, so nothing is said of it nor kept; and taken up
 // again it is led as it was, and met (the review of 26 December, DR-471).
 describe('an aim set aside for another, and taken up again', () => {

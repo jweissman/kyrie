@@ -1,0 +1,226 @@
+# Closing the Revised 3.5 gaps
+
+## Closeout review · 28 December 2026
+
+The branch is strongest at individual combat rules. The largest measured gap for players is the
+choice of creatures in the world. The largest shared gap for spells already in the catalog is the
+combination of saves, targeting and duration. Treat coverage of the Revised 3.5 inventory and
+[beta acceptance](BRIEF.md) as separate decisions.
+
+| Unit | Current evidence | Limit |
+| --- | --- | --- |
+| Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
+| Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
+| Spells | 331 of 605 mapped. 172 pass resolution with a focused test, including 169 that also match list level and school. | Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
+| Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
+
+### From a catalog to play
+
+Run `bun scripts/census/srd-content.ts` for the room and item samples and
+`bun scripts/census/content-flow.ts` for the whole local catalog. The latter counts 521 things,
+655 spell entries and 137 base creature kinds. Of those, 486 things and 299 spells pass its
+usefulness checks. Three or more files name 234 integrated things, 11 integrated spells and
+52 integrated creature kinds. A mention in several files remains a proxy for integration.
+
+* Of 4,493 resident groups in 160 seeded dungeon plans, 4,372 name a species. The planned
+  species and variation string matches a mapping in 2,507 groups. Only 263 match a form that
+  passes resolution, including 185 with an identity proof. Companions count separately. This
+  excludes later waves, keepers added outside rooms and changes during play. Check bat (211),
+  bear (172), spider (154) and xill (137) first. All four mapped forms fail resolution. Compare
+  the delivered attacks and defences at room rank and check escape routes before replacing them.
+  Another 241 groups use hollow_stalker. Leave local designs outside the SRD target unless a
+  source correspondence can be demonstrated.
+* All 45 cited items can be drawn in loot. All 45 meet the local usefulness check,
+  28 lack a named placement in the data and four meet the integration threshold. The reference
+  town now stocks five cited kinds on fixed shelves including Dispel Magic and Lightning Bolt.
+  Its chest is a data table read by the same census as other placements.
+* The Ring of Spell Turning follows the owner's targeted save rule. Its additional die and
+  natural twenty are separate from the Revised 3.5 ward's finite reserve. The Ring of Reprisal
+  keeps Orsino's percentage and damage rules. The Wand of Wonder uses Orsino's nine spells
+  at the user's level. Keep all three outside the Revised 3.5 count.
+
+### Recommended order and finish lines
+
+1. **Put proven forms in front of players.** The creature manifest now lists 19 sampled source
+   records with a passing alternative and no sampled resolution pass. Start with zombie versus
+   zombie/mound (12 opening groups, 34 den groups), spider/great/cave versus spider/medium_spider
+   (3 and 35), then rat versus rat/cellar (5 and 29). Compare each pair against the same low-level
+   company before changing a placement. Test a warning, an available counter or way around, and
+   recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
+   Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
+   observation of the warning and choice separate from automated success.
+2. **Repair mapped spells before adding more tests alone.** Of 159 titles failing resolution,
+   131 already have a named test. 154 differ on at least one of save, difficulty, target or duration.
+   These counts overlap. Of 80 with save or difficulty differences, 39 are marked harmless in the
+   source. For 30 of those the only differences are save and difficulty. Start with Bear’s Endurance.
+   Prove a willing recipient can waive a save, an unwilling one can resist and each cast spends
+   exactly one resource. Keep exceptions visible until the rules and the comparison agree.
+   Another 23 titles differ only on targeting and 20 only on duration. Test the excluded target
+   or the last tick as well as success. The spell manifest records each selected form’s differences.
+3. **Prove recall next.** A loose item now keeps charges, material and the unspent duration
+   of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
+   has a test in field-magic and small/state-kinds. Next test an attempted recall while another
+   creature holds the item, then a successful one from a container. Verify a unique owner and
+   the disappearance of the old location. Use the same custody rule to empty an expiring room.
+   Pin the source item inventory and grade acquisition, activation, depletion and transfer separately.
+4. **Expand the bestiary by mechanic.** Starting at 153, the 55 remaining records without special
+   attacks, 51 with spell-like abilities and 45 with improved grab would bring the ceiling to 304.
+   Each record counts in its first matching group only. A further 21 list poison. These are
+   opportunities, not migration estimates. Seventy unpaired records lack an ability score and 198
+   list darkvision at 60 feet. Test absent scores, a sustained grapple and escape, and detection
+   through changing light before giving those mechanics credit. Exercise a feat in the same action.
+5. **Keep long-lived identities separate.** Test a death and a single willing return after reload
+   before Clone. Give a created creature its own inventory and a controller who can disappear.
+   Prove Simulacrum and Create Greater Undead with loss of control. Keep hourly powers, conditional
+   healing, remote communication and weather in the remaining work until an actual clock or journey
+   changes the outcome.
+
+For each source record keep a mapping, a rules comparison, an executable proof, and a route a player
+can take. Record a deliberate adaptation with its divergence and rationale. Leave missing behavior
+open. A closeout report should account for every record in the agreed scope, name every exception,
+and include recent seeded walks and observed player choices. The 300-monster target measures breadth.
+
+Regenerate the local counts with the five manifest and fidelity scripts below. The expensive
+`bun scripts/srd-fidelity.ts --encounters` run belongs in CI. The rest of this document records
+earlier measurements and the order in which the branch reached the current state.
+
+## Historical baseline and implementation notes
+
+Baseline at f3d23fe03e, 28 December 2026. Regenerate with the five scripts under scripts/
+(srd-manifest.ts, srd-fidelity.ts, srd-creature-manifest.ts, srd-condition-manifest.ts and
+srd-feat-manifest.ts). Keep the [5.2.1 glossary comparison](srd-core.md) separate.
+
+| Unit | Coverage | Remaining evidence |
+| --- | --- | --- |
+| Distinct spells | 330 of 605 mapped | 159 miss a measured field, 22 pass without a named proof, 149 pass with one. Of 275 unmapped, 84 have no gap flagged by the field scan. Review those manually. |
+| Books at source level | Wizard 255/375, cleric 129/231 | Wizard 7–9 has 84/94, cleric 38/46. Shared titles count once in the spell inventory. |
+| Monster source records | 124 of 445 paired | 87 pass resolution including four with identity proofs. Across saved groups, every member passes both structure and resolution in 3/88 opening encounters and 17/541 den encounters. |
+| Conditions | 2 faithful, 10 adapted | 12 divergent, 14 absent. |
+| Feats | 35 of 110 have counterparts | The manifest stops at a mapping. Add resolution checks before assigning higher grades. |
+| Items | 39 local rows cite 27 distinct SRD references before this scroll | Count source.srd35 under data/catalog/items/*.json. Variants share references. There is no pinned source item list here, so no coverage percentage. |
+
+### Initial order of work
+
+1. **Separate a spell from its user.** Start with the [item save rule](https://www.d20srd.org/srd/magicItems/magicItemBasics.htm#savingThrowsAgainstMagicItemPowers).
+   The Fireball scroll and Lightning wand in test/fight-carried.test.ts use caster level five and DC 14. Local prices and unrestricted use remain.
+   Next compare the same spell from a prepared slot, a wand and an innate power against one resistant target.
+   Check the save, duration, spell resistance and exact resource spent. Keep staff rules separate.
+   Build the item source inventory alongside this proof, distinguishing charges, activation, worn effects and crafting.
+2. **Track an object across owners and places.** Lead with Teleport Object and Instant Summons.
+   Move one marked instance, preserving charges and enchantments. Test contested custody, reload and failed recall without duplication.
+   Reuse that identity for the 23 object interaction and 15 gear enchantment first tasks in migration-paths.json.
+   Add temporary entrances with safe expiry for Phase Door and Magnificent Mansion.
+3. **Keep a creature through changes of body.** Bind Clone to the original soul. Test death, refusal and a single return after reload.
+   Use separate identities for Simulacrum and Create Greater Undead, with explicit control and equipment rules.
+   That leaves Demand, Vision and Control Weather on the [upper wizard list](upper-arcane.md).
+   Test a refused message, an unknown fact and a weather change observed on a later journey.
+4. **Prove monster actions and feats together.** Among the 321 unpaired source ids, 52 list spell-like abilities,
+   51 improved grab and 51 poison. Their union is 132, counting exact lowercased specialAttacks labels in monsters.json
+   after excluding creatures cited in concordance.json. These are candidates, often with additional blockers.
+   Reuse step 1 for innate casts. Extend the [owlbear proof](creature-review.md) through reciprocal restraint,
+   escape and release on death. Exercise a grapple feat on the same opposed roll. Then carry a bite through
+   initial and delayed poison saves, attribute loss, immunity and recovery across combat exit.
+   Test perception separately before granting detection through darkness (217 unpaired records list darkvision 60 ft.).
+
+Close a rule with a source comparison, a reachable positive case, a refusal or expiry case and a replay.
+Record deliberate adaptations separately from matches. Rerun the manifests and the encounter comparison after
+each batch. A new pairing alone cannot establish parity. The [mission](BRIEF.md) keeps full SRD coverage outside beta acceptance.
+
+### Monster pipeline after the venom proof
+
+Read the local form table in the creature manifest alongside the source grades. The opening and den
+samples contain 29 mapped source records. Only three have a resolution pass on a form actually sampled.
+The previous count of 19 allowed an unseen breed to supply the grade. For example, the sample has
+the ordinary spider, while the pit breed has the play proof. The samples are historical and omit
+authored encounters elsewhere. Summon pools show a separate route, subject to terrain and spell access.
+
+Seventeen breeds cover fourteen previously unpaired titles. The [centipede](https://www.d20srd.org/srd/monsters/monstrousCentipede.htm),
+[spider](https://www.d20srd.org/srd/monsters/monstrousSpider.htm) and [viper](https://www.d20srd.org/srd/monsters/snake.htm)
+use one venom rule. Each penetrating bite rolls an immediate save and leaves a separate dose.
+Cleanse can stop the second roll. Heal also clears the attribute loss. The second roll comes a watch later.
+Loss clears after a day, scores stop at one, and Constitution loss leaves maximum health unchanged.
+Local poison saves, spider Ensnare, senses and vermin Intelligence remain adaptations.
+
+Both books can call nine of the breeds at tiers [II](https://www.d20srd.org/srd/spells/summonMonsterII.htm),
+[III](https://www.d20srd.org/srd/spells/summonMonsterIII.htm), [VI](https://www.d20srd.org/srd/spells/summonMonsterVI.htm)
+and [VIII](https://www.d20srd.org/srd/spells/summonMonsterVIII.htm). The local roll chooses a single ally
+without the fiendish template. Test a cave call against a living foe, then a poison-immune one.
+A useful next play test is whether players can anticipate the difference and choose a better spell.
+Before stocking dens, measure each breed against a lone adventurer, give a sign of the danger before
+contact and verify that a player can avoid it or treat the wound. Automated proof leaves enjoyment open.
+
+### Candidates beyond 300
+
+Of the remaining 307 records, group by the first applicable label in specialAttacks (case insensitive).
+These counts measure demand. Each candidate still needs an appropriate local body and individual review.
+
+| First group | Additional titles | Cumulative ceiling | Next proof |
+| --- | ---: | ---: | --- |
+| Mapped | 138 | 138 | Verify the actual form at each placement. |
+| Empty special attack list | 69 | 207 | Try a hydra. Distinguish fast healing from regeneration and prove its full routine. |
+| Spell-like abilities | 52 | 259 | Cast an innate power with a fixed caster level and daily uses, then verify resistance and recovery. |
+| Improved grab | 45 | 304 | Keep a paired hold through turns. Check escape, release and a follow-up attack. |
+| Poison | 21 | 325 | Try a sting with a separate attack bonus and different losses at each stage. |
+
+Across these groups, 70 unpaired creatures lack at least one ability score. Teach saves and effect
+eligibility about absent scores before claiming parity for constructs, vermin or undead. For perception,
+207 specify darkvision at 60 feet. Test a changed detection outcome in darkness before expanding that list.
+
+### Shared rules tested on the branch
+
+| Boundary | Evidence | Next failure to test |
+| --- | --- | --- |
+| Personal and stored spells | fight-carried compares a mage’s Fireball, an ifrit’s Fireball, a scroll and a Lightning wand against a pixie. daily-uses checks the smaller of the innate pool and an individual power’s allowance. | Author a per-kind level and daily allowance independent of encounter rank. Check two powers on the same monster across rest. |
+| Objects | field-magic reloads a fallen carrier, raises them and hands off a three-charge wand and an enchanted blade. The blade loses a watch as usual. | Items.drop ends the enchantment and Items.take rebuilds from the definition. Give a loose world object one durable instance before recall or teleport. Test theft and failed recall. |
+| Temporary places | high-field-magic tests a saved circle through its final watch. The exit and crossing disappear. | Keep one traveller inside an expiring room. Move occupants and loose gear to a safe existing place exactly once, then reload. |
+| Creature identity | raised checks Animate Dead through a battle commit. field-magic checks the same carrier after shrine revival. | Soul binding lasts one fight. Persist the soul separately from the body, with a release path. Exercise simultaneous claims on one soul before Clone. Simulacrum needs its own inventory and controller. |
+| Physical holds | fell-owlbear tests rank independence, Ox-Shouldered and release on death. A spell grip uses a separate clock. | The defender still uses Hit Dice plus Strength as an approximation. Add size and base attack, reciprocal restrictions, escape and constriction on a maintained grip. |
+| Darkness | long-centipede tests a mixed party at muster. The long centipede, fire beetle and sound-sighted bat avoid the combat penalty. | Only members marked by the encounter are affected. Test a foe outside detection range, then inside, with cover and changing light. Keep invisibility and shared illumination separate. |
+
+These tests add no monster mappings. Keep the placement and grade counts above until a source comparison
+or an actual encounter changes them. The most reusable next monster proof is a spell-like ability with
+its own limits. The next world proof is loose-item custody, shared by summoning an object and by emptying
+a temporary room.
+
+### Horizontal sweep after the shared rules
+
+* Six animal records bring the total to 144 of 445. All six pass structure and resolution at ranks
+  one and seventeen. Both spellbooks can call a baboon at tier I, an ape or a monitor lizard at III.
+  The summoning test follows each ally through a melee action, including both claws and the ape’s bite.
+  The mule, donkey and porpoise remain available to authors. A placement needs a use for each animal
+  and a check of the surroundings. No new den sighting is claimed.
+* The census now counts 110 creatures passing resolution, including 24 with a named identity proof.
+  Of the 301 unpaired records, 63 have no special attack listed. A fresh set of openings and dens
+  would test whether the player meets more of these forms. The saved sample still has three passes.
+* Darkvision brings the spell count to 331 of 605. The field clock, dispel rule and darkness penalty
+  operate on the same subject. Thirteen more spider and centipede breeds can fight without light.
+  No detection distance or visibility through magical darkness is inferred.
+* Thirteen existing proofs now count in the concordance. The checks in test/effects.test.ts cover
+  seven score enhancements, four mass cures and Dispel Magic. Divine Power has its own small spec.
+  Fox’s Cunning now raises a mage’s save difficulty through Intelligence. The stored spell keeps its
+  own difficulty. Resurrection has a new field proof of a full return with the same charged item.
+  Of 331 mapped spells, 164 now pass resolution with a named proof, eight pass without one and
+  159 still miss a measured field.
+* The item files now have 45 references to 33 distinct source ids. The Magic Missile wand fires one
+  dart. Burning Hands, Dispel Magic, Disintegrate and Cure Critical Wounds scrolls cast at levels
+  one, five, eleven and seven. These keep local prices and access rules. A ray still needs a hit.
+
+* The dretch brings the total to 145 of 445 distinct source creatures. The 110 resolution passes
+  and 24 identity proofs hold steady. Summon Monster III can call a dretch and IV can call ooze
+  and water mephits from either book. Their daily Stinking Cloud lasts two and six rounds respectively.
+  The dretch can also cast Scare once each day. The tests in test/daily-uses.test.ts check resistance,
+  independent use, save and reload, and recovery at night. The saved encounter sample is unchanged.
+
+* Eight hydras bring the distinct creature counts to 153 mapped, 118 passing resolution and 32
+  with identity proofs. Each heals before acting and bites once per head. The seven-headed form
+  uses the printed 77 hit points for listed encounters and rolls 7d10+38 for rolled encounters.
+  The five-headed form can guard the flooded halls (test/srd-defenses.test.ts, pool-13).
+  The other seven are catalog forms. Head loss and regrowth remain open. The saved opening
+  and den samples do not measure this warden.
+
+The next sweep should distinguish hourly powers from daily ones and check conditional fast healing
+on the mephits. The dretch still lacks a good weapon bypass, telepathy and demon summoning.
+Keep direct spell calls, observed encounters and player preference separate in the results.

@@ -16,8 +16,9 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true; risk?: true }
   | { kind: 'frontier'; said: string; need?: true };
 
-// What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do (Stop).
-export type Ended = Pick<Stop, 'said' | 'hands'>;
+// What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do;
+// through: that all of its site has been seen (Stop).
+export type Ended = Pick<Stop, 'said' | 'hands' | 'through'>;
 
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way

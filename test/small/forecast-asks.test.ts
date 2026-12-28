@@ -30,21 +30,21 @@ const says = (campaign: Awaited<ReturnType<typeof begun>>, band: string) => {
 };
 
 // Reckonings played out by dice, as the engine plays one, each fight won and the one who plays fallen by odds given:
-// how many settled before the most, and how many answered the question asked on the way (asks) other than the whole.
-// Never later than the whole.
-const lives = (wins: readonly number[], falls: readonly number[], each: number) => {
+// how many settled before the most, and how many answered the question asked on the way (asks, or fells) other than the
+// whole. Never later than the whole.
+const lives = (wins: readonly number[], falls: readonly number[], each: number, of: 'asks' | 'fells' = 'asks') => {
   const dice = new Expressions('asks'), chance = (p: number) => dice.number('1d1000') <= p * 1000;
   const made = [0.6, 0.75].flatMap(line => wins.flatMap(p => falls.flatMap(f => Array.from({ length: each }, () => {
     const played: { won: boolean; lead: boolean }[] = [];
-    let asks: boolean | undefined, settled = false;
+    let said: boolean | undefined, settled = false;
     while (!settled && played.length < ReckonSample.most) {
       for (let n = 0; n < 6; n++) { played.push({ won: chance(p), lead: chance(f) }); }
-      asks ??= ReckonSample.asks(played, line);
+      said ??= ReckonSample[of](played, line);
       settled = ReckonSample.settled(played, line);
     }
-    expect(asks).toBeDefined();
-    const lost = played.filter(t => t.won).length < line * played.length;
-    return { settled, parts: asks !== (lost || ReckonSample.mortal(played)) };
+    expect(said).toBeDefined();
+    const lost = of === 'asks' && played.filter(t => t.won).length < line * played.length;
+    return { settled, parts: said !== (lost || ReckonSample.mortal(played)) };
   }))));
   return { all: made.length, settled: made.filter(m => m.settled), parted: made.filter(m => m.parts) };
 };
@@ -86,6 +86,31 @@ describe('whether a fight asks before it is begun', () => {
     const wins = Array.from({ length: 11 }, (_, n) => n / 10);
     const { settled, parted } = lives(wins, [0, 0.03, 0.08, 0.12, 0.2, 0.5], 20);
     expect(settled.length).toBeGreaterThan(1000);
+    expect(parted.filter(p => p.settled).length / settled.length).toBeLessThanOrEqual(1 / 1000);
+  }, 30000);
+
+  // Whether the one who plays would fall in it, all that a page wants of a band behind the way back (Guarded.felling):
+  // the whole forecast had been played for it, 96 to 192 fights for a band met on the road, up to its every word's line
+  // (OR-13221).
+  it('says whether she would fall as the whole does, by fewer of its fights', async () => {
+    const cost = { fells: 0, whole: 0 }, seen = new Set<boolean>();
+    for (const of of [['cleric', 'warrior'], ['thief', 'mage']]) {
+      const campaign = await begun(party.map((p, i) => ({ ...p, classId: of[i]! })));
+      const bands = ForecastTool.bands(campaign);
+      const said = (how: 'fells' | 'whole', make: (band: string) => boolean) => {
+        DangerSense.forget();
+        const from = DangerSense.played, made = bands.map(make);
+        cost[how] += DangerSense.played - from;
+        return made;
+      };
+      const fells = said('fells', b => DangerSense.fells(campaign, b));
+      expect(fells).toEqual(said('whole', b => !!DangerSense.there(campaign, b)?.mortal));
+      fells.forEach(f => seen.add(f));
+    }
+    expect([...seen].sort()).toEqual([false, true]);
+    expect(cost.fells).toBeLessThan(cost.whole * 0.75);
+    const wins = Array.from({ length: 11 }, (_, n) => n / 10);
+    const { settled, parted } = lives(wins, [0, 0.03, 0.08, 0.12, 0.2, 0.5], 20, 'fells');
     expect(parted.filter(p => p.settled).length / settled.length).toBeLessThanOrEqual(1 / 1000);
   }, 30000);
 

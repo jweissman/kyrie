@@ -1560,15 +1560,81 @@ Feature: Incremental computation
 
   @OR-13133 @P1 @requirement
   Scenario: The worst page of a led life waits for no more than 150 ms of fights
-    Wanted: OR-13131 leaves twelve pages of 285 that wait for more than 150 ms of fights, the worst of them two
-      seconds. They are the page after two hours waited, in which the candle and the armour of a spell go out (s4's mage:
-      774 fights); a site's far rooms asked of for the first time once the band before them is dead (s0's monk: 462 and
-      324); one who joins or comes in during the night (192 to 240); and a story written between two pages, which makes
-      the catalog anew and lets every forecast kept of the old one go (288). A fight costs 2 to 2.5 ms on this machine,
-      97 parts in 100 of it the fight itself and none of it set-up made again, so 150 ms is some 70 fights; and one band
-      whose fight sits on a line plays all 192, some 400 ms. So no asking of less mends it: what is wanted is that more of
-      it is read ahead (the hours an act would take; the rooms past a band as if it were dead), that a story put in keeps
-      the forecasts of the bands it does not touch, or that a fight costs less (OR-10430) | OR-13131's remainder, 28 December
+    Wanted: OR-13131 left the pages that a story put in, an act's own time, a road or a cure made slow, and OR-13220 to
+      OR-13222 mended those: over 60 steps each of s0's monk, s1's warrior and s4's mage, read as a player reads, the pages
+      play 1,626 fights for 5,304, and 7 of 193 wait for more than 150 ms of them (some 70 fights) where 16 did, the worst
+      of them 492 for 1,020. What is left cannot be known on the page before: the last exchange of a fight, where it hurts
+      one of the company (492); somebody met on the road the moment a wait brings them (288); who comes in by night (222
+      and 180: OR-13224); the first rooms of a level come to (156, 126); and a way gone and a candle lit in one press (96).
+      In each the most of it is one band whose fight sits near a line and plays all its 192. So what is wanted is a fight
+      that costs less (2 to 2.5 ms on this machine, no part of it standing out), or a page that may be read before the odds
+      of what is not beside the company are in. A page asked for at once, with nothing read ahead, is no quicker for any of
+      this (4,788 fights for 4,794 on the monk's): OR-10430 | OR-13131's remainder, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-13220 @P1 @defect
+  Scenario: A story put in between two pages lets no forecast go but those it changes
+    Wanted: A forecast was kept by the whole catalog its campaign was installed with, and a story taken up between two
+      pages makes that anew, so every fight weighed before it was weighed again on the page after it: 288 fights over s4's
+      mage, for a story of a man on the road whom none of those fights had in them | reading what each page of a led life
+      plays, 28 December
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: stands as a story brings kinds nobody there is or holds, and is made again for one of theirs made otherwise
+    Status: closed (28 Dec, fightpage-1229): a forecast is kept by the kinds its own fighters are of, wear, use up and
+      carry, each as its campaign makes it (ForecastKinds), and by the setting's catalog (ForecastKeys.rules). The dice
+      of its fights are keyed as they were, so no word changes. Without it the spec plays 150 fights for none
+    When: M22-beta, Game
+
+  @OR-13221 @P1 @defect
+  Scenario: Whether the one who plays would fall in a fight is settled by as few of its fights as settle that
+    Wanted: Where the page keeps from leading back into a room (Guarded.felling), it wants to know only whether the one
+      who plays would fall there, and it asked for the whole forecast: up to 150 fights more, to part odds near nine in ten
+      that no word of the page then said | reading what each page of a led life plays, 28 December
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: says whether she would fall as the whole does, by fewer of its fights
+    Status: closed (28 Dec, fightpage-1229): a question of its own (DangerSense.fells), its yes held to the one in ten
+      thousand that a fight's asking is held to (OR-13132). Neither parts from the whole reckoning in any of 513
+      different fights that eight lives' pages asked of, by 54 and 53 fights a band where the whole plays 87; and the walk
+      into the barrow holds both, band by band (test/danger-verdict)
+    When: M22-beta, Game
+
+  @OR-13222 @P1 @defect
+  Scenario: The page after hours waited, a road gone or a cure is not waited for
+    Wanted: OR-13131 weighed the bands ahead for a company rested, joined, lit or come out of a fight, and an act that did
+      nothing to the company still left it another by the time it took: two hours waited in which a candle and Mage
+      Armour went out, 774 fights on s4's mage; a road at the end of which s0's monk was weary, 330; and a cure guessed
+      at by dice not its own, 792 played for nobody | reading what each page of a led life plays, 28 December
+    Spec: test/small/standing-led.test.ts
+    In: the bands about a company, once the time of an act has left it otherwise
+    Test: are weighed by fights played before the hour their ward runs out in
+    Status: closed (28 Dec, fightpage-1229): the company is foreseen as what the page leads with would leave it: at the
+      place it goes to, by the dice the act will throw (Campaign.fieldSeed), and with what will have run out by then run
+      out, weary or hungry as the world's own rules have it (StandingAhead). A fight about to be won is weighed for from
+      three fifths of the foes' life, not half. Without it the spec's four acts play 168, 168, 180 and 240 fights at the
+      page after them, for none. The host plays the more for it while the player reads: 59,910 fights over the 180 steps
+      of OR-13133 for 42,835, and none of its steps is longer than it was
+    When: M22-beta, Game
+
+  @OR-13223 @P2 @defect
+  Scenario: A charm taken into the pack is in the forecast of the fights it works in
+    Wanted: What works for its bearer unworn (a black card, thieves' tools) was no part of what a forecast is kept by, so
+      a fight weighed before one was taken was told as it stood without it until something else about the company
+      changed | found with OR-13220, 28 December
+    Spec: test/small/forecast-keyed.test.ts
+    In: a forecast kept by what it depends on
+    Test: is made again for a charm taken into the pack, and not for a thing of no use in a fight
+    Status: closed (28 Dec, fightpage-1229): what works carried is named in the forecast's key (ForecastKinds.borne)
+    When: M22-beta, Game
+
+  @OR-13224 @P2 @requirement
+  Scenario: Whoever will have come in by morning is weighed before the night
+    Wanted: Newcomers to a site are drawn as the watches of a night pass, so no page before it can weigh them, and the
+      page after it does: 180 fights on s1's warrior and 222 on s4's mage, up to 192 of them of one band on the line of
+      falling one time in ten. Wanted is that the night's comings are drawn ahead by the dice they will be drawn by, or
+      that the night itself weighs them as it passes | OR-13133, 28 December
     Status: open (28 Dec)
     When: M22-beta, Game
 
@@ -1590,10 +1656,10 @@ Feature: Incremental computation
     Test: are weighed by fights played before a fight is won
     Sources: OR-13131; forecast2-1229, 28 Dec
 
-  Scenario: A company come out of a fight is weighed once the fight is half won, and its foes as down
+  Scenario: A company come out of a fight is weighed once the fight is near won, and its foes as down
     Spec: test/small/standing-ahead.test.ts
     In: the bands about a company, once an act has left it otherwise
-    Test: are weighed of a company come out of a fight only once the fight is half won, and of its foes as down
+    Test: are weighed of a company come out of a fight only once the fight is near won, and of its foes as down
     Sources: OR-13131; forecast2-1229, 28 Dec
 
   Scenario: A fight played out only to be reckoned is the fight itself, event for event

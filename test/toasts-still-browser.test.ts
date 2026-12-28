@@ -13,8 +13,8 @@ import { MonoBrowser } from './support/mono-browser';
 // that stands on the screen's foot.
 // KYRIE_TOAST_SHOTS: a directory for a picture of each with the long line in it, for looking at.
 class Lines {
-  static readonly short = '+14 coin · +22 experience each';
-  static readonly long = 'Gave up a flask of lamp oil and two bone combs · Learned of Secretgate, a timbered adit in Greatmountain';
+  static readonly short = 'You find 14 coin · You each gain 22 experience';
+  static readonly long = 'You give up a flask of lamp oil and two bone combs · You learn of Secretgate, a timbered adit in Greatmountain';
   static boxes(page: Page, of: string): Promise<number[][]> {
     return page.evaluate(q => [...document.querySelectorAll(q)].map(e => {
       const r = e.getBoundingClientRect();

@@ -822,7 +822,14 @@ Feature: Narration
     Wanted: A fight easily won is one act (Foregone), played through by rounds, where its forecast is of the fight that
       Engage begins (OR-13041). By rounds the 20 bands told as no match are still won 99 times in a hundred, 91 at the
       least; played through engaged, the word and the fight are one | forecast-1229, 28 December
-    Status: open (28 Dec)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: is fought by a company of two blow for blow as its reckoning fights it
+    Status: closed (28 Dec, aimsled-1231): the page, the terminal, the runner and the walks that follow the page engage
+      it at its first turn (Pressing.turn), and it stays one act till it is handed back. Each fight a command brings is
+      reckoned for itself (Foregone.through): one that fell on the company after a foregone one had been fought out with
+      it unasked. Whoever plays fights their own turns in it as the reckoning does, not by the word "strike" to the
+      company, by which no heavy blow was turned: two warriors of pufopude fell so to eels that were no match for them
     When: M22-beta, Game
 
   @OR-10212 @P1 @requirement
@@ -1190,4 +1197,20 @@ Feature: Narration
     In: a band that warns the company
     Test: is not told twice where a journey is really stopped by it
     Status: closed (28 Dec, goldstops-1229): "You stopped short of the doorway, warned off.", and then the warning
+    When: M22-beta, Game
+
+  @OR-13302 @P1 @requirement
+  Scenario: A toast says what came to the company as a sentence with a verb
+    Wanted: "The toast line should never say '+1 gold' -- always 'You [find/earn/gain/etc] 10 gold'". The verb is read
+      from the act (found, earned, sold for, given, paid, spent, lost, eaten), and what is left is said after it where it
+      is said now. Acceptance: no toast of any act of the golden walk or the led lives begins with a sign, and each has a
+      verb that is true of its act | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: says how coin came: found, earned, given or gained, and never by a sign
+    Status: closed (28 Dec, toast-1228): every toast that says what came to the company is a sentence with a verb:
+      "You find 10 coin (21 now)", "You are given", "You earn" and "You gain" by the act, sold for and paid for,
+      "You eat a ration (2 left)", "You each gain 22 experience", "Ama joins the company"; what is left is said after
+      it, where it was. No toast of any act begins with a sign, the golden walk's and the led lives' being the same
+      one wording, and the log's count reads as a sentence too
     When: M22-beta, Game

@@ -19,6 +19,22 @@ const ally = () => ({ ...adept([]), id: 'ally' });
 const dead = (id: string) => ({ ...foe(id), traits: ['undead'] });
 
 describe('arcane migrations', () => {
+  it('Darkvision lifts the penalty only for the subject until dispelled', () => {
+    const mage = adept(['darkvision', 'dispel_magic'], 5), friend = ally();
+    for (const f of [mage, friend]) { f.statuses.push({ id: 'in_the_dark', remaining: 1, clock: 'until-removed' }); }
+    const { cast } = trial(mage, [friend]);
+    const attack = () => Fighting.toHit(Effects.combatant(friend));
+    const before = attack(), dodge = Effects.modifiers(friend).evasion ?? 0;
+    cast('darkvision', friend.id);
+    expect(holds(friend, 'dark_sighted')).toMatchObject({ clock: 'world-time', remaining: 30, casterLevel: 5 });
+    expect(attack()).toBe(before + 2);
+    expect(Effects.modifiers(friend).evasion ?? 0).toBe(dodge + 2);
+    expect(Effects.modifiers(mage).darkvision).toBeFalsy();
+    expect(Effects.modifiers(friend).seeInvisible).toBeFalsy();
+    cast('dispel_magic', friend.id);
+    expect(holds(friend, 'dark_sighted')).toBeUndefined();
+    expect(attack()).toBe(before);
+  });
   it('offers every conversion in its school at its wizard level', () => {
     const ids = Object.keys(concordance.identities).filter(id =>
       concordance.identities[id as keyof typeof concordance.identities] === 'test/arcane-migration.test.ts');

@@ -27,11 +27,13 @@ export class Witnesses {
     }
     const location = before.one('at', actor);
     if (!location) { return after; }
-    const witnesses = before.module.entities.filter(e => e.type === 'group' && e.id !== actor && e.id !== opponent
-      && this.holds(before, 'at', e.id, location) && !this.holds(before, 'asleep', e.id)
-      && [before, after].every(w => this.holds(w, 'able', e.id)));
     const fell = setUpon ? [opponent, actor] : [actor, opponent];
-    return after.apply(witnesses.map(w => ({ kind: 'assert',
-      call: ModuleWriter.call('witnessedAttack', w.id, ...fell) })));
+    return after.apply(this.by(before, after, location).filter(w => w !== actor && w !== opponent)
+      .map(w => ({ kind: 'assert', call: ModuleWriter.call('witnessedAttack', w, ...fell) })));
+  }
+  // Who stood at a place as a thing was done there, awake then and up still.
+  static by(before: World, after: World, place: string): string[] {
+    return before.module.entities.filter(e => e.type === 'group' && this.holds(before, 'at', e.id, place)
+      && !this.holds(before, 'asleep', e.id) && [before, after].every(w => this.holds(w, 'able', e.id))).map(e => e.id);
   }
 }

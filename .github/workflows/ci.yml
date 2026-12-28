@@ -1,20 +1,17 @@
-# Kyrie's checks on every push and pull request (and on demand): lint and types, the player contracts and small
-# worlds, the images, the page booted in Chromium, and the suite in balanced shards, the gate a deploy waits on
-# (pages.yml). What is slow or measures rather than checks runs at night in nightly.yml, the acceptance funnel: the
-# whole suite, the experience and world gates, the Kyr lint, simulated players, the long descents, the browser specs
-# and the reference hour. Every skipped spec is listed in the run's summary, and a failing spec turns its job red. Deem
-# and the languages package are pinned in package.json (github:owner/name#commit) and installed by bun from the
+# What every push to main and every pull request must pass, in three jobs of about a minute each, which a landing and
+# the deploy (pages.yml) wait on, and nothing else (DR-521; the owner, 28 December: "migrate anything to nightly that's
+# keeping push checks running any longer than 1m or so"): lint, types and the ultrafast specs; the small worlds within
+# their budget; the page booted in Chromium. The whole suite, the language, the images, the player's contracts, the gates
+# and every measure are the night's (nightly.yml, by the lanes of lanes.yml), and any one of them, of any branch, a
+# person's to ask for (on-demand.yml). A step that would take a job past its minute goes there.
+# Deem and the languages package are pinned in package.json (github:owner/name#commit) and installed by bun from the
 # lockfile, so a clean clone needs no sibling checkouts.
-# Orsino, whose registry one spec regenerates byte for byte, is checked out beside Kyrie at the revision the registry
-# names. See doc/architecture/verification.md and mission-21/validation-plan.md.
 name: CI
 # The owner's paintings arrive in assets/bg as they are made, which nothing builds from until they are placed (as
 # assets/portraits/scene-*): a push of those alone starts no run, and so cancels none in flight.
-# Mission 21 had run only a push lane of the faster files on each push, the rest nightly: it stopped the bleeding,
-# and hid regressions until a full run was asked for (the owner, 14 November: every test every time, and fast).
 on:
-  # A push runs on main alone (12 December): a branch asks for its own full run (workflow_dispatch) when it is ready,
-  # and every builder's push had started an eight-shard run only to cancel it.
+  # A push runs on main alone (12 December): every builder's push had started a run only to cancel it, and tens of jobs
+  # a branch had filled a queue some twenty wide.
   push:
     branches: [main]
     paths-ignore: ['assets/bg/**']
@@ -29,13 +26,13 @@ jobs:
   check:
     name: lint and types
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           path: kyrie
           # Without assets/ (the owner's paintings and sheets, 1.7 GB of the tip): the page is built from web/reader's
-          # copies, and the specs that read the images are the images job's alone (test/lanes.json).
+          # copies, and the specs that read the images are the images lane's alone (test/lanes.json).
           sparse-checkout: |
             /*
             !/assets/
@@ -43,56 +40,19 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
-      # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      # With it, where worlds are started, the adventures' heads made once for the job (scripts/heads-build.ts).
+      # What ESLint found of each file, by its content and the rules': the tree cold takes a minute and a half, and a
+      # push changes a few files of it. The night lints it whole, and types it by tsc itself (lanes.yml's language).
       - uses: actions/cache@v4
         with:
-          path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun run lint
-      - run: bun run typecheck
-  # Kyr on its own (packages/kyr-lang; OR-10369): the package typechecked and its specs run from its own folder, with
-  # nothing of Kyrie loaded and its public exports held to their contract (exports.json); then what Kyrie holds the
-  # language to, the written corpus: read as it was read (scripts/kyr-corpus-digest.ts), and linted.
-  language:
-    name: the language
+          path: kyrie/node_modules/.cache/eslint
+          key: eslint-${{ hashFiles('kyrie/eslint.config.mts', 'kyrie/bun.lock', 'kyrie/tsconfig.json') }}-${{ github.sha }}
+          restore-keys: eslint-${{ hashFiles('kyrie/eslint.config.mts', 'kyrie/bun.lock', 'kyrie/tsconfig.json') }}-
+      - run: bun scripts/check-fast.ts
+        env: { KYRIE_LINT_ALL: "1" }
+  small:
+    name: the small worlds
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: kyrie
-          sparse-checkout: |
-            /*
-            !/assets/
-          sparse-checkout-cone-mode: false
-      - uses: oven-sh/setup-bun@v2
-        with: { bun-version: 1.4.3 }
-      - run: bun install --frozen-lockfile
-      # The parse store across runs, as above.
-      - uses: actions/cache@v4
-        with:
-          path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun run test:lang
-      - run: bun run test:lang:corpus
-  # The player's contracts, first and on their own, so that a broken one says so in minutes rather than at the end
-  # of the suite (the reviews of 9 November): an aim's target, the map's journeys and the campaign's refusal of any
-  # other way into the next hex, the choices on the page; and the opening played as a player who knows only the page.
-  # The suite below runs them again with everything else. The small worlds beside them, in two jobs of their own (17
-  # December: run after the contracts in one job, 34 + 28 + 149 s, it was the push run's longest by a minute, and every
-  # landing waits on the push run).
-  intent:
-    name: ${{ matrix.part == 'contracts' && 'player contracts' || format('the small worlds {0}/2', matrix.part) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix: { part: [contracts, 1, 2] }
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -105,61 +65,23 @@ jobs:
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
       # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
-      # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
+      # ~30 s to parse against ~3 s warm, in every worker of every job. Kept by the language's own sources and the data;
+      # an older store of the same language is restored and grows.
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
-      - if: matrix.part == 'contracts'
-        run: bun run test:intent
-      - if: matrix.part == 'contracts'
-        run: bun run test:honest
-      # The rules on small worlds (test/small, Mission 21's fast loop): seconds, and the first to say a rule broke.
-      # Every one of them, where test:small runs the budget's worth (scripts/small-lane.ts; DR-412). Their times are kept
-      # as an artifact, from which the ledger that budget is spent by is kept: gh run download <run> -p 'junit-small-*'
-      # -D <dir>, then bun scripts/small-lane.ts --keep=<dir>.
-      - if: matrix.part != 'contracts'
-        run: bun run test:small:all --part=${{ matrix.part }}/2 --junit=junit-small
-      - if: ${{ !cancelled() && matrix.part != 'contracts' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: junit-small-${{ matrix.part }}
-          path: kyrie/junit-small
-          retention-days: 14
-  # The specs that read the images themselves (the images lane, *-images.test.ts: the paintings in assets/bg against
-  # data/paintings/sources.json, the company's sheets in assets/pcs against their cuts), on the one checkout that has
-  # assets/. Every other job, and a builder's worktree (scripts/machine/worktree.sh), is without it (the owner, 25 November).
-  images:
-    name: the images
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with: { path: kyrie }
-      - uses: oven-sh/setup-bun@v2
-        with: { bun-version: 1.4.3 }
-      - run: bun install --frozen-lockfile
-      # The company's portraits are checked by their cutter (test/pc-portraits-images: python3 scripts/pc-portraits.py
-      # --check), which reads the sheets with Pillow; the talk's sitters by theirs (scripts/sitters-cut.py, with numpy).
-      - run: python3 -m pip install --quiet --break-system-packages 'pillow>=10' numpy
-      - run: |
-          files=$(bun scripts/test-lane.ts images | tr '\n' ' ')
-          test -n "$files" || { echo "the images lane is empty"; exit 1; }
-          bun test --reporter=junit --reporter-outfile=junit.xml $files
-        env: { KYRIE_IMAGES: "1" }
-      - if: always()
-        run: bun scripts/test-summary.ts junit.xml --title "The images" --none-skipped
-  # On every push, the page itself: loaded in Chromium, a character made, and a conversation sat at the foot of the
-  # page (frame-browser's 820 × 1180). The push lane has no browser in it, and on 13 November a bare process.env had
-  # stopped the game loading at all, which only the reference hour (evidence, not a gate) saw. And on demand, for a
-  # branch before it lands: on 26 December a batch whose page did not start had every other job to pass.
+      # The budget's worth of them, the cheapest first (scripts/small-lane.ts; DR-412): the night runs every one.
+      - run: bun run test:small
+  # The page itself: loaded in Chromium, a character made, and a conversation sat at the foot of the page (frame-browser's
+  # 820 × 1180). No other job has a browser in it, and on 13 November a bare process.env had stopped the game loading at
+  # all, which only the reference hour (evidence, not a gate) saw.
   boot:
     name: the page boots
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -171,86 +93,16 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.4.3 }
       - run: bun install --frozen-lockfile
-      # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
-      # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
       - uses: actions/cache@v4
         with:
           path: kyrie/node_modules/.cache/kyrie-parse
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun scripts/heads-build.ts
-      - run: bunx playwright-core install --with-deps chromium
+      # The browser kept between runs; the system's libraries it needs come with the runner, which has a Chrome of its own.
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "chromium-${{ hashFiles('kyrie/bun.lock') }}" }
+      - run: bun scripts/heads-build.ts & bunx playwright-core install chromium & wait -n && wait -n
       - run: bun test test/frame-browser.test.ts -t "820 by 1180" --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "The page boots"
-  # The suite: in ten shards, balanced by the time each spec file took when the timings
-  # were last kept (test/timings.json). Five shards had come to their thirty minutes by 3 November, six to their
-  # forty-five by 10 November (a shard cancelled in every run seen, its specs never seen to pass).
-  # On a push the push lane (test/lanes.json: every file under ten kept seconds, all of test/small, the untimed),
-  # the gate a deploy waits on; on demand here, and nightly in nightly.yml, the whole suite (the owner, 15 November: the whole on every push
-  # had brought each run back to twenty and thirty minutes; the 267 slow files, nine tenths of the suite's time, go to
-  # the night, and the night is kept green). Sixteen shards, balanced by the files' kept times.
-  suite:
-    name: suite ${{ matrix.shard }}/${{ github.event_name == 'push' && 8 || 16 }}
-    runs-on: ubuntu-latest
-    # Forty-five while the Book of Faces' specs are balanced by estimates, not kept timings (a shard ran past thirty).
-    # Ten shards since the adventure branch's standing scenarios joined every country: its worlds are larger; four of
-    # six shards, then two of eight, ran past their forty-five minutes (CI on integrate/first-steps, 12 November), with
-    # the times then kept from the eight. Sixty since two of ten ran past forty-five on the files whose times were
-    # never kept (their shards never finished): a run to the end keeps them, and the shards balance again (M21's
-    # test-loop diagnosis, doc/history/missions/20/test-loop.md (archived: docs-archive-2026-12-28), is the remedy, not the limit).
-    timeout-minutes: 60
-    # Eight on a push, sixteen for the whole: a push's eight leave room for other branches' runs under the account's
-    # jobs at once, where sixteen a run had kept whole runs queued, looking hung (15 November).
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(github.event_name == 'push' && '[1,2,3,4,5,6,7,8]' || '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]') }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: kyrie
-          sparse-checkout: |
-            /*
-            !/assets/
-          sparse-checkout-cone-mode: false
-      - id: orsino
-        run: echo "revision=$(jq -r .source.revision data/sources/orsino/registry.json)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        with: { repository: jweissman/orsino, ref: "${{ steps.orsino.outputs.revision }}", path: orsino }
-      - uses: oven-sh/setup-bun@v2
-        with: { bun-version: 1.4.3 }
-      - run: bun install --frozen-lockfile
-      # The parse store (ParseStore: parsed Kyr kept between processes) across runs: cold, the library's 635 files take
-      # ~30 s to parse against ~3 s warm, in every worker of every job (engine-names took 65 s on a push runner). Kept
-      # by the language's own sources and the data; an older store of the same language is restored and grows.
-      - uses: actions/cache@v4
-        with:
-          path: kyrie/node_modules/.cache/kyrie-parse
-          key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
-          restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
-      - run: bun scripts/heads-build.ts
-      - name: Run tests
-        run: |
-          # Quarantined specs (test/quarantine.json) are in neither lane; quarantine.yml runs them, optionally.
-          lane=${{ github.event_name == 'push' && 'push' || 'branch' }}
-          files=$(bun scripts/test-lane.ts $lane | tr '\n' ' ')
-          test -n "$files" || { echo "the $lane lane is empty"; exit 1; }
-          status=0
-          bun test --parallel --timeout=30000 --shard=${{ matrix.shard }}/${{ github.event_name == 'push' && 8 || 16 }} --timings=test/timings.json --reporter=junit --reporter-outfile=junit.xml $files || status=$?
-          # Each adventure's own specs, sharded by adventure (test/adventures.test.ts is in no lane: scripts/test-adventures.sh).
-          scripts/test-adventures.sh $lane ${{ matrix.shard }}/${{ github.event_name == 'push' && 8 || 16 }} || status=$?
-          exit $status
-      - name: Test summary
-        if: always()
-        run: bun scripts/test-summary.ts junit.xml --title "Suite, shard ${{ matrix.shard }} of ${{ github.event_name == 'push' && 8 || 16 }}"
-      # The adventures' own specs, in this shard.
-      - name: Adventure specs summary
-        if: always()
-        run: test ! -f junit-adventures.xml || bun scripts/test-summary.ts junit-adventures.xml --title "Adventure specs, shard ${{ matrix.shard }} of ${{ github.event_name == 'push' && 8 || 16 }}"
-      # Kept, so that the files' times can be read back into test/timings.json (scripts/timings-from-ci.ts).
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "junit-shard-${{ matrix.shard }}", path: "kyrie/junit*.xml", retention-days: 14, if-no-files-found: ignore }

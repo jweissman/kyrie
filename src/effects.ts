@@ -70,7 +70,7 @@ export class Effects {
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }
   // Deem values for an actor's expressions (ActorValues): its scores, #level, #castingLevel and #bonusSpellDC.
   static context(actor: Fighter, castingLevel?: number): Record<string, number> {
-    const values = ActorValues.of(actor, Effects.modifiers(actor).bonusSpellDC ?? 0);
+    const values = ActorValues.of(actor, Effects.modifiers(actor));
     return castingLevel === undefined ? values : { ...values, castingLevel };
   }
   static dice(value: Dice | undefined, context: EffectContext, actor?: Fighter): number {
@@ -156,7 +156,8 @@ export class Effects {
   static damage(target: Fighter, hit: Hit, context: EffectContext) {
     if (target.hp === 0) { return 0; }
     const { type } = hit, actor = context.actor;
-    let bonus = actor && actor.id !== target.id ? Effects.dice(Effects.modifiers(actor).bonusDamage, context, actor)
+    let bonus = actor && !context.storedSpell && actor.id !== target.id
+      ? Effects.dice(Effects.modifiers(actor).bonusDamage, context, actor)
       + (context.spell ? Effects.modifiers(actor).bonusSpellDamage ?? 0 : 0) : 0;
     const rolled = actor?.shadow ? Summoning.harm(target, hit.amount + bonus, context) : hit.amount;
     if (rolled === undefined) { return 0; }
@@ -181,6 +182,7 @@ export class Effects {
       if (target.channel) { Effects.concentrate(target, applied, context); }
     }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
+    if (!target.hp) { ShakingOff.release(target, context); }
     if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
     return applied;
   }
@@ -331,8 +333,8 @@ export class Effects {
       }
       case 'heal':
         if (target.hp > 0 && target.hp < target.maxHp) {
-          const bonus = actor ? Effects.dice(Effects.modifiers(actor).bonusHealing, context, actor) : 0;
-          Effects.hp(target, Math.max(1, rolled + bonus), context, { healing: true });
+          const heal = actor && !context.storedSpell ? Effects.modifiers(actor).bonusHealing : undefined;
+          Effects.hp(target, Math.max(1, rolled + Effects.dice(heal, context, actor)), context, { healing: true });
         }
         break;
       case 'revive':
@@ -369,6 +371,7 @@ export class Effects {
         break;
       case 'travel': context.location = effect.location; Effects.detail(context, target, { type: 'travel', detail: effect.location }); break;
     }
+    if (!target.hp && ['kill', 'enervate', 'dismiss'].includes(effect.kind)) { ShakingOff.release(target, context); }
   }
   private static learn(effect: Extract<Effect, { kind: 'learn' }>, target: Fighter, context: EffectContext) {
     const ability = Lesson.change(effect, target.id).call.args[1]!;
@@ -418,19 +421,17 @@ export class Effects {
     // A flame in hand is one: a lantern lit puts out the candle that burned (see Flames).
     const out = Flames.out(target.statuses, effect.status);
     target.statuses = target.statuses.filter(s => !out.includes(s) && (s.id !== effect.status
+      || status.stacking === 'independent'
       || (status.stacking === 'source-refresh' && s.source !== context.source?.id)));
     const pools = Pools.laid(status.modifiers, expressions, () => Effects.context(by, castingLevel));
     const images = Images.laid(status.modifiers.images, context, target);
     const amount = ConditionAmount.laid(effect.amount, expressions, () => Effects.context(by, castingLevel));
-    // A perk can make every status its holder applies last longer (a troupe's resonant harmony), and a flame they
-    // light burn longer, by hours of six watches (the Lantern's gift: OR-118).
-    const caster = context.aim?.caught ? undefined : context.actor, at = { environment: caster?.environment };
-    const longer = caster ? (context.spellProfile?.instantaneous ? 0 : Perks.bonus(caster.traits, 'spellDuration', at))
-      + (status.grants?.includes('flame')
-      ? Perks.bonus(caster.traits, 'light', at) * (effect.clock === 'world-time' ? 6 : 1) : 0) : 0;
+    const caster = context.aim?.caught ? undefined : context.actor;
+    const longer = Perks.duration(context, !!status.grants?.includes('flame'), effect.clock === 'world-time');
     target.statuses.push({ id: effect.status, remaining: rounds + longer, ...effect.clock ? { clock: effect.clock }: {},
       ...!effect.clock && caster && caster.id !== target.id ? { waits: true } : {},
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
+      ...effect.contest?.skill === 'grapple' && { grapple: true as const },
       ...Dispel.metadata(effect, context), ...effect.escape ? { escape: effect.escape } : {},
       ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
     const laid = Pools.drawn(pools);

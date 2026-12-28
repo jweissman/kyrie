@@ -1,7 +1,7 @@
 Module silent_lord "The silent lord" {
   // ---- The gate, and the porter. Shut from nine to six; asked nicely, or paid, he opens the wicket.
   Topic porter_gate with porter "Ask {porter} about the gate" when true once {
-    Says "'Shut at nine and open at six,' says {porter}, 'and I open it for nobody between, which the castellan said, and the marshal said, and the herald said he would be sorry to hear. There is the bell, if you must. A person could ask me civilly. Or pay me. I am not proud.' A glance at the north wall. 'Whatever you do, keep out of the ditch on that side. It floods foul and the dogs will not go near it.'".
+    Says "'Shut at nine and open at six,' says {porter}, 'and I open it for nobody between. There is the bell, if you must. A person could ask me civilly. Or pay me. I am not proud.' A glance at the north wall. 'Whatever you do, keep out of the ditch on that side. It floods foul and the dogs will not go near it.'".
   }
   Action ring_bell "Ring the bell and ask the porter to open the wicket" at outside {
     Requires (hour(clock) >= 21 or hour(clock) < 6)
@@ -69,7 +69,7 @@ Module silent_lord "The silent lord" {
 
   // ---- The kitchen. The cook knows what a house knows, and counts the monkshood.
   Topic cook_herald with cook "Ask {cook} what the kitchen makes of the herald" when true once {
-    Says "'He sends his plate back if it is not hot enough to scald him,' says {cook}, 'and he thanks me for it as if I had been born to be thanked by him. The two with him eat like horses and look at the doors. And I take his lordship's tray up twice a day and it comes down untouched. A man does not stop eating for a cold in the head.'".
+    Says "'He sends his plate back if it is not hot enough to scald him,' says {cook}. 'The two with him eat like horses and look at the doors. And I take his lordship's tray up twice a day and it comes down untouched. A man does not stop eating for a cold in the head.'".
     On discuss { Assert knows(actor, lord_trays). }
   }
   Topic cook_bone with cook "Ask {cook} for a marrow-bone for the dogs" when knows(actor, hounds_bone) and not holding(actor, bone_kind) once {
@@ -133,14 +133,14 @@ Module silent_lord "The silent lord" {
 
   // ---- The chaplain. The lord's death is hers to have written, and the Empire's end is a judgement.
   Topic chaplain_reading with chaplain "Ask {chaplain} what became of the Empire" when true once {
-    Says "'It was told to stop,' says {chaplain}. 'It was too proud to hear. And then it had stopped.' She looks at the altar step. 'You will say that is not a reason. I think it is the only kind of reason there is, child. Ask the marshal; he has another. Ask the clerk; he has a third. They are each of them sure, and they have never once sat at one table to say so.'".
+    Says "'It was told to stop,' says {chaplain}. 'It was too proud to hear. And then it had stopped.' She looks at the altar step. 'Ask the marshal; he has another reason. Ask the clerk; he has a third. They have never once sat at one table to say so.'".
     On discuss { Assert knows(actor, reading_chapel). Assert heard_out(chaplain, actor). }
   }
   Topic chaplain_sleep with chaplain "Ask {chaplain} how she is" when not knows(actor, lord_dead) once {
     Says "'Tired,' says {chaplain}. 'We keep vigil in this house for a good many things.' She picks a candle-end off the floor and puts it, absently, in her sleeve. 'If you want the crypt, you must ask me properly, and not today. I have not the strength to be told no by the dead.'".
   }
   Topic chaplain_suspect with chaplain "Ask {chaplain} about the lord's cup, and the old dog, and why the trays come back" when knows(actor, lord_trays) and knows(actor, dog_howls) and not knows(actor, lord_dead) once {
-    Says "{chaplain} looks at you, and looks, and the looking goes on. 'You have counted what a household does not say aloud,' she says. 'Then I shall say it. He is in the crypt. Eleven days. I have kept the candles.' Her voice shakes, and steadies, and shakes. 'I would rather you heard it from me, child, than found it with a crowbar.'".
+    Says "{chaplain} looks at you a long while. 'You have counted what a household does not say aloud,' she says. 'Then I shall say it. He is in the crypt. Eleven days. I have kept the candles.' Her voice shakes. 'I would rather you heard it from me, child, than found it with a crowbar.'".
     On discuss { Assert knows(actor, lord_dead). Assert befriended(chaplain, actor). Assert knows(actor, heir_sought). }
   }
   Topic chaplain_told with chaplain "Tell {chaplain} you have seen the lord on his bier" when knows(actor, lord_dead) and not befriended(chaplain, actor) once {
@@ -171,7 +171,7 @@ Module silent_lord "The silent lord" {
       and quantity(actor, gold) >= 80.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 80. Increase quantity(marshal, gold) by 80. Assert paid_off(house). Assert befriended(marshal, actor). }
-    Result "{marshal} counts it, twice, because a man who has been owed money counts it twice. 'It will be paid out at noon,' he says. 'In the hall, in front of them. I would be glad if you would be there.' He does not say thank you. He holds your eye for a moment longer than he needs to, and that is the same thing.".
+    Result "{marshal} counts it, twice, because a man who has been owed money counts it twice. 'It will be paid out at noon,' he says. 'In the hall, in front of them. I would be glad if you would be there.'".
   }
   Action show_order(actor: group, site: place) "Show {marshal} the pay-order in the lord's hand, and say the castellan sent you" with marshal {
     Requires holding(actor, order_kind) and not paid_off(house).

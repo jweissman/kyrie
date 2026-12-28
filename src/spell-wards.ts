@@ -1,5 +1,10 @@
 import type { Fighter } from './model';
-import type { ArenaAbility } from 'kyr-lang';
+import { Spellcasting } from './rules/spellcasting';
+import { SpellResistance } from './rules/spell-resistance';
+import { DailyUses } from './rules/daily-uses';
+import { SavingThrows } from './rules/saving-throws';
+import { Touch } from './rules/touch';
+import type { ArenaAbility, Effect, Save } from 'kyr-lang';
 import { Conditions } from './ports/conditions';
 import { Effects, type EffectContext } from './effects';
 import { SpellModes } from './rules/spell-modes';
@@ -51,21 +56,69 @@ export class SpellTurning {
     return false;
   }
 
-  static resolve(a: ArenaAbility, id: string, context: EffectContext): ArenaAbility {
-    const actor = context.actor, level = a.spell?.level;
-    if (!actor || !level || context.reflected || Positions.area(a) || !a.effects.length
-      || a.effects.some(e => e.target !== 'enemy' || e.touch || e.chain || e.group || e.kind === 'cast')) { return a; }
-    const foe = context.fighters.find(f => f.id === id);
-    const ward = foe?.statuses.find(s => s.amount && Conditions.of(s.id)?.turnSpells);
-    if (!foe || !ward?.amount || actor.team === foe.team || this.ward(a, actor, foe)) { return a; }
-    const enough = ward.amount >= level;
-    ward.amount = Math.max(0, ward.amount - level);
-    if (!ward.amount) {
-      ward.remaining = 0;
-      Effects.expire(foe, s => s === ward, context);
+  static level(a: ArenaAbility, context: EffectContext) {
+    if (!a.spell) { return 0; }
+    const actor = context.actor, level = Metamagic.slot(a);
+    if (!actor || !level || context.free || DailyUses.innate(actor, a)) { return level; }
+    return (Spellcasting.slotFor(actor, a) ?? level - 1) + 1;
+  }
+
+  // A spell may deal damage before it calls for a save. Settle its saves first, keeping each
+  // result for normal resolution unless a natural twenty redirects the entire casting.
+  private static saves(a: ArenaAbility, foe: Fighter, context: EffectContext,
+    { level, effects }: { level: number; effects: Effect[] }) {
+    const actor = context.actor!, expressions = context.expressions!;
+    const saves = [...a.resist ? [a.resist] : [], ...effects.flatMap(e => e.save ? [e.save] : [])];
+    if (!saves.length || !Effects.modifiers(foe).turnOnSave) { return a; }
+    if (!effects.every(e => Touch.lands(e, actor, foe, context))) { return { ...a, effects: [] }; }
+    if (!SpellResistance.overcomes(foe, context)) { return { ...a, effects: [] }; }
+    const results = new Map<Save, boolean>();
+    for (const save of saves) {
+      const advantage: { face?: number } = {};
+      const difficulty = expressions.amount(save.difficulty, Effects.context(actor, context.castingLevel));
+      const success = SavingThrows.resolve({ save, target: foe, difficulty }, expressions, { ...context, advantage });
+      if (advantage.face === 20 && level <= 7) { return this.turn(a, foe, context, effects); }
+      results.set(save, success);
     }
-    if (!enough) { return a; }
+    context.spellSaves = results;
+    return effects.some(e => e.touch) ? { ...a, effects: effects.map(e => ({ ...e, touch: undefined })) } : a;
+  }
+
+  static resolve(a: ArenaAbility, id: string, context: EffectContext,
+    cast: { level: number; effects: Effect[] }): ArenaAbility {
+    const { effects } = cast;
+    const actor = context.actor, level = a.spell?.level;
+    if (!actor || level === undefined || context.reflected || Positions.area(a) || !effects.length
+      || effects.some(e => !['enemy', 'creature'].includes(e.target) || e.chain || e.group || e.kind === 'cast')) {
+      return a;
+    }
+    const foe = context.fighters.find(f => f.id === id);
+    if (!foe || actor.team === foe.team || this.ward(a, actor, foe)) { return a; }
+    if (!level || effects.some(e => e.touch || e.target !== 'enemy') || !this.passive(foe, a, context, level)) {
+      return this.saves(a, foe, context, cast);
+    }
+    return this.turn(a, foe, context, effects);
+  }
+
+  private static passive(foe: Fighter, a: ArenaAbility, context: EffectContext, level: number) {
+    // The worn defence gets first refusal. Only a spell that passes it spends the finite ward.
+    const chance = Effects.modifiers(foe).reflectSpellChance;
+    if (!chance || context.expressions!.numberAt(`turn:${foe.id}:${a.id}`, '1d100') > 100 * chance) {
+      const ward = foe.statuses.find(s => s.amount && Conditions.of(s.id)?.turnSpells);
+      if (!ward?.amount) { return false; }
+      const enough = ward.amount >= level;
+      ward.amount = Math.max(0, ward.amount - level);
+      if (!ward.amount) {
+        ward.remaining = 0;
+        Effects.expire(foe, s => s === ward, context);
+      }
+      if (!enough) { return false; }
+    }
+    return true;
+  }
+  private static turn(a: ArenaAbility, foe: Fighter, context: EffectContext, effects: Effect[]) {
+    const actor = context.actor!;
     context.events.push({ type: 'intercept', turned: true, turn: context.turn, actor: foe.id, target: actor.id });
-    return { ...a, effects: a.effects.map(e => ({ ...e, target: 'self' as const })) };
+    return { ...a, effects: effects.map(e => ({ ...e, target: 'self' as const })) };
   }
 }

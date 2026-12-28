@@ -9,9 +9,10 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 
 // A conversation held to the focus contract (OR-212; BRIEF §5B: the census extended to the rendered talk drawer, its
 // paging and its focus): each person's talk drawer rendered as the page renders it (TalkStage.View, opened on them,
-// nothing asked), every page of it as More… turns them. On every page their leave-taking is drawn (leaving is plain),
-// nothing is drawn that is not an act of theirs the engine offers (the place's other acts recede), and every topic the
-// engine offers with them is drawn on one page or another (their topics together, none out of reach). What is sold
+// nothing asked), every page of it as More… turns them. On every page the way out of it is drawn (the turn to the
+// place's own rows, or their leave where they wait on an answer: leaving is plain), nothing is drawn that is not an act
+// of theirs the engine offers (the place's other acts recede) but the one way on from it (TalkOnward), and every topic
+// the engine offers with them is drawn on one page or another (their topics together, none out of reach). What is sold
 // is drawn under Trade, not among the topics. Each breach is said, by whom and what.
 export class TalkTruth {
   static of(frame: Frame): string[] {
@@ -20,10 +21,11 @@ export class TalkTruth {
       const pages = this.pages(frame, sub.id);
       if (!pages) { continue; }
       const theirs = Attending.all(sub.choices ?? []), ids = new Set(theirs.map(c => c.id));
-      const drawn = new Set(pages.flat());
+      const drawn = new Set(pages.flat()), leaves = (a: string) => /[#:]leave$/.test(a);
       for (const [i, page] of pages.entries()) {
-        if (!page.some(a => a.endsWith('#leave'))) { out.push(`${sub.name}: no leave-taking on page ${i + 1}`); }
-        for (const a of page.filter(x => !ids.has(x) && !x.endsWith('#leave'))) {
+        if (!page.some(leaves)) { out.push(`${sub.name}: no way out of the talk on page ${i + 1}`); }
+        const on = this.onward(frame, sub.id, i);
+        for (const a of page.filter(x => !ids.has(x) && !leaves(x) && x !== on)) {
           out.push(`${sub.name}: drawn in their talk, not theirs: ${a}`);
         }
       }
@@ -31,6 +33,10 @@ export class TalkTruth {
       for (const t of topics.filter(c => !drawn.has(c.id))) { out.push(`${sub.name}: a topic out of reach: ${t.label}`); }
     }
     return out;
+  }
+  // The way on from the talk with them that a page of it may draw, by the id of its row.
+  static onward(frame: Frame, id: string, page: number): string | undefined {
+    return MenuTree.question(frame, { kind: 'talk', with: id, page, trading: false }).talk?.onward?.id;
   }
   // The acts each page of their drawer draws, by the page's own ids; none where no talk is drawn for them.
   static pages(frame: Frame, id: string): string[][] | undefined {

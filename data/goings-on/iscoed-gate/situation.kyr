@@ -35,7 +35,7 @@ Module gate "The last sea-gate" {
     Greets "The reeve looks up. 'The Brynach man is out,' she says. 'Mardle says his count was wrong. He did not say how you knew.'" when knows(party, freedword) and not knows(party, ruledword) and not knows(party, clerkkept) and not knows(party, clerkgone) and keeps(clerk, book).
     Greets "The reeve looks up. 'Twelve crowns, Mardle tells me,' she says. 'I would sooner have heard it from you.'" when knows(party, clerkkept) and keeps(clerk, book).
     Greets "The reeve looks up. 'Mardle is packing his house,' she says. 'I hear you read his book for him.' She nearly smiles." when knows(party, clerkgone) and not knows(party, ruledword) and keeps(clerk, book).
-    Greets "The reeve looks up from Mardle's tally-book, open on the table before her. 'Third drove this year,' she says, and turns a page." when keeps(reeve, book). }
+    Greets "The reeve looks up from Mardle's tally-book, open on the table before her." when keeps(reeve, book). }
   Thing notice "the reeve's notice" at green {
     State posted "A notice in a clerk's hand is nailed to the post by the well: THE SEA-GATE AT GATESEND IS TO BE MENDED BEFORE THE SPRING TIDE. THIRTY CROWNS OF THE REEVE TO WHOEVER MENDS IT. A. TALFRYN, REEVE.".
   }
@@ -163,14 +163,21 @@ Module gate "The last sea-gate" {
   // Told, she means to have the Rì's book off him (covets: the shared rules' word for a power that wants a thing kept
   // by another), and her rule has it: its custody (keeps) passes to her, which the drove's Mardle and the waterfront
   // answer, and Ifan's boat at the gate (OR-5170; CL-31 infers the telling from this, and leads with it). The company's
-  // own flag of having told her (mardleTold) had been all it wrote, and nothing of the world read it.
+  // own flag of having told her (mardleTold) had been all it wrote, and nothing of the world read it. What she wants it
+  // for is said with it (handedFor), and she hands it on, the same minute, to an honest man who can count: both hands
+  // are the world's to keep (handedOn, OR-11005), for another's story to ask after.
+  Entity short_count: fact "Three droves he counted four head short".
   Entity clerk: group "Mardle". Entity book: thing "Mardle's tally-book".
   Topic reeve_mardle with reeve "Tell the reeve how Mardle counts the droves" when knows(actor, freedword) and (knows(actor, drovedrowned) or knows(actor, forged)) and not knows(actor, ruledword) and keeps(clerk, book) and not covets(reeve, book) once {
-    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here.' She writes something on her tablet and underlines it. 'He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
+    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here. He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
     On discuss { Assert covets(reeve, book). }
   }
-  Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table before her." {
+  Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table." {
     Retract covets(reeve, book). Retract keeps(clerk, book). Assert keeps(reeve, book).
+    Assert handedFor(book, reeve, short_count).
+  }
+  Rule reeve_hands_book when keeps(reeve, book) and together(reeve, wright) and able(wright) says "The reeve reads one page and holds it out to Gwil Pryce. 'You can count planks,' she says. 'Count beasts till the quarter-day.'" {
+    Retract keeps(reeve, book). Assert keeps(wright, book).
   }
   // Shown the sawn pin, she comes out to the gate herself, and is there when Ifan's boat comes (ST-03's collision).
   Relation reeveWarned(group). Relation reeveSaw(group).
@@ -183,10 +190,10 @@ Module gate "The last sea-gate" {
   }
   Milestone m_mended "shut the last of the Water-Wardens' sea-gates" worth 200 when mended(party).
   Milestone m_cut "found that the sea-gate's pawl had been sawn loose" worth 50 when knows(party, cut).
-  Objective gate_aim when knows(party, failing) and not knows(party, fault_found) and not knows(party, pawl_found) and not mended(party) and not flooded(party) toward gatehouse by bank "Find out why the sea-gate at {hamlet} will not shut, before the spring tide.".
-  Objective gate_pawl when knows(party, fault_found) and not knows(party, pawl_found) and not mended(party) and not flooded(party) toward well by gatehouse "Find the sea-gate's lost pawl: something heavy went down the gate-well under the gatehouse.".
-  Objective gate_take when knows(party, pawl_found) and not holding(party, pawl_kind) and not mended(party) and not flooded(party) toward well "Bring the sea-gate's pawl up out of the gate-well.".
-  Objective gate_wind when holding(party, pawl_kind) and not mended(party) and not flooded(party) toward gatehouse "Take the pawl to the windlass at {hamlet}, and wind the sea-gate shut.".
+  Objective gate_aim when knows(party, failing) and not flooded(party) until knows(party, fault_found) or knows(party, pawl_found) or mended(party) toward gatehouse by bank "Find out why the sea-gate at {hamlet} will not shut, before the spring tide.".
+  Objective gate_pawl when knows(party, fault_found) and not flooded(party) until knows(party, pawl_found) or mended(party) toward well by gatehouse "Find the sea-gate's lost pawl: something heavy went down the gate-well under the gatehouse.".
+  Objective gate_take when knows(party, pawl_found) and not flooded(party) until holding(party, pawl_kind) or mended(party) toward well "Bring the sea-gate's pawl up out of the gate-well.".
+  Objective gate_wind when holding(party, pawl_kind) and not flooded(party) until mended(party) toward gatehouse "Take the pawl to the windlass at {hamlet}, and wind the sea-gate shut.".
   Objective gate_claim when mended(party) and not gateClaimed(party) toward reeve "Tell the reeve at {town} that the sea-gate shuts.".
   Rule word_old when mended(party) and not stale(failing) { Assert stale(failing). }
   // And what was found of the fault is over with it, the pawl's lying in the silt once it is lifted, and the spring
@@ -201,7 +208,7 @@ Module gate "The last sea-gate" {
   Rule hamlet_thanks when mended(party) and at(party, hamletgreen) and not thanked(party) says "Doors are open all along the lane. Someone has chalked a wave inside a ring on the well-post, and an old man you have never met takes your hand in both of his and says nothing at all." { Assert thanked(party). }
   // The sawn pin is a question: who wants the gate open? Whoever cut it comes and goes under the gatehouse, and the
   // store behind the chain answers it (cold play 5's 8, cold play 4's 29: the pin led nowhere).
-  Objective gate_cutter when knows(party, cut) and not knows(party, store_found) and not letThrough(party) and not turnedBack(party) and not ifanHeard(party) and not flooded(party) toward gallery by well "Find out who sawed through the pawl's pin, and why they want the sea-gate open.".
+  Objective gate_cutter when knows(party, cut) and not flooded(party) until knows(party, store_found) or letThrough(party) or turnedBack(party) or ifanHeard(party) toward gallery by well "Find out who sawed through the pawl's pin, and why they want the sea-gate open.".
 
   // ── The lower works: under the gate-well, the Water-Wardens' sluice gallery, their tide-room, a store the smugglers
   // keep behind the chain, and past the lower sluice door the wardens' undercroft. The door opens with the wardens'
@@ -256,7 +263,7 @@ Module gate "The last sea-gate" {
   Initially Assert state(eels, hunting).
   Milestone m_store "found the smugglers' store behind the sea-gate's chain" worth 60 when knows(party, store_found).
   Milestone m_undercroft "opened the Water-Wardens' lower sluice door" worth 120 when been(party, undercroft).
-  Objective gate_tides when holding(party, sluice_key_kind) and not been(party, undercroft) and not knows(party, tides) toward tideroom "Find when the water is low at the sea-gate: the wardens' slate in the tide-room says.".
+  Objective gate_tides when holding(party, sluice_key_kind) until knows(party, tides) or been(party, undercroft) toward tideroom "Find when the water is low at the sea-gate: the wardens' slate in the tide-room says.".
   Objective gate_door when holding(party, sluice_key_kind) and knows(party, tides) and not been(party, undercroft) toward gallery "Open the lower sluice door with the wardens' key at low water, before dawn or before dusk.".
   Topic reeve_ledger with reeve "Show the reeve the smuggler's tally" when holding(actor, ledger_kind) once {
     Says "The reeve turns the bark over twice. 'One in ten,' she says. 'A little book.' She does not need to say whose. 'The customs-house will have a new clerk by the quarter-day. And Gatesend will have its gate kept.' She gives you five crowns for the tally and keeps it.".

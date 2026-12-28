@@ -4,6 +4,28 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: The terrain selects a new ally from either spellbook
+    Spec: test/summoning.test.ts
+    Test: calls baboons, apes and monitor lizards with their own attacks from both books
+
+  Scenario: A fixed creature resists a hold at its own strength
+    Spec: test/fell-owlbear.test.ts
+    Test: defends a grapple with the same Hit Dice at every rank and counts a strength perk
+
+  Scenario: A companion can fight in darkness while the rest still need light
+    Spec: test/long-centipede.test.ts
+    Test: darkvision spares its bearer alone when the company has no light
+
+  Scenario: A venomous bite calls for separate saves on injury and one watch later
+    Spec: test/long-centipede.test.ts
+    In: venomous breeds
+    Test: carries each breed’s own venom through the bite and the next watch
+
+  Scenario: A summoned viper can fight for the company
+    Spec: test/summoning.test.ts
+    In: summoning
+    Test: calls venomous allies with their own bite and a finite service in a cave
+
   Scenario: A clay golem needs both the right material and the right kind of blow
     Spec: test/srd-slices.test.ts
     In: the SRD golems and elementals
@@ -157,6 +179,30 @@ Feature: Creatures with lore
       will, its page saying so beside its castings a day (OR-9724's line), SRD-accurate | books-1224, read from the
       creatures' pages (24 December)
     Status: open (24 Dec)
+    When: M22-beta, World
+
+  @OR-13226 @P2 @requirement
+  Scenario: The zombies, spiders and rats a company meets are the ones whose rules are proved
+    Wanted: Nineteen SRD records are met by the company in a form that does not fight as its record says, while another
+      form of the same record does and is met by nobody (scripts/srd-creature-manifest.ts, "Placement review"): the
+      zombie before zombie/mound (12 openings, 34 dens), spider/great/cave before spider/medium_spider (3 and 35), the
+      rat before rat/cellar (5 and 29). Each pair is weighed against the same low company before a place is changed: a
+      warning, an answer or a way round, and a loss that can be come back from. Where the proved form would make a fight
+      nobody can decline unfair, the old one stays. The sample of encounters it reads (`bun scripts/srd-fidelity.ts
+      --encounters`) is read again in CI, not here | the SRD branch's closeout
+      (doc/architecture/mission-22/beta/srd-path.md), as it was brought in (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13229 @P3 @requirement
+  Scenario: The next monsters come in by the rule they share
+    Wanted: 153 of the SRD's 445 monster records have a counterpart. By the rule each waits on: 55 with no special
+      attack, 51 with spell-like powers (the pool the dretch and the mephits have now), 45 with an improved grab (a hold
+      kept up and broken out of), 21 with a poison (Venoms compiles one from a line). Also a hydra's heads cut off and
+      grown again, a creature with no score in a quality, darkvision at its distance, and made creatures that keep an
+      identity of their own (Clone, Simulacrum, Create Greater Undead) | the SRD branch's closeout, as it was brought
+      in (28 December)
+    Status: open (28 Dec)
     When: M22-beta, World
 
   @OR-9729 @P2 @requirement
@@ -350,3 +396,23 @@ Feature: Creatures with lore
     In: a ring against the dragon
     Test: points the way until the ring is taken and lets the finder wear it
     Sources: OR-11451
+
+  Scenario: A dretch recovers its two spells after a night
+    Spec: test/daily-uses.test.ts
+    In: spell-like powers
+    Test: keeps separate powers through fights and restores each once per day
+
+  Scenario: Each hydra heals before biting
+    Spec: test/srd-defenses.test.ts
+    In: hydras
+    Test: heals before acting and rolls one bite per head at any rank
+
+  Scenario: The flooded halls can have a hydra at the hoard
+    Spec: test/srd-defenses.test.ts
+    In: hydras
+    Test: draws the five-headed hydra as a warden in the flooded halls
+
+  Scenario: A departing creature lets go of its victim
+    Spec: test/fell-owlbear.test.ts
+    In: a departing grappler
+    Test: releases only its own physical holds on flight, expiry, dismissal or replacement

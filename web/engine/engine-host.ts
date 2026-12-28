@@ -235,7 +235,7 @@ export class EngineHost {
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
     this.aside.first.acted(); this.fought = undefined; this.began = campaign.history.length;
-    this.pressing = Foregone.is(this.screen, command);
+    this.pressing = false; this.foregone = new Foregone(this.screen, command);
     const row = context.way ? undefined : PlayerFrame.of(campaign).row(command);
     this.doing = context.way ? context.said : row?.choice.name;
     try {
@@ -378,16 +378,16 @@ export class EngineHost {
   // Pressed on to its end (the cold review's REV-16: a fight decided, then clicked through blow by blow): each turn of
   // the company's fought by its own tactics, until the fight ends or the engine's one rule stops it (see PressOn),
   // which says why (Pressing.halted).
-  private pressing = false; private readonly pressed = new Pressing(); private readonly flow = new FightFlow();
-  readonly fights = new FightFrame(this.pressed, this.flow);
+  private pressing = false; private foregone = new Foregone(); private readonly pressed = new Pressing();
+  private readonly flow = new FightFlow(); readonly fights = new FightFrame(this.pressed, this.flow);
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
     if (!this.opening.length) {
       this.opening = FightBegun.opening(this.session?.campaign, this.began, this.doing); this.screen = undefined;
     }
-    this.pressing ||= !battle.activeTime && Foregone.met(battle);
+    this.pressing = this.foregone.through(battle, this.pressing);
     const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
-    if (pressed.command && !battle.activeTime) { resolve(pressed.command); return; }
+    if (pressed.command && (pressed.whole || !battle.activeTime)) { resolve(pressed.command); return; }
     this.pressing = this.flow.next(battle, pressed.command, c => this.fight(c));
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
@@ -543,7 +543,7 @@ export class EngineHost {
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen, acting: this.up.under
     || this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
-  private readonly rehearsal = new EngineRehearsal(this, this.aside);
+  protected readonly rehearsal: EngineRehearsal = new EngineRehearsal(this, this.aside);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }

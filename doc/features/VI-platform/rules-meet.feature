@@ -75,3 +75,14 @@ Feature: Two rules met coherently: side effects and secondary collisions
     Wanted: The fixed point is opt-in (`Rules settle.`, OR-7793) and no module of the corpus says it yet: wanted, each adventure, kit and generated template that reads better settling taken over one at a time, its specs moved where the watch's lag was what they leaned on (wrongboat, Wet Drusilla, the circus, arcology, the Book of Faces' gate, the house that grows, the silent lord, the Pendles, the ring, Gosse, the Hive, Hessel, Hollins, tallow's returning field), until settling can be the default | rules-1208, 8 December
     Status: open (8 Dec)
     When: M22-beta, Instruments
+
+  @OR-13175 @P3 @defect
+  Scenario: `Rules settle.` said by one shared file settles the rules of that file alone
+    Wanted: The shared rules are made one module, and the flag is that module's (module-made.ts): said in services.kyr for
+      the eight rules of its prices, it settled all 124 shared rules of a small world, and whoever warned a company off
+      fell on it in the same wait (test/silent-lord-alone, test/silent-lord-turns-alone). Neither check:fast nor
+      test:small saw it. Acceptance: said in one shared file, it marks that file's rules and no other's; or it is refused
+      there, with its line | disposition-1229, 28 December
+    Status: open (28 Dec)
+    How: until then a shared rule that must come after another stands in a later file (roles.kyr's named_item)
+    When: M22-gamma, Instruments

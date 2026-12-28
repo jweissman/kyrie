@@ -57,7 +57,9 @@ export class ItemPipeline {
       // A treasure's use is its price: a gem or a valuable is for selling.
       const sold = this.treasure.includes(file) && typeof record.value === 'number';
       const works = sold || this.working.some(f => record[f] !== undefined);
-      const tells = sold || this.telling.some(f => record[f] !== undefined);
+      // Battle runs the equipped item's starting effects before the first turn (Muster).
+      const start = (record.hooks as { onCombatStart?: unknown[] } | undefined)?.onCombatStart;
+      const tells = sold || (!!record.slot && !!start?.length) || this.telling.some(f => record[f] !== undefined);
       const m = this.promises.exec(String(record.description ?? '')), promise = m ? (m[1] ?? m[2])!.trim() : undefined;
       const usable = works || asked.length > 0;
       // A promise kept: a mechanic that tells, or the world asking for it by name; a thing that promises nothing and

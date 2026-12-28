@@ -54,7 +54,9 @@ export class MonsterManual {
     entries: Object.keys(Canon.devices).sort().map(id => this.creature(id)) };
   }
   static hitPoints(st: NonNullable<ReturnType<typeof Canon.creature>['statistics']>): string {
-    if (st.hitDice) { return `${Amounts.listed(st.hitDice)} (${st.hitDice}), whatever level it is met at`; }
+    if (st.hitDice) {
+      return `${st.listedHp ?? Amounts.listed(st.hitDice)} (${st.hitDice}), whatever level it is met at`;
+    }
     if (st.hitPoints) { return `${st.hitPoints}`; }
     const g = st.growth?.hitPoints;
     return g ? `${g.base} + Constitution modifier + ${g.perLevel} a level` : `d${st.hitDie ?? 0} a level`;
@@ -153,6 +155,7 @@ export class MonsterManual {
     return (defenses ?? []).flatMap(d => d.kind === 'immunity' ? [`immune to ${d.to.join(', ')}`]
       : d.kind === 'resistance' ? d.mode === 'flat' ? [`${d.to.join(', ')} ${d.amount} off each blow`] : []
         : d.kind === 'reduction' ? [`turns ${d.amount} of a blow${d.unless?.length ? ` unless ${d.unless.join(d.all ? ' and ' : ' or ')}` : ''}`]
+          : d.kind === 'fastHealing' ? [`heals ${d.amount} at the start of each turn`]
           : d.kind === 'spellResistance' ? [`resists spells (${d.amount})`] : [`mends ${d.amount} a turn${d.stoppedBy?.length ? ` unless struck by ${d.stoppedBy.join(' or ')}` : ''}`])
       .join('; ');
   }

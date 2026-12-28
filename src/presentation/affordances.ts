@@ -202,10 +202,12 @@ export class Affordances {
     // by it went off and was led back, again and again (the gold walk, 11 November).
     // Words whose failure is a fight that could end the company, at a toss, are the danger's still, but never led: said
     // and asked on their row (ChoiceFight.risky; OR-2091: the robbers' captain's parley at an even chance).
+    // At a toss, where the fight they fail into is one the company should win, they stand after the blow, and are no
+    // step of an aim that does not wait on them (s4's thief, three beside her, was led into them first).
+    const toss = !!gentle?.toss && !r.advances?.has(this.command(gentle) ?? '');
+    const about = !!gentle && !toss && (this.about([gentle], r) || r.named.has(r.here));
     return [...gentle ? [{ ...this.candidate(gentle, { subject: s.id, kind: 'act', r,
-      whys: ['danger', ...this.about([gentle], r) || r.named.has(r.here) ? ['about' as const] : []] }),
-    ...this.risky(gentle) ? { held: true as const } : {} }] : [],
-
+      whys: about ? ['danger', 'about'] : ['danger'] }), ...toss ? { toss } : {}, ...this.risky(gentle) ? { held: true as const } : {} }] : [],
     // A danger the aim followed is about (the old buck rat its nest is kept by) is gone at for the aim, red and gold:
     // the page had led past it, to the drain beyond, as "toward your aim" (round 7, both players).
     ...attack ? [this.candidate(attack, { subject: s.id, kind: 'attack', r,
@@ -337,10 +339,9 @@ export class Affordances {
     // (the priest led for his job had stood for his care of the wounded, the innkeeper for a bed); else what the
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
-      : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
-        // (Kynes, with a job to give, led for ten questions running: OR-10845).
-        : !answer && (leading ?? within.owed) ? { for: leading ?? within.owed! } : {} })];
+      // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
+      // (Kynes, with a job to give, led for ten questions running: OR-10845).
+      : answer ? {} : Leaves.led(moving[0]?.command ?? Leaves.put(within, r) ?? leading ?? within.owed) })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {

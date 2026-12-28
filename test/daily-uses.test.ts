@@ -1,3 +1,8 @@
+import { trial, foe, lookup } from './support/spell-trial';
+import { DoesRows } from '../src/presentation/does-rows';
+import { SpellAreas } from '../src/spell-areas';
+import { StatBlockCheck } from '../src/canon/stat-block-check';
+import { Spellcasting } from '../src/rules/spellcasting';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/battle';
@@ -55,6 +60,20 @@ describe('uses a day', () => {
     expect(s.get('foe').state.daily).toBeUndefined();
     expect(fight(s, 'breathe_fire', 'day2', 30).used).toBeGreaterThan(0);
   });
+  it('counts innate casts independently of slots and rejects overspending without changing either pool', () => {
+    const spell = { id: 'fireball', spell: { level: 3 }, uses: 2 };
+    const user = { level: 1, innate: ['fireball'], mana: 0, ready: [['open']], slots: [1] };
+    expect(Spellcasting.casts(user, spell)).toBe(2);
+    Spellcasting.spend(user, spell);
+    expect(Spellcasting.casts(user, spell)).toBe(1);
+    Spellcasting.spend(user, spell);
+    expect(Spellcasting.casts(user, spell)).toBe(0);
+    expect(() => Spellcasting.spend(user, spell)).toThrow('No daily uses');
+    expect(user).toMatchObject({ slots: [1], daily: { cast: 2, used: { fireball: 2 } } });
+    const student = { ...user, innate: [], daily: {} };
+    expect(() => Spellcasting.spend(student, spell)).toThrow('No ready slot');
+    expect(student.daily).toEqual({});
+  });
   it('a ghoul casts its powers (touch, curse, drain) from its spells a day (2 + its level), then claws, until it rests', () => {
     const s = store('ghoul', 3);
     expect(DailyUses.castings(3)).toBe(5);
@@ -74,5 +93,75 @@ describe('uses a day', () => {
   it('is said where the power is described', () => {
     const breath = Content.abilities.find(a => a.id === 'breathe_fire')!;
     expect(MechanicsText.full(breath)).toContain('3 times a day, until a night\'s rest.');
+  });
+});
+
+describe('spell-like powers', () => {
+  it('uses the creature’s caster level and Charisma at every rank', () => {
+    for (const [kind, remaining, difficulty] of [['fiend/dretch', 2, 13], ['mephit/ooze_mephit', 6, 15],
+      ['mephit/water_mephit', 6, 15]] as const) {
+      for (const rank of [1, 17]) {
+        const actor = c.creature(kind, 'user', 'fighters', rank);
+        const { context, cast } = trial(actor, [foe()]);
+        context.areas = new SpellAreas();
+        cast('stinking_cloud', 'foe');
+        expect(context.areas.read()).toMatchObject([{ remaining }]);
+        expect(context.events).toContainEqual(expect.objectContaining({ type: 'save', difficulty }));
+        expect(context.castingLevel).toBeUndefined();
+        expect(actor.daily).toEqual({ used: { stinking_cloud: 1 } });
+      }
+    }
+  });
+  it('checks resistance at level two and spends only Scare', () => {
+    const actor = c.creature('fiend/dretch', 'user', 'fighters', 17);
+    const { context, cast } = trial(actor, [c.creature('pixie', 'foe', 'goblins', 1), foe('other')]);
+    cast('scare', 'foe');
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'resist', level: 2, target: 'foe' }));
+    expect(context.events.some(e => e.type === 'save' && e.target === 'other')).toBe(false);
+    expect(actor.daily).toEqual({ used: { scare: 1 } });
+    expect(Spellcasting.casts(actor, lookup('scare'))).toBe(0);
+    expect(Spellcasting.casts(actor, lookup('stinking_cloud'))).toBe(1);
+  });
+  it('keeps separate powers through fights and restores each once per day', () => {
+    const encounter = (s: CreatureStore) => {
+      const battle = Battle.encounter(s, [{ creatureId: 'foe', team: 'goblins' }, { creatureId: 'hero', team: 'fighters' }],
+        { seed: 'dretch' });
+      if (battle.state.actor === 'hero') { battle.step(battle.legalCommands().find(x => x.ability === 'wait')!); }
+      expect(battle.state.actor).toBe('foe');
+      return battle;
+    };
+    const s = store('fiend/dretch', 1);
+    const first = encounter(s);
+    first.step(first.legalCommands().find(x => x.ability === 'scare')!);
+    first.close();
+    const saved = new CreatureStore(ItemCatalog.canon, JSON.parse(JSON.stringify([s.get('hero'), s.get('foe')])));
+    const rows = DoesRows.of(ItemCatalog.canon, saved.get('foe')).does;
+    expect(rows.find(r => r.id === 'scare')).toMatchObject({ from: 'innate', dc: 12, left: 0 });
+    expect(rows.find(r => r.id === 'stinking_cloud')).toMatchObject({ from: 'innate', dc: 13, left: 1 });
+    const next = encounter(saved);
+    expect(next.legalCommands().some(x => x.ability === 'scare')).toBe(false);
+    next.step(next.legalCommands().find(x => x.ability === 'stinking_cloud')!);
+    next.close();
+    rest(saved);
+    expect(saved.get('foe').state.daily?.used).toEqual({ scare: 1, stinking_cloud: 1 });
+    const night = (day: number) => FieldUse.perform(saved, ['foe'], { ability: 'camp_recovery', caster: 'foe',
+      target: 'foe', seed: 'night', service: 'recover', recovery: { kind: 'night', day } });
+    night(7);
+    expect(saved.get('foe').state.daily).toEqual({ restoredOn: 7 });
+    const again = encounter(saved);
+    again.step(again.legalCommands().find(x => x.ability === 'scare')!);
+    again.close();
+    night(7);
+    expect(saved.get('foe').state.daily?.used).toEqual({ scare: 1 });
+    night(8);
+    expect(saved.get('foe').state.daily).toEqual({ restoredOn: 8 });
+  });
+  it('rejects unknown powers and invalid allowances', () => {
+    const spells = { scare: { spell: {} } };
+    expect(StatBlockCheck.powers({ scare: { castingLevel: 2, uses: 1 } }, spells)).toEqual([]);
+    expect(StatBlockCheck.powers({ wait: { castingLevel: 2, uses: 1 } }, spells)).toHaveLength(1);
+    for (const power of [{ castingLevel: 2, uses: 0 }, { castingLevel: 1.5, uses: 1 }]) {
+      expect(StatBlockCheck.powers({ scare: power }, spells)).toHaveLength(1);
+    }
   });
 });

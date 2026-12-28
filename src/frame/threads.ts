@@ -78,7 +78,7 @@ export class Threads {
     const all = this.colours(this.said(talk).flatMap(c => replies[c.id] ?? []));
     return [...views.breaches(),
       ...this.opened({ row, drawn, page: talk.rows, marks: talk.marks, all,
-        held: [talk.talk.leave, ...talk.answers].map(x => x.id) })];
+        held: [talk.talk.leave, ...talk.onward ? [talk.onward] : [], ...talk.answers].map(x => x.id) })];
   }
   // A container's colours against the page it opens: each on a row of its first page, or past it with no plain row
   // standing in its place; and every colour of what it holds on the container.

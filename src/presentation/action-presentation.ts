@@ -15,7 +15,7 @@ export interface PublicChoice {
   fee?: number;
   // Whether, failed, it cannot be tried again (ChoiceWording.closes).
   final?: true;
-  // How many minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  // How many minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
   // How its try looks to whoever would make it, as its words say it (ChoiceWording.odds).
   looks?: string;

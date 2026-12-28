@@ -1,5 +1,6 @@
 import { ChoicePrice } from '../presentation/choice-price';
 import type { Choice } from '../presentation/choice-list';
+import { Deals } from '../presentation/deals';
 import type { Counter } from '../presentation/trade-model';
 import { Words } from '../presentation/words';
 import type { Ware } from './wares';
@@ -66,7 +67,12 @@ export class TradeQuestion {
     return [{ id: this.buying, ask: this.buy, label: 'Their wares', turn: 'Buy…',
       entries: this.led([...q.wares.flatMap(w => this.ware(w, at.purse)), ...q.services], at.drawn) },
     { id: this.selling, ask: this.sell, label: 'What they would buy of yours', turn: 'Sell…',
-      entries: this.led([...q.sales.map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))], at.drawn) }];
+      entries: this.led([...this.allFirst(q.sales).map(c => this.sale(c)), ...q.short.map(x => this.short(x, at.who))],
+        at.drawn) }];
+  }
+  // All that was found, sold at once, before each thing by itself (OR-13283).
+  private static allFirst(sales: Choice[]): Choice[] {
+    return [...sales.filter(c => c.does === Deals.all), ...sales.filter(c => c.does !== Deals.all)];
   }
   private static led(entries: Choice[], drawn?: Drawn): Choice[] {
     return drawn ? entries.map((c, i) => ({ c, i, w: drawn(c) })).sort((a, b) => a.w - b.w || a.i - b.i).map(x => x.c)

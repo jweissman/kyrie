@@ -143,6 +143,13 @@ export class Leaves {
     return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
       leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
   }
+  // What is to be put to them: what would move them to act, else what was raised with the company as it came where it
+  // stands (brought), so that the talk opens on it and is done with it. The storekeeper led for the man her counter
+  // remembers had been led for twelve other things of hers first, one a press, he on her second page (OR-13283).
+  static put(within: NonNullable<Candidate['leaves']>, r: Reading): string | undefined {
+    return within.sways ?? (within.opened && r.opened?.has(within.opened) ? within.opened : undefined);
+  }
+  static led(command: string | undefined): Pick<Candidate, 'for'> { return command ? { for: command } : {}; }
   // Whether all that is new to ask of them is what they have heard (NewsFold): one question while there is more.
   static news(asked: readonly (Choice | undefined)[]): { news?: true } {
     const all = asked.filter(c => !!c);

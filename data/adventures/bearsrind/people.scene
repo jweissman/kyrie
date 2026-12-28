@@ -1,0 +1,215 @@
+---
+id: bearsrind
+title: What the Bear Left
+---
+PERSON affery: Affery Blaise, at mouth
+Role "the affineuse of the Quarn Drift". Ancestry human. Peaceable. Manner proud. Pronouns she.
+*A woman of seventy-eight stands at the bench with a brass iron in her hand. She does not turn round. She has been told that someone is at the door, and has decided that she has not.*
+AFFERY. If it is the wolf you have come about, there is a man called Marrick on the green who will tell you all about it for a drink.
+Greets "Affery Blaise raps a rind with her knuckle and listens to it. 'You again,' she says, to the rind." when not noseOpen(party).
+Greets again "'I can tell you what a wheel is by the sound of it,' says Affery Blaise, 'to a day. I am not saying that is the same.'" when noseOpen(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party).
+Greets again "Affery Blaise has set her iron down. 'Well,' she says. 'That is done. I do not want you to be kind about it.'" when bearFed(party) or bearDriven(party) or bearDead(party).
+AGAIN:
+*Affery Blaise rolls a wheel a quarter-turn on its board, by feel, and says nothing.*
+---
+PERSON tam: Tam Sourlow, at mouth
+Role "Affery's apprentice". Ancestry human. Peaceable. Manner stoic. Pronouns he.
+*A boy of twelve is wiping down a rack with a wet cloth. He has a very clean face and very dirty knees.*
+TAM (he says). The mistress said not to talk to anyone.
+AGAIN:
+*Tam brushes salt off a rind, and watches the door.*
+Greets again "'You told him,' says Tam, to the rack." when bearDead(party) and not cubTaken(party) and tamTrusts(party).
+---
+PERSON dair: Dair Sourlow, at milkhouse
+Role "the dairyman at the milk-house". Ancestry human. Peaceable. Manner cheerful. Pronouns he.
+*A broad man in a leather apron is stirring a tub of curd with his whole arm. He is singing something about a cow, quite well.*
+DAIR (he says). Come in, come in, mind the floor. If you want curds it is a penny. If you want the wheels it is a conversation.
+AGAIN:
+*Dair stirs, and sings, and does not look up.*
+Greets again "'Somebody burned my forty,' says Dair, to the curd. 'I would have liked to be asked.'" when dairWronged(party).
+Greets again "Dair Sourlow stirs, and does not sing." when dairTold(party) or (tasted(party) and not taintGone(party)).
+---
+PERSON joss: Joss Marrick, at green
+Role "a trapper". Ancestry human. Peaceable. Manner jovial. Pronouns he.
+*A lean man in a fox-fur cap sits on a trestle with a crossbow across his knees, oiling the stock. He is the only person on the green not looking at the Factor.*
+JOSS (he says). Eight crowns, the Rì pays, for any bear in the march. I have been waiting twelve years for one that was not a rumour.
+AGAIN:
+*Joss sights along the crossbow at the hill.*
+Greets again "Joss Marrick has a skin pegged out on the grass, and eight crowns that he takes out to look at." when bearDead(party).
+---
+PERSON imelda: Imelda Quist, at green
+Role "the Rì's Cheese-Factor". Ancestry human. Peaceable. Manner acerbic. Pronouns she.
+*A woman in a plain brown coat is eating curds off a board with her fingers. She wipes them on a napkin, one at a time, and looks you over as if you were a rind.*
+IMELDA. If you are here to tell me about the cheese, I would rather taste it. If you are here to tell me about the weather, I would rather you did not.
+Greets "'Third day, noon,' says Imelda Quist, not looking up. 'I have been in worse towns than this, and sometimes I liked them.'" when not tasted(party).
+AGAIN:
+*Imelda Quist tastes a curd, and writes one word on her cuff.*
+---
+// ── Affery ────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE a-wolf with affery
+> [id a_taken] [once] Ask Affery what has been taken
+AFFERY. Eleven wheels in nine nights. The Blaise drum of fourteen, the Blaise drum of seventeen, every Orris of the good years.
+*She raps the empty board in front of her. It sounds like a drum with no skin.*
+AFFERY. A wolf does not choose. This one has taste.
+*She moves on to the next board.*
+AFFERY. The Sourlow wheels he has not touched. I would call that a cheap wolf.
+> [id a_factor] [once] [when not tasted(party)] Ask Affery about the Factor
+AFFERY. Imelda Quist. She tastes at noon on the third day, in this room, and the Rì's table is forty wheels a year from Quarn. She was a cheesemaker's girl herself. She cannot be told things.
+*Affery puts the iron through a rind and draws out a plug the width of a finger. She breaks the plug between her thumbs and does not smell it.*
+AFFERY. I have never lost a Tasting.
+(learn tasting_known)
+> [id a_nose] [once] [if you know nose_clue] [unless you know nose_gone] [unless you know tam_nose] Ask Affery why she never lifts a rind to her face
+*Affery puts the plug down.*
+AFFERY. I rap it. The rind says everything. A fool lifts it and sniffs and tells you it is nutty.
+*She does not look at the boy.*
+AFFERY. Ask me something about cheese.
+(learn nose_asked)
+> [id a_nose_tam] [once] [if you know tam_nose] [unless you know nose_gone] Tell Affery that Tam does the smelling
+*The room stops. Tam stands very still with the cloth in his hand.*
+AFFERY. He has told you.
+TAM (he says). I never.
+*Affery looks at the cloth, and at the boy.*
+AFFERY. No. You never. You never in three months. I have walked this room every morning and said which wheels were ready. You have nodded or you have not nodded, and I thought: I am a clever woman.
+(noseOpen)
+> [id a_fever] [once] [if noseOpen] Ask Affery how long it has been
+*She looks at her hands.*
+AFFERY. Winter fever, and I woke without it. I was told it would come back with the spring.
+*The iron rings on the bench.*
+AFFERY. It is spring.
+(learn nose_gone)
+> [id a_share] [once] [if you know nose_gone] Ask Affery what she did each autumn that she has not done this year
+*She sits down on the stool, which she has not done in front of anybody for years.*
+AFFERY. Who told you that.
+*Nobody has.*
+AFFERY. At the first frost I chose a wheel, not the best and not the worst. I carried it down to the Hind Ledge, and left it. A wheel that was sound, and had gone a little wrong, sullen, and would never be what it was meant for. My teacher did it before me. She said a cave that is not let at a rent is a cellar, and a cellar is a thing that is robbed.
+(learn share_custom)
+> [id a_last] [once] [if you know share_custom] Ask Affery about last autumn
+AFFERY. I stood in front of the shelves for an hour. I could not tell which wheel was the wrong one. It was going already, I suppose.
+*She looks at the plank door.*
+AFFERY. I went home. I never thought of the ledge once, after that. I am a woman who has been proud about it for sixty years.
+(learn share_missed)
+---
+SCENE a-name with affery
+* Ask Affery to name Tam at the Tasting, and say what he is [id a_name; speaker Affery; when knows(party, nose_gone) and not afferyNames(party) and not tasted(party); persuasion against pride 13, or 8 when knows(party, tam_nose); 30 minutes]
+    success: *Affery looks at the boy for a long time. 'Come here,' she says. 'Show me your hands.' She turns them over. 'The Drift has a nose,' she says. 'It has not been mine since the winter. I will say it at noon, and I will say whose it is.' She does not smile, but she lets go of his wrist slowly.* (afferyNames)
+    failure: *'It is not done,' says Affery. 'A dairy is a house. A house does not say what it has not got.' She picks up the iron.*
+---
+// ── Tam ───────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE t-work with tam
+> [id t_job] [once] Ask Tam what he does here
+TAM. Turn, brush, salt. Wash the rinds when they want it.
+*He looks at the rack.*
+TAM. I tell her when a wheel is ready, and she knocks on it to be sure. Mostly I just. She says the rind talks.
+*He stops, and goes red.*
+TAM. It does talk.
+(learn tam_nose)
+> [id t_taken] [once] Ask Tam what he thinks has been taking the wheels
+TAM. A wolf, the mistress says.
+*He rubs the cloth between his hands.*
+TAM. A wolf would not go to the trouble of lifting the boards.
+(learn not_wolf)
+> [id t_prints] [once] [if you know bear_seen] [unless tamTrusts] [when not bearGone(party)] Tell Tam what you saw in the lees
+*Tam looks at you for a long time. Then at the plank door.*
+TAM. There's a cub. I've seen it twice, from the ledge, when I took the lamp down.
+*He grips the cloth.*
+TAM. You'll not tell Marrick. He'll want the eight crowns. She doesn't mind me. I call her the Dowager.
+(tamTrusts)
+> [id t_dead] [once] [unless tamTrusts] [when bearDead(party)] Tell Tam that the sow is dead
+*Tam goes on wiping the same place on the rack.*
+TAM. I heard it.
+*He wipes it again.*
+TAM. There was a cub.
+(tamTrusts)
+> [id t_over] [once] [unless tamTrusts] [when bearDriven(party)] Tell Tam that the sow has gone over the ridge
+TAM. With the cub?
+*You say that she had it in her mouth.*
+TAM. That's all right, then.
+*He does not look as if it is.*
+(tamTrusts)
+> [id t_pink] [once] [if tamTrusts] [if you know pink_rind] [unless you know taint_known] [when not taintGone(party)] Ask Tam to smell the Sourlow wheels
+*He goes up the gallery to the east shelves with you and puts his face to a rind, and takes it away as if it had bitten him.*
+TAM. Bitter. Like a coin in your mouth. They've been like that since the first frost.
+*He swallows.*
+TAM. I thought it was me. I thought, I'm only twelve. They're my uncle's.
+(learn taint_known)
+> [id t_who] [once] [if you know nose_gone] Ask Tam why he never told anyone
+TAM. If I told, she'd be put out. Dair says a dairy house keeps its oldest in the best chair until they die in it. If I told, I'd be the one who made her not.
+*He is silent for a moment.*
+TAM. I think she knows I know.
+(learn tam_fear)
+> [id t_pick] [once] [if you know share_custom] [if tamTrusts] [unless tamPicked] [when not bearSettled(party)] Ask Tam which wheel the ledge should have
+*Tam does not hesitate.*
+TAM. The Orris of twenty-two, third shelf, the one with the sunk crown. It's sound. It's sulky.
+*He goes and fetches it. It takes both arms. He sets it on the bench in front of you and puts his hand flat on its rind.*
+TAM. It sat wrong at the turn and it never came back. I've been sorry for it all year. Don't let her be rough with it.
+(tamPicked)
+---
+// ── Dair ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE d-wheels with dair
+> [id d_make] [once] [when not dairTold(party) and not taintGone(party) and not tasted(party)] Ask Dair about his autumn make
+DAIR. Best milk I have had in nineteen years. The herd came off the hill fat as butter and it showed in the pail. Forty wheels, and not a leaker. Affery has said nothing about them, which from Affery is a medal.
+*He wipes his arm on the apron, beaming.*
+DAIR. The Factor will have a Sourlow drum on her board at noon on the third day if I have to carry it to her on my back.
+(learn dair_proud)
+> [id d_tam] [once] Ask Dair about Tam
+DAIR. My sister's boy. Got him in myself. She said, he talks to nobody, find him a place where that is a virtue.
+*He shrugs, pleased with himself.*
+DAIR. There is a good deal to be said for a quiet child.
+(learn dair_nephew)
+---
+SCENE d-confront with dair
+* Tell Dair his autumn make is bitter in the rind [id d_confront; speaker Dair; when knows(party, taint_known) and not dairTold(party) and not taintGone(party) and not tasted(party); persuasion against the dairyman's pride 15, or 6 when knows(party, source_known); 30 minutes]
+    success: *Dair puts the paddle down. 'Cut one,' you say, and he takes a plug-iron off the wall, and draws it from a wheel on the slate shelf, and breaks the plug and smells it, and puts the end on his tongue. He spits. He stands for a while with the iron in his hand. 'Forty,' he says. 'Forty wheels.' He looks at you. 'Who told you? No. Don't. It was the boy, wasn't it.' He sits on an upturned tub and puts his hands over his face. 'It was the herd,' he says into them. 'All autumn I've been so pleased.'* (dairTold) (learn source_known)
+    failure: *'My wheels,' says Dair, 'are the best in the march. My sister's boy has a gift for a story and no tact. Good day to you.' He picks up the paddle and sings quite loudly.*
+---
+SCENE d-after with dair
+> [id d_haul] [once] [if dairTold] [unless taintGone] [when not tasted(party)] Help Dair carry his autumn make down to the lime-kiln
+*It takes the rest of the day: forty drums, a handcart, a kiln that has not been lit since March. Dair does not sing. At the last load he stops with a wheel in his arms and says, 'My father's cheese was the first one the Rì ever sent back.' He puts it in the fire himself.*
+DAIR. I will stand in my yard on the third noon with nothing on my board, and I will hold up my head.
+(4 hours) (taintGone)
+> [id d_hedge] [once] [when dairTold(party) and been(party, byre) and taintSource() == 1] Tell Dair about the red berries at the Ember Meadow
+DAIR. They have had that hedge down to the stems since the frost. And I thought, well, there is hay saved.
+*He takes a bill-hook down off the wall, and is out of the door before he has got his apron off.*
+(an hour) (causeTold)
+> [id d_well] [once] [when dairTold(party) and been(party, byre) and taintSource() == 2] Tell Dair about the water in the old well
+DAIR. It was shut when I was a boy, and my father would not say why. I put a new bucket in it myself.
+*He goes out, and you hear planks, and a hammer, and no singing.*
+(an hour) (causeTold)
+> [id d_cake] [once] [when dairTold(party) and been(party, byre) and taintSource() == 3] Tell Dair about the grey cattle-cake
+DAIR. Eleven sacks for the price of eight, and he would not stop for a drink. I thought that he was in a hurry.
+*He goes out, and you hear something heavy dragged across the yard, and then again, eleven times.*
+(an hour) (causeTold)
+---
+// ── Joss ──────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE j-bear with joss
+> [id j_bounty] [once] [when not bearDead(party)] Ask Joss what he knows of the wolf
+JOSS. There is no wolf. Wolves do not eat wheels, they eat the boy that carries them. There is a bear, and the Drift has been her winter hall since before Blaise was a girl.
+*He taps the bolt-case.*
+JOSS. She has a cub, I should say. Eight crowns for the sow. The cub I could sell to a man in Gaunt.
+(learn bear_bounty)
+> [id j_come] [once] [if you know bear_seen] [unless jossWith] [when not bearSettled(party)] Ask Joss to come down to the ledge with his crossbow
+*Joss is on his feet before you finish. 'Dusk,' he says. 'She comes off the straw at dusk.' He gets his coat.*
+(jossWith) (joss to ledge)
+> [id j_off] [if jossWith] [when at(joss, ledge)] Send Joss back to the green
+*Joss looks at the passage, and at the bolt, and at you.*
+JOSS. Twelve years.
+*He lets the string down, and goes.*
+(joss to green) (Retract jossWith(party).)
+---
+// ── Imelda ────────────────────────────────────────────────────────────────────────────────────────────────────
+SCENE i-taste with imelda
+> [id i_what] [once] Ask Imelda what she looks for
+IMELDA. A cheese that tastes like one place, and tells the truth about it.
+*She holds up a curd.*
+IMELDA. This one is lying. It wants to be a good cheese and it is only a nice one. I like nice. I do not send it to a table.
+(learn tasting_known)
+> [id i_cave] [once] Ask Imelda what a cheese cave is for
+IMELDA. My mother's wright used to say a cave is not a cellar unless something lives in it that you do not pay.
+*She shrugs.*
+IMELDA. He had been in a lot of caves. I never knew what he meant. I think it was a thing about mice.
+(learn cave_rent)
+> [id i_ready] [once] [when taintGone(party) and bearSettled(party)] [unless tasted] Tell Imelda that Quarn is ready for her
+IMELDA. Early. People either have nothing to hide or have a great deal.
+*She stands, and brushes the curd off her coat.*
+IMELDA. I will come to the rindhouse.
+(tasted)

@@ -69,15 +69,20 @@ Module world_services "Lodging, goods and camping" {
     Result "You fetch water, carry up kegs and scrub the long table, and {host} gives you bed and supper.".
   }
   // One whose word is good has a bed on it, in place of working for one (Good for It: OR-11094), and owes the house for
-  // the night until it is settled there; a house still owed gives no second. That it is owed is a fact beside how much,
+  // the night until it is settled there; a house still owed gives no second. A host who is easy (people.kyr's leans)
+  // takes the word of a stranger who has not the coin (OR-13170). That it is owed is a fact beside how much,
   // so that settling is asked of whoever owes and of nobody else.
   Relation owesBed(group, group). Measure owedBed(group, group).
+  // Asked of the company before any bed is: one with four coin has the price of a night in any inn, and one with less is
+  // trusted only where somebody easy lets one.
+  Query bedOnWord(c: group) means companyHolds(c, good_for_it)
+    or (quantity(c, gold) < 4 and at(c, ?p) and at(?h, ?p) and offers(?h, ?bed) and leans(?h, lean_easy)).
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
     Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
-      and companyHolds(actor, good_for_it).
+      and bedOnWord(actor) and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
+      and (companyHolds(actor, good_for_it) or (quantity(actor, gold) < fee(service) and leans(host, lean_easy))).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Assert owesBed(host, actor). Set owedBed(host, actor) to fee(service).
       Retract hungry(actor). Increase nextMeal(actor) by 144.

@@ -332,7 +332,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       stopped for want of a way on
     Status: open (28 Dec): of the 17 lives the blind players had, 16 closed it, in 24 to 107 steps, 63 at the middle,
       and from the town back to the ruin in 5 to 60; one fell in the first ruin. Of seven others begun by hand five
-      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286)
+      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286). Measured each
+      night since (scripts/census/loop.ts, held by ratchets loop.closed, .presses, .homecoming and .nowhere): 16 lives of
+      16, in eight countries, two callings to each, in 23 to 157 presses of the page, 70 at the middle. What is left of
+      the acceptance is the two rows named, and a hundred lives
     When: M22-beta, World
 
   @OR-13281 @P1 @requirement
@@ -342,17 +345,24 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       service and the ruin again are kept as numbers that only fall, so that a blind play is no longer the first to
       say that a town is long. Acceptance: round within 100 presses of setting out
     Status: open (28 Dec): of 17 blind plays 2 went round, at their 117th and 144th commands; 31 commands in 100
-      opened, turned or closed a page or a fold
+      opened, turned or closed a page or a fold. The scripted reader is written and read each night (ratchets
+      loop.read closed, .read presses and .turning): 8 lives of 8 went round, in 60 to 404 presses, 149 at the middle,
+      and 54 presses in 100 did nothing but turn a page
     When: M22-beta, World
 
   @OR-13282 @P1 @requirement
   Scenario: The game knows where the company is in its outing
-    Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (hurt,
-      laden, out of light, done), at home and what is owed there. The page, the lead, the aside and the terminal ask it,
-      and the rules that each found out their own part are deleted as it answers for them (AimNeeds' weary, hurt,
-      hungry and laden, AimCare, AimHurt, DailyNeeds, the lead to a buyer). Acceptance: no other file of
-      src/presentation decides that the company should go home, and there are fewer lines than before
-    Status: open (28 Dec): 47 files of the lead's rules, about 6,800 lines with what they lean on, and none that says it
+    Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (down,
+      hurt, weary, hungry, a level earned, out of light, done), at home and what is owed there, a sale among it: what
+      the company carries sends nobody home. The page, the lead and the aside ask it, and one search finds the row it
+      goes home by. The rules that each found out their own part are deleted as it answers for them (AimNeeds' down,
+      weary, hurt, hungry and grown, AimCare, AimHurt, AimGrown, CompanyBed). DailyNeeds keeps its words and asks the
+      outing for its reason; the routes past a band (WayPast) and who sells a light stay. Hurt begins at half below and
+      ends at three quarters once home; no rest is led to for a scratch before a band; of a healer and a bed, the nearer
+      by presses, else the bed. Acceptance: no other file of src/presentation decides why the company should go home or
+      by which row, held by a small spec, and there are fewer lines than before. In order: the one search, and no more
+      unless it comes out smaller; then the reasons; then what is owed at home (OR-13283)
+    Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go
     When: M22-beta, World
 
   @OR-13283 @P1 @requirement
@@ -363,6 +373,29 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       again within 8 presses, on the page's four countries
     Status: open (28 Dec): about thirty commands in the two blind plays that did it; a sale is a press for each thing, and
       the store's goods stand on nine pages of four
+    When: M22-beta, World
+
+  @OR-13188 @P1 @requirement
+  Scenario: All that was found is sold to whoever here buys, in one press that says how many things and the coin
+    Wanted: nine finds of 91 coin were nine presses of a warrior's homecoming (talirawe, led by the page), and a warrior
+      of pufopude went out again with twelve of 206 unsold. One row sells a buyer everything the company found that they
+      take, as far as their coin goes; never a thing worn or that could be, nor what an aim, a story or somebody else
+      still asks after; and each thing is still sold by itself | loop-home-1229, 28 December
+    Spec: test/small/finds-sold.test.ts
+    In: all that was found, sold at once
+    Test: brings that coin from the buyer, gives them every thing, and says so
+    Status: closed (28 Dec, loop-home-1229): the first row of the buyer's side of Trade; the things and what each brings
+      are said as they are sold
+    When: M22-beta, World
+
+  @OR-13189 @P1 @requirement
+  Scenario: A talk led for what was raised with the company opens on it
+    Wanted: a storekeeper led for the man her counter remembers opened on twelve other things of hers, one a press, and
+      he was on her second page (OR-13283's homecomings read press by press) | loop-home-1229, 28 December
+    Spec: test/small/raised-question.test.ts
+    In: a question raised as the company comes in
+    Test: is what their talk opens on, whatever else there is to ask of them
+    Status: closed (28 Dec, loop-home-1229): led for what was raised, unless somebody asks the company something first
     When: M22-beta, World
 
   @OR-13284 @P1 @requirement
@@ -379,9 +412,27 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   @OR-13285 @P2 @requirement
   Scenario: To leave somebody costs nothing
     Wanted: Whoever has said what they had to say is left by doing anything else on the page, their place's rows shown
-      under their last words; to take leave stays a row only where leaving is itself an answer. Acceptance: no press of
-      a reader's walk only ends a talk
-    Status: open (28 Dec): 38 of 762 commands took leave of somebody, and 44 began a talk
+      under their last words; to take leave stays a row only where leaving is itself an answer. Acceptance: a talk with
+      nothing left in it is over with its last word, and any act that is not theirs is one that ends it
+    Spec: test/small/talk-over.test.ts
+    In: a talk is over
+    Test: with anything done that is not hers, and not with what is refused
+    Status: closed (28 Dec, loop-talk-1229): 38 of 762 commands had taken leave of somebody. The world drops the talk
+      with the act that ended it (TalkOver), so a replay, a terminal and the page agree, and the act says whose talk it
+      was (CampaignEvent.parted). "Take your leave" is a row only where they wait on an answer; elsewhere "Leave it
+      there…" gives the place's rows and does nothing. On 17 blind plays replayed, 96 of 1,211 commands only left
+      somebody before, and 71 of 1,212 after; pages turned within a talk went from 34 to 39, rumours heard from 26 to
+      29, and the aims held at the end stayed 68. The press that is left is OR-13178
+    When: M22-beta, World
+
+  @OR-13178 @P2 @requirement
+  Scenario: A talk with more in it is left without a press that only leaves it
+    Wanted: Split from OR-13285. A company that has had what it came for, and leaves somebody with more to say, presses
+      "Leave it there…" and then what it came to do. The four rows are the talk's own, so the place's rows wait a press
+      away, but for the one way on where the page has a row to spare. The owner's × at the upper right of a talk
+      (OR-9744) takes the row's place and not its press; what would save the press is the place's rows beside the talk.
+      Acceptance: no press of a reader's walk only ends a talk
+    Status: open (28 Dec)
     When: M22-beta, World
 
   @OR-13286 @P1 @defect
@@ -391,7 +442,15 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       Joygate", "Set out for the cave", "To the foot of Lonelyhill"), and stopped at its mouth after 61 steps: "You
       have been everywhere in the cave that you know a way to. What your aim waits on is still to be found." The way
       on is led where there is one; where there is none, the page says what else there is to do and where
-    Status: open (28 Dec)
+    Spec: test/small/cave-by-candle.test.ts
+    In: a cave whose store is dark
+    Test: once seen, leads home for word of it, from within and from outside, and never back in
+    Status: closed (28 Dec, ledout-1229): she stood in three dark rooms with a candle never lit, and the bell was in the
+      first. A dark room of a site is lit by the light to hand before the page says what is left or leads out
+      (AimKindle.first); one stood in unlit is still to be seen, once there is a light (SiteRest.done, CompanyRecall);
+      and a site seen through is said to be so from outside it too, with other work or the way home gold
+      (WaysOfAim.through, AimMeanwhile.nowhere). She now finds the bell at her 18th step, hangs it at her 32nd, carries
+      the shepherd's boy home, and goes on through two more ruins and a hired hand to her 142nd
     When: M22-beta, World
 
   @OR-13287 @P1 @defect
@@ -400,5 +459,77 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       mage of six health, led on to "Attack the old wolf" two rooms in, and a thief of s4, alone by then with the lit
       row still going deeper. What the page leads a company to fight it can expect to win, and where it cannot the page
       leads round, or home for more hands
-    Status: open (28 Dec)
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold back from what is beyond the company
+    Test: leads one alone past nobody beyond them, where a hand is to be had, from beside them as from the door
+    Status: closed (28 Dec, aimsled-1231): three causes. The wolf was "no match", said of the fight Engage begins, and was
+      then fought by rounds, where its gathered spring struck her dead: such a fight is engaged now (OR-13048). The
+      thief, hurt, was led to lie down again by the mud elementals that had broken her first rest: the way home past a
+      band (WayPast.better) had asked nothing of who stood there. No rest is led to beside a danger, by whatever leads
+      to one (CompanyLodging.resting). And told from the door of a hall with a bear in it to ask for a hand, she was led
+      on past the bear from beside it: a room with somebody beyond the company in it opens no more of a site to one
+      alone (Acquaintance.spent). Both lives walked again: the cleric stands after 90 presses, the thief after 100
+    When: M22-beta, World
+
+  @OR-13288 @P1 @requirement
+  Scenario: A life begins in a village of six places and few people
+    Wanted: A new life stands in a small farming village: the green, the gate, the church, the healer's house, the smithy
+      and the wood's edge. Eight people at most live there, two at most stand on a page, and each has at most three
+      things to talk of. Acceptance: a check counts places, people and topics over twenty drawn countries of every
+      terrain, and fails when one is added
+    Status: open (28 Dec): the first town holds 24 to 26 people in about 20 places
+    When: M22-beta, World
+
+  @OR-13289 @P1 @requirement
+  Scenario: The opening comes to its five milestones within their presses
+    Wanted: Counted in presses from the first page in the world, for a reader who turns each new page once and speaks to
+      everybody once: somebody taken on by the 10th, under ground by the 20th, a fight by the 30th, a prize by the
+      50th, a full pack by the 70th. Acceptance: the middle life of each night's reading inside all five
+    Status: open (28 Dec): the reading is written (test/support/milestones.ts). In the first country read, a reader took
+      somebody on at 24, went down at 38, fought at 107 and had a prize at 150; the lit row did so at 18, 6, 22 and 34
+    When: M22-beta, World
+
+  @OR-13290 @P1 @requirement
+  Scenario: The crypt under the village church is the first way down, and opens into the deep
+    Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
+      prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
+      in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
+    Status: open (28 Dec): the deep's doors are among the fallen stones in the woods, five or more places from the green
+    When: M22-beta, World
+
+  @OR-13291 @P1 @requirement
+  Scenario: Each basic calling is for hire in the village as three people, who keep hours
+    Wanted: Warriors, clerics, thieves and mages, three of each with their own reasons, three or four of them about at any
+      hour and each at a place of their own, so that another day or hour finds somebody else. Acceptance: over a drawn
+      day and night each calling is met at least once, and never more than two for hire on a page
+    Status: open (28 Dec): the first town has one of each of eight callings, who stand where they were put
+    When: M22-beta, World
+
+  @OR-13292 @P2 @requirement
+  Scenario: The trader at the gate buys whatever was found
+    Wanted: One buyer at the village gate takes every kind of find, all of it in one press with the count and the coin on the
+      row, or a thing at a time. Acceptance: no find of the crypt is refused at the gate for its kind
+    Status: open (28 Dec): the store buys treasures, the house buys wonders and herbs, and each find is its own press
+    When: M22-beta, World
+
+  @OR-13293 @P1 @requirement
+  Scenario: The country's town is the village's nearest neighbour by road
+    Wanted: What made the first town full stands in the next settlement: its encounters, card table, mapmaker, wonders for
+      sale, the other callings for hire, and the stories placed in a town. The village says where the town is and what
+      it is for. Acceptance: a road joins the two in every drawn country, and nothing of the first town is lost
+    Status: open (28 Dec): the four other settlements are villages and hamlets of 11 to 18 people
+    When: M22-beta, World
+
+  @OR-13294 @P2 @requirement
+  Scenario: A plot of land can be bought in the village, and a house put up on it
+    Wanted: The plot is offered in the village by somebody whose it is, with its price; a house is put up on it by the rules
+      a home of one's own already has. Acceptance: a life buys the plot, builds and sleeps there
+    Status: open (28 Dec): a home can be had by the houses rules, and none is offered near where a life begins
+    When: M22-beta, World
+
+  @OR-13295 @P2 @requirement
+  Scenario: What the origins and stories led to in the first town is found in the village or in the town
+    Wanted: Every origin and installed story that names a person or place of the first town leads to one that is there.
+      Acceptance: each origin begun in five countries, and each story, walks to its first aim
+    Status: open (28 Dec): twelve origins and about 230 specs name places of the first town
     When: M22-beta, World

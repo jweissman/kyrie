@@ -43,14 +43,14 @@ export class KindDefenses {
     const blows = halved.includes('physical') || physical.every(k => halved.includes(k));
     const turned = blows ? undefined : defenses.find(d => d.kind === 'reduction'
       && (d.to ?? ['physical']).some(k => k === 'physical' || physical.includes(k)));
-    const mends = defenses.find(d => d.kind === 'regeneration');
+    const mends = defenses.find(d => d.kind === 'regeneration' || d.kind === 'fastHealing');
     const type = (fighter.variations ?? []).map(id => (Bestiary.variations as Record<string, { type?: string }>)[id]
       ?.type).find(Boolean);
     return { ...type ? { type } : {}, immune, blows, halved: halved.filter(k => k !== 'physical' && !physical.includes(k)),
       worse: Object.entries(fractions).filter(([k, v]) => v < 0 && k !== 'all').map(([k]) => k),
       ...turned?.kind === 'reduction' ? { turned: { amount: turned.amount,
         unless: turned.unless ?? [], ...turned.all ? { all: true as const } : {} } } : {},
-      ...mends?.kind === 'regeneration' ? { mends: { stoppedBy: mends.stoppedBy ?? [] } } : {} };
+      ...mends ? { mends: { stoppedBy: mends.kind === 'regeneration' ? mends.stoppedBy ?? [] : [] } } : {} };
   }
   // A harm's blow: its amount and kind, and whether its kind sets off what it triggers (see Effect's triggers).
   static blow(e: Extract<Effect, { kind: 'damage' | 'drain' }> & { leaveOne?: true },
@@ -124,6 +124,13 @@ export class KindDefenses {
       defenses: [...KindDefenses.of(target), ...this.arrows(target, hit.tags, spell)],
       tags: [type, ...hit.tags ?? [], ...spell ? ['spell', 'magic'] : []],
       ...hit.least ? { least: true } : {}, ...evaluate ? { evaluate } : {} });
+  }
+  // Fast healing applies before the creature acts, even on a lost turn. It cannot raise the dead.
+  static fastHeal(actor: Fighter, context: EffectContext) {
+    if (actor.hp <= 0 || actor.hp >= actor.maxHp) { return; }
+    for (const d of KindDefenses.of(actor)) {
+      if (d.kind === 'fastHealing') { Effects.hp(actor, d.amount, { ...context, actor }, { healing: true }); }
+    }
   }
   // It mends at the end of its turn, unless harm of a kind it cannot mend struck it since the last, which is said
   // (the briefing's "fire stopped regeneration"): a heal of nothing, naming what stopped it.

@@ -391,6 +391,13 @@
       "begins": "{target} takes on an irresistible air.",
       "ends": "The allure of {target} fades."
     },
+    "dark_sighted": {
+      "name": "Darkvision",
+      "description": "You can fight without light. Your companions still need their own light.",
+      "lifetime": "persistent",
+      "modifiers": {"darkvision": true},
+      "source": {"kyr": true}
+    },
     "truesight": {
       "name": "True Sight",
       "description": "See invisible creatures and distinguish a foe from its mirror images.",
@@ -1740,7 +1747,7 @@
     },
     "in_the_dark": {
       "name": "In the dark",
-      "description": "Fighting without a light: striking at sounds, and slow to see a blow coming.",
+      "description": "There is no light here, and whoever cannot see in the dark is slower to strike and to dodge.",
       "lifetime": "encounter",
       "modifiers": {
         "toHit": -2,
@@ -1799,6 +1806,12 @@
         "notes": "Kyr's own energy drain (see LevelDrain): it counts the levels taken; until a restoration lifts it its holder stands that many levels lower, beyond the fight and in a saved game."
       }
     },
+    "venom_sick": {
+      "name": "Sick with venom", "description": "Viper venom saps Constitution for a day.",
+      "lifetime": "persistent", "modifiers": {}, "perAmount": {"attributes": {"constitution": -1}},
+      "stacking": "accrue", "begins": "{target} breaks into a cold sweat.", "ends": "{target}'s breathing steadies.",
+      "source": {"kyr": true, "fidelity": "adapted", "notes": "Viper venom lowers Constitution to a minimum of one. The loss clears together after a day. Maximum health stays fixed."}
+    },
     "numbed": {
       "name": "Numbed",
       "description": "Venom in the blood: stiff and slow in the hands and feet, by as much as it took, for a day.",
@@ -1816,6 +1829,7 @@
       }
     },
     "centipede_venom": {
+      "stacking": "independent",
       "name": "Venom working",
       "description": "A long centipede's venom not done with its work: within a watch it takes more, unless it is shaken off.",
       "lifetime": "persistent",
@@ -1850,6 +1864,7 @@
       }
     },
     "spider_venom": {
+      "stacking": "independent",
       "name": "Venom working",
       "description": "A pit spider's venom not done with its work: within a watch it takes more, unless it is shaken off.",
       "lifetime": "persistent",

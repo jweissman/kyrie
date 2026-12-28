@@ -16,7 +16,7 @@ import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
-import { CompanyMirror } from './company-mirror'; import { Beside } from './beside';
+import { CompanyMirror } from './company-mirror'; import { Beside } from './beside'; import { type Done, HandedOn } from './handed-on';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import type { Everyone } from './campaign-types'; import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
@@ -60,7 +60,7 @@ export class Campaign implements WatchHost {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
       this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);
       this.committed = new CommittedWorld((this.inputs = new SavedDeclarations()).read(saved.module), true);
-      this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
+      this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures, saved.looseItems);
       this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;
       // A save from before demand grounding holds grounded actions; its schemas are in the definition.
@@ -113,7 +113,8 @@ export class Campaign implements WatchHost {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
     const module = JoinedCheck.copied(this.module, arrays(this.module)), current = CampaignCopies.state(this.current);
-    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld(module);
+    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot, this.creatures.loose.snapshot);
+    const committed = new CommittedWorld(module);
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, world), store: creatures });
     Object.assign(copy, {
@@ -201,6 +202,7 @@ export class Campaign implements WatchHost {
     // Its schemas are its module's actions, written once (SavedSchemas: MT-27).
     const save: CampaignSave = { version: 1, actionFormat: 'schemas', module: (this.inputs ??= new SavedDeclarations())
       .of(this.module), ...SavedSchemas.of(this.definition, this.module), state: this.current,
+      ...this.creatures.loose.size ? { looseItems: this.creatures.loose.snapshot } : {},
       creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.record.entries,
       encounter: this.encounter, observations: this.observations, ...JoinOrder.keptOf(this) };
     return live ? save : structuredClone(save);
@@ -390,6 +392,8 @@ export class Campaign implements WatchHost {
     const key = RandomStreams.action(this.installations, action);
     return RandomStreams.command(this.current.luck ?? this.current.seed, domain, key, this.record.ledger);
   }
+  // The dice it would throw were it done next (what it does to the company, read ahead of it: StandingAhead).
+  fieldSeed(action: Operator): string { return this.randomSeed(action, 'field'); }
   // The dice of a life that is not the first in its world (CampaignState.luck).
   fortuned(luck: string): void { this.current.luck = luck; }
   // What an act's draws are keyed by, if it is one of the world as it stands (CommandRecord).
@@ -397,7 +401,7 @@ export class Campaign implements WatchHost {
   // What it brings, added to the command's events.
   private field(action: Operator, combat: CombatEvent[]): CombatEvent[] {
     const made = FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
-      actors: this.live, seed: this.randomSeed(action, 'field'), forced: this.forced });
+      actors: this.live, seed: this.fieldSeed(action), forced: this.forced });
     for (const e of made) { combat.push(e); } return made;
   }
   get tickState() { return { definition: { ...this.definition!, actors: this.live }, creatures: this.creatures,
@@ -422,11 +426,13 @@ export class Campaign implements WatchHost {
   private apply(action: Operator, success: boolean) {
     const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
     const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
-    this.commitPaid(after);
+    this.commitPaid(after, { act: action });
   }
-  // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between.
-  commitPaid(next: World) {
-    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); } this.commit(next);
+  // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between, and the
+  // things it handed on kept as handed on (HandedOn).
+  commitPaid(next: World, done: Done = {}) {
+    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); }
+    this.commit(HandedOn.record(this.world, next, { ...done, player: this.playerActor }));
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
   // What it gave, as an event may tell it.

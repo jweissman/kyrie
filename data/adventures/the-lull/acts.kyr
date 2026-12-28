@@ -10,6 +10,6 @@ Module lull "The Lull" {
   // First the one who keeps the inn, who says what it is like in there, and then the stone. (It had named the two
   // together, and nobody to ask, and led lives were taken in at the inn's door and out again.)
   Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_heard) toward sx_taproom, dorcas "Ask at the Waiting Woman, the inn at Sixways, what the Lull is like. It opens one day in seven.".
-  Objective obj_ask_linger when lullOpen() and cameIn(party) and not workingNamed(corin) and not knows(party, club_rumour) and not clockKicked(corin) toward green, folk "Ask the people of Linger, on the green, about the ribbons on the Tump.".
+  Objective obj_ask_linger when lullOpen() and cameIn(party) until workingNamed(corin) or knows(party, club_rumour) or clockKicked(corin) toward green, folk "Ask the people of Linger, on the green, about the ribbons on the Tump.".
   Objective obj_find_corin when lullOpen() and cameIn(party) and not workingNamed(corin) and (knows(party, club_rumour) or clockKicked(corin)) toward mill_bridge, corin "Ask Corin Lindsell, at the end of the Shift Bridge, about the ones who want a week.".
 }

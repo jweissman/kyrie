@@ -186,8 +186,7 @@ Module theemptyseat "The Empty Seat" {
 
   Milestone heir_named "Named Aled as the king's son" worth 25 when befell(ri_heir_revealed).
   Milestone ninefold_recovered "Recovered the Ninefold Disk" worth 25 when recovered(ninefold_disk).
-  Objective ninefold_survey when guildIssued(party, ninefold_disk) and not recovered(ninefold_disk)
-    and not stale(ninefold_lead)
+  Objective ninefold_survey when guildIssued(party, ninefold_disk) and not stale(ninefold_lead) until recovered(ninefold_disk)
     toward counting_room, ninefold_disk "Find the Ninefold Disk in the Tower of the Scales.".
 
   Rule ferryman_moves when befell(ri_succession_open) and watch(clock) >= succession_started_at(party) + 6

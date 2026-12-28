@@ -3,6 +3,7 @@ import type { Entry, Section, Table } from './model';
 import type { Encyclopedia } from './encyclopedia';
 import type { BookChapter, BookData, BookEntry, BookSection } from '../presentation/books';
 import { BookBattle } from './book-battle';
+import { EncyclopediaTrials } from './encyclopedia-trials';
 import { HandbookHtml } from './render-html';
 import { EncyclopediaWords } from './encyclopedia-words';
 import { EncyclopediaPlates } from './encyclopedia-plates';
@@ -18,13 +19,13 @@ export class EncyclopediaData {
   constructor(private readonly book: Encyclopedia, private readonly origins?: EncyclopediaOrigins) {
     this.where = book.where();
   }
-  data(bouts = false): BookData {
+  data(tried = false): BookData {
     const chapters = this.book.chapters.map(c => this.chapter(c));
-    if (!bouts) { return { chapters }; }
+    if (!tried) { return { chapters }; }
     const trials: Record<string, string> = {};
-    for (const [id, w] of this.where) {
+    for (const id of this.where.keys()) {
       if (!BookBattle.supports(id)) { continue; }
-      const href = 'encyclopedia/' + EncyclopediaWords.leaf(id, w.chapter) + '&trial=1';
+      const href = EncyclopediaTrials.href(id);
       trials['entry:' + HandbookHtml.anchor(id)] = href;
       if (id.startsWith('class:')) { trials[id.replace('class:', 'calling:')] = href; }
       if (id.startsWith('ancestry:')) { trials[id.replace('ancestry:', 'peoples:')] = href; }

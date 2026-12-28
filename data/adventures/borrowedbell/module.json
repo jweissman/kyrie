@@ -2,6 +2,7 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "aims.scene",
     "company.kyr",
     "shard.scene",
     "story.scene"

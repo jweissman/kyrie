@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { TalkWay } from '../../support/talk-way';
 import { TwoExpeditions } from '../../support/two-expeditions';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { HonestPlayer } from '../../support/honest-player';
@@ -41,7 +42,7 @@ describe('World › The town leads out', () => {
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
         const gold = w.rows().find(x => x.aspects.includes('undertaking'));
-        const leave = w.rows().find(x => /^Take your leave/.test(x.label));
+        const leave = w.rows().find(x => TalkWay.leaves(x));
         const next = gold ?? leave;
         if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${w.rows().map(x => x.label).join(' | ')}`); }
         await w.say(next.id, next.label);
@@ -91,9 +92,11 @@ describe('World › The town leads out', () => {
       await w.to('green'); await w.to('wood_edge'); await w.to('wood_ride');
       // Said where it lies, and its way offered under it: the Lull's, and no other of the sixteen off the ride.
       expect(w.said()).toContain('A waymark lies fallen where a track goes off north. ' + mark('the Lull'));
-      // (Once each: a way is among the rows and among the ways on too.)
-      expect([...new Map(w.rows().filter(x => /^To the way to /.test(x.label)).map(x => [x.id, x.aspects]))])
-        .toEqual([['exit:region__way_lull', ['exploration']]]);
+      // (Once each: a way is among the rows and among the ways on too. One somebody on the green had told of as the
+      // company went is known by their word, and is no waymark's: OR-13285.)
+      const told = (id: string) => w.holds('knows', 'party', `hearsay__${/__way_(\w+)$/.exec(id)?.[1]}_told`);
+      const ways = w.rows().filter(x => /^To the way to /.test(x.label) && !told(x.id));
+      expect([...new Map(ways.map(x => [x.id, x.aspects]))]).toEqual([['exit:region__way_lull', ['exploration']]]);
       expect(found()).toEqual(['eelbell', 'lull']);
       expect(w.holds('region__gate_lull_lead_led', 'party')).toBe(false);
       await w.say('exit:region__way_lull', 'To the way to the Lull');

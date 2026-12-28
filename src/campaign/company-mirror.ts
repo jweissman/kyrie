@@ -27,6 +27,17 @@ export class CompanyMirror {
     battle.you = campaign.partyIds[0]; battle.offerTime = true; battle.rights = CompanyCommand.of(campaign);
     return battle;
   }
+  // The books' heroes, who are nobody's company: the four of them the player's to command, by rehearsal's terms; or
+  // watched, both sides on the clock from the first and none of them anyone's (DR-507).
+  static commanded(campaign: Campaign, foe: DreamOpponent, seed: string): Battle {
+    const battle = this.rehearsed(campaign, foe, seed);
+    battle.rights = new Set(campaign.partyIds);
+    return battle;
+  }
+  static watched(campaign: Campaign, foe: DreamOpponent, seed: string): Battle {
+    const { store, sides } = this.sides(campaign, foe);
+    return Battle.encounter(store, sides, { seed, rehearsed: true, activeTime: true, maxTurns: 96 });
+  }
   private static sides(campaign: Campaign, foe?: DreamOpponent) {
     const ours = campaign.partyIds.map(id => campaign.creatureStore.get(id));
     if (!ours.some(c => c.state.hp > 0)) { throw new Error('No one can take the field.'); }

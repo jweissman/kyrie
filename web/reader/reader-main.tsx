@@ -3,6 +3,7 @@ import '../page-boot';
 import { createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';
+import { TrialReader } from './trial-reader';
 import { Identity } from '../../src/presentation/identity';
 import { Look } from './look';
 import { RowWords } from './stage/row-words';
@@ -19,10 +20,12 @@ class ReaderMain {
   static start() {
     const root = document.getElementById('mono');
     if (!root) { return; }
-    // The flight recorder first (OR-9661): what the last session left read, and this one's every request recorded.
+    const query = new URLSearchParams(location.search), trial = TrialReader.asked(query);
+    // The flight recorder first (OR-9661): what the last session left read, and this one's every request recorded; a
+    // trial's in memory alone, the game's own record left as it is.
+    if (trial) { FlightRecorder.storage = undefined; }
     FlightRecorder.begin(); FlightWatch.start();
     // The tab's name is the game's (the build writes it into the page too), or the one the address asks for.
-    const query = new URLSearchParams(location.search);
     // A build walked before it ships fails at the first row that breaks the label's rule (DR-218; RowWords).
     RowWords.strict = query.has('strict');
     document.title = Identity.spoken(Identity.named(query).game);
@@ -33,7 +36,8 @@ class ReaderMain {
     Look.set(query.get('look'));
     // The commitment's sound, an address away while M22 tries it (?sound=1; see Tone).
     Tone.set(query);
-    createRoot(root).render(<ReaderApp ref={ReaderMain.app} query={query} />);
+    const App = trial ? TrialReader : ReaderApp;
+    createRoot(root).render(<App ref={ReaderMain.app} query={query} />);
     // What automation may do besides look (scripts/journey-browser.ts): set out with a given company, open a save,
     // do a command by its id, let a fight go on, and go back from a fight that has ended.
     const app = () => ReaderMain.app.current;

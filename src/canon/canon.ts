@@ -1,3 +1,4 @@
+import { Venoms } from './venoms';
 import { SpellVersions } from './spell-versions';
 import { Subschools } from './subschools';
 import studies from '../../data/catalog/spell-studies.json';
@@ -116,8 +117,10 @@ export class Canon {
   };
   static readonly abilities = SpellVersions.add(Subschools.classified(
     Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities)), Canon.rules);
+  private static readonly venom = Venoms.compile(variations.variations as unknown as Record<string, Overlay>,
+    conditions.conditions);
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
-    { ...conditions.conditions, ...Canon.favours() });
+    { ...conditions.conditions, ...Canon.venom.conditions, ...Canon.favours() });
   // The perks, declared in Mercy (data/rules/perks.mercy), beside the hand-written traits (OR-6090).
   static readonly traits = Canon.merge<Trait>('trait', orsinoTraits.traits, { ...traits.traits, ...PerkForms.traits() });
   // A people's size is a trait its members are born with (small, large: see Sizes), beside its own.
@@ -271,25 +274,27 @@ export class Canon {
     const [base, ...ids] = named.split('/');
     return Object.hasOwn(this.species, base!) && ids.every(v => Object.hasOwn(this.variations, v));
   }
-  static readonly variations = variations.variations as unknown as Record<string, Overlay>;
+  static readonly variations = Canon.venom.variations;
   // A base and its variations as one kind (see creature).
   static vary(base: string, b: Species, ids: string[]): Species {
     const over = ids.map(v => this.variations[v]);
     if (over.some(v => !v)) { throw new Error(`Unknown species ${[base, ...ids].join('/')}`); }
-    const words = over.map(v => v!.word).filter(Boolean).join(' '), name = b.name.toLowerCase();
+    const breed = over.find(v => v?.name)?.name;
+    const words = over.map(v => v!.name ? '' : v!.word).filter(Boolean).join(' '), name = breed ?? b.name;
     const habitats = [...new Set([...b.habitats ?? [], ...over.flatMap(v => v!.habitats ?? [])])];
     const abundance = over.map(v => v!.abundance).find(a => a !== undefined) ?? b.abundance;
     // A variation's temper where its base has none or only slips away (a great rat stands its ground); its type where
     // it makes the kind another (the skeletal are undead).
     const temper = over.map(v => v!.temperament).find(Boolean), type = over.map(v => v!.type).find(Boolean);
     const said = over.map(v => v!.says).join(', and ');
-    return { ...b, ...Canon.stated(b, over as Overlay[]), name: words ? `${words.charAt(0).toUpperCase()}${words.slice(1)} ${name}` : b.name, variantOf: base,
+    const detail = `${said.charAt(0).toUpperCase()}${said.slice(1)}.`;
+    return { ...b, ...Canon.stated(b, over as Overlay[]), name: words ? `${words.charAt(0).toUpperCase()}${words.slice(1)} ${name.toLowerCase()}` : name, variantOf: base,
       variations: [...b.variations ?? [], ...ids], ...habitats.length ? { habitats } : {},
       ...abundance !== undefined ? { abundance } : {},
       ...temper && (!b.temperament || b.temperament === 'wary') ? { temperament: temper } : {},
       ...type ? { type } : {},
-      description: `${b.description} This one is ${said}.`,
-      looks: `${b.looks ?? b.description} ${said.charAt(0).toUpperCase()}${said.slice(1)}.` };
+      description: breed ? detail : `${b.description} This one is ${said}.`,
+      looks: breed ? detail : `${b.looks ?? b.description} ${detail}` };
   }
   // What a variation that is a stat block makes of its base (see Overlay.hitDice): its Hit Dice in place of the base's
   // growth or fixed hit points, its routine and hide, its saves and the bonus its blows are struck at (a fixed stat
@@ -300,7 +305,7 @@ export class Canon {
   }
   private static stated(b: Species, over: Overlay[]): Partial<Species> {
     const said = { hitDice: this.first(over, 'hitDice'), attacks: this.first(over, 'attacks'),
-      strikes: over.find(v => v.attacks)?.strikes,
+      strikes: over.find(v => v.attacks)?.strikes, listedHp: over.find(v => v.hitDice)?.listedHp,
       armor: this.first(over, 'armor'), riders: this.first(over, 'riders'), damage: this.first(over, 'damage'),
       armorBonus: this.first(over, 'armorBonus'), saves: this.first(over, 'saves'),
       attackBonus: this.first(over, 'attackBonus'), actions: this.first(over, 'actions'),
@@ -317,7 +322,7 @@ export class Canon {
     const st = { ...b.statistics! };
     if (said.attacks && !said.strikes) { delete st.strikes; }
     // Hit Dice are the whole of its hit points: no growth, no fixed number beside them.
-    if (said.hitDice) { delete st.growth; delete st.hitPoints; }
+    if (said.hitDice) { delete st.growth; delete st.hitPoints; delete st.listedHp; }
     const stated = Object.fromEntries(Object.entries(said).filter(([, v]) => v !== undefined));
     return { statistics: { ...st, ...stated, ...said.attacks ? { weapon: said.attacks[0]! } : {} },
       ...defenses.length || unresisted.size ? { defenses: [...kept, ...defenses] } : {},

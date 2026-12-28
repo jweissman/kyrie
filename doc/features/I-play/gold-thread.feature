@@ -1169,9 +1169,10 @@ Feature: Aims and the gold thread
       kite's warrior, 28 December
     Spec: test/small/gold-follows-the-job.test.ts
     In: a job taken up
-    Test: leads on, once done, to the one other part of the same job taken on meanwhile, and not to one of two
-    Status: closed (28 Dec, goldstops2-1229): of the parts of a job, those that arose as another ended had been followed,
-      and none held already (Pursuit.meanwhile); where an aim was set aside for it, that is gone back to, as before
+    Test: leads on, once done, to its next step taken on meanwhile, as its author says, and to nothing where none is said
+    Status: closed (28 Dec, goldstops2-1229; why-aims-1229): of the parts of a job, those that arose as another ended had
+      been followed, and none held already. The herbalist's rats are written as the next step of his takings, and his
+      takings of his rats (Objective … after; data/generation/works/renewal.kyrt), where a name had told it (OR-12937)
     When: M22-beta, Game
 
   @OR-13141 @P2 @defect
@@ -1324,6 +1325,18 @@ Feature: Aims and the gold thread
       shut and nothing there opens it, and a gate that only its hour opens is still gone to and waited for
     When: M22-beta, Game
 
+  @OR-13212 @P2 @defect
+  Scenario: An act of the aim's that has failed twice is led again once it is worth another try
+    Wanted: An act that has failed twice is never led again, and the page then says that nothing can be done here, over
+      the act | aims-1229, 28 December (tried on Skelder Moor before OR-13206)
+    Spec: test/small/spent-try.test.ts
+    In: an act of the aim's that has failed twice
+    Test: gives way to other work meanwhile, and is come back to when it is worth another try, the page saying so
+    Status: closed (28 Dec, stories-1231): an act that has failed twice is led again once a night is slept or a day has
+      turned, the company is larger, or its chance is better; until then the page says that it failed and what would
+      make it worth another, and leads to other work, never that nothing can be done here (TriedAgain)
+    When: M22-beta, Game
+
   @OR-13192 @P2 @defect
   Scenario: An aim that waits names nobody it could be moved on by as one to ask along who is no help to it
     Wanted: At Glenwatch's edge the page said that an aim to get past a door under the hill waits, while asking a goat,
@@ -1331,4 +1344,17 @@ Feature: Aims and the gold thread
       the branch as it stood that morning, and not since
     Status: open (28 Dec): acceptance: the held lane's kite warrior, followed past the doors, reads no act on Bramble as
       the aim's (ProcessView.advancedBy)
+
+  @OR-13180 @P1 @defect
+  Scenario: A deed done is said to be done
+    Wanted: s2's warrior hung the fisherman's lamp at the 63rd move and was told only that the aim was over; of the aims
+      of sixteen led lives, eighty moves each, nineteen of eighty-eight ended with neither met nor lapsed said |
+      scripts/census/ends.ts, 28 December
+    Spec: test/small/aim-ended.test.ts
+    In: an aim that denies one thing, and says no more
+    Test: is met by what a rule does in answer to the act, and not by what a rule does at its hour
+    Status: closed (28 Dec, untils-1229): nineteen to none, seventy-nine met and nine lapsed. AimsConcluded reads the one
+      thing denied (KyrObjectives.denied), brought about by the act and not by the hour (ActBrought); aims that deny none or
+      several name their end, but for six of the world's and seventeen of the adventures', which
+      test/small/aims-ended-told counts
     When: M22-beta, Game

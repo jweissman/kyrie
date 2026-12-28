@@ -1,3 +1,4 @@
+import { ItemNames } from 'kyr-lang';
 import type { Choice } from './choice-list';
 import { RowPerson } from './row-person';
 import type { Screen } from './screen-types';
@@ -28,8 +29,7 @@ export class Kindling {
         ?? acts.find(a => a.command && a.does === 'use_item' && a.bound?.includes(i.ownerName));
       // "a torch", "the lantern", but "Garth's spare torch" as it is named, and "your torch" as it is (it had read
       // "light a your torch").
-      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
-        : `a ${i.name.toLowerCase()}`;
+      const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : ItemNames.called(i.name);
       return own?.command ? [{ id: `light:${i.id}`, label: RowPerson.does(screen, { id: i.owner, name: i.ownerName }, `light ${name}`), tone: 'item' as const,
         command: own.command, about: i.description }] : [];
     }).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n), this.castLight(screen))

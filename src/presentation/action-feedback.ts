@@ -440,7 +440,7 @@ export class ActionFeedbackView {
     const shown = ActionFeedbackView.shown(campaign, taught), spoken = ActionFeedbackView.spoken(campaign, event);
     const unsaid = learned.filter(k => !spoken.has(k.id) && !shown.has(k.id));
     const changed = this.changed(campaign, event, { before, after, taught, known: new Set(learned.map(k => k.id)) });
-    const old = new Set(before.choices.map(c => c.id)), now = new Set(after.choices.map(c => c.id));
+    const old = this.standing(event, before), now = new Set(after.choices.map(c => c.id));
     const arose = ActionFeedbackView.aims(before, after, ActionFeedbackView.errands(campaign, before, after));
     const { aims, offered, offeredIds, amended } = arose, taken = this.begun(campaign, before, arose.taken);
     const battleResult = FightFates.ended(event.combat, before, after);
@@ -493,6 +493,10 @@ export class ActionFeedbackView {
       ...AimMet.of(before, after, () => ToldConsequences.units(campaign, event)),
       ...AimMet.given(after, Undertakings.taken(campaign, event.action, arose.arisen)),
       shown: before.observations.map(o => o.text), ...LitPlace.lit(before, after) };
+  }
+  // What could be done before it: to talk again to somebody whose talk it ended (TalkOver) is nothing an act opened.
+  private static standing(event: CampaignEvent, before: PlayerSnapshot): Set<string> {
+    return new Set([...before.choices.map(c => c.id), ...(event.parted ?? []).map(who => `talk_to(${who})`)]);
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {
     const was = before.followed;

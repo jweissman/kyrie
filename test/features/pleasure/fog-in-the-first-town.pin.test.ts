@@ -85,7 +85,7 @@ describe('Pleasure › Fog in the first town, sat at again', () => {
     s = await RunnerFind.act(r, s, /^To Finnan's house/);
     s = await RunnerFind.act(r, s, /^Talk to Morwen Ashlock/);
     expect(said(s)).toContain('You left your cards on my table');
-    s = await RunnerFind.act(r, s, /^Take your leave of Morwen Ashlock/);
+    s = await RunnerFind.act(r, s, /^Leave it there…$/);
     // Cheated at, hand after hand, until she catches it: then never dealt in again.
     for (let hands = 0; hands < 8 && rows(s).some(l => sit.test(l)); hands++) {
       s = await RunnerFind.act(r, s, sit);
@@ -301,7 +301,7 @@ describe('Pleasure › A lead to the waterside', () => {
     // The map had, as the fourth level gives it (OR-11254), and opened: the boats are somewhere to set out for.
     c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('earned', 'party', 'the_map') }]));
     c.refreshProjection();
-    s = await RunnerFind.act(r, s, /^Take your leave/);
+    s = await RunnerFind.act(r, s, /^Leave it there…$/);
     s = await RunnerFind.act(r, s, /^Open the world map/);
     expect(all(s).map(o => o.label)).toContain('Set out for the waterside at Brookfast');
     // Gone to, the boat is lent and rowed out in the evening.

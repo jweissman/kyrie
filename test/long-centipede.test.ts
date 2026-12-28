@@ -1,3 +1,4 @@
+import { Muster } from '../src/muster';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { CreatureFidelity } from '../src/cli/srd-creature-fidelity';
 import { Effects, type EffectContext } from '../src/effects';
 import { Expressions } from '../src/rules/expressions';
 import { Fighting } from '../src/rules/fighting';
-import type { Creature } from '../src/creature';
+import { CreatureSchema, type Creature } from '../src/creature';
 import type { Fighter } from '../src/model';
 
 // The long centipede by the SRD Medium monstrous centipede's numbers (mission-22/srd-proving-cases.md, case 63): a
@@ -42,6 +43,18 @@ const bite = (seed: string): Fighter | undefined => {
   }
   return undefined;
 };
+it('darkvision spares its bearer alone when the company has no light', () => {
+  const party = ['centipede/long', 'beetle/fire', 'bat', 'human'].map(raceId =>
+    c.createCreature(ItemCatalog.canon, raceId.replace('/', '_'), { raceId }));
+  const fight = (dark: string[]) => new Muster(ItemCatalog.canon, party,
+    party.map(k => ({ creatureId: k.id, team: 'fighters' })), { dark }).fighters;
+  const lit = fight([]), dark = fight(party.map(k => k.id));
+  expect(dark.every(f => f.statuses.some(s => s.id === 'in_the_dark'))).toBeTrue();
+  expect(dark.map(f => !!Effects.modifiers(f).darkvision)).toEqual([true, true, true, false]);
+  expect(dark.map((f, i) => Fighting.toHit(Effects.combatant(f)) - Fighting.toHit(Effects.combatant(lit[i]!))))
+    .toEqual([0, 0, 0, -2]);
+});
+
 describe('the long centipede by the SRD\'s numbers', () => {
   it('is the same centipede at every rank: 4, AC 7, a bite of 1d6, saves +2, +2, +0, without Orsino\'s venom', () => {
     const ranks = [1, 2, 5].map(level => sheet(c.createCreature(ItemCatalog.canon, `k${level}`, { raceId: 'centipede/long', level })));
@@ -101,5 +114,123 @@ describe('the long centipede by the SRD\'s numbers', () => {
     expect(row.grades).toEqual({ structural: 'pass', resolution: 'pass', identity: 'proved' });
     expect(row.specials.verdict).toBe('exact');
     expect(CreatureFidelity.row('centipede/great').grades.resolution).toBe('fail');
+  });
+});
+
+describe('venomous breeds', () => {
+  const families = [
+    ['centipede', 'numbed', 'dexterity', [10, 10, 0, 11, 14, 17, 23], [1, 2, 0, 4, 6, 8, 12]],
+    ['spider', 'venom_weak', 'strength', [10, 0, 12, 13, 16, 20, 28], [2, 0, 4, 6, 8, 12, 16]],
+    ['viper', 'venom_sick', 'constitution', [10, 10, 11, 11, 14], [6, 6, 6, 6, 6]]
+  ] as const;
+  const sizes = ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal'];
+  const strike = (id: string, victim: Fighter, seed: string) => {
+    const actor = c.creature(id, 'beast', 'goblins', 1);
+    const ctx = { ...field(victim, seed), actor, fighters: [actor, victim] };
+    AbilityUse.perform(Content.ability('melee')!, victim.id, ctx.expressions!, ctx);
+    return ctx.events;
+  };
+  it('carries each breed’s own venom through the bite and the next watch', () => {
+    for (const [family, status, stat, dcs, maxima] of families) {
+      for (const [i, dc] of dcs.entries()) {
+        if (!dc) { continue; } // The long centipede and pit spider have individual proofs.
+        const breed = sizes[i] + '_' + family, id = (family === 'viper' ? 'snake' : family) + '/' + breed;
+        const row = CreatureFidelity.row(id);
+        const vision = Effects.modifiers(c.creature(id, 'watcher', 'goblins', 1)).darkvision;
+        expect(!!vision, id).toBe(family !== 'viper');
+        expect(CreatureFidelity.faithful(row), id).toBe(true);
+        expect(row.specials.verdict, id).toBe('exact');
+        const victim = bitten(), before = Effects.scores(victim)[stat];
+        for (let attempt = 0; attempt < 40 && !victim.statuses.some(s => s.id === status); attempt++) {
+          const events = strike(id, victim, 'dose-' + attempt);
+          for (const e of events) {
+            if (e.type === 'save' && e.kind === 'poison') { expect(e.difficulty, id).toBe(dc); }
+          }
+        }
+        const loss = victim.statuses.find(s => s.id === status)?.amount;
+        expect(loss, id).toBeGreaterThan(0);
+        expect(loss!, id).toBeLessThanOrEqual(maxima[i]!);
+        expect(Effects.scores(victim)[stat], id).toBe(Math.max(1, before - loss!));
+        const doses = victim.statuses.filter(s => s.id === breed + '_venom').length;
+        expect(doses, id).toBeGreaterThan(0);
+        const restored = JSON.parse(JSON.stringify(victim)) as Fighter, ctx = field(restored, 'after');
+        Effects.advance(restored, 'world-time', ctx);
+        expect(ctx.events.flatMap(e => e.type === 'save' && e.kind === 'poison' ? [e.difficulty] : []), id)
+          .toEqual(Array(doses).fill(dc));
+      }
+    }
+  });
+  it('lets every web spinner entangle prey separately from its bite', () => {
+    for (const size of sizes.filter(s => s !== 'small')) {
+      const actor = c.creature('spider/' + size + '_spider', 'beast', 'goblins', 1);
+      const victim = { ...bitten(), dexterity: 1 };
+      expect(actor.abilities).toContain('ensnare');
+      for (let i = 0; i < 8 && !victim.statuses.length; i++) {
+        const ctx = { ...field(victim, 'web-' + i), actor, fighters: [actor, victim] };
+        AbilityUse.perform(Content.ability('ensnare')!, victim.id, ctx.expressions!, ctx);
+      }
+      expect(victim.statuses.map(s => s.id)).toEqual(['entangled']);
+    }
+  });
+  it('saves independent doses, permits cleansing before onset and heals the injury separately', () => {
+    const hero = c.createCreature(ItemCatalog.canon, 'patient', { classId: 'warrior', raceId: 'human' });
+    const dose = { id: 'medium_viper_venom', remaining: 1, clock: 'world-time' as const };
+    hero.state.conditions = [dose, { ...dose }, { ...dose, id: 'venom_sick', amount: 2, remaining: 144 }];
+    CreatureSchema.validate(hero, ItemCatalog.canon);
+    const victim = CombatProjection.fighter(ItemCatalog.canon, hero, 'fighters');
+    hero.state.conditions.push({ ...dose, id: 'venom_sick' });
+    expect(() => CreatureSchema.validate(hero, ItemCatalog.canon)).toThrow('Invalid creature conditions');
+    const ctx = { ...field(victim, 'cure'), actor: victim };
+    const cure = (id: string) => Effects.apply(Canon.abilities[id]!.effects!.find(e => e.kind === 'remove')!,
+      victim, 0, ctx);
+    cure('cleanse');
+    Effects.advance(victim, 'world-time', ctx);
+    expect(ctx.events.some(e => e.type === 'save')).toBe(false);
+    expect(victim.statuses.map(s => s.id)).toEqual(['venom_sick']);
+    cure('heal');
+    expect(victim.statuses).toEqual([]);
+  });
+  it('blocks a penetrating bite and its delayed venom through the dretch’s own poison immunity', () => {
+    const victim = c.creature('fiend/dretch', 'dretch', 'fighters', 1);
+    victim.hp = victim.maxHp = 500;
+    let wound = false;
+    for (let i = 0; i < 80 && !wound; i++) {
+      const events = strike('snake/huge_viper', victim, 'fang-' + i);
+      wound = events.some(e => e.type === 'damage' && e.amount > 0);
+      if (wound) {
+        expect(events).toContainEqual(expect.objectContaining({ type: 'save', kind: 'poison', immune: true }));
+      }
+    }
+    expect(wound).toBe(true);
+    expect(victim.statuses.some(s => s.id === 'venom_sick' || s.id === 'huge_viper_venom')).toBe(false);
+  });
+  it('lowers a fixed creature’s Fortitude until its Constitution recovers', () => {
+    const victim = c.creature('owlbear/fell', 'bear', 'fighters', 17);
+    const fortitude = () => Fighting.statMod(Effects.scores(victim).constitution)
+      + victim.level + Effects.saveModifier(victim, 'fortitude');
+    expect(fortitude()).toBe(9);
+    victim.statuses.push({ id: 'venom_sick', amount: 4, remaining: 1, clock: 'world-time' });
+    expect(fortitude()).toBe(7);
+    Effects.advance(victim, 'world-time', field(victim, 'recover'));
+    expect(fortitude()).toBe(9);
+  });
+  it('keeps two doses independent and blocks both stages on an immune or unwounded target', () => {
+    for (const shield of ['none', 'immune', 'guard']) {
+      const victim = bitten();
+      if (shield === 'immune') { victim.equipment.modifiers.immune = ['poison']; }
+      if (shield === 'guard') { victim.equipment.modifiers.damageReduction = 100; }
+      let hits = 0;
+      for (let i = 0; hits < 2 && i < 40; i++) {
+        const events = strike('snake/medium_viper', victim, 'ward-' + i);
+        if (events.some(e => e.type === 'attack' && e.success)) { hits++; }
+      }
+      expect(hits).toBe(2);
+      const count = shield === 'none' ? 2 : 0;
+      expect(victim.statuses.filter(s => s.id === 'medium_viper_venom'), shield).toHaveLength(count);
+      const ctx = field(victim, 'later');
+      Effects.advance(victim, 'world-time', ctx);
+      expect(ctx.events.filter(e => e.type === 'save' && e.kind === 'poison')).toHaveLength(count);
+      if (!count) { expect(victim.statuses.some(s => s.id === 'venom_sick')).toBe(false); }
+    }
   });
 });

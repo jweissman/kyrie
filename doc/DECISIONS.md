@@ -2946,7 +2946,7 @@ Source: asks/2026-12-27-gate.md. Adds to: DR-491. Capability: I-play/spellcastin
 
 A spell may change a situation outside a fight. Offer the concrete change among the company's intentions. The same change can follow an adjudicated trial through the play session, with the authority of each route kept separate. The encyclopedia can put its creatures, peoples and callings to the test in isolated automatic fights.
 
-(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. The one the player fights is OR-12920.)
+(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. Since 28 December it is watched on the fight's own page, and may be fought there (DR-507, OR-12920).)
 
 Source: asks/2026-12-27-world-magic.md. Adds to: DR-472, DR-482. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
 
@@ -3079,6 +3079,35 @@ Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-p
 I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047, OR-13093, OR-13094,
 OR-13095, OR-13097.
 
+### DR-504 · A disposition is read from who somebody is, and is what an act before them is answered by · 2026-12-28 · active
+
+"It would be nice if people had a disposition in addition to a temperament, and a specific idea about you that depended
+on your actions. If I break something in front of you, it could be intimidating, or make you annoyed at me." The
+builder's calls, each of which can be taken back:
+
+- **Five, and never declared** (people.kyr's `leans`). Stern: proud or grim, or able to face people down. Curious: one
+  who knows lore, locks or a stage. Easy: cheerful or jovial. Timid: compassionate. Greedy: whoever is left. An author
+  writes a manner and a calling, as before.
+- **The idea stays the act** (DR-485). Nothing new is kept of anybody but whose thing was asked for back, and who has
+  refused to come along. No page names a disposition.
+- **One thing broken, four answers.** Laughed off, once; put on the price of everything; a bed or a coin off, out of
+  fear; the door shut. Paying for the damage ends the second and the last.
+- **A stranger with no coin** has a bed on their word from an easy host, and from nobody else.
+- **A thing taken from whoever keeps an inn, a shop or a shrine** makes an enemy of one who is stern alone. The timid
+  let it go; the rest will have it back, or its worth. Handed back, it settles the taking and not the box it was in.
+- **Who comes along.** Somebody for hire who is stern or timid will not, until it is put right with whose it was. One
+  who is easy or curious, or who saw robbers put down, comes for nothing.
+- **Word goes round a deep.** Folk whose stronger neighbour the company felled lay down their arms, unless they are
+  stern; whoever has moved in since has heard nothing.
+- **A town's three keepers have three manners, by the country's draw** (OR-12683), so that no two first towns answer
+  alike.
+
+Trade-off: breaking a box before a timid priest pays, in a bed for the night, and a first deep whose captain is felled
+first has one fight fewer.
+Source: asks/2026-12-27-simple-title-and-a-world-that-answers.md, under DR-359. Adds to: DR-485. Capability:
+III-simulation/temperament.feature, III-simulation/witnesses.feature, IV-experience/voices.feature. Rows: OR-12575,
+OR-12682, OR-12683, OR-13170, OR-13171, OR-13172, OR-13173, OR-13174.
+
 ### DR-505 · The gains are made to hold across a whole interaction, and one slot of five is the language's · 2026-12-28 · active
 
 From a review the owner passed on "if it helps with sequencing". The batch in hand lands first, since its last branch is
@@ -3143,7 +3172,9 @@ of its 1,849 ms went to laying out all 732 entries, and one spell opened alone l
   browser's own find and a printing reach it. The same page loads in 320 ms, one spell in 221 (it was 1,692), and the
   creatures in 279 (OR-12418). No script draws rows as the reader scrolls.
 - **A trial is a fight on the fight's own page,** played by the one engine, which can be paused, stepped and begun again;
-  no second page of a fight is kept for the books (OR-12920).
+  no second page of a fight is kept for the books (OR-12920). It is the game's page opened at that fight, with a worker of
+  its own: played in the game's own worker, a trial would have met the game under way there, which holds its installation
+  through its waits. So a trial over a game is a second engine beside it, about 300 MB while it is open.
 - **What is left of the weight is gone through once** (OR-12419): the marks written out at every entry, the cards' words
   sent with every page, and the 7.2 MB sent for a trial.
 
@@ -3192,6 +3223,174 @@ begun for beta, and the page of a town changes under every walk that is pinned t
 Source: asks/2026-12-28-the-loop-is-the-goal.md. Adds to: DR-032, DR-136, DR-267, DR-428, DR-429. Amends: DR-374, DR-506.
 Capability: II-world/expedition-economy.feature. Rows: OR-13280, OR-13281, OR-13282, OR-13283, OR-13284, OR-13285,
 OR-13286, OR-13287, OR-9867.
+
+### DR-509 · Each hand a thing goes through is kept as it is done, and word of it goes as any other word does · 2026-12-28 · active
+
+The reviews of 28 December ask that another story, written apart, be able to ask who handed a thing on, to whom and
+why, after a save. The builder's calls, each of which can be taken back:
+
+- **The engine writes it, and no author does** (dominion.kyr's `handedOn`: who had it, who has it now, the thing, the
+  handing). It is read as each act or rule becomes the world, so that two hands within one command are both kept. The
+  receipts of DR-115 were looked at first and are not it: a receipt says that an act was done, once.
+- **A handing has a name of its own**: the act or rule that did it, and its number. It is that name which is heard of
+  (`heardOf`, as a rumour is), so that the ways word already goes (`passesTo`, `overhears`) carry it with no new rule, and
+  somebody who saw the first hand knows nothing of the second.
+- **The reason is the story's to say** (`handedFor`), in a fact another's person can repeat. Nothing guesses at it.
+- **People speak of a thing by the last hand they heard of** (`saidToHave`), and may be out of date.
+- **Nothing is written of the company's hearing it**: the player has read it.
+
+Trade-off: a thing given on a busy green writes one fact for each who was by, fifteen of them in Porthalen. And a thing
+given out of a talk, which nobody was said to keep, still leaves no record (OR-13176).
+Source: asks/2026-12-28-arch-review-nine-steps.md, asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-115,
+DR-408, DR-506. Capability: VI-platform/layers.feature, III-simulation/witnesses.feature. Rows: OR-11005, OR-13176,
+OR-13177.
+
+### DR-510 · A life begins in a village, and the opening is held to a count of presses · 2026-12-28 · active
+
+The owner: "What if what we have now as the "First Town" is really a _second_ town somewhere in the hex, and the first
+place you land is much simpler -- a tiny farming village"; "keep the top-level set of actions pretty spare"; "10 clicks
+to a recruitment, 20 clicks to a dungeon, 30 clicks to combat, 50 clicks to a major reward/incentive to keep exploring,
+70 clicks to carrying-capacity limits".
+
+What was found the same day:
+
+- **The first town had been asked for as "almost absurdly small"** (25 November, DR-032) and was built so. It has since
+  grown to 24 to 26 people in about 20 places, one encounter, hire and story at a time, because nothing counted them.
+- **The lit row is inside the budget, a reader is not.** Of the 17 blind lives, the 11 that went down did so at their
+  35th command at the middle, and the 12 that fought at their 57th.
+
+What is ruled:
+
+- **A life begins in a village:** six places, eight people living there at most, two at most on a page, three things
+  each to talk of (who would come along, what is worth going to see, what is bought and sold). A trader at the gate
+  buys whatever was found.
+- **The way down is under the church.** Its crypt opens into the deep that lies under the woods, whose stair among the
+  stones stays as a second way in.
+- **The basic callings,** warrior, cleric, thief and mage, are each there as three different people, who keep hours and
+  are found in different places at different times. Every other calling is for hire in the town.
+- **Today's first town is the second,** the nearest settlement by road, and keeps everything that made it full.
+- **The five counts are a budget,** read each night for whoever takes the lit row and for a reader who looks about, and
+  kept as ratchets. So are the village's places, people and topics: one more fails the check.
+- **What a world draws** is the village's dress, people, hours, crypt and prize; never how many places or topics.
+- **No opening is made a corridor.** The fixed openings stay the perks and origins they are.
+
+Trade-off: about 230 specs name places of the first town, and each is moved, re-pointed or deleted as its place goes.
+What the origins and stories lead to in the first town has to be found again in one or the other. The big town's own
+page waits until the village's is right.
+
+Source: asks/2026-12-28-a-village-first.md. Design: architecture/mission-22/beta/village.md. Amends: DR-032, DR-487
+(which had one of each calling in the first town), DR-508 (OR-13284 is the village's page first). Adds to: DR-039,
+DR-267. Capability: II-world/expedition-economy.feature. Rows: OR-13288, OR-13289, OR-13290, OR-13291, OR-13292,
+OR-13293, OR-13294, OR-13295.
+
+### DR-511 · Gear that earns, the company drawn close, anyone won over, cycles by terrain, and more that is possible than is offered · 2026-12-28 · active
+
+"Much more should be _possible_ and modelable", of six things the owner asked to have looked into, in no order.
+
+What was found the same day:
+
+- **The company already stands together** in a fight, backstage and over a sheet, shoulders overlapping (DR-487). The
+  panel beside play still gives each a row of their own (OR-12534).
+- **Charm Person is an act of a fight alone,** which turns a foe for as long as it lasts. Nothing in talk reads it, and
+  nobody without a hire written for them can be asked along.
+- **A ruling may already make somebody willing** ("you can recruit …"); what they are worth once they come, and how
+  far a ruling reaches beside that, has been tried by nobody.
+- **Fishing is one written scene** by the water, once; a hook and a net are for sale, and do nothing there.
+
+The lead's calls, which can be taken back:
+
+- **None goes before the opening** (DR-510). The panel's company is the one small enough for beta. The others are
+  gamma's, each begun by a look at what is there, and the fishing pole is the first slice of gear that earns.
+- **Possible is not offered.** An act that helps nobody is legal, has its consequence, and is found by typing it, by
+  the lens of the thing it is done to, or by a ruling. It takes no row of a page and no gold (DR-267, DR-369).
+- **What rulings reach for is counted,** and what is reached for often becomes an act of the engine's. That is how the
+  possible grows, and the tests of a ruling's power are the list it grows from.
+
+Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
+OR-13301.
+
+### DR-512 · Trace shared SRD gaps through play · 2026-12-28 · active
+
+Compare monster, item, spell and ability coverage and identify shared engine work.
+Keep source mappings separate from measured resolution and focused play proofs.
+Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
+
+### DR-513 · Follow each creature into play · 2026-12-28 · active
+
+Aim beyond 300 mapped monsters. Track the form actually encountered, the rules it demonstrates
+and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
+Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-512. Capability: II-world/creatures.feature.
+
+### DR-514 · Prove the shared SRD rules · 2026-12-28 · active
+
+Advance spell sources, lasting objects and places, creature identity, monster combat and perception
+through small playable fixes and tests of the remaining risks.
+Source: asks/2026-12-28-engine-path.md. Adds to: DR-513. Capability: I-play/spellcasting.feature.
+
+### DR-515 · Carry shared rules into the catalog · 2026-12-28 · active
+
+As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-514. Capability: I-play/spellcasting.feature.
+
+### DR-516 · Continue the SRD critical path · 2026-12-28 · active
+
+Prove shared casting rules with creatures that can use their powers in play.
+Source: asks/2026-12-28-innate-spells.md. Adds to: DR-515. Capability: II-world/creatures.feature.
+
+### DR-517 · Sweep the catalog for shared rules · 2026-12-28 · active
+
+Look for small rules changes that bring several remaining creatures into play together.
+Source: asks/2026-12-28-fast-healing.md. Adds to: DR-516. Capability: II-world/creatures.feature.
+
+### DR-518 · Refresh the SRD branch regularly · 2026-12-28 · active
+
+Rebase the SRD worktree onto current main between batches and verify the combined changes.
+Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-517.
+
+### DR-519 · Review the SRD work against play · 2026-12-28 · active
+
+Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
+Source: asks/2026-12-28-srd-review.md. Adds to: DR-517. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+
+### DR-520 · Follow SRD content into encounters and trade · 2026-12-28 · active
+
+Review items, spells, creatures and encounter tables together. Prioritise shared gaps in play and repair them.
+Source: asks/2026-12-28-srd-content.md. Adds to: DR-519. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+Make both wonders work. Source: asks/2026-12-28-srd-wonders.md.
+Use the owner’s rule for Spell Turning and keep the older effects on the Ring of Reprisal.
+Source: asks/2026-12-28-srd-turning.md.
+Review and push the repaired branch. Source: asks/2026-12-28-srd-branch.md.
+
+### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
+
+"It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the
+nightly." On the day it was said, main had stood still for twelve hours; a batch waited for 23 jobs of CI and up to nine
+of the nightly's, each branch's run was cancelled three or four times over, and a push to main took 15 jobs, eight
+minutes from end to end and some fifty of a runner's.
+
+- **A landing waits for its own gate and the push's check, and for nothing else.** The gate is what it was, on the
+  machine: check:fast and test:small on the tree as it will stand on main.
+- **The push's check is three jobs of about a minute:** lint and types with the ultrafast specs; the small worlds within
+  their budget, the cheapest first; the page booted. A builder may ask for those three on a branch in place of a
+  heavy slot here (`gh workflow run ci.yml --ref <branch>`), and for no more. What cannot be done in that is the night's.
+- **The whole suite is run every night on main,** with the language's corpus, the images, the player contracts and every
+  small world. A red night is a red main, mended first thing: the price is a red found the next morning and not before
+  the landing, among a day's landings.
+- **The nightly is last night's run and no other.** What a person asks for, of any branch, is On demand's
+  (on-demand.yml), one lane or several by name, the suite among them.
+- **A branch starts no run by itself,** and a builder asks for the push's three jobs at most: one lane, On demand, where a
+  change is of a kind the gate cannot see, and the lead says so.
+- **A spec too dear to keep as it is** is made cheaper, put lower or retired, the dearest first (OR-13306); one that
+  flakes goes to the quarantine the day it does.
+
+Supersedes, in part: the full-lane run a branch had to pass before a change of rules, data or pages could land (AGENTS.md,
+Landing), DR-412's lanes where they differ, and "branch nightlies are the lead's" (21 December).
+
+Two calls of the same message: a toast says what came to the company as a sentence with a verb ("You find 10 gold"),
+never as a sum with a sign; and creation asks man, woman or other on a page of three large cards and little else, its
+sky behind every painted page.
+
+Source: asks/2026-12-28-the-push-in-a-minute.md. Adds to: DR-412, DR-320, DR-047. Rows: OR-13302 to OR-13306.
 
 ### DR-522 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
 
@@ -3295,22 +3494,6 @@ begun by New Game; the fire kept as the title's resting state.
 Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-047, DR-234, DR-522. Capability:
 IV-experience/title.feature. Rows: OR-13318, OR-535.
 
-## Done
-
-Met and closed; kept as one line each for the record.
-
-- DR-063 · §1 active: the immediate repairs · 2026-12-02: The title's ways in; the menu's rhythm; the sky instrument; the class page; the fight's portraits. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › §1 (grammar of the interface, 2 December).
-- DR-071 · A scene's "There is treasure here" rolls loot through Deem · 2026-12-03: Deem generators run from world Kyr through a `make`/`create` statement and from Script Kyr: a line such as "There is treasure here" triggers loot generation through a template. Source: asks/2026-12-03-scene-treasure.md (archived: docs-decisions-2026-12-28).
-- DR-074 · One instruments slot: performance where the player waits; the held list · 2026-12-03: The fight's forecast prepared before the fight, then the first way, then the drawn world. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › Active (3 December).
-- DR-081 · The turn from cutting edges to semantic identity · 2026-12-04: Next in the instruments slot, the Action and Topic binding slice (stable identity, exact spans, no reparsing); then `Action once` and `done(<action>)` with durable receipts. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › The instruments slot's next item (the lead, 4 December).
-- DR-100 · The mission folders folded under mission-22/ · 2026-12-06: Fold mission-22-beta and mission-22-gamma into mission-22/beta and mission-22/gamma. Source: asks/2026-12-06-mission-folders.md (archived: docs-decisions-2026-12-28).
-- DR-108 · The start broken down, with staged targets and a prepared snapshot · 2026-12-06: Show the start's breakdown beside its headline figure (5.4 s against 1 s), with staged targets: an acknowledgement under 100 ms and the first question under 500 ms. Source: asks/2026-12-06-start-time.md (archived: docs-decisions-2026-12-28).
-- DR-109 · The terminal keeps the colour grammar · 2026-12-06: Remove the terminal's little left arrow wherever there is colour ("2x more usable to me"). Source: asks/2026-12-06-terminal-arrow.md (archived: docs-decisions-2026-12-28).
-- DR-112 · Westernesse Radio: a cold run desk-checked in three versions · 2026-12-06: Desk-check the literary substance of a real cold run in three versions: the full transcript, dialogue only, and a dramatic script (no invented dialogue, any narrator marked). Source: asks/2026-12-06-westernesse-radio.md (archived: docs-decisions-2026-12-28).
-- DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
-- DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
-- DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
-
 ### DR-525 · The star passage: New Game lets the fire go into a sky, and the sign is made of its sparks · 2026-12-28 · active
 
 The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-524 and
@@ -3412,3 +3595,18 @@ Calls that can be taken back: a second door and not a class handed to the first,
 visible in the source and countable; the engine's choice kept as a button of its own, since it is the row's, in
 both its looks. No look changed in this: every page draws the markup it drew.
 
+## Done
+
+Met and closed; kept as one line each for the record.
+
+- DR-063 · §1 active: the immediate repairs · 2026-12-02: The title's ways in; the menu's rhythm; the sky instrument; the class page; the fight's portraits. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › §1 (grammar of the interface, 2 December).
+- DR-071 · A scene's "There is treasure here" rolls loot through Deem · 2026-12-03: Deem generators run from world Kyr through a `make`/`create` statement and from Script Kyr: a line such as "There is treasure here" triggers loot generation through a template. Source: asks/2026-12-03-scene-treasure.md (archived: docs-decisions-2026-12-28).
+- DR-074 · One instruments slot: performance where the player waits; the held list · 2026-12-03: The fight's forecast prepared before the fight, then the first way, then the drawn world. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › Active (3 December).
+- DR-081 · The turn from cutting edges to semantic identity · 2026-12-04: Next in the instruments slot, the Action and Topic binding slice (stable identity, exact spans, no reparsing); then `Action once` and `done(<action>)` with durable receipts. Source: doc/design/DIRECTION.md (archived: docs-decisions-2026-12-28) › The instruments slot's next item (the lead, 4 December).
+- DR-100 · The mission folders folded under mission-22/ · 2026-12-06: Fold mission-22-beta and mission-22-gamma into mission-22/beta and mission-22/gamma. Source: asks/2026-12-06-mission-folders.md (archived: docs-decisions-2026-12-28).
+- DR-108 · The start broken down, with staged targets and a prepared snapshot · 2026-12-06: Show the start's breakdown beside its headline figure (5.4 s against 1 s), with staged targets: an acknowledgement under 100 ms and the first question under 500 ms. Source: asks/2026-12-06-start-time.md (archived: docs-decisions-2026-12-28).
+- DR-109 · The terminal keeps the colour grammar · 2026-12-06: Remove the terminal's little left arrow wherever there is colour ("2x more usable to me"). Source: asks/2026-12-06-terminal-arrow.md (archived: docs-decisions-2026-12-28).
+- DR-112 · Westernesse Radio: a cold run desk-checked in three versions · 2026-12-06: Desk-check the literary substance of a real cold run in three versions: the full transcript, dialogue only, and a dramatic script (no invented dialogue, any narrator marked). Source: asks/2026-12-06-westernesse-radio.md (archived: docs-decisions-2026-12-28).
+- DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
+- DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
+- DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.

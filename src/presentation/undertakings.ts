@@ -281,15 +281,13 @@ export class Undertakings {
   // its going, where that is the errand's or the player chose the one gone; an aim heard of is never followed for them.
   // The story an aim is part of: the installation it was written in.
   static story(id: string): string { return id.replace(/__.*$/, ''); }
-  // Whether one aim is the next part of another: their ids alike but for the last word (…_rats_job_aim, …_job_run).
-  static part(id: string, of: string): boolean {
-    const a = id.split('_'), b = of.split('_');
-    return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
-  }
   // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
   // heard of.
   static taken(campaign: CampaignView, by: string, arisen: readonly { id: string }[]): Set<string> {
-    if (!arisen.length || !campaign.operator(by)?.topic) { return new Set(); }
+    return arisen.length && campaign.operator(by)?.topic ? this.agreed(campaign, arisen) : new Set();
+  }
+  // The same of a word known to be one (Pursuit.after's asked), once the command is done and its acts are let go of.
+  static agreed(campaign: CampaignView, arisen: readonly { id: string }[]): Set<string> {
     const aims = this.held(campaign).filter(o => arisen.some(a => a.id === o.id));
     const heard = new Set(Processes.heard(campaign, aims, campaign.playerActor ?? '').map(o => o.id));
     return new Set(aims.map(o => o.id).filter(id => !heard.has(id)));

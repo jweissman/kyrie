@@ -1,3 +1,6 @@
+import { Summoning } from '../src/summoning';
+import { ShakingOff } from '../src/rules/shaking-off';
+import { StrikeMagic } from '../src/rules/strike-magic';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { CombatProjection } from '../src/combat-projection';
@@ -34,6 +37,19 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     expect(ranks[0]).toMatchObject({ hp: 52, armour: 6, blows: ['1d6', '1d6', '1d8'], saves: [9, 5, 2] });
     expect(ranks[0]!.abilities.filter(a => ['maul', 'charge', 'enrage', 'poison_bite', 'stomp'].includes(a)))
       .toEqual([]);
+  });
+  it('defends a grapple with the same Hit Dice at every rank and counts a strength perk', () => {
+    const caster = content.character('warrior', 'hero', 'fighters');
+    const defense = (foe: typeof caster) => {
+      const context: EffectContext = { actor: caster, fighters: [caster, foe], turn: 1, events: [], content,
+        abilities: [], retreat: false, location: null, expressions: new Expressions('hold') };
+      StrikeMagic.contest({ caster, foe, context }, 14, 'grapple');
+      return context.events.find(e => e.type === 'check')!.difficulty;
+    };
+    const bear = (level: number) => content.creature('owlbear/fell', 'bear', 'goblins', level);
+    expect(defense(bear(1))).toBe(defense(bear(9)));
+    const rival = { ...content.character('warrior', 'rival', 'goblins'), strength: 15, traits: [] };
+    expect(defense({ ...rival, traits: ['ox_shouldered'] })).toBe(defense(rival) + 1);
   });
   it('strikes SRD AC 15 three times in four at any rank, by the roll and its forecast alike', () => {
     for (const level of [1, 2, 5]) {
@@ -118,7 +134,18 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
         if (check?.type === 'check') {
           expect(check.modifier).toBe(modifier);
           outcomes.add(check.success ? 'held' : 'escaped');
-          expect(ctx.fighters[1]!.statuses.some(s => s.id === status)).toBe(check.success);
+          const victim = ctx.fighters[1]!;
+          expect(victim.statuses.some(s => s.id === status)).toBe(check.success);
+          if (check.success && skill === 'grapple') {
+            const other = content.character('warrior', 'other', 'fighters');
+            other.statuses.push({ id: status, by: actor.id, remaining: 1 });
+            ctx.fighters.push(other);
+            Effects.damage(actor, { type: 'true', amount: 999 }, { ...ctx, actor: other });
+            expect(actor.hp).toBe(0);
+            expect(victim.statuses.some(s => s.id === status)).toBeFalse();
+            expect(other.statuses.some(s => s.id === status)).toBeTrue();
+            expect(ctx.events).toContainEqual(expect.objectContaining({ type: 'expire', target: victim.id, detail: status }));
+          }
         } else { outcomes.add('miss'); }
       }
       expect(outcomes.size, kind).toBe(3);
@@ -141,5 +168,38 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     expect(CreatureFidelity.row('owlbear/fell', actor).specials.verdict).toBe('differs');
     // Orsino's owlbear, the hive's and the circus's, keeps its own body until those placements are fought.
     expect(CreatureFidelity.row('owlbear').grades.resolution).toBe('fail');
+  });
+});
+
+describe('a departing grappler', () => {
+  it('releases only its own physical holds on flight, expiry, dismissal or replacement', () => {
+    for (const way of ['flight', 'expiry', 'dismissal', 'replacement']) {
+      const owner = content.character('mage', 'owner', 'goblins');
+      const bear = content.creature('owlbear/fell', 'bear', 'goblins');
+      const victim = content.character('warrior', 'victim', 'fighters');
+      const ctx: EffectContext = { fighters: [owner, bear, victim], turn: 1, events: [], content,
+        abilities: [], retreat: false, location: null };
+      victim.statuses.push({ id: 'held_fast', by: bear.id, remaining: 2, grapple: true },
+        { id: 'held_fast', by: owner.id, remaining: 1, grapple: true },
+        { id: 'held_fast', by: bear.id, remaining: 1 });
+      if (way === 'flight') { ShakingOff.depart(bear, ctx); }
+      else {
+        bear.summoner = owner.id;
+        bear.summonedRounds = 0;
+        if (way === 'expiry') { Summoning.tick(ctx); }
+        if (way === 'dismissal') { Summoning.dismiss(bear, ctx); }
+        if (way === 'replacement') {
+          for (let i = 0; i < Summoning.limit(owner); i++) {
+            ctx.fighters.push({ ...bear, id: 'new' + i });
+          }
+          Summoning.trim(owner, ctx);
+        }
+      }
+      expect(ctx.fighters.includes(bear), way).toBe(false);
+      expect(ShakingOff.depart(bear, ctx)).toBe(false);
+      expect(ctx.fighters).toContain(victim);
+      expect(victim.statuses).toEqual([{ id: 'held_fast', by: owner.id, remaining: 1, grapple: true },
+        { id: 'held_fast', by: bear.id, remaining: 1 }]);
+    }
   });
 });

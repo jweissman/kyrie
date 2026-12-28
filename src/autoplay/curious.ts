@@ -40,6 +40,7 @@ export class Curious {
   static readonly refusing = /^(attack|engage|ambush|assail|drop|set_down|prepare|unequip|equip|douse|steal|threaten)/;
   private readonly talked = new Map<string, number>();
   private readonly spent = new Map<string, number>();
+  private with: string | undefined;
   private readonly been = new Map<string, number>();
   private roamed = -1;
   private seeking = 0;
@@ -142,11 +143,15 @@ export class Curious {
     const op = this.op(c);
     return !op || op.speaker !== undefined || !op.id.includes('__') || op.id.startsWith(within);
   }
-  // In talk: the next thing not yet asked, else leave.
+  // In talk: the next thing not yet asked, else leave. A talk over with the last of it (OR-13285) is spent as one left.
   private converse(all: Offered[]): Offered | undefined {
     const leave = all.find(c => c.command.startsWith('take_leave('));
-    if (!leave) { return undefined; }
+    if (!leave) {
+      if (this.with) { this.spent.set(`talk_to(${this.with})`, this.known); this.with = undefined; }
+      return undefined;
+    }
     const who = leave.command.slice('take_leave('.length, -1);
+    this.with = who;
     const topics = all.filter(c => this.op(c)?.speaker && !this.op(c)?.addressee);
     if (topics.length) { this.reach.spoken.add(who); }
     else if (!this.reach.spoken.has(who)) { this.reach.mute.add(who); }

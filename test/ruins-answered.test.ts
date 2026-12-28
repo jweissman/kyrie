@@ -9,7 +9,7 @@ import { Tiny } from './support/tiny';
 // after one tower, and kite's four lives thirteen to thirty after two others. And it is answered by what was done
 // (OR-12078; DR-471): what lived there dead, or left be, or never met; its treasure in hand, or not; and of the dead
 // one thing more is asked, which may be refused, and is remembered as it was answered.
-const values = { w: 'w1', far: 'top', hearer: 'keeper', keeper: 'keeper', keeperat: 't_green', town: 't', rich: 'moonstone', richname: 'a moonstone',
+const values = { w: 'w1', fetched: 'after w1_fetched ', smoked: 'after w1_smelt ', far: 'top', hearer: 'keeper', keeper: 'keeper', keeperat: 't_green', town: 't', rich: 'moonstone', richname: 'a moonstone',
   price: '30', wanted: 'yes', treasure: 'gem', lies: 'top', kept: 'gem', hearerat: 't_green', next: 'w2', nextwhere: 'the north fells', n: '1',
   open: 'not been(party, w2)', dweller: 'hounds', seen: 'den',
   lair: 'den', comers: 'panthers', told: 'The panthers', thanks: '40',

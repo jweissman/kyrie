@@ -1970,6 +1970,17 @@ Feature: Rows, lenses and the frame
       since OR-11202
     When: M22-beta, Game
 
+  @OR-13181 @P2 @defect
+  Scenario: A row says the half hour that it takes
+    Wanted: a stove stoked and cabinets gone through, half an hour each, and neither row said it | careful-reader-v3-15,
+      P64 and P66, 28 December
+    Spec: test/small/check-once.test.ts
+    In: a check tried once
+    Test: says on its row the half hour an act of a story takes, whatever comes of it
+    Status: closed (28 Dec, untils-1229): from an hour it was, and of tries and paid acts alone (ChoiceWording.spends); a
+      search of the place stays as it was, at twenty minutes
+    When: M22-beta, Game
+
   @OR-13307 @P2
   Scenario: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
     Spec: test/design-constraints.test.ts

@@ -19,7 +19,7 @@ the hour is known: knows(party, pace_known)
 ---
 ## Aims
 hill_see: Ask the sexton what the hill is following. It is a mile off its seat.; when the hill is loose; until the grave is known; toward churchyard
-hill_wait: Ask Dorrit Sedgwick what the children skip to. The last line of it is not a joke.; when the hill is loose and the grave is known; until the waiting is known; toward dorrit
+hill_wait: Ask Dorrit Sedgwick what the children skip to. The last line of it is not a joke.; after hill_see; when the hill is loose and the grave is known; until the waiting is known; toward dorrit
 hill_tune: Ask Dorrit for the last verse, and how Orla hummed it.; when the hill is loose and the grave is known and the waiting is known; until the tune is known; toward dorrit
 hill_tell: Tell Posy Ketterick what the hill waits for. It is hers to say, or not.; when the hill is loose and the grave is known and the tune is known and not posyPushed(party); until Posy is told; toward posy
 hill_ask: Go to Posy after dark, while she asks the hill.; when atLarge() and the tune is known and Posy is told and not posyPushed(party); until Posy is asking; toward posy

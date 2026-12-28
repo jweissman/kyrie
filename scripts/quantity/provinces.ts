@@ -85,7 +85,7 @@ export class QuantityProvinces {
     for (let i = 0; i < this.most && !ways.includes(this.at(s)) && this.standing(s); i++) {
       // Whoever bars the road is fought, as the five expeditions' company fights what it meets.
       const rows = TalkWay.rows(said), next = rows.find(x => x.aspects.includes('undertaking'))
-        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
+        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => TalkWay.leaves(x));
       if (!next) { break; }
       said = await this.act(r, said, next);
     }
@@ -101,7 +101,7 @@ export class QuantityProvinces {
     if (!r.session.campaign.world.test({ kind: 'call', name: 'asks', args: [who, 'party'] })) { return said; }
     // (Greeted already, as the search for the lead greets them: turned to, not greeted again.)
     const talk = await r.ask(JSON.stringify({ act: `talk:${who}` }));
-    const answer = 'error' in talk ? undefined : TalkWay.rows(talk).find(x => !/^Take your leave/.test(x.label));
+    const answer = 'error' in talk ? undefined : TalkWay.rows(talk).find(x => !TalkWay.leaves(x));
     return 'error' in talk || !answer ? said : this.act(r, talk, answer);
   }
   private static at(s: PlaySession): string { return s.campaign.world.one('at', 'party') ?? ''; }

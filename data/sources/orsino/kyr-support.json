@@ -1029,6 +1029,14 @@
    "faithful",
    "A share of each blow (Orsino's quarter, half or three quarters) goes back on whoever dealt it, through its own defences, and the holder takes the rest; never true damage, nor a blow itself sent back."
   ],
+  "modifier:reflectSpellChance": [
+   "adapted",
+   "The chance that a spell aimed at its holder alone turns back whole on whoever cast it, never a blast nor one turned already."
+  ],
+  "modifier:onSaveVersusMagic": [
+   "adapted",
+   "A save made against an enemy's spell harms whoever cast it (spellSaveDamage), of true damage; nothing else is done on a save."
+  ],
   "modifier:invisible": [
    "faithful",
    "No one picks an invisible creature out as the one foe they go for, unless they see the invisible; what falls on every foe falls on it too."

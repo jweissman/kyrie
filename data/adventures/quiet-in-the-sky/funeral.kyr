@@ -35,14 +35,14 @@ Module larum "The Quiet in the Sky" {
     Time 30.
     Grave "Once he is in the ground below the Pass, Torold's Testing has nothing to wait for.".
     On success { Assert state(halvard, gone_larum). Assert buriedLarum(torold). Assert toroldMourned(torold). Assert at(actor, larum_chapel). }
-    Result "Torold and the watch carry the bier out of the ring and down the length of Halt, and the dead come out of the lanes and follow, all the way across the Field and up the track to the Coming-in, and stand there at the edge of the snow-curtain, hundreds of them, as far as they can come. Cleeve takes off his hat. Torold puts his hand on Halvard's chest once, and then gives the poles into your hands. Jory Whitlock is waiting at the edge of the white in his good coat, with a Runners' sledge; you go down into the white with him between you, Jory on the front trace, through the cairns one after another, and the dead man's frost does not melt the whole way down.".
+    Result "Torold and the watch carry the bier out of the ring and down the length of Halt, and the dead come out of the lanes and follow, hundreds of them, to the edge of the snow-curtain, as far as they can come. Cleeve takes off his hat. Torold puts his hand on Halvard's chest once, and then gives the poles into your hands. Jory Whitlock is waiting at the edge of the white in his good coat, with a Runners' sledge; you go down into the white with him between you, Jory on the front trace, through the cairns one after another, and the dead man's frost does not melt the whole way down.".
   }
   Action bury_larum_alone "Carry Halvard Eld to the Coming-in with Torold, and haul him down through the White alone to Larum churchyard" at the_ring {
-    Description "Torold and the watch as far as the white; after that it is you, and whoever will help you, through the cairns and down: most of a day.".
+    Description "Torold and the watch as far as the white; after that it is you alone: most of a day.".
     Requires larumChosen(torold) and state(halvard, lying) and knows(actor, white_known) and capable(actor, brawn) and not joryTold(jory) and not testingUnder().
     Time 30.
     Grave "Once he is in the ground below the Pass, Torold's Testing has nothing to wait for.".
     On success { Assert state(halvard, gone_larum). Assert buriedLarum(torold). Assert toroldMourned(torold). Assert at(actor, larum_chapel). }
-    Result "Torold and the watch carry the bier out of the ring and down the length of Halt, and the dead come out of the lanes and follow, all the way across the Field and up the track to the Coming-in, and stand there at the edge of the snow-curtain, hundreds of them, as far as they can come. Cleeve takes off his hat. Torold puts his hand on Halvard's chest once, and then gives the poles into your hands. You go down into the white alone with him on a Runners' sledge, hauling on the trace with your whole back, through the cairns one after another, and the dead man's frost does not melt the whole way down.".
+    Result "Torold and the watch carry the bier out of the ring and down the length of Halt, and the dead come out of the lanes and follow, hundreds of them, to the edge of the snow-curtain, as far as they can come. Cleeve takes off his hat. Torold puts his hand on Halvard's chest once, and then gives the poles into your hands. You go down into the white alone with him on a Runners' sledge, hauling on the trace with your whole back, through the cairns one after another, and the dead man's frost does not melt the whole way down.".
   }
 }

@@ -95,7 +95,7 @@ describe('what the company has no grounds to know', () => {
       return c.history.slice(from).map(e => Toasts.line({ toasts: Toasts.of(c, e, {}) })).filter(x => /\byou$/.test(x));
     };
     await S.asked(t);
-    expect(await came('^Give Samwise 5 coin for the shrine')).toEqual(['−5 coin (25 now) · Samwise thinks better of you']);
+    expect(await came('^Give Samwise 5 coin for the shrine')).toEqual(['You pay 5 coin (25 left) · Samwise thinks better of you']);
     const said = await came('?^Take your leave', 'To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green',
       'To Levan\'s store', '?^Talk to Levan', 'Sell › A bronze hand-bell', '?^Take your leave', 'Wait a while');
     expect([S.standing(t), said]).toEqual([1, []]);

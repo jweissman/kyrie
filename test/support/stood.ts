@@ -1,0 +1,87 @@
+import { expect } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import type { Battle } from '../../src/battle';
+import type { CreatureStore } from '../../src/creature-store';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { PlaySession } from '../../src/session/play-session';
+import { DangerAhead } from '../../web/engine/danger-ahead';
+import { Played } from './played';
+import { Tiny } from './tiny';
+
+// under: a condition with three watches of it to run; awake: for how many watches they have been up; led: whether the
+// page the act is done from led with it, as a page read ahead of it goes by.
+export interface Begun { dark?: boolean; hp?: number; rats?: number; calling?: string; under?: string; awake?: number;
+  led?: boolean }
+
+// A hall with a band in each of the two rooms past it, and a company that stands in it as a spec says: what the bands
+// are asked after an act there, and the fights that plays, the host reading ahead meanwhile or not (OR-13131).
+export class Stood {
+  private static world({ dark, rats = 2 }: Begun): string {
+    return `
+  Place hall "the hall" is room underground. Place lair "the side chamber" is room underground.
+  Place cave "the far cave" is room underground.
+  ${dark ? ['hall', 'lair', 'cave'].map(p => `Initially Assert unlit(${p}).`).join(' ') : ''}
+  Passage arch "the arch" is passage between hall and lair. Passage gap "the gap" is passage between lair and cave.
+  Person rats "the rats" at lair { Role "rats". Species rat. Numbers ${rats}. Level 1. Temperament savage. Lair lair. }
+  Person bats "the bats" at cave { Role "bats". Species bat. Numbers 1. Level 1. Temperament savage. Lair cave. }
+  Person hob "Hob Ware" at hall { Role "a drover". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. }
+  Company party "You" of 1 at hall. Initially Set quantity(party, rations) to 6. Initially Assert restful(hall).
+  Action take(actor: group, who: group) "Take {who} on" { Requires able(actor) and at(who, hall)
+      and distinct(actor, who) and not travelsWith(who, actor). Time 1 minute.
+    Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, hall). } }
+  Action mend(actor: group) "Mend your boots" { Requires able(actor) and at(actor, hall). Time 60 minutes. }
+  Goal false.`;
+  }
+  static async begun(at: Begun): Promise<Tiny> {
+    const t = await Tiny.start(this.world(at), { party: [{ name: 'Wynn', raceId: 'human',
+      classId: at.calling ?? 'warrior' }], seed: 'b',
+      horizon: ['bonds', 'belongings', 'care', 'needs', 'services', 'inhabitants', 'conflict', 'canon'] });
+    const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
+    const lease = creatures.acquire([...t.campaign.readout.partyIds]), wynn = lease.creatures[0]!;
+    try {
+      wynn.state.hp = at.hp ?? wynn.state.hp;
+      if (at.under) {
+        wynn.state.conditions = [{ id: at.under, remaining: 3, clock: 'world-time', source: wynn.id }];
+      }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    const now = t.campaign.world, clock = now.number(ModuleWriter.call('watch', 'clock'));
+    if (at.awake) {
+      t.campaign.commitWorld(now.apply([{ kind: 'set', call: ModuleWriter.call('lastSlept', t.campaign.playerActor!),
+        value: ModuleWriter.number(clock - at.awake) }]));
+    }
+    t.campaign.refreshProjection(); DangerSense.forget();
+    return t;
+  }
+  // What a page asks of the bands about it.
+  private static asks(c: Tiny['campaign']) {
+    return ['t__rats', 't__bats'].map(b => [DangerSense.asks(c, b), DangerSense.beyond(c, b), DangerSense.shuns(c, b),
+      DangerSense.reckon(c, b, true)?.text]);
+  }
+  private static found(t: Tiny, does: RegExp): string { return t.campaign.offered().find(o => does.test(o.id))!.id; }
+  static act(t: Tiny, does: RegExp, fights = PlaySession.auto) {
+    return Played.leg(t.journey.session, this.found(t, does), fights);
+  }
+  private static async after(does: RegExp, reads: boolean, at: Begun) {
+    const t = await this.begun(at), { session } = t.journey, ahead = new DangerAhead();
+    let from = 0;
+    const reading = async (battle?: Battle) => {
+      const played = DangerSense.played;
+      if (reads) { ahead.start(session, battle); await ahead.done; }
+      from += DangerSense.played - played;
+    };
+    this.asks(t.campaign); from = DangerSense.played;
+    if (at.led) { LedUnchosen.led(t.campaign, 't__hall', [{ choice: this.found(t, does) }], []); }
+    await reading();
+    await this.act(t, does, async battle => { await reading(battle); return PlaySession.auto(battle); });
+    const said = this.asks(t.campaign);
+    return { said, played: DangerSense.played - from };
+  }
+  // Read ahead, what is asked after the act plays no fight, and is answered in the words it had cold.
+  static async same(does: RegExp, at: Begun): Promise<void> {
+    const cold = await this.after(does, false, at), read = await this.after(does, true, at);
+    expect(cold.played).toBeGreaterThan(0);
+    expect(read).toEqual({ ...cold, played: 0 });
+  }
+}

@@ -3,6 +3,7 @@ import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { EntityIndex, ModuleWriter, ItemNames, ObservationText, type Call, type Change, type Entity, type World } from 'kyr-lang';
 import { Items } from './items';
+import { FindsSold } from './finds-sold';
 import { Searches } from './searches';
 import { StateKinds } from './state-kinds';
 import { Effects } from '../effects';
@@ -88,7 +89,7 @@ export class Consequences {
   static hand(host: TickHost, combat: CombatEvent[]): boolean {
     // What a thing is by its state is so before it changes hands (OR-10601).
     StateKinds.settle(host);
-    Searches.done(host);
+    Searches.done(host); FindsSold.done(host);
     const world = host.world, handed = Consequences.held(world, 'handed'), spent = Consequences.held(world, 'usesUp');
     const counted = world.module.measures.some(m => m.name === 'gifts')
       ? world.measured('gifts').filter(m => m.value > 0) : [];
@@ -135,7 +136,7 @@ export class Consequences {
     for (const [group, what] of spent.map(r => r.args as [string, string])) {
       const carriers = (definition.actors.find(a => a.id === group)?.members ?? []).map(id => creatures.get(id));
       const [carrier, thing] = this.spendable(carriers, what, 'id') ?? this.spendable(carriers, what, 'definition') ?? [];
-      if (carrier && thing) { Items.drop(creatures, carrier.id, thing.id); }
+      if (carrier && thing) { Items.drop(creatures, carrier.id, thing.id, 'spend'); }
     }
     host.commitWorld(world.introduce(came, changes));
     host.refreshProjection();

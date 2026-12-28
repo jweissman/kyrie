@@ -45,9 +45,7 @@ describe('the held drove, answering after', () => {
       // telling itself, which greets no one (PutQuestions): what she had heard is said in her greeting where her talk
       // is opened unled, until told.
       expect(await After.act(r, 'gate__reeve#talk')).toContain('Third drove this year');
-      await After.take(r, /^Take your leave/);
       expect(await After.act(r, 'talk:gate__reeve')).not.toContain('He did not say how you knew');
-      await After.take(r, /^Take your leave/);
       // Away at the pens until after noon, and until dusk, and back: something else each time.
       const hour = () => journey.session.campaign.world.number(ModuleWriter.call('hour', 'clock'));
       const back = async (until: number) => {

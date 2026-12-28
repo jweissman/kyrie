@@ -44,7 +44,9 @@ export class SpellTargets {
     const caster = level ?? CastingLevel.of(actor, ActorValues.hitDice(actor));
     // All in the same burst are equally close. Break ties in encounter order.
     const limit = 'creaturesPerLevel' in g ? caster * g.creaturesPerLevel
-      : 'levelsPerCreature' in g ? Math.floor(caster / g.levelsPerCreature) : 'limit' in g ? g.limit : undefined;
+      // A low-level power still affects its primary target. Extra companions round down.
+      : 'levelsPerCreature' in g ? Math.max(g.plusCaster ? 0 : 1, Math.floor(caster / g.levelsPerCreature))
+      : 'limit' in g ? g.limit : undefined;
     if ('levelsPerCreature' in g && g.plusCaster) {
       const party = eligible.filter(f => f !== actor).sort((a, b) => Number(b.id === aim) - Number(a.id === aim));
       return [...party.slice(0, limit), actor];

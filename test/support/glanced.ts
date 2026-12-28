@@ -21,6 +21,8 @@ import { ScreenViews } from '../../src/presentation/screen-views';
 import type { Frame } from '../../src/creation/protocol';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { Pursuit } from '../../src/session/pursuit';
+import { Foregone } from '../../src/ui/foregone';
+import { Pressing } from '../../src/pressing';
 import { Played } from './played';
 
 // A game played for its glance (OWN-18, OWN-19): each command as the page does it, and the page told of it, with
@@ -49,15 +51,25 @@ export class Glanced {
     return s;
   }
   static of(s: PlaySession) { return new Glanced(s); }
-  // Who fights its fights, where not the company's own tactics (each question held to a contract: GoldRounds).
-  fights?: CombatController;
+  // Its fights as the page fights them: one foregone whole, engaged as it was reckoned (Foregone, Pressing.turn), any
+  // other by the company's own tactics; each question held to a contract where one is kept (watching: GoldRounds).
+  watching?: (how: CombatController) => CombatController;
+  fighting(command: string): CombatController {
+    const foregone = new Foregone(this.screen, command);
+    let pressing = false;
+    const how: CombatController = battle => {
+      pressing = foregone.through(battle, pressing);
+      return pressing ? Promise.resolve(Pressing.turn(battle)) : PlaySession.auto(battle);
+    };
+    return this.watching?.(how) ?? how;
+  }
   get campaign() { return this.s.campaign; }
   get glance(): View { return this.leaf.glance!; }
   // Sent with the act its choice carries where the page drew it (OR-8750), as the page sends a row's.
   async perform(command: string): Promise<View> {
     const act = this.choices().find(x => x.command === command)?.act;
     const c = this.s.campaign, before = PlayerView.observe(c);
-    const event = await Played.leg(this.s, command, this.fights, act);
+    const event = await Played.leg(this.s, command, this.fighting(command), act);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };

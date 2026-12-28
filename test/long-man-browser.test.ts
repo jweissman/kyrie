@@ -60,7 +60,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Long Man in the browser', () =>
     expect(await page.locator('.sheet-menu > ol [data-choice="sheet:back"]').isVisible()).toBe(true);
     await d.shut();
     await d.away();
-    expect(await page.textContent('[data-id="response"]')).toBeTruthy();
+    // Left when the buying is done, which costs nothing and has nothing to say (OR-13285).
+    expect((await d.inspect()).mode).toBe('explore');
     await Merrow.act(d, '^Out to Merrow green', '^To the Hall yard', '^Into the Hall cellar', '^Search here',
       'lift the oak bar', '^To the grey gallery', 'light a torch', '^To the wet gallery');
     expect(Merrow.count(await Merrow.text(page), 'the floor heaves')).toBe(1);

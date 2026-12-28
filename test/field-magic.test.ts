@@ -101,6 +101,19 @@ const wield = (s: CreatureStore, id = 'hero') =>
 const enchant = (s: CreatureStore, ability: string) =>
   FieldUse.perform(s, ['mage', 'hero'], { caster: 'mage', target: 'hero', ability, seed: 'anvil' });
 
+it('keeps Darkvision through a reload and removes it after six watches per level', () => {
+  const s = armed('darkvision', 3);
+  enchant(s, 'darkvision');
+  expect(s.get('mage').state.ready![1]).toHaveLength(1);
+  const again = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+  const sees = () => !!wield(again).modifiers.darkvision;
+  expect(sees()).toBeTrue();
+  for (let i = 1; i < 18; i++) { FieldUse.advance(again, i, []); }
+  expect(sees()).toBeTrue();
+  FieldUse.advance(again, 18, []);
+  expect(sees()).toBeFalse();
+});
+
 describe('magic on a particular weapon', () => {
   it('offers an armed companion in the field and spends the slot on the blade', async () => {
     const t = await road();
@@ -110,6 +123,30 @@ describe('magic on a particular weapon', () => {
     expect(wield(storeOf(t), 't__party_2').weapon.enhancement).toBe(3);
     expect(storeOf(t).get(owner).state.ready![2]).toEqual([]);
     expect(offered(t, act)).toBeUndefined();
+  });
+  it('raises the carrier with the same charged wand and the blade’s remaining enchantment', () => {
+    const s = armed('greater_magic_weapon');
+    enchant(s, 'greater_magic_weapon');
+    const wand = { id: 'rod', definition: 'wand_of_lightning', charges: 3 };
+    const lease = s.acquire(['hero']);
+    try {
+      const hero = lease.creatures[0]!;
+      hero.state.inventory!.push(wand);
+      hero.state.hp = 0;
+      hero.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
+      lease.commit([hero]);
+    } finally { lease.release(); }
+    const restored = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+    expect(FieldUse.raise(restored, 'hero')).toHaveLength(1);
+    expect(FieldUse.raise(restored, 'hero')).toEqual([]);
+    expect(wield(restored).weapon.enhancement).toBe(4);
+    FieldUse.advance(restored, 0, []);
+    Items.transfer(restored, { id: 'rod' }, 'hero', 'other');
+    Items.transfer(restored, { id: 'a', worn: true }, 'hero', 'other');
+    expect(restored.get('other').state.inventory).toContainEqual(expect.objectContaining(wand));
+    expect(restored.get('other').state.conditions).toContainEqual(expect.objectContaining({ source: 'a', remaining: 101 }));
+    expect(restored.get('hero').state.conditions).toEqual([]);
+    expect(restored.get('hero').state.inventory!.map(i => i.id)).toEqual(['b']);
   });
   it('follows the blade between hands, passes the unicorn’s guard and expires', () => {
     for (const id of ['magic_weapon', 'magic_weapon_divine', 'greater_magic_weapon', 'greater_magic_weapon_divine']) {
@@ -134,7 +171,7 @@ describe('magic on a particular weapon', () => {
       expect(wield(s, 'other').weapon.enhancement).toBeUndefined();
     }
   });
-  it('keeps the stronger enchantment, caps it at five and ends it on release', () => {
+  it('keeps the stronger enchantment, caps it at five and clears it from the former bearer', () => {
     const id = 'greater_magic_weapon', s = armed(id, 20);
     const mage = s.acquire(['mage']);
     try {
@@ -146,6 +183,37 @@ describe('magic on a particular weapon', () => {
     expect(wield(s).weapon.enhancement).toBe(5);
     Items.drop(s, 'hero', 'a');
     expect(s.get('hero').state.conditions.filter(c => c.source === 'a')).toEqual([]);
+  });
+  it('keeps the blade and its remaining spell through a watch on the ground and a reload', () => {
+    const s = armed('greater_magic_weapon'), lease = s.acquire(['hero']);
+    try {
+      lease.creatures[0]!.state.inventory![0]!.material = 'silver';
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    enchant(s, 'greater_magic_weapon');
+    Items.drop(s, 'hero', 'a');
+    const before = s.held();
+    FieldUse.advance(s, 1, []);
+    const back = new CreatureStore(s.catalog, s.snapshot, JSON.parse(JSON.stringify(s.loose.snapshot)));
+    expect(() => Items.take(back, 'other', { id: 'a', definition: 'dagger' })).toThrow();
+    expect(() => back.loose.collect('a', () => { throw new Error('rejected'); })).toThrow('rejected');
+    Items.take(back, 'other', { id: 'a', definition: 'longsword' }, true);
+    expect(() => Items.take(back, 'hero', { id: 'a', definition: 'longsword' })).toThrow('already owned');
+    expect(wield(back, 'other').weapon.enhancement).toBe(4);
+    expect(back.get('other').state.inventory![0]!.material).toBe('silver');
+    expect(back.get('other').state.conditions.find(c => c.source === 'a')!.remaining).toBe(101);
+    expect(back.loose.size).toBe(0);
+    expect(before.loose.get('a')!.spells[0]!.remaining).toBe(102);
+  });
+  it('lets a short weapon spell run out while nobody holds the blade', () => {
+    const s = armed('magic_weapon');
+    enchant(s, 'magic_weapon');
+    Items.drop(s, 'hero', 'a');
+    FieldUse.advance(s, 1, []);
+    expect(s.loose.get('a')!.spells[0]!.remaining).toBe(1);
+    FieldUse.advance(s, 2, []);
+    Items.take(s, 'hero', { id: 'a', definition: 'longsword' }, true);
+    expect(wield(s).weapon.enhancement).toBeUndefined();
   });
   it('offers a held weapon, never a bare hand or an already magical blade', () => {
     const s = armed('magic_weapon');

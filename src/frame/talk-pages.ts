@@ -1,0 +1,86 @@
+import type { Choice } from '../presentation/choice-list';
+import { Emphasis } from '../presentation/emphasis';
+import type { Leaf } from '../presentation/fold';
+import { TalkFocus } from '../presentation/talk-focus';
+import { Paging } from './paging';
+
+interface Asks<T> { said: T[]; later: T[]; spent: boolean; trade: T[]; promised?: T[] | undefined }
+export interface Shown<T> { shown: T[]; at: number; pages: number }
+// What can be said in a talk, in its order, a page at a time (TalkQuestion).
+export class TalkPages {
+  // What Trade bears a colour with stands among the few that bear one, their care first of all.
+  static fronted(salient: Choice[], care: Choice[], bearing: (c: Choice) => boolean): (Choice | 'trade')[] {
+    const [coloured, plain] = [true, false].map(b => salient.filter(c => !care.includes(c) && bearing(c) === b));
+    return [...care, ...coloured!, 'trade', ...plain!];
+  }
+  // The rest of an earlier answer (SpeechOwed.past): after what has not been asked, before what only says itself again.
+  static after(past: Choice[], asked: string[], asks: (Choice | 'trade')[]): (Choice | 'trade')[] {
+    const at = asks.findLastIndex(c => c === 'trade' || !this.spent(asked, c)) + 1;
+    return [...asks.slice(0, at), ...past, ...asks.slice(at)];
+  }
+  // A reply put already, or asked again.
+  static spent(asked: string[], c: Choice): boolean { return asked.includes(c.id) || !!c.again; }
+  // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
+  // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
+  // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
+  // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
+  // about, plain, before the first of his blue questions).
+  static hues(leaves: readonly Leaf[] | undefined): string[] {
+    return Emphasis.ranked((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+  }
+  private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
+    if (order.length <= room) { return [...order]; }
+    const first = Math.max(1, room - 1), head = order.slice(0, first), tail = order.slice(first);
+    const shown = new Set(head.flatMap(hues));
+    for (const t of [...tail]) {
+      const hue = hues(t);
+      if (!hue.length || hue.some(h => shown.has(h))) { continue; }
+      const back = head.map((c, n) => ({ c, n })).reverse().filter(x => typeof x.c === 'object' && !kept(x.c));
+      // The last plain row gives its place; else the last whose every colour another of the page bears.
+      const i = (back.find(x => !hues(x.c).length) ?? back.find(x => x.n > 0
+        && hues(x.c).every(h => head.some(y => y !== x.c && hues(y).includes(h)))))?.n;
+      if (i === undefined) { break; }
+      const out = head[i]!;
+      head[i] = t; tail.splice(tail.indexOf(t), 1, out); hue.forEach(h => shown.add(h));
+    }
+    return [...head, ...tail];
+  }
+  // What can be said, Trade on its first page wherever more than a page of it is a shopkeeper's (OR-12758): in the
+  // place of the last there that bears no colour, else of the last whose every colour another of the page bears; never
+  // of care, nor of what pays, nor of what an aim sent them to ask (weighty: that gives way to a colour alone, spread).
+  // Where none gives way (Threads: no colour is past a plain row), it is first of the page after; and where what the
+  // company lacks is there to be bought (sold), that stands for it. A reader who had bought at Ziven's counter turned
+  // four pages to find it again.
+  static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, weighty, shop, sold }: {
+    room: number; shop: boolean; sold: Choice[]; weighty?: string[] | undefined; hues: (c: Choice | 'trade') => string[];
+    kept: (c: Choice | 'trade') => boolean }): (Choice | 'trade')[] {
+    const order = [...this.spread(asks, room, hues, kept), ...tail], n = Math.max(1, room - 1);
+    const first = order.slice(0, n), others = first.map(c => first.filter(x => x !== c).flatMap(hues));
+    if (!shop || order.length <= room || first.some(c => c === 'trade' || sold.includes(c))) { return order; }
+    const free = first.filter(c => !kept(c) && !(c !== 'trade' && TalkFocus.weighty(c, weighty))).reverse();
+    const out = free.find(c => !hues(c).length)
+      ?? free.find(c => hues(c).every(h => others[first.indexOf(c)]!.includes(h)));
+    return [...first.filter(c => c !== out), 'trade', ...out ? [out] : [], ...order.slice(n).filter(c => c !== 'trade')];
+  }
+  // What gives its place to nothing: their care, and what pays.
+  static kept(care: Choice[], paying: string[] | undefined, c: Choice | 'trade'): boolean {
+    return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying ?? []));
+  }
+  // The page shown: spent, with nothing new in it (rested); or beside an answer owed (waits), what is promised alone;
+  // else as many as there is room for. lead: asking them to go on stands over the first.
+  static of<T>(at: { page: number; room: number; lead: number }, asks: Asks<T>): Shown<T> {
+    if (asks.spent) { return this.rested(asks.later, at.room, at.page, asks.trade); }
+    if (asks.promised) {
+      return asks.promised.length ? { shown: asks.promised, at: 0, pages: 1 } : this.rested(asks.later, 3, at.page);
+    }
+    return Paging.of(asks.said, at.room + at.lead, at.page, { lead: at.lead });
+  }
+  // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
+  // lead: what stands on that first page all the same, and on none after (a shopkeeper's Trade).
+  private static rested<T>(order: T[], room: number, page: number, lead: T[] = []): Shown<T> {
+    // A page of what can be asked again keeps a row for the turn on (Ask again…), the leave the fourth.
+    const rest = order.filter(c => !lead.includes(c)), per = Math.max(1, room - 1);
+    const pages = 1 + Math.ceil(rest.length / per), at = ((page % pages) + pages) % pages;
+    return { shown: at ? rest.slice((at - 1) * per, at * per) : lead, at, pages };
+  }
+}

@@ -137,6 +137,18 @@ Feature: Fights that cost
     Test: tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in
       nor at it
 
+  @OR-13194 @P1 @defect
+  Scenario: Words at a toss are not led before a fight the company should win
+    Wanted: Words to a band whose failure is a fight are led first, and gold, only where they are likely to come off. s4's
+      thief, three beside her, was led to ask the goblins of the adit to let her by, at an even chance and one try, over
+      the blow at a band the company should beat | batch 3's CI, 28 December
+    Spec: test/small/words-at-a-toss.test.ts
+    In: words at a toss, whose failure is a fight
+    Test: come after the blow at a band the company should beat, and are never the aim's gold
+    Status: closed (28 Dec, goblins-1231): such words stand after the blow, as the player's to choose, unless the aim
+      followed waits on what they win; an act that answers a warning safely is never one of them
+    When: M22-beta, Game
+
   Scenario: lets a thief steal through the forecourt past the dead of the mound, and not a warrior
     Spec: test/features/conflict/going-in-unseen.pin.test.ts
     In: Conflict › Going in unseen
@@ -1340,20 +1352,21 @@ Feature: Fights that cost
     When: M22-gamma, Game
 
   @OR-12920 @P2 @requirement
-  Scenario: A creature of the encyclopedia is fought by the player, on the fight's own page
-    Wanted: From a creature's, a people's or a calling's page, four heroes of a fitting level are made and the player fights
-      it with them: "generate a party of heroes that could challenge it and then engage in a combat". What the page offers
-      today is a trial: the same fight by the one engine (Battle), both sides by the game's own tactics, read and not
-      played. Acceptance: chosen from a book opened over a game or from the title, the fight opens on its threshold with the
-      page, hand, clock, flight and end of a rehearsal; the heroes have sitters' faces, no two alike; the game under way is
-      the same before and after. And a trial nobody plays is a playback on that same page, paused, stepped, and begun
-      again: "the rehearsals possible from the phb should be playbacks in the full combat interface, not just a sim"
-      | the owner, 27 and 28 December (asks/2026-12-27-world-magic.md, DR-493; asks/2026-12-28-encyclopedia-pass.md,
-      DR-507), under DR-482 and DR-487
-    How: EngineRehearsal takes a foe the company has met or heard of, and is drawn with the company's own rows
-      (FightFrame.cast); it wants a side that is not the company (BookBattle.open makes one), and the SRD's ratings kept out
-      of the worker's bundle (srd-creature-fidelity reads data/sources/srd35/monsters.json, 396 KB)
-    Status: open (27 Dec)
+  Scenario: A trial of the books is played back on the fight's own page, or fought there
+    Wanted: From a creature's, a people's or a calling's page, four heroes of a fitting level are made and meet it in a
+      fight: "generate a party of heroes that could challenge it and then engage in a combat". "The rehearsals possible
+      from the phb should be playbacks in the full combat interface, not just a sim -- we should be able to pause, replay
+      etc." | the owner, 27 and 28 December (asks/2026-12-27-world-magic.md, DR-493;
+      asks/2026-12-28-encyclopedia-pass.md, DR-507), under DR-482 and DR-487
+    Spec: test/small/book-trial.test.ts
+    In: a trial of the books
+    Test: plays itself a blow at a time, and is paused, stepped, hurried and begun again
+    Status: closed (28 Dec): an entry ends with two links, to watch the fight and to fight it. Each opens the game's own
+      page at that fight (mono.html?trial=), in a worker of its own, so that no game under way hears of it. Watched, both
+      sides play by the game's own tactics, a blow at a time: paused, taken a blow at a time, at twice and four times the
+      pace, shown to its end, begun again by the same dice or by others. Fought, it opens on its threshold with the four
+      in the player's hands. The way back is to the book, where it was left. The book's own bundle of the engine, 7.2 MB,
+      is gone, and with it the list of a trial's lines
     When: M22-beta, Game
 
   @OR-12541 @P1 @requirement

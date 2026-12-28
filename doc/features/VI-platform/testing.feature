@@ -562,7 +562,7 @@ Feature: Testing instruments
   Scenario: A conversation's leave kept in view at a desktop's and a phone's size, as the turn asks its question
     Spec: test/set-out-origin.test.ts
     In: a life set out from Play
-    Test: asks your brother what he means to do as the talk opens, and keeps the leave
+    Test: asks your brother what he means to do as the talk opens, and turns back to the place
     Sources: OR-8425 (frame-browser's 1440 by 900 and 390 by 844 red on main, at d8b1b99ff as well; CI's push runs only
       820 by 1180, the night's browser lane all three, red there unread)
     Status: closed (10 Dec, library-1210): not a topic lost: since OR-2324 (cec62b641) turning to your brother from the
@@ -1040,4 +1040,36 @@ Feature: Testing instruments
     In: a blind session
     Test: says a line the page draws twice running as drawn twice
     Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
+    When: M22-beta, Instruments
+
+  @OR-13305 @P1 @requirement
+  Scenario: A push is checked in about a minute, and the nightly is last night's run and no other
+    Wanted: "Migrate anything to nightly that's keeping push checks running any longer than 1m or so"; "Nightly should
+      just be last night's runs"; "we end up DDOSing ourselves because every branch fires off tens of github jobs".
+      Acceptance: a push to main takes three jobs and under two minutes from end to end, a landing waits for nothing
+      else, and no lane but the schedule's runs under the nightly's name | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Spec: test/small/push-lane.test.ts
+    In: what runs when
+    Test: checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for
+    Status: closed (28 Dec, lanes-1228): a push to main takes three jobs, 52, 58 and 97 seconds long on the branch's
+      second run, 1:49 from end to end where main's had taken fifteen jobs and eight minutes. A landing waits for its
+      gate and nothing else; the slower checks have migrated to the nightly's lanes, no lane but the schedule's runs
+      under the nightly's name, and what a person asks for is On demand's
+    When: M22-beta, Instruments
+
+  @OR-13306 @P2 @requirement
+  Scenario: The specs too dear to keep as they are, made cheaper, put lower or retired
+    Wanted: "Cheapening or retiring tests that are too painful to keep in their current form." Read from the kept times:
+      the dearest twenty files first, each made to pay only for what it tests, or put lower, or let go with the reason.
+      Acceptance: the whole suite's kept time is a third less, and no spec but a world walk takes over a minute | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec)
+
+  @OR-13209 @P3 @defect
+  Scenario: A led player who opens a look takes the row it was opened for
+    Wanted: sent to sink the Seventh Dark's lamps, the honest player opened the look at them and took its first row,
+      which sends them off on their wagon: the page had the other in gold | aims-1229, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): HonestPlayer.step plays Promoted.for where the lead is a look
     When: M22-beta, Instruments

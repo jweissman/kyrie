@@ -45,11 +45,9 @@ describe('a line that supposes work', () => {
     expect(['naivara', 'wend'].map(idle)).toEqual(['yes', undefined]);
   });
   it('asks that there is some', () => {
-    for (const kind of ['address', 'farewell']) {
-      const lines = Voice.table(kind)!.lines
-        .filter(l => /\bwork\b(?! a )|\b(?:is|are|was|were)\]? doing\b/.test(l.text) && !l.when?.station);
-      expect([kind, lines.length > 0, lines.filter(l => l.unless?.idle !== 'yes').map(l => l.id)]).toEqual([kind, true, []]);
-    }
+    const lines = Voice.table('address')!.lines
+      .filter(l => /\bwork\b(?! a )|\b(?:is|are|was|were)\]? doing\b/.test(l.text) && !l.when?.station);
+    expect([lines.length > 0, lines.filter(l => l.unless?.idle !== 'yes').map(l => l.id)]).toEqual([true, []]);
   });
 });
 describe('a greeting', () => {
@@ -82,47 +80,30 @@ describe('a greeting', () => {
     const two = await Greeted.by(['finnan', 'wend', 'finnan', 'wend', 'finnan', 'wend'], 'monk');
     expect(new Set(two).size).toBe(two.length);
   });
-  // OR-8043, OR-8011: chosen by manner alone, a line said to a stranger had been a neighbour's too, and one that looks
-  // forward to hearing how it went was said by somebody who had been told, and had paid for it.
-  it('is a stranger\'s to nobody who knew the company, and looks forward to nothing already done', () => {
+  // OR-8043, OR-8011: chosen by manner alone, a line said to a stranger had been a neighbour's too.
+  it('is a stranger\'s to nobody who knew the company', () => {
     const strange = /stranger|new face|road dust|know you,|whoever you are|not from here|cannot place|acquaintances/i;
-    const said = (kind: string, more: Record<string, string>) => VoiceContext.manners.flatMap(manner =>
+    const said = (more: Record<string, string>) => VoiceContext.manners.flatMap(manner =>
       ['day', 'night', 'morning'].flatMap(time => ['first', 'heard', 'again'].flatMap(moment =>
-        Voice.tiers(kind, { kind: 'person', number: 'one', manner, time, moment, ...more }).flat().map(l => l.text))));
+        Voice.tiers('address', { kind: 'person', number: 'one', manner, time, moment, ...more }).flat().map(l => l.text))));
     for (const bond of ['kin', 'neighbour', 'creditor', 'friend']) {
-      expect(said('address', { bond, known: 'yes', home: 'kept' }).filter(t => strange.test(t))).toEqual([]);
-      expect(said('farewell', { bond, known: 'yes', home: 'kept', errand: 'done' }).filter(t => strange.test(t)))
-        .toEqual([]);
+      expect(said({ bond, known: 'yes', home: 'kept' }).filter(t => strange.test(t))).toEqual([]);
     }
-    expect(said('address', { bond: 'stranger' }).some(t => strange.test(t))).toBe(true);
-    const forward = /how it goes|Tell me after/;
-    expect([said('farewell', { bond: 'stranger', errand: 'done' }), said('farewell', { bond: 'stranger', errand: 'out' })]
-      .map(all => all.some(t => forward.test(t)))).toEqual([false, true]);
+    expect(said({ bond: 'stranger' }).some(t => strange.test(t))).toBe(true);
   });
-  it('is short of a name that runs on, and a farewell knows the errand they gave', async () => {
+  it('is short of a name that runs on, once somebody has been met', async () => {
     const t = await Tiny.start(`
       Place green "the green" is room outdoors.
       Company party "You" of 1 at green.
-      Relation sent(group). Relation told(group).
       Person leif "Leif, the ferryman, let out of the customs-house" at green { Role "a ferryman". Ancestry human.
         Peaceable. Pronouns he. Manner cheerful. Greets "'Yes?' says Leif.". }
-      Topic job with leif "Ask Leif about the rope" when not sent(actor) once { Says "'Splice it.'". On discuss { Assert sent(actor). } }
-      Topic back with leif "Tell Leif the rope is spliced" when sent(actor) once { Says "'Good.'".
-        On discuss { Assert told(actor). } }
-      Objective rope when sent(party) and not told(party) toward leif "Splice the rope.".
+      Topic job with leif "Ask Leif about the rope" when true { Says "'Splice it.'". }
       Goal false.`, { horizon: ['inhabitants', 'bonds'] });
     const words = async (command: string) =>
       ((await Played.leg(t.session, command)).voiced ?? []).map(v => v.text).join(' ');
-    const round = async (...topics: string[]) => {
-      const met = await words('talk_to(t__leif)');
-      for (const topic of topics) {
-        await Played.leg(t.session, t.campaign.offered().find(o => o.id.startsWith(topic))!.id);
-      }
-      return [met, await words('take_leave(t__leif)')];
-    };
-    const first = await round(), given = await round('t__job'), done = await round('t__back');
-    expect(given[0]).toBe('Leif turns to you.');
-    expect([first, given, done].map(([, left]) => /how it goes/.test(left!))).toEqual([false, true, false]);
+    await words('talk_to(t__leif)');
+    await words('take_leave(t__leif)');
+    expect(await words('talk_to(t__leif)')).toBe('Leif turns to you.');
   });
   // Dai Probert, shut in an old drift with a beast between him and the day, had joined with "It's not as if anything is
   // keeping me here" (OR-7995).
@@ -134,5 +115,19 @@ const t = await Tiny.start(world(`
       { kind: 'join', actor: who, command: '' } as Parameters<typeof VoiceContext.of>[1], new Set())).map(l => l.id);
     expect(joins('t__dai')).toEqual(['join.plight']);
     expect(joins('t__finnan')).toEqual(['join.stranger.1', 'join.stranger.2']);
+  });
+  // And of someone whose own are in the house, somebody is (OR-13183: the woodcutter, her hurt brother in bed there).
+  it('is never of nothing to keep them, with one of their family there', async () => {
+    const t = await Tiny.start(world(`
+      Person wen "Wen" at green { Role "a woodcutter". Ancestry human. Peaceable. Pronouns she. }
+      Person bas "Bas" at green { Role "her brother". Ancestry human. Peaceable. Pronouns he. }
+      Person ode "Ode" at green { Role "your cousin". Ancestry human. Peaceable. Pronouns they. }
+      Initially Assert kin(wen, bas).
+      Initially Assert kin(party, ode).`), { horizon: ['inhabitants', 'bonds'] });
+    const joins = (who: string) => Voice.fitting('join', VoiceContext.of(t.campaign,
+      { kind: 'join', actor: who, command: '' } as Parameters<typeof VoiceContext.of>[1], new Set())).map(l => l.id);
+    expect([joins('t__wen'), joins('t__bas')]).toEqual([['join.leaves'], ['join.leaves']]);
+    // Never for the company itself, which they come along with.
+    expect(joins('t__ode')).not.toContain('join.leaves');
   });
 });

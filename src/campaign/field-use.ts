@@ -10,6 +10,7 @@ import type { CampaignActor } from './definition';
 import { ModuleWriter, type World, type ArenaAbility } from 'kyr-lang';
 import { Content } from '../content';
 import { EffectShadows } from '../ports/effects';
+import { WeaponMagic } from '../rules/weapon-magic';
 import { Spellcasting } from '../rules/spellcasting';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
@@ -75,7 +76,8 @@ export class FieldUse {
       if (c.state.hp > 0 && !dead) { return []; }
       const revive = Content.abilities.find(a => a.id === RuleConstants.combat.ids.raising)?.effects.find(e => e.kind === 'revive');
       const percent = revive && 'percent' in revive ? Math.min(revive.percent ?? 50, 100) : 50;
-      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp)); c.state.conditions = [];
+      c.state.hp = Math.max(c.state.hp, 1, Math.floor(percent / 100 * c.base.maxHp));
+      c.state.conditions = c.state.conditions.filter(s => WeaponMagic.carried(s, c));
       lease.commit([c]);
       return [{ type: 'revive', turn: 0, actor: id, target: id, detail: 'returned to life', amount: c.state.hp }];
     } finally { lease.release(); }
@@ -150,11 +152,12 @@ export class FieldUse {
   // and to wait out a night, and in the day, or in a lit room.
   static advance(store: CreatureStore, elapsed: number, events: CombatEvent[],
     scene?: { world: World; actors: CampaignActor[]; player?: string; asleep?: boolean; seed?: string }) {
+    if (store.loose.size) { store.loose.advance(); }
     const timed = this.timed(store);
     if (!timed.length) { return false; }
     const place = scene?.player ? scene.world.one('at', scene.player) : undefined;
     const company = scene?.actors.find(a => a.id === scene.player)?.members ?? [];
-    const dark = !!place && !scene?.asleep && scene!.world.test(ModuleWriter.call('unlit', place));
+    const dark = !!scene && this.wanted(scene.world, scene.player, scene.asleep);
     const held = { company, dark };
     // A watch in which nothing would tick (every condition on the clock a flame held unlit, none run out) leaves every
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
@@ -187,6 +190,17 @@ export class FieldUse {
       lease.commit(lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c)));
     } finally { lease.release(); }
     return true;
+  }
+  // Whether a flame of the company's is wanted where it stands: the place is unlit, and nobody is asleep there.
+  static wanted(world: World, player: string | undefined, asleep = false): boolean {
+    const place = player ? world.one('at', player) : undefined;
+    return !!place && !asleep && world.test(ModuleWriter.call('unlit', place));
+  }
+  // Whether a condition will have run out so many watches on, as advance runs it down: what a page is read ahead by
+  // (StandingAhead). burning: whether a flame of the company's is wanted meanwhile (held).
+  static spent(s: Creature['state']['conditions'][number], watches: number, burning: boolean): boolean {
+    return this.ticks(s) && (burning || !this.burns(s.id))
+      && (s.clock ? s.remaining : Math.ceil(s.remaining / 100)) <= watches;
   }
   // Those under a condition on the world's clock, read once for each revision of the store (every watch had gone
   // through every creature of the country for them).

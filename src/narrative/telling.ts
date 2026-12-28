@@ -44,9 +44,14 @@ export class Telling {
       ...talking ? [] : Telling.deferred(campaign, event, company, petted)]
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
+      // Nor does one who spoke within the hour take being asked something as being spoken to again: they answer it (a
+      // talk is over with its last answer: OR-13285. "'Again,' says Finnan, as a thing noted" had followed one).
+      .filter(h => h.kind !== 'address' || !action?.topic || !Telling.lately(campaign, event, h.actor))
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
-      // Taking leave is a farewell; walking off from someone mid-word is not.
-      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave')
+      // Their question left unanswered is remarked on (take_leave). A talk over any other way is told by what they say
+      // of their own as it is, and by nothing where they come along, or in a fight (OR-13285).
+      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave' || (!event.combat.length
+        && this.words(campaign, 'farewelling', h.actor ?? '').length > 0 && !VoiceContext.along(campaign, h.actor ?? '', company)))
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
       .filter(h => !(['turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
@@ -79,6 +84,9 @@ export class Telling {
   private static talking(campaign: CampaignView, action: string): boolean {
     const op = campaign.operator(action);
     return !!op?.topic || op?.schema === 'talk_to';
+  }
+  private static lately(campaign: CampaignView, event: CampaignEvent, actor?: string): boolean {
+    return campaign.history.some(e => e !== event && !!actor && e.speaker === actor && event.elapsed - e.elapsed < 6);
   }
   private static spokenTo(campaign: CampaignView, event: CampaignEvent): string | undefined {
     const op = campaign.operator(event.action);

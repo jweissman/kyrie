@@ -98,11 +98,15 @@ export class LedUnchosen {
     const key = this.key(c), oldest = Math.max(0, log.length - this.reach);
     let left = 0;
     for (let i = log.length - 1; left < this.lets && i >= oldest; i--) {
-      if (CompanyRecall.same(`take_leave(${c.subject})`, log[i]!.action) && by.get(i)?.led.has(key)) { left++; }
+      if (by.get(i)?.led.has(key) && this.parted(log[i]!, c.subject)) { left++; }
     }
     return left === this.lets;
   }
   private static readonly lets = 2;
+  // Whether an act ended the talk with somebody by being no word to them: their leave, or anything else (TalkOver).
+  private static parted(event: CampaignEvent, who = ''): boolean {
+    return event.speaker !== who && !!event.parted?.includes(who) || CompanyRecall.same(`take_leave(${who})`, event.action);
+  }
   // Whether an aim to take up (its row) has stood in the four here for as many decisions since the company came, and
   // is still not taken up: it gives its place till they go elsewhere, its words still in the Notes. "Take up this aim"
   // had stood ten turns in Finnan's house, and thirteen for another wanderer, while they talked and played at cards.

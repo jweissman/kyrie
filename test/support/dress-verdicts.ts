@@ -26,6 +26,7 @@ export class DressVerdicts {
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
     'engine: a fight\'s clock is seen on each fighter and never named (DR-482), and the order followed is said on its row':
       ['time', 'company'],
+    'engine: a fight that plays itself says so by its rows, the hand\'s (TrialBook.watched)': ['watched'],
     'painted only: which of its two layouts to draw; the Spectrum has the one the hint was named for': ['stage', 'layout'],
   });
   static readonly combatant = new ToldFields<CombatantRow>().all({
@@ -90,7 +91,7 @@ export class DressVerdicts {
   static readonly talk = new ToldFields<TalkAsked>().all({
     both: ['talk', 'lines', 'rows', 'buys', 'refused', 'marks', 'depths', 'list'],
     'engine: the rows are made of them': ['trading', 'owed', 'asked', 'opened', 'answers', 'shown', 'page', 'trades', 'sales',
-      'services', 'wares', 'short', 'opens'],
+      'services', 'wares', 'short', 'opens', 'onward'],
   });
   static readonly choice = new ToldFields<Choice>().all({
     both: ['label', 'children', 'note', 'disabled', 'grave', 'press', 'marks', 'spent', 'priced', 'focus', 'odds', 'harm',
@@ -98,7 +99,7 @@ export class DressVerdicts {
     'engine: whose words, colour or place another field already is': ['rank', 'drawnAs', 'id', 'tone', 'command', 'act', 'cast',
       'risk', 'gutters', 'roused', 'alone', 'apart', 'instead', 'folds', 'news', 'opens', 'does', 'targets', 'binds', 'to',
       'offTrail', 'moves', 'teaches', 'sways', 'local', 'answer', 'own', 'deed', 'spoken', 'again', 'lesson', 'kindles',
-      'costs', 'decides', 'final', 'spends', 'looks', 'stakeBrief', 'awaited'],
+      'costs', 'decides', 'final', 'spends', 'looks', 'stakeBrief', 'awaited', 'toss'],
     'spectrum only: a sheet\'s row says under it what the painted page sets out beside it': ['about'],
     'painted only: an emblem beside its words': ['emblem'],
     'painted only: those a row says the same of, each struck by its own card; the Spectrum has no cards': ['alike'],

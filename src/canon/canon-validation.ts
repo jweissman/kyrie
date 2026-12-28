@@ -17,7 +17,6 @@ import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check'; import { CatalogFields } from './catalog-fields';
 import { Subschools } from './subschools'; import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
-import variationsData from '../../data/catalog/variations.json';
 import type { Variation } from '../creature-variants';
 import { CreatureConcepts } from './creature-concepts';
 
@@ -26,7 +25,7 @@ import { CreatureConcepts } from './creature-concepts';
 // variant must name a species, and so on. Run when content loads and by `kyrie lint`.
 export class CanonValidation {
   // The variations as the catalog writes them (CreatureVariants.variations reads the same file).
-  static readonly variationTable = variationsData.variations as Record<string, Variation>;
+  static readonly variationTable = Canon.variations as Record<string, Variation>;
   static readonly creatureTypes = ['beast', 'humanoid', 'undead', 'construct', 'dragon', 'giant', 'demon', 'elemental',
     'aberration', 'celestial', 'fey', 'spirit'];
   static readonly deviceTypes = ['engine', 'ward', 'barrier', 'charge', 'vessel'];
@@ -154,6 +153,7 @@ export class CanonValidation {
       for (const a of (v.abilities ?? []).filter(a => !Canon.abilities[a])) { this.fail(where, `unknown ability ${a}`); }
       for (const t of (v.traits ?? []).filter(t => !Canon.traits[t])) { this.fail(where, `unknown trait ${t}`); }
       if (v.portrait && !CanonValidation.paintings.has(v.portrait)) { this.fail(where, `no plate ${v.portrait} cut yet`); }
+      for (const error of StatBlockCheck.powers(v.innateSpells, Canon.abilities)) { this.fail(where, error); }
       this.stated(where, v);
     }
   }
@@ -302,7 +302,7 @@ export class CanonValidation {
       // meal cooked in it, which the shared rules ask of a thing in hand (servesAs: needs.kyr, care.kyr).
       for (const s of (i.serves ?? []).filter(s => s === id || !(Canon.items[s] || Canon.skills[s] || s === 'cooking'
         || Object.values(Canon.conditions).some(c => c.grants?.includes(s))))) { this.fail(where, `serves for unknown ${s}`); }
-      // A use Kyr cannot run yet is said (unsupported.use: a wand of wonder's random effect), never left out.
+      // A use Kyr cannot run yet is said (unsupported.use), never left out.
       if (i.category === 'consumable' && !i.use && !i.unsupported?.use) { this.fail(where, 'a consumable needs a use'); }
       if (i.casterLevel !== undefined && (!Number.isSafeInteger(i.casterLevel) || i.casterLevel < 1)) {
         this.fail(where, 'caster level must be a positive whole number');
@@ -382,7 +382,7 @@ export class CanonValidation {
   // attack tags or a damage type. A defense nothing would read is refused, never kept inert.
   private defenses(where: string, defenses: Species['defenses']) {
     const fields: Record<string, string> = { immunity: 'to', resistance: 'to amount mode', reduction: 'amount unless to all',
-      regeneration: 'amount stoppedBy', spellResistance: 'amount' };
+      regeneration: 'amount stoppedBy', fastHealing: 'amount', spellResistance: 'amount' };
     const harms = ['all', ...Canon.rules.damageTypes], tags = [...Canon.rules.combat.defenses.attackTags, ...harms];
     for (const d of defenses ?? []) {
       const said = `${where}: defense ${JSON.stringify(d)}`;
@@ -393,7 +393,7 @@ export class CanonValidation {
       for (const h of named.filter(h => !harms.includes(h))) { this.problems.push(`${said}: unknown damage type ${h}`); }
       if ((d.kind === 'immunity' || d.kind === 'resistance') && !d.to?.length) { this.problems.push(`${said}: names no harm`); }
       if ('amount' in d && !Amounts.valid(d.amount)) { this.problems.push(`${said}: amount is not a number or dice`); }
-      if (d.kind === 'spellResistance' && !Number.isSafeInteger(d.amount)) { this.problems.push(`${said}: not whole`); }
+      if (!StatBlockCheck.validDefenseAmount(d)) { this.problems.push(`${said}: invalid defense amount`); }
       if (d.kind === 'resistance' && !['flat', 'fraction'].includes(d.mode)) { this.problems.push(`${said}: unknown mode`); }
       if (d.kind === 'resistance' && d.mode === 'fraction' && typeof d.amount !== 'number') {
         this.problems.push(`${said}: a fraction is a number`);

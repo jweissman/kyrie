@@ -33,8 +33,9 @@ export interface Candidate {
   minutes?: number; risk?: boolean; own?: boolean;
   // Never led, not even bare: a way into a keeper beyond the company, met there, its aim set aside (AimAside); an act
   // done here with nothing happened since (LedAgain, OR-417). taken: a way led and taken from here once with nothing
-  // happened since, the last of the bare ways to lead again.
-  held?: true; taken?: true;
+  // happened since, the last of the bare ways to lead again. toss: words to a danger at odds below likely, whose
+  // failure is a fight: after the blow (Affordances.threat).
+  held?: true; taken?: true; toss?: true;
   // Led turn after turn and passed over (LedUnchosen, OR-5440): not led, and never filling the four either; still the
   // aim's way where it is one.
   passed?: true;
@@ -129,9 +130,11 @@ export class Promotion {
     // Of the place's own acts, its own (the notice of jobs on the well-post) before a thing's found in it (a forged
     // seal's receipt): the town's offer to everyone first (the integration of the adventure branch).
     const at = new Adrift(fit, this.rank('life'));
-    return fit.sort((a, b) => at.rank(a, this.ranked(a)) - at.rank(b, this.ranked(b)) || Number(a.c.kind === 'attack')
-      - Number(b.c.kind === 'attack') || Number(!!b.c.need) - Number(!!a.c.need) || this.found(a) - this.found(b) || a.c.order - b.c.order);
+    return fit.sort((a, b) => at.rank(a, this.ranked(a)) - at.rank(b, this.ranked(b)) || this.blow(a) - this.blow(b)
+      || Number(!!b.c.need) - Number(!!a.c.need) || this.found(a) - this.found(b) || a.c.order - b.c.order);
   }
+  // Of the acts on a danger, gentle ways first, then the blow, then words at a toss.
+  private static blow({ c }: Fit): number { return c.toss ? 2 : Number(c.kind === 'attack'); }
   // The ways led with for no more than someone perceived along them (see fits), for a plain act's place.
   private static along(cands: Candidate[], s: Situation): Fit[] {
     return cands.filter(c => !c.barred && !c.held && !c.spent && this.way(c)).map(c => ({ c, all: this.allowed(c, s) }))
@@ -500,8 +503,7 @@ export class Promotion {
     if (c.kind === 'search') { return whys.filter(w => w === 'sign' || w === 'named' || w === 'advance'); }
     // Nor a rest or a camp while one of the company lies senseless and not dead: at a rest they come round or die where
     // they fell, and the rest led with had killed the one who played (OR-683, cold play 2); the way back is led.
-    if (c.kind === 'camp' || c.kind === 'rest') { return s.dying ? [] : whys.filter(w => this.tiers[w][0] === 2); }
-    return whys;
+    return c.kind !== 'camp' && c.kind !== 'rest' ? whys : s.dying ? [] : whys.filter(w => this.tiers[w][0] === 2);
   }
   // Where it is drawn among the rest: by its best reason, but an attack the company's own reckoning calls deadly after
   // the way back from it (a lone warrior led to attack the hobs' raiding party, "beyond you", fell: Mission 20).

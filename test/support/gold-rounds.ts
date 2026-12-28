@@ -14,7 +14,6 @@ import standings from '../../data/standing/standings.json';
 import { ToldContract, type ToldKind } from './told-contract';
 import { TurnContract } from './turn-contract';
 import { PlaceShelter } from '../../src/place-shelter';
-import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -110,7 +109,7 @@ export class GoldRounds {
     const contract = new ToldContract(), told: Rounds['told'] = [];
     let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false, tired = false;
     // Each question its fights ask held to what is told of their turns too (OR-10871, OR-10872).
-    h.glanced.fights = TurnContract.held(c, PlaySession.auto, said => {
+    h.glanced.watching = how => TurnContract.held(c, how, said => {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
     });
     const lost = new Set<string>(), turned: string[] = [];

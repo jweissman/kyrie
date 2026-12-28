@@ -28,7 +28,8 @@ export class FirstSpeakers {
   private static topics(text: string): { who: string; topic: string; text: string }[] {
     const rows = text.split('\n'), out: { who: string; topic: string; text: string }[] = [];
     for (let i = 0; i < rows.length; i++) {
-      const m = /^\s*Topic (\S+) with (\S+)/.exec(rows[i]!);
+      // What is said of a country seen through (RegionBorders.back) waits for a whole story, and is no first hour's.
+      const m = / when stale\(/.test(rows[i]!) ? null : /^\s*Topic (\S+) with (\S+)/.exec(rows[i]!);
       for (let j = i + 1; m && j < rows.length && !/^\s*\}/.test(rows[j]!); j++) {
         const says = /Says "([^"]*)"/.exec(rows[j]!);
         if (says) { out.push({ who: m[2]!, topic: m[1]!, text: says[1]! }); }

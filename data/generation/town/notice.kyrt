@@ -28,7 +28,7 @@
 // Read, its first job is the aim till one of them is asked for: with the notice read there had been no aim at all, the
 // jobs known and nothing leading to any (OR-12910).
 --- unasked
-  Objective {id}_on_notice when knows(party, {notice}) and {!free} toward {giver}, {at} "{!ask}, at {{at}}: it is on the notice.".
+  Objective {id}_on_notice when knows(party, {notice}) and {!free} until {!asked} toward {giver}, {at} "{!ask}, at {{at}}: it is on the notice.".
 --- spent
   Rule {notice}_spent when {!paid} and not stale({notice}) { Assert stale({notice}). }
 // ---- The tally-board: a town's standing work, and its Company (the groups base to lost below).
@@ -101,7 +101,7 @@
   // The Company's duty: a delver is called on, a day after the rank, when a party of its own is overdue on the second
   // level. Found (their chalk at {room}), it is a deed; left past two days, a shirking the board shows until paid off.
   Rule {t}_duty_call heard at {house} when rankIn(party, {t}_co) >= 2 and watch(clock) >= {t}_co_since(party) + 144 and not {t}_duty(party) says "'A party of ours is two days overdue in {levelname},' says {{keeper}}. 'Go down to {roomname} and see.'" said by {keeper} { Assert {t}_duty(party). Set {t}_duty_by(party) to watch(clock) + 288. }
-  Objective {t}_duty_aim when {t}_duty(party) and not {t}_duty_met(party) and not {t}_co_shirked(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
+  Objective {t}_duty_aim when {t}_duty(party) and not {t}_co_shirked(party) until {t}_duty_met(party) toward {room} "Go down to {{room}} in {levelname}, for the party overdue.".
   Rule {t}_duty_found when {t}_duty(party) and at(party, {room}) and not {t}_duty_met(party) says "Fresh chalk on the wall: the overdue party's mark, and an arrow up the way out." { Assert {t}_duty_met(party). }
   Topic {t}_duty_report with {keeper} "Tell {{keeper}} the overdue party came up another way" when {t}_duty_met(actor) and not {t}_duty_told(actor) once {
     Says "'Then they owe you a drink,' says {{keeper}}, and chalks a mark by your name.".
@@ -161,7 +161,7 @@
   // One for each job, by its name, so that asking for that job is the aim's step and its row in the keeper's talk is
   // gold (a job unnamed, "posted(?j)", had read as already taken while any job was, and the gold had gone to the
   // bounty's claim: the owner, 29 November, night).
-  Objective {j}_work_aim when {t}_heard(party) and {t}_posted({j}) and not {t}_taken({j}) and {t}_may(party, {j}) and not {t}_co_shirked(party) toward {keeper} "Ask {{keeper}} what work is chalked on the board.".
+  Objective {j}_work_aim when {t}_heard(party) and {t}_posted({j}) and {t}_may(party, {j}) and not {t}_co_shirked(party) until {t}_taken({j}) toward {keeper} "Ask {{keeper}} what work is chalked on the board.".
 --- lead
   // What the job is leads where it is: told it, the company knows where to go, and the talk leads with the asking.
   Initially Assert leadsTo({j}, {room}).
@@ -208,7 +208,7 @@
   Rule {j}_slain_before when (dead({band}) or routed({band})) and not {t}_taken({j}) and not {t}_done({j}) { Assert {t}_done({j}). }
 --- lost
   // A tally-hand who went down and did not come up: their tally-stick found where they fell, brought back to the board.
-  Kind {j}_stick_kind "{lostname}'s tally-stick" is gear worth 1 weighing 1 described "A hazel stick notched along one edge, {lostname}'s name cut in the other.".
+  Kind {j}_stick_kind "{lostname}'s tally-stick" is gear worth 0 weighing 1 described "A hazel stick notched along one edge, {lostname}'s name cut in the other.".
   Discovery {j}_found "In the dust lies a notched hazel stick: {lostname}'s tally." {
     Found by searching {room} "Your hand closes on a stick.".
   }
@@ -319,9 +319,9 @@
   Rule {t}_unblessed when {t}_blessed(party) and ({t}_saved(party) or {t}_fetched(party)) { Retract {t}_blessed(party). }
   Rule {t}_unspared when not {t}_blessed(party) and {t}_kit(party) and not {t}_kit_hand(party) and {t}_dead(?g) and tolerates(?g, party) { Retract tolerates(?g, party). }
   // Found, at the foot of the stair; and his time.
-  Objective {t}_stake_aim when {t}_stood(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
-  Objective {t}_stake_lift when {t}_found(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) toward {lost} "Get {lostname} up, and bring him out.".
-  Objective {t}_stake_home when following({lost}, party) and not {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
+  Objective {t}_stake_aim when {t}_stood(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) until {t}_found(party) toward {foot} "Find {lostname}, at the foot of {stair}.".
+  Objective {t}_stake_lift when {t}_found(party) and not {t}_fetched(party) until following({lost}, party) or {t}_saved(party) toward {lost} "Get {lostname} up, and bring him out.".
+  Objective {t}_stake_home when following({lost}, party) until {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
   Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'My leg is broken,' says {lostname} from a niche. 'The others went on to {farname}.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
   // Left past his time, another party of the Company brings him up: the matter is theirs, and so is his thanks.
   Rule {t}_too_late when {t}_stake(party) and watch(clock) >= {t}_stake_by(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) { Assert {t}_fetched(party). Retract acceptsEscort({lost}, party). Assert at({lost}, {house}). }
@@ -442,7 +442,7 @@
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
   Observe {id}_sign at {t}_green as sign when {t}_deepest(party) >= 1 and not {id}_led(party){after} and not {reached} {!seen} teaches {id}_seen.
-  Objective {id}_asking when knows(party, {id}_seen) and not {id}_led(party) and not {!reached} toward {who} by {standing} "Ask at {{standing}} about {about}.".
+  Objective {id}_asking when knows(party, {id}_seen) and not {!reached} until {id}_led(party) toward {who} by {standing} "Ask at {{standing}} about {about}.".
   Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
     On discuss { Assert knows(actor, {beyond}). Assert knows(actor, {way}_known). Assert {id}_led(actor). }

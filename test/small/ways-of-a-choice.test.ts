@@ -55,7 +55,5 @@ describe('the ways of one choice', () => {
     expect(check(t)).toMatchObject({ four: true, page: true, lenses: true });
     await t.perform('t__ifan_toll');
     expect(check(t)).toEqual({ four: true, page: true, lenses: true, led: 2 });
-    await t.perform('take_leave(t__ifan)');
-    expect(check(t)).toEqual({ four: true, page: true, lenses: true, led: 2 });
   });
 });

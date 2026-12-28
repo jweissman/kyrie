@@ -49,6 +49,16 @@ describe('a question raised as the company comes in', () => {
     await t.play('^Ask Alarion after Colin Brook');
     expect(drawn(t).filter(r => r.includes('Colin Brook'))).toEqual(['Resolve to find Colin Brook']);
   });
+  // However much else there is to ask of them: a storekeeper led for the man her counter remembers had opened on twelve
+  // other things of hers, one a press, and he was on her second page (OR-13283).
+  it('is what their talk opens on, whatever else there is to ask of them', async () => {
+    const more = ['bell', 'well', 'mill_race', 'toll'].map(x => `Topic ${x} with alarion "Ask {alarion} about the ${x}" when true once {
+    Says "'Old as the inn.'". }`).join('\n  ');
+    const t = await Tiny.start(inn.replace('Topic whose with', `${more}\n  Topic whose with`), { horizon: ['people'] });
+    t.follow('grind');
+    await t.play('>t__inn');
+    expect(t.look().glance.acts.find(a => a.subject === 't__alarion')?.for).toMatch(/after/);
+  });
   // Met already, and still down there: asking would give no aim the company does not hold (OR-12186). The aim itself
   // is what there is to take up, beside the step of the one followed.
   const met = inn.replace('says "\'Colin Brook went down', 'says "\'{colin} went down')

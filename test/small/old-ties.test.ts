@@ -75,13 +75,13 @@ describe('somebody who knew you', () => {
     expect([told, Tie.row(t, 'tie_help(') !== '']).toEqual([[false, false, true], true]);
   });
   // Oswy Hart asked about his missus, it had been Fargrim who said that he had served beside them (OR-12148).
-  it('is said in no one else\'s talk, and once that is over', async () => {
+  it('is said in no one else\'s talk, and once they are turned to again', async () => {
     const t = await Tie.of('scribe', 's0', { turns: 1, more: `
       Person oswy "Oswy" at room { Role "a carter". Peaceable. Pronouns he. }
       Topic missus with oswy "Ask Oswy about the missus" when true once { Says "'Gone to her sister,' says Oswy.". }
       Topic road with oswy "Ask Oswy about the road" when true once { Says "'Wet,' says Oswy.". }` });
     const told: boolean[] = [];
-    for (const row of ['talk_to(party,t__oswy', 'missus(', 'road(', 'take_leave(party,t__oswy', 'wait(']) {
+    for (const row of ['talk_to(party,t__oswy', 'missus(', 'road(', 'talk_to(party,t__finnan', 'wait(']) {
       await t.perform(Tie.row(t, row));
       told.push(Tie.told(t).includes('cheese'));
     }

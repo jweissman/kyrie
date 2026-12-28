@@ -476,7 +476,7 @@ export class Narrator {
     // A thing changed is told by what came of it (the water going down) before how it is now (the well dry); a wait,
     // by how the place has become (night on the crest) before what broke it off (the Mower come up onto it).
     const changing = /^change_thing/.test(action?.schema ?? ''), waiting = /^wait/.test(action?.schema ?? '');
-    const { seen, result: done } = Readings.last(campaign, told, { changing, here }, result);
+    const { seen, news, result: done } = Readings.last(campaign, told, { changing, here }, result);
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
@@ -493,7 +493,7 @@ export class Narrator {
       ...outcome, ...consequent,
       // What a fight set off is told after the blows that set it off: the Banns at Hessel read a man on his knees
       // saying "You'll live" before the blow that felled the footpad (its friction 3).
-      ...fight && !changing ? events : [], ...waiting ? [] : seen,
+      ...fight && !changing ? events : [], ...waiting ? [] : seen, ...news,
       // Weariness come on is told after the rest, not in the middle of a scene; and the map earned (LastingTold).
       ...ToldConsequences.lasting(campaign, event), ...AimMet.lines(feedback),
     ];
@@ -571,7 +571,7 @@ export class Narrator {
   }
   // "A drover went out and did not come home. His dog did." told by Eamon is
   // "‘A drover went out and did not come home,’ says Eamon. ‘His dog did.’"
-  // "Coin: 22 → 21" reads "−1 coin (21 now)" (NarratorWords).
+  // "Coin: 22 → 21" reads "You give up 1 coin (21 left)" (NarratorWords).
   static resource(t: Tally): string { return NarratorWords.resource(t); }
   // What was learned, as much of it as can be acted on (NarratorWords.gist).
   static gist(fact: string): string { return NarratorWords.gist(fact); }

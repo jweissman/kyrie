@@ -1556,3 +1556,26 @@ Feature: Authoring forms and their lint
     Wanted: an ending's words may differ by one fact without another ending. Three of the hill's five endings differed by one relation, and what the company had bought was kept in the world and told in none of them | the friction.md of The Hill Goes Home (adventure/soulby), 27 December; and OR-405, OR-421 and OR-1115 before it
     Status: closed (27 Dec, soulby-1227): `Ending x "…" when … "…" also when barnPaid(party) "…".`, which an ENDING page writes as its guarded lines, after the rest: `[when barnPaid(party)] *…*`; told as it is reached, each where it holds, and never after
     When: M22-beta, Instruments
+
+  @OR-13208 @P3 @defect
+  Scenario: An aim in a script leads toward someone not yet found, by where they are gone in after
+    Wanted: Kyr's Objective says `toward mara by square`, and a script's aim refused the same words: "binds to nothing"
+      | aims-1229, 28 December
+    Spec: packages/kyr-lang/test/scene-names.test.ts
+    In: what an aim in a script leads toward
+    Test: is whoever it names, by where they are gone in after
+    Status: closed (28 Dec, aims-1229): SceneAims.led; a name with the word "by" in it is still read whole; authoring.md
+      says it
+    When: M22-beta, Instruments
+
+  @OR-13219 @P3 @defect
+  Scenario: An aim is toward the place of the id it gives, in the lint as in play
+    Wanted: `toward orchard` was read as Windfall's trees, "the orchard", and not as its place of that id; and the lint,
+      which lowered a folder's scripts without the Kyr beside them, said of a place named in full there that it bound to
+      nothing | aims-1229, 28 December, CI's language job and its reworded corpus
+    Spec: test/small/script-binding.test.ts
+    In: the binding of every script
+    Test: binds an aim toward a place that the folder's Kyr declares
+    Status: closed (28 Dec, aims-1229): an id is read before any name, and the lint reads the folder's Kyr as the
+      module's loading does. No other aim in data/ leads elsewhere by it: all 494 were read before and after
+    When: the language lane

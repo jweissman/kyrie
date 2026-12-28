@@ -116,30 +116,29 @@ reliable fragment that reproduces it.
 
 ### The key fact
 
-**Main's push CI runs the push lane only. A green push run is not a green suite.** The slower files, the world-level
-walks among them, are most of the suite's minutes, and run only on a dispatched branch run, on a pull request, and in
-the nightly. A change to behaviour that lands on a green push run alone can leave a world pin broken on main until the
-night.
+**A push is checked in about a minute, and a green push is not a green suite** (DR-521). The gate and the push's three
+jobs are all a landing waits on. The whole suite, the gates and every measure run once a night on main; a red found
+there is mended the next morning, first. A lane can be asked for on any branch, by hand, and nothing waits on it.
 
 `bun scripts/test-lane.ts <lane> [--sum]` prints a lane's files, or with `--sum` its count and kept minutes.
 
 | Lane | What it holds |
 |---|---|
-| `push` | Every file under `push.under` (10,000 ms) by [test/timings.json](../../test/timings.json), all of `test/small/` and `packages/*/test/`, and every untimed spec. It excludes the files listed in `push.away` (each with its reason), browser and images specs, and the quarantine. |
+| `push` | The quick ones, held to it so that they stay quick: every file under `push.under` (10,000 ms) by [test/timings.json](../../test/timings.json), all of `test/small/` and `packages/*/test/`, and every untimed spec. It excludes the files listed in `push.away` (each with its reason), browser and images specs, and the quarantine. |
 | `rest` | The non-browser specs outside `push`. |
 | `all` | Every non-browser, non-images spec outside the quarantine. The nightly runs this. |
-| `branch` | `all` minus `night` (specs that measure the corpus rather than a change). A dispatched or pull-request run takes this. |
+| `branch` | `all` minus `night` (specs that measure the corpus rather than a change). The suite asked for by hand takes this. |
 | `browser` | `*-browser.test.ts`. These skip without `KYRIE_BROWSER=1`. |
 | `images` | `*-images.test.ts`. These skip without `KYRIE_IMAGES=1` and run only on a full checkout. |
 | `quarantine` | The files in [test/quarantine.json](../../test/quarantine.json). |
 
-The adventures' own specs (`test/adventures.test.ts`) are in no lane. Each CI shard runs its share through
+The adventures' own specs (`test/adventures.test.ts`) are in no lane. Each shard of the suite runs its share through
 [scripts/test-adventures.sh](../../scripts/test-adventures.sh).
 
 ### The ten-second rule
 
-The owner's rule is that no test over ten seconds runs on the push suite. Lane selection enforces it: a file goes on
-the push lane by its kept time. `test/small/push-lane` fails if a push file, or any `test/small` file, is over ten kept
+The owner's rule is that no quick spec takes over ten seconds. Lane selection enforces it: a file goes on the push
+lane by its kept time. `test/small/push-lane` fails if a push file, or any `test/small` file, is over ten kept
 seconds, and it holds the world canary ([test/canary.json](../../test/canary.json)) to its budget of about two
 minutes. A slow spec is made cheaper, or it moves out: add it to `push.away` with a reason, or move it out of
 `test/small`.
@@ -149,48 +148,44 @@ minutes. A slow spec is made cheaper, or it moves out: add it to `push.away` wit
 It runs on a push to main (except a push touching `assets/bg/**` alone), on a pull request, and on
 `workflow_dispatch`. A push to any other branch starts nothing.
 
-| Job | On a push to main | On a dispatch or a pull request |
-|---|---|---|
-| lint and types (`bun run lint`, `bun run typecheck`) | yes | yes |
-| player contracts (`test:intent`, `test:honest`), and the small worlds in two parts, every one (`test:small:all`), their times kept as `junit-small-*` | yes | yes |
-| the language (`test:lang`, then `test:lang:corpus`: the corpus's digest and `bin/kyrie lint`) | yes | yes |
-| the images (full checkout, `KYRIE_IMAGES=1`) | yes | yes |
-| the page boots (Chromium, `frame-browser` at 820 × 1180) | yes | **no** (push or pull request only) |
-| suite | the `push` lane in 8 shards | the `branch` lane in 16 shards |
+| Job | What it runs |
+|---|---|
+| lint and types | `scripts/check-fast.ts` over the whole tree: ESLint with its cache kept between runs, both typechecks by tsgo, the ultrafast specs, the register |
+| the small worlds | `test:small`: the cheapest of test/small and the packages' specs, within its budget |
+| the page boots | Chromium, `frame-browser` at 820 × 1180 |
 
-The suite's shards first make the adventures' heads (`bun scripts/heads-build.ts`). Ask for the full run on your branch:
-
-```sh
-git -C <worktree> push -q -f origin HEAD:<branch> && gh workflow run ci.yml --ref <branch>
-```
-
-`scripts/support finish <worktree>` does the same and more. It regenerates the generated files, builds the web, runs
-check:fast and test:small under heavy.sh, force-pushes the branch, dispatches CI and prints the run id.
-[scripts/landing/full.sh](../../scripts/landing/full.sh) `<sha>` pushes to a `check-<sha>` branch, waits for the full
-run, and lands with land.sh only if it is green.
+Each is held to about a minute (OR-13305). A step that would take one past it goes to the night. Before a landing, the
+same checks run here: `scripts/support finish <worktree>` regenerates the generated files, builds the web, runs
+check:fast and test:small under heavy.sh, force-pushes the branch and prints the commit to land. Where this machine's
+slots are taken, `gh workflow run ci.yml --ref <branch>` gives the same three jobs on a branch in two minutes.
 
 The Pages deploy ([pages.yml](../../.github/workflows/pages.yml)) runs only after a green CI run on a push to main, and
 then checks the deployed page's health.
 
 ### The nightly ([.github/workflows/nightly.yml](../../.github/workflows/nightly.yml))
 
-It runs at 08:00 UTC on main. On a dispatch with no `only`, it runs every job, and on main alone. A branch must name
-its jobs, and that is the lead's call: `gh workflow run nightly.yml --ref <branch> -f only="quality browser"`.
-Builders dispatch `ci.yml` only.
+It runs at 08:00 UTC on main, every lane of [lanes.yml](../../.github/workflows/lanes.yml), and takes no dispatch: the
+nightly is last night's run and no other. A night that fell to its runners is run again with
+`gh run rerun <run> --failed`.
 
 | Stage | Jobs |
 |---|---|
-| 1 | `suite`: the `all` lane in 16 shards |
+| 1 | `suite`: the `all` lane in 16 shards; `small` (every small world in two parts, and the player contracts: `test:intent`, `test:honest`); `language` (`test:lang`, `test:lang:corpus`, the whole tree's lint and `typecheck` by tsc); `images` (a full checkout, `KYRIE_IMAGES=1`) |
 | 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `held` (the same lives, each aim and job held to until it is over, and each thread lost named: [held-night.ts](../../scripts/census/held-night.ts)); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |
 | outside the funnel | `start-shield` (the badge of the start's time); `health` (the health page and the exit page, committed to main as health.json, health.md and STATUS.md's head). Windows, never gates. |
 
-What nobody runs every night is not here but in [on-demand.yml](../../.github/workflows/on-demand.yml), a reading asked
-for on any branch and holding nothing (`gh workflow run on-demand.yml --ref <branch> -f reading=watched`): `watched`,
-every press the specs make held to the telling's contract and the breaches summed
+### On demand ([.github/workflows/on-demand.yml](../../.github/workflows/on-demand.yml))
+
+What a person asks for, on any branch: `gh workflow run on-demand.yml --ref <branch> -f run="quality browser"`. It
+takes any of the lanes above by name, several at once, or a reading that no night runs and that holds nothing:
+`watched`, every press the specs make held to the telling's contract and the breaches summed
 ([watched.ts](../../scripts/watched.ts)), and `loops`, the five colours over a week
-([five-loops.ts](../../scripts/five-loops.ts)).
+([five-loops.ts](../../scripts/five-loops.ts)). Some twenty runners serve every branch at once, so ask for one lane,
+once for a batch, and never as a condition of landing.
+
+### The funnel
 
 The `funnel` job reads every stage and is red if any of its jobs is not green, but for the evidence. Every job runs
 whatever the others do. Other scheduled workflows are [soak.yml](../../.github/workflows/soak.yml) (every six hours:
@@ -208,6 +203,7 @@ does not meet either. The stages before a life can meet it are read without a wo
 | `test/adventures-entered.test.ts` | on each reference seed a warrior, a thief, a mage and a commoner, each to be in an adventure within 120 moves; it prints the furthest step each reached | `adventure-census.<seed>.entered`, which only rises (`bun scripts/adventure-census.ts` says where each adventure lies) |
 | `bun scripts/census/met-night.ts` (the night's `met`) | sixteen lives, four countries by four callings: the foes, things, sites and spells met, the walking, and the lives that ran out of anything to do or fell; it names what is placed and never met | `met.*`, within a tenth |
 | `bun scripts/census/met.ts [--moves=n] [--callings=…] [seed…]` | the same, for the seeds and callings you name | nothing: a reading |
+| `bun scripts/census/ends.ts [--moves=80] [--from=0] [--lives=16]` | the same sixteen lives: each aim that ended, by what act, and whether the page told it as met, as past doing or as led on (OR-13180) | test/small/aims-ended-told, which counts the aims whose end no page can tell: a static reading |
 | `bun scripts/census/differs.ts [--show=calling] [--of=calling,birth] [--json] [seed…]` | what difference it makes who somebody is (OR-11380): lives one thing apart in people, calling, birth or temper stood in the same rooms, and the share of the offers, words, greetings, aims and ways past a danger that one has and the other has not | nothing: a reading |
 
 ### The browser and images lanes
@@ -221,7 +217,7 @@ worktree: `KYRIE_IMAGES=1 bun test $(bun scripts/test-lane.ts images)`.
 
 A flaky spec goes into [test/quarantine.json](../../test/quarantine.json) with `since`, `why` and `lower`, the
 cheaper test that would replace it. It is held out of every gating lane and out of test:small. It runs only in
-[quarantine.yml](../../.github/workflows/quarantine.yml), after a green CI run on main, and that workflow never fails.
+[quarantine.yml](../../.github/workflows/quarantine.yml), once a night after the nightly, and that workflow never fails.
 A spec leaves the quarantine by being rewritten lower, or by passing there run after run.
 
 ### Timings
@@ -347,10 +343,10 @@ holds no deploy.
 | [rebase-register.sh](../../scripts/landing/rebase-register.sh) (`scripts/support rebase`) | Rebases the worktree onto origin/main. It resolves the register's conflicts by row (`resolve-register.py`), `planning.json` (`planning-merge.py`), `feature-map.json`, the ratchets (by key), timings, the corpus digest and kept traces (re-pinned). It runs `ratchets.ts update`, `features.ts migrate --apply` and a duplicate-id check. Any other conflict aborts with `STOP: <file>`. It refuses the owner's checkout. |
 | [reverts-guard.sh](../../scripts/landing/reverts-guard.sh) | Refuses a stack that deletes a file main touched in the last three days. `REVERTS_OK=1` passes it knowingly. Delete a spec only by judgment, never to hide a red. |
 | [gate.sh](../../scripts/landing/gate.sh) (`WT= TAG= SHA=`) | Works in a throwaway worktree (`/var/tmp/kyrie/wt-gate`) at the sha. It rebases, installs, runs the reverts guard, then check:fast and test:small under heavy.sh, ahead of every run that waits, each retried once on failure. If main moved it rebases again; it calls land.sh with `KYRIE_LAND_FF` set to the owner's checkout. It holds `gate.lock` throughout: one gate at a time. Logs are in `/var/tmp/kyrie/logs/<tag>-*.log`. |
-| [land.sh](../../scripts/landing/land.sh) `<sha>` | Under a lock, in `/var/tmp/kyrie/wt-land`, it waits until main's push and Pages runs are idle. If main moved, it rebases with the merge drivers, re-bootstraps and runs check:fast. It runs the full `bun run lint`, then lists the register rows that cite a changed spec (`READ AGAIN:`). It pushes and watches its own CI run by head sha, printing `CI GREEN` or `CI RED`. It fast-forwards `KYRIE_LAND_FF` only to a green main. |
+| [land.sh](../../scripts/landing/land.sh) `<sha>` | Under a lock, in `/var/tmp/kyrie/wt-land`, it waits until main's push and Pages runs are idle. If main moved, it rebases with the merge drivers, re-bootstraps and runs check:fast. It lists the register rows that cite a changed spec (`READ AGAIN:`). It pushes and watches its own CI run by head sha, printing `CI GREEN` or `CI RED`. It fast-forwards `KYRIE_LAND_FF` only to a green main. |
 | [stack.sh](../../scripts/landing/stack.sh) `<sha>…` | Cherry-picks a batch onto the current worktree's HEAD, resolving the register's files as the rebase does. Any other conflict stops with `STOP at <sha>: <file>` (exit 2). It refuses the owner's checkout. |
-| [entry.sh](../../scripts/landing/entry.sh) `<sha>…` | What `hs landing` runs for each entry of the queue (below): it asks for the branch's evidence, stacks several commits off main where there are several, then calls gate.sh. |
-| [finish.sh](../../scripts/landing/finish.sh), [full.sh](../../scripts/landing/full.sh) | Run the branch's full CI lane (section 3). |
+| [entry.sh](../../scripts/landing/entry.sh) `<sha>…` | What `hs landing` runs for each entry of the queue (below): it says what last night's run found, stacks several commits off main where there are several, then calls gate.sh. |
+| [finish.sh](../../scripts/landing/finish.sh) | Makes a rebased branch ready to land: regenerated, checked, pushed (section 3). |
 | [fold.sh](../../scripts/landing/fold.sh) `<since> <branch>` | Cherry-picks a helper's commits onto the branch checked out here, with the mechanical conflicts resolved; it stops at any other. |
 
 Land an explicit sha, never `HEAD`. A landing rebases, so the sha changes: never wait for the old id to appear on
@@ -364,7 +360,7 @@ scripts, never from the owner's checkout, and leave that worktree's `scripts/lan
 
 ```sh
 git fetch -q origin
-scripts/support landing enqueue <sha> --needs-ci --reason "what it is" --apply      # one branch's head
+scripts/support landing enqueue <sha> --reason "what it is" --apply                 # one branch's head
 scripts/support landing enqueue <sha>,<sha> --batch --reason "…" --apply            # a batch: stacked, gated once
 scripts/support landing enqueue <sha> --tag mend --reason "…" --apply               # a mend: runs while main is red
 scripts/support landing run --apply                                                 # in the background, to a log
@@ -372,7 +368,7 @@ scripts/support landing queue --all                                             
 ```
 
 - **Before each landing** it reads main's last push run and stops if that is red (exit 3), but for an entry tagged
-  `mend`. With `--needs-ci` it waits for the commit's own CI, and refuses the entry if that is red.
+  `mend`. It waits for no run of the branch's own (DR-521).
 - **After a red:** if a landing leaves main red the runner stops (exit 4). A person mends or reverts it.
 - **What it refuses for a person to settle:** a ref that has moved, a loosened ratchet, a deletion of what main touched
   lately. The entry says what to do next. A newer commit of the same branch is a new entry: retire the old one
@@ -380,11 +376,8 @@ scripts/support landing queue --all                                             
 - **A runner that dies** leaves its entry where it stood, and the next run goes on from there.
 - **It says "landed on local main only, not pushed"** of every landing, because it does not know that land.sh pushes.
   Read `PUSHED` and `CI GREEN` in `/var/tmp/kyrie/logs/q-<sha>-land.log`.
-- **Branch evidence.** A head that changes the player, the runtime, Kyr, the world, the canon, game data or browser play
-  needs a green dispatch of ci.yml at that very commit, with every suite shard present and green
-  ([evidence.ts](../../scripts/landing/evidence.ts), asked by entry.sh); a mend needs it too. Each commit of a batch is
-  asked separately, so prefer a single tested branch head for a series. A red scheduled nightly only warns, to keep the
-  way open for its repair.
+- **Last night.** A red nightly is said before each landing and holds nothing, to keep the way open for its repair
+  ([evidence.ts](../../scripts/landing/evidence.ts), asked by entry.sh).
 
 ### Reading CI
 
@@ -402,7 +395,7 @@ scripts/support red                      # exit 0 if main's last push run is red
   failing job's annotations, job by job, before you say what is mended.
 - **A cancelled job is unknown, never green.** A shard that runs out of its time is marked cancelled, and its reds
   are hidden. Split or cheapen it first.
-- **Compare like with like.** Before you blame a branch's full-lane red, compare it with main's same lane on the last
+- **Compare like with like.** Before you blame a branch for a lane's red, compare it with main's same lane on the last
   nightly.
 - **GitHub's network flakes:** checkout and install failures are common. Rerun the failed jobs with
   `gh run rerun <id> --failed` before you believe a red.
@@ -584,7 +577,6 @@ mechanism each has.
 
 | Rule | By |
 |---|---|
-| A change to play, rules, data or rows goes green on a dispatched full-lane run before it lands | evidence.ts, in entry.sh |
 | Never land onto a red main, except a mend | hs landing (`--tag mend`) |
 | Fast-forward the owner's checkout only to a green main | land.sh (`FF HELD`) |
 | What is ready lands in one batch: one gate, one wait for CI | hs landing (`--batch`) |
@@ -611,7 +603,7 @@ mechanism each has.
 | Heavy runs go through heavy.sh; no long tests, browsers or world walks on this machine | check:fast, gate.sh and finish.sh use it. `bun run test:small` and `bun test` do not. |
 | Gate on the exit status; guard spec paths | The scripts do. A command run by hand is yours to read. |
 | Flaky specs are quarantined, with why and a lower replacement | The lanes hold them out. Nothing checks that `why` and `lower` are filled. |
-| Builders dispatch ci.yml only, never the nightly | A branch's nightly runs nothing unless `only` names jobs, and anyone can name them. |
+| Builders ask for the push's three jobs alone; the lead asks On demand for one lane at a time | Anyone can ask for any lane. |
 | Lint limits are never loosened | CI holds the limits. An edit to eslint.config.mts is not detected. |
 | Every change to the page is looked at, at 1280 and 390 | The contact sheets' ratchets hold contrast and geometry, and gate nothing. |
 

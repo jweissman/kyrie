@@ -1,3 +1,4 @@
+import type { InnateSpells } from './rules/daily-uses';
 import { Bestiary } from './ports/bestiary';
 import { Creatures } from './ports/creatures';
 import { Deem, type DeemValue } from 'deem';
@@ -19,6 +20,7 @@ export interface Variants { aspects: Record<string, Variant>; templates: Record<
 // One way a creature differs from its kind, on one axis (data/catalog/variations.json): the word it is called by, what
 // is seen of it, what it adds, the kinds of creature it can be, and where a generated country lays it on.
 export interface Variation {
+  innateSpells?: InnateSpells;
   axis: string; word: string; says: string; kinds: string[]; attributes?: Record<string, number>; health?: number;
   abilities?: string[]; traits?: string[]; hint?: string;
   // Where a kind made with it lives, and how commonly (an elemental of sand in the desert), beside its base's.
@@ -33,7 +35,7 @@ export interface Variation {
   weapon?: string; material?: string;
   // A stat block of its own (see the canon's Overlay): Hit Dice, defenses, a routine and hide, what it goes without,
   // and whether it is met only where an author names it.
-  hitDice?: string; defenses?: Defense[]; attacks?: string[]; armor?: string;
+  hitDice?: string; listedHp?: number; defenses?: Defense[]; attacks?: string[]; armor?: string;
   forgoes?: { abilities?: string[]; traits?: string[]; resistances?: string[] }; unplaced?: true; actions?: number;
   riders?: Record<string, Effect[]>; damage?: Record<string, string>; armorBonus?: string;
   saves?: { fortitude: number; reflex: number; will: number }; attackBonus?: number; scores?: Record<string, number>;
@@ -164,7 +166,8 @@ export class CreatureVariants {
     // What it is, kept with it (saved and read again as it was made): its variations.
     if (ids.length) { creature.variations = [...ids]; }
     for (const v of ids.map(id => this.variations[id]!)) {
-      this.apply(creature, { attributes: v.attributes ?? {}, abilities: v.abilities ?? [], traits: v.traits ?? [] });
+      const abilities = [...v.abilities ?? [], ...Object.keys(v.innateSpells ?? {})];
+      this.apply(creature, { attributes: v.attributes ?? {}, abilities, traits: v.traits ?? [] });
       // Its health at each level, and what it has now with it; a fixed stat block (one with Hit Dice) is not grown by
       // the level it is met at, and takes it once.
       const fixed = catalog.isBody(creature.raceId) && !!catalog.creature(creature.raceId).statistics?.hitDice;

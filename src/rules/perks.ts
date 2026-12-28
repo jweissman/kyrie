@@ -1,3 +1,4 @@
+import type { EffectContext } from '../effect-context';
 import { Identities } from './identities';
 import { Traits } from '../ports/traits';
 import type { Bonuses, Perk, Triggers } from './catalog-schema';
@@ -9,6 +10,14 @@ export interface PerkContext {
 // The perks of the traits a creature holds (a party formation's, a class feature's) that hold where it is, and what
 // they give beyond modifiers: triggers (on a kill, on a level) and standing bonuses (longer statuses, more gold).
 export class Perks {
+  // Spell duration is counted in turns. A flame on the world clock gains six watches per hour of light.
+  static duration(context: EffectContext, flame: boolean, worldTime: boolean): number {
+    const caster = context.actor;
+    if (!caster || context.aim?.caught || context.storedSpell) { return 0; }
+    const at = { environment: caster.environment };
+    return (context.spellProfile?.instantaneous ? 0 : Perks.bonus(caster.traits, 'spellDuration', at))
+      + (flame ? Perks.bonus(caster.traits, 'light', at) * (worldTime ? 6 : 1) : 0);
+  }
   static of(traits: string[] | undefined, at: PerkContext = {}): Perk[] {
     return [...new Set(traits ?? [])].flatMap(id => Traits.of(Identities.given.resolve('traits', id))?.perks ?? [])
       .filter(p => !(p.environment || p.weapon || p.armor) || Perks.holds(p, at));

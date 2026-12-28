@@ -7,6 +7,7 @@ import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { FightHand, type Hand, type HandPage } from '../../../src/frame/fight-hand';
 import { FightStakes } from '../../../src/presentation/fight-stakes';
+import { RehearsalRows } from '../../../src/presentation/rehearsal-view';
 
 // What the one whose turn it is can do, as a few things to do and not every act the rules allow (the owner, 9
 // November: "something like eighteen action buttons"; Attack had opened a list of names). Across the foot: Attack, and
@@ -87,8 +88,8 @@ export class FightMoves {
               {...(at === FightHand.threshold || sections.find(s => s.id === 'orders')?.choices.includes(c)) && c.note ? { aside: Typography.curl(c.note) } : FightMoves.stake(c)} />;
           }
           // The fight's pace, the contract's own acts (FightPace.of): the fight fought on, a row beside the blow that
-          // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot.
-          if (c.command === 'fight:through') {
+          // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot. And a rehearsal's own.
+          if (c.command === 'fight:through' || RehearsalRows.move(c.command) !== undefined) {
             return <ChoiceRow.Act key={c.id} choice={c} draw={Act.draw(app)} className="move"
               label={Typography.curl(c.label)} {...c.note ? { aside: Typography.curl(c.note) } : {}} />;
           }

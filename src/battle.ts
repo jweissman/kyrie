@@ -4,7 +4,7 @@ import { FightEnd } from './fight-end'; import { FightLease } from './fight-leas
 import { FightOptions, type Standing } from './fight-options';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
-import { CombatProjection } from './combat-projection';
+import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects';
 import { Fighting } from './rules/fighting';
@@ -39,7 +39,7 @@ export class Battle {
   // the way it came for certain (PT-10). Rounds begun, and how often the company has tried to run and been held.
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
-  private readonly moment?: Moment; private readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
+  private readonly moment?: Moment; readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
   private rounds = 0; private held = 0;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
@@ -398,7 +398,7 @@ export class Battle {
   }
   private depart(f: Fighter) {
     for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {
-      this.fighters.splice(this.fighters.indexOf(g), 1);
+      if (!ShakingOff.depart(g, this.context())) { continue; }
       if (!g.summoner) { this.departed.push(g); }
     }
   }
@@ -436,12 +436,12 @@ export class Battle {
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       // And a barrier it put up is down (see Pools).
       for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
-      this.active?.clock.called(actor.id); Guarding.standDown(actor, this.context());
+      this.active?.clock.called(actor.id); const context = this.context();
+      KindDefenses.fastHeal(actor, context); Guarding.standDown(actor, context);
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
-        this.actions = Battle.actionsOf(actor);
-        this.impulsive(actor);
+        this.actions = Battle.actionsOf(actor); this.impulsive(actor);
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.

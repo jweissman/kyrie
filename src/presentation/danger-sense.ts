@@ -117,13 +117,23 @@ export class DangerSense {
   static asks(campaign: CampaignView, group: string, coming = false): boolean {
     const met = this.setup(campaign, group, coming ? 'coming' : 'asks');
     const set = met && coming ? this.joins(campaign, group, met) ?? met : met;
-    if (!set) { return false; }
-    const { id, canon } = set, line = this.lost(set), asked = this.scope.asked;
-    let said = asked.get(id, canon);
-    for (const played: Trial[] = []; said === undefined;) {
+    return !!set && this.settles(set, 'asked', played => ReckonSample.asks(played, this.lost(set), this.bar(set)));
+  }
+  // Whether the one who plays would fall in one such fight in ten or more, as there would say (mortal), by as few of
+  // the same fights as settle that alone (ReckonSample.fells).
+  static fells(campaign: CampaignView, group: string): boolean {
+    const set = this.setup(campaign, group, 'fells');
+    return !!set && this.settles(set, 'fells', played => ReckonSample.fells(played, this.lost(set), this.bar(set)));
+  }
+  // A verdict on a fight, kept by its key: its fights played six at a time, in their order, until they settle it.
+  private static settles(set: Sides, of: 'asked' | 'doubted' | 'fells',
+    says: (played: readonly Trial[]) => boolean | undefined): boolean {
+    const { id, canon } = set, kept = this.scope[of], played: Trial[] = [];
+    let said = kept.get(id, canon);
+    while (said === undefined) {
       for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      said = ReckonSample.asks(played, line, this.bar(set));
-      if (said !== undefined) { asked.set(id, canon, said); }
+      said = says(played);
+      if (said !== undefined) { kept.set(id, canon, said); }
     }
     return said;
   }
@@ -184,16 +194,7 @@ export class DangerSense {
   }
   private static doubted(campaign: CampaignView, group: string): boolean {
     const set = this.setup(campaign, group, 'doubted');
-    if (!set) { return false; }
-    const { id, canon } = set, kept = this.scope.doubted, made = kept.get(id, canon);
-    if (made !== undefined) { return made; }
-    const played: Trial[] = [];
-    let under: boolean | undefined;
-    while (under === undefined) {
-      for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      under = LedFight.never(played);
-    }
-    return kept.set(id, canon, under);
+    return !!set && this.settles(set, 'doubted', played => LedFight.never(played));
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
@@ -242,8 +243,7 @@ export class DangerSense {
   private static readonly scopes = new ForecastScopes();
   private static get scope(): Scope { return this.scopes.now; }
   private static within(campaign: CampaignView): number {
-    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]),
-      ForecastKeys.rules(campaign.catalog));
+    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]), ForecastKeys.rules);
   }
   // A game begun, or taken up from where it was kept: nothing has been said in it yet of how any fight would go.
   static begun<T extends { campaign: CampaignView }>(g: T): T { this.within(g.campaign); return this.scopes.begun(g); }

@@ -419,9 +419,71 @@ unchanged: would a player willingly make a fifth expedition?
 - **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
   nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
   where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **People answer you by who they are:** break something in front of a careful shopkeeper and their prices go up; a hired
+  hand of an upright turn will not come along after it. A band that hears its captain is dead may lay its arms down. Each
+  is read from the manner and the calling they already had (OR-12575).
+- **A thing remembers whose hands it came through:** give the reeve Mardle's tally-book and she hands it to Gwil Pryce in
+  front of you. Ffion, who saw it, says so afterwards; the innkeeper only once word has reached him (OR-11005).
+- **An aim says how it ended:** 19 of 88 aims in the led lives had gone from the page with nothing said. None does now,
+  and a row that takes half an hour says so before it is pressed (OR-13180, OR-13181).
+- **Whether a life gets round is read every night:** down into a ruin, home, a service, and down again. All 24 lives do,
+  16 by the lit row alone and 8 looking about first. Of a hundred presses by whoever looks about, 54 only turn a page,
+  and that is what is worked on next (OR-13280, OR-13281).
+- **What the Bear Left**, a new adventure. West in the hills there is Quarn, which keeps its cheeses in an old lead mine;
+  something has eaten the best of them for nine nights and left the rest, and the Rì's Factor tastes at noon on the third
+  day. Nine ends, by what is done about the bear, a pink rind and a boy's nose. The days are yours, however late you come,
+  and Affery Blaise says afterward how it was (OR-13230, OR-13231).
+- **Every written story has a way in, in every world.** The country was full, and one world in three had left some of its
+  sixty-eight stories out, eleven in the worst (OR-13237).
+- **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
+  that names no skill there is lists those there are (OR-13235, OR-13236).
+- **The page after a wait, a road or a night comes sooner.** How the fights about you would go is worked out while you
+  read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
+  a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
+  (OR-13220 to OR-13223; what is left is OR-13133).
+- **A push is checked in about a minute.** Three jobs hold a push and a landing: lint, types and the quickest specs; the
+  small worlds within their budget; the page booted. The whole suite and every measure are the nightly's, which is now
+  last night's run and no other; what somebody asks for by hand, of any branch, has a workflow of its own, On demand
+  (DR-521, OR-13305).
+- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark and The Pitch of
+  the Glass each give a company an aim, a step at a time as it is learned, and the gold follows it to an ending
+  (OR-13200 to OR-13203).
+- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
+  Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
+  Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
+  to an ending (OR-13200 to OR-13207, OR-13216 to OR-13218).
+- **Told to buy a thing, you are led to whoever sells it,** and to the buying (OR-13210).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
+- **What has failed twice is not lost.** The page led you to try a thing twice, and never again, and said that nothing could
+  be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
+  have somebody along, or a tool, that makes it likelier (OR-13212).
+- **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
+  own town is the next thing the page leads to, and there is a bed for you there that night, with nothing to pay. Every
+  town had such a talk but the one a life begins in, and none kept anything of it (OR-13244).
+- **A talk is over when it is over.** With the last thing said, or anything done that is not theirs, you stand in the place
+  again with nothing to press; and while it goes on, the way on from the place stands on its page (OR-13285).
+- **What you found is sold in one act,** to whoever here buys, saying how many things and the coin; and a talk led to for
+  what you have to ask opens on it (OR-13283).
+- **Bad odds are yours to choose.** Words that come off at a toss, and turn a band on you when they fail, are not led with
+  before a blow at a band you should beat; a fight that is no match is one press, and the way on goes round no danger that
+  lets you by (OR-13194, OR-13287, OR-13048).
+- **What an act came to is said in sentences.** "You find 10 coin (21 now)", "You pay 3 coin for a lantern", "You each
+  gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
+
+- **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
+  whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
+  beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
+  the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
+  of the spell on it. What is left is OR-13226 to OR-13229.
 
 ## Next to land
 
+- **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
+  one by road; the opening held to a count of presses (DR-510).
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).

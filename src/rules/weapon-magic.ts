@@ -34,10 +34,13 @@ export class WeaponMagic {
     }
     return enhancement ? { ...weapon, enhancement, tags: [...weapon.tags ?? [], 'magic'] } : weapon;
   }
-  private static on(s: ConditionInstance, id: string): boolean {
+  static carried(s: ConditionInstance, carrier: Creature): boolean {
+    return !!carrier.state.inventory?.some(item => this.on(s, item.id));
+  }
+  static on(s: ConditionInstance, id: string): boolean {
     return s.source === id && !!Conditions.of(s.id)?.weaponEnhancement;
   }
-  // A handoff preserves the item, the caster and the unspent duration. Releasing it from inventory ends the spell.
+  // A handoff preserves the item, the caster and the unspent duration.
   static move(id: string, from: Creature, to?: Creature) {
     from.state.conditions = from.state.conditions.filter(s => {
       if (!this.on(s, id)) { return true; }

@@ -139,6 +139,18 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and together(?g, ?c) and able(?g) and plea(?g, ?p) and not yielded(?g, ?c) says "{?p}" {
     Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c). Retract warned(?g, ?c).
   }
+  // Folk who have heard that the company put down one stronger than they are, in the same perilous place, lay down their
+  // arms as it comes in, unless they are stern (people.kyr's leans; OR-13172): the grave-robbers, their captain dead.
+  // Those who live there: whoever has come in since from outside (no lair of theirs) has heard nothing.
+  Query heardFelled(g: group, c: group, v: group) means bandSort(v, sort_folk) and bandSort(g, sort_folk) and distinct(g, v)
+    and lair(v, ?q) and lair(g, ?p) and peril(?s) and within(?q, ?s) and within(?p, ?s)
+    and memberOf(?a, v) and memberOf(?b, g) and levelOf(?a) > levelOf(?b).
+  Rule temper_cowed when felled(?c, ?v) and bandSort(?v, sort_folk) and company(?c) and at(?c, ?p) and at(?g, ?p)
+    and bandSort(?g, sort_folk) and able(?g) and talks(?g) and not tolerates(?g, ?c) and not leans(?g, lean_stern)
+    and heardFelled(?g, ?c, ?v)
+    says "From {?g}, hands held open: 'We heard about {?v}. Take it all.'" {
+    Assert yielded(?g, ?c). Assert tolerates(?g, ?c). Retract assails(?g, ?c). Retract warned(?g, ?c).
+  }
   // What a band of the deep has with it, out of sight while it stands (DeepCarried), and which of that is its purse.
   // Where it was, it leaves it lying, to be taken as any pile is (DR-045; OR-10695: only the dead had left anything, so
   // that a band faced down took all it had away with it). Dead or yielding, it leaves all of it, and yielding its arms
