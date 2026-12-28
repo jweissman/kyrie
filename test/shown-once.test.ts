@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Tiny } from './support/tiny';
 import { Runner } from '../src/cli/runner';
+import { TalkWay } from './support/talk-way';
 
 // A line that teaches what its own condition says the company does not know yet (a word chalked on a gate, read on
 // coming into the yard) is told with the place that once: it had been gone before the page was drawn, so that what
@@ -23,7 +24,7 @@ describe('a line seen once', () => {
     const kyr = readFileSync('test/fixtures/probes/shown-once/gate.kyr', 'utf8');
     const j = (await Tiny.start(kyr, { seed: 'k', horizon: [] })).journey, r = new Runner(j.session);
     const go = async (label: RegExp) => {
-      const said = r.said(), row = [...said.offer.primary, ...said.offer.rest].find(o => label.test(o.label))!;
+      const said = r.said(), row = [...said.offer.primary, ...said.offer.rest].find(TalkWay.called(label))!;
       const now = await r.ask(JSON.stringify({ act: row.id }));
       return 'error' in now ? now.error : now.scene.prose.join(' ');
     };

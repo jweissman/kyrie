@@ -33,7 +33,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     // with the move (a game is kept from its start, so that it is kept at all is not enough).
     await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 30000 });
     const kept = await page.evaluate(() => localStorage.getItem('kyrie.mono.v1.summary'));
-    await driver.pick(c => /^To /.test(c.label), 'a way on');
+    await driver.pick(c => c.id.startsWith('exit:'), 'a way on');
     const [place, clock] = [(await driver.inspect()).place?.id, await page.textContent('[data-id="clock"] .at')];
     await page.waitForFunction(was => localStorage.getItem('kyrie.mono.v1.summary') !== was, kept, { timeout: 30000 });
     await page.reload();
@@ -85,7 +85,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a generated world in the browser', 
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^To the market-place/.test(c.label), 'the market-place');
+    await driver.pick(c => /^exit:.*market/.test(c.id), 'the market-place');
     await Rail.open(page, 'go');
     const names: boolean[] = [];
     await LensPages.every(page, async () => {

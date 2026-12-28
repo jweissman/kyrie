@@ -29,7 +29,8 @@ describe('the gold with an aim held and none followed', () => {
   it('says what stands to a new character, nothing gold', async () => {
     const t = await Tiny.start(path(true), { horizon: [] });
     expect(unled(t)).toEqual({ followed: undefined, gold: [], going: said, breach: undefined });
-    expect(t.glance.acts.some(a => a.choice.startsWith('follow:'))).toBe(true);
+    // The way there takes the aim up (HeldWay).
+    expect(t.glance.acts.filter(a => a.aim).map(a => a.label)).toEqual(['Set out on to the far end of the path']);
   });
   it('says what stands once the aim followed is seen through, nothing gold', async () => {
     const t = (await Tiny.start(path(true), { horizon: [] })).follow('onward');

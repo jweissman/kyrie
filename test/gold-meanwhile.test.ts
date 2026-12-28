@@ -191,7 +191,7 @@ describe('an aim beyond the company as it stands', () => {
     expect(await led(far)).toEqual(['Resolve to ask at the mill']);
     // So too with none followed: which of them is offered to be taken up (OR-11676).
     const none = await start(lands.replace(/Objective delve [^\n]*\n/, '').replace('Goal false.', `${far} ${ask} Goal false.`));
-    expect(none.glance.acts.filter(a => a.why === 'held').map(a => a.label)).toEqual(['Resolve to ask at the smithy']);
+    expect(none.glance.acts.filter(a => a.why === 'held').map(a => a.label)).toEqual(['Set out to ask at the smithy']);
   }, 30000);
   // Told from the first who is looking for work and where (tellsWhere), the company is led to them before any other
   // work (OR-11544): fourteen led lives of twenty had set the undertaking they had chosen aside instead.

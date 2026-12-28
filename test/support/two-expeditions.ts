@@ -135,7 +135,7 @@ export class TwoExpeditions {
   }
   async to(place: string): Promise<void> { await this.say(`exit:${TwoExpeditions.P(place)}`, `To ${place}`); }
   private async find(words: string): Promise<Offered | undefined> {
-    const way = await TalkWay.find(this.r, this.s, x => new RegExp(words, 'i').test(x.label));
+    const way = await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(words, 'i')));
     this.s = way.said;
     return way.o;
   }

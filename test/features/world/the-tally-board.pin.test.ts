@@ -49,13 +49,13 @@ describe('World › The tally-board', () => {
       return say(rows(s).some(x => x.id === `${way}/0:Go`) ? `${way}/0:Go` : way);
     };
     const act = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (!found) { throw new Error(`${words} at ${at()}: ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (found) { await say(found.id); }
       return !!found;
