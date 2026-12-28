@@ -33,6 +33,19 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('To the colonnade');
     expect(golds(t)).toEqual(['To the pipe gallery']);
   });
+  // At an adit's crossing the first room was behind a barricade, and the page led by the old stope beside it, past
+  // goblins, and turned back there for what lay behind the barricade: a mage went out and in until she fell (OR-13142).
+  it('are led to by the bar across the way to the first of them, where it can be worked at here', async () => {
+    const t = await start(site(`Thing heap "the barricade" on arch is scenery {
+        State stood blocking "Barrels and a door stand heaped across the arch.". State down "The barrels lie about.".
+        Change drag "Drag the barricade apart" from stood to down.
+      }
+      Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. Temperament territorial.
+        Lair gallery. }`));
+    expect(golds(t)).toEqual(['Drag the barricade apart']);
+    await t.play('Drag the barricade apart');
+    expect(golds(t)).toEqual(['To the wardens\' hall']);
+  });
   it('are led to by the nearest first, before one beside this room by a longer way', async () => {
     const t = await start(site(`Place foot "the foot of the stair" is room within works indoors.
       Place conduit "the conduit" is room within works indoors.
