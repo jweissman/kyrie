@@ -11,25 +11,31 @@ import { RuleWords } from '../narrative/rule-words';
 // What is read in a thing changed is told after how the thing is now: a receipt read had told "A wheel; no wing."
 // before the receipt it reads, "He was hit…" before the body under the cloth (cold play 6, CL-55). A reading is an
 // observation of that aspect, perceived by the act.
+interface Seen { text: string; kind: 'change'; sight?: SightPart; source?: string }
 export class Readings {
   // The texts of what the act read, as perceived.
   static of(campaign: CampaignView, event: CampaignEvent): Set<string> {
-    const readings = new Set((campaign.module.observations ?? []).filter(o => o.aspect === 'reading').map(o => o.id));
-    return new Set((event.perceptions ?? []).filter(p => p.kind === 'observation' && readings.has(p.id.split('@')[0]!))
-      .map(p => FictionalTime.prose(p.text)));
+    return new Set(this.aspected(campaign, event, 'reading'));
+  }
+  private static aspected(campaign: CampaignView, event: CampaignEvent, aspect: 'reading' | 'hearsay'): string[] {
+    const defs = CompanySenses.observations(campaign);
+    return (event.perceptions ?? []).filter(p => p.kind === 'observation'
+      && defs.get(p.id.split('@')[0]!)?.aspect === aspect).map(p => FictionalTime.prose(p.text));
   }
   // What was seen where the company stayed, what was read in a thing changed last; and the act's result, unless it is
-  // only what was read (told there).
+  // only what was read (told there). news: what somebody here told the company unasked, for the last of all: a talk is
+  // over with an act, and what they had kept for the end of it follows what the act came to (TalkOver, OR-13285).
   // here: where the company stands.
   static last<R extends { text: string }>(campaign: CampaignView, told: Told, { changing, here }: { changing: boolean;
-    here: string }, result: R[]): { seen: { text: string; kind: 'change'; sight?: SightPart; source?: string }[];
-    result: R[] } {
-    const seen = told.moved ? [] : this.again(campaign, told, here, this.sourced(told,
+    here: string }, result: R[]): { seen: Seen[]; news: Seen[]; result: R[] } {
+    const all: Seen[] = told.moved ? [] : this.again(campaign, told, here, this.sourced(told,
       FeedbackSights.lines(told.feedback)));
+    const heard = new Set(this.aspected(campaign, told.event, 'hearsay')), [news, seen] = [true, false]
+      .map(h => all.filter(l => heard.has(FictionalTime.prose(l.text)) === h)) as [Seen[], Seen[]];
     const read = changing ? this.of(campaign, told.event) : new Set<string>();
-    if (!read.size) { return { seen, result }; }
+    if (!read.size) { return { seen, news, result }; }
     const later = seen.filter(l => read.has(FictionalTime.prose(l.text)));
-    return { seen: [...seen.filter(l => !later.includes(l)), ...later],
+    return { news, seen: [...seen.filter(l => !later.includes(l)), ...later],
       result: result.filter(l => !later.some(x => x.text === l.text)) };
   }
   // Each line seen with what it was made from, the perception it tells (observation:<id>, or rule:<id>), as the

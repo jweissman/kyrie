@@ -97,6 +97,10 @@ describe('what is said as a talk ends', () => {
     await stays.perform('talk_to(party,t__mabel,t__shop)');
     await stays.play('Knock on the crate');
     expect(heard(stays)).toEqual([]);
+    // After what the act came to, a wait's hour too.
+    const waits = await Talk.with(`${road} ${news('hail')}`);
+    await waits.perform(waits.campaign.offered().find(o => o.schema === 'wait')!.id);
+    expect(waits.leaf.exchange!.lines.map(l => l.text.includes('news for you'))).toEqual([false, true]);
   });
   it('is a farewell her author gave her, once her talk is over, and nothing of anybody else\'s', async () => {
     const said = (t: Tiny) => (t.campaign.history.at(-1)!.voiced ?? []).filter(v => v.kind === 'farewell').map(v => v.text);
