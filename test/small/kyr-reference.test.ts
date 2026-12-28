@@ -29,7 +29,9 @@ const own = (m: Module, world: World, prefix = '') => {
   const names = new Set([...m.relations, ...m.measures].map(s => s.name).filter(n => n !== 'at'));
   const ids = new Set(m.entities.map(e => e.id));
   const { relations, measures } = world.snapshot;
-  return [...relations.map(r => ({ name: plain(r.name), args: r.args.map(plain) }))
+  // Of what a rule has done once, the module's own rules' alone: the host has some of its own (the first place stood in).
+  return [...relations.filter(r => !r.name.endsWith('_once') || r.name.startsWith(prefix))
+    .map(r => ({ name: plain(r.name), args: r.args.map(plain) }))
     .filter(r => names.has(r.name) || r.name.endsWith('_once') || (r.name === 'at' && ids.has(r.args[0]!)))
     .map(r => `${r.name}(${r.args.join(', ')})`),
   ...measures.map(x => ({ name: plain(x.call.name), args: x.call.args.map(plain), value: x.value }))

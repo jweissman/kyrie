@@ -660,5 +660,8 @@ Module lab "The undercroft at Lowmouth" {
   Initially Assert askedOf(low_u_notice, low_merchant).
   Initially Assert askedOf(low_u_notice, low_priest).
   Initially Assert askedOf(low_u_notice, low_innkeeper).
+  Objective low_u_rats_on_notice when knows(party, low_u_notice) and able(low_u_rats) and not low_u_given(low_u_rats_job) and not low_u_done(low_u_rats_job) and not low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) and not low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) toward low_merchant, low_shop "Ask {low_merchant} about the rats, at {low_shop}: it is on the notice.".
+  Objective low_u_dead_on_notice when knows(party, low_u_notice) and able(low_u_dead) and not able(low_u_rats) and not low_u_given(low_u_rats_job) and not low_u_done(low_u_rats_job) and not low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) and not low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) toward low_priest, low_chapel "Ask {low_priest} about the noises, at {low_chapel}: it is on the notice.".
+  Objective low_u_spiders_on_notice when knows(party, low_u_notice) and able(low_u_spiders) and not able(low_u_rats) and not able(low_u_dead) and not low_u_given(low_u_rats_job) and not low_u_done(low_u_rats_job) and not low_u_given(low_u_dead_job) and not low_u_done(low_u_dead_job) and not low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) toward low_innkeeper, low_taproom "Ask {low_innkeeper} about the old quarry, at {low_taproom}: it is on the notice.".
   Rule low_u_notice_spent when low_u_paid(low_u_rats_job) and low_u_paid(low_u_dead_job) and low_u_paid(low_u_spiders_job) and not stale(low_u_notice) { Assert stale(low_u_notice). }
 }
