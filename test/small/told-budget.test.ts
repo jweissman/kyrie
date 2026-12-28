@@ -28,6 +28,16 @@ describe('what a turn tells', () => {
     expect(ToldLines.said(said).map(l => l.text)).toContain("'Not alone. Take someone with you.'");
     expect([ToldLines.more(lines), ToldLines.more(lines.slice(0, 1))]).toEqual([true, false]);
   });
+  // A glyph unsaid with the eels at hand was told by how it was read alone, and not that it was made safe
+  // (impatient-presser-v3-9, P28 and P70; OR-13054).
+  it('keeps a sentence for the act\'s own words after how it was done, whatever else is told', () => {
+    const how = { text: 'Emeny reads it slowly. It makes sense.', kind: 'telling' as const };
+    const safe = { text: 'The glyph is made safe.', kind: 'telling' as const, source: 'act:change_thing' };
+    const warned = { text: 'In a few minutes the eels will be on you.', kind: 'event' as const };
+    expect(ToldLines.said([how, safe, warned]).map(l => l.text)).toEqual(['Emeny reads it slowly.', safe.text, warned.text]);
+    expect(ToldLines.said([how, safe]).map(l => l.text)).toEqual([how.text, safe.text]);
+    expect(ToldLines.said([how, safe, warned, warned, warned]).map(l => l.text)).toContain(safe.text);
+  });
   it('tells something done where the company stands alone, the place held', async () => {
     const t = await Tiny.start(yard, { horizon: ['probing'] });
     const placed = [...t.leaf.glanced!.situation, ...t.leaf.glanced!.presence];

@@ -130,18 +130,22 @@ export class SceneBudget {
   static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[], noted?: readonly Note[]):
     { text: string; kind: string; update?: true }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
-    return this.first(lines, noted).filter(l => l.kind !== 'roll' && l.kind !== 'fight')
-      .map(l => l.asks || l.halts || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
+    const all = this.first(lines, noted), offers = this.offers(noted) ? all.find(l => this.rank(l) === 1) : undefined;
+    return all.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
+      .map(l => l === offers || l.asks || l.halts || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
         ? { ...l, kind: 'change' } : l);
   }
   // First, since the first is told whatever, what somebody there says that gives the company something to take up
   // (noted: an aim it is offered): "'Here,' says Payn Sallow from a niche. 'My leg is broken'" had been
   // held behind the ground scuffed on the way on, and the page asked him along, of whom it had told nothing (OR-12441).
-  // After the act's own words, which say what was done (the climb out past Kell).
+  // After the act's own words, which say what was done (the climb out past Kell), and never held behind them: slipping
+  // past a great snake had been told, and "My leg is broken" not, his aim in the book untold (impatient-presser-v3-9,
+  // P32 and P70; OR-13056).
   private static first(lines: readonly ExchangeLine[], noted?: readonly Note[]): readonly ExchangeLine[] {
-    if (!noted?.some(n => n.kind === 'offered')) { return lines; }
+    if (!this.offers(noted)) { return lines; }
     return lines.toSorted((a, b) => this.rank(a) - this.rank(b));
   }
+  private static offers(noted?: readonly Note[]): boolean { return !!noted?.some(n => n.kind === 'offered'); }
   private static rank(l: ExchangeLine): number {
     return l.source?.startsWith('act:') ? 0 : l.kind === 'speech' && l.source?.startsWith('rule:') ? 1 : 2;
   }
