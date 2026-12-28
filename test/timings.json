@@ -3120,6 +3120,7 @@
     "test/small/why-aim.test.ts": 900,
     "data/adventures/bearsrind/specs": 18200,
     "test/come-late.test.ts": 8100,
-    "test/small/book-trial.test.ts": 4500
+    "test/small/book-trial.test.ts": 4500,
+    "test/small/standing-led.test.ts": 5500
   }
 }

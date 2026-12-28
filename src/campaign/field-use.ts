@@ -154,7 +154,7 @@ export class FieldUse {
     if (!timed.length) { return false; }
     const place = scene?.player ? scene.world.one('at', scene.player) : undefined;
     const company = scene?.actors.find(a => a.id === scene.player)?.members ?? [];
-    const dark = !!place && !scene?.asleep && scene!.world.test(ModuleWriter.call('unlit', place));
+    const dark = !!scene && this.wanted(scene.world, scene.player, scene.asleep);
     const held = { company, dark };
     // A watch in which nothing would tick (every condition on the clock a flame held unlit, none run out) leaves every
     // record as it was: none is leased, run down and written back, and nothing is projected again for it (OR-721: the
@@ -187,6 +187,17 @@ export class FieldUse {
       lease.commit(lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c)));
     } finally { lease.release(); }
     return true;
+  }
+  // Whether a flame of the company's is wanted where it stands: the place is unlit, and nobody is asleep there.
+  static wanted(world: World, player: string | undefined, asleep = false): boolean {
+    const place = player ? world.one('at', player) : undefined;
+    return !!place && !asleep && world.test(ModuleWriter.call('unlit', place));
+  }
+  // Whether a condition will have run out so many watches on, as advance runs it down: what a page is read ahead by
+  // (StandingAhead). burning: whether a flame of the company's is wanted meanwhile (held).
+  static spent(s: Creature['state']['conditions'][number], watches: number, burning: boolean): boolean {
+    return this.ticks(s) && (burning || !this.burns(s.id))
+      && (s.clock ? s.remaining : Math.ceil(s.remaining / 100)) <= watches;
   }
   // Those under a condition on the world's clock, read once for each revision of the store (every watch had gone
   // through every creature of the country for them).

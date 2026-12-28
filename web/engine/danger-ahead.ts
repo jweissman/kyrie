@@ -22,7 +22,7 @@ export class DangerAhead {
     const at = { turn, session, fighting: !!battle };
     const { campaign } = session;
     const steps = battle ? ReckonedAhead.won(campaign, () => StandingAhead.won(campaign, battle))
-      : ReckonedAhead.steps(campaign, (c, lasting) => StandingAhead.of(c, lasting));
+      : ReckonedAhead.steps(campaign, (c, of) => StandingAhead.of(c, of));
     this.done = new Promise(resolve => { setTimeout(() => { this.step(at, steps, resolve); }, 0); });
   }
   stop(): void { this.turn++; }
