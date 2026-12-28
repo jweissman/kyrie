@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { World } from 'kyr-lang';
 import { QuantityCare } from '../../scripts/quantity/care';
+import { QuantityCaution } from '../../scripts/quantity/caution';
 import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { CreatureStore } from '../../src/creature-store';
 import { ItemCatalog } from '../../src/item-catalog';
@@ -48,5 +49,35 @@ describe('the expeditions\' care of its hurts', () => {
     expect(done[0]).toBe('take_restoration');
     expect(after).toEqual([most, most]);
     expect(done.filter(d => d === 'take_lodging').length).toBeLessThanOrEqual(1);
+  });
+});
+// A warrior at so many hit points, a draught in her pack, beside a room where something is heard or nothing is: whether
+// she is the readier for it, and how she stands.
+const heard = async (hp: number, drawable = true) => {
+  const t = await Tiny.start(`Module region "The howe" { Place howe "the howe" is site. Place mouth "the mouth" is room within howe.
+    Place hall "the hall" is room within howe. Passage low_way "the low way" is passage between mouth and hall.
+    Company party "You" of 1 at mouth. Goal false.
+    Person hound "the hound" at hall { Role "a hound". Species dog. Numbers 1. Level 1. Temperament territorial. }
+    ${drawable ? 'Initially Assert drawable(hound).' : ''} }`, { horizon: ['conflict', 'inhabitants', 'belongings'],
+    party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['minor_healing_potion'] } as never] });
+  const kept = t.session.checkpoint(), { save } = kept;
+  save.creatures[0]!.state.hp = hp;
+  save.state.world = CreatureFacts.project(new World(save.module, save.state.world), save.definition!.actors,
+    new CreatureStore(ItemCatalog.of(save.module.catalog), save.creatures)).snapshot;
+  const s = PlaySession.resume(kept);
+  const ready = await QuantityCaution.rally(s, new Set(), id => Played.perform(s, id!));
+  return { ready, mended: s.campaign.fighters[0]!.hp > hp, most: s.campaign.fighters[0]!.maxHp };
+};
+// nuvabefu's warrior turned for home at the stair's head, too hurt to draw out what was there, with the draught that
+// she had bought for it still in her pack (OR-13006).
+describe('the expeditions\' draught, below', () => {
+  it('is drunk by one too hurt to draw out what is heard ahead, before the company turns for home', async () => {
+    const { most } = await heard(6);
+    expect(await heard(Math.ceil(most * 0.7))).toMatchObject({ ready: true, mended: true });
+  });
+  it('is kept where nothing is heard ahead, or nobody is hurt', async () => {
+    const { most } = await heard(6, false);
+    expect(await heard(Math.ceil(most * 0.7), false)).toMatchObject({ ready: false, mended: false });
+    expect(await heard(most)).toMatchObject({ ready: false, mended: false });
   });
 });
