@@ -76,7 +76,7 @@ export class SheetFacts {
   static waiting({ sheet: s, acts }: Pick<MemberRow, 'sheet' | 'acts'>): string[] {
     const levels = s?.spellcasting?.levels ?? [], offered = this.cast(acts);
     const held = levels.length ? s!.does.filter(d => d.kind === 'spell' && !d.yet && !offered.has(d.id)) : [];
-    const most = Math.max(0, ...levels.filter(l => l.ready).map(l => l.level));
+    const most = levels.reduce((n, l) => (l.ready ? Math.max(n, l.level) : n), 0);
     const left = held.filter(d => d.level! <= most), spent = held.filter(d => d.level! > most);
     return [this.names(left.filter(d => !d.afield), 'and', n => `For a fight: ${n}.`),
       this.names(left.filter(d => d.afield), 'or', n => `Nobody needs ${n} now.`),
