@@ -4,6 +4,7 @@ import type { SceneActNames } from './scene-act-names';
 import { StatementsInPlace } from './statements-in-place';
 import { SceneConditions } from './scene-conditions';
 import { PersonFields } from './person-fields';
+import { SceneEndings } from './scene-endings';
 import { SceneHeads, type Head } from './scene-heads';
 import { SceneLinks, type ShutPage } from './scene-links';
 import { SceneNames } from './scene-names';
@@ -359,10 +360,13 @@ export class ScenePages {
   private static ending(page: ScenePage, head: Head, at: PageWhere): void {
     const title = /^:\s*(.*?)\s*(?:\bwhen\b.*)?$/.exec(page.head)?.[1];
     if (!title) { throw new Error(`${at.file}:${page.line}: ${page.kind} ${page.id}: Title when <condition>`); }
-    this.unguarded(page.beats, at);
-    const told = SceneTold.told(page.beats, { ...at, who: 'party' }).text;
+    const party: PageWhere = { ...at, who: 'party' }, { rest, besides } = SceneEndings.parted(page, at.file);
+    this.unguarded(rest, at);
+    const also = besides.map(b => ` also when ${SceneEndings.held(b, at.file, head => this.conditions(head, at, 'party'))} `
+      + this.quoted(SceneTold.told([b], party).text));
     this.emit(at, page.line, `${page.kind === 'ENDING' ? 'Ending' : 'Chapter'} ${at.page} ${this.quoted(title)} when `
-      + `${SceneConditions.join(this.conditions(head, at, 'party')) || 'true'} ${this.quoted(told)}.`);
+      + `${SceneConditions.join(this.conditions(head, at, 'party')) || 'true'} `
+      + `${this.quoted(SceneTold.told(rest, party).text)}${also.join('')}.`);
   }
   private static readonly words: Record<string, string> = { 'GREETS:': 'Greets', 'AGAIN:': 'Greets again',
     'FAREWELL:': 'Farewell', 'ARRIVES:': 'Arrives', 'COMES:': 'Comes', 'JOINS:': 'Joins', 'LEAVES:': 'Leaves',

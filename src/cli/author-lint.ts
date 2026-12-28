@@ -3,7 +3,7 @@ import { Nearby } from '../campaign/nearby';
 import { ActionSchemas } from '../campaign/action-schemas';
 import { Sentences } from '../presentation/sentences';
 import { CampaignLint } from './campaign-lint';
-import { ModuleWriter, WorldMade, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
+import { Endings, ModuleWriter, WorldMade, type Change, type Module, type Predicate, Situations, Consequence } from 'kyr-lang';
 import { LintSource } from './lint-source';
 import { CampaignTick } from '../campaign/campaign-tick'; import { Cast } from '../campaign/cast';
 import { CompanionAudit } from './companion-audit';
@@ -125,7 +125,8 @@ export class AuthorLint {
     const company = lint.session.campaign.playerActor;
     const whole = new Set(lint.module.entities.filter(e => e.type === 'heading' || e.type === 'ending').map(e => e.id));
     for (const r of (lint.module.rules ?? []).filter(x => x.id.includes('__') && !whole.has(x.id)
-      && !this.placed(x.when, company) && CampaignTick.heardAnywhere(lint.module, x))) {
+      && !Endings.besidesOf(x.id, whole) && !this.placed(x.when, company)
+      && CampaignTick.heardAnywhere(lint.module, x))) {
       lint.add('advice', 'everywhere', `${r.id} says "${r.say!.slice(0, 50)}${r.say!.length > 50 ? '…' : ''}" `
         + 'wherever the company is: anchor it (at, near, within) if it is not news for everywhere');
     }

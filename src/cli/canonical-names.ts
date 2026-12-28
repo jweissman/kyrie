@@ -33,16 +33,23 @@ export class CanonicalNames {
   // an origin's, a kit's, and a generation template's (.kyrt) as well, which are bound into the world beside the
   // shared rules as an adventure is (the World agent's origin `claimed`, bound silently to care.kyr's). Each
   // declaration wherever it stands on its line ("Relation a(x). Relation b(y)." had been read for its first alone).
+  // And a scene script's: its front matter's flags, which are relations, and its EVENT and ENDING pages.
   static own(dir: string): Own[] {
     const out: Own[] = [];
-    for (const file of readdirSync(dir).filter(f => /\.kyrt?$/.test(f)).sort()) {
+    for (const file of readdirSync(dir).filter(f => /\.(kyrt?|scene)$/.test(f)).sort()) {
       const text = readFileSync(join(dir, file), 'utf8');
+      if (file.endsWith('.scene')) { out.push(...this.scripted(text, file)); continue; }
       const declared = /(?:^|[.{])\s*(Relation|Measure|Query)\s+(\w+)\s*\(|^\s*(Rule|Ending)\s+(\w+)\b/gm;
       for (const m of text.matchAll(declared)) {
         out.push({ kind: m[1] ?? m[3]!, name: m[2] ?? m[4]!, file });
       }
     }
     return out;
+  }
+  private static scripted(text: string, file: string): Own[] {
+    const flags = /^flags:(.*(?:\n[ \t]+\S.*)*)/m.exec(text)?.[1]?.match(/\w+/g) ?? [];
+    return [...flags.map(name => ({ kind: 'Relation', name, file })), ...[...text.matchAll(/^(EVENT|ENDING) ([\w-]+)/gm)]
+      .map(m => ({ kind: m[1] === 'EVENT' ? 'Rule' : 'Ending', name: m[2]!.replaceAll('-', '_'), file }))];
   }
   // Every shipped directory of Kyr bound into a world beside the shared rules: each adventure, origin and kit, and
   // each folder of generation templates, by its path under data.

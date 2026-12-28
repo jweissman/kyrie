@@ -1,5 +1,5 @@
 {
- "version": "0.24.0",
+ "version": "0.25.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -116,8 +116,8 @@
   "Earning": "interface { learning, level?, own?, perks? }",
   "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
-  "EndingSpec": "interface { id, over?, text, title, when }",
-  "Endings": "class { static actions, static concluded, static lower, static over, static parse, static rank, static reached, static tail, static when }",
+  "EndingSpec": "interface { also?, id, over?, text, title, when }",
+  "Endings": "class { static actions, static also, static besides, static besidesOf, static concluded, static concludedAt, static lower, static over, static parse, static rank, static reached, static tail, static tellsBesides, static when, static words }",
   "EngineOwned": "class { static actions, static clock, static held, static initial, static knowledge, static projected, static records, static rules }",
   "EventLine": "interface { by?, text }",
   "EventSpec": "interface { anchor?, by?, effects, id, lines?, teaches?, text, when }",
@@ -243,7 +243,7 @@
   "SceneCast": "class { static ancestries, static callings, static counts, static cry, static levels, static lines, static lower, static tempers, static untempered }",
   "SceneCounts": "interface { fenceLines, fences, files, inline, lines, pages }",
   "SceneFile": "interface { file, front, lead, pages, persona? }",
-  "SceneGlossary": "class { awkward, condition, declared, file, has, makes, opposite, queries, start, static of, static you }",
+  "SceneGlossary": "class { awkward, condition, declared, file, has, holds, makes, opposite, queries, start, static of, static you }",
   "SceneLine": "interface { fence, line }",
   "SceneLowered": "interface { counts, modules, origins, seams, shut }",
   "SceneLowering": "class { static declarations, static links, static lower, static texts }",

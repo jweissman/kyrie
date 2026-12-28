@@ -88,7 +88,10 @@ Scene {
   act = "(" actPart* ")" sp*
   actPart = "(" actPart* ")" -- nested
           | ~(")" | nl) any -- char
-  direction = "*" (~"*" any)+ "*" sp*
+  // A told line between asterisks. Asterisks about a word of it (`*She does *not* stay.*`) are a stress within it, and
+  // do not end it: they open before a letter or a quotation, where the line's own last one has nothing of it after.
+  direction = "*" (stress | ~"*" any)+ "*" sp*
+  stress = "*" &(letter | "'" | "\"") (~"*" any)+ "*"
   // Where a line leads: a page of the module, or `next` (the page after this one), `back` (the place and its offers),
   // `again` (the choice offered again).
   link = "->" sp* linkTarget

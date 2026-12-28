@@ -73,8 +73,7 @@ SITUATION crew-work at springs
 [id crew_work] [when at(folk, springs) and crewDue() > 0] *Four villagers are driving stakes across the spring-heads.*
 ---
 SITUATION field-spared at low_field
-[id field_spared] [when state(cuts, staunched) and not drowned(low_field)
-   ] *The furrows end in little pools. Earth shows between them. Up on the ridge the rushes are still shaking.*
+[id field_spared] [when state(cuts, staunched) and not drowned(low_field)] *The furrows end in little pools. Earth shows between them. Up on the ridge the rushes are still shaking.*
 ---
 SITUATION study-stripped at study
 [id study_stripped] [when ruined(venn)] *The dresser stands bare. The Hall's plate went downriver on the Heron.*
