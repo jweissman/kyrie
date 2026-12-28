@@ -33,11 +33,11 @@ export class JustTold {
   }
   private static readonly things: ReadonlySet<string> = new Set(['thing', 'animal']);
   // The row that reaches somebody: talking to them or looking at it, else the first of what is done with them, else one
-  // that names them (Morwen Ashlock's hand of cards).
+  // that is bound to them (Morwen Ashlock's hand of cards).
   private static reaches(s: SceneSubject, rest: readonly Choice[]): Choice | undefined {
     const own = Attending.all(s.choices).sort((a, b) => Number(!!b.opens) - Number(!!a.opens));
     return own.flatMap(c => rest.filter(r => r.id === c.id || (!!r.command && r.command === (c.command ?? c.id))))[0]
-      ?? (s.kind === 'thing' ? undefined : rest.find(c => NamedIn.of(s.name).test(Typography.curl(c.label))));
+      ?? (s.kind === 'thing' ? undefined : rest.find(c => Object.values(c.binds ?? {}).includes(s.id)));
   }
   // What the page says as it is drawn, the roll of who is here with it (their likenesses, where a client draws them),
   // less what is kept for a deliberate look.
