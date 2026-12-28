@@ -210,8 +210,9 @@ export class Knowing {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';
     return w.relates('warned') && w.test(ModuleWriter.call('warned', group, actor));
   }
-  // Who gives care where the company stands, able, and what (services.kyr's offers: a dressing, a bed): for
-  // CompanyBed.here.
+  // Who gives care where the company stands, able, and what (services.kyr's offers: a healer's dressing, a host's bed):
+  // the one answer to whether it can be healed or rest here, which the banner, the gold and the talk's rows agree with
+  // (CareClaims, OR-10190).
   static caring(campaign: CampaignView): { who: string; service: string; kind: 'healing' | 'lodging' }[] {
     const w = campaign.world, call = ModuleWriter.call, at = Knowing.here(campaign);
     if (!at || !w.relates('offers') || !w.relates('serviceOf')) { return []; }

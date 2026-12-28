@@ -4,6 +4,7 @@ import { AimAdvances } from './aim-advances';
 import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
+import { Homeward } from './homeward';
 import type { Bar } from './led-again';
 import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
@@ -27,7 +28,6 @@ import { SnareRound } from './snare-round';
 import { Stranded } from './stranded';
 import { TriedAgain } from './tried-again';
 import { Undertakings } from './undertakings';
-import { WayPast } from './way-past';
 
 // Nothing the glance read is the aim's step: the lead decides, each a rule of the aim's order (AimOrder), and the last
 // says what stands.
@@ -69,7 +69,7 @@ export class AimLed {
   }
   private static seen(c: AimCase): Candidate[] { return c.stepping.filter(x => !x.exit || !c.dark(x)); }
   private static unlit(c: AimCase): Said {
-    const home = WayPast.homeward(c.campaign, c.cands);
+    const home = Homeward.toward(c.campaign, c.cands);
     return home ? AimAnswer.gold(c.acts.filter(a => !a.continues), home, this.dark)
       : AimAnswer.stands(c.acts, this.dark, {});
   }
@@ -146,7 +146,7 @@ export class AimLed {
     // What bars the way is said for the bar it is, here or from before it (AimStops.before).
     const bar: Bar | undefined = barred ? WaysOfAim.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried)
       : c.stops.before() ?? (c.lead.source === 'here' ? c.lead.bar : undefined);
-    const told = AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
+    const told = AimAnswer.stands(bare ? Homeward.led(c.campaign, c.at) : c.acts,
       bar && !barred ? c.stops.still(bar) : c.lead.bar ? c.stops.still(c.lead.bar)
         : AimAside.frontier(c.campaign, c.here, c.lead, tried),
       { stop: { held: false, ...bar ? { bar } : AimWaits.till(c.campaign) } });

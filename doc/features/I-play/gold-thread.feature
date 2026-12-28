@@ -644,7 +644,7 @@ Feature: Aims and the gold thread
     In: the way to a bed, a snare on the quick way
     Test: goes the other way from two rooms off, as it does from beside it
     Status: closed (27 Dec, cold13-asks-1227): where the way home goes, further on, over a snare the company knows, the
-      way round it is taken from every room (AimCare.bed)
+      way round it is taken from every room (Homeward.way)
     When: M22-beta, Game
 
   @OR-11109 @P2

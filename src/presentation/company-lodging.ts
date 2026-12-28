@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ModuleWriter, Spatial, type Entity } from 'kyr-lang';
 import { Advancement } from '../rules/advancement';
 import { CompanyRecall } from './company-recall';
-import { CompanyBed } from './company-bed';
+import { HomeTown } from './home-town';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import type { Screen } from './screen-types';
@@ -91,7 +91,7 @@ export class CompanyLodging {
   // journeyed to.
   private static town(campaign: CampaignView, screen: Screen): string | undefined {
     if (screen.path.some(p => p.kind === 'settlement')) { return undefined; }
-    const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
+    const { byId } = EntityIndex.of(campaign.module.entities), town = HomeTown.of(campaign);
     const way = town && screen.exits.find(e => !e.blocked
       && Spatial.ancestry(byId, e.destination.id).some(x => x.id === town));
     return way ? way.destination.id : town;

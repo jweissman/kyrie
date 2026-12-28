@@ -6,8 +6,9 @@ import { AimGrown } from './aim-grown';
 import { AimMeanwhile } from './aim-meanwhile';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
+import { HomeTown } from './home-town';
+import { Homeward } from './homeward';
 import { LedFight } from './led-fight';
-import { WayPast } from './way-past';
 
 // What leads in the aim's place while what stands in its way is said.
 export class AimInstead {
@@ -22,7 +23,7 @@ export class AimInstead {
     if (own.length) { return own; }
     // Never the aim's ways after all, where the way toward the town is not to be had here (taken already, nothing
     // since): at the stair, the barrow spent, the way back into it had been led again (OR-2430).
-    const home = WayPast.townward(c.campaign, at);
+    const home = Homeward.led(c.campaign, at);
     return home === at.acts ? AimBesides.of(home) : home;
   }
   // The same, and what stands said as a need.
@@ -69,7 +70,7 @@ export class AimInstead {
   }
   private static roofed(c: AimCase, told: Aimed, said: string): Said | undefined {
     if (!CompanyLodging.payable(c.campaign)) { return undefined; }
-    const bed = AimGrown.bed(c.open) ?? (WayPast.townly(c.campaign)(c.here) ? undefined : c.abed);
+    const bed = AimGrown.bed(c.open) ?? (HomeTown.rooms(c.campaign)(c.here) ? undefined : c.abed);
     return bed && AimGrown.led(told.acts, bed, said);
   }
 }
