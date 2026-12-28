@@ -308,3 +308,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: The careful lives speak only to what could kill them. They attack 139 times and use words seven times, though words are offered at the top of the page to every band that hears them; made to speak first, the same lives attack 92 times, go as deep, and bring home less coin and more experience | talk-1228, 28 December (the eleven careful lives, five expeditions each)
     Status: open (28 Dec): acceptance: the world gate reads a life that speaks before it fights beside the one that fights first
     When: M22-beta, Instruments
+
+  @OR-13156 @P1 @defect
+  Scenario: A light falls with whoever bears it: out while they are down, said to be, and burning no further
+    Wanted: a candle with 30 minutes left at 12:42; "It is pitch dark" at 12:57, its bearer down, with no word of the
+      candle; and at 1:18, in the same dark, "Your candle burns down to nothing" | impatient-presser-v3-10, P84 to P103,
+      28 December
+    Spec: test/small/light-fallen.test.ts
+    In: a light whose bearer falls
+    Test: is out while they are down, and the dark says whose it was
+    Status: closed (28 Dec, cold15-1229): the ruling that a flame falls with its bearer (OR-11588) stands, and is one
+      account: the dark says "You have fallen, and your candle is out.", the light and the pack say so with what is left
+      of it, it burns no further while they are down (FieldUse.held) and is alight again when they are up. A conjured
+      light still hangs on
+    When: M22-beta, World

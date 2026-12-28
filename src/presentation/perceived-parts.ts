@@ -32,7 +32,8 @@ export class PerceivedParts {
   }
   // What is sensed where the company stands (Presence.sensed), kept by where and how it stands.
   static sensed(s: Standing): PlayerSnapshot['observations'] {
-    const key = `sensed\u0000${s.actor}\u0000${s.location?.id ?? ''}\u0000${s.perceiving}\u0000${s.dark}`;
+    const key = `sensed\u0000${s.actor}\u0000${s.location?.id ?? ''}\u0000${s.perceiving}\u0000${s.dark}`
+      + (s.fallen ? `\u0000${s.fallen}` : '');
     return KeptParts.of(s.world, key, '', () => Presence.sensed(s));
   }
   // What the company carries and can do, by its members' records (replaced whenever one changes: CreatureStore, said

@@ -264,9 +264,11 @@ export class ScreenModel {
   // its own is put out where it is not wanted, and keeps what is left of it (FieldUse.advance): a torch said to have
   // "10 minutes left" in daylight, and after a night's sleep, read as burning on (play 7).
   private static light(view: PlayerSnapshot, items: ItemRow[], unlit: boolean): { light?: string } {
-    const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => `${m === view.party[0] ? 'your' : `${m.name}'s`} ${this.burning[c]}`
-      + `${c !== 'lit' && !unlit ? ', ready for the dark' : ''}${m.lasting?.[c] ? `${c !== 'lit' && !unlit ? ' with' : ','} `
-        + `${FictionalTime.spoken(m.lasting[c])} left` : ''}`)).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
+    const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => {
+      const kept = c !== 'lit' && !unlit ? ', ready for the dark' : CarriedFlame.fallen(m, c) ? ', fallen and out' : '';
+      return `${m === view.party[0] ? 'your' : `${m.name}'s`} ${this.burning[c]}${kept}`
+        + (m.lasting?.[c] ? `${kept ? ' with' : ','} ${FictionalTime.spoken(m.lasting[c])} left` : '');
+    })).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
     if (!lit.length && !unlit) { return {}; }
     const spare = ([[this.count(items, 'torch'), 'torch', 'torches'], [this.count(items, 'candle'), 'candle', 'candles'],
       [this.count(items, 'lamp_oil'), 'flask of oil', 'flasks of oil']] as [number, string, string][])
@@ -399,7 +401,7 @@ export class ScreenModel {
         ...this.progress(m.level, m.experience, Advancement.next(m.classId, m.level)),
         conditions: m.conditions.filter(c => !this.boon(c)).map(c => this.condition(c)), ...Standing.of(m),
         // A flame put out is carried, not a boon held (the body plan's light cell says it: WornSlots.lit).
-        boons: m.conditions.filter(c => this.boon(c) && (unlit || !WornSlots.flames[c]))
+        boons: m.conditions.filter(c => this.boon(c) && (unlit && m.hp > 0 || !WornSlots.flames[c]))
           .map(c => `${this.condition(c)}${m.lasting?.[c] ? ` · ${FictionalTime.duration(m.lasting[c])} left` : ''}`),
         ...sheets && { abilities: sheets.abilities }, attributes: m.attributes ?? {},
         acts: ref ? Wards.mark(Illumination.mark([...grouped.members.get(ref) ?? [],
