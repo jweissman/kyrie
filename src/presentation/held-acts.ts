@@ -52,10 +52,12 @@ export class HeldActs {
     return this.risked([...kept.slice(0, n), pull, ...kept.slice(n)], continuance);
   }
   // The row of the way that the page says is the aim's, at a risk (AimLed.inward), where it says so; none while the
-  // four ask a perk, which the way out would else have put off the page to keep it (OR-12531).
+  // four ask a perk, which the way out would else have put off the page to keep it (OR-12531). So any row it says the
+  // aim is led by: at the back-stone the counterweight, "at a risk", was put off the page by the way out (OR-13095).
   static risk({ acts = [], continuance, offer }: Partial<Pick<Glance, 'acts' | 'continuance' | 'offer'>>):
     Promoted | undefined {
-    return PerkAsked.asking(offer?.primary) ? undefined : this.atRisk(acts, continuance);
+    return PerkAsked.asking(offer?.primary) ? undefined
+      : continuance?.kind === 'led' ? acts.find(a => this.named(a, continuance)) : this.atRisk(acts, continuance);
   }
   private static atRisk(acts: readonly Promoted[], continuance?: Continuance): Promoted | undefined {
     return continuance?.kind === 'frontier' ? acts.find(a => this.named(a, continuance)) : undefined;
