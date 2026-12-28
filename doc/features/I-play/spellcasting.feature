@@ -599,6 +599,27 @@ Feature: Spellcasting
     In: SRD alignment and signature spells
     Test: pins a grouped summon as side-owned high-level creatures
 
+  @OR-13227 @P2 @requirement
+  Scenario: A willing friend takes a kind spell without a save
+    Wanted: Of 159 spells that do not pass beside their SRD record, 154 differ in save, difficulty, target or duration
+      (scripts/srd-manifest.ts, "Differences on mapped titles"). Of 80 that differ on a save, the record marks 39
+      harmless, and 30 differ in nothing else. First Bear's Endurance: a willing friend waives the save, one who is not
+      willing may resist, and each casting spends one slot. After it the 23 that differ on their target alone and the 20
+      on their duration alone, by the target left out and the last tick | the SRD branch's closeout, as it was brought in
+      (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13228 @P3 @requirement
+  Scenario: A thing is called back to the hand from where it lies
+    Wanted: A thing put down keeps its charges, its metal and what is left of a spell on it (LooseItems), which was what
+      twenty-three spells on things and fifteen on gear waited for. Next, a recall: refused while somebody else holds the
+      thing, done from inside a chest, with one owner after it and nothing left where it lay (Instant Summons, Teleport
+      Object); and a room that runs out giving back what is in it by the same rule (Magnificent Mansion) | the SRD
+      branch's closeout, as it was brought in (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
   @OR-9889 @P3 @requirement
   Scenario: Gate is a ninth-level signature portal and army summon
     Wanted: Gate is indexed in the SRD manifest but not executable until concentration and summon-capable celestial, fiend or army composition are real. The smallest proof must summon more than one high-level creature, hold the portal for concentration, dismiss or expire it, and keep the caster and summoned creatures replayable.

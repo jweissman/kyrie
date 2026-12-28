@@ -472,6 +472,12 @@ unchanged: would a player willingly make a fifth expedition?
   before a blow at a band you should beat; a fight that is no match is one press, and the way on goes round no danger that
   lets you by (OR-13194, OR-13287, OR-13048).
 
+- **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
+  whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
+  beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
+  the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
+  of the spell on it. What is left is OR-13226 to OR-13229.
+
 ## Next to land
 
 - **A village to begin in:** six places and few people, the way down under its church, and today's first town the next

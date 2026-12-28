@@ -1747,7 +1747,7 @@
     },
     "in_the_dark": {
       "name": "In the dark",
-      "description": "There is no light here. Without darkvision you are slower to strike and dodge.",
+      "description": "There is no light here, and whoever cannot see in the dark is slower to strike and to dodge.",
       "lifetime": "encounter",
       "modifiers": {
         "toHit": -2,

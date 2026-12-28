@@ -181,6 +181,30 @@ Feature: Creatures with lore
     Status: open (24 Dec)
     When: M22-beta, World
 
+  @OR-13226 @P2 @requirement
+  Scenario: The zombies, spiders and rats a company meets are the ones whose rules are proved
+    Wanted: Nineteen SRD records are met by the company in a form that does not fight as its record says, while another
+      form of the same record does and is met by nobody (scripts/srd-creature-manifest.ts, "Placement review"): the
+      zombie before zombie/mound (12 openings, 34 dens), spider/great/cave before spider/medium_spider (3 and 35), the
+      rat before rat/cellar (5 and 29). Each pair is weighed against the same low company before a place is changed: a
+      warning, an answer or a way round, and a loss that can be come back from. Where the proved form would make a fight
+      nobody can decline unfair, the old one stays. The sample of encounters it reads (`bun scripts/srd-fidelity.ts
+      --encounters`) is read again in CI, not here | the SRD branch's closeout
+      (doc/architecture/mission-22/beta/srd-path.md), as it was brought in (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13229 @P3 @requirement
+  Scenario: The next monsters come in by the rule they share
+    Wanted: 153 of the SRD's 445 monster records have a counterpart. By the rule each waits on: 55 with no special
+      attack, 51 with spell-like powers (the pool the dretch and the mephits have now), 45 with an improved grab (a hold
+      kept up and broken out of), 21 with a poison (Venoms compiles one from a line). Also a hydra's heads cut off and
+      grown again, a creature with no score in a quality, darkvision at its distance, and made creatures that keep an
+      identity of their own (Clone, Simulacrum, Create Greater Undead) | the SRD branch's closeout, as it was brought
+      in (28 December)
+    Status: open (28 Dec)
+    When: M22-beta, World
+
   @OR-9729 @P2 @requirement
   Scenario: The xill carry their extraplanar powers
     Wanted: The xill are filed among the peoples (OR-9722), but of the SRD xill's extraplanar powers only the spell
