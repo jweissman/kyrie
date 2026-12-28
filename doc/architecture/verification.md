@@ -55,28 +55,23 @@ assert, and writes the counts the migration is measured by to `doc/architecture/
 
 ## What CI runs
 
-`.github/workflows/ci.yml`. **On every push to any branch and every pull request:**
-- **lint and types**: a frozen install, lint, typecheck.
-- **player contracts**: `test:intent`, `test:honest`; **the small worlds**, beside it in two jobs: `test:small:all --part=k/2`.
+`.github/workflows/ci.yml`. **On a push to main and every pull request,** three jobs of about a minute each, which a
+landing waits on and nothing else (DR-521):
+- **lint and types**: `scripts/check-fast.ts` over the whole tree, ESLint's cache kept between runs.
+- **the small worlds**: `test:small`, within its budget.
 - **the page boots**: Chromium, the page loaded, a character made, a conversation drawn at 820 × 1180. A gate: a bare
-  `process.env` read at a module's load once stopped the game loading in the page, and nothing else on a push had a
+  `process.env` read at a module's load once stopped the game loading in the page, and nothing else on a push has a
   browser in it.
-- **suite 1/16 to 16/16**: on a push, the push lane (`test/lanes.json`: every file under thirty kept seconds, all of
-  `test/small`, the named sentinels; `bun scripts/test-lane.ts push --sum`); nightly and on demand, the whole suite. It
-  is balanced by `test/timings.json`, with a thirty-second default timeout and
-  the library parse store cached between runs (a cold parse is about thirty seconds a worker). Each shard writes bun's
-  JUnit report, and `scripts/test-summary.ts` puts the counts and every skipped or failed spec in the run's summary.
-  Orsino is checked out beside Kyrie at the revision `data/sources/orsino/registry.json` names, so the registry spec
-  runs rather than skips.
 
 **What CI is doing now:** `bun scripts/ci-status.ts` lists each unfinished run's jobs (queued, running, done) and its
 age. A run queued past twenty minutes is waiting on the account's jobs at once, not hung; a job running past
-twenty-five is flagged. A push runs eight shards (the push lane), the whole suite sixteen.
+twenty-five is flagged.
 
-**Nightly on main (08:00 UTC), and on any branch on demand** (`gh workflow run nightly.yml --ref <branch>`), the
-acceptance funnel (`.github/workflows/nightly.yml`, the owner, 26 November), every job every night, read together in
-its last job's summary and the README's nightly badge:
-1. **the whole suite**, sixteen shards (the push lane and the slow files besides);
+**Nightly on main (08:00 UTC),** the acceptance funnel (`.github/workflows/nightly.yml`, by the lanes of `lanes.yml`;
+the owner, 26 November), every job every night, read together in its last job's summary and the README's nightly badge:
+1. **the whole suite**, sixteen shards balanced by `test/timings.json`, each shard's JUnit report summed by
+   `scripts/test-summary.ts`; every small world and the player contracts; the language, its corpus, the whole tree's lint
+   and types; the images;
 2. **the gates**: the experience gate (`bun run quality`, its ratchets and the performance measures), the world gate
    (`bun run quantity`, run on a builder's machine only until then), the Kyr lint over every campaign and three drawn
    worlds;
@@ -85,12 +80,9 @@ its last job's summary and the README's nightly badge:
 4. **through the page**: the long descents (`KYRIE_LONG=1`), the browser specs in three shards (any skip fails the
    job) and the reference hour (evidence).
 
-`gh workflow run CI --ref <branch>` still runs CI's own jobs on demand, its suite then the whole lane.
+Any of those lanes, on any branch, is asked for by hand: `gh workflow run on-demand.yml --ref <branch> -f run="browser"`.
 
-`.github/workflows/pages.yml` publishes the page only after CI has passed on a push to `main`: the whole suite is the
-gate a deploy waits on. Work in flight is proven on its own `ci/<line>-<n>` branch before it reaches `main`. A change
-to many worlds or to the page (the shared rules, the generators, the reader) also gets a dispatched run, for the long
-descents and the browser specs.
+`.github/workflows/pages.yml` publishes the page only after CI has passed on a push to `main`.
 
 **Contact sheets** (`.github/workflows/contact-sheets.yml`, a workflow of its own: it fails no CI and holds no
 deploy): every page of the first hour in a1 pictured in the built site at 390 × 844 and 820 × 1180 by

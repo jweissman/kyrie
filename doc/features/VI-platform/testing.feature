@@ -1041,3 +1041,20 @@ Feature: Testing instruments
     Test: says a line the page draws twice running as drawn twice
     Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
     When: M22-beta, Instruments
+
+  @OR-13305 @P1 @requirement
+  Scenario: A push is checked in about a minute, and the nightly is last night's run and no other
+    Wanted: "Migrate anything to nightly that's keeping push checks running any longer than 1m or so"; "Nightly should
+      just be last night's runs"; "we end up DDOSing ourselves because every branch fires off tens of github jobs".
+      Acceptance: a push to main takes three jobs and under two minutes from end to end, a landing waits for nothing
+      else, and no lane but the schedule's runs under the nightly's name | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec): 15 jobs and eight minutes on main; 23 jobs and up to nine lanes for a branch
+    When: M22-beta, Instruments
+
+  @OR-13306 @P2 @requirement
+  Scenario: The specs too dear to keep as they are, made cheaper, put lower or retired
+    Wanted: "Cheapening or retiring tests that are too painful to keep in their current form." Read from the kept times:
+      the dearest twenty files first, each made to pay only for what it tests, or put lower, or let go with the reason.
+      Acceptance: the whole suite's kept time is a third less, and no spec but a world walk takes over a minute | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec)
+    When: M22-beta, Instruments

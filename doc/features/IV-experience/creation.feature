@@ -889,3 +889,20 @@ Feature: Character creation
     Status: closed (27 Dec, cold13-1227): "Tactician: Sees the shape of a fight before it begins. +2 initiative: you act
       sooner when a fight begins.", and nothing after it; the full page keeps its short list beside the row
     When: M22-beta, Game
+
+  @OR-13303 @P2 @requirement
+  Scenario: The sky stands behind every page of the painted creation
+    Wanted: "Maybe the 'cosmic' background should be for _every_ page in the painted creation flow." Acceptance: every
+      page of it at 1280 and 390 has the one sky, its words' contrast held, and nothing of it is a light behind words
+      (DR-047) | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-13304 @P2 @requirement
+  Scenario: Man, woman or other is asked by three large cards and little else
+    Wanted: "Gender select (man/woman/other) should be a very simple screen -- basically just those three as large
+      cards? I was imagining that even the menu action item could 'hide' beneath a little folding arrow." Acceptance:
+      three large cards and the question, the rest of the menu folded under one small arrow, at 1280 and 390, by touch,
+      pointer and keys | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec)
+    When: M22-beta, Game

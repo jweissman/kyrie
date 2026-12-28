@@ -1,24 +1,30 @@
-# The readings a person asks for, and no night runs (the owner, 25 December: "we don't pollute `nightly`"): each is said
-# and holds nothing, on whatever branch it is asked of. What runs every night is nightly.yml's, and is judged there.
-#   gh workflow run on-demand.yml --ref <branch> -f reading=watched
+# What a person asks for, on any branch, and no night runs of itself (the owner, 25 December: "we don't pollute `nightly`";
+# 28 December: "there should be a 'manual' workflows kind of on-demand queue"; DR-521). By name, one or several:
+#   a lane of the night's (lanes.yml): suite small language images quality health quantity paintings starts earnings met
+#     held loop honesty kyr-lint play long browser webkit tour
+#   a reading, said and holding nothing: watched, loops (below)
+#   gh workflow run on-demand.yml --ref <branch> -f run="quality browser"
+# Nothing waits on one to land. A lane is asked for where a change is of a kind the gate cannot see, once for a batch.
 name: On demand
 on:
   workflow_dispatch:
     inputs:
-      reading:
-        description: "the reading to take"
-        required: true
-        type: choice
-        options: [watched, loops]
-permissions: { contents: read }
-concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.reading }}", cancel-in-progress: true }
+      run: { description: "the lanes or readings to run, by name, space-separated", required: true, type: string }
+permissions: { contents: write, actions: read }
+concurrency: { group: "on-demand-${{ github.ref }}-${{ inputs.run }}", cancel-in-progress: true }
 defaults:
   run: { working-directory: kyrie }
 jobs:
+  lanes:
+    if: ${{ !contains(fromJSON('["watched", "loops"]'), inputs.run) }}
+    uses: ./.github/workflows/lanes.yml
+    permissions: { contents: write, actions: read }
+    with: { only: "${{ inputs.run }}" }
   # What the specs' own play breaches of the telling's contract (test/support/watched.ts): every press they make, watched
   # and never held.
   watched:
-    if: ${{ inputs.reading == 'watched' }}
+    if: ${{ contains(format(' {0} ', inputs.run), ' watched ') }}
+    permissions: { contents: read }
     name: "a reading, every press the specs make (${{ matrix.part }}/8)"
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -53,7 +59,8 @@ jobs:
         with: { name: "watched-${{ matrix.part }}-${{ github.run_attempt }}", path: "kyrie/watched-*.jsonl", if-no-files-found: ignore }
   # The five colours over a week nobody plays (OR-11050, scripts/five-loops.ts): sixteen lives, said and never held.
   loops:
-    if: ${{ inputs.reading == 'loops' }}
+    if: ${{ contains(format(' {0} ', inputs.run), ' loops ') }}
+    permissions: { contents: read }
     name: "a reading, the five colours over a week (${{ matrix.player }})"
     runs-on: ubuntu-latest
     timeout-minutes: 60

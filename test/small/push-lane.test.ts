@@ -38,7 +38,7 @@ describe('the push lane', () => {
   });
 });
 // The night's own (test/lanes.json's night): specs that measure the corpus rather than a change are run by the
-// nightly's `all` lane and never by `branch`, the lane a run asked for on a branch takes (ci.yml; 3 December: the
+// nightly's `all` lane and never by `branch`, the lane a run asked for on a branch takes (lanes.yml; 3 December: the
 // adventures played census's four shards had cost fifty CI-minutes a branch's lane).
 describe('the branch lane', () => {
   const lane = (name: string) => Bun.spawnSync(['bun', 'scripts/test-lane.ts', name]).stdout.toString().trim()
@@ -53,7 +53,7 @@ describe('the branch lane', () => {
     expect(all.filter(f => !branch.includes(f)).sort()).toEqual([...night].sort());
   });
   it('is the lane CI runs on a branch asked for by hand', () => {
-    expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toContain("github.event_name == 'push' && 'push' || 'branch'");
+    expect(readFileSync('.github/workflows/lanes.yml', 'utf8')).toContain("test-lane.ts ${{ inputs.only && 'branch' || 'all' }}");
   });
 });
 describe('the nightly contact sheets', () => {

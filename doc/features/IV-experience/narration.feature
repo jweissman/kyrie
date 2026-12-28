@@ -1191,3 +1191,12 @@ Feature: Narration
     Test: is not told twice where a journey is really stopped by it
     Status: closed (28 Dec, goldstops-1229): "You stopped short of the doorway, warned off.", and then the warning
     When: M22-beta, Game
+
+  @OR-13302 @P1 @requirement
+  Scenario: A toast says what came to the company as a sentence with a verb
+    Wanted: "The toast line should never say '+1 gold' -- always 'You [find/earn/gain/etc] 10 gold'". The verb is read
+      from the act (found, earned, sold for, given, paid, spent, lost, eaten), and what is left is said after it where it
+      is said now. Acceptance: no toast of any act of the golden walk or the led lives begins with a sign, and each has a
+      verb that is true of its act | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
+    Status: open (28 Dec)
+    When: M22-beta, Game

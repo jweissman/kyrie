@@ -45,25 +45,12 @@ describe('the install makes only what the code reads as it loads', () => {
   });
 });
 
-describe('branch evidence before the landing queue stacks commits', () => {
-  test('requires the full lane for rules, gold and content, leaving reports and tests on the fast path', () => {
-    for (const path of ['src/presentation/glance.ts', 'src/rules/strike.ts', 'data/sites/inn.kyr',
-      'data/openings/yard.scene', 'data/people/priest.persona', 'data/rules/perks.mercy',
-      'data/catalog/items/gear.json', 'web/engine/engine-host.ts',
-      'src/frame/menu.ts', 'src/fight-end.ts', 'packages/kyr-lang/src/world.ts']) {
-      expect(LandingEvidence.gameplay(['doc/STATUS.md', path])).toBe(true);
-    }
-    expect(LandingEvidence.gameplay(['data/README.md', 'scripts/quality/read.ts', 'test/small/x.test.ts'])).toBe(false);
-  });
-  test('requires all the suite shards on the submitted revision, even if the run looks green', () => {
-    const run = { databaseId: 1, headSha: 'abcd1234', conclusion: 'success' };
-    const jobs = ['suite 2/2', 'lint', 'suite 1/2'].map(name => ({ name, conclusion: 'success' }));
-    expect(LandingEvidence.complete(run.headSha, run, jobs)).toBe(true);
-    expect(LandingEvidence.complete('abcd5678', run, jobs)).toBe(false);
-    expect(LandingEvidence.complete(run.headSha, { ...run, conclusion: 'failure' }, jobs)).toBe(false);
-    expect(LandingEvidence.complete(run.headSha, run, jobs.slice(1))).toBe(false);
-    expect(LandingEvidence.complete(run.headSha, run, [])).toBe(false);
-    jobs[0]!.conclusion = 'skipped';
-    expect(LandingEvidence.complete(run.headSha, run, jobs)).toBe(false);
+describe('what the landing queue says of last night', () => {
+  test('warns of a red or unread night by its run, and holds nothing (DR-521)', () => {
+    const run = { databaseId: 7, headSha: 'abcd12345678', conclusion: 'success' };
+    expect(LandingEvidence.said(run)).toBeNull();
+    expect(LandingEvidence.said({ ...run, conclusion: 'failure' })).toContain('nightly 7 at abcd12345 ended in failure');
+    expect(LandingEvidence.said(undefined)).toContain('cannot read');
+    expect(read('scripts/landing/entry.sh')).not.toMatch(/evidence\.ts.*\|\|/);
   });
 });

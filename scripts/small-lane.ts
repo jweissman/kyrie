@@ -3,10 +3,10 @@
 // together, so that every pin written made every later check dearer: the 198 files of 18 to 25 December, fifteen in a
 // hundred, had brought twenty-eight in a hundred of its time. Here the cheapest run first, by the time each takes in a
 // process already warm (test/small-warm.json), until the budget is spent; with them always those changed since main,
-// and those not yet measured. Those left out are counted in the last line, and are CI's, which runs every one on every
-// push and branch (--all, in parts).
+// and those not yet measured. Those left out are counted in the last line, and are the night's, which runs every one
+// (--all, in parts; lanes.yml).
 //   bun run test:small                 the budget's worth
-//   bun run test:small:all             every one; --part=k/m the k-th of m parts, for CI's jobs
+//   bun run test:small:all             every one; --part=k/m the k-th of m parts, for the night's jobs
 //   … --list                           which, and in which process, running none
 //   … --junit=<dir>                    each process's times written there
 //   bun scripts/small-lane.ts --keep=<dir>     those times taken into the ledger

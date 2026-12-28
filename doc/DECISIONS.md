@@ -3309,6 +3309,36 @@ The lead's calls, which can be taken back:
 Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
 OR-13301.
 
+### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
+
+"It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the
+nightly." On the day it was said, main had stood still for twelve hours; a batch waited for 23 jobs of CI and up to nine
+of the nightly's, each branch's run was cancelled three or four times over, and a push to main took 15 jobs, eight
+minutes from end to end and some fifty of a runner's.
+
+- **A landing waits for its own gate and the push's check, and for nothing else.** The gate is what it was, on the
+  machine: check:fast and test:small on the tree as it will stand on main.
+- **The push's check is three jobs of about a minute:** lint and types with the ultrafast specs; the small worlds within
+  their budget, the cheapest first; the page booted. What cannot be done in that is the night's.
+- **The whole suite is run every night on main,** with the language's corpus, the images, the player contracts and every
+  small world. A red night is a red main, mended first thing: the price is a red found the next morning and not before
+  the landing, among a day's landings.
+- **The nightly is last night's run and no other.** What a person asks for, of any branch, is On demand's
+  (on-demand.yml), one lane or several by name, the suite among them.
+- **A branch starts no run by itself,** and a builder asks for none: one lane, On demand, where a change is of a kind the
+  gate cannot see, and the lead says so.
+- **A spec too dear to keep as it is** is made cheaper, put lower or retired, the dearest first (OR-13306); one that
+  flakes goes to the quarantine the day it does.
+
+Supersedes, in part: the full-lane run a branch had to pass before a change of rules, data or pages could land (AGENTS.md,
+Landing), DR-412's lanes where they differ, and "branch nightlies are the lead's" (21 December).
+
+Two calls of the same message: a toast says what came to the company as a sentence with a verb ("You find 10 gold"),
+never as a sum with a sign; and creation asks man, woman or other on a page of three large cards and little else, its
+sky behind every painted page.
+
+Source: asks/2026-12-28-the-push-in-a-minute.md. Adds to: DR-412, DR-320, DR-047. Rows: OR-13302 to OR-13306.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

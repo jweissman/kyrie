@@ -441,6 +441,10 @@ unchanged: would a player willingly make a fifth expedition?
   read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
   a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
   (OR-13220 to OR-13223; what is left is OR-13133).
+- **A push is checked in about a minute.** Three jobs hold a push and a landing: lint, types and the quickest specs; the
+  small worlds within their budget; the page booted. The whole suite and every measure are the nightly's, which is now
+  last night's run and no other; what somebody asks for by hand, of any branch, has a workflow of its own, On demand
+  (DR-521, OR-13305).
 
 ## Next to land
 

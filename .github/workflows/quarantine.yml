@@ -1,10 +1,9 @@
-# The quarantined specs (test/quarantine.json), optionally, after CI has passed on main (the owner, 23 November:
-# "an optional quarantine test batch after the main job passes and deploys are kicked off ... it should be optional
-# and not fail things"). It starts beside the deploy (pages.yml), never before it, and every step may fail without
-# failing the run: its summary is the flake record, by which a spec is rewritten lower or let back into a lane.
+# The quarantined specs (test/quarantine.json), optionally, once a night when the nightly has ended (the owner, 23
+# November: "an optional quarantine test batch ... it should be optional and not fail things"; after every
+# push until 28 December, DR-521). Every step may fail without failing the run: its summary is the flake record, by which a spec is rewritten lower or let back into a lane.
 name: Quarantine
 on:
-  workflow_run: { workflows: [CI], types: [completed], branches: [main] }
+  workflow_run: { workflows: [Nightly], types: [completed], branches: [main] }
   workflow_dispatch:
 permissions: { contents: read }
 defaults:
@@ -12,7 +11,6 @@ defaults:
 jobs:
   quarantine:
     name: quarantined specs (optional)
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     continue-on-error: true
