@@ -26,6 +26,16 @@ describe('three pleasant things on Edderwick\'s green', () => {
     const coin = gold();
     const look = Green.text(r.said('look'));
     expect(look).toContain('holds a needle up to the light, and misses the eye again');
+    // Left half done, it is as it was first seen: its own step had been told again, as if done now (OR-12905).
+    const away = async (): Promise<string> => {
+      GeneratedWorld.put(journey.session, 's3_taproom');
+      await Green.take(r, /^Wait a while/);
+      GeneratedWorld.put(journey.session, 's3_green');
+      return Green.text(r.said('look'));
+    };
+    expect(await Green.take(r, /^Thread the old man's needle for him/)).toContain('You thread it for him');
+    const half = await away();
+    expect([half.includes('You thread it'), half.includes('misses the eye again')]).toEqual([false, true]);
     await Green.take(r, /^Thread the old man's needle for him/);
     expect(await Green.take(r, /^The old man's needle: watch him sew/)).toContain('Good as it was, nearly');
     await Green.take(r, /^Pick up the smallest puppy/);
@@ -36,10 +46,7 @@ describe('three pleasant things on Edderwick\'s green', () => {
     expect(gold()).toBe(coin);
     expect((r.said().aims ?? []).filter(a => /needle|pupp|wash|sing/i.test(a.text))).toEqual([]);
     // Away and back: the green remembers each.
-    GeneratedWorld.put(journey.session, 's3_taproom');
-    await Green.take(r, /^Wait a while/);
-    GeneratedWorld.put(journey.session, 's3_green');
-    const back = Green.text(r.said('look'));
+    const back = await away();
     for (const after of ['It is threaded already', 'stops climbing when it sees you', 'hums your way of the chorus']) {
       expect(back).toContain(after);
     }

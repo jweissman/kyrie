@@ -93,6 +93,9 @@
   Topic {t}_keeper_fiddle with {t}_innkeeper "Ask {{t}_innkeeper} whose fiddle it was" when not state({t}_fiddle, hung) once {
     Says "'My father's,' says {{t}_innkeeper}. 'He had one tune, and played it forty years. Go on: it is better used than hung.'".
   }
+  // Left before the tune comes, it is hung up again: come back to, the company had been told a second time that it had
+  // just sawn out a tune (OR-12905).
+  Rule {t}_fiddle_let when not state({t}_fiddle, hung) and not state({t}_fiddle, played) and not at(party, {t}_taproom) { Assert state({t}_fiddle, hung). }
   // Leave the taproom with the tune, and it gets out ahead of you.
   Relation {t}_fiddle_left(group).
   Rule {t}_fiddle_walked_off when state({t}_fiddle, played) and not at(party, {t}_taproom) and not {t}_fiddle_left(party) { Assert {t}_fiddle_left(party). }

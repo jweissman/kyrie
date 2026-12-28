@@ -40,7 +40,9 @@ describe('a taproom by day', () => {
     for (const calling of Object.keys(said)) {
       const p = await Pastime.met('limner', { calling });
       expect(p.rows).toHaveLength(2);
-      expect(await p.does('Sit still')).toMatch(said[calling]!);
+      // Whom they would sit for is said on the row: a second look at the page tells no more of her (OR-12906).
+      expect(p.rows.every(row => /the woman with the charcoal/.test(row))).toBe(true);
+      expect(await p.does('Sit')).toMatch(said[calling]!);
       expect(p.left).toEqual(Pastime.forItself);
       expect(await p.back()).toMatch(/pinned up by the stairs, between a bishop and a prize pig/);
     }

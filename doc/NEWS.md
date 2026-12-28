@@ -327,6 +327,9 @@ unchanged: would a player willingly make a fifth expedition?
 - **Whoever would go with you is the nearest one who would.** Told that a fight is beyond you alone, you are sent to
   the helper a step away, not to one in the next town. A caster for hire is said in a line, by their greatest spells.
   The gold goes straight to where your aim is, not to the town beside it (OR-12901 to OR-12903).
+- **The notice can be read.** Ask the innkeeper after work and you are sent to the notice on the well-post, which says
+  each job, what it pays and whom to ask; its row had gone the moment you were told of it (OR-12904). A pastime you
+  walk away from is as you first found it when you come back (OR-12905).
 
 ## Next to land
 

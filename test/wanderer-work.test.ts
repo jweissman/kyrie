@@ -7,10 +7,10 @@ import { ScreenModel } from '../src/ui/screen-model';
 // Come over the hills to no trouble in particular (thorn's Misthythe), the first aim is whoever keeps the inn, where
 // work is heard of; and asked, they tell of it. The aim had been seen through on the threshold (OR-310), at first with
 // nothing said of any work (round 9's diagnosis of the owner's OR-60): it stands until its keeper is spoken with, who
-// is led to in gold, and who sends the company to the notice on the well-post; and the company knows what is on it: a
-// lead in the Notes, each job an aim only when its giver is asked (HP-01).
+// is led to in gold, and who sends the company to the notice on the well-post, its aim till it is read: a lead then in
+// the Notes, each job an aim only when its giver is asked (HP-01).
 describe('the wanderer come to the inn', () => {
-  it('is told where the work is, and knows the notice\'s jobs as leads', async () => {
+  it('is told where the work is, and led to the notice, which says the jobs', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'thorn', '--origin', 'wanderer',
       '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
@@ -31,8 +31,21 @@ describe('the wanderer come to the inn', () => {
     s = await r.ask(JSON.stringify({ act: keeper })) as Said;
     expect(s.aims?.some(a => /after work/.test(a.text)) ?? false).toBe(false);
     expect(s.scene.lines.some(l => /‘Work\?’ says .*The notice on the well-post has jobs on it/.test(l))).toBe(true);
+    // Sent to the notice, the company has it to read, and that is the aim (OR-12904): taken as read for being told of,
+    // it had stood on no page, and no page said what the jobs were.
+    expect(s.aims?.map(a => a.text)).toEqual([expect.stringMatching(/^Read the notice on the well-post/)]);
+    const notes = () => ScreenModel.build(journey.session.campaign).knowledge.map(k => k.text).join(' ');
+    expect(notes()).not.toMatch(/A notice on the post by the well/);
+    const led = [];
+    for (let i = 0; i < 4 && s.aims?.length; i++) {
+      const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues)!;
+      led.push(next.label);
+      s = await r.ask(JSON.stringify({ act: next.command ?? next.choice })) as Said;
+    }
+    expect(led.at(-1)).toBe('Read the notice on the well-post');
+    // Read, it says each job, what it pays and whom to ask; each an aim only when that one is asked (HP-01).
+    expect(s.scene.lines.join(' ')).toMatch(/A notice on the post by the well.* coin.* Ask [^.']+ at /);
     expect((s.aims ?? []).filter(a => /_u_\w+_job/.test(a.id))).toEqual([]);
-    const notes = ScreenModel.build(journey.session.campaign).knowledge.map(k => k.text).join(' ');
-    expect(notes).toMatch(/A notice on the post by the well.* Ask [^.']+ at /);
+    expect(notes()).toMatch(/A notice on the post by the well.* Ask [^.']+ at /);
   }, 120000);
 });
