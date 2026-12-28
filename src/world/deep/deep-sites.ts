@@ -55,7 +55,7 @@ export class DeepSites {
   // The same, left between its ways, its rooms and what befell them (Turns: RegionWorks.written).
   static *written(region: Region, site: Site,
     at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean;
-      plan?: DeepPlan }): Generator<string[], void> {
+      plan?: DeepPlan; tally?: { town: string; fee: (level: number) => number } }): Generator<string[], void> {
     const plan = at.plan ?? this.plan(region, site, at), { purpose, layout, key, content } = plan, values = at.values;
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     const dealt = DeepRooms.dealt(content, { key, purpose });
@@ -88,6 +88,7 @@ export class DeepSites {
       ...this.keeper(purpose, layout), ...this.kept(purpose, layout),
       ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
       ...DeepForks.lines(layout, content), ...DeepTold.lines(plan),
+      ...at.tally ? this.priced(plan, at.tally) : [],
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],
       ...this.bane(purpose, layout), ...this.raised(purpose, layout, values),
@@ -95,6 +96,10 @@ export class DeepSites {
       ...DeepArgument.lines(layout, values, purpose),
       ...at.rivals === false ? [] : DeepRivals.lines(region, site, { layout, purpose, values }),
       ...this.land(purpose, layout, !!at.wooded)];
+  }
+  // What each of its bands is worth put down, to a town that keeps a tally of it, by the depth of its level (OR-11180).
+  private static priced(plan: DeepPlan, { town, fee }: { town: string; fee: (level: number) => number }): string[] {
+    return plan.bands.flatMap(b => this.kyr('worth', { town, id: b.id, coin: String(fee(b.level)) }));
   }
   // How it is entered, as it is laid out (the same draw as lines): its first level's mouth, and the room the mouth
   // opens on, where a way from outside comes in (the undercroft's old way: StockOpenings, OR-2320).
