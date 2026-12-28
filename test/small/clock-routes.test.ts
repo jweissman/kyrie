@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ModuleParser, type Pursuit } from 'kyr-lang';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
+import { Tiny } from '../support/tiny';
 
 // A Route (the maturity track's step 5): someone who keeps a round on the clock, lowered into the pursuits an author
 // had written by hand, one for each leg, each repeating its window and the condition. The two modules that had
@@ -60,5 +63,26 @@ describe('a Route', () => {
     expect(two.filter(p => p.actor === 'rector').map(p => p.when)).toEqual(by.map(p => p.when));
     expect(walk('back at kitchen from day 2 hour 9.')[0]!.when).toMatchObject({ right: { value: 150 } });
     expect(() => walk('early at kitchen from hour 7.')).toThrow(/a story's first day begins at 8/);
+  });
+  // Brought in on the way, a module counts its watches from its first morning (ClockShift): Tamsen of Harrowgill, who
+  // comes out into the yard at night, had kept to her kitchen on the night the company came, and the page led to the
+  // wall to hear her (28 December).
+  it('is kept from the first by whoever was come to partway through a day, where its leg is from watch 0', async () => {
+    expect(Hand.pursuits('Module t "t" { Route r for keeper priority 5 { up at hill from watch 0. } }')[0]!.when)
+      .toEqual({ kind: 'boolean', value: true });
+    const t = await Tiny.start('Place field "the field" is room outdoors. Company party "You" of 1 at field.');
+    const source = new OverlayBundleSource(NodeBundleSource.shared, {
+      'dale/module.json': JSON.stringify({ version: 1, source: 'dale.kyr', rules: ['world'] }),
+      'dale/dale.kyr': `Module dale "The dale" { Place kitchen "the kitchen" is room. Place yard "the yard" is room outdoors.
+        Passage door "the door" is road between kitchen and yard taking 1 minutes.
+        Person tamsen "Tamsen" at kitchen { Role "a girl of the dale". Ancestry human. Peaceable. Uses go. }
+        Route out for tamsen priority 5 when hour(clock) >= 21 { night "in the yard" at yard from watch 0. } }` });
+    await t.play('=+12');
+    await t.session.campaign.install({ id: 'dale', bundle: 'dale/module.json' }, source);
+    const at = () => t.world.one('at', 'dale__tamsen');
+    await t.play('=day 1 20:00');
+    expect(at()).toBe('dale__kitchen');
+    await t.play('=day 1 21:20');
+    expect(at()).toBe('dale__yard');
   });
 });

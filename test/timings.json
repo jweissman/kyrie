@@ -1390,7 +1390,7 @@
     "test/small/clause-load.test.ts": 149,
     "test/small/cleared-hold-led-out.test.ts": 1099,
     "test/small/client-decisions.test.ts": 555,
-    "test/small/clock-routes.test.ts": 116,
+    "test/small/clock-routes.test.ts": 1300,
     "test/small/closer-look-said.test.ts": 1790,
     "test/small/closure-lint.test.ts": 156,
     "test/small/coin-told.test.ts": 2256,

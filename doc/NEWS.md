@@ -473,6 +473,8 @@ unchanged: would a player willingly make a fifth expedition?
   lets you by (OR-13194, OR-13287, OR-13048).
 - **What an act came to is said in sentences.** "You find 10 coin (21 now)", "You pay 3 coin for a lantern", "You each
   gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
+- **People keep their hours on the night you come.** Whoever in a story goes about by the hour had stood still until the
+  next morning; in Harrowgill you can now hear Tamsen over the yard wall on your first night there (OR-13255).
 
 - **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
   whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
