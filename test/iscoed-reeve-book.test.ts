@@ -5,6 +5,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { Knowing } from '../src/presentation/knowing';
 import { PlayerFrame } from '../src/presentation/player-frame';
 import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
+import { TalkWay } from './support/talk-way';
 
 // The reeve's word kept by the world (OR-5170; the critical path's fourth gate, one shared typed effect with two
 // consumers). "Tell the reeve how Mardle counts the droves" had her say she would have the Rì's book off him, and wrote
@@ -23,7 +24,7 @@ const call = ModuleWriter.call.bind(ModuleWriter);
 const later = async (session: PlaySession) => {
   const c = session.campaign, r = new Runner(session), keeper = 'region__s1_innkeeper', inn = c.world.one('at', keeper)!;
   const act = async (id: string) => said(await r.ask(JSON.stringify({ act: id }))).scene.lines.join(' ');
-  const row = (label: RegExp) => offered(r.said()).find(o => label.test(o.label))!.id;
+  const row = (label: RegExp) => offered(r.said()).find(TalkWay.called(label))!.id;
   const move = (place: string) => (c as unknown as { commit(w: unknown): void }).commit(c.world.apply([
     { kind: 'retract', call: call('at', 'party', c.world.one('at', 'party')!) },
     { kind: 'assert', call: call('at', 'party', place) }]));
@@ -60,7 +61,7 @@ describe('the reeve, told how Mardle counts the droves', () => {
     const to = (place: string) => put([{ kind: 'retract', call: call('at', 'party', c.world.one('at', 'party')!) },
       { kind: 'assert', call: call('at', 'party', place) }]);
     const take = async (label: RegExp) => {
-      const o = offered(r.said()).find(x => label.test(x.label));
+      const o = offered(r.said()).find(TalkWay.called(label));
       if (!o) { throw new Error(`not offered: ${label} (${offered(r.said()).map(x => x.label).join(' | ')})`); }
       return said(await r.ask(JSON.stringify({ act: o.id })));
     };

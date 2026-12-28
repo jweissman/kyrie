@@ -14,13 +14,14 @@ import { Undertakings } from './undertakings';
 // other. The row says both: the aim, by what it bids, and beside it the way ("Set out to look for your sister": To
 // Grovewatch green). An aim whose words bid nothing is said by the way, its words beside it.
 // Which way that is, is read as the page would be with the aim followed (GlancePage.following), so that it goes where
-// the gold would. Where the gold would be anything else (somebody to be asked along first), the aim stays a decision
-// of its own ("Resolve to clear the crypt"), and the ways it leads by stay among the place's (HeldActs.beside).
+// the gold would. Where the gold would be anything else, or a way to something wanted first, which is said (the
+// smithy, to ask Nell along), the aim stays a decision of its own ("Resolve to clear the crypt"), and the ways it leads
+// by stay among the place's (HeldActs.beside).
 export class HeldWay {
   static folded(held: Held, page: GlancePage): Held {
     const { pull, acts } = held, aim = page.screen.aims?.find(a => a.id === pull?.aim);
     if (!pull?.choice.startsWith('follow:') || !aim || Undertakings.followed(page.campaign)) { return held; }
-    const way = this.way(page, aim.id), bid = HeldActs.bid(page.screen, aim);
+    const way = this.way(page, aim.id), bid = HeldActs.said(page.screen, aim);
     if (!way) { return held; }
     const { choice, label, marks, command, exit } = way, beside = HeldActs.beside(held, pull, page.screen);
     return { ...held, acts: acts.filter(a => a.choice !== choice && !beside.has(a.choice)),
@@ -29,11 +30,14 @@ export class HeldWay {
   }
   // The way out of here the aim would have gone by, open: the gold itself, or the first leg of the journey it is.
   private static way(page: GlancePage, aim: string): Promoted | Candidate | undefined {
-    const { campaign, rows } = page, gold = page.following(aim).leads.acts.find(a => a.aspects.includes('undertaking'));
+    const { campaign, rows, screen } = page, { acts, continuance } = page.following(aim).leads;
+    const gold = continuance?.said ? undefined : acts.find(a => a.aspects.includes('undertaking'));
     const to = gold && !gold.unmet && gold.command?.startsWith('travel:') ? HeldActs.to(gold) : undefined;
     const first = to && Itineraries.plan(campaign, to)?.legs[0]?.to;
     const way = rows.led.find(c => c.choice === (first ? `exit:${first}` : gold?.choice));
-    return !way || !this.going(way) || gold!.unmet || way.barred || way.held ? undefined : first ? way : gold;
+    // Across the country it is the map's to take (MenuModel.found).
+    const over = !way || screen.exits.find(e => e.id === way.exit)?.crosses;
+    return over || !this.going(way) || gold!.unmet || way.barred || way.held ? undefined : first ? way : gold;
   }
   // A step out of here: of a journey only its legs are done, and none of them is the row.
   private static going(a: Pick<Promoted, 'command' | 'choice'>): boolean {

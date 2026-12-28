@@ -60,7 +60,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
-      await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
+      await driver.pick(c => c.id === 'exit:region__s2_green', 'the bridge-foot');
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
       // At a glance: the place told whole, then your brother on the rail, then at most four things worth doing.
       expect(await Frame.above(page, '[data-region="glance"] .setting', '[data-region="glance"] .life')).toBe(true);
@@ -106,7 +106,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
     await page.click('[data-action="start"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
-    await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
+    await driver.pick(c => c.id === 'exit:region__s2_green', 'the bridge-foot');
     await driver.pick(c => /^Into the Merry Sun/.test(c.label), 'the inn');
     await driver.pick(c => /#talk$/.test(c.id) && /Aspen/.test(c.label), 'the innkeeper');
     const talk = await page.evaluate(() => {

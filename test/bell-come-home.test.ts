@@ -42,11 +42,11 @@ describe.each([[leader, false], [leader, true], [thea, false], [thea, true]])('t
         : "'That was my mother's,' says Finnan, seeing the bell. 'A tinker went off with it. Take it to Samwise.'");
       // Told whose it is and who is to have it, the company is led to nobody to sell it (OR-12643), and Finnan, with
       // something to ask, is on the page (OR-12642).
-      expect([Home.sells(t), Home.rows(t)]).toEqual([false, expect.arrayContaining(["Resolve to take the shrine's bell to Samwise",
+      expect([Home.sells(t), Home.rows(t)]).toEqual([false, expect.arrayContaining(["Set out to take the shrine's bell to Samwise",
         'Talk to Finnan'])]);
       expect(await Home.said(t, '^Talk to Finnan')).toContain("'Where was her bell?' says Finnan.");
       await t.play('^Say it was under the bottom step', '^Take your leave', 'To the green');
-      expect([Home.sells(t), Home.rows(t)]).toEqual([false, expect.arrayContaining(["Resolve to take the shrine's bell to Samwise"])]);
+      expect([Home.sells(t), Home.rows(t)]).toEqual([false, expect.arrayContaining(["Set out to take the shrine's bell to Samwise"])]);
       await t.play('To the shrine of Lugh', '?^Talk to Samwise', '^Give Samwise the bell');
       expect([Home.carriers(t), S.holds(t, 'keeps', 't__oak_priest', bell)]).toEqual([[], true]);
       await t.play('?^Take your leave', 'To the green', 'Wait until dark', 'Wait until first light');

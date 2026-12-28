@@ -7,6 +7,7 @@ import { Journey } from '../src/session/journey';
 import { Runner, type Said } from '../src/cli/runner';
 import { SeenThrough } from '../src/presentation/seen-through';
 import type { Campaign } from '../src/campaign/campaign';
+import { TalkWay } from './support/talk-way';
 
 // An aim's successor may be a new verb within reach (BX-01's progression gap; OR-60): an aim seen through, with a
 // lesson earned and its fee in the purse, what pulls next is the mentor who would teach it now, and the way to them.
@@ -29,7 +30,7 @@ class Stones {
     for (const label of [/^To the landing at/, /^To the home fields/, /^To the drill-yard/,
       /^To the taproom of the Lucky Phoenix/,
       /^Out to the back garden/, /^Search here/, /^To Mik's salt-house/, /^Tell Mik about the old holes/]) {
-      const o = [...s.offer.primary, ...s.offer.rest].find(x => label.test(x.label));
+      const o = [...s.offer.primary, ...s.offer.rest].find(TalkWay.called(label));
       if (!o) { throw new Error(`not offered: ${label} (${[...s.offer.primary, ...s.offer.rest].map(x => x.label).join(' | ')})`); }
       s = await r.ask(JSON.stringify({ act: o.id })) as Said;
     }

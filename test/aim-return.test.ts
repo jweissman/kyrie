@@ -3,6 +3,7 @@ import { DrawnWorld } from '../src/composition/drawn-world';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Runner, type Said } from '../src/cli/runner';
 import type { PlaySession } from '../src/session/play-session';
+import { TalkWay } from './support/talk-way';
 
 // Continuity of intention (the experience pins' family 3): an aim left unmet leads back from wherever the company has
 // wandered. EX-01's navigational confusion (81 lost turns over the generated tier) had two causes, each traced:
@@ -17,7 +18,7 @@ class Walked {
     return new Walked(s, r, r.said());
   }
   async take(label: RegExp) {
-    const o = [...this.said.offer.primary, ...this.said.offer.rest].find(x => label.test(x.label))!;
+    const o = [...this.said.offer.primary, ...this.said.offer.rest].find(TalkWay.called(label))!;
     this.said = await this.r.ask(JSON.stringify({ act: o.id })) as Said;
   }
   async follow(text: RegExp) {

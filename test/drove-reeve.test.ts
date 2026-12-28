@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
+import { TalkWay } from './support/talk-way';
 
 // The held drove's collision (Sprint 2, S2-5; ST-02, the owner's structural critique of 18 November): what was found
 // against Mardle said before the reeve on the green, with Mardle and the customs-man there, rather than delivered to
@@ -13,7 +14,7 @@ const lines = readFileSync('doc/architecture/mission-22/cold/cold-4-lines.txt', 
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
 const take = async (r: Runner, label: RegExp) => {
-  const o = offered(r.said()).find(x => label.test(x.label));
+  const o = offered(r.said()).find(TalkWay.called(label));
   if (!o) { throw new Error(`not offered: ${label} (${offered(r.said()).map(x => x.label).join(' | ')})`); }
   return said(await r.ask(JSON.stringify({ act: o.id })));
 };
