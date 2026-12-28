@@ -30,11 +30,12 @@ export class LoopWalk {
   }
   get log(): readonly string[] { return this.player.log; }
   private come(stage: Stage): void { this.stages[stage] ??= this.player.presses; }
-  // A site stood in below or within, by the page's own path; a town; or the country between.
+  // A ruin stood in (a site's room, below or under a roof: the woods are a site too, and open), whatever town it lies by;
+  // a town; or the country between.
   where(): 'site' | 'town' | 'land' {
-    const { place, path } = this.player.glanced.screen, all = [...path, place];
-    return all.some(p => p.kind === 'settlement') ? 'town'
-      : place.underground || all.some(p => p.kind === 'site') && place.kind !== 'site' ? 'site' : 'land';
+    const { place, path } = this.player.glanced.screen, kinds = path.map(p => p.kind);
+    if (place.underground || kinds.includes('site') && !place.open) { return 'site'; }
+    return kinds.includes('settlement') && !kinds.includes('site') ? 'town' : 'land';
   }
   async round(most: number): Promise<Round> {
     let ended: string | undefined;
