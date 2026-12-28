@@ -49,7 +49,9 @@ export class Pursuit {
   static after(campaign: Campaign, before: string[], asked?: string) {
     const current = campaign.tickState.current, kept = current.following, held = Undertakings.held(campaign);
     const was = new Set(before), now = new Set(held.map(o => o.id));
-    const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
+    // (The telling of a story at home, which arises as it is seen through, is no part of it that vies with another.)
+    const arisen = held.filter(o => !was.has(o.id) && !RegionIds.tellingOf(o.id));
+    const gone = before.filter(id => !now.has(id));
     const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
     const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
     // What is followed is the player's to choose (OR-12955): asked of a woodwright what work there was, the page had
@@ -93,7 +95,9 @@ export class Pursuit {
       const aside = this.aside(kept ?? {}, a => now.has(a));
       const next = this.ledOn(campaign, followed, held) ?? (part.length === 1 ? part[0] : (come || lone)
         ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
-        ?? (aside.aside ? undefined : this.meanwhile(campaign, followed, held));
+        ?? (aside.aside ? undefined : this.meanwhile(campaign, followed, held))
+        // And last, the story told of where the company lives (OR-13244), before what was set aside for it.
+        ?? held.find(o => RegionIds.tellingOf(o.id) === story);
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.

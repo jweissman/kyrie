@@ -1957,6 +1957,19 @@ Feature: Adventures and their endings
     How: a scene of the Tasting by the wheels that are left, each cut in its turn; Joss at the ledge with the cub in view
     When: M22-beta, World
 
+  @OR-13245 @P1 @requirement
+  Scenario: Every written story can be told of at home: twenty-five say nothing of what comes after them
+    Wanted: Once a story is seen through, whoever lodges travellers in the company's own town hears of it (OR-13244).
+      Twenty-five of the sixty-eight have no `after` in data/adventures/countries.json and never say that they are over:
+      weatherdrove, eelbell, hexworth, leaving, windfall, overexall, romance, cleave, pitchpass, woadsel, seventhdark,
+      sennow, leaven, dryfleet, rejoinder, winnard, latethunder, ridgerace, lowlight, glassfall, haywad, candlewing,
+      whaleface, skirl and borrowedbell. A life led through one of them comes home and nobody asks | bears-1229, 28
+      December
+    Status: open (28 Dec)
+    How: for each, the word its endings mark (`stale(word)`), and a line of `talk` and of `told` for each way it may go,
+      in its author's voice
+    When: M22-beta, World
+
   @OR-11309 @P2 @requirement
   Scenario: two written stories have no way in: Tallow's long campaign and the Book of Faces' revision
     Wanted: a door, or their situations taken apart for use elsewhere (DR-396). Tallow's long campaign
