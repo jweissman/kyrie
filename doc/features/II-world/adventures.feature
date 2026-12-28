@@ -2093,16 +2093,26 @@ Feature: Adventures and their endings
     When: M22-beta, World
 
   @OR-13245 @P1 @requirement
-  Scenario: Every written story can be told of at home: twenty-five say nothing of what comes after them
-    Wanted: Once a story is seen through, whoever lodges travellers in the company's own town hears of it (OR-13244).
-      Twenty-five of the sixty-eight have no `after` in data/adventures/countries.json and never say that they are over:
-      weatherdrove, eelbell, hexworth, leaving, windfall, overexall, romance, cleave, pitchpass, woadsel, seventhdark,
-      sennow, leaven, dryfleet, rejoinder, winnard, latethunder, ridgerace, lowlight, glassfall, haywad, candlewing,
-      whaleface, skirl and borrowedbell. A life led through one of them comes home and nobody asks | bears-1229, 28
-      December
-    Status: open (28 Dec)
-    How: for each, the word its endings mark (`stale(word)`), and a line of `talk` and of `told` for each way it may go,
-      in its author's voice
+  Scenario: Every written story can be told of at home, by the way it went
+    Wanted: once a story is seen through, somebody in the company's own town hears of it (OR-13244). Twenty-five of the
+      sixty-eight had no `after` in data/adventures/countries.json and never said that they were over, so that a life led
+      through one came home and nobody asked | bears-1229, 28 December
+    Spec: test/after-by-way.test.ts
+    In: the word of a country, marked by whoever placed it
+    Test: is old by the way it went, where the ending is named, and by the one word where it is not
+    Status: closed (28 Dec, stories-over-1231): each of the twenty-five has a line of talk and one told at home for its
+      best end and for each other way it goes, seventy-three of them, in countries.json alone. Each way names its endings
+      there, and the placement says that the story is over by them (src/world/country-word.ts): nothing is written in an
+      adventure's own files. Every one of its hundred and forty-six endings was reached in a world, and marks what it
+      should; no ending is named twice, or named that is none
+    When: M22-beta, World
+
+  @OR-13254 @P3 @requirement
+  Scenario: The older stories leave it to the placement to say that they are over
+    Wanted: forty-four adventures import `word` and mark it themselves, twenty-nine of them by each way it goes, in the
+      same few lines; the placement does it now by the endings a way names (OR-13245). Those whose word goes by their
+      endings alone name them in countries.json and lose the lines; those whose word goes by more, as Wet Drusilla's by
+      which leg of it was run, keep them. Lot Forty-One's goes with them once it is in | stories-over-1231, 28 December
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

@@ -14,6 +14,7 @@ import { WorldGrid } from './world-grid';
 import { WorldShape } from './world-shape';
 import { RegionWriter, type Region } from './region-writer';
 import { Countries, type Country } from './countries';
+import { CountryWord } from './country-word';
 import { Provinces } from './provinces';
 import { FirstFolk } from './first-folk';
 import { CityResidents } from './city-residents';
@@ -87,10 +88,11 @@ export class Frontier {
       country = this.fits(campaign, at[1]!, side);
       if (country) {
         // What the country below says of it, which it marks old news when it is seen through (optional to it).
-        const word = Frontier.word(country, `${at[1]!}.edge_${side}_beyond`);
+        const said = `${at[1]!}.edge_${side}_beyond`, word = await CountryWord.given(this.base, country, said);
         await campaign.install({ id: rid, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
           imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true },
         this.base, false, Frontier.oneByOne);
+        if (!word.word) { await this.worded(campaign, country, rid, said); }
       } else {
         // Each of its modules is checked as it is compiled; the joined whole is checked once, with the road in, as a
         // campaign is assembled (Campaign.assemble). What it reads of the first country that the world holds back is
@@ -146,12 +148,17 @@ export class Frontier {
   // The adventure itself: whole, or its whole joined to its head, where the world was drawn with its head
   // (AdventureHeads).
   private async author(campaign: Campaign, country: Country, install: string) {
-    const word = Frontier.word(country, `${RegionWriter.id}.${Provinces.room(country.id)}_beyond`);
+    const said = `${RegionWriter.id}.${Provinces.room(country.id)}_beyond`;
+    const word = await CountryWord.given(this.base, country, said);
     const request: BundleRequest = { id: install, bundle: this.base.resolve(`data/adventures/${country.bundle}`),
       imports: { party: `${RegionWriter.id}.party`, ...word, ...await this.herald(campaign, country) }, chapter: true,
       within: `${RegionWriter.id}__region` };
     await campaign.install(AdventureHeads.headOnly(campaign.installations, install) ? AdventureHeads.whole(request)
       : request, this.base, false, Frontier.oneByOne);
+    if (!word.word) { await this.worded(campaign, country, install, said); }
+  }
+  private worded(campaign: Campaign, country: Country, id: string, said: string): Promise<void> {
+    return CountryWord.install(campaign, this.base, country, { id, said, oneByOne: Frontier.oneByOne });
   }
   // The road on from the way in the company stands at, once: its gate on the land (link<install>), or its way within
   // the hex (link<install>way). Once both are joined, the road from the gate goes one way, in: from the entry the way
@@ -314,12 +321,6 @@ export class Frontier {
     if (!at || !this.byId(campaign).has(`${here}__edge_${side}_beyond`)) { return undefined; }
     const c = Countries.plan(this.seed, this.first(campaign)).get(WorldGrid.id(...WorldGrid.next(at, side)));
     return c && c.side === side && !campaign.module.entities.some(e => e.id.endsWith(`__${c.marker}`)) ? c : undefined;
-  }
-  // What the country below says of a country, which it marks old news when it is seen through, and each way it may go
-  // there (word_<way>), all optional to it (The Quiet in the Sky's friction 4).
-  private static word(country: Country, said: string): Record<string, string> {
-    if (!country.after) { return {}; }
-    return { word: said, ...Object.fromEntries(Object.keys(country.after.by ?? {}).map(k => [`word_${k}`, `${said}_${k}`])) };
   }
   // Whether a campaign is a generated world (its manifest is one the assembler wrote), which can go on past its edges.
   static generated(scenario: string): boolean { return /(^|\/)world-[^/]*\.campaign\.json$/.test(scenario); }

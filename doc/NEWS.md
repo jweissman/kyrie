@@ -478,6 +478,8 @@ unchanged: would a player willingly make a fifth expedition?
   lets you by (OR-13194, OR-13287, OR-13048).
 - **What an act came to is said in sentences.** "You find 10 coin (21 now)", "You pay 3 coin for a lantern", "You each
   gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
+- **Every written story is told of at home, by the way it went.** Twenty-five of them had never said that they were over.
+  The carters bring word of how each one ended, and whoever hears it from you has something to say to it (OR-13245).
 
 - **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
   whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
