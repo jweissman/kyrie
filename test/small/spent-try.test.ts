@@ -43,7 +43,14 @@ const yard = `
     Requires able(actor) and company(actor) and at(actor, site).
     Result "It gets dark, and then it gets light.".
   }
-  Objective cart when not lifted(party) "Get the cart out of the ditch.".
+  Relation asked(group).
+  Action ask(actor: group, site: place) "Call down the lane" {
+    Requires able(actor) and company(actor) and at(actor, site) and at(actor, lane) and not asked(actor).
+    On success { Assert asked(actor). }
+    Result "Nobody comes.".
+  }
+  Objective cart when not lifted(party) toward yard "Get the cart out of the ditch.".
+  Objective call when not asked(party) toward lane "Call down the lane for somebody.".
   Goal false.`;
 const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'mage' as const }];
 const heaving = (command?: string) => /^t__heave\(/.test(command ?? '');
@@ -68,6 +75,16 @@ describe('an act of the aim\'s that has failed twice', () => {
     expect(gold(t)).toBe(false);
     expect(t.glance.continuance?.said).toContain('Heave the cart out of the ditch: that has failed twice.');
     expect(t.glance.continuance?.said).not.toContain('nothing that would further it');
+  });
+  it('gives way to other work meanwhile, and is come back to when it is worth another try, the page saying so', async () => {
+    const t = await spent(), again = 'Resolve to get the cart out of the ditch';
+    expect(t.gold.map(a => a.label)).toEqual(['Resolve to call down the lane for somebody']);
+    t.follow('call');
+    await t.play('To the lane');
+    expect(t.glance.acts.map(a => a.label)).not.toContain(again);
+    await t.perform('t__sit(party,t__lane)');
+    expect(t.gold.map(a => a.label)).toEqual([again]);
+    expect(t.glance.continuance?.said).toBe('Heave the cart out of the ditch: that is worth another try now.');
   });
   for (const [what, act] of [['a day has turned', 'sit'], ['what it must beat is eased', 'dig'],
     ['a tool for it is in hand', 'find_bar']] as const) {
