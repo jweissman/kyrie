@@ -116,14 +116,21 @@ export const payMorrow = async (j: Journey) => {
 
 // Got out of with Morrow still in the yard, the mill is left and not over (OR-10480): one undertaking, from its
 // declaration in the script (`left:`) to what the player follows. It stands as an aim, which taken up leads back there;
-// it is met by putting him out; and its history is the situation's, across both visits.
+// it is met by putting him out; and its history is the situation's, across both visits. Where he keeps the road shut by
+// day, the page says so, and its gold is the wait until dark, alone: the shut way had been marked as the way on, with
+// no word of the hour it opens at.
 const left = 'oubliette__mill_held_left', yard = 'region__s1_oubliette_yard';
-export const millLeft = (j: Journey) => {
+export const millLeft = (j: Journey, shut = false) => {
   expect((j.screen().aims ?? []).filter(a => a.id.startsWith('oubliette__')).map(a => a.id)).toEqual([left]);
   const mill = Processes.find(j.campaign, left)!;
   expect([mill.kind, mill.phase, mill.target.actionAt]).toEqual(['situation', 'left', yard]);
   Pursuit.follow(j.campaign, left);
-  expect(Glanced.of(j.session).glance.following).toContain(`exit:${yard}`);
+  const { glance: { following = [], acts, continuance } } = Glanced.of(j.session);
+  expect(following.includes(`exit:${yard}`)).toBe(!shut);
+  if (shut) {
+    expect([acts[0]?.label, acts[0]?.why]).toEqual(['Wait until dark', 'advance']);
+    expect(continuance?.said).toMatch(/^The way toward the mill yard .+ is shut now\. Morrow keeps the ford gate/);
+  }
 };
 export const millRetaken = async (j: Journey) => {
   await j.play('To the mill yard');
@@ -135,7 +142,7 @@ export const millRetaken = async (j: Journey) => {
 };
 // Shut by day to one caught and warned off, the ford road is open to them by night.
 export const millByNight = async (j: Journey) => {
-  millLeft(j);
+  millLeft(j, true);
   const open = () => j.choices().some(c => c.label.startsWith('To the mill yard'));
   expect([j.holds('dark'), open()]).toEqual([false, false]);
   for (let n = 0; n < 100 && !j.holds('dark'); n++) { await j.play('Wait a while'); }
