@@ -1,3 +1,4 @@
+import type { Battle } from '../../src/battle';
 import type { PlaySession } from '../../src/session/play-session';
 import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 
@@ -8,21 +9,25 @@ import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 // the same fights, keyed and in their order (DangerSense.advance), whenever they are played; what is told is the same
 // whether they were reckoned ahead or at the act. And the whole reckoning of a band a step or two on, which the
 // screen of its room tells: the same fights, kept by their seeds (DangerSense.step), so that its mark is the one it
-// would be.
+// would be. In a fight that waits on the player (battle), what the page after it will ask of the company as it would
+// come out, once it is nearly over.
 export class DangerAhead {
   private turn = 0;
   // Settled when nothing is left to reckon, or when stopped (for a driver that waits as a player reads).
   done: Promise<void> = Promise.resolve();
-  start(session: PlaySession | undefined): void {
+  start(session: PlaySession | undefined, battle?: Battle): void {
     const turn = ++this.turn;
     if (!session) { return; }
-    const steps = ReckonedAhead.steps(session.campaign);
-    this.done = new Promise(resolve => { setTimeout(() => { this.step(turn, session, steps, resolve); }, 0); });
+    const at = { turn, session, fighting: !!battle };
+    const steps = battle ? ReckonedAhead.won(session.campaign, battle) : ReckonedAhead.steps(session.campaign);
+    this.done = new Promise(resolve => { setTimeout(() => { this.step(at, steps, resolve); }, 0); });
   }
   stop(): void { this.turn++; }
-  private step(turn: number, session: PlaySession, steps: Generator<void>, resolve: () => void): void {
-    if (turn !== this.turn || session.acting
-      || session.spend('background', () => steps.next().done)) { resolve(); return; }
-    setTimeout(() => { this.step(turn, session, steps, resolve); }, 0);
+  // Until something is asked, or an act is begun, or the one whose fight it is goes on.
+  private step(at: { turn: number; session: PlaySession; fighting: boolean }, steps: Generator<void>,
+    resolve: () => void): void {
+    if (at.turn !== this.turn || at.session.acting !== at.fighting
+      || at.session.spend('background', () => steps.next().done)) { resolve(); return; }
+    setTimeout(() => { this.step(at, steps, resolve); }, 0);
   }
 }

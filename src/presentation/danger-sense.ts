@@ -1,4 +1,4 @@
-import { FightBudget } from './fight-budget';
+import { FightBudget } from './fight-budget'; import type { Weighs } from './weighed';
 import type { ItemCatalog } from '../item-catalog';
 import { CharacterFacts } from '../rules/character-facts';
 import { Flames } from '../rules/flames';
@@ -67,7 +67,7 @@ export class DangerSense {
   // As the band would fall on the company coming in to it (assault), where it would; why it changed said (OR-10211).
   static reckon(campaign: CampaignView, group: string, assault = false): Reckoning | undefined {
     if (assault) { return this.assault(campaign, group); }
-    const set = this.setup(campaign, group);
+    const set = this.setup(campaign, group, 'there');
     if (!set) { return undefined; }
     const reckoning = this.forecast(set), foreseen = this.scope.foreseen;
     foreseen.set(this.lineup(set.ours, set.foes), reckoning);
@@ -103,7 +103,7 @@ export class DangerSense {
   // to the foot of the stair, reckoned grave there in the dark and fair from the lit forecourt, had sent the company
   // down to it and back up again).
   static there(campaign: CampaignView, group: string): Reckoning | undefined {
-    const set = this.setup(campaign, group);
+    const set = this.setup(campaign, group, 'there');
     return set && this.forecast(set);
   }
   // Whether a fight there asks before it is begun (grave, deadly, or one that could end the one who plays), as there
@@ -111,10 +111,11 @@ export class DangerSense {
   // dungeon had played up to 192 fights a band to settle every word of a forecast it says nowhere, only to lead no
   // one into it). Always read of the fights in their order, never of a whole reckoning made before it, so that it is
   // the same whatever was reckoned first. It is the whole reckoning's answer (test/small/forecast-asks) but where the
-  // first few fights put past doubt what the later ones undo: none of 462 bands of four worlds (OR-13130).
+  // first few fights put past doubt what the later ones undo: none of 504 fights of four worlds (OR-13132).
   // coming: as it falls on whoever comes in to it, held to an assault's bar, as the row of a way in is (assault).
   static asks(campaign: CampaignView, group: string, coming = false): boolean {
-    const met = this.setup(campaign, group), set = met && coming ? this.joins(campaign, group, met) ?? met : met;
+    const met = this.setup(campaign, group, coming ? 'coming' : 'asks');
+    const set = met && coming ? this.joins(campaign, group, met) ?? met : met;
     if (!set) { return false; }
     const { id, canon } = set, line = this.lost(set), asked = this.scope.asked;
     let said = asked.get(id, canon);
@@ -125,6 +126,7 @@ export class DangerSense {
     }
     return said;
   }
+  private static coming(campaign: CampaignView, group: string): boolean { return this.asks(campaign, group, true); }
   private static bar({ place }: Sides): number { return place.moment ? ReckonSample.assault : ReckonSample.mortality; }
   // The odds under which a fight is said it could be lost: three in four alone, three in five together (see judge).
   private static lost(set: Sides): number { return set.ours.length === 1 ? 0.75 : 0.6; }
@@ -145,7 +147,7 @@ export class DangerSense {
   // where only the whole reckoning can say (every fight of the first six won); else none yet. The same fights in the
   // same order whenever they are played, so a verdict made ahead is the one made at the act.
   static advance(campaign: CampaignView, group: string): boolean | undefined {
-    const set = this.setup(campaign, group);
+    const set = this.setup(campaign, group, 'beyond');
     if (!set) { return false; }
     const { id, canon } = set, line = this.lost(set), scope = this.scope;
     const made = scope.verdicts.get(id, canon);
@@ -180,7 +182,7 @@ export class DangerSense {
     return alone ? this.asks(campaign, group) : this.doubted(campaign, group);
   }
   private static doubted(campaign: CampaignView, group: string): boolean {
-    const set = this.setup(campaign, group);
+    const set = this.setup(campaign, group, 'doubted');
     if (!set) { return false; }
     const { id, canon } = set, kept = this.scope.doubted, made = kept.get(id, canon);
     if (made !== undefined) { return made; }
@@ -199,9 +201,11 @@ export class DangerSense {
   // wherever the company stands (OR-7320: a band elsewhere had been reckoned by where the company stood, the first
   // place it was asked from kept for every other; keyed by its place, the first town's census reckoned each band
   // again from each room it was asked in).
-  private static setup(campaign: CampaignView, group: string): Sides | undefined {
+  // of: what is asked of it, by a page (noted, but where it is asked ahead: Weighed).
+  private static setup(campaign: CampaignView, group: string, of?: Weighs['of']): Sides | undefined {
     const read = campaign.readout;
     this.within(campaign);
+    if (of && !FightBudget.ahead) { this.scope.weighed.note({ of, group }); }
     // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
     const coming = ArrivingBeside.of(campaign, group).flatMap(g => read.inhabitants[g] ?? []);
     const foes = this.standing(campaign, [...Beside.members(campaign.world, read.inhabitants, group), ...coming]);
@@ -341,9 +345,7 @@ export class DangerSense {
   // The fight played out: how often the company wins, and in a win, how many of it fall, how hurt it is, and who fell
   // most often.
   private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
-    // What it asks (asks) is known on the way, and kept.
-    const played: Trial[] = [], line = this.lost(set), asked = this.scope.asked;
-    let asks = asked.get(set.id, set.canon);
+    const played: Trial[] = [], line = this.lost(set);
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
     // (ReckonSample). A fight that sits near a line is played to the most; one far from all of them is said after a
@@ -355,10 +357,6 @@ export class DangerSense {
     while (played.length < ReckonSample.most) {
       for (let trial = 0; trial < this.trials; trial++) {
         played.push(this.trial(set, played.length));
-      }
-      if (asks === undefined && mortality === ReckonSample.mortality) {
-        asks = ReckonSample.asks(played, line);
-        if (asks !== undefined) { asked.set(set.id, set.canon, asks); }
       }
       if (ReckonSample.settled(played, line, mortality)) { break; }
     }
@@ -420,9 +418,11 @@ export class DangerSense {
   // the band would draw the company into on its coming (braced), so that the fight it joins reads its own kept.
   // At most so many fights, and no more of them once `ms` is gone: a fight is two milliseconds or forty, by who is in
   // it and whether this process has played one like it. None: only who would fight, and where, is read (setup).
-  static step(campaign: CampaignView, group: string, fights = 1, ms = Infinity): boolean {
-    const set = this.setup(campaign, group);
+  // at: the band, both ways it may be met; or one question a page asked of it (Weighed), as far as that needs.
+  static step(campaign: CampaignView, at: string | Weighs, fights = 1, ms = Infinity): boolean {
+    const { of, group } = typeof at === 'string' ? { group: at } : at, set = of ? undefined : this.setup(campaign, group);
     return FightBudget.within(new FightBudget(fights, ms), () => {
+      if (of) { this[of](campaign, group); }
       if (set) { this.forecast(set); this.braced(campaign, group, set); }
       return true;
     }) ?? false;
@@ -451,9 +451,14 @@ export class DangerSense {
   // arrival). Reckoned as though met at the door had read a commoner's way into the pump-room's spiders as a fight she
   // should win, and they fell on her and ended her (OR-8981).
   static assault(campaign: CampaignView, group: string): Reckoning | undefined {
-    const set = this.setup(campaign, group);
-    return set && this.caused(campaign, `${group}:assault`, set, this.braced(campaign, group, set) ?? this.forecast(set));
+    const set = this.setup(campaign, group, 'falling');
+    return set && this.caused(campaign, `${group}:assault`, set, this.falling(campaign, group, set)!);
   }
+  private static falling(campaign: CampaignView, group: string, set = this.setup(campaign, group)) {
+    return set && (this.braced(campaign, group, set) ?? this.forecast(set));
+  }
+  // What this game's pages have lately asked of its fights, the last first.
+  static askedLately(campaign: CampaignView): Weighs[] { this.within(campaign); return this.scope.weighed.lately; }
   // Those the company could meet a step on, or two (Beside.near): a band with a temper so many ways from here.
   static near(campaign: CampaignView, ways: 1 | 2 = 1): string[] {
     return Beside.near(campaign.world, campaign.playerActor, campaign.readout, ways);

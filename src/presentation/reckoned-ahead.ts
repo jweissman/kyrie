@@ -1,6 +1,9 @@
+import type { Battle } from '../battle';
 import type { CampaignView } from '../campaign-view';
 import { DangerSense } from './danger-sense';
 import { Outmatched } from './outmatched';
+import { StandingAhead } from './standing-ahead';
+import type { Weighs } from './weighed';
 
 // What is reckoned of fights while the player reads (OR-145 (b), OR-4540), a step at a time, by any client that has
 // time between acts (the page's host: DangerAhead; the runner: Runner.idle): the verdicts an aim's giver may want
@@ -20,9 +23,24 @@ export class ReckonedAhead {
       yield;
       while (DangerSense.advance(campaign, band) === undefined) { yield; }
     }
-    for (const band of DangerSense.near(campaign, ways)) {
-      yield;
-      for (let fights = 0; !DangerSense.step(campaign, band, fights, this.slice); fights = 3) { yield; }
-    }
+    for (const band of DangerSense.near(campaign, ways)) { yield* this.weighed(campaign, band); }
+    yield;
+    for (const after of StandingAhead.of(campaign)) { yield* this.asked(campaign, after); }
+  }
+  // While a fight waits on the player, and could end with their next blow: what the page after it will ask, of the
+  // company as it would come out (OR-13131): the bands about where it stands, and all that the pages before it asked.
+  static *won(campaign: CampaignView, battle: Battle): Generator<void> {
+    const after = StandingAhead.won(campaign, battle);
+    if (!after) { return; }
+    for (const band of DangerSense.near(after, 2)) { yield* this.weighed(after, band); }
+    yield* this.asked(campaign, after);
+  }
+  // What the pages have lately asked of fights, of a company that would stand otherwise.
+  private static *asked(campaign: CampaignView, after: CampaignView): Generator<void> {
+    for (const at of DangerSense.askedLately(campaign)) { yield* this.weighed(after, at); }
+  }
+  private static *weighed(campaign: CampaignView, at: string | Weighs): Generator<void> {
+    yield;
+    for (let fights = 0; !DangerSense.step(campaign, at, fights, this.slice); fights = 3) { yield; }
   }
 }
