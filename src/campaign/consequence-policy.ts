@@ -67,6 +67,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // And who knows the company forced a thing, and when it did (roles.kyr, passages.kyr; OR-12574): one of them answers
   // it in words, the same turn, and the rest say nothing.
   'knowsForced', 'forcedOn',
+  // A way the company has climbed once, which it can climb again (passages.kyr, OR-13010), as tookWay: the climb's
+  // own words tell it.
+  'climbed',
   // A band's terms (a bout or not: conflict.kyr's yields) are its disposition, as peaceable is: what comes
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
   // (OR-8576), and nothing has happened yet that a line could tell.

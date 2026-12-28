@@ -277,8 +277,9 @@ export class AimLeading {
     const held = into && Stranded.dreading(campaign, stand.here, into.to);
     // Nor from within to the way out of it while a room that is none is still to be gone to (OR-12830).
     const out = !!into && SiteRest.door({ campaign }, stand.here, into.to);
-    // Nor to a room beside this one before one that comes first from wherever in the site it stands (OR-13052).
-    const other = !!into && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
+    // Nor to a room beside this one before one that comes first from wherever in the site it stands (OR-13052); yet
+    // past whoever holds a way that it can go by unseen (OR-12515).
+    const other = !!into && !into.barred && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
     return (!into || held || out || other ? this.unfinished(campaign, stand, aim, !!held || out) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }

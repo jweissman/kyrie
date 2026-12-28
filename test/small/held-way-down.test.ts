@@ -58,6 +58,6 @@ describe('a way on opened, and held still', () => {
     const said = 'The gatehouse bear stands in your aim\'s way, and will not let you by.';
     expect(await freed(site(1), 'warrior')).toEqual({ gold: [], said,
       rows: ['Attack the gatehouse bear', 'To the reading-room'] });
-    expect(await freed(site(5), 'warrior')).toEqual({ gold: [], said, rows: ['To the reading-room'] });
+    expect(await freed(site(6), 'warrior')).toEqual({ gold: [], said, rows: ['To the reading-room'] });
   }, 60000);
 });

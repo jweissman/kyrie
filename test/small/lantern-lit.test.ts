@@ -21,9 +21,10 @@ const shop = `
   Company party "You" of 1 at shop.
   Goal false.`;
 class Lantern {
-  // Or by one in her own clothes, no kit: no torch or candle in her pack, as in Ilse's on the weir route.
-  static async bought(mage = false): Promise<Tiny> {
-    const t = await start(shop, mage ? { party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] } : {});
+  // Or by one in her own clothes, no kit: no torch or candle in her pack, as in Ilse's on the weir route, nor a
+  // spell of light ready, which would be one to hand (Lights.wanted).
+  static async bought(own = false): Promise<Tiny> {
+    const t = await start(shop, own ? { party: [{ name: 'Ilse', raceId: 'elf', classId: 'thief', outfit: 'own' }] } : {});
     t.journey.coin(20);
     return t.look();
   }
