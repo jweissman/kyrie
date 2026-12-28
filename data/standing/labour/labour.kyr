@@ -1,6 +1,6 @@
 Module labour "Work by the day" {
   // What a body can hire on for in the town the life begins in (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)), by the
-  // day at the store and by the afternoon at the house. It pays a little, takes its hours and spends the worker's
+  // day with the trader and by the afternoon at the house. It pays a little, takes its hours and spends the worker's
   // strength: fatigue, six points to a day's waking, and a body spent is weary until it has slept (needs.kyr's weary,
   // which a bed or a camp lifts). A weary body is not taken on. Only a commoner is taken on (station.kyr's lowly): a
   // hero has other work, and a house is above it until it falls. Every coin earned so is wages, all told (a commoner
@@ -12,7 +12,7 @@ Module labour "Work by the day" {
   Measure fatigue(group). Measure toiledFrom(group).
   Rule spent when sleeps(?g) and fatigue(?g) >= 6 and lastSlept(?g) <= toiledFrom(?g) and not weary(?g) says "Your back aches and your hands are raw. Nobody will take you on again until you have slept." { Assert weary(?g). }
   Rule slept_off when sleeps(?g) and fatigue(?g) > 0 and lastSlept(?g) > toiledFrom(?g) { Set fatigue(?g) to 0. }
-  Action hire_store(actor: group, site: place) "Hire on at the store for the day, 3 coin" {
+  Action hire_store(actor: group, site: place) "Hire on with {storekeeper} for the day, 3 coin" {
     Description "A day's carrying and stacking, paid at the end of it.".
     Requires able(actor) and at(actor, site) and at(actor, shop) and able(storekeeper) and at(storekeeper, shop)
       and not dark() and not weary(actor) and lowly(actor) and quantity(storekeeper, gold) >= 3.
