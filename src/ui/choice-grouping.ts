@@ -194,10 +194,11 @@ export class ChoiceGrouping {
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
     // And one known to be there (WayPast).
     const going = (action.schema ?? action.id) === 'go', past = going && b.destination ? context.past?.(b.destination) : undefined;
-    const reckoned = context.reckon && (ChoiceFight.of(action, Provocation.read(action, context), context.reckon)
+    const read = Provocation.read(action, context), toss = !!read.failing && ChoiceFight.toss(context.odds?.(action));
+    const reckoned = context.reckon && (ChoiceFight.of(action, read, context.reckon)
       ?? (past && ChoiceFight.past(past, context.reckon)));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
-    if (reckoned) { Object.assign(leaf, { reckoned, ...risk ? { risk: true } : {} }); }
+    Object.assign(leaf, reckoned && { reckoned }, risk && { risk }, toss && { toss });
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);
     if (!this.rules[action.schema ?? action.id] && !action.grave && !('risk' in leaf)
       && (this.hurts(action) || on.some(v => context.struck?.has(v)))) { Object.assign(leaf, { risk: true }); }

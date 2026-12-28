@@ -22,6 +22,8 @@ export type Passage = 'open' | 'guarded' | 'hazard' | 'climb' | 'hidden' | 'door
 export interface Act {
   // act: the grounded act its row carries, sent with the command (OR-8750).
   key: string; label: string; command?: string; act?: string; minutes?: number; risk?: boolean; children?: Act[];
+  // That it is words whose failure is a fight, at odds below likely (ChoiceFight.toss).
+  toss?: true;
   // That the company's light will give out before it is done, in words (see LightLeft): no trap, nor any danger.
   gutters?: string;
   // That those who go about where the company is may find it before it is done, in words (see Wandering).

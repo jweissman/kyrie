@@ -27,7 +27,8 @@ export class AimStandoff {
     if (own ? this.answers(own) : at.acting.some(c => this.answers(c))) { return undefined; }
     const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     const subjects = new Set(Engaged.subjects(screen));
-    const safe = at.cands.find(c => this.answers(c) && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
+    // (Words at a toss that fail into a fight meet nothing safely: OR-13194.)
+    const safe = at.cands.find(c => this.answers(c) && !c.toss && c.kind !== 'wait' && (this.round(c) || this.at(c, subjects))
       && !c.marks.some(m => at.grave.includes(m.kind))) ?? at.past?.();
     // Met safely, it does not stand in the aim's way, and is not said to (impatient-presser-v3-3, P143: "The sacred
     // beetles stands in your aim's way", said of them and of the hound while the way on went by them, gold).

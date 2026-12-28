@@ -65,7 +65,8 @@ export interface Choice {
   // kindles: it lights the dark the company stands in (Kindling).
   // awaited: an answer to what one of the company asked of it (Act.awaited).
   answer?: boolean; awaited?: true; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true;
-  lesson?: string; kindles?: true;
+  // toss: words whose failure is a fight, at odds below likely (Act.toss).
+  lesson?: string; kindles?: true; toss?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -328,7 +329,8 @@ export class ChoiceList {
       ...a.costs ? { costs: a.costs } : {}, ...a.decides ? { decides: true } : {}, ...a.final ? { final: true } : {},
       ...a.spends ? { spends: a.spends } : {}, ...a.looks ? { looks: a.looks } : {},
       ...(a.minutes ? { minutes: a.minutes } : {}), ...(about ? { about } : {}),
-      ...(a.risk ? { risk: true } : {}), ...(a.gutters ? { gutters: a.gutters } : {}),
+      ...(a.risk ? { risk: true } : {}), ...a.toss ? { toss: true as const } : {},
+      ...(a.gutters ? { gutters: a.gutters } : {}),
       ...(a.roused ? { roused: a.roused } : {}), ...(a.sways ? { sways: true } : {}),
       ...(a.disabled ? { disabled: a.disabled } : {}), ...(a.press ? { press: a.press } : {}),
       ...ChoiceKind.of(a),

@@ -137,6 +137,18 @@ Feature: Fights that cost
     Test: tells a lone mage, by the sound of it, that what she would draw out could end her, and leads her neither in
       nor at it
 
+  @OR-13194 @P1 @defect
+  Scenario: Words at a toss are not led before a fight the company should win
+    Wanted: Words to a band whose failure is a fight are led first, and gold, only where they are likely to come off. s4's
+      thief, three beside her, was led to ask the goblins of the adit to let her by, at an even chance and one try, over
+      the blow at a band the company should beat | batch 3's CI, 28 December
+    Spec: test/small/words-at-a-toss.test.ts
+    In: words at a toss, whose failure is a fight
+    Test: come after the blow at a band the company should beat, and are never the aim's gold
+    Status: closed (28 Dec, goblins-1231): such words stand after the blow, as the player's to choose, unless the aim
+      followed waits on what they win; an act that answers a warning safely is never one of them
+    When: M22-beta, Game
+
   Scenario: lets a thief steal through the forecourt past the dead of the mound, and not a warrior
     Spec: test/features/conflict/going-in-unseen.pin.test.ts
     In: Conflict › Going in unseen
