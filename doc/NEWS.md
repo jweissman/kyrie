@@ -416,9 +416,14 @@ unchanged: would a player willingly make a fifth expedition?
   a name (OR-12679), and a client that reads rows by their order is led out by the only way there is (OR-12567).
 - **The encyclopedia is light again.** The card of a cross-reference hovers by its word and moves nothing (OR-12939); the
   page of spells opens in a third of a second where it took nearly two, and one spell alone in a quarter (OR-12418).
+- **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
+  nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
+  where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
 
 ## Next to land
 
+- **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
+  talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
 - **Fewer words in the first hour:** what is said twice, and the longest screens.
 
