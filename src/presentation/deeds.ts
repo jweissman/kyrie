@@ -1,4 +1,5 @@
 import type { CampaignView } from '../campaign-view';
+import { Counted } from '../counted';
 import type { CampaignEvent } from '../record';
 import { SeenThrough } from './seen-through';
 import type { Screen } from './screen-types';
@@ -14,8 +15,11 @@ interface Rule extends Deed { of: keyof Doings; atLeast: number }
 export class Deeds {
   private static readonly read = new WeakMap<readonly CampaignEvent[],
     { at: number; last?: CampaignEvent; won: number; camps: number }>();
-  // Each says what was come to, which stays so however many come after it: "You have won a fight" had been the account
-  // of a life that won three (impatient-presser-v3-8, P55; OR-12808).
+  // Fights are said as many as they are: "You have won a fight", and then "your first fight", had been the account of a
+  // life that won three (impatient-presser-v3-8, P55, OR-12808; impatient-presser-v3-9, P84, OR-13057).
+  private static fights(n: number): string {
+    return n === 1 ? 'You have won your first fight.' : `You have won ${Counted.words[n] ?? n} fights.`;
+  }
   static readonly table: Rule[] = [
     { id: 'first_blood', title: 'First blood', text: 'You have won your first fight.', of: 'won', atLeast: 1 },
     { id: 'blooded', title: 'Blooded', text: 'You have won five fights.', of: 'won', atLeast: 5 },
@@ -32,7 +36,8 @@ export class Deeds {
       visited: view.map.places.filter(p => p.visited).length, party: campaign.readout.partyIds.length }) };
   }
   static earned(doings: Doings): Deed[] {
-    return this.table.filter(r => doings[r.of] >= r.atLeast).map(({ id, title, text }) => ({ id, title, text }));
+    return this.table.filter(r => doings[r.of] >= r.atLeast).map(({ id, title, text, of }) =>
+      ({ id, title, text: of === 'won' ? this.fights(doings.won) : text }));
   }
   // What the log says: fights won (a combat that ended for the company's side) and camps made, counted from where
   // the last reading stopped.
