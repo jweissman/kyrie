@@ -5,7 +5,8 @@ import { ComposedRow } from './composed-row';
 import { SetOut } from './set-out';
 import { StagesRail } from '../stages-rail';
 import { HeroPage } from '../hero-page';
-import { Heroes } from '../../../src/presentation/hero-shown';
+import { Heroes, type HeroShown } from '../../../src/presentation/hero-shown';
+import type { CreationState } from '../../engine/engine-creation';
 
 type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop'>;
 // Setting out, the making's last page (the owner's play, 28 November, evening, OR-2256: "if the decision is set out or
@@ -23,9 +24,7 @@ export class ComposedGo {
   static parts({ app, frame, changing, change }: { app: ReaderApp; frame: Frame; changing: boolean;
     change: (on: boolean) => void }): PageParts {
     const c = app.state.creation, country = app.state.setting?.title ?? 'the country';
-    // The engine's telling where it is of this name; until its answer comes, the name and the likeness alone.
-    const name = app.state.party[0]?.name ?? '';
-    const hero = c?.hero && (!name || c.hero.name === name) ? c.hero : Heroes.begun(name, c?.portrait.face);
+    const hero = ComposedGo.shown(c, app.state.party[0]?.name ?? '');
     const rows = changing && c ? [...c.review.map(r => <ComposedRow.View key={r.step}
       option={{ id: `change-${r.step}`, name: r.head, aside: r.name, ...r.figure ? { figure: r.figure } : {} }}
       onConsider={ComposedGo.none}
@@ -47,6 +46,11 @@ export class ComposedGo {
       narrative: changing && c ? <p className="ask">{Typography.curl(c.change.ask)}</p> : shown.narrative,
       menu: <div className="composed-rows" role="menu" data-changing={changing || undefined}>{rows}
         {!changing && c && <p className="composed-how" role="note">{Typography.curl(c.made.how)}</p>}</div> };
+  }
+  // The engine's telling where it is of this name; until its answer comes, the name and the likeness alone. A life that
+  // comes home is told by its family's name (OR-12907), so what is asked is the name the making had for it.
+  static shown(c: CreationState | undefined, name: string): HeroShown {
+    return c?.hero && (!name || c.named === name) ? c.hero : Heroes.begun(name, c?.portrait.face);
   }
   static none(this: void): void { /* considered, nothing said */ }
 }
