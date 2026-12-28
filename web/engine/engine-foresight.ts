@@ -55,8 +55,9 @@ export class EngineForesight {
   private revision = 0;
   private async fresh(people?: string): Promise<string> {
     const revision = this.revision;
-    const seed = (people ? undefined : FirstKept.seed(await EngineAhead.seeds()))
-      ?? FreshSeeds.seed(FirstChoice.seed, people);
+    const made = people ? undefined : FirstKept.seed(await EngineAhead.seeds());
+    if (made) { this.starts.luck.share(made); }
+    const seed = made ?? FreshSeeds.seed(FirstChoice.seed, people);
     if (revision === this.revision) { this.ahead(seed); }
     return seed;
   }

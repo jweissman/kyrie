@@ -17,7 +17,8 @@ export interface Expander {
 }
 // What of the session its taking up works with: its campaign, whether a command is open in it, and its own step, kept
 // in the transcript with its digest (take-up:<ids>).
-export interface Taking { readonly campaign: Campaign; readonly acting: boolean }
+// written: it is played from a record that has each taking up as a step of its own, and takes up nothing but those.
+export interface Taking { readonly campaign: Campaign; readonly acting: boolean; readonly written?: boolean }
 
 // What the world held back, taken up by the session's own step, in every client alike, so that a replay takes it up
 // where it stands: what waited through the first frame (soon), what is held to its day (dueNow), and what the company
@@ -30,9 +31,11 @@ export class TakingUp {
   // Before a command is done: what waited through the first frame, and with it or after it what is held to its day and
   // due. Unless the command may go before them (first): they are then taken up after it, by whoever comes next, the
   // page between frames or the next command that may not.
+  // And none in a game replayed from a record that has its own (written): a journey takes up nothing on its way, and is
+  // kept as its legs, each of which, played again as a way gone by, had taken up what the journey passed.
   async before(command: string): Promise<void> {
     await this.under?.catch(() => undefined);
-    if (this.first()(command)) { return; }
+    if (this.session.written || this.first()(command)) { return; }
     await this.soon();
     const due = this.dueNow(command);
     if (due.length) { await this.taken(due); }

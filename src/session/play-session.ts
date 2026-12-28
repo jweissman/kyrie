@@ -49,7 +49,9 @@ export interface Drawn { party: CreatureGenerationContext[]; terrain?: string; o
   opening?: string;
   // Its far placements held back until first neared (see PendingPlacements): a replay draws it so again; 'frame', and
   // those nearer held through the first frame (PendingPlacements.soon).
-  lazy?: boolean | 'frame' }
+  lazy?: boolean | 'frame';
+  // What its draws are keyed by, where this life is not the first in its world (CampaignState.luck).
+  luck?: string }
 export type { CombatController } from './command-carrier';
 // Version 2 carries the focus and the conversation under way (OR-1451), so that a game taken up again mid-talk opens on
 // the same talk, its questions put and its new replies as they were; version 1 resumes at the place. said: what the
@@ -218,7 +220,15 @@ export class PlaySession {
   // Whether an offer made at a revision is one the game has moved on from (Given.at); none said, it is taken as now's.
   stale(at: number | undefined): boolean { return at !== undefined && at !== this.revision; }
   extend(expander: Expander): this { this.held.expander = expander; return this; }
-  drawnFor(drawn: Drawn): this { this.drawn = structuredClone(drawn); return this; }
+  drawnFor(drawn: Drawn): this {
+    this.drawn = structuredClone(drawn);
+    return drawn.luck ? this.fortuned(drawn.luck) : this;
+  }
+  // The dice of a life that is not the first in its world, kept with what the world was drawn for (OR-12674).
+  fortuned(luck: string): this {
+    this.campaign.fortuned(luck); if (this.drawn) { this.drawn.luck = luck; }
+    return this;
+  }
   // live: to be written out at once, so not copied (see Campaign.save).
   // The game between commands: one taken while a command is under way (the country beyond it still being drawn) held
   // its effects but not its step (the independent review's A2).
@@ -346,6 +356,8 @@ export class PlaySession {
       kept: PlaySession.scripts.has(controller), ...this.held.expander ? { expander: this.held.expander } : {} };
   }
   private replaying = false;
+  // Played from a record that has each taking up as a step of its own (Taking.written).
+  written = false;
   // The command's action, and the aims held before it; the step of the aim to follow, done, takes the aim up first
   // (one row, one act: HeldLead, OR-466).
   // asked: the question put to someone (a topic), by its schema, whose job arisen is taken up (Undertakings.after,
@@ -440,7 +452,8 @@ export class PlaySession {
   }
   async replay(steps: TranscriptStep[]): Promise<void> {
     this.replaying = true;
-    try { await this.replayed(steps); } finally { this.replaying = false; }
+    this.written = [...this.steps, ...steps].some(s => s.command.startsWith('take-up:'));
+    try { await this.replayed(steps); } finally { this.replaying = this.written = false; }
   }
   private async replayed(steps: TranscriptStep[]): Promise<void> {
     for (const [i, step] of steps.entries()) {

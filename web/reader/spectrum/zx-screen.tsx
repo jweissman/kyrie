@@ -73,6 +73,10 @@ export interface ZxParts {
   company?: readonly ZxOurs[];
   // The row lit as the screen comes, if any; something under way; what stands under the rows (a name being written).
   lit?: number; busy?: string; under?: ReactNode;
+  // The offer its rows are of (Frame.revision): a screen that stands while an act is done comes with new rows, and its
+  // light is the new offer's (ZxAttention.anew). Kept at the height it was, it had come to rest on whatever row had
+  // moved up there: a way back past the gold, and a shop an hour and more away (impatient-presser-v3-9; OR-12675).
+  offer?: number;
   // A heavy blow taken, as the engine says it (CombatScreen's struck, heavy): the moment's key, the painting shaken once.
   shake?: string;
   // Its rows a page the engine has paged already (the place's question, a talk's, a trade's, a step of the making's),
@@ -119,7 +123,8 @@ export class ZxScreen {
     useEffect(() => ZxKeys.listen(latest, { light, arm, say, turn, take }), []);
     // A screen drawn, or a page of it turned, under a hand at rest.
     useLayoutEffect(() => { PressGuard.rest(); }, [page]);
-    ZxAttention.use(shown.rows, lit, light);
+    ZxAttention.use(shown.rows, { lit, first: parts.lit ?? -1, offer: parts.offer },
+      n => { light(n); arm(undefined); say(undefined); }, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
     const considered = lit >= 0 && shown.rows[lit] ? ZxRows.said(shown.rows[lit]) : undefined, late = PageFrame.useUnanswered();
@@ -178,7 +183,8 @@ export class ZxScreen {
     const mark = useContext(ZxConsole.Aside);
     if (!mark) { return null; }
     return <button type="button" className="zx-mark zx-game" data-control="game-mark"
-      data-action="aside" aria-label={mark.said} aria-expanded={false} onClick={mark.go}>
+      data-action="aside" aria-label={mark.said} aria-expanded={false}
+      onClick={e => { PressGuard.unfocused(e); mark.go(); }}>
       <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
   }

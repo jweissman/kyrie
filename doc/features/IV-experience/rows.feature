@@ -1782,3 +1782,26 @@ Feature: Rows, lenses and the frame
     Status: closed (27 Dec, cold14-1228): the same of a rehearsal gathered from the character's page, a development or
       a spell asked for from a place, and the pack by its key
     When: M22-beta, Game
+
+  @OR-12675 @P1 @defect
+  Scenario: The light is on the row the engine lights after every press, on a page that stands too
+    Wanted: Enter takes the lit row, and after an act that took a few minutes the light had stayed at the height it
+      was, on whatever row had moved up there: a way back past the gold, a way out to the town, a shop an hour and more
+      away | impatient-presser-v3-9, P40, P66 and P100, 28 December
+    Spec: test/lit-anew-browser.test.ts
+    In: the light on a page that stands while acts are done
+    Test: is on the row the engine lights, after every press
+    Status: closed (28 Dec, join-1229): the page of a place says which offer its rows are of (the game's revision), and
+      a new offer lights the engine's own row, a page that stands while an act is done as much as one drawn anew
+    When: M22-beta, Game
+
+  @OR-12676 @P2 @defect
+  Scenario: Enter takes the lit row of a page that the party's aside opened
+    Wanted: "Back to the scene", lit, with "ENTER takes" under it, did nothing twice on the aims' page opened from the
+      side panel | impatient-presser-v3-9, P71 and P73, 28 December
+    Spec: test/lit-anew-browser.test.ts
+    In: the light on a page that stands while acts are done
+    Test: is what Enter takes on a page the aside opened
+    Status: closed (28 Dec, join-1229): the side panel's row pressed by the hand keeps no focus, so that Enter takes the
+      lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it
+    When: M22-beta, Game

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
+import { Traces } from '../src/cli/traces';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 
@@ -12,6 +13,7 @@ import { PlayerView } from '../src/presentation/player-view';
 // review: the terminal's replay could not start a generated world at all, since the world is drawn, not read from a
 // file, and the transcript did not keep what it was drawn for. It keeps it now (Transcript.drawn), and the world is
 // drawn again from it (DrawnWorld), by the same options the browser draws it by.
+interface Drawing { randomSeed(act: unknown, domain: string): string }
 class Played {
   static async game() {
     const host = new EngineHost(() => undefined);
@@ -23,6 +25,15 @@ class Played {
       await host.handle({ kind: 'perform', command: c.choice.id }) as Frame;
     }
     return session;
+  }
+  // A life begun as the page begins one, and what an act's dice are keyed by in it.
+  static async begun(host: EngineHost) {
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'map',
+      party: [{ name: 'Leofric', raceId: 'human', classId: 'warrior' }] });
+    return { host, session: (host as unknown as { session: PlaySession }).session };
+  }
+  static dice(session: PlaySession): string {
+    return (session.campaign as unknown as Drawing).randomSeed({ id: 'an_act' }, 'combat');
   }
 }
 
@@ -49,5 +60,27 @@ describe('a game in a generated world', () => {
       game.transcript.scenario = transcript.scenario;
       expect(JSON.stringify(game)).toBe(session.canonical());
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 180000);
+
+  // OR-12673: a journey takes up nothing on its way, and is kept as its legs; each leg, played again, had taken up what
+  // the journey passed (a circus come to the country), and the game played again parted from the one kept.
+  it('is replayed past a journey that passed what the world held back, taking up only what the record says', async () => {
+    const { host, session } = await Played.begun(new EngineHost(() => undefined));
+    await host.handle({ kind: 'travel', destination: 'region__s1_wood_stones' });
+    const kept = session.transcript, again = await Traces.begun(kept);
+    await again.replay(kept.steps);
+    expect(again.transcript.steps).toEqual(kept.steps);
+  }, 180000);
+
+  // OR-12674: whoever fell and began again in the same world missed the same beast with the same ten blows.
+  it('has dice of its own in each life after the first, and is replayed with them', async () => {
+    const first = await Played.begun(new EngineHost(() => undefined)), second = await Played.begun(first.host);
+    expect(first.session.transcript.drawn!.luck).toBeUndefined();
+    expect(second.session.transcript.drawn!.luck).toBe('pufopude:1');
+    expect(Played.dice(second.session)).not.toBe(Played.dice(first.session));
+    expect(second.session.scenario).toBe(first.session.scenario);
+    expect(Played.dice(await Traces.begun(second.session.transcript))).toBe(Played.dice(second.session));
+    const { save, transcript } = second.session.checkpoint();
+    expect(Played.dice(PlaySession.resume({ version: 1, save, transcript }))).toBe(Played.dice(second.session));
   }, 180000);
 });
