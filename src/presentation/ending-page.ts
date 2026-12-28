@@ -24,7 +24,7 @@ export class EndingPage {
     const screen = frame.screen, you = screen.party[0], others = screen.party.slice(1);
     return { title: ending.title, who: you?.name ?? 'You', ...you ? { what: `${you.line}, level ${you.level}` } : {},
       lines: [...screen.party.some(m => m.hp > 0) ? this.last(frame, ending.lines) : [], ...ending.lines],
-      did: [...screen.done ?? [], ...(screen.deeds ?? []).map(d => d.text)],
+      did: [...new Set([...screen.done ?? [], ...(screen.deeds ?? []).map(d => d.text)])],
       ...others.length ? { fellows: `With you: ${others.map(o => `${o.name}, ${o.line}`).join('; ')}.` } : {},
       rows: [...ending.memorial ? [{ id: this.again, label: this.againLabel,
         act: { kind: 'again' } as const }] : [], { id: this.title, label: 'Back to the title', act: { kind: 'title' } }] };

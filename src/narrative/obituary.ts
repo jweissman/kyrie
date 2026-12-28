@@ -45,6 +45,10 @@ export class Obituary {
     // Where they fell, and where they lie, which is where the company is: it may have carried them on.
     const where = campaign.world.one('at', campaign.playerActor ?? 'party') ?? '';
     const scene = this.scene(campaign, last), fell = scene ? ObservationText.label(campaign.world, scene) : place;
+    // Who the next life finds the stones over: the one who plays, where they are down too, before anybody of the
+    // country, who is alive in it again (Emeny Crane, on her knees by the fallen stones on its first day).
+    const down = campaign.readout.creatures.some(c => c.id === first && c.state.hp <= 0);
+    const laid = first && down ? first : one, lies = names.get(laid) ?? 'You';
     const blow = [...last.combat].reverse().find((c): c is Harm => c.type === 'damage' && c.target === one);
     const killer = blow ? names.get(blow.actor) ?? this.thing(campaign, blow.actor) : undefined;
     const weapon = blow ? this.weapon(campaign, last.combat, blow) : '';
@@ -60,10 +64,21 @@ export class Obituary {
       } against ${this.count(party.size)}.`,
       // What is true of beginning again: the same country from its first day, remembering the dead; "the country goes
       // on without you" had been said over a game that, begun again, rehung the padlock on day 1 (CO-06).
-      'What you did there is in the story so far. Begun again, the country is as it was on its first day, and remembers'
-        + ' you.',
-    ].filter(Boolean), memorial: { name: who, place: where,
-      how: killer ? `${this.upper(killer)} killed ${who}.` : 'Nobody saw how.' } };
+      this.again(lies),
+    ].filter(Boolean), memorial: { name: lies, place: where, how: this.how(campaign, names, laid) } };
+  }
+  // The last blow that one of them took, in whichever fight it was.
+  private static how(campaign: CampaignView, names: Map<string, string>, id: string): string {
+    const blows = [...campaign.history].reverse().map(e => [...e.combat].reverse()
+      .find((c): c is Harm => c.type === 'damage' && c.target === id));
+    const blow = blows.find(b => !!b), killer = blow && (names.get(blow.actor) ?? this.thing(campaign, blow.actor));
+    return killer ? `${this.upper(killer)} killed ${names.get(id) ?? 'You'}.` : 'Nobody saw how.';
+  }
+  // Beginning again: what is there of this life, which is the stones over them (Memorials), and nobody who knew them: a
+  // country that "remembers you" had greeted the next life as "A new face" (OR-13058).
+  private static again(who: string): string {
+    return 'What you did there is in the story so far. Begun again, the country is as it was on its first day, but for '
+      + `stones heaped where ${who === 'You' ? 'you lie' : `${who} lies`}.`;
   }
   // Those the company fought: whoever stood against it as the fight began (its first order), and whoever acted in it
   // after. Counted by who had acted alone, a second wolf that never came to its turn was not there: "one against one"
@@ -89,8 +104,7 @@ export class Obituary {
     return { title: who === 'You' ? 'You are dead' : `${who} is dead`, lines: [
       ...fight ? [`${who} fell${fell ? ` at ${ObservationText.label(campaign.world, fell)}` : ''}, ${this.when(fight)}.`] : [],
       `${who} did not come round${place ? `, at ${place}` : ''}, ${this.when(died)}, and has died of their wounds.`,
-      'What you did there is in the story so far. Begun again, the country is as it was on its first day, and remembers'
-        + ' you.',
+      this.again(who),
     ], memorial: { name: who, place: where ?? '', how: `${who} fell, and did not come round.` } };
   }
   // What began it: being fallen on while doing something, or the company's own command.
