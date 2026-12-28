@@ -1,0 +1,34 @@
+import { Attending } from './attending';
+import type { Choice } from './choice-list';
+import { NamedIn } from './named-in';
+import { SceneModel } from './scene';
+import type { Screen } from './screen-types';
+import { Typography } from './typography';
+import { Words } from './words';
+
+// People of the place whom no row of it reaches: nothing can be done with them, and nothing said to them but goodbye,
+// so that talking to them is not offered (Attending.opener; the owner, 9 November). A page had said each of them "is
+// here" all the same, one in four of all it told of so, and blind players went from page to page after a row that
+// was on none (DR-500). They are told of in words that promise no talk; and while the company is at an occasion of its
+// own (a hand of cards), when nobody but those in it can be spoken to, they are not told of at all.
+export class QuietPeople {
+  // spent: what the company has done here with nothing new to give for now (Spent.here), whose row is on no page.
+  static of(screen: Screen, spent: ReadonlySet<string> = new Set()): ReadonlySet<string> {
+    const scene = Attending.place(SceneModel.build(screen));
+    const rows = Attending.all([...scene.subjects.flatMap(s => s.choices), ...scene.near, ...scene.far, ...scene.you])
+      .filter(r => !!r.command && this.left(r, spent)).map(r => Typography.curl(r.label));
+    return new Set(scene.subjects.filter(s => s.kind === 'person' && !s.state && !s.choices.some(c => this.left(c, spent))
+      && !rows.some(r => NamedIn.of(s.name).test(r))).map(s => s.id));
+  }
+  private static left(c: Choice, spent: ReadonlySet<string>): boolean {
+    return !spent.has(c.id) && !(c.command && spent.has(c.command));
+  }
+  // Several by their names, one alone with what they are.
+  static said(mute: readonly { who: string; short: string; many: boolean }[], screen: Pick<Screen, 'engaged' | 'warned'>):
+    string | undefined {
+    const [one] = mute, more = mute.length > 1;
+    if (!one || (screen.engaged && !screen.warned)) { return undefined; }
+    const who = more ? Words.listed(mute.map(m => m.short)) : `${one.who}${one.who.includes(', ') ? ',' : ''}`;
+    return `${Words.upper(who)} ${more || one.many ? 'have' : 'has'} nothing to say to you now.`;
+  }
+}

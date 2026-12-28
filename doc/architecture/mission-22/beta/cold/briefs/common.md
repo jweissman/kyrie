@@ -27,12 +27,23 @@ that confused you, quoting the game's words. When you stop, write `report.md`:
 
     # Cold play: <kind>, <your character>, report
     revision, world, viewport (from about.txt); how many presses
-    **Clarity: n / 10** (did you understand what was happening and what you could do?)
+    **I followed what happened: n / 10**
+    **I could find and judge what to do: n / 10**
     **Wanting to go on: n / 10**
     ## What I wanted   (the goals you formed, and what became of each)
     ## Confusions      (numbered, each with its press: "P12: …", quoting the words)
     ## Failures        (anything broken, contradictory, unfair, or a control that did nothing)
     ## What worked
     ## Verdict         (a paragraph: would you go on, and why)
+
+The first two marks are apart, and one may be high where the other is low:
+
+- *I followed what happened*: could you have said, page by page, what had just happened, to whom, and why? A 5: you
+  often lost who was meant, where you were, or what an act had done. A 7: you followed nearly all of it, and guessed at
+  a few turns or words. A 9: you could tell the whole of it to a friend, and never had to read a page twice.
+- *I could find and judge what to do*: could you find the act you wanted, and tell what it would do and cost before you
+  pressed it? A 5: you often looked through several pages for somebody or something the game had just told you of, or
+  pressed a control to learn its meaning. A 7: you found most things at the first or second try, and few presses
+  surprised you. A 9: you reached whatever you had read of at once, and knew beforehand what each choice risked.
 
 Then reply with the report's text.
