@@ -23,9 +23,15 @@ export class RecruitSaid {
   }
   // What they know and can do: "Knows lore, woodcraft. Can shoot, call animal companion."
   static knows(r: Recruit): string | undefined {
-    const skills = r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase());
-    return [skills.length ? `Knows ${skills.join(', ')}.` : '', this.can(r)].filter(Boolean).join(' ') || undefined;
+    return [this.skilled(r), this.can(r)].filter(Boolean).join(' ') || undefined;
   }
+  private static skilled(r: Recruit): string {
+    const skills = r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase());
+    return skills.length ? `Knows ${skills.join(', ')}.` : '';
+  }
+  // Under `line`, which has said what they can do: their fight in figures, and what they know. A talk had said "Can
+  // defend, guard, cleave, second wind." of everybody for hire twice, one line under the other (OR-12973).
+  static under(r: Recruit): string { return [this.fight(r), this.skilled(r)].filter(Boolean).join('. '); }
   // A spell as it is said in a line: "summon monster II".
   private static spell(name: string): string {
     return name.toLowerCase().replace(/ [ivx]+$/, n => n.toUpperCase());
