@@ -88,6 +88,21 @@ describe('a job taken up', () => {
     };
     expect([await done('hatch after rats_job_aim'), await done('rats_job_hatch')]).toEqual(['t__hatch', undefined]);
   }, 30000);
+  // Osmund's Out learned, an aim to Tamsen and an aim to the fell arose by that one answer, and the page went off to the
+  // work set aside (OR-13243).
+  it('leads on to the one of two parts that its author says is next, both arisen by one act, before what was set aside', async () => {
+    const done = async (hatch: string) => {
+      const kyr = town.replace('Goal false.', `Objective rats_job_floor when cleared(party) toward shop "See to the floor.".
+        Objective ${hatch} when cleared(party) toward shop "See to the hatch.".\n  Goal false.`);
+      const t = await Tiny.start(kyr, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+      Pursuit.follow(t.campaign, 't__living'); t.look();
+      await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
+      Pursuit.follow(t.campaign, 't__rats_job_aim'); t.look();
+      await t.play('To the corn-store', 'Clear the rats out');
+      return Undertakings.followed(t.campaign)?.id;
+    };
+    expect([await done('hatch after rats_job_aim'), await done('rats_job_hatch')]).toEqual(['t__hatch', 't__living']);
+  }, 30000);
   it('is not a rumour among several that a question gave rise to', async () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
