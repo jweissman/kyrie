@@ -264,3 +264,17 @@ Feature: Acts offered in a scene
       would have you gone"; one never spoken with "takes no notice of you"; one who has spoken "has nothing more to say
       to you now" (QuietPeople)
     When: M22-beta, Game
+
+  @OR-13153 @P1 @defect
+  Scenario: Whoever asks for a thing to be brought takes it from a company that has it already
+    Wanted: "Bring me a bunch of woundwort … and I'll make you a healing draught", said to a company with a bunch in its
+      pack, which he then asked to see; and in five pages of his talk no row gave it to him | impatient-presser-v3-10, P12
+      to P17, 28 December
+    Spec: test/small/brought-as-asked.test.ts
+    In: one who asks for a thing to be brought
+    Test: takes it from a company that has it in its pack already, once, and after that picked fresh
+    Status: closed (28 Dec, cold15-1229): the row asked for a bunch the company had picked itself, so that the dealer's own
+      dried ones at a coin would be no draught of eighteen. The first bunch is now whichever it has, and it is told
+      "Fresh picked, the next time". Every text of a country that asks to be brought something is held to a row or a
+      price that takes it; two sayings, a smith's and a herb-wife's, asked for what nothing took, and ask no more
+    When: M22-beta, Game

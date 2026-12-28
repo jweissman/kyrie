@@ -165,9 +165,10 @@
   // no coin (healing is never shut by a price), and it comes up again the third dawn after it is picked, but not in
   // winter. It is spoken of from the dawn after the first descent (due): the evening of the return has the board's pay
   // and its news. Out of draughts, the company then has it for an aim by daylight, in the town and the woods and never
-  // below. Only what it has picked itself (fresh): the dried bunches on the dealer's own shelf, a coin each, would have
-  // been a seventeen-coin draught. Below is the stair and the site past it, which stands in the town's own ground.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_due(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group). Relation {t}_wood_steeped(group).
+  // below. The first bunch is whichever the company has, for it was asked for one with one in its pack (OR-13153); after
+  // that only what it has picked itself (fresh): the dried bunches on the dealer's own shelf, a coin each, would have
+  // been a seventeen-coin draught every time. Below is the stair and the site past it, which stands in the town's own ground.
+  Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_due(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group). Relation {t}_wood_steeped(group). Relation {t}_wood_brewed(group).
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
   Rule {t}_wood_morning when been(party, {w}) and untilLight(clock) == 1 and not {t}_wood_due(party) { Assert {t}_wood_due(party). }
@@ -183,12 +184,12 @@
     On success { Give herbs to actor. Assert {t}_wood_fresh(actor). Retract {t}_wood_steeped(actor). Retract {t}_wood_up({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
     Result "You pick what you can carry.".
   }
-  Action {t}_wood_steep(actor: group, site: place) "Have your herbs steeped" {
+  Action {t}_wood_steep(actor: group, site: place) "Have your herbs steeped for a draught" {
     Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_steeps(actor) and {t}_wood_fresh(actor) and holding(actor, herbs).
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_steeps(actor) and ({t}_wood_fresh(actor) or not {t}_wood_brewed(actor)) and holding(actor, herbs).
     Time 6.
-    On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Assert {t}_wood_steeped(actor). Give minor_healing_potion to actor. }
-    Result "{{dealer}} stoppers it hot.".
+    On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Assert {t}_wood_steeped(actor). Assert {t}_wood_brewed(actor). Give minor_healing_potion to actor. }
+    Result "{{dealer}} stoppers it hot, and gives it to you. 'Fresh picked, the next time.'".
   }
   Objective {t}_wood_ask when {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not bringsTheirs({dealer}, party) until {t}_wood_steeps(party) or holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
   Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) until {t}_wood_fresh(party) or holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
