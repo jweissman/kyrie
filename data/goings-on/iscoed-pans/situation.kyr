@@ -126,8 +126,7 @@ Module pans "The cold pans" {
   // having stood by, or from word of it, and never from what another story keeps for itself (OR-11005): the shared
   // record of a thing handed on (handedOn, handedFor: data/rules/dominion.kyr), and what she has heard of it.
   Entity book: thing "The Rì's tally-book".
-  Relation bookSaid(group).
-  Rule ffion_book when addressed(ffion, party) and saidToHave(ffion, ?now, book) and handedOn(?had, ?took, book, ?h) and heardOf(ffion, ?h) and handedFor(book, ?took, ?why) and distinct(?now, ?took) and not bookSaid(party) says "'{?took} had the book off {?had},' says Ffion. '{?why}. Now {?now} has it, and my salt is in it too.'" { Assert bookSaid(party). }
+  Rule ffion_book when addressed(ffion, party) and saidToHave(ffion, ?now, book) and handedOn(?had, ?took, book, ?h) and heardOf(ffion, ?h) and handedFor(book, ?took, ?why) and distinct(?now, ?took) once says "'{?took} had the book off {?had},' says Ffion. '{?why}. Now {?now} has it, and my salt is in it too.'" { }
   Topic ffion_left with ffion "Ask Ffion how her pans go" when fuelled(party) and not shared(party) once {
     Says "'Cold,' says Ffion. 'What fuel there was went to {trader}. My rakers have gone up the river road to look for work.' She does not look at you.".
   }

@@ -172,11 +172,11 @@ Module gate "The last sea-gate" {
     Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here. He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
     On discuss { Assert covets(reeve, book). }
   }
-  Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table before her." {
+  Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table." {
     Retract covets(reeve, book). Retract keeps(clerk, book). Assert keeps(reeve, book).
     Assert handedFor(book, reeve, short_count).
   }
-  Rule reeve_hands_book when keeps(reeve, book) and together(reeve, wright) and able(wright) says "She reads one page and holds it out to Gwil Pryce. 'You can count planks,' she says. 'Count beasts till the quarter-day.'" {
+  Rule reeve_hands_book when keeps(reeve, book) and together(reeve, wright) and able(wright) says "The reeve reads one page and holds it out to Gwil Pryce. 'You can count planks,' she says. 'Count beasts till the quarter-day.'" {
     Retract keeps(reeve, book). Assert keeps(wright, book).
   }
   // Shown the sawn pin, she comes out to the gate herself, and is there when Ifan's boat comes (ST-03's collision).
