@@ -1,7 +1,10 @@
-# march: the road across the march between two countries' march-stones, or on from a province's way in into it (src/world/frontier.ts)
+# march: what is laid between two countries: the road across the march, and what is said behind of an adventure
 // A Kyr template (see src/world/kyr-template.ts), a whole module: `road` the module {id}, {title} the road's name as a
 // title, {name} as it is said, taking {!time} to walk, {way} if in alone. Into an adventure with no aim of its own at
 // its door, the company is led on to the first of its people ({onward} the country: FirstFolk, OR-11209).
+// The road is between two countries' march-stones, or on from a province's way in into it (src/world/frontier.ts).
+// `word` is a module of its own too (src/world/country-word.ts): what is said, in the country behind, of the adventure
+// called {title}; each {ending} of the adventure's; and each {word} said of it, old news once one of {ends} is reached.
 --- road
 Module {id} "{title}" {
   Place here "Here" is room.
@@ -13,4 +16,13 @@ Module {id} "{title}" {
   Objective onward when not been(party, first) toward first "Go on into {onward}, to {first}.".
 --- road
   Goal false.
+}
+--- word
+Module {id} "What is said of {title}" {
+--- word_ending
+  Entity {ending}: ending "An end of it.".
+--- word_said
+  Entity {word}: fact "What is said of it.".
+  Rule {word}_old when ({!ends}) and not stale({word}) { Assert stale({word}). }
+--- word_end
 }
