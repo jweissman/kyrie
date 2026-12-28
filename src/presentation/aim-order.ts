@@ -5,6 +5,7 @@ import { AimChain } from './aim-chain';
 import { AimGold } from './aim-gold';
 import { AimLed } from './aim-led';
 import { AimNeeds } from './aim-needs';
+import { AimShutNow } from './aim-shut-now';
 
 // A rule of the aim's order: its name, and its answer where the case is one of its own.
 export interface AimRule { readonly name: string; of(c: AimCase): Answer | undefined }
@@ -23,6 +24,8 @@ export class AimOrder {
     ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'hungry', 'grown', 'again', 'help', 'aside', 'light', 'met', 'waits',
       // Short of coin, with something carried that would fetch it in this town.
       'laden'),
+    // At a way on that will be open in a while: waited for.
+    ...this.of(AimShutNow, 'wait'),
     ...this.of(AimLed, 'forked'),
     // What stands in its way.
     ...this.of(AimBarred, 'foe', 'guard', 'shut', 'dear', 'spent', 'far'), ...this.of(AimChain, 'lacking'),
@@ -34,7 +37,8 @@ export class AimOrder {
   static readonly led: readonly AimRule[] = this.of(AimLed, 'deeper', 'unseeing', 'safe', 'grave', 'within', 'ended',
     'retry', 'owed', 'stands');
   // Hurt, a rest comes before what the lead has chosen too, a way on or none (AimHurt).
-  static answer(c: AimCase): Answer {
+  static answer(c: AimCase): Answer { return AimShutNow.told(c, this.answered(c)); }
+  private static answered(c: AimCase): Answer {
     const first = this.first(this.rules, c);
     if (first) { return first; }
     const led = this.first(this.led, c) as Aimed;

@@ -229,6 +229,8 @@ export class AimAside {
     if (on) {
       return SiteRest.held(CompanySenses.label(campaign, on), this.wanted(campaign));
     }
+    const shut = lead.source === 'deeper' && stand.ways.find(w => w.to === lead.next[0] && w.barred && !w.bars && !w.guarded);
+    if (shut) { return SiteRest.unopened(CompanySenses.label(campaign, shut.to)); }
     const name = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site')?.name ?? 'this place', are = Counted.several(name) ? 'are' : 'is';
     return `Nothing here is known to hold what your aim waits on: ${name} ${are} still to be explored.`;
