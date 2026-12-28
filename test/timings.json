@@ -235,7 +235,7 @@
     "test/danger-ahead.test.ts": 14648,
     "test/danger-grind.test.ts": 2168,
     "test/danger-talk.test.ts": 3,
-    "test/danger-verdict.test.ts": 20110,
+    "test/danger-verdict.test.ts": 68000,
     "test/dark-heard.test.ts": 22235,
     "test/dark-senses.test.ts": 986,
     "test/darkness.test.ts": 4171,
@@ -3107,6 +3107,7 @@
     "test/small/light-fallen.test.ts": 1464,
     "test/small/who-eats.test.ts": 1441,
     "test/small/prayers-one-account.test.ts": 2189,
-    "test/small/whose-wounds.test.ts": 2158
+    "test/small/whose-wounds.test.ts": 2158,
+    "test/small/standing-ahead.test.ts": 6200
   }
 }
