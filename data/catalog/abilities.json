@@ -287,6 +287,15 @@
       "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:reduce-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. Weapon size and carrying capacity stay fixed."}
     },
+    "darkvision": {
+      "name": "Darkvision",
+      "kind": "spell",
+      "description": "Touch a companion to let them fight without light for one hour per caster level.",
+      "effects": [{"kind": "apply", "target": "ally", "status": "dark_sighted", "duration": {"kind": "deem", "expression": "6 * #castingLevel"}, "clock": "world-time"}],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 2, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:darkvision", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing creatures only. Removes the ordinary darkness penalty in combat. Distance, colour and magical darkness are outside this rule."}
+    },
     "see_invisibility": {
       "name": "See Invisibility",
       "kind": "spell",
@@ -2481,9 +2490,9 @@
     "summon_monster": {
       "name": "Summon Monster I",
       "kind": "spell",
-      "description": "Call hound, badger or eagle to fight beside you for one round per caster level.",
+      "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
@@ -2503,9 +2512,9 @@
     "summon_monster_iii": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call a lion, bear, snake, huge centipede or large viper to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede or large viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
@@ -2682,9 +2691,9 @@
     "summon_monster_divine": {
       "name": "Summon Monster I",
       "kind": "spell",
-      "description": "Call hound, badger or eagle to fight beside you for one round per caster level.",
+      "description": "Call a hound, badger, eagle or baboon to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "hound", "from": ["hound", "badger", "eagle", "monkey/baboon"], "level": 1, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 1, "school": "conjuration", "domain": "nature"},
@@ -2704,9 +2713,9 @@
     "summon_monster_iii_divine": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call a lion, bear, snake, huge centipede or large viper to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, ape, monitor lizard, huge centipede or large viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "monkey/ape", "lizard/monitor", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "conjuration", "domain": "nature"},
@@ -6096,7 +6105,7 @@
       "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
       "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Protection from Energy with fire fixed at preparation. The other four energy choices are omitted."}
     },
-    "resurrect": {"name": "Resurrection", "kind": "spell", "description": "It's alive!", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
+    "resurrect": {"name": "Resurrection", "kind": "spell", "description": "Return a fallen companion to life at full health.", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "spike_growth": {
       "name": "Spike Growth",
       "kind": "spell",

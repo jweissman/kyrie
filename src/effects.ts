@@ -70,7 +70,7 @@ export class Effects {
   static immune(f: Fighter, kind: string): boolean { return Effects.modifiers(f).immune?.includes(kind) ?? false; }
   // Deem values for an actor's expressions (ActorValues): its scores, #level, #castingLevel and #bonusSpellDC.
   static context(actor: Fighter, castingLevel?: number): Record<string, number> {
-    const values = ActorValues.of(actor, Effects.modifiers(actor).bonusSpellDC ?? 0);
+    const values = ActorValues.of(actor, Effects.modifiers(actor));
     return castingLevel === undefined ? values : { ...values, castingLevel };
   }
   static dice(value: Dice | undefined, context: EffectContext, actor?: Fighter): number {
@@ -333,8 +333,8 @@ export class Effects {
       }
       case 'heal':
         if (target.hp > 0 && target.hp < target.maxHp) {
-          const bonus = actor ? Effects.dice(Effects.modifiers(actor).bonusHealing, context, actor) : 0;
-          Effects.hp(target, Math.max(1, rolled + bonus), context, { healing: true });
+          const heal = actor && !context.storedSpell ? Effects.modifiers(actor).bonusHealing : undefined;
+          Effects.hp(target, Math.max(1, rolled + Effects.dice(heal, context, actor)), context, { healing: true });
         }
         break;
       case 'revive':

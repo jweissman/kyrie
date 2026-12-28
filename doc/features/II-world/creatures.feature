@@ -4,6 +4,10 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: The terrain selects a new ally from either spellbook
+    Spec: test/summoning.test.ts
+    Test: calls baboons, apes and monitor lizards with their own attacks from both books
+
   Scenario: A fixed creature resists a hold at its own strength
     Spec: test/fell-owlbear.test.ts
     Test: defends a grapple with the same Hit Dice at every rank and counts a strength perk

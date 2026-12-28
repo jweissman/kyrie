@@ -4,6 +4,22 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A sharper mind raises the difficulty of a personal spell
+    Spec: test/fight-carried.test.ts
+    Test: raises the save against a mage’s Fireball with Fox’s Cunning and leaves the scroll alone
+
+  Scenario: Resurrection preserves the companion and the charges left in their wand
+    Spec: test/raised.test.ts
+    Test: restores a fallen companion at full health from a seventh-level slot without replacing their possessions
+
+  Scenario: A companion sees in a dark fight until the spell is dispelled
+    Spec: test/arcane-migration.test.ts
+    Test: Darkvision lifts the penalty only for the subject until dispelled
+
+  Scenario: A reader’s level leaves a wand’s volley unchanged
+    Spec: test/fight-carried.test.ts
+    Test: keeps a wand’s volley and the scrolls’ power independent of the reader
+
   Scenario: A stored spell ignores the reader’s penetration feat
     Spec: test/fight-carried.test.ts
     Test: keeps Spell Penetration on personal spells and off stored spells

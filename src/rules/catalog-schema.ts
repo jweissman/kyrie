@@ -240,6 +240,8 @@ export interface Statistics {
 // axis, its word, what is seen of it, the kinds and types it is for, and where a kind made with it lives and how
 // commonly.
 export interface Overlay {
+  // A named breed can share a body without inheriting its noun or description.
+  name?: string;
   axis: string; word: string; says: string; kinds: string[]; types?: string[]; habitats?: string[]; abundance?: number;
   // The temper and the type a kind made with it has (a great kind stands its ground; the skeletal are undead).
   temperament?: string; type?: string;

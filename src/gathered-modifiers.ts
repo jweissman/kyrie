@@ -72,7 +72,8 @@ export class GatheredModifiers {
     return true;
   }
   private static gather(fighter: Fighter): Modifiers {
-    const conditions = [...new Set(fighter.statuses.map(s => s.id))].map(id => {
+    const ids = [...new Set(fighter.statuses.map(s => s.id))];
+    const conditions = ids.map(id => {
       const statuses = Content.statuses, condition = statuses[id];
       if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
       const reduction = condition.modifiers.reduces;
@@ -97,8 +98,11 @@ export class GatheredModifiers {
         wards[i] = { ...ward, resist: Object.fromEntries(free) };
       }
     }
-    const list = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
+    const list: Modifiers[] = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
+    // Keep darkness on the encounter. A spell can grant sight or be dispelled between two blows.
+    const dark = ids.indexOf('in_the_dark');
+    if (dark >= 0 && list.some(m => m.darkvision)) { list.splice(dark, 1); }
     const twice = ModifierSet.twice(list);
     return { ...ModifierSet.sum(list), ...Object.keys(twice).length ? { savesTwice: twice } : {} };
   }

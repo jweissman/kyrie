@@ -1,3 +1,5 @@
+import { adept, foe } from './support/spell-trial';
+import { CombatProjection } from '../src/combat-projection';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Content } from '../src/content';
@@ -39,6 +41,24 @@ describe('a companion raised in a fight', () => {
       target: 'fallen', seed: 'rest', service: 'recover' })).not.toThrow();
     // Up already, they need no raising at a shrine.
     expect(FieldUse.raise(store, 'fallen')).toEqual([]);
+  });
+  it('restores a fallen companion at full health from a seventh-level slot without replacing their possessions', () => {
+    const priest = adept(['resurrect'], 13);
+    priest.classId = 'cleric';
+    const dead = CombatProjection.creature(foe('fallen'));
+    dead.state.hp = 0;
+    dead.state.conditions = [{ id: 'slain', remaining: 1, clock: 'until-removed' }];
+    dead.state.inventory = [{ id: 'oak', definition: 'wand_of_magic_missile', charges: 4 }];
+    const store = new CreatureStore(ItemCatalog.canon, [CombatProjection.creature(priest), dead]);
+    const events = FieldUse.perform(store, ['mage', 'fallen'],
+      { ability: 'resurrect', caster: 'mage', target: 'fallen', seed: 'return' });
+    expect(events.filter(e => e.type === 'revive')).toMatchObject([{ target: 'fallen' }]);
+    const saved = new CreatureStore(store.catalog, JSON.parse(JSON.stringify(store.snapshot)));
+    expect(saved.get('fallen').state.hp).toBe(dead.base.maxHp);
+    expect(saved.get('fallen').state.inventory).toEqual(dead.state.inventory);
+    expect(saved.get('fallen').state.conditions.some(s => s.id === 'slain')).toBeFalse();
+    expect(saved.get('mage').state.slots![6]).toBe(1);
+    expect(FieldUse.raise(saved, 'fallen')).toEqual([]);
   });
   it('left "slain" with breath in them by an older game, is raised whole at a shrine', () => {
     const content = new Content('kept');

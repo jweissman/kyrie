@@ -18,7 +18,7 @@ describe('Conflict › Fights that cost', () => {
     // alongside the two pattern stages, Prescience and negative vigour. Four auras share a guard. Two immunities, a
     // feast and driving rain complete the nine new conditions. Eight confinements and ten other arcane conditions.
     // Viper venom adds Constitution loss beside the centipede and spider injuries.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(192);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(193); // Darkvision protects one creature in unlit fights.
     for (const id of ['numbed', 'venom_weak', 'venom_sick']) {
       expect(locals.find(entry => entry.catalog === 'hand' && entry.id === id))
         .toMatchObject({ srd: [{ id: 'ability-damaged', grade: 'adapted' }] });

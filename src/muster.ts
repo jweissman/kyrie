@@ -44,8 +44,7 @@ export class Muster {
       // Those too long without sleep fight weary; those who drew it out and waited for it meet it ready.
       // And those with no light fight in the dark.
       const held = ([['weary', at.weary], ['ready', at.ready], ['in_the_dark', at.dark]] as const)
-        .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id)
-          && (id !== 'in_the_dark' || !Effects.modifiers(f).darkvision))
+        .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id))
         .map(([id]) => Muster.holding(id));
       // Each once: one carrying it already (a fighter set upon after a fight of its own) does not carry it twice.
       // Where the place has a height, everyone in the fight may take it (the SRD's higher ground: OR-2630).

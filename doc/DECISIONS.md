@@ -3327,6 +3327,11 @@ Advance spell sources, lasting objects and places, creature identity, monster co
 through small playable fixes and tests of the remaining risks.
 Source: asks/2026-12-28-engine-path.md. Adds to: DR-503. Capability: I-play/spellcasting.feature.
 
+### DR-505 · Carry shared rules into the catalog · 2026-12-28 · active
+
+As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-504. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
