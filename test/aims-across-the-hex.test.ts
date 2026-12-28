@@ -81,7 +81,8 @@ describe('an aim across the hex', () => {
     c.refreshProjection();
     const held = Undertakings.held(c).filter(o => /_sought$/.test(o.id)).map(o => ({ id: o.id,
       end: /"name":"been","args":\["[^"]+","([^"]+)"/.exec(JSON.stringify(o.when))?.[1] })).filter(o => o.end);
-    const kept = held.filter(o => Guarded.over(c, o.end!)), beyond = /what keeps it is more than (the company|you) can take/;
+    const beyond = /what keeps it is more than (the company|you) can take/;
+    const kept = held.filter(o => Guarded.over(c, o.end!));
     expect(kept.length).toBeGreaterThan(0);
     for (const o of kept) {
       const said = await r.ask(JSON.stringify({ follow: o.id })) as Said;
