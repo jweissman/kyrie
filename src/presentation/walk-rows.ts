@@ -10,17 +10,21 @@ type Walk = NonNullable<Screen['around']>[number];
 // The rows of the walks: the other places of the town, walked to directly, or, within a site, its rooms still open and
 // the way out of it whole (SiteWalks), each with why it would be taken.
 export class WalkRows {
+  // Why a walk by way of a place that has it itself (round) is a row all the same: the aim goes by it, or a need does.
+  private static readonly led = new Set<Why>(['named', 'toward', 'help', 'night', 'hungry', 'spoils', 'leads']);
   // held: the words for an aim only held.
   static of(screen: Screen, r: Reading, held: string): Candidate[] {
     const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id));
     const notes = { named: 'your aim', held, toward: 'toward your aim', help: 'someone who would go with you' };
-    return (screen.around ?? []).map(d => ({ choice: `travel:${d.id}`, command: `travel:${d.id}`,
-      label: this.label(d), kind: 'travel' as const, order: 0,
-      marks: d.minutes > 10 ? Marks.late(screen.elapsed, d.minutes) : [],
-      minutes: d.minutes, visited: visited.has(d.id), pointed: r.pointed.has(d.id),
-      whys: [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
-        ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []],
-      notes: { ...notes, leads: r.on?.get(`travel:${d.id}`) ?? '', ...DailyNeeds.notes(d.id, r.needs) } }));
+    return (screen.around ?? []).map(d => {
+      const whys = [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
+        ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []];
+      return { choice: `travel:${d.id}`, command: `travel:${d.id}`, label: this.label(d), kind: 'travel' as const,
+        order: 0, marks: d.minutes > 10 ? Marks.late(screen.elapsed, d.minutes) : [], minutes: d.minutes,
+        visited: visited.has(d.id), pointed: r.pointed.has(d.id), whys,
+        notes: { ...notes, leads: r.on?.get(`travel:${d.id}`) ?? '', ...DailyNeeds.notes(d.id, r.needs) },
+        ...d.round && !whys.some(w => this.led.has(w)) ? { passed: true as const } : {} };
+    });
   }
   private static label(d: Walk): string { return `${d.descent ? 'Down to' : d.out ? 'Out to' : 'To'} ${d.name}`; }
   // Why a walk about the town would be taken. One within a site has no reason of its own but that it leads on to the

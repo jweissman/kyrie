@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { TimeRow } from '../../src/frame/time-row';
+import { ChoiceKind } from '../../src/presentation/choice-kind';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
@@ -70,7 +72,10 @@ describe('the place at rest', () => {
     expect(seen.has(PlaceQuestion.yourself.id)).toBe(true);
     // Every row of the scene, at one flat level, is one of the four or on a page after them.
     const four = new Set(asked.rows.slice(0, 4).flatMap(r => [r.id, r.command]));
-    const missing = framed.question!.resting!.choices
+    // Its waits by the one row that asks for how long (TimeRow).
+    const waits = new Set(MenuTree.question(framed, { kind: 'place', asking: TimeRow.id }).place!.rows.map(r => r.id));
+    expect([seen.has(TimeRow.id), waits.size]).toEqual([true, 4]);
+    const missing = framed.question!.resting!.choices.filter(c => !ChoiceKind.time.has(c.does ?? ''))
       .filter(c => !seen.has(c.id) && !four.has(c.id) && !four.has(c.command));
     expect(missing.map(c => c.label)).toEqual([]);
     // Each in whole words, standing alone: the dog's "Make much of" is "Make much of Fly" (OR-8081).

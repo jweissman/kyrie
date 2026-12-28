@@ -159,7 +159,7 @@ export class Offers {
         const reasonless = !c.whys.length && !waitsOnly && !(bare && type === 'wait') && !ways.includes(c.choice);
         if (shown.has(c.choice) || (distinct && types.has(type)) || upkeep || again || idle || reasonless
           || apart.has(c.choice) || c.passed || c.spent || (beside.has(c.choice) && !c.whys.includes('leads'))
-          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.places) && !c.whys.includes('leads'))
+          || (!!taking && HeldActs.leadsBy(c, taking.pull, taking.about) && !c.whys.includes('leads'))
           || held.has(c.command ?? '')) { continue; }
         // The ways of one choice side by side, or none of them (OR-242; see Alternatives).
         const choice = this.together(c, byChoice);

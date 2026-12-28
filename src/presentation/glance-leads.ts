@@ -14,6 +14,7 @@ import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
 import { HeldLead } from './held-lead';
+import { HeldWay } from './held-way';
 import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { LedWords } from './led-words';
@@ -99,14 +100,16 @@ export class GlanceLeads {
   }
   // The aim to take up, folded into the act that is its step (HeldLead.fold); and the ways it leads by, which the four
   // are never filled back in with (HeldActs.aside).
-  static folded(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
-    const { acts, continuance } = leads;
-    const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = held;
+  // Or into the way out of here that is its step (HeldWay).
+  static folded(leads: Leads, page: GlancePage): Leads {
+    const { campaign, screen, rows, s } = page, { acts, continuance } = leads;
+    const fold = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen), { pull } = fold;
     // Nor offered before a danger, or where it has stood here unchosen as long as any row may, if something else leads.
-    if (pull?.choice.startsWith('follow:') && held.acts.length
+    if (pull?.choice.startsWith('follow:') && fold.acts.length
       && (HeldLead.fronted(campaign, screen, pull) || LedUnchosen.stood(campaign, screen.place.id, pull))) {
-      return { ...leads, acts: held.acts };
+      return { ...leads, acts: fold.acts };
     }
+    const held = HeldWay.folded(fold, page);
     return { ...leads, ...held, aside: HeldActs.aside({ acts: held.acts, continuance }, held.pull, screen) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).
