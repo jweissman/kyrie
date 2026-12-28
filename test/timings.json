@@ -3079,6 +3079,7 @@
     "test/small/rows-say-whom.test.ts": 700,
     "test/small/blind-address.test.ts": 2,
     "test/small/why-answers.test.ts": 390,
-    "test/death-remembered.test.ts": 3500
+    "test/death-remembered.test.ts": 3500,
+    "test/small/head-fit-once.test.ts": 500
   }
 }

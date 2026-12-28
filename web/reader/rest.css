@@ -429,7 +429,7 @@
     /* Below the place's name and line, never over them (the contact sheet, 12 November: the panel had cut the line),
        nor over a head grown taller (a name on two lines, the sky's sign under it: --bar-h, Scrolled.useTall), whose
        foot of 44px the panel's own 32px of head room may share. */
-    max-height: min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-h, 0px) + 40px));
+    max-height: min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, var(--bar-h, 0px)) + 40px));
     /* A scrim, not a box (the owner, 16 November): the painting stays present and darkens toward its foot, edge to edge,
        while what is told and chosen stays inside the safe margins and clear above the rail (11 November). */
     box-sizing: border-box; padding: 32px var(--safe-x) calc(var(--safe-b) + 64px); border: 0; box-shadow: none;
@@ -464,7 +464,7 @@
      the bar's own foot; never over them where they run to three lines (the purse's line had come 1 px under the faces
      at 390: test/talk-reached-browser). */
   .shell.scene-full .world-page.scale-scene .surface :is(.portraits, .lens-strip) {
-    top: max(calc(var(--safe-t) + 96px), calc(var(--bar-h, 0px) - 30px));
+    top: max(calc(var(--safe-t) + 96px), calc(var(--bar-now, var(--bar-h, 0px)) - 30px));
     bottom: auto; left: var(--safe-x); right: var(--safe-x); }  /* A crowd in two rows at most, small faces and their names said to a reader (OR-503: four rows of named faces had
      stood over the telling and the rows under it). */
   .shell.scene-full .world-page.scale-scene .surface .portraits.crowd > li { flex: 0 0 34px; min-width: 34px; }
@@ -732,17 +732,23 @@
    (least; the hour stays in the heading once said, OR-9898), then lifted into the band over the safe zone, which nothing touched is in (lifted); as wide as what stands
    beside it leaves (--head-w), and at the very last cut at its foot (--head-h). The painting stays whole behind. Read
    from the page as HeadYield measures it (data-over: the head over the panel, as on a phone or an upright tablet),
-   not from a size. ---- */
+   not from a size. Each measure is the part's it is written on, and nothing within it is styled again for it; the bar's
+   height is the page's (--bar-h), but while a fit is tried, theirs who stand by it (--bar-now; OR-12923). ---- */
+@property --need { syntax: '*'; inherits: false; }
+@property --head-w { syntax: '*'; inherits: false; }
+@property --head-h { syntax: '*'; inherits: false; }
+@property --bar-now { syntax: '*'; inherits: false; }
+@property --faces-top { syntax: '*'; inherits: false; }
 :root .shell.scene-full .world-page.scale-scene[data-over] .world-body > .focus.focus {
-  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-h, 0px) + 40px)),
+  max-height: max(min(calc(var(--vh) - var(--safe-t) - 96px), calc(var(--vh) - var(--bar-now, var(--bar-h, 0px)) + 40px)),
     min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* With who is here under the head, the panel under them (scale.css), as tall as it must be all the same. */
 :root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-over]
   .world-body > .focus.focus {
-  max-height: max(calc(var(--vh) - var(--bar-h, 200px) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
+  max-height: max(calc(var(--vh) - var(--bar-now, var(--bar-h, 200px)) - 48px), min(var(--need, 0px), calc(var(--vh) - var(--safe-t)))); }
 /* Set smaller, the head keeps who is here under it and under the rail's foot, the panel under them. */
-.shell.scene-full .world-page.scale-scene[data-head] {
-  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-h, 0px) - 8px)); }
+.shell.scene-full .world-page.scale-scene[data-head] :is(.world-body > .focus, .surface :is(.portraits, .lens-strip)) {
+  --faces-top: max(calc(var(--rail-foot, 0px) + 8px), calc(var(--bar-now, var(--bar-h, 0px)) - 8px)); }
 :root .shell.scene-full .world-page.scale-scene[data-head] .surface :is(.portraits, .lens-strip) { top: var(--faces-top); }
 :root .shell.scene-full .world-page.scale-scene:is(.talking, :has(.surface .portraits))[data-head]
   .world-body > .focus.focus {
