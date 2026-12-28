@@ -20,7 +20,7 @@
   Entity her_way: fact "Your sister went out of {deep} alive, by another way".
   Kind her_sheet_kind "a sheet in your sister's hand" is document teaching her_way worth 0 weighing 0 described "One sheet, spotted with candle wax.".
   Item her_sheet is her_sheet_kind at bottom.
-  Objective after_her when signFound(party) and not carries(party, her_sheet) and not knows(party, her_way) toward bottom "Find your sister. She went down into {deep} after {short}.".
+  Objective after_her when signFound(party) until carries(party, her_sheet) or knows(party, her_way) toward bottom "Find your sister. She went down into {deep} after {short}.".
   Rule sheet_read when carries(party, her_sheet) and not knows(party, her_way) once says "'They saw what keeps it,' she writes. 'They ran up with my rope and my lamp. I have two candles. There is a draught here, not from the way we came. I am going to follow it.'" teaches her_way { }
   Topic pin_shown with keeper "Show {keeper} your sister's pin" when carries(actor, pin) and not knows(actor, her_way) once {
     Says "'That was on her cloak,' says {keeper}. 'The two men sold me a rope and a lamp the night they came back.'".

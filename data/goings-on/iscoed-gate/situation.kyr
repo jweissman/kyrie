@@ -190,10 +190,10 @@ Module gate "The last sea-gate" {
   }
   Milestone m_mended "shut the last of the Water-Wardens' sea-gates" worth 200 when mended(party).
   Milestone m_cut "found that the sea-gate's pawl had been sawn loose" worth 50 when knows(party, cut).
-  Objective gate_aim when knows(party, failing) and not knows(party, fault_found) and not knows(party, pawl_found) and not mended(party) and not flooded(party) toward gatehouse by bank "Find out why the sea-gate at {hamlet} will not shut, before the spring tide.".
-  Objective gate_pawl when knows(party, fault_found) and not knows(party, pawl_found) and not mended(party) and not flooded(party) toward well by gatehouse "Find the sea-gate's lost pawl: something heavy went down the gate-well under the gatehouse.".
-  Objective gate_take when knows(party, pawl_found) and not holding(party, pawl_kind) and not mended(party) and not flooded(party) toward well "Bring the sea-gate's pawl up out of the gate-well.".
-  Objective gate_wind when holding(party, pawl_kind) and not mended(party) and not flooded(party) toward gatehouse "Take the pawl to the windlass at {hamlet}, and wind the sea-gate shut.".
+  Objective gate_aim when knows(party, failing) and not flooded(party) until knows(party, fault_found) or knows(party, pawl_found) or mended(party) toward gatehouse by bank "Find out why the sea-gate at {hamlet} will not shut, before the spring tide.".
+  Objective gate_pawl when knows(party, fault_found) and not flooded(party) until knows(party, pawl_found) or mended(party) toward well by gatehouse "Find the sea-gate's lost pawl: something heavy went down the gate-well under the gatehouse.".
+  Objective gate_take when knows(party, pawl_found) and not flooded(party) until holding(party, pawl_kind) or mended(party) toward well "Bring the sea-gate's pawl up out of the gate-well.".
+  Objective gate_wind when holding(party, pawl_kind) and not flooded(party) until mended(party) toward gatehouse "Take the pawl to the windlass at {hamlet}, and wind the sea-gate shut.".
   Objective gate_claim when mended(party) and not gateClaimed(party) toward reeve "Tell the reeve at {town} that the sea-gate shuts.".
   Rule word_old when mended(party) and not stale(failing) { Assert stale(failing). }
   // And what was found of the fault is over with it, the pawl's lying in the silt once it is lifted, and the spring
@@ -208,7 +208,7 @@ Module gate "The last sea-gate" {
   Rule hamlet_thanks when mended(party) and at(party, hamletgreen) and not thanked(party) says "Doors are open all along the lane. Someone has chalked a wave inside a ring on the well-post, and an old man you have never met takes your hand in both of his and says nothing at all." { Assert thanked(party). }
   // The sawn pin is a question: who wants the gate open? Whoever cut it comes and goes under the gatehouse, and the
   // store behind the chain answers it (cold play 5's 8, cold play 4's 29: the pin led nowhere).
-  Objective gate_cutter when knows(party, cut) and not knows(party, store_found) and not letThrough(party) and not turnedBack(party) and not ifanHeard(party) and not flooded(party) toward gallery by well "Find out who sawed through the pawl's pin, and why they want the sea-gate open.".
+  Objective gate_cutter when knows(party, cut) and not flooded(party) until knows(party, store_found) or letThrough(party) or turnedBack(party) or ifanHeard(party) toward gallery by well "Find out who sawed through the pawl's pin, and why they want the sea-gate open.".
 
   // ── The lower works: under the gate-well, the Water-Wardens' sluice gallery, their tide-room, a store the smugglers
   // keep behind the chain, and past the lower sluice door the wardens' undercroft. The door opens with the wardens'
@@ -263,7 +263,7 @@ Module gate "The last sea-gate" {
   Initially Assert state(eels, hunting).
   Milestone m_store "found the smugglers' store behind the sea-gate's chain" worth 60 when knows(party, store_found).
   Milestone m_undercroft "opened the Water-Wardens' lower sluice door" worth 120 when been(party, undercroft).
-  Objective gate_tides when holding(party, sluice_key_kind) and not been(party, undercroft) and not knows(party, tides) toward tideroom "Find when the water is low at the sea-gate: the wardens' slate in the tide-room says.".
+  Objective gate_tides when holding(party, sluice_key_kind) until knows(party, tides) or been(party, undercroft) toward tideroom "Find when the water is low at the sea-gate: the wardens' slate in the tide-room says.".
   Objective gate_door when holding(party, sluice_key_kind) and knows(party, tides) and not been(party, undercroft) toward gallery "Open the lower sluice door with the wardens' key at low water, before dawn or before dusk.".
   Topic reeve_ledger with reeve "Show the reeve the smuggler's tally" when holding(actor, ledger_kind) once {
     Says "The reeve turns the bark over twice. 'One in ten,' she says. 'A little book.' She does not need to say whose. 'The customs-house will have a new clerk by the quarter-day. And Gatesend will have its gate kept.' She gives you five crowns for the tally and keeps it.".

@@ -15,7 +15,7 @@ Module catsbell "The cat's bell" {
     On discuss { Assert knows(actor, brother_lost). }
   }
   // Told of it, there is the water to go to, and that done, somebody to go back to.
-  Objective find_bell when knows(party, brother_lost) and not bellFound(keeper) and not bellLeft(keeper) toward water "Look for the bell in the shallows.".
+  Objective find_bell when knows(party, brother_lost) and not bellLeft(keeper) until bellFound(keeper) toward water "Look for the bell in the shallows.".
   Objective bring_bell when bellFound(keeper) and not bellGiven(keeper) toward home "Take the bell back to {keeper}.".
   Action grope "Feel along the shallows for the cat's collar" at water {
     Requires knows(actor, brother_lost) and not bellFound(keeper).

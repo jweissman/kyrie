@@ -135,4 +135,14 @@ const t = await Tiny.start(world(`
     expect(joins('t__dai')).toEqual(['join.plight']);
     expect(joins('t__finnan')).toEqual(['join.stranger.1', 'join.stranger.2']);
   });
+  // And of someone whose own are in the house, somebody is (OR-13183: the woodcutter, her hurt brother in bed there).
+  it('is never of nothing to keep them, with one of their family there', async () => {
+    const t = await Tiny.start(world(`
+      Person wen "Wen" at green { Role "a woodcutter". Ancestry human. Peaceable. Pronouns she. }
+      Person bas "Bas" at green { Role "her brother". Ancestry human. Peaceable. Pronouns he. }
+      Initially Assert kin(wen, bas).`), { horizon: ['inhabitants', 'bonds'] });
+    const joins = (who: string) => Voice.fitting('join', VoiceContext.of(t.campaign,
+      { kind: 'join', actor: who, command: '' } as Parameters<typeof VoiceContext.of>[1], new Set())).map(l => l.id);
+    expect([joins('t__wen'), joins('t__bas')]).toEqual([['join.leaves'], ['join.leaves']]);
+  });
 });

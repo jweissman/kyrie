@@ -145,8 +145,8 @@ Module brood_hollow "A brood under the hill" {
   Observe smoke_news at gossip when scattered(brood) and state(frames, ruined) and not dark() "People here still talk about the smoke over {pasture}, and how Odile's frames went up with the spiders.".
   Observe brood_news at gossip when scattered(brood) and not state(frames, ruined) and not dark() "Word has come down from {pasture}: the spiders of {hollow} are dead, and {garth}'s flock is safe.".
 
-  Objective quarrel when asked(garth, party) and not asked(odile, party) and not quieted(brood) "Spiders from {hollow} take a ewe from {garth}'s flock every night. {garth} wants them burned out, and says {odile} keeps them for their silk.".
-  Objective plea_heard when asked(odile, party) and not quieted(brood) "Spiders from {hollow} take a ewe from {garth}'s flock every night. {garth} wants them burned out; {odile}, who gathers their silk, says the brood-mother only needs feeding.".
+  Objective quarrel when asked(garth, party) and not asked(odile, party) until quieted(brood) "Spiders from {hollow} take a ewe from {garth}'s flock every night. {garth} wants them burned out, and says {odile} keeps them for their silk.".
+  Objective plea_heard when asked(odile, party) until quieted(brood) "Spiders from {hollow} take a ewe from {garth}'s flock every night. {garth} wants them burned out; {odile}, who gathers their silk, says the brood-mother only needs feeding.".
   // What the company is asked to see to is what it has heard of or met, not a brood it never heard of (the Bushweald
   // play was asked to tell Garth and Odile of one quieted out of its sight).
   Query involved(c: group) means knows(c, ewes) or knows(c, no_silk) or asked(garth, c) or asked(odile, c).
@@ -154,7 +154,7 @@ Module brood_hollow "A brood under the hill" {
   // Only a company that has spoken with them is asked to tell them: one that only heard the rumour, and was elsewhere
   // when the hollow burned, was handed "The brood is quiet. Garth and Odile will want to know." by two people it
   // had never met (the cold evaluation).
-  Objective tell when (asked(garth, party) or asked(odile, party)) and quieted(brood) and ((not thanked(garth, party) and not toldFed(garth)) or (sated(brood) and not thanked(odile, party))) "The brood is quiet. {garth} and {odile} will want to know.".
+  Objective tell when (asked(garth, party) or asked(odile, party)) and quieted(brood) and ((not thanked(garth, party) and not toldFed(garth)) or (sated(brood) and not thanked(odile, party))) until (thanked(garth, party) or toldFed(garth)) and (not sated(brood) or thanked(odile, party)) "The brood is quiet. {garth} and {odile} will want to know.".
   Objective quiet_night when toldFed(garth) and state(garth, easy) and not thanked(garth, party) "{garth} has had a night with no ewe taken. He may want a word.".
   Goal quieted(brood).
 }
