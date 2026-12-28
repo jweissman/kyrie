@@ -143,10 +143,11 @@ export class FourSeats {
       stays: at.four.filter(c => page.stays(c)) });
     if (!laid) { return at; }
     const { off, gathered } = laid, four = at.four.filter(c => !off.includes(c));
+    const first = at.four.findIndex(c => off.includes(c));
     return { ...at, four: [...four, WaysRow.row(gathered)], gathered,
       bumped: [...off, ...at.bumped].filter(c => !gathered.includes(c)),
       kept: at.kept.filter(c => !gathered.includes(c)),
-      promoted: Math.min(at.promoted, ...off.map(c => at.four.indexOf(c)), four.length) };
+      promoted: Math.min(at.promoted, first < 0 ? four.length : first, four.length) };
   }
   private static named(...names: PassName[]): SeatPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));

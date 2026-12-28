@@ -34,8 +34,8 @@ describe('the village a life begins in', () => {
       for (const hours of VillageFolk.hours.keys()) {
         const about = [...keepers.map(([, at]) => at!), ...hands.filter(h => h.hours === hours).map(h => h.at)];
         expect([seed, hours, about.length <= 9]).toEqual([seed, hours, true]);
-        const most = Math.max(...stand.map(p => about.filter(a => a === p).length));
-        expect([seed, hours, most <= 2]).toEqual([seed, hours, true]);
+        const crowded = stand.filter(p => about.filter(a => a === p).length > 2);
+        expect([seed, hours, crowded]).toEqual([seed, hours, []]);
       }
     }
   });
