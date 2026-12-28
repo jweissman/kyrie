@@ -14,7 +14,7 @@ import { PlaySession, type SessionCheckpoint } from '../src/session/play-session
 // (keeps: data/rules/dominion.kyr), and that custody alone is what two independently written situations answer: the
 // held drove's Mardle and its waterfront (data/goings-on/iscoed-drove), and the smugglers at the sea-gate, who have
 // lost the man at the customs-house they could talk to (data/goings-on/iscoed-gate's Ifan).
-// And handed on (OR-11005, DR-508): the reeve gives it, in the same command, to Gwil Pryce, and after a save a third
+// And handed on (OR-11005, DR-509): the reeve gives it, in the same command, to Gwil Pryce, and after a save a third
 // story asks who had it from whom, and what for, of whoever saw it or was told.
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);

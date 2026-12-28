@@ -3157,7 +3157,7 @@ fewer kinds of thing are added this week, and a country drawn that nobody has re
 Source: asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-505, DR-045, DR-428, DR-502. Capability:
 III-simulation/lasting-bonds.feature. Rows: OR-12940, OR-12941, OR-11005, OR-8136, OR-12647, OR-3180.
 
-### DR-508 · Each hand a thing goes through is kept as it is done, and word of it goes as any other word does · 2026-12-28 · active
+### DR-509 · Each hand a thing goes through is kept as it is done, and word of it goes as any other word does · 2026-12-28 · active
 
 The reviews of 28 December ask that another story, written apart, be able to ask who handed a thing on, to whom and
 why, after a save. The builder's calls, each of which can be taken back:
