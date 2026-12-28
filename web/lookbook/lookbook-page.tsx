@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { PageFrame } from '../reader/page-frame';
 import { Emphasis } from '../../src/presentation/emphasis';
 import type { Aspect } from '../../src/presentation/glance-types';
-import type { TrialId } from './ember-trial';
+import type { WayId } from '../reader/ember-way';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
 import type { Dress } from './lookbook-app';
@@ -88,7 +88,7 @@ export class LookbookPage {
     </section>;
   }
   // The title with its embers in a motion of the lookbook's, a trial: the fire's for a beat, then the motion.
-  static readonly moved: [TrialId, string][] = [['stars', 'Scattered, and become stars'], ['sign', 'Settled into a sign'],
+  static readonly moved: [WayId, string][] = [['stars', 'Scattered, and become stars'], ['sign', 'Settled into a sign'],
     ['meteors', 'Stars, and a meteor now and then'], ['rain', 'Fallen, as rain']];
   static Moved({ title }: { title: Specimen }) {
     return <article className="lb-specimen" id="embers-title"><h4>The title, its embers in a motion</h4>

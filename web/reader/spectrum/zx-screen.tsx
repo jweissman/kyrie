@@ -17,7 +17,7 @@ import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
 import { ZxTold } from './zx-told';
 import { ZxSaid } from './zx-said';
-import type { Backdrop } from '../../../src/creation/opening-pages';
+import type { Backdrop, Sparks } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
 // image, narration and options"; 29 November: "make the image take up the entire background. No transparency or any
@@ -95,6 +95,8 @@ export interface ZxParts {
   // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
   // it is 'embers' (ZxEmbers, OR-4490); any other, the black paper.
   backdrop?: Backdrop;
+  // And how its embers move (PageHints.sparks): the fire's unless said.
+  sparks?: Sparks;
 }
 export class ZxScreen {
   static View({ parts }: { parts: ZxParts }) {
@@ -150,7 +152,9 @@ export class ZxScreen {
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
-      {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} low={!!parts.named} />}
+      {/* The making's curtain has them too once they are stars (DR-512): the sky the fire was let go into. */}
+      {(parts.backdrop === 'embers' || (parts.backdrop === 'curtain' && parts.sparks === 'stars'))
+        && <ZxEmbers.View grid={grid} low={!!parts.named} stars={parts.sparks === 'stars'} />}
       {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}
       {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"

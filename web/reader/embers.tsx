@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Backdrop as Kind } from '../../src/creation/opening-pages';
+import type { Backdrop as Kind, Sparks } from '../../src/creation/opening-pages';
 import { EmberLoop } from './ember-loop';
 
 // Sparks going up through the dark, as off a fire out of sight below the page (IG-14, the owner: the title was much
@@ -8,11 +8,15 @@ import { EmberLoop } from './ember-loop';
 // evening, "a much more convincing particle sim of the embers already there"). One field for the page's life, carried
 // on wherever it is drawn (TO-03), drawn on a canvas (EmberLoop), stopped while the page is not seen; gone for one who
 // asks for less motion.
+// How they move is the engine's too (PageHints.sparks, DR-512): the fire's, or the stars the fire lets go into. A
+// page of the engine's says one or the other; where the embers are drawn with neither said (while a country is
+// drawn), the field goes on as it was.
 export class Embers {
-  static View() {
+  static View({ sparks }: { sparks?: Sparks | 'fire' }) {
     const canvas = useRef<HTMLCanvasElement>(null);
     useEffect(() => (canvas.current ? EmberLoop.attach(canvas.current) : undefined), []);
-    return <div className="motes" aria-hidden="true"><canvas ref={canvas} /></div>;
+    useEffect(() => { if (sparks) { EmberLoop.move(sparks === 'fire' ? undefined : sparks); } }, [sparks]);
+    return <div className="motes" aria-hidden="true" data-sparks={sparks}><canvas ref={canvas} /></div>;
   }
 }
 
@@ -21,9 +25,10 @@ export class Embers {
 // owner, 27 November: "I'd prefer black curtain and embers"; no painting, and nothing panned or zoomed); the dark
 // alone; or nothing of the frame's (a country's painting is the shell's, behind the frame).
 export class Backdrop {
-  static View({ kind }: { kind?: Kind }) {
-    if (kind === 'embers') { return <Embers.View />; }
-    if (kind === 'curtain') { return <div className="curtain" data-backdrop="curtain" aria-hidden="true"><Embers.View /></div>; }
+  static View({ kind, sparks }: { kind?: Kind; sparks?: Sparks }) {
+    const embers = <Embers.View sparks={sparks ?? 'fire'} />;
+    if (kind === 'embers') { return embers; }
+    if (kind === 'curtain') { return <div className="curtain" data-backdrop="curtain" aria-hidden="true">{embers}</div>; }
     return null;
   }
 }

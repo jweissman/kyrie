@@ -21,7 +21,20 @@ Feature: The title and Play
       field of sparks alone on the flat dark, the fire's motion and five trials of the lookbook's (EmberTrial: stars,
       a sign's own stars, a sky turning, rain, stars and a meteor), each begun from the fire after a beat and given
       back at a press; the title's page with its embers in each (`lookbook/specimen.html#title/mono/-/-/-/-/stars`).
-      The field has a seam for a motion (EmberField.motion) and the game sets none
+      The field has a seam for a motion (EmberField.motion); the stars were given to the game the same day
+      (OR-13303, DR-512), the motions moved beside the field (EmberWay)
+
+  @OR-13303 @P2
+  Scenario: is the same every time, and the game is given the stars alone, by the engine's hint
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, tried in other motions
+    Test: is the same every time, and the game is given the stars alone, by the engine's hint
+    Sources: OR-13303 (the owner, 28 December: "Build star passage"; DR-512,
+      asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): New Game lets the title's fire go into a sky. The engine says so (PageHints.sparks,
+      unsaid on the title, stars on New Game's page and the making's curtain), the frame passes it to the embers it
+      draws, and a motion reaches the field by no other way; the title's veil is drawn up off the sparks and let
+      down again on the way back; Back gives them to the fire
 
   Scenario: offers New Game alone with nothing kept; New Game and Continue over a kept game
     Spec: test/features/interface/play.pin.test.ts

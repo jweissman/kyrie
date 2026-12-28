@@ -11,7 +11,7 @@ import { PageFrame, type PageParts } from '../page-frame';
 
 // What every step's page shares: the page's own classes and marks, its rail (back, another country, set out now) and
 // what stands over it (the life so far, signed).
-type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'theme'>;
+type Frame = Pick<PageParts, 'className' | 'attrs' | 'rail' | 'over' | 'backdrop' | 'sparks' | 'theme'>;
 import { ComposedOptions, type Offer } from './composed-options';
 import { Observatory } from './observatory';
 import { Signature } from './signature';
@@ -47,7 +47,7 @@ export class ComposedCreation {
     const hints = step?.hints ?? s.creation?.hints;
     // And its theme, where the engine lays the step on the folio (the callings' emblems: CreationFlow.hinted).
     const frame = { className: 'creation composed', attrs: { 'data-mode': 'create', 'data-page': step?.id ?? 'go',
-      'data-instrument': hints?.instrument }, backdrop: hints?.backdrop,
+      'data-instrument': hints?.instrument }, backdrop: hints?.backdrop, sparks: hints?.sparks,
       ...hints?.theme === 'folio' ? { theme: 'folio' as const } : {},
       // The rail is marks (the owner, M21; M22's second review, OR-42: Back, Set out now and Another country had read
       // as loose links beside the menu), each named on asking; but setting out is said in its words, as the first

@@ -7,6 +7,7 @@ import { SkyCanvas } from './sky-canvas';
 import { SkyTexture } from './sky-texture';
 import { SkyTurn } from './sky-turn';
 import { SkyDrift } from './sky-drift';
+import { SkySparks } from './sky-sparks';
 import { SkyLens } from './sky-lens';
 
 type Sign = Catalog['signs'][number];
@@ -90,6 +91,10 @@ export class Observatory {
       Observatory.field, 2 * Observatory.r * .66) : undefined;
     SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera, at: aim.at } : undefined, still,
       id => onArrived?.(id));
+    // The sign the sky rests on, made of the embers' sparks where the page has them (SkySparks, DR-512).
+    // Not in the phone's window, whose ground covers them.
+    SkySparks.use(svg, inset ? undefined
+      : [focus, whole, near, Math.round(hand.turn), Math.round(turned.current), view.box].join(' '));
     return (
       <div className={`observatory${whole ? ' whole' : ''}${inset ? ' inset' : ''}${near >= 0 ? ' zoomed' : ''}${hand.dragging ? ' turning' : ''}${dipping ? ' dipping' : ''}`}
         aria-hidden="true" data-zoom={drawn?.id ?? ''} data-turn={Math.round(shown.turn)}
@@ -173,20 +178,41 @@ export class Observatory {
       </g>
     );
   }
-  // A star as an atlas marks one: a disc by its magnitude in its own colour (blue-white to orange, SkyTexture.stars),
-  // crisp; no halo and no rays (OR-2516, OR-2517: no glow on the sky).
+  // A star drawn as a star (the owner, 28 December: "they're just orange circles, they could look much more like
+  // stars"; DR-513): a white-hot point, and about it, by its magnitude, crisp fine points of its own colour, pale (a
+  // star to the eye is nearly white, its colour a cast): none for the faintest, four for the brighter, and the
+  // shorter four between them for a sign's brightest. Its size said by its points, never by a larger disc. Still no
+  // halo, no gradient, no blur and no twinkle (OR-2510, OR-2516): a crisp mark, as the figure's lines are.
   static Star({ at, magnitude = 1, tint = 3 }: { at: readonly [number, number]; magnitude?: number; tint?: number }) {
     const m = Math.min(4, Math.max(1, magnitude)), r = Observatory.radius(m), t = Math.min(6, Math.max(0, tint));
+    const points = Observatory.points[m]!, ink = Observatory.cast(t, Observatory.pale);
     return (
-      <g className={`obs-star b${m}`} transform={`translate(${at[0]} ${at[1]})`}
-        style={{ color: `rgb(${SkyTexture.stars[t]!.join(',')})` }}>
-        <circle className="obs-core" r={r} />
+      <g className={`obs-star b${m}`} transform={`translate(${at[0]} ${at[1]})`} style={{ color: `rgb(${ink.join(',')})` }}>
+        <g className="obs-core">
+          {points > 0 && <path className="obs-glint" d={Observatory.glint(points, r * .46)} />}
+          {m === 4 && <path className="obs-glint" d={Observatory.glint(points * .45, r * .4)} transform="rotate(45)" />}
+          <circle r={r} />
+          <circle className="obs-heart" r={r * .74} fill={`rgb(${Observatory.cast(t, Observatory.hot).join(',')})`} />
+        </g>
       </g>
     );
   }
-  // A star's size by its magnitude (1 faint to 4, a sign's brightest): plainly different, so that a figure reads by its
-  // bright stars and the faint ones fill it out.
-  static radius(magnitude = 1): number { return [0, 1.7, 2.7, 3.9, 5.2][Math.min(4, Math.max(1, magnitude))]!; }
+  // A star's point by its magnitude (1 faint to 4, a sign's brightest), and how far its fine points reach: plainly
+  // different, so that a figure reads by its bright stars and the faint ones fill it out.
+  static radius(magnitude = 1): number { return [0, 1.3, 1.6, 2.1, 2.7][Math.min(4, Math.max(1, magnitude))]!; }
+  static readonly points: readonly number[] = [0, 0, 6.5, 10.5, 16];
+  // How far a star's colour is taken toward white: its points, and its heart.
+  static readonly pale = 0.5;
+  static readonly hot = 0.94;
+  // One of the sky's colours taken so far toward white.
+  static cast(tint: number, by: number): number[] {
+    return SkyTexture.stars[tint]!.map(c => Math.round(c + (255 - c) * by));
+  }
+  // Four fine points about the middle, straight-sided from each tip in to the waist: so far out, so narrow there.
+  static glint(out: number, waist: number): string {
+    const l = out, w = waist;
+    return `M0 ${-l}L${w} ${-w}L${l} 0L${w} ${w}L0 ${l}L${-w} ${w}L${-l} 0L${-w} ${-w}Z`;
+  }
   // A line of a figure, from star to star but never into them: it stops a little short of each, as a drawn constellation
   // does, so that the stars stand clear of the figure they make.
   static Link({ from, to, gap }: { from: readonly [number, number]; to: readonly [number, number];

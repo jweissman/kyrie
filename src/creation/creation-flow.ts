@@ -217,7 +217,8 @@ export class CreationFlow {
   // What every page of the making is drawn over, setting out's too (the owner, 27 November: "We shouldn't have the
   // background, and especially it shouldn't pan/zoom, if it's going to be so low res; especially during creation, I'd
   // prefer black curtain and embers"): the black curtain with the title's embers before it, never a painting (OR-1800).
-  static readonly hints: PageHints = { backdrop: 'curtain' };
+  // The embers as stars (DR-512, OR-535): the fire was let go at New Game, and the making stands under a still sky.
+  static readonly hints: PageHints = { backdrop: 'curtain', sparks: 'stars' };
   // Where the making stands: the step asked now (the first until another), or setting out.
   current(): CreationStepId | 'go' {
     const ids = this.steps().map(x => x.id);

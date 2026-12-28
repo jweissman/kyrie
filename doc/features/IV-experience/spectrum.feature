@@ -666,6 +666,11 @@ Feature: The Spectrum: the player descaled, a rendering option
     In: Interface › The Spectrum's embers
     Test: draws the backdrop it is hinted: the embers where the engine says embers, none elsewhere
 
+  Scenario: lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still
+    Spec: test/features/interface/spectrum-embers.pin.test.ts
+    In: Interface › The Spectrum's embers
+    Test: lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still
+
   Scenario: rises a whole cell a tick, slowly, between the status line and the console line, never on the words' lines
     Spec: test/features/interface/spectrum-embers.pin.test.ts
     In: Interface › The Spectrum's embers
@@ -799,7 +804,7 @@ Feature: The Spectrum: the player descaled, a rendering option
 
   Scenario: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
     Spec: test/features/interface/spectrum-fight.pin.test.ts
-    In: Interface › The fight in the Spectrum, broken apart
+    In: Interface › What a fight asks in the Spectrum
     Test: asks a fight as every dress does: Engage or Flee first, then the blow and what would do most, by name
 
   @OR-9208 @P2 @direction

@@ -28,8 +28,12 @@ describe('Interface › The embers, a field with depth', () => {
     expect(curtain).not.toMatch(/repeating-|gradient/);
     expect(curtain).not.toMatch(/animation|transition|transform/);
     expect(ColourCensus.greyless(curtain)).toBe(false);
-    expect(renderToStaticMarkup(createElement(Backdrop.View, { kind: 'curtain' })))
-      .toMatch(/^<div class="curtain"[^>]*><div class="motes" aria-hidden="true"><canvas><\/canvas><\/div><\/div>$/);
+    // The embers and nothing else, saying how they move as the engine hints it (DR-512): the fire's unless stars.
+    const hung = (sparks?: 'stars') => renderToStaticMarkup(createElement(Backdrop.View, { kind: 'curtain', sparks }));
+    const drawn = (way: string) => new RegExp('^<div class="curtain"[^>]*><div class="motes" aria-hidden="true" '
+      + `data-sparks="${way}"><canvas></canvas></div></div>$`);
+    expect(hung()).toMatch(drawn('fire'));
+    expect(hung('stars')).toMatch(drawn('stars'));
   });
   it('lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out', () => {
     const f = lit(), e = f.embers[0]!;

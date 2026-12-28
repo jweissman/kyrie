@@ -164,6 +164,17 @@ Feature: Character creation
     In: Interface › The sky floats
     Test: drifts for two seconds and more, eased in and out, never overshooting
 
+  @OR-13304 @P2
+  Scenario: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
+    Spec: test/features/interface/sky-drift.pin.test.ts
+    In: Interface › The sky floats
+    Test: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
+    Sources: OR-13304 (the owner, 28 December: "maybe you could improve the stars -- they're just orange circles,
+      they could look much more like stars"; DR-513, asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): a star of the sky's instrument is a white-hot point with crisp fine points by its
+      magnitude (none, four, or four and four shorter), its colour taken half way to white; no gradient, filter or
+      halo in the instrument, as before
+
   Scenario: takes the one drift for every move of the sky: the lens, the ring's layers, the signs falling back
     Spec: test/features/interface/sky-drift.pin.test.ts
     In: Interface › The sky floats

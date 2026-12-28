@@ -351,21 +351,42 @@ Feature: Rows, lenses and the frame
     Status: open (24 Nov)
     When: M22-beta, Game
 
-  @OR-535 @P2 @requirement
-  Scenario: The embers become the sky
-    Wanted: The embers become the sky: in creation the title's sparks go out on its first page (OR-530) and the
-      observatory's stars come two steps later (ancestry, how you present, then the sign), so the passage is two
-      images, not one. Wanted (the owner, 25 November): when the player builds a character, the cooled sparks drift
-      and settle into the observatory's own stars, by asking the sign first in a built life or by keeping the sparks
-      as creation's backdrop until the sky; and creation's backdrop given as an engine hint (OpeningPages' backdrop
-      for creation's steps), not chosen by the page | the owner's playtest, 25 Nov (OR-530's remainder)
-    Status: open (25 Nov): the motion is tried in the lookbook since 28 December (OR-13299, DR-511: the sparks thrown
-      out and come to rest as stars, the nearest making a sign's own; `lookbook/specimen.html#embers/mono/sign`), and
-      the game is given none of it yet
-    How: the trial's motion moved to the page's own (EmberTrial beside EmberField) and begun by the engine's hint
-      at the step that asks the sign; the observatory's faint field brought up under the settled sparks, which
-      stand at its named stars
-    When: M22-beta, page, title, creation
+  @OR-535 @P2
+  Scenario: calls the nearest sparks to places of the page's own, gently, and lets them back to the sky
+    Spec: test/small/ember-trials.test.ts
+    In: the embers, called to a sign
+    Test: calls the nearest sparks to places of the page's own, gently, and lets them back to the sky
+    Sources: OR-535 (the owner's playtest, 25 Nov, OR-530's remainder: "the cooled sparks drift and settle into the
+      observatory's own stars ... and creation's backdrop given as an engine hint"; the owner, 28 December: "Build
+      star passage"; DR-512, asks/2026-12-28-the-star-passage.md)
+    Status: closed (28 Dec): the passage is one image. The engine hints how the embers move (PageHints.sparks: stars
+      on New Game's page and the making's curtain); the title's sparks are thrown out and come to rest as a sky that
+      stays through the making; the sky's instrument stands on the curtain's ground, and the sparks nearest the sign
+      it rests on are called to that figure's stars (SkySparks), going on to another sign as it is read. The Spectrum
+      draws the same hint in cells. What is left: OR-13301 (the phone's window), OR-13302 (a browser's proof)
+
+  @OR-13301 @P3 @requirement
+  Scenario: On a phone no spark is called to the sign
+    Wanted: On a phone the sky of the making is a window at the head of the page with a ground of its own (the rows
+      pass under it), so the sparks, stars by then, are covered there and none is called to the sign it shows
+      (SkySparks is given nothing where the instrument is inset). The passage on a phone is the sky alone | the lead,
+      building the star passage, 28 December (DR-512)
+    Status: open (28 Dec): acceptance: at 390 by 844 a spark stands at each star of the sign the window shows once it
+      rests, and no spark is seen over the rows passing under the window
+    How: the window's ground left to the curtain while nothing is scrolled under it, or the window given the
+      sparks called to it on a canvas of its own from the one field
+    When: M22-beta, Game
+
+  @OR-13302 @P3 @requirement
+  Scenario: The sparks called to a sign are proved in no browser
+    Wanted: Which sparks are called, how gently and that they go home are held headlessly (test/small/ember-trials).
+      Where the sign's stars stand is read from the page as drawn (SkySparks.read: the lens and the turning move a
+      figure after it is laid out), and that reading was checked by hand in Chromium on 28 December, at 1280 by 800,
+      for two signs; no spec opens a browser on it | the lead, building the star passage, 28 December (DR-512)
+    Status: open (28 Dec): acceptance: a browser spec of CI's opens the sign's page, waits for the sky to rest and
+      finds light on the embers' canvas at each star of the lit sign, then at another sign's after it is read
+    How: beside test/sky-focus-browser.test.ts, which already measures the lit sign's marks
+    When: M22-beta, Instruments
 
   @OR-1247 @P3 @requirement
   Scenario: The Pack beside the company's one page

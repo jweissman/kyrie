@@ -3460,7 +3460,7 @@ become rain/meteors etc. It would be interesting just to spend a lot of time wit
 be the _entire visual idea_ of the title page".
 
 - **One field, other motions.** The lookbook's embers instrument draws the game's one field (EmberField, EmberLoop,
-  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial): thrown out and come to rest as
+  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-512): thrown out and come to rest as
   stars; the nearest settled into a sign's own stars; the sky turning about a pole; the lift gone and the sparks
   fallen as rain; stars, and a meteor now and then. The same sparks and the same light throughout; only the thing
   moving a spark differs.
@@ -3469,8 +3469,9 @@ be the _entire visual idea_ of the title page".
   light changes by more than four parts in a hundred between frames (test/small/ember-trials). So "nothing flashes"
   holds in every motion.
 - **No light is added** (DR-047 stands): each motion is the embers on darkness and nothing else.
-- **The game is given none of them** (DR-234): the field has a seam for a motion and the page sets none; the trials
-  and the title's page with its embers in a motion are reached from the lookbook alone.
+- ~~**The game is given none of them** (DR-234): the field has a seam for a motion and the page sets none; the trials
+  and the title's page with its embers in a motion are reached from the lookbook alone.~~ The stars are the game's
+  since DR-512; the other four stay the lookbook's.
 
 Seen on the title's page at 1280 by 800, stills and exposures of four to six seconds:
 
@@ -3507,3 +3508,55 @@ Met and closed; kept as one line each for the record.
 - DR-115 · Committed-action receipts replace private latches · 2026-12-07: A receipt keyed by the bound Action identity becomes part of the committed event. `once` and `done(action)` read it; save, replay and tracing carry it; the `done_<id>` relation lowering is deleted. Source: asks/2026-12-07-maturity-path.md (archived: docs-decisions-2026-12-28); asks/2026-12-09-morning-play-and-review.md (archived: docs-decisions-2026-12-28).
 - DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
 - DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
+
+### DR-512 · The star passage: New Game lets the fire go into a sky, and the sign is made of its sparks · 2026-12-28 · active
+
+The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-511 and
+the owner's ask of 25 November (OR-535: "the cooled sparks drift and settle into the observatory's own stars").
+
+- **The engine says how the embers move** (DR-006): `PageHints.sparks`, unsaid on the title (the fire) and `stars`
+  on New Game's page and on every page of the making that stands on the curtain. The frame passes it to the embers
+  it draws; no page sets a motion (test/small/ember-trials holds that a motion reaches the field through
+  EmberLoop.move alone, called by the embers' own drawing with the hint).
+- **The passage is the motion** (DR-511 stands): at New Game the sparks are thrown out from the fire as it stands
+  and come to rest, each at the free place nearest it; the title's veil (its embers kept to the foot of the page) is
+  drawn up off them over the same second and let down again on the way back, so no spark is there or gone at once.
+  Back gives the sparks to the fire. One field carries it from page to page: a sky once settled stays settled.
+- **The sign is made of them.** Where the sky's instrument stands full behind the page, its ground is the curtain's,
+  so the sparks stand under its sky; once the sky rests on a sign, the sparks nearest that figure are called to its
+  stars, one each, cooling and drawing in as they land so that the instrument's mark is the star (no halo: OR-2516).
+  The sky turned to another sign, they go to that one; the page left, home to their own places.
+- **Both dresses** (DR-005). The Spectrum, the page most players see first, draws the same hint as the machine
+  would: from the tick it is told, no spark goes out or is born anew; each rises on to a row of its own and stays, one
+  white block. Its making's pages keep the sky, on one clock for the application's life.
+- **No light is added** (DR-047 stands): the embers on darkness and nothing else, the same sparks cooled.
+
+Calls, each of which can be taken back: the stars and not the turning sky, rain or meteors, which stay the
+lookbook's trials (the making is read for minutes; a still sky is the one to read on); the sky begins at New Game's
+page, before the first page of the making, so that the passage is seen while there is little to read; the making's
+page on the folio (the callings' emblems) has no curtain and so no sky, as it had no embers; the sparks are called
+to the sign only when the sky has rested (two looks that agree), so they follow a reading and not a turning hand;
+the motions moved beside the field (web/reader/ember-way.ts), the lookbook importing them from the game.
+
+Not done, each a row: on a phone the sky is a window with a ground of its own, and no spark is called into it
+(OR-13301); the calling is read from the page as drawn, and no spec in the push lane opens a browser on it
+(OR-13302). The Spectrum has no instrument for the sign, so nothing is called there. Seen at 1280 by 800 and 390 by
+844 in Chromium alone.
+
+### DR-513 · A star is drawn as a star: a white-hot point and crisp fine points, its colour a pale cast · 2026-12-28 · active
+
+The owner, of the sky's instrument: "maybe you could improve the stars -- they're just orange circles, they could
+look much more like stars" (asks/2026-12-28-the-star-passage.md).
+
+- **The mark** (Observatory.Star): a small point, white at its heart; about it, by magnitude, straight-sided fine
+  points: none for the faintest, four for the brighter, and four shorter between them for a sign's brightest. A
+  star's size is said by how far its points reach, never by a larger disc.
+- **Its colour a cast.** The sky's seven colours (SkyTexture.stars) are taken half way to white for the marks: a
+  star to the eye is nearly white. The sky's dust keeps the full colours; it is points of one pixel.
+- **What stands** of the owner's word of 29 November (OR-2510, OR-2516): no halo, no gradient, no blur, no twinkle,
+  no light behind the instrument. ~~OR-2517's "crisp discs … no rays"~~ is superseded in this alone: the mark has
+  points, crisp as the figure's lines are, and spills no light on the page (test/features/interface/sky-drift.pin
+  holds both: no gradient or filter in the instrument, and each mark's points by its magnitude).
+
+A call that can be taken back: points and not a drawn glow, since the glow was the thing the owner had removed.
+
