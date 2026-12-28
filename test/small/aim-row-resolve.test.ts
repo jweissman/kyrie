@@ -50,12 +50,24 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(opened).toEqual([{ aside: 'play', lit: frame }]);
   });
   it('is said by taking it up where the aim says how things stand, its words beside it', async () => {
-    const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.'), { horizon: ['probing', 'inhabitants'] });
+    // With no way known to the landing, none is the aim's step, and the taking up is a row of its own.
+    const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.').replace(/Passage door .*/, ''),
+      { horizon: ['probing', 'inhabitants'] });
     const take = t.glance.acts.find(a => a.command === 'follow:t__head');
     expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
     await t.perform(take!.command!);
     expect(Typography.plain((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')))
       .toContain('You take up an aim: Fifty coin by market day.');
+  });
+  // Where its step is the way out of here, that way is the one row for both (OR-13284, HeldWay), its note the aim's
+  // words, and going by it takes the aim up.
+  it('is the way there, where the way out of here is its step', async () => {
+    const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.'), { horizon: ['probing', 'inhabitants'] });
+    expect(t.glance.acts.filter(a => a.command?.startsWith('follow:'))).toEqual([]);
+    const way = t.glance.acts.find(a => a.aim === 't__head');
+    expect(way).toMatchObject({ label: 'To the landing', note: 'Fifty coin by market day' });
+    await t.perform(way!.command!);
+    expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__landing', 't__head']);
   });
 });
 

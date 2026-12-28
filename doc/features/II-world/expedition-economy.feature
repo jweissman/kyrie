@@ -400,13 +400,24 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
 
   @OR-13284 @P1 @requirement
   Scenario: What the company is in the middle of stands first, and no fold stands within a fold
-    Wanted: Of a town's four rows, first what has been begun in this place (the wax to be searched), then who is here,
-      what the town does for a company, and the ways out; one press reaches any of them. Acceptance: no menu of a town
-      two folds deep on the page's four countries, and an act begun at a place on its first page until it is done or
-      left
-    Status: open (28 Dec): "People, ways, things and time" held "Ways", which held "Things"; the search the reader was
-      in the middle of stood behind "People and time" while three ways out had the first rows; 67 commands in town turned
-      a page
+    Spec: test/village-pages.test.ts
+    In: the village's pages
+    Test: are two at most to a place, each row there once
+    Status: closed (28 Dec, village-pages-2): asked of a town, where "People, ways, things and time" held "Ways", which
+      held "Things", and answered for the village a life begins in (DR-510); the big town is OR-13260. Letting time pass
+      is one row that asks for how long; a house gives its way out, and the green the rest; "Take up this aim" and the
+      way there are one row; an act begun here is first until it is done; and the ways of a place that would be three
+      pages are behind one row of its first. Held in pufopude by
+      test/village-pages-pufopude, and the rules by test/small/place-rows-gathered
+    When: M22-beta, World
+
+  @OR-13260 @P2 @requirement
+  Scenario: The big town's pages are two at most as the village's are
+    Wanted: Every place of the town the village's road leads to opens on two pages at most, no fold within a fold, what
+      is begun there first. The rules are the engine's and hold there already (WaysRow, TimeRow, FourSeats.begun), but a
+      place of a dozen ways, or of six things to do, is more than two pages hold. Acceptance: test/support/village-walk's
+      questions asked of the town, on the page's four countries
+    Status: open (28 Dec): split from OR-13284, which was the village's; the town was not measured with its rules
     When: M22-beta, World
 
   @OR-13285 @P2 @requirement

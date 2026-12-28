@@ -11,6 +11,8 @@ import { Promotion } from './promotion';
 
 // A row that may be a way: its command, its exit, its choice, and the aim it is drawn for.
 type Way = { choice: string; command?: string; exit?: string; aim?: string };
+// What an aim is about: the place its own, and every aim held about it.
+interface About { places: ReadonlySet<string>; aims: ReadonlySet<string> }
 // Where the company is shut in: here (the place, who and what is in it), and where its barred ways go.
 interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
@@ -99,8 +101,8 @@ export class HeldActs {
     // Nor every lead there is, where the aim is offered beside one followed that waits: whoever keeps to theirs had
     // been left with nothing but the offer (at the fallen stones, the way back to the landing, for the ring tower).
     if (screen?.aims?.some(a => a.followed) && this.leading(acts, pull, screen)) { return new Set(); }
-    const places = HeldActs.own(screen, pull.aim);
-    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, places) && !this.named(a, continuance))
+    const about = HeldActs.own(screen, pull.aim);
+    return new Set(acts.filter(a => HeldActs.leadsBy(a, pull, about) && !this.named(a, continuance))
       .map(a => a.choice));
   }
   // Whether it is the row the page names for the aim followed: its step, or its way said to be at a risk
@@ -113,14 +115,17 @@ export class HeldActs {
   }
   // Whether every act led is a way the aim to take up leads by.
   private static leading(acts: readonly Promoted[], pull: Promoted, screen?: Pick<Screen, 'aims'>): boolean {
-    const places = HeldActs.own(screen, pull.aim);
-    return pull.choice.startsWith('follow:') && acts.every(a => HeldActs.leadsBy(a, pull, places));
+    const about = HeldActs.own(screen, pull.aim);
+    return pull.choice.startsWith('follow:') && acts.every(a => HeldActs.leadsBy(a, pull, about));
   }
   // The place the aim is about itself, its most particular (Undertakings.places: what its words or condition name
-  // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into.
-  static own(screen: Pick<Screen, 'aims'> | undefined, aim?: string): ReadonlySet<string> {
+  // first): never what it lies in or passes by, the town round it or a site's outside, which other ways go into. And
+  // every aim held about that same place, itself among them: the way into the woods, led for what was told of the
+  // stair under the stones, stood beside the wager to go down it (OR-13284).
+  static own(screen: Pick<Screen, 'aims'> | undefined, aim?: string): About {
     const first = screen?.aims?.find(a => a.id === aim)?.places?.[0];
-    return new Set(first ? [first] : []);
+    return { places: new Set(first ? [first] : []), aims: new Set([...aim ? [aim] : [],
+      ...first ? (screen!.aims ?? []).filter(a => a.places?.[0] === first).map(a => a.id) : []]) };
   }
   // Those acts themselves, for the offer's rest (Offers.scene).
   static aside(at: Pick<Held, 'acts' | 'continuance'>, pull?: Promoted, screen?: Pick<Screen, 'aims'>): Promoted[] {
@@ -128,10 +133,10 @@ export class HeldActs {
     return at.acts.filter(a => beside.has(a.choice));
   }
   // A way (a journey or a way out of here) led for the aim, or into the place it is about.
-  static leadsBy(a: Way, pull: Pick<Promoted, 'aim' | 'choice'>, places: ReadonlySet<string>): boolean {
+  static leadsBy(a: Way, pull: Pick<Promoted, 'choice'>, about: About): boolean {
     const to = HeldActs.to(a);
     if (!to || a.choice === pull.choice) { return false; }
-    return (!!pull.aim && a.aim === pull.aim) || places.has(to);
+    return (!!a.aim && about.aims.has(a.aim)) || about.places.has(to);
   }
   // Where a row goes, where it is a way: a journey's end (travel:<place>), or a way out's (exit:<place>).
   static to(a: Way): string | undefined {
@@ -140,11 +145,11 @@ export class HeldActs {
   }
   // The places the aim to take up (the follow row among these) is about, and its row: what no way beside it may go to.
   static taken(rows: readonly { choice: string }[], screen?: Pick<Screen, 'aims'>)
-    : { pull: Pick<Promoted, 'aim' | 'choice'>; places: ReadonlySet<string> } | undefined {
+    : { pull: Pick<Promoted, 'aim' | 'choice'>; about: About } | undefined {
     const row = rows.find(r => r.choice.startsWith('follow:'));
     if (!row) { return undefined; }
     const aim = row.choice.slice('follow:'.length);
-    return { pull: { choice: row.choice, aim }, places: HeldActs.own(screen, aim) };
+    return { pull: { choice: row.choice, aim }, about: HeldActs.own(screen, aim) };
   }
   // Which aim is offered to be followed: a small story's the company has come to, or has just been told of in the town
   // it is in (near: Troubles), its own errand, else the first held (as the Notes list them).

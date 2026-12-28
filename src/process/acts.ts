@@ -40,6 +40,20 @@ export class Acts {
     if (from.world.test(ModuleWriter.call(leaf.name, ...leaf.args.map(a => (a === 'actor' ? party : a))))) { return []; }
     return from.module.actions.filter(x => this.asserts(x, leaf.name));
   }
+  // Whether an act goes on with one begun (OR-13284): it asks for a fact of the company's that another act of its
+  // author's has made so (the wax scraped up, once the stove was stoked under it), and is over once it is done. Never
+  // something said to somebody, whose talk leads for it (Anew), nor what a fact lets the company do again and again.
+  static begun(from: At, act: Operator): boolean {
+    if (act.speaker || !act.success.length) { return false; }
+    const leaves = this.leaves(act.requires), party = from.playerActor ?? 'party';
+    const so = leaves.flatMap(l => (l.kind === 'call' && l.name.includes('__')
+      && l.args.some(a => a === 'actor' || a === party)
+      && from.world.test(ModuleWriter.call(l.name, ...l.args.map(a => (a === 'actor' ? party : a)))) ? [l.name] : []));
+    const over = act.success.some(c => c.call && (c.kind === 'retract' ? so.includes(c.call.name) : c.kind === 'assert'
+      && leaves.some(l => l.kind === 'not' && l.value.kind === 'call' && l.value.name === c.call!.name)));
+    return over && so.some(name => from.module.actions.some(x => x.id !== (act.schema ?? act.id)
+      && this.asserts(x, name)));
+  }
   private static asserts(act: Operator, name: string): boolean {
     return (act.success ?? []).some(c => c.kind === 'assert' && c.call.name === name);
   }
