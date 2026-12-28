@@ -116,7 +116,7 @@ export class GlanceReading {
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
     const hurt = new Set(Outing.needing(campaign.playerActor, screen).map(m => m.id));
     const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
-    const sale = Laden.of({ campaign, screen }, { named, hurt: hurt.size > 0 });
+    const sale = Laden.of({ campaign, screen }, named);
     return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
       ...emptied ? { emptied } : {}, ...sale ? { sale } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
       open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
