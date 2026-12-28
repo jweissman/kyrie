@@ -41,7 +41,7 @@ class Well {
     'data/situations/well/module.json': JSON.stringify(this.manifest), 'data/situations/well/situation.kyr': this.situation });
   static readonly told = 'A bucket lies at the bottom of the dry well.';
   static readonly id = 'tdry';
-  static start(when = ' when run(party)'): Promise<Tiny> {
+  static start(when = ' when run(party)', more = ''): Promise<Tiny> {
     return Tiny.start(`Module t "A farm" {
   Place yard "the yard" is room outdoors. Place green "the well-green" is room outdoors.
   Passage lane "the lane" is path between yard and green taking 5 minutes.
@@ -52,7 +52,7 @@ class Well {
   Relation torn(entity). Entity rope: entity "the rope".
   Action mend(actor: group) "Mend the rope" { Requires able(actor) and torn(rope).
     On success { Retract torn(rope). } Result "It holds.". }
-  Stage dry "the bucket down the well" of well at green${when} { keeper bound to nan. }
+  Stage dry "the bucket down the well" of well at green${when} { keeper bound to nan. }${more}
 }`, { horizon: [], base: this.source });
   }
 }
@@ -72,6 +72,19 @@ describe('a story staged until something happens', () => {
     expect([brought(t), waiting(t.session)]).toEqual([[Well.id], []]);
     await t.play('To the well-green');
     expect([brought(t), seen(t), t.journey.offers('Bring up the bucket')]).toEqual([undefined, true, true]);
+  });
+  // What is brought up of a company that has stopped (a favour, a pleasure) is asked on a page of its own: a letter to
+  // be read had come on the heels of a horse and a herb, and its four hours with it (OR-12853).
+  it('is left for the next act by whoever brings it up at leisure, where the page has a story on it', async () => {
+    const story = `'A horse went by,' says Nan. 'Nobody was on it. Into the ditch I went.'`;
+    const t = await Well.start(' when lingered(party) >= 1', ` Relation heard(group). Relation sat(group). Relation up(group).
+  Action sit "Sit a while" at yard { Requires able(actor). Time 2. On success { Assert sat(actor). } Result "You sit.". }
+  Rule rise when sat(party) and not up(party) { Assert up(party). }
+  Event horse near nan when up(party) and not heard(party) "${story}" then { Assert heard(party). }`);
+    await t.play('Sit a while');
+    expect([JSON.stringify(t.campaign.history.at(-1)!.perceptions).includes('A horse went by'), brought(t)]).toEqual([true, undefined]);
+    await t.play('Sit a while');
+    expect(brought(t)).toEqual([Well.id]);
   });
   // What the world offers is kept from the module it was joined to (OR-11167): the story's own acts are asked, and
   // those that read what it wrote; an act of the farm's that waits on something else is not asked over again.

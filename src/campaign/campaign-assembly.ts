@@ -110,7 +110,7 @@ export class CampaignAssembly {
   // that fire as a game begins (BegunRules): one that says something waits for the first watch (OR-8030).
   private static begin(campaign: Campaign) {
     const before = campaign.world;
-    CampaignTick.rules(campaign, [], before, (campaign.module.rules ?? []).filter(r => BegunRules.fires(r)));
+    CampaignTick.rules(campaign, [], before, { rules: (campaign.module.rules ?? []).filter(r => BegunRules.fires(r)) });
     CampaignAssembly.begun?.(before);
   }
   // Whoever watches a game begin (the reference beside the runtime, test/support/kyr-oracle): the world it began in,

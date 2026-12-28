@@ -30,7 +30,7 @@ export class Comers {
       // One it has not answered is asked still (RuleWords.asked), and nothing put again.
       if (!theirs.length && !this.holds(spoken, PutQuestions.relation, who, player)) { continue; }
       host.commitWorld(spoken);
-      if (theirs.length) { CampaignTick.rules(host, happenings, began, theirs); }
+      if (theirs.length) { CampaignTick.rules(host, happenings, began, { rules: theirs }); }
       break;
     }
     return now;
