@@ -1,12 +1,14 @@
 import { expect } from 'bun:test';
 import { EngineHost } from '../../web/engine/engine-host';
+import { Journey } from '../../src/session/journey';
 import { GoldFollower } from './gold-follower';
 import { Walked } from './walked';
-import type { Frame } from '../../src/creation/protocol';
 
-// A life on a start that draws a first town's kit (uneasy.kyrt's shape group), followed by its gold alone to the house
-// its aim leads to, the kit's line told there, and the kit asked of the house's keeper (OR-8904; the pin is
-// test/features/world/gold-to-the-deep's, the lower rung test/features/world/the-house-hears-the-town).
+// A life on a start whose country's town draws a kit (uneasy.kyrt's shape group), come by the road to that town's
+// house, the kit's line told there, and the kit asked of the house's keeper (OR-8904; the pin is
+// test/features/world/gold-to-the-deep's, the lower rung test/features/world/the-house-hears-the-town). Since 28
+// December the kits are the town's, the village's nearest neighbour by road (DR-510): a life's gold had led to the
+// house that told of them, and now leads nowhere near it.
 export class HouseKit {
   // seed, the kit's installation, the house's line and the sign it teaches, its question, and what asking it teaches
   static readonly starts: [string, string, string, string, string, string][] = [
@@ -15,25 +17,23 @@ export class HouseKit {
     ['susuvuze', 'debt', 'come_told', 'come_for', 'house_ask', 'terms_known'],
     ['getenujo', 'stranded', 'bellow_told', 'bellow', 'house_ask', 'fed_known']];
   static async walk([seed, kit, line, sign, ask, taught]: (typeof HouseKit.starts)[number]): Promise<void> {
-    const host = new EngineHost(() => undefined), id = (local: string) => `regions1${kit}__${local}`;
-    let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin: 'wanderer', opening: 'none',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    const c = () => host.played!.campaign;
+    const host = new EngineHost(() => undefined);
+    await host.handle({ kind: 'begin', campaign: 'world', seed, origin: 'wanderer', opening: 'none',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    const c = () => host.played!.campaign, town = this.town(c().installations.map(m => m.id), kit);
+    const id = (local: string) => `region${town}${kit}__${local}`, house = `region__${town}_taproom`;
     const knows = (local: string) => c().world.test({ kind: 'call', name: 'knows', args: ['party', id(local)] } as never);
-    expect(c().installations.some(m => m.id === `regions1${kit}`)).toBe(true);
-    const told = (x: Frame) => (x.screen.observed ?? []).some(o => o.id.split('@')[0] === id(line));
-    let met: number | undefined;
-    for (let n = 0; n <= 4 && met === undefined; n++) {
-      if (told(f)) { met = n; break; }
-      f = await Walked.fought(host, GoldFollower.pick(f)!.command!);
-    }
-    expect({ seed, met: met !== undefined, at: f.screen.place.id }).toEqual({ seed, met: true, at: 'region__s1_taproom' });
+    // By the road to the town, and in at its house.
+    await Journey.of(host.played!).play(`>${town}_green`);
+    let f = await Walked.fought(host, `go(region__${town}_inn_door,${house})`);
+    const told = (f.screen.observed ?? []).some(o => o.id.split('@')[0] === id(line));
+    expect({ seed, told, at: f.screen.place.id }).toEqual({ seed, told: true, at: house });
     expect([seed, knows(sign)]).toEqual([seed, true]);
     // Never led to: nothing gold names the kit.
-    expect(GoldFollower.rows(f).filter(x => x.tone === 'gold' && (x.row.command ?? x.row.id).startsWith(`regions1${kit}`)))
+    expect(GoldFollower.rows(f).filter(x => x.tone === 'gold' && (x.row.command ?? x.row.id).startsWith(id(''))))
       .toEqual([]);
     // Begun from there: the house's keeper spoken with, her own question answered, and the kit's asked.
-    f = await Walked.fought(host, 'talk_to(region__s1_innkeeper)');
+    f = await Walked.fought(host, `talk_to(region__${town}_innkeeper)`);
     const command = (x: { row: { command?: string; id: string } }) => x.row.command ?? x.row.id;
     const pages = new Set<string>();
     for (let n = 0; n < 8 && !knows(taught); n++) {
@@ -46,5 +46,11 @@ export class HouseKit {
       f = await Walked.fought(host, command(next!));
     }
     expect([seed, knows(taught)]).toEqual([seed, true]);
+  }
+  // The town the kit is staged in, by its installation: another than the village.
+  private static town(installed: string[], kit: string): string {
+    const towns = installed.flatMap(i => new RegExp(`^region(s\\d+)${kit}$`).exec(i)?.[1] ?? []);
+    expect([kit, towns.length, towns.includes('s1')]).toEqual([kit, 1, false]);
+    return towns[0]!;
   }
 }

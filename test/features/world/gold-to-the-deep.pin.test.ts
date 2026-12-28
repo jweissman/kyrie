@@ -71,17 +71,18 @@ describe('World › Gold to the deep', () => {
   }, 60000);
 });
 
-// A first town's kit heard on the gold's way (OR-8904; the lower rung, each kit on a fragment:
+// A first town's kit heard at its house (OR-8904; the lower rung, each kit on a fragment:
 // test/features/world/the-house-hears-the-town.pin). Nine blind bots over three starts holding a kit (shapes2-1219):
 // each gold-ignorer met its town's kit, none of the six who followed the gold took one up, and four never heard its
 // sign, told only on the green among the town's other noises as a journey crossed it. On four census starts, one for
-// each kit, a life come over the hills is followed by its gold alone (GoldFollower.pick) to the house its aim leads to;
-// there the kit's sign is told at the board (the line's own id among what the frame says is seen), within four acts,
-// and the company knows it. Then the kit is begun from there by the player's own choice, never by gold: the house's
-// keeper spoken with, her own question answered, the kit's question found among what can be asked of her and asked, and
-// what the kit's first person would have told is known.
+// each kit, a life come over the hills goes by the road to the country's town, where the kits are since a life begins
+// in a village (DR-510, 28 December: its gold had led to the house until then); there the kit's sign is told at the
+// board (the line's own id among what the frame says is seen) as it comes in, and the company knows it. Then the kit
+// is begun from there by the player's own choice, never by gold: the house's keeper spoken with, her own question
+// answered, the kit's question found among what can be asked of her and asked, and what the kit's first person would
+// have told is known.
 describe('World › Gold to the deep, past a first town\'s kit', () => {
-  it('tells each kit at the house the gold leads to, and begins it there on four starts', async () => {
+  it('tells each kit at the town\'s house to whoever comes in, and begins it there on four starts', async () => {
     for (const start of HouseKit.starts) { await HouseKit.walk(start); }
   }, 120_000);
 });
