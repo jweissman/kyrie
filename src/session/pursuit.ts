@@ -83,7 +83,8 @@ export class Pursuit {
         if (aside.aside && !AimSuccession.door(followed)) { current.resume = aside; }
         return;
       }
-      const passed = !!asked && Undertakings.taken(campaign, asked, [on.next]).has(on.next.id);
+      // One that asking gave them to do is chosen over what was set aside, as one pressed in the notes is (waiting).
+      const passed = !!asked && arisen.includes(on.next) && Undertakings.agreed(campaign, [on.next]).has(on.next.id);
       current.following = { id: on.next.id, chosen: true,
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }

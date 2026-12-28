@@ -284,7 +284,10 @@ export class Undertakings {
   // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
   // heard of.
   static taken(campaign: CampaignView, by: string, arisen: readonly { id: string }[]): Set<string> {
-    if (!arisen.length || !campaign.operator(by)?.topic) { return new Set(); }
+    return arisen.length && campaign.operator(by)?.topic ? this.agreed(campaign, arisen) : new Set();
+  }
+  // The same of a word known to be one (Pursuit.after's asked), once the command is done and its acts are let go of.
+  static agreed(campaign: CampaignView, arisen: readonly { id: string }[]): Set<string> {
     const aims = this.held(campaign).filter(o => arisen.some(a => a.id === o.id));
     const heard = new Set(Processes.heard(campaign, aims, campaign.playerActor ?? '').map(o => o.id));
     return new Set(aims.map(o => o.id).filter(id => !heard.has(id)));
