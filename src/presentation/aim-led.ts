@@ -128,8 +128,11 @@ export class AimLed {
   // under the look).
   static stands(c: AimCase): Said {
     const tried = AimAgain.spent(c.campaign, c.here);
-    return !tried ? this.nothing(c) : AimMeanwhile.barred(c, AimAnswer.stands(c.acts,
-      TriedAgain.said(c.campaign, tried), { stop: { held: false, tried } }));
+    if (!tried) { return this.nothing(c); }
+    // Another aim meanwhile; with none, whatever else is here, and a way never taken.
+    const told = AimAnswer.stands(c.acts, TriedAgain.said(c.campaign, tried), { stop: { held: false, tried } });
+    const other = AimMeanwhile.barred(c, told);
+    return other === told ? AimMeanwhile.until(c, told) : other;
   }
   private static nothing(c: AimCase): Said {
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
