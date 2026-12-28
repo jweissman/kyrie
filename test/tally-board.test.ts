@@ -10,6 +10,9 @@ import { TownTally } from '../src/world/town-tally';
 // measure of the world, had by a fee or a vouching and risen by the deeds it records; and a delver is called on, a
 // duty left a shirking the board holds against them until it is paid off.
 const work = '^Ask Finnan what work there is$', matter = '?^Ask Finnan how things are';
+// Been below once: the Company takes nobody alone who has not (DR-510), and is not asked about before.
+const below = 'Initially Set oak_deepest(party) to 1.';
+const asks = (t: Awaited<ReturnType<typeof T.start>>) => T.labels(t).filter(label => label.startsWith('Ask Finnan about'));
 describe('the tally-board', () => {
   // "Below the drowned cistern is under the cisterns, the old hands say" (the second outings, 27 December, OR-12510).
   it('says what is below a level by where it is, where that is all it is called', () => {
@@ -78,8 +81,8 @@ describe('the tally-board', () => {
     const jobs = TownTally.jobs(T.town(T.quiet));
     // Not asked for before the keeper has said what the matter is (OR-423); then the first job, and the Company.
     expect(T.labels(t)).not.toContain('Ask Finnan what work there is');
-    await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
-    expect(T.holds(t, 't__oak_taken', 't__oak_job1')).toBe(true);
+    await t.play(matter, work);
+    expect([T.holds(t, 't__oak_taken', 't__oak_job1'), asks(t)]).toEqual([true, []]);
     // Asked again with the job in hand, the keeper names the standing bounty: never nothing.
     await t.play(work);
     expect(T.told(t)).toMatch(
@@ -108,6 +111,7 @@ describe('the tally-board', () => {
       expect(T.n(t, 'quantity', 'party', 'gold')).toBe(coin + job.pay);
       // What to do next, between one job paid and the next taken: an aim toward the keeper.
       expect(T.aims(t)).toContain('Ask Finnan what work is chalked on the board.');
+      if (k === 1) { expect(asks(t).length).toBe(1); await t.play('^Ask Finnan about', '^Pay Finnan 10 coin to join'); }
     }
     expect(T.n(t, 'deedsFor', 'party', 't__oak_co')).toBe(3);
     // Three deeds recorded and the first level reached: a delver, chalked at the board, and the work a level down.
@@ -132,12 +136,12 @@ describe('the tally-board', () => {
     expect(T.holds(t, 't__oak_co_shirked', 'party')).toBe(false);
   });
   it('lets the shrine-keeper speak for one she is warm to, for nothing', async () => {
-    const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.']);
+    const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.', below]);
     await t.play(matter, work, '^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
     expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_room')]).toEqual([1, true]);
   });
   it('makes rank a world fact: a fee or a vouching, a bed of one\'s own, and a rise on three deeds', async () => {
-    const t = await T.start();
+    const t = await T.start(undefined, 30, [below]);
     await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
     expect(T.rank(t)).toBe(1);
     expect(T.holds(t, 'keepsRoom', 'party', 't__oak_room')).toBe(true);
