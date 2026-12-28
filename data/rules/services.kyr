@@ -270,10 +270,11 @@ Module world_services "Lodging, goods and camping" {
     says "'No,' says {?g}. 'None here, and none near that I have heard of.'" {
     Set askedVainly(?c, ?w) to day(clock).
   }
-  // The close-mouthed keep a known answer back from a company that has not won them, and are won three ways, once:
-  // by a coin, by the need plainly told, or by a hard word (DR-524). Won, they answer that company from then on. A
-  // word that misses ends it with them; the answer is still anybody else's to give.
+  // The close-mouthed keep a known answer back from a company that has not won them (DR-524). The need plainly told
+  // wins it, or misses and leaves only the purse; a coin wins it surely; a hard word wins it or shuts them for good.
+  // Won, they answer that company from then on. The answer is always anybody else's to give.
   Relation keepsBack(group, group, want) private. Relation wonOver(group, group) private.
+  Relation deafTo(group, group) private.
   Query hasAnswer(g: group, w: want) means provides(?h, w) and neighbourOf(?h, g).
   Query withholds(g: group, c: group, w: want) means hasAnswer(g, w) and closeMouthed(g) and not wonOver(g, c).
   Rule after_kept heard near ?g when inquiring(?c, ?g, ?w) and withholds(?g, ?c, ?w)
@@ -281,6 +282,17 @@ Module world_services "Lodging, goods and camping" {
     Assert keepsBack(?g, ?c, ?w).
   }
   Rule after_answered when inquiring(?c, ?g, ?w) { Retract inquiring(?c, ?g, ?w). }
+  Action plead_need(actor: group, informant: group, wanted: want, site: place) "Tell {informant} the need plainly" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted)
+      and not deafTo(informant, actor).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+    On failure { Assert deafTo(informant, actor). }
+    Otherwise "'Not my trouble,' says {informant}.".
+  }
   Action coin_down(actor: group, informant: group, wanted: want, site: place) "Put a coin down for {informant}" {
     Speaker informant.
     Time 1 minute.
@@ -290,24 +302,15 @@ Module world_services "Lodging, goods and camping" {
       Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
       Assert inquiring(actor, informant, wanted). }
   }
-  Action plead_need(actor: group, informant: group, wanted: want, site: place) "Tell {informant} the need plainly" {
-    Speaker informant.
-    Time 1 minute.
-    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted).
-    Resolve check(actor, persuasion, dc_fair).
-    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
-      Assert inquiring(actor, informant, wanted). }
-    On failure { Retract keepsBack(informant, actor, wanted). }
-    Otherwise "'Not my trouble,' says {informant}.".
-  }
   Action press_for(actor: group, informant: group, wanted: want, site: place) "Press {informant} for it" {
     Speaker informant.
     Time 1 minute.
-    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted).
+    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted)
+      and not deafTo(informant, actor).
     Resolve check(actor, intimidation, dc_hard).
     On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
       Assert inquiring(actor, informant, wanted). }
-    On failure { Retract keepsBack(informant, actor, wanted). }
+    On failure { Assert deafTo(informant, actor). Retract keepsBack(informant, actor, wanted). }
     Otherwise "{informant} looks at you, and says nothing.".
   }
   // Where a night in the open costs something (the cold on a pass, after dark), and what: the camp says so before it

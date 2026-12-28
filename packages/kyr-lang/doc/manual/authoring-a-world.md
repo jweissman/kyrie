@@ -490,6 +490,23 @@ what the company knows (`Resolve check(actor, lore, dc_fair)`) as a word that ma
 leads: a wrong answer sends the company to look, and a topic for what it has seen since says so (the shrine-keeper's
 test in data/generation/town/woods.kyrt).
 
+A trial is a question met by doing: a `Riddle` whose answers are tried, each by a faculty of its own. Each way is a
+row of the talk with its odds and "one try". The trial is met once: solved where a check is made, answered wrong
+where it is not. `Again` gives another try on new grounds. Write three ways at most; with the leave they fill the page
+(test/small/trial.test.ts).
+
+```text
+  Riddle anvil with smith "Ask the smith for the loan of his cart" when true until knows(actor, cart_lent) {
+    Asks "'Shift that anvil off the block,' says Wat Coll, 'and the cart is yours for the day.'" teaches trial_set.
+    Answer anvil_lift "Lift it" by check(actor, brawn, dc_fair) "It comes up, and he whistles." otherwise "It stays.".
+    Answer anvil_lever "Rig a bar under it" by check(actor, mending, dc_easy) "It tips, and slides."
+      otherwise "The bar slips.".
+    Again anvil_again "Show him the bar" when wrong(actor) and knows(actor, lever_found) "'That will do it,' he says.".
+    Wrong teaches anvil_heavy.
+    Solved { Assert knows(actor, cart_lent). }
+  }
+```
+
 ### Taught for coin
 
 A lesson that changes what someone can do or notice is an action said to the teacher that `Resolve tutor(pupil,

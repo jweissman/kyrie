@@ -40,7 +40,7 @@ Feature: Checks put in conversation
   Scenario: A person sets the company a trial in a talk, and each way of meeting it is a row
     Wanted: "skill checks posable 'live' in conversation". `Riddle` puts a question with answers and one recall by a
       check; it stands twice in 3,502 topics, and no topic resolves a check. Wanted: `Riddle` widened so that any
-      answer may be met by a check (`Answer lift "Lift it" by check(actor, athletics, dc_fair) "…" else "…"`), each
+      answer may be met by a check (`Answer lift "Lift it" by check(actor, brawn, dc_fair) "…" otherwise "…"`), each
       row saying its faculty and its odds, the trial met once, its end a line of the talk and a fact the world keeps.
       Acceptance: a trial met three ways by three faculties, a spec on each end | the owner, 28 December
       (asks/2026-12-28-talk-forms.md); DR-523
@@ -53,7 +53,7 @@ Feature: Checks put in conversation
       trial written into a town's table, and its photographs, are OR-13325
 
   @OR-13322 @P2 @requirement
-  Scenario: A faculty opens a thing to ask, and the talk says who noticed
+  Scenario: A faculty opens a thing to ask, and the talk names the one who noticed
     Wanted: "able to gate possible questions/interactions entirely". `noticed by` opens 74 things seen and no thing
       asked. Wanted: a topic `noticed by insight` (or by a craft, a tongue, a calling), offered only to a company
       with one who has it, with a line said of whoever noticed ("Wenna has seen that ledger hand before") the first

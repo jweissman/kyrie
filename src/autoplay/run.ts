@@ -171,7 +171,7 @@ export class AutoplayRun {
       .map(o => o.command!);
     // The talk itself is what its row does (Doable), not a command made of its id: the one command, never its letters
     // (a row's does spread as a list had led "t", "a", "l", "k" … ahead of the walk out, OR-172).
-    // A talk already open, with more than one thing to say in it, is a row that opens: what it is led for is done.
+    // A talk already open, with more than one thing to say in it, is a row that opens: the act it is led for is done.
     return [...acts.flatMap(a => a.choice.endsWith('#talk')
       ? [...a.for ? [a.for] : [], ...a.command?.startsWith('ask(') ? [a.command] : [], ...this.talked(glance!, screen, a)]
       : a.command ? [this.charted(s, a.command)] : []), ...added]

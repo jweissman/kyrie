@@ -39,7 +39,7 @@ export interface RiddleSpec {
 //     Asks "'Tell me what is cut on them.'" teaches rite_asks.
 //     Answer rite_sun "Say a sun, rising" "'A sun? Go up and look.'".
 //     Answer rite_door "Say a door, drawn shut" rightly "'Then you've seen it.'".
-//     Answer rite_lift "Lift the slab off it" by check(actor, athletics, dc_hard) "It comes up." otherwise "It stays.".
+//     Answer rite_lift "Lift the slab off it" by check(actor, brawn, dc_hard) "It comes up." otherwise "It stays.".
 //     Recall rite_recall "Think back" by check(actor, lore, dc_fair) "You say so." otherwise "It won't come.".
 //     Again rite_again "Tell her a shut door is cut there" when wrong(actor) and been(actor, stones) "'So it is.'".
 //     Wrong teaches rite_look.
