@@ -1848,3 +1848,60 @@ Feature: Rows, lenses and the frame
     Status: closed (28 Dec, cold15-1229): "Things and time ›" (PlaceQuestion.pager), as the turn from the four has been
       since OR-11202
     When: M22-beta, Game
+
+  @OR-13288 @P2 @requirement
+  Scenario: The page's tokens have one home and its words one scale
+    Wanted: two sheets define the tokens (foundations.css read first, menu.css eighteenth, the first reading three of
+      the second's) and three define a type scale (--type-*, --t-*, --fs-*); the lookbook shows the one the rows are
+      not set by | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: every token of the page is defined in foundations.css, the type roles one list
+      under one prefix, the lookbook's type section read from the sheet; the core contact sheets at 1280 and 390 equal
+      before and after, pixel for pixel; the foundations' idle tokens (test/design-constraints.test.ts) at none
+    How: move menu.css's :root and folio.css's four sizes; an old name an alias for a week, then gone
+    When: M22-beta, Instruments
+
+  @OR-13289 @P3 @requirement
+  Scenario: A word is set by its role, never by hand
+    Wanted: 57 declarations set a word by a role token and 608 by hand; the ten core pages draw 59 text styles in 26
+      sizes, the one small label in twelve, a name in five | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the words set by hand (test/design-constraints.test.ts) under 150; the small
+      label one style at 12 px or more; a place's name and a person's each one style by frame, shown in the lookbook
+    How: a sheet at a time after OR-13288, the label first, then names, a row's aside, a note; each lowers the count in
+      its own commit and is looked at on a contact sheet
+    When: M22-beta, Instruments
+
+  @OR-13290 @P2 @requirement
+  Scenario: A row's ground is its surface's, the same on every page of that surface
+    Wanted: the one row has one face, height and corner on every page, and six grounds: an opaque slab over a place's
+      painting (rest.css), a faint one in a fight, none in a conversation, a ring on the sheet, each set by a rule that
+      names its page; a fight's rows are the faintest things on its page | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: three surfaces (over a painting, on glass, on paper) each bind the row's and the
+      panel's ground once; no rule of a page's sheet sets a row's ground; the lookbook shows the row on each surface; a
+      fight's rows measure the contrast a place's do
+    How: the frame sets the surface on its slot; row.css reads --row-ground; the rules at rest.css:660, row.css:137 to
+      146 and stage.css:165 go
+    When: M22-beta, Game
+
+  @OR-13291 @P3 @requirement
+  Scenario: Ink and shade come in named steps, and a token is named for its role
+    Wanted: 478 colours are written out in the sheets, 263 of them distinct: the page's ivory at 37 alphas, black at
+      14; a token named for its hue serves a role (--ivory is a dark brown on the books' paper) | the review of the
+      foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the colours written out (test/design-constraints.test.ts) under 150; a ladder
+      of named steps for ivory and for black; the inks read by role names that the books' paper binds
+    How: after OR-13288; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
+    When: M22-beta, Instruments
+
+  @OR-13292 @P3 @requirement
+  Scenario: A sheet wins by its layer, and the page turns at five named widths
+    Wanted: 385 rules begin with a bare :root to outweigh an earlier sheet, 129 double a class and 18 declarations
+      are !important; the media queries turn at 26 widths, five pairs of them a pixel apart (at 600 px wide some
+      sheets hold the page for a phone and some do not) | the review of the foundations, 28 December
+      (doc/reviews/2026-12-28-ui-foundations.md)
+    Status: open (28 Dec): acceptance: the sheets in cascade layers (foundations, components, pages, themes, scale),
+      under 50 lifts left; five widths, each written one way, and a spec that refuses another
+      (test/design-constraints.test.ts: the widths at five)
+    How: a sheet moved whole into its layer at a time, its lifts dropped in the same commit; the widths after
+    When: M22-gamma, Instruments
