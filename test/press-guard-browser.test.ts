@@ -49,7 +49,9 @@ class Sent {
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own screen', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
-  const talk = ':is([data-act$="#talk"], [data-act^="talk_to("])', leave = '[data-act$="#leave"]';
+  // Gamel, who stays: whoever may be hired is first on the page now, and the talk with one who joins ends with it
+  // (OR-12987).
+  const talk = ':is([data-act="howe__clerk#talk"], [data-act^="talk_to(howe__clerk"])', leave = '[data-act$="#leave"]';
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-press-'));
     await SiteBuild.site(site);
@@ -95,7 +97,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     // The row, not the likeness the four draw for the same talk (a portrait, which has no ground of its own: the
     // first of the selector had been it since likenesses joined the four, and was read lit beside the rows' tint).
     expect(await page.evaluate(() => document.documentElement.dataset.still)).toBe('');
-    const row = `.choice-row${talk}`;
+    // Any row the place leads with: whoever was just spoken to need not be one.
+    const row = '.choice-row[data-act]';
     expect(await page.locator(row).count()).toBeGreaterThan(0);
     const cdp = await context.newCDPSession(page), { root } = await cdp.send('DOM.getDocument');
     const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: row });
