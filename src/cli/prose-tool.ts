@@ -20,15 +20,17 @@ export class ProseTool {
   static lines(m: Module): string[] {
     const endings = new Set(m.entities.filter(e => e.type === 'ending').map(e => e.id));
     const rules = (m.rules ?? []).filter(r => this.own(r.id) && r.say);
-    const closes = (id: string) => endings.has(id) || Endings.besidesOf(id, endings);
     return [
       ...this.part('What is seen', (m.observations ?? []).filter(o => this.own(o.id)).map(o => [o.id, o.text])),
-      ...this.part('What rules say', rules.filter(r => !closes(r.id)).map(r => [r.id, r.say!])),
+      ...this.part('What rules say', rules.filter(r => !this.closes(r.id, endings)).map(r => [r.id, r.say!])),
       ...this.part('What is said in talk', m.actions.filter(a => this.own(a.id) && a.speaker && a.report)
         .map(a => [`${a.id} (${a.name})`, a.report!])),
       ...this.part('What an act tells', m.actions.filter(a => this.own(a.id) && !a.speaker && a.report)
         .map(a => [`${a.id} (${a.name})`, a.report!])),
-      ...this.part('Endings', rules.filter(r => closes(r.id)).map(r => [r.id, r.say!]))];
+      ...this.part('Endings', rules.filter(r => this.closes(r.id, endings)).map(r => [r.id, r.say!]))];
+  }
+  private static closes(id: string, endings: ReadonlySet<string>): boolean {
+    return endings.has(id) || Endings.besidesOf(id, endings);
   }
   // Of the campaign's own modules: not the shared rules, nor the canon every world holds.
   private static own(id: string): boolean { return id.includes('__') && !id.startsWith('canon__'); }

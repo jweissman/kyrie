@@ -35,8 +35,8 @@ export class Grammars {
       + 'Rule <id> when <condition> once says "…" { … }' },
     { before: /^\s*Observe\b.*\bwhen\b/, from: /^(?:as|by|noticed|against)\b/, say: 'what a line is, and how it '
       + 'is perceived, stand before its condition: Observe <id> at <place> as sign when <condition> "…".' },
-    { before: /\bSpend\s+$/, from: /^\d+\s+gold\b/, say: 'gold is a measure of whoever has it: '
-      + 'Decrease quantity(actor, gold) by 15. (in a scene, `(pay 15 gold)`, or `(pay Gerrold Bedlow 15 gold)`)' },
+    { before: /\bSpend\s+$/, from: /^\d+\s+gold\b/, say: 'gold is a measure of whoever has it: Decrease '
+      + 'quantity(actor, gold) by 15. (in a scene, `(pay 15 gold)`, or `(pay Nell 15 gold)`)' },
   ];
   private static hint(text: string, at: number): string {
     const line = text.slice(text.lastIndexOf('\n', at - 1) + 1, at), rest = text.slice(at);
