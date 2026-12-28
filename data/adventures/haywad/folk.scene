@@ -221,11 +221,15 @@ SITUATION rake
 > [id rake] [if you are at throat] [unless raked] Rake through what the baleen has caught
 *In eleven years the Dowager has strained the sky: kite-strings, a goose, a woman's shoe, a bishop's hat, three barometers, a washing-line with the washing still on it. In the third curtain, wrapped in waxed cloth, is a letter, and in the fifth a brass sky-compass, scratched on the lid.*
 (time 4) (raked) (+1 hw_letter) (+1 hw_compass)
-> [id draw_iron] [if you are at wound] [if iron is lodged] [if you hold crowbar] Work the crowbar under the iron and draw it
+> [id draw_iron] [if you are at wound] [if iron is lodged] [if you hold crowbar] [unless ledbetter is at wound] Work the crowbar under the iron and draw it
 *You take the weight on the bar and ease it, a finger at a time, and the Dowager's whole flank shudders round you, and the iron comes.*
 (check brawn fair) (time 6) (iron is drawn) (+1 hw_iron)
 OTHERWISE:
 *The bar slips. The wall clenches round the iron, and a long tremor goes down the Dowager and out of her tail. You will have to wait for her to calm.*
+// With the man who threw it there to say how slowly, no throw is asked (OR-13206).
+> [id draw_iron_two] [if you are at wound] [if iron is lodged] [if you hold crowbar] [if ledbetter is at wound] Work the crowbar under the iron and draw it
+*You take the weight on the bar and ease it, a finger at a time, and the Dowager's whole flank shudders round you, and the iron comes.*
+(time 6) (iron is drawn) (+1 hw_iron)
 ---
 SCENE seat-reflection with isbister
 > [id seat_reflection] [once] [if isbTold] Ask Father Isbister what the Dowager teaches a king
