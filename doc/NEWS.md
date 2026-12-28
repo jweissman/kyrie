@@ -445,6 +445,8 @@ unchanged: would a player willingly make a fifth expedition?
 
 ## Next to land
 
+- **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
+  one by road; the opening held to a count of presses (DR-510).
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).

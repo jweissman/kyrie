@@ -3245,6 +3245,70 @@ Source: asks/2026-12-28-arch-review-nine-steps.md, asks/2026-12-28-arch-review-a
 DR-408, DR-506. Capability: VI-platform/layers.feature, III-simulation/witnesses.feature. Rows: OR-11005, OR-13176,
 OR-13177.
 
+### DR-510 · A life begins in a village, and the opening is held to a count of presses · 2026-12-28 · active
+
+The owner: "What if what we have now as the "First Town" is really a _second_ town somewhere in the hex, and the first
+place you land is much simpler -- a tiny farming village"; "keep the top-level set of actions pretty spare"; "10 clicks
+to a recruitment, 20 clicks to a dungeon, 30 clicks to combat, 50 clicks to a major reward/incentive to keep exploring,
+70 clicks to carrying-capacity limits".
+
+What was found the same day:
+
+- **The first town had been asked for as "almost absurdly small"** (25 November, DR-032) and was built so. It has since
+  grown to 24 to 26 people in about 20 places, one encounter, hire and story at a time, because nothing counted them.
+- **The lit row is inside the budget, a reader is not.** Of the 17 blind lives, the 11 that went down did so at their
+  35th command at the middle, and the 12 that fought at their 57th.
+
+What is ruled:
+
+- **A life begins in a village:** six places, eight people living there at most, two at most on a page, three things
+  each to talk of (who would come along, what is worth going to see, what is bought and sold). A trader at the gate
+  buys whatever was found.
+- **The way down is under the church.** Its crypt opens into the deep that lies under the woods, whose stair among the
+  stones stays as a second way in.
+- **The basic callings,** warrior, cleric, thief and mage, are each there as three different people, who keep hours and
+  are found in different places at different times. Every other calling is for hire in the town.
+- **Today's first town is the second,** the nearest settlement by road, and keeps everything that made it full.
+- **The five counts are a budget,** read each night for whoever takes the lit row and for a reader who looks about, and
+  kept as ratchets. So are the village's places, people and topics: one more fails the check.
+- **What a world draws** is the village's dress, people, hours, crypt and prize; never how many places or topics.
+- **No opening is made a corridor.** The fixed openings stay the perks and origins they are.
+
+Trade-off: about 230 specs name places of the first town, and each is moved, re-pointed or deleted as its place goes.
+What the origins and stories lead to in the first town has to be found again in one or the other. The big town's own
+page waits until the village's is right.
+
+Source: asks/2026-12-28-a-village-first.md. Design: architecture/mission-22/beta/village.md. Amends: DR-032, DR-487
+(which had one of each calling in the first town), DR-508 (OR-13284 is the village's page first). Adds to: DR-039,
+DR-267. Capability: II-world/expedition-economy.feature. Rows: OR-13288, OR-13289, OR-13290, OR-13291, OR-13292,
+OR-13293, OR-13294, OR-13295.
+
+### DR-511 · Gear that earns, the company drawn close, anyone won over, cycles by terrain, and more that is possible than is offered · 2026-12-28 · active
+
+"Much more should be _possible_ and modelable", of six things the owner asked to have looked into, in no order.
+
+What was found the same day:
+
+- **The company already stands together** in a fight, backstage and over a sheet, shoulders overlapping (DR-487). The
+  panel beside play still gives each a row of their own (OR-12534).
+- **Charm Person is an act of a fight alone,** which turns a foe for as long as it lasts. Nothing in talk reads it, and
+  nobody without a hire written for them can be asked along.
+- **A ruling may already make somebody willing** ("you can recruit …"); what they are worth once they come, and how
+  far a ruling reaches beside that, has been tried by nobody.
+- **Fishing is one written scene** by the water, once; a hook and a net are for sale, and do nothing there.
+
+The lead's calls, which can be taken back:
+
+- **None goes before the opening** (DR-510). The panel's company is the one small enough for beta. The others are
+  gamma's, each begun by a look at what is there, and the fishing pole is the first slice of gear that earns.
+- **Possible is not offered.** An act that helps nobody is legal, has its consequence, and is found by typing it, by
+  the lens of the thing it is done to, or by a ruling. It takes no row of a page and no gold (DR-267, DR-369).
+- **What rulings reach for is counted,** and what is reached for often becomes an act of the engine's. That is how the
+  possible grows, and the tests of a ruling's power are the list it grows from.
+
+Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
+OR-13301.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
