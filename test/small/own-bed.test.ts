@@ -4,10 +4,10 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 import type { Tiny } from '../support/tiny';
 
-// One's own bed is a row of the room it is in, at any hour, whatever else the room holds (OR-11312: the owner on 25
-// December, "even how to sleep in your own loft"): in the loft bought outright, and in the one the first town's
-// Company has for its own (data/generation/town/room.kyrt). There the keeper had said "The loft is up the ladder"
-// of a ladder shut to them, and their bed had stood among the rows of the taproom under it.
+// One's own bed is a row of the room it is in, at any hour but those just after waking in it, whatever else it holds
+// (OR-11312: the owner on 25 December, "even how to sleep in your own loft"): in the loft bought outright, and in the
+// one the first town's Company has for its own (data/generation/town/room.kyrt). There the keeper had said "The loft is
+// up the ladder" of a ladder shut to them, and their bed had stood among the rows of the taproom under it.
 const rows = (t: Tiny): string[] => {
   const place = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame,
     { kind: 'place' }).place!;
@@ -39,5 +39,7 @@ describe('one\'s own bed', () => {
     expect(rows(t)).toContain(bed);
     await t.play(bed);
     expect(T.told(t)).toContain('You sleep in your own bed');
+    // Just woken in it, the company is not led back to it (test/page-follower: thirteen nights one after another).
+    expect(rows(t)).not.toContain(bed);
   });
 });
