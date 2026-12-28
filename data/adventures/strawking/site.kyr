@@ -309,7 +309,7 @@ Module strawking "The Straw King of Nanthaver" {
   Objective wall_rail when reignOn() and lowriTold(party) and anwenTold(party) until sistersSpoke(party) toward bridge "Wait on the rail of the beck bridge a while. Both widows have been told.".
   // The race.
   Objective race_ask when reignOn() and knows(party, knot_race) until knows(party, veseys_barred) toward amos by lane "Ask Amos Harrowgate why nobody stands near him.".
-  Objective race_pond when reignOn() and knows(party, veseys_barred) until wrenTrusts(party) toward wren by pond "Find the Vesey girl at the mill pond. It is outside the bounds that Amos Harrowgate has set.".
+  Objective race_pond after race_ask when reignOn() and knows(party, veseys_barred) until wrenTrusts(party) toward wren by pond "Find the Vesey girl at the mill pond. It is outside the bounds that Amos Harrowgate has set.".
   Objective race_dare when reignOn() and wrenTrusts(party) and knows(party, col_drowned) until knows(party, wren_dared) toward wren by pond "Ask Wren Vesey about the day Col drowned.".
   Objective race_told when reignOn() and knows(party, wren_dared) until knows(party, amos_knows) toward amos by lane "Ask Amos Harrowgate whether he knows of the dare.".
   Objective race_say when reignOn() and knows(party, wren_dared) and knows(party, amos_knows) until wrenWilling(party) toward wren by pond "Tell Wren Vesey that Amos has always known. She might say it herself, in the barn tonight.".
@@ -320,7 +320,7 @@ Module strawking "The Straw King of Nanthaver" {
   Objective tin_tin when reignOn() and knows(party, ifor_song) until knows(party, ifor_read) toward ifor by forge "Ask Ifor Penrose about the tin on the shelf. Its lid is wired down.".
   Objective tin_dai when reignOn() and knows(party, ifor_read) until daiOpen(party) toward dai by forge "Ask Dai Penrose about the tin on the shelf.".
   Objective tin_read when reignOn() and daiOpen(party) and knows(party, ifor_read) until daiYielded(party) toward dai by forge "Have Ifor read his father the last letter.".
-  Objective race_chair when sayingOn() and heardOut(party) and sayChair() until amosSpoke(party) toward amos "Hear what Amos Harrowgate would say to the tinker. He has never said it.".
+  Objective race_chair after race_barn when sayingOn() and heardOut(party) and sayChair() until amosSpoke(party) toward amos "Hear what Amos Harrowgate would say to the tinker. He has never said it.".
   // Marged's own, which nobody has tied: whoever knows of the drowning may ask whose joke it was.
   Objective bean_tinker when reignOn() and knows(party, custom_known) and knows(party, col_drowned) until knows(party, tinker_decree) toward marged "Ask Marged Hesp what the King had said that day.".
   // The dusk.
