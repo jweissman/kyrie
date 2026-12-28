@@ -57,8 +57,8 @@ describe('a bed and a place to rest', () => {
     expect(rows(t)[0]).toBe('To the hostel');
     expect(led(t, 'To the hostel, for a bed and supper')?.note).toBe('for the night');
     await t.play('To the hostel');
-    expect(rows(t)).toContain('Talk to Samwise');
-    expect(led(t, 'Talk to Samwise about a bed and supper')?.note).toContain('for the night: take a pallet');
+    expect(rows(t)[0]).toBe('Take a pallet');
+    expect(led(t, 'Take a pallet · 1 coin')?.note).toBe('until morning · supper with it');
     await t.play('^Take a pallet');
     expect(gold(t)).toBe(29);
     expect(t.screen.expedition.daylight).not.toBe('night');
