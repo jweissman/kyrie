@@ -1,3 +1,6 @@
+import { Fighting } from '../src/rules/fighting';
+import { Targeting } from '../src/rules/targeting';
+import { Creation } from '../src/rules/creation';
 import { CombatModel } from '../src/ui/combat-model';
 import { HarmAhead } from '../src/harm-ahead';
 import { Reckoned } from '../src/reckoned';
@@ -275,5 +278,80 @@ describe('high arcane spells', () => {
     }
     expect(lookup('obscuring_mist').effects[0]).toMatchObject({ status: 'misted' });
     expect(Effects.status('misted').modifiers.concealment).toBe(20);
+  });
+});
+
+describe('spellbook effects in combat', () => {
+  it('offers each spell in its school or domain at the printed tier', () => {
+    for (const [id, level] of [['aid', 2], ['false_life', 2], ['charm', 1], ['charm_monster', 4],
+      ['dominate_person', 5], ['daze_monster', 2], ['fear_cone', 4], ['silence_divine', 2]] as const) {
+      const spell = lookup(id).spell!;
+      expect(Creation.spellbook(spell.tradition, level, spell.domain ?? spell.school)).toContain(id);
+    }
+  });
+  it('spends temporary hit points first and keeps Aid’s courage after the hit', () => {
+    for (const [id, status, sides, rounds] of [['aid', 'aided', 8, 170], ['false_life', 'borrowed_life', 10, 10200]] as const) {
+      const mage = adept([id]), friend = { ...foe('friend'), team: 'fighters' as const };
+      const { cast, context } = trial(mage, [friend, foe()]);
+      const target = id === 'aid' ? friend : mage, hp = target.hp;
+      const attack = () => Fighting.toHit(Effects.combatant(target));
+      const before = attack(), fear = Effects.saveModifier(target, 'fear');
+      cast(id, target.id);
+      const held = target.statuses.find(s => s.id === status)!;
+      expect(held.remaining).toBe(rounds);
+      expect(held.tempHp!).toBeGreaterThan(10);
+      expect(held.tempHp!).toBeLessThanOrEqual(10 + sides);
+      Effects.hp(target, held.tempHp! + 2, { ...context, actor: foe() });
+      expect(target.hp).toBe(hp - 2);
+      expect(held.tempHp).toBe(0);
+      if (id === 'aid') {
+        expect(attack()).toBe(before + 1);
+        expect(Effects.saveModifier(target, 'fear')).toBe(fear + 1);
+      }
+    }
+  });
+  it('turns a charmed foe against its side and gives command only for domination', () => {
+    for (const id of ['charm', 'charm_monster', 'dominate_person']) {
+      const mage = adept([id]), other = foe('other');
+      const victim = id === 'charm_monster' ? content.creature('wolf', 'foe', 'goblins', 1) : foe();
+      const { cast, context } = trial(mage, [victim, other], 'echo');
+      cast(id, victim.id);
+      const dominates = id === 'dominate_person';
+      expect(victim.statuses).toContainEqual(expect.objectContaining({ id: dominates ? 'dominated' : 'charmed',
+        remaining: (id === 'charm' ? 600 : 14400) * mage.level }));
+      expect(Targeting.candidates('enemy', victim, context.fighters).map(f => f.id)).toEqual(['other']);
+      expect(FightOptions.control(victim)).toBe(dominates);
+      expect(FightOptions.control({ ...victim, team: 'fighters' })).toBe(false);
+      Effects.apply({ kind: 'remove', target: 'enemy', status: dominates ? 'dominated' : 'charmed' }, victim, 0, context);
+      expect(FightOptions.control(victim)).toBe(false);
+      expect(Targeting.candidates('enemy', victim, context.fighters).map(f => f.id)).toEqual(['mage']);
+    }
+  });
+  it('dazes a six-die creature for one round and refuses seven before spending a slot', () => {
+    const mage = adept(['daze_monster']), six = { ...foe(), level: 6 }, seven = { ...foe('seven'), level: 7 };
+    const { cast } = trial(mage, [six, seven], 'echo');
+    expect(() => cast('daze_monster', seven.id)).toThrow('No eligible');
+    expect(mage.slots![1]).toBe(2);
+    cast('daze_monster', six.id);
+    expect(six.statuses).toContainEqual(expect.objectContaining({ id: 'dazed', remaining: 1 }));
+    expect(Effects.modifiers(six).noActions).toBe(true);
+    expect(mage.slots![1]).toBe(1);
+  });
+  it('catches friends in Fear and divine Silence and spares the rear', () => {
+    for (const id of ['fear_cone', 'silence_divine']) {
+      const ally = { ...foe('friend'), team: 'fighters' as const }, rear = { ...foe('rear'), classId: 'mage' };
+      const victim = foe(), { cast, context } = trial(adept([id]), [ally, victim, rear]);
+      const before = Effects.modifiers(victim).toHit ?? 0;
+      cast(id, 'foe');
+      expect(context.events.flatMap(e => e.type === 'save' ? [e.target] : [])).toEqual(['friend', 'foe']);
+      expect(rear.statuses).toHaveLength(0);
+      if (id === 'fear_cone') {
+        expect(Effects.modifiers(victim).toHit).toBe(before - 2);
+        expect(victim.statuses.find(s => s.id === 'fear')?.remaining).toBe(17);
+      } else {
+        expect(Effects.modifiers(victim).noSpellcasting).toBe(true);
+        expect(victim.statuses.find(s => s.id === 'silence')?.remaining).toBe(170);
+      }
+    }
   });
 });

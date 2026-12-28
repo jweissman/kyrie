@@ -3347,6 +3347,11 @@ Source: asks/2026-12-28-fast-healing.md. Adds to: DR-513. Capability: II-world/c
 Rebase the SRD worktree onto current main between batches and verify the combined changes.
 Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-514.
 
+### DR-516 · Review the SRD work against play · 2026-12-28 · active
+
+Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
+Source: asks/2026-12-28-srd-review.md. Adds to: DR-514. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+
 ## Done
 
 Met and closed; kept as one line each for the record.

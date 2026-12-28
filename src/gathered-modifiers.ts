@@ -100,6 +100,10 @@ export class GatheredModifiers {
     }
     const list: Modifiers[] = [...wards, ...CatalogPort.domain.passives(fighter.traits, at).modifiers,
       fighter.equipment?.modifiers ?? {}, ...KindDefenses.fractions(fighter)];
+    // Poison immunity also stops the wound's ability damage and delayed dose.
+    if (FighterBody.of(fighter)?.defenses?.some(d => d.kind === 'immunity' && d.to.includes('poison'))) {
+      list.push({ immune: ['poison'] });
+    }
     // Keep darkness on the encounter. A spell can grant sight or be dispelled between two blows.
     const dark = ids.indexOf('in_the_dark');
     if (dark >= 0 && list.some(m => m.darkvision)) { list.splice(dark, 1); }

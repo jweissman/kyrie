@@ -398,7 +398,7 @@ export class Battle {
   }
   private depart(f: Fighter) {
     for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {
-      this.fighters.splice(this.fighters.indexOf(g), 1);
+      if (!ShakingOff.depart(g, this.context())) { continue; }
       if (!g.summoner) { this.departed.push(g); }
     }
   }

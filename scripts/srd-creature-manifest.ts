@@ -83,6 +83,29 @@ export class SrdCreatureManifest {
 
   private static count(es: Entry[], test: (e: Entry) => boolean): number { return es.filter(test).length; }
 
+  // Rank exact forms by sampled groups. Several forms may map to one source record.
+  static placementReview(es: Entry[]) {
+    const { a1, dens } = this.encounters;
+    return es.flatMap(e => {
+      const alternatives = e.mapped.filter(m => !m.seen && m.structural && m.resolution).map(m => m.id);
+      if (!alternatives.length || e.mapped.some(m => m.seen && m.resolution)) { return []; }
+      return e.mapped.filter(m => m.seen).map(m => ({ source: e.id, form: m.id, alternatives,
+        openings: a1.filter(g => g.kinds.includes(m.id)).length, dens: dens[m.id] ?? 0 }));
+    }).sort((a, b) => (b.openings + b.dens) - (a.openings + a.dens) || a.form.localeCompare(b.form));
+  }
+
+  private static placementTable(es: Entry[]): string[] {
+    const rows = this.placementReview(es);
+    const records = new Set(rows.map(r => r.source)).size;
+    return ['## Placement review', '',
+      `${records} source records lack a resolution pass on a sampled form but have an unsampled form`,
+      'that passes both structure and resolution. Compare danger and counterplay before changing a group.',
+      'Counts belong to individual forms. A mixed group can appear on several lines.', '',
+      '| Source | Sampled form | Opening groups | Den groups | Forms to compare |',
+      '|---|---|---:|---:|---|',
+      ...rows.map(r => `| ${r.source} | ${r.form} | ${r.openings} | ${r.dens} | ${r.alternatives.join(', ')} |`), ''];
+  }
+
   static report(es: Entry[]): string {
     const grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const demand = new Map<string, { all: number; unmapped: number; placed: number }>();
@@ -109,7 +132,7 @@ export class SrdCreatureManifest {
       `${placed.length} records have a mapped counterpart met in a1 or the kept generated dens; `
         + `${resolved} pass resolution on a body actually met. Of those, ${proven} have a named play proof.`,
       `${called} records appear in direct spell summon pools. Pools can overlap sightings and depend on habitat.`,
-      '', '## Evidence by local form', '',
+      '', ...this.placementTable(es), '## Evidence by local form', '',
       '| Form | SRD id | Sampled | Summon spells | Structure | Resolution | Identity |',
       '|---|---|---|---|---|---|---|',
       ...es.flatMap(e => e.mapped.map(m => `| ${m.id} | ${e.id} | ${m.seen ? 'yes' : '—'} | `

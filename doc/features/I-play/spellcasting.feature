@@ -1398,3 +1398,8 @@ Feature: Spellcasting
     Wanted: The fights are too easy, and an at-will heal (Love's Kindle, 1d3+10, under Wait → Tend) makes hit points meaningless; warned dangers (wolves "will not wait") do nothing when walked past (R, S)
     Status: open · progress (19 Nov, audit): the at-will heal mended (src/rules/tended.ts, small/tended). Open: a six-hour rest or an hour at a healer gives back every spell (mission-21/rules/recovery.md's two proposed rules, for the lead to rule); warned dangers walked past doing nothing is OP-04's · 26 Dec (triage): "too easy" is OR-7545's, measured there; warned dangers walked past are OP-04's; the at-will heal is mended. What is left is a ruling: what six hours' rest, or an hour at a healer, gives back of a day's spells.
     When: M21, rules
+
+  Scenario: Domination changes command and charm changes allegiance
+    Spec: test/arcane-corrections.test.ts
+    In: spellbook effects in combat
+    Test: turns a charmed foe against its side and gives command only for domination
