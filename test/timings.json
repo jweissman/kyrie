@@ -1697,6 +1697,7 @@
     "test/small/hireling-calling.test.ts": 945,
     "test/small/hireling-viable.test.ts": 2425,
     "test/small/hit-dice-met.test.ts": 811,
+    "test/small/home-round-a-snare.test.ts": 1700,
     "test/small/hooks-first-step.test.ts": 7,
     "test/small/host-talk.test.ts": 2024,
     "test/small/host-transitions.test.ts": 2182,
