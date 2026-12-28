@@ -65,7 +65,7 @@ describe('a snare in a generated country', () => {
     const light = PlayerView.choices(c).find(x => /^Light/.test(x.choice.name))!;
     await Played.leg(s, light.choice.id);
     expect(c.world.test(ModuleWriter.call('knows', 'party', 'region__w5_snare_known'))).toBe(true);
-    expect(PlayerView.choices(c).some(x => /^Say the quieting words over it/.test(x.choice.name))).toBe(true);
+    expect(PlayerView.choices(c).some(x => /^Talk the humming thing quiet/.test(x.choice.name))).toBe(true);
   }, 120000);
   // Looked at closely by a company that can take none of its answers, it says what would (PD-01: a calling with no
   // answer had been told nothing of who or what would help).
