@@ -48,6 +48,8 @@ export interface Acquainted {
   // whether it is a journey the company can set out on whole.
   where(who: string): string | undefined; met(who: string): boolean;
   way(to: string): { by?: string; journey: boolean };
+  // Of several places, the one it would come to first.
+  nearest(places: ReadonlySet<string>): string | undefined;
   // Whether the undertaking's own way goes on from here in the open, and not by that place.
   away(by: string): boolean;
   // What the undertaking's next step is about, where it goes on from this place and not back the way the company came.
@@ -187,8 +189,8 @@ export class Recourses {
   // Whoever would go along, if the company knows of anybody: of those who could join it and whom it can pay (OR-2430: a
   // commoner mage outmatched in the barrow had been led to Lambert at the stair, willing at a fee she had not got), the
   // first it knows where to find, never where they are unseen (OR-881). Whoever stands here first, then whoever it has
-  // met, then one it was only told of: on kite's market-place, Ide Godsell beside her, a cleric had been sent to the
-  // inn for one a rumour had named (OR-11544).
+  // met, then one it was only told of, the nearest of each first: on kite's market-place, Ide Godsell beside her, a
+  // cleric had been sent to the inn for one a rumour had named (OR-11544).
   static hand(from: From, known: Acquainted): Hand | undefined {
     return this.led(from, this.sought(from, known).first, known);
   }
@@ -213,7 +215,13 @@ export class Recourses {
       const at = known.met(who) ? known.where(who) : undefined;
       return at ? [{ who, at, hire: Companions.hire(from.world, who) }] : [];
     }).toSorted((a, b) => a.hire - b.hire);
-    return { first: ranked.flat()[0], dear: more[0] };
+    return { first: this.nearest(ranked.find(some => some.length) ?? [], known), dear: more[0] };
+  }
+  // Of those met, or of those told of, the one the company comes to first (OR-12901): at the cisterns' doorway a cleric
+  // was told to ask a man in the town, and led to him, where one a step behind her would come for the same coin.
+  private static nearest(some: Hand[], known: Acquainted): Hand | undefined {
+    const places = new Set(some.map(h => h.at)), at = places.size > 1 ? known.nearest(places) : undefined;
+    return some.find(h => h.at === at) ?? some[0];
   }
   // The gold goes back to whoever would go from any way off, where the undertaking's step is on to a fight beyond one
   // alone and away from them: in the pit, his hour's work there paid, a ranger was led down to the den, the one at the

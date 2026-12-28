@@ -123,4 +123,33 @@ describe('a journey led', () => {
     expect(t.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(4);
     expect(LedAgain.of(t.campaign).mark).toBe(mark);
   });
+  // The page of the Maing road, an hour out: a journey to the town and one to the hut by it, the aim's own, and the
+  // gold had gone to the town (OR-12903).
+  it('goes to the aim\'s own place, and not to the town that place is in', async () => {
+    const t = await Tiny.start(`
+      Place fen "Fenholt" is settlement.
+      Place green "the green" is room within fen outdoors.
+      Place moss "the moss" is room within fen outdoors.
+      Place hut "the turf hut" is room within fen indoors.
+      Place road "the old road" is room outdoors.
+      Place bend "the bend" is room outdoors.
+      Passage edge "the edge" is path between road and green taking 60 minutes.
+      Passage planks "the planks" is path between green and moss taking 10 minutes.
+      Passage door "the hut door" is door between moss and hut.
+      Passage verge "the verge" is path between bend and road taking 60 minutes.
+      Entity lamp: fact "There is a lamp in the turf hut.".
+      Initially Assert established(lamp). Initially Assert leadsTo(lamp, hut). Initially Assert knows(party, lamp).
+      Relation asked(group).
+      Objective call when not asked(party) toward hut "Call at {hut}.".
+      Company party "You" of 1 at green.
+      Goal false.`, { horizon: ['inhabitants'] });
+    for (const step of ['planks,t__moss', 'planks,t__green', 'edge,t__road',
+      'verge,t__bend']) {
+      await t.perform(`go(t__${step})`);
+    }
+    t.follow('call');
+    const listed = [...t.screen.destinations ?? [], ...t.screen.around ?? []].map(d => d.name);
+    expect(listed).toEqual(expect.arrayContaining(['Fenholt', 'the turf hut']));
+    expect(t.gold.map(a => a.label)).toEqual(['Set out for the turf hut']);
+  });
 });

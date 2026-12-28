@@ -89,6 +89,23 @@ describe('a fight beyond one alone, and nobody to be had for it', () => {
     for (const step of ['track,t__ford', 'lane,t__green']) { await t.perform(`go(t__${step})`); read.push(page(t)); }
     expect(read).toEqual([[['Out to the ford'], help], [['Enter Holm'], help], [['Talk to Hob'], help]]);
   }, 60000);
+  // Of two who would go, both met, whoever the company would come to first (OR-12901): at the door of the cisterns a
+  // cleric had been sent back to a man in the town for his coin less, past one a step behind her.
+  it('leads to the nearer of two who would go, wherever the company stands', async () => {
+    const t = await start(row(5).replace('path between green and mouth taking', 'path between green and ford taking')
+      .replace('Passage way_in', `Place ford "the ford" is room outdoors.
+  Person una "Una" at ford { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns she. }
+  Initially Assert willing(una, party). Initially Set hire(una) to 6.
+  Passage track "the track" is path between ford and mouth.
+  Passage way_in`)), read: unknown[] = [];
+    t.journey.coin(12);
+    for (const step of ['lane,t__ford', 'track,t__mouth', 'track,t__ford', 'lane,t__green', 'mill_door,t__mill']) {
+      await t.perform(`go(t__${step})`); read.push(page(t)[1]);
+    }
+    const help = (who: string) => `Your aim's fight is beyond you alone: ask ${who}, to go with you.`;
+    const una = help('Una, at the ford'), hob = help('Hob, at the green');
+    expect(read).toEqual([una, una, una, hob, hob]);
+  }, 60000);
   // As it is of a fight they would likely win: led to, though they could fall in it.
   it('leads on to one that is not beyond them', async () => {
     const t = await start(row(12, grist).replace('Species troll. Level 6.', 'Species goblin. Level 1.'));

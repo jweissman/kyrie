@@ -24,15 +24,31 @@ export class RecruitSaid {
   // What they know and can do: "Knows lore, woodcraft. Can shoot, call animal companion."
   static knows(r: Recruit): string | undefined {
     const skills = r.sheet.skills.filter(s => !s.means).map(s => s.name.toLowerCase());
-    return [skills.length ? `Knows ${skills.join(', ')}.` : '', r.techniques.length
-      ? `Can ${r.techniques.map(t => t.name.toLowerCase()).join(', ')}.` : ''].filter(Boolean).join(' ') || undefined;
+    return [skills.length ? `Knows ${skills.join(', ')}.` : '', this.can(r)].filter(Boolean).join(' ') || undefined;
+  }
+  // A spell as it is said in a line: "summon monster II".
+  private static spell(name: string): string {
+    return name.toLowerCase().replace(/ [ivx]+$/, n => n.toUpperCase());
+  }
+  // What they can do, by name: what is no spell; then their spells, the greatest first and four at most, and how many
+  // more there are ("Can defend. Casts mage armor, summon monster I and 26 lesser spells."). A mage for hire had been
+  // said in one breath to be able to do thirty things, light and mending among them (OR-12902).
+  private static can(r: Recruit): string {
+    const arts = r.techniques.filter(t => t.spell === undefined).map(t => t.name.toLowerCase());
+    const spells = r.techniques.filter(t => t.spell !== undefined).toSorted((a, b) => b.spell! - a.spell!);
+    const top = spells[0]?.spell ?? 0, great = top ? spells.filter(s => s.spell === top) : spells;
+    const named = great.slice(0, 4).map(s => this.spell(s.name)), more = spells.length - named.length;
+    const lesser = top > 0 && great.length === named.length;
+    const cast = [...named, ...more ? [`${more} ${lesser ? 'lesser spells' : 'more'}`] : []];
+    return [arts.length ? `Can ${arts.join(', ')}.` : '', cast.length ? `Casts ${Words.listed(cast)}.` : '']
+      .filter(Boolean).join(' ');
   }
   // "Carlin would join the company: a human ranger of level 1, asking 6 coin. Can shoot, call animal companion. Carlin
   // walks toward the noise, but he pays his debts a little late."
   static line(name: string, r: Recruit, coin: number): string {
-    const can = r.techniques.length ? ` Can ${r.techniques.map(t => t.name.toLowerCase()).join(', ')}.` : '';
+    const can = this.can(r);
     // By their name alone, as the page's talk heads them ("Wenna", not "Wenna, a girl with a bow").
     const like = r.sheet.persona ? ` ${r.sheet.persona.like}` : '';
-    return `${name.split(', ')[0]} would join the company: ${this.summary(r, coin)}.${can}${like}`;
+    return `${name.split(', ')[0]} would join the company: ${this.summary(r, coin)}.${can && ` ${can}`}${like}`;
   }
 }

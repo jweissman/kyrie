@@ -47,6 +47,9 @@ export class Acquaintance implements Acquainted {
     const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
     return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };
   }
+  nearest(places: ReadonlySet<string>): string | undefined {
+    return KnownWays.way(this.campaign, this.here, id => places.has(id), { able: true })?.legs.at(-1)?.to;
+  }
   // In the open alone: once within, the aim goes on. Led up from the undercroft for one at the landing, a warrior had
   // not come to the vault a room off. Nor where something else holds the aim there, which the page says (AimMeanwhile).
   away(by: string): boolean {

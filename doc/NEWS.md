@@ -324,6 +324,9 @@ unchanged: would a player willingly make a fifth expedition?
   every country some carter hung as the boy with the pipe. Every child of the countries we count now has a child's
   painting, and nobody grown has one (OR-12900). A new life is asked its people nowhere while the sitters are all human
   (OR-12854, DR-487).
+- **Whoever would go with you is the nearest one who would.** Told that a fight is beyond you alone, you are sent to
+  the helper a step away, not to one in the next town. A caster for hire is said in a line, by their greatest spells.
+  The gold goes straight to where your aim is, not to the town beside it (OR-12901 to OR-12903).
 
 ## Next to land
 

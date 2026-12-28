@@ -105,7 +105,8 @@ export interface Development { left: number; options: DevelopmentOption[] }
 // Someone who would join the company, as they would come to it: what they are, what they ask, and their sheet.
 export interface Recruit {
   line: string; level: number; hp: number; maxHp: number; hire: number; sheet: CharacterSheet;
-  techniques: { name: string; text: string }[];
+  // spell: its level, where it is one.
+  techniques: { name: string; text: string; spell?: number }[];
 }
 
 export class CharacterSheets {
@@ -179,7 +180,8 @@ export class CharacterSheets {
     const techniques = [...c.base.abilities ?? [], ...Roles.grants(c.role)]
       .map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
       .map(a => ({ name: a.name, text: MechanicsText.full(a, { ...Object.fromEntries(CreatureSchema.attributes
-        .map(q => [q, c.base[q]])), level: c.base.level, bonusSpellDC: 0 }) }));
+        .map(q => [q, c.base[q]])), level: c.base.level, bonusSpellDC: 0 }),
+      ...a.spell ? { spell: a.spell.level } : {} }));
     return { recruit: { line: this.kind(campaign.catalog, c), level: c.base.level, hp: c.state.hp,
       maxHp: c.base.maxHp, hire, sheet: persona ? { ...sheet, persona } : sheet, techniques } };
   }
