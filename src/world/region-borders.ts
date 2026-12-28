@@ -215,6 +215,6 @@ export class RegionBorders {
     return [...afters.flatMap(a => this.kyr('back', { topic: a.topic, who, title: q(been), id, when: a.when,
       says: q(`${a.told} ${this.bed}`.replaceAll('{keeper}', `{${who}}`)), notice, place })),
     ...home ? this.kyr('home', { id, sid, who, place, aim: q(`${been}, and how it went.`),
-      untold: afters.map(a => ` and not done(${a.topic})`).join('') }) : []];
+      told: afters.map(a => `done(${a.topic})`).join(' or ') }) : []];
   }
 }

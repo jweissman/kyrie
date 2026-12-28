@@ -63,7 +63,7 @@ describe('an aim that waits for a day its story counts', () => {
   }, 30000);
   // The spring tide is no day to wait for where a gate is to be mended before it.
   it('is not said to wait where something to be done would end it too', async () => {
-    const t = await start(`Entity plank: thing "a plank".
+    const t = await start(`Kind timber "a plank" is gear. Item plank "the plank" is timber at lane.
       Action mend(actor: group, site: place) "Mend the gate" {
         Requires able(actor) and at(actor, site) and carries(actor, plank).
         On success { Assert mended(city). } }`, 'and not mended(city)');
