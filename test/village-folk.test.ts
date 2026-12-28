@@ -23,10 +23,12 @@ class Met {
   coin(): number { return this.world.number(call('quantity', 'party', 'gold')); }
   // Stood where they are, the way there no part of what is read here.
   to(place: string): void {
-    (this.s.campaign as unknown as { commit(w: unknown): void }).commit(this.world.apply([
-      { kind: 'retract', call: call('at', 'party', this.world.one('at', 'party')!) },
-      { kind: 'assert', call: call('at', 'party', `${t}_${place}`) }]));
+    this.commit([{ kind: 'retract', call: call('at', 'party', this.world.one('at', 'party')!) },
+      { kind: 'assert', call: call('at', 'party', `${t}_${place}`) }]);
     this.r.said('look');
+  }
+  commit(effects: Parameters<typeof this.world.apply>[0]): void {
+    (this.s.campaign as unknown as { commit(w: unknown): void }).commit(this.world.apply(effects));
   }
   async act(id: string): Promise<Said> {
     const said = await this.r.ask(JSON.stringify({ act: id }));
@@ -45,6 +47,11 @@ class Met {
   }
   hire(who: string): number { return this.world.number(call('hire', who)); }
   willing(who: string): boolean { return this.world.test(call('willing', who, 'party')); }
+  // What somebody here can be asked: each question of their own, and the news of the country round as one.
+  asks(who: string): string[] {
+    const theirs = this.s.campaign.offered().filter(o => o.speaker === who && (o.topic || o.schema === 'ask'));
+    return [...new Set(theirs.map(o => o.topic ? o.name : 'news'))];
+  }
   static rows(s: Said) { return [...s.offer.primary, ...s.offer.rest]; }
   static told(s: Said): string { return s.scene.lines.join(' '); }
 }
@@ -53,16 +60,15 @@ const life = (seed: string) => lives.get(seed) ?? lives.set(seed, Met.life(seed)
 const where: Record<string, string> = { green: 'on the green', smithy: 'at the smithy', shop: 'at the gate',
   shrine: 'in the church', wood_edge: 'at the wood’s edge' };
 describe('the people of the village a life begins in', () => {
-  it('who keep a place have three things at most to be asked, and say where one of each calling is', async () => {
+  it('who keep a place are asked who would come along, for news and to trade, and say where one of each calling is', async () => {
     const m = await life('talirawe'), about = m.about(), keepers = { shop: 'merchant', smithy: 'smith', taproom: 'innkeeper',
       shrine: 'priest' };
     expect(new Set(about.map(x => x.at)).size).toBe(4);
     for (const [place, who] of Object.entries(keepers)) {
       m.to(place);
-      const talk = Met.rows(await m.talk(`${t}_${who}`)).filter(x => !/^(Take your leave|Leave it there)/.test(x.label));
-      const asks = talk.filter(x => /who would come along$/.test(x.label));
-      expect([who, talk.length <= 3, asks.length]).toEqual([who, true, 1]);
-      const said = Met.told(await m.act(asks[0]!.id));
+      const row = Met.rows(await m.talk(`${t}_${who}`)).find(x => /who would come along$/.test(x.label))!;
+      expect([who, m.asks(`${t}_${who}`).filter(x => x !== 'news')]).toEqual([who, [`Ask ${m.name(`${t}_${who}`)} who would come along`]]);
+      const said = Met.told(await m.act(row.id));
       for (const x of about) {
         expect([who, x.id, said.includes(`${m.name(x.id)}, ${where[x.at.slice(t.length + 1)]}.`)]).toEqual([who, x.id, true]);
       }
@@ -80,6 +86,21 @@ describe('the people of the village a life begins in', () => {
     const { id, at } = today.at(-1)!, coin = m.coin();
     await m.s.command({ key: `recruit(party,${id},${at})` });
     expect([m.world.test(call('travelsWith', id, 'party')), coin - m.coin()]).toEqual([true, m.hire(id)]);
+  }, 60000);
+  it('who keep a place are asked what else they know by a company with no room, which has nobody to ask after', async () => {
+    const m = await life('s0'), about = m.about().filter(x => x.at), full = () => m.world.test(call('companyFull', 'party'));
+    m.commit([{ kind: 'assert', call: call('knows', 'party', `${t}_wood_seen`) }, ...about.flatMap(x => [
+      { kind: 'assert' as const, call: call('willing', x.id, 'party') },
+      { kind: 'set' as const, call: call('hire', x.id), value: { kind: 'number' as const, value: 0 } }])]);
+    m.to('taproom');
+    const more = () => m.asks(`${t}_innkeeper`).filter(x => x !== 'news').map(x => /who would come along$/.test(x));
+    expect(more()).toEqual([true]);
+    for (const { id, at } of about) {
+      m.to(at.slice(t.length + 1));
+      if (!full()) { await m.s.command({ key: `recruit(party,${id},${at})` }); }
+    }
+    m.to('taproom');
+    expect([full(), more().includes(true), more().includes(false)]).toEqual([true, false, true]);
   }, 60000);
   it('who would come along have each a face of their own, of their own calling and sex', async () => {
     const { campaign } = (await life('talirawe')).s, ids = campaign.module.entities.map(e => e.id)
