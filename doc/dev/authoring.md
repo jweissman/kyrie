@@ -337,8 +337,12 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up. A
    core `resolved when` one thing `or` another, each of them some act's doing, is a choice of ends: the page has a row
    for each, and none of them in the aim's gold (OR-11112).
-4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
-   `Objective`.
+4. **`## Aims`**: `id: what the company is told; when <words>; until <words>; toward <whom, or a place or thing>`. Each
+   lowers to an `Objective`. For someone not yet found, say by where they are gone in after (`toward Mara Venn by the
+   square`). The page finds the way to an act by what the act is asked for, so a story led from its road to its ending is
+   a chain of small aims, each `until` one thing that one act does, and a wait for an hour is an aim of its own (`toward
+   party`). What would spoil the aim goes in its `when … not …`, never in its `until … or …`, where the page would lead
+   to it (OR-13200).
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
    pit to the cellar, 20 minutes, open when <words>`, with a `shut:` line. A thing lists its states and its changes
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the

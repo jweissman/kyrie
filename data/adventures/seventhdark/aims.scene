@@ -1,0 +1,46 @@
+---
+id: seventhdark
+title: The Seventh Dark
+---
+// One night's work at Selve, a thing at a time: the Warden asked, the herald's cutters turned from the meadow while it
+// is still day, the Row walked after nine, its four lights put out, and then the meadow, the moths, and the morning.
+// What a light or a hook would spoil is over once it has been spoiled.
+
+## Glossary
+the night is to come: not glows() and not state(bloom, faded) and not dark_broken()
+the Warden has said: knows(party, eyes_wanted) and knows(party, moths_known)
+the herald has said: knows(party, funeral_known)
+the hooks are off: notlerWaits(party) or cuttersLost(party)
+the hooks are on: not notlerWaits(party) and not cuttersLost(party) and not glows() and not state(bloom, faded) and not dark_broken()
+the oil is known: knows(party, spent_oil_known)
+the lights are found: knows(party, lights_known)
+the Warden is told: wardenTold(party)
+the small lights are out: not state(lantern, lit) and not state(horn_lamp, lit)
+Cressida is with you: cressidaMoved(party)
+the lamps are gone: not state(lamps, blazing)
+the lilies are open: glows() and not lightless(stones)
+the moths have risen: state(bloom, lifted) or state(bloom, faded)
+---
+## Aims
+dark_ask: Ask at the Warden's house about the dark. Selve puts out every lamp tonight, and you have paid for a place.; when been(party, road) and the night is to come; until the Warden has said; toward kitchen
+dark_herald: Ask at the inn who else has come for the dark.; when the Warden has said and the night is to come; until the herald has said; toward taproom
+dark_oil: Ask Nan Brisley what oil the lilies give. The herald's cutters come for it at midnight.; when the Warden has said and the herald has said and the hooks are on and not dimmed(); until the oil is known; toward nan_door
+dark_leave: Ask Ilsabet if the herald may glean. The oil can be pressed from spent lilies, after the moths have gone.; when the Warden has said and the herald has said and the hooks are on and the oil is known; until gleaningOpen(party); toward ilsabet
+dark_hooks: Tell the herald he may glean at dawn.; when the Warden has said and the herald has said and the hooks are on and the oil is known and gleaningOpen(party); until notlerWaits(party); toward notler
+dark_astray: Have Mattock Ibbotson lead the cutters astray, when they come to the stile.; when the Warden has said and the herald has said and the hooks are on and not the oil is known and dimmed(); until cuttersLost(party); toward stile
+dark_nine: Wait for nine, when Selve puts its lamps out.; when the Warden has said and the hooks are off and the night is to come; until dimmed(); toward party
+dark_walk: Walk the Row, and see what is still lit. The Warden cannot, and one lamp would turn the moths.; when the Warden has said and the hooks are off and the night is to come and dimmed(); until the lights are found; toward row
+dark_tell: Tell Ilsabet Quard what still burns.; when the lights are found and the hooks are off and the night is to come; until the Warden is told; toward ilsabet
+dark_lantern: Tell Hester Gaskin of the light in her cellar.; when the Warden is told and the hooks are off and the night is to come; until not state(lantern, lit); toward taproom
+dark_horn: See to the lamp in the Ibbotsons' window.; when the Warden is told and the hooks are off and the night is to come and not state(lantern, lit) and state(horn_lamp, lit) and not knows(party, mother_known); until knows(party, bet_stubborn); toward ib_kitchen
+dark_son: Ask Mattock about his mother's lamp. He sits at the meadow stile.; when the Warden is told and the hooks are off and the night is to come and not state(lantern, lit) and state(horn_lamp, lit) and knows(party, bet_stubborn); until knows(party, mother_known); toward stile
+dark_bet: Have Bet Ibbotson put her lamp out. Her son cannot see it.; when the Warden is told and the hooks are off and the night is to come and not state(lantern, lit) and knows(party, mother_known); until not state(horn_lamp, lit); toward ib_kitchen
+dark_glass: See to Cressida Fender's lamps, that cannot go out.; when the Warden is told and the hooks are off and the small lights are out and the night is to come; until Cressida is with you; toward cressida
+dark_sink: Sink the lamps in the Selve Water.; when the Warden is told and the hooks are off and the small lights are out and Cressida is with you and state(lamps, blazing) and the night is to come; until state(lamps, drowned); toward yard
+dark_in: Have Mattock Ibbotson lead you in to the lilies. No lantern shows a thing there tonight.; when the Warden is told and the hooks are off and the small lights are out and the lamps are gone and the night is to come and not been(party, rise); until led(party); toward stile
+dark_sit: Sit in the dark until the lilies open.; when led(party) and the lamps are gone and the small lights are out and the hooks are off and not the moths have risen and not dark_broken(); until the lilies are open; toward party
+dark_rise: Go on up to the Rise, where the lilies stand thickest.; when led(party) and the lamps are gone and the small lights are out and the hooks are off and the lilies are open and not dark_broken(); until been(party, rise); toward rise
+dark_wait: Wait on the Rise for the moths.; when been(party, rise) and the lamps are gone and the small lights are out and the hooks are off and glows() and not dark_broken(); until the moths have risen; toward party
+dark_shore: Go down to the shore, and tell Ilsabet how the drowned lamps look.; when state(lamps, drowned) and state(bloom, lifted); until described(party); toward shore by reedbed
+dark_glean: Go up to the Rise, and kneel with the herald among the gleaners.; when notlerWaits(party) and the moths have risen and (described(party) or not state(lamps, drowned)) and not dawn(); until gleaned(party); toward rise
+dark_dawn: Stay in Selve until it is light.; when the moths have risen and (gleaned(party) or not notlerWaits(party)) and (described(party) or not state(lamps, drowned)); until dawn(); toward party
