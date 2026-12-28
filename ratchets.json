@@ -229,7 +229,6 @@
   "knowledge-door.[\"src/presentation/prospects.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/prospects.ts\",\"world\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/quarters.ts\",\"facts\"]": {"direction":"min","value":5},
-  "knowledge-door.[\"src/presentation/readings.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/refusal-reading.ts\",\"facts\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/refusal-reading.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/services.ts\",\"facts\"]": {"direction":"min","value":3},
