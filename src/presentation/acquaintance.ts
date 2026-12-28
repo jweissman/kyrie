@@ -20,7 +20,7 @@ import { WayPast } from './way-past';
 export class Acquaintance implements Acquainted {
   constructor(private readonly now: PlayerRevision, private readonly here: string) {}
   beyond(band: string): boolean { return DangerSense.beyond(this.campaign, band); }
-  fells(band: string): boolean { return !!DangerSense.there(this.campaign, band)?.mortal; }
+  fells(band: string): boolean { return DangerSense.fells(this.campaign, band); }
   slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
   where(who: string): string | undefined { return CompanyRecall.where(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
