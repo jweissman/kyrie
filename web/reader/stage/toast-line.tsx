@@ -23,11 +23,11 @@ export class ToastLine {
   static stays(said: string): string {
     return Math.max(5.5, 2 + said.split(/\s+/).length / 3).toFixed(1);
   }
-  // How high the company's likenesses stand at the foot of the painting, where it has any; in a talk, the card of
-  // whoever is spoken with.
+  // How high the company's likenesses stand at the foot of the painting, where it has any. In a talk nothing stands
+  // there but whoever is spoken with (DR-503), and it is said at the page's foot.
   private static above(at: RefObject<HTMLElement | null>) {
     useLayoutEffect(() => {
-      const faces = at.current?.parentElement?.querySelector('.surface .portraits, .talk .speaker');
+      const faces = at.current?.parentElement?.querySelector('.surface .portraits');
       const high = faces ? Math.ceil(faces.getBoundingClientRect().height) + 14 : 0;
       at.current?.style.setProperty('--faces-h', `${high}px`);
     });

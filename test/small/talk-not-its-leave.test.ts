@@ -50,7 +50,7 @@ class Page {
 }
 describe('a talk is never only its leave', () => {
   it('has no row for one of whom everything has been asked, and tells of them as having nothing to say', async () => {
-    const t = await Tiny.start(yard, { pages: true });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     expect(Page.rows(t)).toContain('Talk to Wat');
     await Page.press(t, /^Talk to Wat/);
     expect(Page.talk(t)).toEqual(['Ask about the mill', 'Take your leave']);
@@ -62,7 +62,7 @@ describe('a talk is never only its leave', () => {
     expect(QuietPeople.of(t.screen).has('t__wat')).toBe(true);
   }, 30000);
   it('has their row again once there is something new to ask them', async () => {
-    const t = await Tiny.start(yard, { pages: true });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     await Page.press(t, /^Talk to Wat/);
     await Page.press(t, /^Ask Wat about the mill/);
     await Page.press(t, /^Take your leave/);
@@ -72,7 +72,7 @@ describe('a talk is never only its leave', () => {
     expect(Page.talk(t)[0]).toBe('Ask whose ash it is');
   }, 30000);
   it('hears one who only greets at the place, and opens no talk over the leave alone', async () => {
-    const t = await Tiny.start(yard, { pages: true });
+    const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     // No row of the page reaches her (the owner, 9 November); a runner that greets her all the same is greeted.
     expect(Page.rows(t).filter(r => /Nan/.test(r))).toEqual([]);
     await Page.press(t, /^Talk to Nan/);

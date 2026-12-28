@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkScroll } from '../../web/reader/stage/talk-scroll';
@@ -48,7 +50,8 @@ describe('a talk', () => {
     expect([new Page(200, 500).settled(false, true), new Page(900, 1200).settled(false, true)]).toEqual([0, 240]);
   });
 });
-// OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card".
+// OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card". Since
+// DR-503 it stands where a place's name does on its own page, never on the line between likeness and words.
 describe('whoever is spoken with', () => {
   it('is named on a card of their own, by their name and what they are', () => {
     const app = { menu: { talk: { subject: { portrait: { large: 'x.webp' } } } } } as unknown as ReaderApp;
@@ -56,5 +59,21 @@ describe('whoever is spoken with', () => {
       role: 'Keeper of the store at Mossrest' }));
     expect(card).toBe('<header class="speaker"><div class="said-of"><h1 class="n">Baldrus</h1>'
       + '<p class="r">Keeper of the store at Mossrest</p></div></header>');
+  });
+});
+// DR-503 (the owner, 28 December: "I don't think we should emphasize that borderline; ideally conversation reads as
+// 'just' the scene page with the individual interlocutor sitting presented against the normal scene background"): the
+// stylesheet's own word for it, the pages themselves photographed and measured in test/talk-composed-browser.
+describe('a talk drawn in the place', () => {
+  const css = readFileSync(join(import.meta.dir, '../../web/reader/talk.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = (of: RegExp) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(r => of.test(r[1]!)).map(r => r[2]!);
+  it('has the place over the whole page, and no column of the likeness beside what is said', () => {
+    expect(rules(/^\s*\.sitter\s*$/)[0]).toMatch(/position: absolute; inset: 0/);
+    expect(css).not.toMatch(/grid-template-columns: minmax\(300px/);
+  });
+  it('draws no card or rule on the line between the likeness and what is said', () => {
+    const named = rules(/(^|[\s,])\.speaker\s*$|\.speaker\s*,/);
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.filter(r => /(^|;)\s*(border|outline)[\w-]*\s*:/.test(r))).toEqual([]);
   });
 });

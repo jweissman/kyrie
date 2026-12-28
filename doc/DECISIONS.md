@@ -588,8 +588,22 @@ Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows
 - **Whoever has been asked everything has no row at the place,** and is told of as having nothing to say for now, as one with nothing but goodbye is (DR-500); a question asked once more was no reason to talk to them, and had kept "Talk to Wat" among the four for nearly everyone in a town. Their row comes back with the first new thing that can be said to them. The trade-off: asking again is reached only from a talk that is open, so what somebody said is read again in the Notes or not at all once their talk is spent.
 - **One who only greets is heard at the place:** a talk begun with someone to whom nothing can be said stays where it was, their word told there.
 - **Within a talk the leave still stands alone once the last thing is asked** (DR-332), with the turn to what can be asked again beside it.
+- **One who is still asked a deed in so many words keeps their talk** with what was asked of them before ("Offer the wagoner a hand", OR-8659): it holds more than its leave.
 
 Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13000.
+
+### DR-503 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active
+
+"the interlocutors' name now shows up in a box on the border between the portrait and the conversation area. I don't think we should emphasize that borderline; ideally conversation reads as 'just' the scene page with the individual interlocutor sitting presented against the normal scene background." A cloud builder's calls, looked at in photographs at 1280, 1366 by 650, 820 and 390, each of which can be taken back:
+
+- **The page is the place's own.** Its painting lies over the whole page, a little out of focus; whoever is spoken with stands in it left of what is said, one of the page's own sitters cut out as before (OR-8557), an old painting hung there with its sides and head let go into the place. There is no column for the likeness and no line beside it.
+- **Their name stands where the place's name stands on its own page,** on the same ground at the same corner, in the title's type, clear of their face. It is still out of the reading (the owner, 25 December). The card on the line between likeness and words (OR-11373's choice of three) is withdrawn.
+- **What is said is in the column the place's telling and rows stand in,** on the telling's ground, as tall as what is in it; the place is seen about it.
+- **On an upright screen** the place is behind the likeness in its band, the band's foot goes into the page's ground, and their name is the ground's first line with no rule under it. The scroll's own measures (TalkScroll, Scrolled) are as they were.
+- **A toast in a talk is said at the page's foot,** where it stood over the card. The trade-off: it lies over the figure's coat; what a check came to belongs in what is said (OR-13004), and the toast goes from the talk then.
+- **Not done:** on an upright screen the name is not yet at the place's corner over the band (it would stand over the face at 390, and the band's sign that more was said hangs from the name's line: OR-13005).
+
+Source: asks/2026-12-28-narratology.md. Supersedes in part: DR-422 (the card of OR-11373). Adds to: DR-018, DR-027. Capability: IV-experience/voices.feature, I-play/talk-focus.feature. Rows: OR-13003, OR-13004, OR-13005.
 
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 

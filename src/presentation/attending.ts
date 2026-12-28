@@ -41,8 +41,11 @@ export class Attending {
       // since is talked to for those (Anew). Nor is one of whom everything has been asked already: "Talk to Wat"
       // stood among the four still, and opened on "Wat turns to you." over the leave alone (the owner, 28 December: "No
       // diving into conversations that have only 'take your leave'"; DR-502). Asking again is theirs while their talk
-      // is open; an order to one of the company stands on their sheet (TalkFocus.orders).
-      if (!rest.some(c => this.fresh(c)) && !(s.anew && talk)) {
+      // is open; an order to one of the company stands on their sheet (TalkFocus.orders). A deed they are asked in so
+      // many words is said in their talk too (OR-8659): while it is to be done, the talk that holds it and what was
+      // asked is not only its leave, and stands as it did.
+      const bidden = deeds.some(c => c.spoken && !c.disabled) && rest.some(c => this.asked(c));
+      if (!rest.some(c => this.fresh(c)) && !bidden && !(s.anew && talk)) {
         return { ...s, choices: [...deeds, ...rest.filter(c => !this.asked(c))] };
       }
       const waits = this.all(rest).some(c => c.awaited) ? { note: this.waits } : {};

@@ -33,6 +33,11 @@ describe('the sound of the prose', () => {
     expect(line!.sounded.chimes).toEqual([['stand', 'lands']]);
     expect(SoundCensus.jingles(line!)).toBe(true);
   });
+  it('takes a word said again for no jingle: the beat must begin on another sound', () => {
+    expect(Scansion.of('It stops when you stop.').chimes).toEqual([]);
+    expect(Scansion.of('The land beyond the lands.').chimes).toEqual([]);
+    expect(Scansion.of('Some come out.').chimes).toEqual([['Some', 'come']]);
+  });
   it('finds a sentence all beats and shut syllables leaden, and one with air in it not', () => {
     const [stone] = heard('Stone shelves run round it, bare but for the white rings where jars once stood.');
     const [gods] = heard('And the gods were glad, and they sat by the rivers of the morning and remembered.');

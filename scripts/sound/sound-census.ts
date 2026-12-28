@@ -25,7 +25,7 @@ export class SoundCensus {
   // or more; syllables to the sentence; and, in a hundred sentences, how many are leaden, jingle, or begin a staccato
   // run, with the most any one of the twelve books has.
   static readonly reference = { dense: 0.411, clash: 0.236, heavy: 0.186, hard: 0.183, hiss: 0.14, short: 0.437,
-    dull: 0.624, shut: 0.798, breath: 27.6, leaden: 2.5, jingles: 0.4, staccato: 0.87,
+    dull: 0.624, shut: 0.798, breath: 27.6, leaden: 2.5, jingles: 0.32, staccato: 0.87,
     most: { leaden: 4.7, jingles: 0.7, staccato: 2.2 } };
   static leaden(h: Heard): boolean {
     const s = h.sounded;
