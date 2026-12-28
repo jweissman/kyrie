@@ -85,15 +85,18 @@ export class RegionRecruits {
   private static alone(region: Region, town: Settlement, imports: Record<string, string>,
     { another, calling }: { another?: Looking | undefined; calling?: string | undefined }): string[] {
     const other = calling === this.calling(town, region) ? another : undefined;
-    const a = /^[aeiou]/i.test(town.calling ?? '') ? 'an' : 'a', where = other?.where ?? this.table.where.inn!;
+    const a = /^[aeiou]/i.test(town.calling ?? '') ? 'an' : 'a', where = other?.where ?? Foundings.house(region, town).house;
+    // Where a place keeps no house for travellers, its traveller is on its heart.
+    const housed = Foundings.of(region, region.settlements.indexOf(town)).keeping !== 'none';
     const one = other ? `${other.name}, ${other.called},`
       : town.traveller && town.calling ? `${town.traveller}, ${a} ${town.calling},` : 'a traveller';
     const known = this.lines('alone', { hire: JSON.stringify(Foundings.fill(this.table.hire,
-      { where, town: town.name, one, country: region.name })) });
+      { where: other || housed ? `${where} in ${town.name}` : Foundings.of(region, region.settlements.indexOf(town)).heart,
+        one, country: region.name })) });
     if (!town.traveller) { return known; }
     // Where the keeper stands: the taproom, or the heart of a place that keeps no inn (see SettlementWriter.standing).
     // Both who might be told of are the module's to name, whichever is, so that the manifest is one for whoever comes.
-    const inn = Foundings.of(region, region.settlements.indexOf(town)).keeping !== 'none' ? 'taproom' : 'green';
+    const inn = housed ? 'taproom' : 'green';
     Object.assign(imports, { keeper: `region.${town.id}_innkeeper`, traveller: `region.${town.id}_traveller`,
       inn: `region.${town.id}_${inn}`,
       ...another ? { another: `region.${another.id}`, whereabouts: `region.${another.at}` } : {} });

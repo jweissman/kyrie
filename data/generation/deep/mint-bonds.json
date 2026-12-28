@@ -57,7 +57,7 @@
       "species": "revenant",
       "node": 27,
       "column": "reserve",
-      "trace": "An inn’s bill for a hundred winters lies unpaid by the road. It says that {boss} lodged with {person} in {town}. She left a child as her pledge.",
+      "trace": "A lodger’s bill for a hundred winters lies unpaid by the road. It says that {boss} lodged with {person} in {town}. She left a child as her pledge.",
       "question": "Ask about the unpaid bill",
       "reply": "‘{boss} left a boy with me and never paid. I’ve opened you the bier road, down from the Court. Put her room key under the loose headstone, and her widows must stay till she pays.’",
       "work": "Put the room key under the headstone",

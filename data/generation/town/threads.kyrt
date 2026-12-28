@@ -51,7 +51,7 @@
     On discuss { Assert knows(actor, {t}_th_preacher_fact). Increase heard_threads(party) by 1. }
   }
 --- thread plaque 1
-  Entity {t}_th_plaque: fact "The innkeeper in {town} props a door with a smooth black plaque a shepherd found: columns of marks in no script. A scholar who saw it said they were sums, that they came out true, and that they are far older than the Empire.".
+  Entity {t}_th_plaque: fact "{hostup} in {town} props a door with a smooth black plaque a shepherd found: columns of marks in no script. A scholar who saw it said they were sums, that they came out true, and that they are far older than the Empire.".
   Topic {t}_th_plaque_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the black plaque that props the door" when toldMatter({t}_innkeeper, actor) and not knows(actor, {t}_th_plaque) once {
     Says "'A shepherd swapped it for a night's bed,' says {{t}_innkeeper}. It is smooth and black, cold in summer, marked in columns. 'A scholar said the columns were true sums, older than the road.'".
     On discuss { Assert knows(actor, {t}_th_plaque). Increase heard_threads(party) by 1. }

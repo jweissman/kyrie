@@ -9,7 +9,7 @@ import { Pursuit } from '../src/session/pursuit';
 import { Played } from './support/played';
 
 // Where what the aim waits on is found by searching, the place it is searched for is never idle until it has been: a
-// company that came to the inn's back garden over the boundary stones and wandered off to the shrine unsearched had
+// company that came to the back garden over the boundary stones and wandered off to the shrine unsearched had
 // had nothing lead it back (Gate 1's generated tier, a1's wanderer, 15 November).
 class Offered {
   static of(s: PlaySession) { return Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance!.offer!; }
@@ -26,7 +26,7 @@ describe('the boundary stones', () => {
     const s = await PlaySession.start(w.path, 'a1', w.source);
     const c = s.campaign;
     Pursuit.follow(c, Undertakings.held(c).find(o => /boundary stones/.test(o.text))!.id);
-    for (const to of [/^To the landing/, /^Into the Lucky Phoenix/, /^Out to the inn's back garden/,
+    for (const to of [/^To the landing/, /^Into the Lucky Phoenix/, /^Out to the back garden/,
       /^To the shrine/]) {
       await Offered.take(s, to);
     }
@@ -37,6 +37,6 @@ describe('the boundary stones', () => {
     const g = Narrator.leaf(c, ScreenModel.build(c)).glance!;
     expect(g.following).toContain('travel:quarrel__garden');
     expect(Offered.of(s).primary.filter(o => o.aspects.includes('undertaking')).map(o => o.label))
-      .toEqual([expect.stringMatching(/^(To the inn's back garden|Talk to Eogan)$/)]);
+      .toEqual([expect.stringMatching(/^(To the back garden|Talk to Eogan)$/)]);
   }, 120000);
 });

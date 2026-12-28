@@ -172,7 +172,7 @@ Module arrival "Why the company came" {
   }
 --- warrior door 1 if yard
 >> called a guard
-  Person {id} "{she}" at {at} { Role "a guard, broad as a door, who puts people out of the inn on feast days". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns she. }
+  Person {id} "{she}" at {at} { Role "a guard, broad as a door, who puts people out of {house} on feast days". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns she. }
   Initially Set hire({id}) to 6.
   Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when knowsWhereabouts(actor, {id}) once {
     Says "'There are four feast days a year, and I eat every day,' she says. 'Six coin.'".

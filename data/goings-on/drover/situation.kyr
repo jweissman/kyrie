@@ -8,11 +8,11 @@ Module drover "The drover who did not come home" {
   Entity missing: fact "A drover went out on the road from {green} three days ago and did not come home. His dog did.".
   Initially Assert established(missing). Initially Assert staged(road, missing).
 
-  Person wife "The drover's wife" at taproom { Role "the drover's wife, who cooks at the inn". Pronouns she. Peaceable. }
+  Person wife "The drover's wife" at taproom { Role "the drover's wife, who cooks at {taproom}". Pronouns she. Peaceable. }
   // Someone outside the family who saw him go, and has a thought about what took the oxen: nobody but the family could
   // be asked about the father or the cart, not the wagoner who knows the road nor anyone at the inn (Mission 20's third
   // round, C §6).
-  Person hedger "the hedger" at taproom { Role "a hedger who drinks his supper at the inn". Pronouns he. Peaceable. Manner stoic. }
+  Person hedger "the hedger" at taproom { Role "a hedger who drinks his supper at {taproom}". Pronouns he. Peaceable. Manner stoic. }
   Topic hedger_saw with hedger "Ask the hedger whether he saw the drover go" when not knows(party, found_cart) once {
     Says "'Three nights back, at dusk,' says the hedger. 'Out on {road}, cart up high, the oxen going well. Said he'd be home by full dark.' He turns his cup round. 'He wasn't singing. He always sings on that road.'".
   }
@@ -189,10 +189,10 @@ Module drover "The drover who did not come home" {
   Rule son_goes at green when watch(clock) >= 204 and not told(son) and at(son, green) says "{son} has taken his father's old spear and gone out on the road alone. Nobody stopped him." { Retract at(son, green). Assert gone(son). }
 
   Objective road when knows(party, missing) and not knows(party, found_cart) and not kin(party, wife) toward road "Look along the road for the drover from {green}, who went out on it and did not come home.".
-  Objective tell when knows(party, found_cart) and not told(wife) and not kin(party, wife) toward wife "Tell the drover's wife, at the inn, what you found.".
+  Objective tell when knows(party, found_cart) and not told(wife) and not kin(party, wife) toward wife "Tell the drover's wife, at {taproom}, what you found.".
   // {road} is a place on the road he took (a ford, a bank), not the road itself: he went out by it, not on it (play
   // 10 read "Your father went out on the ford of the Nûrnellë").
   Objective road_kin when kin(party, wife) and not knows(party, found_cart) toward road "Look along {road} for your father, who went out by it with the cart and did not come home.".
-  Objective tell_kin when kin(party, wife) and knows(party, found_cart) and not told(wife) toward wife "Tell your mother, at the inn, what you found.".
+  Objective tell_kin when kin(party, wife) and knows(party, found_cart) and not told(wife) toward wife "Tell your mother, at {taproom}, what you found.".
   Goal told(wife).
 }

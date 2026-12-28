@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { WorldAssembler } from '../src/world/world-assembler';
+import { Foundings } from '../src/world/founding';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
@@ -22,7 +23,7 @@ describe('one who comes alone', () => {
         { origin, party: [{ name: 'Aud', raceId: 'human', classId: 'mage' }] });
       const s = await PlaySession.start(w.path, 'kite', w.source), at = s.campaign.world.one('at', 'party')!;
       const town = w.report.region.settlements.find(t => at.startsWith(`region__${t.id}_`))!;
-      const hire = `At the inn at ${town.name}, ${town.traveller}, `;
+      const hire = `At ${Foundings.house(w.report.region, town).house} in ${town.name}, ${town.traveller}, `;
       expect(ScreenModel.build(s.campaign).knowledge.find(k => k.text.startsWith(hire))?.kind).toBe('known');
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');
       // Told as who, and where they are to be found, for the page to lead by, never in words alone (OR-11544).
@@ -48,7 +49,7 @@ describe('one who comes alone', () => {
       const known = () => ScreenModel.build(j.session.campaign).knowledge.map(k => k.text);
       expect(j.page).not.toMatch(/Clarice|looking for work/);
       expect(known().filter(k => k.includes('looking for work'))).toEqual([expect.stringMatching(
-        /^At the shrine at Streamhold, Clarice \w+, a nun, is looking for work/)]);
+        /^At the shrine in Streamhold, Clarice \w+, a nun, is looking for work/)]);
       await j.step('To the landing at Streamhold');
       expect(await j.step('To Finnan\'s house')).toMatch(/Clarice \w+, at the shrine\. That one is looking for work/);
       await j.step('To the landing at Streamhold');

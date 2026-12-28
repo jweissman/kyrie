@@ -1,4 +1,5 @@
 import text from '../../data/generation/town/ties.kyrt' with { type: 'text' };
+import { Foundings } from './founding';
 import { KyrTemplates } from './kyr-template';
 import { RegionGeography } from './region-geography';
 import { RegionRumours } from './region-rumours';
@@ -21,8 +22,8 @@ export class RegionTies {
     return ReferenceSettlement.others(region).flatMap(s => {
       const near = RegionRumours.nearest(region, s, seats)[0];
       if (!near) { return []; }
-      const values = { t: s.id, town: s.name, site: near.site.id, sitename: near.site.name,
-        where: RegionSites.where(near, region) };
+      const values = { t: s.id, town: s.name, ...Foundings.house(region, s), site: near.site.id,
+        sitename: near.site.name, where: RegionSites.where(near, region) };
       return KyrTemplates.choose(this.template, `${RegionKey.of(region)}:${s.id}:tie`, values)
         .flatMap(x => KyrTemplates.declared(x.lines, values, 'ties'));
     });

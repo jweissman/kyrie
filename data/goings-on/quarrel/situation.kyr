@@ -9,15 +9,15 @@ Module quarrel "The boundary stones" {
   Entity trader: group "The merchant".
   Entity priest: group "The priest".
   Relation restored(group). Relation bought(group). Relation offered(group). Relation asked(group).
-  Entity feud: fact "The innkeeper and the merchant have not spoken since the boundary stones moved.".
+  Entity feud: fact "{keeper} and {trader} have not spoken since the boundary stones moved.".
   Entity priest_knows: fact "{priest} knows where the boundary stones stood, and will not say it to {trader}'s face.".
   Initially Assert established(feud).
 
-  Place garden "the inn's back garden" is room within town.
-  Passage back_door "the back door of the inn" is door between taproom and garden.
+  Place garden "the back garden" is room within town.
+  Passage back_door "the back door" is door between taproom and garden.
   Observe garden_scene at garden when not restored(trader) "Cabbages, a hen-house, a washing line. A row of white stones runs across the bottom of the garden, freshly set, a stride inside the hedge.".
   Observe garden_settled at garden when restored(trader) "The white stones are back in their old holes along the hedge.".
-  Discovery holes "The boundary stones were dug up and set a stride into the inn's garden: their old holes are still there, under the grass by the hedge." {
+  Discovery holes "The boundary stones were dug up and set a stride into the garden: their old holes are still there, under the grass by the hedge." {
     Found by searching garden "Under the grass along the hedge, your heel finds the old holes: square, stone-sided, a stride outside the new row. The stones were moved.".
   }
 
@@ -60,7 +60,7 @@ Module quarrel "The boundary stones" {
 
   // Where the stones are, and once their old holes are found, who must hear of it: the aim had said only that there was
   // a quarrel, and a player who gathered every account of it found nothing to do with them (round 4, E 140–144).
-  Objective stones when knows(party, feud) and not knows(party, holes) and not restored(trader) and not bought(party) toward garden by taproom "Look at the boundary stones in the inn's back garden: the innkeeper and the merchant are at odds over them.".
+  Objective stones when knows(party, feud) and not knows(party, holes) and not restored(trader) and not bought(party) toward garden by taproom "Look at the boundary stones in the back garden: {keeper} and {trader} are at odds over them.".
   Objective stones_holes when knows(party, holes) and not restored(trader) and not bought(party) toward trader "Tell {trader} to their face that the boundary stones were moved: the old holes are under the grass by the hedge.".
   // Once the stones are back, the word of the quarrel is old.
   Rule word_old when restored(trader) and not stale(feud) { Assert stale(feud). }

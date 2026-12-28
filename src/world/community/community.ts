@@ -241,8 +241,8 @@ export class Communities {
   private static animals(s: Settlement, residents: Resident[],
     at: { key: string; draw: Draw; founding: Founding; beasts: Set<string> }): Animal[] {
     const { draw, founding, beasts } = at, out: Animal[] = [], keeping = Foundings.table.keeping[founding.keeping];
-    const words = { inn: s.inn.replace(/^The /, 'the '), keeper: s.innkeeper, name: s.name };
-    const house = Foundings.fill(keeping.house, words), role = Foundings.fill(keeping.dog, words);
+    const { house } = Foundings.housed(s, founding.keeping);
+    const role = Foundings.fill(keeping.dog, { keeper: s.innkeeper, name: s.name });
     const dog = this.animalName('dog', draw, beasts), inn = { id: `${s.id}_inndog`, species: 'dog', name: dog,
       pronoun: draw.chance(0.5) ? 'she' as const : 'he' as const, role, at: `${s.id}_green`,
       seen: this.upper(new Draw(`${at.key}:inn dog`).pick(this.innDogs).replace('{inn}', house).replace('{Dog}', role)) };

@@ -1102,7 +1102,7 @@
         "Dip both hands in the well"
       ],
       "safe": 0,
-      "after": "One by one the little windows above the well go bright. In the empty basin lies the first die. The boy on it has Senn’s ears. She’ll want to see this at the inn.",
+      "after": "One by one the little windows above the well go bright. In the empty basin lies the first die. The boy on it has Senn’s ears. She’ll want to see this.",
       "fight": {
         "species": "lich",
         "count": 2,

@@ -64,6 +64,7 @@ export class RegionGates {
   // every journey beyond the hex was led after it (the owner's playtest of 24 December, OR-9746).
   static leads(region: Region, s: Settlement): string[] {
     const q = JSON.stringify, t = s.id, heart = Foundings.of(region, region.settlements.indexOf(s)).heart;
+    const { house } = Foundings.house(region, s);
     const led = this.led(region, s);
     return led.flatMap((p, i) => {
       const country = Provinces.country(p.country), lead = country.lead!, room = Provinces.room(p.country);
@@ -71,7 +72,7 @@ export class RegionGates {
       const way = Provinces.way(p.country), host = `${t}_wood_${this.host(country)}`, before = this.before(led, i);
       return KyrTemplates.group(TownReturn.template, 'returnlead', { t, id: `${room}_lead`, room, who, beyond: `${room}_beyond`,
         after, hostafter: before ? ` and ${this.reached(before, 'party')}` : '',
-        seen: q(lead.seen.replaceAll('{heart}', heart)), title: q(`Ask {${who}} about ${lead.about}`),
+        seen: q(lead.seen.replaceAll('{heart}', heart).replaceAll('{house}', house).replaceAll('{who}', `{${who}}`)), title: q(`Ask {${who}} about ${lead.about}`),
         standing: SettlementWriter.standing(region, s, lead.ask), about: lead.about,
         says: q(lead.says.replaceAll('{who}', `{${who}}`)), aim: q(this.aim(country, host, p.name)),
         way, host, reached: this.reached(p, 'party'), reachedby: this.reached(p, 'actor'), wayname: q(`the way to ${p.name}`),
