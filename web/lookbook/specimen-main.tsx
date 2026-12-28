@@ -4,7 +4,7 @@ import { useLayoutEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { LookbookRowSet } from './lookbook-app';
 import { EmberLoop } from '../reader/ember-loop';
-import { EmberTrial, type TrialId } from './ember-trial';
+import type { WayId } from '../reader/ember-way';
 import { EmbersInstrument } from './embers-instrument';
 import { Hands } from './hands';
 import { Specimens } from './specimens';
@@ -40,10 +40,10 @@ class SpecimenMain {
   }
   private static quiet(): void { /* drawn once */ }
   // A page's embers given a motion of the lookbook's, after the fire has been seen for a beat (the embers' trial).
-  private static move(motion: TrialId) {
+  private static move(motion: WayId) {
     document.documentElement.dataset.embers = motion;
     const figure = (rows as unknown as LookbookRowSet).making.catalog.signs[0]?.stars ?? [];
-    window.setTimeout(() => EmberTrial.set(EmberLoop.field, new EmberTrial(motion, figure)), EmbersInstrument.beat);
+    window.setTimeout(() => EmberLoop.move(motion, figure), EmbersInstrument.beat);
   }
   static Page({ specimen, variant, outline, children }: { specimen: Specimen; variant?: string; outline: boolean;
     children: ReactNode }) {

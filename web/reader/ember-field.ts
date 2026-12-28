@@ -32,7 +32,7 @@ export interface Ember {
 }
 export type Rgb = readonly [number, number, number];
 // Another motion than the fire's: what the sparks do in a step, given the field (its air, its wind, its sparks). The
-// game sets none, and with none the field is the fire's, as it was; the lookbook tries others (DR-511).
+// fire's with none set; the stars where the engine hints them (DR-512, EmberLoop.move); the lookbook tries others.
 export interface EmberMotion { step(field: EmberField, d: number): void }
 export class EmberField {
   // The hot and the cooled, both pale (no channel more than 40 from another: within grey, ColourCensus.greyless).

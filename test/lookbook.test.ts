@@ -6,7 +6,7 @@ import { FrameCensus } from '../src/cli/frame-census';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
 import { EmbersInstrument } from '../web/lookbook/embers-instrument';
-import { EmberTrial } from '../web/lookbook/ember-trial';
+import { EmberWay } from '../web/reader/ember-way';
 import { Instruments } from '../web/lookbook/instruments';
 import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
@@ -99,7 +99,7 @@ describe('the lookbook', () => {
   it('draws the embers alone, a set for each motion they may be tried in, and the title with each', () => {
     const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet, embers = Specimens.find('embers')!;
     expect(embers.variants!.map(v => v.id)).toEqual(['fire', 'stars', 'sign', 'turning', 'rain', 'meteors']);
-    expect(EmbersInstrument.sets.flatMap(s => s.trial ?? []).sort()).toEqual([...EmberTrial.ids].sort());
+    expect(EmbersInstrument.sets.flatMap(s => s.trial ?? []).sort()).toEqual([...EmberWay.ids].sort());
     for (const { id } of embers.variants!) {
       const html = LookbookSite.drawn(rows, r => embers.draw.mono!(r, { variant: id, told: () => undefined }));
       expect(html).toContain('<div class="curtain" data-backdrop="curtain" aria-hidden="true"><div class="motes"');

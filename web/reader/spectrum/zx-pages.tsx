@@ -32,6 +32,7 @@ export class ZxPages {
       go: PageActs.take(app, row) }));
     return { kind: 'page', id: 'title', title: named.game, ...page.hints.heading === 'name' ? { named: true } : {},
       lines: page.told ? [{ text: page.told, kind: 'told' }] : [], rows, lit: 0, ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
+      ...page.hints.sparks ? { sparks: page.hints.sparks } : {},
       rail: (page.rail ?? []).map(row => ZxPages.mark(app, row)) };
   }
   // A mark of the title's rail (OpeningPages.rail): the engine's row as the console line draws it, by its emblem.
@@ -79,6 +80,7 @@ export class ZxPages {
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
       ...page.id === 'ball' ? { paged: true } : {},
       ...page.hints.backdrop ? { backdrop: page.hints.backdrop } : {},
+      ...page.hints.sparks ? { sparks: page.hints.sparks } : {},
       lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...page.line ? [{ text: page.line }] : []] };
   }

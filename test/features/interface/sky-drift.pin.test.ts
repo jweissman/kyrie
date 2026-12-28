@@ -63,12 +63,24 @@ describe('Interface › The sky floats', () => {
       .flatMap(r => [...r.body.matchAll(/transition: transform (\d+)ms/g)].map(m => Number(m[1])))
       .filter(ms => ms !== SkyDrift.ms);
     expect(quick).toEqual([]);
-    // The sky is the sky (OR-2517): its stars crisp discs by magnitude and colour, no halo, no rays, no glow.
+  });
+  it('draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow', () => {
+    // The sky is the sky (OR-2517): its stars crisp marks by magnitude and colour, no halo and no glow; and drawn as
+    // stars (DR-513): a white-hot point, with fine crisp points about the brighter, the faintest a point alone, their
+    // colour a pale cast (no channel under half way to white).
     const signs = Creation.catalog().signs;
     const html = renderToStaticMarkup(createElement(Observatory.View, { signs, focus: signs[0]!.id, whole: true,
       onFocus: () => undefined, onChoose: () => undefined }));
     expect(html).toContain('class="obs-core"');
-    expect(html).not.toMatch(/radialGradient|obs-halo|obs-rays|filter=/);
+    expect(html).not.toMatch(/radialGradient|linearGradient|obs-halo|obs-rays|filter=|<animate/);
+    const mark = /<g class="obs-star b(\d)"[^>]*style="color:rgb\(([\d,]+)\)"><g class="obs-core">(.*?)<\/g><\/g>/g;
+    const marks = [...html.matchAll(mark)];
+    expect(marks.length).toBe(signs.reduce((n, s) => n + s.stars.length, 0));
+    for (const [, m, ink, drawn] of marks) {
+      expect([m, (drawn!.match(/class="obs-glint"/g) ?? []).length]).toEqual([m, [0, 0, 1, 1, 2][Number(m)]!]);
+      expect(drawn).toContain('class="obs-heart"');
+      expect(Math.min(...ink!.split(',').map(Number))).toBeGreaterThanOrEqual(188);
+    }
   });
   it('drifts the canvas\'s far field and a turn settling by the same time and ease, from wherever they stand', () => {
     const state = { from: 0, to: 0, since: 0, now: 0 };

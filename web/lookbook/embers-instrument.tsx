@@ -3,18 +3,19 @@ import { EmberLoop } from '../reader/ember-loop';
 import { Backdrop } from '../reader/embers';
 import { ZxEmbers } from '../reader/spectrum/zx-embers';
 import { ZxGrids } from '../reader/spectrum/zx-grid';
-import { EmberTrial, type TrialId } from './ember-trial';
+import type { WayId } from '../reader/ember-way';
 import { Instruments } from './instruments';
 import type { LookbookRowSet } from './lookbook-app';
 import type { Specimen, Variant } from './specimen';
 
-interface EmberSet extends Variant { trial?: TrialId }
+interface EmberSet extends Variant { trial?: WayId }
 
 // The embers alone and live (the owner, 28 December: "It would be interesting to explore some motion design with the
 // particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-511): creation's own backdrop
 // (Backdrop's curtain, the game's one field and loop), and nothing of a page over it. Each set is a motion the field
-// may be given (EmberTrial): the fire's is seen first, for a beat, so that the passage into the motion is seen; a
-// press on the dark gives the sparks back to the fire, and another takes them again. The game is given none of them.
+// may be given (EmberWay): the fire's is seen first, for a beat, so that the passage into the motion is seen; a
+// press on the dark gives the sparks back to the fire, and another takes them again. The stars are the game's since
+// DR-512 (New Game's page and the making's, by the engine's hint); the others are tried here alone.
 export class EmbersInstrument {
   // The classes its own markup may carry (test/lookbook): containers of the lookbook's, nothing of a page's.
   static readonly context = ['lookbook-instrument', 'lookbook-stage', 'lookbook-embers', 'zx-app', 'zx'];
@@ -31,9 +32,10 @@ export class EmbersInstrument {
   static readonly specimen: Specimen = { id: 'embers', kind: 'instrument', title: 'The embers', height: 560,
     variants: EmbersInstrument.sets,
     about: 'The title\'s and creation\'s one field of sparks (EmberField, EmberLoop) on the flat dark, in the motions '
-      + 'it may be tried in. The fire\'s is the game\'s: heat rises and cools, near and far, in the wind. The others '
-      + 'are trials of the lookbook\'s (EmberTrial), each the same sparks and the same light with another thing '
-      + 'moving them: thrown out and come to rest as stars; settled into a sign\'s own stars; a sky turning about its '
+      + 'it may be tried in. The fire\'s is the title\'s: heat rises and cools, near and far, in the wind. The '
+      + 'stars are the game\'s too, from New Game on. The rest are trials of the lookbook\'s (EmberWay), each the '
+      + 'same sparks and the same light with another thing moving them: settled into a sign\'s own stars (in the '
+      + 'game the sky\'s instrument calls them to the sign it rests on); a sky turning about its '
       + 'pole; the lift gone and the sparks fallen as rain; stars, and a meteor now and then. No spark is put '
       + 'anywhere while it is seen, and no light is there at once. Press the dark to give the sparks back to the '
       + 'fire, and again to take them.',
@@ -58,8 +60,8 @@ export class EmbersInstrument {
     }, []);
     const moving = taken && tried.trial ? tried.trial : undefined;
     useEffect(() => {
-      EmberTrial.set(field, moving ? new EmberTrial(moving, figure) : undefined);
-      return () => EmberTrial.set(field);
+      EmberLoop.move(moving, figure);
+      return () => EmberLoop.move();
     }, [moving]);
     return <div className="lookbook-instrument" data-instrument="embers" data-set={tried.id} data-motion={moving ?? 'fire'}>
       <button type="button" className="lookbook-stage lookbook-embers" aria-pressed={!!moving} disabled={!tried.trial}

@@ -2,7 +2,7 @@ import type { Dress } from './lookbook-app';
 import type { Specimen } from './specimen';
 import { Frames } from './frames';
 import { Elements } from './elements';
-import { EmberTrial, type TrialId } from './ember-trial';
+import { EmberWay, type WayId } from '../reader/ember-way';
 import { EmbersInstrument } from './embers-instrument';
 import { Instruments } from './instruments';
 
@@ -26,11 +26,11 @@ export class Specimens {
   // The same on the painted page with its menu on the other side (the sides' trial).
   static exchanged(s: Specimen): string { return `${Specimens.href(s, 'mono')}/-/-/exchanged`; }
   // The same on the painted page with its embers given a motion of the lookbook's (the embers' trial, DR-511).
-  static moved(s: Specimen, motion: TrialId): string { return `${Specimens.href(s, 'mono')}/-/-/-/${motion}`; }
+  static moved(s: Specimen, motion: WayId): string { return `${Specimens.href(s, 'mono')}/-/-/-/${motion}`; }
   static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string;
-    exchanged?: true; motion?: TrialId } {
+    exchanged?: true; motion?: WayId } {
     const [id = '', dress = 'mono', variant = '-', outline, hand = '-', sides, moved] = hash.replace(/^#/, '').split('/');
-    const motion = EmberTrial.ids.find(m => m === moved);
+    const motion = EmberWay.ids.find(m => m === moved);
     return { id, dress: dress === 'spec' ? 'spec' : 'mono', ...variant !== '-' ? { variant } : {},
       outline: outline === 'outline', ...hand !== '-' ? { hand } : {}, ...sides === 'exchanged' ? { exchanged: true } : {},
       ...motion ? { motion } : {} };

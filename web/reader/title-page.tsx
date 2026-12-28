@@ -50,7 +50,7 @@ export class TitlePage {
     return <PageFrame.View kind="title" className={`opening title-page beat-${beat}`}
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
       body="title-main" hidden={beat === 'ident'}
-      backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
+      backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined} sparks={asked.hints.sparks}
       background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />}
       // The game's name, and the ways in under it, in words: nothing else (the owner, 27 December: "a very simple layout,
       // it's currently too noisy and chaotic"; OR-12571). How a new game begins asks in its place (BeginMenu), the name
