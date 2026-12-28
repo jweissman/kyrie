@@ -1,4 +1,5 @@
 import type { CampaignView } from '../campaign-view';
+import { SpareFinds, type Find } from '../campaign/spare-finds';
 import { Companions } from './companions';
 
 // A kind of thing, and one who sells it.
@@ -17,6 +18,11 @@ type Known = Ware & Dealing;
 //   learned there; but with no coin at all there is nothing to go for.
 // - Where one of the rest stands beside the company, they are asked, and no other is gone to.
 export class Sellers {
+  // And the other way: all the company found that a buyer takes in one act, with the coin for each (SpareFinds, which
+  // the act itself goes by).
+  static finds(campaign: CampaignView, buyer: string): Find[] {
+    return SpareFinds.of(campaign, campaign.playerActor ?? 'party', buyer);
+  }
   // Of those it knows to keep shop somewhere (known). dear: the cheapest of those that are too dear for it, at the
   // price it knows.
   static of({ world: w, playerActor = 'party' }: Pick<CampaignView, 'world' | 'playerActor'>, wares: readonly Ware[],
