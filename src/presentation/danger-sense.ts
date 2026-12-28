@@ -110,7 +110,7 @@ export class DangerSense {
   // dungeon had played up to 192 fights a band to settle every word of a forecast it says nowhere, only to lead no
   // one into it). Always read of the fights in their order, never of a whole reckoning made before it, so that it is
   // the same whatever was reckoned first. It is the whole reckoning's answer (test/small/forecast-asks) but where the
-  // first few fights put past doubt what the later ones undo: none of the 355 bands of fourteen lives.
+  // first few fights put past doubt what the later ones undo: none of 462 bands of four worlds (OR-13130).
   // coming: as it falls on whoever comes in to it, held to an assault's bar, as the row of a way in is (assault).
   static asks(campaign: CampaignView, group: string, coming = false): boolean {
     const met = this.setup(campaign, group), set = met && coming ? this.joins(campaign, group, met) ?? met : met;

@@ -21,6 +21,8 @@ export class ReckonSample {
   static readonly sure = 0.9;
   static readonly lines = [0.25, this.likely, this.sure];
   static readonly z = 1.6449;
+  // The bound a yes taken early is held to (asks): 99 in 100, one-sided.
+  static readonly strict = 2.3263;
   static settled(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean {
     const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
@@ -41,16 +43,23 @@ export class ReckonSample {
     return this.bound(won, n, 1) < line ? true : this.bound(won, n, -1) >= line ? false : undefined;
   }
   // Whether a fight asks before it is begun: it could be lost (the odds under the line) or end the one who plays (they
-  // fall in one in ten or more), by as few fights as settle it: yes at the first of the two that the bounds put past
-  // doubt, no once both are; undefined until then, and at the most by what the fights played say, as the whole
-  // reckoning's words do. Where a reckoning is settled (settled), this is settled too, at its count or before.
+  // fall in one in ten or more), by as few fights as settle it: yes at the first of the two that is past doubt, no once
+  // both are; undefined until then. Where a reckoning is settled (settled), this is settled too, at its count or
+  // before, and by what the fights played say, as the whole reckoning's words are.
+  // A yes is one look's word against every fight still to come, and it is looked for after every six: at 95 in 100 two
+  // falls in the first six had settled one fight in ten, and three bands of the barrow and its halls, where she falls
+  // 18, 19 and 11 times in 192, asked in 182 readings of 513 of one walk (OR-13130). So a yes is held to 99 in 100
+  // (strict), at every look. Over 462 fights of four worlds it had parted from the whole reckoning three times, and
+  // now never, for a fifth more fights (31 a band for 25; the whole plays 88); a floor of so many fights before a yes
+  // costs more and errs oftener, for most of the fights that ask are plain in six.
   static asks(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean | undefined {
-    const n = played.length, fell = played.filter(t => t.lead).length, lost = this.side(played, line);
-    if (lost || this.bound(fell, n, -1) >= mortality) { return true; }
-    if (lost === false && this.bound(fell, n, 1) < mortality) { return false; }
-    return n < this.most ? undefined
-      : played.filter(t => t.won).length < line * n || this.mortal(played, mortality);
+    const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
+    if (n >= this.most || this.settled(played, line, mortality)) {
+      return won < line * n || this.mortal(played, mortality);
+    }
+    if (this.bound(won, n, 1, this.strict) < line || this.bound(fell, n, -1, this.strict) >= mortality) { return true; }
+    return this.side(played, line) === false && this.bound(fell, n, 1) < mortality ? false : undefined;
   }
   // Whether the one who plays fell in one fight in ten or more of those played (or the bar given: an assault's).
   static mortal(played: readonly { lead: boolean }[], mortality = this.mortality): boolean {
@@ -71,10 +80,10 @@ export class ReckonSample {
   static worst(took: readonly number[]): number {
     return [...took].sort((a, b) => b - a)[Math.floor(took.length / 24)] ?? 0;
   }
-  private static bound(k: number, n: number, side: number): number {
+  private static bound(k: number, n: number, side: number, z = this.z): number {
     if (!n) { return side < 0 ? 0 : 1; }
-    const p = k / n, z2 = this.z * this.z;
-    const spread = this.z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n));
+    const p = k / n, z2 = z * z;
+    const spread = z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n));
     return (p + z2 / (2 * n) + side * spread) / (1 + z2 / n);
   }
 }

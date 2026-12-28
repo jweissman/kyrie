@@ -29,6 +29,26 @@ const says = (campaign: Awaited<ReturnType<typeof begun>>, band: string) => {
   return !!r && (DangerSense.grave.has(r.danger) || !!r.mortal);
 };
 
+// Reckonings played out by dice, as the engine plays one, each fight won and the one who plays fallen by odds given:
+// how many settled before the most, and how many answered the question asked on the way (asks) other than the whole.
+// Never later than the whole.
+const lives = (wins: readonly number[], falls: readonly number[], each: number) => {
+  const dice = new Expressions('asks'), chance = (p: number) => dice.number('1d1000') <= p * 1000;
+  const made = [0.6, 0.75].flatMap(line => wins.flatMap(p => falls.flatMap(f => Array.from({ length: each }, () => {
+    const played: { won: boolean; lead: boolean }[] = [];
+    let asks: boolean | undefined, settled = false;
+    while (!settled && played.length < ReckonSample.most) {
+      for (let n = 0; n < 6; n++) { played.push({ won: chance(p), lead: chance(f) }); }
+      asks ??= ReckonSample.asks(played, line);
+      settled = ReckonSample.settled(played, line);
+    }
+    expect(asks).toBeDefined();
+    const lost = played.filter(t => t.won).length < line * played.length;
+    return { settled, parts: asks !== (lost || ReckonSample.mortal(played)) };
+  }))));
+  return { all: made.length, settled: made.filter(m => m.settled), parted: made.filter(m => m.parts) };
+};
+
 describe('whether a fight asks before it is begun', () => {
   // Each begins with nothing kept: another spec's game of the same world and life is the same game.
   beforeEach(() => { DangerSense.forget(); });
@@ -61,33 +81,27 @@ describe('whether a fight asks before it is begun', () => {
   }, 30000);
 
   // The two could part only where the first fights put past doubt what the later ones undo. Over fights won and fallen
-  // in at every odds alike (most real ones are far from a line), one settled reckoning in two hundred at the most.
-  it('parts from a settled reckoning one time in two hundred at the most, over every odds', () => {
-    const dice = new Expressions('asks'), chance = (p: number) => dice.number('1d1000') <= p * 1000;
-    let settled = 0, parted = 0;
-    for (const line of [0.6, 0.75]) {
-      for (let p = 0; p <= 1; p += 0.1) {
-        for (const f of [0, 0.03, 0.08, 0.12, 0.2, 0.5]) {
-          for (let life = 0; life < 20; life++) {
-            const played: { won: boolean; lead: boolean }[] = [];
-            let asks: boolean | undefined, done = false;
-            while (!done && played.length < ReckonSample.most) {
-              for (let n = 0; n < 6; n++) { played.push({ won: chance(p), lead: chance(f) }); }
-              asks ??= ReckonSample.asks(played, line);
-              done = ReckonSample.settled(played, line);
-            }
-            // Never later than the whole.
-            expect(asks).toBeDefined();
-            if (!done) { continue; }
-            settled++;
-            const odds = played.filter(t => t.won).length / played.length;
-            if (asks !== (odds < line || ReckonSample.mortal(played))) { parted++; }
-          }
-        }
-      }
-    }
-    expect(settled).toBeGreaterThan(1000);
-    expect(parted / settled).toBeLessThanOrEqual(1 / 200);
+  // in at every odds alike (most real ones are far from a line), one settled reckoning in a thousand at the most.
+  it('parts from a settled reckoning one time in a thousand at the most, over every odds', () => {
+    const wins = Array.from({ length: 11 }, (_, n) => n / 10);
+    const { settled, parted } = lives(wins, [0, 0.03, 0.08, 0.12, 0.2, 0.5], 20);
+    expect(settled.length).toBeGreaterThan(1000);
+    expect(parted.filter(p => p.settled).length / settled.length).toBeLessThanOrEqual(1 / 1000);
+  }, 30000);
+
+  // Three bands of the barrow and its halls, where the one who plays falls 18, 19 and 11 times in 192, asked by two
+  // falls in the first six or four in eighteen: 182 readings of the 513 of one walk (OR-13130; test/danger-verdict).
+  // Looked for after every six, a yes has one chance more to be misled at each look, so it is held to more.
+  it('takes no yes of a few unlucky first fights, where she falls less than one time in ten', () => {
+    const says = (n: number, fell: number) => ReckonSample.asks(Array.from({ length: n },
+      (_, k) => ({ won: k >= fell, lead: k < fell })), 0.6);
+    expect([says(6, 2), says(18, 4)]).toEqual([undefined, undefined]);
+    // What is plain in six is said in six.
+    expect([says(6, 4), says(6, 6)]).toEqual([true, true]);
+    // Fought to the end of its reckoning, settled or at the most: it had parted 59 times in these 1,200.
+    const { all, parted } = lives([0.95], [0.03, 0.05, 0.07], 200);
+    expect(all).toBe(1200);
+    expect(parted.length / all).toBeLessThanOrEqual(1 / 100);
   }, 30000);
 });
 

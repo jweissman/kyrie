@@ -1469,7 +1469,7 @@ Feature: Incremental computation
   Scenario: A page inside the first dungeon is worked out as quickly as one in the town
     Spec: test/small/forecast-asks.test.ts
     In: whether a fight asks before it is begun
-    Test: parts from a settled reckoning one time in two hundred at the most, over every odds
+    Test: parts from a settled reckoning one time in a thousand at the most, over every odds
     Wanted: The glance in the barrow's rooms takes as long as any other's. On s0's life 13 the glance takes 1.27 s in the
       chamber, 1.59 s in the recess after a fight and 0.6 s at the north recess, against 10 to 70 ms in the town; coming
       into the barrow, the screen takes 0.8 to 1.0 s | reviewing OR-10378, 28 December: the walks had not gone there
@@ -1505,6 +1505,23 @@ Feature: Incremental computation
     In: a fight asked of on the way down
     Test: is said as the whole reckoning says it, band by band
     Sources: OR-10391; danger-1228, 28 Dec
+
+  @OR-13130 @P1 @defect
+  Scenario: A few unlucky first fights send no company round a band that it should beat
+    Wanted: "a fight asked of on the way down" was answered other than by the whole reckoning in 182 readings of 513, over
+      three bands on s0's monk: asked by 2 falls in 6 fights, 4 in 18 and 2 in 6, where the one who plays falls 18, 19 and
+      11 times in 192, the forecast says "should beat them" and the page led the company round | the full lane of
+      join-1229, 28 December
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: takes no yes of a few unlucky first fights, where she falls less than one time in ten
+    Status: closed (28 Dec, forecast2-1229): the question is asked after every six fights, each one chance more to be
+      misled, so a yes is held to bounds at 99 in 100, a no to 95 as before, and where the whole reckoning would stop this
+      stops with it (ReckonSample.asks). Over 462 bands of s0, pufopude, nuvabefu and talirawe it had parted from the whole
+      3 times and now never, by 31 fights a band for 25 (the whole plays 88); at an assault's one in twenty, once and now
+      never, 26 for 24. A floor of 24 fights before a yes still parted once, by 33. A band that sits on the line is played
+      to the most, as the whole is: over 25 pages of s0's barrow and halls, asked cold, 3,534 fights for 1,632
+    When: M22-beta, Game
 
   Scenario: A fight played out only to be reckoned is the fight itself, event for event
     Spec: test/small/forecast-asks.test.ts
