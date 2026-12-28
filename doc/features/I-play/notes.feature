@@ -93,3 +93,13 @@ Feature: Notes, journal and recap
       else by whom or what it is about ("Follow your aim about the old halls under the beeches"), else by its words after a
       colon; and an aim is told as far as the sentence that bids ("Your aim now: You have the bell. Take it to Aiden.")
     When: M22-beta, Game
+
+  @OR-12891 @P3 @defect
+  Scenario: A note of a place is titled with a capital, as every row is
+    Wanted: "the edge of the old woods" stood in the notes among rows that each began with a capital, its name as a sentence
+      holds it | the sheets of cold13-1227, 27 December
+    Spec: test/features/interface/your-encyclopedia.pin.test.ts
+    In: Interface › Your notes, your encyclopedia
+    Test: composes a page for each matter, person and word the company has learned, and no more
+    Status: closed (27 Dec, cold13-1227): the note's title and its row on the map begin with a capital
+    When: M22-beta, Game
