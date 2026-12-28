@@ -76,7 +76,7 @@ export class Pursuit {
         if (aside.aside && !AimSuccession.door(followed)) { current.resume = aside; }
         return;
       }
-      const passed = !!asked && Undertakings.part(on.next.id, asked);
+      const passed = !!asked && Undertakings.taken(campaign, asked, [on.next]).has(on.next.id);
       current.following = { id: on.next.id, chosen: true,
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }

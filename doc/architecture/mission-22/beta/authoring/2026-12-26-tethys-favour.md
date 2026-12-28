@@ -50,6 +50,7 @@ were looked at again for no line of the piece: to be sure that no page shows a m
    One aim toward Dova led nowhere between her answer and Okafor's desk. Two aims are needed.
 4. **Two aims with one end call the first lost.** Given over to the second by `not knows(party, dova_cores)`, the first is told as "Your aim is
    past doing". Each step has to have an end of its own.
+   *Mended 26 December (OR-12076): the first is led on to the second. One end is now the way to tie two steps.*
 5. `toward chief` is no lead until she has been met; `toward ops` leads there and not to her. `toward chief by ops` does both
    (the first two tried before 2 was mended).
 6. A person whose `Greets` all wait on a condition that does not hold is spoken to, and the page is blank.
@@ -106,3 +107,23 @@ for a repetition neither form can carry.
 
 Nothing stopped the piece, and no operation of Kyr was missing for it. Two are wanted by it: an end that may be a person's place
 (papercut 2), and a step that belongs to a larger aim, so that the larger one is not called lost as a step is done (papercut 4).
+
+## Written again, 28 December (OR-12937)
+
+The same favour, its answers and its two aims renamed as an author might (`sully_promised`, `talk_to_dova`,
+`engineer_wanted`), and an aim of something else arising on the same answer of Dova's (`pallas_berth`, to find when the
+liner sailed). Played by Okafor's way through `bin/kyrie inspect --why process`, asked of the first aim.
+
+| | 26 December | 28 December |
+|---|---|---|
+| Edit-and-run rounds on the aims | 9 | 2 |
+| Engine source opened | once | not at all |
+
+Round 1: nothing was followed after Dova's answer. The inspector said that two aims had arisen with it, where each was
+written, and that nothing tied either to the first. Round 2: the first aim given the end of the second, and
+`not knows(party, dova_cores)` in its condition. It was led on to the second, and the inspector said by what. The
+station's specs passed. Papercut 4 is mended, then: one end for two steps leads on from the first to the second
+(OR-12076), and is the way to tie them.
+
+No name ties two aims any more. The sentence asked for above was in authoring.md for two days and is out of it; the
+favour's two aims have one end; and the inspector writes out the end to give where nothing was followed.

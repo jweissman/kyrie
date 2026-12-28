@@ -29,7 +29,8 @@ export interface Given { kept: Kept; by: string; passed?: string; folded?: true 
 // gold is the followed aim's, whichever that is (PursuitWalk takes any), so that gold counts only while the aim
 // followed is one of this undertaking's own.
 //   an aim   taken up by its row, or a job, by the question that gives it: its own aims are the job's by their ids
-//            (Undertakings.part: …_job1_ask, …_job1_aim, …_job1_owed), and it is over when none of them is held;
+//            (part: …_job1_ask, …_job1_aim, …_job1_owed, as the town's drawer names them; nothing in play goes by a
+//            name, OR-12937), and it is over when none of them is held;
 //   a favour answered (ProcessAsks): it is no aim, and has none; the answer is the whole of what is asked, done as it
 //            is pressed, and what comes of it comes hours after (favourDue). It is over when that has come to pass, or
 //            at once where nothing is to come of the answer given.
@@ -59,10 +60,17 @@ export class Undertaken {
     const aim = command.startsWith('follow:') ? command.slice('follow:'.length) : undefined;
     const topic = /^\w+\((\w+)/.exec(command)?.[1] ?? '';
     const own = Undertakings.held(c).find(o => aim ? o.id === aim : !held.has(o.id)
-      && [command, topic, row?.action.schema ?? ''].some(asked => Undertakings.part(o.id, asked)));
+      && [command, topic, row?.action.schema ?? ''].some(asked => Undertaken.part(o.id, asked)));
     const text = own && PlayerView.observe(c).objectives?.find(o => o.id === own.id)?.text;
     return own && new Undertaken(g.s, { kind: aim ? 'aim' : 'job', promised: text ?? label, id: own.id,
       of: row?.action.speaker ?? own.toward?.[0] ?? own.id });
+  }
+  // Whether one id is of the same job as another, as these instruments count a job: of one installation, their names
+  // alike but for the last word.
+  static part(id: string, of: string): boolean {
+    const [a, b] = [id, of].map(x => x.replace(/^.*?__/, '').split('_')) as [string[], string[]];
+    return Undertakings.story(id) === Undertakings.story(of) && a.length === b.length && a.length > 1
+      && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
   // The aim the page follows now, as undertaken: for a life read from where one aim has led on into another.
   static now(g: Glanced): Undertaken | undefined {
@@ -93,7 +101,7 @@ export class Undertaken {
   }
   // Whether an aim is this undertaking's own.
   own(aim: string | undefined): boolean {
-    return !!aim && this.kind !== 'favour' && (aim === this.id || Undertakings.part(aim, this.id));
+    return !!aim && this.kind !== 'favour' && (aim === this.id || Undertaken.part(aim, this.id));
   }
   // Whether it has ended: an aim's or a job's, none of its aims held; a favour's, what was to come of it come to pass.
   get over(): boolean {

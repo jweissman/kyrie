@@ -13,14 +13,14 @@ export interface Ending { aim: string; step: string; watch: number; ended?: { ho
 
 // `kyrie inspect --why process` of an aim (an Objective, by its id): what ends it, what may follow it, and, through the
 // steps played, what ended it, which aims could have followed, which did, by which way, where each is written, and
-// whether a name chose it (OR-12937). Until then an author who renamed a stage changed what was followed, and only the
+// where none did, why (OR-12937). Until then an author who renamed a stage changed what was followed, and only the
 // engine's source could say so. The aim is followed from when it is first held, as a player's own choice, and so is
 // each aim it goes on into.
 //   bin/kyrie inspect --why process <campaign.json> | --world <seed> <aim> [step ...]
 export class WhyAim {
   static readonly ways: Record<SucceededBy, string> = {
     end: 'has the same end (until)',
-    name: 'is named alike but for its last word',
+    after: 'is written as its next step (after)',
     door: 'is the first of the adventure this one leads to',
     lone: 'is the one aim that arose with it',
     errand: 'is the one aim of its own story that arose with it',
@@ -71,17 +71,18 @@ export class WhyAim {
       : denied ? `when ${this.condition(o, denied)}, the one thing that its condition denies`
         : 'with its condition; which part of that it is for, it does not say (give it an until)';
   }
-  // What of the source alone says which may follow it: an aim of the same end, and one named alike.
+  // What of the source alone says which may follow it: an aim of the same end, and its next step.
   private static async may(module: Module, o: Objective, sources?: WhySources): Promise<string[]> {
     const end = o.until && JSON.stringify(o.until), others = (module.objectives ?? []).filter(x => x.id !== o.id);
-    const by = others.flatMap(x => [...end && x.until && JSON.stringify(x.until) === end ? [{ x, by: 'end' as const }] : [],
-      ...Undertakings.part(x.id, o.id) ? [{ x, by: 'name' as const }] : []]);
-    const lines = by.map(async ({ x, by: way }) => `    ${await this.said(x, sources)}: ${this.ways[way]}`);
+    const by = others.flatMap(x => [
+      ...end && x.until && JSON.stringify(x.until) === end ? [{ x, way: this.ways.end }] : [],
+      ...x.after === o.id ? [{ x, way: this.ways.after }] : []]);
+    const lines = by.map(async ({ x, way }) => `    ${await this.said(x, sources)}: ${way}`);
     return ['  as written, goes on into the one aim of its story that arises with its going'
       + `${lines.length ? '; and before any other:' : ''}`, ...await Promise.all(lines)];
   }
   private static async told(j: Journey, e: Ending, sources?: WhySources): Promise<string[]> {
-    const at = j.campaign.module.objectives!.find(o => o.id === e.aim)!, [on, next] = e.ways;
+    const at = j.campaign.module.objectives!.find(o => o.id === e.aim)!, [on] = e.ways;
     const could = [...new Map([...e.gone.arisen, ...e.ways.map(w => w.next)].map(o => [o.id, o])).values()];
     const lines = could.map(async o => {
       const ways = e.ways.filter(w => w.next.id === o.id).map(w => this.ways[w.by]);
@@ -96,21 +97,16 @@ export class WhyAim {
       : ['    could have followed: none, no aim having arisen with its going'],
     ...passed.length ? [`    held already, and so not gone on into: ${passed.map(o => this.local(o)).join(', ')}`] : [],
     `    followed: ${on ? `${this.local(on.next)}, as it ${this.ways[on.by]}` : 'none'}`,
-    ...on ? [`    chosen by a name: ${on.by === 'name' ? this.renamed(on, next) : 'no'}`] : [this.untied(at, e.gone)]];
+    ...on ? [] : [this.untied(at, e.gone)]];
   }
   // Why none was, and what the author would write for one to be.
   private static untied(at: Objective, gone: AimGone): string {
-    const { why, on, more } = AimUntied.of(at, gone), end = on && AimUntied.end(on);
-    if (!on || !end) { return `    why none: ${why}; an aim of its story with the same end (until) would be followed`; }
-    const until = `until ${this.condition(on, end)}`, name = this.local(on);
-    return `    why none: ${why}; one end (until) ties ${more ? 'one of its story' : name} to it${more ? `, as ${name}` : ''}: `
-      + `${this.local(at)} when ${this.condition(at, at.when)} ${until}${on.until ? '' : `, and ${name} ${until}`}`;
-  }
-  // What would have been followed, had the two not been named alike.
-  private static renamed(on: Successor, next: Successor | undefined): string {
-    return !next ? 'yes; renamed, none would be followed'
-      : next.next.id === on.next.id ? `yes; renamed, it would be followed still, as it ${this.ways[next.by]}`
-        : `yes; renamed, ${this.local(next.next)} would be followed, as it ${this.ways[next.by]}`;
+    const { why, on } = AimUntied.of(at, gone), end = on && AimUntied.end(on);
+    if (!on) { return `    why none: ${why}; an aim held then with the same end (until) would be followed`; }
+    const until = end && `until ${this.condition(on, end)}`, name = this.local(on);
+    return `    why none: ${why}; for ${name} to be, write Objective ${name} after ${this.local(at)}`
+      + `${until ? `, or give both one end: ${this.local(at)} when ${this.condition(at, at.when)} ${until}`
+        + `${on.until ? '' : `, and ${name} ${until}`}` : ''}`;
   }
   // An aim by its id, and where it is written.
   private static async said(o: Objective, sources?: WhySources): Promise<string> {

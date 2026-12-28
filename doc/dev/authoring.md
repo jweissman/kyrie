@@ -257,11 +257,15 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   hour does). Where that is the wrong way round, or there is no `not` or more than one, say the end; without it the
   page can say only "Your aim is over", and test/small/aims-ended-told refuses it. `when knows(party, grant) and not
   tollDeaf(party) until not state(chain, up)` is held while the one holds and the other does not, and the page leads
-  to what brings the end about and to nothing else. A script says it the same way (`; when …; until …; toward …`).
+  to what brings the end about and to nothing else. A script says it the same way (`; after …; when …; until …; toward …`).
   Give the steps of one errand one end: as the first is done and the next comes to be held, the page follows on into it,
-  and nothing is said to be lost. Steps with ends of their own are named alike but for the last word (`chain_ask`,
-  `chain_tell`), and the page goes on from one to the next by that. An end that is someone's being in a place
-  (`until at(dova, dock)`) is led to by the acts that take them there.
+  and nothing is said to be lost: `ask_her when agreed(party) and not knows(party, cores) until kept(dova)`, and then
+  `tell_him when agreed(party) and knows(party, cores) until kept(dova)`. Steps with ends of their own go on from one to
+  the next where the next is the one aim that the same act brings to be held. Where it brings several, say which is next:
+  `Objective child_carry after child_hear when …`. What two aims are called ties nothing.
+  `bin/kyrie inspect --why process <campaign> <aim> [step …]` says which was followed and why, and where none was,
+  what to write. An end that is someone's being in a place (`until at(dova, dock)`) is led to by the acts that take
+  them there.
   An aim toward somebody who moves on is led by what the company has been told of them: a fact that says where they
   are, `Initially Assert tellsWhere(seen_at_ford, rector, ford).`, taught by whoever saw them go; once they are gone
   from there too, a `Rule` asserts `stale(seen_at_ford)`. With none, the page has no way to lead to them.
@@ -463,7 +467,8 @@ Situation ditched "A cart in the ditch" at road {
 
 **What the tools show.** `bin/kyrie inspect --why process <campaign> <situation> [step …]` tells its record: where it
 is written, who takes part, its phases, `cart waits on horse`, `cart served by heave`, the phase now, and each step
-that advanced it. `bin/kyrie inspect --why command <campaign> [step …]` tells each command played:
+that advanced it. Of an `Objective`, by its id, it tells what ended it, which aims could have followed and which did.
+`bin/kyrie inspect --why command <campaign> [step …]` tells each command played:
 the act and the line it is written at, who it bound, the incidents it served and resolved, the phases it moved, every
 fact it changed, and what was told. From the walk-through in §11:
 

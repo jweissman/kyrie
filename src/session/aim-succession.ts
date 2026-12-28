@@ -11,16 +11,17 @@ import { RegionIds } from '../region-ids';
 // before it waits to be gone back to.
 export interface AimGone { aim: string; arisen: readonly Objective[]; held: readonly Objective[]; aside: boolean }
 // The ways one aim goes on into another, in the order they are asked.
-export type SucceededBy = 'end' | 'name' | 'door' | 'lone' | 'errand' | 'taught' | 'meanwhile';
+export type SucceededBy = 'end' | 'after' | 'door' | 'lone' | 'errand' | 'taught' | 'meanwhile';
 export interface Successor { by: SucceededBy; next: Objective }
 
 // What an aim followed goes on into once it has ended, and by which way (OR-12937). Pursuit follows the first there is;
-// `kyrie inspect --why process` asks for every one, so that an author is told whether a name chose it. The choice had
-// been made within Pursuit.after, and only the engine's source said how.
+// `kyrie inspect --why process` asks for every one. No name is a way: two aims named alike but for their last word had
+// been one job's two parts, so that an author who renamed a stage changed what was followed and nothing told them; and
+// where the name had been the only tie, the author says now which step is next (Objective … after).
 export class AimSuccession {
   // Told of each aim ended and what was chosen after it, by whoever is asking why (WhyAim); nobody, in play.
   static witness?: ((campaign: Campaign, gone: AimGone, chosen: Successor | undefined) => void) | undefined;
-  static readonly order: readonly SucceededBy[] = ['end', 'name', 'door', 'lone', 'errand', 'taught', 'meanwhile'];
+  static readonly order: readonly SucceededBy[] = ['end', 'after', 'door', 'lone', 'errand', 'taught', 'meanwhile'];
   // The first that there is.
   static of(campaign: Campaign, gone: AimGone): Successor | undefined {
     for (const by of this.order) {
@@ -39,7 +40,7 @@ export class AimSuccession {
   // The adventure an aim leads to the way into, by the town's word or the road's.
   static door(aim: string): string | undefined { return RegionIds.leadTo(aim) ?? RegionIds.onward(aim); }
   private static readonly by: Record<SucceededBy, (c: Campaign, gone: AimGone) => Objective | undefined> = {
-    end: AimSuccession.sameEnd, name: AimSuccession.sameName, door: AimSuccession.pastDoor, lone: AimSuccession.alone,
+    end: AimSuccession.sameEnd, after: AimSuccession.nextStep, door: AimSuccession.pastDoor, lone: AimSuccession.alone,
     errand: AimSuccession.ownErrand, taught: AimSuccession.opened, meanwhile: AimSuccession.waiting };
   // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
   // one that came with a country drawn since that record was made (the road to the College over the march, and then
@@ -50,12 +51,10 @@ export class AimSuccession {
     const on = by ?? AimsConcluded.onward(campaign, aim);
     return on === undefined ? undefined : held.find(o => o.id === on);
   }
-  // Among several that arose, the one that is the same job's next part, by its id alone (the rats' cellar cleared, the
-  // nest down their run, beside the old ways onward: the owner's play of 11 November had fallen back from the rats,
-  // chosen, to the errand, and no way was gold).
-  private static sameName(this: void, _: Campaign, { aim, arisen }: AimGone): Objective | undefined {
-    const part = arisen.filter(o => Undertakings.part(o.id, aim));
-    return part.length === 1 ? part[0] : undefined;
+  // The aim its author says is the next step of it (Objective … after), where that is held: the word grown up with
+  // heard, the wand asked for, beside the telling of it, which arose with the same answer (Bounds).
+  private static nextStep(this: void, _: Campaign, { aim, held }: AimGone): Objective | undefined {
+    return held.find(o => o.after === aim);
   }
   // Led by the town's word to an adventure and come to its way in, the adventure's own first aim (OR-8125): the
   // journey was toward it, and an aim set aside before had been gone back to at its door. Or, where it has none that

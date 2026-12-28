@@ -279,7 +279,7 @@ Module strawking "The Straw King of Nanthaver" {
   // ── What there is to do ──────────────────────────────────────────────────────────────────────────────────────────
   Objective up_cake when not crowned(party) and not over() until crowned(party) toward green "See about the last slice of a very large cake. Everybody on Nanthaver green is looking at the road.".
   Objective up_knots when crowned(party) and not over() until tied(party) toward green "Have the houses tie their knots to your cloak.".
-  Objective up_custom when reignOn() until knows(party, custom_known) toward marged "Ask Marged Hesp what a Straw King does.".
+  Objective up_custom after up_knots when reignOn() until knows(party, custom_known) toward marged "Ask Marged Hesp what a Straw King does.".
   // The Lady's.
   Objective lady_ask when reignOn() and knows(party, first_knot_open) and not cadwySoft(party) until knows(party, gwen_joke) toward marged "Ask Marged Hesp about the loop on the crown. It is at the front, and nobody has tied it.".
   Objective lady_ears when reignOn() and knows(party, gwen_joke) and not cadwyShamed(party) until cadwySoft(party) toward cadwy by manor "Ask the steward, Cadwy Mabbot, about the ears. It was his wife who tied the first knot.".
@@ -301,7 +301,7 @@ Module strawking "The Straw King of Nanthaver" {
   Objective drum_kit when reignOn() and knows(party, kit_known) and knows(party, sergeant_needs) and not kitFate() until kitWilling(party) toward kit by loft "Tell Kit Yelland what the sergeant has lost.".
   // The wall.
   Objective wall_ask when reignOn() and knows(party, knot_wall) until knows(party, wall_known) toward lowri by bridge "Ask the widows of the beck about their wall.".
-  Objective wall_loaf when reignOn() and knows(party, wall_known) and not lowriShut(party) and not lowriTold(party) until knows(party, lowri_loaf) toward lowri by bridge "Ask Lowri Moelwyn about the loaf on her sill.".
+  Objective wall_loaf after wall_ask when reignOn() and knows(party, wall_known) and not lowriShut(party) and not lowriTold(party) until knows(party, lowri_loaf) toward lowri by bridge "Ask Lowri Moelwyn about the loaf on her sill.".
   Objective wall_cloth when reignOn() and knows(party, wall_known) and (knows(party, lowri_loaf) or lowriShut(party)) and not anwenShut(party) and not anwenTold(party) until knows(party, anwen_cloth) toward anwen by bridge "Ask Anwen Moelwyn about the cloth she is folding.".
   Objective wall_watch when reignOn() and lowriShut(party) and anwenShut(party) and not knows(party, lowri_loaf) and not anwenTold(party) until knows(party, anwen_cloth) toward bridge "Watch the two sills from the bridge a while. Neither of the widows will say.".
   Objective wall_lowri when reignOn() and knows(party, anwen_cloth) until lowriTold(party) toward lowri by bridge "Tell Lowri Moelwyn who washes her cloth.".
