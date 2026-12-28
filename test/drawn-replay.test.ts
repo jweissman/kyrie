@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import { Traces } from '../src/cli/traces';
-import { PlaySession } from '../src/session/play-session';
+import { PlaySession, type SessionCheckpoint } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 
 // A game played in a generated world, replayed in the terminal from its transcript. Found by an architecture

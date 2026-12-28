@@ -1,5 +1,7 @@
 import type { Call, Module, Predicate } from 'kyr-lang';
+import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
+import { Writers } from './writers';
 
 type Bound = ReadonlyMap<string, string>;
 
@@ -13,6 +15,7 @@ export class Givens {
     'smallBreak']);
   // Whether all that these ask of what is given is so of some one thing, change and state at once.
   static allow(module: Module, asked: readonly Predicate[]): boolean {
+    if (this.never(module, asked)) { return false; }
     let ways: Bound[] = [new Map()];
     for (const c of asked) {
       if (c.kind !== 'call' || !this.names.has(c.name)) { continue; }
@@ -21,6 +24,21 @@ export class Givens {
       if (!ways.length) { return false; }
     }
     return true;
+  }
+  // Whether these ask of somebody or something named what rules alone ever make so, and none of them of it. Whoever is
+  // sent to the company meets it as it wakes, and a messenger is the only one ever sent: every sleep had then been a
+  // step toward meeting anybody at all, and a mage who was to go out to the pinder was led to bed for fifty-six days.
+  private static never(module: Module, asked: readonly Predicate[]): boolean {
+    return asked.some(c => c.kind === 'call' && c.args.some(x => !x.startsWith('?')) && this.ruled(module).has(c.name)
+      && !Bringing.rules(module, [{ ...c, way: 'up' }]).length);
+  }
+  // The relations that rules write, and no act does, nor the world as it is made.
+  private static ruled(module: Module): ReadonlySet<string> {
+    return ProcessMemo.of(module, 'made by rules alone', () => {
+      const made = new Set(module.initial.map(i => i.call.name));
+      return new Set(module.relations.map(r => r.name).filter(name => !made.has(name)
+        && Writers.rules(module, [name]).length > 0 && !Writers.acts(module, [name]).length));
+    });
   }
   private static with(way: Bound, asked: Call, fact: Call): Bound[] {
     const now = new Map(way);

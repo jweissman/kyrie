@@ -31,11 +31,11 @@ Module world_messengers "Somebody sent to find the company" {
     or (watch(clock) + 36 == lastSlept(c) and at(c, ?p) and keepsRoom(c, ?p))).
   Rule messenger_finds when sentTo(?m, ?c) and not calledOn(?m, ?c) and wakesInBed(?c) and able(?m) and at(?m, ?road)
     and watch(clock) >= messageBy(?m) + 72 and at(?c, ?p) and settled(?p) and not threatened(?c) {
-    Assert at(?m, ?p). Assert calledOn(?m, ?c). Assert addressed(?m, ?c). Assert acquainted(?m, ?c).
+    Assert at(?m, ?p). Assert calledOn(?m, ?c). Assert addressed(?m, ?c).
     Set messageBy(?m) to watch(clock) + 144.
   }
   Rule messenger_met when sentTo(?m, ?c) and not calledOn(?m, ?c) and together(?m, ?c) and alert(?c) and not threatened(?c) {
-    Assert calledOn(?m, ?c). Assert addressed(?m, ?c). Assert acquainted(?m, ?c). Set messageBy(?m) to watch(clock) + 144.
+    Assert calledOn(?m, ?c). Assert addressed(?m, ?c). Set messageBy(?m) to watch(clock) + 144.
   }
   Rule messenger_unanswered when calledOn(?m, ?c) and not replied(?m, ?a) and not recalled(?m) and watch(clock) >= messageBy(?m)
     and able(?m) and not together(?m, ?c) { Retract asks(?m, ?c). Assert replied(?m, said_nothing). }
