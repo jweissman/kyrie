@@ -12,7 +12,9 @@ import { Hythe } from './hythe';
 //   fight comes down to one foe, the move made at it without asking at whom).
 // Creation goes through the same picker from the engine's own steps (see TerminalCreation.menu).
 export class Awkward {
-  static readonly kyr = Hythe.kyr;
+  // Three rats, where the hythe has two: engaged in active time, as a fight is reckoned (OR-13041), two are no match
+  // for them, and such a fight is played through in one act (Foregone).
+  static readonly kyr = Hythe.kyr.replace('Species rat. Numbers 2.', 'Species rat. Numbers 3.');
   static start(): Promise<Tiny> {
     // On the earned stage (OR-1245): its specs press the lenses' keys, which a first-level company has not earned.
     return Tiny.start(this.kyr, { calendar: Hythe.calendar, earned: true, party: Hythe.party });
