@@ -102,8 +102,8 @@ export class AimHurt {
     return screen.party.find(m => m !== me && m.hp > 0 && m.hp < m.maxHp
       && (m.hp === 1 || m.hp * 4 <= m.maxHp))?.name.split(', ')[0];
   }
-  // Whether the one who plays stands under half their hit points: into no fight they may well fall in is one so hurt led
-  // (AimKept).
+  // Whether the one who plays stands under half their hit points: into no fight they may well fall in is one so hurt
+  // led (AimKept).
   static weak(actor: string | undefined, screen: Pick<Screen, 'party'>): boolean {
     return this.low(actor, screen) === true;
   }
