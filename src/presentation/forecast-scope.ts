@@ -8,6 +8,7 @@ import type { Memo } from './forecast-cause';
 import { ForecastKept } from './forecast-kept';
 import { ForecastKeys } from './forecast-key';
 import type { Trial } from './rehearsed';
+import { Weighed } from './weighed';
 
 // What one game's forecasts keep (OR-7320): made afresh when another game is reckoned (another world, or another life:
 // its seed), so that nothing one game reckoned is read in another (campaign isolation). A copy of the game played
@@ -17,7 +18,7 @@ import type { Trial } from './rehearsed';
 export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>;
   verdicts: ForecastKept<boolean>; asked: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
-  braced: ForecastKept<Sides>; causes: Map<string, Memo>;
+  braced: ForecastKept<Sides>; causes: Map<string, Memo>; weighed: Weighed;
   last?: { seen: string; ours: Creature[]; foes: Creature[]; place: Place; catalog: ItemCatalog; store: CreatureStore;
     muster: Muster; sides: Pick<EncounterParticipant, 'creatureId' | 'team'>[] } }
 // A forecast written out to be kept with its game (a world made ahead: StartSnapshots), its whole key with it.
@@ -66,7 +67,8 @@ export class ForecastScopes {
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
       verdicts: new ForecastKept(200), asked: new ForecastKept(200), doubted: new ForecastKept(200),
-      under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
-      braced: new ForecastKept(200), causes: new Map() };
+      under: new ForecastKept(200), tried: new ForecastKept(10000), foreseen: new Map(),
+      braced: new ForecastKept(200), causes: new Map(),
+      weighed: new Weighed() };
   }
 }

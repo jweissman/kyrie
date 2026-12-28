@@ -23,6 +23,8 @@ export class FightBudget {
       throw e;
     } finally { this.open = outer; }
   }
+  // Whether what is asked now is asked ahead, and told on no page.
+  static get ahead(): boolean { return !!this.open; }
   // A fight about to be played (DangerSense.trial).
   static play(): void { if (this.open?.spent()) { throw this.pending; } }
   // A page read ahead of the step that comes to it (EngineTakeUp.supposed), which plays no fight and tells no danger:

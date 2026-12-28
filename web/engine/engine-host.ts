@@ -392,14 +392,14 @@ export class EngineHost {
     this.turn = { battle, resolve }; this.fought = battle; this.post({ kind: 'frame', frame: this.frame() });
     this.underway.turned();
     // The fight's standing reckoned after the frame has gone (OR-1351), the frame sent again where it moved.
-    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame(), refresh: 'standing' }); }, () => this.turn?.battle === battle);
+    DangerSense.later(battle, () => { this.post({ kind: 'frame', frame: this.frame(), refresh: 'standing' }); }, () => this.turn?.battle === battle); this.danger.start(this.rehearsal.on ? undefined : this.session, battle);
   });
   // The companion's choice, as one of the commands the fight allows them now; none, and they fight on their own.
   // Whatever was armed in the turn is let go by it.
   private fight(choice?: string | Command) {
     const turn = this.turn; if (!turn) { return; }
     const chosen = typeof choice === 'object' ? choice : FightFlow.choice(turn.battle, choice);
-    this.turn = undefined; this.rehearsal.arming?.arm(undefined); turn.resolve(chosen);
+    this.turn = undefined; this.danger.stop(); this.rehearsal.arming?.arm(undefined); turn.resolve(chosen);
   }
   // An act and its frame, one (ActWhole): where the frame cannot be built, the act is taken back whole. A journey's
   // legs are each a command, kept as they are told (MT-31, whether a journey is one unit, is open).
