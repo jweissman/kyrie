@@ -35,11 +35,21 @@ export class Tending {
     const [one] = means;
     if (means.length === 1 && one) {
       const by = one.by && one.by.id !== m.id && !RowPerson.is(screen, one.by.id) ? one.by.name : undefined;
-      const label = by && whom !== m.name ? `Let ${by} tend you: ${one.what}` : `Tend ${whom}: ${one.what}${by ? `, by ${by}` : ''}`;
-      return { ...one.choice, id: `mend:${m.id}`, label, note: this.state(m) };
+      return { ...one.choice, id: `mend:${m.id}`, label: this.said(one, whom === m.name ? m.name : undefined, by),
+        note: this.state(m) };
     }
     return { id: `mend:${m.id}`, label: `Tend ${whom}`, tone: 'company' as const, note: this.state(m), children: ways,
       ...shut };
+  }
+  // The one way there is, said with whose hurt it is (whom; none, whoever plays) and by whom. Wounds are bound as one
+  // would say it, never after a colon, which a row with no room for it leaves out: "Bind the wounds" and "Bind the
+  // wounds, by Naivara" had been two rows, of two lying there (impatient-presser-v3-10, P101; OR-13160).
+  private static said({ what }: Means, whom?: string, by?: string): string {
+    const late = by ? `, by ${by}` : '';
+    if (what === this.binding) {
+      return whom ? `Bind ${whom}'s wounds${late}` : by ? `Let ${by} bind your wounds` : 'Bind your wounds';
+    }
+    return whom ? `Tend ${whom}: ${what}${late}` : by ? `Let ${by} tend you: ${what}` : `Tend yourself: ${what}`;
   }
   // How they are: their hit points against their whole, and what is on them.
   private static state(m: Screen['party'][number]): string {
@@ -76,11 +86,11 @@ export class Tending {
     const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
     const by = screen.party.find(m => act.hand ? m.id === act.hand : m.hp > 0);
-    return { recipient, ...by ? { by } : {}, what: this.binding.toLowerCase(), choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
-      command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
+    return { recipient, ...by ? { by } : {}, what: this.binding, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
+      command: act.command!, does: 'bind_wounds', ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
-  static readonly binding = 'Bind the wounds';
+  private static readonly binding = 'Bind the wounds';
   // Whether an act binds a fallen one's wounds: under their name in "Tend …", never loose beside it too.
   static binds(a: Act): boolean { return !!a.command && a.does === 'bind_wounds'; }
   // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that

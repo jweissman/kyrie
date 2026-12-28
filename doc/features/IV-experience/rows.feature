@@ -1837,3 +1837,14 @@ Feature: Rows, lenses and the frame
     Test: gives them the places its own rows leave empty
     Status: closed (28 Dec, join-1229): whoever the page has just told of takes the places its first page leaves empty, and stands behind no turn (PlaceRest.pages); the Master of the college of Dun Ri had spoken, and the page of two rows had her on the next
     When: M22-beta, Game
+
+  @OR-13161 @P2 @defect
+  Scenario: A turn to further pages is called by every kind they hold, from a later page too
+    Wanted: "Ways ›", pressed for a way, turned to a chest to break open and to a trap | impatient-presser-v3-10, P39,
+      28 December
+    Spec: test/small/place-one-page-after.test.ts
+    In: the rest past the four
+    Test: turns on from a later page by every kind the pages after it hold
+    Status: closed (28 Dec, cold15-1229): "Things and time ›" (PlaceQuestion.pager), as the turn from the four has been
+      since OR-11202
+    When: M22-beta, Game

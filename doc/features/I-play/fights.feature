@@ -1523,4 +1523,14 @@ Feature: Fights that cost
     Test: is then the first row past the moves of their own that would do most
     Status: closed (28 Dec, join-1229): at a quarter of their health or less, whoever has the turn finds Flee the first row
       under More…, whatever the fight was reckoned, and never above their own best moves, so it is two presses and not five
+
+  @OR-13162 @P2 @defect
+  Scenario: "Fight on" says that the player's own turn is fought for them too
+    Wanted: "Fight on" spent the player's turn on a Cleave they had not chosen, and had not said it would |
+      impatient-presser-v3-10, P90, 28 December
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
+    Status: closed (28 Dec, cold15-1229): its note is "everyone by their own tactics, until something changes"
+      (FightPace.on); its name and what it does are as they were
     When: M22-beta, Game

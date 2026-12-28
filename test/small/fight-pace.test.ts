@@ -28,6 +28,12 @@ describe('the fight\'s pace', () => {
     expect(pace(told('rat'))?.map(x => x[0])).toEqual(['fight:auto']);
     expect(pace(told('rat', 'wynn'))?.at(-1)).toEqual(['fight:through', 'fight:through', 'Fight on']);
   });
+  // Fighting on had spent the player's turn on a Cleave they had not chosen, and had not said it would (OR-13162).
+  it('says before it is pressed that everyone fights by their own tactics, the player\'s own turn too', () => {
+    const acted = { ...fight(10, 6), exchanges: [{ n: 0, actor: 'wynn', text: '' }] } as unknown as CombatScreen;
+    expect(ChoiceList.combat(acted).find(s => s.id === 'pace')?.choices.at(-1)?.note)
+      .toBe('everyone by their own tactics, until something changes');
+  });
   // The owner, 24 December: "Why is 'flee' ever ranked above abilities?" (OR-11154): the fighter's own moves by name
   // under the blow, and the way out of a grave fight last of all.
   it('stands under the blow and a move of the fighter\'s own, the way out after them all', () => {
