@@ -1,5 +1,68 @@
 # Closing the Revised 3.5 gaps
 
+## Closeout review · 28 December 2026
+
+The branch is strongest at individual combat rules. The largest measured gap for players is the
+choice of creatures in the world. The largest shared gap for spells already in the catalog is the
+combination of saves, targeting and duration. Treat coverage of the Revised 3.5 inventory and
+[beta acceptance](BRIEF.md) as separate decisions.
+
+| Unit | Current evidence | Limit |
+| --- | --- | --- |
+| Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
+| Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
+| Spells | 331 of 605 mapped. 172 pass resolution with a focused test, including 169 that also match list level and school. | Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
+| Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
+
+### Recommended order and finish lines
+
+1. **Put proven forms in front of players.** The creature manifest now lists 19 sampled source
+   records with a passing alternative and no sampled resolution pass. Start with zombie versus
+   zombie/mound (12 opening groups, 34 den groups), spider/great/cave versus spider/medium_spider
+   (3 and 35), then rat versus rat/cellar (5 and 29). Compare each pair against the same low-level
+   company before changing a placement. Test a warning, an available counter or way around, and
+   recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
+   Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
+   observation of the warning and choice separate from automated success.
+2. **Repair mapped spells before adding more tests alone.** Of 159 titles failing resolution,
+   131 already have a named test. 154 differ on at least one of save, difficulty, target or duration.
+   These counts overlap. Of 80 with save or difficulty differences, 39 are marked harmless in the
+   source. For 30 of those the only differences are save and difficulty. Start with Bear’s Endurance.
+   Prove a willing recipient can waive a save, an unwilling one can resist and each cast spends
+   exactly one resource. Keep exceptions visible until the rules and the comparison agree.
+   Another 23 titles differ only on targeting and 20 only on duration. Test the excluded target
+   or the last tick as well as success. The spell manifest records each selected form’s differences.
+3. **Preserve one loose object.** First show an enchanted weapon and a partly spent wand surviving
+   drop, reload and pickup by another owner. Verify that time passes on the ground, a failed recall
+   cannot duplicate the item and the old owner loses access. This addresses the first dependency
+   of 23 object and 15 equipment spells. Use the same custody rule to empty an expiring room.
+   Pin the source item inventory and grade acquisition, activation, depletion and transfer separately.
+4. **Expand the bestiary by mechanic.** Starting at 153, the 55 remaining records without special
+   attacks, 51 with spell-like abilities and 45 with improved grab would bring the ceiling to 304.
+   Each record counts in its first matching group only. A further 21 list poison. These are
+   opportunities, not migration estimates. Seventy unpaired records lack an ability score and 198
+   list darkvision at 60 feet. Test absent scores, a sustained grapple and escape, and detection
+   through changing light before giving those mechanics credit. Exercise a feat in the same action.
+5. **Keep long-lived identities separate.** Test a death and a single willing return after reload
+   before Clone. Give a created creature its own inventory and a controller who can disappear.
+   Prove Simulacrum and Create Greater Undead with loss of control. Keep hourly powers, conditional
+   healing, remote communication and weather in the remaining work until an actual clock or journey
+   changes the outcome.
+
+For each source record keep a mapping, a rules comparison, an executable proof, and a route a player
+can take. Record a deliberate adaptation with its divergence and rationale. Leave missing behavior
+open. A closeout report should account for every record in the agreed scope, name every exception,
+and include recent seeded walks and observed player choices. The 300-monster target measures breadth.
+
+Regenerate the local counts with the five manifest and fidelity scripts below. The expensive
+`bun scripts/srd-fidelity.ts --encounters` run belongs in CI. The rest of this document records
+earlier measurements and the order in which the branch reached the current state.
+
+## Historical baseline and implementation notes
+
 Baseline at f3d23fe03e, 28 December 2026. Regenerate with the five scripts under scripts/
 (srd-manifest.ts, srd-fidelity.ts, srd-creature-manifest.ts, srd-condition-manifest.ts and
 srd-feat-manifest.ts). Keep the [5.2.1 glossary comparison](srd-core.md) separate.
@@ -13,7 +76,7 @@ srd-feat-manifest.ts). Keep the [5.2.1 glossary comparison](srd-core.md) separat
 | Feats | 35 of 110 have counterparts | The manifest stops at a mapping. Add resolution checks before assigning higher grades. |
 | Items | 39 local rows cite 27 distinct SRD references before this scroll | Count source.srd35 under data/catalog/items/*.json. Variants share references. There is no pinned source item list here, so no coverage percentage. |
 
-## Order of work
+### Initial order of work
 
 1. **Separate a spell from its user.** Start with the [item save rule](https://www.d20srd.org/srd/magicItems/magicItemBasics.htm#savingThrowsAgainstMagicItemPowers).
    The Fireball scroll and Lightning wand in test/fight-carried.test.ts use caster level five and DC 14. Local prices and unrestricted use remain.
@@ -40,7 +103,7 @@ Close a rule with a source comparison, a reachable positive case, a refusal or e
 Record deliberate adaptations separately from matches. Rerun the manifests and the encounter comparison after
 each batch. A new pairing alone cannot establish parity. The [mission](BRIEF.md) keeps full SRD coverage outside beta acceptance.
 
-## Monster pipeline after the venom proof
+### Monster pipeline after the venom proof
 
 Read the local form table in the creature manifest alongside the source grades. The opening and den
 samples contain 29 mapped source records. Only three have a resolution pass on a form actually sampled.
