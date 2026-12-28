@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 172 pass resolution with a focused test, including 169 that also match list level and school. | Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 331 of 605 mapped. 173 pass resolution with a focused test, including 170 that also match list level and school. | Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -44,7 +44,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
 
 ### Recommended order and finish lines
 
-1. **Put proven forms in front of players.** The creature manifest now lists 19 sampled source
+1. **Put proven forms in front of players.** OR-13226. The creature manifest now lists 19 sampled source
    records with a passing alternative and no sampled resolution pass. Start with zombie versus
    zombie/mound (12 opening groups, 34 den groups), spider/great/cave versus spider/medium_spider
    (3 and 35), then rat versus rat/cellar (5 and 29). Compare each pair against the same low-level
@@ -52,21 +52,29 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** Of 159 titles failing resolution,
-   131 already have a named test. 154 differ on at least one of save, difficulty, target or duration.
-   These counts overlap. Of 80 with save or difficulty differences, 39 are marked harmless in the
-   source. For 30 of those the only differences are save and difficulty. Start with Bear’s Endurance.
-   Prove a willing recipient can waive a save, an unwilling one can resist and each cast spends
-   exactly one resource. Keep exceptions visible until the rules and the comparison agree.
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 158 titles failing resolution,
+   131 already have a named test. 153 differ on at least one of save, difficulty, target or duration.
+   These counts overlap. Of 79 with save or difficulty differences, 38 are marked harmless in the
+   source. For 29 of those the only differences are save and difficulty.
+
+   Bear’s Endurance now uses the existing shared Will save in both books. In
+   `test/high-magic.test.ts` allies waive it, foes can pass or fail and all three outcomes spend
+   one slot. Team stands in for willingness. Maximum HP stays fixed and there is no separate
+   hostile touch roll. The manifest measures the extracted fields, so those limits remain.
+   Next prove Mass Bear’s Endurance. The group selector in `src/rules/spell-targets.ts` allows
+   allies or enemies separately. Support a mixed selection before extending the save. Keep one
+   place per selected creature even on a successful save, one slot for the group and one roll
+   per resisting recipient. Keep object spells on the custody path below.
+
    Another 23 titles differ only on targeting and 20 only on duration. Test the excluded target
    or the last tick as well as success. The spell manifest records each selected form’s differences.
-3. **Prove recall next.** A loose item now keeps charges, material and the unspent duration
+3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
    of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another
    creature holds the item, then a successful one from a container. Verify a unique owner and
    the disappearance of the old location. Use the same custody rule to empty an expiring room.
    Pin the source item inventory and grade acquisition, activation, depletion and transfer separately.
-4. **Expand the bestiary by mechanic.** Starting at 153, the 55 remaining records without special
+4. **Expand the bestiary by mechanic.** OR-13229. Starting at 153, the 55 remaining records without special
    attacks, 51 with spell-like abilities and 45 with improved grab would bring the ceiling to 304.
    Each record counts in its first matching group only. A further 21 list poison. These are
    opportunities, not migration estimates. Seventy unpaired records lack an ability score and 198

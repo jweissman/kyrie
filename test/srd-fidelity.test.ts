@@ -99,7 +99,8 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'power-word-kill')).toMatchObject({ mapped: 'power_word_kill', differences: [] });
     expect(records.find(r => r.id === 'aid')).toMatchObject({ grade: 'E3', differences: [] });
     expect(records.find(r => r.id === 'barkskin')).toMatchObject({ grade: 'E3', differences: ['level'] });
-    expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({
+    expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({ grade: 'E3', differences: [] });
+    expect(records.find(r => r.id === 'bears-endurance-mass')).toMatchObject({
       grade: 'E1', differences: expect.arrayContaining(['save', 'dc']) });
     expect(records.find(r => r.id === 'dispel-magic'))
       .toMatchObject({ grade: 'E3', mapped: 'dispel_magic', missing: [] });
@@ -409,7 +410,7 @@ describe('SRD durations and resolution grades', () => {
       'summon_monster_vi', 'summon_monster_vi_divine', 'summon_monster_vii', 'summon_monster_vii_divine',
       'blasphemy', 'dictum', 'holy', 'word_of_chaos',
       'energy_drain_spell', 'energy_drain_divine', 'destruction', 'greater_dispel_magic',
-      'freezing_sphere', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
+      'freezing_sphere', 'bears_endurance', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
       'regenerate',
       'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',

@@ -1509,6 +1509,7 @@
   "destruction": "test/high-magic.test.ts",
   "greater_dispel_magic": "test/high-magic.test.ts",
   "freezing_sphere": "test/high-magic.test.ts",
+  "bears_endurance": "test/high-magic.test.ts",
   "bears_endurance_arcane": "test/high-magic.test.ts",
   "bears_endurance_mass_arcane": "test/high-magic.test.ts",
   "iron_body": "test/high-magic.test.ts",
