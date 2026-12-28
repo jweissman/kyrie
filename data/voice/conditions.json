@@ -371,6 +371,10 @@
    "begins": "{target} breaks and flees.",
    "ends": "{target} stops running."
   },
+  "dark_sighted": {
+   "begins": "{target} can see in the dark.",
+   "ends": "{target} loses the gift of darkvision."
+  },
   "truesight": {
    "begins": "{target} sees what is truly there.",
    "ends": "{target}'s true sight fades."

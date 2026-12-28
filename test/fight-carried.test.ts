@@ -1,3 +1,4 @@
+import { Effects } from '../src/effects';
 import { describe, expect, it } from 'bun:test';
 import { adept, foe, trial } from './support/spell-trial';
 import { AbilityUse } from '../src/ability-use';
@@ -65,7 +66,7 @@ describe('a thing that casts a spell', () => {
   it('uses the scroll’s caster level and save difficulty and spends the scroll', () => {
     expect(ItemCatalog.canon.get('scroll_of_fireball').use).toBe('Cast fireball on enemy.');
     expect(ItemCatalog.canon.use('wand_of_magic_missile')!.effects).toEqual([{ kind: 'cast', ability: 'magic_missile',
-      target: 'enemy' }]);
+      target: 'enemy', castingLevel: 1 }]);
     expect(ItemCatalog.canon.use('scroll_of_fireball')!.effects[0]).toMatchObject({ castingLevel: 5 });
     const content = new Content('scroll');
     const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
@@ -96,6 +97,49 @@ describe('a thing that casts a spell', () => {
     battle.close();
     expect(store.get('hero').state.inventory).toEqual([{ id: 'wand', definition, charges: 9 }]);
   });
+});
+
+describe('personal and stored spell power', () => {
+  it('keeps a wand’s volley and the scrolls’ power independent of the reader', () => {
+    for (const [id, castingLevel] of Object.entries({ scroll_of_burning_hands: 1, wand_of_magic_missile: 1,
+      scroll_of_dispel_magic: 5, scroll_of_disintegrate: 11, scroll_of_cure_critical_wounds: 7 })) {
+      const item = ItemCatalog.canon.use(id)!;
+      expect(item.effects[0]).toMatchObject({ kind: 'cast', castingLevel });
+      if (id === 'scroll_of_dispel_magic' || id === 'scroll_of_disintegrate') { continue; }
+      const results = [1, 17].map(level => {
+        const reader = adept([item.id], level), { context } = trial(reader, [foe()]);
+        reader.hp = 1;
+        reader.equipment.modifiers.bonusHealing = 10 * level;
+        context.source = { kind: 'item', id };
+        const heal = id === 'scroll_of_cure_critical_wounds';
+        AbilityUse.perform(item, heal ? reader.id : 'foe', new Expressions('stored'), context);
+        if (heal) { expect(reader.hp).toBeGreaterThan(1); return reader.hp; }
+        const hits = context.events.flatMap(e => e.type === 'damage' && e.target === 'foe' ? [e.rolled] : []);
+        expect(hits, id).toHaveLength(1);
+        if (id === 'scroll_of_burning_hands') {
+          expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ difficulty: 11 }]);
+        }
+        return hits[0];
+      });
+      expect(results[0]).toEqual(results[1]);
+    }
+  });
+  it('checks dispelling at five and disintegration at eleven even for a powerful reader', () => {
+    const id = 'scroll_of_dispel_magic', scroll = ItemCatalog.canon.use(id)!;
+    for (const level of [1, 17]) {
+      const reader = adept([scroll.id], level), enemy = foe();
+      enemy.statuses.push({ id: 'blessed', remaining: 10, dispellable: true, casterLevel: 15 });
+      const { context } = trial(reader, [enemy]);
+      context.source = { kind: 'item', id };
+      AbilityUse.perform(scroll, enemy.id, new Expressions('too strong'), context);
+      expect(enemy.statuses.map(s => s.id)).toContain('blessed');
+    }
+    const ray = ItemCatalog.canon.use('scroll_of_disintegrate')!;
+    const caster = adept([ray.id]), { context } = trial(caster, [foe()]);
+    context.source = { kind: 'item', id: 'scroll_of_disintegrate' };
+    AbilityUse.perform(ray, 'foe', new Expressions('dust'), context);
+    expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ difficulty: 19 }]);
+  });
   it('casts an ifrit’s innate Fireball against resistance from its daily pool', () => {
     const content = new Content('innate');
     const actor = content.creature('ifrit', 'ifrit', 'fighters', 17);
@@ -108,6 +152,19 @@ describe('a thing that casts a spell', () => {
     expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ difficulty: dc }]);
     expect(actor.daily?.cast).toBe(1);
     expect(actor.slots?.length ?? 0).toBe(0);
+  });
+  it('raises the save against a mage’s Fireball with Fox’s Cunning and leaves the scroll alone', () => {
+    const scroll = ItemCatalog.canon.use('scroll_of_fireball')!;
+    const mage = adept(['foxs_cunning', 'fireball', scroll.id, 'dispel_magic'], 7);
+    const { context, cast } = trial(mage, [foe()]);
+    cast('fireball', 'foe');
+    cast('foxs_cunning', mage.id);
+    AbilityUse.perform(scroll, 'foe', new Expressions('stored'), { ...context, source: { kind: 'item', id: 'page' } });
+    cast('fireball', 'foe');
+    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([22, 14, 24]);
+    expect(mage.intelligence).toBe(22);
+    cast('dispel_magic', mage.id);
+    expect(Effects.context(mage).castingScore).toBe(22);
   });
   it('keeps Spell Penetration on personal spells and off stored spells', () => {
     const content = new Content('resist');
@@ -140,6 +197,9 @@ describe('a thing that casts a spell', () => {
     cast('fireball', 'foe');
     expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([27]);
   });
+});
+
+describe('charges in a fight', () => {
   it('lets a warrior cast each worked wand on its intended side and spends one charge', () => {
     for (const [spell, wand] of Object.entries(table.wands)) {
       const content = new Content('worked'), definition = `wand_of_${spell}`;

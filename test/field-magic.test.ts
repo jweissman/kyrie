@@ -101,6 +101,19 @@ const wield = (s: CreatureStore, id = 'hero') =>
 const enchant = (s: CreatureStore, ability: string) =>
   FieldUse.perform(s, ['mage', 'hero'], { caster: 'mage', target: 'hero', ability, seed: 'anvil' });
 
+it('keeps Darkvision through a reload and removes it after six watches per level', () => {
+  const s = armed('darkvision', 3);
+  enchant(s, 'darkvision');
+  expect(s.get('mage').state.ready![1]).toHaveLength(1);
+  const again = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+  const sees = () => !!wield(again).modifiers.darkvision;
+  expect(sees()).toBeTrue();
+  for (let i = 1; i < 18; i++) { FieldUse.advance(again, i, []); }
+  expect(sees()).toBeTrue();
+  FieldUse.advance(again, 18, []);
+  expect(sees()).toBeFalse();
+});
+
 describe('magic on a particular weapon', () => {
   it('offers an armed companion in the field and spends the slot on the blade', async () => {
     const t = await road();

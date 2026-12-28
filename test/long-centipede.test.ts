@@ -49,7 +49,8 @@ it('darkvision spares its bearer alone when the company has no light', () => {
   const fight = (dark: string[]) => new Muster(ItemCatalog.canon, party,
     party.map(k => ({ creatureId: k.id, team: 'fighters' })), { dark }).fighters;
   const lit = fight([]), dark = fight(party.map(k => k.id));
-  expect(dark.map(f => f.statuses.some(s => s.id === 'in_the_dark'))).toEqual([false, false, false, true]);
+  expect(dark.every(f => f.statuses.some(s => s.id === 'in_the_dark'))).toBeTrue();
+  expect(dark.map(f => !!Effects.modifiers(f).darkvision)).toEqual([true, true, true, false]);
   expect(dark.map((f, i) => Fighting.toHit(Effects.combatant(f)) - Fighting.toHit(Effects.combatant(lit[i]!))))
     .toEqual([0, 0, 0, -2]);
 });
@@ -135,6 +136,8 @@ describe('venomous breeds', () => {
         if (!dc) { continue; } // The long centipede and pit spider have individual proofs.
         const breed = sizes[i] + '_' + family, id = (family === 'viper' ? 'snake' : family) + '/' + breed;
         const row = CreatureFidelity.row(id);
+        const vision = Effects.modifiers(c.creature(id, 'watcher', 'goblins', 1)).darkvision;
+        expect(!!vision, id).toBe(family !== 'viper');
         expect(CreatureFidelity.faithful(row), id).toBe(true);
         expect(row.specials.verdict, id).toBe('exact');
         const victim = bitten(), before = Effects.scores(victim)[stat];

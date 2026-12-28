@@ -17,6 +17,12 @@ import { SrdSchool } from '../scripts/srd-school';
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
+const provedEnhancementsAndRestoration = [
+  'bulls_strength', 'cats_grace', 'cats_grace_mass', 'eagles_splendor',
+  'foxs_cunning', 'foxs_cunning_mass', 'owls_wisdom', 'cure_light_mass',
+  'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',
+  'divine_power', 'resurrect',
+];
 const venomousBreeds = [
   'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
   'centipede/huge_centipede', 'centipede/gargantuan_centipede', 'centipede/colossal_centipede',
@@ -87,7 +93,7 @@ describe('the SRD fidelity census', () => {
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
     expect(records.find(r => r.id === 'dispel-magic'))
-      .toMatchObject({ grade: 'E2', mapped: 'dispel_magic', missing: [] });
+      .toMatchObject({ grade: 'E3', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
       .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
     expect(records.find(r => r.id === 'color-spray'))
@@ -145,7 +151,7 @@ describe('the SRD fidelity census', () => {
     for (const [id, mapped] of Object.entries({ 'cure-light-wounds-mass': 'cure_light_mass',
       'cure-moderate-wounds-mass': 'cure_moderate_mass', 'cure-serious-wounds-mass': 'cure_serious_mass',
       'cure-critical-wounds-mass': 'cure_critical_mass' })) {
-      expect(records.find(r => r.id === id)).toMatchObject({ id, grade: 'E2', mapped, missing: [] });
+      expect(records.find(r => r.id === id)).toMatchObject({ id, grade: 'E3', mapped, missing: [] });
     }
   });
   it('keeps every core feat and every local feat or perk visible and selectable through Deem', () => {
@@ -178,6 +184,20 @@ describe('the SRD fidelity census', () => {
 });
 
 describe('SRD fidelity rows', () => {
+  it('holds the six animal routines, armour and saves across encounter ranks', () => {
+    const content = new Content('animal-sweep');
+    for (const [id, name] of Object.entries({ 'monkey/ape': 'Ape', 'monkey/baboon': 'Baboon',
+      'lizard/monitor': 'Monitor lizard', 'dolphin/porpoise': 'Porpoise', 'pony/mule': 'Mule', 'pony/donkey': 'Donkey' })) {
+      expect(Canon.creature(id).name).toBe(name);
+      for (const rank of [1, 17]) {
+        const row = CreatureFidelity.row(id, content.creature(id, 'foe', 'goblins', rank));
+        expect(row.grades.structural, id).toBe('pass');
+        expect(row.armour.verdict, id).toBe('exact');
+        expect(row.hp.verdict, id).toBe('exact');
+        expect(row.grades.resolution, id).toBe('pass');
+      }
+    }
+  });
   it('keeps the newly measured breeds fixed when encountered above their usual rank', () => {
     const forms = Object.keys(CreatureFidelity.map).filter(k => k.split('/')[1]?.endsWith('_' + k.split('/')[0]));
     expect(forms.length).toBeGreaterThanOrEqual(84);
@@ -336,7 +356,7 @@ describe('SRD durations and resolution grades', () => {
     // the midden rat's (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40,
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
-      ...venomousBreeds,
+      ...provedEnhancementsAndRestoration, ...venomousBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',
@@ -392,7 +412,7 @@ describe('SRD durations and resolution grades', () => {
       'magic_circle_evil', 'magic_circle_good', 'magic_circle_law', 'overland_flight',
       'owls_wisdom_arcane', 'protection_from_arrows', 'protection_from_spells', 'ray_of_exhaustion',
       'reduce_person', 'reduce_person_mass', 'remove_curse', 'resist_fire_arcane',
-      'scare', 'see_invisibility', 'touch_of_fatigue', 'touch_of_idiocy',
+      'darkvision', 'scare', 'see_invisibility', 'touch_of_fatigue', 'touch_of_idiocy',
       'transformation', 'undeath_to_death',
       'insanity', 'symbol_of_insanity', 'symbol_of_insanity_divine', 'mind_blank', 'mind_blank_divine',
       'symbol_of_death', 'symbol_of_death_divine', 'symbol_of_stunning', 'symbol_of_stunning_divine', 'symbol_of_weakness', 'symbol_of_weakness_divine', 'limited_wish', 'wish',
