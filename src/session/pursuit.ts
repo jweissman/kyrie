@@ -1,5 +1,6 @@
 import { EntityIndex, type Objective } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
+import { AimsConcluded } from '../campaign/aims-concluded';
 import type { SetAside, Waited } from '../campaign/campaign-types';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAgain } from '../presentation/aim-again';
@@ -104,11 +105,14 @@ export class Pursuit {
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }
   }
-  // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded).
+  // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
+  // one that came with a country drawn since that record was made (the road to the College over the march, and then
+  // the way to its hall: OR-12577).
   private static ledOn(campaign: Campaign, followed: string, held: readonly Objective[]): Objective | undefined {
     const by = (campaign.history.at(-1)?.consequences ?? [])
       .flatMap(c => c.kind === 'aim' && c.aim === followed && c.ended === 'led-on' ? [c.by] : [])[0];
-    return by === undefined ? undefined : held.find(o => o.id === by);
+    const on = by ?? AimsConcluded.onward(campaign, followed);
+    return on === undefined ? undefined : held.find(o => o.id === on);
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
   // OR-11254): the one other aim of it still held, meanwhile. The sea-gate wound shut and the reeve to be told over the

@@ -51,6 +51,11 @@ export class AimsConcluded {
     return after.module.objectives?.find(x => x.id !== o.id && x.until
       && JSON.stringify(this.opened(x.until, after.module)) === end && after.test(x.when))?.id;
   }
+  // And so of an aim gone, by its id, as the world now stands.
+  static onward({ module, world }: { module: Module; world: World }, aim: string): string | undefined {
+    const was = module.objectives?.find(o => o.id === aim);
+    return was?.until ? this.next(was, world) : undefined;
+  }
   // The first fact of a condition that the act brought about, and of what an aim stood on, that it took away.
   private static come(p: Predicate, before: World, after: World): string {
     return this.first(p, before, after, l => after.test(l.leaf) !== l.denied);
