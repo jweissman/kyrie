@@ -45,7 +45,8 @@ export class PlainBlows {
     for (let actor = battle.acting; actor; actor = battle.acting) {
       // A foe's blow is the one it means, most turns: what else it could do is not worked out to strike it.
       if (!company.has(actor)) { battle.act(); continue; }
-      if (battle.offerTime) { battle.step(ReadyClock.engaging(actor)); continue; }
+      // Whoever is not their own to command (a mind gone astray on its first turn) has no engaging to choose.
+      if (battle.offerTime && battle.playerControls(actor)) { battle.step(ReadyClock.engaging(actor)); continue; }
       const own = !battle.activeTime || actor === lead, legal = battle.offered;
       const blow = plain && own ? PlainBlows.turn(battle, legal) : undefined;
       battle.step(blow ?? (own ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen(order ?? 'strike')));
