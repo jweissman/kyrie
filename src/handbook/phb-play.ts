@@ -72,6 +72,10 @@ export class PlayChapters {
   private static branches(this: void, e: Effect): Effect[] {
     return e.kind === 'random' || e.kind === 'cycle' ? [e, ...e.effects.flatMap(PlayChapters.branches)] : [e];
   }
+  // The spells it casts, each by its own entry: two of one name are told apart by it (the arcane Summon Monster I).
+  private static casts(effects: Effect[]): string[] {
+    return effects.flatMap(PlayChapters.branches).flatMap(e => e.kind === 'cast' ? [`ability:${e.ability}`] : []);
+  }
   static spell(id: string, reach: number): Entry {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
@@ -127,7 +131,7 @@ export class PlayChapters {
             ...requires.interceptWeapon ? [['Needs', 'a weapon that sets against a charge'] as [string, string]] : [],
             ...a.windup ? [['Wound up', a.windup] as [string, string]] : []],
           ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { seen: [a.description] } : {},
-          notes: HandbookStatus.notes(a) };
+          refs: this.casts(a.effects ?? []), notes: HandbookStatus.notes(a) };
       });
     return { id: 'techniques', title: 'Techniques', intro: ['Abilities that are not spells: a calling\'s, a feat\'s or an '
       + 'item\'s. They cost nothing but time, unless they say so.'], entries };
