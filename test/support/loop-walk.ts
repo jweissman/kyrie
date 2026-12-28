@@ -1,11 +1,14 @@
 import type { PlaySession } from '../../src/session/play-session';
 import { Focusing } from '../../src/session/focus';
 import { Presser, type Use } from './presser';
+import { TownNeeds, type Need } from './town-needs';
 
 export type Stage = 'down' | 'fight' | 'home' | 'served' | 'again';
 export interface Round {
   // The presses made when each stage of the loop was first come to, and what every press was for.
   stages: Partial<Record<Stage, number>>; presses: number; uses: Record<Use, number>;
+  // What it wanted of the town it came home to: had there, and still wanted as it went down again.
+  needs?: { met: Need[]; unmet: Need[] };
   // Why it ended short of going down again: the company fell, or the page led nowhere, or round.
   ended?: string;
 }
@@ -19,6 +22,7 @@ export class LoopWalk {
   private readonly stages: Round['stages'] = {};
   private readonly seen = new Set<string>();
   private readonly met = new Set<string>();
+  private needs: TownNeeds | undefined;
   // Taken in a town: what mends, feeds, beds, buys or sells.
   static readonly services = /^(sell|buy|take_healing|take_lodging|take_bed|sleep|rent|take_pallet|have_)/;
   static readonly pressing = new Set(['danger', 'dark', 'helpless', 'answer', 'warned', 'retreat']);
@@ -44,9 +48,13 @@ export class LoopWalk {
       ended = await this.next(most);
       const at = this.where();
       if (at === 'site') { this.come(this.stages.served === undefined ? 'down' : 'again'); }
-      if (at === 'town' && this.stages.down !== undefined) { this.come('home'); }
+      if (at === 'town' && this.stages.down !== undefined) {
+        this.come('home');
+        (this.needs ??= new TownNeeds()).read(this.player.glanced, this.s.campaign);
+      }
     }
-    return { stages: this.stages, presses: this.player.presses, uses: this.player.uses, ...ended ? { ended } : {} };
+    return { stages: this.stages, presses: this.player.presses, uses: this.player.uses,
+      ...this.needs ? { needs: this.needs.said } : {}, ...ended ? { ended } : {} };
   }
   private async next(most: number): Promise<string | undefined> {
     const { player: p } = this, { screen, glance } = p.glanced;
