@@ -39,7 +39,7 @@ Module origin "Gone under" {
   Initially Assert keepsake(pin).
   // (Found for good, whatever becomes of the pin after.)
   Relation signFound(group).
-  Objective gone when reasonKnown(party) until carries(party, pin) or signFound(party) toward delving "Look for your sister in {delving}, out in {where}. She went in with two men, and did not come out with them.".
+  Objective gone when reasonKnown(party) until carries(party, pin) or signFound(party) toward delving "Look for your sister in {delving}, in {where}. She went in with two men, and did not come out with them.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her"). Where the country says how she
