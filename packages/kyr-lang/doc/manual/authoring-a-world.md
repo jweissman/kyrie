@@ -268,7 +268,8 @@ The words are:
 - `Objects`: what a person says on seeing what is theirs in the company's hands (see "Whose things are", below);
 - `Joins` and `Leaves`: what they say on joining the company and on leaving it; `Leaves "…" to <place>.` also takes
   them there as they go, so one who says they are gone is not still among those here;
-- `Farewell`: what they say when the company takes its leave of them, every time, in place of the tables' farewells;
+- `Farewell`: what they say as the talk with them ends, every time: with the last thing said in it, with anything done
+  that is not theirs, or as the company walks off. One who comes along with the company says none;
 - `Greets`, and `Greets again`: what they say the first time the company speaks to them, and when it comes back. One
   with a `Greets` of their own and no `Greets again` says nothing on a return, rather than a line of the voice
   tables that thirty others share. Several `Greets again`, each with its `when`, say the first that holds, so that a

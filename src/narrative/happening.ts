@@ -29,7 +29,7 @@ export class Happenings {
     { sign: '+', relation: 'hostile', kind: 'turn', roles: ['actor', 'company'] },
     { sign: '+', relation: 'objected', kind: 'object', roles: ['actor', 'object'] },
     { sign: '+', relation: 'refusesService', kind: 'refuse', roles: ['actor', 'company'] },
-    // Spoken to, and taken leave of (going away from someone mid-word is not a farewell; see Telling).
+    // Spoken to, and the talk with them over (what is said of that: Telling).
     { sign: '+', relation: 'addressed', kind: 'address', roles: ['actor', 'company'] },
     { sign: '-', relation: 'addressed', kind: 'farewell', roles: ['actor', 'company'] },
   ];

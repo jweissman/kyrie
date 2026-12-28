@@ -17,6 +17,7 @@ import { HostTransitions } from './host-transitions';
 import { Interruption, type BrokenBy } from './interruption';
 import { Journey, type Leg } from './journey';
 import { Perceptions } from './perceptions';
+import { TalkOver } from './talk-over';
 import { ToldNames } from './told-names';
 import { WatchLoop } from './watch-loop';
 
@@ -117,6 +118,7 @@ export class CommandStages {
     passed: Passed; outcome: Outcome }): CampaignEvent {
     const { action, combat, before } = due, { success, said } = outcome;
     campaign.resolutions(combat, false);
+    const parting = TalkOver.let(campaign, action, { before, broken: !!outcome.interrupted });
     const after = campaign.world, delta = after.delta(before);
     campaign.concluded(action);
     const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {},
@@ -126,7 +128,7 @@ export class CommandStages {
       ...campaign.persistent ? { npc: passed.npc } : {}, ...HostTransitions.spoken(action) };
     const resolution = this.receipt(campaign, begun, due, success);
     const seen = Perceptions.settle(campaign, { before, after, happenings: passed.happenings,
-      first: !campaign.history.length });
+      parting, first: !campaign.history.length });
     const answered = seen.answered ? campaign.resolutions(combat, false) : [];
     if (seen.answered) { campaign.updateOutcome(); }
     return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},

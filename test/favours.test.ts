@@ -72,7 +72,7 @@ class Country {
   // What can be said to Hob Ware, as his talk opens, but the leave.
   static said(t: Tiny): string[] {
     const focus = { kind: 'talk' as const, with: 't__hob', page: 0, trading: false };
-    return TalkQuestion.of({ screen: t.screen, leaf: t.leaf }, focus, undefined, t.campaign).talk!.rows
+    return TalkQuestion.of({ screen: t.screen, leaf: t.leaf }, focus, { campaign: t.campaign }).talk!.rows
       .filter(c => c.tone !== 'way' && c.command !== 'focus:place').map(c => c.label.split(' · ')[0]!);
   }
   static along(t: Tiny, who = 'hob'): boolean { return t.journey.holds('travelsWith', who, 'party'); }
