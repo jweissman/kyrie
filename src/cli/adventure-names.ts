@@ -95,9 +95,12 @@ export class AdventureNames {
     const taken = mine.map(([n, by]) => [n.replace(/^\w+: /, ''), by] as const)
       .filter(([n, by]) => by.size > 1 && !this.shared.has(n)).map(([n, by]) =>
         `${n}: taken by ${[...by].filter(([a]) => a !== own).map(([a, said]) => `${said} (${a})`).join(', ')}`);
-    console.log([...taken, ...this.alike(own).map(a => `nearly alike: ${a}`),
+    // And every name its files give a relation, a measure, a query, a rule or an ending that is not free, together: the
+    // lint had said the first and stopped (The Hill Goes Home's friction, OR-12863).
+    const canon = [...CanonicalNames.shadows(join(this.root, own)), ...CanonicalNames.doubled(join(this.root, own))];
+    console.log([...taken, ...canon, ...this.alike(own).map(a => `nearly alike: ${a}`),
       `${mine.length} names of ${own}'s own, ${taken.length || 'none'} of them another's too`].join('\n'));
-    return taken.length ? 1 : 0;
+    return taken.length + canon.length ? 1 : 0;
   }
   // Two people of one adventure whose surnames are a letter apart, and so read as one or as kin: "Bram Undley, Mabyn
   // Undler".

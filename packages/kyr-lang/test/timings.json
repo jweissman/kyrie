@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/ending-also.test.ts": 420,
     "test/adjudication.test.ts": 8,
     "test/shared-facts.test.ts": 1069,
     "test/public-exports.test.ts": 818,

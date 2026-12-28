@@ -169,7 +169,10 @@ Kyr <: KyrEffect {
   SpecFigure = "-"? integer
   SpecChange = "more" | "less"
   Ending = "Ending" ident string EndingTail
-  EndingTail = EndingOver? EndingWhen
+  EndingTail = EndingOver? "when" Predicate EndingWords
+  // What it tells whoever reaches it, and what it tells besides where more holds of how it was reached.
+  EndingWords = string EndingAlso* "."
+  EndingAlso = "also" "when" Predicate string
   EndingOver = "over" NonemptyListOf<ident, ",">
   Chapter = "Chapter" ident string EndingWhen
   Promise = "Promise" PromiseHead PromiseKept PromiseBroken

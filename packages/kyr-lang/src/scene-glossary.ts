@@ -96,6 +96,8 @@ export class SceneGlossary {
     }
     return out;
   }
+  // Whether the words are a phrase of it, whole.
+  holds(words: string): boolean { return this.phrases.has(SceneGlossary.key(words)); }
   private term(text: string, line: number): string {
     const not = /^not\s+/.test(text), words = text.replace(/^not\s+/, '');
     const p = this.phrases.get(SceneGlossary.key(words));

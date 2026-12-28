@@ -69,7 +69,13 @@ export class SceneTold {
         + `it, ${speaker} ${aside}. …; (beat) breaks one; an act goes after its last words`);
     }
   }
+  // Nor is a line begun as a told one and not closed as one: it was printed with its mark (a guard broken over two
+  // lines, its `]` and the whole line's asterisks told in the Long Man's low field).
   private static bracketed(text: string, where: string): void {
+    if (/^(?:\*\S|\])/.test(text)) {
+      throw new Error(`${where}: this would be read out with its marks: a told line opens and closes with an asterisk, `
+        + 'and each of its guards is whole on its line');
+    }
     const bracket = /\S\s*(\[[^[\]]+\])$/.exec(text)?.[1];
     if (bracket) { throw new Error(`${where}: ${bracket} would be read out after its line: a guard stands before it, `
       + 'and what a line teaches is an act after it, (learn the_fact)'); }

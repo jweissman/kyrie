@@ -26,6 +26,17 @@ describe('the canon\'s names', () => {
     expect(CanonicalNames.said('yields')).toMatch(/the shared rules' Relation/);
     expect(CanonicalNames.said('ownWord')).toBeUndefined();
   });
+  // A script's flags are relations and its pages rules, and all of an adventure's that are taken are said together
+  // (The Hill Goes Home's friction: law, following and home, one refusal at a time).
+  it('reads a scene script\'s flags and its pages, every one that is taken at once', async () => {
+    const scene = await mkdtemp(join(tmpdir(), 'kyrie-canon-scene-'));
+    await writeFile(join(scene, 'hill.scene'), '---\nid: hill\nflags: law, sung,\n  following\n---\n'
+      + 'EVENT hill-goes when sung(party)\n*It goes.*\n---\nENDING hill_goes: Gone when sung(party)\n*It is gone.*\n');
+    expect(CanonicalNames.shadows(scene).map(s => s.split(' (')[0])).toEqual(['Relation law', 'Relation following']);
+    expect(CanonicalNames.doubled(scene)).toEqual(['hill_goes: a Rule (hill.scene) and an Ending (hill.scene), one rule to '
+      + 'the engine']);
+    await rm(scene, { recursive: true, force: true });
+  });
   it('reads an origin\'s, a kit\'s and a template\'s own, each declaration where it stands on its line', async () => {
     const origin = await mkdtemp(join(tmpdir(), 'kyrie-canon-origin-'));
     await writeFile(join(origin, 'origin.kyr'), 'Module origin "o" {\n  Relation ownWord(group). Relation claimed(reward).\n}\n');

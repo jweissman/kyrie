@@ -56,9 +56,11 @@ export class SceneHeads {
   // which of them took which had been learned one lint error at a time (The Bumping at Fendley's friction). What is
   // written with brackets is Kyr; `when` reads Kyr first, and what is neither is refused where it is read (conditions).
   static guard(given: SaidCondition, head: Pick<Head, 'when' | 'said'>, file: string): void {
-    const { word, line } = given, text = given.text.trim(), called = text.includes('(');
+    const { word, line } = given, text = given.text.trim();
+    // The glossary's own words are read after any of the three.
+    const called = text.includes('(') || !!this.glossary?.holds(text);
     if (word === 'when' ? this.glossary || called || this.reads(text) : called) {
-      const kyr = word === 'when' ? this.said(text, file, line) : this.checked(text, file, line);
+      const kyr = word === 'when' || !text.includes('(') ? this.said(text, file, line) : this.checked(text, file, line);
       head.when.push(word === 'unless' ? `not (${kyr})` : kyr);
     } else { head.said = [...head.said ?? [], { text, word, line }]; }
   }

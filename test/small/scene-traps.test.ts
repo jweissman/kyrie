@@ -85,6 +85,27 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     expect(page('SITUATION the-straw at cell', '> Turn the straw over', told[0]!, '> [when the cell is dark] Listen to it',
       '*Something moves in it.*')).toBe('lowered');
   });
+  // An ending's line that is so only of some who come to it (five adventures' authors wrote an ending for each:
+  // OR-12860) is told after its words, where its guard holds, and is written after them.
+  it('tells an ending\'s guarded lines besides its words, and refuses one written before them', () => {
+    const page = (...lines: string[]) => lower([...head, 'ENDING out: Out when at(party, cell)', ...lines].join('\n'));
+    const guarded = ['[when the cell is dark] *You felt for the door.*', '[unless the cell is dark] MOLL. Mind the step.'];
+    expect(SceneLowering.texts([{ file: 'trap.scene', text: [...head, 'ENDING out: Out when at(party, cell)', '*You are out.*',
+      ...guarded].join('\n') }], phrases)[0]!.kyr)
+      .toContain('"You are out." also when (unlit(cell)) "You felt for the door." also when not ((unlit(cell))) "');
+    expect(page(guarded[0]!, '*You are out.*'))
+      .toMatch(/^trap\.scene:13:\d+: You felt for the door\.: a guarded line of an ending is told after the rest/);
+  });
+  // A word set apart within a told line ended it, and the page printed the asterisks (OR-12861: seven lines of three
+  // adventures, five of them endings).
+  it('reads a word set apart within a told line as a stress of it, and two lines side by side as two', () => {
+    const told = (line: string) => SceneScript.read(['---', 'id: x', '---', 'ENDING a: A when over()', line].join('\n'))
+      .pages[0]!.beats.flatMap(b => b.kind === 'narration' ? [b.text] : [`${b.kind}!`]);
+    expect(told('*He says *not* so. *I will come down,* she says, \'and *meant.*\'*'))
+      .toEqual(['He says *not* so. *I will come down,* she says, \'and *meant.*\'']);
+    expect(told('*The bell rings.* *The door opens.*')).toEqual(['The bell rings. The door opens.']);
+    expect(told('*It is dark.* (learn dark)')).toEqual(['It is dark.']);
+  });
   // Two choices of a page whose bare labels are cut alike at their colon were one row, the second never to be pressed
   // (OR-12776: `> Proclaim: the masks are off` and `> Proclaim: no man pays`, in both villages of the Straw King).
   it('refuses two choices of a page cut alike at a colon, at the second, and says how to write them', () => {
