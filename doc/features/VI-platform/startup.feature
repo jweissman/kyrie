@@ -675,6 +675,18 @@ Feature: Start-up and loading
       country's texts written 2.0 s (its lines 1.0, its deep places 0.35, its files cut 0.18), its modules composed and
       checked 1.0, its files parsed 0.65, the memory given back 0.58, the first frame 0.49, the world begun 0.48, and
       no one function of the game's own above 3 parts in a hundred
+    Note: read again by its parts in V8 with the site's parses given (28 Dec, speed-1229), a1 and kite, a world drawn and
+      set out on at once, some 5.0 to 5.5 s of processor time on a machine 1.7 times slower than CI's: the country written
+      1.2 s and its places and files filed 0.3, its modules loaded and bound 0.9, the campaign made and its people
+      projected 0.9, the first page and its telling 1.1, the memory given back 0.35. Half a second of it, in every part, is
+      the grammar, over some 960 short texts, of which two seeds share a half: a pack drawn from more seeds would hold
+      more of them, for a tenth of a second at most. In Chromium, set out on after a second and a half on the title, six
+      starts: 5.1 s at the median (4.5 to 9.5), from Play. No one part of it is to be left out: what is left is to write
+      less of the country (OR-11174)
+    Note: who waits for it (28 Dec, speed-1229). A life set out on at once on the site takes one of the worlds that the site's
+      build made ahead, whose frame is there 0.15 s after Play, and one made in creation comes into its country kept. A
+      world is drawn in the page for a people or a country asked for by name, on a site built without its worlds, and
+      where the build has changed since the page was opened; and it is begun as the title is drawn, or as it is asked for
     Note: the country is written once and its count again (RegionUntold, 3 December), not twice whole: timed at the
       terminal on 28 December for s0, s4 and kite, on a busy machine, 2.3, 1.7 and 1.1 s and then 0.34, 0.34 and 0.57. Since
       26 December it is written once (OR-11296)
