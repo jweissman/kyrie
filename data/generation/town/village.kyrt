@@ -87,10 +87,10 @@
   Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
     Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
   }
---- foe candle
->> heard A light goes round my crypt after dark, and nobody is carrying it.
-  Person {t}_crypt_foe "the corpse-candle of the bone-house" at {t}_crypt_bones {
-    Role "a cold blue light that goes from skull to skull, as if reading them". Species wisp. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+--- foe beetle
+>> heard A red light goes round my crypt after dark, and nobody is carrying it.
+  Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
+    Role "a black beetle the size of a cat, with two red lamps in its head". Species beetle. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
   }
 --- foe owl
 >> heard Something white came up my crypt steps at me without a sound, and took the candle.
