@@ -157,7 +157,8 @@
 // they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
 // no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four
 // callings, each by the one of its three whose hours it is. It is the one question of theirs besides news and trade, and
-// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it.
+// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it, or
+// by a company with no room for anybody.
 --- hours
   Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
   Relation {t}_asked(group).
