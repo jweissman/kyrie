@@ -618,9 +618,9 @@ Feature: Dungeons and sites
       the cove, the conger's ledge, the fallen stones on the headland's back and the stair down between them, its way
       out drawn among the cliff path, the cove (a strand under the cliff open only at low tide) and the gully. The deep
       under it is the repertoire's, told in the headland's words (each purpose's `coast`). A fresh life draws either.
-      Proved over six coast seeds by properties (test/fresh-seeds) and walks (test/features/world/gold-to-the-deep:
-      every life led by gold into the deep within twelve acts, a first expedition home; test/first-deep-held: the first
-      dungeon's guarantees)
+      Proved over six coast seeds by properties (test/fresh-seeds; test/first-deep-held: the first dungeon's guarantees)
+      and by walks on two of them, one to each deep a coast is drawn (test/features/world/gold-to-the-deep-coast: every
+      life led by gold into the deep within twelve acts, a first expedition home)
 
   @OR-7591 @P2 @direction
   Scenario: The marsh has a first town of its own, the fen beside it and the deep under its island
