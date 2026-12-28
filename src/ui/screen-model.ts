@@ -36,7 +36,7 @@ import { ScreenPrices } from './screen-prices';
 import { TopicGrounds } from './topic-grounds';
 import { WaresStacked } from './wares-stacked'; import { InstalledBy } from '../installed-by';
 import { ChoiceWording } from '../presentation/choice-wording'; import { CompanySenses } from '../presentation/company-senses';
-import { CampaignReading } from '../presentation/campaign-reading'; import { Guarded } from '../presentation/guarded';
+import { Processes } from '../process'; import { CampaignReading } from '../presentation/campaign-reading'; import { Guarded } from '../presentation/guarded';
 
 // Builds the renderer-independent game screen from the authoritative campaign. Pure: same campaign, same screen.
 export class ScreenModel {
@@ -90,7 +90,7 @@ export class ScreenModel {
       ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
       holder: Carriers.holder.bind(Carriers, campaign), past: WayPast.met.bind(WayPast, campaign),
-      odds: ChoiceWording.of.bind(ChoiceWording, campaign),
+      odds: ChoiceWording.of.bind(ChoiceWording, campaign), waits: Processes.awaits.bind(Processes, campaign),
       ...bare ? { rows: true as const } : { ground, ...foresight },
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });
     const here = view.location?.id ?? '', passages = new Passages(entities, world, view.actor);

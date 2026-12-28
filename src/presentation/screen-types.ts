@@ -41,6 +41,8 @@ export interface Act {
   // does now (CL-67). news: it is for whatever they have heard lately, nothing the company has cause to ask, so that it
   // stands after what else there is to say to them (TalkFocus) and bears no colour.
   folds?: string[]; news?: true;
+  // An answer to what one who goes with the company asked of it, which they wait for (GroupingContext.waits).
+  awaited?: true;
   // What kind of act it is (its action's schema: talk_to, take_lodging, look_closely…), whether or not it can be done
   // now: what the page goes by, never the command's or the label's words (the architecture review's P0).
   does?: string;

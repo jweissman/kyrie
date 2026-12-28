@@ -1,13 +1,12 @@
 import type { Mark, Why } from './glance-types';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
-import type { Choice } from './choice-list';
+import type { Choice } from './choice-list'; import type { ExitRow, Screen } from './screen-types';
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
-import type { ExitRow, Screen } from './screen-types';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
 // (its kind, what it is done to, whether it is written to be asked of someone), what the company's aims name, the way
@@ -185,11 +184,13 @@ export class Affordances {
         whys: [...Leaves.deed(c, r), ...this.about([c], r) ? ['about' as const] : []] }));
   }
   // Who lies dead or down: only what the aim followed waits on done about them (Marsh Howe's den cleared, the search
-  // among the zombies' bones for the coin they dragged in, had been only under `all`: PL-25).
+  // among the zombies' bones for the coin they dragged in, had been only under `all`: PL-25). And what one of the
+  // company waits to be answered, with no reason of its own to lead (AimAsked leads it before its hour is slept away).
   private static remains(s: SceneSubject, r: Reading): Candidate[] {
-    const step = Attending.all(s.choices).find(c => c.command && !c.disabled && r.advances?.has(c.command)
-      && !r.done.has(c.command));
-    return step ? [this.candidate(step, { subject: s.id, kind: 'act', whys: ['advance'], r })] : [];
+    const open = Attending.all(s.choices).filter(c => c.command && !c.disabled);
+    const step = open.find(c => r.advances?.has(c.command!) && !r.done.has(c.command!));
+    return open.filter(c => c === step || c.awaited)
+      .map(c => this.candidate(c, { subject: s.id, kind: 'act', whys: c === step ? ['advance'] : [], r }));
   }
   // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack;
   // a fight the page asks of is never led with (ThreatBearing.asked).
