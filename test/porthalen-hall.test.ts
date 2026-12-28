@@ -35,8 +35,8 @@ describe('Porthalen Hall, by the gold', () => {
   it('goes on into the Hall to the press-door, and is told it is shut, not walked to and fro', async () => {
     // Twenty steps (from fourteen, thread-1130): with each talk's row bearing what its replies teach, the walk asks the
     // five at the landing who have something to tell before the receipt, then goes the same way into the Hall.
-    // The receipt is read first, as its reader would who means to go there: with nothing read, the notice's first job is
-    // what is led to (OR-12910).
+    // The receipt is read first, as its reader would who means to go there: with nothing read, the notice's first job
+    // is what is led to (OR-12910).
     const q = await FirstQuarter.walk('iscoed', 'kin', 'mage',
       { steps: 20, asked: ['change_thing(region__s1_receipt_a_read)'] });
     const places = q.steps.map(x => x.place);

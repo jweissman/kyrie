@@ -213,6 +213,7 @@ import kept from '../ratchets.json';
 // groundings 2,351 -> 2,366, giving nothing 1,874 -> 1,889. Rule by rule and act by act nothing else moved.
 // batch-1227h: fifteen pastimes left half done are as they were first seen, a rule each solved once (OR-12905), and the
 // rule of the first place stood in, woken by every move and never held again, is asked once: rules 3,498 -> 3,477.
+// Over both, 3,490.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

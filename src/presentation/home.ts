@@ -1,4 +1,3 @@
-import { ModuleWriter } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
@@ -18,11 +17,7 @@ export class Home {
   static reading(campaign: CampaignView, screen: Screen): { home?: HomeReading } {
     const here = screen.place.id, kept = Knowing.kept(campaign, { here, people: screen.people.map(p => p.id),
       things: screen.things.map(t => t.id) });
-    return kept ? { home: { home: here, ...kept, ...this.slept(campaign) ? { slept: true } : {} } } : {};
-  }
-  private static slept({ world, playerActor = 'party' }: CampaignView): boolean {
-    return world.measures('lastSlept') && world.number(ModuleWriter.call('lastSlept', playerActor))
-      > world.number(ModuleWriter.call('watch', 'clock'));
+    return kept ? { home: { home: here, ...kept } } : {};
   }
   // Its acts given the place's reason of its own (Promotion's home): never a way, a wait or a search, which the room
   // shares with any other. Nor is the room searched for its own signs: its tellings of itself (the loft yours, the

@@ -328,12 +328,26 @@ unchanged: would a player willingly make a fifth expedition?
   the helper a step away, not to one in the next town. A caster for hire is said in a line, by their greatest spells.
   The gold goes straight to where your aim is, not to the town beside it (OR-12901 to OR-12903).
 - **The notice can be read.** Ask the innkeeper after work and you are sent to the notice on the well-post, which says
-  each job, what it pays and whom to ask; its row had gone the moment you were told of it (OR-12904). Read, it sends
-  you to whoever gives its first job, by name and by house (OR-12910). A pastime you
-  walk away from is as you first found it when you come back (OR-12905).
+  each job, what it pays and whom to ask; its row had gone the moment you were told of it (OR-12904). Read, and
+  with no other aim of your own, it sends you to whoever gives its first job, by name and by house (OR-12910). A pastime
+  you walk away from is as you first found it when you come back (OR-12905).
 - **Out in the woods your aim comes first.** Something to sell sends you to its buyer while you are in the town, before
   you leave it, and no longer from an hour and a half away (OR-12908). A
   gate you hold the key to is one row, not three (OR-12909).
+- **The high magic.** Some ninety-six more spells of the upper books can be cast, and thirty-odd acts carry them outside
+  a fight: a view of a friend far off, a circle to travel by, a feast, a ward on a place, a wish. A natural 20 always
+  lands and a 1 always misses, in saves as in blows; a wound can break a casting; and parley's odds are told as they are,
+  however long or short (DR-491 to DR-498).
+- **Watch a trial fight.** A creature's page in the encyclopedia puts it to a real fight, both sides played for you
+  (DR-493).
+- **The Hill Goes Home.** In a green dale of the north a hill has got up and is walking after a dead shepherd's bones, and
+  in three days it will reach the village. A girl of nine knows the end of the song. Ask her kindly, push her, carry the
+  bones home by night, or do nothing: each is an ending, and each costs somebody something (OR-12860 to OR-12866, DR-489).
+- **A page tells one story at length.** Two long tellings never share a page: the second waits for your next act
+  (OR-12853). A way to bed goes round a snare you know of, from every room (OR-12895), and a bed you have just slept in
+  is not where you are sent next.
+- **A blow asks which foe only where it matters.** Foes with nothing to tell them apart are one row; and a press meant
+  for a fight that has just ended does nothing (OR-12810, OR-12812).
 
 ## Next to land
 
