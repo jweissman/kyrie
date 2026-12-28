@@ -1,9 +1,10 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial, type Entity } from 'kyr-lang';
 import { Advancement } from '../rules/advancement';
 import { CompanyRecall } from './company-recall';
 import { CompanyBed } from './company-bed';
 import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
 import type { Screen } from './screen-types';
 import { Leaves } from './leaves';
 import type { Candidate } from './promotion';
@@ -154,14 +155,20 @@ export class CompanyLodging {
   }
   // The first place an aim's step goes to, or where whoever or whatever it goes to is known to be; and whether that
   // lies out of the settlement or site the company stands in (in open country, every other place does), so that a
-  // night here comes before it.
+  // night here comes before it. Or the way there goes out of it: from the woods a company was led to the shrine for the
+  // night, and at the shrine straight back to the woods, for the stair it goes to is the town's own (gold-rounds, s0's
+  // thief; OR-13096).
   static setting(campaign: CampaignView, here: string, next: readonly string[]): { to?: string; out: boolean } {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const to = next.map(id => byId.get(id)?.space ? id : CompanyRecall.where(campaign, id)).find(Boolean);
     if (!to) { return { out: false }; }
-    const [there, stood] = [to, here].map(id => Spatial.ancestry(byId, id)
-      .find(e => e.space?.kind === 'settlement' || e.space?.kind === 'site')?.id);
-    return { to, out: to !== here && (there === undefined || there !== stood) };
+    const there = this.area(byId, to), stood = this.area(byId, here);
+    return { to, out: to !== here && (there === undefined || there !== stood
+      || !!KnownWays.way(campaign, here, id => id === to)?.legs.some(l => this.area(byId, l.to) !== stood)) };
+  }
+  // The settlement or site a place lies in.
+  private static area(byId: Map<string, Entity>, place: string): string | undefined {
+    return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement' || e.space?.kind === 'site')?.id;
   }
   // One of the company whom a bed would do good at any hour: with a level earned and not yet taken.
   static grown(this: void, m: Screen['party'][number]): boolean { return m.hp > 0 && !!m.toward?.ready; }
