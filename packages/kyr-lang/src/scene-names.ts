@@ -157,10 +157,12 @@ export class SceneNames {
       ?? SceneNames.part(this.things, words, true) ?? SceneNames.part(this.cast, words, false))?.id;
   }
   // What an aim leads toward: named whole, one of the cast, a thing or a place, before a word inside another's name.
-  // The Lull's own place `gap` was read as "the gap in the Shift Bridge", and the aim led nowhere.
+  // The Lull's own place `gap` was read as "the gap in the Shift Bridge", and the aim led nowhere. An id is read first
+  // of all, whatever else is called by the word: Windfall's place `orchard` was its trees, "the orchard" (OR-13219).
   toward(words: string): string | undefined {
-    const whole = [this.cast, this.things, this.sets].flatMap(among => SceneNames.whole(among, words) ?? []);
-    return whole[0]?.id ?? this.person(words.trim()) ?? this.thing(words.trim());
+    const all = [this.cast, this.things, this.sets], own = all.flat().find(n => n.id === words.trim());
+    const whole = all.flatMap(among => SceneNames.whole(among, words) ?? []);
+    return own?.id ?? whole[0]?.id ?? this.person(words.trim()) ?? this.thing(words.trim());
   }
   // How a speaker is tagged ("says Ysmay"): the cast's own name where the capitals are it or a part of it, else the
   // capitals as words. Undefined where the cast knows no one by them. byRole: found by a word of their role too.

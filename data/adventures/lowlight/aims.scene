@@ -21,7 +21,7 @@ Marde has her peel: mardeSoftened(party) or not peelGiven(party)
 ebb_ask: Ask in the market about the Long Ebb. All Samphire Stair is out with lanterns, and there is no sea.; when been(party, road) and the night holds; until the last Ebb is known; toward elowy by market
 ebb_line: Ask Elowy for the safe way over the sand.; when the last Ebb is known and the night holds; until the line is known; toward elowy
 ebb_light: Buy a lantern of Elowy, for the dark.; when the line is known and the night holds; until holding(party, lantern); toward elowy
-ebb_out: Walk out on the sand, by the firm line.; when the line is known and holding(party, lantern) and the night holds; until been(party, ribs); toward the ribbed sand by rope
+ebb_out: Walk out on the sand, by the firm line.; when the line is known and holding(party, lantern) and the night holds; until been(party, ribs); toward ribs by rope
 ebb_edge: Go on to the edge of the sea. At the last Ebb it took Holin Pelter, and his drum.; when the line is known and holding(party, lantern) and been(party, ribs) and the night holds; until the drummer is known; toward morwy by tideline
 ebb_word: Send word to Holin Pelter by Morwy. He is alive, in a kitchen under the Playhouse stage.; when the drummer is known and the night holds and not Holin comes; until holinMoved(party); toward morwy
 ebb_token: Ask Morwy for something to show his wife.; when the drummer is known and holinMoved(party) and the night holds; until peelGiven(party); toward morwy
@@ -31,5 +31,5 @@ ebb_past: Ask Marde to come out past the rope.; when Holin comes and mardeSoften
 ebb_with: Take Marde with you over the sand.; when Holin comes and mardeAsked(party) and the night holds; until Marde comes; toward marde
 ebb_stage: Bring Marde to the Playhouse stage. The sea is on its way back.; when Holin comes and Marde comes and the night holds; until at(party, boards); toward boards
 ebb_play: See the third act finished.; when Holin comes and Marde comes and at(party, boards) and the night holds; until sceneDone(party); toward boards
-ebb_back: Go back behind the rope. The sea has turned, and may be an hour off.; when the sea has turned and within(party, flats); until not beyond(); toward the end of the rope
+ebb_back: Go back behind the rope. The sea has turned, and may be an hour off.; when the sea has turned and within(party, flats); until not beyond(); toward rope
 ebb_watch: Watch the Bore come in from the Stair. The sea has turned already.; when the sea has turned and been(party, ribs) and Marde has her peel and not beyond(); until watch(clock) >= boreAt(); toward party

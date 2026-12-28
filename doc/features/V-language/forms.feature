@@ -1569,11 +1569,13 @@ Feature: Authoring forms and their lint
     When: M22-beta, Instruments
 
   @OR-13219 @P3 @defect
-  Scenario: The script lint finds a place by the name the folder's own Kyr gives it
-    Wanted: `toward the Wardens' Orchard` led to the orchard in play, and the lint said that it bound to nothing: it
-      lowered a folder's scripts without the Kyr beside them | aims-1229, 28 December, CI's language job
+  Scenario: An aim is toward the place of the id it gives, in the lint as in play
+    Wanted: `toward orchard` was read as Windfall's trees, "the orchard", and not as its place of that id; and the lint,
+      which lowered a folder's scripts without the Kyr beside them, said of a place named in full there that it bound to
+      nothing | aims-1229, 28 December, CI's language job and its reworded corpus
     Spec: test/small/script-binding.test.ts
     In: the binding of every script
-    Test: binds an aim toward a place by the name the folder's Kyr declares it by
-    Status: closed (28 Dec, aims-1229): the folder's Kyr is given to the lowering, as the module's loading gives it
+    Test: binds an aim toward a place that the folder's Kyr declares
+    Status: closed (28 Dec, aims-1229): an id is read before any name, and the lint reads the folder's Kyr as the
+      module's loading does. No other aim in data/ leads elsewhere by it: all 494 were read before and after
     When: the language lane
