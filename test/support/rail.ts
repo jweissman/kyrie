@@ -47,8 +47,11 @@ export class Rail {
   // aims): false where it opens nothing (in the dark, in a fight, with no aim held and no journal: OR-11561).
   static readonly book = '.aside [data-choice="aside:aim"]';
   // In a talk the menu has the talk's rows alone: with no aim to press, the character's face is (talking).
-  static async read(page: Page, talking = false): Promise<boolean> {
-    return await Rail.opened(page, Rail.book) || (talking && await Rail.opened(page, Rail.face));
+  // For what is carried (pack), in a talk, by the face first: the way back from the page of aims is to the talk it was
+  // opened over (OR-12959), not to the character's menu.
+  static async read(page: Page, talking = false, pack = false): Promise<boolean> {
+    return (pack && talking && await Rail.opened(page, Rail.face)) || await Rail.opened(page, Rail.book)
+      || (talking && await Rail.opened(page, Rail.face));
   }
   // The first of the party's faces, which opens that one's own page wherever no fight is on: in a talk too.
   static readonly face = '.aside button.aside-who';
