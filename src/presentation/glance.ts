@@ -1,4 +1,5 @@
 import type { CampaignView } from '../campaign-view';
+import { AimBesides } from './aim-besides';
 import { ArrivalAttention } from './arrival-attention';
 import { DecisionFrame } from './decision-frame';
 import { EmptyBelow } from './empty-below';
@@ -110,20 +111,31 @@ export class Glance {
   // Engaged (at: the frame it was made for), no journey is gone on with until the threat is answered (OR-163), or the
   // occasion left (OR-177). Nor beside the way there itself, led with already: "Go on to the old corn-store" had stood
   // over the gold "To the old corn-store" next door (OR-12917); nor beside a way led to it from further off.
+  // And after the aim's own step where the company stands (asked), which alone is gold: called over on the village's
+  // green, a life bound for the founder's vault was told to ask Theobald there before it went in alone, and "Go on to
+  // the founder's vault" was first and lit; and in the crypt it was gold over the torch, and led on in the dark to
+  // whatever slept there (OR-12949).
   static held(glance: View, host: Host, at?: Pick<Screen, 'warned' | 'engaged' | 'exits'>): View {
     const next = at?.exits.filter(e => e.destination.id === host.bound?.id).map(e => e.id) ?? [];
     const { bound: held } = HeldActs.of(host), led = !!held && glance.acts.some(a => a.choice !== held.choice
       && (next.includes(a.exit ?? '') || a.to === host.bound!.id || a.command === held.command));
     const bound = at && (Engaged.holds(at) || led) ? undefined : held;
-    const acts = bound ? this.first(glance.acts, bound) : glance.acts;
-    const offer = bound && glance.offer ? Offers.headed(glance.offer, bound) : undefined;
+    const asked = this.asked(glance), on = bound && asked ? AimBesides.plain(bound) : bound;
+    const acts = on ? this.first(glance.acts, on, asked) : glance.acts;
+    const offer = on && glance.offer ? Offers.headed(glance.offer, on, asked) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,
       ways: glance.ways.filter(id => !acts.some(a => a.choice === id)), ...offer ? { offer } : {} };
   }
+  // The aim's step where it is an act here (a light lit, in the dark), or is said with its reason to come first.
+  private static asked({ acts, continuance: k }: View): string | undefined {
+    const step = k?.kind === 'step' || k?.kind === 'gilded' ? acts.find(a => a.choice === k.witness) : undefined;
+    return step && (k!.said || !(step.exit || step.choice.startsWith('travel:'))) ? step.choice : undefined;
+  }
   // The journey held, at the head of what the aim asks, and the rest capped again: three at most, two ways.
-  private static first(acts: Promoted[], bound: Promoted): Promoted[] {
+  private static first(acts: Promoted[], bound: Promoted, asked?: string): Promoted[] {
     // After what the aim is about where the company stands: a journey stopped by the fresh ruts goes on after them.
-    const rest = acts.filter(a => a.choice !== bound.choice), at = rest.findIndex(a => a.tier > 0 && a.why !== 'about');
+    const rest = acts.filter(a => a.choice !== bound.choice);
+    const at = rest.findIndex(a => a.tier > 0 && a.why !== 'about' && a.choice !== asked);
     const all = at < 0 ? [...rest, bound] : [...rest.slice(0, at), bound, ...rest.slice(at)];
     const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');
     return Promotion.continued(all.filter(a => !ways.slice(2).includes(a)).slice(0, Promotion.cap));
