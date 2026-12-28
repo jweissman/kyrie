@@ -56,7 +56,7 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
     'Take the north track from the edge of the old woods toward the Soulby dale.'],
   bearsrind: [/THE BEST IS ALL EATEN/, /[‘']From Quarn, in the west hills,[’'] says/,
     'Take the west track from the edge of the old woods toward the Quarn Edge.'],
-  lastnote: [/WILL HE RUN\?/, /[‘']The dale east of here,[’'] says/,
+  lastnote: [/WILL HE RUN\?/, /[‘']He means Fettle, Maud Ellerby[’']s dog, in the dale east of here,[’'] says/,
     'Take the east track from the edge of the old woods toward the Harrowgill dale.'],
 };
 describe('World › The town leads on', () => {
