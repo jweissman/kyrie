@@ -13,7 +13,7 @@ const verbs = 'Break|Pull|Push|Smash|Tear|Cut|Knock|Topple|Tip|Hack|Kick|Chop|Sh
 const broken = new RegExp(`Change \\w+ "((?:${verbs})\\b[^"]*)" from \\w+ to (\\w+)`, 'g');
 // What a broken thing is, or a cleared way, said of it as it is now.
 const says = new RegExp([String.raw`\b(?:open|ajar|unlocked|unbarred|broken|cracked|burnt|torn|cut|hacked|dug|struck|prised|rolled|lifted|wound`,
-  'wedged|wedged|loose|off|out|aside|splinters|silent|slack|shards|stain|moves|free|gap)\\b'].join('|'), 'i');
+  'wedged|loose|off|out|aside|splinters|silent|slack|shards|stain|moves|free|gap)\\b'].join('|'), 'i');
 interface Change { file: string; act: string; left: string }
 const changes = (): Change[] => {
   const files = [...new Glob('{generation,situations}/**/*.{kyrt,kyr}').scanSync('data')].sort();
