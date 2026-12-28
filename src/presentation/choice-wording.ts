@@ -178,6 +178,14 @@ export class ChoiceWording {
     return at && Checks.odds(campaign.catalog, at.company, at.skill,
       { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
   }
+  // The chance itself, none where nothing is checked or its difficulty is not set yet: what a try that failed is
+  // reckoned against when it might be made again (Tries).
+  static likelihood(campaign: CampaignView, action: Operator): number | undefined {
+    const at = action.resolve?.name === 'check'
+      ? this.made(campaign, action.resolve, Spells.company(campaign, action)) : undefined;
+    return at && Checks.has(campaign.catalog, at.company, at.skill,
+      { difficulty: at.difficulty, rests: at.rests, edge: at.edge });
+  }
   // Who of the company would make the check (Checks.maker, as the roll finds them), where it is not the one who plays
   // and the company is more than one; and the first of their names, one called by what they are by that ("the
   // woodcutter").
