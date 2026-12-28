@@ -1325,6 +1325,18 @@ Feature: Aims and the gold thread
       shut and nothing there opens it, and a gate that only its hour opens is still gone to and waited for
     When: M22-beta, Game
 
+  @OR-13212 @P2 @defect
+  Scenario: An act of the aim's that has failed twice is led again once it is worth another try
+    Wanted: An act that has failed twice is never led again, and the page then says that nothing can be done here, over
+      the act | aims-1229, 28 December (tried on Skelder Moor before OR-13206)
+    Spec: test/small/spent-try.test.ts
+    In: an act of the aim's that has failed twice
+    Test: gives way to other work meanwhile, and is come back to when it is worth another try, the page saying so
+    Status: closed (28 Dec, stories-1231): an act that has failed twice is led again once a night is slept or a day has
+      turned, the company is larger, or its chance is better; until then the page says that it failed and what would
+      make it worth another, and leads to other work, never that nothing can be done here (TriedAgain)
+    When: M22-beta, Game
+
   @OR-13192 @P2 @defect
   Scenario: An aim that waits names nobody it could be moved on by as one to ask along who is no help to it
     Wanted: At Glenwatch's edge the page said that an aim to get past a door under the hill waits, while asking a goat,

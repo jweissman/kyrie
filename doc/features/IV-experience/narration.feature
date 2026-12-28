@@ -824,8 +824,7 @@ Feature: Narration
       least; played through engaged, the word and the fight are one | forecast-1229, 28 December
     Spec: test/small/foregone-fight.test.ts
     In: a foregone fight
-    Test: is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns; and is fought by a
-      company of two blow for blow as its reckoning fights it
+    Test: is fought by a company of two blow for blow as its reckoning fights it
     Status: closed (28 Dec, aimsled-1231): the page, the terminal, the runner and the walks that follow the page engage
       it at its first turn (Pressing.turn), and it stays one act till it is handed back. Each fight a command brings is
       reckoned for itself (Foregone.through): one that fell on the company after a foregone one had been fought out with
