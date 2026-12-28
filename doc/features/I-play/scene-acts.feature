@@ -250,3 +250,17 @@ Feature: Acts offered in a scene
       page, measured over the kept games of blind play | the find test of DR-500, 27 December
     Status: open (27 Dec)
     When: M22-beta, Game
+
+  @OR-13150 @P1 @defect
+  Scenario: Somebody there is no talk with is told of with the true reason why
+    Wanted: "'Here,' says Payn Sallow from a niche. 'My leg is broken.'" and then, never answered, "Payn Sallow, a
+      delver, has nothing to say to you now"; and "Ermengarde Sallow … has nothing to say to you now" on the page she
+      was first met on. The first was kept from every row by the danger beside him | impatient-presser-v3-10, P10, P36
+      and P71, 28 December
+    Spec: test/small/quiet-people-why.test.ts
+    In: why there is no talk with somebody
+    Test: is that a danger comes first, where one keeps the company from them
+    Status: closed (28 Dec, cold15-1229): "There is no stopping to talk to Payn Sallow, a delver, while the walking dust
+      would have you gone"; one never spoken with "takes no notice of you"; one who has spoken "has nothing more to say
+      to you now" (QuietPeople)
+    When: M22-beta, Game

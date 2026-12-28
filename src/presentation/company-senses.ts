@@ -220,4 +220,18 @@ export class CompanySenses {
   }
   // A rule as its author wrote it, for what its words told of (WentBy).
   static rule({ module }: CampaignView, id: string) { return module.rules?.find(r => r.id === id); }
+  // The rules whose words are somebody's own, said by them or heard near them, by who they are: read once for each
+  // module.
+  private static readonly speaking = new WeakMap<CampaignView['module'], Map<string, string[]>>();
+  static lines({ module }: CampaignView, who: string): readonly string[] {
+    let said = this.speaking.get(module);
+    if (!said) {
+      this.speaking.set(module, said = new Map());
+      for (const r of module.rules ?? []) {
+        const near = r.anchor === 'near' && r.place ? [r.place] : [];
+        for (const by of new Set([...r.by ? [r.by] : [], ...near])) { said.set(by, [...said.get(by) ?? [], r.id]); }
+      }
+    }
+    return said.get(who) ?? [];
+  }
 }
