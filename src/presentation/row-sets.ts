@@ -11,9 +11,10 @@ export class RowSets {
       again: this.which(rows, r => !!r.action.recalls),
       willing: this.which(rows, r => Companions.persuades(r.action) || Companions.enlists(r.action)),
       enlists: this.which(rows, r => Companions.enlists(r.action)),
-      // What gives the company a room it keeps, or a house (the rules' keepsRoom, ownsHome), by what it does.
-      homing: this.which(rows, r => (r.action.success ?? []).some(c => c.kind === 'assert'
-        && ['keepsRoom', 'ownsHome'].includes(c.call?.name ?? ''))),
+      // What gives the company a room it keeps, or a house (the rules' keepsRoom, ownsHome), by what it does or what it
+      // makes (a house put up: houses.kyr's raise_house).
+      homing: this.which(rows, r => (r.action.success ?? []).flatMap(c => [c, ...c.makes?.changes ?? []])
+        .some(c => c.kind === 'assert' && ['keepsRoom', 'ownsHome'].includes(c.call?.name ?? ''))),
       // What would each bring a story here to one of the ends it may come to (ProcessEnds).
       ends: this.which(rows, r => Processes.ending(world, r.action)),
       // Of those, what answers one who goes with the company and has asked it (a favour), and where that stands.
