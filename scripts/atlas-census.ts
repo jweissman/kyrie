@@ -54,13 +54,15 @@ export class AtlasCensus {
   // on it; so the map by the door is asked of, and the bell after the barrow and what the old folk say of it.
   // And again that day (OR-11795): the talk opens with what the old folk say, and the matter of the town, which Finnan
   // has to give, stands first until it is asked; the barrow after it.
+  // Re-premised 28 December (loop-talk-1229, OR-13285): a talk is turned from by a row that does nothing, no leave
+  // taken.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask how things are',
-    'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
+    'Leave it there', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
     'Ask who drew the map', 'Ask how things are', 'Ask about the barrow', 'Ask Finnan to go on',
     'Ask Finnan to go on', "Ask about the shrine's bell",
-    'Take your leave', 'Talk to Thea', 'Ask Thea to join',
-    'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
+    'Leave it there', 'Talk to Thea', 'Ask Thea to join',
+    'Leave it there', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
     'Into the old woods above Streamhold',
     'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
   static async walk(mode: GroundsMode, steps = this.steps, origin = 'order'): Promise<Walked> {

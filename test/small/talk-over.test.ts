@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test';
+import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
-import type { Told } from '../../src/frame/menu-tree';
+import type { MenuNode, Told } from '../../src/frame/menu-tree';
+import { FourWords } from '../../src/frame/four-words';
+import type { Promoted } from '../../src/presentation/glance-types';
 import { TalkQuestion } from '../../src/frame/talk-question';
 
 // To leave somebody is no act of its own (OR-13285): a talk is over with the last thing said in it, or with anything
@@ -82,6 +85,14 @@ describe('the rows of a talk', () => {
     expect([two.session.focus.kind, Talk.open(two), two.campaign.history.length]).toEqual(['place', true, done]);
     two.look();
     expect(Talk.question(two).place!.rows.map(r => r.command)).toContain(on.command);
+  });
+  it('are turned to again by one row, on the page as in the engine, though one question is left', async () => {
+    const t = await Talk.with();
+    await t.session.command({ key: 'focus:place' });
+    // Led for that question, as somebody is who might come along (the census's ranger, with Beiro at the stair).
+    const { leaf, screen, question } = Glanced.of(t.session).frame(), led = { choice: 't__mabel#talk', command: 't__well' };
+    const at = { glance: leaf.glance!, screen, menu: MenuTree.opened(question!.resting! as MenuNode, []) };
+    expect(FourWords.taken(at, led as Promoted)).toMatchObject({ id: led.choice, command: 'focus:talk:t__mabel' });
   });
   it('are the leave where she waits on an answer', async () => {
     const t = await Talk.with(`${road} Initially Assert asks(mabel, party).`);
