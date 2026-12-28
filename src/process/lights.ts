@@ -1,5 +1,8 @@
 import { type Operator, ModuleWriter, type World } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import { Content } from '../content';
+import { Conditions } from '../ports/conditions';
+import { AbilityIndex } from '../rules/ability-index';
 import { ProcessMemo } from './process-memo';
 import type { Ware } from './sellers';
 
@@ -7,9 +10,11 @@ type From = Pick<CampaignView, 'world' | 'module' | 'playerActor'>;
 // What a company has to see by, and who sells it: as the world has it. Where it knows it to be dark is the player's
 // (CompanyLight), and whether the dark stands in the way of an undertaking the record's (Recourses.light).
 export class Lights {
-  // The kinds of thing that light, for a company that carries none and has none going; none for one that has, or where
-  // there is no such thing. A flame, a light-bearing charm, or a lamp and its fuel in any two packs. Ownership and
-  // membership are read by owner: the price or stock of a shop can change with no light in hand gained or lost.
+  // The kinds of thing that light, for a company that carries none and has none going, nor one awake with a spell of
+  // light ready; none for one that has, or where there is no such thing. In the sun over the old workings, a caster of
+  // Light beside him, s12's cleric had been told that he had nothing to see by, and sent to buy a candle (OR-12987).
+  // A flame, a light-bearing charm, or a lamp and its fuel in any two packs. Ownership and membership are read by
+  // owner: the price or stock of a shop can change with no light in hand gained or lost.
   static wanted({ world: w, module, playerActor: party }: From): ReadonlySet<string> | undefined {
     if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')
       || ProcessMemo.carried({ world: w, module }, `${party}|light in hand`, () => this.carried(w, party))) {
@@ -30,11 +35,21 @@ export class Lights {
     return offered.map(o => ({ id: o.id, of: Object.values(o.bindings ?? {}) }))
       .find(({ of }) => of.includes(who) && of.some(id => kinds.has(id)))?.id;
   }
+  // Whether a spell is one of light: one that lays what grants it.
+  static shines(spell: string): boolean {
+    return !!AbilityIndex.find(Content.abilities, spell)?.effects.some(e => e.kind === 'apply'
+      && !!Conditions.of(e.status)?.grants?.includes('light'));
+  }
+  private static conjures(w: World, member: string): boolean {
+    return w.relates('canCast') && w.relates('awake') && w.test(ModuleWriter.call('awake', member))
+      && w.related('canCast', member).some(r => this.shines(r.args[1]!));
+  }
   private static carried(w: World, party: string): boolean {
     const kinds = new Set<string>();
     for (const member of w.relatedTo('memberOf', party)) {
       const id = member.args[0]!;
       if (w.relates('brings') && w.test(ModuleWriter.call('brings', id, 'light'))) { return true; }
+      if (this.conjures(w, id)) { return true; }
       for (const item of w.relatedTo('ownedItem', id)) {
         const kind = w.one('itemKind', item.args[0]!);
         if (!kind) { continue; }

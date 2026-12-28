@@ -114,11 +114,11 @@ describe('a bar on the aim\'s way', () => {
     await t.play('To the bridge end');
     expect([t.glance.lead, t.gold.map(a => a.label)])
       .toEqual([{ aim: 't__day', source: 'means', next: ['t__nan'], kinds: ['shovel'],
-        bar: { thing: 't__gap', at: 't__end' } }, ['To the Green']]);
+        bar: { thing: 't__gap', at: 't__end' } }, ['To the Green, for a shovel']]);
     // Whatever else she has to be asked about, and once she has been talked to as before.
     await t.play('To the Green', 'Ask Nan about tin');
     const shovel = 'buy_item(t__nan_shovel_1,t__member_party_1)';
-    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Nan', shovel]]);
+    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Nan about a shovel', shovel]]);
     await t.perform(shovel);
     expect(t.gold.map(a => a.label)).toEqual(['To the bridge end']);
     await t.play('To the bridge end');
@@ -154,9 +154,9 @@ $&`);
     const t = (await Tiny.start(off, { horizon: [...horizon] })).follow('day');
     const led = () => [t.glance.lead?.source, ...t.gold.map(a => a.label)];
     await t.play('To the bridge end', 'To the Green', 'To the lane');
-    expect(led()).toEqual(['means', 'To the Green']);
+    expect(led()).toEqual(['means', 'To the Green, for a shovel']);
     await t.play('To the Green', 'Ask Nan about tin', 'To the bridge end');
-    expect(led()).toEqual(['means', 'To the Green']);
+    expect(led()).toEqual(['means', 'To the Green, for a shovel']);
     await t.play('To the Green');
     expect([led(), t.glance.need]).toEqual([['means'], [
       'The gap in the bridge still bars the way: it wants a shovel, and the company has none; Nan, a pedlar, sells a shovel.']]);
@@ -219,7 +219,7 @@ describe('a bar on the way to the rest of a site', () => {
         .toEqual(['means', bar, [expect.stringMatching(/gallery|mouth|yard/)]]);
       await t.play(to);
     }
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan']);
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Nan about a crowbar']);
   });
   const lane = works.replace('nan "Nan" at yard', 'nan "Nan" at lane').replace('toward works', 'toward yard')
     .replace('of 1 at yard', 'of 1 at lane').replace('{works} is still', 'the old workings is still').replace('  Place works', `  Place lane "the lane" is room outdoors.
@@ -232,7 +232,7 @@ describe('a bar on the way to the rest of a site', () => {
     await t.play('To the yard', 'Into the old workings', 'To the gallery', 'To the stair head', 'To the gallery', 'To the mouth',
       'To the yard');
     expect([t.glance.lead?.source, t.glance.lead?.bar, t.gold.map(a => a.label)])
-      .toEqual(['means', { thing: 't__door', at: 't__head' }, ['To the lane']]);
+      .toEqual(['means', { thing: 't__door', at: 't__head' }, ['To the lane, for a crowbar']]);
     await t.play('To the lane');
     await t.perform('buy_item(t__nan_crowbar_1,t__member_party_1)');
     const gold: string[] = [];

@@ -3,6 +3,7 @@ import { AimAnswer, type Aimed, type Led } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import { AimCase } from './aim-case';
+import { AimErrand } from './aim-errand';
 import { AimHurt } from './aim-hurt';
 import { AimKindle } from './aim-kindle';
 import { AimLeading } from './aim-lead';
@@ -31,8 +32,8 @@ export class AimContinuity {
       SnareRound.unstayed(screen, at, Guarded.besets.bind(Guarded, campaign)));
     // Its way beyond the company, the hurt are led home as they are with no aim followed (AimHurt.homeward): s0's
     // warrior, at six of fourteen at the foot of the stair, was led on into the hall of the bones, and all three fell.
-    return led.continuance?.kind !== 'frontier' ? led
-      : { ...led, acts: this.homeward(campaign, screen, at, led.acts) };
+    return AimErrand.said(campaign, screen, at, led.continuance?.kind !== 'frontier' ? led
+      : { ...led, acts: this.homeward(campaign, screen, at, led.acts) });
   }
   private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
     const actor = campaign.playerActor;
