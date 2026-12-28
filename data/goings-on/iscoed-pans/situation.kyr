@@ -140,10 +140,10 @@ Module pans "The cold pans" {
   }
   Milestone m_fuelled "kept {trader}'s pans burning" worth 100 when fuelled(party).
   // Meeting Ianto explains the delay. The same errand still needs somebody to move the fuel.
-  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Get charcoal from Ianto's fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
-  Objective cold_stranded when aground(party) and not holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
-  Objective cold_carry when holding(party, fuel_sack_kind) and not afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
-  Objective cold_down when (afloat(party) or carted(party)) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
+  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not spoiled(party) and not aground(party) until holding(party, fuel_sack_kind) or afloat(party) or carted(party) or fuelled(party) toward ianto by staithe "Get charcoal from Ianto's fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
+  Objective cold_stranded when aground(party) and not spoiled(party) until holding(party, fuel_sack_kind) or fuelled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
+  Objective cold_carry when holding(party, fuel_sack_kind) and not spoiled(party) until fuelled(party) or afloat(party) or carted(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
+  Objective cold_down when (afloat(party) or carted(party)) and not spoiled(party) until fuelled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
   Rule word_old when fuelled(party) and not stale(cold) { Assert stale(cold). }
   // The boat at the staithe is over once it has left it, and Ffion's want once the fuel has gone where it went
   // (FH-25: the Notes had kept both after the pans were lit).
