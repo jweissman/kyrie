@@ -16,7 +16,7 @@ export class Happenings {
     'captured', 'strikes', 'yielded']);
   private static readonly waking = new WeakSet<Happening>();
   static wakes(told: Happening): boolean { return this.waking.has(told); }
-  private static rouses(effects: readonly Change[], player: string | undefined): boolean {
+  static rouses(effects: readonly Change[], player: string | undefined): boolean {
     return effects.some(({ kind, call }) => kind === 'assert' && (call.name === 'reached'
       || (call.name === 'at' && call.args[0] === player) || (this.done.has(call.name) && call.args[1] === player)));
   }

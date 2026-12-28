@@ -4,6 +4,7 @@ import { ModuleBundle, type BundleRequest } from './module-bundle';
 import { EventDelta } from '../record/event-delta';
 import { Perceptions } from './perceptions';
 import { FoundRoles } from './found-roles';
+import { OneStory } from './one-story';
 
 // The stories staged that something must happen for (Stage … at … when …; OR-10481): each kept with the game from when
 // the module that stages it is installed, and brought into the world after the command that makes what it waits for
@@ -28,19 +29,32 @@ export class AwaitedStagings {
   }
   static waiting(campaign: Campaign): readonly BundleRequest[] { return campaign.tickState.current.awaited ?? []; }
   // Those whose condition holds now, in the order they were staged; one that another's coming makes so, after it. One
-  // that leaves a role to be found (FoundRoles) waits until somebody fits it.
+  // that leaves a role to be found (FoundRoles) waits until somebody fits it; and what somebody brings up of a company
+  // that has stopped waits for its next act where this one has told a story, or brought one such in (OneStory).
   static async begin(campaign: Campaign, source: BundleSource): Promise<void> {
+    let told = OneStory.told(campaign.result?.kept.perceptions);
     for (let begun = false; ; begun = true) {
-      const due = this.waiting(campaign).map(r => ({ r, filled: FoundRoles.begun(campaign, r) })).filter(d => d.filled);
+      const due = this.due(campaign, told);
+      told ||= due.some(d => OneStory.idle(campaign.world, d.r.awaits));
       if (!due.length) { if (begun) { this.noticed(campaign); } return; }
       const { current } = campaign.tickState, left = current.awaited!.filter(r => !due.some(d => d.r === r));
       if (left.length) { current.awaited = left; } else { delete current.awaited; }
       for (const [i, { filled }] of due.entries()) {
-        const request = { ...filled!, bundle: this.found(filled!, source) };
+        const request = { ...filled, bundle: this.found(filled, source) };
         delete request.awaits;
         await campaign.install(request, source, false, i === due.length - 1);
       }
     }
+  }
+  // Those that come in now, at most one of them brought up by somebody at leisure, and none where a story is told.
+  private static due(campaign: Campaign, told: boolean) {
+    let leisure = !told;
+    return this.waiting(campaign).flatMap(r => {
+      const filled = leisure || !OneStory.idle(campaign.world, r.awaits) ? FoundRoles.begun(campaign, r) : undefined;
+      if (!filled) { return []; }
+      leisure &&= !OneStory.idle(campaign.world, r.awaits);
+      return [{ r, filled }];
+    });
   }
   // Read ahead while the player reads (Frontier.prepare), so that the command that brings one in pays its join alone.
   static async prepare(campaign: Campaign, source: BundleSource): Promise<void> {
