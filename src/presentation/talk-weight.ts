@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { type Change, type Objective, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { ActIndex } from './act-index';
 import { AskedAbout } from './asked-about';
 import { Outcome } from './outcome';
 import { AimAdvances } from './aim-advances';
@@ -58,12 +59,15 @@ export class TalkWeight {
   // The questions raised by what the company learned as it came where it stands (CompanyRecall.met), each by its row
   // and by whom it is put to: open to it now, resting on what it was told there, and by its asking giving it an aim.
   // "Colin Brook's party is not up", said Alarion, and of eight led lives none was shown a row to ask after him
-  // (OR-12177).
+  // (OR-12177). What each open here rests on, never what every question of the world does (some 2,500 of them, 5 to 10
+  // ms at every coming that taught something: OR-13111).
   static raised(campaign: CampaignView, learned: readonly string[]): string[] {
-    const on = new Set(!learned.length ? [] : campaign.module.actions.filter(a => a.speaker
-      && AskedAbout.facts(a).some(f => learned.includes(f))).map(a => a.id));
-    return !on.size ? [] : this.aiming(campaign, PlayerFrame.of(campaign).spoken
-      .filter(r => on.has(r.action.schema ?? ''))).flatMap(r => [r.choice.id, r.action.speaker!]);
+    if (!learned.length) { return []; }
+    const acts = ActIndex.of(campaign.module.actions);
+    return this.aiming(campaign, PlayerFrame.of(campaign).spoken.filter(r => {
+      const asked = acts.get(r.action.schema);
+      return !!asked?.speaker && AskedAbout.facts(asked).some(f => learned.includes(f));
+    })).flatMap(r => [r.choice.id, r.action.speaker!]);
   }
   private static idle(campaign: CampaignView): Idle {
     const w = campaign.world;
