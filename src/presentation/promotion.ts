@@ -560,6 +560,8 @@ export class Promotion {
   // its likeness is drawn as is found again within it (the owner, 12 November: a blue pip, and no blue question).
   // borne: an act inside that bears what the opener is drawn as and nothing it is led for (the place's own act: AT-07),
   // so that no client does the opener by it (see Doable.row); and a sale, which a talk is never led for (OR-7530).
+  // The opener's marks are those of the act it does (Affordances.marksOf), and that act bears their danger too: the
+  // counterweight whose lever would bring a burned man on was drawn as its lever, with no mark (OR-13095).
   static inside(c: Candidate, whys: Why[]): Within[] {
     const out = new Map<string, Within>();
     for (const w of whys) {
@@ -567,7 +569,7 @@ export class Promotion {
       // What is next to ask whoever is spoken to, what they have just raised, and a room they let, are found inside
       // their talk, drawn by nothing of their own.
       if (!command || (!Aspects.draws(w) && !['talking', 'anew', 'opened', 'home'].includes(w))) { continue; }
-      const had = out.get(command), drawn = { whys: [w], marks: [] };
+      const had = out.get(command), drawn = { whys: [w], marks: command === c.command ? c.marks : [] };
       out.set(command, { command, aspects: [...new Set([...had?.aspects ?? [], ...Aspects.of(drawn)])],
         whys: [...new Set([...had?.whys ?? [], w])], ...borne && (!had || had.borne) ? { borne: true as const } : {},
         ...had?.weighs || Aspects.weighs(drawn) ? { weighs: true as const } : {} });
