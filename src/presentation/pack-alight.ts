@@ -11,8 +11,8 @@ type Alight = NonNullable<Screen['expedition']['alight']>[number];
 export class PackAlight {
   static rows(screen: Screen, owner: string): Choice[] {
     return this.of(screen, owner).filter(a => !this.vessel(screen, a)).map((a, i) => ({
-      id: `alight:${owner}:${a.kind}:${i}`, label: a.out ? `A ${a.kind} kept for the dark` : `A lit ${a.kind}`,
-      tone: 'item' as const, ...a.out ? this.left(a) && { note: this.left(a)! } : { note: this.note(a) } }));
+      id: `alight:${owner}:${a.kind}:${i}`, label: this.named(a),
+      tone: 'item' as const, ...a.out === true ? this.left(a) && { note: this.left(a)! } : { note: this.note(a) } }));
   }
   // The commands that put a light out, each held in a pack here, and so no row of the place's.
   static held(screen: Screen): Set<string> {
@@ -56,7 +56,11 @@ export class PackAlight {
     return a.kind === 'lantern' && screen.items.some(i => i.owner === a.owner && i.kind === 'lantern');
   }
   private static note(a: Alight): string {
-    return [a.out ? 'ready for the dark' : 'alight', this.left(a)].filter(Boolean).join(' · ');
+    const state = a.out === 'fallen' ? 'out: it fell with its bearer' : a.out ? 'ready for the dark' : 'alight';
+    return [state, this.left(a)].filter(Boolean).join(' · ');
+  }
+  private static named(a: Alight): string {
+    return a.out === 'fallen' ? `A fallen ${a.kind}` : a.out ? `A ${a.kind} kept for the dark` : `A lit ${a.kind}`;
   }
   private static left(a: Alight): string | undefined {
     return a.left === undefined ? undefined : `${FictionalTime.spoken(a.left / FictionalTime.minutesPerTick)} left`;

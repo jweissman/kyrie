@@ -3,11 +3,15 @@ import { type Entity, type World, Discovery, EntityIndex, KyrObservations, Modul
   Spatial } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { Nearby, type There } from '../campaign/nearby';
+import { ReadoutReads } from '../campaign/readout-reads';
+import { WornSlots } from './worn-slots';
 
 type Observations = ReturnType<typeof KyrObservations.read>;
 // Where the company stands, as it perceives it: who it is, the place (none where it is nowhere, or not in a place),
 // whether it perceives anything, and whether it is too dark there to see.
-export interface Standing { actor: string; world: World; location?: Entity; perceiving: boolean; dark: boolean }
+// (fallen: and whose light fell with them, in words).
+export interface Standing { actor: string; world: World; location?: Entity; perceiving: boolean; dark: boolean;
+  fallen?: string }
 
 // Who and what is here, and what is sensed here, as the company perceives it (PlayerView.perceive's), without the rows
 // on offer nor the rest of what is perceived: the attention where a leg comes asks only whether a sign perceived is
@@ -18,14 +22,29 @@ export class Presence {
     const world = campaign.world, at = world.one('at', actor);
     const place = at === undefined ? undefined : ObservationText.entity(world, at);
     const location = place?.type === 'place' ? place : undefined;
-    return { actor, world, ...location ? { location } : {}, perceiving: this.test(world, 'able', actor),
-      dark: !!location && this.benighted(world, actor, location.id) };
+    const dark = !!location && this.benighted(world, actor, location.id), fallen = dark && this.fallen(campaign);
+    return { actor, world, ...location ? { location } : {}, perceiving: this.test(world, 'able', actor), dark,
+      ...fallen ? { fallen } : {} };
+  }
+  // A light that fell with whoever bore it, where the company is in the dark for it: the dark says why. A candle with
+  // half an hour left had given way to "It is pitch dark" with no word between, its bearer down (OR-13156).
+  private static fallen(campaign: CampaignView): string | undefined {
+    const ids = campaign.partyIds, party = ReadoutReads.creatures(campaign).filter(c => ids.includes(c.id));
+    for (const c of party.filter(m => m.state.hp <= 0)) {
+      const flame = Object.keys(WornSlots.flames).find(k => c.state.conditions.some(s => s.id === k));
+      if (flame) {
+        const own = c.id === ids[0];
+        return `${own ? 'You have' : `${c.name} has`} fallen, and ${own ? 'your' : 'the'} ${WornSlots.flames[flame]!} is out.`;
+      }
+    }
+    return undefined;
   }
   // What is sensed where the company is: in an unlit place without a light, what is said here goes unseen; who is
   // here, and what sounds, is heard. Nothing where the company perceives nothing, or is nowhere.
-  static sensed({ actor, world, location, perceiving, dark }: Standing): Observations {
+  static sensed({ actor, world, location, perceiving, dark, fallen }: Standing): Observations {
     if (!perceiving || !location) { return []; }
-    return [...dark ? [this.darkness] : [], ...KyrObservations.read(world, actor, dark, Nearby)];
+    const darkness = fallen ? { ...this.darkness, text: `${fallen} ${this.darkness.text}` } : this.darkness;
+    return [...dark ? [darkness] : [], ...KyrObservations.read(world, actor, dark, Nearby)];
   }
   // Which of these are in view, as the whole perception has it (Knowing.inView): the company, where it is and what
   // that is within, whoever is here, its members and what they carry. Each asked alone, not everyone who could be

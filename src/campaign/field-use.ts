@@ -151,7 +151,7 @@ export class FieldUse {
     // warrior's torch, held through every daylit watch of every journey, had cost a lease and a commit of her record
     // each watch, and a Projection asked again, for no change).
     if (!QuietWatches.afresh && !timed.some(c => c.state.conditions.some(s => this.ticks(s)
-      && (s.remaining <= 0 || !this.held(held, c.id, s.id))))) { return false; }
+      && (s.remaining <= 0 || !this.held(held, { id: c.id, hp: c.state.hp }, s.id))))) { return false; }
     const lease = store.acquire(timed.map(c => c.id));
     try {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));
@@ -169,7 +169,7 @@ export class FieldUse {
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
           lapse: AbilityUse.lapse.bind(AbilityUse),
           content: new Content('clock'), abilities: [], retreat: false, location: null },
-        id => this.held(held, target.id, id));
+        id => this.held(held, target, id));
         if (visible && !visible.includes(target.id)) {
           events.slice(start).forEach(e => { e.visibility = 'private'; });
         }
@@ -191,9 +191,12 @@ export class FieldUse {
     this.clocked.set(store, { version: store.version, creatures });
     return creatures;
   }
-  // A flame of the company's own, put out where it is not wanted (not in the dark): it does not burn down.
-  private static held(at: { company: readonly string[]; dark: boolean }, owner: string, id: string): boolean {
-    return at.company.includes(owner) && !at.dark && this.burns(id);
+  // A flame of the company's own, put out where it is not wanted (not in the dark), or fallen with whoever bore it
+  // (Conditions.unheld): it does not burn down. A dead light had: "It is pitch dark", its bearer down with half an hour
+  // of candle, and twenty minutes on, in the same dark, "Your candle burns down to nothing" (OR-13156).
+  private static held(at: { company: readonly string[]; dark: boolean }, owner: { id: string; hp: number }, id: string)
+    : boolean {
+    return at.company.includes(owner.id) && (!at.dark || owner.hp <= 0) && this.burns(id);
   }
   private static burns(id: string): boolean {
     const grants = Effects.status(id).grants ?? [];
