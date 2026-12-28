@@ -31,4 +31,16 @@ Module bearsrind_after "What the Bear Left, the days after" {
     Play named, ">mouth", "Ask Affery about the letter from Dun Rì".
     Expect knows(party, seat_witness).
   }
+
+  Spec refused "Dair Sourlow will not be told that his wheels are bitter, and can be shown" seed bearsrind in "after.campaign.json" {
+    Play ">upper", ">mouth", "Tell Tam what you saw in the lees", "Ask Tam to smell the Sourlow wheels", ">milkhouse".
+    Expect no choice "Take the plug-iron".
+    Roll fail. Play "Tell Dair his autumn make is bitter in the rind". Expect not dairTold(party).
+    Play "Take the plug-iron". Expect dairTold(party). Expect told "He spits".
+  }
+
+  Spec wheel "Affery Blaise pays in cheese, once the Factor has gone" seed bearsrind in "after.campaign.json" {
+    Play named, ">mouth". Expect no choice "Ask Affery for a wheel to take home".
+    Play "Ask Affery how it was at noon", "Ask Affery for a wheel to take home". Expect holding(party, quarn_wheel).
+  }
 }

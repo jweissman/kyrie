@@ -1608,14 +1608,22 @@ Feature: Adventures and their endings
     Spec: data/adventures/bearsrind/specs/first.kyr
     Test: The Cub in the Stable: Tam takes what the shot left
 
-  Scenario: bearsrind, come to late and by night, comes to its end on its own day, counted from the coming
+  Scenario: Dair Sourlow will not be told that his wheels are bitter, and can be shown
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Dair Sourlow will not be told that his wheels are bitter, and can be shown
+
+  Scenario: Affery Blaise pays in cheese, once the Factor has gone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Affery Blaise pays in cheese, once the Factor has gone
+
+  Scenario: a story come to late and by night, comes to its end on its own day, counted from the coming
     Spec: test/come-late.test.ts
-    In: bearsrind, come to late and by night
+    In: a story come to late and by night
     Test: comes to its end on its own day, counted from the coming
 
-  Scenario: bearsrind, come to late and by night, says nothing of it to a company that has left, and says it when they are back
+  Scenario: a story come to late and by night, says nothing of it to a company that has left, and says it when they are back
     Spec: test/come-late.test.ts
-    In: bearsrind, come to late and by night
+    In: a story come to late and by night
     Test: says nothing of it to a company that has left, and says it when they are back
 
   Scenario: nobody settles it by dark, and the Bounds are seven years off

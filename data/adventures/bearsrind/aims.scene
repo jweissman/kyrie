@@ -19,6 +19,8 @@ Dair is told: dairTold(party)
 the cause is told: causeTold(party)
 the pink wheels are gone: taintGone(party)
 the noon is told of: heardNoon(party)
+there is cheese to spare: not reached(e_pink) and not reached(e_thin)
+the wheel is had: done(owed_wheel)
 ---
 ## Aims
 drift_ask: Ask in the rindhouse what has been taken. Something is at the cheeses of Quarn by night, and it eats only the best.; when the table is to come and not the prints are seen; until the loss is told; toward mouth
@@ -37,3 +39,4 @@ drift_cause: Tell Dair what you saw in his yard.; when the table is to come and 
 drift_kiln: Help Dair carry his wheels to the kiln.; when the table is to come and Dair is told and the cause is told; until the pink wheels are gone; toward dair
 drift_ready: Tell Imelda Quist that Quarn is ready.; when bearSettled(party) and the pink wheels are gone; until tasted(party); toward imelda
 drift_noon: Ask Affery how it was at noon.; when tasted(party); until the noon is told of; toward affery
+drift_wheel: Ask Affery for a wheel to take home. A dairy pays in cheese.; when the noon is told of and there is cheese to spare; until the wheel is had; toward affery

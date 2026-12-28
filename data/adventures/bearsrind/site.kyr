@@ -26,6 +26,7 @@ Module bearsrind "What the Bear Left" {
   Measure taintSource(). Initially Set taintSource() to (1d3).
   Relation bearFed(group). Relation bearDriven(group). Relation bearDead(group). Relation gaveBest(group). Relation cubTaken(group).
   Relation tamPicked(group). Relation noseOpen(group). Relation tamTrusts(group). Relation dairTold(group). Relation dairWronged(group).
+  Relation dairRefused(group).
   Relation taintGone(group). Relation afferyNames(group). Relation jossWith(group). Relation tasted(group).
   Query bearSettled(g: group) means bearFed(g) or bearDriven(g) or bearDead(g).
   Query bearGone(g: group) means bearDriven(g) or bearDead(g).
@@ -56,6 +57,7 @@ Module bearsrind "What the Bear Left" {
   Discovery cave_rent "Imelda Quist was told as a girl that a cave is not a cellar unless something lives in it that is not paid.".
   Discovery not_wolf "Tam Sourlow does not think that a wolf would lift the boards of a shelf.".
   Discovery tam_fear "Tam Sourlow has told nobody that he does the smelling, because Affery Blaise would be put out of her chair.".
+  Kind quarn_wheel "a Blaise wheel of nineteen" is treasure worth 15 weighing 4 described "A wheel of Quarn cheese the size of a drum. There is a worn place on the rind, where Affery Blaise has rapped it.".
   Entity seat_witness: fact "Affery Blaise will go along the stores at Dun Rì with her iron, and say which of them are hollow before anybody has to live on them.".
 
   Rule days_begin when within(party, country) and not came(party) { Assert came(party). Set cameOn(party) to day(clock). }

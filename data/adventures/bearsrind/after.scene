@@ -51,6 +51,11 @@ AFFERY. Seven years. I shall be eighty-five.
 *She hangs the iron on its nail, and takes it down again.*
 AFFERY. He will be nineteen. He had better have this.
 (heardNoon)
+> [id owed_wheel] [once] [when heardNoon(party) and not reached(e_pink) and not reached(e_thin)] Ask Affery for a wheel to take home
+AFFERY. A dairy pays in cheese.
+*She goes along the rack, rapping, and stops, and goes back one, and takes it down.*
+AFFERY. That one is sound. Sell it to somebody who will not rap it.
+(+1 quarn_wheel)
 > [id seat_reflection] [once] [when toldOut(party)] Ask Affery about the letter from Dun Rì
 AFFERY. They have laid in stores for the seating, and for what may come after it. They want somebody to go along the shelves and say which are hollow.
 *She raps the board beside her.*
