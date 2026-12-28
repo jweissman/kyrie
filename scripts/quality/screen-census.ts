@@ -119,8 +119,10 @@ export class ScreenCensus {
   }
   private static done(l: ExchangeLine): boolean {
     return !l.passageOfTime && (l.kind === 'fight' || !!l.consequences?.length || !!l.source?.startsWith('act:')
-      || l.kind === 'telling' && !l.source?.startsWith('rule:'));
+      || l.kind === 'telling' && !l.source?.startsWith('rule:') || this.taking.test(l.text));
   }
+  // Coin taken, told by the rule that counts it (data/generation/deep/rooms.kyrt's coins): the act's own word.
+  private static readonly taking = /^You take [\w-]+ coin\.$/;
   private static read(at: string, lines: string[], doubled: string[] = [], made = new Map<string, Made>()): Screened {
     const heard = lines.flatMap(l => ScreenEconomy.heard(l)
       .map(s => ({ ...s, made: made.get(s.text) ?? made.get(l) })));

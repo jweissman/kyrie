@@ -1331,6 +1331,7 @@
     "test/small/blow-record.test.ts": 2900,
     "test/small/blue-teaches.test.ts": 961,
     "test/small/blue-truthful.test.ts": 889,
+    "test/small/blow-last.test.ts": 300,
     "test/small/board-lit-along.test.ts": 400,
     "test/small/body-told-from-delta.test.ts": 1359,
     "test/book-entries.test.ts": 1471,

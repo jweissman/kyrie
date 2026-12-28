@@ -44,7 +44,7 @@ describe('the second expedition', () => {
   it('knows of a company come back that it has met him, and says what bringing him up is worth', async () => {
     const t = await T.second();
     await down(t); await go(t, 'oak_ud_d');
-    expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
+    expect(T.told(t)).toMatch(/My leg is broken,' says Swein Pendle/);
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');
     expect(T.told(t)).toMatch(/'Wenna,' says Finnan\. 'Swein Pendle is still down there/);
     // The country's news waits until that is said and the house left: met below, he had let it go already, and a
@@ -136,7 +136,7 @@ describe('the second expedition', () => {
   it('brings the overdue delver up: paid, the deed recorded, and owing the company his life', async () => {
     const t = await T.second({ hailed: true });
     await down(t); await go(t, 'oak_ud_d');
-    expect(T.told(t)).toMatch(/'Here,' says Swein Pendle/);
+    expect(T.told(t)).toMatch(/My leg is broken,' says Swein Pendle/);
     await t.play('^Ask (him|Swein Pendle) to come with you');
     const coin = T.n(t, 'quantity', 'party', 'gold'), deeds = T.n(t, 'deedsFor', 'party', 't__oak_co');
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');

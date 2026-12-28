@@ -40,14 +40,16 @@ export class FightEnd {
   // fight's end lists them strongest first) and the rest. A band's members by the band, never by their place in it
   // ("won over the second of the king's men and the rest": OR-11490).
   private static over(names: readonly string[]): string | undefined {
-    const kinds = [...new Set(names.map(n => FightEnd.placed.exec(n)?.[1] ?? n.replace(/\s+\d+$/, '')))];
-    if (!kinds[0]) { return undefined; }
-    const kind = kinds[0], bare = kind.replace(/^(the|a|an) /i, ''), several = names.length > 1;
-    const said = bare !== kind ? `the ${bare}` : kind;
-    if (kinds.length > 1) { return `${said} and the rest`; }
-    if (several && Counted.several(kind)) { return said; }
-    if (several || /\s\d+$/.test(names[0]!)) { return `the ${Counted.plural(bare.toLowerCase())}`; }
-    return said;
+    const all = names.map(n => FightEnd.placed.exec(n)?.[1] ?? n.replace(/\s+\d+$/, '')), kind = all[0];
+    if (!kind) { return undefined; }
+    // One of several alike is told by its kind among others too ("won over Gnoll and the rest", of two and a cur).
+    const strongest = this.those(kind, all.filter(k => k === kind).length, /\s\d+$/.test(names[0]!));
+    return all.some(k => k !== kind) ? `${strongest} and the rest` : strongest;
+  }
+  private static those(kind: string, count: number, numbered: boolean): string {
+    const bare = kind.replace(/^(the|a|an) /i, ''), said = bare !== kind ? `the ${bare}` : kind;
+    if (count > 1 && Counted.several(kind)) { return said; }
+    return count > 1 || numbered ? `the ${Counted.plural(bare.toLowerCase())}` : said;
   }
   private static readonly placed = new RegExp(`^the (?:${Counted.ordinals.join('|')}) of (.+)$`, 'i');
 }

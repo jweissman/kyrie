@@ -57,7 +57,7 @@
   // Gathered by itself, or with the rest that lies there ("Gather up what lies here", take_pile; OR-13055): one rule for
   // both, each being asked once as the world begins.
   Rule {id}_counted heard near {id} when not {id}_counted() and (state({id}, gathered)
-      or pileGathered(party, {room}) and noticed({id}, party)) says "{count} coin, all told." {
+      or pileGathered(party, {room}) and noticed({id}, party)) says "You take {count} coin." {
     Retract state({id}, lying). Assert state({id}, gathered). Assert {id}_counted(). Retract looseCoin({id}).
     Retract pileGathered(party, {room}). Increase quantity(party, gold) by {coin}. }
 --- camp

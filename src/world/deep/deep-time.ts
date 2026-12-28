@@ -111,12 +111,10 @@ export class DeepTime {
   static readonly said = {
     sign: 'The dust at the way onto this level is trodden fresh, and not by you. New dwellers have come in since you were'
       + ' last down.',
-    routed: 'Those you put to flight from here have not come back. The place smells of something else now: whoever'
-      + ' lives here came after you went.',
+    routed: 'Those you drove off have not come back. Something else has moved in since.',
     settled: 'The newcomers have made this place their own. They have heaped the old bones at the door, and they do not'
       + ' wait to warn.',
-    picked: 'The dead you left here have been dragged into a corner and picked over, and the place smells of something'
-      + ' else now: whoever lives here came after you went.',
+    picked: 'The dead you left here have been dragged into a corner and picked over. Something else has moved in since.',
   };
   private static band({ id, group, rank }: Pick<Wave, 'id' | 'group' | 'rank'>, beyond: string): string[] {
     return this.kyr('band', { id, label: group.label, beyond, role: group.role, count: String(group.count),

@@ -43,12 +43,15 @@ export class ToldLines {
   // two bats have fallen." had been two of a screen's four lines, and "Your insight makes it out." one by itself
   // (OR-12581). Drawn so by every client; the lines themselves stay each their own, with what each was made from
   // (SceneTold.drawn). Of two fights in one telling, each is its own: a fight's end ends its paragraph.
-  static paragraphs<L extends Pick<ExchangeLine, 'text' | 'run' | 'concluded'>>(lines: readonly L[]): L[] {
+  // And what whoever calls the company over has to say is said with the call (data/rules/bonds.kyr's brings_up): "Aiden
+  // calls you over." had stood by itself, and his words under it read as said by one who was not there.
+  static readonly call = 'rule:brings_up';
+  static paragraphs<L extends Pick<ExchangeLine, 'text' | 'run' | 'concluded' | 'source'>>(lines: readonly L[]): L[] {
     const out: L[] = [];
     let prior: L | undefined;
     for (const line of lines) {
       const last = out.at(-1);
-      if (last && prior?.run && prior.run === line.run && !prior.concluded) {
+      if (last && ((prior?.run && prior.run === line.run && !prior.concluded) || prior?.source === ToldLines.call)) {
         out[out.length - 1] = { ...last, text: `${last.text} ${line.text}` };
       } else { out.push(line); }
       prior = line;
