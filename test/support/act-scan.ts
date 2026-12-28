@@ -21,11 +21,14 @@ import { Played } from './played';
 // company in an occasion (a hand of cards, a riddle put: OR-6160) is read as the question stands after it: a row that
 // does nothing when taken, or a move of the occasion not among the four, is idle.
 export interface ScanFound { kind: 'collided' | 'pruned' | 'thrown' | 'idle'; at: string; act?: string; said: string }
-// gone: the kinds of act never performed, whose every offer was gone once the company had stood everywhere (outlived).
+// gone: the kinds of act never performed, whose every offer was gone once the company had stood everywhere (outlived),
+// before the wait that settles the world as after it.
 export interface Scanned { found: ScanFound[]; places: number; offered: number; performed: number; means: string[];
   gone: string[];
   // The slowest acts performed, for the scan's own time (not a finding).
   slowest: { at: string; act: string; ms: number }[] }
+type Tally = Pick<Scanned, 'found' | 'slowest'>;
+type Kinds = Map<string, { at: string; act: string }[]>;
 interface Undoable { closeCommand(): void; undo(): void; begun?: unknown }
 export class ActScan {
   // A warrior alone on a kept seed, the world installed whole (every placement, not held back until neared).
@@ -54,12 +57,24 @@ export class ActScan {
   }
   // The stories that wait for the company to have been somewhere (AwaitedStagings), due once it has stood everywhere:
   // brought in by a wait that is kept, as in play, not with each act after it and undone with it (three stories an act,
-  // most of the scan's time).
-  private static async settled(j: Journey, at: string, found: ScanFound[]) {
+  // most of the scan's time). What takes the wait back is given, for the offers it ended (again).
+  private static async settled(j: Journey, at: string, found: ScanFound[]): Promise<() => void> {
     j.put('party', at);
-    try { await Played.perform(j.session, 'wait'); } catch (error) {
+    const s = j.session, c = s.campaign as unknown as Undoable, held = this.held(c);
+    const steps = (s as unknown as { steps: unknown[] }).steps, kept = steps.length;
+    try { await Played.perform(s, 'wait'); } catch (error) {
       found.push({ kind: 'thrown', at, act: 'wait', said: `performing: ${PlayCensus.said(error)}` });
     }
+    const begun = held();
+    return () => { if (begun) { c.begun = begun; c.undo(); } steps.length = kept; };
+  }
+  // What a command would undo to, kept as the session closes it (Campaign's begun, the rollback a thrown command
+  // takes): read, and the session's own closing given back, by the function returned.
+  private static held(c: Undoable): () => unknown {
+    const close = c.closeCommand.bind(c);
+    let begun: unknown;
+    c.closeCommand = () => { begun = c.begun; close(); };
+    return () => { delete (c as Partial<Undoable>).closeCommand; return begun; };
   }
   static places(j: Journey): string[] {
     return j.campaign.world.module.entities.filter(e => e.type === 'place').map(e => e.id);
@@ -67,7 +82,7 @@ export class ActScan {
   // The scan of these places (all, by default): presented at each, then each distinct act performed once.
   static async scan(j: Journey, places = this.places(j), perform = true): Promise<Scanned> {
     PlayCensus.strict = false;
-    const found: ScanFound[] = [], kinds = new Map<string, { at: string; act: string }[]>(), means = this.means(j);
+    const found: ScanFound[] = [], kinds: Kinds = new Map(), means = this.means(j);
     for (const kind of means) { j.give(kind); }
     await this.lit(j, found);
     let offered = 0;
@@ -83,23 +98,36 @@ export class ActScan {
           }
         }
       }
-      if (perform) { await this.settled(j, places[0]!, found); }
-      let performed = 0;
-      const slowest: Scanned['slowest'] = [], gone: string[] = [];
-      for (const [kind, offers] of perform ? kinds : []) {
-        let done = false;
-        for (const { at, act } of offers) {
-          j.put('party', at);
-          const began = performance.now();
-          done = await this.tried(j, at, act, found);
-          slowest.push({ at, act, ms: Math.round(performance.now() - began) });
-          if (done) { break; }
-        }
-        if (done) { performed++; } else { gone.push(kind); }
-      }
+      const slowest: Scanned['slowest'] = [];
+      const gone = perform ? await this.performed(j, places[0]!, kinds, { found, slowest }) : [];
       slowest.sort((a, b) => b.ms - a.ms).splice(8);
-      return { found, places: places.length, offered, performed, means, gone, slowest };
+      return { found, places: places.length, offered, performed: perform ? kinds.size - gone.length : 0, means, gone,
+        slowest };
     } finally { PlayCensus.strict = undefined; }
+  }
+  // Each kind performed, the world settled; and one the settling itself ended (the master-at-arms asked for a lesson
+  // not yet earned, which standing everywhere has earned: DR-510) performed as it was offered, the wait taken back.
+  private static async performed(j: Journey, first: string, kinds: Kinds, tally: Tally): Promise<string[]> {
+    const unsettle = await this.settled(j, first, tally.found), ended = await this.ended(j, kinds, tally);
+    if (!ended.length) { return []; }
+    unsettle();
+    return this.ended(j, new Map(ended.map(k => [k, kinds.get(k)!])), tally);
+  }
+  // Each kind performed at the first place it is still offered; those with none are given.
+  private static async ended(j: Journey, kinds: Kinds, { found, slowest }: Tally): Promise<string[]> {
+    const gone: string[] = [];
+    for (const [kind, offers] of kinds) {
+      let done = false;
+      for (const { at, act } of offers) {
+        j.put('party', at);
+        const began = performance.now();
+        done = await this.tried(j, at, act, found);
+        slowest.push({ at, act, ms: Math.round(performance.now() - began) });
+        if (done) { break; }
+      }
+      if (!done) { gone.push(kind); }
+    }
+    return gone;
   }
   // What the page would present here: the rows and the screen built of them; the census's counts read around it.
   static present(j: Journey, at: string, found: ScanFound[], act?: string): ReturnType<typeof PlayerView.choices> {
@@ -135,13 +163,11 @@ export class ActScan {
   // begun, the rollback a thrown command takes), and taken back after the screen it leaves is presented. Whether it was
   // performed, or threw: false where its offer had been outlived, and another of its kind is tried in its place.
   static async tried(j: Journey, at: string, act: string, found: ScanFound[]): Promise<boolean> {
-    const s = j.session, c = s.campaign as unknown as Undoable, close = c.closeCommand.bind(c);
+    const s = j.session, c = s.campaign as unknown as Undoable, held = this.held(c);
     const steps = (s as unknown as { steps: unknown[] }).steps, kept = steps.length;
-    let begun: unknown;
-    c.closeCommand = () => { begun = c.begun; close(); };
     try {
       await Played.perform(s, act, undefined);
-      delete (c as Partial<Undoable>).closeCommand;
+      held();
       this.present(j, at, found, act);
       this.engaged(j, at, act, found);
       return true;
@@ -150,7 +176,7 @@ export class ActScan {
       found.push({ kind: 'thrown', at, act, said: `performing: ${PlayCensus.said(error)}` });
       return true;
     } finally {
-      delete (c as Partial<Undoable>).closeCommand;
+      const begun = held();
       if (begun) { c.begun = begun; c.undo(); }
       steps.length = kept;
     }
