@@ -42,11 +42,13 @@ describe('the hunter\'s career in a world', () => {
       expect.stringMatching(/^Slay Old Brennoch, the dragon of the high country north-west of here/)]));
     expect(aims.filter(a => /^Ask Mik/.test(a))).toEqual([]);
     // It says where the high country lies, and leads nowhere: no aim of the first country goes toward a march-stone
-    // (OR-6127), but the word of the dragon's death, brought by a company that has been over one. It had led a novice
-    // 490 minutes to the march, and home again.
+    // (OR-6127), but the word of the dragon's death, brought by a company that has been over one, and the College's
+    // lecture, held by a company of the fifth level that said it would come (OR-12577). It had led a novice 490 minutes
+    // to the march, and home again.
     const toward = (j.campaign.module.objectives ?? []).filter(o => [...o.toward ?? [], ...o.route ? [o.route] : []]
       .some(p => /^region__edge_/.test(p)));
-    expect(toward.map(o => [o.id, o.toward])).toEqual([['career__dragon_told', ['region__edge_north']]]);
+    expect(toward.map(o => [o.id, o.toward])).toEqual([['rider__lecture_go', ['region__edge_north']],
+      ['career__dragon_told', ['region__edge_north']]]);
     // Nor does coming to the march change it, or see it through: the dragon lives.
     GeneratedWorld.put(j.session, 'edge_north');
     await Played.leg(j.session, 'wait');

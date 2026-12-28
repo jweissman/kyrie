@@ -206,10 +206,10 @@ export class RowDepth {
     return next === t || this.wide(next) ? undefined : next;
   }
   // "To the road between Porthalen and Brookfield" as "To the Porthalen–Brookfield road": a way between two places
-  // named by them.
+  // named by them; and the way into a country named for two, by the first ("To the way into Tolleth").
   private static between(t: string): string | undefined {
     const m = /^(To|Into|Onto|Along) the ([\w-]+) between ([A-Z][\w'’-]*) and ([A-Z][\w'’-]*)$/.exec(t);
-    return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : undefined;
+    return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : /^To the way into [A-Z][\w'’-]*(?= and )/.exec(t)?.[0];
   }
   // "Gather a handful of bergamot leaves" as "Gather bergamot leaves": how much of it is for the title to say.
   private static measured(t: string): string | undefined {

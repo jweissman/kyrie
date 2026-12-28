@@ -111,7 +111,8 @@ describe('the golden walk held back and whole', () => {
   // 'neared', OR-9513).
   it('holds what is near through the first frame, and is the same life', async () => {
     const lazy = await heldBack(), framed = await WalkedFaces.of('frame');
-    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'raiders', 'tinker4'],
+    const near = ['factors', 'iscoedpans', 'iscoedgate', 'iscoedevening', 'iscoedshore', 'den', 'collegerider', 'raiders',
+      'tinker4'],
       due = ['arcology', 'boundhowe', 'price'];
     expect(framed.held).toEqual(expect.arrayContaining([...near, ...due, ...lazy.held]));
     const steps = framed.session.transcript.steps.map(s => s.command), taking = steps.findIndex(c => c.startsWith('take-up:'));

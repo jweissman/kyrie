@@ -24,6 +24,11 @@ async function act(host: EngineHost): Promise<string> {
   await Played.leg(session(host), c.choice.id);
   return c.choice.id;
 }
+// A life as it is kept, but for its dice, which each after the first in a world has of its own (LifeLuck, OR-12674).
+const undiced = (host: EngineHost) => {
+  const { digest, checkpoint } = kept(host);
+  return { digest, checkpoint: checkpoint.replace(/,"luck":"[^"]*"/g, '') };
+};
 async function whole(name: string, classId = 'warrior') {
   const host = new EngineHost(() => undefined);
   await host.handle(life(name, classId));
@@ -43,12 +48,12 @@ describe('lives begun into a country kept', () => {
       installs.mockClear();
       await host.handle(life('Mira', 'mage'));
       expect(ids().includes('region')).toBe(false);
-      expect(kept(host)).toEqual(await whole('Mira', 'mage'));
+      expect(undiced(host)).toEqual(await whole('Mira', 'mage'));
       // Restarted as Wenna: a fresh company over the same country, not the one that acted.
       installs.mockClear();
       await host.handle(life('Wenna'));
       expect(ids().includes('region')).toBe(false);
-      expect(kept(host)).toEqual(await whole('Wenna'));
+      expect(undiced(host)).toEqual(await whole('Wenna'));
       // Wenna's game resumed: its save's, nothing kept for a start taken up for it, and the country still kept.
       installs.mockClear();
       await host.handle({ kind: 'resume', saved: JSON.stringify({ checkpoint: JSON.parse(first) }) });

@@ -48,8 +48,7 @@
     "canon": {
       "needs": "hungry, nextMeal, sharedTable: the company eats a conjured feast",
       "care": "canCast, levelOf: spell availability and the travelling party’s size",
-      "belongings": "handed: Give puts conjured berries and venom in the pack",
-      "messengers": "errandDone, speaksFor, messageBy: one who was sent, home again to where their sender is seated"
+      "belongings": "handed: Give puts conjured berries and venom in the pack"
     },
     "fantasy": {
       "belongings": "learned: what Teach lowers to, a lesson learned",
