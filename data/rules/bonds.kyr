@@ -43,6 +43,67 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query knowsYou(person: group, company: group) means standingWith(person, company) >= 1.
   Query warmTo(person: group, company: group) means standingWith(person, company) >= 3.
   Query trustsYou(person: group, company: group) means standingWith(person, company) >= 6.
+  // Words that warm (the owner, 28 December: "several conversation-carried actions that are available to everyone
+  // (inspire, praise/compliment/etc...) and give minor relational bonuses"; DR-522, OR-13308). Three, open to every
+  // company with anybody it is talking with, one of them a day to each person: praise of their work, a jest, a
+  // heartening word. Each is a check, hard for most, and each is heard by a different part of the hearer (heardBy):
+  // praise by their demeanor, a jest by their wit, heart by their faith, a grade above three easing it and one below
+  // making it harder. Each nature takes to a word or two (takesTo), two easier. A company with one of presence, of
+  // wit or of warmth says its word with an edge (saidWith). A word that lands is one standing, and words alone warm
+  // nobody past warm: trust is for deeds.
+  Entity dc_praise: difficulty "a word of praise". Entity dc_jest: difficulty "a jest".
+  Entity dc_hearten: difficulty "a heartening word".
+  Relation heardBy(difficulty, feature). Relation takesTo(nature, difficulty). Relation saidWith(difficulty, personaword).
+  Initially Assert heardBy(dc_praise, feature_demeanor). Initially Assert heardBy(dc_jest, feature_wit).
+  Initially Assert heardBy(dc_hearten, feature_faith).
+  Initially Assert takesTo(nature_guardian, dc_praise). Initially Assert takesTo(nature_artisan, dc_praise).
+  Initially Assert takesTo(nature_artisan, dc_jest). Initially Assert takesTo(nature_rational, dc_jest).
+  Initially Assert takesTo(nature_idealist, dc_hearten).
+  Initially Assert saidWith(dc_praise, persona_presence). Initially Assert saidWith(dc_jest, persona_wit).
+  Initially Assert saidWith(dc_hearten, persona_warmth).
+  Measure wordHeard(group) private.
+  Query takesWord(p: group, c: group) means addressed(p, c) and wordHeard(p) < day(clock) and standingWith(p, c) < 3
+    and peaceable(p) and not hostile(p, c) and not threatened(c).
+  Rule word_weighed when addressed(?p, ?c) and company(?c) and heardBy(?d, ?f) and toBeat(?d) != 16 - grade(?p, ?f)
+    + 3 * min(grade(?p, ?f), 1) - 2 * count(natureOf(?p, ?n) and takesTo(?n, ?d)) {
+    Set toBeat(?d) to 16 - grade(?p, ?f) + 3 * min(grade(?p, ?f), 1) - 2 * count(natureOf(?p, ?n) and takesTo(?n, ?d)).
+  }
+  Rule word_edged when addressed(?p, ?c) and company(?c) and saidWith(?d, ?w)
+    and edge(?d) != min(count(memberOf(?m, ?c) and awake(?m) and persona(?m, ?w) >= 4), 1) {
+    Set edge(?d) to min(count(memberOf(?m, ?c) and awake(?m) and persona(?m, ?w) >= 4), 1).
+  }
+  Action praise(actor: group, person: group, site: place) "Praise {person}'s work" {
+    Speaker person. Time 1 minute.
+    Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and takesWord(person, actor).
+    Resolve check(actor, persuasion, dc_praise).
+    On success { Set wordHeard(person) to day(clock). Increase standingWith(person, actor) by 1. }
+    On failure { Set wordHeard(person) to day(clock). }
+    Result "'You have an eye,' says {person}, and shows you the join." when natureOf(person, nature_artisan).
+    Result "'Somebody has to,' says {person}, and is pleased." when natureOf(person, nature_guardian).
+    Result "'Kind of you to say,' says {person}.".
+    Otherwise "{person} nods, and goes on with the work.".
+  }
+  Action jest(actor: group, person: group, site: place) "Share a jest with {person}" {
+    Speaker person. Time 1 minute.
+    Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and takesWord(person, actor).
+    Resolve check(actor, performance, dc_jest).
+    On success { Set wordHeard(person) to day(clock). Increase standingWith(person, actor) by 1. }
+    On failure { Set wordHeard(person) to day(clock). }
+    Result "{person} sees the end of it coming, and laughs all the same." when natureOf(person, nature_rational).
+    Result "{person} laughs, and gives you one back." when natureOf(person, nature_artisan).
+    Result "{person} laughs before you have done.".
+    Otherwise "{person} waits for the rest of it.".
+  }
+  Action hearten(actor: group, person: group, site: place) "Hearten {person} with a word" {
+    Speaker person. Time 1 minute.
+    Requires able(actor) and company(actor) and at(actor, site) and at(person, site) and takesWord(person, actor).
+    Resolve check(actor, insight, dc_hearten).
+    On success { Set wordHeard(person) to day(clock). Increase standingWith(person, actor) by 1. }
+    On failure { Set wordHeard(person) to day(clock). }
+    Result "'I had need of that,' says {person}." when natureOf(person, nature_idealist).
+    Result "{person} stands a little straighter.".
+    Otherwise "'So they say,' says {person}.".
+  }
   // Whoever keeps a town's travellers, its shop or its shrine comes over to a company with someone in it whom people take
   // to (Spoken To First: OR-11094), the first time it is in the room with them, and says unasked what a stranger has to
   // ask for: what the matter is there (firstWord, the town's), and knows the company from then on. One of a room does.
