@@ -114,7 +114,7 @@ export class AimSaid {
     return AimSaid.verbs.has(sentence.split(/\s+/)[0]!.toLowerCase());
   }
   static readonly verbs = new Set(['answer', 'ask', 'be', 'beg', 'bring', 'burn', 'buy', 'call', 'carry', 'catch',
-    'claim', 'clear', 'climb', 'come', 'cross', 'cut', 'deal', 'decide', 'defend', 'deliver', 'dig', 'draw', 'drive',
+    'claim', 'clear', 'climb', 'come', 'cross', 'cut', 'deal', 'decide', 'defend', 'deliver', 'dig', 'do', 'draw', 'drive',
     'earn', 'escape', 'feed', 'fetch', 'find', 'follow', 'free', 'get', 'give', 'go', 'guard', 'have', 'hear', 'help',
     'hire', 'hold', 'hunt', 'investigate', 'join', 'keep', 'kill', 'lay', 'lead', 'learn', 'leave', 'lie', 'lift',
     'light', 'listen', 'look', 'make', 'meet', 'mend', 'move', 'open', 'pay', 'pick', 'play', 'plead', 'prise',

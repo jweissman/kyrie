@@ -61,7 +61,7 @@ describe('an aim ended', () => {
     const seat = { id: 'seat', text: 'Do a deed below.' }, wolf = { id: 'wolf', text: 'Kill the wolf.' };
     const said = (now: object) => AimMet.lines(AimMet.of({ followed: 'seat', objectives: [seat, wolf] } as never,
       now as never, () => [])).map(l => l.text);
-    expect(said({ objectives: [wolf] })).toEqual(['Your aim is over.']);
+    expect(said({ objectives: [wolf] })).toEqual(['Your aim is over: do a deed below.']);
     expect(said({ objectives: [wolf], running: false })).toEqual([]);
     expect(said({ objectives: [seat, wolf] })).toEqual([]);
   });
