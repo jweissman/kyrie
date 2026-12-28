@@ -93,7 +93,7 @@ export class Pursuit {
       const aside = this.aside(kept ?? {}, a => now.has(a));
       const next = this.ledOn(campaign, followed, held) ?? (part.length === 1 ? part[0] : (come || lone)
         ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
-        ?? (aside.aside ? undefined : this.meanwhile(campaign, story, held));
+        ?? (aside.aside ? undefined : this.meanwhile(campaign, followed, held));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
@@ -117,8 +117,13 @@ export class Pursuit {
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
   // OR-11254): the one other aim of it still held, meanwhile. The sea-gate wound shut and the reeve to be told over the
   // edge, the company goes on after whoever sawed the pawl's pin; nothing had been followed, with the story half done.
-  private static meanwhile(campaign: Campaign, story: string, held: readonly Objective[]): Objective | undefined {
-    const [other, ...more] = this.of(story, held);
+  // Or the one part of the same job still to be done, taken on while the other was followed: his takings fetched for a
+  // herbalist out of a toll-house, a warrior had his rats there still to smoke out, and was led by nothing for forty
+  // pages, the page's one row to a place two days off (OR-13140).
+  private static meanwhile(campaign: Campaign, followed: string, held: readonly Objective[]): Objective | undefined {
+    const parts = held.filter(o => Undertakings.part(o.id, followed));
+    if (parts.length === 1) { return parts[0]; }
+    const story = Undertakings.story(followed), [other, ...more] = this.of(story, held);
     return other && !more.length && this.of(story, Processes.past(campaign)).length ? other : undefined;
   }
   private static of(story: string, aims: readonly Objective[]): Objective[] {
