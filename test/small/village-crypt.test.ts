@@ -46,6 +46,9 @@ describe('the crypt under the village\'s church', () => {
     const has = ['prize', 'a', 'b', 'c', 'd'].filter(x => t.journey.holds('carries', 'party', `t__v_crypt_${x}`));
     expect([t.where(), has]).toEqual(['t__v_shop', ['prize', 'a', 'b', 'c', 'd']]);
     expect(come.reached()).toEqual(['prize', 'full']);
+    await t.perform(t.campaign.offered().find(o => o.schema === 'sell_finds')!.id);
+    const ended = (t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended]] : []);
+    expect(ended).toEqual([['t__v_crypt_sell', 'met']]);
   });
   // The way there is told with the place, under the ground as it is: a lost sister's life had been told in the church
   // that the vault she went to was still to be found.
