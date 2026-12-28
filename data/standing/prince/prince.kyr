@@ -1,10 +1,10 @@
 Module standing "A prince" {
   // A seat claimed, a claimant, and a deed owed (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)). The town speaks well of
-  // the prince from the first. By the tenth day a deed below the ground: the deep under the town gone down into (deep:
-  // the workings' second level, or the reference game's stair under the fallen stones), or the claim passes and the
-  // life is an aristocrat's.
+  // the prince from the first. By the tenth day a deed below the ground, or the claim passes and the life is an
+  // aristocrat's: something put down that lairs in the deep under the town (under), or its first level crossed (deep:
+  // the far room of it, or the workings' second level). The first step onto the stair had been deed enough (OR-13017).
   Entity party: group "You".
-  Place home "the town" is room. Place deep "the deep below" is room.
+  Place home "the town" is room. Place under "the deep" is site. Place deep "the deep below" is room.
   Entity storekeeper: group "the store-keeper". Entity housekeeper: group "the house's keeper". Entity shrinekeeper: group "the shrine's keeper".
   Initially Assert stationOf(party, station_prince).
   Relation named(group).
@@ -13,8 +13,9 @@ Module standing "A prince" {
   Entity claim: fact "A claimant disputes your seat. By the tenth day you must do a deed below the ground under {home}, or the claim passes to them.".
   Initially Assert established(claim). Initially Assert knows(party, claim).
   Relation decided(group). Relation proven(group).
-  Rule deed_done when stationOf(party, station_prince) and not proven(party) and been(party, deep) says "You have gone down under {home}, and that is your deed: the claimant will hear of it before the tenth day." { Assert proven(party). }
-  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) until proven(party) toward deep by home "By the tenth day, do a deed below {home}: go down into the deep under it.".
+  Rule deed_won when stationOf(party, station_prince) and not proven(party) and wonAt(party, under) says "What you have put down under {home} is your deed: the claimant will hear of it before the tenth day." { Assert proven(party). }
+  Rule deed_done when stationOf(party, station_prince) and not proven(party) and been(party, deep) and not wonAt(party, under) says "You have come through the deep under {home}, and that is your deed: the claimant will hear of it before the tenth day." { Assert proven(party). }
+  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) until proven(party) toward deep by home "By the tenth day, do a deed below {home}: put down something that lairs there, or find the way through.".
   Event claim_held when watch(clock) >= 1296 and stationOf(party, station_prince) and proven(party) and not decided(party) "A rider brings the claimant's answer: the claim is withdrawn. The seat is yours." then {
     Assert decided(party). }
   Event claim_lost when watch(clock) >= 1296 and stationOf(party, station_prince) and not proven(party) and not decided(party) "A rider brings word: the seat has gone to the claimant. You keep your house's name, and no more." then {

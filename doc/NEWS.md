@@ -389,6 +389,18 @@ unchanged: would a player willingly make a fifth expedition?
   and each row says what for. Without the coin the page says what is wanted, and leads nobody back in for nothing
   (OR-12987).
 - **Whoever has just spoken is on the page,** where it has a place to spare (OR-13014).
+- **An aim that ends says so.** What you follow, met, past doing or simply over, is said by its name as it happens, and
+  the last three stay on "What you mean to do". An aim you were only told of is no longer called yours (OR-13015,
+  OR-13016).
+- **A prince wins the seat by a deed.** Something put down that lairs under your town, or the way through its first
+  level: one step onto the stair had been enough (OR-13017).
+- **More of the world is met.** Over sixteen lives followed by the gold the kinds of thing met went from 53 to 74, and
+  none of them fell. What lies here for the taking comes before the way on; a company with somebody down, or its light
+  failing, is led back before a hard fight; and a ward is raised before one (OR-13070 to OR-13075).
+- **Whoever fought learns from it,** down at its end or not. The one who stood in front and fell had learnt nothing
+  (OR-13018).
+- **The first hour's lines are plainer.** Coin is taken, a mixed band falls once, and whoever calls out has their own
+  words beside the call.
 
 ## Next to land
 

@@ -56,16 +56,17 @@ export class Standings {
     member?: CreatureGenerationContext }): BundleRequest[] {
     // A hero's is today's start: nothing installed, and no station said (a world that says none is a hero's).
     if (!home || this.of(at.member?.standing).id === this.default) { return []; }
-    // The deed's place: the workings' second level under the town, else the deep's way down (the reference game's
-    // stair under the fallen stones, in the old woods).
-    const under = FirstAims.rooms(region, home).explored[0];
-    const deep = under ? `${home.id}_u_${under}` : RegionUndertown.entry(region, home) && `${home.id}_ud`;
+    // The deed's place: the workings' second level under the town, else the far side of the deep's first level (the
+    // reference game's, down the stair under the fallen stones); and all that lies about it, where a foe put down is
+    // the deed as well.
+    const room = FirstAims.rooms(region, home).explored[0], far = room ? undefined : RegionUndertown.far(region, home);
+    const deep = room ? `${home.id}_u_${room}` : far, under = room ? deep : `${home.id}_ud_site`;
     const asked = this.of(at.member?.standing).id;
     if (asked === 'prince' && !deep) { return []; }
     const t = home.id, own: Record<string, string> = { party: 'region.party', home: `region.${t}`,
       shop: this.where(region, home, 'merchant'), taproom: this.where(region, home, 'innkeeper'),
       storekeeper: `region.${t}_merchant`, housekeeper: `region.${t}_innkeeper`, shrinekeeper: `region.${t}_priest`,
-      ...deep ? { deep: `region.${deep}` } : {} };
+      ...deep ? { deep: `region.${deep}`, under: `region.${under}` } : {} };
     return [{ id: 'labour', bundle: at.base.resolve('data/standing/labour/module.json'),
       imports: this.bound(own, ['party', 'shop', 'taproom', 'storekeeper', 'housekeeper']) },
     { id: this.id, bundle: at.base.resolve(`data/standing/${asked}/module.json`),
@@ -77,7 +78,7 @@ export class Standings {
   // What each standing's module is bound to, as its manifest imports them.
   private static readonly imports: Record<string, string[]> = { commoner: ['party', 'home', 'shop', 'storekeeper'],
     aristocrat: ['party', 'home', 'taproom', 'storekeeper', 'housekeeper', 'shrinekeeper'],
-    prince: ['party', 'home', 'deep', 'storekeeper', 'housekeeper', 'shrinekeeper'] };
+    prince: ['party', 'home', 'under', 'deep', 'storekeeper', 'housekeeper', 'shrinekeeper'] };
   // Where one of the town's three stands, as the region has them: in their own room, or on the heart.
   private static where(region: Region, home: Settlement, role: 'merchant' | 'innkeeper'): string {
     return `region.${SettlementWriter.standing(region, home, role)}`;

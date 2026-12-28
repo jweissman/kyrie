@@ -36,9 +36,11 @@ describe('World › The first level led on', () => {
   // under them (harm adds up against their gathered bite: OR-11144), so that she goes home, comes back with Thea for
   // the robbers' camp, and has the level whole at her 77th move. A hundred and five since 27 December: a door that
   // leads on into the halls is no way out (OR-12830), so she sees them from the stair foot first, has the level whole
-  // at her 88th move, and is home from it by the hundredth.
+  // at her 88th move, and is home from it by the hundredth. A hundred and eighteen since 28 December: what lies here
+  // for the taking is had before the way on, and what it is worth is got for it at the store (OR-13070), so she has the
+  // level whole at her 100th move and is home by her 109th.
   it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('mage', 105));
+    led(await FirstHour.walk('mage', 118));
   }, 120000);
   // The monk's walk the longer: since the first level pays (OR-7354), the debt is met from it, and the walk goes
   // home to pay it before it has seen the level whole (its back-stone at the 91st move, not the 79th), then led on.

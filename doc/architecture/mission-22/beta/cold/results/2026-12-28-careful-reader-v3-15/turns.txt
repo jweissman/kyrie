@@ -1,0 +1,148 @@
+> look
+> shot
+> press Westernesse
+> shot
+> press New Game
+> press Create a character
+> shot
+> press A woman
+> press More
+> press More
+> press More
+> hold The Swan
+> press Hero
+> press Aristocrat
+> press Prince
+> hold Prince
+> press More
+> press #2
+> hold Cleric
+> hold Life
+> shot
+> hold Gytha
+> press More
+> press More
+> press More
+> hold Far-seeing
+> shot
+> press More
+> key o
+> press Set out into Greengrove
+> shot
+> press Go on
+> shot
+> press Go on
+> press The party
+> shot
+> press See your aims
+> press Follow your aim
+> press Gytha
+> shot
+> press What Gytha carries
+> press #5
+> press Something else
+> press What Gytha can do now
+> key Escape
+> key Escape
+> press Prepare another spell
+> key Escape
+> key Escape
+> press Tend his leg
+> press Go on
+> shot
+> press Talk to the woodcutter
+> press Ask where she is taking him
+> press Take your leave
+> press To the market-place
+> shot
+> key d
+> press People, ways
+> press Talk to Wat
+> press Ask about the wolf game
+> press Take your leave
+> press People, ways
+> press Ways
+> key Escape
+> key Escape
+> press To Arannis
+> press #4
+> look
+> press To the Wizard
+> shot
+> press Talk to the Wizard
+> press Ask about the wax
+> press Trade
+> press #2
+> press Offer a hand
+> press Take your leave
+> press Stoke the stove
+> press Scrape the soft wax
+> press Search the cabinets
+> press People, things
+> press Search here
+> press People and time
+> press Talk to the Wizard
+> press Ask again about the wax
+> press Take your leave
+> press Search the cabinets
+> press People and time
+> press Search the cabinets
+> press To Arannis
+> shot
+> press Talk to the woodcutter
+> press Ask whether she would come
+> press Ask the woodcutter to join
+> press Arannis: the old woods
+> press Say you are going up to the old stones
+> press Say you go together
+> press Ask who drew the map
+> press Take your leave
+> press Ask Thamior to come along
+> press Ask Thamior to join the company
+> press Read a torn notice
+> press Ask about the old woods
+> press Take your leave
+> press Read a torn notice
+> press Watch Garrick
+> press Garrick Thorne: his hand
+> press Say you will kill it
+> press Take your leave
+> press To the market-place
+> press People, ways
+> press To the shrine
+> shot
+> press Talk to Dayereth
+> press Ask what lies under
+> press Tell what you mean to do
+> press Take your leave
+> press To Myriil
+> press Talk to Myriil
+> press Trade
+> press #1
+> press A ration
+> press A ration
+> key Escape
+> key Escape
+> key Escape
+> press To the market-place
+> press Into the old woods
+> shot
+> press To the fallen stones
+> press People, things
+> press Talk to Clarice
+> press Ask whether she would come
+> press Ask Clarice to join
+> look
+> press Take your leave
+> press People, things
+> press Talk to Thamior
+> press Something else
+> press Something else
+> press Ask about who is waiting
+> press Take your leave
+> press Down to the stair
+> shot
+> press Light a candle
+> press Yourself
+> press The party and your aim
+> press See your aims

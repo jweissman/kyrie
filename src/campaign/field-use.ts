@@ -28,7 +28,7 @@ import type { CompanyWords } from '../rules/trait-perks';
 
 export class FieldUse {
   // Experience for a won encounter, the SRD's (OR-8123): what its creatures are worth to a company of the level of
-  // those who stood (Advancement.encounter, by each one's challenge), shared among them; or its authored value for
+  // those who took part (Advancement.encounter, by each one's challenge), shared among them; or its authored value for
   // each, where that is more. Half of Orsino's reward each (what its creatures are worth, ten for each of them, and
   // 25) had given about a tenth of it: the race rats 22, so that a second level, at 1,000, came after some eleven
   // outings and no perk was chosen in a first hour (the open-ended playthrough of 8 December). Before that it had been
@@ -37,11 +37,21 @@ export class FieldUse {
     result: { opponent: string; members: string[]; events: CombatEvent[] }) {
     const authored = world.module.measures.some(m => m.name === 'encounterXp')
       ? world.number(ModuleWriter.call('encounterXp', result.opponent)) : 0;
-    const stood = party.filter(id => store.get(id).state.hp > 0);
-    const level = stood.reduce((sum, id) => sum + store.get(id).base.level, 0) / Math.max(1, stood.length);
+    const fought = this.fought(store, party, result.events);
+    const level = fought.reduce((sum, id) => sum + store.get(id).base.level, 0) / Math.max(1, fought.length);
     const won = result.members.reduce(
       (sum, id) => sum + Advancement.encounter(Advancement.challenge(store.catalog, store.get(id)), level), 0);
-    this.grant(store, party, Math.max(authored, Math.floor(won / Math.max(1, stood.length))), result.events);
+    this.grant(store, fought, Math.max(authored, Math.floor(won / Math.max(1, fought.length))), result.events);
+  }
+  // Whoever took part in it and lives, down at its end or not (the SRD's; OR-13018): the one who stood in front and
+  // fell had learnt nothing of it, and those behind them everything. The dead learn nothing, nor does whoever was down
+  // before it began and took no turn in it.
+  private static fought(store: CreatureStore, party: string[], events: readonly CombatEvent[]): string[] {
+    const turns = new Set(events.flatMap(e => e.type === 'initiative' ? e.order.map(o => o.id) : []));
+    return party.filter(id => {
+      const { hp, conditions } = store.get(id).state;
+      return hp > 0 || (turns.has(id) && !conditions.some(s => s.id === RuleConstants.combat.ids.slain));
+    });
   }
   // Living members whose experience has reached their next level gain it (Advancement.train).
   static train(store: CreatureStore, members: string[], seed: string): CombatEvent[] {
@@ -116,7 +126,7 @@ export class FieldUse {
   }
   static grant(store: CreatureStore, party: string[], amount: number, events: CombatEvent[]) {
     if (amount <= 0) { return; }
-    const lease = store.acquire(party.filter(id => store.get(id).state.hp > 0));
+    const lease = store.acquire(this.fought(store, party, events));
     try {
       for (const c of lease.creatures) {
         const gained = this.learned(c, amount);

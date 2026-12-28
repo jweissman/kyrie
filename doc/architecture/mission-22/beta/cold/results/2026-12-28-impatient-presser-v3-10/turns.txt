@@ -1,0 +1,175 @@
+> look
+> press #1
+> shot
+> press New Game
+> press A new life
+> shot
+> press Go on
+> press Go on
+> press Face the dogs
+> press Go on
+> press Resolve
+> shot
+> press To Aiden's house
+> press Ask Aiden
+> press Say you have come for herbs
+> press Say you do not know
+> press Something else
+> press Something else
+> press Something else
+> press Something else
+> press Take your leave
+> press Resolve
+> press Ask Naivara
+> press Ask Naivara to join
+> press Take your leave
+> press To the fallen stones
+> press Down to the stair
+> shot
+> press Light a torch
+> press Into the old halls
+> press Gather up
+> press To the hall of doors
+> press To the echoing gallery
+> press To the head of the stair
+> press Drive off
+> press Gather up the coins
+> press Lift the settled door
+> press Down to the foot
+> press Look closely
+> press Ways, things
+> press Ways ›
+> press #5
+> press Back
+> press Back
+> key d
+> press Back to the head
+> press Go over the wall
+> press Go over the wall
+> press Drive off
+> press Light a candle
+> press Back to the echoing gallery
+> press The coffer
+> press Attack the centipedes
+> press Yourself
+> press Your character
+> shot
+> press Back to the scene
+> press Pull the barricade
+> press Back to the hall of doors
+> press Gather up the coins
+> press Back to the mouth
+> press Back to the stair
+> press Talk to Edwy
+> press Ask whether
+> press Ask Edwy to join
+> press Take your leave
+> press Back to the fallen stones
+> press Talk to Hilary
+> press Ask whether
+> press Ask Hilary Ellery to join
+> press Take your leave
+> press Ask Hilary to join
+> press Put an ear
+> press #5
+> press Down to the foot
+> press Push the switch
+> press To the choir
+> shot
+> press Engage
+> press Company, strike
+> press Strike with
+> press Company, strike
+> press Go on
+> press Knock the humming
+> press To the cantors
+> press #5
+> press #5
+> press Search here
+> press Collect
+> press Draw out
+> press Face the
+> press Back
+> press Attack the cursed
+> press Engage
+> press Fight on
+> press Company, strike
+> press More
+> press Abilities
+> press Back
+> press Back
+> press Strike with
+> press Company, strike
+> press Company, strike
+> press Company, strike
+> press Go on
+> shot
+> press Edwy: light
+> press #1
+> press #1
+> press Yourself
+> press Back
+> press People and time
+> press Back
+> press To the landing
+> press Back to the foot
+> press Ask Payn
+> press Naivara: ask him
+> press Naivara: take
+> press To the landing
+> press To the shrine
+> press Naivara: talk to Clovis
+> press Ask for a dressing
+> press Ask for a dressing
+> press Something else
+> press Something else
+> press Take your leave
+> press Have Naivara take Good
+> press Have Edwy take Still
+> press Read Hilary Ellery the letter
+> press To Ziven
+> press Ask Ziven
+> press Say you wanted more rope
+> press Trade
+> shot
+> press Sell an amethyst
+> press Sell a cantor
+> press Sell a broken flute
+> press Buy
+> press A ration
+> press More
+> press More
+> press Earlier
+> press A coil of rope
+> press Back
+> press Take your leave
+> press To Aiden's house
+> press #5
+> press To Aiden
+> press Claim from Aiden
+> press Take your leave
+> press To the fallen stones
+> press #5
+> press Down to the foot
+> press To the choir
+> press To the singing
+> press Gather up the coins
+> press Pull the wall
+> press Attack the walking dust
+> press Engage
+> press #1
+> press Fight on
+> press #1
+> press Company orders
+> press Flee
+> shot
+> press Back
+> press More
+> press More
+> press Other
+> press More other
+> press Flee
+> press Flee
+> press Company, strike
+> press #1
+> shot
