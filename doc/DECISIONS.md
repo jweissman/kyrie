@@ -3103,6 +3103,31 @@ for the language is one fewer on what a player sees this week.
 Source: asks/2026-12-28-arch-review-nine-steps.md. Adds to: DR-483, DR-475, DR-476. Capability:
 VI-platform/layers.feature, V-language/authored-patterns.feature. Rows: OR-12567, OR-12660, OR-12937, OR-12938, OR-12124, OR-11005, OR-12647.
 
+### DR-506 · Something smaller is finished: one choice of the player's carried whole, and a first hour that only gets mends · 2026-12-28 · active
+
+The owner asked for "a tiny miniretro just trying to understand what would help us make better progress against larger
+goals", and answered it with a review. What the week's numbers said: all 29 blind plays by the third rubric failed, the
+last eight at some 6 failures in 100 recorded presses, no fewer than on the 26th, though some 690 rows were closed on
+the 27th and 28th; a new life's first frame read 3.6 s on the 22nd and 3.7 s on the 28th; of 230 runs of CI on branches
+since the 26th 56 were green, and of 26 red ones looked into none was red by a check of bookkeeping alone; and a batch
+grew to 141 commits. What is changed:
+
+- **No batch joins more than two branches,** and nothing finished waits on what is not.
+- **A builder runs the specs that most often go red** before a branch is sent to CI: the specs of the adventures and of
+  the gold that a shared rule reaches, not only those nearest the change.
+- **Until the blind plays pass, the first hour gets mends and cuts,** and no new rule of guidance. New stories land
+  outside it.
+- **Two of the five builders read,** every page of three named countries (s0, nuvabefu, talirawe) to its end.
+- **What is made next is one choice carried whole**: a player makes it, an author can change it in Kyr, somebody written
+  apart answers it, and it is there after a resuming (OR-12940, OR-11005, OR-8136, OR-12647).
+
+Whether passing in those three countries is the bar of beta, or passing in any country drawn stays it, is the owner's.
+The gate's own scope (planning.json) names two routes of one country; the blind plays have been sent to any. Trade-off:
+fewer kinds of thing are added this week, and a country drawn that nobody has read may still show a fault.
+
+Source: asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-505, DR-045, DR-428, DR-502. Capability:
+III-simulation/lasting-bonds.feature. Rows: OR-12940, OR-12941, OR-11005, OR-8136, OR-12647, OR-3180.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

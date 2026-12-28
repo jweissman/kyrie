@@ -53,3 +53,14 @@ Feature: Relationships that outlive the situations that made them
       (asks/2026-12-27-guidance-the-runtime-owns.md, DR-483), split from OR-12640
     Status: open (27 Dec)
     When: M22-beta, Game
+
+  @OR-12940 @P2 @defect
+  Scenario: Whoever the captain lets go home is home, and his father knows it
+    Wanted: Cook well enough at the Leaving Supper and the captain grants one thing: asked for Nat Tuck, she sends him
+      home, and a line says he walked there. Nobody called Nat is anywhere: the choice is a flag of the supper's own
+      (boonNat) and a line of prose, against DR-045. Wanted: Nat a person of the place, drumming with the Company until he
+      is let go and at the weir after; his father, in talk written apart from the supper, speaking of it, and of the
+      other thing where the boon was spent on another; the same after a resuming | the review of 28 December (DR-506),
+      checked in supper.scene and supper.kyr
+    Status: open (28 Dec)
+    When: M22-beta, World

@@ -1698,3 +1698,12 @@ Feature: Incremental computation
       step 5 (DR-505); design-lazy-activation.md
     Status: open (28 Dec)
     When: M22-beta, Instruments
+
+  @OR-12941 @P3 @requirement
+  Scenario: Two installations with one name between them are joined without reading either again
+    Wanted: Where an installation declares a name its host has, ModuleBundle writes its source over with the name set apart
+      and parses it a second time. Wanted: one such clash, of two installations, with quoted prose and a braced reference
+      in it, joined by the symbol table: the same binding, the same words shown, the same place in the source where it is
+      faulty, and no second parse | the review of 28 December (DR-506); module-bundle.ts, ModuleShadow.text
+    Status: open (28 Dec)
+    When: M22-gamma, Instruments
