@@ -1,0 +1,28 @@
+---
+id: sennow
+title: The Looking-Water
+---
+// What there is to do at Sennow, one thing at a time, from the word on the road to the lamp going up the day after: the
+// Reader asked, she and her brother brought to one boat, the water read, and the lamp kept off it. Time takes each of
+// them away: the night at four, the lamp at one in the afternoon.
+
+## Glossary
+the night is to come: watch(clock) < 120
+the brother is known of: knows(party, brother_known)
+Idris is coming: idrisComes(party)
+Tegwen is coming: tegwenComes(party)
+the rule is sworn: promised(party)
+the water has stilled: turned()
+the water is read: state(lowersky, read) and knows(party, glare_known)
+the lamp can be altered: not riveted() and not state(lens, smashed)
+the hood is ordered: hoodCut(party)
+---
+## Aims
+water_ask: Find out what Sennow does tonight, when the water stills.; when been(party, road) and the night is to come; until the brother is known of; toward kitchen
+water_two: Bring Tegwen's brother out on the tarn. He is at the inn, and they have not spoken in forty-one years.; when the brother is known of and the night is to come; until Idris is coming; toward idris by taproom
+water_come: Tell Tegwen that her brother will come. He goes out on the water tonight.; when Idris is coming and the night is to come; until Tegwen is coming; toward tegwen
+water_swear: Swear Eluned Prydderch's rule. Nobody goes out on the tarn tonight without it.; when Tegwen is coming and the night is to come; until the rule is sworn; toward eluned
+water_wait: Wait for ten o'clock, when the water stills.; when Tegwen is coming and the rule is sworn and the night is to come; until the water has stilled; toward party
+water_out: Go out on the tarn, and read the water.; when Tegwen is coming and the rule is sworn and the water has stilled; until the water is read; toward mid
+water_lamp: Keep the lamp's light off the tarn. In the water it stood lit at the Gate, and the Hart's feet were lost in it.; when the water is read and the lamp can be altered; until the hood is ordered; toward works
+water_hood: Stay to see the lamp riveted, with its hood on.; when the hood is ordered; until closing(); toward works

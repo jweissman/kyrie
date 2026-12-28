@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { SceneAims } from '../src/scene-aims';
 import { SceneNames } from '../src/scene-names';
+import { SceneScript } from '../src/scene-script';
 
 // A thing a script names is never a person by a word of their role (OR-8613): the Light on Scarth Holm's
 // `[if tide is low]` had read as state(piers, low), Piers being "a clerk of the Tide Board", so that Dib's line along
@@ -74,5 +76,18 @@ describe('what an aim in a script leads toward', () => {
     expect(names.toward('gap')).toBe('bridge_gap');
     names.sets.push({ id: 'gap', name: 'the Weaver\'s Gap', also: [], roles: [] });
     expect([names.toward('gap'), names.toward('the Weaver\'s Gap')]).toEqual(['gap', 'gap']);
+  });
+  // Kyr had `toward a by b`, for someone not yet found, and a script's aim had not: Mara Venn, whom nobody has named to
+  // the company before it comes to her square, could not be led to from the script (OR-13208).
+  it('is whoever it names, by where they are gone in after', () => {
+    const file = SceneScript.read('## Aims\nhome: Ask Mara Venn.; when been(party, square); toward Mara Venn by the square\n'
+      + 'walk: Walk to the inn.; when been(party, square); toward the inn by the water');
+    const names = new SceneNames();
+    names.cast.push({ id: 'mara', name: 'Mara Venn', also: [], roles: [] });
+    names.sets.push({ id: 'square', name: 'the square', also: [], roles: [] },
+      { id: 'inn', name: 'the inn by the water', also: [], roles: [] });
+    const [home, walk] = SceneAims.lower(file, names);
+    expect(home).toContain(' toward mara by square "Ask Mara Venn."');
+    expect(walk).toContain(' toward inn "Walk to the inn."');
   });
 });

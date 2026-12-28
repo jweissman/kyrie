@@ -8,12 +8,15 @@ import { AdventureLed } from './support/adventure-led';
 // What a company led by the page alone is given to do in an adventure, from its road in to whoever answers for how it
 // came out: the aims it follows, in order, with no page but the first without one; the ending they come to; and the
 // word said after it to the one who asked for the thing, or had most to lose by it. An adventure given its aims
-// (its aims.scene) has a row here, and no spec file of its own.
+// (its aims.scene) has a row here, and no spec file of its own. Where its ending is what it comes to, `until` is that
+// ending (OR-13200), and where `first` is every aim it has, there is no `last`.
 interface Led { adventure: string; from: string; to: string; until: string[]; answers?: string; first: string[];
-  last: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string;
+  last?: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string;
   // The pages on which no aim is followed, where which comes next is the player's to say (one, where it does not say).
   pauses?: number }
 const led: Led[] = [
+  { adventure: 'borrowedbell', from: 'the bell road', to: 'Mara Venn, with a bell-piece to carry home',
+    until: ['bell_restored'], reached: ['bell_restored'], first: ['bell_what', 'bell_home', 'bell_give'] },
   // The one choice of the Going Bank that the page leaves to the player: whether Ketter crosses or rides its hill.
   { adventure: 'goingbank', from: 'the short bridge', to: 'Sabra Yarrow, who says where Ketter will sleep and gives rope',
     until: ['osbel_choice', 'sabra_crossed'], answers: 'Say Ketter should cross', reached: ['across_gap'],
@@ -37,6 +40,16 @@ const led: Led[] = [
       'fall_guards', 'fall_table', 'fall_mercy', 'fall_perrin'], last: ['fall_tell', 'fall_come', 'fall_stairs',
       'fall_hill', 'fall_coffin', 'fall_letters', 'fall_guest', 'fall_candles', 'fall_sorry', 'fall_wind', 'fall_feather'],
     takes: 'To the Gallery of Winds' },
+  { adventure: 'pitchpass', from: 'the carriers\' road', to: 'the tower, which answers the glass', until: ['the_chord'],
+    did: ['hob_note', 'cross_chord', 'unveil', 'await_tower'], reached: ['the_chord'], first: ['pitch_ask', 'pitch_hum',
+      'pitch_stair', 'pitch_keeper', 'pitch_tell', 'pitch_set', 'pitch_cross', 'pitch_lift', 'pitch_answer'] },
+  { adventure: 'sennow', from: 'the tarn road', to: 'the lamp riveted at the works, with its hood on', until: ['hooded_lamp'],
+    reached: ['hooded_lamp'], first: ['water_ask', 'water_two', 'water_come', 'water_swear', 'water_wait', 'water_out',
+      'water_lamp', 'water_hood'] },
+  // The one dark night of the year, to its dawn: the lamps drowned, and the lilies left to who may glean them.
+  { adventure: 'seventhdark', from: 'the fen road', to: 'the gleaning at dawn', until: ['drowned_gleaned'],
+    reached: ['drowned_gleaned'], first: ['dark_ask', 'dark_herald', 'dark_oil', 'dark_leave', 'dark_hooks', 'dark_nine'],
+    last: ['dark_sink', 'dark_in', 'dark_sit', 'dark_rise', 'dark_wait', 'dark_shore', 'dark_glean', 'dark_dawn'] },
   // Its ending is told at six in the evening, some hours after the last of them is spoken to.
   { adventure: 'stillhours', from: 'the forest road', to: 'Edda Wendle, who offers the first door\'s step',
     until: ['edda_shore'], did: ['edda_go', 'haber_fund'], waits: '=+27', reached: ['both'],
@@ -108,8 +121,9 @@ describe('a company led by the page alone', () => {
     it(`is carried through ${c.adventure} from ${c.from} to ${c.to}`, async () => {
       const [act, then] = c.until, on = await (await AdventureLed.start(c.adventure)).until(act!);
       if (then) { await (await on.choose(c.answers!)).until(then); }
-      expect([on.aims.slice(0, c.first.length), on.aims.slice(-c.last.length)]).toEqual([c.first, c.last]);
-      expect([...on.did, ...on.aims]).toEqual(expect.arrayContaining([...c.did ?? [], c.until.at(-1)!]));
+      const last = c.last ?? c.first;
+      expect([on.aims.slice(0, c.first.length), on.aims.slice(-last.length)]).toEqual([c.first, last]);
+      expect([...on.did, ...on.aims, ...on.reached]).toEqual(expect.arrayContaining([...c.did ?? [], c.until.at(-1)!]));
       if (c.waits) { await on.journey.play(c.waits); }
       expect(on.reached).toEqual(c.reached);
       expect(on.aimless).toBeLessThanOrEqual(c.pauses ?? 1);

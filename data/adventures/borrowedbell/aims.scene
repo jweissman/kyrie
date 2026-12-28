@@ -1,0 +1,18 @@
+---
+id: borrowedbell
+title: The Borrowed Bell
+---
+// The bell is heard from the road, and Mara Venn says what it is: a piece of it is in the market's threshold, and she
+// will not carry it off until the town has something to put in its place. Whoever leaves the market with nothing has
+// put the aim down.
+
+## Glossary
+the bell is a riddle: been(party, road)
+Mara has told it: heardOf(party, loan) and knows(party, loan_terms)
+the market has its own promise: not state(bell_shard, set) and promiseRenewed(party) and maraChosen(party)
+Mara has the piece: state(bell_shard, carried)
+---
+## Aims
+bell_what: Find out what rings at Bell Landing. It sounds at sunset, and the belfry is empty.; when the bell is a riddle; until Mara has told it; toward square
+bell_home: Give Bell Landing a promise of its own. Mara Venn will not carry the bell-piece home until the market has one.; when Mara has told it and not marketLeft(party); until the market has its own promise; toward mara
+bell_give: Give Mara Venn the bell-piece.; when Mara has told it and the market has its own promise and not marketLeft(party); until Mara has the piece; toward square
