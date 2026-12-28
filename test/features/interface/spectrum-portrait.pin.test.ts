@@ -44,6 +44,14 @@ describe('Interface › The Spectrum\'s likenesses', () => {
       }
     }
   });
+  it('ends a likeness where the box of words begins, at a desk, and at the screen\'s side on a phone', () => {
+    const [desk, phone] = Sitting.sizes.map(size =>
+      Sitting.landed({ width: 600, height: 760 }, size, { across: 0.5, down: 0.25 }));
+    // It reaches past there, and had shown over the box's top and under its foot.
+    expect(desk!.drawn.dx + desk!.drawn.dw).toBeGreaterThan(desk!.drawn.until!);
+    expect(desk!.drawn.until).toBeCloseTo(ZxGrids.place(desk!.grid, true, desk!.grid.rows).left * 8, 6);
+    expect(phone!.drawn.until).toBeCloseTo(phone!.grid.cols * 8, 6);
+  });
   it('holds the face as near as the painting reaches where it sits at an edge, every clear cell still covered', () => {
     for (const size of Sitting.sizes) {
       const at = Sitting.landed({ width: 512, height: 512 }, size, { across: 0.95, down: 0.05 });

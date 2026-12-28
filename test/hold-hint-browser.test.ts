@@ -5,6 +5,7 @@ import { join } from 'path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // "Hold" said on one row at a time (the owner, 18 November, OR-87), then on none (OR-169, OR-185: no long presses),
 // and now said by the engine of every consequential choice of creation (OR-1975; the owner, 28 November: "a single
@@ -40,13 +41,23 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a held row, by the mouse and the ke
     await tap(page, 0);
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'presenting',
       null, { timeout: 4000 });
-    // The next step is held: a short click reads a row and stays, its page opened.
+    // The sign one is born under is read in the sky, and a standing by its trouble: the first step whose rows have a
+    // note of their own is the calling, a hero's.
+    for (const row of ['sign_ship', 'hero']) {
+      const from = await at(page);
+      await MonoDriver.enter(page, `[data-option="${row}"]`);
+      await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, from,
+        { timeout: 5000 });
+    }
+    // It is held: a short click reads a row and stays, the note under the wheel turned to it (CallingNote).
     const held = await at(page);
     await page.waitForTimeout(400);
-    await tap(page, 0);
-    await page.waitForSelector('.creation-book', { timeout: 4000 });
-    expect(await at(page)).toBe(held);
     const row = '.composed-rows [data-option]:not([data-option="more"]) >> nth=1';
+    const clicked = await page.locator('.composed-rows [data-option]').nth(2).getAttribute('data-option');
+    await tap(page, 2);
+    await page.waitForSelector(`.calling-note[data-note="${clicked}"]`, { timeout: 4000 });
+    expect(await at(page)).toBe(held);
+    // Another row, by the keys: one read already would be taken at its next press (ReadTwice).
     await page.locator(row).focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(400);

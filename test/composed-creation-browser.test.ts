@@ -84,10 +84,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('creation, composed', () => {
   // The first spells given, and changed from the life made (DR-383, OR-10937): an elf evoker passes no page of spells;
   // setting out shows the three and the row that opens the choice, whole in view on a laptop and on a phone; one of
   // them pressed asks what in its place, four rows at most, one held is learnt, and the life made shows it.
-  it.each([[1366, 650], [390, 844]] as const)('at %ix%i: an elf mage sets out with three spells, and changes one', async (w, h) => {
+  it.each([[1366, 650], [390, 844]] as const)('at %ix%i: a mage sets out with three spells, and changes one', async (w, h) => {
     const { page, errors } = await MonoBrowser.page(browser, { width: w, height: h }, { site, query: '?world=kite' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await Shape.take(page, 'you', 'elf');
     await Shape.take(page, 'calling', 'mage');
     await Shape.take(page, 'specialty', 'evoker');
     const passed: string[] = [];

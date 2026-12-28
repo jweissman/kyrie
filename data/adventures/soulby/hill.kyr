@@ -11,6 +11,8 @@ Module soulby "The Hill Goes Home" {
   // the way is tied there in the same breath. Sat down on the village, it has the church on its flank.
   Relation standsBy(thing, place) exclusive.
   Initially Assert standsBy(hill, pasture).
+  // Where somebody an aim is toward is to be found, told with what sends the company to them.
+  Initially Assert tellsWhere(pipe_known, posy, flank). Initially Assert tellsWhere(pace_known, reeve, orchard).
   Rule slope_moves when standsBy(hill, ?p) and connects(slope, ?q, flank) and not standsBy(hill, ?q) {
     Retract connects(slope, ?q, flank). Retract connects(slope, flank, ?q).
     Assert connects(slope, ?p, flank). Assert connects(slope, flank, ?p).

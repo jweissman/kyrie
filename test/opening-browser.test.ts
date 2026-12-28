@@ -264,12 +264,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
     // making stands is the engine's).
     await MonoDriver.enter(page, '[data-option="sign_ship"]');
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'sign');
-    // The life chosen so far gathers in the corner as its emblems; the likeness only once the name is asked.
-    expect(await page.locator('.signature svg').count()).toBeGreaterThan(0);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') === 'sign');
     expect(await page.getAttribute('[data-option="sign_ship"]', 'aria-current')).toBe('true');
     expect(await page.locator('.creation img').count()).toBe(0);
+    // The life chosen so far gathers in the corner as its emblems, a hero's calling the first of them.
+    for (const row of ['sign_ship', 'hero', 'warrior']) {
+      const from = await at();
+      await MonoDriver.enter(page, `[data-option="${row}"]`);
+      await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, from);
+    }
+    expect(await page.locator('.signature svg').count()).toBeGreaterThan(0);
     expect(errors).toEqual([]);
     await page.close();
   }, 240000);

@@ -43,10 +43,13 @@
   background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--ground) calc(25% - 1px) 25%); }
 /* Whose turn it is: a bar of the page's ink down the card's far edge. */
 .fight .fighter.acting { box-shadow: inset -3px 0 0 var(--ivory); }
-/* Down: the name struck through and the words dimmed, the likeness grey; never the card made see-through (OR-115). */
-.fight .fighter.down :is(.n, .hurt) { color: var(--dim); }
+/* Down: the name struck through and dimmed, the likeness grey and darker, and the word itself in the page's ink: on a
+   phone it lies over the likeness, and dimmed there it could not be read (OR-12671); never the card made see-through
+   (OR-115). */
+.fight .fighter.down .n { color: var(--dim); }
+.fight .fighter.down .hurt { color: var(--ivory); }
 .fight .fighter.down .n b { text-decoration: line-through; text-decoration-color: var(--dim); }
-.fight .fighter.down .face { filter: grayscale(1); }
+.fight .fighter.down .face { filter: grayscale(1) brightness(.6); }
 
 /* What they are under (FightWorn, OR-11335): a glyph each on a small disc, over the line of their hurt; one that hurts
    them the page's ink with the glyph cut dark in it, one that helps the dark with an edge of ink. How many of their

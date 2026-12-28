@@ -6,12 +6,13 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { MonoDriver } from './support/mono-driver';
 
 // A finger on a row (the owner, 17 November, then 23 November, OR-185: no long presses; then 28 November, OR-1975:
 // "they should be long touch, if only so that a single touch to inspect isn't conflated with long-press to commit"):
 // where the engine says a choice is held (a consequential step of creation, data-press), a fill crosses the row while
-// the finger is down and no ring is drawn round it; lifted early, the row is read (the people's page opened) and
-// nothing is taken; held past its time, it is taken and the page goes on. A row the engine does not hold (how one
+// the finger is down and no ring is drawn round it; lifted early, the row is read (the note under the wheel is its)
+// and nothing is taken; held past its time, it is taken and the page goes on. A row the engine does not hold (how one
 // presents) is taken as the finger lifts, as any tap is. And a row's mark is one height in every state, at rest, under
 // the hand and pressed.
 class Fill {
@@ -20,7 +21,7 @@ class Fill {
     const row = document.querySelector<HTMLElement>(sel)!, s = getComputedStyle(row);
     return { ring: document.querySelectorAll('.ix-reticle').length, image: s.backgroundImage,
       holding: row.hasAttribute('data-holding'), page: document.querySelector('.creation')?.getAttribute('data-page'),
-      book: !!document.querySelector('.creation-book') };
+      note: document.querySelector('.calling-note')?.getAttribute('data-note') === row.getAttribute('data-option') };
   };
   static async down(page: Page, sel: string) {
     const b = (await page.locator(sel).first().boundingBox())!;
@@ -61,7 +62,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForFunction(() => document.querySelector('.creation')?.getAttribute('data-page') !== 'presenting',
       null, { timeout: 4000 });
-    // A row of the next step (held): down a moment, it fills; lifted, its page is open and it stays.
+    // On past the sign and the standing, whose rows have no pages of their own, to the calling, a hero's.
+    for (const row of ['sign_ship', 'hero']) {
+      const from = await page.getAttribute('.creation', 'data-page');
+      await MonoDriver.enter(page, `[data-option="${row}"]`);
+      await page.waitForFunction(p => document.querySelector('.creation')?.getAttribute('data-page') !== p, from,
+        { timeout: 5000 });
+    }
+    // A row of it (held): down a moment, it fills; lifted, the note is its own and it stays.
     const held = await page.getAttribute('.creation', 'data-page');
     await page.waitForSelector(sel); await page.waitForTimeout(600);
     expect(await page.getAttribute(sel, 'data-press')).toBe('hold');
@@ -72,7 +80,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a finger on a row', () => {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await page.waitForTimeout(700);
     const read = await page.evaluate(Fill.look, sel);
-    expect([read.holding, read.page, read.book]).toEqual([false, held, true]);
+    expect([read.holding, read.page, read.note]).toEqual([false, held, true]);
     // Held past its time, the row it opened is taken: the page goes on.
     cdp = await Fill.down(page, sel);
     await page.waitForTimeout(900);

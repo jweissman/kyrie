@@ -144,6 +144,7 @@ DORRIT. The girl said, that one is not for singing. It is for letting go. And my
 > [id dorrit_pipe] [once] [when knows(party, hill_waits)] Ask Dorrit how Orla hummed it
 DORRIT. She did not hum it. She played it. On a pipe, a shepherd's pipe, elder wood. The old men said it was buried with her.
 DORRIT. And now they have moved her and left the pipe, I do not doubt. Men dig for bones. Nobody thinks of anything else a woman had.
+DORRIT. Ask Posy Ketterick for the rest of it. She is nine, and the last of them, and she is up on the Law with a blanket, whatever the hour.
 (learn pipe_known)
 > [id seat_reflection] [once] [when over()] Ask Dorrit about the letter from Dun Rì
 DORRIT. They want the oldest woman in every dale for the seating, to say how it was done last time. The Ash wrote as well. The Ash says I need not trouble myself with the stairs.
@@ -227,7 +228,7 @@ PERRIN. I am ashamed of how happy I am. Do you understand that it has never happ
 > [id yeldham_pace] [once] [when state(hill, walking)] Ask Perrin how fast it is going
 PERRIN. Seventeen yards an hour, with a variation; it is slowest in the afternoons, as I would be. It started at the Bed three weeks ago, by inches. It has got into its stride.
 *He draws a line on the book, and the line goes to the churchyard and does not go further.*
-PERRIN. The night the Fair opens, an hour after dark. I have done it six times. I would like to be wrong.
+PERRIN. The night the Fair opens, an hour after dark; I have done it six times. I would like to be wrong. The reeve is in the orchard, and nobody has told her the hour.
 *He does it a seventh time, with you to hold the rod.*
 (2 hours) (learn pace_known)
 > [id yeldham_track] [once] [when knows(party, hill_follows) and atLarge()] Ask Perrin where it is going

@@ -22,7 +22,8 @@ export interface ZxTiming { src: string; ms: number; filter: number }
 export interface ZxSitter { across: number; down: number; x: number; y: number; clear: [number, number, number, number] }
 // Where a painting is drawn on its screen (its left, top, width and height, in the screen's pixels: a place's covering
 // it, a likeness's its clear cells), and where a likeness's face came to stand (fractions of the screen).
-export interface ZxDrawn { dx: number; dy: number; dw: number; dh: number; face?: [number, number] }
+// until: how far across a likeness is drawn, where a box of words stands beside it.
+export interface ZxDrawn { dx: number; dy: number; dw: number; dh: number; face?: [number, number]; until?: number }
 // What is kept of a painting: its screen in black and white, or where its pixels could not be read, the painting drawn
 // in black and white without them (ZxUnread).
 // face: where a likeness's face came to stand on the screen (fractions of its width and height), for automation.
@@ -96,7 +97,9 @@ export class ZxPainting {
   // Where a painting is drawn on the screen (ZxDrawn). A place's painting covers the screen, about its middle across
   // and its focus down. A likeness covers the cells its boxes leave (sitter.clear), enlarged as far as it needs (no
   // more than zoom) for its face to stand in their middle, and never short of their edges; past them it reaches as far
-  // as it reaches, the rest of the screen the Spectrum's black (under the box, or beside it over the box's top).
+  // as it reaches down, the rest of the screen the Spectrum's black. Across it ends where the box of words begins, at a
+  // desk (on a phone its cells are the screen's whole width): past there it had shown as a strip over the box's top and
+  // another under its foot (OR-12670).
   static crop(img: { width: number; height: number }, screen: { width: number; height: number; focus: number;
     sitter?: ZxSitter }): ZxDrawn {
     const { width, height, sitter } = screen;
@@ -112,7 +115,7 @@ export class ZxPainting {
     const k = Math.min(cover * ZxPainting.zoom, Math.max(cover, need)), w = img.width * k, h = img.height * k;
     // Short of the zoom's reach, the painting kept over every clear cell: its face as near the middle as that allows.
     const dx = Math.min(cl, Math.max(cl + cw - w, X - a * w)), dy = Math.min(ct, Math.max(ct + ch - h, Y - d * h));
-    return { dx, dy, dw: w, dh: h, face: [(dx + a * w) / width, (dy + d * h) / height] };
+    return { dx, dy, dw: w, dh: h, face: [(dx + a * w) / width, (dy + d * h) / height], until: cl + cw };
   }
   // A screen as an image to put on the canvas.
   static image(screen: ZxScreen): ImageData {
@@ -191,6 +194,7 @@ export class ZxPainting {
     ctx.clearRect(0, 0, width, height);
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, drawn.dx, drawn.dy, drawn.dw, drawn.dh);
+    if (drawn.until !== undefined) { ctx.clearRect(drawn.until, 0, width - drawn.until, height); }
     // A page opened from a file reads no painting's pixels (the browser counts every file another origin, OR-2417):
     // the painting drawn in black and white by what a canvas does unread (ZxUnread), at the screen's size.
     const held = drawn.face ? { face: drawn.face } : {};

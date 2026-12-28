@@ -439,12 +439,13 @@ export class MonoDriver {
     // One of the fight's own moves, asked for at its threshold: engaged first, as a player must (OR-10899).
     if (index >= 0 && state.combat && !await this.page.locator(
       `.fight.threshold [data-choice="${state.choices[index]!.id.replace(/["\\]/g, '\\$&')}"]`).count()) { await this.engage(); }
-    // What is bought or had for coin is in the trading, opened from the conversation as a player opens it (Trade is
-    // among what can be said, a page at a time).
-    // Each page read as it is turned to (the talk's pages: Something else…).
-    for (let p = 0; p < 12 && index < 0 && !await this.page.locator('[data-action="trade"]').count()
-      && await this.page.locator('[data-action="more-talk"]').count(); p++) {
-      await this.click('[data-action="more-talk"]'); await this.settle();
+    // Each page of a talk read as it is turned to (Something else…), till the first comes round again. What is bought
+    // or had for coin is in the trading, opened after them as a player opens it: a keeper's Trade stands on the talk's
+    // first page (OR-12758), and what is asked of them had been looked for among the wares.
+    for (const read = new Set<string>(); index < 0 && await this.page.locator('[data-action="more-talk"]').count();) {
+      const page = state.choices.map(c => c.id).join('|');
+      if (read.has(page)) { break; }
+      read.add(page); await this.click('[data-action="more-talk"]'); await this.settle();
       state = await this.inspect(); index = state.choices.findIndex(test);
     }
     if (index < 0 && (await this.page.locator('[data-action="trade"]').count()) > 0) {
