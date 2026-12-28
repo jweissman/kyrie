@@ -33,7 +33,7 @@ export class RowDepths {
       const title = led && titles.get(led);
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
       const said = title && g ? FourAsks.called(g, frame.screen, r, menu.scene) : undefined;
-      const depth = RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said));
+      const depth = this.told(RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said)), r);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });
@@ -64,7 +64,12 @@ export class RowDepths {
     return { ...talk, rows, depths: this.each(rows, talk.marks) };
   }
   private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
-    return RowsApart.told(Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)])),
-      rows);
+    return RowsApart.told(Object.fromEntries(rows
+      .map(r => [r.id, this.told(RowDepth.of(r.label, marks[r.id], undefined, r), r)])), rows);
+  }
+  // Whatever coin changes hands for says on a second look the words it is told of by: of one sale of several things,
+  // each and the coin it brings, so that none is sold unseen (OR-13283).
+  private static told(depth: Depth, r: Choice): Depth {
+    return r.about && r.priced ? { ...depth, says: r.about, more: depth.more ?? 'beside' } : depth;
   }
 }

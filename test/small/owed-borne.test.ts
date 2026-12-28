@@ -38,8 +38,8 @@ describe('a payoff inside a talk is borne outside it', () => {
     for (const who of owed) {
       expect(glance.likenesses?.[who]?.aspects).toContain('payoff');
       expect(glance.lenses.people.promoted.find(a => a.subject === who)?.aspects).toContain('payoff');
-      // And it is for the act that pays: the page finds it inside.
-      expect(glance.acts.find(a => a.subject === who)?.inside?.map(i => i.command)).toContain('t__carter_thanks');
+      // And its row is the act that pays, done at one press (it had been his talk, the act inside: OR-12946).
+      expect(glance.acts.find(a => a.subject === who)?.command).toBe('t__carter_thanks');
       // And spoken to, they take it as that, not as a stranger with a question (cold play 3, CL-22: Leif grinning
       // "before you have said anything at all" after the solemn reckoning he had paid for).
       const context = VoiceContext.of(t.campaign, { kind: 'address', actor: who }, new Set());
