@@ -281,10 +281,13 @@ export class Undertakings {
   // its going, where that is the errand's or the player chose the one gone; an aim heard of is never followed for them.
   // The story an aim is part of: the installation it was written in.
   static story(id: string): string { return id.replace(/__.*$/, ''); }
-  // Whether one aim is the next part of another: their ids alike but for the last word (…_rats_job_aim, …_job_run).
+  // Whether one aim is the next part of another: of one story, their names alike but for the last word (…_rats_job_aim,
+  // …_job_run). The installation an id stands in is no word of its name: counted as one, it had made any two aims of a
+  // single word alike (Tethys's clamped and report, OR-12937).
   static part(id: string, of: string): boolean {
-    const a = id.split('_'), b = of.split('_');
-    return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
+    const [a, b] = [id, of].map(x => x.replace(/^.*?__/, '').split('_')) as [string[], string[]];
+    return this.story(id) === this.story(of) && a.length === b.length && a.length > 1
+      && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
   }
   // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
   // heard of.

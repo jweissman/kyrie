@@ -48,6 +48,14 @@ describe('an aim that ended, asked why', () => {
     expect(told).toContain('followed: harbourmaster, as it has the same end (until)');
     expect(told).toContain('chosen by a name: no');
   });
+  // The installation had been counted among a name's words, so that any two of one word were alike (Tethys's clamped
+  // and report): the unrelated one, the only one so, would have been followed.
+  it('takes two aims of one word each for no part of one another', async () => {
+    const kyr = favour('clamped', 'her_ship', { until: 'asked(party)' }).replace('ship_bell', 'report');
+    const { told, followed } = await why(kyr, 'clamped', ask);
+    expect(followed).toBeUndefined();
+    expect(told).toContain('report: arose with its going; nothing ties it to this one');
+  });
   it('says what ends it, and that it has not, where the steps played did not end it', async () => {
     const { told, followed } = await why(favour('ask_her', 'harbourmaster', { until: 'asked(party)' }), 'ask_her');
     expect([followed, told.at(-1)]).toEqual(['t__ask_her', 'ended: not in the steps played; it is held now']);
