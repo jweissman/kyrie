@@ -105,7 +105,8 @@ describe('World › Gold past the snare', () => {
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'nuvabefu', origin: 'map', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    for (const c of ['follow:origin__marked', 'travel:region__s1_crypt', 'light_item(region__party_1__torch)',
+    for (const c of ['follow:origin__marked', 'travel:region__s1_green', 'travel:region__s1_crypt',
+      'light_item(region__party_1__torch)',
       // The map's cross is in the founder's vault under the church, whose far wall opens on the stair's foot.
       'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'attack(region__s1_crypt_foe)',
       'go(region__s1_crypt_slab,region__s1_crypt_vault)', 'search(region__s1_crypt_vault)',
@@ -114,12 +115,13 @@ describe('World › Gold past the snare', () => {
       // none followed the four had led the talk for the asking. "Talk to someone" asks him nothing (OR-12958): he is
       // asked in his talk, in gold, whether he would come.
       'talk_to(region__s1_ud_waiting)', 'region__s1_ud_waiting_ask', 'recruit(region__s1_ud_waiting)', 'focus:place',
-      'light_item(region__party_1__torch)', 'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
+      'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
       'go(region__s1_ud_porch_mouth__s1_ud_porch_doors,region__s1_ud_porch_doors)',
       'go(region__s1_ud_porch_doors__s1_ud_porch_gallery,region__s1_ud_porch_gallery)',
       'go(region__s1_ud_porch_gallery__s1_ud_porch_stair_head,region__s1_ud_porch_stair_head)',
       // Whoever holds the level's way down, the door-spider here (OR-11176): put down before its door is worked free.
-      'attack(region__s1_ud_porch_stair_head_dwellers)',
+      // Her torch, lit in the crypt, is burnt out by then: his.
+      'attack(region__s1_ud_porch_stair_head_dwellers)', 'light_item(region__s1_ud_waiting_person__torch)',
       'change_thing(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot_wheel_free)',
       'go(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot,region__s1_ud_choir_stair_foot)']) {
       f = await Walked.fought(host, c);
