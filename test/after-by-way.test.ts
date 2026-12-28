@@ -15,10 +15,11 @@ describe('what comes down of a country seen through', () => {
   const region = { name: 'Thorn', settlements: [{ id: 's1', name: 'Thorn' }] } as unknown as Region;
   it('is told by the way the country marks, and else by its one word', () => {
     const standing = spyOn(SettlementWriter, 'standing').mockReturnValue('s1_taproom');
+    const lives = spyOn(SettlementWriter, 'livesBy').mockReturnValue('lodges');
     // Read as the Kyr its values stand for (ModuleSource: the keepers' topics are declared as values, AX-04).
     const lines = ModuleSource.text(RegionBorders.rumour({ room: 'gate_larum', way: 'the road west', seat: 0 }, beyond,
       region)).join('\n');
-    standing.mockRestore();
+    standing.mockRestore(); lives.mockRestore();
     expect(lines).toContain('Entity gate_larum_beyond_loud: fact');
     const quiet = new RegExp('Topic gate_larum_beyond_back_s1 with .* when stale\\(gate_larum_beyond\\)'
       + ' and not stale\\(gate_larum_beyond_loud\\) once only \\{\n\\s+Says "They say it is quiet\\. ');

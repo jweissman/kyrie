@@ -5,6 +5,9 @@ import { RegionBorders } from '../../src/world/region-borders';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { SettlementWriter } from '../../src/world/settlement-writer';
 import type { Region } from '../../src/world/region-writer';
+import { WorldDrawings } from '../../src/world/world-drawings';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { Countries } from '../../src/world/countries';
 import { RegionIds } from '../../src/region-ids';
 import { Pursuit } from '../../src/session/pursuit';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -12,7 +15,7 @@ import { Undertakings } from '../../src/presentation/undertakings';
 // A story seen through is told of in the town its company lives in, and is an aim there (DR-508, OR-13244). Every town
 // of a country had its "Tell … you have been to …" but the one a life begins in, so that no life was led by the page
 // to say at home where it had been.
-const after = { talk: 'Quiet still.', told: "{keeper} hears you out. 'And it was a bear,' {keeper} says.",
+const after = { talk: 'Quiet still.', told: "{keeper} leans on {bar}. 'And it was a bear,' {keeper} says.",
   by: { struck: { told: "'Seven years,' {keeper} says." } } };
 const quarn = { name: 'the Quarn Edge', terrain: 'mountain', rumour: 'It is quiet.', heard: 'It is quiet.', after };
 // What the folk of a country of two towns are written to say of it, the first of them home.
@@ -20,6 +23,8 @@ const said = (home: object) => {
   const settlements = [{ id: 'home', name: 'Thorn', ...home }, { id: 'far', name: 'Larch', innkeeper: 'Wat', merchant: 'Sib' }];
   const region = { name: 'Thorn', settlements } as unknown as Region;
   const spies = [spyOn(ReferenceSettlement, 'of').mockReturnValue(region.settlements[0]),
+    spyOn(SettlementWriter, 'livesBy').mockImplementation((_, s, role) =>
+      role === 'merchant' ? 'buys' : s.id === 'home' ? 'heals' : 'lodges'),
     spyOn(SettlementWriter, 'standing').mockImplementation((_, s, role) => `${s.id}_${role === 'merchant' ? 'gate' : 'taproom'}`)];
   const lines = ModuleSource.text(RegionBorders.rumour({ room: 'gate_quarn', way: 'the road to Quarn', seat: 1 }, quarn,
     region));
@@ -71,6 +76,26 @@ describe('a story told of at home', () => {
     expect(['region__gate_quarn_beyond_back_home_aim', 'region__gate_quarn_lead_aim', 'pquarn__bear']
       .map(a => RegionIds.tellingOf(a))).toEqual(['pquarn', undefined, undefined]);
   });
+  // Seventeen lines of what is told at home leaned on a bar, whoever heard them: a healer has none, nor a trader.
+  it('is heard at a bar where there is an inn, and across whatever else stands there where there is none', async () => {
+    const at = (lines: string, topic: string) => new RegExp(
+      `Topic ${topic} [^\\n]*\\n\\s+Says "\\{\\w+\\} leans on ([^.]+)\\.`)
+      .exec(lines)?.[1];
+    const healer = said({ innkeeper: 'Finnan', merchant: 'Levan' }), trader = said({ innkeeper: '', merchant: 'Hild' });
+    expect([at(healer, 'gate_quarn_beyond_back_home'), at(trader, 'gate_quarn_beyond_back_home'),
+      at(healer, 'gate_quarn_beyond_back_far')]).toEqual(['the dresser', 'the counter', 'the bar']);
+    const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared), home = ReferenceSettlement.of(region)!;
+    expect(SettlementWriter.livesBy(region, home, 'innkeeper')).toBe('heals');
+    expect(SettlementWriter.livesBy(region, home, 'merchant')).toBe('buys');
+    for (const s of ReferenceSettlement.others(region)) {
+      const inn = SettlementWriter.rooms(region, s).taproom;
+      expect(SettlementWriter.livesBy(region, s, 'innkeeper')).toBe(inn ? 'lodges' : 'hosts');
+    }
+    const told = Countries.list.flatMap(c => [c.rumour, c.after?.told,
+      ...Object.values(c.after?.by ?? {}).map(b => b.told)]
+      .filter(t => /\bthe (bar|taproom|counter)\b/.test(t ?? '')).map(() => c.id));
+    expect(told).toEqual([]);
+  }, 30000);
   it('is followed once the story has nothing more to do, and what was set aside for it after that', async () => {
     const t = await Tiny.start(world(said({ innkeeper: '', merchant: 'Hild' })), { horizon: ['services'] }), c = t.campaign;
     const followed = () => Undertakings.followed(c)?.id;
