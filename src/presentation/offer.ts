@@ -245,7 +245,7 @@ export class Offers {
   // its action, so that nothing the company can do is out of reach (and the terminal, which draws no likeness, can
   // offer talk among the four).
   private static besides(cands: Candidate[], campaign?: CampaignView,
-    screen?: Pick<Screen, 'warned' | 'exits' | 'people'>): Candidate[] {
+    screen?: Pick<Screen, 'warned' | 'exits' | 'people' | 'party'>): Candidate[] {
     if (!campaign) { return []; }
     const warned = screen?.warned;
     const had = new Set(cands.flatMap(c => [c.choice, c.command, ...Object.values(c.leaves ?? {})]));
