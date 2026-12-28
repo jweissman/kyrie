@@ -6,6 +6,7 @@ import { AimAside } from './aim-aside';
 import type { Bar } from './led-again';
 import { WaysOfAim } from './ways-of-aim';
 import type { AimCase } from './aim-case';
+import { AimClears } from './aim-clears';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
@@ -131,7 +132,9 @@ export class AimLed {
   // within is known to hold it).
   private static inward(c: AimCase): Said {
     const { unlit } = c, said = c.stand.deeper, next = c.lead.next[0], to = new Map(c.exits);
-    const into = c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
+    // Back through a room been to where that is the lead's step, whatever is beside this one (SiteRest).
+    const back = !!next && CompanyRecall.of(c.campaign).been(next);
+    const into = back ? [] : c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
       && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x) && !this.outward(c, c.to(x), next))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
     const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
@@ -170,7 +173,8 @@ export class AimLed {
     const { campaign, here } = c, site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here);
     const been = CompanyRecall.of(campaign).been.bind(CompanyRecall.of(campaign));
     const why = site && been(c.to(way) ?? '') ? this.abed(c, SiteRest.way({ campaign }, here, site)?.filter(been) ?? [])
-      ?? SiteRest.turned({ campaign }, here, site) : undefined;
+      ?? (c.lead.clears ? AimClears.said(campaign, here, c.lead.clears) : SiteRest.turned({ campaign }, here, site))
+      : undefined;
     if (typeof why === 'object') { return why; }
     return why ? AimAnswer.needed(AimAnswer.gold(AimAnswer.plain(c.acts), way, why, this.walk(c, way))) : undefined;
   }

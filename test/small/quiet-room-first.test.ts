@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// The order the rooms of a site are gone to by a company that knows of none what its aim waits on (SiteRest, OR-13052).
+// On pufopude the gold went by the pipe gallery, a lair, before the wardens' hall, as near and quiet, and turned back
+// for the hall from the far side of the lair; and from the foot of a stair it went for the room beside, by twenty
+// minutes of pipe, before the hall two rooms off, and came back past the foot for it (impatient-presser-v3-9, P41 to
+// P56: twenty-four pages up and down one stair).
+const site = (more: string, at = 'colonnade') => `
+  Place works "the old cisterns" is site.
+  Place colonnade "the colonnade" is room within works indoors.
+  Place gallery "the pipe gallery" is room within works indoors.
+  Place hall "the wardens' hall" is room within works indoors.
+  Passage lead "the lead pipes" is path between colonnade and gallery taking 2 minutes.
+  Passage arch "the arch" is path between colonnade and hall taking 3 minutes.
+  ${more}
+  Company party "You" of 2 at ${at}.
+  Relation brought(group).
+  Objective glass when not brought(party) toward works "Bring the reading-glass up out of {works}.".
+  Goal false.`;
+const golds = (t: Tiny) => t.gold.map(a => a.label);
+const start = async (kyr: string) => (await Tiny.start(kyr, { horizon: ['needs', 'inhabitants', 'conflict'],
+  party: ['Wenna', 'Thea'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) }))
+  .follow('glass');
+
+describe('the rooms of a site still to be seen', () => {
+  it('are led to by the quiet ones first, before one past a fight the company should win', async () => {
+    const t = await start(site('Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. '
+      + 'Temperament territorial. Lair gallery. }'));
+    expect(golds(t)).toEqual(['To the wardens\' hall']);
+    await t.play('To the wardens\' hall');
+    expect(golds(t)).toEqual(['To the colonnade']);
+    await t.play('To the colonnade');
+    expect(golds(t)).toEqual(['To the pipe gallery']);
+  });
+  it('are led to by the nearest first, before one beside this room by a longer way', async () => {
+    const t = await start(site(`Place foot "the foot of the stair" is room within works indoors.
+      Place conduit "the conduit" is room within works indoors.
+      Passage stair "the stair" is path between colonnade and foot taking 2 minutes.
+      Passage pipe "the pipe" is path between foot and conduit taking 25 minutes.`, 'foot'));
+    await t.play('To the colonnade', 'To the pipe gallery', 'To the colonnade', 'To the foot of the stair');
+    expect(golds(t)).toEqual(['To the colonnade']);
+    await t.play('To the colonnade', 'To the wardens\' hall', 'To the colonnade', 'To the foot of the stair');
+    expect(golds(t)).toEqual(['To the conduit']);
+  });
+});

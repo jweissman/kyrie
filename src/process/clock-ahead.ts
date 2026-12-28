@@ -20,12 +20,19 @@ export class ClockAhead {
   // How far ahead is read. What comes later than this is no day to wait for.
   private static readonly days = 14;
   private static readonly hour = 60 / FictionalTime.minutesPerTick;
-  private static readonly clock = ['watch', 'hour', 'day'];
+  static readonly clock: readonly string[] = ['watch', 'hour', 'day'];
   // The first watch from now at which one of these holds; none where none comes to within the days read. turned: the
   // parts of them that time is to turn, where the rest is so already.
   static first(source: ProcessSource, wants: readonly Predicate[], turned = wants, days = this.days):
     number | undefined {
     for (const { at, ahead } of this.hours(source, turned, days)) { if (wants.some(p => ahead.test(p))) { return at; } }
+    return undefined;
+  }
+  // The first watch of the next day at which all of these hold, the rules run on watch by watch: what a rule does once
+  // in a watch, however much is done in it (a level pumped dry), would go at a sixth of its pace by the hour
+  // (OR-13050).
+  static soon(source: ProcessSource, wants: readonly Predicate[]): number | undefined {
+    for (const { at, ahead } of this.hours(source, wants, 1, 1)) { if (wants.every(p => ahead.test(p))) { return at; } }
     return undefined;
   }
   // The first watch within the days from which this holds for a whole day on: what an evening takes and the morning
@@ -39,16 +46,17 @@ export class ClockAhead {
     }
     return undefined;
   }
-  // The world as time alone has it at each hour from now, for so many days; none where nothing asked is turned by time.
-  private static *hours(source: ProcessSource, turned: readonly Predicate[], days: number):
+  // The world as time alone has it at each hour from now (step: or each so many watches), for so many days; none where
+  // nothing asked is turned by time.
+  private static *hours(source: ProcessSource, turned: readonly Predicate[], days: number, step = this.hour):
     Generator<{ at: number; ahead: World }> {
     const { module, world } = source, { rules, clocked } = this.turning(source, turned);
     if (!clocked) { return; }
     const now = world.number(ModuleWriter.call('watch', 'clock')), night = this.night(world, now);
     const last = now + days * 24 * this.hour;
     let ahead = world;
-    for (let at = (Math.floor(now / this.hour) + 1) * this.hour; at <= last; at += this.hour) {
-      ahead = this.passed(ahead.apply(this.set(module, at, night)), rules);
+    for (let at = (Math.floor(now / step) + 1) * step; at <= last; at += step) {
+      ahead = this.passed(ahead.apply(this.set(module, at, night)), rules, step);
       yield { at, ahead };
     }
   }
@@ -87,9 +95,9 @@ export class ClockAhead {
   // Whether time turns anything a condition asks.
   static turns(at: ProcessSource, p: Predicate): boolean { return this.turning(at, [p]).clocked; }
   // An hour's rules, asked again while they write, as the hour's watches ask them.
-  private static passed(world: World, rules: readonly WorldRule[]): World {
+  private static passed(world: World, rules: readonly WorldRule[], watches: number): World {
     let next = world;
-    for (let watch = 0, was; watch < this.hour && was !== next; watch++) {
+    for (let watch = 0, was; watch < watches && was !== next; watch++) {
       was = next;
       for (const r of rules) { if (next.test(r.when)) { next = next.apply(r.effects); } }
     }
