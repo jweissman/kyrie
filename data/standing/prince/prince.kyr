@@ -10,15 +10,15 @@ Module standing "A prince" {
   Relation named(group).
   Rule name_known when not named(party) { Assert named(party). Set standingWith(storekeeper, party) to 2.
     Set standingWith(housekeeper, party) to 2. Set standingWith(shrinekeeper, party) to 2. }
-  Entity claim: fact "A claimant disputes your seat. By the tenth day you must do a deed below the ground under {home}, or the claim passes to them.".
+  Entity claim: fact "A claimant disputes your seat. Do a deed below {home} by the tenth day, or it is theirs.".
   Initially Assert established(claim). Initially Assert knows(party, claim).
   Relation decided(group). Relation proven(group).
-  Rule deed_won when stationOf(party, station_prince) and not proven(party) and wonAt(party, under) says "What you have put down under {home} is your deed: the claimant will hear of it before the tenth day." { Assert proven(party). }
-  Rule deed_done when stationOf(party, station_prince) and not proven(party) and been(party, deep) and not wonAt(party, under) says "You have come through the deep under {home}, and that is your deed: the claimant will hear of it before the tenth day." { Assert proven(party). }
-  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) until proven(party) toward deep by home "By the tenth day, do a deed below {home}: put down something that lairs there, or find the way through.".
+  Rule deed_won when stationOf(party, station_prince) and not proven(party) and wonAt(party, under) says "That is your deed below {home}. The claimant will hear of it." { Assert proven(party). }
+  Rule deed_done when stationOf(party, station_prince) and not proven(party) and been(party, deep) and not wonAt(party, under) says "You are through the deep below {home}, and that is your deed. The claimant will hear of it." { Assert proven(party). }
+  Objective succession when stationOf(party, station_prince) and not proven(party) and not decided(party) until proven(party) toward deep by home "By the tenth day, do a deed below {home}: put down a foe that lairs there, or find the way through.".
   Event claim_held when watch(clock) >= 1296 and stationOf(party, station_prince) and proven(party) and not decided(party) "A rider brings the claimant's answer: the claim is withdrawn. The seat is yours." then {
     Assert decided(party). }
-  Event claim_lost when watch(clock) >= 1296 and stationOf(party, station_prince) and not proven(party) and not decided(party) "A rider brings word: the seat has gone to the claimant. You keep your house's name, and no more." then {
+  Event claim_lost when watch(clock) >= 1296 and stationOf(party, station_prince) and not proven(party) and not decided(party) "The seat has gone to the claimant. You keep your house's name, and no more." then {
     Assert decided(party). Retract stationOf(party, station_prince). Assert stationOf(party, station_aristocrat). }
   Goal false.
 }

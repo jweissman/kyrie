@@ -113,12 +113,12 @@ describe('a prince\'s seat', () => {
     }
     return said;
   };
-  const met = (deed: string) => [`${deed} your deed: the claimant will hear of it before the tenth day.`, 'Your aim is met.'];
+  const met = (deed: string) => [`${deed}. The claimant will hear of it.`, 'Your aim is met.'];
   it('is not won by the first step onto the stair, and is by the way through', async () => {
-    expect(await below('go(t__hall,t__deep)')).toEqual([[], met('You have come through the deep under the town, and that is')]);
+    expect(await below('go(t__hall,t__deep)')).toEqual([[], met('You are through the deep below the town, and that is your deed')]);
   });
   it('is won by what is put down there', async () => {
     expect(await below('attack(t__rats)', seat.replace('Goal false.', rats)))
-      .toEqual([[], met('What you have put down under the town is')]);
+      .toEqual([[], met('That is your deed below the town')]);
   });
 });
