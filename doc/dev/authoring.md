@@ -160,9 +160,20 @@ tells of a hand at it: so say what was found in the state's words.
 Say whose a lock is, `Initially Assert keyholder(clerk, muniment_press).`: opened by force within their hearing, or picked
 under their eyes, it is answered by them, or by somebody who goes and tells them (`data/rules/roles.kyr`, OR-12574).
 Write no rule for it. With no keyholder it is nobody's, and nobody answers.
+How each answers is their disposition, which is read from the `Manner` and the `Calling` you give them and is never
+written (`leans` in `data/rules/people.kyr`, DR-504): proud or grim, stern; cheerful or jovial, easy; compassionate,
+timid; one who knows lore, locks or a stage, curious; anybody else, greedy. Ask it where a rule of yours should turn on
+it, `leans(clerk, lean_stern)`. A topic that has somebody agree to come along asks `not shuns(ros, actor)`.
 A fight seen is answered the same way (OR-12681). Say whom somebody answers to, `serves(doorward, castellan)`, and that a
 band lives off whoever comes by, `robs(chief)`, and write no rule for whoever was there. A company that was set upon
 (`assails`) is not held to have attacked.
+A thing that changes hands is written by moving who `keeps` it, both writes in the one rule, or by a shared act (`give`,
+`sell`). Each hand is then the world's to remember (DR-509): `handedOn(?had, ?took, book, ?h)`, and `heardOf(ffion, ?h)`
+of whoever was by. Never write either. Say what it was for beside the move, `Assert handedFor(book, reeve, short_count).`,
+a fact worded so that anybody could repeat it. Another story asks who has it, as far as somebody has heard, with
+`saidToHave(ffion, ?now, book)`. To have word come to somebody who was not by, say who of your own people passes it on
+(`passesTo(gwen, keeper)`) or hears whatever is said beside them (`overhears(gwen)`); they do it once they stand together.
+A `Give` out of a talk, of a thing nobody was said to keep, leaves no record.
 Someone hurt whom the company may tend says so, `Initially Assert suits(brother, treating).`, taken back once they are
 tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
 `capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).
