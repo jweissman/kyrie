@@ -6,6 +6,8 @@ import { SiteRest } from '../../src/presentation/site-rest';
 import { AimHurt } from '../../src/presentation/aim-hurt';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CreatureStore } from '../../src/creature-store';
+import type { Promoted } from '../../src/presentation/glance-types';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // The gold into somewhere not yet been at low health (OR-10194; the impatient presser's first cold run, P138: at five
 // of sixteen, the gold "down the winze" led into a hollow-stalker and a bear at once, nothing on the row). What lies
@@ -103,6 +105,13 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
     expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
+  // Read after 25 December's rule of under a quarter, a mage at one of four was led down again to what had felled her.
+  it('counts a friend at a quarter, or at their last hit point, as one blow from falling', () => {
+    const led = (hp: number, maxHp: number) => AimHurt.homeward('you', { party: [{ id: 'you', name: 'Ilse', hp: 9, maxHp: 9 },
+      { id: 'mage', name: 'Bex', hp, maxHp }] as unknown as Screen['party'] }, [{ choice: 'on', exit: 'on', why: 'unvisited' }] as unknown as Promoted[],
+    () => ({ choice: 'bed', label: 'To bed', exit: 'home', kind: 'way', whys: [], marks: [], order: 0 }))[0]!.choice;
+    expect([led(1, 4), led(1, 3), led(3, 12), led(2, 4), led(1, 1)]).toEqual(['bed', 'bed', 'bed', 'on', 'on']);
+  });
 });
 
 // What is left of a site past a fight the one who plays could fall in, and she not whole: a rest first, room by room

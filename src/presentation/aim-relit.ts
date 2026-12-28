@@ -1,5 +1,6 @@
 import { FictionalTime } from '../time';
 import { AimAnswer, type Aimed } from './aim-answer';
+import { AimBack } from './aim-back';
 import type { AimCase } from './aim-case';
 import { Kindling } from './kindling';
 import { PlayerFrame } from './player-frame';
@@ -13,14 +14,19 @@ type Campaign = AimCase['campaign'];
 // what takes longer than the light has: the next is lit first, the aim's step before its own, and said. On s4 the gold
 // went on to the ore bin by a candle in its last ten minutes, a torch and a candle in the pack; it went out as the
 // company came in, and what waits there fell on the three in the dark, and all of them died (OR-12836).
+// Never one whose lighting would begin a fight the page asks of: lit on the way back (AimBack), or not led to.
 export class AimRelit {
   static led<T extends Aimed>(campaign: Campaign, screen: Screen, at: T, cands: readonly Candidate[]): T {
     const flame = screen.expedition.flame, gold = at.acts.find(a => a.continues);
     if (!gold || !flame || !Kindling.failing(screen)) { return at; }
     const light = cands.find(c => c.kind === 'light' && !c.held);
     if (!light || light.choice === gold.choice || !this.outlasts(campaign, screen, gold)) { return at; }
-    const said = `The ${flame.kind === 'conjured' ? 'conjured light' : flame.kind} is in its last minutes: light the next before you go on.`;
-    return { ...at, ...AimAnswer.needed(AimAnswer.interim(at.acts, light, said)) };
+    const last = `The ${flame.kind === 'conjured' ? 'conjured light' : flame.kind} is in its last minutes`;
+    const back = light.marks.length ? AimBack.from(campaign, screen, cands) : undefined;
+    if (!back && AimAnswer.risky(light)) { return at; }
+    return { ...at, ...AimAnswer.needed(back
+      ? AimAnswer.interim(at.acts, back.way, `${last}, with ${back.by} at hand: go back, and light the next there.`)
+      : AimAnswer.interim(at.acts, light, `${last}: light the next before you go on.`)) };
   }
   // Whether the light would be out before what the gold asks is done: a way that comes out somewhere dark, or an act
   // here longer than it has left.

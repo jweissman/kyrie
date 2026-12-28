@@ -1067,3 +1067,26 @@ Feature: Aims and the gold thread
     Status: closed (28 Dec, meets-1229): FindsFirst puts a find that is nobody's, had by one act at no risk, before a
       way out of the place, never beside a danger, in the dark or with somebody down
     When: M22-beta, Game
+
+  @OR-13071 @P1 @defect
+  Scenario: What takes its time is done on the way back from a band that would fell the company, not beside it
+    Wanted: s0's mage, Thea down at the stair's foot, was led in gold to bind her wounds beside the forgotten wraiths,
+      "more than the company can take", and talirawe's to light a candle whose own row said that it meant the haulers'
+      fight; both died of it | OR-11772, main's run 52253267251
+    Spec: test/small/back-from-a-band.test.ts
+    In: one of the company down beside a band it could not beat
+    Test: is led back the way they came, and the wounds bound there
+    Test: is tended where they lie with nobody there, or one they would beat, or another such band behind them
+    Status: closed (28 Dec, meets-1229): AimBack leads the way back first, and says why. In the same life the mage now
+      has Thea carried to the shrine, hires another hand there, and is alive when it ends
+    When: M22-beta, Game
+
+  @OR-13072 @P2 @defect
+  Scenario: A friend with a quarter of their hit points left is one blow from falling, as one with less is
+    Wanted: A mage at one of four was led straight back down to what had felled her | OR-11772; OR-11106's rule was of
+      less than a quarter
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the gold at low health, the way on into somewhere not yet been
+    Test: counts a friend at a quarter, or at their last hit point, as one blow from falling
+    Status: closed (28 Dec, meets-1229): a quarter or less, or the last one
+    When: M22-beta, Game
