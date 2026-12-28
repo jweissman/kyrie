@@ -87,7 +87,7 @@ export class AimHurt {
   }
   // Whether the one who plays stands under half their hit points; else who of the company stands at a quarter or less,
   // or at their last one: a mage at one of four had been led straight down again (OR-13072).
-  private static low(actor: string | undefined, screen: Pick<Screen, 'party'>): true | string | undefined {
+  static low(actor: string | undefined, screen: Pick<Screen, 'party'>): true | string | undefined {
     const me = this.me(actor, screen);
     if (me && me.hp > 0 && me.hp * 2 < me.maxHp) { return true; }
     return screen.party.find(m => m !== me && m.hp > 0 && m.hp < m.maxHp
@@ -105,11 +105,11 @@ export class AimHurt {
   // whoever gives it before the way away from them, which had led out of the shrine to the shops and back. What else
   // is to be done here leads as before, and a way back from a danger, out of a site or to a bed is that way already.
   static readonly homing: readonly Promoted['why'][] = ['retreat', 'out', 'night'];
-  static homeward(actor: string | undefined, screen: Pick<Screen, 'party'>, acts: Promoted[],
-    bed: () => Candidate | undefined): Promoted[] {
+  // way: that way, or where to for whatever else there is to turn back for.
+  static homeward(acts: Promoted[], way: () => Candidate | undefined): Promoted[] {
     const first = acts[0], on = !!first && (!!first.exit || first.choice.startsWith('travel:'));
-    if (!on || this.homing.includes(first.why) || !this.low(actor, screen)) { return acts; }
-    const care = bed(), led = care && (care.exit || care.kind === 'travel' ? Promotion.wayOut(care)
+    if (!on || this.homing.includes(first.why)) { return acts; }
+    const care = way(), led = care && (care.exit || care.kind === 'travel' ? Promotion.wayOut(care)
       : acts.find(a => a.choice === care.choice));
     if (!led || led.choice === first.choice) { return acts; }
     return [led, ...acts.filter(a => a.choice !== led.choice)].slice(0, Promotion.all);
