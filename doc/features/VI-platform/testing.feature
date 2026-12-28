@@ -1019,3 +1019,13 @@ Feature: Testing instruments
       and about.txt ends with the world played, by the life's own word. returner-v3-2 was misreported alike (talirawe
       asked for, nuvabefu played)
     When: M22-beta, Instruments
+
+  @OR-13044 @P3 @defect
+  Scenario: A blind session says a line the page draws twice running as drawn twice
+    Wanted: "a second Strike at the crocodile showed no result": the page had told both misses, in the same words, and the
+      kit dropped the second | impatient-presser-v3-9, P45 and P146, 28 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: says a line the page draws twice running as drawn twice
+    Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
+    When: M22-beta, Instruments
