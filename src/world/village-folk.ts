@@ -12,14 +12,19 @@ export interface VillageHand { id: string; calling: string; name: string; place:
 
 // Those in the village who would come along (DR-510, OR-13291): each of the four basic callings three times over, one
 // to each part of the day, so that whoever comes at another hour finds somebody else, and a calling looked for is
-// always about somewhere. In one part of the day no two of them stand at one place. Otherwise they are elsewhere.
+// always about somewhere. In one part of the day no two of them stand at one place, and two at least ask no more than
+// a new life has. Otherwise they are elsewhere. Whoever keeps a place of the village says who is about.
 export class VillageFolk {
   static readonly callings = ['warrior', 'cleric', 'thief', 'mage'] as const;
-  static readonly hours = ['hour(clock) >= 5 and hour(clock) < 12', 'hour(clock) >= 12 and hour(clock) < 19',
-    '(hour(clock) >= 19 or hour(clock) < 5)'] as const;
+  // The hours each part of the day begins and ends at, the night's past midnight.
+  static readonly hours: readonly (readonly [number, number])[] = [[5, 12], [12, 19], [19, 29]];
+  // The coin a life of the plainest standing sets out with, less a torch's.
+  static readonly purse = 6;
   static lines(region: Region, s: Settlement): string[] {
-    return this.of(region, s).flatMap(x => [...KyrTemplates.declared(x.section.lines, x.values, 'village folk'),
-      ...KyrTemplates.group(Village.template, 'hours', x.values, 'village folk')]);
+    const values = { t: s.id }, own = (group: string, of: Record<string, string>) =>
+      KyrTemplates.group(Village.template, group, of, 'village folk');
+    return [...own('hours', values), ...own('who', values), ...this.of(region, s).flatMap(x => [
+      ...KyrTemplates.declared(x.section.lines, x.values, 'village folk'), ...own('for_hire', x.values)]), ...own('told', values)];
   }
   static of(region: Region, s: Settlement): VillageHand[] {
     const key = `${RegionKey.of(region)}:${s.id}:hires`, taken = StoryPeople.country(region), t = s.id;
@@ -28,14 +33,20 @@ export class VillageFolk {
       const as = section.lines[0]!.includes('"{she}"') ? 'she' : 'he';
       const name = FamilyNames.incomer({ key: `${key}:${calling}${hours || ''}`, as, taken });
       taken.push(name);
-      const place = section.when!, at = `${t}_${place === 'edge' ? 'wood_edge' : place}`, away = 'elsewhere';
-      const values = { id, [as]: name, at, away, from: hours ? away : at, t, merchant: s.merchant,
-        hours: this.hours[hours]! };
+      const place = section.when!, at = `${t}_${place === 'edge' ? 'wood_edge' : place}`, [comes, goes] = this.hours[hours]!;
+      const values = { id, [as]: name, at, from: hours ? 'elsewhere' : at, t, merchant: s.merchant, comes: `${comes}`,
+        goes: `${goes}` };
       return { id, calling, name, place, at, hours, section, values };
     }));
   }
+  // Whether somebody will come on the day a life begins, and for no more than it has.
+  static today({ lines }: KyrSection): boolean {
+    const text = lines.join('\n');
+    return text.includes('Initially Assert willing({id}, party)')
+      && Number(/Set hire\(\{id\}\) to (\d+)/.exec(text)![1]) <= this.purse;
+  }
   // Which of each calling's sections has which part of the day: the first drawn arrangement in which every part has its
-  // four at four places.
+  // four at four places, and two who will come today.
   private static parts(key: string): KyrSection[][] {
     let open: KyrSection[][][] = [[]];
     for (const c of this.callings) {
@@ -43,8 +54,8 @@ export class VillageFolk {
       const next = new Draw(`${key}:${c}:hours`).shuffle(this.orders(all));
       open = open.flatMap(chosen => next.map(o => [...chosen, o])).filter(x => this.apart(x));
     }
-    const chosen = open[0];
-    if (!chosen) { throw new Error(`village.kyrt leaves two for hire at one place in every arrangement (${key})`); }
+    const chosen = open.find(x => this.hours.every((_, h) => x.filter(o => this.today(o[h]!)).length >= 2));
+    if (!chosen) { throw new Error(`village.kyrt leaves two for hire at one place, or nobody a new life can pay, in every arrangement (${key})`); }
     return this.hours.map((_, h) => chosen.map(o => o[h]!));
   }
   // Whether in every part of the day those chosen stand at places of their own.

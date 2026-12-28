@@ -94,9 +94,12 @@ export class CountryLines {
     const ways = RegionGeography.roads(region).filter(r => r.from.id === s.id || r.to.id === s.id).map(r => r.way);
     if (!ways.length) { return []; }
     const { stock } = SettlementWriter.stock(s, region);
-    return KyrTemplates.declaredWhere(SettlementWriter.template, 'trade', { t: s.id,
+    const at = { t: s.id,
       tolled: ways.map(w => `tolls(?collector, ${w})`).join(' or '),
       open: ways.map(w => `not tolls(?collector, ${w})`).join(' and '), stock: `${stock}`,
-      at: SettlementWriter.standing(region, s, 'innkeeper') }, 'settlement');
+      at: SettlementWriter.standing(region, s, 'innkeeper') };
+    // (Why food is dear is asked where there is an inn: the village's healer has three things to talk of, OR-13291.)
+    return ['trade', ...ReferenceSettlement.is(region, s) ? [] : ['dear']].flatMap(group =>
+      KyrTemplates.declaredWhere(SettlementWriter.template, group, at, 'settlement'));
   }
 }
