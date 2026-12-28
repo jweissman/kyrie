@@ -235,7 +235,15 @@ export class SiteRest {
     if (!to) { return undefined; }
     const name = CompanySenses.label.bind(CompanySenses, at.campaign), fight = over && this.fight(name(over));
     if (risk) { return fight && `${fight}, and nothing else is left to see.`; }
-    return this.across(at, here, to) ?? `${fight ? `${fight}. ` : ''}Not yet seen: ${name(to)}.`;
+    const why = over && this.standing(at, here, over) || fight && `${fight}.`;
+    return this.across(at, here, to) ?? `${why ? `${why} ` : ''}Not yet seen: ${name(to)}.`;
+  }
+  // Of a fight gone round, who is known to be beyond the company, here or in the room gone round, and what is wanted
+  // first. The walking dust before her at the foot of the stair, a hasty warrior had been told only that "In the choir
+  // is a fight you could fall in", and that it was more hands she wanted some eighteen presses on (OR-13094).
+  private static standing({ campaign }: Read, here: string, over: string): string | undefined {
+    const room = [here, over].find(r => Guarded.beyond(campaign, r));
+    return room && Guarded.at(campaign, { room, here }, Guarded.beyond(campaign, room)!);
   }
   // The same where a way on from here to a room not yet seen is held by somebody who stands before it: who does, said
   // with the room gone to. A way down opened with a room above it unseen, the gold had turned back up, and the page
