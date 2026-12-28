@@ -806,3 +806,14 @@ Feature: Dungeons and sites
     Spec: test/features/world/the-big-dungeon.pin.test.ts
     In: World › The Big Dungeon under the old woods
     Test: offers a detour for the ring against the dragon drawn below the works
+
+  @OR-13074 @P1 @defect
+  Scenario: Who goes about a level comes into no room whose own dwellers still stand in it
+    Wanted: Told of a hard fight they would likely win at the foot of the stair, s0's warrior and her friend won it, and
+      the wraiths of the mourners' hall, come in as they did, killed them both there; s0's mage's company fell to the
+      same band in the same room | OR-11772, main's run 52253267251
+    Spec: test/small/wandering.test.ts
+    In: who goes about a level
+    Test: comes to a company in an empty room, and into none whose own dwellers stand in it
+    Status: closed (28 Dec, meets-1229): one watch in twenty as before, into any other room of the level
+    When: M22-beta, World

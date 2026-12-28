@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Marks } from '../../src/presentation/marks';
 import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
+import { DeepSites } from '../../src/world/deep/deep-sites';
+import { KyrTemplates } from '../../src/world/kyr-template';
 
 // What may find the company while an act takes its time, said on its row (OR-1857; cold round D4: "Lever the small
 // stones out of the wall, one by one" took the best part of an hour in the hall of the bones, and the banshees of the
@@ -10,11 +12,9 @@ import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 // that brings a band to wherever the company is on a die of its own each watch (as DeepSites writes the savage and the
 // territorial of a level going about it), never from a flag on the act. The hour is said; a moment's look is not; and
 // once those who go about are dead, nothing is.
-const goes = (band: string, room: string) => `
-  Rule ${band}_wanders when able(${band}) and at(${band}, ?o) and at(party, ?p) and deepLevelOf(?p, halls)`
-  + ` and deepLevelOf(?o, halls) and distinct(?o, ?p) and dice(${band}) <= 5`
-  + ` says "Something is coming along the passage toward you: ${band}." {
-    Retract at(${band}, ?o). Assert at(${band}, ?p). }
+const about = (band: string) => KyrTemplates.group(DeepSites.template, 'wanders', { id: band, level: 'halls',
+  says: `"Something is coming along the passage toward you: ${band}."` }, 'who goes about').join('\n');
+const goes = (band: string, room: string) => `${about(band)}
   Initially Assert deepLevelOf(${room}, halls).`;
 const world = (bands: string) => `
   Place mound "the mound" is site.
@@ -65,5 +65,23 @@ describe('what may find the company while it works', () => {
     const off = world(goes('banshees', 'gallery') + goes('hounds', 'well'))
       .replace('Initially Assert deepLevelOf(bones, halls).', 'Initially Assert deepLevelOf(bones, mound).');
     expect(act(await start(off), lever)?.roused).toBeUndefined();
+  });
+});
+
+// s0's warrior and her friend, told of a hard fight they would likely win at the foot of the stair, beat it and were
+// killed there by the mourners' wraiths, who had come in from their own hall as the company did (OR-13074).
+describe('who goes about a level', () => {
+  const come = async (own = '') => {
+    const t = await start(world(`${about('hounds').replace('<= 5', '<= 100')} Initially Assert deepLevelOf(well, halls). ${own}`).replace('of 1 at bones', 'of 1 at mouth')
+      .replace('  Passage arch', '  Place mouth "the mouth" is room within mound underground.\n'
+        + '  Passage stair "the stair" is stair between mouth and bones.\n  Passage arch'));
+    await t.perform('go(t__stair,t__bones)');
+    return t.world.one('at', 't__hounds');
+  };
+  it('comes to a company in an empty room, and into none whose own dwellers stand in it', async () => {
+    const dead = 'Person dead "the restless dead" at bones { Role "the dead". Species zombie. Numbers 1. Level 1. Temperament wary. Lair bones. }';
+    expect(await come()).toBe('t__bones');
+    expect(await come(dead)).toBe('t__well');
+    expect(await come(dead.replace('at bones', 'at gallery'))).toBe('t__bones');
   });
 });
