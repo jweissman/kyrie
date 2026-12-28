@@ -2426,7 +2426,7 @@ Feature: Adventures and their endings
       twenty-one installed adventures were so | the lead's brief, 28 December (DR-480)
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through borrowedbell from the bell road to Mara Venn, with a bell-piece to carry home
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): three aims, each handing on to the next (what rings there, a promise of its own
       for the market, the bell-piece given); the bell is restored at the ninth press
     When: M22-beta, World
@@ -2438,7 +2438,7 @@ Feature: Adventures and their endings
       lead's brief, 28 December
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through sennow from the tarn road to the lamp riveted at the works, with its hood on
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): eight aims, a step each; brother and sister both go out, and the hood is cut, at
       the twenty-fifth press. The rising is worked out at the works, where the bearing is
     When: M22-beta, World
@@ -2449,7 +2449,7 @@ Feature: Adventures and their endings
       lead's brief, 28 December
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through seventhdark from the fen road to the gleaning at dawn
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): one aim at a time through the evening, the walk, the lamps and the lilies, to
       the lamps drowned and the lilies gleaned, at the fiftieth press. Who comes to the night not knowing what the oil is
       for is led to Mattock Ibbotson instead, which no led life has yet played
@@ -2461,7 +2461,7 @@ Feature: Adventures and their endings
       | the lead's brief, 28 December
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through pitchpass from the carriers' road to the tower, which answers the glass
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): nine aims, a step each: the work, the hum, the mule, the pipes, the Cut, the
       Saddle and the sun; the tower answers at the eighteenth press. Whoever packs the crate or stops the pipes instead is
       led straight on to the Cut
@@ -2473,7 +2473,7 @@ Feature: Adventures and their endings
       orchard was felled on the third night | the lead's brief, 28 December (DR-480)
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through windfall from the sea-bank road to Hythe on the fourth morning
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): one aim at a time through the writ, the salt, the pear, the graft and the wheel,
       with a wait for the ebb on each side of the causeway; both banks, its best ending, comes at the thirtieth press
     When: M22-beta, World
@@ -2485,7 +2485,7 @@ Feature: Adventures and their endings
       December (DR-480)
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through ridgerace from the Thackrow road to a Wish of the town, at the top of the spire
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): the day before the Race goes to the shuttered house and to Fenn Peverel, the
       Race goes through the house, and the Wish is the player's, once (wished); a Wish is asked at the twenty-eighth press
     When: M22-beta, World
@@ -2496,7 +2496,7 @@ Feature: Adventures and their endings
       that a company that failed both was led nowhere | the lead's brief, 28 December (DR-480)
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through haywad from the end of the Skelder road to the Dowager's rising
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): an aim for each thing that would hold her or hurt her, and for the village
       asleep on her; with the man who threw the iron there, it is drawn without a throw. She rises whole at the
       forty-first press
@@ -2507,7 +2507,7 @@ Feature: Adventures and their endings
     Wanted: it declared no aim, on the one night of the year it is about | the lead's brief, 28 December (DR-480)
     Spec: test/adventures-led.test.ts
     In: a company led by the page alone
-    Test: is carried through candlewing from the Wennock road to the far shore, with Ennor Tillet
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
     Status: closed (28 Dec, aims-1229): amber glass before the bell or, too late for that, the lamps held or their wicks
       pulled; then the Warden's road read for her over the water. The far shore's choice, at the twenty-sixth press, is
       the player's
