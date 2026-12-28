@@ -4,8 +4,8 @@ import type { Screen } from '../presentation/screen-types';
 
 // The flame the company goes by somewhere unlit, for the stage's own glow (Friday's surprise, the flame you carry):
 // the brightest that burns, a lantern before a torch, a torch before a candle, a flame before a light conjured, and of
-// those the one with most left. None where nothing burns, nor in the light of day, where a flame is put out (see
-// ScreenModel.light, which says the same light in words).
+// those the one with most left. None where nothing burns, nor in the light of day, where a flame is put out, nor in the
+// hand of one who is down, where it fell with them (see ScreenModel.light, which says the same light in words).
 export class CarriedFlame {
   static readonly kinds: Record<string, NonNullable<Screen['expedition']['flame']>['kind']> = { lamplit: 'lantern',
     torchlit: 'torch', candlelit: 'candle', lit: 'conjured' };
@@ -16,18 +16,23 @@ export class CarriedFlame {
   }
   static of(view: PlayerSnapshot, unlit: boolean): Pick<Screen['expedition'], 'flame'> {
     const order = Object.keys(this.kinds), burning = unlit ? view.party.flatMap(m => m.conditions
-      .filter(c => this.kinds[c]).map(c => ({ c, who: m.name, left: m.lasting?.[c] }))) : [];
+      .filter(c => this.kinds[c] && !this.fallen(m, c)).map(c => ({ c, who: m.name, left: m.lasting?.[c] }))) : [];
     const best = burning.toSorted((a, b) => order.indexOf(a.c) - order.indexOf(b.c)
       || (b.left ?? Number.MAX_SAFE_INTEGER) - (a.left ?? Number.MAX_SAFE_INTEGER))[0];
     return best ? { flame: { kind: this.kinds[best.c]!, who: best.who,
       ...best.left === undefined ? {} : { left: best.left * FictionalTime.minutesPerTick } } } : {};
+  }
+  // A flame whose bearer is down: out until they are up (Presence.sensed says whose). A light conjured hangs on.
+  static fallen(m: { hp: number }, status: string): boolean {
+    return m.hp <= 0 && !!this.kinds[status] && this.kinds[status] !== 'conjured';
   }
   // Every flame borne, by whose pack it is in, for the pack to show (OR-6187: a torch lit is spent from the pack, and a
   // lantern lit was shown there as if it were cold, the light said only in the provisions); out by day, and kept for
   // the dark, where the pack had not shown it at all (OR-12932).
   static alight(view: PlayerSnapshot, unlit: boolean): Pick<Screen['expedition'], 'alight'> {
     const all = view.party.flatMap(m => m.conditions.filter(c => this.kinds[c] && this.kinds[c] !== 'conjured')
-      .map(c => ({ owner: m.id, kind: this.kinds[c]!, ...unlit ? {} : { out: true as const },
+      .map(c => ({ owner: m.id, kind: this.kinds[c]!, ...!unlit ? { out: true as const }
+        : this.fallen(m, c) ? { out: 'fallen' as const } : {},
         ...m.lasting?.[c] === undefined ? {} : { left: m.lasting[c] * FictionalTime.minutesPerTick } })));
     return all.length ? { alight: all } : {};
   }
