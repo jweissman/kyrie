@@ -61,7 +61,7 @@ describe('a page says a thing once', () => {
     const g = Glanced.of(t.session), said: [boolean, boolean][] = [];
     for (let n = 0; n < 3; n++) {
       const told = JSON.stringify([g.leaf.presence, g.leaf.roll]);
-      said.push([/nothing to say to you now/.test(told), t.campaign.world.related('t__heardOut').length > 0]);
+      said.push([/no notice of you|nothing more to say to you now/.test(told), t.campaign.world.related('t__heardOut').length > 0]);
       await g.perform('wait');
     }
     expect(said).toEqual([[true, false], [false, true], [true, true]]);

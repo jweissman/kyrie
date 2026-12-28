@@ -164,13 +164,13 @@ export class WorldStage {
       {told && <span className="still-why" role="status">{why}</span>}</button>;
   }
   // One of the company down is said as the Company page says it (round 8, N: "down", and nothing said what it meant);
-  // someone never spoken to has nothing to say, not "nothing more" (round 8, M). One at their own business is seen at
-  // it, as the place tells it (round 10, S: the poacher's boy stood at the causeway with "nothing to say to you now").
+  // someone never spoken to has no talk to be had, not "nothing more" (round 8, M; OR-13150). One at their own business
+  // is seen at it, as the place tells it (round 10, S: the poacher's boy at the causeway with "nothing to say to you").
   static why(x: SceneSubject): string {
     if (x.state) {
       return x.state === 'dead' ? 'Dead.' : x.kind === 'companion' ? Standing.senseless : 'Down, and not getting up yet.';
     }
-    return x.danger ? 'Means you harm: what can be done is in the scene.' : x.says?.[0] ?? 'Nothing to say to you now.';
+    return x.danger ? 'Means you harm: what can be done is in the scene.' : x.says?.[0] ?? 'No talk to be had.';
   }
   private static readonly fetching = new Set<string>();
   static fetched(src: string) {
