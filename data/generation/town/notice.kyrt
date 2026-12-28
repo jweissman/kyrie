@@ -379,10 +379,12 @@
 // one that warned it off has (OR-13004): whoever keeps the inn names them, and the company goes down again ready for them.
 // tazegoze's thief had heard the captain at the back-stone, gone round him, and come home to nobody who had a word of him;
 // the second outing and the third found the same way held, and nothing else to do there.
+// Each woken where it matters alone (test/reads-census): {beside}, the company in a room next to the way's; {ledge}, the
+// stair they come up by.
 --- returnholder
   Relation {t}_by_{b}(group).
-  Rule {t}_near_{b} when at(party, ?p) and connects(?w, ?p, {fromroom}) and barsFrom({b}, {fromroom}) and able({b}) and not {t}_by_{b}(party) { Assert {t}_by_{b}(party). }
-  Rule {t}_left_{b} when {t}_by_{b}(party) and at(party, ?p) and not deepLevelOf(?p, ?l) and {t}_deepest(party) == 1 and able({b}) and not tolerates({b}, party) and not sentBack(party, ?g) { Retract {t}_by_{b}(party). Assert sentBack(party, {b}). }
+  Rule {t}_near_{b} when ({beside}) and barsFrom({b}, {fromroom}) and able({b}) and not {t}_by_{b}(party) { Assert {t}_by_{b}(party). }
+  Rule {t}_left_{b} when {t}_by_{b}(party) and at(party, {ledge}) and {t}_deepest(party) == 1 and able({b}) and not tolerates({b}, party) and not sentBack(party, ?g) { Retract {t}_by_{b}(party). Assert sentBack(party, {b}). }
 // The first return met, by name and by deed: the strongest band of the first level the company put down, else where it
 // reached. Each guarded by the one before it, in order, so that one is said. One that met {lostname} on that first
 // trip and left him lying is not told that he is not up as if it had not (_met; OR-12171: three led lives of three).

@@ -11,7 +11,7 @@ import type { TallyBand, TallyTown } from './town-tally';
 // one of two things to go after him (its hand, or the shrine-keeper's blessing against the dead); and the way down
 // walked is chalked on the board, made sure, so that the second expedition goes down to it in one act.
 export interface ReturnTown extends Pick<TallyTown, 't' | 'keeper' | 'keeperName' | 'house' | 'priest' | 'priestName'
-  | 'layout' | 'bands' | 'leads' | 'witness'> {
+  | 'layout' | 'bands' | 'leads' | 'witness' | 'ledge'> {
   co: string;
   // The overdue delver's name and the Company's hand's (she), the town's people and the hand's calling; and whether a
   // kind of creature is of the dead, as the catalog has it (DeepSites.undead).
@@ -33,8 +33,7 @@ export class TownReturn {
       ...this.put(values, 'reached'),
       ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
         ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
-      // Whoever holds the way down on the first level.
-      ...at.bands.filter(b => b.room === link.a).flatMap(b => this.put(values, 'holder', this.band(at, b))),
+      ...at.bands.filter(b => b.room === link.a).flatMap(b => this.holder(at, values, this.band(at, b))),
       ...this.put(values, 'hail'), ...this.depths(at), ...this.veteran(at, values),
       ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
       ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
@@ -78,6 +77,14 @@ export class TownReturn {
       return link ? this.put({ t: at.t }, 'depth', { level: l.id, room: link.a }) : [];
     });
   }
+  // Whoever is at the head of the way down, and the rooms of the first level beside theirs, where they are heard.
+  private static holder(at: ReturnTown, values: Record<string, string>, band: Record<string, string>): string[] {
+    const head = values.fromroom!, first = new Set(at.layout.levels[0]!.rooms.map(r => r.id));
+    const beside = at.layout.links.flatMap(l => l.a === head ? [l.b] : l.b === head ? [l.a] : [])
+      .filter(r => first.has(r));
+    return beside.length ? this.put(values, 'holder', { ...band,
+      beside: [...new Set(beside)].map(r => `at(party, ${r})`).join(' or ') }) : [];
+  }
   // The way down from the first level to the second.
   static stair(at: Pick<ReturnTown, 'layout'>): DeepLink | undefined {
     const [first, second] = at.layout.levels;
@@ -90,7 +97,7 @@ export class TownReturn {
     const on = at.layout.links.find(l => l.between && second.rooms.some(r => r.id === l.a) && l.b !== link.a);
     const far = on?.a ?? second.rooms.at(-1)!.id;
     return { t: at.t, deep: at.layout.site, far, keeper: at.keeper, keepername: at.keeperName, house: at.house,
-      priest: at.priest, priestname: at.priestName, co: at.co, fromroom: link.a,
+      priest: at.priest, priestname: at.priestName, co: at.co, ledge: at.ledge, fromroom: link.a,
       fromname: this.room(at, link.a), stair: link.name, foot: link.b,
       footname: this.room(at, link.b), farname: this.room(at, far), firstname: first.name,
       lost: `${at.t}_overdue`, lostname: at.overdue, hand: `${at.t}_cohand`, handname: at.hand,
