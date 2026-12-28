@@ -999,6 +999,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into soulby by its sign on the green
 
+  Scenario: leads a life from the first town into bearsrind by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into bearsrind by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -1547,6 +1552,72 @@ Feature: Adventures and their endings
     Spec: data/adventures/soulby/specs/journeys.kyr
     Test: Posy will not play the verse to a hill that is walking, or if she has not been told
 
+  Scenario: Affery Blaise has said it in front of forty people, and the Factor has gone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Affery Blaise has said it in front of forty people, and the Factor has gone
+
+  Scenario: What turned Dair's milk is gone from his yard once he is told of it
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: What turned Dair's milk is gone from his yard once he is told of it
+
+  Scenario: The cub is in the byre with Tam, and Affery works alone
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: The cub is in the byre with Tam, and Affery works alone
+
+  Scenario: Where the sow was shot and the cub left to be sold, Tam is gone by morning
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Where the sow was shot and the cub left to be sold, Tam is gone by morning
+
+  Scenario: Joss Marrick, sent back to the green, lets the sow be fed
+    Spec: data/adventures/bearsrind/specs/after.kyr
+    Test: Joss Marrick, sent back to the green, lets the sow be fed
+
+  Scenario: Who Has the Nose: Tam named, the share left, Sourlow's wheels burned openly
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Who Has the Nose: Tam named, the share left, Sourlow's wheels burned openly
+
+  Scenario: The Bear's Share: the sow is fed, Affery keeps her secret
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Bear's Share: the sow is fed, Affery keeps her secret
+
+  Scenario: Forty Wheels, Quietly: Sourlow's make burned by night
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Forty Wheels, Quietly: Sourlow's make burned by night
+
+  Scenario: A Good Wheel Spent: the sow shows which wheels are bad
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: A Good Wheel Spent: the sow shows which wheels are bad
+
+  Scenario: Smoke: the sow driven out, the cub with her
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: Smoke: the sow driven out, the cub with her
+
+  Scenario: What the Bear Left: Joss shoots the sow
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: What the Bear Left: Joss shoots the sow
+
+  Scenario: A Thin Table: nothing done about the bear
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: A Thin Table: nothing done about the bear
+
+  Scenario: The Pink Rind: noon comes on the third day
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Pink Rind: noon comes on the third day
+
+  Scenario: The Cub in the Stable: Tam takes what the shot left
+    Spec: data/adventures/bearsrind/specs/first.kyr
+    Test: The Cub in the Stable: Tam takes what the shot left
+
+  Scenario: bearsrind, come to late and by night, comes to its end on its own day, counted from the coming
+    Spec: test/come-late.test.ts
+    In: bearsrind, come to late and by night
+    Test: comes to its end on its own day, counted from the coming
+
+  Scenario: bearsrind, come to late and by night, says nothing of it to a company that has left, and says it when they are back
+    Spec: test/come-late.test.ts
+    In: bearsrind, come to late and by night
+    Test: says nothing of it to a company that has left, and says it when they are back
+
   Scenario: nobody settles it by dark, and the Bounds are seven years off
     Spec: data/adventures/bounds/specs/after.kyr
     Test: nobody settles it by dark, and the Bounds are seven years off
@@ -1868,6 +1939,18 @@ Feature: Adventures and their endings
       people takes hours; the hill comes to the bones over the orchard, unless it is led round or has been sung to; one
       way up it goes where it goes; the barn, the purse, the trees and the rope are told in the endings and stand after
     How: the verses dealt to their holders with the seed; Soulby a spring on, by a day's jump
+    When: M22-beta, World
+
+  @OR-13232 @P3 @requirement
+  Scenario: What the Bear Left's thin parts: its Tasting is told and not stood at, and Joss Marrick wants nothing but the bounty
+    Wanted: What the Bear Left's thin parts. The Tasting it leads up to is told as an ending, by its author's direction, and
+      is not a scene to stand at: forty wheels cut, one by one, before a hill of people. Joss Marrick has no turn of his
+      own: twelve years after one bear, he shoots her or is sent back to the green. Of the three things that turn a
+      dairy's milk, one is drawn with the seed, and what each asks of Dair is a line. No person has played it | its
+      friction.md (adventure/what-the-bear-left bdf11d3da2), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated: its three days are the company's own; the cause seen in the yard is
+      told to Dair, and said in the endings; a shot that misses is paid for; the days after the Tasting stand
+    How: a scene of the Tasting by the wheels that are left, each cut in its turn; Joss at the ledge with the cub in view
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

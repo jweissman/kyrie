@@ -419,6 +419,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
   nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
   where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **What the Bear Left**, a new adventure. West in the hills there is Quarn, which keeps its cheeses in an old lead mine;
+  something has eaten the best of them for nine nights and left the rest, and the Rì's Factor tastes at noon on the third
+  day. Nine ends, by what is done about the bear, a pink rind and a boy's nose. The days are yours, however late you come,
+  and Affery Blaise says afterward how it was (OR-13230, OR-13231).
 
 ## Next to land
 

@@ -2,6 +2,22 @@
 
 What it is for, who comes to it, and what is open.
 
+A cheese cave, a bear, and a woman who has lost her nose. It asks who is to be believed about a thing: the old
+affineuse's knuckle, the boy's nose, or the bear's refusals. Three clues point one way, each by another sense: the bear
+leaves Sourlow's wheels alone, Tam smells them bitter, and the rind is pink. The quiet idea is the unpaid tenant of the
+cave, whom the Factor sees at the door on her way out. (The story and what it cost to write are kept on the branch
+adventure/what-the-bear-left, bdf11d3da2.)
+
+- **Its days.** They are counted from the one the company comes on. The bear takes more on the first night and on the
+  second, and the Factor tastes at noon on the third day. A company out of the country at noon is told by a carter, when
+  it is back, that it has missed it; nothing is told to it anywhere else.
+- **Its ends** turn on what is done about the bear (fed, driven off, shot, or left there), the cub, Sourlow's autumn make
+  (burned openly, burned by night, or found by the Factor), and whether Affery names Tam before them all.
+- **What turned the milk** is drawn with the seed: the hedge, the well or the cattle-cake. It is seen in the byre-yard,
+  told to Dair, and said in the endings where he was told.
+- **What stands after it.** Affery says how it was at noon. The Factor has gone. The yard is as Dair has put it right;
+  the cub is in the byre with Tam, or Tam's bed is empty and his cloth is on the rack.
+
 ## Before you hand it in
 
 ```
