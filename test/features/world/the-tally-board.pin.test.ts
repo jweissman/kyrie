@@ -114,7 +114,7 @@ describe('World › The tally-board', () => {
     // Someone at the fire who would come along, as the loop takes them on.
     await act('^(Talk to .*come along|.*: whether .* would come along)'); await act('to join the company');
     // What the matter is, asked first: a stranger asks after work once the keeper has said it (OR-423).
-    await act('what the matter is');
+    await act('how things are');
     await answered();
     // The first job: whatever the board has chalked first, its kind as drawn for s0.
     const done: string[] = [];

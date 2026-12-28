@@ -22,7 +22,7 @@ const offered = (j: Journey) => j.choices().map(c => c.full).join(' | ');
 const ask = async (j: Journey, form: TieForm) => {
   const [room, who, question] = asks[form];
   j.put('party', room);
-  await j.play(`Ask ${who} what the matter is`, question);
+  await j.play(`Ask ${who} how things are`, question);
   expect(holds(j, 'tie_asked')).toBe(true);
 };
 const start = async (form: TieForm, party = warrior) => (await TieAlone.start(form, party)).journey;
@@ -130,7 +130,7 @@ describe('a tie in a drawn country', () => {
     const j = (await Kept.drawn('thorn', { origin: 'debt', party: warrior })).journey;
     const nan = j.campaign.world.module.entities.find(e => /^region__s\d+_tie_nan$/.test(e.id))!.id;
     const t = /^region__(s\d+)_tie_nan$/.exec(nan)![1]!;
-    await j.play(`>${j.campaign.world.one('at', `region__${t}_innkeeper`)}`, '?what the matter is', 'why the lamp is kept');
+    await j.play(`>${j.campaign.world.one('at', `region__${t}_innkeeper`)}`, '?how things are', 'why the lamp is kept');
     expect(j.holds(`region__${t}_tie_asked`, 'party')).toBe(true);
     // What the way there stirred up is not the tie's: a toll run past on a road had the lord's riders take the company
     // in the middle of the wait.

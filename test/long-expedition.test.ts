@@ -26,8 +26,8 @@ import { FavourAsked } from './support/favour-asked';
 // and a garnet in the adit, a tally-board and a hidden switch at the crossing, a zircon at the ore pass.)
 class Expedition {
   static readonly steps = [
-    'bailey', 'Wooden.Wolf', '^Ask Fargrim what the matter is', 'old.workings', 'Ask.Thoradin.whether',
-    'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door", '^Ask Ulfgar what the matter is',
+    'bailey', 'Wooden.Wolf', '^Ask Fargrim how things are', 'old.workings', 'Ask.Thoradin.whether',
+    'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door", '^Ask Ulfgar how things are',
     'what.the.old.workings', 'Buy.a.torch(?! for)', 'Buy.a.crowbar(?! for)', "Ulfgar's.door",
     'path.up.onto.Ironedge.to.the.foot', 'to.the.foot.of.Ironedge$', 'track.to.Goldhold$', 'way.in',
     'passage.to.the.adit$', 'Light.a.torch', "Collect a Delver's pay-token(?! for)",

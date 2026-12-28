@@ -54,7 +54,7 @@ class Delve {
     return [...(leaf.exchange?.lines ?? []).map(l => l.text), ...leaf.situation, ...leaf.presence].join(' ');
   }
   static readonly inn = [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
-    /^Ask Fargrim what the matter is/];
+    /^Ask Fargrim how things are/];
   static readonly road = [/^Take the door of the Wooden Wolf/, /^Take the path up onto Ironedge to the foot/,
     /^Take .+ to the foot of Ironedge$/, /^Take the track to Goldhold$/,
     /^Take the way in to the adit mouth/, /^Take the passage to the adit$/];

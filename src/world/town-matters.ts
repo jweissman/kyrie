@@ -22,7 +22,7 @@ export class TownMatters {
     return [...this.lines(s, own, this.helped),
       ...this.told(s, own).flatMap(([who, says]) => TownMatters.firstWord(who, says))];
   }
-  private static label(s: Settlement, who: string): string { return `Ask {${who}} what the matter is in ${s.name}`; }
+  private static label(s: Settlement, who: string): string { return `Ask {${who}} how things are in ${s.name}`; }
   // Each of its three, and the words they have for it.
   private static told(s: Settlement, own?: Record<Asked, string>): [string, string][] {
     const keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;

@@ -38,7 +38,7 @@ export class StandingTown {
       'Entity oak_ud_named: fact "Where the old barrow is".',
       'Thing oak_altar "the painted wall of Lugh" at oak_shrine is shrine { }',
       'Initially Assert shrineOf(oak_altar, faith_order). Initially Set offering(oak_altar) to 4.',
-      ...['priest', 'merchant'].map(p => `Topic oak_${p}_matter with oak_${p} "Ask {oak_${p}} what the matter is in Oakhythe" `
+      ...['priest', 'merchant'].map(p => `Topic oak_${p}_matter with oak_${p} "Ask {oak_${p}} how things are in Oakhythe" `
         + `when not toldMatter(oak_${p}, actor) once { Says "'Births and burials.'". On discuss { Assert toldMatter(oak_${p}, actor). } }`),
       edit(TownStanding.write({ t: 'oak', town: 'Oakhythe', faith: 'faith_order',
         pronoun: 'she', traveller: true, natures: { priest: keeper, merchant, innkeeper } }).join('\n')),
@@ -62,6 +62,6 @@ export class StandingTown {
   static told(t: Tiny): string { return t.journey.taken.at(-1)?.told ?? ''; }
   // Asked what the matter is, and what the shrine is short of: where every other act of the path begins.
   static async asked(t: Tiny): Promise<void> {
-    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is', '^Ask Samwise what the shrine is short of');
+    await t.play('?^Talk to Samwise', '^Ask Samwise how things are', '^Ask Samwise what the shrine is short of');
   }
 }

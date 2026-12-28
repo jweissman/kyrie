@@ -17,7 +17,7 @@ const start = async (seed: string) => Journey.of(await DrawnWorld.start(seed, { 
 describe('an aim given unasked', () => {
   it('is offered by an answer, to take up, and not taken', async () => {
     const j = await start('iscoed');
-    await j.play('Ask Gek what the matter is');
+    await j.play('Ask Gek how things are');
     const c = j.find('Ask Gek what the old workings are worth')!;
     const before = PlayerView.observe(j.campaign), event = await Played.leg(j.session, c.command);
     const feedback = ActionFeedbackView.read(j.campaign, event, before);

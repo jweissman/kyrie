@@ -54,10 +54,10 @@ export class AtlasCensus {
   // on it; so the map by the door is asked of, and the bell after the barrow and what the old folk say of it.
   // And again that day (OR-11795): the talk opens with what the old folk say, and the matter of the town, which Finnan
   // has to give, stands first until it is asked; the barrow after it.
-  static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
+  static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask how things are',
     'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
-    'Ask who drew the map', 'Ask what the matter is', 'Ask about the barrow', 'Ask Finnan to go on',
+    'Ask who drew the map', 'Ask how things are', 'Ask about the barrow', 'Ask Finnan to go on',
     'Ask Finnan to go on', "Ask about the shrine's bell",
     'Take your leave', 'Talk to Thea', 'Ask Thea to join',
     'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',

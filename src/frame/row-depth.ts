@@ -79,7 +79,7 @@ export class RowDepth {
   }
   static wide(intent: string): boolean { return intent.length > this.width; }
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond
-  // its intent, where the intent was drawn, and each colour's why ("To learn: Holgar told you what the matter is"); for
+  // its intent, where the intent was drawn, and each colour's why ("To learn: Holgar told you how things are"); for
   // the rail's diamond, its why alone (Rail.why). gilded: whether the aim's gold is drawn here, without which its why
   // is not said either. What a press costs or risks first (weighed).
   static look(depth: Partial<Weighed>, drawn?: string, gilded = true): string[] {
