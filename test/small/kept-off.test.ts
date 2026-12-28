@@ -55,6 +55,15 @@ describe('warned off the one way on it knows', () => {
     expect([t.gold, t.glance.continuance?.said]).toEqual([[], kept]);
     expect(new Set(t.glance.acts.map(a => a.label))).toEqual(new Set(['Enter Swallet']));
   });
+  // The Fool's holder forgets each place as she leaves it (arcana.kyr), and not who warned her off it: kite's cleric
+  // was led down to the vault's keeper and up again for eighteen pages (OR-12843).
+  it('is told so by one who forgets each place as it is left', async () => {
+    const t = await turned(`${other}
+  Rule forgets when been(party, ?p) and not at(party, ?p) { Retract been(party, ?p). }`);
+    expect(t.world.test(ModuleWriter.call('been', 'party', 't__scrub'))).toBe(false);
+    expect([t.gold.map(a => a.label), t.glance.continuance?.said])
+      .toEqual([['Resolve to ask Jory about the mill'], `${kept} There is other work in hand meanwhile.`]);
+  });
   it('is led to another way in, where there is one', async () => {
     const t = await turned(`Place fen "the fen" is room within wild outdoors.
   Passage fen_path "the fen path" is path between track and fen taking 20 minutes.

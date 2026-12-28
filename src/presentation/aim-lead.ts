@@ -306,7 +306,10 @@ export class AimLeading {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
     const first = site ? SiteRest.first({ campaign }, stand.here, site) : undefined;
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
-    // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led).
+    // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led). So
+    // too where the aim waits on being further in (further): come to that head for the bottom of the workings, a
+    // warrior was told only that they were still to be explored, the wheel he could work free unled (OR-12841). Never
+    // else, a deed at hand coming before the door of a room only still to be seen (OR-10841).
     const bar = held ? stand.ways.find(w => w.to === first && w.barred)?.bars : undefined;
     if (bar) { return Shut.step(campaign, stand.here, aim, bar); }
     return first && SiteOutsides.siteOf(byId, first) === site ? { aim, source: 'deeper', next: [first] } : undefined;
@@ -431,7 +434,7 @@ export class AimLeading {
     const risk = !way.length && near.way.slice(1).some((to, i) => Stranded.refused(campaign, near.way[i]!, to));
     return unmet || risk
       || stand.ways.every(w => w.barred || recall.been(w.to) || Stranded.refused(campaign, here, w.to))
-      ? this.unfinished(campaign, stand, def.id) : undefined;
+      ? this.unfinished(campaign, stand, def.id, true) : undefined;
   }
   // The places on the quickest way from one place to another (the first first), or none: by the ways the company
   // knows (KnownWays), with those something bars (what bars the first is the step), never through a room it has not

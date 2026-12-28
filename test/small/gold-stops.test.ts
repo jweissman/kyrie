@@ -294,3 +294,18 @@ describe('the way to the aim\'s step', () => {
     } finally { laid.mockRestore(); }
   });
 });
+
+describe('a stop further on than the next room', () => {
+  // Said of the whole way on and not of its first room alone, where no row goes there: two rooms off from the stair
+  // whose foot was beyond the company, s0's cleric read that the barrow was still to be explored (OR-12842).
+  it('is said from two rooms off, with no way back to it among the rows', () => {
+    const stop = { said: 'More hands first.', held: true }, on = ['chamber', 'stair', 'foot'];
+    const ways = { from: (at: string) => on.slice(on.indexOf(at) + 1),
+      over: (at: string) => [at, on[on.indexOf(at) + 1]!], been: () => true, falls: () => false,
+      name: (p: string) => p, called: () => undefined, wants: () => undefined, waits: () => undefined,
+      ends: () => false, within: (p: string, whole: string) => p === whole,
+      stopped: (p: string) => p === 'stair' ? stop : undefined };
+    const behind = (id: string) => new AimStops({ place: { id }, exits: [] } as unknown as Screen, ways).behind()?.said;
+    expect(['passage', 'chamber', 'stair'].map(behind)).toEqual([stop.said, stop.said, undefined]);
+  });
+});
