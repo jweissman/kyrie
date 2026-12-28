@@ -3117,6 +3117,8 @@
     "test/small/aims-ended-told.test.ts": 600,
     "test/small/given-things-said.test.ts": 600,
     "test/small/loop-census.test.ts": 420,
-    "test/small/why-aim.test.ts": 900
+    "test/small/why-aim.test.ts": 900,
+    "data/adventures/bearsrind/specs": 18200,
+    "test/come-late.test.ts": 8100
   }
 }

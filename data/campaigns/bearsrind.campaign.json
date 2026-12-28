@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "What the Bear Left",
+  "pitch": {
+    "heading": "What the Bear Left",
+    "text": "Something has eaten the best cheeses in the Quarn Drift for nine nights and left the rest. The Rì's Factor tastes at noon on the third day. The woman who would have known which wheels are sound has lost her nose, and told nobody. Her apprentice has not."
+  },
+  "modules": [
+    {
+      "id": "bearsrind",
+      "bundle": "../adventures/bearsrind/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+id: bearsrind
+title: What the Bear Left
+---
+// The Tasting, missed, is told of before it is told.
+EVENT told_late once when noon() and missed(party)
+*A carter coming down out of Quarn stops to let his horse breathe. 'You have missed it,' he says. 'She tasted at noon, and she has gone.'*
+---
+// The Tasting, by what the Factor finds: the most particular first.
+ENDING e_pink: The Pink Rind when noon() and not taintGone(party)
+*Imelda Quist tastes the first Sourlow wheel and puts the plug down on the board. She tastes nothing else. By dusk her letter to the Rì's table is written, and Quarn is struck from the list for seven years. Dair Sourlow sells his herd in the spring. Tam walks out to the Drift alone, and sits at the mouth of the wet passage until the lamp goes out.*
+---
+ENDING e_cub: The Cub in the Stable when noon() and taintGone(party) and bearDead(party) and cubTaken(party)
+*Joss Marrick has eight crowns and a skin. The Tasting is fair, and Imelda Quist orders forty wheels. Tam does not come to the feast. He is in the stable with a milk-can and a cub that bites him, twice a day, and which Dair Sourlow, standing in the door with his arms folded, says is not coming into the house. It comes into the house. By the first frost it is the size of a dog. Affery Blaise has chosen a wheel for the ledge, and Tam has told her it is the wrong one, and she has gone and chosen another.*
+---
+ENDING e_rug: What the Bear Left when noon() and taintGone(party) and bearDead(party)
+*Joss Marrick has eight crowns and a skin, and a cub in the stable for the man in Gaunt. The Tasting is fair, and Imelda Quist orders forty wheels. Tam does not come to the feast. In the morning he has taken the cub out of the stable, and his bed is empty, and so is the milk-can. The Drift is quiet at night now, and Affery Blaise has begun to leave the lamp burning over the door.*
+---
+ENDING e_smoke: Smoke when noon() and taintGone(party) and bearDriven(party)
+*The Tasting is fair, and Imelda Quist orders thirty-six wheels. The sow went over the ridge with her cub in her mouth. In October the Drift is full again, and the sow is in the plank door at dusk, looking at the rack. Affery Blaise has no wheel chosen. She stands in the door with the lamp, and says nothing, and Tam says nothing, and the two of them look at one another.*
+---
+ENDING e_thin: A Thin Table when noon() and taintGone(party) and not bearFed(party) and not bearDriven(party) and not bearDead(party)
+*The Drift has three wheels left on its middle racks. Imelda Quist tastes all three, with attention, and says they are very good. 'Do you know what is wrong with them?' she says. 'There are three.' She puts down eleven crowns for a small order, and goes. The bear is still down there, and so is the autumn's work.*
+---
+ENDING e_best: A Good Wheel Spent when noon() and taintGone(party) and gaveBest(party) and bearFed(party)
+*Imelda Quist tastes thirty-nine wheels and asks after the fortieth. 'We fed it to something,' says Affery Blaise, with her chin up. 'It had the better taste.' The Factor looks at her for a time. Then she laughs, once, and writes the word she was going to write on the board.*
+---
+ENDING e_named: Who Has the Nose when noon() and taintGone(party) and bearFed(party) and afferyNames(party)
+*Imelda Quist tastes a Blaise drum of nineteen and asks whose nose chose it. Affery Blaise says, 'His,' and puts her hand on the boy's head, which he allows. 'A cave with a tenant and a boy with a nose,' says the Factor. 'Then he can have the Rì's contract, and you may have the credit for the taste of the thing.' She writes one word on her cuff. In spring the Drift's sign is painted over with two names. Dair Sourlow's milk goes to the pigs until it is sweet again, and he comes every Sunday to see what it has done to the rind, and takes it, and is told.*
+[when taintSource() == 1 and causeTold(party)] *There is no hedge along the Ember Meadow now, and nothing red in it.*
+[when taintSource() == 2 and causeTold(party)] *The old well has a stone on it, and the herd drinks from the brook.*
+[when taintSource() == 3 and causeTold(party)] *The carter with the cattle-cake does not come back. Dair has left word at three inns that he would like him to.*
+---
+ENDING e_burned: Forty Wheels, Quietly when noon() and taintGone(party) and bearFed(party) and dairWronged(party)
+*Imelda Quist tastes forty wheels and sends none back. Dair Sourlow stands at the back of the crowd with his arms folded and a face like a shut door. Nobody tells him who took his autumn make to the kiln. Tam looks at his boots for the whole feast. At the first frost a boy of thirteen carries a wheel down to the Hind Ledge by himself, and his uncle watches him go from the yard, and does not say a word.*
+---
+ENDING e_share: The Bear's Share when noon() and taintGone(party) and bearFed(party)
+*Imelda Quist tastes forty wheels and sends back one, to say that she can. At the door she stops at the racks and raps a rind with her knuckle, and does not lift it. 'My mother's wright rapped,' she says. 'He had no nose either. He kept a boy.' She looks at Tam, and at the plank door. 'And a tenant, I see.' Every day at noon the Drift's lamp burns in the plank door. At the first frost a Blaise wheel is carried down to the Hind Ledge and left, and it is chosen by a boy of thirteen, who lifts each rind to his face. A woman of seventy-nine walks behind him, rapping, and agrees with him, mostly.*
+[when taintSource() == 1 and causeTold(party)] *There is no hedge along the Ember Meadow now, and nothing red in it.*
+[when taintSource() == 2 and causeTold(party)] *The old well has a stone on it, and the herd drinks from the brook.*
+[when taintSource() == 3 and causeTold(party)] *The carter with the cattle-cake does not come back. Dair has left word at three inns that he would like him to.*

@@ -56,6 +56,13 @@ const led: Led[] = [
     until: ['posy_after'], did: ['posy_gentle', 'ask_hill', 'posy_yes', 'sing_still', 'play_last'], reached: ['told_at_last'],
     first: ['hill_see', 'hill_wait', 'hill_tune', 'hill_tell', 'hill_ask', 'hill_hear'],
     last: ['hill_pipe', 'hill_sing', 'hill_play', 'hill_told'] },
+  // The sow is fed and the marked wheels burned on the first day, and Imelda told that Quarn is ready; how the Tasting
+  // was is Affery's to say, in the days after.
+  { adventure: 'bearsrind', from: 'the road into Quarn', to: 'Affery Blaise, who pays in cheese',
+    until: ['owed_wheel'], did: ['leave_share'], reached: ['e_share'],
+    first: ['drift_ask', 'drift_see', 'drift_tell', 'drift_smell', 'drift_work', 'drift_nose', 'drift_long', 'drift_share',
+      'drift_pick', 'drift_leave'],
+    last: ['drift_byre', 'drift_dair', 'drift_cause', 'drift_kiln', 'drift_ready', 'drift_noon', 'drift_wheel'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
