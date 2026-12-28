@@ -6,6 +6,7 @@ import { KnownWays } from './known-ways';
 import { WayPast } from './way-past';
 import { Knowing } from './knowing';
 import type { CampaignView } from '../campaign-view';
+import type { WayInfo } from '../process';
 import type { Screen } from './screen-types';
 import { CompanyBed } from './company-bed';
 import type { Candidate } from './promotion';
@@ -72,10 +73,21 @@ export class AimCare {
     const town = WayPast.townly(campaign), risky = this.risky(bed, screen, grave);
     const past = risky ?? (bed ? this.past(campaign, screen, bed, healer ? undefined : town)
       : this.held(campaign, town));
-    const avoid = this.risks(cands, screen, grave);
-    const around = past && (!healer || risky) ? this.around(campaign, cands, town, avoid) : undefined;
+    const avoid = this.risks(cands, screen, grave), round = this.around.bind(this, campaign, cands, town);
+    const around = past && (!healer || risky) ? round({ avoid })
+      : !healer && this.snared(campaign, town) ? round({ avoid, shuns: AimCare.snares }) : undefined;
     return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
   }
+  // Whether the way home goes, further on, over a snare the company knows: the page there takes the way round it, so
+  // the way round is taken from here too. A cleric's company, hurt, was led from a gallery with a clear way to the
+  // stair back into the hall of the bones, whose way to that stair has a glyph on it, and by it straight back to the
+  // gallery (test/gold-rounds-c; OR-12895).
+  private static snared(campaign: CampaignView, town: (id: string) => boolean): boolean {
+    const here = Knowing.here(campaign), way = here ? KnownWays.way(campaign, here, town, { able: true }) : undefined;
+    const over = new Set(way?.legs.slice(1).map(l => `${l.passage}>${l.to}`));
+    return KnownWays.every(campaign).some(w => AimCare.snares(w) && over.has(`${w.passage}>${w.to}`));
+  }
+  private static snares(this: void, way: Pick<WayInfo, 'snare'>): boolean { return !!way.snare; }
   // The first room on a way to a bed, from its first on toward the town, where a band would fall on the company in a
   // fight it could lose (Guarded.dreading: the page leads into none), and who ("the mill yard, past Captain Morrow").
   // The careful reader's second run (OR-10022): Aled down and bound in the mill's cellar, the way to a healer went up
@@ -103,13 +115,13 @@ export class AimCare {
   }
   // A way toward the town past no such band, taken where the nearest goes past one: its first room's way from here,
   // by the fewest legs, or none.
-  // avoid: the places a way from here goes to only at a risk (risks).
+  // avoid: the places a way from here goes to only at a risk (risks); shuns: the ways not taken further on either.
   static around(campaign: CampaignView, cands: Candidate[], town: (id: string) => boolean,
-    avoid: ReadonlySet<string> = new Set()): Candidate | undefined {
+    over: { avoid?: ReadonlySet<string>; shuns?: (way: Pick<WayInfo, 'snare'>) => boolean } = {}): Candidate | undefined {
     const here = Knowing.here(campaign);
     if (!here) { return undefined; }
     const safe = cands.filter(c => !c.barred && !!c.exit && !c.marks.some(m => AimCare.graves.includes(m.kind)));
-    const first = WayPast.round(campaign, here, town, { avoid, risky: true });
+    const first = WayPast.round(campaign, here, town, { ...over, risky: true });
     return first ? safe.find(c => c.exit!.endsWith(first)) : undefined;
   }
   // The marks of a way at a risk, never the way to a bed (AimContinuity.grave's, but a fight: one met on the way is
