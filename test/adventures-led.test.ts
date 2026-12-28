@@ -110,6 +110,13 @@ const led: Led[] = [
     first: ['drift_ask', 'drift_see', 'drift_tell', 'drift_smell', 'drift_work', 'drift_nose', 'drift_long', 'drift_share',
       'drift_pick', 'drift_leave'],
     last: ['drift_byre', 'drift_dair', 'drift_cause', 'drift_kiln', 'drift_ready', 'drift_noon', 'drift_wheel'] },
+  // Three days of it: the Stone sings at evening and Tamsen hums at night, and the Trial is moved up the hill between
+  // them. The Run and the Scar come on the third afternoon, and Osmund says afterward what he made of it.
+  { adventure: 'lastnote', from: 'the dale road', to: 'Osmund Thirsk, who says at last well run', until: ['osmund_run'],
+    did: ['tam_come'], reached: ['whole_dale'],
+    first: ['note_dog', 'note_crooks', 'note_hour', 'note_out', 'note_tell', 'note_ewes', 'note_beck', 'note_vouch',
+      'note_reeve', 'note_wind', 'note_lift', 'note_dark', 'note_hum', 'note_home', 'note_come', 'note_whistle'],
+    last: ['note_run', 'note_down', 'note_after'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
