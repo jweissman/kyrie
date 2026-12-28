@@ -12,6 +12,7 @@
     "@types/react-dom": "19.2.2",
     "@types/three": "0.169.0",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
+    "cmu-pronouncing-dictionary": "^3.0.0",
     "eslint-plugin-no-comments": "1.2.1",
     "jiti": "2.7.0",
     "playwright-core": "1.48.2",

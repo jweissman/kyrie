@@ -20,6 +20,7 @@ import { KnowledgeDoor } from './knowledge-door';
 import { KnowledgeRatchets } from './knowledge-ratchets';
 import { ClauseCensus } from './clause-census';
 import { EmptyWords } from './empty-words';
+import { SoundHeld } from './sound/sound-held';
 import { BookLinks } from './book-links';
 import { BookRepetition } from './book-repetition';
 import { MemoCensus } from './memo-census';
@@ -98,6 +99,7 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'small.whole': { direction: 'min' as const, value: SmallLane.whole() },
+      ...Ratchets.falling('sound', SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
       'pages-unread': { direction: 'min' as const, value: PagesUnread.list().length },
       'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },
