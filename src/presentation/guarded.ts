@@ -37,7 +37,11 @@ export class Guarded {
   // The keeper itself, by id (see beyond).
   static keeper(campaign: CampaignView, place: string): string | undefined {
     const w = Guarded.world(campaign), party = campaign.playerActor;
-    if (!party || !w.test(ModuleWriter.call('been', party, place))) { return undefined; }
+    // Been there by the world, or by all it has done: whoever holds the Fool forgets each place as she leaves it, and
+    // was led down to the vault's keeper and up again for eighteen pages (OR-12843).
+    if (!party || !(w.test(ModuleWriter.call('been', party, place)) || CompanyRecall.of(campaign).been(place))) {
+      return undefined;
+    }
     // Only where nothing but a fight answers it: one the author gave another answer (the man with the black candle,
     // talked round or his candle put out by the rite) is still the aim's way in, to be answered there (OR-163).
     // And never one that lets the company be (as hostile): the Tallymen, paid their six coin and stood aside, had been

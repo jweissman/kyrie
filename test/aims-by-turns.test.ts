@@ -67,13 +67,23 @@ describe('the aims offered to be taken up', () => {
 
   // Before the iron screen of Saint Arda's, three shut in under it, a company had been sent five hours off to a supper
   // (OR-12375): what shuts the way stands here, and is to be tried.
-  it('are first one behind what shuts the way here and can be worked at', async () => {
-    const screened = `Place cistern "the cistern" is room within keep indoors.
+  const screened = (cistern: string) => `${cistern}
       Passage well "the well stair" is stair between chapel and cistern.
       Thing grate "the iron grate" on well { State shut blocking "An iron grate is across it.". State open "It is open.". }
       ${troll} ${abroad} Objective sunk when not been(party, cistern) toward cistern "Go down to the cistern.".`;
-    const t = await inside(keep(screened), 'vaulted', '=22:00');
+  // The cistern in a site of its own since 27 December (OR-12841): in the keep, it is the rest of the keep, and the
+  // aim followed goes to the grate itself, below.
+  it('are first one behind what shuts the way here and can be worked at', async () => {
+    const t = await inside(keep(screened('Place wells "the wells" is site. '
+      + 'Place cistern "the cistern" is room within wells underground.')), 'vaulted', '=22:00');
     expect(offered(t)).toEqual(['Resolve to go down to the cistern']);
+  });
+  it('are none where the aim followed has that to try itself, and it says what bars it once tried', async () => {
+    const t = await inside(keep(screened('Place cistern "the cistern" is room within keep indoors.')), 'vaulted', '=22:00');
+    const read = () => [offered(t), t.gold.map(a => a.label), t.glance.continuance?.said];
+    expect(read()).toEqual([[], ['Push and pull at the iron grate'], undefined]);
+    for (const act of ['push(t__grate)', 'listen(t__grate)']) { await t.perform(act); }
+    expect(read()).toEqual([[], [], 'The iron grate bars the way, and nothing here opens it yet.']);
   });
 
   it('are never one shown to go no further and passed over for another, nothing having happened since', async () => {
