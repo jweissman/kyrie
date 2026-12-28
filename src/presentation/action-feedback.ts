@@ -489,7 +489,7 @@ export class ActionFeedbackView {
         before.choices.filter(c => !now.has(c.id)).map(c => c.name) : [],
       ...this.opened(before, after, old), ...this.closed(before, after),
       ...AimMet.of(before, after, () => ToldConsequences.units(campaign, event)),
-      ...AimMet.given(campaign, event, after, arose.arisen),
+      ...AimMet.given(after, Undertakings.taken(campaign, event.action, arose.arisen)),
       shown: before.observations.map(o => o.text), ...LitPlace.lit(before, after) };
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {

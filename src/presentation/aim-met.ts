@@ -1,13 +1,10 @@
-import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
-import { Processes } from '../process';
 import type { ActionFeedback } from './action-feedback';
 import type { ExchangeLine } from './narrator';
 import type { PlayerSnapshot } from './player-view';
 import { FictionalTime } from '../time';
 import { AimSaid } from './aim-said';
 import { ToldConsequences } from './told-consequences';
-import { Undertakings } from './undertakings';
 
 // The aim followed, met by the act just done: said to be met, and what the company follows now in its place, said
 // with it (OR-10865). The sister's pin taken up had said "She went down for the heart of the vein", and the page went
@@ -41,13 +38,8 @@ export class AimMet {
   // What a word with somebody gave the company to do, another aim followed or none: said to be an aim, for its own
   // words had been a promise made and no more ("Say you will kill it for him", the careful reader's P79, OR-12955). A
   // thing only heard of is told in the notes.
-  static given(campaign: CampaignView, event: CampaignEvent, after: PlayerSnapshot,
-    arisen: readonly { id: string }[]): Pick<ActionFeedback, 'given'> {
-    const ids = new Set(arisen.map(o => o.id).filter(id => id !== after.followed));
-    if (!ids.size || !campaign.operator(event.action)?.topic) { return {}; }
-    const aims = Undertakings.held(campaign).filter(o => ids.has(o.id));
-    const heard = new Set(Processes.heard(campaign, aims, after.actor).map(o => o.id));
-    const given = (after.objectives ?? []).filter(o => aims.some(a => a.id === o.id) && !heard.has(o.id))
+  static given(after: PlayerSnapshot, taken: ReadonlySet<string>): Pick<ActionFeedback, 'given'> {
+    const given = (after.objectives ?? []).filter(o => taken.has(o.id) && o.id !== after.followed)
       .map(o => AimSaid.told(FictionalTime.prose(o.text)));
     return given.length ? { given } : {};
   }
