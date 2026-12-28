@@ -1,3 +1,4 @@
+import { LooseItems, type LooseItem } from './loose-items';
 import { Creation } from './rules/creation';
 import { Traits } from './ports/traits';
 import { Spellcasting } from './rules/spellcasting';
@@ -16,8 +17,8 @@ export class CreatureStore {
   static catalogAmong(kinds: KindsMade | undefined, ...own: (KindsMade | undefined)[]): ItemCatalog {
     return ItemCatalog.among(kinds, ...own);
   }
-  static fromKinds(kinds: KindsMade | undefined, creatures: Creature[] = []): CreatureStore {
-    return new CreatureStore(this.catalogOf(kinds), creatures);
+  static fromKinds(kinds: KindsMade | undefined, creatures: Creature[] = [], loose?: LooseItem[]): CreatureStore {
+    return new CreatureStore(this.catalogOf(kinds), creatures, loose);
   }
   private records = new Map<string, Creature>();
   private occupied = new Set<string>();
@@ -52,7 +53,9 @@ export class CreatureStore {
   static guard?: boolean;
   static get guarded(): boolean { return this.guard ?? Config.current.env === 'test'; }
   // The kinds of thing its creatures' things are of: their campaign's (see ItemCatalog).
-  constructor(readonly catalog: ItemCatalog, creatures: Creature[] = []) {
+  loose: LooseItems;
+  constructor(readonly catalog: ItemCatalog, creatures: Creature[] = [], loose?: LooseItem[]) {
+    this.loose = new LooseItems(catalog, loose);
     for (const creature of creatures) { this.insert(creature); }
   }
   // One kept from before every gift of a sign was given holds them all (SkyGifts.borne).
@@ -61,7 +64,7 @@ export class CreatureStore {
     CreatureSchema.validate(creature, this.catalog);
     if (this.records.has(creature.id)) { throw new Error(`Duplicate creature ${creature.id}`); }
     const owned = this.owned();
-    if (creature.state.inventory?.some(i => owned.has(i.id))) { throw new Error('Item has multiple owners'); }
+    if (creature.state.inventory?.some(i => owned.has(i.id) || this.loose.has(i.id))) { throw new Error('Item has multiple owners'); }
     this.write(creature);
     for (const i of creature.state.inventory ?? []) { owned.add(i.id); }
     this.revision++;
@@ -83,6 +86,7 @@ export class CreatureStore {
     // What they hold carried over where it is known, not gathered again from every record (OR-1363).
     next.records = new Map(this.records); next.items = this.items && new Set(this.items);
     next.stamps = new Map(this.stamps);
+    if (this.loose.size) { next.loose = this.loose.copy(catalog); }
     for (const creature of added) { next.insert(creature); }
     if (order) {
       const listed = order.filter(id => next.records.has(id)), seen = new Set(listed);
@@ -156,6 +160,9 @@ export class CreatureStore {
     if (all.some(c => c.state.inventory?.some(i => previousItems.has(i.id)
       && (options.remade?.get(i.id) ?? previousItems.get(i.id)) !== i.definition))) { throw new Error('Cannot replace instantiated item identity'); }
     const itemIds = all.flatMap(c => (c.state.inventory ?? []).map(i => i.id));
+    if (this.loose.size && itemIds.some(id => this.loose.has(id))) {
+      throw new Error('Item has multiple owners');
+    }
     if (new Set(itemIds).size !== itemIds.length) { throw new Error('Item has multiple owners'); }
     // A record the commit leaves as it was stays where it lies, and so does the revision: a watch's lease of everyone
     // under a lasting condition had written every record again, changed or not, and every group's facts were then

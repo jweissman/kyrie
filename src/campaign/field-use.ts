@@ -152,6 +152,7 @@ export class FieldUse {
   // and to wait out a night, and in the day, or in a lit room.
   static advance(store: CreatureStore, elapsed: number, events: CombatEvent[],
     scene?: { world: World; actors: CampaignActor[]; player?: string; asleep?: boolean; seed?: string }) {
+    if (store.loose.size) { store.loose.advance(); }
     const timed = this.timed(store);
     if (!timed.length) { return false; }
     const place = scene?.player ? scene.world.one('at', scene.player) : undefined;

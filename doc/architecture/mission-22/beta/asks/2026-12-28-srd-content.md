@@ -1,0 +1,1 @@
+Please take another look overall at our content (items, spells, monsters, scenario/encounter tables) and try to identify gaps. It would be nice to try to think as clearly as we can about the overall critical path towards something like "full" SRD alignment, identify what the blockers might be and go after them directly!

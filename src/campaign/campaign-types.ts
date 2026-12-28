@@ -69,6 +69,7 @@ export interface CampaignSave {
   // Where the definition's schemas are the module's actions, and written once, there (see SavedSchemas).
   schemas?: 'actions';
   version: 1; module: import('./saved-declarations').SavedModule; definition?: CampaignDefinition; state: Omit<CampaignState, 'party' | 'creatures'>;
+  looseItems?: import('../loose-items').LooseItem[];
   creatures: Creature[]; events: CampaignEvent[]; encounter: number;
   observations: Record<string, number>;
   // Where each module it holds back joins when it is taken up (JoinOrder, KeptJoins), while it holds one.

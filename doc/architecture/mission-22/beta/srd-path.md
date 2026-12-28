@@ -17,6 +17,31 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
+### From a catalog to play
+
+Run `bun scripts/census/srd-content.ts` for the room and item samples and
+`bun scripts/census/content-flow.ts` for the whole local catalog. The latter counts 521 things,
+655 spell entries and 137 base creature kinds. Of those, at least 483 things and 299 spells pass its
+usefulness checks. Three or more files name at least 233 integrated things, 11 integrated spells and
+52 integrated creature kinds. A mention in several files remains a proxy for integration.
+
+* Of 4,493 resident groups in 160 seeded dungeon plans, 4,372 name a species. The planned
+  species and variation string matches a mapping in 2,507 groups. Only 263 match a form that
+  passes resolution, including 185 with an identity proof. Companions count separately. This
+  excludes later waves, keepers added outside rooms and changes during play. Check bat (211),
+  bear (172), spider (154) and xill (137) first. All four mapped forms fail resolution. Compare
+  the delivered attacks and defences at room rank and check escape routes before replacing them.
+  Another 241 groups use hollow_stalker. Leave local designs outside the SRD target unless a
+  source correspondence can be demonstrated.
+* All 45 cited items can be drawn in loot. All 45 meet the local usefulness check,
+  28 lack a named placement in the data and four meet the integration threshold. The reference
+  town now stocks five cited kinds on fixed shelves including Dispel Magic and Lightning Bolt.
+  Its chest is a data table read by the same census as other placements.
+* The Ring of Spell Turning follows the owner's targeted save rule. Its additional die and
+  natural twenty are separate from the Revised 3.5 ward's finite reserve. The Ring of Reprisal
+  keeps Orsino's percentage and damage rules. The Wand of Wonder uses Orsino's nine spells
+  at the user's level. Keep all three outside the Revised 3.5 count.
+
 ### Recommended order and finish lines
 
 1. **Put proven forms in front of players.** The creature manifest now lists 19 sampled source
@@ -35,10 +60,11 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
    exactly one resource. Keep exceptions visible until the rules and the comparison agree.
    Another 23 titles differ only on targeting and 20 only on duration. Test the excluded target
    or the last tick as well as success. The spell manifest records each selected form’s differences.
-3. **Preserve one loose object.** First show an enchanted weapon and a partly spent wand surviving
-   drop, reload and pickup by another owner. Verify that time passes on the ground, a failed recall
-   cannot duplicate the item and the old owner loses access. This addresses the first dependency
-   of 23 object and 15 equipment spells. Use the same custody rule to empty an expiring room.
+3. **Prove recall next.** A loose item now keeps charges, material and the unspent duration
+   of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
+   has a test in field-magic and small/state-kinds. Next test an attempted recall while another
+   creature holds the item, then a successful one from a container. Verify a unique owner and
+   the disappearance of the old location. Use the same custody rule to empty an expiring room.
    Pin the source item inventory and grade acquisition, activation, depletion and transfer separately.
 4. **Expand the bestiary by mechanic.** Starting at 153, the 55 remaining records without special
    attacks, 51 with spell-like abilities and 45 with improved grab would bring the ceiling to 304.

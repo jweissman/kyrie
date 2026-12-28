@@ -60,7 +60,7 @@ export class Campaign implements WatchHost {
       // Its own kinds first: the company carries things of them, in a page that may have played nothing yet.
       this.vocabulary.install(saved.module.catalog); this.definition = SavedSchemas.read(saved);
       this.committed = new CommittedWorld((this.inputs = new SavedDeclarations()).read(saved.module), true);
-      this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures);
+      this.creatures = CreatureStore.fromKinds(saved.module.catalog, saved.creatures, saved.looseItems);
       this.current = saved.state; this.record = new CommandRecord(this, saved.events); this.encounter = saved.encounter;
       this.observations = saved.observations;
       // A save from before demand grounding holds grounded actions; its schemas are in the definition.
@@ -113,7 +113,8 @@ export class Campaign implements WatchHost {
     this.keepFacts();
     const copy = Object.create(Campaign.prototype) as Campaign, arrays = CampaignCopies.arrays, world = this.world;
     const module = JoinedCheck.copied(this.module, arrays(this.module)), current = CampaignCopies.state(this.current);
-    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot), committed = new CommittedWorld(module);
+    const creatures = new CreatureStore(this.catalog, this.creatures.snapshot, this.creatures.loose.snapshot);
+    const committed = new CommittedWorld(module);
     const projection = this.projection.forked(world, this.creatures,
       { world: committed.share(current, world), store: creatures });
     Object.assign(copy, {
@@ -201,6 +202,7 @@ export class Campaign implements WatchHost {
     // Its schemas are its module's actions, written once (SavedSchemas: MT-27).
     const save: CampaignSave = { version: 1, actionFormat: 'schemas', module: (this.inputs ??= new SavedDeclarations())
       .of(this.module), ...SavedSchemas.of(this.definition, this.module), state: this.current,
+      ...this.creatures.loose.size ? { looseItems: this.creatures.loose.snapshot } : {},
       creatures: live ? this.creatures.live as Creature[] : this.creatures.snapshot, events: this.record.entries,
       encounter: this.encounter, observations: this.observations, ...JoinOrder.keptOf(this) };
     return live ? save : structuredClone(save);
