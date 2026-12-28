@@ -33,8 +33,8 @@ const dear = `${dark}: Nell, a chandler, sells a candle at 2 coin, more than the
 
 class Shops {
   // Been in the workings and out again to the green, the aim taken up, with so much coin in the purse.
-  static async home(coin: number, more = ''): Promise<Tiny> {
-    const t = await Tiny.start(town(coin, more), { horizon: ['services', 'exploring'],
+  static async home(coin: number, more = '', packages: string[] = []): Promise<Tiny> {
+    const t = await Tiny.start(town(coin, more), { horizon: ['services', 'exploring', ...packages],
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', outfit: 'own' }] });
     for (const way of ['track,t__mouth', 'timber,t__adit', 'timber,t__mouth', 'track,t__green']) {
       await t.perform(`go(t__${way})`);
@@ -84,6 +84,17 @@ describe('a light sought in a town of two shops', () => {
     // Not enough for his torch, but for a candle: the workings are offered again.
     expect(t.gold.map(a => a.label)).toEqual(['Resolve to ask Hob what he saw down there']);
     expect(t.glance.need?.join(' ')).toContain('the old workings can be tried again');
+  });
+  // One who could cast Light had been told that he had nothing to see by, in the sun over the old workings, and sent to
+  // town for a candle (OR-12987): the way in is led, and the light is cast there.
+  it('is not sought with a spell of light ready', async () => {
+    const t = await Shops.home(2, '', ['care']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the chandler\'s, for a light']);
+    const c = t.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    const member = t.world.relatedTo('memberOf', 'party')[0]!.args[0]!;
+    c.commit(c.world.apply([{ kind: 'assert', call: { kind: 'call', name: 'canCast', args: [member, 'conjure_light'] } }]));
+    t.look();
+    expect([t.gold.map(a => a.label), t.glance.need]).toEqual([['To the mouth'], undefined]);
   });
   // Under the ground, somewhere lit: the way out to the open is dark, and no errand in the town wants a light for it.
   it('is not sought for the way out of the dark', async () => {

@@ -11,12 +11,12 @@ import { Laden, type Sale } from './laden';
 // the need is owed a place among the four while the need is real (Obligations' need), and its label says what for.
 // want: what a way or a talk is led for, for its label; home: a bed of the company's own; sale: no need, but
 // said in the same way, whoever would buy what the company carries (Laden); light: something to see by, sold there
-// (LightSought).
-export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale' | 'light';
+// (LightSought); errand: a thing the aim wants first, sold where the gold goes, whose words AimErrand gives.
+export type Want = 'bed' | 'food' | 'board' | 'home' | 'sale' | 'light' | 'errand';
 interface Needs { hungry: boolean; weary: boolean; bed?: string; food?: string; home?: true; sale?: Sale }
 export class DailyNeeds {
-  private static readonly words: Record<Exclude<Want, 'sale'>, string> = { bed: 'a bed', food: 'food', board: 'a bed and supper',
-    home: 'your own bed', light: 'a light' };
+  private static readonly words: Record<Exclude<Want, 'sale' | 'errand'>, string> = { bed: 'a bed', food: 'food',
+    board: 'a bed and supper', home: 'your own bed', light: 'a light' };
   // A way to where a light is sold, or the talk in which it is bought, led for that.
   static lit(c: Candidate): Candidate {
     return { ...c, want: 'light', ...c.kind === 'talk' ? {} : { label: `${c.label}, for ${this.words.light}` } };
@@ -67,7 +67,8 @@ export class DailyNeeds {
   static asked(c: Candidate): { label: string; want?: Want } {
     const { night, hungry, hurt, dark } = c.leaves ?? {}, met = !!c.for && [night, hungry, dark].includes(c.for);
     if (!c.want || (c.kind === 'talk' && !met && !(c.need && c.for !== hurt))) { return { label: c.label }; }
-    return { want: c.want, label: c.kind === 'talk' && c.want !== 'sale' ? `${c.label} about ${this.words[c.want]}` : c.label };
+    const { want } = c, about = c.kind === 'talk' && want !== 'sale' && want !== 'errand' ? this.words[want] : undefined;
+    return { want, label: about ? `${c.label} about ${about}` : c.label };
   }
   // The label's need, to be kept where the label is made shorter (RowDepth): what it is led for, and the rest of it.
   // A sale is no need: there the way keeps its name, and the sale is said beside it (OR-12757).

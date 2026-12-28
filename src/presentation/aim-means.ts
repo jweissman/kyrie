@@ -110,9 +110,10 @@ export class AimMeans {
     const carried = Carriers.kinds(campaign), purse = this.purse(campaign);
     const [sold] = this.nearest(campaign, Means.sources(campaign, short.needs).filter(s => !carried.has(s.kind)
       && CompanySenses.asks(campaign, s) <= purse));
-    // Nobody known sells it: what shuts the way on is said all the same, from every room of its site (OR-12554).
+    // Nobody known sells it for the coin there is: what shuts the way on is said all the same, from every room of its
+    // site (OR-12554), and from outside it (AimBarred.unsold).
     return sold ? { aim: lead.aim, source: 'means', next: [sold.seller], kinds: [sold.kind], bar }
-      : lead.source === 'here' && bar.at !== stand.here ? { ...lead, bar } : lead;
+      : bar.at !== stand.here ? { ...lead, bar } : lead;
   }
   // The place itself the aim goes to: never one where somebody is wanted, or a day waited for.
   private static goal(campaign: CampaignView): string | undefined {
