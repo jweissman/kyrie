@@ -18,6 +18,7 @@ import { RegionRumours } from './region-rumours';
 import { RegionShut } from './region-shut';
 import { RegionUndertown } from './region-undertown';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 import { FirstAims } from './first-aims';
 import { RegionOutskirts } from './region-outskirts';
 import { RegionPractitioners } from './region-practitioners';
@@ -309,7 +310,7 @@ export class RegionWriter {
   private static deep(region: Region, company: Company | null): string[] {
     const town = ReferenceSettlement.of(region);
     return company && town ? [...RegionUndertown.lines(region, town), ...RegionExplore.lines(region, town),
-      ...RegionBounds.lines(region, town)] : [];
+      ...RegionBounds.lines(region, Village.town(region) ?? town)] : [];
   }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {

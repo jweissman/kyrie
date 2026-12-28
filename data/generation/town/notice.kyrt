@@ -270,8 +270,10 @@
   // What he tells once brought up, a fact the company keeps (his arc: returnarc).
   Entity {t}_sw_story1: fact "{lostname}'s party went on to {farname} without him, and did not come back.".
   Pursuit {lost}_close for {lost} "staying close to you" priority 30 when following({lost}, party) seeks together({lost}, party).
-  // The Company's hand, at the fire: hired, she asks more than a first return pays.
-  Person {hand} "{handname}" at {house} { Role "tally-hand of {co}". Ancestry {folk}. Calling {handcalling}. Peaceable. Pronouns she. }
+  // The Company's hand, at the fire once the company has been below, and not before: a village has nobody about who has
+  // nothing to say yet (DR-510). Hired, she asks more than a first return pays.
+  Rule {t}_hand_in when {t}_deepest(party) >= 1 and at({hand}, {beyond}) { Retract at({hand}, {beyond}). Assert at({hand}, {house}). }
+  Person {hand} "{handname}" at {beyond} { Role "tally-hand of {co}". Ancestry {folk}. Calling {handcalling}. Peaceable. Pronouns she. }
   Initially Set hire({hand}) to 20.
 --- returnhail
   // Met, the way walked is chalked on the board (after the meeting, in the same pass), said by the board itself: the

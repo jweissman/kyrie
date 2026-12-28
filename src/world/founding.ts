@@ -79,6 +79,10 @@ export class Foundings {
   // reads a settlement's name.
   static kinds(region: Region): Kind[] {
     const out: (Kind | undefined)[] = region.settlements.map(() => undefined), draw = new Draw(`${RegionKey.of(region)}:foundings`);
+    // The village a life begins in is fields, or what its archetype says (the coast's, a fishing place:
+    // SettlementArchetypes). Before it is one (Village.seated), it is named as the chief place of its valley it was.
+    const first = ReferenceSettlement.of(region), says = first && ReferenceSettlement.archetype(region).founding;
+    if (first && first.size !== 'town') { out[0] = says ?? 'farm'; }
     const fort = this.fort(region);
     if (fort !== undefined) { out[fort] = 'fortress'; }
     // One crossing: the settlement, not the town, nearest where a road fords or bridges a named river.
@@ -91,11 +95,7 @@ export class Foundings {
     if (came >= 0) { out[came] = 'migration'; }
     const quiet = region.settlements.map((s, i) => i).filter(i => !out[i] && region.settlements[i]!.size !== 'town');
     if (quiet.length && draw.chance(0.5)) { out[quiet.at(-1)!] = 'monastery'; }
-    // The first town of an archetype that says what made it (the coast's, a fishing town: SettlementArchetypes).
-    const first = region.settlements[0];
-    if (first && ReferenceSettlement.is(region, first) && ReferenceSettlement.archetype(region).founding) {
-      out[0] = ReferenceSettlement.archetype(region).founding;
-    }
+    if (says) { out[0] = says; }
     return region.settlements.map((s, i) => out[i] ?? this.living(region, s, draw));
   }
   // What a settlement no circumstance made lives by: the town by its market or its harbour; the rest by their trade,
