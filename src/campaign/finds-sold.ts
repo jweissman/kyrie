@@ -1,5 +1,5 @@
 import { ModuleWriter, type Change, type World } from 'kyr-lang';
-import { SpareFinds } from '../process/spare-finds';
+import { SpareFinds } from './spare-finds';
 import type { TickHost } from './campaign-tick';
 
 // What the company found, sold all at once (belongings.kyr's sellsUp, said by sell_finds; OR-13283): each thing a
