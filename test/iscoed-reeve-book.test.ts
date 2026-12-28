@@ -79,7 +79,7 @@ describe('the reeve, told how Mardle counts the droves', () => {
     const told = (await take(/^Tell the reeve how Mardle counts the droves/)).scene.lines.join(' ');
     expect(told).toContain('comes back up from the counter with Mardle’s tally-book under his arm');
     // And handed on by her before the command is done, to an honest man who can count.
-    expect(told).toContain('She reads one page and holds it out to Gwil Pryce.');
+    expect(told).toContain('The reeve reads one page and holds it out to Gwil Pryce.');
     expect([holds('keeps', 'drove__clerk', 'drove__book'), holds('keeps', 'gate__reeve', 'drove__book'),
       holds('keeps', 'gate__wright', 'drove__book'), holds('covets', 'gate__reeve', 'drove__book')])
       .toEqual([false, false, true, false]);
