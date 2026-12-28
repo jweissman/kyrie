@@ -27,7 +27,7 @@ orchard_pear: Ask Tamsin about the pear in the churchyard.; when the salt is kno
 orchard_settle: Ask Tamsin what would settle the orchard.; when the pear is explained and the orchard stands; until the graft is known; toward tamsin
 orchard_tell: Tell Ellery that the orchard wants his pear.; when the graft is known and the orchard stands; until elleryTold(party); toward ellery
 orchard_cut: Ask Ellery for a cutting of Nance's pear.; when the graft is known and elleryTold(party) and the orchard stands; until scionGiven(party); toward ellery
-orchard_graft: Graft the cutting onto the Mother Tree.; when scionGiven(party) and the orchard stands; until the orchard is grafted; toward the Wardens' Orchard
+orchard_graft: Graft the cutting onto the Mother Tree.; when scionGiven(party) and the orchard stands; until the orchard is grafted; toward orchard
 orchard_stop: Ask Tamsin about the salt in the roots. The orchard stands, and is drinking it still.; when the salt is known and the orchard is grafted; until the gate is known; toward tamsin
 orchard_bar: Ask Tamsin for the bar that turns the wheel.; when the gate is known and the orchard is grafted and not the wheel is turned; until holding(party, wf_bar); toward tamsin
 orchard_way: Ask Hobin Lunt for the safe way over the Gault.; when the gate is known and the orchard is grafted and holding(party, wf_bar) and not the wheel is turned; until the way is known; toward hobin
