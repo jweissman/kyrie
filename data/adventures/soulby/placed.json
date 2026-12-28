@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "source": [
+    "site.scene",
+    "site.kyr",
+    "folk.scene",
+    "hill.scene",
+    "hill.kyr",
+    "aims.scene",
+    "endings.scene",
+    "placed.kyr",
+    "placed.scene"
+  ],
+  "rules": [
+    "world",
+    "bonds"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "dale",
+    "road": "road"
+  },
+  "imports": [
+    "party",
+    "word",
+    "word_gone",
+    "word_sat",
+    "word_still"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  },
+  "optional": [
+    "word",
+    "word_gone",
+    "word_sat",
+    "word_still"
+  ]
+}

@@ -1,0 +1,93 @@
+// The hill's four ways out, its two small endings, and the places where it must refuse.
+Module soulby_journeys "The Hill Goes Home, its journeys" {
+  Spec told_at_last "Posy asks the hill on the first night and has its answer on the second: it goes, and she is not hurt by it" seed soulby {
+    Play verses, gentle, asked.
+    Expect no choice "Ask Posy what the hill said".
+    Play pipe, answered, sing, play.
+    Expect reached(told_at_last) and not posyPushed(party) and state(hill, gone).
+    Expect hour(clock) == 23 and day(clock) == 2.
+  }
+
+  Spec told_by_pushing "Posy pushed into it plays the same evening, and the ending says who pushed her" seed soulby {
+    Play verses, push, pipe, sing.
+    Expect posyWilling(party) and posyPushed(party).
+    Expect no choice "Have Posy play".
+    Play dusk, play.
+    Expect reached(told_by_pushing) and day(clock) == 1.
+  }
+
+  Spec bedded_home "The bones laid in the Bed bring the hill home by morning, the straight way, and the damsons are on it" seed soulby {
+    Play corwen, leave, dusk, lift, lay, "Wait until first light".
+    Expect reached(bedded_home) and not posyWilling(party) and treesDown(orchard).
+    Expect told "There will be fewer of them".
+  }
+
+  Spec bedded_led "A child walks in front of it, and not one tree is down" seed soulby {
+    Play corwen, leave, dorrit, ">flank", gentle, leads, dusk, lift, lay.
+    Expect not treesDown(orchard).
+    Play "Wait until first light".
+    Expect reached(bedded_home). Expect told "damson leaves in her hair".
+  }
+
+  Spec bedded_knowing "Posy asked it, it said yes, and the bones still went home: the ending knows" seed soulby {
+    Play verses, gentle, asked, answered, leave, lift, lay, "Wait until first light".
+    Expect reached(bedded_knowing) and day(clock) == 3.
+  }
+
+  Spec bones_back "Who has the bones in the lanes at daybreak gives them back, and the hill turns to the churchyard again" seed soulby {
+    Play corwen, leave, dusk, lift, ">pasture", "Wait until first light".
+    Expect told "She cannot be about the lanes by day".
+    Expect state(hill, walking) and not holding(party, soulby_bones) and treesDown(orchard).
+  }
+
+  Spec sat_on_warned "The reeve told the hour rings the bell, and the village is in the lane" seed soulby {
+    Play warn, ">green", fair_night.
+    Expect told "for the Fair".
+    Play to_midnight.
+    Expect reached(sat_on) and reeveWarned(party) and standsBy(hill, green).
+  }
+
+  Spec sat_on_unwarned "Nobody told the reeve the hour: the hill sits down on eleven cottages" seed soulby {
+    Play to_midnight.
+    Expect reached(sat_on_unwarned).
+  }
+
+  Spec sung_still "The three verses hold the hill where it is, on half a barn, and the day after the Fair it is there yet" seed soulby {
+    Play verses, sing, to_morning.
+    Expect reached(sung_still). Expect told "half of Gerrold Bedlow's barn".
+  }
+
+  Spec sung_on_the_green "Sung to on the night of the Fair, it stays on the green, and the road goes round" seed soulby {
+    Play verses, fair_night, sing, to_morning.
+    Expect reached(sung_still) and standsBy(hill, green). Expect told "the road into Soulby goes round".
+  }
+
+  Spec climbs "The way up the hill begins where the hill is, from day to day" seed soulby {
+    Play ">pasture". Expect choice "^To the flank".
+    Play "=day 2 15:00". Expect no choice "^To the flank".
+    Play ">orchard", ">flank", fair_night. Expect choice "^To the green". Expect no choice "^To the damson".
+  }
+
+  Spec reeve_coin "The reeve's thirty crowns and Gerrold's barn are both in the ending" seed soulby {
+    Play hush, barn, corwen, leave, dusk, lift, lay.
+    Expect reevePaid(party) and barnPaid(party).
+    Play "Wait until first light". Expect told "a door in the hill end".
+  }
+
+  Spec rope "The reeve cuts her rope before the tower comes with it" seed soulby {
+    Play ">orchard", "Ask Hepsibah about the rope", "Say that the rope", ">churchyard".
+    Expect ropeCut(party). Expect told "A yard of cut hawser".
+  }
+
+  Spec bones_need_leave "The sexton does not hand over the bones to someone who has not told him what the hill is doing" seed soulby {
+    Play ">churchyard", dusk.
+    Expect no choice "Take Orla's bones from the churchyard".
+  }
+
+  Spec posy_will_not_play_unasked "Posy will not play the verse to a hill that is walking, or if she has not been told" seed soulby {
+    Play verses, pipe, dusk.
+    Expect no choice "Have Posy play the verse Orla never sang".
+    Play gentle, sing.
+    Expect no choice "Have Posy play the verse Orla never sang".
+  }
+}

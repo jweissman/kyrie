@@ -1,0 +1,45 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+ENDING bedded_knowing: The Hill Said Yes when state(hill, bedded) and posyWilling(party)
+*Corwen Thripp comes out with a spade and stands at the empty grave. Hepsibah Skelwith, who has not slept, tells him to put the turf back and come to breakfast. Soulby has its hill and its late damsons and its Fair, and nobody mentions the hill at it, which in the dale is understood to be the kindest thing that can be done. Posy Ketterick does not come down for the Fair. She sits on the brow with the pipe in her lap. She had asked it, and it had said yes, and you had taken it home. She does not say that you were wrong. She plays the lullaby, because that one at least can be played where it is, and the hill hums the same three notes under her, and the three notes are not the same ones. They have gone a little lower.*
+[when treesDown(orchard)] *Eleven rows of the damsons are down, where it came to meet her. Hepsibah Skelwith has walked them with her notebook, touching each one.*
+[when barnPaid(party)] *Gerrold Bedlow builds his barn again on what you gave him, and puts a door in the hill end.*
+[when reevePaid(party)] *The thirty crowns are still in your purse. Nobody has asked what they were for.*
+---
+ENDING bedded_home: The Hill Goes Home when state(hill, bedded) and not posyWilling(party)
+*Ketterick Law is in its Bed, with its thorn on its crown and a furrow behind it a mile long. Corwen Thripp comes out with a spade and stands at the empty grave, and Hepsibah Skelwith, who has not slept, tells him to put the turf back and come to breakfast. The Fair opens on its day. Nobody mentions the hill at it, and in the dale it is understood that this is the kindest thing that can be done. In the afternoon Dorrit Sedgwick sits at her door with her rope. She does not skip it. 'It is back where it was,' she says. 'Is that right?' And nobody can tell her, and she goes on holding the rope. That night the hill hums three notes, and begins again, as it will every night for as long as there is a Soulby to hear.*
+[when treesDown(orchard)] *There are eleven rows down in the orchard, where it came to meet her by the straight way. Hepsibah Skelwith writes the number in her notebook and does not say it. There will be a late damson in Soulby. There will be fewer of them.*
+[when posyLeads(party)] *Not one tree is down. Posy Ketterick slept until noon, and there were damson leaves in her hair.*
+[when barnPaid(party)] *Gerrold Bedlow builds his barn again on what you gave him, and puts a door in the hill end.*
+[when reevePaid(party)] *The thirty crowns are still in your purse. You kept it quiet, and it is quiet.*
+---
+ENDING sung_still: A Hill Is Where It Stops when state(hill, still) and morningAfter()
+*It stays, with its thorn leaning toward the churchyard. The Fair is a great success. In the evenings children skip the rhyme and stop before the last line without being told to, and Posy Ketterick sleeps on its flank. She has not asked it anything since, and it has not asked her. Perrin Yeldham's book has one new line in it: the benchmark has been moved a mile, by its own consent.*
+[when standsBy(hill, pasture)] *It stays all that winter on the half of Gerrold Bedlow's barn it was sitting on when you sang, and the orchard is in its lee to the last row. The damsons ripen.*
+[when standsBy(hill, orchard)] *It stays all that winter where the orchard hedge was. The damsons ripen under it, out of every wind there is.*
+[when standsBy(hill, green)] *It stays all that winter on the green, with eleven rows of damsons flat behind it, and the road into Soulby goes round.*
+[when barnPaid(party)] *Gerrold Bedlow has your fifteen coin on the shelf over his door. He is waiting to see.*
+[when reevePaid(party)] *The thirty crowns are still in your purse. They were to keep it quiet, and it is.*
+---
+ENDING told_at_last: The Last Verse when state(hill, gone) and not posyPushed(party)
+*Ketterick Law goes down the dale at seventeen yards an hour, and Soulby turns out to watch. It leaves a furrow, a pale hollow, and the whole west open for the first time in six hundred years. The church bell rings, though no one has told it to. Dorrit Sedgwick, who could not be got to move from her stool, says to nobody, 'Well. About time.' Perrin Yeldham follows the hill with his rod as far as the county bound and writes down its bearing, and sends the page to Dun Rì, where it is entered in the Survey as a revision: Ketterick Law, formerly of Soulby, gone south-east upon its own affairs. The next spring the damsons freeze in the bloom, and Soulby sells apples. Posy Ketterick stands in the hollow and waves until there is nothing to wave at. Then she lies down in it, and for the first time in her life nobody tells her what to feel.*
+[when yeldhamWrote(party)] *There is a line under the bearing, in the same pencil, that is not a measurement: it had been waiting to be told.*
+[when barnPaid(party)] *Gerrold Bedlow builds his barn again on what you gave him. He leaves the end of it open, that first summer, on the side it would come from.*
+[when reevePaid(party)] *Hepsibah Skelwith does not ask for her thirty crowns. Two hundred people watched it go.*
+---
+ENDING told_by_pushing: The Last Verse, Played Well Enough when state(hill, gone) and posyPushed(party)
+*Ketterick Law goes down the dale at seventeen yards an hour, and Soulby turns out to watch it go. Posy Ketterick has played the verse correctly, without one mistake, and put the pipe in her pocket, and she does not look at you. She is not unkind. She is a child who was told what her duty was, and did it, and will remember who told her. The damsons freeze in the spring. Perrin Yeldham follows the hill to the county bound with his rod and comes back without writing anything down. Somewhere in the south-east a hill is being free. Posy says nothing about that either.*
+[when barnPaid(party)] *Gerrold Bedlow builds his barn again on what you gave him, and does not say that it was well done.*
+[when reevePaid(party)] *Hepsibah Skelwith does not ask for her thirty crowns. Two hundred people watched it go.*
+---
+ENDING sat_on: The Hill Sits Down when state(hill, onvillage) and reeveWarned(party)
+*It comes down on the churchyard with a sound like a very large person sitting down in a very small chair. The lane is empty; the church bell has been ringing since dusk and nobody is in the way. In the morning Soulby is a village with a hill in the middle of it. The church is halfway up its flank, entire, at a slight angle, with the bell still moving in the tower. The Fair is held that day on the Law's brow, with a view of the dale, and sells out of everything. Nobody is hurt. Corwen Thripp sits on the church step all morning with his hat in his hands, and at noon the hill, which has found what it was looking for, sighs once and is quiet.*
+[when reevePaid(party)] *Hepsibah Skelwith does not ask for her thirty crowns. They were to keep the hill quiet, and two hundred people are having their breakfast on it.*
+---
+ENDING sat_on_unwarned: The Hill Sits Down on Soulby when state(hill, onvillage) and not reeveWarned(party)
+*It comes down on the churchyard in the dark with a sound like a very large person sitting down in a very small chair, and the village, in its nightshirts, is in the lane, because the hill hums for a mile before it arrives and nobody in Soulby can sleep through a hum. Nobody is hurt. Eleven cottages are under it and the church is halfway up its flank, entire. In the morning the Fair's tents are on the Law's brow, with the damsons, and the reeve, who has done a sum, sits in the grass beside the sexton and does not say that she told them so.*
+[when knows(party, pace_known)] *You knew the hour. Nobody has asked you.*
+[when reevePaid(party)] *Nor does she ask for her thirty crowns.*
+---

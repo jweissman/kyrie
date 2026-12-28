@@ -170,3 +170,12 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     How: the reading FactReach makes of acts, made of greetings: a line waiting on a fact nobody writes, or on a person
       who by the facts it waits on stands elsewhere
     When: M22-beta, Instruments
+
+  @OR-12863 @P3 @requirement
+  Scenario: Every name of an adventure's that is taken is said at once
+    Spec: test/small/canonical-names.test.ts
+    In: the canon's names
+    Test: reads a scene script's flags and its pages, every one that is taken at once
+    Wanted: `bin/kyrie names --in <id>` says every relation, measure, query, rule and ending of the adventure's own that the shared rules or the canon have, together. Four had been met one at a time, by a load that stopped at each | the friction.md of The Hill Goes Home (adventure/soulby), 27 December
+    Status: closed (27 Dec, soulby-1227): it reads the module's own files, the flags and pages of its scenes among them, and ends with how many names it read
+    When: M22-beta, Instruments

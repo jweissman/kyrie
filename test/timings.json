@@ -3069,6 +3069,7 @@
     "test/small/one-story.test.ts": 2600,
     "test/small/peoples-who-sat.test.ts": 1800,
     "test/small/making-last-page.test.ts": 2600,
-    "test/small/home-round-a-snare.test.ts": 1700
+    "test/small/home-round-a-snare.test.ts": 1700,
+    "data/adventures/soulby/specs": 24000
   }
 }

@@ -1,0 +1,120 @@
+Module soulby "The Hill Goes Home" {
+  Thing hill "Ketterick Law" at flank {
+    State walking "The hill is walking.".
+    State trailing "The hill is following.".
+    State still "The hill is still.".
+    State bedded "The hill has gone home.".
+    State gone "The hill has gone.".
+    State onvillage "The hill has sat down.".
+  }
+  // Where the hill stands is where the one way up it begins: an event says it (`(Assert standsBy(hill, orchard).)`), and
+  // the way is tied there in the same breath. Sat down on the village, it has the church on its flank.
+  Relation standsBy(thing, place) exclusive.
+  Initially Assert standsBy(hill, pasture).
+  Rule slope_moves when standsBy(hill, ?p) and connects(slope, ?q, flank) and not standsBy(hill, ?q) {
+    Retract connects(slope, ?q, flank). Retract connects(slope, flank, ?q).
+    Assert connects(slope, ?p, flank). Assert connects(slope, flank, ?p).
+  }
+  Rule slope_goes when state(hill, gone) and connects(slope, ?q, flank) {
+    Retract connects(slope, ?q, flank). Retract connects(slope, flank, ?q). Retract standsBy(hill, ?q).
+  }
+  Rule church_goes_up when state(hill, onvillage) and connects(lychgate, green, churchyard) {
+    Retract connects(lychgate, green, churchyard). Retract connects(lychgate, churchyard, green).
+    Assert connects(lychgate, flank, churchyard). Assert connects(lychgate, churchyard, flank).
+  }
+  Kind soulby_bones "a box of Orla Ketterick's bones" is gear worth 0 weighing 4 described "A narrow elm box, new, with a brass plate Corwen Thripp has engraved himself and not quite straight. It is lighter than it should be.".
+  Kind soulby_pipe "Orla Ketterick's pipe" is gear worth 0 weighing 1 described "A shepherd's pipe of elder wood, six holes, worn smooth on the underside where a thumb lay for sixty years. It has been in the wet and has not warped.".
+
+  // The days are counted from the one the company comes on, whatever hour that is: the Fair opens on the third of them,
+  // and the hill comes on its night.
+  Measure dayCome(thing). Relation counted(thing).
+  Rule days_begin when within(party, dale) and not counted(hill) { Assert counted(hill). Set dayCome(hill) to day(clock). }
+  Query hedgeHour() means counted(hill) and (day(clock) - dayCome(hill) >= 2 or (day(clock) - dayCome(hill) == 1 and hour(clock) >= 14)).
+  Query ropeHour() means counted(hill) and (day(clock) - dayCome(hill) >= 2 or (day(clock) - dayCome(hill) == 1 and hour(clock) >= 22)).
+  Query fairOpen() means counted(hill) and day(clock) - dayCome(hill) == 2 and hour(clock) >= 6.
+  Query fairNight() means counted(hill) and (day(clock) - dayCome(hill) >= 3 or (day(clock) - dayCome(hill) == 2 and hour(clock) >= 12 and dark())).
+  Query midnight() means counted(hill) and day(clock) - dayCome(hill) >= 3.
+  Query morningAfter() means counted(hill) and (day(clock) - dayCome(hill) >= 4 or (day(clock) - dayCome(hill) == 3 and hour(clock) >= 6)).
+
+  Measure askedAt(thing). Measure liftedAt(thing). Measure laidAt(thing).
+  Relation corwenLets(group). Relation reevePaid(group). Relation reeveRefused(group). Relation reeveWarned(group).
+  Relation barnPaid(group). Relation posyTold(group). Relation posyPushed(group). Relation posyAsked(group).
+  Relation posyWilling(group). Relation posyLeads(group). Relation sungStill(group).
+  // Laid in the Bed, the hill on its way; the rope on the tower, parted or cut; the damsons it has walked over.
+  Relation laidDown(group). Relation comes(thing). Relation ropeOff(place). Relation ropeCut(group). Relation yeldhamWrote(group).
+  Relation treesDown(place). Relation treesStaked(place).
+  // Somebody has walked in front of it, or it has been sung to: it comes round by the road.
+  Query goesRound() means posyLeads(party) or sungStill(party).
+  Query atLarge() means state(hill, walking) or state(hill, still).
+  Query askedLong() means posyAsked(party) and watch(clock) >= askedAt(hill) + 90 and dark().
+  Query threeVerses() means knows(party, verse_dig) and knows(party, verse_rhyme) and knows(party, verse_tune).
+  Query over() means state(hill, bedded) or state(hill, gone) or state(hill, onvillage) or (state(hill, still) and morningAfter()).
+
+  Discovery bones_moved "Three weeks ago Corwen Thripp moved Orla Ketterick's bones from the cracked tomb on the crown to a new grave in the churchyard.".
+  Discovery hill_follows "The hill's track of torn hedge and turf runs from its Bed straight toward the churchyard wall. It is going where the bones went.".
+  Discovery verse_dig "Corwen hums a tune he thinks is a hymn. It is the first verse of Orla's song: lie down, the sheep are in, the light is low upon the thorn.".
+  Discovery verse_rhyme "The children skip to a rhyme that is the second verse of Orla's song, its words worn wrong: hill, hill, lie so still; and the last line is for the one who never will.".
+  Discovery verse_tune "Posy hums a lullaby that is the third verse of Orla's song: sleep now, shoulder, sleep now, brow, who sings you down is with you now.".
+  Discovery hill_waits "Orla hummed a last verse every evening and never gave it words. Dorrit Sedgwick says it was not for singing, it was for letting go. The hill has never been told it may.".
+  Discovery pipe_known "Orla's pipe was buried with her. Corwen took the bones and left it, since a pipe is not bone.".
+  Discovery pace_known "Perrin Yeldham has the hill's pace to the yard. It reaches the green an hour after dark on the night the Fair opens.".
+  Discovery straight_known "Wherever Orla's bones are carried, the hill will come to them by the straight way, and the damsons are on it. It would go round only if somebody walked in front of it, or it had been sung to.".
+  Discovery hill_hears "Gerrold Bedlow told the hill to go home. It stopped for as long as it takes to boil an egg, and then came on.".
+  Discovery hill_leans "The grass on the hill's brow leans toward the churchyard. Gerrold Bedlow says it is waiting for somebody to say something.".
+  Discovery lee_known "Soulby's damsons ripen late because the Law keeps the frost off the orchards. Without it, the next spring's bloom will freeze.".
+  Discovery ropes_known "Hepsibah Skelwith has tied the hill to the church tower with four hundred yards of tent-rope.".
+  Entity seat_witness: fact "Dorrit Sedgwick's mother saw the last Rì seated. He sat until dark, because nobody had told him that he might get up. She will go to Dun Rì and tell the next one.".
+
+  Milestone m_hum "learned what the sexton hums" worth 40 when knows(party, verse_dig).
+  Milestone m_verses "gathered the three verses of Orla's song" worth 80 when threeVerses().
+  Milestone m_waits "learned what the hill is waiting for" worth 100 when knows(party, hill_waits).
+  Milestone m_pipe "took Orla's pipe from the tomb" worth 60 when holding(party, soulby_pipe).
+  Milestone m_barn "paid Gerrold Bedlow for his barn" worth 40 when barnPaid(party).
+  Milestone m_posy "told Posy Ketterick the truth" worth 120 when posyTold(party).
+  Milestone m_still "sung the hill still" worth 150 when sungStill(party).
+
+  Action lift_bones "Take Orla's bones from the churchyard" at churchyard with corwen {
+    Requires corwenLets(actor) and atLarge() and dark() and not over() and not holding(actor, soulby_bones).
+    Time 30 minutes.
+    Grave "The hill will get up and come to meet her, and it knows one way.".
+    On success { Give 1 soulby_bones to actor. Assert state(hill, trailing). Set liftedAt(hill) to watch(clock). }
+    Result "Corwen opens the new grave himself, and neither of you says anything. He hands the box up. 'Mind the corner,' he says. 'It is not quite square.' Beyond the wall, something very large turns over.".
+  }
+  Action take_pipe "Take Orla's pipe from the open tomb" once at crown {
+    Requires knows(actor, pipe_known).
+    Time 20 minutes.
+    On success { Give 1 soulby_pipe to actor. }
+    Result "The tomb under the thorn is a stone box with its lid cracked across. Water has stood in it. At the head, where a pillow would be, a pipe lies in a nest of dry elder-leaf, as if someone had put it down for a moment.".
+  }
+  Action pay_barn "Pay Gerrold fifteen coin for the barn" once at pasture with gerrold {
+    Requires quantity(actor, gold) >= 15.
+    On success { Decrease quantity(actor, gold) by 15. Increase quantity(gerrold, gold) by 15. Assert barnPaid(actor). }
+    Result "Gerrold counts it twice, standing in the open end of what was his barn, with his cow looking over his shoulder. 'It is not the barn,' he says. 'But I will say that it was paid.'".
+  }
+  Action sing_still "Sing the three verses to the hill" at flank {
+    Requires threeVerses() and state(hill, walking).
+    Time 2 hours.
+    On success { Assert state(hill, still). Assert sungStill(actor). }
+    Result "You sing them badly, one after another, with the rhyme's worn words and the sexton's tune and the child's lullaby, and the hill, which has walked three weeks, stops. The turf under your feet gives one long settling shiver. Then it is quiet enough to hear a sheep cough half a mile off.".
+  }
+  Action ask_hill "Sit with Posy while she asks the hill" once at flank with posy {
+    Requires posyTold(actor) and not posyPushed(actor) and dark() and atLarge().
+    Time 1 hour.
+    On success { Assert posyAsked(actor). Set askedAt(hill) to watch(clock). }
+    Result "Posy lies down on the turf with her ear to it, and hums the lullaby, and then, very quietly, asks. You hear nothing. After a long while she sits up. 'It is thinking,' she says. 'It thinks the way it walks. It will be tomorrow night before it says.'".
+  }
+  Action lay_bones "Lay Orla's bones in the Bed" at bed {
+    Requires holding(actor, soulby_bones) and state(hill, trailing).
+    Time 30 minutes.
+    On success { Spend soulby_bones from actor. Assert laidDown(actor). Set laidAt(hill) to watch(clock). Assert standsBy(hill, pasture). }
+    Result "You put the box down in the hollow, in the middle, where the grass is still pressed flat. Then there is nothing more to do but wait, with your back to the empty place, and listen to the dale.".
+  }
+  Action play_last "Have Posy play the verse Orla never sang" once at flank with posy {
+    Requires holding(actor, soulby_pipe) and posyWilling(actor) and state(hill, still) and dark() and standsBy(hill, ?p).
+    Time 30 minutes.
+    Grave "It cannot be played back. Without the hill, the damsons will freeze.".
+    On success { Assert state(hill, gone). Assert at(actor, ?p). Assert at(posy, bed). }
+    Result "Posy blows the first note too hard and stops, and begins again. It is a tune that climbs, where all the others go down. You feel the whole hill listen. Then it rises, with a sound like a very large animal getting out of a very small bed, and waits until the two of you are off it, and turns away from the village, and begins to walk.".
+  }
+  Observe bed_coming at bed as sign when laidDown(party) and state(hill, trailing) "Far down the dale something is coming up the drove lane, slowly, and the lane is not wide enough for it.".
+}
