@@ -46,6 +46,22 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('Drag the barricade apart');
     expect(golds(t)).toEqual(['To the wardens\' hall']);
   });
+  // In the old workings under s4's beeches a commoner of four hit points was led off a level, a room of it left past
+  // goblins his three should beat, for the quiet foot of a winze, and what goes about the level under it killed him.
+  it('are led to by those of the company\'s own level, before a quiet one of the next (OR-13148)', async () => {
+    const t = await start(site(`Place deep "the lower cistern" is level within works.
+      Place floor "the cistern floor" is room within deep indoors.
+      Place sump "the sump" is room within deep indoors.
+      Passage winze "the winze" is path between colonnade and floor taking 1 minutes.
+      Passage drain "the drain" is path between floor and sump taking 1 minutes.
+      Person rat "the rat" at gallery { Role "a rat". Species rat. Numbers 1. Level 1. Temperament territorial.
+        Lair gallery. }`));
+    await t.play('To the wardens\' hall', 'To the colonnade');
+    expect(golds(t)).toEqual(['To the pipe gallery']);
+    // And once gone down, those of the level come to, before the one left above.
+    await t.play('Into the lower cistern');
+    expect(golds(t)).toEqual(['To the sump']);
+  });
   it('are led to by the nearest first, before one beside this room by a longer way', async () => {
     const t = await start(site(`Place foot "the foot of the stair" is room within works indoors.
       Place conduit "the conduit" is room within works indoors.
