@@ -76,8 +76,8 @@
   Initially Set hire({id}) to 8.
   Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge.'".
 --- warrior bellows 1 if smithy
->> called the smith's lad
-  Person {id} "{he}" at {from} { Role "a big lad working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
+>> called the smith's striker
+  Person {id} "{he}" at {from} { Role "a big man working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
     Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at whatever you point to.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
   Initially Set hire({id}) to 6.
