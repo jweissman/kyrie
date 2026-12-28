@@ -141,8 +141,9 @@ export class Guarded {
         && Passages.leaves(campaign.module, here, [p]))
         .find(p => !SiteOutsides.open({ world: Guarded.world(campaign), byId }, p, x => !Guarded.over(campaign, x)));
       const site = held && (SiteOutsides.siteOf(byId, held) ?? held);
-      return site && `By all they say of ${CompanySenses.label(campaign, site)}, what keeps it is `
-        + `${CompanySaid.moreNow(CompanySaid.alone(campaign))}: ${AimGrown.first(CompanyLodging.earned(campaign))}`;
+      const now = CompanySaid.moreNow(CompanySaid.alone(campaign.readout.partyIds));
+      return site && `By all they say of ${CompanySenses.label(campaign, site)}, what keeps it is ${now}: `
+        + `${AimGrown.first(CompanyLodging.earned(campaign))}`;
     });
   }
   private static world(campaign: CampaignView) { return campaign.world; }
@@ -201,7 +202,7 @@ export class Guarded {
     const there = Keepers.bands(campaign, room).filter(g => Guarded.named(campaign, g) === keeper);
     return { many: Guarded.many(campaign, keeper), first: AimGrown.first(CompanyLodging.earned(campaign)),
       felling: there.length > 0 && !there.some(g => DangerSense.beyond(campaign, g)),
-      alone: CompanySaid.alone(campaign) };
+      alone: CompanySaid.alone(campaign.readout.partyIds) };
   }
   // Whether the keeper so named is a band of more than one (its members as the world counts them).
   static many(campaign: CampaignView, keeper: string): boolean {
