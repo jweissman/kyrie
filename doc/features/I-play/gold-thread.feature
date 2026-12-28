@@ -1301,3 +1301,23 @@ Feature: Aims and the gold thread
       way out no longer (WayPast.turned); beside those who hold it, the row that goes through unseen leads before the
       door (WayPast.unseen); and the page says who holds the way out in place of a bed that only lies past them
     When: M22-beta, Game
+
+  @OR-13191 @P2 @defect
+  Scenario: Come down from Gault's rail, the gold does not go back and forth to his locked door
+    Wanted: Sent down from the gatehouse leads, a company that would bury Wrayford's dead looked along the bridge and at
+      the burned toll-house, and at each end of that was told that the door to the leads is locked; the Market Cross led
+      it back to the Bridge End in gold for no more than that, and again once the sheets were bought up. The sergeant
+      asked again would let it up: either his asking is led there, or the Market Cross says what the Bridge End does |
+      the met lives of 28 December, talirawe's thief (presses 82 to 93) and cleric (77 to 88)
+    Status: open (28 Dec): the row that asks him moves the aim on as read from afar (AimLeads.there), so that the stop
+      told at the Bridge End lapses; at the Bridge End itself the page leads with no such row
+    When: M22-beta, Game
+
+  @OR-13192 @P2 @defect
+  Scenario: An aim that waits names nobody it could be moved on by as one to ask along who is no help to it
+    Wanted: At Glenwatch's edge the page said that an aim to get past a door under the hill waits, while asking a goat,
+      Bramble, to come along was read as what would move it on | kite's warrior in the held lane, 28 December, once, on
+      the branch as it stood that morning, and not since
+    Status: open (28 Dec): acceptance: the held lane's kite warrior, followed past the doors, reads no act on Bramble as
+      the aim's (ProcessView.advancedBy)
+    When: M22-beta, Game
