@@ -9,6 +9,7 @@ import type { AimCase } from './aim-case';
 import { AimClears } from './aim-clears';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
+import { AimKept } from './aim-kept';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
@@ -67,10 +68,12 @@ export class AimLed {
   private static walk(c: AimCase, step: Candidate): Candidate | undefined {
     return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
   }
-  // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
+  // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083). Never into a fight the
+  // page keeps from leading into (AimKept), or only with nothing else worth doing first.
   static grave(c: AimCase): Answer | undefined {
-    const grave = this.seen(c)[0] ?? c.eligible.find(x => x.whys.includes('advance') && AimGold.risks(c, x));
-    return grave && AimAside.led(c.acts, AimAnswer.plain([Promotion.gild(grave)])[0]!);
+    const risks = [...this.seen(c), ...c.eligible.filter(x => x.whys.includes('advance') && AimGold.risks(c, x))];
+    const grave = AimKept.least(risks);
+    return grave && (AimKept.of(c, grave) ?? AimAside.led(c.acts, AimAnswer.plain([Promotion.gild(grave)])[0]!));
   }
   static within(c: AimCase): Answer | undefined {
     const into = c.stand.within ? this.inward(c) : undefined;
@@ -146,7 +149,8 @@ export class AimLed {
     if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
     // Its row is drawn, plain, with what it risks: at the gate-hall "Down to the pipe gallery by the great pipe: your
     // aim's way, at a risk" had been said for three pages with no row to go down by (OR-12370).
-    const by = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
+    const by = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next), kept = by && AimKept.of(c, by);
+    if (kept) { return kept; }
     const risky = by && Guarded.risky(by.label, true);
     // Said again from elsewhere, where there is no such row, by the place and never the row.
     const risks = risky && next ? { risks: next, said: `Your aim's way goes on by ${c.stand.ways.name(next)}, at a risk.` }

@@ -3,6 +3,7 @@ import type { AttentionReason } from './arrival-attention';
 import type { AfterAct } from './decision-frame';
 import type { Continuance } from './aim-answer';
 import type { AimLead } from './aim-lead'; import type { Want } from './daily-needs';
+import type { KeptFrom } from './led-fight';
 
 // A place at a glance (OWN-18, OWN-19): what the page leads with where the company stands, decided by the engine so
 // that the page draws and does not guess. The full telling, every person and every way stay behind "Look about",
@@ -90,9 +91,10 @@ export type MarkKind = 'one-way' | 'grave' | 'fight' | 'trap' | 'unlooked' | 'he
 // ask: the page asks again before it is done.
 // danger: a fight's, as reckoned, so that an easy one is not drawn as a deadly one is.
 // brief: the same in the fewest words that are still true (a fight's odds), for a row with no room for the whole.
+// kept: a fight the page keeps from leading into, never led or last of all (LedFight), asked again or not.
 // signs: what the company reads it from, each whole (a signpost's words, how many they are).
 export interface Mark { kind: MarkKind; said: string; brief?: string; ask?: boolean; signs?: readonly string[];
-  danger?: 'slight' | 'fair' | 'hard' | 'grave' | 'deadly' }
+  danger?: 'slight' | 'fair' | 'hard' | 'grave' | 'deadly'; kept?: KeptFrom }
 export type Tier = 0 | 1 | 2 | 3 | 4;
 export interface Promoted {
   // The exact id of the choice the page draws (QuestionMenu.drawn(frame, 'here', [])): the page resolves nothing.
