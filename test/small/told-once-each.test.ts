@@ -3,6 +3,7 @@ import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { RowDepth } from '../../src/frame/row-depth';
+import { QuietPeople } from '../../src/presentation/quiet-people';
 import { SceneTold, type ToldPart } from '../../src/frame/scene-told';
 import { FightBegun } from '../../src/presentation/fight-begun';
 import { Glance } from '../../src/presentation/glance';

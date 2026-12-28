@@ -44,8 +44,8 @@ describe('a shaft that wants climbing or a rope', () => {
       expect(t.where()).toBe('t__rim');
     }
   });
-  // OR-13010: down a chain by the one of them who climbed, who fell there, a warrior stood in three rooms of a choir with
-  // no way up it and nowhere to rest until her climber came round.
+  // OR-13010: down a chain by the one of them who climbed, who fell there, a warrior stood in three rooms of a choir
+  // with no way up it and nowhere to rest until her climber came round.
   it('once climbed is climbed again with the means of it gone, and by nobody who has not climbed it', async () => {
     const t = await start(well(' needing climbing or rope', coil));
     await take(t);
