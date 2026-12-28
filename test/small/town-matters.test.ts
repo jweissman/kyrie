@@ -6,6 +6,7 @@ import { RegionNews } from '../../src/world/region-news';
 import { TownMatters } from '../../src/world/town-matters';
 import { ModuleSource } from '../../src/world/kyr-values';
 import { SettlementWriter } from '../../src/world/settlement-writer';
+import { VillageFolk } from '../../src/world/village-folk';
 import { WorldAssembler } from '../../src/world/world-assembler';
 
 // What the matter is in a town, by what the town is (CO-03): every town but a country's first had said it had a lodger
@@ -43,13 +44,24 @@ describe('what the matter is in a town', () => {
     }
   });
   // "Ask what the matter is" was read as the answer to something missed: no page had said that anything was (OR-12770).
+  const questions = (lines: string[]) => [...ModuleSource.text(lines).join('\n').matchAll(/_matter with \w+ "([^"]*)/g)]
+    .map(l => l[1]!.replace(/\{\w+\}/, 'Marian'));
   it('is asked by a question that supposes nothing, and names the town on its row', () => {
-    for (const { r, s } of [...others.slice(0, 6), ...countries.map(r => ({ r, s: r.settlements[0]! }))]) {
-      const asked = ModuleSource.text(SettlementWriter.lines(s, r.settlements.indexOf(s), r)).join('\n')
-        .match(/(?<=_matter with \w+ ")[^"]*/g)!.map(l => l.replace(/\{\w+\}/, 'Marian'));
+    for (const { r, s } of others.slice(0, 6)) {
+      const asked = questions(SettlementWriter.lines(s, r.settlements.indexOf(s), r));
       expect(asked).toEqual(Array.from({ length: 3 }, () => `Ask Marian how things are in ${s.name}`));
       const row = RowDepth.intent(asked[0]!), named = `Ask how things are in ${s.name}`;
       expect(row).toBe(RowDepth.wide(named) ? 'Ask how things are' : named);
+    }
+  });
+  // Little is the matter where a life begins (the owner, 26 November), and its keepers have three questions at most: in
+  // that one's place is who would come along (DR-510, OR-13291).
+  it('is not asked in the village a life begins in, whose four keepers are asked who would come along', () => {
+    const villages = countries.filter(r => ReferenceSettlement.of(r)).map(r => ({ r, s: r.settlements[0]! }));
+    expect(villages.length).toBeGreaterThan(6);
+    for (const { r, s } of villages) {
+      expect(questions([...SettlementWriter.lines(s, 0, r), ...VillageFolk.lines(r, s)]))
+        .toEqual(Array.from({ length: 4 }, () => 'Ask Marian who would come along'));
     }
   });
   it('is said in a sentence, who says it, and the rest', () => {
