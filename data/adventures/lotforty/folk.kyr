@@ -1,0 +1,3 @@
+Module lotforty "Lot Forty-One" {
+  Relation windowBid(group).
+}

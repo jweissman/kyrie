@@ -1,0 +1,58 @@
+Module lotforty "Lot Forty-One" {
+  Description "The sale of a dead woman's house, and what is holding it up.".
+  Place country "Pelle" is region within imbar.
+  Place pelle "Pelle" is settlement within country.
+  Place road "the lane to Larkhall" is room within pelle outdoors.
+  Place yard "the yard at Larkhall" is room within pelle outdoors.
+  Place garden "the back garden" is room within pelle outdoors.
+  Place house "Larkhall" is building within pelle.
+  Place parlour "the parlour" is room within house.
+  Place kitchen "the kitchen" is room within house.
+  Place cellar "the cellar" is room within house.
+  Place offstage "elsewhere in Pelle" is room within pelle.
+  Passage lane "the lane" is road between road and yard taking 5 minutes.
+  Passage front_door "the front door" is door between yard and parlour.
+  Passage hall_door "the passage" is doorway between parlour and kitchen.
+  Passage back_door "the back door" is door between kitchen and garden.
+  Passage side_path "the path round the house" is path between yard and garden taking 5 minutes.
+  Passage cellar_door "the cellar door" is door between kitchen and cellar taking 5 minutes
+    opening when cellarOpen(party) "The cellar door is nailed shut, with a card on it in a clerk's hand: LOT 41. NOT ON VIEW.".
+
+  Species shoulder_kin "a giant of the Shoulder" like colossus.
+
+  // What the company has done and been let into.
+  Relation cellarOpen(group). Relation tuckKnowsMother(group). Relation tuckMet(group). Relation tuckFree(group). Relation propped(group).
+  Relation ringSplit(group). Relation nuttingStands(group). Relation clerked(group). Relation gurdaPays(group).
+  Relation rueTold(group).
+
+  // What Mr Spick does with his hand when Mrs Nutting wants him to bid. One of three, drawn as the world is made.
+  Measure spickTell(). Initially Set spickTell() to (1d3).
+  Query tellNose() means spickTell() == 1.
+  Query tellEar() means spickTell() == 2.
+  Query tellCough() means spickTell() == 3.
+  Query knowsTell() means knows(party, tell_nose) or knows(party, tell_ear) or knows(party, tell_cough).
+
+  Query saleOn() means hour(clock) >= 10.
+  Query lot41Settled() means state(lot41, ring) or state(lot41, sold_gurda) or state(lot41, withdrawn) or state(lot41, passed).
+
+  Discovery lots_known "Lot 6, a joiner's chest, is called at eleven. Lot 41, the cellar, is called at three. Anything unsold at its hour goes to the room's best bidder, and the room's best bidder is Mrs. Nutting.".
+  Discovery ring_known "Mr. Spick bids with Mrs. Nutting's money. A bid from him is a bid from her, and they never bid against each other.".
+  Discovery tell_nose "Mr. Spick taps the side of his nose just before he bids. It is Mrs. Nutting's catalogue, lifted a hair, that tells him to.".
+  Discovery tell_ear "Mr. Spick pulls his left ear just before he bids. It is Mrs. Nutting's catalogue, lifted a hair, that tells him to.".
+  Discovery tell_cough "Mr. Spick coughs, once, dryly, just before he bids. It is Mrs. Nutting's catalogue, lifted a hair, that tells him to.".
+  Discovery hum_heard "Something under Larkhall hums, low and steady, in no tune the villagers know. The children of the house were told it was the cat.".
+  Discovery oats_known "Larkhall has taken a half-hundredweight of oats a week for years, for a household of one old woman and her cook.".
+  Discovery gurda_known "Gurda of the Shoulder Hall, on Thrume, has come down the mountain to see the house where she left her son in a hard winter.".
+  Discovery word_known "Mother Peverin said, 'Hold that for me, Tuck, till I fetch the carpenter,' and went up the stairs for her cloak. She did not come down.".
+  Discovery beam_known "The summer beam under Larkhall's parlour split on the night Mother Peverin died, and Tuck has been holding it up since.".
+  Discovery thorn_known "Old Thorn lodged at Larkhall for ten winters, mended what he could, and told Mother Peverin the beam wanted a post. She said Michaelmas.".
+  Discovery tools_wennie "Lot 6 is Old Thorn's joiner's chest. His daughter Wennie has eight gold to bid for it. Mrs. Nutting wants the maker's marks.".
+
+  Kind thorn_chest "Old Thorn's tools" is gear worth 0 weighing 0 described "Old Thorn's chest: adze, drawknife, two saws, a plane with the maker's mark worn smooth, and a brass-bound jack.".
+
+  Objective o_sale when not knows(party, lots_known) toward whistler by parlour "Mr. Whistler calls the lots. Ask him what is called when.".
+  Objective o_tools when knows(party, tools_wennie) and not holding(party, thorn_chest) and not tuckFree(party) toward wennie by yard "Old Thorn's tools are Lot 6, called at eleven.".
+  Objective o_floor when knows(party, hum_heard) and not tuckMet(party) toward garden by yard "Something hums under the house. The garden has a vent.".
+  Objective o_carpenter when tuckMet(party) and not tuckFree(party) toward wennie by yard "Tuck is waiting for a carpenter.".
+  Objective o_hammer when knows(party, lots_known) and not lot41Settled() and not tuckFree(party) toward parlour by yard "Lot 41, the cellar, is called at three.".
+}
