@@ -7,6 +7,7 @@ import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Presence } from './presence';
 import type { Screen } from './screen-types';
+import { Tries, type Try } from './tries';
 
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
 // with, what it has done where, and what it has seen, as of the command before the last (so that what the last one
@@ -44,8 +45,9 @@ interface Read {
   // try failed is done until the company is more than it was (the sea-gate's windlass, too stiff for a mage alone, had
   // dropped from the four for good though Gesk had been hired to put his back to it: cold play 5's 10, CL-33).
   failed: Map<string, Map<string, number>>; grown: number;
-  // And how many times, at the company's present strength: a fresh try is one (see missed).
-  tries: Map<string, number>;
+  // And how that try stands: how many times running, and what it turned on then (Tries). rested: the nights it has
+  // slept and the days turned; till: when its last command was done.
+  tries: Map<string, Try>; rested: number; till: number;
   // And how many times each command came off where it was given (see undone).
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
@@ -66,7 +68,8 @@ export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; asked?: string;
     done: Set<string>; from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number;
-    failed?: boolean; eased?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined> }) {}
+    failed?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined>;
+    rested: number; tried?: Try }) {}
   get met(): readonly string[] { return this.lastly.met ?? this.r.met; }
   private static learned(delta: WorldDelta): string[] { return Delta.facts(delta, 'knows').map(args => args[1]!); }
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
@@ -107,7 +110,7 @@ export class CompanyRecall {
     const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
       talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
       lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0, idle: new Map(),
-      failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
+      failed: new Map(), grown: 0, tries: new Map(), rested: 0, till: 0, cameOff: new Map(), arrived: new Set(),
       recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
@@ -129,14 +132,17 @@ export class CompanyRecall {
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
       : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
     const asked = last && this.asking(campaign, last);
-    return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went,
-      heard: new Set(last ? this.own(last) : []),
+    const grown = r.grown + (last && this.grew(campaign.changed(last)) ? 1 : 0);
+    const rests = last ? Tries.rests(campaign.changed(last), r.till, last) : 0;
+    const tried = last?.result === 'failure' && from && !this.eased(campaign, last)
+      ? Tries.failed(r.tries.get(this.tried(from, last.action)), last, r, rests) : undefined;
+    return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went, rested: r.rested + rests,
+      ...tried ? { tried } : {}, heard: new Set(last ? this.own(last) : []),
       ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
       ...moved ? { met: this.learned(campaign.changed(last)) } : {},
-      acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
-        + (last && this.grew(campaign.changed(last)) ? 1 : 0), ...last?.result === 'failure' ? { failed: true } : {},
-      ...last && this.eased(campaign, last) ? { eased: true } : {} });
+      acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown,
+      ...last?.result === 'failure' ? { failed: true } : {} });
   }
   // One command: what it was done to, where, and what it showed; and where it left the company.
   private static take(campaign: CampaignView, r: Read, event: CampaignEvent) {
@@ -146,17 +152,19 @@ export class CompanyRecall {
     if (asked) { r.asked.add(asked); }
     for (const own of this.own(event)) { r.heard.add(own); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
+    const rests = Tries.rests(delta, r.till, event);
     if (here && event.result === 'failure') {
       r.failed.set(here, (r.failed.get(here) ?? new Map()).set(event.action, r.grown));
-      const tried = CompanyRecall.tried(here, event.action, r.grown);
+      const tried = CompanyRecall.tried(here, event.action);
       if (this.eased(campaign, event)) { r.tries.delete(tried); }
-      else { r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1); }
+      else { r.tries.set(tried, Tries.failed(r.tries.get(tried), event, r, rests)); }
     } else if (here) {
       r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action));
       const off = r.cameOff.get(here) ?? new Map<string, number>();
       r.cameOff.set(here, off.set(event.action, (off.get(event.action) ?? 0) + 1));
     }
     if (CompanyRecall.grew(delta)) { r.grown++; }
+    r.rested += rests; r.till = event.elapsed;
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
     VisitedPlaces.moves(delta, r.at);
     const there = r.at.get(r.actor);
@@ -390,18 +398,25 @@ export class CompanyRecall {
   }
   // Whether it was only tried here, the last command included, and never came off: done, but a fresh try at the aim's
   // step is still its step (OR-241: failed at the sea-gate's windlass, "or a fresh try", it had gone from the four).
-  // One fresh try, at the company's present strength: tried twice and not come off, it is done until the company is
-  // more than it was, as any try failed is (the gold-follower had levered the lettered flag four hours over, its words
-  // "It was not made to be lifted", and never looked for the ring that opens it: test/porthalen-hall).
-  missed(place: string, command: string): boolean {
+  // One fresh try, as things stand: tried twice and not come off, it is spent until something it turned on has changed
+  // (Tries). chance: its chance now, where the caller can reckon it (TriedAgain).
+  missed(place: string, command: string, chance?: () => number | undefined): boolean {
+    if (!this.failing(place, command)) { return false; }
+    const tried = this.trying(place, command);
+    return !tried || Tries.open(tried, this.lastly, chance?.());
+  }
+  // Whether it was tried here and has never come off, the last command included.
+  failing(place: string, command: string): boolean {
     const last = this.lastly.from === place && !this.lastly.failed ? this.lastly.done : [];
-    const done = [...this.r.done.get(place) ?? [], ...last];
-    if (!this.did(place, command) || done.some(d => CompanyRecall.same(command, d))) { return false; }
-    const at = this.lastly.grown, tried = [...this.r.tries].filter(([k]) => k.startsWith(`${place} ${at} `)
-      && CompanyRecall.same(command, k.slice(`${place} ${at} `.length))).reduce((n, [, t]) => n + t, 0);
-    const now = this.lastly.failed && !this.lastly.eased && this.lastly.from === place
-      && [...this.lastly.done].some(d => CompanyRecall.same(command, d)) ? 1 : 0;
-    return tried + now < 2;
+    return this.did(place, command)
+      && ![...this.r.done.get(place) ?? [], ...last].some(d => CompanyRecall.same(command, d));
+  }
+  // How a try that failed here stands: none where its failure eased it, which makes the next a fresh one.
+  private trying(place: string, command: string): Try | undefined {
+    const at = `${place} `, { from, failed, done, tried } = this.lastly;
+    if (failed && from === place && [...done].some(d => CompanyRecall.same(command, d))) { return tried; }
+    return [...this.r.tries]
+      .findLast(([k]) => k.startsWith(at) && CompanyRecall.same(command, k.slice(at.length)))?.[1];
   }
   // Whether it came off here once, and once only, before the last command: what it brought about and the world has
   // undone since is done again by it (the three cut down from the rail at Wrayford, taken with them, and put back on it
@@ -411,7 +426,7 @@ export class CompanyRecall {
     return [...this.r.cameOff.get(place) ?? []].filter(([done]) => CompanyRecall.same(command, done))
       .reduce((n, [, t]) => n + t, 0) === 1;
   }
-  private static tried(place: string, action: string, grown: number): string { return `${place} ${grown} ${action}`; }
+  private static tried(place: string, action: string): string { return `${place} ${action}`; }
   // Whether a command as the page offers it is one done: the same, or the same act with the page's arguments among the
   // engine's, in order (the page leaves out those its label does not show, the company first): "work_keep(innkeeper)"
   // is "work_keep(party,innkeeper)". Without it nothing offered in that form had ever counted as done. So with a

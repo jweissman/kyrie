@@ -1653,10 +1653,6 @@ Feature: Adventures and their endings
     Spec: data/adventures/bearsrind/specs/first.kyr
     Test: The Cub in the Stable: Tam takes what the shot left
 
-  Scenario: Dair Sourlow will not be told that his wheels are bitter, and can be shown
-    Spec: data/adventures/bearsrind/specs/after.kyr
-    Test: Dair Sourlow will not be told that his wheels are bitter, and can be shown
-
   Scenario: Affery Blaise pays in cheese, once the Factor has gone
     Spec: data/adventures/bearsrind/specs/after.kyr
     Test: Affery Blaise pays in cheese, once the Factor has gone

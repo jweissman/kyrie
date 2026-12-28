@@ -8,7 +8,8 @@ import { CompanyRecall } from './company-recall';
 import type { GlancePage } from './glance-page'; import type { Wants } from './need-stood';
 import { AimLeading } from './aim-lead'; import { AimWaits } from './aim-waits';
 import { LeadBears, type Toward } from './lead-bears';
-import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
+import { PlayerFrame } from './player-frame'; import { TriedAgain } from './tried-again';
+import { VisitedPlaces } from './visited-places';
 
 // What the page led with, what of it the company did where, and how much of its story had happened when it did
 // (OR-417: no lead goes round). A lead taken here twice, for the same reason, with nothing happened since, is never
@@ -59,7 +60,8 @@ interface Gold { from: string; to: string; bore: number; aim: string; held: bool
 // that it goes on there after all, once nothing worth doing first is left (AimInstead.first). through: that all of the
 // site the aim names has been seen (SiteRest.seen).
 export interface Bar { thing: string; at: string; works?: true }
-export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true;
+// tried: the try that failed there twice, where that stopped it: no stop once it is worth another (TriedAgain).
+export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true; tried?: string;
   risks?: string; to?: string; till?: number; last?: true; through?: true }
 // stops: each by the aim and the place, with how much had borne on the aim when the company was last shown it (bore),
 // and how many times running it has come to the same stop there.
@@ -174,6 +176,8 @@ export class LedAgain {
   // fallen stones and back, twice over (gold-rounds, life 5).
   again(place: string, command: string, whys: readonly Why[]): boolean {
     const back = this.r.came.get(place) === this.r.mark;
+    // A try that failed is worth another or not by what it turned on (OR-13212), however often it has been led.
+    if (whys.some(w => LedAgain.aimed.has(w)) && TriedAgain.worth(this.#campaign, place, command)) { return false; }
     const waits = command.startsWith('travel:') && LedAgain.waits(whys);
     const journey = waits || (command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w)));
     return [...this.r.done.get(place) ?? []].some(([led, d]) => {
@@ -218,6 +222,7 @@ export class LedAgain {
   // Of one the world can be asked of, it is, and nothing counted (WaysOfAim.stopped).
   stopped(place: string, aim = this.aim): Stop | undefined {
     const stop = this.stop(place, aim), shut = !!stop?.bar && !stop.bar.works;
+    if (stop?.tried && TriedAgain.worth(this.#campaign, place, stop.tried)) { return undefined; }
     return stop && (shut || (this.r.bore.get(aim) ?? 0) - stop.bore < 2 ** (stop.times - 1)) ? stop : undefined;
   }
   // The same, lapsed or not.

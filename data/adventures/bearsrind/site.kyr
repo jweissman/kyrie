@@ -26,7 +26,6 @@ Module bearsrind "What the Bear Left" {
   Measure taintSource(). Initially Set taintSource() to (1d3).
   Relation bearFed(group). Relation bearDriven(group). Relation bearDead(group). Relation gaveBest(group). Relation cubTaken(group).
   Relation tamPicked(group). Relation noseOpen(group). Relation tamTrusts(group). Relation dairTold(group). Relation dairWronged(group).
-  Relation dairRefused(group).
   Relation taintGone(group). Relation afferyNames(group). Relation jossWith(group). Relation tasted(group).
   Query bearSettled(g: group) means bearFed(g) or bearDriven(g) or bearDead(g).
   Query bearGone(g: group) means bearDriven(g) or bearDead(g).
