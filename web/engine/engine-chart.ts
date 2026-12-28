@@ -12,12 +12,16 @@ import { EngineBetween, type Standing } from './engine-between';
 export class EngineChart extends EngineBetween {
   protected readonly called = 'chart';
   protected wanted(): boolean { return this.of(this.host().frame) !== undefined; }
-  // The searches of the ways its journeys are laid by, each by itself: they are most of what it takes.
+  // The searches of the ways its journeys are laid by, each by itself and after the ways it goes over: they are most of
+  // what it takes, and the ways across the open country as much again as the first search over them (OR-12924: read
+  // with it, 45 ms in one piece, and a life's first press had waited behind it).
   private static readonly searches: Over[] = [{}, { clear: true }, { clear: true, roam: true }, { roam: true }];
   protected *steps({ session: { campaign } }: Standing): Iterator<void> {
     const { at, inside } = Itineraries.standing(campaign);
     if (inside) { return; }
     for (const over of EngineChart.searches) {
+      campaign.within(() => KnownWays.every(campaign, over.roam));
+      yield;
       campaign.within(() => KnownWays.tree(campaign, at, over));
       yield;
     }
