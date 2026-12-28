@@ -654,6 +654,17 @@ Feature: Narration
       eighty moves each, read no breach under it
     When: M22-beta, Instruments
 
+  @OR-13195 @P3 @defect
+  Scenario: Why a forecast changed names one who has left by their name
+    Wanted: "Now that region__s1_ud_waiting_person is gone and you are armed otherwise, …" was said to s4's thief at her
+      forty-fourth press, of Carric Amakiir, who had left her | s4's led life, 28 December
+    Spec: test/small/forecast-cause.test.ts
+    In: why a forecast changed
+    Test: names one who has left the company since
+    Status: closed (28 Dec, crypt-2): the names of whoever stood in the last reckoning are kept with it, and arms are
+      said to be other only where the company is the same
+    When: M22-beta, Instruments
+
   @OR-10211 @P1 @requirement
   Scenario: One fact, one reckoning, read by every surface
     Spec: test/features/conflict/fights-foretold.pin.test.ts

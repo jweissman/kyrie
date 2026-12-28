@@ -15,7 +15,9 @@ type Way = 1 | 0 | -1; type Clause = readonly [string, Way];
 // A forecast as last reckoned for one band and one question (the company attacking it, or it falling on the company):
 // its danger, the facts it stood on, and why it changed there; and the reading its danger last changed from.
 export interface Memo { danger: string; facts: string; was: ForecastFacts; cause?: string;
-  from?: { danger: string; was: ForecastFacts } }
+  from?: { danger: string; was: ForecastFacts };
+  // The names of whoever has stood in it for the company, one of whom may have left since.
+  called?: Record<string, string> }
 
 // Why a forecast changed, said where the estimate is made, from the change in what it stands on (never from its
 // words). The impatient presser's second run (impatient-presser-v3-2): the goblins went from "a hard fight" to
@@ -40,8 +42,11 @@ export class ForecastCause {
     const { reckoning, party } = told, you = party[0]?.id;
     const down = party.filter(c => !set.ours.some(o => o.id === c.id)).map(c => c.id);
     const facts = this.facts(set.ours, set.foes, set.place, down);
+    const called = { ...memos.get(band)?.called,
+      ...Object.fromEntries([...party, ...set.ours].map(c => [c.id, c.name])) };
     const cause = this.of(memos, band, { danger: reckoning.danger, facts },
-      id => ({ name: party.find(x => x.id === id)?.name ?? id, you: id === you }));
+      id => ({ name: called[id] ?? id, you: id === you }));
+    memos.get(band)!.called = called;
     return cause ? { ...reckoning, cause, text: this.told(reckoning.text, cause) } : reckoning;
   }
   // The cause to tell with this reckoning, where its danger differs from the one reckoned before it, told again while
@@ -71,11 +76,14 @@ export class ForecastCause {
       : [now.dark ? ['you are in the dark', -1] as const : ['you have a light', 1] as const],
       ...this.company(before, now, names), ...this.under(before, now, names),
       ...now.level > before.level ? [['you are more seasoned', 1] as const] : [],
-      ...now.kit === before.kit ? [] : [['you are armed otherwise', 0] as const], ...this.band(before, now),
+      // (Of the same company: one who left had taken their arms with them, and "you" were said to be armed otherwise.)
+      ...now.kit === before.kit || this.who(now) !== this.who(before) ? []
+        : [['you are armed otherwise', 0] as const], ...this.band(before, now),
       ...now.terms === before.terms ? [] : [['the terms of it are other', 0] as const]];
     const why = all.filter(([, way]) => way === 0 || toward === 0 || way === toward).map(([text]) => text);
     return why.length ? [...new Set(why)].slice(0, 2).join(' and ') : undefined;
   }
+  private static who({ ours }: ForecastFacts): string { return ours.map(([id]) => id).join(); }
   // Which way a danger went: 1 to a better fight for the company, -1 to a worse.
   private static way(from: string, to: string): Way {
     return Math.sign(this.order.indexOf(from) - this.order.indexOf(to)) as Way;

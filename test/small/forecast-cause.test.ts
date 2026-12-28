@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ForecastCause, type ForecastFacts, type Memo } from '../../src/presentation/forecast-cause';
+import type { Creature } from '../../src/creature';
 import { FightChange } from '../../src/fight-change';
 
 // A forecast that changes says why, from what it stands on (OR-10211; impatient-presser-v3-2, P46/P78/P121, P76/P77),
@@ -46,6 +47,16 @@ describe('why a forecast changed', () => {
     expect(at({ ours: [['tam', 16, []], ['wenna', 4, []], ['laucian', 12, []]] }, 'slight')).toBe('Laucian is beside you');
     expect(at({ ours: [['tam', 16, []], ['wenna', 2, []], ['laucian', 12, []]] }, 'fair')).toBe('Wenna Hale is hurt');
     expect(at({ ours: [['tam', 16, []], ['wenna', 1, []], ['laucian', 12, []]] }, 'slight')).toBe(ForecastCause.otherwise);
+  });
+  // "Now that region__s1_ud_waiting_person is gone …", the page had said to s4's thief of Carric, who had left her.
+  it('names one who has left the company since', () => {
+    const one = (id: string, name: string) => ({ id, name, base: { level: 1 },
+      state: { hp: 8, conditions: [], inventory: [] } }) as unknown as Creature;
+    const game = new Map<string, Memo>(), ulf = one('ulf', 'Ulf Hale'), carric = one('waiting_person', 'Carric Amakiir');
+    const told = (party: Creature[], danger: string) => ForecastCause.on(game, 'g', { ours: party, foes: [], place: {} },
+      { reckoning: { danger, text: 'They are more than you can take.' }, party }).text;
+    told([ulf, carric], 'hard');
+    expect(told([ulf], 'deadly')).toBe('Now that Carric Amakiir is gone, they are more than you can take.');
   });
   it('says it before what the reckoning says', () => {
     expect(ForecastCause.told('They are more than you can take.', 'you are hurt'))
