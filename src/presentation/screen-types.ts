@@ -69,7 +69,7 @@ export interface Act {
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
-  // The minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  // The minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
