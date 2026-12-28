@@ -22,5 +22,7 @@
   "2026-12-27-returner-v3-2": { "depth": "level 1", "families": [3,4,1,1,2] },
   "2026-12-27-careful-reader-v3-13": { "depth": "level 1", "families": [4,4,3] },
   "2026-12-27-impatient-presser-v3-8": { "depth": "level 1", "families": [5,2,3,2,2,2] },
-  "2026-12-27-careful-reader-v3-14": { "depth": "town", "families": [3,1,2] }
+  "2026-12-27-careful-reader-v3-14": { "depth": "town", "families": [3,1,2] },
+  "2026-12-28-impatient-presser-v3-9": { "depth": "level 3", "families": [3,3,1,1,1,1,3,4,2,4,2,2], "followed": 6,
+    "found": 5, "continuation": 7 }
 }

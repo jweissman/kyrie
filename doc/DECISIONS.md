@@ -3025,6 +3025,28 @@ Calls of the lead's builder, under DR-359, to bring the most verbs on one page b
 
 Each can be taken back by itself. Source: the lead's builder, under DR-359. Adds to: DR-267, DR-481. Capability:
 IV-experience/rows.feature.
+### DR-502 · A player who presses what is lit and follows the gold is guided by a few rules, kept by the engine · 2026-12-28 · active
+
+The lead's call after the ninth impatient presser (doc/architecture/mission-22/beta/cold/results/2026-12-28-impatient-presser-v3-9/findings.md),
+whose marks were 6 for following, 5 for finding what to do and 7 for going on. Mending single faults had not moved
+them, so what the page owes such a player is kept as rules:
+
+- **The light is on the row the engine lights, after every press.** It is the gold where there is gold, else the first
+  row that is safe. A client keeps no height of its own, and Enter is the page's again once a side panel's row has been
+  pressed (OR-12675, OR-12676).
+- **What the aim waits on, once it lies here, comes first,** before help is asked for and before the bed, and never
+  behind the page's turn (OR-12677).
+- **The gold does not stop without a word.** Where nothing leads on, the page says what keeps the way, and never leads
+  round between places where nothing has changed.
+- **A forecast is of the fight that Engage begins,** for the company as it stands, hurt as it is, and what the foe has
+  and does is said before Engage and not after (OR-13040 to OR-13043).
+- **Each life has its own dice** (OR-12674). The first a page begins in a world has the world's own, so a seed still
+  plays as it did; each after it others, kept with the life. World and people are the same.
+- **An act is a step of an aim only where it can bring it about for the one the aim names.** What rules make so of one
+  person alone is no way to it for another.
+
+Trade-off: a fight is told darker than it was, so an impatient player may turn back from one they would have won. Source:
+the lead, under DR-359. Adds to: DR-005, DR-006, DR-010, DR-013, DR-267. Capability: IV-experience/rows.feature.
 
 ## Done
 
