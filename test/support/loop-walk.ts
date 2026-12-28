@@ -57,11 +57,12 @@ export class LoopWalk {
         const needs = this.needs ??= new TownNeeds();
         if (this.stages.again === undefined) { needs.read(this.player.glanced, this.s.campaign); }
       }
-      this.milestones.reached().forEach(m => this.come(m));
+      this.reach();
     }
     return { stages: this.stages, presses: this.player.presses, uses: this.player.uses,
       ...this.needs ? { needs: this.needs.said } : {}, ...ended ? { ended } : {} };
   }
+  private reach(): void { this.milestones.reached().forEach(m => this.come(m)); }
   // Whether the opening is still being read, the loop once closed: a milestone not come to, in its first presses.
   private opening(): boolean {
     return this.player.presses < LoopWalk.opened && (['company', 'fight', 'prize', 'full'] as const).some(m => this.stages[m] === undefined);
@@ -72,7 +73,11 @@ export class LoopWalk {
     if (!this.s.campaign.running || screen.party.every(m => m.hp <= 0)) { return `fell at ${screen.place.id}`; }
     if (p.presses >= most) { return 'presses'; }
     try {
-      if (this.reads && !LoopWalk.pressing.has(glance.acts[0]?.why ?? '')) { await this.look(); await this.doors(); }
+      if (this.reads && !LoopWalk.pressing.has(glance.acts[0]?.why ?? '')) {
+        await this.look(); await this.doors();
+        // Before the lit row is taken: somebody taken on is not a press later than they were.
+        this.reach();
+      }
       return await p.step() ? undefined : `led nowhere at ${screen.place.id}: ${glance.continuance && 'said' in glance.continuance
         ? glance.continuance.said ?? '' : ''}`;
     } catch (error) { return String(error).slice(0, 200); }
