@@ -51,10 +51,11 @@ export class AimStops {
   }
   // What is beyond the company on the way to the aim's step, said where that was met, no row here going there: the way
   // back to a place just come away from is not led again, nor among the rows (OR-12839, OR-12840: from a barrow's
-  // stair, and from the landing of the Numbered House, one room on they were "still to be explored").
+  // stair, and from the landing of the Numbered House, one room on they were "still to be explored"). Along the whole
+  // of that way, and not to its first room alone: two rooms off, they were so again (OR-12842).
   behind(): Ended | undefined {
-    const here = this.screen.place.id;
-    return this.ways.over(here).flatMap(place => (place !== here && this.ways.stopped(place)) || [])
+    const here = this.screen.place.id, on = new Set([...this.ways.over(here), ...this.ways.from(here)]);
+    return [...on].flatMap(place => (place !== here && this.ways.stopped(place)) || [])
       .find(stop => stop.held && stop.risks !== here);
   }
   // The same of the first of the rows that act on the lead's step.

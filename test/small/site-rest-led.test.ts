@@ -213,3 +213,34 @@ describe('a site no company like this one has business in', () => {
       ['t__rise', ['Enter Holm'], `What is left of the king's howe lies past more than the company can take as it stands: ${first}`]]);
   });
 });
+
+describe('the rest of a site past what bars it', () => {
+  // Every open way on from here been along, and the other barred by what the company can work: that is the step, not
+  // the room past it. At a shaft's head, the ore pass seen and the cage's wheel seized, a warrior with the bottom of
+  // the workings to find was told that they were still to be explored, and nothing was gold (OR-12841, the held census
+  // on s4).
+  const cage = `
+  Place yard "the yard" is room outdoors.
+  Place works "the old workings" is site.
+  ${[['head', 'the shaft head'], ['top', 'the pass head'], ['bin', 'the ore bin'], ['foot', 'the shaft bottom'],
+    ['sump', 'the sump']].map(([id, name]) => `Place ${id} "${name}" is room within works underground.`).join('\n  ')}
+  Passage steps "the steps" is stair between yard and head.
+  Passage arch "the arch" is path between head and top.
+  Passage pass "the ore pass" is shaft between top and bin one way.
+  Passage cage "the cage" is shaft between head and foot taking 30 minutes.
+  Passage level "the level" is path between bin and foot.
+  Passage drift "the drift" is path between bin and sump.
+  Thing wheel "the winding wheel" on cage is scenery {
+    State seized blocking "The wheel will not turn.". State free "It turns.".
+    Change work_wheel "Work the seized wheel free" from seized to free.
+  }
+  Objective bottom when not been(party, sump) toward works "Find the bottom of the old workings.".
+  Company party "You" of 1 at yard.
+  Goal at(party, sump).`;
+  it('is led to by what bars the way on to it, where the company can work that', async () => {
+    const t = (await Tiny.start(cage, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bottom');
+    for (const s of ['steps,t__head', 'arch,t__top', 'arch,t__head']) { await t.perform(`go(t__${s})`); }
+    expect([t.glance.lead?.source, t.glance.lead?.next, t.gold.map(a => a.label)])
+      .toEqual(['barred', ['t__wheel'], ['Work the seized wheel free']]);
+  });
+});
