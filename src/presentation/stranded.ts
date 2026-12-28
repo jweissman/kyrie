@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import type { ExitRow, Screen } from './screen-types';
+import { JourneyLaid } from './journey-laid';
 import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
 import { Marks } from './marks';
@@ -37,11 +38,17 @@ export class Stranded {
       const deadly = !!c.risk && !!c.exit && fells.has(c.exit);
       if (deadly && !c.whys.some(w => this.asked.has(w))) { return { ...c, held: true }; }
       const drop = c.exit ? drops.get(c.exit) : undefined;
+      if (drops.size && this.halts(campaign, c)) { return { ...c, held: true }; }
       if (!drop || c.held) { return c; }
       const asked = c.whys.some(w => this.asked.has(w) && !(drop.lurks && w === 'held'));
       return !asked && (drop.lurks || !this.leaves(campaign, drop.destination.id, screen.place.id))
         ? { ...c, held: true } : c;
     });
+  }
+  // A journey that would set out down one, and so go nowhere (JourneyLaid.halts).
+  private static halts(campaign: CampaignView, { kind, choice }: Candidate): boolean {
+    return kind === 'travel' && choice.startsWith('travel:')
+      && JourneyLaid.halts(campaign, choice.slice('travel:'.length));
   }
   // The four, none of them first that goes by a snare whose worst could end the one who plays as they stand, where one
   // is beside it that does not, or another way stands open here (cands): at four hit points, in the runs under a town,
