@@ -20,8 +20,8 @@ interface Past { told: readonly ToldPart[]; subjects: readonly SceneSubject[]; f
 export class JustTold {
   // Whoever has a row among the four is not looked for past them, whatever else could be done with them there.
   static of({ told, subjects, four, rest, marks }: Past): Told[] {
-    const page = this.words(told), had = new Set<string>();
-    const named = subjects.map(s => ({ s, at: page.search(NamedIn.of(s.name)), thing: this.things.has(s.kind) }))
+    const page = new NamedIn(this.words(told)), had = new Set<string>();
+    const named = subjects.map(s => ({ s, at: page.at(s.name), thing: this.things.has(s.kind) }))
       .filter(({ s, at }) => at >= 0 && s.kind !== 'companion' && !s.state && !this.reaches(s, four))
       .sort((a, b) => Number(a.thing) - Number(b.thing) || a.at - b.at);
     return named.flatMap(({ s, thing }) => {
