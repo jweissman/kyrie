@@ -332,3 +332,9 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
     How: a file named alone is linted with its module's other scripts read, and only its own faults said
     Status: open (28 Dec)
     When: M22-beta, Instruments
+
+  @OR-13301 @P2 @requirement
+  Scenario: A ruling's power is tried by a set of telling attempts, and what it is asked for often becomes the engine's
+    Wanted: A set of attempts a table would really make, each with what should come of it: the innkeeper asked to leave the inn and come along, a guard bribed to look away, a wall brought down, a rumour started, a dead man's name taken, a wish. Acceptance: each is ruled in a room and has the consequence it should, or is refused in words that say why; the nightly holds how many of them are ruled; and every ruling's kind is counted, so that whatever is asked for most is made an act of the engine's next | the owner, 28 December (asks/2026-12-28-six-things-to-investigate.md, DR-511)
+    Status: open (28 Dec)
+    When: M22-gamma, Game
