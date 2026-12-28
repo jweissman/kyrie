@@ -40,12 +40,12 @@ class Aristocrat {
     const holds = (name: string, ...args: string[]) => c.world.test(ModuleWriter.call(name, ...args));
     // The armour class the fights strike the protagonist at, as a blow is rolled against it (Fighting.attack).
     const ac = () => Fighting.armorClass(Effects.combatant(c.fighters[0]!));
-    // Set in a room of the country's town, where the dear things are sold (DR-510), or back in the village.
+    // Set in a room of the village, or of the country's town, whose inn sells the wonders (DR-510).
     const go = async (room: string) => { await journey.play(`>${room}`); s = r.said('look'); };
     // Nights at the church, until the fifth day is come.
     const nights = async () => {
       await go('s1_shrine');
-      while (n('watch', 'clock') < 576) { await act('^Rest six hours|^Wait until|^Wait an hour'); }
+      while (n('watch', 'clock') < 576) { await act('^Take a pallet'); }
     };
     return { act, pack, go, n, holds, ac, nights, labels, told: () => log.join(' ') };
   }
@@ -60,7 +60,7 @@ describe('Character › The aristocrat starts rich, with a clock running', () =>
     // Beneath a house: no hiring on.
     expect(a.labels().some(l => /^Hire on/.test(l))).toBe(false);
     const chain = a.ac();
-    await a.go('s3_shop');
+    await a.go('s1_smithy');
     await a.act('plate mail');
     expect(a.n('quantity', 'party', 'gold')).toBe(9900);
     await a.pack('Plate mail: Equip');
