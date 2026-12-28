@@ -407,8 +407,8 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       held "Things", and answered for the village a life begins in (DR-510); the big town is OR-13260. Letting time pass
       is one row that asks for how long; a house gives its way out, and the green the rest; "Take up this aim" and the
       way there are one row; an act begun here is first until it is done; and the ways of a place that would be three
-      pages are behind one row of its first. Held in pufopude by
-      test/village-pages-pufopude, and the rules by test/small/place-rows-gathered
+      pages are behind one row of its first. Held in talirawe and in pufopude, and the rules by
+      test/small/place-rows-gathered
     When: M22-beta, World
 
   @OR-13260 @P2 @requirement
