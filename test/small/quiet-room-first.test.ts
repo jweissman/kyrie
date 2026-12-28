@@ -48,7 +48,7 @@ describe('the rooms of a site still to be seen', () => {
   });
   // In the old workings under s4's beeches a commoner of four hit points was led off a level, a room of it left past
   // goblins his three should beat, for the quiet foot of a winze, and what goes about the level under it killed him.
-  it('are led to by those of the company\'s own level, before a quiet one of the next (OR-13148)', async () => {
+  it('are led to by those of the company\'s own level, before a quiet one of the next', async () => {
     const t = await start(site(`Place deep "the lower cistern" is level within works.
       Place floor "the cistern floor" is room within deep indoors.
       Place sump "the sump" is room within deep indoors.
