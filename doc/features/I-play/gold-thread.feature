@@ -1303,14 +1303,25 @@ Feature: Aims and the gold thread
     When: M22-beta, Game
 
   @OR-13191 @P2 @defect
-  Scenario: Come down from Gault's rail, the gold does not go back and forth to his locked door
-    Wanted: Sent down from the gatehouse leads, a company that would bury Wrayford's dead looked along the bridge and at
-      the burned toll-house, and at each end of that was told that the door to the leads is locked; the Market Cross led
-      it back to the Bridge End in gold for no more than that, and again once the sheets were bought up. The sergeant
-      asked again would let it up: either his asking is led there, or the Market Cross says what the Bridge End does |
-      the met lives of 28 December, talirawe's thief (presses 82 to 93) and cleric (77 to 88)
-    Status: open (28 Dec): the row that asks him moves the aim on as read from afar (AimLeads.there), so that the stop
-      told at the Bridge End lapses; at the Bridge End itself the page leads with no such row
+  Scenario: Come down from Gault's rail, the gold does not go back to his locked door for each thing done in the town
+    Wanted: Sent down from the gatehouse leads, a company that would bury Wrayford's dead was told at the Bridge End that
+      the door to the leads is locked; once the sheets were bought up, the Market Cross led it back there in gold, to be
+      told so again | the met lives of 28 December, talirawe's thief (press 92) and cleric (87)
+    Spec: test/small/gold-stops.test.ts
+    In: an aim stopped by a door
+    Test: is not led back to for what was done there and is led to there no more
+    Status: closed (28 Dec, goldstops2-1229): what could be done at a place for the aim, asked from afar, is no act done
+      there already that its own page leads no more (AimLeads.there, AimActing.stands)
+    When: M22-beta, Game
+
+  @OR-13193 @P2 @defect
+  Scenario: Told all round the Bridge End that Gault's door is locked, a company is not led there once more to hear it
+    Wanted: Led from the Bridge End along the bridge, and then to the burned toll-house, a company was told at each end of
+      that that the door to the leads is locked; the Market Cross still led it to the Bridge End in gold, whose page then
+      said so for the first time | the met lives of 28 December, talirawe's thief (press 85) and cleric (80)
+    Status: open (28 Dec): a stop is kept for the place that said it, and the Bridge End had said none, its ways about
+      not yet looked along; acceptance: neither life is led from the Market Cross to the Bridge End while the door is
+      shut and nothing there opens it, and a gate that only its hour opens is still gone to and waited for
     When: M22-beta, Game
 
   @OR-13192 @P2 @defect
