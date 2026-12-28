@@ -2929,11 +2929,13 @@ travel and calling, including the different costs, before treating the compariso
 
 Source: asks/2026-12-27-gate.md. Adds to: DR-491. Capability: I-play/spellcasting.feature.
 
-### DR-493 · World magic and rulings share consequences, and the books offer rehearsals · 2026-12-27 · active
+### DR-493 · World magic and rulings share consequences, and the books try their creatures in a fight · 2026-12-27 · active
 
 A spell may change a situation outside a fight. Offer the concrete change among the company's intentions. The same change can follow an adjudicated trial through the play session, with the authority of each route kept separate. The encyclopedia can put its creatures, peoples and callings to the test in isolated automatic fights.
 
-Source: asks/2026-12-27-world-magic.md. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
+(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. The one the player fights is OR-12920.)
+
+Source: asks/2026-12-27-world-magic.md. Adds to: DR-472, DR-482. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
 
 ### DR-494 · Review the full bestiary against the SRD · 2026-12-27 · active
 

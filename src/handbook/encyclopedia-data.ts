@@ -21,15 +21,15 @@ export class EncyclopediaData {
   data(bouts = false): BookData {
     const chapters = this.book.chapters.map(c => this.chapter(c));
     if (!bouts) { return { chapters }; }
-    const rehearsals: Record<string, string> = {};
+    const trials: Record<string, string> = {};
     for (const [id, w] of this.where) {
       if (!BookBattle.supports(id)) { continue; }
-      const href = 'encyclopedia/' + EncyclopediaWords.leaf(id, w.chapter) + '&rehearse=1';
-      rehearsals['entry:' + HandbookHtml.anchor(id)] = href;
-      if (id.startsWith('class:')) { rehearsals[id.replace('class:', 'calling:')] = href; }
-      if (id.startsWith('ancestry:')) { rehearsals[id.replace('ancestry:', 'peoples:')] = href; }
+      const href = 'encyclopedia/' + EncyclopediaWords.leaf(id, w.chapter) + '&trial=1';
+      trials['entry:' + HandbookHtml.anchor(id)] = href;
+      if (id.startsWith('class:')) { trials[id.replace('class:', 'calling:')] = href; }
+      if (id.startsWith('ancestry:')) { trials[id.replace('ancestry:', 'peoples:')] = href; }
     }
-    return { chapters, rehearsals };
+    return { chapters, trials };
   }
   private chapter(c: Encyclopedia['chapters'][number]): BookChapter {
     const opening = EncyclopediaPlates.opening(c.id);

@@ -2,7 +2,7 @@
 
 ## Reading the numbers
 
-Start from the installed book. It has 137 base kinds. The book can rehearse those plus 109 explicitly mapped forms. Of these 246, 168 have a direct comparison, reaching 124 distinct source entries. The other 78 have no direct comparison. Five of those have a mapped form under the base page. A passing breed does not confer its grade on the parent.
+Start from the installed book. It has 137 base kinds. The book can try those plus 109 explicitly mapped forms. Of these 246, 168 have a direct comparison, reaching 124 distinct source entries. The other 78 have no direct comparison. Five of those have a mapped form under the base page. A passing breed does not confer its grade on the parent.
 
 Start from the source and there are 445 distinct extracted stat blocks. Of them 321 have no mapped form. Templates, alternative routines and every possible combination of local variations are outside these denominators. In particular, a missing dragon age, lich template or familiar animal in the extract tells us little about its presence in the wider SRD.
 
@@ -16,7 +16,7 @@ In play the coverage is lower. Of 88 saved a1 groups, 61 have a reference for ev
 
 ## Reading a discrepancy
 
-- The first comparison creates a fighter at its written Hit Dice, with one level for a growing creature. The book uses the actual opponent at the start of a rehearsal. This matters for rolled attributes, local growth and feats. Standard scores are in Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma order, skipping source nonabilities. An absent score is still a rules gap even if every printed number agrees.
+- The first comparison creates a fighter at its written Hit Dice, with one level for a growing creature. The book uses the actual opponent at the start of a trial. This matters for rolled attributes, local growth and feats. Standard scores are in Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma order, skipping source nonabilities. An absent score is still a rules gap even if every printed number agrees.
 - The system uses descending AC. For a printed monster use 21 minus its source AC. For the common target at source AC 15 use 5. The fixed attack bonus is independent of the level the encounter assigns. A negative armour adjustment matters when no force armour supersedes it.
 - The comparison follows the first full attack. It checks the sequence of ordinary damage and any separately identified energy dice. Weapon material, damage category, critical profile, attack alternatives, touch targeting, reach and the number of attacks actually taken still warrant individual checks. An empty source routine deserves review. Bats and toads have no normal attack in the reference, while six swarms deal automatic damage.
 - Numeric reductions distinguish any one bypass tag from all required tags. The [clay golem](https://www.d20srd.org/srd/monsters/golem.htm) needs adamantine and bludgeoning on the same hit. The golems still need magic immunity with spell-specific exceptions. Construct and undead nonabilities remain approximations.
@@ -25,7 +25,7 @@ In play the coverage is lower. Of 88 saved a1 groups, 61 have a reference for ev
 
 ## Priorities from the retained encounters
 
-The old a1 sample and six countries' dens in data/sources/srd35/encounters.json give a priority order. They predate this work. Counts below are occurrences in the saved a1 rosters and den counts, respectively. Rehearsal-only forms leave those populations alone.
+The old a1 sample and six countries' dens in data/sources/srd35/encounters.json give a priority order. They predate this work. Counts below are occurrences in the saved a1 rosters and den counts, respectively. Trial-only forms leave those populations alone.
 
 | Kind | a1 | Dens | Next verification |
 | --- | ---: | ---: | --- |
@@ -63,7 +63,7 @@ These are the 78 base IDs without a direct row. A resemblance is a candidate for
 - **Setting wildlife and people** — fern_runner, hook_claw, stilt_runner, lantern_neck, sail_wing, ridge_goat, bone_kite, pass_marmot, dawn_piper, plate_back, mud_skimmer, glide_lizard, bone_scuttler, shore_brooder, brass_bailiff, pay_guard, toll_widow, hollow_stalker. Test their own promises, especially warning and escape.
 - **Need a lineage, template or independent local decision** — wyrmling, dragon, drake, wyrm, automaton, banshee, behemoth, clockwork_soldier, colossus, discerner, fiend, lich, mind_destroyer, revenant, spirit, wendigo, yuanti. Separate a template applied to a host from the statistics of a single example.
 
-## Rehearsal evidence
+## Trial evidence
 
 Each of the 246 forms produced an opposing roster in the book. For the comparisons below run BookBattle.run with the species page ID and trial numbers 1 through 12. Each row counts party victories and sums the heroes down across all twelve trials. The book chooses the party for each opponent. These small samples help locate fights worth watching. They cannot establish a balanced challenge rating.
 

@@ -7,7 +7,7 @@ Feature: Fights that cost
   Scenario: The encyclopedia offers isolated automatic fights
     Spec: test/encyclopedia.test.ts
     In: the Encyclopedia of Imbar
-    Test: rehearses a creature, a legal war band and four thieves from the book without a campaign
+    Test: tries a creature, a legal war band and four thieves from the book without a campaign
 
   Scenario: in a fight, no blow is offered at the warded one
     Spec: test/features/conflict/out-of-reach.pin.test.ts
@@ -1326,6 +1326,20 @@ Feature: Fights that cost
       (CompanyFight.through); what is wanted is the company's pages in src/cli
     Status: open (27 Dec)
     When: M22-gamma, Game
+
+  @OR-12920 @P2 @requirement
+  Scenario: A creature of the encyclopedia is fought by the player, on the fight's own page
+    Wanted: From a creature's, a people's or a calling's page, four heroes of a fitting level are made and the player fights
+      it with them: "generate a party of heroes that could challenge it and then engage in a combat". What the page offers
+      today is a trial: the same fight by the one engine (Battle), both sides by the game's own tactics, read and not
+      played. Acceptance: chosen from a book opened over a game or from the title, the fight opens on its threshold with the
+      page, hand, clock, flight and end of a rehearsal; the heroes have sitters' faces, no two alike; the game under way is
+      the same before and after | the owner, 27 December (asks/2026-12-27-world-magic.md, DR-493), under DR-482 and DR-487
+    How: EngineRehearsal takes a foe the company has met or heard of, and is drawn with the company's own rows
+      (FightFrame.cast); it wants a side that is not the company (BookBattle.open makes one), and the SRD's ratings kept out
+      of the worker's bundle (srd-creature-fidelity reads data/sources/srd35/monsters.json, 396 KB)
+    Status: open (27 Dec)
+    When: M22-beta, Game
 
   @OR-12541 @P1 @requirement
   Scenario: The foes are the picture of a fight's page, from its threshold to its end

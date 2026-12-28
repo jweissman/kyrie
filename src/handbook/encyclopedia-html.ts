@@ -190,13 +190,14 @@ export class EncyclopediaHtml implements EntryInks {
   private entry(e: Entry): string {
     const html = (this.setter ??= new EncyclopediaEntry(this)).html(e);
     if (!this.bouts || !BookBattle.supports(e.id)) { return html; }
-    const invitation = e.id.startsWith('species:') ? 'Rehearse against ' + e.title
-      : e.id.startsWith('ancestry:') ? 'Face a war band' : 'Face a company of specialists';
-    const fights = [{ id: e.id, title: invitation }, ...BookBattle.variants(e.id)
-      .map(v => ({ id: v.id, title: 'Rehearse against ' + v.title }))];
+    const invitation = e.id.startsWith('species:') ? EncyclopediaHtml.against(e.title)
+      : e.id.startsWith('ancestry:') ? 'Watch four heroes face a war band' : 'Watch four heroes face a company of this calling';
+    const fights = [{ id: e.id, title: invitation },
+      ...BookBattle.variants(e.id).map(v => ({ id: v.id, title: EncyclopediaHtml.against(v.title) }))];
     const buttons = fights.map(f => `<section class="book-bout"><button type="button" data-bout="${HandbookHtml.esc(f.id)}">${HandbookHtml.esc(f.title)}</button><div aria-live="polite"></div></section>`);
     return html.replace('</article>', () => buttons.join('') + '</article>');
   }
+  private static against(kind: string): string { return `Watch four heroes face the ${kind.toLowerCase()}`; }
   mark(id: string): string { return EncyclopediaHtml.named(id); }
   rule(text: string): string {
     const named = /^([^:]+):\s*(.+)$/.exec(text);
@@ -343,7 +344,7 @@ document.addEventListener('click', async e => {
     window.bookBout(button, out);
   } catch (error) {
     loadBout = undefined;
-    out.textContent = 'The rehearsal could not start. Try again.';
+    out.textContent = 'The trial could not start. Try again.';
     console.error(error);
   } finally { button.disabled = false; }
 });
@@ -360,7 +361,7 @@ document.addEventListener('click', async e => {
   const entry = EncyclopediaReading.find(asked.get('entry') || '');
   document.documentElement.classList.remove('entry-asked');
   if (entry && EncyclopediaReading.read(entry)) {
-    if (asked.get('rehearse') === '1') {
+    if (asked.get('trial') === '1') {
       const bout = entry.querySelector('[data-bout]');
       bout?.click();
       bout?.scrollIntoView({ block: 'center' });

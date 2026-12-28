@@ -40,9 +40,9 @@ For a further test, try a sealed pass with a temporary way through. Let a minor 
 
 Use a single engine question to group several ways to achieve one change when they crowd out other intentions. Add a lens only if real play shows several competing changes regularly hidden. It can project the same affordable commands with their costs and witnesses. Free text from a player or referee can suggest a change. It confers no write authority. New effects still need typed operations, scoped subjects, bounded values, checks for gain and replayable outcomes.
 
-## Rehearsing a translation
+## Trying a translation in a fight
 
-The site book builds a link for each eligible entry. Opening one from the game follows the same link into the book apart and presses its rehearsal button. Only then does the book load combat. An isolated store gets four heroes with the same generation seed for a given level. A new trial changes the combat seed and keeps the bodies. Run the ordinary automatic battle with a 96-turn limit. Count original heroes at zero HP at the end. Exclude summons. No campaign clock, rewards, memories or campaign draws enter the book.
+A book's trial is a fight by the one engine, both sides by the game's own tactics, to be read and not played. A rehearsal is one the player fights, on the fight's own page (DR-482, OR-12920). The site book builds a link for each eligible entry. Opening one from the game follows the same link into the book apart and presses its trial button. Only then does the book load combat. An isolated store gets four heroes with the same generation seed for a given level. A new trial changes the combat seed and keeps the bodies. Run the ordinary automatic battle with a 96-turn limit. Count original heroes at zero HP at the end. Exclude summons. No campaign clock, rewards, memories or campaign draws enter the book.
 
 Use the mapped CR rounded up within levels 1 through 20, otherwise the local level with a floor of one. Use written Hit Dice for fixed creatures and an authored level or the party level for growing ones. A standalone audit of a growing creature uses level one. The book instead compares the opponent entering the fight. The audit compares eight fields including the names of special attacks. Matching names alone cannot prove timing, target choice or frequency.
 

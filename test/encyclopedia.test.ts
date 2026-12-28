@@ -22,7 +22,7 @@ describe('the Encyclopedia of Imbar', () => {
   const book = new Encyclopedia(handbooks, lands, Encyclopedia.canon(process.cwd(), vocabulary),
     HandbookPublisher.tongues());
   const html = new EncyclopediaHtml(book);
-  it('rehearses a creature, a legal war band and four thieves from the book without a campaign', () => {
+  it('tries a creature, a legal war band and four thieves from the book without a campaign', () => {
     const site = new EncyclopediaHtml(book, true);
     for (const [chapter, id] of [['creatures', 'species:owlbear'], ['peoples', 'ancestry:elf'], ['callings', 'class:thief']]) {
       expect(site.chapter(book.chapters.find(c => c.id === chapter)!)).toContain('data-bout="' + id + '"');

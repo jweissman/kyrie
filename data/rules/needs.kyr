@@ -2,7 +2,7 @@ Module world_needs "Food and sleep" {
   Relation eats(group). Relation hungry(group).
   Measure nextMeal(group).
   Relation sharedTable(group) private.
-  Rule feast when sharedTable(?g) {
+  Rule table_shared when sharedTable(?g) {
     Retract sharedTable(?g). Retract hungry(?g). Set nextMeal(?g) to watch(clock) + 144.
   }
   // A company that sleeps grows weary eighteen hours after it last woke from sleep (a bed, a camp, a rest), and stays

@@ -60,9 +60,9 @@ export class BookPages {
   // the referee's guide.
   static page(at: string, from: BookSources, now: Settings, seasoned = false): EnginePage {
     const page = BookPages.inner(at, from, now, seasoned);
-    const href = from.book?.rehearsals?.[at];
+    const href = from.book?.trials?.[at];
     if (href && page.leaf) {
-      page.rows.unshift({ id: 'rehearse', label: 'Rehearse a fight', act: { kind: 'read', href } });
+      page.rows.unshift({ id: 'trial', label: 'Watch a trial fight', act: { kind: 'read', href } });
     }
     return from.within ? BookPages.over(page, from.within) : page;
   }

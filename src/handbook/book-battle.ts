@@ -11,8 +11,10 @@ import { CombatTelling } from '../ui/combat-telling';
 type Body = CreatureGenerationContext;
 interface Match { level: number; opponents: Body[]; reference: string }
 
-// A book bout cannot reach a campaign. Repeated trials keep the same generated bodies and
-// change only the battle seed, so a bad die and a change to the opposition can be distinguished.
+// A book's trial: a fight by the one engine (Battle), both sides by the game's own tactics, read and not played: a
+// rehearsal is a fight the player fights, on the fight's own page (DR-482; OR-12920). It cannot reach a campaign.
+// Repeated trials keep the same generated bodies and change only the battle seed, so a bad die and a change to the
+// opposition can be distinguished.
 export class BookBattle {
   static supports(entry: string) {
     const id = entry.slice('species:'.length);
@@ -45,7 +47,7 @@ export class BookBattle {
     return creatureFields.map(key => ({ name: names[key], ...row[key] }));
   }
   static match(entry: string) {
-    if (!this.supports(entry)) { throw new Error('No rehearsal for this entry'); }
+    if (!this.supports(entry)) { throw new Error('No trial for this entry'); }
     const [kind, id] = entry.split(':') as [string, string];
     return kind === 'species' ? this.beast(id) : BookOpposition.band(kind, id);
   }
