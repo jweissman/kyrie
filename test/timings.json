@@ -3122,6 +3122,7 @@
     "test/come-late.test.ts": 8100,
     "test/small/book-trial.test.ts": 4500,
     "test/small/standing-led.test.ts": 5500,
-    "test/small/talk-over.test.ts": 2100
+    "test/small/talk-over.test.ts": 2100,
+    "test/small/finds-sold.test.ts": 5070
   }
 }

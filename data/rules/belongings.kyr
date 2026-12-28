@@ -338,6 +338,27 @@ Module belongings "What the company carries" {
       Increase quantity(actor, gold) by dealerPays(form). }
     Result "{buyer} looks {ware} over and pays you {dealerPays(form)} coin for it.".
   }
+  // All that was found, sold in one act to whoever here buys such things (OR-13283: home from a mine with nine finds of
+  // ninety coin, a warrior sold them at nine presses). What was taken up as found, a treasure or a thing they have named
+  // a price for; never what is worn, or could be worn or used up or is a tool of any trade, nor what somebody else
+  // wants and does not buy. Which of them no aim of the company's asks after, and how far the buyer's purse goes, the
+  // engine reads (SpareFinds), and does it (FindsSold): sellsUp is said by the act, done at once and forgotten.
+  Relation sellsUp(group, group).
+  Query buysKind(buyer: group, form: itemkind) means pays(buyer, form) >= 1
+    or (buysValuables(buyer) and valuable(form) and dealerPays(form) >= 1).
+  Query wantedElsewhere(form: itemkind, buyer: group) means wants(?other, form) and distinct(?other, buyer) and pays(?other, form) < 1.
+  Query foundSpare(ware: item, actor: group, buyer: group) means recovered(ware) and ownedItem(ware, ?m) and memberOf(?m, actor)
+    and awake(?m) and not wearing(ware, ?m) and not keepsake(ware) and not wontBuy(buyer, ware) and itemKind(ware, ?form)
+    and buysKind(buyer, ?form) and not wearable(?form) and not consumable(?form) and not lightsUp(?form)
+    and (valuable(?form) or not tradeOf(?form, ?trade)) and not wantedElsewhere(?form, buyer).
+  Query foundSpares(actor: group, buyer: group) means foundSpare(?a, actor, buyer) and foundSpare(?b, actor, buyer) and distinct(?a, ?b).
+  Action sell_finds(actor: group, buyer: group, site: place) "Sell {buyer} what you found" {
+    Time 10 minutes.
+    Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
+      and not refusesService(buyer, actor) and foundSpares(actor, buyer).
+    On success { Assert sellsUp(actor, buyer). }
+    Result "{buyer} looks over what you have found, a thing at a time, and counts out the coin for it.".
+  }
   // A dealer without the coin for a treasure still says what it is worth, and whether to wait or go elsewhere.
   Action appraise(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Show {ware} to {buyer}" {
     Time 2 minutes.

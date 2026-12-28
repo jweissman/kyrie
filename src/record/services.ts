@@ -3,7 +3,7 @@
 export class Services {
   static readonly names: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
     'take_lodging_owed', 'settle_bed', 'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware',
-    'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
+    'sell_finds', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
     // What a role lets the company do for a keeper, and a keeper for the company (roles.kyr).
     'play_to_room', 'work_trade', 'take_put_by', 'have_hurts_seen', 'ask_worth', 'learn_from']);
 }

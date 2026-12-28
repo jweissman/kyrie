@@ -232,7 +232,7 @@ export class ToldConsequences {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);
     return ways.length ? [`${Words.listed(ways)} ${ways.length === 1 ? 'is' : 'are'} open to you now`] : [];
   }
-  private static counted(names: string[]): string[] {
+  static counted(names: string[]): string[] {
     const n = new Map<string, number>();
     for (const x of names) { n.set(x, (n.get(x) ?? 0) + 1); }
     return [...n].map(([name, k]) => k === 1 ? name : Words.many(k, Words.bare(name)));
