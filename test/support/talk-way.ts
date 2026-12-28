@@ -15,6 +15,11 @@ export class TalkWay {
   }
   // A row that leaves the talk: the turn to the place's own rows, or the leave of somebody who waits on an answer.
   static leaves(o: Offered): boolean { return /^(take_leave\(|focus:place$)/.test(o.does ?? o.id); }
+  // A row by its words, as a player finds it: what it is called, or, of a way out that takes an aim up as it is gone by
+  // ("Set out to look for your father": To the bridge-foot; HeldWay), where it goes.
+  static called(words: RegExp): (o: { id: string; label: string; note?: string }) => boolean {
+    return o => words.test(o.label) || (o.id.startsWith('exit:') && words.test(o.note ?? ''));
+  }
   static async find(r: Runner, s: Said, match: (o: Offered) => boolean,
     { depth = 0, stay = false }: { depth?: number; stay?: boolean } = {}):
     Promise<{ said: Said; o?: Offered }> {

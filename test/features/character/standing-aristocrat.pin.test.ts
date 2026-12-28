@@ -26,7 +26,7 @@ class Aristocrat {
     const log: string[] = [];
     const labels = () => TalkWay.rows(s).map(x => x.label);
     const act = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label));
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i')));
       s = way.said;
       if (!way.o) { throw new Error(`${words}: ${labels().join(' | ')}`); }
       const next = await r.ask(JSON.stringify({ act: way.o.id }));

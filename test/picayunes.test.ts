@@ -197,7 +197,7 @@ describe('a picayune kept to by the page alone', () => {
       ['crossed-lines', both, 'Ask Abel about the fishing', 'settle the two boats', '']] as const) {
       const t = await Picayune.start(of, roles);
       await t.play('Talk to Abel', asked);
-      expect([of, t.glance.acts[0]!.label]).toEqual([of, expect.stringContaining(`Resolve to ${next}`)]);
+      expect([of, t.glance.acts[0]!.label]).toEqual([of, expect.stringMatching(new RegExp(`^(Resolve|Set out) to ${next}`))]);
       const life = new HonestPlayer(t.session), done = () => Processes.situations(t.campaign)[0]!.phase === 'done';
       for (let i = 0; i < 12 && !done(); i++) { await life.step(); }
       expect([of, done()]).toEqual([of, true]);

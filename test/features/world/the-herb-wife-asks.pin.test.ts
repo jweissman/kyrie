@@ -34,14 +34,14 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     };
     // Found as the page's player finds it, a talk open (TalkWay, OR-1451: on another page, under Trade, else put by).
     const act = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       if (!found) { throw new Error(`${words}: ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     // Taking leave, where the talk still stands (an hour's lesson ends it).
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label), { stay: true }), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i')), { stay: true }), found = way.o;
       s = way.said;
       if (found) { await say(found.id); }
     };
