@@ -105,6 +105,8 @@ Each is a test a talk passes or fails, and each can be counted.
   4 in one exchange, with no topic written.
 - **Words that warm** (DR-522): praise, a jest, heart; heard by a part of the hearer.
 - **The trial** (DR-523): `Answer id "label" by check(...) "said" otherwise "said".` inside a `Riddle`.
+  One stands in play: Honoria Bulstrode's arm-wrestling at the circus every first country keeps, by an arm, an eye or
+  a joke (OR-13325; test/circus-trial.test.ts).
 - **The census** of section 1.
 
 ## 8. An order of work
@@ -115,7 +117,7 @@ Cheapest and widest first.
 | --- | --- | --- |
 | OR-13307 | more to ask after: a smith, a ferry, a person by name, the way to a place, the news of a town | 4 |
 | OR-13323 | a person holds the floor: they ask the company for word of the road, and close a spent talk | 3, 5 |
-| OR-13325 | a trial written into a town's table, photographed at 1280 and 390 | 2 |
+| OR-13321 | a trial written into a drawn town's own table (one stands in the circus: OR-13325) | 2 |
 | OR-13322 | a thing noticed names the member who noticed it | 2 |
 | OR-13314 | a check names its faculty; its end is a line of the talk, not a toast | 2 |
 | OR-13309 | a word with an occasion; regard that cools | 1 |

@@ -169,7 +169,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Resolve check(actor, deception, dc_easy).
     On success { Decrease composure(foe) by 2 or to nothing. Assert answered(actor). }
     On failure { Decrease poise(actor) by 1 or to nothing. Assert answered(actor). }
-    Result "You stop. You look past his shoulder, at the flap, with a face of dawning horror, and nod very slightly as if to someone there, and he turns round to look; and the whole house laughs, because there is nobody there, and he has turned round in front of all of them.".
+    Result "You stop. You look past his shoulder, at the flap, with a face of dawning horror, and nod slightly as if to someone there, and he turns round to look; and the whole house laughs, because there is nobody there, and he has turned round in front of all of them.".
     Otherwise "You look past his shoulder at nothing, and he does not turn. 'Oldest trick in the book,' he says. 'My granny did that one.'".
   }
   Action give_look(actor: group, foe: group, site: place) "Say nothing, and give {foe} the Look" {
@@ -233,16 +233,19 @@ Module circus "Wapshott's Peregrine Circus" {
     Result "You put your head through the collar and pull no face at all. You just look at them, the whole waiting line, with Mumchance's look, the one that says the world has done this to you personally; and you hold it, and hold it, until the face you are not pulling is worse than any face could be. The thatcher with no teeth concedes. The Colonel gives you the crown with his eyes shut.".
     Otherwise "You give them the Look through the collar, and they wait for the face, and there is no face, and they think you have not started yet, and the thatcher with no teeth goes past you and wins.".
   }
-  // Arm-wrestling the Ox, once a day, at the cookhouse table.
-  Measure wrestledDay(group). Relation beatHonoria(group).
-  Action wrestle_honoria(actor: group, site: place) "Arm-wrestle Honoria Bulstrode across the cookhouse table" with honoria {
-    Time 1.
-    Requires freeHour() and wrestledDay(actor) < day(clock).
-    Resolve check(actor, brawn, dc_formidable).
-    On success { Set wrestledDay(actor) to day(clock). Assert beatHonoria(actor). Increase regard(honoria) by 1. }
-    On failure { Set wrestledDay(actor) to day(clock). }
-    Result "Honoria sets her elbow on the table, takes your hand, and smiles at you encouragingly. You heave. She lets you get her arm halfway down, out of politeness; then something happens to her face, a small surprised respect, and you put her hand flat on the boards. The backyard goes dead silent. Then Honoria laughs till she cries, and kisses you on the forehead, and tells everyone, and goes on telling them for a week.".
-    Otherwise "Honoria sets her elbow on the table, takes your hand, and smiles at you encouragingly while you heave. Then, gently, as if putting a baby down, she lays the back of your hand on the table. 'There,' she says. 'Have a bun.'".
+  // Arm-wrestling the Ox at the cookhouse table: a trial met once, by an arm, an eye or a joke (DR-523), where it was
+  // a pull of the arm once a day. Lost, it is had again by one who has learned the Feint.
+  Relation beatHonoria(group).
+  Entity hon_dare: fact "Honoria Bulstrode will arm-wrestle anyone.".
+  Entity hon_arm: fact "Honoria Bulstrode's hand goes down when her eye is elsewhere.".
+  Riddle hon_table with honoria "Arm-wrestle Honoria Bulstrode across the cookhouse table" when freeHour() until beatHonoria(actor) {
+    Asks "Honoria sets her elbow on the table and opens her hand. 'Nobody's put it down since the slate-cart.'" teaches hon_dare.
+    Answer hon_heave "Heave" by check(actor, brawn, dc_formidable) "She lets you get her arm halfway down, out of politeness; then a small surprised respect comes into her face, and you put her hand flat on the boards. The backyard goes dead silent. Then Honoria laughs till she cries, and kisses you on the forehead." otherwise "Gently, as if putting a baby down, she lays the back of your hand on the table. 'There,' she says. 'Have a bun.'".
+    Answer hon_shoulder "Watch her shoulders first" by check(actor, insight, dc_hard) "She rolls the left one as she sits. 'Left hands,' you say, and her left goes down flat on the boards. 'Sharp,' says Honoria, rubbing the shoulder." otherwise "Both shoulders look like the side of a barn. 'Have a bun.'".
+    Answer hon_laugh "Make her laugh" by check(actor, performance, dc_hard) "You tell her the Colonel's fall as the Colonel would tell it. Honoria laughs and cannot stop, and her arm goes with it. 'That's cheating,' she says." otherwise "You tell her the Colonel's fall. She sees it every night. 'Have a bun.'".
+    Again hon_feint "Have it again, with the Feint" when wrong(actor) and feintLearned(actor) "You look past her at the cauldron, as Mumchance taught you, and Honoria looks too. Her hand is flat on the boards before she looks back. 'Mumchance,' she says.".
+    Wrong teaches hon_arm.
+    Solved { Assert beatHonoria(actor). Increase regard(honoria) by 1. }
   }
   Topic honoria_beaten with honoria "Ask Honoria whether she has forgiven you for the arm-wrestling" when beatHonoria(actor) once {
     Says "'Forgiven you?' says Honoria. 'My love, I've told every soul in the circus and two in the town. Nobody's put my hand down since the slate-cart.' She pats your arm, carefully, the way you would pat a cannon. 'Mind, I'd a bad shoulder that day. We'll have it again at the Fair, in front of people.'".
