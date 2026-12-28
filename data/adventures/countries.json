@@ -2712,6 +2712,45 @@
     "about": "the cheap cheese",
     "says": "'From Quarn, in the west hills,' says {who}. 'They age it in an old mine, and the best of it has been eaten there, nine nights running. This was never touched, and the Rì's Factor is there to taste what is left.'"
    }
+  },
+  {
+   "id": "lastnote",
+   "province": true,
+   "late": true,
+   "bundle": "lastnote/placed.json",
+   "entry": "road",
+   "marker": "scarfoot",
+   "side": "east",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath",
+    "meadow"
+   ],
+   "name": "the Harrowgill dale",
+   "topic": "Harrowgill, where a champion's dog will not work for anybody",
+   "terrain": "hills",
+   "rumour": "'East, in the dales, there is Harrowgill,' says {keeper}. 'Maud Ellerby is dead there, who won the sheepdog Trial fourteen years. She died with a whistle in her mouth, half way through. Her dog is sitting where she fell, and he will not eat. They hold the Trial all the same, on the third day, whoever comes.' {keeper} wipes the bar. 'And they say the ewes have all gone up the hill. I would want to know why.'",
+   "heard": "East in the dales lies Harrowgill, under a cliff of black peat. Maud Ellerby, who won its sheepdog Trial fourteen years, died in the middle of a whistle, and her dog waits at her stone and will not eat. The Trial is held all the same, on the third day.",
+   "skyline": "forty slate roofs in the bowl of a dale, and a black cliff over them with a bright line across its top",
+   "far": "a champion's dog sits by a stone and waits for the end of a whistle, three days before the Trial",
+   "after": {
+    "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and there was nobody on it.",
+    "told": "{keeper} hears you out about the dog. 'And he brought them all up,' {keeper} says. You say that he did, and the Reeve too, who argued. {keeper} whistles to the dog under the table, five notes, badly. It comes."
+   },
+   "lead": {
+    "seen": "A drover on {heart} is nailing up a bill: HARROWGILL TRIAL, THE THIRD DAY, NOON. Under it somebody has written: WILL HE RUN?",
+    "ask": "innkeeper",
+    "about": "the Harrowgill bill",
+    "says": "'The dale east of here,' says {who}. 'He means Fettle, that was Maud Ellerby's dog. She died on the fell in the middle of a whistle. He is lying there yet, waiting for the rest of it.'"
+   }
   }
  ]
 }
