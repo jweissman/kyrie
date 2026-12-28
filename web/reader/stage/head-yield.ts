@@ -12,9 +12,9 @@ import { HeadWatch } from './head-watch';
 // needed 608 px beside a head of 233, and Strike a match stood past the window's foot, reached by the keys alone. The
 // painting stays whole behind; what the head leaves out is the Book's and the telling's. Beside the panel (a wide
 // screen) the head has its own room and is never set smaller.
-// All that is told has the room too, as far as three tenths of the screen (--told, rest.css; OR-10892, the phone run
-// of 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px), and gives
-// it back before the head is cut, and wherever it would come up under the rail over it.
+// All that is told has the room too, as far as three tenths of the screen (--told-high, rest.css; OR-10892, the
+// phone run of 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px),
+// and gives it back before the head is cut, and wherever it would come up under the rail over it.
 // Each measure is written on the part that stands by it, never on the page while it is tried: written there, every one
 // had the whole page styled again before the next could be read, twelve times a fit and a fit twice an act, a quarter
 // of an act's settling at 390 (OR-12923). Those parts keep them to themselves (rest.css, @property).
@@ -65,7 +65,7 @@ export class HeadYield {
     HeadYield.set(el, card, undefined);
     if (!card || !focus || !told || !rows) { focus?.style.removeProperty('--need'); delete el.dataset.over; return; }
     Scrolled.newest(told);
-    Scrolled.write(told, '--told', Scrolled.all(told));
+    Scrolled.write(told, '--told-high', Scrolled.all(told));
     HeadYield.need({ focus, told, rows });
     HeadYield.underRail(el, { focus, told, rows });
     // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
@@ -125,7 +125,7 @@ export class HeadYield {
   // What the telling takes past its newest paragraph given back, as many pixels as it stands over what is above it.
   private static giveBack(at: Record<'focus' | 'told' | 'rows', HTMLElement>, over: number) {
     const least = parseFloat(getComputedStyle(at.told).minHeight);
-    Scrolled.write(at.told, '--told', Math.max(0, Math.floor(least - over)));
+    Scrolled.write(at.told, '--told-high', Math.max(0, Math.floor(least - over)));
     HeadYield.need(at);
   }
   // Never up under the rail where it stands over the panel (a phone): the first line had lain behind its marks.

@@ -25,7 +25,7 @@ describe('a line\'s contrast', () => {
     expect(ratio).toBeLessThan(1.5);
     expect(SheetContrast.ratio([240, 236, 224, 1], dark)).toBeGreaterThan(15);
   });
-  // The strike through a fallen fighter's name had been read as what the name stands on, and measured 1 to 1 (OR-12672).
+  // The strike through a fallen fighter's name had been read as what the name stands on, and read 1 to 1 (OR-12672).
   it('reads what is behind a word with the line through it gone too', () => {
     expect(SheetContrast.hide).toContain('text-decoration-color: transparent !important');
   });
