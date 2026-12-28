@@ -57,8 +57,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);
-  // A page opened from the party's aside by the hand: the aside's row had kept the focus, and Enter pressed it again, so
-  // that nothing came of it (impatient-presser-v3-9, P71, P73; OR-12676).
+  // A page opened from the party's aside by the hand: the aside's row had kept the focus, and Enter pressed it again,
+  // so that nothing came of it (impatient-presser-v3-9, P71, P73; OR-12676).
   it('is what Enter takes on a page the aside opened', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, query: '?world=pufopude&render=spectrum' });
