@@ -1,0 +1,30 @@
+import type { Danger } from './danger-sense';
+
+// What is to be said of a fight: the foe as its subject (they: "it is") and its object (them), and by a word (it); who
+// could fall in it (who); alone; and what its reckoning made of it (DangerSense.judge).
+interface Told { they: string; them: string; it: string; who: string; alone: boolean; likely: boolean; apt: boolean;
+  downed: boolean; risked: boolean; cost: boolean }
+// A fight's forecast in words, before it is joined: what it holds for the one who reads it, in as few words as say it
+// (OR-13042; impatient-presser-v3-9, P84: "you would likely beat it, but you could fall", of a fight the one who plays
+// fell in two times in five, was read as one he would win, and ended him in three rounds).
+export class ReckonedWords {
+  static of(t: Told): Record<Danger, string> {
+    const { they, them, who, alone } = t;
+    return { deadly: `${they} more than ${alone ? 'you' : 'the company'} can take`,
+      // Lost one time in four or more, and often oftener than it is won: "could be lost" had been said of it, which is
+      // true of nearly every fight.
+      grave: `you may well lose to ${them}`,
+      hard: ReckonedWords.hard(t),
+      fair: `you should beat ${them}${t.downed ? `, though ${who} could go down`
+        : t.risked ? `, though ${alone ? `${t.it} could bring you down` : 'it could go against you'}`
+          : t.cost ? ', though not unhurt' : ''}`,
+      slight: `${they} no match for you` };
+  }
+  // "Likely" is said of a fight won three times in four that the one who plays comes out of on their feet as often: one
+  // they fall in oftener (apt) they may well fall in, and no hope of theirs is said before it.
+  private static hard({ them, who, likely, apt, alone }: Told): string {
+    if (apt) { return `you could beat ${them}, but you may well fall`; }
+    return `${likely ? `you would likely beat ${them}, but` : `you could beat ${them}, but it could go against you, and`} ${
+      who} could fall${alone ? ', with no one to get you up' : ''}`;
+  }
+}

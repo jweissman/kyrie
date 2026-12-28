@@ -2,6 +2,7 @@ import type { Command, CompanyOrder } from '../model';
 import type { Battle } from '../battle';
 import { Content } from '../content';
 import { HeavyBlow } from '../heavy-blow';
+import { ReadyClock } from '../ready-clock';
 import { Tactics } from '../tactics';
 
 // The blow a player who only ever presses Attack strikes: the first of the company's own weapon attacks the fight
@@ -35,14 +36,19 @@ export class PlainBlows {
     return (f.maxMana ?? 0) > 0 || (f.maxSlots ?? []).some(n => n > 0);
   }
   // A fight played out until nothing is left to do: the company's every turn its plain blow (plain), else as the game's
-  // tactics choose; the foes each by the blow it has shown it means (Battle.chosen).
+  // tactics choose; the foes each by the blow it has shown it means (Battle.chosen). One the page still offers to
+  // engage in active time (Battle.offerTime) is engaged, as its first row does. There the one who plays (the first of
+  // the company) fights so, as "Fight on" fights their turns (Pressing), or plainly; the rest fight by the company's
+  // order, as they do in it (CompanyFight; OR-13041).
   static fight(battle: Battle, company: ReadonlySet<string>, plain?: boolean, order?: CompanyOrder): void {
+    const [lead] = company;
     for (let actor = battle.acting; actor; actor = battle.acting) {
       // A foe's blow is the one it means, most turns: what else it could do is not worked out to strike it.
       if (!company.has(actor)) { battle.act(); continue; }
-      const legal = battle.offered, blow = plain ? PlainBlows.turn(battle, legal) : undefined;
-      battle.step(blow ?? (battle.activeTime ? battle.chosen(order ?? 'strike')
-        : Tactics.choose(battle.view, battle.plain(legal))));
+      if (battle.offerTime) { battle.step(ReadyClock.engaging(actor)); continue; }
+      const own = !battle.activeTime || actor === lead, legal = battle.offered;
+      const blow = plain && own ? PlainBlows.turn(battle, legal) : undefined;
+      battle.step(blow ?? (own ? Tactics.choose(battle.view, battle.plain(legal)) : battle.chosen(order ?? 'strike')));
     }
   }
 }

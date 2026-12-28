@@ -27,11 +27,20 @@ export class Peril {
       const meant = Peril.meant(battle, foe);
       const ability = meant && battle.repertoire.find(a => a.id === meant.ability);
       if (!ability || Peril.answered(battle, foe, ability, target)) { continue; }
-      const blows = Peril.blows(foe, ability, target).reduce((a, b) => Spreads.add(a, b), Spreads.at(0));
+      const blows = Peril.turn(foe, ability, target);
       const up = Peril.standing(battle, foe);
       spread = Spreads.add(spread, blows.map((p, harm) => p * up + (harm ? 0 : 1 - up)));
     }
     return Spreads.atLeast(spread, target.hp);
+  }
+  // Whether one turn of a foe's, spent on an ability of its, brings the target down at a chance to say (worth), whoever
+  // it means it for and whenever it comes: what stands against the company before the fight is engaged
+  // (FightThreshold).
+  static fells(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>): boolean {
+    return Spreads.atLeast(Peril.turn(foe, ability, target), target.hp) >= Peril.worth;
+  }
+  private static turn(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>): Spread {
+    return Peril.blows(foe, ability, target).reduce((a, b) => Spreads.add(a, b), Spreads.at(0));
   }
   // How likely a foe is still up to strike at its turn, by the turns of the company's before it: each fells one of
   // those who stand against them, whichever as likely, by their weapon's chance (four bats of one hit point each,

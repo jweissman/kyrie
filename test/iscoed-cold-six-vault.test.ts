@@ -6,8 +6,10 @@ import { Runner, type Said } from '../src/cli/runner';
 import { BeforeRooms } from './support/before-rooms';
 
 // The sixth cold play of the golden route (mission-22/cold/cold-6-report.md), replayed with the keeper's corrected
-// SRD strike bonuses. The offered warning says how it stands and the help available: beyond a lone first-level warrior,
-// since its blows come as often against her armour as the SRD says (OR-11018; before, that it could be lost).
+// SRD strike bonuses. The offered warning says how it stands and the help available: that a lone first-level warrior
+// may well lose. Fought by rounds it was beyond her, since its blows come as often against her armour as the SRD says
+// (OR-11018); engaged in active time, as the page begins it (OR-13041), she wins about one fight in four, which is the
+// line between the two.
 const lines = readFileSync('doc/architecture/mission-22/cold/cold-6-lines.txt', 'utf8').split('\n').filter(Boolean);
 function said(x: Said | { error: string }): Said { if ('error' in x) { throw new Error(x.error); } return x; }
 describe('the sealed vault, after the sixth cold play', () => {
@@ -25,7 +27,7 @@ describe('the sealed vault, after the sixth cold play', () => {
     const attack = RunnerOffer.flat([...vault.offer.primary, ...vault.offer.rest])
       .find(o => RunnerOffer.act(o) === 'attack(region__s1_u_keeper)');
     expect(vault.offer.primary.some(o => RunnerOffer.act(o) === 'attack(region__s1_u_keeper)')).toBe(false);
-    expect(attack?.aside).toMatch(/^Beyond you: It is more than you can take\. What would help: /);
+    expect(attack?.aside).toMatch(/^Could be lost: You may well lose to it\. What would help: /);
     expect(attack?.aside).toContain('a companion (');
     expect(attack?.aside).toContain('the way back to the undercroft');
     expect(vault.offer.primary[0]?.id).not.toBe(attack?.id);

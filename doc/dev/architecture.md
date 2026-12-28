@@ -405,9 +405,10 @@ for themselves (`test/small/client-decisions.test.ts`; the counts may only fall,
 
 ### 4.4 Forecasts: `DangerSense`
 
-Before a fight, `DangerSense.reckon` (`src/presentation/danger-sense.ts`) plays the fight out a few times from where
-everyone stands, both sides using the game's own tactics, and says the odds in words through the most seasoned
-member. It decides nothing. The reckoning carries its promise by value (`bout`, `odds`, `falls`, `mortal`), so the
+Before a fight, `DangerSense.reckon` (`src/presentation/danger-sense.ts`) plays the fight out from where everyone
+stands, as often as its words need (`ReckonSample`), engaged in active time as the page's first row engages it, the
+one who plays fighting by the game's own tactics and by plain blows in turn (`PlainBlows`), and says the odds in words
+(`ReckonedWords`) through the most seasoned member. It decides nothing. The reckoning carries its promise by value (`bout`, `odds`, `falls`, `mortal`), so the
 told contract and `ForecastCalibration` can hold real fights to what was said. Forecasts are kept per game, keyed by
 a canonical account of the fighters and the place (`ForecastKey`, `src/presentation/forecast-key.ts`), and dropped
 when another game is reckoned.

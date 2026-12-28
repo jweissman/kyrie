@@ -54,8 +54,10 @@ describe('the aim\'s way out by a band met there', () => {
     expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out To the chamber']);
     expect(t.glance.continuance?.said).toBe('Your aim\'s way on is to the chamber, at a risk.');
   });
+  // Eight rats, where seven had been enough: engaged in active time, as the page begins a fight (OR-13041), the two of
+  // them beat seven nine times in ten, however hurt Moll is, since the rats go for the one who stands in front.
   it('does not lead one alone, nor a company too hurt to win it likely, and says what stands there', async () => {
-    for (const [t, whom] of [[await back(1, 2, 4), 'you as you are'], [await back(2, 7, 2), 'the company as it is']] as const) {
+    for (const [t, whom] of [[await back(1, 2, 4), 'you as you are'], [await back(2, 8, 2), 'the company as it is']] as const) {
       expect(t.glance.acts[0]?.label).toBe('To the halls');
       expect(t.glance.continuance?.said).toContain(`The way through: the rats are beyond it, and ${DangerSense.beyond(t.campaign, 't__rats')
         ? `beyond ${whom}` : 'you could fall in that fight'}; more hands, or more seasoning, first.`);

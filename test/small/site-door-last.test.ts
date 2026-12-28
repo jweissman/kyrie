@@ -62,7 +62,7 @@ const heard = (recess = '') => `
   Passage stair "a stair down" is path between hall and foot.
   Passage arch "an arch" is path between foot and vault.
   ${recess}
-  Person dead "the restless dead" at foot { Role "the dead". Species wolf. Numbers 1. Level 2.
+  Person dead "the restless dead" at foot { Role "the dead". Species rat. Numbers 5. Level 1.
     Temperament savage. Lair foot. }
   Initially Assert drawable(dead).
   Observe breath at hall as sound when able(dead) and at(dead, foot) "A breath let out, and out, and never drawn in.".
@@ -74,7 +74,8 @@ const recess = (from: string) => `Place recess "the south recess" is room within
 const down = async (kyr: string) => {
   const t = (await Tiny.start(kyr, { horizon: ['probing', 'inhabitants', 'belongings', 'conflict'] })).follow('bottom');
   await t.play('Into the hold', 'To the hall');
-  // A fight that is asked of again as they fall on the company, and not as it would fall on them.
+  // A fight that is asked of again as they fall on the company, and not as it would fall on them: five rats, engaged in
+  // active time (OR-13041), where a wolf had been such a one fought by rounds.
   expect([false, true].map(coming => DangerSense.asks(t.campaign, 't__dead', coming))).toEqual([false, true]);
   return t;
 };

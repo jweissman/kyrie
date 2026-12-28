@@ -1018,6 +1018,18 @@ Feature: Fights that cost
     Test: asks two things, Engage and the way out, and a third only where the foes would hear a call to yield
     Status: closed (28 Dec: DR-378)
 
+  @OR-13043 @P1 @requirement
+  Scenario: Before Engage, the page says what the foe has and what its blows could do to the company as it stands
+    Wanted: beside "Engage" stood "22/22" and "4 to 9" in the Spectrum, and neither on the painted page; "That could bring
+      you down" was said once Engage had been pressed | impatient-presser-v3-9, P86-P87, 28 December
+    Spec: test/small/fight-threshold.test.ts
+    In: a fight's threshold
+    Test: says, before Engage, what they have and what they do, and whom that could bring down
+    Status: closed (28 Dec, forecast-1229): "It has 22 health and hits for 4 to 9. It could bring you or Emeny Crane down
+      in one turn." (FightThreshold.weight, Peril.fells), under how the fight is reckoned, in both dresses; its health not
+      said in the dark, and none of it said of a fight that is no match for them
+    When: M22-beta, Game
+
   Scenario: A creature known by report can teach a dream lesson before the company meets it
     Spec: test/small/hero-page.test.ts
     In: the hero page

@@ -14,17 +14,26 @@ export class ReckonSample {
   static readonly assault = 0.05;
   // The odds a hard fight is said to be likely won at, or better (OR-10020), one of the lines it is played clear of.
   static readonly likely = 0.75;
-  static readonly lines = [0.25, this.likely, 0.9];
+  // The one who plays falls in one hard fight in four or more: they may well fall in it (ReckonedWords), and it is no
+  // fight they would likely come out of. The same line as likely's, of them and not of the company.
+  static readonly apt = 1 - this.likely;
+  // The odds a hard fight is won at, or better, where nobody would fall in it: fair from there (see DangerSense.judge).
+  static readonly sure = 0.9;
+  static readonly lines = [0.25, this.likely, this.sure];
   static readonly z = 1.6449;
   static settled(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean {
     const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
     const [lo, hi] = [this.bound(won, n, -1), this.bound(won, n, 1)];
+    const [least, most] = [this.bound(fell, n, -1), this.bound(fell, n, 1)], mortal = least >= mortality;
     // One who plays sure to fall one fight in ten or more is told it could (hard at best): nine in ten, which only
-    // parts hard from fair, is no line of theirs, and is not played out (a tenth of a reckoning's fights).
-    const mortal = this.bound(fell, n, -1) >= mortality;
-    if ([...mortal ? [this.lines[0]!] : this.lines, line].some(l => lo < l && l <= hi)) { return false; }
-    return !(this.bound(fell, n, -1) < mortality && mortality <= this.bound(fell, n, 1));
+    // parts hard from fair, is no line of theirs, and is not played out (a tenth of a reckoning's fights). Every other
+    // line is: with nine in ten, "likely" had gone unplayed too, and a company hurt already was told on its first dozen
+    // fights that it would likely beat what it beat seven times in ten (impatient-presser-v3-9, P84; OR-13040).
+    const lines = [...this.lines.filter(l => !mortal || l < this.sure), line];
+    if (lines.some(l => lo < l && l <= hi)) { return false; }
+    // Nor turns on the dice how likely they are to fall, in a fight not already one to lose.
+    return !(mortal && lo >= line && least < this.apt && this.apt <= most) && !(least < mortality && mortality <= most);
   }
   // Which side of a line the odds fall, once the bounds settle it: under it (true) or not (false); else undefined.
   static side(played: readonly { won: boolean }[], line: number): boolean | undefined {
