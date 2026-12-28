@@ -27,7 +27,7 @@ export class JourneyTold {
   // What would go wrong on the way: dark, hunger, weariness.
   static warnings(screen: Pick<Screen, 'elapsed' | 'expedition'>, minutes: number): string[] {
     const e = screen.expedition;
-    return [...Marks.journey(screen.elapsed, minutes) ? ['You would come there after dark.'] : [],
+    return [...Marks.late(screen.elapsed, minutes).map(m => m.said),
       ...this.meals(screen, minutes) > e.rations ? ['You have not food enough for the way, and would go hungry.'] : [],
       ...e.weary ? ['You are weary, and would go on without sleep.'] : []];
   }

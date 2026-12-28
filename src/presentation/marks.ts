@@ -75,9 +75,7 @@ export class Marks {
     else if (exit && c.command && this.heard(exit)) { marks.push(this.met(act?.reckoned)); }
     const warned = this.warned(c, s, here);
     if (warned) { marks.push(warned); }
-    if (exit && c.command && (c.minutes ?? 0) > 10 && this.journey(here.screen.elapsed, c.minutes!)) {
-      marks.push(this.dusk);
-    }
+    if (exit && c.command && (c.minutes ?? 0) > 10) { marks.push(...this.late(here.screen.elapsed, c.minutes!)); }
     return marks;
   }
   // Into a site no company like this one has any business in (ExitRow.warded), naming nothing that is in there: a
@@ -197,7 +195,14 @@ export class Marks {
     return fight ? { kind: 'fight', said: `${said}, and it means a fight: ${fight.text}`, danger: fight.danger, ask: true }
       : { kind: 'warned', said };
   }
-  static readonly dusk: Mark = { kind: 'night', said: 'You would come there after dark.' };
+  // What is said of a journey that ends after dark, or goes on through the night: by its own line where it is night
+  // already, and would be still ("You would come there after dark." had been said at midnight: OR-12989).
+  static late(elapsed: number, minutes: number): Mark[] {
+    if (!this.journey(elapsed, minutes)) { return []; }
+    const start = elapsed * 10, still = this.night(start) && this.dusks(start) === this.dusks(start + minutes);
+    return [{ kind: 'night', said: still ? 'It is night, and would be still when you came there.'
+      : 'You would come there after dark.' }];
+  }
   // Whether a journey set out on now would end after dark, or go on through the night: said before it is begun (the
   // play-structure investigation's PT-31: a journey arrived at night, though the way had been told with "go in
   // daylight"). The day's hours as the world keeps them (FictionalTime.night): the first morning begins at eight, and
