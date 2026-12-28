@@ -25,6 +25,8 @@ interface Read {
   // Where the company last stood in a place with each one and each thing it has been in a place with: where it last
   // saw them, which is all it knows of where they are (OR-880).
   saw: Map<string, string>;
+  // Who was not where the company had been told they were, as it stood there, by that place (OR-12948).
+  absent: Set<string>;
   // Whom it has been beside with light to see them by, and whether it has a light now (Strangers).
   sighted: Set<string>; lit: boolean;
   // The places it has been in with light to see them by.
@@ -108,8 +110,8 @@ export class CompanyRecall {
   // What it remembers before anything is done: where each thing begins, and whom and what it begins beside.
   private static begun(campaign: CampaignView, actor: string): Read {
     const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
-      talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
-      lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0, idle: new Map(),
+      talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), absent: new Set(),
+      sighted: new Set(), lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), rested: 0, till: 0, cameOff: new Map(), arrived: new Set(),
       recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
@@ -182,6 +184,7 @@ export class CompanyRecall {
       for (const [id, to] of this.went(r, delta, there)) { if (to) { r.saw.set(id, to); } else { r.saw.delete(id); } }
     }
     this.sight(campaign, r, delta);
+    this.looked(campaign, r, delta);
     if (here && there && there !== here) {
       if (!r.stay) { r.idle.set(here, { at: r.acts, times: CompanyRecall.times(r, here) + 1 }); }
       r.stay = 0;
@@ -218,6 +221,14 @@ export class CompanyRecall {
       for (const [id, at] of r.saw) { if (at === there) { r.sighted.add(id); } }
     }
     if (delta && Delta.has(delta, '-', 'capable', [r.actor, 'light'])) { r.lit = false; }
+  }
+  // Somebody it was told is to be found where it stands is there, or is not: told so again, it may look there again.
+  private static looked(campaign: CampaignView, r: Read, delta: WorldDelta) {
+    const here = r.at.get(r.actor), learnt = this.learned(delta);
+    for (const { fact, who, place } of Knowing.tells(campaign)) {
+      if (learnt.includes(fact)) { r.absent.delete(CompanyRecall.come(place, who)); }
+      if (place === here && r.at.get(who) !== here) { r.absent.add(CompanyRecall.come(place, who)); }
+    }
   }
   // Those last seen in the place it comes to who are elsewhere now: it sees that they are gone, and knows no more where
   // they are. The gold had led a warrior on from where Garret was last seen into the rooms beyond, and from each of
@@ -354,6 +365,14 @@ export class CompanyRecall {
     const here = [...at].find(([, who]) => who.includes(actor))?.[0];
     return here && at.get(here)!.includes(id) ? here
       : CompanyRecall.of(campaign).sawAt(id) ?? Knowing.toldAt(campaign, id) ?? this.home(campaign, id);
+  }
+  // The same, of somebody to be asked along: never where they were only said to be, once the company has stood there
+  // and they were not (DR-510: the hands of a village keep hours, and one told of on a life's first page, on the green,
+  // is in the fields from noon; the gold had led to the green for him from every place but the green).
+  static found(campaign: CampaignView, id: string): string | undefined {
+    const at = this.where(campaign, id), recall = this.of(campaign);
+    if (!at || recall.r.absent.has(this.come(at, id))) { return undefined; }
+    return at === Knowing.here(campaign) && !CompanySenses.standing(campaign, [id]).has(at) ? undefined : at;
   }
   // A trader, or a thing for sale, where the company knows it to be (where), or, never seen, at the shop it keeps in a
   // town the company has been in: a town's shops are known by their signs (the herb-shop a door off the green, as the
