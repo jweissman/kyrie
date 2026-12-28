@@ -30,7 +30,7 @@ SCENE THE ASKING at home
 ---
 SCENE THE ANSWER with asker
 * Walk in front of {asker}, to meet the white horse [when nobody has answered]
-    *You walk in front. {asker} keeps a hand on your pack, and looks round you at every corner.*
+    *You walk in front. {asker} comes close behind, and looks round you at every corner.*
     (you walk in front) ({asker} is obliged to you)
 * Tell {asker} the fortune was a waste of a penny [when nobody has answered]
     *'Yes,' says {asker}, and walks behind you anyway.*
