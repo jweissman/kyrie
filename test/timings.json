@@ -2577,6 +2577,7 @@
     "test/small/bestiary-port.test.ts": 383,
     "test/small/book-heads.test.ts": 1605,
     "test/book-links.test.ts": 2505,
+    "test/small/book-pages-light.test.ts": 1500,
     "test/small/book-peeks.test.ts": 1541,
     "test/small/book-repetition.test.ts": 1648,
     "test/small/callings-fade.test.ts": 690,

@@ -1346,7 +1346,10 @@ Feature: Fights that cost
       today is a trial: the same fight by the one engine (Battle), both sides by the game's own tactics, read and not
       played. Acceptance: chosen from a book opened over a game or from the title, the fight opens on its threshold with the
       page, hand, clock, flight and end of a rehearsal; the heroes have sitters' faces, no two alike; the game under way is
-      the same before and after | the owner, 27 December (asks/2026-12-27-world-magic.md, DR-493), under DR-482 and DR-487
+      the same before and after. And a trial nobody plays is a playback on that same page, paused, stepped, and begun
+      again: "the rehearsals possible from the phb should be playbacks in the full combat interface, not just a sim"
+      | the owner, 27 and 28 December (asks/2026-12-27-world-magic.md, DR-493; asks/2026-12-28-encyclopedia-pass.md,
+      DR-507), under DR-482 and DR-487
     How: EngineRehearsal takes a foe the company has met or heard of, and is drawn with the company's own rows
       (FightFrame.cast); it wants a side that is not the company (BookBattle.open makes one), and the SRD's ratings kept out
       of the worker's bundle (srd-creature-fidelity reads data/sources/srd35/monsters.json, 396 KB)

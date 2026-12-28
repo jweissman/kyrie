@@ -414,6 +414,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **A new life at once says who you are,** first of all: "You are Mabel, a warrior." (OR-13013).
 - **Small truths of the page.** A flurry's blows are counted and not told one by one, a hint never ends in the middle of
   a name (OR-12679), and a client that reads rows by their order is led out by the only way there is (OR-12567).
+- **The encyclopedia is light again.** The card of a cross-reference hovers by its word and moves nothing (OR-12939); the
+  page of spells opens in a third of a second where it took nearly two, and one spell alone in a quarter (OR-12418).
 
 ## Next to land
 
