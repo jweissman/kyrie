@@ -178,20 +178,14 @@
 .composed .ask { position: absolute; left: 10%; top: var(--page-top); width: 36%; max-width: 520px; margin: 0; text-align: left;
   font: var(--t-title); font-style: normal; letter-spacing: 0; color: var(--ivory); z-index: 1; }
 /* The column the frame's menu column (OR-380): the scene's own place and measure, so that the rows of a step stand
-   where the scene's will. */
-.composed .composed-col { position: absolute; left: auto; right: var(--menu-edge); top: max(96px, 11.5vh);
+   where the scene's will. Its foot above the making's edge (Back, Set out now, the life's emblems: 40 px at the zone's
+   foot), what is more scrolling within it, never under the edge (OR-8297's census: the sign's entry and a caster's last
+   row of spells had run under Set out now at 1280; and with a phone held sideways, 844 by 390, the rows lay over it, and
+   took the press meant for it: OR-12926). Under the question's foot, but on a wide screen, where it stands beside it. */
+.composed .composed-col { position: absolute; left: auto; right: var(--menu-edge); top: max(96px, 11.5vh, var(--page-top) + 46px);
+  bottom: calc(var(--safe-b) + 48px); overflow-y: auto; scrollbar-width: none;
   width: var(--menu-rows); max-width: none; max-height: none; align-items: stretch; gap: 14px; }
-/* Its foot above the making's edge (Back, Set out now, the life's emblems: 40 px at the zone's foot), what is more
-   scrolling within it, never under the edge (OR-8297's census: the sign's entry and a caster's last row of spells had
-   run under Set out now at 1280). At every width over a phone's own: with a phone held sideways, 844 by 390, the rows had
-   lain over Set out now, and taken the press meant for it (OR-12926). */
-@media (min-width: 761px) {
-  .composed .composed-col { bottom: calc(var(--safe-b) + 48px); overflow-y: auto; scrollbar-width: none; }
-}
-/* And under the question's foot, which stands over the same column there. */
-@media (min-width: 761px) and (max-width: 899px) and (max-height: 500px) {
-  .composed .composed-col { top: calc(var(--page-top) + 46px); }
-}
+@media (min-width: 900px) and (orientation: landscape) { .composed .composed-col { top: max(96px, 11.5vh); } }
 /* Four lines whole at 1.5 (5.4em had cut the fourth in half: OR-45). */
 .composed .consider { order: -1; height: 6em; min-height: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4;
   -webkit-box-orient: vertical; text-align: left; max-width: none; }
@@ -206,7 +200,7 @@
   .composed .composed-step { bottom: calc(var(--safe-b) + 80px); }
   /* Above the sign's sky, which is drawn over the whole page (a static question had been painted under it). */
   .composed .ask { position: relative; inset: auto; z-index: 1; width: auto; max-width: none; padding: 0 var(--safe-r) 12px var(--safe-l); }
-  .composed .composed-col { position: static; width: auto; padding: 0 var(--safe-r) 0 var(--safe-l);
+  .composed .composed-col { position: static; overflow: visible; width: auto; padding: 0 var(--safe-r) 0 var(--safe-l);
     max-width: none; }
 }
 .obs-name { fill: rgba(236, 230, 217, 0); font: 600 15px/1 var(--do); letter-spacing: var(--track-label); text-transform: uppercase;

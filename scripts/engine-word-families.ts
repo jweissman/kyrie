@@ -164,6 +164,7 @@ export class EngineWordFamilies {
     ['src/frame/place-ways.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/frame/row-depth.ts', /\[A-Z\]|\(what\|where/, 'agreement'],
     ['src/frame/scene-told.ts', /\[\.!\?\]/, 'shaping'],
+    ['src/frame/scene-told.ts', /\\w\+|startsWith\(`\$\{Typography|is\|are/, 'shaping'],
     ['src/frame/sheet-menu.ts', /'sheet:'/, 'requests'],
     ['src/frame/threads.ts', /focus:page:/, 'requests'],
     ['src/frame/trade-use.ts', /\(for\|to\)/, 'shaping'],

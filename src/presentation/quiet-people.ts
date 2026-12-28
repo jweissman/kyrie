@@ -13,21 +13,12 @@ import { Words } from './words';
 // own (a hand of cards), when nobody but those in it can be spoken to, they are not told of at all.
 export class QuietPeople {
   // spent: what the company has done here with nothing new to give for now (Spent.here), whose row is on no page.
-  // said: what the page tells, beside what is seen. Whoever speaks in it is not said to have nothing to say: "When my
-  // leg mends, I go down with you", said Nicol Rook under "Nicol Rook has nothing to say to you now." (OR-12976).
-  static of(screen: Screen, spent: ReadonlySet<string> = new Set(), said: readonly { text: string }[] = []):
-    ReadonlySet<string> {
+  static of(screen: Screen, spent: ReadonlySet<string> = new Set()): ReadonlySet<string> {
     const scene = Attending.place(SceneModel.build(screen));
     const rows = Attending.all([...scene.subjects.flatMap(s => s.choices), ...scene.near, ...scene.far, ...scene.you])
       .filter(r => !!r.command && this.left(r, spent)).map(r => Typography.curl(r.label));
     return new Set(scene.subjects.filter(s => s.kind === 'person' && !s.state && !s.choices.some(c => this.left(c, spent))
-      && !rows.some(r => NamedIn.of(s.name).test(r))
-      && ![...said, ...screen.observed].some(l => this.speaks(s.name, l.text))).map(s => s.id));
-  }
-  private static speaks(name: string, line: string): boolean {
-    const who = name.split(', ')[0]!, at = line.indexOf(who);
-    return at >= 0 && (/\b(?:says|asks|calls|answers) $/.test(line.slice(0, at))
-      || /^ (?:says|asks|calls|answers)\b/.test(line.slice(at + who.length)));
+      && !rows.some(r => NamedIn.of(s.name).test(r))).map(s => s.id));
   }
   private static left(c: Choice, spent: ReadonlySet<string>): boolean {
     return !spent.has(c.id) && !(c.command && spent.has(c.command));
