@@ -12,7 +12,8 @@ export interface Round {
 
 // The bare loop (DR-508): a ruin gone down into, home again, something of the town used, and down again, in presses of
 // the page. Led by the page alone; or read by whoever looks about first: each new place's pages turned through once,
-// and everybody met turned to once and asked what is marked, and only then the lit row taken.
+// everybody met turned to once and asked what is marked, each door of a town gone in by once, and only then the lit row
+// taken.
 export class LoopWalk {
   private readonly player: Presser;
   private readonly stages: Round['stages'] = {};
@@ -30,8 +31,8 @@ export class LoopWalk {
   }
   get log(): readonly string[] { return this.player.log; }
   private come(stage: Stage): void { this.stages[stage] ??= this.player.presses; }
-  // A ruin stood in (a site's room, below or under a roof: the woods are a site too, and open), whatever town it lies by;
-  // a town; or the country between.
+  // A ruin stood in (a site's room, below or under a roof: the woods are a site too, and open), whatever town it lies
+  // by; a town; or the country between.
   where(): 'site' | 'town' | 'land' {
     const { place, path } = this.player.glanced.screen, kinds = path.map(p => p.kind);
     if (place.underground || kinds.includes('site') && !place.open) { return 'site'; }
@@ -52,7 +53,7 @@ export class LoopWalk {
     if (!this.s.campaign.running || screen.party.every(m => m.hp <= 0)) { return `fell at ${screen.place.id}`; }
     if (p.presses >= most) { return 'presses'; }
     try {
-      if (this.reads && !LoopWalk.pressing.has(glance.acts[0]?.why ?? '')) { await this.look(); }
+      if (this.reads && !LoopWalk.pressing.has(glance.acts[0]?.why ?? '')) { await this.look(); await this.doors(); }
       return await p.step() ? undefined : `led nowhere at ${screen.place.id}: ${glance.continuance && 'said' in glance.continuance
         ? glance.continuance.said ?? '' : ''}`;
     } catch (error) { return String(error).slice(0, 200); }
@@ -66,10 +67,25 @@ export class LoopWalk {
       for (let page = 1; page < of; page++) { await p.turn(`focus:page:${page}`); }
     }
     for (let i = 0; i < 12; i++) {
-      const to = this.s.campaign.offered().find(o => o.schema === 'talk_to' && !this.met.has(Focusing.whom(o) ?? ''));
-      if (!to) { return; }
-      this.met.add(Focusing.whom(to)!);
-      if (await p.shown(to.id)) { await p.glanced.perform(to.id); await this.ask(); }
+      const who = this.s.campaign.offered().filter(o => o.schema === 'talk_to').map(o => Focusing.whom(o))
+        .find(p => p && !this.met.has(p));
+      if (!who) { return; }
+      this.met.add(who);
+      if (await p.shown(`talk_to(${who})`)) { await p.glanced.perform(`talk_to(${who})`); await this.ask(); }
+    }
+  }
+  // In the town, each door that opens on where they stand gone in by once, looked about in, and come out of again.
+  private async doors(): Promise<void> {
+    const { player: p } = this, hub = p.glanced.screen.place.id;
+    if (this.where() !== 'town') { return; }
+    for (const door of p.glanced.screen.exits.filter(e => e.destination.indoors && !this.seen.has(e.destination.id))) {
+      const go = `go(${door.id},${door.destination.id})`;
+      if (p.glanced.screen.place.id !== hub || !await p.shown(go)) { return; }
+      await p.glanced.perform(go);
+      await this.look();
+      const out = p.glanced.screen.exits.find(e => e.destination.id === hub);
+      if (!out) { return; }
+      await p.glanced.perform(`go(${out.id},${hub})`);
     }
   }
   private async ask(): Promise<void> {
