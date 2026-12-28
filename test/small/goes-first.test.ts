@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { Journey } from '../../src/session/journey';
 import type { CreatureStore } from '../../src/creature-store';
 import { ChoiceList } from '../../src/presentation/choice-list';
+import { ChoiceWords } from '../../src/presentation/choice-words';
 import { Marks } from '../../src/presentation/marks';
 import { ScreenModel } from '../../src/ui/screen-model';
 
@@ -37,6 +38,20 @@ describe('who goes first at a hazard', () => {
     // The one who was most whole hurt, the other goes first.
     hurt(t, whole, 4);
     expect(risks(t)).toEqual([`To the long passage — risk the glowing rune — ${who[1 - whole]} first`]);
+  });
+  // "Risk the hidden switch the woodcutter goes first" (OR-12814): one called by what they are, whose name begins
+  // small, had been run on into the act's words, as the parts of any name said after a semicolon that began so.
+  it('is said apart from the act by a dash, whatever they are called', async () => {
+    const party = [two[0]!, { ...two[1]!, name: 'the woodcutter' }];
+    const t = await Tiny.start(arch(1), { horizon: ['probing'], party });
+    hurt(t, 0, 4);
+    expect(risks(t)).toEqual(['To the long passage — risk the glowing rune — the woodcutter goes first']);
+    expect(ChoiceWords.whole('Risk the hidden switch; the woodcutter goes first'))
+      .toBe('Risk the hidden switch — the woodcutter goes first');
+    expect(ChoiceWords.whole('Tell Pip to keep her coal; you will find another'))
+      .toBe('Tell Pip to keep her coal — you will find another');
+    expect([ChoiceWords.joined('Take', 'for the woodcutter'), ChoiceWords.joined('Put in', 'The torch')])
+      .toEqual(['Take for the woodcutter', 'Put in the torch']);
   });
   it('is asked of each where it would do one of them worse', async () => {
     const t = await Tiny.start(arch(6), { horizon: ['probing'], party: two });
