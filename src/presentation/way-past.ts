@@ -57,7 +57,7 @@ export class WayPast {
   }
   // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
   // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
-  // five times over (test/no-lead-round).
+  // five times over (test/gold-rounds).
   private static lighter(campaign: CampaignView, here: string, seen: (id: string) => boolean): (id: string) => boolean {
     const town = this.townly(campaign);
     return this.onward.bind(this, campaign, { here, town, seen });

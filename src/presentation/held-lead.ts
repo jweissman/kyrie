@@ -8,9 +8,9 @@ import { AimPlaced } from './aim-placed';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
-import { HeldActs, type Held } from './held-acts'; import { HeldWay } from './held-way';
+import { HeldActs, type Held } from './held-acts';
 import { KnownWays } from './known-ways';
-import { LedAgain } from './led-again';
+import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen';
 import { Processes } from '../process';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
@@ -257,10 +257,11 @@ export class HeldLead {
   // A way is no aim's step (AimAdvances leads no way) but as the page shown had it (HeldWay), so a leg of a journey
   // asks no rows of the frame here.
   static taken(campaign: CampaignView, command: string, action?: Operator): string | undefined {
-    const way = HeldWay.taken(campaign, command);
-    if (way || action?.movement) { return way; }
+    const shown = LedUnchosen.remembered(campaign)?.way, way = shown?.command === command ? shown.aim : undefined;
+    if (!way && action?.movement) { return undefined; }
     const held = Undertakings.held(campaign);
     if (Undertakings.followed(campaign, held)) { return undefined; }
+    if (way) { return held.find(o => o.id === way)?.id; }
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
     const view = PlayerView.observe(campaign);
     const here = view.location?.id ?? '', aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
