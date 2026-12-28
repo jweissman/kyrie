@@ -3049,6 +3049,26 @@ them, so what the page owes such a player is kept as rules:
 Trade-off: a fight is told darker than it was, so an impatient player may turn back from one they would have won. Source:
 the lead, under DR-359. Adds to: DR-005, DR-006, DR-010, DR-013, DR-267. Capability: IV-experience/rows.feature.
 
+### DR-503 · Which fights the page leads into is one rule, in two degrees, and a danger at a threshold is told there · 2026-12-28 · active
+
+A cleric's four had been led in gold into the hall of a deep's keeper, no word on the way in, and fell in one fight
+(OR-13021); and a page's gold and its forecast had read two lines (OR-13047). The builder's calls, each of which can be
+taken back:
+
+- **Never led to** (LedFight): a fight a company may well lose, one time in four or more, and for one alone any they
+  could fall in (DR-397, kept). It is not led "at a risk" either. The page says what keeps the aim, and what would change
+  that is the gold: hands, a level to sleep for, rooms not yet seen, other work, the way to the town.
+- **Led to last:** a fight the company would likely win, and that the one who plays may well fall in. What is worth doing
+  first is gold while there is any of it; after that the way is led plain, at a risk. To one under half their hit points
+  it is never led to.
+- **Whoever has their lair past a way, and is heard there, is reckoned on that way's row,** whether or not a noise would
+  draw them out. The keeper of every deep place is heard so, in its art's words, and not named.
+- **Nobody sits out hours in front of people who have not let them be** (OR-13020); a few minutes, still.
+
+Trade-off: a company goes home oftener, for hands or a night, before a hard room, and an undertaking may wait on that.
+Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-play/gold-thread.feature,
+I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

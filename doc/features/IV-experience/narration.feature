@@ -805,7 +805,16 @@ Feature: Narration
       two is led "at a risk" to nine rats that the one who plays may well fall to (one time in four, though they win).
       Read the line the words are said at (ReckonSample.apt) too, once the walks are held to it | forecast-1229,
       28 December
-    Status: open (28 Dec)
+    Spec: test/small/led-fight.test.ts
+    In: the fights the page leads into
+    Test: give way to more hands, or to a room not yet seen, where the leader may well fall
+    Status: closed (28 Dec, danger-1229): one rule (LedFight, DR-503), read of the reckoning the row's words are said
+      from. A fight a company may well lose, or one alone could fall in, is never led to: the page says what keeps the
+      aim, and what would change it is gold. One the company would likely win and the one who plays may well fall in
+      (ReckonSample.apt) is led to last: hands, a bed for a level earned, a room not yet seen or other work are gold
+      first, and with none of these the way is led plain, "at a risk"; and to one under half their hit points, never.
+      Refused wholly, it kept a mage and her friend from two goblins at every door of a first level. The walks held to
+      it are twelve led lives (scripts/census/held.ts, s0, s1, s2 and s12)
     When: M22-beta, Game
 
   @OR-13048 @P3 @direction
