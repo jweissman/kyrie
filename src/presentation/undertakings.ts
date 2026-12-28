@@ -218,7 +218,8 @@ export class Undertakings {
     return new Set([...rows.filter(r => (r.action.success ?? []).some(c => c.kind === 'assert' && c.call?.name === 'knows'
       && (waited.has(c.call.args[1] ?? '') || leading.has(c.call.args[1] ?? '')))).map(r => r.choice.id), ...moving]);
   }
-  // The places an aim is about, by id, most particular first: those its words or condition name; then the outside of
+  // The places an aim is about, by id, most particular first: where it is done, and then where its author has it gone
+  // to by (so that two aims done in one place are known for it); those its words or condition name; then the outside of
   // a site among them (the barrow's outside, where the map has it); then what they lie in (the inn's town). For the
   // page to find the aim on the map and among the journeys by id, not by matching the aim's words against place names
   // (the owner, 4 November).
@@ -239,8 +240,8 @@ export class Undertakings {
     const addressed = at ? Spatial.ancestry(byId, at).slice(1)
       .filter(e => ['settlement', 'site'].includes(e.space?.kind ?? '')).map(e => e.id) : [];
     // And the places its words say, which the company has been told ("the child at the market-place").
-    const all = [...new Set([...target.routeTo ? [target.routeTo] : [], ...named, ...joined, ...around, ...sought,
-      ...addressed, ...words.places])];
+    const all = [...new Set([...[target.actionAt, target.routeTo].flatMap(id => id ?? []), ...named, ...joined,
+      ...around, ...sought, ...addressed, ...words.places])];
     // A contested opening's aim lies in its own rooms, never the town they stand within: the town's ways had taken
     // the oubliette's gold out by the yard, past the rats and the captain.
     const own = InstalledBy.of(o), opening = own && ContestedOpening.installed(campaign)?.id === own;
