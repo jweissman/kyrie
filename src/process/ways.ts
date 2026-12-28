@@ -221,8 +221,9 @@ export class Ways {
     }
     // A way that needs something is open to a company with any one of what it needs (climbing, or a rope), and one
     // that needs something going to this end only, so too (GTR-X08).
-    const needs = [this.world.related('needs', passage).map(r => r.args[1]!),
-      this.world.related('needsInto', passage).filter(r => r.args[1] === to).map(r => r.args[2]!)]
+    const either = this.world.test(this.call('equippedFor', this.actor, passage)) ? []
+      : this.world.related('needs', passage).map(r => r.args[1]!);
+    const needs = [either, this.world.related('needsInto', passage).filter(r => r.args[1] === to).map(r => r.args[2]!)]
       .find(n => n.length && !n.some(k => this.world.test(this.call('meets', this.actor, k))));
     if (needs) {
       // A skill by its name (climbing); a kind of thing as one of it (a coil of rope).

@@ -74,7 +74,11 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Relation servesAs(itemkind, entity).
   Query meets(a: group, n: entity) means capable(a, n) or holding(a, n) or carries(a, n)
     or (following(a, ?l) and holding(?l, n)) or (servesAs(?k, n) and holding(a, ?k)).
-  Query equippedFor(a: group, x: entity) means not needs(x, ?n) or (needs(x, ?n) and meets(a, ?n)).
+  // A way that asks for climbing, once climbed, is climbed again by the same company, either way, with nobody left who
+  // climbs: a climber down below a chain had fallen, and nothing in those rooms could be rested by, nor the chain gone
+  // up (OR-13010).
+  Relation climbed(group, entity).
+  Query equippedFor(a: group, x: entity) means not needs(x, ?n) or (needs(x, ?n) and meets(a, ?n)) or climbed(a, x).
   // What a way needs going to one of its ends only (Passage … needing breath going to whelm): GTR-X08.
   Relation needsInto(passage, place, entity).
   Query equippedInto(a: group, w: passage, d: place) means not needsInto(w, d, ?n)
@@ -138,7 +142,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     Requires able(actor) and at(actor, origin) and connects(way, origin, destination) and passable(way, actor)
       and equippedInto(actor, way, destination) and mobile(actor).
     Time travelTime(way).
-    On success { Assert at(actor, destination). Assert tookWay(actor, way). }
+    On success { Assert at(actor, destination). Assert tookWay(actor, way). If needs(way, climbing), Assert climbed(actor, way). }
     Seen "{actor} takes {way} toward {destination}.".
   }
   Action slip_past(actor: group, way: passage, origin: place, destination: place, gatekeeper: group) "Slip past {gatekeeper} by {way}" {
