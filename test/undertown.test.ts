@@ -43,8 +43,9 @@ describe('under the town the company begins in', () => {
     const s = await Town.start(true, 'mere'), c = s.campaign;
     await Town.take(s, /^Read the notice on the well-post/);
     const aims = () => ScreenModel.build(c).objectives.join(' ');
-    // The notice is a lead, not an aim, and says whom to ask and where (HP-01).
-    expect(aims()).toBe('');
+    // The notice is a lead, not an aim for each job on it (HP-01): one aim, whom to ask first, where nothing else is
+    // held (OR-12910).
+    expect(aims()).toBe('Ask Xyn about the rats, at Xyn\'s salt-house: it is on the notice.');
     expect(ScreenModel.build(c).knowledge.map(k => k.text).join(' '))
       .toContain('Ask Xyn at Xyn\'s salt-house for the key');
     // Locked until asked.

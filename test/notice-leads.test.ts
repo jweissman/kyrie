@@ -4,8 +4,9 @@ import { Undertakings } from '../src/presentation/undertakings';
 
 // A notice gives leads, not aims (HP-01, the maturity track's step L): reading the well-post's notice had made each
 // job on it a held aim at once, three new aims from one look. Now the notice is a lead in the Notes, the jobs said on
-// it by name, and a job is an aim only when the one who gives it is asked. One aim comes of reading it, till a first
-// job is taken: whom to ask, and where (OR-12910; with none, the company had stood on the green with nothing led to).
+// it by name, and a job is an aim only when the one who gives it is asked. To a company that holds no aim, one comes of
+// reading it, till a first job is taken: whom to ask, and where (OR-12910; it had stood on the green with nothing led
+// to); a company that has its own keeps to it (the owner, 18 November, OR-74; test/stories-apart, test/wanderer-work).
 // Each giver's question is offered without the notice, so every job can still be found.
 describe('the notice on the well-post', () => {
   it('teaches leads, and asking a giver makes that job an aim', async () => {
@@ -15,8 +16,8 @@ describe('the notice on the well-post', () => {
     await j.step('To the landing at Riverview');
     const before = held();
     await j.step('Read the notice');
-    const asking = held().filter(id => !before.includes(id));
-    expect(asking).toEqual([expect.stringMatching(/^region__s1_u_\w+_on_notice$/)]);
+    expect(before).not.toEqual([]);
+    expect(held()).toEqual(before);
     expect(j.screen().knowledge.map(k => k.text))
       .toContainEqual(expect.stringMatching(/^A notice on the post by the well/));
     for (const step of ['To Mik\'s salt-house', 'Talk to Mik', 'Ask Mik about the rats']) { await j.step(step); }

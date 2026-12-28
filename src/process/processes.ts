@@ -4,6 +4,7 @@ import { ContestedOpening } from './contested-opening';
 import { Errands } from './errands';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
+import { LeadAims } from './lead-aims';
 import { ProcessMemo } from './process-memo';
 import { ProcessAsks } from './process-asks';
 import { ProcessEnds } from './process-ends';
@@ -22,7 +23,7 @@ export class Processes {
   }
   // The aims held: those whose condition holds, but for one that lies wholly past the edge of the hex before the map of
   // the land is had (BeyondEdge). In a contested opening only its own, its drama (ContestedOpening): the
-  // origin's errand waits for the town.
+  // origin's errand waits for the town. And one that says only whom to ask, where no other is held (LeadAims).
   // Worked out once for a world and its aims (asked some thirty times a turn on the golden walk, by the screen, the
   // glance and the talk alike). What it read (each aim's condition) noted again wherever it is used again (WorldMemo):
   // a journey's part kept by the aims held had read none of them.
@@ -30,7 +31,8 @@ export class Processes {
   // The same, as their authors declared them.
   static aims(campaign: ProcessSource): readonly Objective[] {
     return ProcessMemo.once(campaign, 'held', () =>
-      this.near(campaign, (campaign.module.objectives ?? []).filter(o => campaign.world.test(o.when))));
+      LeadAims.yielded(campaign,
+        this.near(campaign, (campaign.module.objectives ?? []).filter(o => campaign.world.test(o.when)))));
   }
   private static near(campaign: ProcessSource, aims: readonly Objective[]): readonly Objective[] {
     const own = ContestedOpening.installed(campaign)?.id, beyond = BeyondEdge.of(campaign);
@@ -40,8 +42,8 @@ export class Processes {
   // not so already (OR-11795).
   static opened(campaign: ProcessSource, facts: readonly string[]): readonly Objective[] {
     const w = campaign.world, by = this.waiting(campaign);
-    return this.near(campaign, facts.flatMap(f => by.get(f) ?? []).filter(x => !w.test(x.aim.when)
-      && x.rest.every(p => w.test(p))).map(x => x.aim));
+    return LeadAims.yielded(campaign, this.near(campaign, facts.flatMap(f => by.get(f) ?? [])
+      .filter(x => !w.test(x.aim.when) && x.rest.every(p => w.test(p))).map(x => x.aim)), this.aims(campaign));
   }
   // Every aim by each fact it waits on the company knowing, with all else it asks.
   private static waiting({ module }: ProcessSource): ReadonlyMap<string, { aim: Objective; rest: Predicate[] }[]> {
