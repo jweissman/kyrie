@@ -50,7 +50,9 @@ describe('World › The stones in sight', () => {
     expect(t.world.test(call('knows', 'party', 't__n_wood_mark'))).toBe(true);
   });
   it('leads the herb-wife\'s word straight to the stones and down, not round by the shrine', async () => {
-    const t = await Tiny.start(woods);
+    // By one come to her for it, as a life with a debt is (in the village she is asked who would come along first,
+    // DR-510).
+    const t = await Tiny.start(woods.replace('Goal false.', 'Initially Assert n_wood_sent(party, n_innkeeper). Goal false.'));
     // The woods seen above the green first, the ground for asking after them (OR-1680).
     await t.play('Wait a while', 'Ask Sable about the old woods');
     const aims = () => t.campaign.module.objectives!.filter(o => t.world.test(o.when)).map(o => o.id);
