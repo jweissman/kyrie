@@ -1,0 +1,21 @@
+// What Larkhall keeps, in a world that goes on past the sale.
+Module lotforty_after "Lot Forty-One, the days after" {
+  Spec witness "Tuck is asked how you hold up a house when nobody comes down to tell you to stop" seed lotforty in "after.campaign.json" from kept {
+    Play ">garden", "Ask Tuck about the letter from Dun Rì".
+    Expect knows(party, seat_witness).
+  }
+  Spec kept_on "The nine have Larkhall: Rue Marlby is in the kitchen the morning after, and the room has gone home" seed lotforty in "after.campaign.json" from kept {
+    Play "=17:10", ">kitchen", "Talk to Rue Marlby".
+    Expect told "There's a bed over my head with my name cut in it".
+    Expect roomGone(party) and not at(whistler, parlour).
+  }
+  Spec sat_down "The roof is in the next field, and Tuck comes up out of the cellar" seed lotforty in "after.campaign.json" from roof {
+    Play ">garden", "Talk to Tuck".
+    Expect told "I'm Tuck. I've got up".
+    Expect at(tuck, garden) and state(hatch, open).
+  }
+  Spec bed "A night in one of the nine beds, over somebody who hums" seed lotforty in "after.campaign.json" from standing {
+    Play "=21:00", ">kitchen", "Take one of the nine beds".
+    Expect at(tuck, cellar).
+  }
+}

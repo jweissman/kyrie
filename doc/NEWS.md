@@ -471,6 +471,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **Bad odds are yours to choose.** Words that come off at a toss, and turn a band on you when they fail, are not led with
   before a blow at a band you should beat; a fight that is no match is one press, and the way on goes round no danger that
   lets you by (OR-13194, OR-13287, OR-13048).
+- **Lot Forty-One**, a new adventure. South in the Pelle lanes a house is sold up in forty-one lots, a hand the size of a
+  door bids one from the parlour window, and nobody may look at the last lot, which is the cellar. Five ends, by who buys
+  it and by whether somebody can be let go of what he is holding up (OR-13251).
+- **A checkout with nothing made says how to make it,** and a walk played in the terminal ends with the hour (OR-13250,
+  OR-13249).
 
 ## Next to land
 

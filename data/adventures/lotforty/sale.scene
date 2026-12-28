@@ -2,8 +2,12 @@
 id: lotforty
 title: Lot Forty-One
 ---
+EVENT window_bid once when saleOn() and not elevenCame() and at(party, parlour)
+*At ten Mr. Whistler takes up the gavel and sells the teapot, Lot 3, to a woman in the third row, for four gold. As the gavel falls a hand comes in at the window. It is the size of a door, and it lays itself palm up on the sill, among the cleared dust. 'One,' says the window. 'I have a bid,' says Mr. Whistler, who has had a long career, 'from the window.' Mrs. Nutting does not turn her head. Nobody else looks at anything else.*
+---
 SITUATION sale-parlour at parlour
-[id window_bid] [when saleOn()] *At ten Mr. Whistler takes up the gavel and sells the teapot, Lot 3, to a woman in the third row, for four gold. As the gavel falls a hand comes in at the window. It is the size of a door, and it lays itself palm up on the sill, among the cleared dust. 'One,' says the window. 'I have a bid,' says Mr. Whistler, who has had a long career, 'from the window.' Mrs. Nutting does not turn her head. Nobody else looks at anything else.*
+[id parlour_hand] [when saleOn()] [as feature] *A hand the size of a door lies palm up on the window-sill.*
+[id parlour_saw] [when state(lot41, block) and fourCame()] [as feature] *It has gone four, and the gavel is lying on its side. There has been a saw going under the floor. 'I have never knocked down a lot,' says Mr. Whistler, 'while the lot was knocking.'*
 ---
 SITUATION watch-spick at parlour
 * Watch Mr. Spick instead of the lots [id watch_spick; once; when saleOn() and not knowsTell(); insight against the easy; 20 minutes]

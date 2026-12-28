@@ -999,6 +999,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into soulby by its sign on the green
 
+  Scenario: leads a life from the first town into lotforty by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into lotforty by its sign on the green
+
   Scenario: leads a life from the first town into lastnote by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: World › The town leads on
@@ -1557,6 +1562,66 @@ Feature: Adventures and their endings
     Spec: data/adventures/soulby/specs/journeys.kyr
     Test: Posy will not play the verse to a hill that is walking, or if she has not been told
 
+  Scenario: Tuck is asked how you hold up a house when nobody comes down to tell you to stop
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: Tuck is asked how you hold up a house when nobody comes down to tell you to stop
+
+  Scenario: The nine have Larkhall: Rue Marlby is in the kitchen the morning after, and the room has gone home
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: The nine have Larkhall: Rue Marlby is in the kitchen the morning after, and the room has gone home
+
+  Scenario: The roof is in the next field, and Tuck comes up out of the cellar
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: The roof is in the next field, and Tuck comes up out of the cellar
+
+  Scenario: A night in one of the nine beds, over somebody who hums
+    Spec: data/adventures/lotforty/specs/after.kyr
+    Test: A night in one of the nine beds, over somebody who hums
+
+  Scenario: Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out
+
+  Scenario: Vacant Possession: the post is set and the dealer buys a hole
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Vacant Possession: the post is set and the dealer buys a hole
+
+  Scenario: Not a Fixture: Tuck sits up in the cabbages for Mr. Whistler, who strikes the lot out
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Not a Fixture: Tuck sits up in the cabbages for Mr. Whistler, who strikes the lot out
+
+  Scenario: Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out, and the post is set after
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out, and the post is set after
+
+  Scenario: A House That Stands on Someone: the lot is withdrawn, the beam is not mended
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: A House That Stands on Someone: the lot is withdrawn, the beam is not mended
+
+  Scenario: A House That Stands on Someone: Mrs. Nutting strikes the cellar out of her own catalogue
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: A House That Stands on Someone: Mrs. Nutting strikes the cellar out of her own catalogue
+
+  Scenario: The Roof Comes Off: nobody acts, and the dealer buys the cellar
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: The Roof Comes Off: nobody acts, and the dealer buys the cellar
+
+  Scenario: Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold
+
+  Scenario: Mr. Spick's hand is read from the third row by whoever watches him and not the lots
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Mr. Spick's hand is read from the third row by whoever watches him and not the lots
+
+  Scenario: The chest bought back of Mrs. Nutting for sixty, of Gurda's salt
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: The chest bought back of Mrs. Nutting for sixty, of Gurda's salt
+
+  Scenario: Rue is told what the cat was, and is not surprised
+    Spec: data/adventures/lotforty/specs/first.kyr
+    Test: Rue is told what the cat was, and is not surprised
+
   Scenario: Osmund Thirsk says at last to somebody what Maud Ellerby never said
     Spec: data/adventures/lastnote/specs/after.kyr
     Test: Osmund Thirsk says at last to somebody what Maud Ellerby never said
@@ -2012,6 +2077,19 @@ Feature: Adventures and their endings
     Status: open (28 Dec): mended as it was integrated: its days are the company's own; the Run and the Scar are told by
       where the company stands; the Reeve says whom he would listen to; the purse is given up; the days after stand
     How: the hour after the Scar as a place to dig in, with whoever was on the wall; Cob Hallam at the Stone by day
+    When: M22-beta, World
+
+  @OR-13252 @P3 @requirement
+  Scenario: Lot Forty-One's thin parts: thirty-nine lots are patter, and Mr. Whistler at the vent is one paragraph
+    Wanted: Lot Forty-One's thin parts. Of forty-one lots two can be bid for; the heron, the teapot, the hip-bath that
+      Tuck would have liked and the cup that Rue has come for are told and never sold to the company. Mr. Whistler
+      kneels at the vent, and strikes out a lot for the first time in thirty years, in one paragraph with no say in it for
+      the company. The other seven foundlings have no names. No person has played it | its friction.md
+      (adventure/lotforty b1a8f9622e), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated (OR-13251): Mrs. Nutting persuaded, the chest bought back for sixty
+      and Gurda asked to wait are each played by a walk; Tuck and his mother have a scene
+    How: three or four small lots called through the first hour, the bath and the cup among them, each somebody's; the
+      vent as a talk of three, with Tuck's part heard and Mr. Whistler's to be turned
     When: M22-beta, World
 
   @OR-13245 @P1 @requirement

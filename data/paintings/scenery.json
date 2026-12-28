@@ -251,7 +251,13 @@
     "lastnote__stone": ["scene-valley-stones", "scene-valley-night"],
     "lastnote__scarfoot": "scene-peat-banks",
     "lastnote__crack": "scene-valley-overlook",
-    "lastnote__highfold": "scene-heath"
+    "lastnote__highfold": "scene-heath",
+    "lotforty__road": ["scene-country-lane", "scene-country-lane-night"],
+    "lotforty__yard": "scene-farmhouse",
+    "lotforty__garden": "scene-valley-fields",
+    "lotforty__parlour": "scene-rustic-room",
+    "lotforty__kitchen": ["scene-kitchen", "scene-kitchen-evening"],
+    "lotforty__cellar": "scene-undercroft"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

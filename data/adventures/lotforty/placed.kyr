@@ -1,4 +1,11 @@
 Module lotforty "Lot Forty-One" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Pelle in the country behind it: old news once the sale is over, and by which way.
+  Entity word: fact "The talk of Pelle in the country behind it.".
+  Entity word_kept: fact "That the nine have Larkhall, and a tenth.".
+  Entity word_bought: fact "That a giantess bought the cellar at Larkhall.".
+  Entity word_hole: fact "That the cellar at Larkhall was sold empty.".
+  Entity word_roof: fact "That Larkhall has no roof.".
+  Entity word_stands: fact "That somebody is holding Larkhall up.".
 }
