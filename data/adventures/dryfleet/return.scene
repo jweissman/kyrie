@@ -18,7 +18,7 @@ EVENT ret_caught when returnOn() and not returned(party) and exposed()
 ---
 EVENT ret_stage_up when returnOn() and not returned(party) and at(party, stage) and pleasanceBallasted(party)
 *At dusk the Pleasance Players are in the wings in costume: ten boys in blue silk, four fishwives in plaster, nine salvagers in the pit with lamps. A marble bath stands in the middle of the stage, holding the trim. The shells tick. The mud goes white.*
-PHILOMEL THISTLEWOOD (very quietly). Places.
+PHILOMEL THISTLEWOOD (quietly). Places.
 *The sea reaches the barge as a wall that goes under her and keeps going, and the Pleasance goes up, level, a theatre lifted on a hand, with every lamp lit.*
 (returned)
 ---
@@ -42,7 +42,7 @@ EVENT ret_light_lit when returnOn() and not returned(party) and not swept(party)
 (returned)
 ---
 EVENT ret_light_dark when returnOn() and not returned(party) and not swept(party) and atLight() and not state(tern_lamp, lit)
-*From the lamp room the Return is one white line walking in over the grey, and below it the dark, with the shells opening in it like windows. The great lens is under its sheet. There is nothing on the Rise to steer by. Ketil stands on the stair with the sheet in both hands, saying the word oil to himself, very quietly, over and over.*
+*From the lamp room the Return is one white line walking in over the grey, and below it the dark, with the shells opening in it like windows. The great lens is under its sheet. There is nothing on the Rise to steer by. Ketil stands on the stair with the sheet in both hands, saying the word oil to himself, quietly, over and over.*
 (returned)
 ---
 EVENT ret_town_believed when returnOn() and not returned(party) and inTown() and hesperBelieves(party)

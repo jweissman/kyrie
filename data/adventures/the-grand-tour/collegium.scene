@@ -201,7 +201,7 @@ SCENE cole-ember with cole
 > [id cole_ember] [once] [when not emberFreed(museum)] Ask Dr. Cole about the ember in Cabinet Fourteen
 *He stops dusting.*
 EVANDER (CONT'D). It's alive.
-*He says it very quietly.*
+*He says it quietly.*
 EVANDER. They don't believe me, upstairs. A child of the Hour Court, a little one, a spark. Thomas Mottram scooped it up in a fire-tongs in the year 1210 and brought it home in a brass warming-pan and gave it to the Museum, and it's been in that case for eighty years.
 *He goes to the cabinet; the coal brightens.*
 EVANDER. It talks to me. In sparks. I've learned a little. It says the same thing, mostly.

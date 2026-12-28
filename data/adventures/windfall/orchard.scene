@@ -47,7 +47,7 @@ SITUATION commons-fire at commons
 [if burning] *Hythe stands in its doors in the red light, and nobody says anything. A child holds an apple out in her hand, not eating it.*
 ---
 EVENT sees_walk once when at(party, orchard) and dark() and not sawWalk(party) and not burning(party) and not halted(party) and walked() < 3
-*The first sound is like a held breath let out. Then roots draw out of the ground along every row, with a noise like a crowd taking off its boots, and the whole orchard leans, and steps, and settles. A hundred yards of it, and then another. Leaves brush your sleeve as it passes you. At the hedge, very quietly, a boy is telling them their names.*
+*The first sound is like a held breath let out. Then roots draw out of the ground along every row, with a noise like a crowd taking off its boots, and the whole orchard leans, and steps, and settles. A hundred yards of it, and then another. Leaves brush your sleeve as it passes you. At the hedge, quietly, a boy is telling them their names.*
 (sawWalk)
 ---
 EVENT sees_walk_stands once when at(party, orchard) and dark() and not sawWalk(party) and halted(party) and not burning(party)

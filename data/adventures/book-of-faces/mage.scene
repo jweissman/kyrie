@@ -10,7 +10,7 @@ DR. There. It holds.
 (mg_taught) (Assert handReady(party, hand_likeness).)
 ---
 EVENT mg_fate_form once when newsHour() and mg_urn_shown(party)
-*Of Dr Thole: he was in the Urn Hall, in his chair on wheels, and did not hear it, and was told afterwards by a student on the slate, in units; and the whole of the Collegium watched the Master of Measures read it and take, very carefully, his mask off the peg by the door, and put it on, and go down the steps in the rain with it.*
+*Of Dr Thole: he was in the Urn Hall, in his chair on wheels, and did not hear it, and was told afterwards by a student on the slate, in units; and the whole of the Collegium watched the Master of Measures read it and take, carefully, his mask off the peg by the door, and put it on, and go down the steps in the rain with it.*
 ---
 EVENT mg_fate_measure once when newsHour() and mg_fit_false(party)
 *Of Dr Thole: the Offices, drawn on the ninth night, would not sit; the masks fell off the faces they had been cut for, one after another, in front of the Hall, and nobody could say why, and the Master of Measures, on the slate, in the Collegium, wrote 'by agreement' and underlined it twice.*

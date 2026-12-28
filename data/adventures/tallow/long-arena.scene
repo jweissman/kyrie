@@ -50,7 +50,7 @@ EVENT lc_arena_result when not lcArenaWon(party) and (not able(lc_fencers) or ro
 ---
 SCENE lc-ring-champion with lc_ring_keeper
 > [id lc_champion_challenge] [once] [when lcArenaWon(party) and able(lc_ring_champion) and not lcChampionStarted(party)] Call Champion Edda Brack into the ring
-*The keeper lifts her purse out of the pool and sets it on the rim. Edda Brack puts on her old helmet, very carefully, and steps over the worn white line.*
+*The keeper lifts her purse out of the pool and sets it on the rim. Edda Brack puts on her old helmet, carefully, and steps over the worn white line.*
 CHAMPION. The field gets stronger when it is put down. So do I.
 (Assert lcChampionStarted(party).) (Retract peaceable(lc_ring_champion).) (Assert assails(lc_ring_champion, party).)
 ---

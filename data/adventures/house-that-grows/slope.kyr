@@ -72,7 +72,7 @@ Module hhg "The House That Grows" {
   Use voice(slope, calling_thief,
     "{?m} goes down on a knee to the gate's lock and looks at it sideways. 'Two locks,' {?m} says. 'The old one is glass and means to be asked. The brass one is newer, and anything newer than the lock beside it was put on by somebody frightened.'") as voice_thief_gate.
   Use voice(slope, calling_monk,
-    "{?m} stands before the gate with the arms hung loose and does not blink. Behind the glass the knocking slows. 'She is not looking away either,' {?m} says, very quietly. 'My eyes are watering. Don't talk to me for a minute.'") as voice_monk_gate.
+    "{?m} stands before the gate with the arms hung loose and does not blink. Behind the glass the knocking slows. 'She is not looking away either,' {?m} says, quietly. 'My eyes are watering. Don't talk to me for a minute.'") as voice_monk_gate.
   // ---- The gate: three ways, and each leaves a different girl ----
   Thing gate_leaf "the gate at the foot of the Slope" on front_gate {
     State barred blocking "A gate of green glass barred with a brass bar, shut. The knocking comes through it, eleven and the wait.".

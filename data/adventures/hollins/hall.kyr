@@ -35,7 +35,7 @@ Module hollins "Behind the Wainscot" {
   // She jams the strike train on the third night, unless she has been talked out of it, or is watched.
   Relation verityRelents(group). Relation verityCaught(group).
   Rule verity_watched at clock_hood when state(long_clock, going) and dayN(hollins) >= 3 and hour(clock) >= 23 and at(party, clock_hood) and not verityRelents(verity) and not verityCaught(verity)
-    says "Sister Verity comes up the chain in the dark with a giant's pin over her shoulder like a lance, and stops when she sees you, and stands with it there while the wheels go round. Then she lets it down, very carefully, against the wheels. 'You'd tell,' she says. 'You'd tell the Prior.' She sits down on a spoke of the strike wheel with her face in her hands." { Assert verityCaught(verity). }
+    says "Sister Verity comes up the chain in the dark with a giant's pin over her shoulder like a lance, and stops when she sees you, and stands with it there while the wheels go round. Then she lets it down, carefully, against the wheels. 'You'd tell,' she says. 'You'd tell the Prior.' She sits down on a spoke of the strike wheel with her face in her hands." { Assert verityCaught(verity). }
   Relation arguedVerity(group).
   // A jammed clock can be freed by someone who knows works.
   Action free_clock "Work the pin out of the strike train" at clock_hood {

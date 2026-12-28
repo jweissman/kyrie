@@ -296,7 +296,7 @@ Module pentrice "Gosse's Company" {
     Requires quantity(actor, honey) >= 1 and knows(actor, mallory_trick)
       and not kitVoiceHeld(kit) and week().
     On success { Decrease quantity(actor, honey) by 1. Assert kitVoiceHeld(kit). }
-    Result "You make it as the Canon said, with the horehound bruised and the honey stirred in off the boil, and you tell Kit what the Canon said, word for word: sing under the voice, not over it; never reach for the top of a line, let it come down to you. Kit drinks it making faces. Then he says Bell's first speech, very carefully, under the voice, and it holds, all of it, low and clear and a little husky, like a girl who has been crying. He looks at you with his mouth open.".
+    Result "You make it as the Canon said, with the horehound bruised and the honey stirred in off the boil, and you tell Kit what the Canon said, word for word: sing under the voice, not over it; never reach for the top of a line, let it come down to you. Kit drinks it making faces. Then he says Bell's first speech, carefully, under the voice, and it holds, all of it, low and clear and a little husky, like a girl who has been crying. He looks at you with his mouth open.".
   }
   // ── Casting, with Hepzibah ──────────────────────────────────────────────────────────────────────────────────────
   // Parts: the Widow, Bell and Master Tapwell. Swale is the Ghost, Gosse is Pomfret and the Prologue, Pudding is Lob,

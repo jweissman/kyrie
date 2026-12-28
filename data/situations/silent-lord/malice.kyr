@@ -114,7 +114,7 @@ Module silent_lord "The silent lord" {
   Hazard bitter_cup "The wine in the cup" means { Deal (1d8) poison damage to ally unless constitution save against (13). }
   Rule cup_comes heard at hall when now(p_eve) and entered(house) and at(party, hall) and not cup_set(house) and not unmasked(house) and not befriended(marshal, party)
     and (knows(party, herald_false) or knows(party, lord_dead) or hands_told(house))
-    says "At supper a cup is set at your elbow, without being asked for, filled to the brim and carried across the hall very carefully by a scullion who does not look at you. It smells of wine, and of something under the wine." {
+    says "At supper a cup is set at your elbow, without being asked for, filled to the brim and carried across the hall carefully by a scullion who does not look at you. It smells of wine, and of something under the wine." {
     Assert cup_set(house).
   }
   Observe cup_dog at hall as sign when cup_set(house) and not cup_done(house) "The old dog has come in from the kennels, which it has not done in nine nights, and is sitting by your chair with its muzzle on your knee, looking at the cup and not at you.".
@@ -193,7 +193,7 @@ Module silent_lord "The silent lord" {
   Observe rider_tracks at outside as sign noticed by woodcraft when not tracks_read(party) and not unmasked(house) "In the ditch below the north wall, under last week's rain, the print of a lathered horse that was stopped, not ridden to rest; and over it, in the clay, boots: three pairs, and a fourth set dragged, heel-first, to the wall. The rider did not walk into the keep. He was carried in by a back way, by men who walked in step. They were not the gate-watch; the gate-watch wear hobnails, and these wore soft soles." teaches tracks_seen.
   Discovery tracks_seen "The king's rider was taken in the night in the ditch, not at the gate, by three men in soft boots and carried in by a back way.".
   Topic marshal_tracks with marshal "Tell {marshal} the rider was taken in the ditch by three men in soft boots" when knows(actor, tracks_seen) and not tolerates(hands, actor) once {
-    Says "{marshal} is silent. Then, very quietly: 'The castellan said: hold him. I said: hold him at the gate. I was not asked how.' His jaw works. 'Soft boots.' He turns without another word and walks across the ward to the stables, and you hear nothing at all. When he comes back his stick is in his left hand and his right is open. 'It will not be done again,' he says. 'Thole will not trouble you. Nor will the lads.'".
+    Says "{marshal} is silent. Then, quietly: 'The castellan said: hold him. I said: hold him at the gate. I was not asked how.' His jaw works. 'Soft boots.' He turns without another word and walks across the ward to the stables, and you hear nothing at all. When he comes back his stick is in his left hand and his right is open. 'It will not be done again,' he says. 'Thole will not trouble you. Nor will the lads.'".
     On discuss { Assert tolerates(hands, actor). Retract warned(hands, actor). Retract halts(hands, actor). Assert befriended(marshal, actor). }
   }
   Observe hands_den at stables as sign when true "The loft over the stalls is a barrack within a barrack: a dozen pallets, a rack of short knives with the edges stoned for a different work than the armoury's, and on the wall a tally cut with a nail, a notch for each lad who came back from the ditch with what he had been sent for. There are fewer notches than names. The groom does not go up there.".

@@ -14,7 +14,7 @@ Module dryfleet "The Sea Is Late" {
     Resolve check(actor, tumbling, dc_fair).
     On success { Give sl_pearl to actor. Assert pearled(actor). }
     On failure { Assert strikes(clam_snap, party). }
-    Result "You put a foot on the lip of an open shell, which is warm and does not object, and reach into a wet brightness that goes in up to your shoulder. Your hand closes on something small and cold. You take it out, and the shell, very slowly, with the air of someone who has decided not to make a fuss, closes.".
+    Result "You put a foot on the lip of an open shell, which is warm and does not object, and reach into a wet brightness that goes in up to your shoulder. Your hand closes on something small and cold. You take it out, and the shell, slowly, with the air of someone who has decided not to make a fuss, closes.".
     Otherwise "The shell closes on your sleeve. It is not a hard bite. It is simply a great deal of shell, and it takes a long time to explain that you did not mean it.".
   }
   Observe lace_knocked near lace_rib when tried(lace_rib, listening) "You tap a rib with the heel of your hand. It does not ring. It answers, a flat wet knock, like knocking on a loaf. Under your thumb the timber gives." teaches lace_dull.
@@ -22,7 +22,7 @@ Module dryfleet "The Sea Is Late" {
   Action put_ballast_open(actor: group, site: place) "Put it to Skellow: the hoard as ballast for the Pleasance, and his crew aboard her" at lace_hold with skellow {
     Requires knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and skellowOpen(actor) and not skellowAgreed(actor).
     On success { Assert skellowAgreed(actor). }
-    Result "Skellow listens to all of it, with his eyes on the bath. 'Sixty tons of lead in the bottom of a stage,' he says. 'Nine of mine on her deck, with a *fiddle*.' He begins to laugh, very quietly, the way a man laughs who has discovered a use for a thing he has hated carrying. 'The bath goes in the middle. For the trim.'".
+    Result "Skellow listens to all of it, with his eyes on the bath. 'Sixty tons of lead in the bottom of a stage,' he says. 'Nine of mine on her deck, with a *fiddle*.' He begins to laugh, quietly, the way a man laughs who has discovered a use for a thing he has hated carrying. 'The bath goes in the middle. For the trim.'".
   }
   Action put_ballast_hard(actor: group, site: place) "Argue the hoard as ballast for the Pleasance with Skellow" at lace_hold with skellow {
     Requires knows(actor, ballast_known) and knows(actor, hoard_known) and philomelOffers(actor) and not skellowOpen(actor) and not skellowCool(actor) and not skellowAgreed(actor).

@@ -30,7 +30,7 @@ SITUATION after-bath-torn at bath_hall
 [when matured(ossel) and noteTorn(ossel)] *In the arch of the plunge-room a hollow man in a grey coat stands a little apart from the others, very still, with one hand held out, palm up, ruled like paper. It does not come any nearer.*
 ---
 SITUATION after-chamber-void at weighing_chamber
-[when matured(ossel) and noteVoid(ossel)] *The pan where the black glass lay is empty. The pointer of the Balance stands off the level by the width of a city, and a Scruple sits on a stool at the foot of it with a ledger, writing down, very carefully, how far.*
+[when matured(ossel) and noteVoid(ossel)] *The pan where the black glass lay is empty. The pointer of the Balance stands off the level by the width of a city, and a Scruple sits on a stool at the foot of it with a ledger, writing down, carefully, how far.*
 ---
 SITUATION after-countinghouse-warden at sault_office
 [when matured(ossel) and saultWarden(ossel) and saultHoldsNote(ossel)] *The War Note hangs on the wall behind the Factor's desk in a plain frame, a sheet of black glass that does not reflect anything. Under it, pinned, a letter from the King of Hethra about the working of brine, much annotated.*

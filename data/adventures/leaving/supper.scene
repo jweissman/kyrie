@@ -43,7 +43,7 @@ SCENE boon-nat with gannick
 CAPTAIN (CONT'D). The drummer?
 *The Captain turns, and finds him by the sound of him not drumming.*
 CAPTAIN (she says). He is nearly even. Tell his father that I have kept him very well fed, and that I could not make him a soldier. Go home, Nat.
-*At the end of the table a drum is put down very quietly.*
+*At the end of the table a drum is put down quietly.*
 (boonNat) (boonDone)
 > [id boon_ostrey] [when served(party) and goodness(party) >= 5 and not boonDone(party)] Ask the Captain to discharge Sergeant Ostrey
 *The Captain does not turn round.*

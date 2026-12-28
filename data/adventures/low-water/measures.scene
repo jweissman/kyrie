@@ -121,7 +121,7 @@ RUAN. They're saying the Office knew. That there was a clerk who'd measured it. 
 *He looks at you.*
 RUAN. Do you?
 > [id ruan_bells] [once] [when complete(reckoner)] Ask Ruan Tell what people made of the bells
-*'Every bell in the Bowl, and nobody pulling. My cellar rang like a cart of pans. The carters' horses broke their tethers on the Rim.' He sets down a measure-jug very carefully, as if it might start ringing too.*
+*'Every bell in the Bowl, and nobody pulling. My cellar rang like a cart of pans. The carters' horses broke their tethers on the Rim.' He sets down a measure-jug carefully, as if it might start ringing too.*
 RUAN (CONT'D). Precentor Penhale was in here at dawn saying the dead had risen. Then the Ward came in saying the Mere had gone down six spans in a breath, and Penhale went quiet, and had a brandy, which he never does.
 > [id ruan_hum] [once] [when humming(ammerlin) or fifthRestored(bowl)] Ask Ruan Tell about the fountains
 RUAN (CONT'D). Purring.

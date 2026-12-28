@@ -102,7 +102,7 @@ Module soulby "The Hill Goes Home" {
     Requires posyTold(actor) and not posyPushed(actor) and dark() and atLarge().
     Time 1 hour.
     On success { Assert posyAsked(actor). Set askedAt(hill) to watch(clock). }
-    Result "Posy lies down on the turf with her ear to it, and hums the lullaby, and then, very quietly, asks. You hear nothing. After a long while she sits up. 'It is thinking,' she says. 'It thinks the way it walks. It will be tomorrow night before it says.'".
+    Result "Posy lies down on the turf with her ear to it, and hums the lullaby, and then, quietly, asks. You hear nothing. After a long while she sits up. 'It is thinking,' she says. 'It thinks the way it walks. It will be tomorrow night before it says.'".
   }
   Action lay_bones "Lay Orla's bones in the Bed" at bed {
     Requires holding(actor, soulby_bones) and state(hill, trailing).

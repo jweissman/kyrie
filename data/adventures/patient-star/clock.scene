@@ -14,7 +14,7 @@ EVENT tip_descends when docked(corbel_site) and hour(clock) == 0 and tipDistance
 (Decrease tipDistance(undersun) by 3.)
 ---
 EVENT keeping_unbound when docked(corbel_site) and tipDistance(undersun) < 3 and inside(ithmar, cage) and not unbound(ghessil)
-*The hourly note under the Pit stops. After it, nothing; and then the plateau begins, very quietly, to forget last week.*
+*The hourly note under the Pit stops. After it, nothing; and then the plateau begins, quietly, to forget last week.*
 (Assert unbound(ghessil).)
 ---
 // A Second Covering, if the Concord passes it: three years of umber, a race against the Corbel's four.

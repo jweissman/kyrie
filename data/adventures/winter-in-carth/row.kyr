@@ -65,7 +65,7 @@ Module gaunt "A Winter in Carth" {
       Retract strikeCalled(barefoot).
     }
     On failure { Assert strikeCalled(barefoot). }
-    Result "Thackray hears the three terms through, and when you have finished asks which one Bess thinks he can refuse. He takes down the Exchange book and writes them in a hand that goes steadily worse. At the gate he reads the settlement aloud to the clerk and tells him to copy it. Then he says, very quietly, 'She will know which part I wrote last.'".
+    Result "Thackray hears the three terms through, and when you have finished asks which one Bess thinks he can refuse. He takes down the Exchange book and writes them in a hand that goes steadily worse. At the gate he reads the settlement aloud to the clerk and tells him to copy it. Then he says, quietly, 'She will know which part I wrote last.'".
     Otherwise "Thackray lays both hands flat on the ledger and says that the Row can have the wood or the wage, but a wood-reeve who gives away both is no reeve at all. By evening Bess has heard the answer. She calls the strike.".
   }
   // At six on Ash Day the Row stays home, unless the right was opened, in which case Bess calls it off: they asked for

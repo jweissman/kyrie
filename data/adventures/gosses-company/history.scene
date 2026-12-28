@@ -4,7 +4,7 @@ title: Gosse's Company
 ---
 // In the evening, someone lights the Chepe's lamps as if he were being watched.
 SITUATION chepe-lamps at chepe
-[if from 18 o'clock] [when hour(clock) < 20] *A boy with a pole and a little ladder goes along the Chepe lighting the lamps, one by one, very carefully, as if somebody were watching to see that he did it right. The Chepe's lamps are lit before any others in the City: it is in the Ordinances.*
+[if from 18 o'clock] [when hour(clock) < 20] *A boy with a pole and a little ladder goes along the Chepe lighting the lamps, one by one, carefully, as if somebody were watching to see that he did it right. The Chepe's lamps are lit before any others in the City: it is in the Ordinances.*
 ---
 // The morning after: two old men at a brass plate.
 EVENT fate_plate when verdictRead(pentrice) and gosseKnowsFall(gosse) and not fateTold(fate_plate_known) and inCity()

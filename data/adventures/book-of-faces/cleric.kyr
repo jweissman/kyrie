@@ -309,7 +309,7 @@ Module ombra "The Book of Faces" {
     Resolve check(actor, rites, dc_fair).
     On success { Assert handPlayed(actor, hand_blessing). Assert cl_blessed_true(actor). Set handWay(hand_blessing) to 3. }
     Result "You turn your back on the Urn. It is not in the form, and it is the one thing in the form the Concord has never forbidden because nobody ever thought to try. You lift your hand over the Hall instead, over the four hundred masks and the doors and the water beyond, and bless what is there: the bakers and the ferrymen and the lamp-boys, the Spent in their cloisters, the strangers at the Gate, the people who are drawn and the people who are not. You say nothing about the Urn at all. When you have finished the Hall is silent in a way you have not heard in it, the silence of a crowd that has been spoken to as a crowd of people. Father Ansel puts his hand over his mouth.".
-    Otherwise "You turn from the Urn and the words will not come in their order; a blessing is a thing that cannot be hurried, and the Hall is watching. You lower your hand. Father Ansel says, very quietly, 'Try again. Take your time. They will wait.'".
+    Otherwise "You turn from the Urn and the words will not come in their order; a blessing is a thing that cannot be hurried, and the Hall is watching. You lower your hand. Father Ansel says, quietly, 'Try again. Take your time. They will wait.'".
   }
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone cl_m_assigned "took the Chapel's grille from a Hearer who could no longer sit it" worth 25 when cl_assigned(party).

@@ -18,7 +18,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Assert weddingDone(honoria). Increase regard(honoria) by 2. Increase regard(mumchance) by 2. }
   Rule wedding_away when weddingSet(honoria) and here(tober_r) and day(clock) == revelsDay(wapshotts) - 1 and hour(clock) >= 13 and not weddingDone(honoria) {
     Assert weddingDone(honoria). }
-  Observe wedding_after near honoria when weddingDone(honoria) and pitched(wapshotts) and hour(clock) >= 18 and hour(clock) < 19 "Honoria Bulstrode, who is Honoria Fell now, if anyone dares call her it, is making Mumchance up for the show herself, with the white and the lard, very carefully, at the cookhouse table; and he is letting her.".
+  Observe wedding_after near honoria when weddingDone(honoria) and pitched(wapshotts) and hour(clock) >= 18 and hour(clock) < 19 "Honoria Bulstrode, who is Honoria Fell now, if anyone dares call her it, is making Mumchance up for the show herself, with the white and the lard, carefully, at the cookhouse table; and he is letting her.".
 
   // Ada, The Brigand's Bride, and a reader at court.
   Relation partRead(concern). Relation dowagerReads(group). Relation adaReveals(group). Relation colonelKnowsBride(group).
@@ -60,7 +60,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Relation clemencyFolly(group).
   Topic offer_clemency with clem_vane "Offer Clemency Vane the part of Folly in Wapshott's masque at the Revels" when knows(actor, clemency_comic) and knows(actor, letter_known) and not clemencyFolly(clem_vane) once {
     Grave "A leading lady who plays in a rival's masque does not go back to her own company's the same.".
-    Says "Clemency Vane looks at you over her cold tea for a long time. 'Folly,' she says. 'In a circus masque. Before the Household of the Progress. With my husband in the other masque, being Justice.' She puts the cup down very carefully. 'He will never forgive me.' A pause. 'He has never once laughed at me. Not once in twenty years.' She stands up. 'Yes. Tell your Colonel yes. Tell him I want a fan, and a ladder, and I want to sit down in the middle of something.'".
+    Says "Clemency Vane looks at you over her cold tea for a long time. 'Folly,' she says. 'In a circus masque. Before the Household of the Progress. With my husband in the other masque, being Justice.' She puts the cup down carefully. 'He will never forgive me.' A pause. 'He has never once laughed at me. Not once in twenty years.' She stands up. 'Yes. Tell your Colonel yes. Tell him I want a fan, and a ladder, and I want to sit down in the middle of something.'".
     On discuss { Assert clemencyFolly(clem_vane). }
   }
 

@@ -81,7 +81,7 @@ Module skeel "Fair Weather" {
   }
   Topic read_lie with ewan "Tell Ewan the letter says she is happy in the sea, and he is not to wait" answering give_letter when letterGiven(ewan) once {
     Grave "He will believe you. He will never ask anyone else to read it.".
-    Says "You tell him that. He listens, and nods slowly, and nods. 'Aye,' he says. 'Aye, I thought so.' He takes the letter back from you, very carefully, and goes into the bothy and puts it on the shelf beside the comb and the ribbon, and comes out, and sits down on the rock to listen to the seals; and for the first time since you came to the Skerry he looks almost at peace.".
+    Says "You tell him that. He listens, and nods slowly, and nods. 'Aye,' he says. 'Aye, I thought so.' He takes the letter back from you, carefully, and goes into the bothy and puts it on the shelf beside the comb and the ribbon, and comes out, and sits down on the rock to listen to the seals; and for the first time since you came to the Skerry he looks almost at peace.".
     On discuss { Assert letterLie(ewan). }
   }
   Topic read_none with ewan "Tell Ewan you will not read another's letter to him; let him find someone he trusts" answering give_letter when letterGiven(ewan) once {

@@ -93,7 +93,7 @@ Module gaunt "A Winter in Carth" {
   Entity granny_told: fact "the old woman to the byre".
   Rule fever_comes when carthNight() and hour(clock) >= 0 and hour(clock) < 6 and not dowsieSafe(dowsie) and not dowsieBurning(dowsie) { Assert dowsieBurning(dowsie). }
   Rule fever_told at house_place when dowsieBurning(dowsie) and at(party, house_place) and carthNight() once
-    says "Past midnight the child stops coughing, which is worse. Annis says her name, sharply, and the child answers, but in a voice that is somewhere else, talking about the Minster and a stone man, and laughing. You can feel the heat of her from where you sit against the wall. Will Scaife stands up in the dark. You hear the billhook laid down on the settle, very carefully, as if it might wake somebody." { }
+    says "Past midnight the child stops coughing, which is worse. Annis says her name, sharply, and the child answers, but in a voice that is somewhere else, talking about the Minster and a stone man, and laughing. You can feel the heat of her from where you sit against the wall. Will Scaife stands up in the dark. You hear the billhook laid down on the settle, carefully, as if it might wake somebody." { }
   // At two, if nothing has been done for the child, Hern does it: he takes off his coat, which is the only warm thing he
   // has, and gets into the box-bed with her, and holds her, and is cold all night.
   Rule hern_gives at house_place when carthNight() and hour(clock) >= 2 and hour(clock) < 6 and not dowsieSafe(dowsie) and at(hern, house_place) once
@@ -133,7 +133,7 @@ Module gaunt "A Winter in Carth" {
       and knows(actor, vigil_kept) and not hernConfessed(hern) and not hernDead(hern).
     Time 2.
     On success { Assert hernConfessed(hern). }
-    Result "Hern tells them, into the dark, plainly: the Cold Vigil, Candlemas, forty nights for a blood-fault, offered to him first; and that he said no. Nobody speaks. Then Annis Scaife says, very quietly, 'You. You've kept three. Everybody knows you've kept three.' 'Yes.' 'You could have kept this.' 'Yes.' 'And so it came to us.' 'Yes,' says Hern. 'I didn't think who it would come to. I thought about the man who paid.' A long silence. Then Annis says: 'Will. Light it.' And when he does not move: 'Light it, Will. Let him see what it costs. Let him sit in it.'".
+    Result "Hern tells them, into the dark, plainly: the Cold Vigil, Candlemas, forty nights for a blood-fault, offered to him first; and that he said no. Nobody speaks. Then Annis Scaife says, quietly, 'You. You've kept three. Everybody knows you've kept three.' 'Yes.' 'You could have kept this.' 'Yes.' 'And so it came to us.' 'Yes,' says Hern. 'I didn't think who it would come to. I thought about the man who paid.' A long silence. Then Annis says: 'Will. Light it.' And when he does not move: 'Light it, Will. Let him see what it costs. Let him sit in it.'".
   }
   Rule annis_consents when hernConfessed(hern) and vigilOn() and carthNight() and not scaifesConsent(carth_vigil) and state(hearth, cold) { Assert scaifesConsent(carth_vigil). Assert annisOrdered(carth_vigil). }
   // The letter of it: Raistrick tests the hearth. Rake the fire out and pack the hearth with snow before he comes, and

@@ -52,7 +52,7 @@ Module stillhours "The Still Hours" {
     Resolve check(actor, stealth, dc_hard).
     On success { Retract pipetOut(actor). Assert pipetSafe(actor). Assert at(pipet, fender_step). }
     On failure { Retract pipetOut(actor). Assert pipetHurt(actor). Assert at(pipet, oven). Set residentHold(fender_step) to 0. Assert strikes(bough, party). }
-    Result "You go out among them. It is the opposite of every instinct you have. You look at the back of a boy's head, and you walk, very slowly, the way the trees walk, to where he is, and put both hands on his shoulders. 'Stand,' you say. He stands. You stand. The Sellow divides round the two of you with the sound of a great cloth being torn, and you walk him back along the line.".
+    Result "You go out among them. It is the opposite of every instinct you have. You look at the back of a boy's head, and you walk, slowly, the way the trees walk, to where he is, and put both hands on his shoulders. 'Stand,' you say. He stands. You stand. The Sellow divides round the two of you with the sound of a great cloth being torn, and you walk him back along the line.".
     Otherwise "You go out among them, and you are too quick. It is a step, no more. The wood notices. When you can see again you are on the bakehouse step with a boy's weight across your knees and his arm bent the wrong way, and the trunk that did it is already thirty yards on, indifferent, going east.".
   }
   Discovery heart_seen "The Leaner, eldest of the Sellow, stops at the Hollow and lays down a branch.".

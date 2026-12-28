@@ -314,7 +314,7 @@ Module quittance "Quittance" {
       and ((capable(actor, rites) and knows(actor, d_return) and knows(actor, d_return_3)) or returnSaid(actor)).
     Time 10 minutes.
     On success { Assert ds_returned(actor). Increase ds_accord(actor) by 3. Assert fireFed(actor). }
-    Result "The words are older than the room. When they are said, the coal rises a hand's breadth out of the ash, and every glass thing in the hall rings once, and is still. 'Home,' says the Fire, very quietly, and that is the first thing it has said that was not a demand.".
+    Result "The words are older than the room. When they are said, the coal rises a hand's breadth out of the ash, and every glass thing in the hall rings once, and is still. 'Home,' says the Fire, quietly, and that is the first thing it has said that was not a demand.".
   }
   Action ds_lay_gran(actor: group, site: place) "Lay the Lent coal in the ash, and say whose it was: Pip's grandmother's" with ds_fire {
     Requires fireHeard(actor) and not fireWrathful(actor) and quantity(actor, coal) >= 1 and coalNamedGran(actor).

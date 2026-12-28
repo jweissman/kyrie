@@ -549,7 +549,7 @@ Module ombra "The Book of Faces" {
     On success { Assert ct_fenn_yields(fenn). Assert ct_fenn_cowed(fenn). }
     On failure { Assert ct_fenn_bolted(fenn). Set ct_fenn_back(fenn) to day(clock) + 2. }
     Result "You tell her what the Warrant is for, and what a signing hand is to a Hearing, and watch it go in. She does not argue. She takes the book from the table, and lays it in your hands, and says, quite politely, 'There. That is all of it. I will not be in the Office tomorrow.' She is already packing, in her mind, one case, with the shawl on top.".
-    Otherwise "She stands up, very slowly, and is out of the door in her shawl before you have decided whether to follow. The kettle is still on. In the morning her desk at the Office is empty, her cowl on its hook, and, Lacke will say, a Heron has a sister in the Drip, whom she will be visiting for some days.".
+    Otherwise "She stands up, slowly, and is out of the door in her shawl before you have decided whether to follow. The kettle is still on. In the morning her desk at the Office is empty, her cowl on its hook, and, Lacke will say, a Heron has a sister in the Drip, whom she will be visiting for some days.".
   }
   // What she gives, and what she tells. She will not give the book while she can still be the signing hand.
   Topic ct_fenn_testimony with fenn "Ask her to say what she has seen, as she would tell it to her mother" when ctNight(actor) and at(fenn, ct_fenn_room) and ct_fenn_trust(fenn) and not ct_fenn_yields(fenn) and not knows(actor, lacke_taxed) once {

@@ -15,7 +15,7 @@ JOINS:
 ---
 SCENE give-specs with loveday
 > [id give_specs] [once] [if you hold specs_kind] [when not lovedaySees(loveday)] Give Loveday Kitto a pair of spectacles from the Constancy
-*She turns the tin case over in her hands, and opens it, and feels the spectacles inside, and puts them on, very carefully, hooking them over each ear. Then she is quite still. She looks at her hands. She looks at you, properly, for the first time. She looks out through the salt-dim glass at the whole Reach in the light, and the Craigs, and the Pulpit, and a long time passes.*
+*She turns the tin case over in her hands, and opens it, and feels the spectacles inside, and puts them on, carefully, hooking them over each ear. Then she is quite still. She looks at her hands. She looks at you, properly, for the first time. She looks out through the salt-dim glass at the whole Reach in the light, and the Craigs, and the Pulpit, and a long time passes.*
 LOVEDAY (she says). Oh. Oh, there it all is.
 (Spend specs_kind from actor.) (Assert lovedaySees(loveday).)
 ---

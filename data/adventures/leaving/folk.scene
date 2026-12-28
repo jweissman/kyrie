@@ -79,7 +79,7 @@ OSTREY (and shuts one eye). The green is bitter. It should make your cheeks go i
 OSTREY. Flat. There is no sea in it, and there was always a little sea. Grey salt, from the fens. The Company has some, God knows. Spurrell guards it like a sister.
 (learn pot_sea)
 > [id ostrey_taste_ash] [when potReady(party) and goodness(party) == 4 and ashIn(party) == 0 and knows(party, skellet_pot)] Let the sergeant taste the pot
-*Ostrey tastes, and tastes again, and puts the spoon down very carefully.*
+*Ostrey tastes, and tastes again, and puts the spoon down carefully.*
 SERGEANT. Everything is right. And it is the wrong colour. It was grey. Yours is brown.
 *She looks at you.*
 SERGEANT. I do not know what makes a thing grey. Somebody does.

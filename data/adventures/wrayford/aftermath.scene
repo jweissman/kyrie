@@ -69,7 +69,7 @@ EVENT feast_none when fifthDay() and hour(clock) == 11 and verdictRebellion(wray
 EVENT feast_mothers when fifthDay() and hour(clock) == 11 and mothersWalked(wray) and not feastHeld(wray) and inWrayford()
 *At eleven the Worshipful Company of the Bridge processes over the bridge in its blue gowns, with Gidley at the head and a band, and at the gatehouse the Abbess is waiting to receive the bridge penny, as the Liberty has since the bridge was built. Gidley holds it out. The Abbess looks at it, and at him, and at the flowers on the rail above, and does not take it.*
 HONORIA (she says) (loud enough for the Bridge End). The city paid this year. Twice.
-*And goes back to Overbridge, and the procession does not know whether to go on, and does, very slowly, and the band stops.*
+*And goes back to Overbridge, and the procession does not know whether to go on, and does, slowly, and the band stops.*
 (Assert feastHeld(wray).)
 ---
 EVENT feast_plain when fifthDay() and hour(clock) == 11 and not verdictRebellion(wray) and not mothersWalked(wray) and not feastHeld(wray) and inWrayford()

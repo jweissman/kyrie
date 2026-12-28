@@ -319,7 +319,7 @@ Module pentrice "Gosse's Company" {
     Requires at(garlick, site) and inCompany(actor) and knows(actor, meg_wants)
       and not megCast(meg) and week().
     On success { Assert megCast(meg). Assert garlickOurs(garlick). Retract garlickHired(garlick). }
-    Result "Meg Garlick drops her gutting knife. Her father opens his mouth, and shuts it, and opens it again, and for once nothing comes out. Then: 'A mourner,' he says. 'At the Wheel. My Meg.' He puts an eel down very carefully. 'Then I'll be in the yard,' he says, 'and God help anybody who says a word against Gosse's Company.' He thinks. 'Except me. I'll say a few. On cue, if you like. Tell your clown.'".
+    Result "Meg Garlick drops her gutting knife. Her father opens his mouth, and shuts it, and opens it again, and for once nothing comes out. Then: 'A mourner,' he says. 'At the Wheel. My Meg.' He puts an eel down carefully. 'Then I'll be in the yard,' he says, 'and God help anybody who says a word against Gosse's Company.' He thinks. 'Except me. I'll say a few. On cue, if you like. Tell your clown.'".
   }
   Topic pudding_garlick with pudding "Ask Pudding about Oswin Garlick" when true once {
     Says "'The great Garlick!' says Pudding. 'Best heckler in Imbar. He did me at the Wheel nine years ago: I came on as Death, and he shouted Is that your face or are you wearing it, and I had nothing. Nothing.' He catches his onions. 'I've had nine years to think of an answer. If he heckles me, I'm ready.'".
@@ -421,7 +421,7 @@ Module pentrice "Gosse's Company" {
     Requires at(grimsditch, site) and knows(actor, grimsditch_longs) and not bailiffDone(grimsditch)
       and not costumesTaken(pentrice) and not costumesInSoke(pentrice).
     On success { Assert bailiffDone(grimsditch). }
-    Result "Gosse understands at once. He has the wooden throne carried down into the yard, and the king's cloak put on Grimsditch's shoulders, and the paste crown on his head, and then he kneels on the cobbles, Absalom Gosse, sixty-three, and gives the bailiff the King's speech to his daughters as if Grimsditch were the King and he the Fool. The yard goes silent. The ostlers stop. When it is done Grimsditch sits on the throne for a long time with the crown on. Then he takes it off and gives it back with both hands, and writes on his paper, very slowly: FOUND NO GOODS BUT THE KING'S OWN. He goes away up the Westgate humming.".
+    Result "Gosse understands at once. He has the wooden throne carried down into the yard, and the king's cloak put on Grimsditch's shoulders, and the paste crown on his head, and then he kneels on the cobbles, Absalom Gosse, sixty-three, and gives the bailiff the King's speech to his daughters as if Grimsditch were the King and he the Fool. The yard goes silent. The ostlers stop. When it is done Grimsditch sits on the throne for a long time with the crown on. Then he takes it off and gives it back with both hands, and writes on his paper, slowly: FOUND NO GOODS BUT THE KING'S OWN. He goes away up the Westgate humming.".
   }
   Action pay_tailor(actor: group, site: place) "Pay Grimsditch the tailor's thirty crowns" with grimsditch {
     Time 2 minutes.

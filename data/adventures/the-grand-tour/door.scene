@@ -20,7 +20,7 @@ EVENT descent_goes when descending(sennet_bay) and not cloudgateFell(sennet_bay)
 (Increase descent(sennet_bay) by 1.)
 ---
 EVENT descent_one once when descending(sennet_bay) and descent(sennet_bay) == 1
-*All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, very slowly, to tilt.*
+*All over Sennet the windows rattle, and the dogs begin. Over the bay, in the sun above the cloud, Cloudgate has begun, slowly, to tilt.*
 ---
 SITUATION falling-promenade at promenade
 [when descending(sennet_bay) and not cloudgateFell(sennet_bay)] *The Promenade is tilting. The gravel is running toward the Balustrade in little streams, and the orange trees in their tubs are sliding after it, and the people of Cloudgate are standing very still in their pale clothes, holding on to things, looking down, at the cloud coming up.*

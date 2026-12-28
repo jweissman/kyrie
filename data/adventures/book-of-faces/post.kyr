@@ -398,7 +398,7 @@ Module ombra "The Book of Faces" {
     Result "A card in the Postmaster's own hand, with the rhyme on it, a line to a line, and by every line, in a smaller hand, what it means: THE DROWNED AND THE DEAD. REFUSED BY THE HILL. NO NUMBER IN THE DRIP. SHIPPED. UNSIGNED. RETURNED UNCLAIMED. NO NAME AND NO DOOR. NOBODY AT A DOOR. Below it, the second verse, and at the foot, in a clerk's hand, much older than hers: Do not put it on a card. A rhyme learned off a card is learned wrong.".
   }
   Topic ps_mabel_files with strake "Ask Mabel how the Office files what it cannot deliver" when ps_speaks(actor) and ps_mabel_trusts(actor) and not knows(actor, ps_filing) {
-    Says "'It is a rhyme,' says Mabel, and sings it very quietly, with her finger tapping the table. 'Gone to the water, gone to the wall; and so on to the eighth. Eight lines, and five sacks to each line, and the second verse says which sack by what a thing is. Letter, card, parcel, bundle, bale. A parcel is always the third.' She looks pleased. 'You are not the first person who has asked me and had to be told it was a joke.'".
+    Says "'It is a rhyme,' says Mabel, and sings it quietly, with her finger tapping the table. 'Gone to the water, gone to the wall; and so on to the eighth. Eight lines, and five sacks to each line, and the second verse says which sack by what a thing is. Letter, card, parcel, bundle, bale. A parcel is always the third.' She looks pleased. 'You are not the first person who has asked me and had to be told it was a joke.'".
     On discuss { Assert knows(actor, ps_filing). Assert knows(actor, ps_rhyme_heard). }
   }
   // Getting in. A Crow is one of the Office's own, and walks through; anyone else is stopped at the hall door by whoever
@@ -512,7 +512,7 @@ Module ombra "The Book of Faces" {
     Says "'The counter serves faces,' says the Crow, to the rail, and squares a form that is already square. He has said it so often that it has worn smooth, like the rail.".
   }
   Topic ps_pell_cold_night with pell "Speak to the man on the stool" when ps_cold_night(actor) and ps_pell_home() {
-    Says "'Not with that on,' says the man on the stool, very quietly, not looking up. 'At night the Office answers a face it can see. I will not talk to a mask in my own lamp.'".
+    Says "'Not with that on,' says the man on the stool, quietly, not looking up. 'At night the Office answers a face it can see. I will not talk to a mask in my own lamp.'".
   }
   Topic ps_pell_office with pell "Ask the clerk what the Office does with what it cannot deliver" when ps_speaks(actor) and ps_pell_home() {
     Says "'Keeps it,' says the clerk. 'A year. Forty sacks, and eleven thousand pieces by the last count; I counted twice. Then on the ninth day, at noon, Mistress Dunnage burns it.' He squares a form. 'It is the one day in Ombra when something is allowed to be finished.'".

@@ -85,7 +85,7 @@ KIT. To walk out into the yard in the daytime. That's all. I've been up here nin
 KIT. And I'd like my drum.
 (learn kit_wants)
 > [id k_hear] [once] [if you know sergeant_needs] [unless kitWilling] Tell Kit the sergeant has lost three drummers in a month
-KIT (very slowly). Three.
+KIT (slowly). Three.
 *He looks at his sticks. He turns one over, as if it might have the other side to it.*
 KIT. She'd want a drum, then. Not a man. If nobody was going to hang me for it I'd march behind a drum all the way to the sea.
 (kitWilling)

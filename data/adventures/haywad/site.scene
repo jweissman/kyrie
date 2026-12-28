@@ -76,7 +76,7 @@ SLASHED. The walls of the Airs hang slack, and the lift is going out of them in 
 ---
 THING iron: the iron, at wound
 LODGED. The iron stands in the wall.
-DRAWN. The wound lies open and clean, and has begun, very slowly, to close.
+DRAWN. The wound lies open and clean, and has begun, slowly, to close.
 ---
 THING lift: the breath in the windpipe, on windpipe
 CALM. The windpipe breathes in and out, a long slow tide.
@@ -117,7 +117,7 @@ ENDING crooked_rise: She Rose Crooked when closing() and lame()
 *She rises, and tilts, and goes east in the dawn with the Blowhole's lamp still lit in her mouth and the iron still in her side, and a whole village on the moor under blankets watches her out of sight. Three days later a sound comes from the direction of the sea that people in Stranding will not talk about.*
 ---
 ENDING aboard: The View from the Back when closing() and whole() and riding()
-*The Dowager rises. She does it as a tide does it: the ground goes quietly away, and the hills that were above you are below you, and the sun comes up out of a floor of cloud in the east, lighting a whale the length of a cathedral, and a sheep, and you. She is not in pain. At a thousand feet she turns, very slowly, to look at the moor, and then, with the faintest tremor in the great hide, she goes on.*
+*The Dowager rises. She does it as a tide does it: the ground goes quietly away, and the hills that were above you are below you, and the sun comes up out of a floor of cloud in the east, lighting a whale the length of a cathedral, and a sheep, and you. She is not in pain. At a thousand feet she turns, slowly, to look at the moor, and then, with the faintest tremor in the great hide, she goes on.*
 ---
 ENDING first_light: First Light on the Third Day when closing() and whole()
 *The Dowager rises. She does it slowly, like a woman getting out of a chair: first the tail, then the great fins, then the whole of her, with the Blowhole's lamp lit in her mouth and the chapel's ribs standing out against the dawn. A hundred and thirty people stand on the moor in blankets and do not speak. The ground where she lay is bare, and warm. By nine she is a cloud. By noon she is the shape of one.*

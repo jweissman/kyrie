@@ -104,7 +104,7 @@ Change key "Open the roll-top desk with Thessaly's key" from locked to open need
 ---
 // Someone in the counting-house sees a company open the desk.
 EVENT desk_seen once when state(harker_desk, open) and at(party, counting_house) and (perceives(kemble, party) or perceives(harker, party))
-*Silas Kemble looks up from his stool, and sees the desk open, and you at it, and puts his pen down very slowly. Then he gets up and goes out, without his hat, toward wherever Master Harker is.*
+*Silas Kemble looks up from his stool, and sees the desk open, and you at it, and puts his pen down slowly. Then he gets up and goes out, without his hat, toward wherever Master Harker is.*
 (Assert harkerWary(harker).) (squireExposed)
 ---
 EVENT desk_shuts when hour(clock) == 8 and state(harker_desk, open)

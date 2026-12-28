@@ -53,7 +53,7 @@ EVENT fate_hollow when watch(clock) >= 116 and not fated(hollow_step)
 EVENT pipet_freezes heard within haywad once when watch(clock) >= 92 and pipetStands(party) and not pipetSafe(party) and not pipetOut(party)
 *A boy is thirty paces out among the trees, arms spread, laughing. Sorel says one word, quite quietly, the word she had off him this afternoon.*
 SOREL (CONT'D). Stand.
-*He freezes in mid-laugh with one foot up, and the Sellow divides around him like a river round a post. Then he walks back along the cleared line, very slowly, as along a rope.*
+*He freezes in mid-laugh with one foot up, and the Sellow divides around him like a river round a post. Then he walks back along the cleared line, slowly, as along a rope.*
 (pipetSafe)
 ---
 EVENT pipet_bolts heard within haywad once when watch(clock) >= 92 and not pipetStands(party) and not pipetSafe(party) and not pipetOut(party) and not pipetHurt(party)
@@ -81,7 +81,7 @@ EVENT edda_late_unseen when eddaGone(party) and not eddaThere(party) and not edd
 THING leaner: the Leaner, at hollow_step hidden until heart_seen
 Wonder natural unique for aesthetic, spiritual "It is the height of a church tower and as slow as one. The bark is white with lichen, and the crown leans east, and always has. Halfway up, a branch as thick as a bridge has come down level with the doorstep, and lies there with its leaves quite still. It is a gangway.".
 WAITING. The Leaner waits in the Way, with all the patience of the largest thing you have ever stood next to.
-TOUCHED. The Leaner stands in the Way with its branch on the Hollow's step. Where you laid your palm the bark is warm, and has begun, very slowly, to hum.
+TOUCHED. The Leaner stands in the Way with its branch on the Hollow's step. Where you laid your palm the bark is warm, and has begun, slowly, to hum.
 GONE. The Leaner has gone. Where it stood is a hollow in the ground, filled with white lichen and a little water.
 Tries listening.
 Change greet "Lay your palm on the Leaner's branch" from waiting to touched at hollow_step.

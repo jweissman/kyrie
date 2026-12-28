@@ -150,7 +150,7 @@ Module players "The players on the green" {
       and quantity(actor, gold) >= 8 and (knows(actor, on_green) or toldMatter(keeper, actor)).
     On success { Decrease quantity(actor, gold) by 8. Increase quantity(keeper, gold) by 8. Assert knows(actor, freed). Assert reckoned(gosse). Retract stuck(gosse).
       Assert state(wagon, free). }
-    Result "{keeper} counts the coins twice, as if they might be a trick of the players', and goes out to unlock the chain. Out on {green}, Gosse stands up very slowly from the tail-board and, having no hat to take off, bows to you with his hand on his heart.".
+    Result "{keeper} counts the coins twice, as if they might be a trick of the players', and goes out to unlock the chain. Out on {green}, Gosse stands up slowly from the tail-board and, having no hat to take off, bows to you with his hand on his heart.".
   }
   // In the evening, if the players have a crowd and someone to go round with the hat, the green pays.
   Query evening() means hour(clock) >= 17 and hour(clock) < 21.

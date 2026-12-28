@@ -42,7 +42,7 @@ Module gaunt "A Winter in Carth" {
   Rule thackray_kept_night at house_place when thackrayNightDue(thackray) and at(thackray, house_place) and hour(clock) >= 6 and hour(clock) < 12 and not nightAtCarth(thackray) {
     Assert nightAtCarth(thackray). Increase thackrayMoved(thackray) by 1. Retract thackrayAway(thackray). Assert at(thackray, wood_exchange). Retract thackrayNightDue(thackray). }
   Rule thackray_night_seen at house_place when thackrayNightDue(thackray) and at(thackray, house_place) and at(party, house_place) and smallHours() and not spread(thackray_night_seen)
-    says "In the dark, by the dead hearth, someone large is sitting on the floor with his back to the wall where you sat, breathing in short hard breaths through his nose. At three the latch lifts and the Ash-reeve comes in and kneels and puts his hand in the ash, and the large man by the wall makes a small sound, and Raistrick turns his head toward it and says, very quietly, 'Alderman,' and nothing else, and goes." { Assert spread(thackray_night_seen). }
+    says "In the dark, by the dead hearth, someone large is sitting on the floor with his back to the wall where you sat, breathing in short hard breaths through his nose. At three the latch lifts and the Ash-reeve comes in and kneels and puts his hand in the ash, and the large man by the wall makes a small sound, and Raistrick turns his head toward it and says, quietly, 'Alderman,' and nothing else, and goes." { Assert spread(thackray_night_seen). }
   Entity thackray_night_seen: fact "Thackray at Carth by night".
   Entity joan_moved: fact "Joan laughed".
 }
