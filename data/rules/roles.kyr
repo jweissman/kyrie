@@ -172,6 +172,14 @@ Module world_roles "What people are at heart" {
   // broke (OR-12574). One who had put it on their prices takes it off them again (services.kyr's eased_item).
   Relation turnedAway(group).
   Rule turned_away when soured(?g, ?c) and not turnedAway(?c) and not knowsForced(?g, ?c, ?t) { Assert turnedAway(?c). }
+  Query dearer(o: group, c: group) means haggledUp(o) and not smoothedOver(o, c).
+  // A thing of theirs they asked for back (taken_asked, below), and have: that settles the taking and nothing else, and
+  // what a broken thing put on their prices stays on them.
+  Relation askedBack(group, item) private.
+  Rule had_back when askedBack(?o, ?i) and keeps(?o, ?i) and soured(?o, ?c) {
+    Retract askedBack(?o, ?i). If dearer(?o, ?c), Retract refusesService(?o, ?c).
+    If not dearer(?o, ?c), Assert sweetened(?o, ?c).
+  }
   Rule brought_round when sweetened(?g, ?c) and soured(?g, ?c) {
     Retract soured(?g, ?c). Retract sweetened(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
     If dearer(?g, ?c), Assert smoothedOver(?g, ?c).
@@ -376,8 +384,7 @@ Module world_roles "What people are at heart" {
   // A keeper's own thing in the company's hands (belongings.kyr's owner_objects, who makes an enemy of it): whoever
   // keeps a town's inn, shop or shrine answers by their disposition too (OR-12682). One cowed lets it go.
   // One stern is an enemy until it is handed back. Anybody else has it back or is paid its worth, and deals no more
-  // till then. Had back, it settles that and nothing else: what a broken thing put on their prices stays on them.
-  Relation askedBack(group, item) private.
+  // till then (had_back, above).
   Query hasTheirs(c: group, o: group) means objected(o, ?i) and owns(o, ?i) and carries(c, ?i).
   Query keepsHouse(g: group) means hearsTalk(g, ?town, ?talk).
   Rule taken_let_go when objected(?o, ?i) and owns(?o, ?i) and hostile(?o, ?c) and carries(?c, ?i) and keepsHouse(?o)
@@ -385,11 +392,6 @@ Module world_roles "What people are at heart" {
   Rule taken_asked when objected(?o, ?i) and owns(?o, ?i) and hostile(?o, ?c) and carries(?c, ?i) and keepsHouse(?o)
     and not leans(?o, lean_stern) says "'Put it back, or pay for it.'" {
     Retract hostile(?o, ?c). Assert refusesService(?o, ?c). Assert soured(?o, ?c). Assert askedBack(?o, ?i).
-  }
-  Query dearer(o: group, c: group) means haggledUp(o) and not smoothedOver(o, c).
-  Rule had_back when askedBack(?o, ?i) and keeps(?o, ?i) and soured(?o, ?c) {
-    Retract askedBack(?o, ?i). If dearer(?o, ?c), Retract refusesService(?o, ?c).
-    If not dearer(?o, ?c), Assert sweetened(?o, ?c).
   }
   Action pay_worth(actor: group, townkeeper: group, ownthing: item, form: itemkind, site: place) "Pay {townkeeper} {worth(form)} coin for {ownthing}" {
     Speaker townkeeper.
@@ -468,6 +470,21 @@ Module world_roles "What people are at heart" {
   }
   Rule yielded_price when backsDown(?g, ?c) and givesPrice(?g, ?c) says "{?g} looks at you, and backs away. 'Whatever you need. A coin less.'" {
     Retract backsDown(?g, ?c). Assert haggledWith(?g, ?c). Assert haggledDown(?g). If knowsYou(?g, ?c), Decrease standingWith(?g, ?c) by 1.
+  }
+  // A price just named is the price on the page. These rules come after services.kyr's own (haggled_up, eased_item), which
+  // had moved it a turn later, once somebody had bought at the old one; and those find it moved.
+  Rule named_item when (haggledUp(?m) or haggledDown(?m)) and soldBy(?w, ?m) and forSale(?w) and not haggledItem(?w)
+    and (haggledUp(?m) or price(?w) > 1) {
+    If haggledUp(?m), Increase price(?w) by 1. If not haggledUp(?m), Decrease price(?w) by 1. Assert haggledItem(?w).
+  }
+  Rule named_goods when (haggledUp(?m) or haggledDown(?m)) and sells(?m, ?g) and not haggled(?m, ?g)
+    and (haggledUp(?m) or goodsPrice(?m, ?g) > 1) {
+    If haggledUp(?m), Increase goodsPrice(?m, ?g) by 1. If not haggledUp(?m), Decrease goodsPrice(?m, ?g) by 1. Assert haggled(?m, ?g).
+  }
+  Rule paid_item when smoothedOver(?m, ?c) and haggledUp(?m) and soldBy(?w, ?m) and forSale(?w) and haggledItem(?w)
+    and not easedItem(?w) { Decrease price(?w) by 1. Assert easedItem(?w). }
+  Rule paid_goods when smoothedOver(?m, ?c) and haggledUp(?m) and sells(?m, ?g) and haggled(?m, ?g) and not eased(?m, ?g) {
+    Decrease goodsPrice(?m, ?g) by 1. Assert eased(?m, ?g).
   }
   // One the fallen answered to is answered to in coin, three times over the price of a broken thing.
   Action answer_for(actor: group, person: group, hurt: group, site: place) "Answer to {person} for {hurt}" {
