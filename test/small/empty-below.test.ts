@@ -74,7 +74,7 @@ describe('a level emptied until first light', () => {
     expect(t.gold).toEqual([]);
     // In the morning a bed is eight hours, and no way to first light: the day is waited out, and then the bed leads.
     await t.perform(t.glance.acts[0]!.command!);
-    expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Talk to Branwen about a bed and supper' });
+    expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Take a pallet by the fire · 1 coin' });
     await t.perform(t.glance.acts[0]!.for ?? t.glance.acts[0]!.command!);
     // Morning: those who follow the dead have moved in, and nothing is said of a level left empty.
     expect(t.world.one('at', 't__pit_top_newcomers')).toBe('t__hall');
@@ -93,8 +93,9 @@ describe('a level emptied until first light', () => {
     await t.play('=13:00');
     expect(t.glance.acts[0]).toMatchObject({ label: 'To the inn, for a bed', why: 'night', note: 'until first light' });
     await t.play('To the inn');
-    expect(t.glance.acts[0]).toMatchObject({ why: 'night', note: 'until first light: take a pallet by the fire, 1 coin' });
-    await t.perform(t.glance.acts[0]!.for!);
+    expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Take a pallet by the fire · 1 coin',
+      note: 'until morning' });
+    await t.perform(t.glance.acts[0]!.command!);
     expect(t.world.one('at', 't__pit_top_newcomers')).toBe('t__hall');
   }, 30000);
   // The second band's rule reads the room the first fell in, one part of what it asks finding it for another.

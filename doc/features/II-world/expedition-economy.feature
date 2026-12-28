@@ -425,6 +425,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Status: closed (28 Dec, loop-home-1229): led for what was raised, unless somebody asks the company something first
     When: M22-beta, World
 
+  @OR-12946 @P1 @requirement
+  Scenario: A row led for a bed, a healing or a sale is the act itself, at one press, with its price and its hours
+    Wanted: of the thirty commands the two blind players spent at home between one trip and the next, a bed cost four
+      presses (the talk, Trade, its row, the way out) and each thing sold three (OR-13283). A row that says "Talk to" is
+      a talk still, and pays nothing (OR-9890) | loop-home-1229, 28 December
+    Spec: test/small/served.test.ts
+    In: what the town does for a company, at one press
+    Test: is a bed at its price and until when, slept in as it is pressed
+    Status: closed (28 Dec, loop-needs-1229): by role, whoever here lets a bed, tends a wound or buys; a thing that could
+      be worn is looked at first, in Trade; a sale of several things says each and its coin on a second look
+    When: M22-beta, World
+
   @OR-13284 @P1 @requirement
   Scenario: What the company is in the middle of stands first, and no fold stands within a fold
     Spec: test/village-pages.test.ts

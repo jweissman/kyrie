@@ -93,10 +93,9 @@ describe('the gold with one of the company down', () => {
     t.look();
     expect(gold(t)).toEqual(['To the green']);
     await t.play('To the green');
-    expect(gold(t)).toEqual(['Talk to Ruth Coll']);
-    expect(t.gold[0]!.for).toMatch(/^take_healing\(/);
-    // Led within the talk for the dressing (its `for`), as for one hurt.
-    await t.play('Talk to Ruth Coll', 'Ask for stitching and a poultice');
+    // The dressing itself, at its price, done as it is pressed (OR-13283).
+    expect(gold(t)).toEqual(['Ask Ruth Coll for stitching and a poultice, 2 coin']);
+    await t.perform(t.gold[0]!.command!);
     expect(thea(t).hp).toBeGreaterThan(0);
   });
   it('says the care, never that nothing bears on the aim, where no bed is known', async () => {

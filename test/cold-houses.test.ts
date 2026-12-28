@@ -92,7 +92,7 @@ describe('a house that is cold to what somebody is', () => {
     const lead = () => t.look().glance.acts[0]!;
     expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', 'show_wrong(t__finnan,eye_lock)']);
     await t.perform(Cold.row(t, 'show_wrong(')!);
-    expect([lead().label, lead().for]).toEqual(['Talk to Finnan about a bed', expect.stringMatching(/^take_lodging/)]);
+    expect([lead().label, lead().command]).toEqual(['Take a bed from Finnan, on the house', expect.stringMatching(/^take_lodging/)]);
     const payable = async (classId: string, more = '') => CompanyLodging.payable((await Cold.at('innkeeper', 'guardian',
       { classId, more })).campaign);
     expect([await payable('mage'), await payable('thief'), await payable('mage', 'Initially Assert refusesService(finnan, party).')])
