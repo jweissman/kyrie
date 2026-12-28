@@ -8,12 +8,13 @@ import { CompanyGoals } from '../../web/reader/company-goals';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { Pursuit } from '../../src/session/pursuit';
 
-// The gold follows the job taken up (OR-7985). On the cold round of 7 December Edith, following "Earn your living",
-// asked Holgar about the rats in the corn-store and took the job; for the rest of the round the gold led back to the
-// salt-house and every step of the job was "another aim", and her character page drew only the aim followed, so she
-// could follow no other. A job asked for is followed now, the living set aside and gone back to once the job is done;
-// and the company's page draws the engine's Follow row for every aim held. The question and the aim are one job's by
-// their ids (rats_job_ask, rats_job_aim), as a town's jobs are written (undertown.kyrt).
+// The gold follows the job the player follows (OR-7985, OR-12955). On the cold round of 7 December Edith, following
+// "Earn your living", asked Holgar about the rats in the corn-store and took the job; for the rest of the round the
+// gold led back to the salt-house and every step of the job was "another aim", and her character page drew only the aim
+// followed, so she could follow no other. A job asked for was followed from then, in place of the living; until the
+// fourteenth careful reader, hiring a crew by her own choice, asked what work there was and was sent after a
+// tally-stick (P58). What is followed is the player's: the job is said to be an aim, and its row follows it; the
+// living is set aside then, and gone back to once the job is done.
 const town = `
   Place field "Field" is wilderness.
   Place yard "the yard" is room within field outdoors.
@@ -44,20 +45,30 @@ const town = `
 // Written as a standing's module (data/standing/commoner), so that its living is the life's own errand.
 const start = () => Tiny.start(`Module standing "A standing" { ${town} }`, { horizon: [], seed: 'job',
   party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
 describe('a job taken up', () => {
+  it('is said to be an aim, and never followed for the asking: its row on the page follows it', async () => {
+    const t = await start(), c = t.campaign;
+    Pursuit.follow(t.campaign, 'standing__living'); t.look();
+    await t.play('Talk to Holgar');
+    await t.perform('standing__rats_job_ask');
+    expect(Undertakings.followed(c)?.id).toBe('standing__living');
+    expect(told(t)).toContain('An aim to take up: Clear the rats out of the corn-store.');
+    await t.play('Take your leave');
+    expect(t.glance.acts.map(a => a.command)).toContain('follow:standing__rats_job_aim');
+  }, 30000);
   it('is followed, the gold on its way, and the aim it was taken over is followed again once it is done', async () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
-    await t.play('Talk to Holgar', 'about the rats in the corn-store');
-    expect(Undertakings.followed(c)?.id).toBe('standing__rats_job_aim');
-    await t.play('Take your leave');
+    await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
+    Pursuit.follow(t.campaign, 'standing__rats_job_aim'); t.look();
     expect(t.gold.map(a => a.label)).toEqual(["To the corn-store"]);
     await t.play('To the corn-store', 'Clear the rats out');
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
   // Nor over a story's aim the player follows (a lead, an opening's drama): the monk following Captain Morrow, asked
   // for work at Finnan's, had gone round between the stair and the stones (World › The first level led on).
-  it('is not followed over an aim of a story the player follows, only over the life\'s own errand', async () => {
+  it('is not followed over an aim of a story the player follows', async () => {
     const t = await Tiny.start(town, { horizon: [], seed: 'job', party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
     Pursuit.follow(t.campaign, 't__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
@@ -74,7 +85,9 @@ describe('a job taken up', () => {
   it('is not a rumour told alone either, whatever its id: that is held, and offered to be followed', async () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
-    await t.play('Talk to Holgar', 'what is in the old halls');
+    await t.play('Talk to Holgar');
+    await t.perform('standing__old_halls_rumour');
+    expect(told(t)).not.toContainEqual(expect.stringMatching(/^An aim to take up/));
     expect(Undertakings.held(c).map(o => o.id)).toContain('standing__old_halls_bring');
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
@@ -82,6 +95,7 @@ describe('a job taken up', () => {
     const t = await start();
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
+    Pursuit.follow(t.campaign, 'standing__rats_job_aim'); t.look();
     const frame = Glanced.of(t.session).frame();
     const page = renderToStaticMarkup(createElement(CompanyGoals.View, { frame }));
     expect(page).toMatch(/aim-card followed">Clear the rats out of the corn-store/);

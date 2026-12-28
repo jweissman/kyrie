@@ -1,4 +1,4 @@
-import { Delta, ModuleWriter } from 'kyr-lang';
+import { Delta, EntityIndex, KyrObjectives, ModuleWriter, ObservationText } from 'kyr-lang';
 import { Bestiary } from '../ports/bestiary';
 import { Content } from '../content';
 import { BandNoun } from '../rules/band-noun';
@@ -52,6 +52,22 @@ export class DreamOpponents {
       const subjects = world.relates('tellsOfFoe') ? world.related('tellsOfFoe', fact).map(f => f.args[1]!) : [];
       for (const subject of [fact, ...subjects]) { this.report(c, found, subject); }
     }
+    for (const foe of this.named(c, known, party)) { this.report(c, found, foe); }
+  }
+  // Whoever the aims it holds and what it knows name by their words, and who would fight it: "Deal with the satyrs at
+  // the old watch" had them in no rehearsal, nor the wolf it had said it would kill (OR-12956). What a job turns on and
+  // does not name is not told of yet.
+  private static named(c: Campaign, known: ReadonlySet<string>, party: string): string[] {
+    const { world, module } = c, byId = EntityIndex.of(module.entities).byId;
+    const held = new Set(KyrObjectives.held(world).map(o => o.id));
+    const texts = [...(module.objectives ?? []).flatMap(o => held.has(o.id) ? [o.text] : []),
+      ...[...known].flatMap(f => byId.get(f)?.name ?? [])];
+    return [...new Set(texts.flatMap(x => ObservationText.names(x)))]
+      .filter(id => id !== party && !this.friend(world, id, party));
+  }
+  private static friend(world: Campaign['world'], id: string, party: string): boolean {
+    return (['peaceable', 'travelsWith', 'following'] as const).some(r => world.relates(r)
+      && world.test(ModuleWriter.call(r, id, ...r === 'peaceable' ? [] : [party])));
   }
   private static report(c: Campaign, found: Map<string, DreamOpponent>, subject: string) {
     const kind = Bestiary.resolve(subject);
@@ -73,7 +89,7 @@ export class DreamOpponents {
     const one = BandNoun.one(said), people = !!race && Content.playableRaces.includes(race);
     const kind = races.size > 1 ? undefined : people ? one && `the ${one}` : this.kind(Content.race(c.catalog, race!)?.name);
     const called = count === 1 ? said : kind;
-    found.set(id, { ...told, id, name, said, ...called ? { called } : {} });
+    found.set(id, { ...told, id, name: said, said, ...called ? { called } : {} });
   }
   // "the umber wolf", whatever article its author named the kind with.
   private static kind(name?: string): string | undefined {

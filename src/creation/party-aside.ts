@@ -8,6 +8,7 @@ import { FictionalTime } from '../time';
 import { Notebook } from '../frame/notebook';
 import type { Framed } from '../frame/rail-marks';
 import { SheetMenu } from '../frame/sheet-menu';
+import { SheetApart } from '../frame/sheet-apart';
 import { OpeningPages, type PageRow } from './opening-pages';
 
 // The party's aside (DR-382; the owner, 28 December: "it should reflect HUD-style information about your party, it
@@ -98,7 +99,8 @@ export class PartyAside {
     // aims" had opened the character's health and qualities (OR-11561).
     const seen = !shut && !screen.dark && !!who, held = Notebook.meaning(screen);
     const opens = seen && (notes || held) ? { opens: { id: 'aside:aim', label: notes ? 'View in journal' : 'See your aims',
-      tone: 'company', command: notes ? 'view:journal' : `view:company:${who.id}#${SheetMenu.aims}` } as const } : {};
+      tone: 'company', command: notes ? 'view:journal'
+        : `view:company:${who.id}#${SheetApart.page(SheetMenu.aims)}` } as const } : {};
     return aim ? { label: aim.parts ? `Your aim, ${aim.parts}` : 'Your aim', text: aim.text,
       ...'opens' in opens && aim.linked ? { linked: aim.linked } : {}, ...opens }
       : seen ? { label: 'Your aim', text: held ? 'None followed' : 'None yet', ...opens } : undefined;

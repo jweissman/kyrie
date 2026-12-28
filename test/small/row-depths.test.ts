@@ -70,6 +70,8 @@ describe('a row\'s intent', () => {
     const cases: [string, string][] = [
       ['Sibyl Bywater: why she was left behind', 'Sibyl: why she was left behind'],
       ['Ask Sibyl Bywater why she was left behind', 'Ask Sibyl why she was left behind'],
+      // The careful reader's P48 (OR-12957): "Ask whether she would come along", of a pilgrim nobody had named.
+      ['Ask Tolman whether she would come along', 'Ask Tolman to come along'],
       // Not where that is too long for the line, nor where nobody is meant by it.
       ['Gek: the coin on the cord round her neck', 'Ask about the coin on the cord'],
       ['Sibyl Bywater: what has happened in the town', 'Ask what has happened in the town']];

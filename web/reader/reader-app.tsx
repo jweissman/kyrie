@@ -52,6 +52,7 @@ import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { HeroPage } from '../../src/frame/hero-page';
+import { SheetApart } from '../../src/frame/sheet-apart';
 import { AsideStands } from './aside-stands';
 import { AsideView } from './aside-view';
 import { SheetRows } from './sheet-rows';
@@ -478,7 +479,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
         view: next.rehearsal ? 'company' : !going && !next.combat && ['map', 'company'].includes(this.state.view)
-          ? this.state.view : 'here', sheet: next.rehearsal ? 'rehearsal' : this.state.sheet, stage: '',
+          ? this.state.view : 'here', sheet: next.rehearsal ? SheetApart.gathered(this.state.sheet) : this.state.sheet, stage: '',
         outdoors, walking: undefined,
         // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
         exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
@@ -558,7 +559,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
       const page = app.menu.page, back = page?.back, last = page?.rehearsal && page.rows.at(-1);
-      if (last && RehearsalRows.move(last.command)) { app.choose(last); }
+      if (last && (RehearsalRows.move(last.command) || MenuModel.book(last.command)?.at)) { app.choose(last); }
       else if (back === undefined) { app.setState({ view: 'here', sheet: back, cursor: 0 }); }
       else { SheetRows.turn(app, back); }
     }

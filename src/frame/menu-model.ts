@@ -9,6 +9,7 @@ import { Words } from '../presentation/words';
 import { Doable } from '../presentation/doable';
 import { Hours } from './hours';
 import { Leaving } from '../presentation/leaving';
+import { SheetApart } from './sheet-apart';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
@@ -204,7 +205,7 @@ export class MenuModel {
     const id = /^advance:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
     const left = m?.development?.left ?? 1;
     return { id: c.id, label: this.does(screen, m, c, `take up ${left === 1 ? 'a development' : `${left} developments`}`),
-      tone: c.tone, command: `view:company:${id}#spend` };
+      tone: c.tone, command: `view:company:${id}#${SheetApart.page('spend')}` };
   }
   // By who does it, the player's own said as it is ("Take up a development": OR-10997).
   private static does(screen: Frame['screen'], m: Frame['screen']['party'][number] | undefined, c: Choice, what: string): string {

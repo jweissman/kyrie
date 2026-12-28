@@ -266,6 +266,10 @@ export class RowDepth {
     const m = /^(Ask|Tell) ((?:[A-Z][\w'’-]* )+)((?:about|how|why|what|whether|where|who|if|when) .+)$/.exec(t);
     const whose = m && this.meant(m[2]!.trim(), m[3]!), said = whose && `${m[1]} ${whose} ${m[3]}`;
     if (said && !this.wide(said)) { return said; }
+    // "Ask Tolman whether she would come along" as "Ask Tolman to come along", never as "Ask whether she would come
+    // along", asked of nobody (OR-12957).
+    const to = said?.replace(/ whether (?:he|she|they) would (?=[a-z])/, ' to ');
+    if (to && to !== said && !this.wide(to)) { return to; }
     const kept = /^Ask [A-Z][\w'’-]* about /.test(t) ? this.shed(t) : undefined;
     if (kept && !this.wide(kept) && / about /.test(kept) && !/^ (?:to|of|for) /.test(t.slice(kept.length))) {
       return kept;

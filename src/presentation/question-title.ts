@@ -21,6 +21,11 @@ export class QuestionTitle {
   private static unnamed(full: string, question: string): boolean {
     return full === question && this.matters.has(question.split(' ')[1] ?? '');
   }
+  // Whether a talk led for a question is titled by it: not where the question would not go into the room, and the row
+  // says only whom it talks to (OR-12958).
+  static asks(title: string, talk: string): boolean {
+    return title !== talk && title !== Words.upper(/^Talk to (.+)$/.exec(talk)?.[1] ?? talk);
+  }
   // full: the words the row would have; talk: the talk it is led within ("Talk to Eogan"); question: what is asked
   // ("Ask Eogan what is out in the country round", or "Ask what…" as it stands under the talk).
   static of(full: string, talk: string | undefined, question: string): string {

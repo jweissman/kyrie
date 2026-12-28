@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import type { MemberRow, Screen } from '../presentation/screen-types';
 import type { View } from './menu-model';
+import { SheetApart } from './sheet-apart';
 import { Heroes, type HeroShown } from '../presentation/hero-shown';
 
 // The display page of one of the company, opened by Your character (DR-377; the owner, 28 December: "a nice
@@ -24,7 +25,7 @@ export class HeroPage {
       ...next && next.id !== m.id ? [{ id: `hero:${next.id}`, label: `Turn to ${next.name}`, note: next.line,
         tone: 'company' as const, command: `view:hero:${next.id}` }] : [],
       ...screen.party.some(p => p.hp > 0) ? [{ id: 'hero:company',
-        label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#rehearsal` }] : [],
+        label: this.rehearse, tone: 'company' as const, command: `view:company:${m.id}#${SheetApart.page(SheetApart.rehearsal)}` }] : [],
       { id: this.back, label: 'Back', tone: 'company', command: 'view:here' }] };
   }
   // Where a level's development waits to be spent, said beside the row that opens the page it is spent on.
