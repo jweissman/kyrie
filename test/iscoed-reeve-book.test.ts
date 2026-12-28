@@ -38,7 +38,7 @@ const later = async (session: PlaySession) => {
   move(c.world.one('at', 'pans__ffion')!);
   expect(await act('talk_to(pans__ffion)')).toContain('‘Reeve Annis Talfryn had the book off Silas Mardle,’ says Ffion.'
     + ' ‘Three droves he counted four head short. Now Gwil Pryce has it, and my salt is in it too.’');
-  await act(row(/^Take your leave/));
+  await act('focus:place');
   // The innkeeper was not, and says what the waterfront was saying before it.
   move(inn);
   const before = await act(row(/what the waterfront is saying$/));
@@ -85,7 +85,9 @@ describe('the reeve, told how Mardle counts the droves', () => {
       .toEqual([false, false, true, false]);
     // Said once, it is not offered again.
     expect(offered(r.said()).map(o => o.label)).not.toContain('Tell the reeve how Mardle counts the droves');
-    await take(/^Take your leave/);
+    // (What follows from whose the book is now follows with the next thing done.)
+    await take(/^Leave it there/);
+    await take(/^Wait a while/);
     // The drove answers it: the book gone from Mardle's counter.
     expect(c.world.one('at', 'drove__book')).toBeUndefined();
     to('drove__customs');
