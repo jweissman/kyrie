@@ -85,43 +85,43 @@ export class Elements {
   static readonly diamonds: Record<string, Aspect[]> = { empty: [], one: ['knowledge'], several: ['danger', 'knowledge'],
     companion: ['companionship', 'knowledge'] };
   static readonly all: Specimen[] = [
-    { id: 'rows', kind: 'element', title: 'A menu row, in each state', variants: RowStates.all, height: 360,
+    { id: 'rows', kind: 'element', tier: 'atom', title: 'A menu row, in each state', variants: RowStates.all, height: 360,
       about: 'One indicator at the left in the tone of what it is (or the neutral line), its words neutral, a quiet line '
         + 'under them. Its states are the same in every row; its colour is its indicator\'s alone.',
       draw: { mono: r => Elements.four(r.frames.followed), spec: r => Elements.zxRows(r.frames.followed) },
       after: (page, v) => RowStates.set(page, v ?? 'rest') },
-    { id: 'four', kind: 'element', title: 'The four', height: 360,
+    { id: 'four', kind: 'element', tier: 'organism', title: 'The four', height: 360,
       about: 'At most four promoted acts, the engine\'s, and the place\'s other rows a page on: one menu, from one source.',
       draw: { mono: r => Elements.four(r.frames.scene), spec: r => Elements.zxRows(r.frames.scene) } },
-    { id: 'tones', kind: 'element', title: 'A row in each tone', height: 360,
+    { id: 'tones', kind: 'element', tier: 'atom', title: 'A row in each tone', height: 360,
       about: 'The Atlas\'s tones, one to a row, in their order: the first an act bears is its indicator\'s colour. All of '
         + 'them together to be told apart; a page of play has four rows at most.',
       draw: { mono: r => Elements.four(Elements.toned(r.frames.followed)),
         spec: r => Elements.zxRows(Elements.toned(r.frames.followed), 9) } },
-    { id: 'diamond', kind: 'element', title: 'The diamond', height: 220,
+    { id: 'diamond', kind: 'element', tier: 'organism', title: 'The diamond', height: 220,
       variants: [{ id: 'empty', title: 'Empty' }, { id: 'one', title: 'One tone' }, { id: 'several', title: 'Several' },
         { id: 'companion', title: 'With a companion' }],
       about: 'The folded lenses behind one faceted diamond: filled, still, with the colours of the opportunities they '
         + 'hold (one tone, or a restrained OKLab gradient), dim with none; a companion its icon, never a colour.',
       draw: { mono: (r, { variant }) => Elements.diamond(r, variant ?? 'empty'),
         spec: (r, { variant }) => Elements.zxDiamond(r, variant ?? 'empty') } },
-    { id: 'place-mark', kind: 'element', title: 'A place-mark', height: 90,
+    { id: 'place-mark', kind: 'element', tier: 'atom', title: 'A place-mark', height: 90,
       variants: [{ id: 'scene', title: 'At rest' }, { id: 'followed', title: 'Its aim followed' }],
       about: 'For a physical place alone: the action row\'s indicator turned on its side, before the place\'s name, with '
         + 'the Atlas colours of what the place holds; neutral where none. Never for a step, a phase or a page.',
       draw: { mono: (r, { variant }) => Elements.placeMark(variant === 'followed' ? r.frames.followed : r.frames.scene) },
       apart: { spec: 'The Spectrum names the place in its status line, with no mark.' } },
-    { id: 'stages', kind: 'element', title: 'The stages rail', height: 120,
+    { id: 'stages', kind: 'element', tier: 'organism', title: 'The stages rail', height: 120,
       about: 'The stages of a long act (the making of a life), apart from the menu: a dot a step, filled where done, '
         + 'largest where the act stands; a done stage reached back to by a press. Never the place-mark\'s dash.',
       draw: { mono: r => Elements.stages(r) },
       apart: { spec: 'The Spectrum says the step in its status line ("Step 3 of 5"), with no rail.' } },
-    { id: 'cards', kind: 'element', title: 'A creation card', height: 220,
+    { id: 'cards', kind: 'element', tier: 'organism', title: 'A creation card', height: 220,
       about: 'A choice of the making drawn as a card: its emblem, its name, its line; a press opens its page in the book, '
         + 'a hold takes it where the engine holds the choice. (No step presents cards today: drawn with the callings.)',
       draw: { mono: r => Elements.cards(r) },
       apart: { spec: 'The Spectrum takes every choice of the making as a row.' } },
-    { id: 'figures', kind: 'element', title: 'A calling\'s figure', height: 200,
+    { id: 'figures', kind: 'element', tier: 'atom', title: 'A calling\'s figure', height: 200,
       about: 'A calling\'s small figure as the engine names it, in the ink it is given, at icon scale: 32 and 64 pixels, '
         + 'never larger than its cell.',
       draw: { mono: r => Elements.figures(r) },

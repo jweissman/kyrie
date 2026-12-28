@@ -9,7 +9,18 @@ html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto
 :root .lookbook[data-theme="folio"] .folio-leaf.folio-leaf { overflow: visible; }
 .lookbook .folio-sheet { font: var(--type-body); }
 .lookbook .folio-sheet h2 { margin: 48px 0 12px; font: 300 28px/1.15 var(--do); color: var(--ink); }
-.lookbook .folio-sheet h3 { margin: 28px 0 8px; font: 500 17px/1.3 var(--do); color: var(--ink); }
+.lookbook .folio-sheet h3 { margin: 40px 0 10px; font: 300 24px/1.2 var(--do); color: var(--ink); }
+.lookbook .folio-sheet h4 { margin: 28px 0 8px; font: 500 17px/1.3 var(--do); color: var(--ink); }
+/* The ladder (DR-510): foundations, atoms, organisms, templates; each rung a rule, its number and a line. */
+.lookbook .lb-ladder { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font: var(--type-control);
+  letter-spacing: var(--track-control); text-transform: uppercase; }
+.lookbook .lb-tier { margin: 72px 0 8px; padding-top: 18px; border-top: 1px solid var(--edge-strong); }
+.lookbook .lb-tier h2 { margin: 0 0 6px; }
+.lookbook .lb-tier h2 small { font: var(--type-kicker); letter-spacing: var(--track-kicker); color: var(--grey);
+  vertical-align: middle; margin-right: 8px; }
+.lookbook .lb-flows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 12px; }
+.lookbook .lb-flows.lb-phones { grid-template-columns: repeat(3, minmax(0, 220px)); }
+.lookbook .lb-pair figure.lb-phones { max-width: 220px; }
 .lookbook .folio-sheet p, .lookbook .folio-sheet li { max-width: 78ch; }
 .lookbook .folio-sheet a { color: var(--ink); }
 .lookbook .folio-sheet code { font: 400 13.5px/1.4 ui-monospace, monospace; color: var(--grey); }
@@ -40,6 +51,8 @@ html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto
 .lookbook .lb-type dt { font: var(--type-note); color: var(--grey); }
 .lookbook .lb-type dd { margin: 2px 0 0; color: var(--ink); overflow-wrap: anywhere; }
 @media (max-width: 760px) {
+  .lookbook .lb-flows, .lookbook .lb-flows.lb-phones { grid-template-columns: minmax(0, 1fr); }
+  .lookbook .lb-flows.lb-phones .lb-screen { max-width: 260px; }
   .lookbook .lb-pair, .lookbook .lb-pair.lb-phones { grid-template-columns: minmax(0, 1fr); }
   .lookbook .lb-pair.lb-phones .lb-screen { max-width: 260px; }
 }
@@ -148,6 +161,14 @@ html[data-specimen] .lookbook-instrument .lookbook-stage .sky-window { position:
 .colours .lb-written li { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); font-size: 13px; }
 .colours .lb-written i { width: 22px; height: 22px; border-radius: 2px; outline: 1px solid var(--edge-strong); }
 @media (max-width: 899px) { .colours .lb-worn { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- The one template, measured (DR-510; TemplateSheet): every page's menu outlined and its first row filled, one over
+   another, in a tool's neutral ink: where pages agree the box is bright. ---- */
+.template .lb-overlay { display: block; width: 100%; height: auto; margin: 14px 0 18px; background: var(--ground);
+  outline: 1px solid var(--edge-strong); }
+.template .lb-overlay .lb-slot { fill: none; stroke: rgba(236, 230, 217, .5); stroke-width: 1.5;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 5 4; }
+.template .lb-overlay .lb-row { fill: rgba(236, 230, 217, .14); }
 
 /* ---- The sides exchanged, a trial (OR-11337, DR-425): the resting scene's menu at the left and a fight's at the right,
    on a desk's screen. Here alone: a specimen's page asks for it (specimen-main.tsx), and the game never reads this

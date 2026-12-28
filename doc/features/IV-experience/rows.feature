@@ -588,11 +588,59 @@ Feature: Rows, lenses and the frame
       PageFrame.View (the Spectrum's screen its dress of it), the census falling to none | lookbook-1129, 29 November
     Status: open (29 Nov): the census's count only falls (test/lookbook); each page moved through the frame is
       one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
-      December, its page deleted (OR-9300)
+      December, its page deleted (OR-9300); held at fourteen again the same day, the three instruments the Spectrum
+      does not draw counted (DR-509). The lookbook's template sheet (lookbook/template.html, DR-510) says of each
+      page whether the one frame made it: the resting scene, the held page and the character's are the three that
+      are their own
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
       then the Book and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
       regions), not a frame of its own
     When: M22-beta, Instruments
+
+  @OR-13296 @P2 @requirement
+  Scenario: The frame places the menu, and no page a formula of its own
+    Wanted: The frame owns the menu column by its tokens (OR-305: --menu-x, --menu-rows, --menu-edge), and each page
+      places its rows by them in a rule of its own: eight sheets read them on twenty-three lines (a padding in the
+      talk, a grid's columns in Options, an offset in the Book, the fight's eight). Measured on 28 December
+      (lookbook/template.html): at a desk the rows' column is 643 px across and 481 wide on a place at rest, a
+      conversation, the making and the held page; Options stands 1 px off it, a fight 515 px to its left, the
+      character's page 189 px to its right and 161 narrower; on a phone every page but the title has one column
+      | the owner, 28 December: "the outer frames should be owned, and everything passed inside should be uniform"
+      (asks/2026-12-28-one-template-and-the-embers.md, DR-510)
+    Status: open (28 Dec): acceptance: one rule of the frame's places the menu slot, and the header and the
+      narrative with it, in an arrangement the page names (the column at the right; at the left, a fight's; under
+      the page's own body, a phone's); the template sheet reads "the same column" or a named arrangement on every
+      page; no sheet but frame.css reads --menu-x, --menu-rows or --menu-edge
+    How: the slots given boxes of their own in the frame's grid (they lay nothing out today: display: contents), a
+      page at a time behind the contact sheet, the conversation first (it is the frame's already and the measure
+      the others are held to), then the resting scene with OR-2540, then the fight
+    When: M22-beta, Game
+
+  @OR-13297 @P2 @requirement
+  Scenario: One button beside the one row
+    Wanted: The one row is written once and drawn at some sixty places (ChoiceRow). What is pressed and is no row has
+      no one component: 46 buttons are written out in 29 files of the page, in 27 classes (a rail's mark five times,
+      a quiet word, a way back, a card, a portrait, ten with no class at all), each with its own type, label and
+      press | the owner, 28 December: "exactly one page-level template, as well as menu-action item component and
+      button" (asks/2026-12-28-one-template-and-the-embers.md, DR-510)
+    Status: open (28 Dec): acceptance: one atom draws every pressable that is no row, in three forms and no more (a
+      mark, a word, a way on), each a specimen of the lookbook's atoms in every state; the count of buttons written
+      out (test/small/buttons-written.test.ts, 46) at the atom's own and the row's
+    How: the atom from the rail's mark and the quiet word as they are drawn today, pixel for pixel; a file at a
+      time, the count lowered with each
+    When: M22-beta, Game
+
+  @OR-13298 @P2
+  Scenario: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
+    Sources: OR-13298 (the owner, 28 December: "Ideally our design system itself builds up this way, from foundations
+      to atoms all the way to fully built-out templates"; DR-510, asks/2026-12-28-one-template-and-the-embers.md)
+    Status: closed (28 Dec): the lookbook's page in four rungs (foundations, atoms, organisms with the instruments,
+      templates), every element on one; the three main flows outlined side by side; lookbook/template.html draws
+      every frame out of sight at 1280 and 390 and reads where it puts the frame's slots, each page's menu one over
+      another and its column against the resting scene's in a table
 
   Scenario: a company of 1 against 1, at every size
     Spec: test/fight-fit-browser.test.ts

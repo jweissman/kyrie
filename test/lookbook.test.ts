@@ -87,6 +87,23 @@ describe('the lookbook', () => {
       for (const v of s.variants ?? []) { expect(drawn(s.id, v.id)).toContain('class="lookbook-readout"'); }
     }
   });
+  // The ladder and the template (OR-13298, DR-510; the owner, 28 December: "from foundations to atoms all the way to
+  // fully built-out templates", "exactly one page-level template"): the lookbook is read in that order, every element
+  // on a rung; the three main flows are outlined side by side; and a page of its own measures where every frame puts
+  // its menu, from the pages as they are drawn.
+  it('is read as a ladder from the foundations to the templates, the one template measured on a page of its own', () => {
+    const page = LookbookSite.page(LookbookSite.facts());
+    const rungs = ['id="foundations"', 'id="palette"', 'id="type"', 'id="atoms"', 'id="organisms"', 'id="instruments"',
+      'id="templates"', 'id="frame"', 'id="frames"', 'id="divergences"'].map(mark => page.indexOf(mark));
+    expect(rungs.every(at => at > 0)).toBe(true);
+    expect(rungs).toEqual([...rungs].sort((a, b) => a - b));
+    expect(Specimens.all.filter(s => s.kind === 'element' && !s.tier).map(s => s.id)).toEqual([]);
+    for (const [id, variant] of [['scene', undefined], ['talk', 'told'], ['fight', undefined]] as const) {
+      expect(page).toContain(`src="${Specimens.href(Specimens.find(id)!, 'mono', variant, true)}"`);
+    }
+    expect(page).toContain('href="lookbook/template.html"');
+    expect(LookbookSite.template()).toContain('<div id="template"');
+  });
   // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
   // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.
   it('shows the resting scene and a fight with their sides exchanged, and the game has no switch for it', () => {
