@@ -1,0 +1,20 @@
+{
+  "about": "Words kept back (DR-227: 'a denylist of fixations and reserved words used at most once per adventure'; DR-525). unlovely: words that are foul in the mouth whatever they mean, at most once in an adventure, where one is the right word. worn: the corpus's own fixations, each found by counting (28 December 2026: said tens to hundreds of times oftener than in twelve books of good prose, and in a third of the adventures or more), at most `most` times in an adventure. A word is counted with its plural and its -ed. Held by scripts/sound/reserved-words.ts and test/small/sound; the owner's list to add to and strike from.",
+  "unlovely": {
+    "most": 1,
+    "words": ["moist", "moisten", "slurry", "sludge", "slime", "slimy", "ooze", "pus", "phlegm", "mucus", "snot", "spittle", "drool", "dribble", "gobbet", "glob", "blob", "clot", "curdle", "congeal", "fester", "putrid", "fetid", "rancid", "squelch", "slurp", "belch", "gristle", "scab", "pustule", "maggot", "vomit", "bile", "viscous", "flaccid", "bulbous", "turgid", "clammy", "soggy", "crotch", "groin", "armpit", "secrete", "smear", "greasy", "scum", "muck"]
+  },
+  "worn": [
+    { "word": "ledger", "most": 3, "why": "536 times in 29 of 72 adventures: the world's one prop of record" },
+    { "word": "tally", "most": 3, "why": "231 times in 29 parts" },
+    { "word": "chalk", "most": 3, "why": "525 times with chalked, in 47 parts: every mark in the world is chalked" },
+    { "word": "slate", "most": 3, "why": "314 times in 58 parts" },
+    { "word": "clerk", "most": 4, "why": "709 times in 40 parts" },
+    { "word": "wax", "most": 3, "why": "296 times in 35 parts" },
+    { "word": "seal", "most": 3, "why": "321 times in 35 parts" },
+    { "word": "brass", "most": 3, "why": "544 times in 48 parts" },
+    { "word": "bronze", "most": 3, "why": "488 times in 38 parts" },
+    { "word": "wet", "most": 4, "why": "828 times in 71 of 80 parts: the corpus's one weather" },
+    { "word": "damp", "most": 2, "why": "135 times in 33 parts, beside wet" }
+  ]
+}

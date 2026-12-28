@@ -3131,6 +3131,7 @@
     "test/small/spent-try.test.ts": 4142,
     "data/adventures/lotforty/specs": 15100,
     "test/small/read-when-idle.test.ts": 1200,
-    "test/small/talk-not-its-leave.test.ts": 2040
+    "test/small/talk-not-its-leave.test.ts": 2040,
+    "test/small/sound.test.ts": 1768
   }
 }
