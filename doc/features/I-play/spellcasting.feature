@@ -4,6 +4,10 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A warrior reads a fifth-level caster’s Fireball scroll and every target saves against 14
+    Spec: test/fight-carried.test.ts
+    Test: uses the scroll’s caster level and save difficulty and spends the scroll
+
   Scenario: A return to Mind Fog preserves the original resistance check
     Spec: test/spell-areas.test.ts
     Test: remembers resistance across departures and returns until a new fog is cast

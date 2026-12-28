@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { adept, foe, trial } from './support/spell-trial';
+import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
 import table from '../data/catalog/implements.json';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
@@ -59,10 +62,11 @@ describe('what the company carries, in a fight', () => {
 // A scroll or a wand casts its spell, as its caster would and at no cost (Orsino's cast effect from an item, which
 // Kyr had held as gear it could not use): a scroll of fireball read at the foes burns them, and is spent.
 describe('a thing that casts a spell', () => {
-  it('casts it in a fight, at no cost, and is spent', () => {
+  it('uses the scroll’s caster level and save difficulty and spends the scroll', () => {
     expect(ItemCatalog.canon.get('scroll_of_fireball').use).toBe('Cast fireball on enemy.');
     expect(ItemCatalog.canon.use('wand_of_magic_missile')!.effects).toEqual([{ kind: 'cast', ability: 'magic_missile',
       target: 'enemy' }]);
+    expect(ItemCatalog.canon.use('scroll_of_fireball')!.effects[0]).toMatchObject({ castingLevel: 5 });
     const content = new Content('scroll');
     const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
     hero.state.inventory = [{ id: 'scroll', definition: 'scroll_of_fireball' }];
@@ -73,8 +77,38 @@ describe('a thing that casts a spell', () => {
     Carried.toHero(battle);
     expect(battle.legalCommands()).toContainEqual({ actor: 'hero', ability: 'item-scroll_of_fireball', target: 'foe' });
     const read = battle.step({ actor: 'hero', ability: 'item-scroll_of_fireball', target: 'foe' });
+    expect(read).toContainEqual(expect.objectContaining({ type: 'save', target: 'foe', kind: 'reflex', difficulty: 14 }));
     expect(read.some(e => e.type === 'damage' && e.target === 'foe' && e.damageType === 'fire')).toBe(true);
     expect(store.get('hero').state.inventory).toEqual([]);
+  });
+  it('spends one charge to cast Lightning Bolt at the wand’s level and difficulty', () => {
+    const definition = 'wand_of_lightning', content = new Content('lightning');
+    expect(ItemCatalog.canon.use(definition)!.effects[0]).toMatchObject({ castingLevel: 5 });
+    const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
+    hero.state.inventory = [{ id: 'wand', definition }];
+    const enemy = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'goblin', classId: 'thief' });
+    const store = new CreatureStore(ItemCatalog.canon, [hero, enemy]);
+    const battle = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+      { creatureId: 'foe', team: 'goblins' }], { seed: 'scroll' });
+    Carried.toHero(battle);
+    const events = battle.step({ actor: 'hero', ability: 'item-wand_of_lightning', target: 'foe' });
+    expect(events).toContainEqual(expect.objectContaining({ type: 'save', target: 'foe', kind: 'reflex', difficulty: 14 }));
+    battle.close();
+    expect(store.get('hero').state.inventory).toEqual([{ id: 'wand', definition, charges: 9 }]);
+  });
+  it('keeps the scroll independent of the reader and leaves the prepared spell alone', () => {
+    const scroll = ItemCatalog.canon.use('scroll_of_fireball')!;
+    for (const level of [1, 17]) {
+      const mage = adept([scroll.id], level);
+      const { context } = trial(mage, [foe()]);
+      context.source = { kind: 'item', id: 'scroll' };
+      AbilityUse.perform(scroll, 'foe', new Expressions('reader'), context);
+      expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([14]);
+      expect(mage.slots![2]).toBe(2);
+    }
+    const { context, cast } = trial(adept(['fireball']), [foe()]);
+    cast('fireball', 'foe');
+    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([27]);
   });
   it('lets a warrior cast each worked wand on its intended side and spends one charge', () => {
     for (const [spell, wand] of Object.entries(table.wands)) {
