@@ -18,7 +18,7 @@ import { SerialPage } from './serial-page';
 // through (the stars; the callings' emblems), and a heading (the game's own name).
 // There is no placement hint: every page's rows stand in the frame's one column (the call on OR-382).
 export type Backdrop = 'embers' | 'curtain' | 'dark' | 'country';
-// How a page's embers move, where it has them (DR-512, OR-535): unsaid, the fire's (heat rising and cooling, the
+// How a page's embers move, where it has them (DR-525, OR-535): unsaid, the fire's (heat rising and cooling, the
 // title's); stars, the fire let go: the sparks thrown out and come to rest as a still sky (New Game's page and the
 // making's, so that the sky the sign is asked under is the title's own sparks). A client draws it if it has embers.
 export type Sparks = 'stars';

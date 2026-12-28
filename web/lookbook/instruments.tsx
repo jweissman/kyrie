@@ -22,7 +22,7 @@ interface SkySet extends Variant { whole: boolean; inset?: true; signs: (all: Si
 interface NightSet extends Variant { phase?: number; reads: boolean }
 
 // The instruments (the owner, 28 December: "If we could see the sky instrument in isolation, or the circular carousel
-// wheels and test them with different objects/entities/glyph sets"; DR-509): each of the page's instruments alone and
+// wheels and test them with different objects/entities/glyph sets"; DR-522): each of the page's instruments alone and
 // answering the hand, by the game's own component and its own wiring (the attention's one machine, a press read and
 // a second press taken, the wheel's facing), with nothing of the page about it. An element is drawn once, in a state;
 // an instrument is live: what it holds (attended, facing, drawn up, taken) is kept here in place of the page, and said

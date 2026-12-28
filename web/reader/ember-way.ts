@@ -8,7 +8,7 @@ export type FigureStar = readonly number[];
 export type Station = readonly [number, number, number, number?];
 
 // The embers in another motion than the fire's (the owner, 28 December: "they could scatter and become stars, or fall
-// to become rain/meteors"; DR-511, DR-512, and OR-535 before them: the cooled sparks settling into the sky). Each is
+// to become rain/meteors"; DR-524, DR-525, and OR-535 before them: the cooled sparks settling into the sky). Each is
 // the same field, the same sparks and the same light (EmberField, EmberLoop): only what moves a spark differs, so a
 // spark is never put somewhere while it is seen, and the passage from the fire into a motion is the motion itself.
 // The stars are the game's: the engine hints them on New Game's page and the making's (PageHints.sparks), and the

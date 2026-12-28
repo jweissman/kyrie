@@ -115,7 +115,7 @@ describe('the design system, held by the stylesheets', () => {
       .flatMap(d => d.value.replace(/url\([^)]*\)/g, '').match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/gi) ?? []);
     expect(written.length).toBeLessThanOrEqual(COLOURS_WRITTEN);
   });
-  // Shape, the dark about a word, and the keys' ring, each a short scale of the foundations' (DR-514; the census had
+  // Shape, the dark about a word, and the keys' ring, each a short scale of the foundations' (DR-527; the census had
   // found twenty corners, twenty text shadows and eight rings). A corner is square, round, inherited or a step of the
   // scale; a shadow under a word is none, a halo, or one of the few kept by name below; a ring is the one ring.
   it('writes no corner of its own: every radius is square, round or a step of the scale', () => {
@@ -149,7 +149,7 @@ describe('the design system, held by the stylesheets', () => {
     const bare = new Set(declared.flatMap(d => [...d.value.matchAll(/var\((--[\w-]+)\s*\)/g)].map(m => m[1]!)));
     expect([...bare].filter(n => !defined.has(n) && !scripted.has(n))).toEqual(['--folio-table']);
   });
-  // The foundations name nothing that is used nowhere (OR-13288): a token no sheet reads and no script names is a
+  // The foundations name nothing that is used nowhere (OR-13307): a token no sheet reads and no script names is a
   // promise the page does not keep, and the next page to need its role writes the value out again. Twenty were idle
   // on 28 December and were taken out; none is added.
   it('names no token in the foundations that nothing reads', () => {
@@ -159,7 +159,7 @@ describe('the design system, held by the stylesheets', () => {
       .map(d => d.name))].filter(n => !read.has(n));
     expect(idle).toEqual([]);
   });
-  // One home (OR-13288): a token of the whole page is set in the foundations, and what a size asks of it in the scale;
+  // One home (OR-13307): a token of the whole page is set in the foundations, and what a size asks of it in the scale;
   // no other sheet sets one on the root, and the type's roles are one list under one prefix (--type-*).
   it('sets the page’s tokens in the foundations alone, the type’s roles under one prefix', () => {
     const rooted = rules.filter(r => /^(:root|html)$/.test(r.selector) && /(^|;)\s*--[\w-]+\s*:/.test(r.body));

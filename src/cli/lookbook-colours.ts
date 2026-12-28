@@ -67,7 +67,7 @@ export class LookbookColours {
   }
   // The tokens of the foundations in the sheet's order, those under one comment together, said by its words.
   static groups(css: string, uses: Map<string, Use[]>): TokenGroup[] {
-    // Each of its blocks of tokens (the first, and those brought home to it: OR-13288), one after another.
+    // Each of its blocks of tokens (the first, and those brought home to it: OR-13307), one after another.
     const root = [...css.matchAll(/\n:root \{\n([^]*?)\n\}/g)].map(m => m[1]!).join('\n'), out: TokenGroup[] = [];
     const known = new Set<string>();
     for (const [, said, name, value] of root.matchAll(/\/\*([^]*?)\*\/|(--[\w-]+):\s*([^;]+);/g)) {

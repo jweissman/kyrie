@@ -25,7 +25,7 @@ export class Specimens {
   }
   // The same on the painted page with its menu on the other side (the sides' trial).
   static exchanged(s: Specimen): string { return `${Specimens.href(s, 'mono')}/-/-/exchanged`; }
-  // The same on the painted page with its embers given a motion of the lookbook's (the embers' trial, DR-511).
+  // The same on the painted page with its embers given a motion of the lookbook's (the embers' trial, DR-524).
   static moved(s: Specimen, motion: WayId): string { return `${Specimens.href(s, 'mono')}/-/-/-/${motion}`; }
   static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string;
     exchanged?: true; motion?: WayId } {

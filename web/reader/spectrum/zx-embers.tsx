@@ -48,7 +48,7 @@ export class ZxEmbers {
     }
     return sparks;
   }
-  // The fire let go (PageHints.sparks 'stars', DR-512): from the tick it was (since), no spark goes out or is born
+  // The fire let go (PageHints.sparks 'stars', DR-525): from the tick it was (since), no spark goes out or is born
   // anew. Each one in the air rises on, a cell a tick, to a row of its own and stays there, a star: one block, cooled
   // to white once and never back, its BRIGHT its own still. One waiting below comes up in its turn and does the same.
   // More stand high than low. A spark already above its row stays where it is.

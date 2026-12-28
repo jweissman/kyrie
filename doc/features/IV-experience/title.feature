@@ -9,27 +9,27 @@ Feature: The title and Play
     In: Interface › The embers varied
     Test: sends a few sparks up together now and then, from one place, coming up out of the dark
 
-  @OR-13299 @P2
+  @OR-13318 @P2
   Scenario: puts no spark anywhere while it is seen, and brings no light at once
     Spec: test/small/ember-trials.test.ts
     In: the embers, tried in other motions
     Test: puts no spark anywhere while it is seen, and brings no light at once
-    Sources: OR-13299 (the owner, 28 December: "It would be interesting to explore some motion design with the
-      particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-511,
+    Sources: OR-13318 (the owner, 28 December: "It would be interesting to explore some motion design with the
+      particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-524,
       asks/2026-12-28-one-template-and-the-embers.md)
     Status: closed (28 Dec): the lookbook's fourth instrument (web/lookbook/embers-instrument.tsx): the game's one
       field of sparks alone on the flat dark, the fire's motion and five trials of the lookbook's (EmberTrial: stars,
       a sign's own stars, a sky turning, rain, stars and a meteor), each begun from the fire after a beat and given
       back at a press; the title's page with its embers in each (`lookbook/specimen.html#title/mono/-/-/-/-/stars`).
       The field has a seam for a motion (EmberField.motion); the stars were given to the game the same day
-      (OR-13303, DR-512), the motions moved beside the field (EmberWay)
+      (OR-13322, DR-525), the motions moved beside the field (EmberWay)
 
-  @OR-13303 @P2
+  @OR-13322 @P2
   Scenario: is the same every time, and the game is given the stars alone, by the engine's hint
     Spec: test/small/ember-trials.test.ts
     In: the embers, tried in other motions
     Test: is the same every time, and the game is given the stars alone, by the engine's hint
-    Sources: OR-13303 (the owner, 28 December: "Build star passage"; DR-512,
+    Sources: OR-13322 (the owner, 28 December: "Build star passage"; DR-525,
       asks/2026-12-28-the-star-passage.md)
     Status: closed (28 Dec): New Game lets the title's fire go into a sky. The engine says so (PageHints.sparks,
       unsaid on the title, stars on New Game's page and the making's curtain), the frame passes it to the embers it

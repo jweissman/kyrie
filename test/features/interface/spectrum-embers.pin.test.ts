@@ -42,7 +42,7 @@ describe('Interface › The Spectrum\'s embers', () => {
     const html = drawn(title);
     for (const over of ['zx-box', 'zx-console']) { expect(html.indexOf('zx-embers')).toBeLessThan(html.indexOf(over)); }
   });
-  // The fire let go (DR-512, OR-535): the engine hints the sparks as stars on New Game's page, and the Spectrum draws
+  // The fire let go (DR-525, OR-535): the engine hints the sparks as stars on New Game's page, and the Spectrum draws
   // the same passage as the machine would: from the tick it is told, each spark rises on to a row of its own and stays.
   it('lets the fire go into stars where the engine says so: each spark risen to a row of its own, and still', () => {
     const begin = ZxPages.begin(app('begin'));

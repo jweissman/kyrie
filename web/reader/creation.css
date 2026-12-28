@@ -73,7 +73,7 @@
 /* Its ground the night's one flat dark: no glow of sky behind the instrument (OR-2516). */
 .observatory { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #07080c; }
 /* Over the making's curtain the ground is the curtain's own dark, so that its sparks, stars by then, stand under the
-   instrument's sky and its figures, and the sign it rests on is made of them (SkySparks, DR-512). The phone's window
+   instrument's sky and its figures, and the sign it rests on is made of them (SkySparks, DR-525). The phone's window
    keeps its ground: the rows pass under it. */
 .page-frame:has(.curtain) .observatory:not(.inset) { background: transparent; }
 .obs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

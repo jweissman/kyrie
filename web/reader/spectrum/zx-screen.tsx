@@ -153,7 +153,7 @@ export class ZxScreen {
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
           ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
-      {/* The making's curtain has them too once they are stars (DR-512): the sky the fire was let go into. */}
+      {/* The making's curtain has them too once they are stars (DR-525): the sky the fire was let go into. */}
       {(parts.backdrop === 'embers' || (parts.backdrop === 'curtain' && parts.sparks === 'stars'))
         && <ZxEmbers.View grid={grid} low={!!parts.named} stars={parts.sparks === 'stars'} />}
       {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}

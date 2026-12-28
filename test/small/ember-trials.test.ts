@@ -8,12 +8,12 @@ import { OpeningPages } from '../../src/creation/opening-pages';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import sky from '../../data/imbar/sky.json';
 
-// The embers in other motions than the fire's, tried in the lookbook (OR-13299, DR-511; the owner, 28 December: "they
+// The embers in other motions than the fire's, tried in the lookbook (OR-13318, DR-524; the owner, 28 December: "they
 // could scatter and become stars, or fall to become rain/meteors"). Each is the game's one field with another thing
 // moving its sparks (EmberWay), stepped here by a clock of its own, a frame at a time. What is held: the passage
 // is the motion itself (no spark is put anywhere while it is seen, and no light is there at once: nothing flashes);
 // each motion comes to what it says; the sparks go back to the fire; and the game is given the stars alone, by the
-// engine's hint (DR-512), with the sign its sky rests on made of the sparks nearest it.
+// engine's hint (DR-525), with the sign its sky rests on made of the sparks nearest it.
 const root = join(import.meta.dir, '../..'), bear = sky.signs[0]!.stars;
 const frame = 1 / 60;
 const lit = (id?: WayId) => {
@@ -169,7 +169,7 @@ describe('the embers, tried in other motions', () => {
     expect(JSON.stringify(plain.embers)).toBe(JSON.stringify(beside.embers));
   });
 });
-// The sign the sky rests on, made of the sparks (SkySparks, DR-512): the page calls them, and lets them back.
+// The sign the sky rests on, made of the sparks (SkySparks, DR-525): the page calls them, and lets them back.
 describe('the embers, called to a sign', () => {
   it('calls the nearest sparks to places of the page\'s own, gently, and lets them back to the sky', () => {
     const { field, trial } = lit('stars');

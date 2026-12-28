@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-// The foundations' short scales, each drawn from the page's own tokens (foundations.css; DR-514): the corners, the
+// The foundations' short scales, each drawn from the page's own tokens (foundations.css; DR-527): the corners, the
 // ink's ladder and the shade's, the dark about a word over a painting, the keys' ring, and the two times. Nothing
 // here is a value of the lookbook's: every swatch reads its token, so a scale changed in the sheet is seen here.
 export class Scales {

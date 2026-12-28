@@ -35,7 +35,7 @@ Verbatim, the owner's, while the lookbook's instruments and the tokens' one home
 
 ## What it became
 
-DR-510 and DR-511. Rows: OR-13298 (the ladder and the template measured, met), OR-13296 (the frame places the menu),
-OR-13297 (one button), OR-13299 (the embers in other motions, met), OR-13300 (the deleted glance page's rules);
+DR-523 and DR-524. Rows: OR-13317 (the ladder and the template measured, met), OR-13315 (the frame places the menu),
+OR-13316 (one button), OR-13318 (the embers in other motions, met), OR-13319 (the deleted glance page's rules);
 OR-2540 (two pages fewer outside the frame: the fight told by its end moved, the dead glance page deleted) and
 OR-535 noted.

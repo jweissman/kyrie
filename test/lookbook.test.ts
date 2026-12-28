@@ -58,7 +58,7 @@ describe('the lookbook', () => {
     // Each specimen drawn by at least one client.
     expect(Specimens.all.filter(s => !s.draw.mono && !s.draw.spec).map(s => s.id)).toEqual([]);
   });
-  // The instruments (OR-13293, DR-509; the owner, 28 December: "the sky instrument in isolation, or the circular
+  // The instruments (OR-13312, DR-522; the owner, 28 December: "the sky instrument in isolation, or the circular
   // carousel wheels ... with different objects/entities/glyph sets"): each alone, by the game's own component, with
   // every set it may be tried with. The wheel draws a card by its painting, else its figure, else its glyph; the sky
   // as many signs as the set has, whole, in a window or one at a time; the opened sky the moon at the age it is given.
@@ -94,7 +94,7 @@ describe('the lookbook', () => {
       for (const v of s.variants ?? []) { expect(drawn(s.id, v.id)).toContain('class="lookbook-readout"'); }
     }
   });
-  // The embers alone and live, in the motions they may be tried in (OR-13299, DR-511; the owner, 28 December: "they
+  // The embers alone and live, in the motions they may be tried in (OR-13318, DR-524; the owner, 28 December: "they
   // could scatter and become stars, or fall to become rain/meteors"): creation's own backdrop and nothing over it, a
   // set for the fire's and one for each trial; the Spectrum's own embers in its dress; and the title's page with its
   // embers given a motion, reached from the lookbook alone. What each motion does is held headlessly
@@ -119,7 +119,7 @@ describe('the lookbook', () => {
     expect(Specimens.read('#title/mono/-/-/-/-/lightning').motion).toBeUndefined();
     expect(read('web/lookbook/lookbook.css')).toContain('html[data-embers] .title-page[data-mode="title"] .motes');
   });
-  // The ladder and the template (OR-13298, DR-510; the owner, 28 December: "from foundations to atoms all the way to
+  // The ladder and the template (OR-13317, DR-523; the owner, 28 December: "from foundations to atoms all the way to
   // fully built-out templates", "exactly one page-level template"): the lookbook is read in that order, every element
   // on a rung; the three main flows are outlined side by side; and a page of its own measures where every frame puts
   // its menu, from the pages as they are drawn.
@@ -138,7 +138,7 @@ describe('the lookbook', () => {
   });
   // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
   // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.
-  // The foundations' short scales (DR-514: corners, ink, shade, the dark about a word, the keys' ring, time), drawn on
+  // The foundations' short scales (DR-527: corners, ink, shade, the dark about a word, the keys' ring, time), drawn on
   // the ladder's first rung from the page's own tokens: each one named there is defined in foundations.css.
   it('draws the foundations\' scales from the page\'s own tokens, each defined in the foundations', () => {
     const sheet = read('web/reader/foundations.css'), drawn = renderToStaticMarkup(createElement(Scales.View));

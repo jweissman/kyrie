@@ -92,7 +92,7 @@ html, body { overflow: hidden; }
   color: var(--ivory); text-align: center; white-space: nowrap; }
 .title-menu.simple ul { gap: 0; justify-items: center; }
 /* The embers on the title keep to its foot, clear of the name and the ways in. New Game lets them go as stars over
-   the whole page (DR-512): the same veil drawn up off them, slowly, and let down again on the way back, so that no
+   the whole page (DR-525): the same veil drawn up off them, slowly, and let down again on the way back, so that no
    spark is there or gone at once (stretched twelvefold from the foot, only its clear end is over the page). */
 .title-page .motes { mask-image: linear-gradient(180deg, transparent 52%, #000 92%); mask-repeat: no-repeat;
   mask-position: 0 100%; mask-size: 100% 1200%; transition: mask-size 1800ms var(--ease); }

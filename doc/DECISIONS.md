@@ -3193,7 +3193,7 @@ Source: asks/2026-12-28-the-loop-is-the-goal.md. Adds to: DR-032, DR-136, DR-267
 Capability: II-world/expedition-economy.feature. Rows: OR-13280, OR-13281, OR-13282, OR-13283, OR-13284, OR-13285,
 OR-13286, OR-13287, OR-9867.
 
-### DR-509 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
+### DR-522 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
 
 The owner: "perhaps the lookbook may be an underappreciated design tool here. If it's somewhere we can house MWEs for
 major components it seems very interesting? If we could see the sky instrument in isolation, or the circular carousel
@@ -3202,7 +3202,7 @@ granular interaction design thinking".
 
 - **An instrument is a third kind of specimen,** after the frame and the element: one of the page's instruments alone,
   answering the hand as it does in play, by the game's own component and wiring and no drawing of the lookbook's
-  (OR-13293). The wheel, the sky of the making and the sky opened in play are the first three.
+  (OR-13312). The wheel, the sky of the making and the sky opened in play are the first three.
 - **Each is tried with several sets,** every set a step's own cards from the lookbook's rows, and at any size its
   window is given. A component that draws only one set's picture is widened in the game, never copied: the wheel now
   draws a card by its painting, else its figure, else its glyph.
@@ -3211,13 +3211,13 @@ granular interaction design thinking".
 - **The census counts them.** The Spectrum draws none of the three, which the frame census had not seen: it is held at
   14, from 11. Nothing new diverges; three that did are now counted.
 
-Trade-off: the opened sky's reading is a stand-in of the lookbook's until its fragment has a night (OR-13294), and an
-instrument's timings are still read from the source, not set in the page (OR-13295).
+Trade-off: the opened sky's reading is a stand-in of the lookbook's until its fragment has a night (OR-13313), and an
+instrument's timings are still read from the source, not set in the page (OR-13314).
 
 Source: asks/2026-12-28-lookbook-instruments.md. Adds to: DR-240, DR-399. Capability: IV-experience/paintings.feature.
-Rows: OR-13293, OR-13294, OR-13295, OR-13288.
+Rows: OR-13312, OR-13313, OR-13314, OR-13307.
 
-### DR-510 · One template: the frame owns the page, and the design system is read as a ladder · 2026-12-28 · active
+### DR-523 · One template: the frame owns the page, and the design system is read as a ladder · 2026-12-28 · active
 
 The owner: "I would love to see 'exactly one' page-level template, as well as menu-action item component and button,
 and see everything else reuse it or provide content for it ... especially the main flows (combat/conversation/resting
@@ -3231,14 +3231,14 @@ the left, the character's page a narrower one, Options a pixel off; on a phone e
 column. So the pages are one template already in what a player sees, and not in how it is made: the frame's slots lay
 nothing out, and eight sheets each place their rows by the frame's tokens in a rule of their own.
 
-- **The frame owns the layout,** and a page names an arrangement and fills the slots (OR-13296). A fight's menu at
+- **The frame owns the layout,** and a page names an arrangement and fills the slots (OR-13315). A fight's menu at
   the left is an arrangement of the one frame, never a page's own grid. This adds to DR-026 (every screen an engine
   page) and to OR-305 (the frame owns the menu's place), which had stopped at tokens.
 - **The resting scene is the first page owed to the frame** (OR-2540): of the three main flows it alone makes its own
   page.
-- **One row, one button** (OR-13297). The row is one already. The 46 buttons written out by hand are held by a count
+- **One row, one button** (OR-13316). The row is one already. The 46 buttons written out by hand are held by a count
   that only falls, until one atom draws them.
-- **The lookbook is the ladder** (OR-13298): foundations, atoms, organisms (the instruments among them), templates.
+- **The lookbook is the ladder** (OR-13317): foundations, atoms, organisms (the instruments among them), templates.
   A thing joins the game by its rung, and a page is given organisms, never markup of its own.
 
 Trade-off, and a call that can be taken back: nothing of the three main flows' markup was moved today. The frame's
@@ -3247,14 +3247,14 @@ today's part is the measure, the ladder and the two ratchets.
 
 Two pages left the census the same day, fourteen to twelve. The fight told by its end is drawn by the one frame, its
 boxes and pixels as they were at four sizes, its rows in the scene's own column. The place's glance page was drawn
-by nothing, and is deleted (its rules in the sheets are OR-13300's). The resting scene and the place's page had
+by nothing, and is deleted (its rules in the sheets are OR-13319's). The resting scene and the place's page had
 shared one obstacle, which the scene still has: the telling and the rows are one component (GlanceStage), and the
 frame wants them apart, a narrative and a menu.
 
-Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-509. Capability:
-IV-experience/rows.feature. Rows: OR-13296, OR-13297, OR-13298, OR-13300, OR-2540.
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-522. Capability:
+IV-experience/rows.feature. Rows: OR-13315, OR-13316, OR-13317, OR-13319, OR-2540.
 
-### DR-511 · The embers are a material: tried in other motions in the lookbook, the game given none yet · 2026-12-28 · active
+### DR-524 · The embers are a material: tried in other motions in the lookbook, the game given none yet · 2026-12-28 · active
 
 The owner: "It would be interesting to explore some motion design with the particles (in title and creation pages). I
 always thought it would be neat for them to be a design element: they could scatter and become stars, or fall to
@@ -3262,7 +3262,7 @@ become rain/meteors etc. It would be interesting just to spend a lot of time wit
 be the _entire visual idea_ of the title page".
 
 - **One field, other motions.** The lookbook's embers instrument draws the game's one field (EmberField, EmberLoop,
-  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-512): thrown out and come to rest as
+  creation's curtain) alone, in the fire's motion and in five trials (EmberTrial, EmberWay since DR-525): thrown out and come to rest as
   stars; the nearest settled into a sign's own stars; the sky turning about a pole; the lift gone and the sparks
   fallen as rain; stars, and a meteor now and then. The same sparks and the same light throughout; only the thing
   moving a spark differs.
@@ -3273,7 +3273,7 @@ be the _entire visual idea_ of the title page".
 - **No light is added** (DR-047 stands): each motion is the embers on darkness and nothing else.
 - ~~**The game is given none of them** (DR-234): the field has a seam for a motion and the page sets none; the trials
   and the title's page with its embers in a motion are reached from the lookbook alone.~~ The stars are the game's
-  since DR-512; the other four stay the lookbook's.
+  since DR-525; the other four stay the lookbook's.
 
 Seen on the title's page at 1280 by 800, stills and exposures of four to six seconds:
 
@@ -3292,8 +3292,8 @@ crossed the page; two sparks are kept dark for the meteors, so that no star is s
 recommendation: the stars, with a sign settling out of them, as the passage from the title into the making (OR-535),
 begun by New Game; the fire kept as the title's resting state.
 
-Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-047, DR-234, DR-509. Capability:
-IV-experience/title.feature. Rows: OR-13299, OR-535.
+Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-047, DR-234, DR-522. Capability:
+IV-experience/title.feature. Rows: OR-13318, OR-535.
 
 ## Done
 
@@ -3311,16 +3311,16 @@ Met and closed; kept as one line each for the record.
 - DR-256 · Every encyclopedia entry has its own page beside the combined listing · 2026-12-15: "we should still have the combined listing, but you should be able to go to an individual page"; on 21 December: "make sure there's an individual entity/article at-once view". Source: asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28); asks/2026-12-16-imbarion.md.
 - DR-342 · Close r4 against beta's goals, not the cold-play loop · 2026-12-26: "let's not get too obsessed with the cold play loop I think!" Source: asks/2026-12-18-close-r4.md.
 
-### DR-512 · The star passage: New Game lets the fire go into a sky, and the sign is made of its sparks · 2026-12-28 · active
+### DR-525 · The star passage: New Game lets the fire go into a sky, and the sign is made of its sparks · 2026-12-28 · active
 
-The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-511 and
+The owner: "Build star passage" (asks/2026-12-28-the-star-passage.md), of the lead's recommendation in DR-524 and
 the owner's ask of 25 November (OR-535: "the cooled sparks drift and settle into the observatory's own stars").
 
 - **The engine says how the embers move** (DR-006): `PageHints.sparks`, unsaid on the title (the fire) and `stars`
   on New Game's page and on every page of the making that stands on the curtain. The frame passes it to the embers
   it draws; no page sets a motion (test/small/ember-trials holds that a motion reaches the field through
   EmberLoop.move alone, called by the embers' own drawing with the hint).
-- **The passage is the motion** (DR-511 stands): at New Game the sparks are thrown out from the fire as it stands
+- **The passage is the motion** (DR-524 stands): at New Game the sparks are thrown out from the fire as it stands
   and come to rest, each at the free place nearest it; the title's veil (its embers kept to the foot of the page) is
   drawn up off them over the same second and let down again on the way back, so no spark is there or gone at once.
   Back gives the sparks to the fire. One field carries it from page to page: a sky once settled stays settled.
@@ -3341,11 +3341,11 @@ to the sign only when the sky has rested (two looks that agree), so they follow 
 the motions moved beside the field (web/reader/ember-way.ts), the lookbook importing them from the game.
 
 Not done, each a row: on a phone the sky is a window with a ground of its own, and no spark is called into it
-(OR-13301); the calling is read from the page as drawn, and no spec in the push lane opens a browser on it
-(OR-13302). The Spectrum has no instrument for the sign, so nothing is called there. Seen at 1280 by 800 and 390 by
+(OR-13320); the calling is read from the page as drawn, and no spec in the push lane opens a browser on it
+(OR-13321). The Spectrum has no instrument for the sign, so nothing is called there. Seen at 1280 by 800 and 390 by
 844 in Chromium alone.
 
-### DR-513 · A star is drawn as a star: a white-hot point and crisp fine points, its colour a pale cast · 2026-12-28 · active
+### DR-526 · A star is drawn as a star: a white-hot point and crisp fine points, its colour a pale cast · 2026-12-28 · active
 
 The owner, of the sky's instrument: "maybe you could improve the stars -- they're just orange circles, they could
 look much more like stars" (asks/2026-12-28-the-star-passage.md).
@@ -3362,7 +3362,7 @@ look much more like stars" (asks/2026-12-28-the-star-passage.md).
 
 A call that can be taken back: points and not a drawn glow, since the glow was the thing the owner had removed.
 
-### DR-514 · Short scales for shape, ink, shade, the dark about a word, the ring and time; one pressable · 2026-12-28 · active
+### DR-527 · Short scales for shape, ink, shade, the dark about a word, the ring and time; one pressable · 2026-12-28 · active
 
 The owner: "go through the design system as a whole and find ways to add polish broadly; and also if you identify
 things that _aren't_ in the design system, you could try to migrate them in. Try to make sure everything gets a
@@ -3374,7 +3374,7 @@ slight touchup" (asks/2026-12-28-design-system-polish.md).
 - **Ink and shade:** ivory at named strengths (`--ivory-4`, `--edge`, `--ivory-16`, `--edge-strong`, `--ivory-35`,
   `--ivory-55`, `--ivory-78`, `--ivory-90`, `--ivory`) and black at three (`--black-35`, `--black-55`,
   `--black-75`). 106 alphas written by hand name a step; a word's colour was never moved to a weaker one. Gradients
-  keep their own stops. The colours written out fell from 478 to 346 (OR-13291 stays open: its acceptance is 150).
+  keep their own stops. The colours written out fell from 478 to 346 (OR-13310 stays open: its acceptance is 150).
 - **The dark about a word** over a painting: `--halo`, `--halo-wide`, `--halo-soft`; twenty text shadows became
   these three, and two outlines of four shadows are kept and counted.
 - **The ring:** where the keys stand is `outline: var(--focus)` at `--focus-gap`, one ring in the accent, on every
@@ -3383,18 +3383,18 @@ slight touchup" (asks/2026-12-28-design-system-polish.md).
   (a sky's drift, a card's turn, a page's arrival) keep their own times; they are choreography, each pinned by a spec.
 - **One pressable** (web/reader/pressable.tsx, `Pressable`): the button that is no row, in two forms so far, a rail's
   mark and a quiet word. ~~Eight of the 46 written out are drawn by it; the count is 39 (test/small/buttons-written).~~ Every one is,
-  since DR-515.
+  since DR-528.
   The page's allowed controls (test/small/page-controls) read its uses where they stand, by name, as before.
 - **The lookbook** shows the scales on its first rung, each swatch drawn from the page's token (web/lookbook/scales.tsx),
   and the pressable among its atoms.
 
 Calls that can be taken back: the nearest step took each value, so some corners moved a pixel or two (a 7 px or 8 px
 control is 6, a 9 px row is 10) and some faint washes by a hundredth; three values pinned by specs were left as
-written (two drawers' cast shadows and the sky's cross-fade). Box shadows and layers have no scale yet (OR-13310).
+written (two drawers' cast shadows and the sky's cross-fade). Box shadows and layers have no scale yet (OR-13329).
 
-### DR-515 · A button is written in four places: the choice, the row, the Spectrum's row and the one atom · 2026-12-28 · active
+### DR-528 · A button is written in four places: the choice, the row, the Spectrum's row and the one atom · 2026-12-28 · active
 
-The owner: "Finish the buttons" (asks/2026-12-28-design-system-polish.md), of OR-13297 and DR-514's one pressable.
+The owner: "Finish the buttons" (asks/2026-12-28-design-system-polish.md), of OR-13316 and DR-527's one pressable.
 
 - **Four places and no other** (test/small/buttons-written): an engine's choice (Act.View, which the one row and a
   glyph both draw by), the row's own (ChoiceRow), the Spectrum's row (ZxRows), and the atom (Pressable). 46 buttons
@@ -3404,7 +3404,7 @@ The owner: "Finish the buttons" (asks/2026-12-28-design-system-polish.md), of OR
   draws a pressed thing whose look is still its component's: a card, a tile, a likeness, the game's mark, a map's
   control. The element and its contract are the atom's there; the class is the place's.
 - **Counted, and only falling:** 33 pressed things have a look of their own, in 23 files. A look becomes a
-  form one at a time, each looked at on a contact sheet (OR-13311).
+  form one at a time, each looked at on a contact sheet (OR-13330).
 - **The allowed controls** (DR-007, test/small/page-controls) are read where they stand through either door, by the
   same names; their count is unchanged at 46.
 

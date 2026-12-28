@@ -1,7 +1,7 @@
 # The lookbook as a design tool: the instruments alone (28 December)
 
 Verbatim, the owner's, after the review of the foundations (doc/reviews/2026-12-28-ui-foundations.md) and its offer
-of a first slice (OR-13288).
+of a first slice (OR-13307).
 
 > Yes, let's try to take a preliminary pass at some polish. But perhaps the lookbook may be an underappreciated design
 > tool here. If it's somewhere we can house MWEs for major components it seems very interesting? If we could see the
@@ -20,9 +20,9 @@ of a first slice (OR-13288).
   the sky opened in play (SkyOpen, OR-9700).
 - **What it holds is said** in a line under it (facing, attended, drawn up, taken, the attention's phase), so that a
   change to a timing or a geometry is judged by hand at any size of window.
-- **The polish** is OR-13288's slice, taken with it: one home for the tokens and one type scale.
+- **The polish** is OR-13307's slice, taken with it: one home for the tokens and one type scale.
 
 ## What it became
 
-DR-509. Rows: OR-13293 (the instruments alone, met), OR-13294 (the opened sky's row from the engine), OR-13295 (an
-instrument's numbers in the hand, and its rows beside it), OR-13288 (the tokens' one home).
+DR-522. Rows: OR-13312 (the instruments alone, met), OR-13313 (the opened sky's row from the engine), OR-13314 (an
+instrument's numbers in the hand, and its rows beside it), OR-13307 (the tokens' one home).
