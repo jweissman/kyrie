@@ -10,6 +10,8 @@ import { RegionUndertown } from './region-undertown';
 import type { Region, Settlement } from './region-writer';
 import { SettlementWriter } from './settlement-writer';
 import { StoryPeople } from './story-people';
+import { Village } from './village';
+import { VillageFolk } from './village-folk';
 
 interface Hire { calling: string; section: KyrSection; values: Record<string, string>; name: string; at: string;
   place: string }
@@ -27,7 +29,8 @@ export class TownHires {
     .filter(x => KyrTemplates.said([x], 'called').length) };
   static readonly callings = [...new Set(this.template.sections.map(x => x.group))];
   static lines(region: Region, s: Settlement, start?: string): string[] {
-    return this.of(region, s, start).flatMap(x => KyrTemplates.declared(x.section.lines, x.values, 'hires'));
+    return ReferenceSettlement.is(region, s) ? VillageFolk.lines(region, s)
+      : this.of(region, s, start).flatMap(x => KyrTemplates.declared(x.section.lines, x.values, 'hires'));
   }
   // Theirs, for the country's other modules to name (the arrival's, which tells one who comes alone of one: other).
   static ids(region: Region, s: Settlement, start?: string): string[] {
@@ -45,6 +48,8 @@ export class TownHires {
         shop: ReferenceSettlement.is(region, s) ? 'store' : SettlementWriter.trade(s).shop })[0]! };
   }
   private static of(region: Region, s: Settlement, start = `${s.id}_green`): Hire[] {
+    // The village a life begins in has its own, who keep hours (VillageFolk).
+    if (ReferenceSettlement.is(region, s)) { return VillageFolk.of(region, s); }
     const had = this.had(region, s), places = this.places(region, s), key = `${RegionKey.of(region)}:${s.id}:hires`;
     const taken = StoryPeople.country(region), stood: string[] = [], { house } = Foundings.house(region, s);
     return this.callings.filter(c => !had.has(c)).map(calling => {
@@ -69,16 +74,16 @@ export class TownHires {
   // reference game's priest, and those of the town's own people whose sections say so (">> comes ranger"). Nobody who
   // has to be gone underground to, brought home first or paid as a veteran is counted.
   static had(region: Region, s: Settlement): Set<string> {
-    return new Set([RegionRecruits.calling(s, region), ...ReferenceSettlement.is(region, s)
-      ? ['cleric', ...KyrTemplates.said(ReferenceSettlement.encounters(region), 'comes')]
+    // The town near the village has the callings the village has not, and whoever its encounters bring.
+    return new Set([RegionRecruits.calling(s, region), ...Village.town(region) === s
+      ? [...VillageFolk.callings, ...KyrTemplates.said(ReferenceSettlement.encounters(region), 'comes')]
       : [...RegionUndertown.handed(region, s), ...RegionOutskirts.comers(region, s) ?? []]]);
   }
   // The places a section may be written for, where the town has them; never the inn, whose page is the fullest a town
   // has, and folded its keeper's own talk away behind whoever else stood there.
   private static places(region: Region, s: Settlement): Record<string, string> {
     const t = s.id, has = SettlementWriter.rooms(region, s);
-    const own: Record<string, string> = ReferenceSettlement.is(region, s)
-      ? { edge: `${t}_wood_edge`, stones: `${t}_wood_stones`, yard: `${t}_shop` }
+    const own: Record<string, string> = Village.town(region) === s ? {}
       : RegionOutskirts.comers(region, s) ? { edge: `${t}_stones_top`, stones: `${t}_stones_top`, yard: `${t}_drill` } : {};
     return { ...has.shrine ? { shrine: `${t}_shrine` } : {}, ...has.shop ? { shop: `${t}_shop` } : {}, ...own };
   }

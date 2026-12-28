@@ -29,7 +29,7 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       with its keeper in it by day, and each holds something | the builder's study, 27 December
     Spec: test/small/things-kept-shut.test.ts
     In: what a town's keepers keep shut
-    Test: is a thing each in the first town of every country, in the room they stand in, with something of theirs in it
+    Test: is a thing each in the town of every country, in the room they stand in, with something of theirs in it
     Status: closed (27 Dec, answers2-1227): the innkeeper, the merchant and the priest of every town keep one thing shut
       where they stand (settlement.kyrt's shut_ groups, seven things, drawn by the town), broken open by brawn or a bar
       or picked, with a thing of theirs in it. It is found under its room's things, never led with and never listened at

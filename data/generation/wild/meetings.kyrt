@@ -306,7 +306,6 @@
 >> seen: a row of fallen stones
 >> toward: north
 --- beside open
-  Initially Assert exploredFrom({t}_green, {t}_wood_edge, {t}_wood).
   Initially Assert exploredFrom({t}_wood_edge, {t}_wood_edge, {t}_wood).
   Initially Assert exploredFrom({t}_wood_ride, {t}_wood_ride, {t}_wood).
   Initially Assert exploredFrom({t}_wood_burners, {t}_wood_burners, {t}_wood).

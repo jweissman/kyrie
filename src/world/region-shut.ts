@@ -21,8 +21,9 @@ export class RegionShut {
   private static readonly said = { generator: 'region-shut', construct: 'Initially' };
   // The country's own: the shops' and the shrines', and every keeper's manner.
   static lines(region: Region, s: Settlement): string[] {
-    const manners = this.manners(region, s);
-    return [...this.keepers.slice(1).flatMap(k => this.kept(region, s, k)), ...this.keepers.map((k, i) =>
+    // The village a life begins in keeps nothing shut: its pages are kept spare (DR-510).
+    const manners = this.manners(region, s), kept = ReferenceSettlement.is(region, s) ? [] : this.keepers.slice(1);
+    return [...kept.flatMap(k => this.kept(region, s, k)), ...this.keepers.map((k, i) =>
       ModuleSource.asserted(this.said, 'manner', `${s.id}_${k}`, `manner_${manners[i]}`))];
   }
   private static manners(region: Region, s: Settlement): string[] {
@@ -33,7 +34,8 @@ export class RegionShut {
   // cards and its neighbours already (neighbours.kyrt), and one row more had made its menu a page longer: there the
   // shop keeps a second thing instead. The reference game's taproom has none of them, and keeps its own.
   static inn(region: Region, s: Settlement, home?: Settlement): string[] {
-    if (s !== home || ReferenceSettlement.is(region, s)) { return this.kept(region, s, 'innkeeper'); }
+    if (ReferenceSettlement.is(region, s)) { return []; }
+    if (s !== home) { return this.kept(region, s, 'innkeeper'); }
     const [first] = this.drawn(region, s, 'merchant');
     const second = this.all.sections.find(x => x.group === first?.group && x.option !== first.option);
     return second ? this.written(region, s, 'merchant', { x: second, as: 'second' }) : [];
