@@ -1854,8 +1854,8 @@ Feature: Rows, lenses and the frame
     Wanted: a stove stoked and cabinets gone through, half an hour each, and neither row said it | careful-reader-v3-15,
       P64 and P66, 28 December
     Spec: test/small/check-once.test.ts
-    In: an act of a story's own, a try that may fail, and what is paid for
-    Test: has on its row the time it takes, from half an hour up
+    In: a check tried once
+    Test: says on its row the half hour an act of a story takes, whatever comes of it
     Status: closed (28 Dec, untils-1229): from an hour it was, and of tries and paid acts alone (ChoiceWording.spends); a
       search of the place stays as it was, at twenty minutes
     When: M22-beta, Game

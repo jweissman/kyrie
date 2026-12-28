@@ -199,7 +199,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
   Scenario: A person is said by no word that their manner belies
     Wanted: "Arannis, callous", of a kind herb-wife | careful-reader-v3-15, P30 and P82, 28 December
     Spec: test/small/town-natures.test.ts
-    In: the one word a bond is said by
-    Test: leaves out the end of a scale that the manner denies: never callous of the compassionate, nor grim of the jovial
+    In: the natures of the first town's people
+    Test: are said by no word that their manner belies
     Status: closed (28 Dec, untils-1229): PersonWords.said reads the manner; the drawn grades stand as they were
     When: M22-beta, Game
