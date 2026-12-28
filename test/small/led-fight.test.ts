@@ -52,6 +52,9 @@ describe('the fights the page leads into', () => {
     expect(kept(hard([0.75, 1], { mortal: true }))).toEqual([undefined, 'never']);
     expect(kept(hard([0.75, 1]))).toEqual([undefined, undefined]);
     expect(kept({ danger: 'fair' })).toEqual([undefined, undefined]);
+    // A company's by the few fights the lead reads it by, whatever all of them say (OR-13144).
+    expect(kept(hard([0.6, 0.75], { never: false }))).toEqual(['last', 'never']);
+    expect(kept(hard([0.75, 1], { never: true }))).toEqual(['never', undefined]);
   });
   it('are the same by the row that goes in as by the reckoning rooms are weighed by, and gold for neither', async () => {
     const read: Record<string, unknown> = {};

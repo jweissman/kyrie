@@ -18,7 +18,6 @@ import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
-import { Marks } from './marks';
 import { PlayerFrame } from './player-frame';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
@@ -45,20 +44,7 @@ export class AimLed {
   // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
   static deeper(c: AimCase): Answer | undefined {
     const into = c.lead.source === 'deeper' ? this.inward(c) : undefined;
-    return into?.continuance.kind === 'frontier' ? this.ended(c) ?? this.shunned(c) ?? into : into;
-  }
-  // The lead's next place is a step from here, and its row is kept from what the page leads with, for the fight in
-  // there: that, and what is wanted first, never that the site is still to be explored. Read as the row is
-  // (Marks.dreaded): by the first few fights, which settle who holds a way (Guarded.hostile), a strongroom's spiders
-  // were no danger; by all of them, on its row, a warrior might well fall. She was led in and out of the room before it
-  // six times, told each time that the place was still to be explored (OR-13144).
-  static shunned(c: AimCase): Said | undefined {
-    const next = c.lead.next[0], exit = c.screen.exits.find(e => e.destination.id === next);
-    if (!next || !exit || !Marks.dreaded(exit.acts, c.screen.party)) { return undefined; }
-    const room = CompanySenses.label(c.campaign, next), wanted = AimAside.wanted(c.campaign);
-    const said = Guarded.hostile(c.campaign, next) ? SiteRest.held(room, wanted)
-      : `${SiteRest.fight(room)}: ${wanted.first}`;
-    return AimInstead.grown(c, AimAnswer.stands(c.acts, said, { stop: { held: true } }));
+    return into?.continuance.kind === 'frontier' ? this.ended(c) ?? into : into;
   }
   // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why. Somewhere
   // lit, the aim's way on into it, the way toward the town, where a light is had, is the step (a lone warrior's candle

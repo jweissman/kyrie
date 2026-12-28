@@ -30,8 +30,9 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // calibration holds the fights to them (ForecastCalibration, OR-10211).
 // cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
+// never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
-  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string }
+  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -59,7 +60,7 @@ export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; i
 interface Played { seed: string; plain?: boolean }
 interface Fight { odds: number; doubt?: number | undefined; fallen: number; hurt: number; frail?: string; held?: string;
   blunted: number; hurtBy: string[]; worst: number; harmed: boolean; sure: boolean; mortal: boolean; mended: number;
-  apt?: boolean }
+  apt?: boolean; never?: boolean | undefined }
 export class DangerSense {
   static readonly trials = 6;
   // How a foe is kept from fighting back, by what keeps it so; anything else, from fighting back.
@@ -346,6 +347,7 @@ export class DangerSense {
   // most often.
   private static play(set: Sides, mortality = ReckonSample.mortality): Fight {
     const played: Trial[] = [], line = this.lost(set);
+    let never: boolean | undefined;
     // Played six at a time until what it says is settled, as many as that takes and no more (OR-6803): its odds clear
     // of every line a word turns on, and whether it could end the one who plays clear of one fight in ten
     // (ReckonSample). A fight that sits near a line is played to the most; one far from all of them is said after a
@@ -358,9 +360,10 @@ export class DangerSense {
       for (let trial = 0; trial < this.trials; trial++) {
         played.push(this.trial(set, played.length));
       }
+      never ??= LedFight.never(played);
       if (ReckonSample.settled(played, line, mortality)) { break; }
     }
-    return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality) };
+    return { ...this.sum(played, set.ours, mortality), doubt: ReckonSample.doubt(played, line, mortality), never };
   }
   // What the fights played say: how often the company won them, and of those won, how it came out of them.
   private static sum(played: readonly Trial[], ours: Creature[], mortality: number): Fight {
@@ -571,7 +574,8 @@ export class DangerSense {
       + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
-    ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {} };
+    ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {},
+    ...!alone && fight.never !== undefined ? { never: fight.never } : {} };
   }
   // The share of fights won a band's words claim (see Reckoning): each word's own line, as judge draws them.
   private static odds(danger: Danger, likely: boolean, grave: number): readonly [number, number] {
