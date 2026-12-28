@@ -52,7 +52,7 @@ AVERT. I said forty. I did not say what else.
 EVENT fate_avert_lent heard within ullamar when arrived() and not state(mother, spoiled) and not fateTold(avert) and fareLent(party)
 *Avert Maugh sets the basket down on the Corsey quay, with both hands, as one sets down a sleeping child on a bed that is not its own. Then he takes twenty-five coin out of his good coat and counts them into your palm, twice, and does not look up.*
 AVERT. And fifteen at Maing. I did not say what else.
-(Assert fateTold(avert).) (+25 gold) (+1 mi_heel)
+(Assert fateTold(avert).) (25 gold more) (+1 mi_heel)
 ---
 EVENT fate_avert_dead heard within ullamar when arrived() and state(mother, spoiled) and not fateTold(avert)
 *Avert Maugh does not set the basket down. He stands on the Corsey quay with a crock full of grey paste, and the ring of people who have waited nineteen days for him look at it. Nobody asks him anything.*
@@ -72,7 +72,7 @@ EVENT fate_mother_dead heard within ullamar when arrived() and not state(mother,
 ---
 EVENT fate_wager heard within ullamar when arrived() and wagered(party) and not state(mother, spoiled) and not fateTold(hawin)
 *Hawin Selve pays out thirty-two coin on the Maing quay a week later, by letter, in a small bag. In the letter he writes: I have rubbed out the nine. I have not put up another number.*
-(Assert fateTold(hawin).) (+32 gold)
+(Assert fateTold(hawin).) (32 gold more)
 ---
 EVENT fate_rabin_holin heard within ullamar when arrived() and holinAboard(party) and not fateTold(rabin)
 *On the quay Rabin Fende asks the Weatherwife what she hears. She tells him. He says, 'No, that is the Reach,' and she looks at him with her whole face, and says, 'Wrong. Listen again,' and he laughs so hard he has to sit down on the planks.*
