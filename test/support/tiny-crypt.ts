@@ -27,6 +27,7 @@ export class TinyCrypt {
   Place v_shop "the gate" is room within v outdoors.
   Passage v_shop_door "the lane to the gate" is path between v_green and v_shop taking 1 minutes.
   Person v_merchant "Osgar" at v_shop { Role "a trader". Peaceable. Pronouns he. }
+  Initially Assert buysValuables(v_merchant). Initially Set quantity(v_merchant, gold) to 500.
   Passage lane "the lane" is path between v_green and road taking 5 minutes.
   Person v_priest "Aiden" at v_shrine { Role "a priest". Peaceable. Pronouns he. }
   Initially Assert holdsTongue(v_priest).
