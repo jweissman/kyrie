@@ -176,7 +176,7 @@ export class SiteRest {
     // life's ninety presses). Before it, it is what bars the way, and is said.
     const past = shut.find(w => !this.met({ campaign }, been, w));
     // One the company can have open, by works it knows of or by waiting (AimClears), before any fight it could fall in.
-    const open = doors[0] ?? shut.find(w => AimClears.of(campaign, here, w)) ?? risky[0] ?? past
+    const open = doors[0] ?? shut.find(w => AimClears.of({ campaign }, here, w)) ?? risky[0] ?? past
       ?? shut.find(w => this.fought({ campaign }, here, w));
     // Shut by a band it could lose to is past what the company can take too (the barrow's stair, the burned men before
     // it: from the robbers' camp, all else seen, "nothing that would further it can be done here now").

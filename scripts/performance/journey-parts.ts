@@ -35,6 +35,7 @@ import { HostTransitions } from '../../src/campaign/host-transitions';
 import { Crossing } from '../../src/campaign/crossing';
 import { Projection } from '../../src/campaign/projection';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { JourneyLaid } from '../../src/presentation/journey-laid';
 import { Overland } from '../../src/presentation/overland';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Guards, ActionParts } from 'kyr-lang';
@@ -61,8 +62,8 @@ export class JourneyParts {
     ...this.on(Journey, 1, 'of', 'depart', 'arrive', 'landed'),
     ...this.on(Guards, 1, 'settled'), ...this.on(HostTransitions, 1, 'apply'), ...this.on(Crossing, 1, 'kept'),
     ...this.on(CampaignTick, 2, 'rules'),
-    ...this.on(Itineraries, 3, 'plan'), ...this.on(Overland, 3, 'found'),
-    ...this.on(Travel, 3, 'laid', 'interrupted', 'lurks', 'condition', 'barred'), ...this.on(Ways, 3, 'single'),
+    ...this.on(Itineraries, 3, 'plan'), ...this.on(Overland, 3, 'found'), ...this.on(JourneyLaid, 3, 'of'),
+    ...this.on(Travel, 3, 'interrupted', 'lurks', 'condition', 'barred'), ...this.on(Ways, 3, 'single'),
     ...this.on(Interruption, 3, 'begin', 'check', 'told', 'breaks'),
     ...this.on(Engagement, 3, 'foe', 'halt', 'announced'),
     ...this.on(Journey, 3, 'open'), ...this.on(ActionTime, 3, 'of', 'minutes'),

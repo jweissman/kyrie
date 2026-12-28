@@ -229,6 +229,6 @@ describe('two ways home, each past a band', () => {
     const t = await top(true);
     expect(Below.led(t)).toEqual(['To the shaft head']);
     expect(t.glance.need?.join(' ')).toContain('The way out is by the ore bin, where something waits');
-    expect(JourneyLaid.halts(t.campaign, 't__green')).toBe(true);
+    expect(JourneyLaid.halts(t, 't__green')).toBe(true);
   });
 });

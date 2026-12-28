@@ -173,7 +173,7 @@ export class AimLed {
     const { campaign, here } = c, site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here);
     const been = CompanyRecall.of(campaign).been.bind(CompanyRecall.of(campaign));
     const why = site && been(c.to(way) ?? '') ? this.abed(c, SiteRest.way({ campaign }, here, site)?.filter(been) ?? [])
-      ?? (c.lead.clears ? AimClears.said(campaign, here, c.lead.clears) : SiteRest.turned({ campaign }, here, site))
+      ?? (c.lead.clears ? AimClears.said({ campaign }, here, c.lead.clears) : SiteRest.turned({ campaign }, here, site))
       : undefined;
     if (typeof why === 'object') { return why; }
     return why ? AimAnswer.needed(AimAnswer.gold(AimAnswer.plain(c.acts), way, why, this.walk(c, way))) : undefined;

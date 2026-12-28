@@ -37,7 +37,8 @@ export class Obituary {
     const at = campaign.world.one('at', campaign.playerActor ?? 'party');
     const place = at && ObservationText.label(campaign.world, at);
     // The one who plays dead with someone of the company still standing is their death, not the company's (OR-683).
-    const stands = campaign.readout.creatures.some(c => party.has(c.id) && c.state.hp > 0);
+    const up = new Set(campaign.readout.creatures.flatMap(c => c.state.hp > 0 ? [c.id] : []));
+    const stands = [...party].some(id => up.has(id));
     const you = names.get(first ?? '') ?? 'You';
     const title = stands ? `${you} is dead` : party.size > 1 ? 'No one is left standing'
       : who === 'You' ? 'You are dead' : `${who} is dead`;
@@ -47,8 +48,7 @@ export class Obituary {
     const scene = this.scene(campaign, last), fell = scene ? ObservationText.label(campaign.world, scene) : place;
     // Who the next life finds the stones over: the one who plays, where they are down too, before anybody of the
     // country, who is alive in it again (Emeny Crane, on her knees by the fallen stones on its first day).
-    const down = campaign.readout.creatures.some(c => c.id === first && c.state.hp <= 0);
-    const laid = first && down ? first : one, lies = names.get(laid) ?? 'You';
+    const laid = first && !up.has(first) ? first : one, lies = names.get(laid) ?? 'You';
     const blow = [...last.combat].reverse().find((c): c is Harm => c.type === 'damage' && c.target === one);
     const killer = blow ? names.get(blow.actor) ?? this.thing(campaign, blow.actor) : undefined;
     const weapon = blow ? this.weapon(campaign, last.combat, blow) : '';
