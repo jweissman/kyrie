@@ -72,15 +72,15 @@
   Objective {w}_hunt_over when {w}_hunted() and not able({dweller}) until {w}_dealt() toward {hearer} by {hearerat} "Tell {{hearer}} you have dealt with {{dweller}}.".
   Topic {w}_dead with {hearer} "Tell {{hearer}} you have dealt with {{dweller}}" when been(actor, {far}) and not able({dweller}) and not {w}_dealt() once {
     Says "'Then something else will move in,' says {{hearer}}. 'Smoke out {{lair}} and nothing will. There's 10 coin in it.'".
-    On discuss { Assert {w}_dealt(). If {w}_hunted() { Increase quantity(actor, gold) by {thanks}. } }
+    On discuss { Assert {w}_answered(). Assert {w}_dealt(). {!known} If {w}_hunted() { Increase quantity(actor, gold) by {thanks}. } }
   }
   Topic {w}_take with {hearer} "Say you will smoke it out" answering {w}_dead when true {
     Says "'Do it this week,' says {{hearer}}.".
-    On discuss { Assert {w}_answered(). Assert {w}_asked(). {!known} }
+    On discuss { Assert {w}_asked(). }
   }
   Topic {w}_leave with {hearer} "Say you are done with the place" answering {w}_dead when true {
     Says "'As you like,' says {{hearer}}.".
-    On discuss { Assert {w}_answered(). Assert {w}_refused(). {!known} }
+    On discuss { Assert {w}_refused(). }
   }
   Objective {w}_smoking when {w}_asked() until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
   Action {w}_smoke "Smoke out {{lair}}" at {lair} {

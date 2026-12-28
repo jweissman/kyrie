@@ -138,6 +138,16 @@ describe('the end of a ruin', () => {
     await t.play('Tell Orsik the guard-floor is smoked out');
     expect(purse(t) - coin).toBe(10);
   });
+  // Only the reply to its one thing more had answered the ruin's word, so that no act on the page was the aim's, and a
+  // warrior and a thief of kite's were told for fifty moves that nothing at the taproom bore on it (OR-13073).
+  it('is answered by that word itself, before the one thing more is replied to', async () => {
+    const t = await start();
+    await been(t, [fell]);
+    t.follow('w1_word');
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Orsik']);
+    await t.play(`${word}dealt with the hounds`);
+    expect(aims(t)).not.toContain('w1_word');
+  });
   it('may be left at that, and whoever asked remembers it when something has moved in', async () => {
     const t = await start();
     await been(t, [fell]);
