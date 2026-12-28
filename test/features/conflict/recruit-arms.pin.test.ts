@@ -3,6 +3,7 @@ import { Tiny } from '../../support/tiny';
 import { Runner, type Offered, type Said } from '../../../src/cli/runner';
 import type { CombatEvent } from '../../../src/model';
 import { Played } from '../../support/played';
+import { TalkWay } from '../../support/talk-way';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › A recruit's own arms (OR-2660, OR-2890).
 // The reference loop's soldier, taken on at the herb-wife's fire, had gone down into the barrow's second level with
@@ -57,7 +58,7 @@ describe('Conflict › A recruit\'s own arms', () => {
     let s = await ask(r, { look: true });
     // Her talk, its Trade, and the selling side of it (buying first: TradeQuestion, OR-8628).
     for (const step of [/^(Talk to|Ask) Mabel/, /^Trade/, /^Sell…/]) {
-      const o = all(s).find(x => step.test(x.label));
+      const o = all(s).find(TalkWay.called(step));
       if (o) { s = await ask(r, { act: o.id }); }
     }
     const sale = all(s).find(o => (o.does ?? o.id).startsWith(`sell_ware(${weapon.id},`));

@@ -36,7 +36,7 @@ class Walk {
   async play(steps: string[]): Promise<void> {
     for (const step of steps) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-      const found = step === 'through' ? undefined : await TalkWay.find(this.r, this.s, x => new RegExp(step, 'i').test(x.label));
+      const found = step === 'through' ? undefined : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step, 'i')));
       if (found) { this.s = found.said; }
       const row = found?.o;
       if (step !== 'through') { expect([step, row?.label]).toEqual([step, expect.any(String)]); }

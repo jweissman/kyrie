@@ -6,6 +6,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { Digest } from '../src/session/digest';
 import { PlaySession } from '../src/session/play-session';
+import { TalkWay } from './support/talk-way';
 
 // The weir life's return, kept and taken up again (Sprint 3, S3-5; test/drove-resumed's twin for the mage): cold play
 // 5's first lines find the sawn pin and hire Gesk at Gatesend. The company rides to Porthalen and shows the reeve the
@@ -16,7 +17,7 @@ const lines = readFileSync('doc/architecture/mission-22/cold/cold-5-lines.txt', 
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
 const take = async (r: Runner, label: RegExp) => {
-  const o = offered(r.said()).find(x => label.test(x.label));
+  const o = offered(r.said()).find(TalkWay.called(label));
   if (!o) { throw new Error(`not offered: ${label} (${offered(r.said()).map(x => x.label).join(' | ')})`); }
   return said(await r.ask(JSON.stringify({ act: o.id })));
 };

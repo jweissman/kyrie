@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { GeneratedWorld } from '../../support/generated';
+import { TalkWay } from '../../support/talk-way';
 
 // Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): a walk and a quiet place, at Porthalen
 // (data/goings-on/iscoed-shore), played
@@ -11,7 +12,7 @@ import { GeneratedWorld } from '../../support/generated';
 class Shore {
   static text(s: Said): string { return s.scene.lines.join(' '); }
   static async take(r: Runner, label: RegExp): Promise<Said> {
-    const s = r.said(), id = [...s.offer.primary, ...s.offer.rest].find(o => label.test(o.label))?.id;
+    const s = r.said(), id = [...s.offer.primary, ...s.offer.rest].find(TalkWay.called(label))?.id;
     if (!id) { throw new Error(`no row like ${label}`); }
     const out = await r.ask(JSON.stringify({ act: id }));
     if ('error' in out) { throw new Error(out.error); }

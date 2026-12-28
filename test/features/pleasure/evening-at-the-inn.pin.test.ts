@@ -3,6 +3,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
+import { TalkWay } from '../../support/talk-way';
 
 // Fun Fridays (doc/design/fun-fridays.md (archived: docs-prune-2026-12-28)): an evening at the Stone Horn's taproom in
 // Porthalen, played through the
@@ -13,7 +14,7 @@ import { RunnerFind } from '../../support/runner-find';
 class Evening {
   static text(s: Said): string { return s.scene.lines.join(' '); }
   static row(s: Said, label: RegExp): string | undefined {
-    return [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).find(o => label.test(o.label))?.id;
+    return [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).find(TalkWay.called(label))?.id;
   }
   static async ask(r: Runner, act: string): Promise<Said> {
     const s = await r.ask(JSON.stringify({ act }));

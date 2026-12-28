@@ -33,12 +33,11 @@ describe('a life set out from Play', () => {
     await host.handle({ kind: 'creation' });
     let f = await host.handle({ kind: 'set-out', origin: 'kin' }) as Frame;
     // His father's road goes over the edge of the hex, and this country's lives come with the map of it (OR-11254): the
-    // errand is there to be taken up first, and the way in to the bridge-foot then leads.
+    // errand is there to be taken up first, in the row of the way in to the bridge-foot (OR-13284).
     const offered = () => (f.question as { place?: { rows: Choice[] } }).place?.rows ?? [];
     const take = async (label: RegExp) => await host.handle({ kind: 'perform',
       command: offered().find(c => label.test(c.label))!.command! }) as Frame;
-    f = await take(/^Resolve to look for your father/);
-    f = await take(/^To the bridge-foot/);
+    f = await take(/^Set out to look for your father/);
     const turn = offered().find(c => c.command === 'talk_to(drover__son)');
     expect(turn).toBeDefined();
     f = await host.handle({ kind: 'perform', command: turn!.command! }) as Frame;

@@ -3,8 +3,8 @@ import { Tiny } from '../support/tiny';
 import { Undertakings } from '../../src/presentation/undertakings';
 
 // A played row says what it is in its own words, with no prefix (OR-132, split from OR-72: "Follow: Look along the road
-// between Mistshaw" had read as following a road): the aim to be taken up is offered by the aim's own short words, its
-// being a decision said in its note; taken up, it is followed, and no row the glance leads with or offers begins with
+// between Mistshaw" had read as following a road): the aim to be taken up is offered by the aim's own short words, and
+// where it goes in its note; taken up, it is followed, and no row the glance leads with or offers begins with
 // a label of a kind ("Follow:", "Talk:", "Go:").
 const yard = `
   Place yard "the yard" is room outdoors.
@@ -25,8 +25,8 @@ class Played {
 describe('a played row', () => {
   it('offers an aim to take up by its own words, and plays it, with no prefix anywhere', async () => {
     const t = await Tiny.start(yard, { horizon: [] });
-    const take = t.glance.acts.find(a => a.command === 'follow:t__father');
-    expect(take).toMatchObject({ label: 'Resolve to look for your father', note: 'take it up as your aim' });
+    const take = t.glance.acts.find(a => a.aim === 't__father');
+    expect(take).toMatchObject({ label: 'Set out to look for your father', note: 'To the lane' });
     expect(Played.labels(t).filter(l => prefixed.test(l))).toEqual([]);
     await t.perform(take!.command!);
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__father');
