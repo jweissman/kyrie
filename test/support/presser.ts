@@ -46,11 +46,24 @@ export class Presser extends HonestPlayer {
     for (let i = 0; i < 20; i++) {
       const q = this.question(), rows = q.talk?.rows ?? q.place?.rows ?? [];
       if (rows.some(r => r.command === command)) { return true; }
+      if (!q.talk && await this.turnedTo(command)) { continue; }
       const next = q.talk ? this.within(q.talk, command) : this.along(q, command);
       if (!next) { return false; }
       await this.turn(next);
     }
     return false;
+  }
+  // Whoever a word or a sale is with, turned to first: a word led with is said at the press that turns to them (the
+  // four's own rows, OR-2324), a sale at one after it.
+  private async turnedTo(command: string): Promise<boolean> {
+    const offered = this.s.campaign.offered(), op = offered.find(o => o.id === command);
+    const to = op && op.schema !== 'talk_to'
+      ? offered.find(o => o.schema === 'talk_to' && Focusing.theirs(op, Focusing.whom(o)!)) : undefined;
+    if (!to) { return false; }
+    if (/^(buy|sell)/.test(command)) { this.uses.talks++; }
+    await this.s.command({ key: to.id });
+    this.glanced.look();
+    return true;
   }
   // In a talk: the trade opened for a thing bought or sold, else its next page; or the talk left, where it is none of
   // theirs.
