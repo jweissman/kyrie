@@ -34,6 +34,9 @@ export class WeaponMagic {
     }
     return enhancement ? { ...weapon, enhancement, tags: [...weapon.tags ?? [], 'magic'] } : weapon;
   }
+  static carried(s: ConditionInstance, carrier: Creature): boolean {
+    return !!carrier.state.inventory?.some(item => this.on(s, item.id));
+  }
   private static on(s: ConditionInstance, id: string): boolean {
     return s.source === id && !!Conditions.of(s.id)?.weaponEnhancement;
   }

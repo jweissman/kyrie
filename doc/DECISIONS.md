@@ -3321,6 +3321,12 @@ Aim beyond 300 mapped monsters. Track the form actually encountered, the rules i
 and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
 Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-502. Capability: II-world/creatures.feature.
 
+### DR-504 · Prove the shared SRD rules · 2026-12-28 · active
+
+Advance spell sources, lasting objects and places, creature identity, monster combat and perception
+through small playable fixes and tests of the remaining risks.
+Source: asks/2026-12-28-engine-path.md. Adds to: DR-503. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

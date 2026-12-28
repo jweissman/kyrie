@@ -10,6 +10,8 @@ export interface EffectContext {
   actor?: Fighter; recipients?: Fighter[]; values?: Record<string, number>;
   // A nested cast from a scroll may use a fixed caster level below its reader's level.
   castingLevel?: number;
+  // A stored spell has its own power. The bearer still chooses the target and receives credit.
+  storedSpell?: boolean;
   fighters: Fighter[]; turn: number; events: CombatEvent[];
   content: Content; abilities: string[]; retreat: boolean; location: string | null;
   // The seeded stream dice bonuses (bonusDamage "1d4") and temporary hit points are rolled from.

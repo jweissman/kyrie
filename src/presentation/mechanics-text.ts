@@ -263,6 +263,7 @@ export class MechanicsText {
     const { rangedConcealment: shots, reflectDamagePercent: back } = m;
     return [shots ? `a shot that lands at them misses ${shots} times in a hundred` : '',
       m.force ? `armour of force, as good as armour of ${m.force}` : '', back ? `gives back ${back}% of the harm done them` : '',
+      m.darkvision ? 'fights in darkness' : '',
       m.seeInvisible ? 'sees the invisible' : '', m.ignoreConcealment ? 'strikes as surely at what is concealed' : '',
       m.invisible ? 'not picked out by a foe who cannot see the invisible' : ''].filter(Boolean);
   }

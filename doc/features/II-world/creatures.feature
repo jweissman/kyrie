@@ -4,6 +4,14 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A fixed creature resists a hold at its own strength
+    Spec: test/fell-owlbear.test.ts
+    Test: defends a grapple with the same Hit Dice at every rank and counts a strength perk
+
+  Scenario: A companion can fight in darkness while the rest still need light
+    Spec: test/long-centipede.test.ts
+    Test: darkvision spares its bearer alone when the company has no light
+
   Scenario: A venomous bite calls for separate saves on injury and one watch later
     Spec: test/long-centipede.test.ts
     In: venomous breeds
