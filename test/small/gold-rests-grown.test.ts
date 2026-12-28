@@ -116,6 +116,26 @@ describe('a level earned and not yet taken', () => {
     expect(await from(false)).toEqual([['To the porch'], 'More hands first. There is more of the barrow to be seen first.']);
     expect(await from(true)).toEqual([['Enter Holm, toward a bed'], 'More hands first.']);
   }, 30000);
+  // Talirawe's warrior, a level won in the adit of the old workings (OR-12922): on to the crossing for the old stope,
+  // and the crossing, the haulage way's dwellers past it, straight back toward a bed. Two rooms off, too.
+  it('is led home from a room it would go back through to such a stop, and not on to it and straight back', async () => {
+    const rooms = town.replace('Goal false.', `Place nave "the nave" is room within barrow indoors.
+      Place cross "the crossing" is room within barrow indoors. Place pit "the pit" is room within barrow indoors.
+      Place cell "the side cell" is room within barrow indoors. Passage arch "the arch" is path between nave and cross.
+      Passage slit "the slit" is path between cross and cell. Passage drop "the drop" is path between hall and pit.
+      Passage aisle "the aisle" is path between cross and hall. Initially Assert been(party, hall).
+      Person dead "the restless dead" at hall { Role "bones, and awake". Species wolf. Numbers 4. Level 4. Lair hall. }
+      Objective pit_seen when not been(party, pit) "Come to the bottom of the barrow.". Goal false.`)
+      .replace('between mouth and hall', 'between mouth and nave');
+    const t = await Grown.at('pit_seen', rooms), led = () => [t.where(), t.gold.map(a => a.label)];
+    await t.play('To the barrow\'s mouth', 'To the nave', 'To the crossing', 'To the nave');
+    expect(led()).toEqual(['t__nave', ['To the crossing']]);
+    Grown.earned(t);
+    expect(led()).toEqual(['t__nave', ['To the barrow\'s mouth, toward a bed']]);
+    expect(t.glance.need?.join(' ')).toEndWith('a night under a roof first, for you are ready for level 2.');
+    await t.play('To the barrow\'s mouth');
+    expect(led()).toEqual(['t__mouth', ['Enter Holm, toward a bed']]);
+  }, 30000);
   it('leaves a step of the aim in the room first, and is led home once it is done', async () => {
     const t = Grown.earned(await Grown.at('delve', beyond));
     await t.play('>t__mouth');

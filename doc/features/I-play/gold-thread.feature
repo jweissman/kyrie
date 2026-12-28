@@ -811,6 +811,12 @@ Feature: Aims and the gold thread
     Test: is led home from a room whose way comes to such a stop too, and not on in for more of the site
     Sources: OR-11676; OR-11106
 
+  Scenario: With a level earned, a room two short of a stop leads home to a bed, and not on to the stop and back
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is led home from a room it would go back through to such a stop, and not on to it and straight back
+    Sources: OR-12922
+
   Scenario: Before a way into what is beyond the company, the gold leads back to the rooms of the site not yet seen
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to

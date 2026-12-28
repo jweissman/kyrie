@@ -11,6 +11,7 @@ import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
+import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
@@ -167,9 +168,24 @@ export class AimLed {
   // Its step back through a room been to: gold as any, and why, said (SiteRest.turned).
   private static back(c: AimCase, way: Candidate): Said | undefined {
     const { campaign, here } = c, site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here);
-    const why = site && CompanyRecall.of(campaign).been(c.to(way) ?? '') ? SiteRest.turned({ campaign }, here, site)
-      : undefined;
+    const been = CompanyRecall.of(campaign).been.bind(CompanyRecall.of(campaign));
+    const why = site && been(c.to(way) ?? '') ? this.abed(c, SiteRest.way({ campaign }, here, site)?.filter(been) ?? [])
+      ?? SiteRest.turned({ campaign }, here, site) : undefined;
+    if (typeof why === 'object') { return why; }
     return why ? AimAnswer.needed(AimAnswer.gold(AimAnswer.plain(c.acts), way, why, this.walk(c, way))) : undefined;
+  }
+  // With a level earned, and a room it goes back through one where the aim would wait and the bed be led to: that said
+  // here, the way to the bed gold from here. A level won in the adit, the gold had gone on to the crossing for the old
+  // stope, and the crossing, the haulage way's dwellers past it, had led straight back toward a bed (OR-12922).
+  private static abed(c: AimCase, through: readonly string[]): Said | undefined {
+    const { campaign } = c;
+    if (!CompanyLodging.earned(campaign)) { return undefined; }
+    for (const id of through) {
+      const waits = AimAside.of(campaign, { place: { id } }, !!AimAside.helped(campaign, { here: id }));
+      const told = waits && AimInstead.past(c, { said: waits.said, hands: 'more' });
+      if (told?.continuance.kind === 'gilded') { return told; }
+    }
+    return undefined;
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
