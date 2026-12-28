@@ -250,15 +250,13 @@ export class ReferenceSettlement {
   // everything heard of them is told here (the rumours of the country are this one's, as an innkeeper's are).
   private static dealer(s: Settlement, f: ReturnType<typeof Foundings.of>, region: Region): string[] {
     const t = s.id, own = SettlementWriter.trade(s), words = this.archetype(region).words;
-    const have = new Set(this.remedies.map(([w]) => w));
-    const local = own.stock.filter(([w]) => !have.has(w) && !this.provisions.some(([p]) => p === w));
     const buys = [...new Map([...own.buys, ...Herbals.buys()]).entries()]
       .map(([what, fee]) => ['Buys', what, fee] as PersonPart);
     return SettlementWriter.purse(ModuleSource.person(this.made, { id: `${t}_innkeeper`, name: s.innkeeper,
-      at: `${t}_taproom`, parts: [['Role', `${words.role ?? own.role} at ${s.name}, who ${words.dealer}`],
+      at: `${t}_taproom`, parts: [['Role', `healer at ${s.name}, who ${words.dealer}`],
         SettlementWriter.of(s, 'innkeeper', region), ['Profession', 'herbalist'],
         ...Held.parts(words.dealer), ['Peaceable'],
-        ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells([...local, ...this.remedies]),
+        ...SettlementWriter.pronoun(s, 'innkeeper', f), ...this.sells(this.remedies),
         ...buys] }), { who: `${t}_innkeeper`, coin: 200, generator: 'reference-settlement',
       deals: RegionShops.dealing(`${t}_innkeeper`, 'remedies'), treasure: false });
   }
@@ -268,9 +266,9 @@ export class ReferenceSettlement {
     const t = s.id;
     // A cleric: one the company may come to ask along (TownStanding).
     return ModuleSource.person(this.made, { id: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
-      parts: [['Role', SettlementWriter.called(region, s)], SettlementWriter.of(s, 'priest', region),
-        ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
-        ['Offers', 'lodging', 'a pallet by the shrine\'s fire, and a bowl of what is in the pot', 1],
+      parts: [['Role', `priest of the church of ${RegionFaith.cults(region)[region.settlements.indexOf(s)]!.name}`],
+        SettlementWriter.of(s, 'priest', region), ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
+        ['Offers', 'lodging', 'a pallet by the church\'s stove, and a bowl of what is in the pot', 1],
         ['Offers', 'healing', 'a dressing, and a prayer said over it', 2], ['Offers', 'restoring', 'a restoration', 100]] });
   }
 }

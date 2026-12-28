@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Village } from '../../src/world/village';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
@@ -10,14 +11,12 @@ import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { QuantityLadder } from '../../scripts/quantity/ladder';
 
 // The reference game's settlement (the owner, 25 November: doc/design/direction-2026-11-25-reference-game.md §2;
-// register OR-611). The first town of a forest country, the terrain the first country draws most often (16 of 40
-// seeds; marsh 11, mountain 7, frost 6), but for the worlds the specs walk by name (kite, kahitude), works three ways
-// and has nothing else: Trader 1 sells provisions and gear and buys what comes back, Trader 2 sells what the country
-// gives and buys what the woods give, and the shrine rests, heals and keeps the altar. Kite's Newmeet, written as
-// before, has a chandlery, a general store, shops, a Hall, a hill of old stones, a roster of townsfolk and a notice of
-// troubles under the town. The old woods lie beside it, and the deep place under them is reached from the fallen
-// stones, found by searching. A country of another terrain keeps its first town as it was (Iscoed's Porthalen, a
-// marsh's). The country's text only, no world.
+// register OR-611), since 28 December a farming village (DR-510): the first settlement of a country of a terrain it is
+// written for, but for the worlds the specs walk by name (kite, kahitude). A trader at the gate, a healer, a smith and
+// a priest, and nothing else; the country's town, by road, has the rest (test/small/village counts both). Kite's
+// Newmeet, written as before, has a chandlery, a general store, shops, a Hall, a hill of old stones, a roster of
+// townsfolk and a notice of troubles under the town. The old woods lie beside the village, and the deep place under
+// them is reached from the fallen stones, found by searching, and from the crypt. The country's text only, no world.
 const written = (seed: string) => {
   const region = WorldAssembler.region(seed, [0, 0]), t = region.settlements[0]!.id;
   const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
@@ -33,54 +32,51 @@ describe('the reference game\'s settlement', () => {
     const kite = WorldAssembler.region('kite', [0, 0]);
     expect([kite.terrain, ReferenceSettlement.of(kite)]).toEqual(['forest', undefined]);
   });
-  it('has two traders and a shrine-keeper, someone who would come along, and its old woods', () => {
-    const { t, text, people } = written('s0');
-    expect(text).toContain(`is path between ${t}_taproom and mint_stone taking 80 minutes`);
-    expect(text).toContain(`Topic mint_carrier with ${t}_innkeeper`);
-    expect(text).toContain(`Topic mint_advice with ${t}_priest`);
+  it('has a trader, a healer, a smith and a priest, someone who would come along, and its old woods', () => {
+    const { region, t, text, people } = written('s0'), town = Village.town(region)!.id;
+    expect(text).toContain(`is path between ${town}_taproom and mint_stone taking 80 minutes`);
+    expect(text).toContain(`Topic mint_carrier with ${town}_innkeeper`);
+    expect(text).toContain(`Topic mint_advice with ${town}_priest`);
     expect(text.match(/Place mint_\d+ "/g)).toHaveLength(41);
     // No sight tells of a thing that comes by the hour and never does: a dog of bones had, by the Mint (OR-12145).
     expect(text).not.toMatch(/\b(once an|every) hour\b/i);
     // (Its road's travellers are the road's, s1_s4_way_t: not the town's.)
     // Nor whoever is come on by exploring the wild beside it (RegionExplore, OR-8560).
     const own = people.filter(p => !new RegExp(`^${t}_(wood_|wx_|ud|s\\d+_way)`).test(p));
-    // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
-    // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn); and its
-    // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
-    // found by asking after the map by the door, who pays for word of the hex's sides (OR-11254). And
-    // the owner's town encounters (6 December; uneasy.kyrt): the Harts, Garrick Thorne and Wat, the hollow's
-    // wolves, and the Wizard of the Wicks. And one of each calling nobody of the town follows who would come along
-    // (DR-487: TownHires), all of them found where they are and none said on the green.
-    expect(own.sort()).toEqual([`${t}_ant_bet`, `${t}_ant_oswy`, `${t}_cohand`, `${t}_hire_bard`, `${t}_hire_mage`,
-      `${t}_hire_monk`, `${t}_hire_mystic`, `${t}_hire_thief`, `${t}_innkeeper`, `${t}_merchant`,
-      `${t}_morwen`, `${t}_overdue`, `${t}_priest`, `${t}_surveyor`, `${t}_th_garrick`, `${t}_th_wat`, `${t}_th_wolves`,
-      `${t}_traveller`, `${t}_veteran`, `${t}_wk_wizard`]);
+    // The Company's hand, away below until the first return, as its old hand is (the second expedition: TownReturn;
+    // OR-5443); the delver overdue; whoever is under the church; and the twelve for hire (VillageFolk), whose hours
+    // test/small/village holds. The owner's town encounters, the card table and the surveyor are the town's (DR-510).
+    expect(own.filter(p => !p.startsWith(`${t}_hire_`)).sort()).toEqual([`${t}_cohand`, `${t}_crypt_foe`,
+      `${t}_innkeeper`, `${t}_merchant`, `${t}_overdue`, `${t}_priest`, `${t}_smith`, `${t}_traveller`,
+      `${t}_veteran`]);
+    expect(own.filter(p => p.startsWith(`${t}_hire_`))).toHaveLength(12);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t}[ .]`, 'gm'))].map(m => m[1]!);
-    expect(places.sort()).toEqual([`${t}_ant_upstairs`, `${t}_green`, `${t}_room`, `${t}_shop`, `${t}_shrine`,
-      `${t}_survey`, `${t}_taproom`, `${t}_ud`, `${t}_wk_shop`].sort());
+    expect(places.sort()).toEqual([`${t}_crypt`, `${t}_crypt_bones`, `${t}_crypt_vault`, `${t}_fields`, `${t}_green`,
+      `${t}_room`, `${t}_shop`, `${t}_shrine`, `${t}_smithy`, `${t}_taproom`, `${t}_ud`].sort());
     // Its night names no inn, for it has none (OR-12504).
     expect(text).toMatch(new RegExp(`Observe ${t}_night .*"\\w+ is shuttered for the night\\. A lamp burns in \\w+'s house\\."`));
     // No chandlery, general store, Hall or hill, notice of troubles, nor a letter sent up.
     expect(text).not.toMatch(new RegExp(`${t}_(chandlery|general|manor|stones_top|u_notice|letter_sent_up)\\b`));
     // The loft is the long haul's (OR-1130): asked for only once the company has been below.
     expect(text).toContain(`Topic ${t}_room_rent with ${t}_innkeeper "Ask {${t}_innkeeper} for the loft, by the week" when been(actor, ${t}_ud) and not`);
-    // Trader 1 sells provisions, light and arms, and buys valuables; Trader 2 buys what is gathered.
+    // The gate sells provisions and light, and buys valuables; the smith sells arms; the healer buys what is gathered.
     const person = (id: string) => new RegExp(`^\\s*Person ${id} [^\\n]*`, 'm').exec(text)![0];
-    expect(person(`${t}_merchant`)).toMatch(/Sells rations .* Sells torch .* Sells spear /);
+    expect(person(`${t}_merchant`)).toMatch(/Sells rations .* Sells torch /);
+    expect(person(`${t}_smith`)).toMatch(/Sells spear /);
     // And a dearer shelf, the economy's first rung (OR-1127): each at its catalog worth, beyond a start's purse.
     for (const [what, fee] of ReferenceSettlement.dearer) {
-      expect(person(`${t}_merchant`)).toContain(`Sells ${what} for ${fee} coin from 1.`);
+      expect(person(`${t}_smith`)).toContain(`Sells ${what} for ${fee} coin from 1.`);
       expect(Canon.items[what]?.value).toBe(fee);
       expect(fee).toBeGreaterThanOrEqual(30);
     }
-    // And Trader 2's chest, the ladder above it (OR-1124): the SRD's wonders, each at its catalog worth, one of each.
+    // And the town's chest, the ladder above it (OR-1124): the SRD's wonders, each at its catalog worth, one of each.
     for (const [what, fee, n] of ReferenceSettlement.chest) {
-      expect(person(`${t}_innkeeper`)).toContain(`Sells ${what} for ${fee} coin from ${n}.`);
+      expect(person(`${town}_innkeeper`)).toContain(`Sells ${what} for ${fee} coin from ${n}.`);
       expect([Canon.items[what]?.value, n]).toEqual([fee, 1]);
       expect(Canon.items[what]?.source?.orsino).toBeTruthy();
     }
-    expect(person(`${t}_innkeeper`)).toContain('Sells silvered_bracers for 80 coin from 1.');
-    expect(person(`${t}_innkeeper`)).toContain('Sells ring_of_strength for 150 coin from 1.');
+    expect(person(`${town}_innkeeper`)).toContain('Sells silvered_bracers for 80 coin from 1.');
+    expect(person(`${town}_innkeeper`)).toContain('Sells ring_of_strength for 150 coin from 1.');
     // Every rung of the ladder has a ware on it, each a few times the last's dearest.
     const wares = [...ReferenceSettlement.provisions, ...ReferenceSettlement.arms, ...ReferenceSettlement.dearer,
       ...ReferenceSettlement.remedies, ...ReferenceSettlement.chest];
@@ -96,8 +92,8 @@ describe('the reference game\'s settlement', () => {
     expect(climb.filter((fee, k) => k > 0 && fee > climb[k - 1]! * 1.34)).toEqual([]);
     expect(text).toContain(`Initially Assert buysValuables(${t}_merchant).`);
     expect(person(`${t}_innkeeper`)).toMatch(/Buys herbs for \d+ coin/);
-    // Trader 2 buys back the wonders the chest holds, at half their worth, as far as the purse goes (OR-1621).
-    expect(text).toContain(`Initially Assert dealsIn(${t}_innkeeper, trade_rare).`);
+    // The gate buys back a wonder, at half its worth, as far as the purse goes (OR-1621, OR-13292).
+    expect(text).toContain(`Initially Assert dealsIn(${t}_merchant, trade_rare).`);
     expect(person(`${t}_priest`)).toMatch(/Offers lodging .* Offers healing /);
     expect(text).toContain(`Initially Assert restful(${t}_shrine).`);
     // The woods are entered from the heart; the way down is found at the fallen stones.
@@ -130,7 +126,8 @@ describe('the reference game\'s settlement', () => {
         said.club += club ? 1 : 0;
         said.fire += fire ? 1 : 0;
       }
-      expect(text).toMatch(new RegExp(`Person ${t}_merchant .*Sells oil_firebomb .*Sells club `));
+      expect(text).toMatch(new RegExp(`Person ${t}_merchant .*Sells oil_firebomb `));
+      expect(text).toMatch(new RegExp(`Person ${t}_smith .*Sells club `));
     }
     expect([said.club > 0, said.fire > 0]).toEqual([true, true]);
   });

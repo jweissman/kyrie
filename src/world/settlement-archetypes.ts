@@ -34,8 +34,6 @@ export interface ArchetypeWords {
   matters: [string, string, string];
   // The way down said of the town: where it is ({town}), and its sight of awe ({town}).
   named: string; found: string; awe: string;
-  // The house's role, where the trade the town lives by is not the archetype's own.
-  role?: string;
   // What the town's heart shows of the archetype by day, after what its founding shows (the sea, for the coast).
   green?: string;
   // Who sees a band go down into the deep while the company is up, and says so in the town.
@@ -61,7 +59,7 @@ export class SettlementArchetypes {
     words: {
       wild: 'the old woods', witness: 'A charcoal-burner',
       merchant: 'sells what the woods ask for and buys what comes out of them',
-      dealer: 'trades in what the woods give and hears what is seen in them',
+      dealer: 'mends whoever is carried in and hears what is seen in the woods',
       shop: 'A gap in the paling where the road comes in, and a cart drawn up beside it under an awning. Sacks and coils of rope are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
       matters: ["'Rain on the thatch, and the price of skins,' says {keeper}. 'What comes out of the woods comes through here.'",
@@ -77,8 +75,7 @@ export class SettlementArchetypes {
     words: {
       wild: 'the headland', witness: 'A boy at the nets',
       merchant: 'sells what the boats and the headland ask for and buys what comes up out of it',
-      dealer: 'mends nets, sells the catch, and hears what is seen along the shore',
-      role: 'net-maker and fishmonger',
+      dealer: 'mends whoever is carried in and hears what is seen along the shore',
       green: 'Past the last house the grey sea comes in over the shingle.',
       shop: 'The road comes in between two whale ribs, and a cart stands beside them under a patched sail. Coils of rope and pots of tar are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'A driftwood fire burns in the middle of the floor. Dried kelp and split fish hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
@@ -95,8 +92,7 @@ export class SettlementArchetypes {
     words: {
       wild: 'the fen', witness: 'A reed-cutter',
       merchant: 'sells what the fen asks for and buys what comes out of it',
-      dealer: 'cuts reed, sells eels, and hears what is seen out on the fen',
-      role: 'reed-cutter and eel-seller',
+      dealer: 'mends whoever is carried in and hears what is seen out on the fen',
       green: 'Past the last staithe the reeds begin, and open water shines among them.',
       shop: 'The causeway comes in over a plank bridge, and a punt lies beside it under a reed awning, heaped with goods. Poles and coils of rope lean on its side. The scales in the bow are kept bright.',
       tap: 'A peat fire burns in the middle of the floor, under the reed thatch. Bundles of bog-myrtle hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
@@ -113,8 +109,7 @@ export class SettlementArchetypes {
     words: {
       wild: 'the fell', witness: 'A shepherd',
       merchant: 'sells what the fell asks for and buys what comes down off it',
-      dealer: 'keeps sheep, sells fleeces, and hears what is seen up on the fell',
-      role: 'shepherd and wool-seller',
+      dealer: 'mends whoever is carried in and hears what is seen up on the fell',
       green: 'Above the last roof the fell goes up in grey scree to the sky.',
       shop: 'The road comes in through a gap in a dry-stone wall, and a cart stands in the lee of it under a hide. Coils of rope and sacks are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'A fire of peat and heather burns in the middle of the floor. Fleeces are piled on the benches, and bunches of herbs hang over them. Behind a curtain is a cot for whoever is carried in.',
