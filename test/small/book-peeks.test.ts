@@ -35,8 +35,10 @@ describe('the books\' peeks', () => {
   });
   it('sets the card on the paper, opaque, taking no pointer, never over the line it came from', () => {
     expect(EncyclopediaPeeks.css).toMatch(/\.peek \{[^}]*background: var\(--paper\);[^}]*pointer-events: none;/);
-    expect(EncyclopediaPeeks.script).toContain('margin.prepend(card)');
-    expect(EncyclopediaPeeks.script).toContain('a.after(card)');
+    expect(EncyclopediaPeeks.script).toContain('r.bottom + 8');
+    // It hovers, and pushes nothing of the page aside: the contents' links had moved down under it (OR-12939).
+    expect(EncyclopediaPeeks.css).toMatch(/\.peek \{ position: fixed;/);
+    expect(EncyclopediaPeeks.script).not.toMatch(/\.(prepend|before)\(card\)/);
     expect(EncyclopediaPeeks.script).toContain("pointerType !== 'touch'");
   });
   it('gives each row to an entry a page of the frame names that entry\'s head, from the same data', () => {

@@ -403,3 +403,40 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
       mends its caster). Of nine readings (mage, cleric and mystic at levels 3, 6 and 10) each of three is best
       in three: the Long Hour for the mage, the Closed Circle for the cleric, Power for the mystic
     When: M22-beta, Game
+
+  @OR-12939 @P2 @defect
+  Scenario: The card of a cross-reference in the books hovers by its word, and moves nothing of the page
+    Wanted: "we lost the hover info box-card in the encyclopedia (instead of being a hovering card it now puts details
+      above the nav area, displacing all nav links which looks miserable)" | the owner, 28 December
+      (asks/2026-12-28-encyclopedia-pass.md)
+    Spec: test/small/book-peeks.test.ts
+    In: the books' peeks
+    Test: sets the card on the paper, opaque, taking no pointer, never over the line it came from
+    Status: closed (28 Dec, join-1229): the card of a cross-reference hovers again, just under its word, or above where
+      the page ends, and the contents' links keep their places; it had been put at the head of the contents since 25
+      December, moving every link down as it came. On a phone it still opens in the text, under its paragraph
+    When: M22-beta, Game
+
+  @OR-12418 @P2 @defect
+  Scenario: A long page of the books lays out what is near the screen, and one entry alone lays out no chapter
+    Wanted: The encyclopedia "feels a bit heavier/sluggish/bloated"; "I suspect the encyclopedia perf is more just poor
+      component-craft" | the owner, 28 December (asks/2026-12-28-encyclopedia-pass.md)
+    Spec: test/small/book-pages-light.test.ts
+    In: a long page of the books
+    Test: lays out each spread and table as it nears the screen, its height told beforehand
+    Status: closed (28 Dec, join-1229): every page laid out all its entries before anything was read, and an entry opened
+      alone laid out its whole chapter unseen. Each spread, each table and each letter of the printed index is laid out
+      as it nears the screen, and the chapter behind an entry is not laid out. At 1280, loaded in ms: the spells 1,849
+      and now 320; one spell 1,692 and 221; the creatures 1,512 and 279; arms 1,395 and 505; lives 1,111 and 295. Links
+      land as they did, and find reaches the last entry of a page
+    When: M22-beta, Game
+
+  @OR-12419 @P2 @requirement
+  Scenario: The books carry no more than is read
+    Wanted: A concerted pass over the encyclopedia, page by page, for what makes it heavy | the owner, 28 December
+      (asks/2026-12-28-encyclopedia-pass.md, DR-507). The page of spells is 1,130 KB: 198 of it the cards' words, 152
+      its marks, written out at every entry, and 66 its contents; a trial sends 7.2 MB, with a map of 6.1 MB beside
+      it. Accepted where no page is over 500 KB, a trial sends under 2 MB, and every page has been looked at, 1280
+      and 390 wide
+    Status: open (28 Dec)
+    When: M22-beta, Game

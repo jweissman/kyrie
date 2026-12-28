@@ -3128,6 +3128,30 @@ fewer kinds of thing are added this week, and a country drawn that nobody has re
 Source: asks/2026-12-28-arch-review-a-player-decision.md. Adds to: DR-505, DR-045, DR-428, DR-502. Capability:
 III-simulation/lasting-bonds.feature. Rows: OR-12940, OR-12941, OR-11005, OR-8136, OR-12647, OR-3180.
 
+### DR-507 · The books' card hovers, their trials are fights played back, and their pages lay out what is read · 2026-12-28 · active
+
+The owner: the card of a cross-reference had come to stand above the contents, "displacing all nav links which looks
+miserable"; the trials a page offers "should be playbacks in the full combat interface, not just a sim -- we should be
+able to pause, replay etc."; and the whole "feels a bit heavier/sluggish/bloated". Of the last they asked whether the page
+must be virtualized, and suspected "poor component-craft". Measured on the 1,130 KB page of spells, 18,647 elements: 1,215
+of its 1,849 ms went to laying out all 732 entries, and one spell opened alone laid out the same 732 first.
+
+- **The card hovers** beside its word and moves nothing (OR-12939). The books are the one exception to DR-027's rule that
+  nothing floats over text, by the owner's word.
+- **The browser virtualizes, not the page.** Each spread of entries and each table is laid out as it nears the screen
+  (`content-visibility`), its height told beforehand from its words. Every entry stays in the page, so that a link, the
+  browser's own find and a printing reach it. The same page loads in 320 ms, one spell in 221 (it was 1,692), and the
+  creatures in 279 (OR-12418). No script draws rows as the reader scrolls.
+- **A trial is a fight on the fight's own page,** played by the one engine, which can be paused, stepped and begun again;
+  no second page of a fight is kept for the books (OR-12920).
+- **What is left of the weight is gone through once** (OR-12419): the marks written out at every entry, the cards' words
+  sent with every page, and the 7.2 MB sent for a trial.
+
+Trade-off: the scroll bar's length is an estimate until a page has been read through.
+
+Source: asks/2026-12-28-encyclopedia-pass.md. Adds to: DR-256, DR-493, DR-027. Capability: I-play/the-book.feature,
+I-play/fights.feature. Rows: OR-12939, OR-12418, OR-12419, OR-12920.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

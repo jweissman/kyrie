@@ -105,7 +105,7 @@ export class EncyclopediaHtml implements EntryInks {
   }
   // A listing in the manual's spreads (EncyclopediaManual.spreads, OR-9620), a long entry's run on.
   private spread(entries: readonly Entry[]): string {
-    return `<div class="spread${EncyclopediaManual.runs(entries) ? ' runs' : ''}">${
+    return `<div class="spread${EncyclopediaManual.runs(entries) ? ' runs' : ''}" style="--tall:${EncyclopediaManual.tall(entries)}">${
       entries.map(e => this.listed(e)).join('')}</div>`;
   }
   // A book's own page: its subjects as cards, then its index for whoever would wander.
@@ -155,7 +155,7 @@ export class EncyclopediaHtml implements EntryInks {
       return `<tr class="item"${at}>${head}` + r.slice(1).map(c => `<td>${
         EncyclopediaWords.inline(c, this.where, 'table in the encyclopedia')}</td>`).join('') + '</tr>';
     }).join('');
-    return `<div class="scroll" tabindex="0" role="region" aria-label="${EncyclopediaHtml.esc(subject)}"><table><thead><tr>${t.head.map(h => `<th scope="col">${EncyclopediaHtml.esc(h)}</th>`).join('')}`
+    return `<div class="scroll" style="--tall:${EncyclopediaManual.rows(t.rows)}" tabindex="0" role="region" aria-label="${EncyclopediaHtml.esc(subject)}"><table><thead><tr>${t.head.map(h => `<th scope="col">${EncyclopediaHtml.esc(h)}</th>`).join('')}`
       + `</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   // A people's, a calling's, a way's or a kind of life's emblem beside its name, drawn as creation and play draw it
@@ -321,7 +321,7 @@ th { font: 700 11.5px/1.4 var(--told); letter-spacing: .07em; text-transform: up
   .head .sheet-key { padding-inline: 8px; }
   .head { gap: 4px 4px; } td:first-child { white-space: nowrap; } .head .back-to { padding-right: 10px; margin-right: 0; } }
 ${EncyclopediaManual.css}
-.entry-asked #book { visibility: hidden; }
+.entry-asked #book { display: none; }
 `;
   // The search: on a chapter page, entries and rows hide as you type; on the title page, every entry by its name.
   static readonly script = `
