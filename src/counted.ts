@@ -21,6 +21,11 @@ export class Counted {
     const head = name.toLowerCase().split(this.where)[0]!.split(/\s+/).at(-1)?.split('-').at(-1) ?? '';
     return /[^su]s$/.test(head) || ['men', 'folk', 'people', 'mice', 'geese', 'children', 'dead'].includes(head);
   }
+  // Several called by how many they are, without the number: "the robbers", of "the two robbers".
+  static unnumbered(name: string): string {
+    const [, first, rest] = /^the ([a-z]+) (.+)$/i.exec(name) ?? [];
+    return first && rest && this.words.indexOf(first.toLowerCase()) > 1 ? `the ${rest}` : name;
+  }
   private static readonly where =
     /\s+(?:under|in|of|at|from|by|on|beneath|behind|near|above|below|over|beside|outside)\s+/;
   // Whose a thing is: "Naivara's", "the wolves'", "the thing in the pipes'" (it had been "the pipes's wound":

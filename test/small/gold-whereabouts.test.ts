@@ -101,7 +101,7 @@ describe('who sells what the company wants', () => {
   it('sells it at the shop the company knows they keep, never where they stand unseen', async () => {
     // Mabel gone out to the lane unseen, as the company comes to Hythe: her shop is known by its sign, she is not.
     const t = await Tiny.start(hamlet(`Objective rats when true toward cellar "Clear the rats out of {cellar}.".
-      Initially Set quantity(party, gold) to 5.`), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', outfit: 'own' }] });
+      Initially Set quantity(party, gold) to 5.`), { horizon: ['belongings'], party: [{ name: 'Ilse', raceId: 'elf', classId: 'thief', outfit: 'own' }] });
     t.follow('rats');
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__mabel', 't__shop') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__mabel', 't__lane') }]));
