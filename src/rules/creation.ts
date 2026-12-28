@@ -14,7 +14,7 @@ export interface Chassis {
   weapons: string[]; armor: string[]; fixed?: Record<Attribute, number>; hitPoints?: number;
   growth?: { hitPoints?: { base: number; perLevel: number } };
   // A fixed stat block's Hit Dice (see Statistics.hitDice): its hit points, whatever level it is met at.
-  hitDice?: string;
+  hitDice?: string; listedHp?: number;
 }
 // Who would use a thing: their calling, and the perks they hold.
 export interface Trained { classId?: string | undefined; traits?: readonly string[] | undefined }
@@ -43,7 +43,7 @@ export class Creation {
         ...typeof st.attributes === 'object' ? { fixed: Object.fromEntries(Object.entries(st.attributes)
           .map(([k, v]) => [k, v + grow])) as Record<Attribute, number> } : {},
         ...st.hitPoints ? { hitPoints: st.hitPoints } : {}, ...st.growth ? { growth: st.growth } : {},
-        ...st.hitDice ? { hitDice: st.hitDice } : {} };
+        ...st.hitDice ? { hitDice: st.hitDice, ...st.listedHp ? { listedHp: st.listedHp } : {} } : {} };
     }
     const a = catalog.ancestry(raceId) ?? CharacterFacts.given.ancestries()[raceId], c = this.classOf(classId);
     if (!a || !c) { throw new Error(`A person needs an ancestry and a class: ${raceId}/${classId ?? '-'}`); }
@@ -67,7 +67,8 @@ export class Creation {
     at: { thrown?: number; company?: number } = {}): number {
     // Its Hit Dice may read its level and the company it meets (#level, #company: see StatExpressions).
     if (chassis.hitDice) {
-      return Math.max(1, at.thrown ?? Amounts.listed(chassis.hitDice, { level, company: at.company ?? 1 }));
+      return Math.max(1, at.thrown ?? chassis.listedHp
+        ?? Amounts.listed(chassis.hitDice, { level, company: at.company ?? 1 }));
     }
     return chassis.hitPoints ?? (chassis.growth?.hitPoints ? this.grown(chassis.growth.hitPoints, level, constitution)
       : this.hitPoints(chassis.hitDie, level, constitution));

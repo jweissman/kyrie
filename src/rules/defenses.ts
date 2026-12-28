@@ -11,6 +11,7 @@ export type Defense =
   | { kind: 'immunity'; to: DamageSelector[] }
   | { kind: 'resistance'; to: DamageSelector[]; amount: number | string; mode: 'flat' | 'fraction' }
   | { kind: 'reduction'; amount: number | string; unless?: string[]; all?: true; to?: DamageSelector[]; least?: number }
+  | { kind: 'fastHealing'; amount: number }
   | { kind: 'regeneration'; amount: number | string; stoppedBy?: DamageSelector[] }
   // Spell resistance: a spell that allows it falls on this one only past a caster's check (see SpellResistance).
   | { kind: 'spellResistance'; amount: number };
@@ -36,7 +37,7 @@ interface Blow {
 // rolls a die unless a
 // defense's amount is dice, and then by the caller's stream.
 export class Defenses {
-  static readonly kinds = ['immunity', 'resistance', 'reduction', 'regeneration', 'spellResistance'];
+  static readonly kinds = ['immunity', 'resistance', 'reduction', 'regeneration', 'fastHealing', 'spellResistance'];
   static readonly modes = ['flat', 'fraction'];
   // Whether a selector names this kind of harm.
   static selects(to: DamageSelector[] | undefined, type: string, physical: string[]): boolean {

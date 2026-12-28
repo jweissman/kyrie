@@ -151,6 +151,7 @@ export class CreatureFidelity {
       ? [`reduction ${d.amount}/${[...d.unless ?? []].sort().join(d.all ? '+' : ' or ') || '-'}`]
       : d.kind === 'resistance' ? d.to.map(t => d.mode === 'flat' ? `resistance ${String(t)} ${d.amount}` : `fraction ${String(t)} ${d.amount}`)
         : d.kind === 'immunity' ? d.to.map(t => `immunity ${String(t)}`)
+          : d.kind === 'fastHealing' ? [`fast healing ${d.amount}`]
           : d.kind === 'spellResistance' ? [`SR ${d.amount}`] : [`regeneration ${d.amount}`])
       .filter(x => !/resistance electric /.test(x) || !theirs.includes(x.replace('electric', 'lightning'))).sort();
     for (const [type, amount] of Object.entries(resistances)) {
