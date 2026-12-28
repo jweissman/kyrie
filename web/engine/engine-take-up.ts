@@ -88,20 +88,25 @@ export class EngineTakeUp {
     const { screen } = this.reach();
     if (screen) { yield* EngineTakeUp.beside(session, screen, this.stoodAt(session)); }
   }
-  // The ways on nobody of the company has walked, the page of each read as if it stood where the way leads (Supposed):
-  // once for each place, since what is slow of it is the first asking, and again once something is taken up (a module
-  // joined is another world's, and nothing read of the one before is kept: KeptReading).
+  // The ways on nobody of the company has walked, each asked as if it stood where the way leads (Supposed): the page of
+  // each that the question now asked has a row for is read whole, and of the rest, only what is on offer there. A
+  // green has fifteen ways on, and the page of each holds a megabyte. Once for each place, since what is slow of it is
+  // the first asking, and again once something is taken up (a module joined is another world's, and nothing read of the
+  // one before is kept: KeptReading).
   private stood?: { module: Readonly<Module>; at: Set<string> };
   private stoodAt({ campaign: { module } }: PlaySession): Set<string> {
     if (this.stood?.module !== module) { this.stood = { module, at: new Set() }; }
     return this.stood.at;
   }
   private static *beside(session: PlaySession, screen: Screen, stood: Set<string>): Generator<void> {
+    const rows = new Set(session.told?.question.place?.rows.map(r => r.id));
     for (const { destination: { id }, visited, blocked } of screen.exits) {
-      if (visited || blocked || stood.has(id)) { continue; }
-      stood.add(id);
+      const row = `exit:${id}`, whole = rows.has(row);
+      if (visited || blocked || stood.has(row) || (!whole && stood.has(id))) { continue; }
+      stood.add(whole ? row : id);
       yield;
-      yield* EngineTakeUp.supposed(new Supposed(session.campaign, id));
+      const there = new Supposed(session.campaign, id);
+      if (whole) { yield* EngineTakeUp.supposed(there); } else { there.offered(); }
     }
   }
   // The page of a place the company does not stand at, but for its dangers, which are reckoned a fight at a time

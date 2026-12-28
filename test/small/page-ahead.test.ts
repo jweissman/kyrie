@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Twins } from '../support/twins';
@@ -7,6 +7,7 @@ import { Supposed } from '../../src/campaign/supposed';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { FightBudget } from '../../src/presentation/fight-budget';
 import { KeptParts } from '../../src/presentation/kept-parts';
+import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 
@@ -77,5 +78,25 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
     expect(FightBudget.unreckoned(() => ScreenModel.build(there))).toBeUndefined();
     EngineTakeUp.read(session);
     expect(DangerSense.played).toBe(played);
+  });
+  // A green has more ways on than its page has rows, and a page read is kept.
+  it('is read whole only where the page has a row for the way, and what is on offer asked of the rest', async () => {
+    const lanes = ['n', 'e', 's', 'w', 'x', 'y', 'z'].map(at => `Place ${at} "lane ${at}" is room outdoors.
+      Passage to${at} "the way to lane ${at}" is path between cross and ${at}.`).join(' ');
+    const { session } = await Tiny.start(`Place cross "the cross" is room outdoors. ${lanes}
+      Company party "You" of 1 at cross. Goal false.`, { horizon: ['inhabitants', 'belongings', 'canon'] });
+    new Runner(session).said();
+    const rows = session.told!.question.place!.rows.map(x => x.id).filter(id => id.startsWith('exit:'));
+    const whole = new Set<string>(), asked = new Set<string>(), there = (at: unknown) => at instanceof Supposed
+      ? [`exit:${at.world.one('at', 'party')}`] : [];
+    const observe = spyOn(PlayerView, 'observe'), offered = spyOn(Supposed.prototype, 'offered');
+    try {
+      EngineTakeUp.read(session);
+      for (const [at] of observe.mock.calls) { there(at).forEach(id => whole.add(id)); }
+      for (const at of offered.mock.contexts) { there(at).forEach(id => asked.add(id)); }
+    } finally { observe.mockRestore(); offered.mockRestore(); }
+    expect(rows.length).toBeGreaterThan(0);
+    expect([...whole].sort()).toEqual([...rows].sort());
+    expect(asked.size).toBe(7);
   });
 });

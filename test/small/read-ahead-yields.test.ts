@@ -1,5 +1,6 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Runner } from '../../src/cli/runner';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 import { Supposed } from '../../src/campaign/supposed';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -19,8 +20,8 @@ import type { PlaySession } from '../../src/session/play-session';
 describe('what the next page reads, worked out ahead', () => {
   const yard = 'Place aheadyard "the yard" is room outdoors. Company party "You" of 1 at aheadyard.';
   // The world's first holdings just taken up (PlaySession.soon), and nothing charged.
-  const taken = (s: PlaySession) => ({ campaign: s.campaign, soon: () => Promise.resolve(true), first: () => new Set(),
-    charging: () => () => undefined }) as unknown as PlaySession;
+  const taken = (s: PlaySession) => ({ campaign: s.campaign, told: s.told, soon: () => Promise.resolve(true),
+    first: () => new Set(), charging: () => () => undefined }) as unknown as PlaySession;
   const watched = () => ({ ready: spyOn(AttentionReads, 'ready'), cast: spyOn(EngineTakeUp, 'cast'),
     built: spyOn(ScreenModel, 'build'), told: spyOn(Narrator, 'leaf'), doors: spyOn(HexBoundary, 'ready'),
     names: spyOn(EngineTakeUp, 'sorted'), order: spyOn(JoinOrder, 'ahead') });
@@ -90,13 +91,14 @@ describe('what the next page reads, worked out ahead', () => {
       expect(run.mock.calls.length).toBe(1);
     } finally { EngineTakeUp.grace = grace; }
   });
-  // And the page of each way on nobody has walked is read as if the company stood where it leads (OR-5350, OR-13110;
-  // what it comes to is test/small/page-ahead's): once for each place,
+  // And the page of each way on nobody has walked, and that the page has a row for, is read as if the company stood
+  // where it leads (OR-5350, OR-13110; what it comes to is test/small/page-ahead's): once for each place,
   // and what is offered there when it comes is what a cold grounding gives, none of it held from the step supposed.
   it('asks once what is offered where each way not yet walked leads, and the step finds it as it is', async () => {
     const t = await Tiny.start(`${yard} Place aheadbarn "the barn" is room indoors.
       Passage aheaddoor "a door" is path between aheadyard and aheadbarn.
       Item aheadpail "a pail" is torch at aheadbarn.`, { horizon: ['inhabitants', 'belongings'] });
+    new Runner(t.session).said();
     const ahead = spyOn(PlayerView, 'observe'), c = t.campaign, ids = () => c.offered().map(o => o.id);
     try {
       const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined), session = taken(t.session);
