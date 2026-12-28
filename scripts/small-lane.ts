@@ -90,7 +90,8 @@ export class SmallLane {
       { stdout: 'pipe', stderr: 'pipe' });
     const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
     const code = await p.exited;
-    process.stdout.write(`${err}${out}`);
+    // Written whole before the lane ends: a failure's own lines had been lost with the pipe, its spec unnamed.
+    await Bun.write(Bun.stdout, `${err}${out}`);
     return code;
   }
   private static keep(from: string): number {

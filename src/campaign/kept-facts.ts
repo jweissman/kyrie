@@ -37,10 +37,10 @@ export class KeptFacts {
     this.places.set(key, this.places.size);
     return this.places.size - 1;
   }
-  private word(w: string): number {
-    const had = this.words.get(w);
+  private word(name: string): number {
+    const had = this.words.get(name);
     if (had !== undefined) { return had; }
-    this.words.set(w, this.words.size);
+    this.words.set(name, this.words.size);
     return this.words.size - 1;
   }
   // The save whole again, its facts put back where they were taken from (in place: it was read for this alone); as it
