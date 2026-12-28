@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { ModuleBundle } from '../../src/campaign/module-bundle';
 import { PlaySession } from '../../src/session/play-session';
 import { Content } from '../../src/content';
+import { AskedAbout } from '../../src/presentation/asked-about';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Acts } from '../../src/process';
 
@@ -30,5 +31,15 @@ describe('the attention readied while the player reads', () => {
     const acts = a.campaign.module.actions;
     expect(Acts.teaching(a.campaign.module)).toEqual(acts
       .filter(x => x.success.some(c => c.kind === 'assert' && c.call.name === 'knows')).map(x => x.id));
+  }, 30000);
+  it('has read what every question rests on before a press asks it', async () => {
+    const { campaign } = await start('attention-asked'), facts = spyOn(AskedAbout, 'facts');
+    try {
+      AttentionReads.ready(campaign);
+      expect(facts.mock.calls.length).toBe(campaign.module.actions.filter(a => a.topic).length);
+      facts.mockClear();
+      AskedAbout.marked(campaign, [{ parts: [{ text: 'Boots stand at the stair.', teaches: 'boots' }] }]);
+      expect(facts).not.toHaveBeenCalled();
+    } finally { facts.mockRestore(); }
   }, 30000);
 });
