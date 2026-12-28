@@ -3,7 +3,7 @@ import likeness from '../../data/paintings/likeness.json';
 import unfit from '../../data/paintings/unfit.json';
 import pcs from '../../data/paintings/pcs.json';
 import { PaintingConcepts } from './painting-concepts';
-import { LikenessWords } from './likeness-words';
+import { LikenessWords, type Said } from './likeness-words';
 
 // Who a portrait shows, as recorded by looking at it (data/paintings/seen.json, through bun scripts/paintings.ts).
 // What is said of someone a painting is chosen for (see Likeness.of).
@@ -11,10 +11,12 @@ export interface Asked { own?: string; background?: string; profession?: string;
   sex?: 'man' | 'woman';
   // The lines a player reads of them when they are met, which may say their years ("A small grey woman sits …").
   seen?: readonly string[] }
-export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number }
-// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows; and a
-// child's years, the fewest and the most they could be, since a girl of six and one of twelve are two pictures.
-export interface Sitting { callings: string; shows: string; years?: number[] }
+// years: a child's, the fewest and the most they could be, since a girl of six and one of twelve are two pictures.
+export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number;
+  years?: [number, number] }
+// A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows; and
+// their people, unsaid where they are human (Likeness.people).
+export interface Sitting { callings: string; shows: string; people?: string }
 // Whom a painting is wanted for: as much as the world knows of them.
 export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string[]; concept?: string; mourning?: boolean;
   homely?: boolean;
@@ -37,12 +39,14 @@ export class Likeness {
   static readonly faces = (likeness as unknown as { faces: Record<string, number> }).faces;
   static readonly sitters = new Map(Object.entries((likeness as unknown as { sitters: Record<string, string> }).sitters)
     .map(([id, s]) => {
-      const [sex, age, station, era, face] = s.split('|');
+      const [sex, age, station, era, face, years] = s.split('|'), [least, most] = years?.split('-').map(Number) ?? [];
       return [id, { sex: sex as Sitter['sex'], ...age ? { age } : {}, ...station ? { station } : {}, era: era!,
-        face: Number(face) }] as [string, Sitter];
+        face: Number(face), ...least && most ? { years: [least, most] } : {} }] as [string, Sitter];
     }));
   // The sitters painted for the talk page, chosen by Sitters alone and never among the old masters (best).
   static readonly sittings = (likeness as unknown as { sittings: Record<string, Sitting> }).sittings;
+  // The people a sitter of the talk page is of, as looked at: human, where the record says no other.
+  static people(id: string): string { return this.sittings[id]?.people ?? 'human'; }
   // Works of the same name, said differently by Orsino's backgrounds and the painters.
   static readonly synonyms: Record<string, string> = { smith: 'blacksmith', woodworker: 'carpenter', herdsman: 'shepherd',
     laborer: 'peasant', beadle: 'reeve', acolyte: 'deacon', stone_mason: 'mason', woodcutter: 'feller', skinner: 'furrier',
@@ -78,7 +82,7 @@ export class Likeness {
     const concept = who.concept && this.resolve(who.concept);
     let best: string | undefined, score = -Infinity;
     for (const [id, s] of this.sitters) {
-      if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || this.sittings[id] || at.taken.has(id)
+      if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || this.sittings[id] || s.years || at.taken.has(id)
         || (who.elder && s.age === 'young') || (who.years && s.age !== who.years)
         || (at.fitting && !this.fits(id, who))) {
         continue;
@@ -111,7 +115,12 @@ export class Likeness {
   // The painting of someone's work, where their work has one of its own (a tavernkeeper's), whoever else holds it.
   static work(at: Asked): string | undefined {
     const { concept } = this.read(at);
-    return concept && this.sitters.has(concept) && !this.unfit.has(concept) ? concept : undefined;
+    return concept && this.grown(concept) ? concept : undefined;
+  }
+  // Whether a painting shows one grown person, and is one the game will cast.
+  private static grown(id: string): boolean {
+    const sitter = this.sitters.get(id);
+    return !!sitter && !sitter.years && !this.unfit.has(id);
   }
   // What someone's words say: the words themselves, whose they are, and their work.
   private static read(at: Asked): { words: string[]; kin?: string; concept?: string } {
@@ -149,8 +158,10 @@ export class Likeness {
     // been painted as a grown rogue, and a small grey woman over her spectacles as a girl with a guitar (OR-11096).
     const told = LikenessWords.years(at), said = told === 'child' ? 'young' : told;
     const age = said ?? words.map(w => this.ages[w]).find(Boolean) ?? title?.age;
-    if (!sex && concept && this.sitters.has(concept) && !this.unfit.has(concept) && !at.taken?.has(concept)
-      && !at.held?.has(concept)) { return concept; }
+    if (LikenessWords.small(at) && !at.placed) {
+      return this.child(at, { ...sex ? { sex } : {}, ...station ? { station } : {}, key: at.key ?? words.join(' ') });
+    }
+    if (!sex && concept && this.grown(concept) && !at.taken?.has(concept) && !at.held?.has(concept)) { return concept; }
     // Someone known only by whose they are (the child's mother, the drover's son) is one of the working people; and
     // one whose words place them in no station (the sexton, an old man with a stick, the kitchen boy) one of the
     // middling folk of their sex and years: a portrait of someone who could be them, never their page in type, which
@@ -167,11 +178,6 @@ export class Likeness {
       ...age ? { age } : {}, ...mourning ? { mourning } : {}, ...homely ? { homely } : {},
       ...parent ? { elder: true } : {},
       ...said === 'young' || words.some(w => this.youths.has(w)) ? { youth: true } : {} };
-    // A child is painted as a child where a painting of one is left that nobody has, whatever its station (OR-11571: a
-    // boy of eight had been a bald young man; the talk page's own sitters show two girls and no boy, Sitters.child).
-    const child = sex && LikenessWords.small(at) && this.best({ sex, years: 'child', stations: [painted] },
-      at.key ?? words.join(' '), { taken: new Set([...at.taken ?? [], ...at.held ?? []]) });
-    if (child) { return child; }
     // Where none of their station is left to them (the country's people hold every grown woman of the working people's
     // paintings), one of the station beside it: a sick child's mother in a middling woman's cap and collar.
     // And of the years said of them before any other, as one of the common folk where their own station shows none.
@@ -187,6 +193,23 @@ export class Likeness {
     const years = said ?? (wanted.youth ? 'young' : undefined), key = at.key ?? words.join(' ');
     return this.best({ ...wanted, stations: [painted, ...beside, ...common], ...years ? { years } : {} }, key,
       { taken: at.taken ?? new Set() });
+  }
+  // A child is painted as a child, or by nobody (OR-12900: a boy of ten with a hare in a snare had been a grown man in
+  // a slashed doublet, and in nearly every country a carter or a fisher hung as the boy with the pipe): of the
+  // children's paintings nobody holds, here or a country away, the one of the years nearest theirs, two apart at the
+  // most; among those as near, one of their station, or of the poorest where nothing says it. Nobody grown is ever
+  // given one (best). Where none is left, or nothing says whether they are a boy or a girl, they are met in the place
+  // they stand in, with nobody painted there.
+  private static child(at: Said & { taken?: ReadonlySet<string>; held?: ReadonlySet<string> },
+    { sex = LikenessWords.called(at), station, key }: { sex?: Sitter['sex']; station?: string; key: string }):
+    string | undefined {
+    const n = LikenessWords.childhood(at)!, stations = [station, 'labouring', 'middling', undefined];
+    const left = [...this.sitters].filter(([id, s]) => s.years && s.sex === sex && !this.unfit.has(id)
+      && !at.taken?.has(id) && !at.held?.has(id));
+    return left.map(([id, s]) => {
+      const [least, most] = s.years!, years = Math.max(least - n, n - most, 0), of = stations.indexOf(s.station);
+      return { id, years, far: years * 10 + (of < 0 ? stations.length : of) + this.hash(`${key}:${id}`) / 2 ** 32 };
+    }).filter(x => x.years <= 2).sort((a, b) => a.far - b.far)[0]?.id;
   }
   // The stations one of a station may be painted in where none of their own is left.
   static readonly beside: Record<string, string[]> = { labouring: ['middling'], middling: ['labouring'] };

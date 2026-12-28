@@ -11,6 +11,8 @@ export interface SceneSubject {
   danger?: string; choices: Choice[];
   // A painting of someone who could be them: small and large copies, where the face sits, and its credit.
   portrait?: TargetRow['portrait'];
+  // Whether they would be painted and no painting left is theirs (see TargetRow).
+  faceless?: true;
   // Their emblem, where there is no likeness (see TargetRow).
   emblem?: string;
   // What can be seen of them now ("Nest is driving geese along the green"), and whether they are dead or down.
@@ -88,7 +90,8 @@ export class SceneModel {
       || s.choices.some(c => SceneModel.live(c));
     return { id: s.id, kind, name: name!, ...note ? { note } : {}, ...s.about ? { about: s.about } : {},
       ...row?.reckoning ? { danger: ChoiceList.chances[row.reckoning.danger] } : {},
-      ...row?.portrait ? { portrait: row.portrait } : {}, ...row?.emblem ? { emblem: row.emblem } : {},
+      ...row?.portrait ? { portrait: row.portrait } : row?.faceless ? { faceless: true as const } : {},
+      ...row?.emblem ? { emblem: row.emblem } : {},
       ...row?.says?.length ? { says: row.says } : {},
       ...row?.state ? { state: row.state } : {}, ...row?.recruit ? { recruit: row.recruit } : {},
       ...row?.stake && live ? { stake: true } : {}, ...row?.asked ? { asked: true } : {}, ...live ? { live } : {},

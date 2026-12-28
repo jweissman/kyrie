@@ -212,6 +212,9 @@ export interface TargetRow {
   // itself says.
   portrait?: { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
     card?: CardPicture };
+  // One person of a people the paintings show, and none of them theirs (a child, where every child's is given: DR-487,
+  // OR-12900): a talk with them is held over the place's own painting, with nobody in it.
+  faceless?: true;
   // Someone who would join the company: what they would bring, seen before they are asked.
   recruit?: Recruit;
   // Someone the company has a stake in (its family; whoever an aim it holds turns on): met first (see Stakes).

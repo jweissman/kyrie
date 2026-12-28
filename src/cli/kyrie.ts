@@ -155,7 +155,7 @@ export class KyrieCli {
   static readonly adventureUsage = [
     'usage: bin/kyrie adventure --world <seed> [--origin o] [--as race/calling/Name[/background]] [--create]',
     '         [--interactive | --headless] [--save-as] [--profile]',
-    '       bin/kyrie adventure --people lizardfolk (a new life of a people, begun at its home)',
+    '       bin/kyrie adventure --people lizardfolk (a new life in a people\'s own country; one of them: play --as lizardfolk/thief/Name)',
     '       bin/kyrie resume [save.json]',
     '  With no --as at a terminal (or with --create), you choose who you are as the page does; through a pipe with',
     '  nothing named, a new life at once begins, as the page\'s does (creation\'s who and where); --as fixes who.',
@@ -166,7 +166,7 @@ export class KyrieCli {
     if (all.includes('--help') || all.includes('-h')) { console.log(this.adventureUsage); return 0; }
     const args = TerminalMode.rest(all), options = PlayTool.parse(args);
     // No world named, at the keys (or asked, --create): the title's Play, as the page's (TerminalPlay, OR-160).
-    // --people: a new life of that people, begun at its own home (FreshSeeds.home).
+    // --people: a new life in that people's own country (FreshSeeds.home), of a people creation offers there.
     if (!options.world && !options.campaign && (!!process.stdin.isTTY || args.includes('--create') || !!options.people)) {
       return TerminalPlay.main(all);
     }

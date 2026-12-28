@@ -21,6 +21,8 @@
 .sitter.in-place > img { position: relative; }
 .sitter .scene-surface .scene-view .scenery { inset: -8px; }
 .sitter .scene-surface:not(.unlit) .scene-view .scenery img { filter: blur(2.5px) brightness(.62) saturate(.8); }
+/* Nobody is painted there: the place itself, as the resting page has it, for there is nobody to look at before it. */
+.sitter.nobody .scene-surface:not(.unlit) .scene-view .scenery img { filter: none; }
 .sitter .scene-surface.at-evening ~ img { filter: brightness(.94) sepia(.08); }
 .sitter .scene-surface:is(.at-night, .unlit) ~ img { filter: brightness(.84) saturate(.88); }
 /* Unpainted: a plate in the painting's place, as the books' are: the emblem inked in a ruled frame of a portrait's

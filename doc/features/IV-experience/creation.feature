@@ -89,10 +89,10 @@ Feature: Character creation
     In: Character › The core's making
     Test: makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with a perk of its own
 
-  Scenario: offers the same callings in every other country, its people and its perks whole
+  Scenario: offers the same callings in every other country, its perks whole, to the peoples who have sat for a company
     Spec: test/features/character/the-core.pin.test.ts
     In: Character › The core's making
-    Test: offers the same callings in every other country, its people and its perks whole
+    Test: offers the same callings in every other country, its perks whole, to the peoples who have sat for a company
 
   Scenario: offers the whole catalog where the setting narrows nothing
     Spec: test/features/character/the-core.pin.test.ts

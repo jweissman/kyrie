@@ -67,6 +67,15 @@ by proof slices, one path whole before many.
 | **Tally-keeper** (the anchors' new keeper) | Finnan, keeper of the tally-board | *Chalk*: always knows the board's best job | The Company's lost hands; the warden's tally; the deep's last count → *Delver's due*, *Warden's leave* | The board's jobs, without end | *The Final Tally*: name the deep's deepest, and it is so |
 | **Shrine-keeper** | the reference town's priest (Clovis and her like) | *Blessing*: one bad roll a day turned | The god's errand; the profaned altar; the pilgrimage → *Rite*, *Sanctuary* | Rites, alms and the god's work | *The Golden Path*: the optimum, always seen (the owner's Knight of faith) |
 
+**Children** (OR-12900, 27 December). A child is painted as a child, or by nobody, and there are three boys and two
+girls to paint them all: a small boy of six or so, a pipe-boy of twelve, a rich boy of fourteen, a girl of about seven
+and one of about twelve. Wanted, the most served first:
+1. **A poor country boy of about ten,** in patched homespun: the boy with the hare, Dannel Hobb, the lamp-boys, the boys
+   of the greens.
+2. **A second girl of ten to twelve,** in work clothes: Otty, Elspie, the hungry girl and Nell are up to three to a
+   country, and there is one girl of their years.
+3. **A second small boy, of six to eight,** without the winged hat: Wat, Tobit, Tibby Breck.
+
 **Creation's portrait grid** (data/paintings/pcs.json): the owner's nine class sheets (classes i–ix) give 81 figures,
 69 of them for play, cut on encyclopedia-1129 (not yet on main). Re-measure the grid's empty cells once that lands.
 

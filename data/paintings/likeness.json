@@ -2305,7 +2305,7 @@
   "cartographer": "man|adult|high|early|18",
   "chancellor": "man|adult|high|early|20",
   "character-actor": "man|adult|high|early|15",
-  "charm-giver": "man|child||late|20",
+  "charm-giver": "man|child||late|32|5-9",
   "chatterer": "woman|young|high|modern|25",
   "chemist": "woman|young|high|early|22",
   "chocolatier": "man|adult|high|late|18",
@@ -2386,14 +2386,14 @@
   "falconer": "woman|young|labouring|late|20",
   "feller": "man|old|labouring|modern|25",
   "fencing-master": "man|adult|middling|late|22",
-  "fifer": "man|child|labouring|late|25",
+  "fifer": "man|child|labouring|late|36|10-14",
   "fighter": "man|old||late|25",
   "financier": "man|adult|high|late|25",
   "fixer": "woman|young|high|modern|15",
   "flack": "man|young|artist|early|18",
   "flaneur": "woman|young|high|late|30",
   "florist": "woman|young|labouring|early|22",
-  "flying-squirrel-trainer": "man|child|high|late|25",
+  "flying-squirrel-trainer": "man|child|high|late|29|11-15",
   "folly": "woman|young||late|20",
   "fool": "man|adult|high|early|22",
   "foundress": "woman|adult|high|early|22",
@@ -2472,7 +2472,7 @@
   "lutenist": "woman|adult|middling|early|20",
   "luthier": "woman|young|player|late|25",
   "lyricist": "woman|young|high|late|20",
-  "madrileña": "woman|child|middling|late|22",
+  "madrileña": "woman|young|middling|late|22",
   "magistrate": "man|old|high|late|20",
   "magus": "man|adult||early|25",
   "marquesa": "woman|young|high|modern|15",
@@ -2626,7 +2626,7 @@
   "sitting-cassandra": "woman|adult|middling|early|29",
   "sitting-charity": "woman|adult|middling|early|24",
   "sitting-chastity": "woman|adult|religious|early|26",
-  "sitting-child": "woman|child|labouring|early|37",
+  "sitting-child": "woman|child|labouring|early|37|5-9",
   "sitting-circe": "woman|adult|high|early|36",
   "sitting-contemplative": "man|adult|learned|early|34",
   "sitting-courtier": "woman|adult|high|early|31",
@@ -2661,7 +2661,7 @@
   "sitting-homilist": "woman|young|middling|early|38",
   "sitting-hope": "woman|young|labouring|early|26",
   "sitting-humility": "woman|adult|labouring|early|28",
-  "sitting-innocence": "woman|child|middling|early|29",
+  "sitting-innocence": "woman|child|middling|early|29|10-13",
   "sitting-iseult": "woman|young|high|early|35",
   "sitting-justice": "woman|adult|learned|early|24",
   "sitting-king": "man|old|high|early|32",
@@ -2837,11 +2837,7 @@
   },
   "sitting-child": {
    "callings": "child girl lass daughter sister niece granddaughter ward orphan foundling goose-girl gooseherd urchin pupil gleaner scullion runner twin",
-   "shows": "small girl with red-brown curls and freckles in a white kerchief, a brown bodice and patched blue sleeves, seated, a loop of ribbon in her hands, looking up",
-   "years": [
-    5,
-    9
-   ]
+   "shows": "small girl with red-brown curls and freckles in a white kerchief, a brown bodice and patched blue sleeves, seated, a loop of ribbon in her hands, looking up"
   },
   "sitting-circe": {
    "callings": "enchantress sorceress witch wizard magus diviner oracle sibyl soothsayer alchemist apothecary poisoner herbalist herb-wife healer physician vintner cupbearer hostess innkeeper lady noblewoman countess courtesan mistress priestess queen spell-merchant charm-seller",
@@ -2981,11 +2977,7 @@
   },
   "sitting-innocence": {
    "callings": "child girl lass maiden daughter sister niece granddaughter ward orphan foundling pupil student apprentice goose-girl gooseherd shepherd runner scullion acolyte twin",
-   "shows": "girl of about twelve with brown bobbed hair in a white band and freckles, a dark blue bodice with a square white collar, ochre cuffs and an ochre skirt, standing, her hands clasped, looking aside",
-   "years": [
-    10,
-    13
-   ]
+   "shows": "girl of about twelve with brown bobbed hair in a white band and freckles, a dark blue bodice with a square white collar, ochre cuffs and an ochre skirt, standing, her hands clasped, looking aside"
   },
   "sitting-iseult": {
    "callings": "princess lady noblewoman noble heiress gentlewoman betrothed bride lover countess viscountess baroness aristocrat",

@@ -336,7 +336,7 @@ export class ScreenModel {
       const emblem = animal || beast ? 'animal' : playable && Emblems.has(member!.raceId) ? member!.raceId : undefined;
       const entry = !playable && member && !dark ? EncyclopediaEntry.creature(catalog, member.raceId) : undefined;
       return { id: p.id, kind: playable || soul ? 'person' : animal ? 'animal' : 'creature', name, ...(note ? { note } : {}),
-        ...portrait ? { portrait } : {}, ...emblem ? { emblem } : {}, ...entry ? { entry } : {},
+        ...Portraits.shown(portrait, likened && at.campaign, p), ...emblem ? { emblem } : {}, ...entry ? { entry } : {},
         ...Band.standing(p) > 1 ? { many: true } : {}, ...Bodies.isDevice(member?.raceId ?? '') && { device: true },
         ...(!dark && !p.state && p.activity ? { activity: p.activity } : {}), ...(look ? { look } : {}),
         ...(p.state ? { state: p.state === 'dead' ? 'dead' as const : 'down' as const } : {}), acts };

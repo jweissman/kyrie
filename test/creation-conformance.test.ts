@@ -12,14 +12,13 @@ import type { Asking } from '../src/cli/terminal-input';
 // the page's worker is asked, by the cards' ids. Each choice goes to the engine (world, creation, set-out); neither
 // client decides a step, a card's place or what a choice settles. The lives made, the starts, the places come to and
 // the four each first page leads with, and what each of them is, are the same.
-// A mountain country, whose first life may be an elf (conform's frost country now begins in the coast's first town,
-// whose lives are human, as the woods' are: OR-7590).
+// A mountain country, whose people nobody has sat for: its first life is a human, as every country's is while the
+// sitters are (OR-12854), and neither client asks (an elf had been made here).
 const seed = 'high30';
 // What is chosen, by step: a card by its id; and the name written. Where the life begins is not asked (OB-16).
-// An elf mage, of the four callings every drawn country offers (the owner, 28 November, evening; OR-2250): a dwarf
-// cleric had been made here, and a dwarf, who may be only a warrior of the four, is now asked no calling.
+// A mage, of the callings every drawn country offers (the owner, 28 November, evening; OR-2250).
 const chosen = (_setting: Setting): Partial<Record<CreationStep['id'], string>> => ({
-  you: 'elf', calling: 'mage', before: 'learning', presenting: 'she', name: 'Hild' });
+  calling: 'mage', before: 'learning', presenting: 'she', name: 'Hild' });
 class Conform {
   // As the terminal plays, blind: the number printed beside the card's name, read off the lines as a player reads
   // them, or `more` first where it is not among the four shown.
@@ -68,7 +67,7 @@ describe('one player journey, from no character, in the terminal and as the page
     const terminal = await Conform.terminal(), page = await Conform.page();
     expect(terminal.state.member).toEqual(page.state.member);
     expect(terminal.state.origin).toBe(page.state.origin);
-    expect([page.state.member.raceId, page.state.member.classId, page.state.member.name]).toEqual(['elf', 'mage', 'Hild']);
+    expect([page.state.member.raceId, page.state.member.classId, page.state.member.name]).toEqual(['human', 'mage', 'Hild']);
     expect(Conform.seen(terminal.frame)).toEqual(Conform.seen(page.frame));
     // Re-pinned (OR-10361): high30 draws the drover at Fieldrun now, and not the order's errand, so the life begins as
     // kin. And (OR-10898) with five to be met on the road where there were three, it is the gatherer now, and the

@@ -24,6 +24,7 @@ import { ChoiceRow } from './choice-row';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
+import { Scenery } from '../../../src/ui/scenery';
 import { TalkScroll } from './talk-scroll';
 import { Scrolled } from './scrolled';
 import type { Depth } from '../../../src/frame/row-depth';
@@ -153,14 +154,20 @@ export class TalkStage {
   // painting has its column to itself, its edges darkened into the room, and the painter's credit at its darkened
   // foot. Unpainted, the column holds a plate, as a book's are (the people's emblem, or anyone's, inked in a ruled
   // frame of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole,
-  // never a name alone (the owner, 5 and 7 November).
+  // never a name alone (the owner, 5 and 7 November). One who would be painted, and has no painting left that is theirs
+  // (a child, OR-12900: TargetRow.faceless), is spoken with over the place's own painting, with nobody in it, as the
+  // Spectrum's page is; the plate is for whoever is known by their people's emblem, and for a place with no painting.
   static Sitter({ app }: { app: ReaderApp }) {
     const given = app.menu.talk!.subject.portrait, [failed, fail] = useState<string[]>([]);
     // One of the talk page's own sitters is set in the place they are met in, its painting behind them (OR-8557).
     const src = [given?.cut, given?.large].find(p => p && !failed.includes(p)), portrait = src ? given : undefined;
+    const screen = app.state.frame!.screen;
+    if (!portrait && app.menu.talk!.subject.faceless && Scenery.seen(screen)) {
+      return <div className="sitter nobody"><SceneSurface.Painted screen={screen} /></div>;
+    }
     return (
       <div className={`sitter${portrait ? '' : ' unpainted'}${src && src === given?.cut ? ' in-place' : ''}`}>
-        {src && src === given?.cut && <SceneSurface.Painted screen={app.state.frame!.screen} />}
+        {src && src === given?.cut && <SceneSurface.Painted screen={screen} />}
         {portrait && <img src={src} alt="" decoding="async" onError={() => fail([...failed, src!])}
           style={{ objectPosition: `50% ${src === portrait.cut ? portrait.focus - 8 : portrait.focus}%` }} />}
         {/* Credited where the painter is known; nothing said where not ("Painter unrecorded" read as a defect). */}

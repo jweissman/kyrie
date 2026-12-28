@@ -11,8 +11,8 @@ export interface Sought extends Asked, Said { folk?: string; key: string; taken?
 // age, a look their words give them. The old masters serve everyone else as before (Likeness). A sitter hangs for one
 // person of a country, and for nobody a country away while the world holds them, so no two people of a town share one.
 export class Sitters {
-  // The peoples the sitters show.
-  static readonly folk = new Set(['human']);
+  // The peoples the sitters show, as each was looked at: one of another people sits, and theirs is among them.
+  static readonly folk = new Set(Object.keys(Likeness.sittings).map(id => Likeness.people(id)));
   static readonly callings: Readonly<Record<string, ReadonlySet<string>>> = Object.fromEntries(Object
     .entries(Likeness.sittings).map(([id, s]) => [id, new Set(s.callings.split(' '))]));
   static is(id: string): boolean { return id in this.callings; }
@@ -21,12 +21,13 @@ export class Sitters {
   static of(at: Sought): string | undefined {
     if (!at.sex || !at.folk || !this.folk.has(at.folk) || LikenessWords.other(at)) { return undefined; }
     const called = this.called(at);
-    const fit = Object.entries(this.callings).filter(([id]) => Likeness.sitter(id)!.sex === at.sex && !at.taken?.has(id)
-      && !at.held?.has(id)).map(([id, callings]) => ({ id, rank: called.findIndex(w => callings.has(w)) }))
+    const fit = Object.entries(this.callings).filter(([id]) => Likeness.sitter(id)!.sex === at.sex
+      && Likeness.people(id) === at.folk && !at.taken?.has(id) && !at.held?.has(id))
+      .map(([id, callings]) => ({ id, rank: called.findIndex(w => callings.has(w)) }))
       .filter(f => f.rank >= 0);
     if (!fit.length) { return undefined; }
     const years = LikenessWords.years(at) ?? this.kin(called), parent = LikenessWords.parent(at);
-    const number = LikenessWords.numbered(at);
+    const number = LikenessWords.childhood(at) ?? LikenessWords.numbered(at);
     return fit.filter(f => (Likeness.sitter(f.id)!.age === 'child' ? !parent && this.child(f.id, number)
       : this.aged(Likeness.sitter(f.id)!.age as Years, years, parent))
       && LikenessWords.shows(at, Likeness.sittings[f.id]!.shows))
@@ -55,8 +56,8 @@ export class Sitters {
   // shows (a girl of eight is the small one, one of eleven the taller), never where nothing does, nor a girl of
   // fifteen's.
   private static child(id: string, said: number | undefined): boolean {
-    const [least, most] = Likeness.sittings[id]!.years ?? [];
-    return said !== undefined && least !== undefined && most !== undefined && said >= least && said <= most;
+    const [least, most] = Likeness.sitter(id)!.years!;
+    return said !== undefined && said >= least && said <= most;
   }
   // Whether a grown sitter's years are theirs: as said, where they are said; and a parent's never a young one's.
   private static aged(sitter: Years, said: Years | undefined, parent: boolean): boolean {

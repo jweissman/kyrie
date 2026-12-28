@@ -16,6 +16,7 @@ import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
 import { LifeOffers, type LifeOffered } from './life-offers';
+import { CompanySitters } from '../paintings/company-sitters';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { RegionKey } from './region-key';
@@ -68,8 +69,10 @@ export class ReferenceSettlement {
     return [s.id, `${s.id}_green`, ...ways, ...wild].map(id => ['quiet', id]);
   }
   // What a life begun in a country may be (data/origins/making.json): in the reference game's, a human (the owner, 28
-  // November); in every other, any people; and in each the same callings (the owner, 28 November, evening: "just
-  // figure out four classes for now, not seven"). The other callings stay the world's, its people's and its foes', and
+  // November); in every other, of a people who has sat for a company, read from the sitters themselves (DR-487,
+  // OR-12854: rain had begun a life as a dwarf, whom nobody had sat for), so that the day one of another people sits,
+  // theirs is offered; and in each the same callings (the owner, 28 November, evening: "just figure out four classes
+  // for now, not seven"). The other callings stay the world's, its people's and its foes', and
   // are not offered to a new life. Any perk offered at creation, in each (the owner, 28 December: "Still no perks page
   // during creation"; DR-383): the reference game had asked none since 28 November.
   // No drawn country asks what the life did before, nor its trade (the owner, 28 November, evening, OR-2227: "must be
@@ -78,7 +81,7 @@ export class ReferenceSettlement {
   // standing the life begins in (making.json's standings:
   // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
   static offers(region: Region): LifeOffered {
-    return this.of(region) ? LifeOffers.reference() : LifeOffers.elsewhere();
+    return this.of(region) ? LifeOffers.reference() : LifeOffers.elsewhere([...CompanySitters.peoples]);
   }
   // The country's settlements but the reference game's.
   // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).

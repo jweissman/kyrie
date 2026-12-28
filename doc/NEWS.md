@@ -320,6 +320,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **The gold does not send you back and forth.** It leaves a door of a place till last where there is more to see
   inside, says which way is lit, and advises rest only where rest can be had. A warning is said once. A lost sister is
   looked for until there is word of her (OR-12830 to OR-12837).
+- **A child you meet is painted as a child.** The boy with the hare had been a grown man in a slashed doublet, and in nearly
+  every country some carter hung as the boy with the pipe. Every child of the countries we count now has a child's
+  painting, and nobody grown has one (OR-12900). A new life is asked its people nowhere while the sitters are all human
+  (OR-12854, DR-487).
 
 ## Next to land
 
