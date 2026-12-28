@@ -3098,6 +3098,6 @@
     "test/small/led-fight.test.ts": 3220,
     "test/small/no-long-wait-before-harm.test.ts": 1300,
     "test/small/risks-last.test.ts": 510,
-    "test/small/quiet-people-why.test.ts": 0
+    "test/small/quiet-people-why.test.ts": 2160
   }
 }
