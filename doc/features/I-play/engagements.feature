@@ -179,3 +179,8 @@ Feature: Engagements and warnings
     Wanted: Full combat should earn the interruption: after calling Edda, `auto` played routine blows with the whole table printed. Wants: a foregone encounter concluded or bypassed with one deliberate input that states its time, harm, expenditure and pursuit risk; the exchange kept in a log; one authoritative account of each blow (roll and applied damage never competing). Joins BP-01 and OP-03 (a foregone fight told over the place) · Partly (15 Nov): a foregone fight was already one act (BP-01). A fight of some danger can now be pressed on to its end with one input once the player judges it settled (`end` headless, `e` in the picker): the company's tactics play it through and ask again only if it turns, someone below a third (TerminalFight's onward, Terminal.act; test/small/fight-to-the-end, four rats and a third-level warrior, mutation-checked). Open: stating time, harm and pursuit risk before it is pressed; one account of each blow
     Status: open · progress (19 Nov, audit): a foregone fight is one act (BP-01); a fight pressed on to its end with one input (test/small/fight-to-the-end); one account of each blow (test/small/fight-said-once, BP-02); a fight the company could lose says its odds and the help (CL-52). Open: its time, harm and pursuit risk stated before it is pressed on
     When: M21, the terminal
+
+  Scenario: marks the way down to it for a company that would beat it too, as heard, and does not ask them twice
+    Spec: test/features/conflict/heard-below.pin.test.ts
+    In: Conflict › A band heard below, reckoned on the way down
+    Test: marks the way down to it for a company that would beat it too, as heard, and does not ask them twice
