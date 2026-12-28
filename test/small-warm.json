@@ -1322,6 +1322,7 @@
   "test/small/talk-opened-pays-nothing.test.ts": 178,
   "test/small/talk-roll-said.test.ts": 177,
   "test/small/talk-rows-keep-order.test.ts": 2,
+  "test/small/talk-forms.test.ts": 25,
   "test/small/talk-settles.test.ts": 2,
   "test/small/talk-typed.test.ts": 68,
   "test/small/talk-weight.test.ts": 50,
