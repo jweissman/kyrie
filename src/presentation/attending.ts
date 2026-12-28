@@ -87,6 +87,10 @@ export class Attending {
   private static deed(c: Choice): boolean { return !!c.deed && !c.children; }
   // A deed no one speaks: beside talking to them, never in their talk, nor in the mark of their likeness (OR-8659).
   static unspoken(c: Choice): boolean { return this.deed(c) && !c.spoken; }
+  // What a page of its own, or a talk, has to offer: of somebody, all but such deeds.
+  static within(s: SceneSubject): Choice[] {
+    return s.kind === 'person' ? s.choices.filter(c => !this.unspoken(c)) : s.choices;
+  }
   private static replies(choices: Choice[]): Choice[] {
     return choices.filter(c => !this.talking(c) && !this.leaving(c));
   }

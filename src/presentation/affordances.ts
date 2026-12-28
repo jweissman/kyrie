@@ -257,7 +257,9 @@ export class Affordances {
     // company up to the woods, the wanderer's gold had been on "Ask about the old woods", and every reply blue:
     // talked to and left forty times; OR-2036's walk of every origin).
     const answering = leaves.some(x => x.answer);
-    const moving = Attending.all(s.choices).filter(c => c.command && !c.disabled && r.advances?.has(c.command)
+    // Never a deed no one speaks, which their talk has no row for: it is led for itself (subject). "Hang the lamp in
+    // the ring", gold, had opened the fisher's talk with only the leave in it, as long as it was followed (OR-12970).
+    const moving = Attending.all(Attending.within(s)).filter(c => c.command && !c.disabled && r.advances?.has(c.command)
       && !r.done.has(c.command) && (!answering || !!c.answer || !r.speakers.has(c.command)));
     // What brings it about, by what it does (AimAdvances, AimLeads), not a question whose words echo the aim's: every
     // question in the creditor's shop binds the shop (M21's PL-15).
