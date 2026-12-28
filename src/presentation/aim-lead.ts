@@ -3,7 +3,7 @@ import { type Entity, type Objective, Delta, EntityIndex, Spatial } from 'kyr-la
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
-import { AimChain } from './aim-chain'; import { SupplySought } from './supply-sought';
+import { AimChain } from './aim-chain'; import { AimClears, type Cleared } from './aim-clears'; import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall'; import { KeptOff } from './kept-off';
 import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
@@ -28,9 +28,10 @@ export type LeadSource = 'route' | 'toward' | 'hidden' | 'taught' | 'beyond' | '
   | 'placed';
 // The aim followed, and its next step: one record for every reader, heard (the aim), where the step comes from
 // (source) and the step itself (next: the places, people or things it is taken to or done with; kinds: what is bought
-// there for it, of whoever sells what a bar wants, and bar: that bar, and where it is).
+// there for it, of whoever sells what a bar wants, and bar: that bar, and where it is; clears: the stretch of the way
+// on, shut now, that it is to have open).
 export interface AimLead { aim: string; source: LeadSource; next: string[]; kinds?: string[];
-  bar?: { thing: string; at: string } }
+  bar?: { thing: string; at: string }; clears?: Cleared }
 
 export class AimLeading {
   // At a1's Mistlake, following the brothers' errand to the old writing, the aim had named only the place the company
@@ -89,7 +90,7 @@ export class AimLeading {
   // left of it, to what would open that (AimMeans.opener); never where what it waits on past there is itself beyond the
   // company (the road-grant in Porthalen's press, that wants lore: Unread), as a crowbar bought would show it.
   static lead(campaign: CampaignView, stand: Stand, def: Objective): AimLead {
-    const step = this.step(campaign, stand, def);
+    const step = AimClears.led(campaign, stand.here, this.step(campaign, stand, def));
     return Processes.of(campaign, def).waitsOn.barred.length ? step
       : AimMeans.opener(campaign, stand, step, at => this.step(campaign, at, def));
   }
@@ -276,7 +277,9 @@ export class AimLeading {
     const held = into && Stranded.dreading(campaign, stand.here, into.to);
     // Nor from within to the way out of it while a room that is none is still to be gone to (OR-12830).
     const out = !!into && SiteRest.door({ campaign }, stand.here, into.to);
-    return (!into || held || out ? this.unfinished(campaign, stand, aim, !!held || out) : undefined)
+    // Nor to a room beside this one before one that comes first from wherever in the site it stands (OR-13052).
+    const other = !!into && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
+    return (!into || held || out || other ? this.unfinished(campaign, stand, aim, !!held || out) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // Whether whoever holds a way is one the company can go by unseen, and that could not end it: that way is open to it,
@@ -304,7 +307,9 @@ export class AimLeading {
   private static unfinished(campaign: CampaignView, stand: Stand, aim: string,
     held = false): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = SiteOutsides.siteOf(byId, stand.here);
-    const first = site ? SiteRest.first({ campaign }, stand.here, site) : undefined;
+    const way = site ? SiteRest.way({ campaign }, stand.here, site) : undefined, first = way?.[0];
+    const clears = way && AimClears.lead(campaign, stand.here, aim, way);
+    if (clears) { return clears; }
     // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
     // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led). So
     // too where the aim waits on being further in (further): come to that head for the bottom of the workings, a

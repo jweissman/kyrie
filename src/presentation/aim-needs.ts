@@ -10,6 +10,7 @@ import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimRecourses } from './aim-recourses';
+import { AimShutNow } from './aim-shut-now';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
@@ -28,9 +29,10 @@ import { WayPast } from './way-past';
 export class AimNeeds {
   // A threat standing the company off (AimStandoff).
   static threat(c: AimCase): Answer | undefined {
-    return this.interim(c, AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
+    const at = AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
       acting: c.bearing, past: c.round.bind(c),
-      held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) }));
+      held: c.stand.stand.ways.some(w => !!w.guarded && w.to === c.lead.next[0]) });
+    return this.interim(c, at && !at.step ? { said: AimShutNow.threatened(c, at.said) } : at);
   }
   // One of the company down (AimCare).
   static down(c: AimCase): Answer | undefined {

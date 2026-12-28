@@ -32,7 +32,7 @@ describe('a site seen through, for an aim that names it whole', () => {
     const led = GoldBreach.led(t.campaign, t.glance);
     await t.play('To the store');
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier',
-      said: 'You have been everywhere in the hold that you know a way to: what your aim waits on is still to be found.' });
+      said: 'You have been everywhere in the hold that you know a way to. What your aim waits on is still to be found.' });
     expect(t.glance.need).not.toContain(AimAside.idled);
     expect(GoldBreach.denied(t.campaign, led, t.glance)).toBeUndefined();
   }, 30000);

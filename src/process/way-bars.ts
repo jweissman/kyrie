@@ -2,6 +2,7 @@ import { type Module, type Operator, type World, type WorldRule, ModuleWriter } 
 import { ProcessMemo } from './process-memo';
 import { ProcessOpenings } from './process-openings';
 import type { ProcessSource, ProcessWait } from './process-view';
+import { type WayClearing, WayClears } from './way-clears';
 
 // What it takes to open a thing that bars a way, from the state it is in: whether the company has it, and all that any
 // change of it asks for; and the place it stands at, where that is said.
@@ -123,6 +124,13 @@ export class WayBars {
     const dark = w.test(night), turned = w.apply([{ kind: dark ? 'retract' : 'assert', call: night }]);
     const opens = (w.module.rules ?? []).some(r => this.opened(r) === passage && turned.test(r.when));
     return opens ? dark ? 'wait_for_light' : 'wait_for_dark' : undefined;
+  }
+  // What clears a way from one place to the next, where every way there opens only while something is so and is shut
+  // now: the first of them that something would (WayClears).
+  static clearing(at: ProcessSource, from: string, to: string): WayClearing | undefined {
+    const ways = this.ways(at.world, from, to);
+    if (!ways.length || !ways.every(way => this.closed(at, way))) { return undefined; }
+    return ways.map(way => WayClears.of(at, way, at.module.rules?.find(r => this.opened(r) === way))).find(Boolean);
   }
   private static ways(w: World, from: string, to: string): string[] {
     return w.relatedTo('connects', from).filter(l => l.args[2] === to).map(l => l.args[0]!);
