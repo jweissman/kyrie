@@ -34,7 +34,7 @@ AVERT. Forty on the Corsey landing if she is breathing when you set her down. Ys
 > [once] [when avertHired(party) and not berthed(party) and quantity(party, gold) < 15] Ask Avert to lend you the fare
 *Avert counts fifteen coin out of his good coat with one hand. The other stays on the basket.*
 AVERT. Out of the forty. I do not forget a sum.
-(+15 gold) (fareLent)
+(15 gold more) (fareLent)
 > [once] [when avertHired(party)] Ask Avert how to keep the Mother
 AVERT. Rye and sweet water, a cupful of each, every twelve hours at the outside. She is sluggish by sixteen hours. She is dead by thirty-six, and so am I. A warm stove when the Pan goes cold. A brick of peat in the stove. She was bred in a cellar. She does not hold with weather.
 (learn hunger_known)
