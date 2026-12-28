@@ -1,5 +1,5 @@
 {
- "version": "0.25.0",
+ "version": "0.25.1",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -149,7 +149,7 @@
   "KyrInterpreter": "class { aims, learn, module, offered, perceived, reached, static capabilities, static check, static intrinsic, static kinds, static offers, static start, take, world }",
   "KyrObjectives": "class { static ending, static held }",
   "KyrObservations": "class { static capable, static learned, static noticed, static noticing, static read, static ruled, static sure, static swing, static taught, static within }",
-  "KyrSeen": "interface { about?, id, sure?, text }",
+  "KyrSeen": "interface { about?, id, sign?, sure?, text }",
   "KyrTrace": "interface { act, came?, changed, fired, identity?, reached, said? }",
   "LandChart": "interface { blocks?, cover, falls?, forms?, glosses?, grounds?, height, kinds?, parts, places, rivers, roads, rooms?, signs?, springs?, width }",
   "LawSpec": "type NonNullable<Entity['law']>",

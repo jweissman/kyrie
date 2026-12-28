@@ -7,6 +7,7 @@ import { Narration } from './narration';
 import { Spoken } from './spoken';
 import { SceneBudget } from './scene-budget';
 import { WentBy } from './went-by';
+import { Charge } from './charge';
 
 // What a sign taught on a turn spent where the company stands, said with what happened. Seeing is knowing
 // (Perceptions.witness), and a sign at a place first seen on such a turn teaches what it shows; but staying, the place
@@ -14,7 +15,7 @@ import { WentBy } from './went-by';
 // down on the landing made aims of the salt-pans going cold and the sea-gate's notice, neither said (cold play 4,
 // CL-45). The sign is said, in its own words, as part of what came of the act.
 export class TaughtSigns {
-  static of(campaign: CampaignView, screen: Pick<Screen, 'place'>, told: Told | undefined, defs: Map<string, Observation>): string[] {
+  static of(campaign: CampaignView, screen: Pick<Screen, 'place' | 'aims'>, told: Told | undefined, defs: Map<string, Observation>): string[] {
     // Not in a conversation: what the place shows is not said over what someone is saying (OR-149); it is said once
     // the conversation is over, with the next thing done here (the signs seen while Owain was asked).
     if (!told || told.moved || Spoken.within(campaign.operator(told.event.action))) { return []; }
@@ -27,8 +28,11 @@ export class TaughtSigns {
     // Nor what stands because of a happening told with it (WentBy).
     const { held } = WentBy.signs({ campaign }, told);
     // A life whose first act is a talk had the place told on the page it was asked from: what its greeting perceived
-    // stood there ("two columns of smoke stand on the ridge", told whole again seven pages on: OR-12915).
-    const before = new Set(past.slice(0, talk || 1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
+    // stood there ("two columns of smoke stand on the ridge", told whole again seven pages on: OR-12915), but for what
+    // the page kept back for its charge: Iscoed's salter looking up the river, and the reeve's notice, taught what they
+    // show and were never told.
+    const first = talk ? [] : Charge.told(campaign, screen, past[0]?.perceptions ?? []);
+    const before = new Set([...past.slice(0, talk).flatMap(e => e.perceptions ?? []), ...first].map(p => p.id));
     // What the page showed before any act perceived it (a life's first page: the dark's own lines, told over the
     // loading) was read there, and only teaches now: a line that teaches had been read twice (the oubliette's rebuild).
     const witnessed = new Set(past.flatMap(e => (e.perceptions ?? []).map(p => p.id)));

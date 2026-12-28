@@ -89,7 +89,7 @@ describe('the road home, on the warrior\'s route', () => {
   // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker'] },
+      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse'] },
         after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
@@ -146,7 +146,7 @@ describe('the road home, on the mage\'s route', () => {
   // short of Porthalen's own road.
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
-      { asked: { 23: ['regionfavourindoors__have_asker_set_the_egg_down_for_her', 'company/0:Wait a while'] },
+      { asked: { 23: ['regionfavourindoors__have_asker_set_the_egg_down_for_its_mother', 'company/0:Wait a while'] },
         instead: { 8: JSON.stringify({ act: candle }), 33: JSON.stringify({ act: prepared }) }, played: [29, 32] }));
   }, 180000);
   it('says why the journey home stopped short', () => {

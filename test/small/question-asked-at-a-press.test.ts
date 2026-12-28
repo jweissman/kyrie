@@ -69,6 +69,17 @@ const porch = `
     Says "'As you like,' says Nell.".
   }
   Goal false.`;
+// Somebody the aim names, with one thing to be asked, too long for his row.
+const quay = `
+  Place quay "the quay" is room outdoors.
+  Company party "You" of 1 at quay.
+  Person captain "Captain Malvane" at quay { Role "a captain". Ancestry human. Peaceable. Pronouns he. }
+  Relation freed(group).
+  Topic captain_ship with captain "Ask Malvane what the old ship has to do with any of this" when true once {
+    Says "'Ask the harbour-master,' says Malvane.".
+  }
+  Objective clamped when not freed(party) "Get {captain}'s clamp off your boat.".
+  Goal freed(party).`;
 describe('a row of the four titled by a question', () => {
   it('asks it at one press: the talk opens on its answer, and does not offer it again', async () => {
     const t = await Tiny.start(kitchen, { horizon: [] });
@@ -101,6 +112,28 @@ describe('a row of the four titled by a question', () => {
     await t.perform(row.command!);
     expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__brother)']);
     expect(asked(t).question.talk!.rows[0]?.command).toBe('t__father');
+  });
+  // And the aim's gold goes on into the talk it led to, and stays on it till a word is said there: a greeting is none
+  // (Tethys: the gold had led to Malvane's talk, to nothing in it, and nowhere after).
+  it('leaves the aim\'s gold on the question in the talk, and on the talk until it is asked', async () => {
+    const t = await Tiny.start(quay, { horizon: [] });
+    const gold = (q: 'place' | 'talk') => {
+      const { rows, marks } = asked(t).question[q]!;
+      return rows.filter(r => (marks[r.id] ?? []).some(l => l.witnesses.some(w => w.aspects.includes('undertaking'))))
+        .map(r => r.command);
+    };
+    await t.perform('follow:t__clamped');
+    expect(gold('place')).toEqual(['talk_to(t__captain)']);
+    await t.perform('talk_to(t__captain)');
+    expect(t.session.transcript.steps.at(-1)?.command).toBe('talk_to(t__captain)');
+    expect(gold('talk')).toEqual(['t__captain_ship']);
+    await t.perform('take_leave(t__captain)');
+    expect(gold('place')).toEqual(['talk_to(t__captain)']);
+    // Asked, with nothing more of his that bears on it, it is led for no longer.
+    await t.perform('talk_to(t__captain)');
+    await t.perform('t__captain_ship');
+    await t.perform('take_leave(t__captain)');
+    expect(gold('place')).toEqual([]);
   });
   // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,
   // over the same answers, which had stood under a greeting that asked nothing.

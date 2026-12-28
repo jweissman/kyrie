@@ -1040,7 +1040,9 @@ Feature: Narration
     Spec: test/small/scene-traps.test.ts
     In: the scene dialect's traps, at the author's line
     Test: tells no line of a life's first page again once the talk it began with is left
-    Status: closed (27 Dec, reader-1228): TaughtSigns counts the first page among those already read. Of 8 lines told again
+    Status: closed (27 Dec, reader-1228; 28 Dec, cold14-1228: but not what that page kept back for its charge, the salter
+      looking up the river on the drove's landing, which was then never told; test/iscoed-cold-four): TaughtSigns counts
+      the first page among those already read. Of 8 lines told again
       on a later page, the 6 left are an act done over (a padlock listened at three times, an inscription read twice) or
       a danger still so
     When: M22-beta, Game

@@ -45,7 +45,8 @@ export interface Reading {
   signs: Map<string, string>;
   // The marvels in view its author declares (`Marvel.`: marvel(thing)), by id (Knowing.marvels).
   marvels?: ReadonlySet<string>; life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
-  asks?: ReadonlyMap<string, Asking>;
+  // greeted: those of the talked to whom nothing has been said past their greeting (Leaves.talked).
+  asks?: ReadonlyMap<string, Asking>; greeted?: ReadonlySet<string>;
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
   // Whom the last act, done where the company stands, spoke to (see TalkingWith); its own room, standing in it (Home).
@@ -241,7 +242,7 @@ export class Affordances {
     // shop out a pole at a time (the gold walker, amendment 6). A sale the aim waits on is serving's (see advances).
     const fresh = leaves.filter(c => r.speakers.has(c.command!) && !c.again
       && !/^(buy|sell)_/.test(r.schema.get(c.command!) ?? ''));
-    const person = s.kind === 'person', sent = this.sent(fresh, screen, r), talked = r.talked.has(s.id) || Leaves.stowing(leaves);
+    const person = s.kind === 'person', sent = this.sent(fresh, screen, r), talked = Leaves.talked(s.id, { leaves, fresh, r });
     // Someone the aim followed names leads, and family while the company's own errand is followed; someone another aim
     // names, or family while a job is, after it (the owner, 4 November: a sister marked first while the rats job was).
     const errand = !screen.aims || !!screen.aims.find(a => a.followed)?.own;
