@@ -405,10 +405,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Test: are two at most to a place, each row there once
     Status: closed (28 Dec, village-pages-2): asked of a town, where "People, ways, things and time" held "Ways", which
       held "Things", and answered for the village a life begins in (DR-510); the big town is OR-13260. Letting time pass
-      is one row that asks for how long; a house gives its way out, and the green the rest; "Take up this aim" and the
-      way there are one row; an act begun here is first until it is done; and the ways of a place that would be three
-      pages are behind one row of its first. Held in talirawe and in pufopude, and the rules by
-      test/small/place-rows-gathered
+      is one row that asks for how long; a house gives its way out, and the green the rest; an aim to take up and the
+      way it goes by are one row, said by both ("Set out to look for your sister": To Grovewatch green), one press for
+      the two on every page that draws it (test/small/aim-row-resolve); an act begun here is first until it is done;
+      and the ways of a place that would be three pages are behind one row of its first. Held in talirawe and in
+      pufopude, and the rules by test/small/place-rows-gathered
     When: M22-beta, World
 
   @OR-13260 @P2 @requirement
