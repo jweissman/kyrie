@@ -101,6 +101,13 @@ export class Focusing {
   static there(campaign: CampaignView, person: string): boolean {
     return campaign.offered().some(op => this.theirs(op, person));
   }
+  // What is neither said to someone nor asked of them: greeting and parting, a blow, an order to one of the company.
+  private static readonly unsaid = new Set(['talk_to', 'take_leave', 'attack', 'hold_here']);
+  // Whether anything can be said to someone now that has not been: an act of theirs that is none of those, and no
+  // question asked once more (recalls). With none, their talk would hold its leave alone (DR-502).
+  static sayable(campaign: CampaignView, person: string): boolean {
+    return campaign.offered().some(op => this.theirs(op, person) && !this.unsaid.has(op.schema ?? '') && !op.recalls);
+  }
   // Where the company stands, as the world has it.
   static where(campaign: CampaignView): string | undefined {
     return campaign.world.one('at', campaign.playerActor ?? 'party');
@@ -140,7 +147,9 @@ export class Focusing {
     }
     if (schema === 'talk_to') {
       const person = this.whom(op);
-      if (!person) { return { focus: this.place }; }
+      // Greeted by one with nothing more to say, the company stands at the place still: their word is told there, and
+      // no talk is opened over its leave alone (the owner, 28 December; DR-502).
+      if (!person || !this.sayable(campaign, person)) { return { focus: this.place }; }
       const to = this.turnedTo(person, event.elapsed, at.turned);
       return focus.kind === 'talk' && focus.with === person && was
         ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;

@@ -581,6 +581,16 @@ Source: asks/2026-12-17-design-threads.md. Supersedes: DR-065, DR-042. Capabilit
 "it makes sense for there to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment ('back', 'take your leave') without needing a menu item", so "remove 'take your leave' from conversation options unless there's literally nothing else", with "analogous affordances for all clients".
 Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
 
+### DR-502 · A talk is never only its leave · 2026-12-28 · active
+
+"No diving into conversations that have only 'take your leave' (a longstanding bug)". A cloud builder's calls, each of which can be taken back:
+
+- **Whoever has been asked everything has no row at the place,** and is told of as having nothing to say for now, as one with nothing but goodbye is (DR-500); a question asked once more was no reason to talk to them, and had kept "Talk to Wat" among the four for nearly everyone in a town. Their row comes back with the first new thing that can be said to them. The trade-off: asking again is reached only from a talk that is open, so what somebody said is read again in the Notes or not at all once their talk is spent.
+- **One who only greets is heard at the place:** a talk begun with someone to whom nothing can be said stays where it was, their word told there.
+- **Within a talk the leave still stands alone once the last thing is asked** (DR-332), with the turn to what can be asked again beside it.
+
+Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13000.
+
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
 "Almost anything that _can_ be a wikilink should be", with "a modal hover on wikilinks" as an interaction the play will share. Prose is "slim/honest [rather] than repetitious": creatures cross-link their common spells. Unused paintings serve the books. (The fourth theme a direction)

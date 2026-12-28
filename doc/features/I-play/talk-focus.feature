@@ -314,3 +314,18 @@ Feature: Conversation held to its focus
       on to it in the talk, and stays on the talk while only a greeting has been said (Leaves.talked; Tethys's gold had
       led to Malvane and to nothing after)
     When: M22-beta, Game
+
+  @OR-13000 @P1 @defect
+  Scenario: A talk is never only its leave
+    Wanted: "No diving into conversations that have only 'take your leave' (a longstanding bug)": a carter asked his one
+      question kept "Talk to Wat" among the four, which opened on "Wat turns to you." over the leave and a turn to
+      what could be asked again; so with nearly everyone in a town, whose questions are asked once | the owner, 28
+      December (asks/2026-12-28-narratology.md); DR-502
+    Spec: test/small/talk-not-its-leave.test.ts
+    In: a talk is never only its leave
+    Test: has no row for one of whom everything has been asked, and tells of them as having nothing to say
+    Status: closed (28 Dec, narratology-1228): whoever has been asked everything has no row and is told of as having
+      nothing to say for now (Attending.opener; DR-500), till something new can be said to them; one who only greets is
+      heard at the place, and no talk is opened (Focusing.sayable). Within a talk the leave still stands alone once the
+      last thing is asked, and what was asked can be asked again from there (DR-332)
+    When: M22-beta, Game
