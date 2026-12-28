@@ -57,7 +57,8 @@ export class CompoundEffects {
     const castingLevel = effect.castingLevel ?? options.context.castingLevel;
     const stored = effect.castingLevel !== undefined && options.context.source?.kind === 'item';
     const result = AbilityUse.perform(stored ? this.stored(inner) : inner, chosen, options.expressions, {
-      ...options.context, ...castingLevel === undefined ? {} : { castingLevel }, free: true
+      ...options.context, ...stored && { storedSpell: true },
+      ...castingLevel === undefined ? {} : { castingLevel }, free: true
     });
     return result.outcome === 'failure' ? false : result.outcome === 'partial' ? 'partial' : 'full';
   }

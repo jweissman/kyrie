@@ -47,7 +47,7 @@ export class SpellResistance {
     const die = context.expressions.number('1d20'),
       level = Effecting.given.context(actor, context.castingLevel).castingLevel ?? actor.level;
     // Spell Penetration (the SRD's): what its caster holds is added to the throw.
-    const rolled = die + level + (Effecting.given.modifiers(actor).spellPenetration ?? 0);
+    const rolled = die + level + (context.storedSpell ? 0 : Effecting.given.modifiers(actor).spellPenetration ?? 0);
     const success = rolled >= difficulty;
     context.events.push({ type: 'resist', turn: context.turn, actor: actor.id, target: target.id, die, level,
       rolled, difficulty, success });

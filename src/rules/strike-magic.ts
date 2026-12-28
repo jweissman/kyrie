@@ -1,4 +1,5 @@
 import type { Effect } from 'kyr-lang';
+import { ActorValues } from './actor-values';
 import { Targeting } from './targeting';
 import type { Condition } from './catalog-schema';
 import type { Fighter } from '../model';
@@ -89,7 +90,7 @@ export class StrikeMagic {
     context: EffectContext, resisted?: boolean) {
     if (effect.save && resisted) { return false; }
     const { contest } = effect, caster = context.actor;
-    return !contest || !!caster && Targeting.eligible(effect, foe, caster)
+    return !contest || !!caster?.hp && Targeting.eligible(effect, foe, caster)
       && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
   }
   // Natural weapons and spell hands can both start a hold. Trip resists with the better physical score.
@@ -98,7 +99,7 @@ export class StrikeMagic {
     const dice = context.expressions!, die = dice.number('1d20'), rolled = die + modifier;
     const { strength, dexterity } = Effecting.given.scores(foe);
     const score = skill === 'trip' ? Math.max(strength, dexterity) : strength;
-    const opposing = (skill === 'grapple' ? foe.level : 0) + Fighting.statMod(score);
+    const opposing = (skill === 'grapple' ? ActorValues.hitDice(foe) : 0) + Fighting.statMod(score);
     const difficulty = dice.number('1d20') + opposing;
     const success = rolled > difficulty || (rolled === difficulty && modifier > opposing);
     context.events.push({ type: 'check', turn: context.turn, actor: caster.id, skill, stat,

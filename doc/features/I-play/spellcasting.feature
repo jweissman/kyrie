@@ -4,6 +4,18 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A stored spell ignores the reader’s penetration feat
+    Spec: test/fight-carried.test.ts
+    Test: keeps Spell Penetration on personal spells and off stored spells
+
+  Scenario: A shrine raises the carrier with the same wand and enchanted blade
+    Spec: test/field-magic.test.ts
+    Test: raises the carrier with the same charged wand and the blade’s remaining enchantment
+
+  Scenario: A temporary passage closes on time after a save
+    Spec: test/high-field-magic.test.ts
+    Test: closes a saved circle at its deadline and withdraws the crossing
+
   Scenario: A warrior reads a fifth-level caster’s Fireball scroll and every target saves against 14
     Spec: test/fight-carried.test.ts
     Test: uses the scroll’s caster level and save difficulty and spends the scroll

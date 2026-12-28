@@ -12,6 +12,14 @@ import type { Fighter } from '../model';
 // the effect"): a condition laid by a save marked `again` keeps the save and its difficulty, and its holder, on each
 // turn it loses to it, saves again; a success ends it, and the turn is spent on the effort.
 export class ShakingOff {
+  // A fallen grappler can no longer keep a hold. A spell hand can outlive its caster.
+  static release(fallen: Fighter, context: EffectContext) {
+    for (const target of context.fighters) {
+      if (!target.statuses.some(s => s.grapple && s.by === fallen.id)) { continue; }
+      for (const s of target.statuses) { if (s.grapple && s.by === fallen.id) { s.remaining = 0; } }
+      Effecting.given.expire(target, s => !!s.grapple && s.by === fallen.id, context);
+    }
+  }
   static validate(effect: Effect) {
     if (effect.kind !== 'apply' || effect.escape === undefined) { return; }
     const check = effect.escape;

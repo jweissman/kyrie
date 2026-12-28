@@ -96,6 +96,36 @@ describe('a thing that casts a spell', () => {
     battle.close();
     expect(store.get('hero').state.inventory).toEqual([{ id: 'wand', definition, charges: 9 }]);
   });
+  it('casts an ifrit’s innate Fireball against resistance from its daily pool', () => {
+    const content = new Content('innate');
+    const actor = content.creature('ifrit', 'ifrit', 'fighters', 17);
+    const pixie = content.creature('pixie', 'foe', 'goblins', 1);
+    const { cast, context } = trial(actor, [pixie]);
+    expect(actor.innate).toContain('fireball');
+    cast('fireball', pixie.id);
+    expect(context.events.filter(e => e.type === 'resist')).toMatchObject([{ level: 17, success: true }]);
+    const dc = 13 + Math.floor((actor.charisma - 10) / 2) + 8;
+    expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ difficulty: dc }]);
+    expect(actor.daily?.cast).toBe(1);
+    expect(actor.slots?.length ?? 0).toBe(0);
+  });
+  it('keeps Spell Penetration on personal spells and off stored spells', () => {
+    const content = new Content('resist');
+    for (const item of ['scroll_of_fireball', 'wand_of_lightning', undefined]) {
+      const ability = item ? ItemCatalog.canon.use(item)! : Content.ability('fireball')!;
+      const mage = adept([ability.id]);
+      mage.traits = ['spell_penetration'];
+      const target = content.creature('pixie', 'foe', 'goblins', 1);
+      const { context } = trial(mage, [target]);
+      if (item) { context.source = { kind: 'item', id: item }; }
+      AbilityUse.perform(ability, target.id, new Expressions('reader'), context);
+      const checks = context.events.filter(e => e.type === 'resist');
+      expect(checks).toHaveLength(1);
+      expect(checks[0]!.level).toBe(item ? 5 : 17);
+      expect(checks[0]!.rolled - checks[0]!.die).toBe(item ? 5 : 19);
+      expect(mage.slots![2]).toBe(item ? 2 : 1);
+    }
+  });
   it('keeps the scroll independent of the reader and leaves the prepared spell alone', () => {
     const scroll = ItemCatalog.canon.use('scroll_of_fireball')!;
     for (const level of [1, 17]) {

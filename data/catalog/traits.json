@@ -304,11 +304,19 @@
       "modifiers": {"resistances": {"psychic": -0.5}},
       "source": {"kyr": true, "notes": "A hazard of the Mind Destroyer’s constant reach into other minds."}
     },
+    "darkvision": {
+      "name": "Darkvision",
+      "category": "nature",
+      "description": "It can fight without a light.",
+      "modifiers": {"darkvision": true},
+      "source": {"kyr": true, "notes": "Ordinary darkness in a fight. Distances and colour are outside this rule."}
+    },
     "sound_sighted": {
       "name": "Sound-sighted",
       "category": "nature",
       "description": "It finds its way by ear, and the ear is made for the faintest sound. A loud one hurts it.",
       "modifiers": {
+        "darkvision": true,
         "resistances": {
           "sonic": -0.5
         }

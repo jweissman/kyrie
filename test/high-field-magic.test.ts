@@ -53,6 +53,24 @@ describe('arcane passages and privacy', () => {
     expect(t.where()).toBe('t__square');
     expect(offered(t, 'break_refuge(')).toBeUndefined();
   });
+  it('closes a saved circle at its deadline and withdraws the crossing', async () => {
+    const t = await road(false, 1, 17);
+    await prepare(t, 'teleportation_circle');
+    await press(t, 'draw_circle(');
+    const clock = ModuleWriter.call('watch', 'clock');
+    const deadline = t.world.number(clock) + watchesLeft(t, 'teleportation_circle');
+    const saved = restoredWorld(t);
+    expect(saved.related('circleExit')).toHaveLength(1);
+    t.campaign.commitWorld(saved);
+    for (let i = 1; i < 17; i++) { await t.perform('wait'); }
+    expect(t.world.number(clock)).toBe(deadline - 1);
+    expect(offered(t, 'cross_circle(')).toBeDefined();
+    await t.perform('wait');
+    expect(t.world.number(clock)).toBe(deadline);
+    expect(offered(t, 'cross_circle(')).toBeUndefined();
+    expect(restoredWorld(t).related('circleExit')).toHaveLength(0);
+    expect(t.where()).toBe('t__green');
+  });
   it('shuts the view when a friend enters a warded place', async () => {
     for (const id of ['screen', 'mages_private_sanctum']) {
       const t = await road(false, 1, 17);
