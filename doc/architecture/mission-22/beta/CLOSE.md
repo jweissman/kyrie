@@ -12,8 +12,8 @@ the life begins. Three ways of reading it, each harder than the one before:
 
 | Read by | What must hold | On 28 December | Row |
 |---|---|---|---|
-| The page alone, its lit row pressed each time (nightly, `scripts/census/loop.ts`) | Nine lives in ten go down a second time, and none is led nowhere, in the site's four countries and four others | Of 17 lives drawn for blind plays, 16. Of seven begun by hand, five: one fell, one was led nowhere | OR-13280, OR-13286, OR-13287 |
-| A scripted reader who turns each new place's pages and speaks to everybody met once (the same census) | All eight lives go down a second time, and home costs eight presses, not thirty | To be read by the first whole night | OR-13281, OR-13283, OR-13284, OR-13285 |
+| The page alone, its lit row pressed each time (nightly, `scripts/census/loop.ts`) | Nine lives in ten go down a second time, and none is led nowhere, in the site's four countries and four others | 16 lives of 16, 70 presses at the middle. Two known lives beside them do not: one falls, one is led nowhere | OR-13280, OR-13286, OR-13287 |
+| A scripted reader who turns each new place's pages and speaks to everybody met once (the same census) | All eight lives go down a second time within 100 presses, and home costs eight | 8 of 8, but in 149 presses at the middle; one within 100. 54 presses in 100 only turn a page | OR-13281, OR-13283, OR-13284, OR-13285 |
 | A blind player with the page and no help | Three plays in a row go down, come home, use the town and set out again by their own choosing, and pass the [rubric](../../../cold-play/rubric.md) above 60 | Of 17: down 11, home 7, a service 3, down again 2. None passed | OR-9867 |
 
 What stands between the first reading and the third is the page of a town: 31 commands in 100 only opened, turned or
