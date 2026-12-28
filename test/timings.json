@@ -3135,13 +3135,13 @@
     "test/features/interface/creation-sky.pin.test.ts": 2155,
     "test/presenting-cards-browser.test.ts": 40000,
     "test/small/least-weighed.test.ts": 5000,
-    "test/small/talk-not-its-leave.test.ts": 2040,
     "test/small/sound.test.ts": 1768,
-    "test/small/asked-after.test.ts": 3680,
-    "test/small/words-that-warm.test.ts": 2030,
     "test/small/talk-forms.test.ts": 610,
-    "test/small/trial.test.ts": 1580,
-    "test/small/found-by-known-name.test.ts": 2030,
-    "test/circus-trial.test.ts": 4010
+    "test/circus-trial.test.ts": 4010,
+    "test/talk-not-its-leave.test.ts": 2040,
+    "test/asked-after.test.ts": 3680,
+    "test/words-that-warm.test.ts": 2030,
+    "test/trial.test.ts": 1580,
+    "test/found-by-known-name.test.ts": 2030
   }
 }

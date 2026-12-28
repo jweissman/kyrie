@@ -92,7 +92,9 @@ export class TalkOver {
   }
   private static left(op: Operator, who: string, done: ReadonlySet<string>, now: string): boolean {
     const schema = op.schema ?? op.id;
-    if (!this.theirs(op, who) || this.turning.has(schema) || this.orders.has(schema)) { return false; }
+    if (!this.theirs(op, who) || this.turning.has(schema) || this.orders.has(schema) || Services.asides.has(schema)) {
+      return false;
+    }
     return this.wares.has(schema) || Services.names.has(schema) || op.id !== now && !done.has(op.id);
   }
 }

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { MenuTree } from '../../src/frame/menu-tree';
-import { QuestionAsked } from '../../src/frame/question-asked';
-import type { Frame } from '../../src/creation/protocol';
-import { QuietPeople } from '../../src/presentation/quiet-people';
+import { Tiny } from './support/tiny';
+import { MenuTree } from '../src/frame/menu-tree';
+import { QuestionAsked } from '../src/frame/question-asked';
+import type { Frame } from '../src/creation/protocol';
+import { QuietPeople } from '../src/presentation/quiet-people';
 
 // A talk is never only its leave (the owner, 28 December: "No diving into conversations that have only 'take your
 // leave' (a longstanding bug)"; DR-526, OR-13310). A carter asked his one question kept "Talk to Wat" among the four,
@@ -53,11 +53,10 @@ describe('a talk is never only its leave', () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     expect(Page.rows(t)).toContain('Talk to Wat');
     await Page.press(t, /^Talk to Wat/);
-    expect(Page.talk(t)).toEqual(['Ask about the mill', 'Take your leave']);
+    expect(Page.talk(t)).toEqual(['Ask about the mill', 'Rake through the ash-pit', 'Leave it there…']);
     await Page.press(t, /^Ask Wat about the mill/);
-    // In the talk, the last thing asked, its leave stands (DR-332), and what was asked can be asked again from there.
-    expect(Page.talk(t)).toEqual(['Take your leave', 'Ask again… (1 of 2)']);
-    await Page.press(t, /^Take your leave/);
+    // The last thing asked, the talk is over (OR-13285), and the place has no row for him.
+    expect(Page.talk(t)).toEqual([]);
     expect(Page.rows(t).filter(r => /Wat/.test(r))).toEqual([]);
     expect(QuietPeople.of(t.screen).has('t__wat')).toBe(true);
   }, 30000);
@@ -65,7 +64,6 @@ describe('a talk is never only its leave', () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['inhabitants'] });
     await Page.press(t, /^Talk to Wat/);
     await Page.press(t, /^Ask Wat about the mill/);
-    await Page.press(t, /^Take your leave/);
     await Page.press(t, /^Rake through the ash-pit/);
     expect(Page.rows(t)).toContain('Talk to Wat');
     await t.perform('focus:talk:t__wat');

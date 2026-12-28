@@ -322,7 +322,7 @@ Feature: Conversation held to its focus
       question kept "Talk to Wat" among the four, which opened on "Wat turns to you." over the leave and a turn to
       what could be asked again; so with nearly everyone in a town, whose questions are asked once | the owner, 28
       December (asks/2026-12-28-narratology.md); DR-526
-    Spec: test/small/talk-not-its-leave.test.ts
+    Spec: test/talk-not-its-leave.test.ts
     In: a talk is never only its leave
     Test: has no row for one of whom everything has been asked, and tells of them as having nothing to say
     Status: closed (28 Dec, narratology-1228): whoever has been asked everything has no row and is told of as having
@@ -339,7 +339,7 @@ Feature: Conversation held to its focus
       names their own town's by name and place, the keeper of a town's talk the next town's by hearsay, anybody else
       a name to ask; the place told is kept by the world, and the page leads there | the owner, 28 December
       (asks/2026-12-28-asking-and-kind-words.md); DR-528
-    Spec: test/small/asked-after.test.ts
+    Spec: test/asked-after.test.ts
     In: asking after a healer
     Test: is answered with their own town's healer by name and place, which the world keeps, and asked no more
     Status: closed (28 Dec, narratology-1228): services.kyr's ask_after and its five answers; the place told kept as
@@ -364,13 +364,14 @@ Feature: Conversation held to its focus
       and give minor relational bonuses; for most people these are unlikely to have much effect but if you have high
       charisma or other perks they may be heuristically favored more often" | the owner, 28 December
       (asks/2026-12-28-asking-and-kind-words.md); DR-522
-    Spec: test/small/words-that-warm.test.ts
+    Spec: test/words-that-warm.test.ts
     In: words that warm
     Test: are heard by a part of the hearer: demeanor, wit and faith, and their nature
     Status: closed (28 Dec, narratology-1228): bonds.kyr's praise, jest and hearten, each a check to beat by the
       hearer's grade and nature (word_weighed), with an edge by the company's persona (word_edged); one standing where
       it lands, one word a day to each, none past warm; in a talk one word at most, the likeliest, after everything
-      to ask, never in a question's place and never making a fold (TalkFocus.unforced; photographed at 1280 and 390)
+      to ask, never in a question's place and never making a fold (TalkFocus.unforced; photographed at 1280 and 390;
+      and no word holds a talk open past its last question, TalkOver)
     When: M22-beta, Game
 
   @OR-13309 @P2 @direction
@@ -390,7 +391,7 @@ Feature: Conversation held to its focus
       entirely)", where nobody wrote a topic. One close-mouthed, asked after a thing they know, keeps it back. The
       need plainly told wins it, or misses and leaves only the purse; a coin wins it surely; a hard word wins it or
       shuts them to that company for good. Won, they answer that company from then on | the owner, 28 December (asks/2026-12-28-conversation-overall.md); DR-524
-    Spec: test/small/asked-after.test.ts
+    Spec: test/asked-after.test.ts
     In: an answer kept back
     Test: is won by the need plainly told, or lost by it: then only the purse is left with him, and another may be asked
     Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts plead_need, coin_down and
