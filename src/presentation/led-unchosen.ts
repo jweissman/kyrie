@@ -29,9 +29,10 @@ interface Row { for?: string; command?: string; choice: string }
 // before: the page an aim was taken up from at the same place in the log (aim: the one followed on this page): chosen
 // from the four as a command is, though it is none (OR-10853: "Resolve to ask at Finnan's house about the unravelled
 // cloth" taken up at the shrine, and the way to the woods in the four an eighth turn).
+// way: the way out the page had for an aim to take up (HeldWay.led), which going by it takes up.
 interface Drawn { here: string; shown: Set<string>; led: Set<string>; drawn: Set<string>; owed: Set<string>;
   talks: Set<string>;
-  aim?: string | undefined; before?: Drawn | undefined }
+  aim?: string | undefined; before?: Drawn | undefined; way?: { command: string; aim: string } }
 export class LedUnchosen {
   static readonly after = 6;
   static readonly reach = 400;

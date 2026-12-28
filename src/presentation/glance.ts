@@ -59,8 +59,8 @@ export class Glance {
       () => { const stop = screen.engaged ? undefined : leads.stop;
         LedAgain.led({ campaign, here: page.here, wants: this.wants(page) }, acts, cands,
           WaysOfAim.met(campaign, page.here, stop));
-        HeldWay.led(campaign, leads.pull);
-        LedUnchosen.led(campaign, page.here, offer.primary, cands); });
+        LedUnchosen.led(campaign, page.here, offer.primary, cands);
+        HeldWay.led(page, leads.pull); });
   }
   // What the page says beside its rows: the aim, what is wanting, and what came of the act just done.
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'still' | 'after'> {

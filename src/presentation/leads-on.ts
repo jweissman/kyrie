@@ -1,7 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { EntityIndex, Spatial } from 'kyr-lang';
-import { Acts } from '../process/acts';
+import { Acts } from '../process';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { SiteRest } from './site-rest';
@@ -15,6 +15,7 @@ import { WaysOfAim } from './ways-of-aim';
 import type { CompanyRecall } from './company-recall';
 import { Engaged } from './engaged';
 import type { Glance } from './glance-types';
+import { PlayerRevision } from './player-revision';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
 
@@ -104,7 +105,7 @@ export class LeadsOn {
     if (Engaged.holds(screen)) { return {}; }
     // By the command its row has: an act that asks for nobody and nothing but the company is said by its name alone.
     const own = `(${campaign.playerActor ?? 'party'})`;
-    const begun = campaign.offered().filter(o => Acts.begun(campaign, o))
+    const begun = PlayerRevision.of(campaign).offered.filter(o => Acts.begun(campaign, o))
       .flatMap(o => [o.id, ...o.schema && o.id === o.schema + own ? [o.schema] : []]);
     return begun.length ? { begun } : {};
   }
