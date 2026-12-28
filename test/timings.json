@@ -3096,6 +3096,7 @@
     "test/small/page-ahead.test.ts": 2700,
     "test/small/keeper-told-of.test.ts": 3130,
     "test/small/led-fight.test.ts": 3220,
-    "test/small/no-long-wait-before-harm.test.ts": 1300
+    "test/small/no-long-wait-before-harm.test.ts": 1300,
+    "test/small/risks-last.test.ts": 510
   }
 }

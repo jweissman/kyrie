@@ -3064,13 +3064,19 @@ taken back:
 - **Led to last:** a fight the company would likely win, and that the one who plays may well fall in. What is worth doing
   first is gold while there is any of it; after that the way is led plain, at a risk. To one under half their hit points
   it is never led to.
+- **What is at a risk comes after what is not:** beside the aim's own way at a risk, any other way at a risk is led
+  after what is here at none, and after other work (OR-13097); and the row the aim is led by at a risk is always drawn,
+  its danger on it (OR-13095).
+- **Where the gold turns back, the page says from whom,** and what is wanted first (OR-13094); and with one of the
+  company down, the way to their care is the only gold (OR-13093).
 - **Whoever has their lair past a way, and is heard there, is reckoned on that way's row,** whether or not a noise would
   draw them out. The keeper of every deep place is heard so, in its art's words, and not named.
 - **Nobody sits out hours in front of people who have not let them be** (OR-13020); a few minutes, still.
 
 Trade-off: a company goes home oftener, for hands or a night, before a hard room, and an undertaking may wait on that.
 Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-play/gold-thread.feature,
-I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047.
+I-play/fights.feature. Rows: OR-13020, OR-13021, OR-13047, OR-13093, OR-13094,
+OR-13095, OR-13097.
 
 ## Done
 
