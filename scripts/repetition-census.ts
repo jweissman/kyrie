@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { writeFileSync } from 'node:fs';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Offered, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
@@ -46,11 +47,12 @@ import { Ratchets } from './ratchet-ledger';
 //   bun scripts/repetition-census.ts [--steps 120] [--json out.json]
 export type Player = 'lines' | 'gold' | 'wander';
 // aimed: those of the four offered as the followed aim's own step (LedUnchosen.aims).
+// home: whether it ended in a town, where a trip ends.
 // foes: whom a fight in it was with, by band: another band come into the same room is not the one that was there.
 // shown: what the world presented where it ended (Trip.shown): the bands standing there, what was perceived, by id.
 export interface Turn { n: number; at: string; four: string[]; aimed?: string[]; chose: string; told: string[];
   fresh: boolean; engaged?: boolean; shown?: string[]; foes?: string[];
-  coin: number; rations: number; items: number; below: boolean; fight: boolean }
+  coin: number; rations: number; items: number; below: boolean; home?: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; shown?: string[];
   same?: number; cut?: boolean }
 export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
@@ -97,6 +99,12 @@ export class RepetitionCensus {
   }
   static below(s: PlaySession, at: string): boolean {
     return !!at && PlaceShelter.of(s.campaign, at) === 'underground';
+  }
+  // In a town, and in none of the places about it (the old woods are the town's, and no part of it).
+  static home(s: PlaySession, at: string): boolean {
+    const { byId } = EntityIndex.of(s.campaign.module.entities);
+    const near = Spatial.ancestry(byId, at).find(e => ['settlement', 'site'].includes(e.space?.kind ?? ''));
+    return near?.space?.kind === 'settlement';
   }
   // Whom the company has fought since, by band (bands: each creature's but its own, as the turn began), or none if it
   // has not: a fight easily won is told in a line and never stood in (DR-378), and is one all the same.
@@ -202,7 +210,7 @@ export class RepetitionCensus {
         ...shown.length ? { shown } : {}, ...foes?.length ? { foes } : {},
         ...played ? { engaged: true } : {}, coin: this.coin(s),
         rations: said.purse?.rations ?? 0,
-        items: held.size, below: this.below(s, now), fight });
+        items: held.size, below: this.below(s, now), home: this.home(s, now), fight });
     }
     return { walk: w.name, player: w.player, turns, trips: this.trips(turns) };
   }
@@ -218,14 +226,16 @@ export class RepetitionCensus {
       || (s.aimed && o.whys?.includes('dark'))).map(o => o.label);
   }
   // The stretches below ground, each with its rooms, foes (a fight in a room) and finds (things gained below), and
-  // how much of it the stretch before had.
+  // how much of it the stretch before had. Each from the town and back, as it is defined above: come up into the woods
+  // and down again, the company is on the same trip (s0's wanderer, in and out by the stair three times with the
+  // charcoal-burners' clearing between, had made three of one).
   static trips(turns: Turn[]): Trip[] {
     const out: Trip[] = [];
     let cur: Trip | undefined, items = 0;
     for (const t of turns) {
       if (t.below && !cur) { cur = { from: t.n, to: t.n, rooms: [], foes: [], finds: [], shown: [] }; }
-      if (!t.below && cur) { out.push(cur); cur = undefined; }
-      if (cur) {
+      if (!t.below && (t.home ?? true) && cur) { out.push(cur); cur = undefined; }
+      if (cur && t.below) {
         cur.to = t.n;
         if (!cur.rooms.includes(t.at)) { cur.rooms.push(t.at); }
         if (t.fight) { cur.foes.push(...t.foes ?? [t.at]); }

@@ -29,6 +29,14 @@ describe('a trip below', () => {
   });
 });
 
+describe('a trip', () => {
+  it('is from the town and back: come up into the woods and down again, the company is on the same one', () => {
+    const wood = (home: boolean) => RepetitionCensus.trips([...first.slice(0, 3), { ...turn(3, 'clearing', { below: false }), home },
+      turn(4, 'mouth', { shown: ['seen:mouth_scene'] }), { ...turn(5, 'green', { below: false }), home: true }]);
+    expect([wood(false), wood(true)].map(t => t.map(x => x.rooms))).toEqual([[['mouth', 'passage', 'chamber']],
+      [['mouth', 'passage', 'chamber'], ['mouth']]]);
+  });
+});
 describe('a trip the walk ends in', () => {
   it('is not judged by the rooms it had come to', () => {
     const cut = RepetitionCensus.trips([...first, turn(4, 'mouth', { shown: ['seen:mouth_scene', 'band:bats'] })]);
