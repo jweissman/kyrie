@@ -340,7 +340,8 @@ export class ModuleCompiler {
         // refusal and it did not say so).
         const canon = !type && /(^|__)befell$/.test(call.name)
           ? `; a world event is read by listing ${arg} in the manifest's "canon"` : '';
-        const detail = type ? signature.roles ? `; it is ${ModuleDiagnosticText.shape(signature)}` : ''
+        const detail = type ? signature.roles ? `; it is ${ModuleDiagnosticText.shape(signature)}`
+          : ModuleDiagnosticText.other(call, type)
           : ModuleDiagnosticText.unrun(this.vocabulary, arg, expected)
             ?? ModuleDiagnosticText.known(module, expected, arg);
         const message = `Invalid argument ${arg} in ${World.format(call)}${detail}${canon}`;
