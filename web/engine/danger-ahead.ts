@@ -1,4 +1,5 @@
 import type { Battle } from '../../src/battle';
+import { StandingAhead } from '../../src/campaign/standing-ahead';
 import type { PlaySession } from '../../src/session/play-session';
 import { ReckonedAhead } from '../../src/presentation/reckoned-ahead';
 
@@ -19,7 +20,9 @@ export class DangerAhead {
     const turn = ++this.turn;
     if (!session) { return; }
     const at = { turn, session, fighting: !!battle };
-    const steps = battle ? ReckonedAhead.won(session.campaign, battle) : ReckonedAhead.steps(session.campaign);
+    const { campaign } = session;
+    const steps = battle ? ReckonedAhead.won(campaign, () => StandingAhead.won(campaign, battle))
+      : ReckonedAhead.steps(campaign, (c, lasting) => StandingAhead.of(c, lasting));
     this.done = new Promise(resolve => { setTimeout(() => { this.step(at, steps, resolve); }, 0); });
   }
   stop(): void { this.turn++; }

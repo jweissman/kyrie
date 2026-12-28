@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import type { Battle } from '../../src/battle';
 import type { CreatureStore } from '../../src/creature-store';
+import { StandingAhead } from '../../src/campaign/standing-ahead';
 import { DangerSense } from '../../src/presentation/danger-sense';
-import { StandingAhead } from '../../src/presentation/standing-ahead';
 import { PlaySession } from '../../src/session/play-session';
 import { DangerAhead } from '../../web/engine/danger-ahead';
 import { Played } from '../support/played';
