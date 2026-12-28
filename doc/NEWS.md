@@ -376,6 +376,15 @@ unchanged: would a player willingly make a fifth expedition?
 - **A new life's first step is quicker** where the page has had a moment (OR-12923, OR-12924).
 - **Some nine hundred pages read, and put right:** aims to go out to somebody are met when they have told you their
   trouble, and forty small lines say what is so (OR-12970 to OR-12984).
+- **A forecast is of the fight you are about to have.** It had been played by rounds, while Engage begins one in time;
+  and its word was settled too soon. Over 462 positions, how many went worse than the word fell from 26 to 7, and better
+  than the word from 23 to 3. "You may well fall" and "you may well lose to it" are new words of it, and what the foe has
+  and hits for is said before you engage (OR-13040 to OR-13043).
+- **A way once climbed can be climbed again,** by whoever is left. A company whose one climber fell below a chain had no
+  way up and nowhere to rest until the climber came round (OR-13010).
+- **An errand is kept until it is run.** Sent for a crowbar, you are led from the barred door to the counter and back, and
+  each row says what for. Without the coin the page says what is wanted, and leads nobody back in for nothing (OR-12987).
+- **Whoever has just spoken is on the page,** where it has a place to spare (OR-13014).
 
 ## Next to land
 
