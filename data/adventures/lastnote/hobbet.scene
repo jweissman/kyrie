@@ -57,3 +57,8 @@ HOBBET. Osmund said that. Osmund Thirsk, who has said eleven words to me in nine
 *A long pause. Boys are carrying hurdles past, and are told to stand still, and do.*
 HOBBET. Then it has been said. High Fold. Somebody tell Mrs Dipper the second barrel is going up the hill.
 (time 6) (reeveMoved) (learn scar_told)
+> [id hob_purse] [once] [when slid(party) and wickReleased(party)] Ask the Reeve what becomes of the drove-master's purse
+HOBBET. It was for the winner's pups. He has had a good look at the dog, and he says that no pup off that one would do as it was told.
+*He puts the purse in your hand, and shuts your fingers on it.*
+HOBBET. So it's for whoever got him down off there. I've not asked who. I'm the Reeve. I'd have to write it down.
+(30 gold more)
