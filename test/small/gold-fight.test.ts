@@ -46,11 +46,11 @@ describe('gold where the aim waits on a fight', () => {
     t.follow('clear');
     await t.perform('go(t__hole,t__runs)');
     const waits = 'the rats under the corn-store';
-    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rats${waits.slice(8)} here are beyond the company `
-      + 'as it is; more hands, or more seasoning, first.']]);
+    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rats${waits.slice(8)} here are beyond you `
+      + 'as you are; more hands, or more seasoning, first.']]);
     await t.perform('go(t__hole,t__cellar)');
-    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rat-runs: ${waits} are there, and beyond the `
-      + 'company as it is; more hands, or more seasoning, first.']]);
+    expect([t.gold, t.glance.need]).toEqual([[], [`Your aim waits: The rat-runs: ${waits} are there, and beyond you `
+      + 'as you are; more hands, or more seasoning, first.']]);
   });
   // In the dark the way on is not seen, and not led with: the light first, then the way, gold (PL-10).
   it('leads with no unseen way in the dark, and with the way on once there is light', async () => {

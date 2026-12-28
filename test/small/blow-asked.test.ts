@@ -4,7 +4,7 @@ import { Content } from '../../src/content';
 import type { Fighter } from '../../src/model';
 import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import type { CombatScreen } from '../../src/presentation/screen-types';
-import { ToldApart } from '../../src/presentation/told-apart';
+import { BlowAsked } from '../../src/presentation/blow-asked';
 import { CombatModel } from '../../src/ui/combat-model';
 
 // Whom a blow is asked between where several foes are called alike (OR-12810; impatient-presser-v3-8, P17: "Bat 1",
@@ -14,7 +14,7 @@ describe('a blow at one of several called alike', () => {
     ...change });
   const screen = (rats: Fighter[]): CombatScreen => {
     const hero = { ...new Content('h').character('warrior', 'hero', 'fighters', 'human'), maxHp: 40, hp: 40 };
-    const b = new Battle({ id: 'bout', combatants: [hero, ...rats], abilities: Content.abilities }, 'told-apart');
+    const b = new Battle({ id: 'bout', combatants: [hero, ...rats], abilities: Content.abilities }, 'blow-asked');
     while (b.state.actor !== 'hero') { b.step(b.legalCommands().find(c => c.ability === 'wait') ?? b.chosen()); }
     return CombatModel.build(b, undefined, undefined, { quick: true });
   };
@@ -45,8 +45,8 @@ describe('a blow at one of several called alike', () => {
   });
   it('leaves apart those the blow finds differently, and those called by names of their own', () => {
     const targets = [{ id: 'r1', name: 'Rat 1', odds: 0.6 }, { id: 'r2', name: 'Rat 2', odds: 0.8 }, { id: 'r3', name: 'Rat 3', odds: 0.6 }];
-    expect(ToldApart.of(order(three), targets).map(x => [x.t.id, x.alike.length])).toEqual([['r1', 1], ['r2', 0]]);
-    const named = { ...three, foes: three.foes.map((f, i) => ({ ...f, told: ['Bask', 'Mik', 'Ulf'][i]! })) };
-    expect(ToldApart.of(order(named), [{ id: 'r1', name: 'Bask' }, { id: 'r2', name: 'Mik' }])).toHaveLength(2);
+    expect(BlowAsked.of(order(three), targets).map(x => [x.t.id, x.alike.length])).toEqual([['r1', 1], ['r2', 0]]);
+    const named = { ...three, foes: three.foes.map(({ told: _, ...f }, i) => ({ ...f, name: ['Bask', 'Mik', 'Ulf'][i]! })) };
+    expect(BlowAsked.of(order(named), [{ id: 'r1', name: 'Bask' }, { id: 'r2', name: 'Mik' }])).toHaveLength(2);
   });
 });
