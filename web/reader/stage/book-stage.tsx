@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { EndingPage } from '../../../src/presentation/ending-page';
 import { useRef, useState } from 'react';
 import { PlaceMark } from './place-mark';
@@ -42,9 +43,9 @@ export class BookStage {
         <header className="book-head" {...PageFrame.slot('header')}>
           {/* Where the company is, said over what is read; the way back to it is the menu's last row (SheetMenu.scene,
               OR-8545). The country's map, which has no menu of rows, keeps its own word back. */}
-          {map ? <button type="button" className="quiet-word back-to" data-action="back" onClick={app.back}>
+          {map ? <Pressable.View form="word" className="back-to" data-action="back" onClick={app.back}>
             <span className="back-sign" aria-hidden="true">{Signs.way('Out')}</span>
-            <PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</button>
+            <PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</Pressable.View>
             : <p className="quiet-word at-place"><PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</p>}
           {!map && <Act.Sheets app={app} />}
           {plan && <nav {...PageFrame.slot('rail')} aria-label="The map"><button type="button" className="option to-country"

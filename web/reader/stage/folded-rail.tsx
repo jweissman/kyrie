@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import type { CSSProperties } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { Attested } from '../../../src/presentation/attest';
@@ -74,7 +75,7 @@ export class Folded {
     // Why it holds each colour it does, in the grounds' words (Rail.why, OR-2223), on a second look at it: its title to
     // a hand that hovers, and to a finger's tap, at the menu's foot, as a row's is (SecondLook, OR-2270).
     const why = SecondLook.railWhy(app);
-    return <button type="button" className={`rail-mark lenses-mark${glint || held.companion ? ' glinting' : ' dim'}`}
+    return <Pressable.View form="mark" className={`lenses-mark${glint || held.companion ? ' glinting' : ' dim'}`}
       data-action="lenses" aria-expanded={open} aria-controls="lenses-fold" aria-label={said}
       {...why.length ? { title: why.join('\n'), 'data-look-for': SecondLook.rail } : {}}
       onClick={() => Folded.tapped(app, why.length > 0)}>
@@ -83,7 +84,7 @@ export class Folded {
         <path d={Folded.cut} vectorEffect="non-scaling-stroke" /></svg>
       {/* Someone who might join is an icon, never a colour (TP-03): carried as Go's mark carries it. */}
       {held.companion && <Glyphs.View id="companion" className="pip-icon companion" />}
-    </button>;
+    </Pressable.View>;
   }
   // The diamond's cut, in the emblems' 48 units: its girdle, table and facets.
   static readonly cut = 'M16 9H32L40 19L24 40L8 19ZM8 19H40M20 19L24 9L28 19M20 19L24 40M28 19L24 40';

@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Scales } from '../web/lookbook/scales';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -135,6 +138,17 @@ describe('the lookbook', () => {
   });
   // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
   // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.
+  // The foundations' short scales (DR-514: corners, ink, shade, the dark about a word, the keys' ring, time), drawn on
+  // the ladder's first rung from the page's own tokens: each one named there is defined in foundations.css.
+  it('draws the foundations\' scales from the page\'s own tokens, each defined in the foundations', () => {
+    const sheet = read('web/reader/foundations.css'), drawn = renderToStaticMarkup(createElement(Scales.View));
+    for (const token of Scales.tokens) {
+      expect({ token, defined: sheet.includes(`--${token}:`) }).toEqual({ token, defined: true });
+      expect(drawn).toContain(`var(--${token})`);
+    }
+    expect(drawn).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+    expect(read('web/lookbook/lookbook-page.tsx')).toContain('<Scales.View />');
+  });
   it('shows the resting scene and a fight with their sides exchanged, and the game has no switch for it', () => {
     const page = LookbookSite.sides();
     for (const id of ['scene', 'fight']) {

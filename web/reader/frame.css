@@ -25,7 +25,7 @@ html, body { overflow: hidden; }
   background: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 0%, rgba(10, 11, 14, .55) 55%, var(--ground) 100%),
     linear-gradient(180deg, var(--hour), transparent 55%); }
 .frame { position: relative; width: var(--frame-w); height: var(--frame-h); background: rgba(18, 19, 24, .94);
-  border: 1px solid var(--edge); box-shadow: var(--shadow-stage), 0 0 0 1px rgba(0, 0, 0, .6);
+  border: 1px solid var(--edge); box-shadow: var(--shadow-stage), 0 0 0 1px var(--black-55);
   overflow: clip; isolation: isolate; }
 /* The stage's corners, drawn in gold: its bounds marked, not boxed. */
 .frame::after { content: ''; position: absolute; inset: -1px; pointer-events: none; z-index: 20;
@@ -106,7 +106,7 @@ html, body { overflow: hidden; }
   bottom: max(calc(var(--safe-y, 24px) + 2px), calc(env(safe-area-inset-bottom) + 16px)); display: flex; gap: 8px; }
 .title-rail .rail-mark { width: 44px; height: 44px; color: var(--dim); }
 .title-rail .rail-mark:is(:focus-visible, [data-considered]) { color: var(--ivory);
-  background: rgba(236, 230, 217, .05); outline: none; }
+  background: var(--ivory-4); outline: none; }
 /* The ways in are the game's own rows (ChoiceRow's grammar: a mark at the left, the words, a quiet line under them),
    centred under the name: a row's ground and edge at rest, so that each reads as a choice and not a link (IG-16). The
    one the hand or the keys are on is lit at once in the row's tint, its words full; pressed, deeper; nothing slides to
@@ -118,7 +118,7 @@ html, body { overflow: hidden; }
    OR-4850): two rows, larger than any menu's, the tallest in the game and further apart, their words in capitals a
    size up; nothing else on the title is pressed but the rail's two quiet marks. */
 :root .title-menu .way-in.choice-row.choice-row { justify-content: flex-start; padding: 0 14px 0 30px;
-  color: rgba(236, 230, 217, .8);
+  color: var(--ivory-90);
   --row-tone: rgb(236, 230, 217); }
 :root .title-menu .way-in.choice-row.choice-row > .row-label { font: 500 15px/1.2 var(--do); letter-spacing: .26em;
   text-transform: uppercase; padding-left: .26em; }
@@ -126,7 +126,7 @@ html, body { overflow: hidden; }
    touch's height. */
 :root .title-menu.simple .way-in.choice-row.choice-row { width: auto; height: var(--title-way); min-width: 200px;
   justify-content: center; padding: 0 26px; background: none; border-color: transparent; box-shadow: none;
-  color: rgba(236, 230, 217, .72); }
+  color: var(--ivory-78); }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-mark { left: 4px; top: 13px; bottom: 13px; }
 :root .title-menu.simple .way-in.choice-row.choice-row > .row-label { font-size: 14px; letter-spacing: .26em;
   padding-left: .26em; }
@@ -235,7 +235,7 @@ html, body { overflow: hidden; }
   background: color-mix(in oklab, var(--ivory) var(--tint-hover), transparent); }
 :is(.creation-edge .edge-mark, .edge-mark.whole-sky) .rail-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 /* Setting out, in its words (OR-120): the same quiet round drawn long about them, never a glyph alone. */
-:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: 20px; font: var(--type-aside);
+:is(.creation-edge .edge-mark, .edge-mark.whole-sky).worded { width: auto; padding: 0 16px; border-radius: var(--radius-pill); font: var(--type-aside);
   letter-spacing: .04em; white-space: nowrap; }
 /* The life chosen so far, its emblems in a small row in the corner, the likeness last once it is settled. */
 .signature { position: absolute; right: var(--safe-r); bottom: var(--safe-b); margin: 0;
@@ -296,7 +296,7 @@ html, body { overflow: hidden; }
 /* How you present: three words in one rule-edged row, the chosen gold. The names your people give: up to six at a
    roll, in rows of three tablets of one width, read as a table and not a row of filters; the one you bear edged in
    gold, the one that waits in an emptied name edged faintly; Roll again beneath them, after a small die. */
-.presenting { display: inline-flex; margin: 0 0 clamp(8px, 1.8vh, 18px); border: 1px solid var(--edge); border-radius: 2px;
+.presenting { display: inline-flex; margin: 0 0 clamp(8px, 1.8vh, 18px); border: 1px solid var(--edge); border-radius: var(--radius);
   background: rgba(16, 17, 22, .6); }
 .presenting button { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 16px; font: 500 11px/1 var(--do);
   letter-spacing: .2em; text-transform: uppercase; color: var(--dim); -webkit-tap-highlight-color: transparent;
@@ -329,19 +329,19 @@ html, body { overflow: hidden; }
    way on, none of them gone out and risen again (the row had stood half a second before the words came back: OR-6601). */
 :root .prologue-page.waited :is([data-slot="menu"] > .go-on.choice-row.choice-row, .chapter, .beat) { animation: none; }
 
-.creation .trade { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: 2px;
+.creation .trade { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: var(--radius);
   font: 400 13px/1.3 var(--do); color: var(--dim); border: 1px solid var(--hair); transition: color var(--quick); }
 .creation .trade:hover, .creation .trade:focus-visible { color: var(--ivory); outline: none; border-color: var(--edge); }
 .creation .trade[aria-pressed="true"] { color: var(--accent); border-color: var(--accent-line); background: var(--accent-glow); }
 /* Setting out, step by step as the engine begins each (M19-49): those done quiet, the one under way lit. */
 .loading .steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 18px; justify-content: center;
-  font: 400 12.5px/1.4 var(--do); letter-spacing: .06em; color: rgba(236, 230, 217, .32); }
+  font: 400 12.5px/1.4 var(--do); letter-spacing: .06em; color: var(--ivory-35); }
 /* Said only where setting out is long (M22: with the start made ready while the life is chosen it takes a moment, and
    a checklist for a moment is machinery; a cold one, Set out now at once, still takes seconds and says so). */
 @keyframes steps-late { from { opacity: 0; } to { opacity: 1; } }
 .loading.leaving .steps { opacity: 0; animation: steps-late 400ms var(--ease) 2500ms forwards; }
 @media (prefers-reduced-motion: reduce) { .loading.leaving .steps { animation-duration: 1ms; } }
-.loading .steps li.done { color: rgba(236, 230, 217, .55); }
+.loading .steps li.done { color: var(--ivory-55); }
 .loading .steps li.done::before { content: '✓ '; }
 .loading .steps li.now { color: var(--ivory); position: relative; animation: breathe 2.4s ease-in-out infinite; }
 /* The step under way breathes (opacity alone, on the compositor), and how far through it the engine is fills a line. */
@@ -357,9 +357,9 @@ html, body { overflow: hidden; }
    quiet, above the mark, done at a press. */
 .skip-mark { position: fixed; z-index: 10001; right: max(24px, env(safe-area-inset-right)); bottom: max(22px,
   env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: none;
-  border: 0; color: rgba(236, 230, 217, .55); font: 500 11px/1 var(--do); letter-spacing: .22em; text-transform: uppercase;
+  border: 0; color: var(--ivory-55); font: 500 11px/1 var(--do); letter-spacing: .22em; text-transform: uppercase;
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.skip-mark:is(:hover, :focus-visible) { color: rgba(236, 230, 217, .9); outline: none; }
+.skip-mark:is(:hover, :focus-visible) { color: var(--ivory-90); outline: none; }
 .skip-mark .skip-ring { position: relative; width: 18px; height: 18px; border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px currentColor; }
 @media (prefers-reduced-motion: reduce) { .skip-mark { display: none; } }

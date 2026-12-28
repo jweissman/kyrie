@@ -14,7 +14,7 @@
     linear-gradient(180deg, transparent 72%, rgba(7, 8, 10, .78) 100%),
     linear-gradient(270deg, rgba(18, 19, 24, .6), transparent 18%); }
 .sitter .credit { position: absolute; left: var(--safe-l); bottom: 18px; z-index: 1; margin: 0; font: 400 11.5px var(--do);
-  color: rgba(236, 230, 217, .78); }
+  color: var(--ivory-78); }
 /* One of the talk page's own sitters, cut out of the black they were painted on, stands in the place they are met in
    (OR-8557): its painting behind them, a little out of focus and lower than on the resting page, so that the person is
    what is looked at; and they in the light of its hour. */
@@ -148,7 +148,7 @@
    pip, and the asking to join unmarked). Everything else about it neutral. */
 .ah-pane .act:has(> .prism-bar) { position: relative; }
 .ah-pane .act > .prism-bar { position: absolute; left: -1px;
-  top: -1px; bottom: -1px; width: 3px; background: var(--prism); border-radius: 2px 0 0 2px; }
+  top: -1px; bottom: -1px; width: 3px; background: var(--prism); border-radius: var(--radius) 0 0 var(--radius); }
 .trading .label { margin: 14px 0 8px; color: var(--accent); display: flex; justify-content: space-between; gap: 12px; }
 .trading .label:first-child { margin-top: 0; }
 .trading .label .purse { color: var(--dim); }

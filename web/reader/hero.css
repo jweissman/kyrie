@@ -36,7 +36,7 @@
 .hero-bar { position: relative; display: block; width: 100%; height: var(--tall); border-bottom: 1px solid var(--edge-strong); }
 .hero-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 50%; border-top: 1px solid var(--edge); }
 .hero-bar i { position: absolute; left: 50%; bottom: 0; width: 10px; height: var(--high); margin-left: -5px;
-  border-radius: 2px 2px 0 0; opacity: .9; transition: height .6s var(--ease);
+  border-radius: var(--radius) var(--radius) 0 0; opacity: .9; transition: height .6s var(--ease);
   background: linear-gradient(to top, color-mix(in oklab, var(--light) 34%, transparent), var(--light)); }
 .hero-bar u { position: absolute; left: 50%; bottom: var(--born); width: 18px; margin-left: -9px;
   border-top: 1px solid var(--ivory); }
@@ -50,7 +50,7 @@
 .hero-short { font: 500 10.5px/1.4 var(--do); letter-spacing: .06em; color: var(--dim); }
 .hero-page :is(.hero-bars > li:is(:hover, :focus-visible) .hero-short, dl > div:is(:hover, :focus-visible) dt) { color: var(--ivory); }
 .hero-page dl > div { outline: none; }
-.hero-page :is(.hero-bars > li, dl > div):focus-visible { box-shadow: 0 0 0 1px var(--accent-line); border-radius: 3px; }
+.hero-page :is(.hero-bars > li, dl > div):focus-visible { box-shadow: 0 0 0 1px var(--accent-line); border-radius: var(--radius-mark); }
 
 /* What is looked at, said whole; at rest, their best and their least. Two lines kept, whatever is in them. */
 .hero-said { margin: 8px 0 0; height: 2.9em; overflow: hidden; font: 400 15px/1.45 var(--do); color: var(--dim); }

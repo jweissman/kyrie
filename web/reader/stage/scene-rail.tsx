@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import type { ReaderApp } from '../reader-app';
 import { Explorer } from './explorer';
 import { Glyphs } from '../creation/glyphs';
@@ -74,10 +75,10 @@ export class SceneRail {
       // An attention, never a second place to commit: the glass turns the scene to what can be searched and looked at
       // (the Look lens, where the search leads); "Search here" is done by the one foreground, never from the rail (the
       // owner, 15 November: every act through one of the four).
-      case 'search': return <button type="button" className="rail-mark by-glyph"
+      case 'search': return <Pressable.View form="mark" className="by-glyph"
         {...search ? { 'data-action': 'explore' } : {}}
         disabled={!search} data-names={RailMarks.hover(mark)} aria-label={search ? mark.label : 'Search: nothing here to search'}
-        onClick={() => app.explore('look')}><Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
+        onClick={() => app.explore('look')} glyph={mark.glyph} />;
       case 'compass': return <SceneRail.Compass app={app} mark={mark} />;
       case 'map': return <SceneRail.MapMark app={app} mark={mark} />;
       case 'person': return <SceneRail.Person app={app} mark={mark} />;
@@ -99,13 +100,13 @@ export class SceneRail {
     // No pip on the People mark (CN-07, the owner, 14 November: "Simply having a person nearby need not receive a
     // semantic opportunity color"): what someone here is to the company is the one pip by their own likeness, from
     // the glance's aspects; the mark that shows them is a neutral icon.
-    return <button type="button" className={`rail-mark opens-talk${on ? ' pressed' : ''}`}
+    return <Pressable.View form="mark" className={`opens-talk${on ? ' pressed' : ''}`}
       data-action="lens" data-part="talk" aria-pressed={on} aria-label={said} data-names={RailMarks.hover(mark)}
       onClick={() => { LensHeld.hold(app, on ? undefined : 'people'); app.setState({ talking: !on, exploring: undefined }); }}>
       {/* Anyone here, a hooded head: not the companion's icon, which promises someone who would join (the owner,
           17 November, FM-05: a companion's icon on the mark whose lens then showed no one who would). */}
       <Glyphs.View id="someone" className="rail-glyph" />
-    </button>;
+    </Pressable.View>;
   }
   // The rail where the scene's own panel is not drawn (the map open over it): the same list, the map's
   // mark pressed on the map and touched back to where the company is (the owner, 11 November: the map had had its own
@@ -157,14 +158,13 @@ export class SceneRail {
     const companion = !!lit?.companion;
     const said = shut ? `${words}: ${shut}` : 'dim' in standing ? `${words}: ${Signs.idle} for now`
       : companion ? `${words}: ${Signs.sensed('companionship')}` : words;
-    return <button type="button" className={`rail-mark opens-${part}${also ? ` ${also}` : ''}${lit ? ' lit' : ''}`
+    return <Pressable.View form="mark" className={`opens-${part}${also ? ` ${also}` : ''}${lit ? ' lit' : ''}`
       + `${'dim' in standing ? ' dim' : ''}`} data-action="explore" data-part={part} aria-haspopup="dialog"
         data-condition={Pip.condition({ idle: 'dim' in standing })} data-tone={lit?.tone} data-companion={companion || undefined}
       aria-expanded={on} aria-label={said} disabled={!!shut} data-names={RailMarks.hover(mark)}
-      onClick={() => Explorer.open(app, on ? undefined : part)}>
-      <Glyphs.View id={mark.glyph} className="rail-glyph" />
+      onClick={() => Explorer.open(app, on ? undefined : part)} glyph={mark.glyph}>
       {!shut && <Pip.View mark={lit} />}
-    </button>;
+    </Pressable.View>;
   }
   // No way on from here that can be taken: none, or every one refused (the gallery from the adit's fall, unlit).
   static noWayOn(app: ReaderApp): boolean { return Wayfinder.ways(app).every(w => w.c.disabled); }

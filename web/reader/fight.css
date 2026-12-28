@@ -170,7 +170,7 @@
 .fight-told { position: relative; height: var(--frame-h); display: grid; align-items: start; justify-items: end;
   padding: max(var(--safe-t, 84px), 84px) var(--safe-x, 28px) var(--safe-y, 24px); }
 .fight-told-col { width: var(--panel-w, min(30rem, 100%)); display: grid; gap: 10px;
-  font: var(--type-tell, 400 17px/1.55 var(--told)); color: var(--ivory); text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+  font: var(--type-tell, 400 17px/1.55 var(--told)); color: var(--ivory); text-shadow: var(--halo); }
 .fight-told .told-end { margin: 0; font: var(--type-tell-lead, 400 19px/1.5 var(--told)); }
 .fight-told .after { margin: 0; color: var(--dim); }
 .fight-told .aftermath p { margin: 0; }

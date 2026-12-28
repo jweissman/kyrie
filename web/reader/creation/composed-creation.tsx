@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
@@ -67,9 +68,9 @@ export class ComposedCreation {
   // words: the mark is its words, not a glyph.
   static Mark({ id, action, label, words, go }: { id: string; action: string; label: string; words?: boolean;
     go: () => void }) {
-    return <button type="button" className={`rail-mark edge-mark ${action}${words ? ' worded' : ''}`}
-      data-control="creation-mark" data-action={action} aria-label={label} onClick={go}>
-      {words ? <span className="edge-word">{label}</span> : <Glyphs.View id={id} className="rail-glyph" />}</button>;
+    return <Pressable.View form="mark" className={`edge-mark ${action}${words ? ' worded' : ''}`}
+      data-control="creation-mark" data-action={action} aria-label={label} onClick={go}
+      glyph={words ? undefined : id}>{words && <span className="edge-word">{label}</span>}</Pressable.View>;
   }
   // The flow's steps as the composition asks them, in its order: every one, how you present among them.
   static ids(app: ReaderApp): string[] { return app.opening.steps().map(x => x.id); }

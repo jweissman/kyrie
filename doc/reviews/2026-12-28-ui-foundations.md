@@ -143,6 +143,10 @@ conversation's are bare text beside one ringed box.
 | Layer (`z-index`) | 113 | 17, to 2147483000 | 0 |
 | Duration | about 165 | 46 | 54 |
 
+Since, the same day (DR-514): corners are six steps and every sheet snapped to them; text shadows are three halos;
+the focus ring is one; ivory and black have named steps (colours written out: 346). Box shadows and layers stand as
+counted here (OR-13310).
+
 Twenty text shadows each say the same thing, "legible over a painting", in different numbers. On one resting page the
 eye meets a square panel, a 10 px row, a 3 px mark, a pill-shaped rail and round marks: five corners.
 

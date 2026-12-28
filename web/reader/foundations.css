@@ -41,6 +41,12 @@
      off-white against halation, not white): the body; the meta text (a purse, an hour, a row's aside, a label), one
      token; the faintest, still a text's. */
   --ivory: #E8E0D5; --dim: #B3ADA2; --faint: #8F897E; --text-meta: var(--dim); --edge: rgba(236, 230, 217, .10); --edge-strong: rgba(236, 230, 217, .24);
+  /* Ink and shade, each a short ladder (DR-514, OR-13291): the page's ivory at a few strengths, a wash, an edge
+     (--edge), a firmer edge, a strong edge (--edge-strong), then the strengths words and marks are set at (--touch
+     among them); and black at three, under a lifted thing and over a painting. A sheet names a step, never an alpha. */
+  --ivory-4: rgba(236, 230, 217, .04); --ivory-16: rgba(236, 230, 217, .16); --ivory-35: rgba(236, 230, 217, .35);
+  --ivory-55: rgba(236, 230, 217, .55); --ivory-78: rgba(236, 230, 217, .78); --ivory-90: rgba(236, 230, 217, .9);
+  --black-35: rgba(0, 0, 0, .35); --black-55: rgba(0, 0, 0, .55); --black-75: rgba(0, 0, 0, .75);
   /* Gold is where attention is: your choice, your aim, your turn, the way on. */
   --gold: #F2BD4C; --gold-glow: rgba(242, 189, 76, .16); --gold-line: rgba(242, 189, 76, .55);
   /* The neutral accent: what is chosen, focused, pressed or set apart, which is not the aim (amendment 6, C: gold is
@@ -85,6 +91,13 @@
   /* Surfaces drawn over a painting: their corner; the shadow a lifted thing casts and the stage's; the glow of what
      is chosen. */
   --radius: 2px;
+  /* The corners, a short scale by what is drawn (DR-514): a hair (a key, a bar, a leaf), a mark, a control (a card, a
+     tile, a field), a row, a panel, and a pill; round is 50%. No sheet writes a corner of its own. */
+  --radius-mark: 3px; --radius-control: 6px; --radius-row: 10px; --radius-panel: 14px; --radius-pill: 999px;
+  /* Words over a painting, legible by a dark about them: close under a small word, wide about a line of prose, soft
+     under a large name. One of the three, never a shadow written out. */
+  --halo: 0 1px 3px rgba(0, 0, 0, .85); --halo-wide: 0 1px 2px rgba(0, 0, 0, .9), 0 0 12px rgba(5, 6, 9, .85);
+  --halo-soft: 0 1px 12px rgba(0, 0, 0, .8);
   --shadow-lift: 0 14px 34px rgba(0, 0, 0, .45); --shadow-stage: 0 30px 90px rgba(0, 0, 0, .55);
   --glow-chosen: 0 0 36px rgba(239, 230, 209, .18); --glow-go: 0 0 24px rgba(239, 230, 209, .35);
   /* A painting behind the page, by how near it stands: far behind play (blurred, the stage lit over it), behind the
@@ -98,6 +111,8 @@
   /* The stage's frame: gold corners marking its bounds, not a box; and a portrait's ring. */
   --corner: 18px; --corner-w: 1.5px;
   --ring: 1px solid var(--accent-line);
+  /* Where the keys stand: one ring for every control that is not a row (a row is lit), and its gap. */
+  --focus: 2px solid var(--accent); --focus-gap: 3px;
   /* Motion: quick for what answers a touch, settling for what arrives. */
   --quick: 120ms; --settle: 280ms; --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: dark;
@@ -120,10 +135,10 @@
   --type-key: 600 10.5px/1 var(--do);
   /* Surfaces: one panel over a painting, one choice, one sheet. */
   --panel-ground: rgba(12, 13, 17, .76); --panel-blur: blur(18px) saturate(1.12);
-  --panel-edge: rgba(236, 230, 217, .09); --panel-radius: 14px; --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  --panel-edge: rgba(236, 230, 217, .09); --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
   --choice-ground: rgba(236, 230, 217, .045); --choice-edge: rgba(236, 230, 217, .08);
   --choice-ground-hot: rgba(236, 230, 217, .1); --choice-edge-hot: rgba(236, 230, 217, .22);
-  --choice-radius: 10px; --choice-h: 46px; --indicator-w: 3px;
+  --choice-h: 46px; --indicator-w: 3px;
   /* Radiance, restrained: the followed step's gold breathes a little light. */
   --glow-step: 0 0 14px rgba(242, 189, 76, .38);
   /* Paper: the one light composition (the book), its ink and its rules. */
@@ -185,7 +200,7 @@
 .quiet-word:hover, .quiet-word:focus-visible { color: var(--accent); outline: none; }
 /* The question a page asks. */
 .ask { font: var(--type-ask); text-align: center; margin: 0 0 clamp(18px, 3.4vh, 38px); color: var(--ivory);
-  text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+  text-wrap: balance; text-shadow: var(--halo-soft); }
 
 /* ---- A card held up: the campaigns' and creation's. ---- */
 .card { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; flex-direction: column;
@@ -207,7 +222,7 @@
     var(--g) 100% 100% / var(--c) var(--w) no-repeat, var(--g) 100% 100% / var(--w) var(--c) no-repeat; }
 
 /* ---- A portrait in its ring: round, gold-edged, the same at creation's corner, on the road and in a scene. ---- */
-.portrait-ring { border-radius: 50%; overflow: hidden; border: var(--ring); box-shadow: 0 8px 22px rgba(0, 0, 0, .5); }
+.portrait-ring { border-radius: 50%; overflow: hidden; border: var(--ring); box-shadow: 0 8px 22px var(--black-55); }
 .portrait-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* The faces kept for comparison (?face=…). */
 :root.face-jost { --do: 'Jost', 'Futura', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; }
@@ -237,9 +252,9 @@
 .card-face { all: unset; box-sizing: border-box; display: block; position: relative; aspect-ratio: 16 / 25;
   perspective: 700px; -webkit-tap-highlight-color: transparent; }
 button.card-face { cursor: zoom-in; }
-button.card-face:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: 3px; border-radius: 10px; }
+button.card-face:focus-visible { outline: var(--focus); outline-offset: var(--focus-gap); border-radius: var(--radius-row); }
 .card-face .card-leaf { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
-  background: #000; border: 3px solid #000; border-radius: 9px; box-shadow: 0 0 0 1px var(--edge-strong);
+  background: #000; border: 3px solid #000; border-radius: calc(var(--radius-row) - 1px); box-shadow: 0 0 0 1px var(--edge-strong);
   transform: rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
   transition: transform 480ms cubic-bezier(.2, .7, .2, 1); }
 .card-face:hover .card-leaf { transition-duration: 140ms; }

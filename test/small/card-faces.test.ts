@@ -62,7 +62,10 @@ describe('the cards\' faces', () => {
       expect({ f, drawn: readFileSync(f, 'utf8').includes('<CardFace.View picture=') }).toEqual({ f, drawn: true });
     }
     const css = readFileSync('web/reader/foundations.css', 'utf8');
-    expect(css).toMatch(/\.card-face \.card-leaf \{[^}]*border: 3px solid #000; border-radius: 9px/);
+    // Its corner the face's, within its edge (the corners' scale: DR-514).
+    const within = 'calc\\(var\\(--radius-row\\) - 1px\\)';
+    const leaf = new RegExp(`\\.card-face \\.card-leaf \\{[^}]*border: 3px solid #000; border-radius: ${within}`);
+    expect(css).toMatch(leaf);
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.card-face \.card-leaf \{ transform: none/);
   });
 });

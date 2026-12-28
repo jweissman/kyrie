@@ -1,3 +1,4 @@
+import { Scales } from './scales';
 import type { CSSProperties, ReactNode } from 'react';
 import { PageFrame } from '../reader/page-frame';
 import { Emphasis } from '../../src/presentation/emphasis';
@@ -38,6 +39,7 @@ export class LookbookPage {
           where each may appear, the faces and the type's roles. Every token has one home (web/reader/foundations.css)." />
         <LookbookPage.Palette grammar={facts.grammar} />
         <LookbookPage.Type type={facts.type} />
+        <Scales.View />
         <LookbookPage.Tier id="atoms" n={2} name="Atoms" says="One thing each, with nothing of the page inside it: the
           one row every act is, in each state and tone; a place's mark; a figure." />
         <section id="elements">{of('atom').map(s => <LookbookPage.Element key={s.id} specimen={s} />)}</section>
