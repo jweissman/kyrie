@@ -58,6 +58,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     try {
       await page.goto(`file://${join(site, 'encyclopedia', 'wonders.html')}`);
       const article = page.locator('#wonder-celestial-observatory');
+      // Not drawn until it is near the screen (OR-12418), as a reader comes to it.
+      await article.scrollIntoViewIfNeeded();
       const name = await article.locator('h3').innerText();
       await article.locator('h3').getByRole('link', { name, exact: true }).click();
       expect(await page.locator('main h1').innerText()).toBe(name);

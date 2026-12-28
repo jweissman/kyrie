@@ -253,11 +253,11 @@ export class ReaderOpening {
   // In a generated region a company may set out as one, and find the rest on the road.
   readonly alone = () => { this.preset(this.app.state.party.slice(0, 1)); };
   readonly begin = () => { void this.setOut(); };
-  // Who sets out at once, unchosen, as their opening says it (WhoYouAre); nobody, of a life made step by step.
+  // Who sets out before a name was come to, as their opening says it (WhoYouAre); nobody, of a life made to its end.
   unmet: string | undefined;
   async setOut() {
     const starting = this.starting();
-    this.unmet = undefined;
+    this.unmet = this.app.state.creation?.unmet;
     this.app.setState({ phase: 'loading', stage: 'Setting out', error: '', leaving: true, approach: undefined });
     clearTimeout(this.readyTimer);
     await this.rising();
