@@ -88,6 +88,9 @@ export class AimsConcluded {
       .map(([, what]) => this.found(`knows(${company},${what!})`, what!)),
     ...Delta.facts(delta, 'acquainted').filter(([, whom]) => whom === company)
       .map(([who]) => this.found(`acquainted(${who!},${company})`, who!)),
+    // Told by them what it went to them for (discovery.kyr's heardFrom, OR-12972).
+    ...Delta.facts(delta, 'toldBy').filter(([who]) => who === company)
+      .map(([, teller]) => this.found(`toldBy(${company},${teller!},?)`, teller!)),
     ...earned];
   }
   // Found out, or met: the journal has it.
@@ -114,7 +117,8 @@ export class AimsConcluded {
     if (p.kind === 'and' || p.kind === 'or') { return [...this.leaves(p.left, denied), ...this.leaves(p.right, denied)]; }
     return p.kind === 'not' ? this.leaves(p.value, !denied) : p.kind === 'boolean' ? [] : [{ leaf: p, denied }];
   }
+  // A name left open is any ("?f" and "?what" the same).
   private static said(p: Predicate): string {
-    return p.kind === 'call' ? `${p.name}(${p.args.join()})` : JSON.stringify(p);
+    return p.kind === 'call' ? `${p.name}(${p.args.map(a => a.startsWith('?') ? '?' : a).join()})` : JSON.stringify(p);
   }
 }
