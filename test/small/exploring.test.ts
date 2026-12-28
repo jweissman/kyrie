@@ -111,6 +111,8 @@ describe('the wild beside the first town', () => {
       const t = await Tiny.start(text, { horizon: ['exploring', 'inhabitants', 'belongings', 'probing', 'conflict', 'growing'] });
       const come = () => t.world.related('roved').length
         + t.world.related('offTrack').filter(r => t.world.test({ kind: 'call', name: 'knows', args: ['party', r.args[1]!] })).length;
+      // From the wood's edge: a village's own green has no row for it (DR-510).
+      await t.play(`>${t.where()!.replace(/^t__/, '').replace(/_green$/, '_wood_edge')}`);
       for (let n = 1; n <= 3; n++) {
         await t.play('^Explore ');
         expect([seed, n, come()]).toEqual([seed, n, n]);

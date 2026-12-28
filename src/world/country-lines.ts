@@ -29,6 +29,9 @@ import { RegionZones } from './region-zones';
 import { SettlementWriter } from './settlement-writer';
 import { StoryPeople } from './story-people';
 import { StrategicAtlas } from './strategic-atlas';
+import { TownHires } from './town-hires';
+import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 
 // A country's own lines, by their writers in order, a writer at a time (RegionWriter takes them whole; a country drawn
 // ahead gives the loop its turns between them: Turns.gathered, OR-8500): what stands before its rumours, and what
@@ -42,6 +45,9 @@ export class CountryLines {
       ModuleSource.place(this.head, { id: 'region', name: region.name, kind: 'region', parent: ModuleCanon.imbar }),
       ModuleSource.asserted(this.head, 'terrain', 'region', region.terrain)];
     for (const [i, s] of region.settlements.entries()) { yield SettlementWriter.lines(s, i, region); }
+    // And what is had in the town near the village a life begins in, and nowhere else (DR-510).
+    const town = Village.town(region);
+    if (town) { yield [...ReferenceSettlement.beyond(region, town), ...TownHires.lines(region, town)]; }
     // A city of the canon is built here: the canon's identity is seated in it (Dun Rìerdan: see WorldShape.seat).
     yield region.settlements.filter(s => s.seat).map(s => ModuleSource.asserted(this.head, 'seatOf', s.seat!, s.id));
     // Each road runs through its own stretch of country, where travellers can be met or waylaid; the land decides

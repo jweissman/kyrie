@@ -610,7 +610,7 @@ Feature: Dungeons and sites
   Scenario: The first town is one of several archetypes, chosen by the first country's terrain
     Spec: test/fresh-seeds.test.ts
     In: the coast's first town, over a pool of seeds
-    Test: has its two traders, a chandler and a net-maker, and a shrine to the sea's god to rest at
+    Test: has a trader at its gate, a healer, and a church to the sea's god to rest at
     Status: closed (5 Dec, coast-1205): the reference settlement is one template among archetypes
       (SettlementArchetypes): the woods' on a forest, as it was, and the coast's on the frost country: a fishing town
       (the strand at its heart), a chandler and a net-maker and fishmonger, a shrine of Lir, its own matters and
@@ -641,7 +641,7 @@ Feature: Dungeons and sites
   Scenario: The mountain's first town keeps its two traders and a shrine, and a dwarven mountain stays its people's own
     Spec: test/fresh-seeds.test.ts
     In: the mountain's first town, over a pool of seeds
-    Test: is the mountain archetype on every seed, its two traders and a shrine to rest at
+    Test: is the mountain archetype on every seed, its trader, its healer and a church to rest at
 
   Scenario: The mountain's first town says none of the woods', the headland's or the fen's words
     Spec: test/fresh-seeds.test.ts

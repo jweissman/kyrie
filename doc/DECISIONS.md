@@ -3261,9 +3261,9 @@ What was found the same day:
 
 What is ruled:
 
-- **A life begins in a village:** six places, eight people living there at most, two at most on a page, three things
-  each to talk of (who would come along, what is worth going to see, what is bought and sold). A trader at the gate
-  buys whatever was found.
+- **A life begins in a village:** six places, nine people about at any hour at most, two at most on a page, three
+  things each to talk of (who would come along, what is worth going to see, what is bought and sold). A trader at the
+  gate buys whatever was found.
 - **The way down is under the church.** Its crypt opens into the deep that lies under the woods, whose stair among the
   stones stays as a second way in.
 - **The basic callings,** warrior, cleric, thief and mage, are each there as three different people, who keep hours and
