@@ -4,7 +4,6 @@
    the whole window, its words in one column. One composition: the hour, a large round likeness with the health of whom
    it shows as the ring about it, the rest of the company, what they go by, the aim, and the game's own at the foot,
    quieter than all of them; no row of play's (DR-389). No box within it; space and three hairlines part it. ---- */
-:root { --aside-w: 360px; --scene-least: 880px; }
 .game-mark { all: unset; box-sizing: border-box; position: fixed; z-index: 60; top: max(4px, env(safe-area-inset-top));
   right: max(6px, env(safe-area-inset-right)); width: 44px; height: 44px; display: grid; place-items: center;
   color: var(--dim); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -65,7 +64,7 @@
 .aside button.aside-who:is(:hover, :focus-visible) .aside-name { text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .aside .down .aside-likeness { filter: grayscale(1) brightness(.5); }
-.aside-name { font: var(--t-title); }
+.aside-name { font: var(--type-title); }
 .aside-line { font: var(--type-note); color: var(--dim); }
 .aside-how { font: var(--type-note); color: var(--dim); }
 .aside-how > * { display: block; }
@@ -80,10 +79,10 @@
   justify-items: start; gap: 0 12px; }
 .aside-other .aside-round { width: 48px; margin: 0; }
 .aside-other .aside-likeness { inset: 3px; }
-.aside-other .aside-likeness.initial { font: var(--t-choice); }
+.aside-other .aside-likeness.initial { font: var(--type-choice); }
 .aside-other .aside-ring { stroke-width: 2.6; }
 .aside-other .aside-ring .left { stroke-width: 4.4; }
-.aside-other .aside-name { font: var(--t-choice); overflow-wrap: anywhere; }
+.aside-other .aside-name { font: var(--type-choice); overflow-wrap: anywhere; }
 .aside-other .aside-named > * { display: block; }
 .aside-other .aside-how { max-width: 150px; text-align: right; }
 /* Of one who is down, why and what brings them round: two sentences, which had stood in twelve lines of two words
@@ -137,7 +136,7 @@
 /* Opened at it, from the words that told of it (OR-11131): its label as bright as its words, still. */
 .aside-aim.lit .aside-aim-of { color: inherit; }
 /* The aim's words are plain, and only whom and where they name are ruled under, each a link (OR-11378). */
-.aside-aim-text { font: var(--t-tell); }
+.aside-aim-text { font: var(--type-tell); }
 .aside-aim-text a.wikilink { text-underline-offset: 3px; }
 /* The way to the page the aims are kept on, in its own words. */
 .aside :is(.aside-aim-open, .aside-aim-open.act-glyph) { all: unset; box-sizing: border-box; flex: none; padding: 2px 0;

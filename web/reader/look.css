@@ -2,7 +2,7 @@
    scoped to :root[data-look], set by ?look=veil|attend|plate (see look.ts): the owner decides these. What became the
    game's own (the choice row, the tokens) is in menu.css. ---- */
 /* -- Type roles. -- */
-:root[data-look] .world-page.scale-scene :is(.panel-head, .world-bar) h1.place { font: var(--t-title); letter-spacing: 0; }
+:root[data-look] .world-page.scale-scene :is(.panel-head, .world-bar) h1.place { font: var(--type-title); letter-spacing: 0; }
 /* The place's name and its line under it read over any painting (OR-28: the thin title over a bright temple on a
    phone): a close shadow holds the letters' edges, a wide one the ground behind them. */
 :root .world-page.scale-scene :is(.panel-head, .world-bar) :is(h1.place, .when, .chapter) {
@@ -142,10 +142,10 @@
 :root[data-look="attend"] .attention-row.chosen { background: var(--choice-ground-hot); border-color: var(--choice-edge-hot); }
 :root[data-look="attend"] .attention-menu .unfolded { margin: 6px 0 4px 22px; padding: 0 0 0 var(--s3);
   border-left: 1px solid var(--panel-edge); }
-:root[data-look="attend"] .attention-menu .unfolded .seen { margin: 0 0 6px; font: var(--t-tell); font-size: 15px; color: var(--dim); }
+:root[data-look="attend"] .attention-menu .unfolded .seen { margin: 0 0 6px; font: var(--type-tell); font-size: 15px; color: var(--dim); }
 :root[data-look="attend"] .attention-menu .unfolded .acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-:root[data-look="attend"] .attention-menu .unfolded .act { font: var(--t-choice); font-size: 14.5px; }
-:root[data-look="attend"] .attention-all { padding: 8px 0 0; font: var(--t-label); letter-spacing: var(--track-label); }
+:root[data-look="attend"] .attention-menu .unfolded .act { font: var(--type-choice); font-size: 14.5px; }
+:root[data-look="attend"] .attention-all { padding: 8px 0 0; font: var(--type-label); letter-spacing: var(--track-label); }
 /* The telling stays whole while a lens is on (the owner: "leave the scene intact"); on a screen held upright the panel
    stands clear below the faces, two rows of them, and its telling gives way first. */
 @media (max-width: 899px), (orientation: portrait) {

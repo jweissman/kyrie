@@ -11,7 +11,8 @@ import rows from './rows.generated.json';
 
 // A specimen's page (specimen.html#<id>/<client>/<variant>[/outline]): the one thing drawn, by the game's component
 // from the lookbook's rows, filling the page it is given (a frame at the size of the lookbook's frame for it, an
-// element at its own height), its regions outlined where asked; and its height told to the lookbook around it.
+// element at its own height, an instrument the whole window under the sets it may be tried with), its regions
+// outlined where asked; and its height told to the lookbook around it.
 class SpecimenMain {
   static start() {
     const el = document.getElementById('specimen'), at = Specimens.read(location.hash), s = Specimens.find(at.id);
@@ -20,6 +21,9 @@ class SpecimenMain {
     try { sessionStorage.setItem('kyrie.ident', '1'); } catch { /* no storage: the mark plays */ }
     document.documentElement.dataset.specimen = at.id;
     document.documentElement.dataset.dress = at.dress;
+    if (s) { document.documentElement.dataset.kind = s.kind; }
+    // Another set asked for (the address's hash alone changed): the page begun again with it, nothing kept.
+    window.addEventListener('hashchange', () => location.reload());
     Hands.dress(document.documentElement, at.hand);
     if (at.exchanged) { document.documentElement.dataset.sides = 'exchanged'; }
     const draw = s?.draw[at.dress];
@@ -43,7 +47,17 @@ class SpecimenMain {
       const later = window.setTimeout(done, 600);
       return () => window.clearTimeout(later);
     }, []);
-    return <>{children}</>;
+    return <>{specimen.kind === 'instrument' && <SpecimenMain.Sets specimen={specimen} variant={variant} />}{children}</>;
+  }
+  // The sets an instrument may be tried with, a link each, the one drawn marked: the lookbook's own, and no control
+  // of the game's.
+  static Sets({ specimen: s, variant }: { specimen: Specimen; variant?: string }) {
+    const at = variant ?? s.variants?.[0]?.id;
+    return <nav className="lookbook-sets" aria-label={`${s.title}: the sets`}>
+      <b>{s.title}</b>
+      {s.variants?.map(v => <a key={v.id} href={Specimens.href(s, 'mono', v.id)}
+        {...v.id === at ? { 'aria-current': 'true' as const } : {}}>{v.title}</a>)}
+    </nav>;
   }
 }
 SpecimenMain.start();

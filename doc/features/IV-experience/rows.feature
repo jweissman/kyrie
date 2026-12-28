@@ -1849,16 +1849,23 @@ Feature: Rows, lenses and the frame
       since OR-11202
     When: M22-beta, Game
 
-  @OR-13288 @P2 @requirement
-  Scenario: The page's tokens have one home and its words one scale
-    Wanted: two sheets define the tokens (foundations.css read first, menu.css eighteenth, the first reading three of
-      the second's) and three define a type scale (--type-*, --t-*, --fs-*); the lookbook shows the one the rows are
-      not set by | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
-    Status: open (28 Dec): acceptance: every token of the page is defined in foundations.css, the type roles one list
-      under one prefix, the lookbook's type section read from the sheet; the core contact sheets at 1280 and 390 equal
-      before and after, pixel for pixel; the foundations' idle tokens (test/design-constraints.test.ts) at none
-    How: move menu.css's :root and folio.css's four sizes; an old name an alias for a week, then gone
-    When: M22-beta, Instruments
+  @OR-13288 @P2
+  Scenario: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
+    Spec: test/design-constraints.test.ts
+    In: the design system, held by the stylesheets
+    Test: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
+    Sources: OR-13288 (the review of the foundations, 28 December, doc/reviews/2026-12-28-ui-foundations.md: two
+      sheets had defined the tokens, foundations.css read first and menu.css eighteenth, and three a type scale,
+      --type-*, --t-* and --fs-*; the lookbook had shown the one the rows are not set by)
+    Status: closed (28 Dec): every token set on the root is foundations.css's (160 declarations, from seven sheets'
+      heads), scale.css alone setting one again for a size and a theme its own inks; the type's roles fifteen under
+      --type-* (--t-title is --type-title), the folio's four sizes there in the folio's own scope; the twenty tokens
+      nothing read taken out, and none may be added (the same spec: names no token in the foundations that nothing
+      reads); the lookbook's type section lists all fifteen. Proof of no change: 2,514 resolved values (every token
+      on the root, in the folio and in the books, at six sizes) equal before and after; of the core contact sheet's
+      twenty pictures at 1280 and 390, seventeen equal pixel for pixel, and the title at 1280 and creation at both
+      differ in the embers alone, which drift (0.14% to 0.42% of their pixels). No name kept as an alias: nothing
+      outside the sheets read one
 
   @OR-13289 @P3 @requirement
   Scenario: A word is set by its role, never by hand

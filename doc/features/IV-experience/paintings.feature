@@ -160,6 +160,42 @@ Feature: Paintings and portraits
     Sources: OR-11137 (the owner, 28 December: "it would be nice to have a hot-reloadable lookbook!", DR-399)
     Status: closed (28 Dec): `bin/kyrie lookbook --watch [--port 8090]`
 
+  @OR-13293 @P2
+  Scenario: draws each instrument alone, with every set it may be tried with
+    Spec: test/lookbook.test.ts
+    In: the lookbook
+    Test: draws each instrument alone, with every set it may be tried with
+    Sources: OR-13293 (the owner, 28 December: "If we could see the sky instrument in isolation, or the circular
+      carousel wheels and test them with different objects/entities/glyph sets"; DR-509,
+      asks/2026-12-28-lookbook-instruments.md)
+    Status: closed (28 Dec): the lookbook's third kind of specimen (web/lookbook/instruments.tsx): the wheel, the sky
+      of the making and the sky opened in play, each alone and live by the game's own component and wiring, its sets
+      a link each, what it holds said under it; `lookbook/specimen.html#wheel/mono/signs` opens one in a window of
+      any size
+
+  @OR-13294 @P3 @requirement
+  Scenario: The opened sky in the lookbook is the engine's row
+    Wanted: The lookbook's opened sky (DR-509) is drawn from an instrument's row made in the lookbook, its reading a
+      stand-in ("Full, and the Waking Bear rising."): the fixed fragment has no night and no one lying back to watch
+      the sky | the lookbook's instruments, 28 December (asks/2026-12-28-lookbook-instruments.md)
+    Status: open (28 Dec): acceptance: the fragment has a frame at night with the sky opened, by one who reads the
+      stars and one who does not; Instruments.Night draws from those rows and makes none
+    How: an act of the fragment after dark (src/cli/lookbook-rows.ts), its frame kept beside the five
+    When: M22-beta, Instruments
+
+  @OR-13295 @P3 @direction
+  Scenario: An instrument's numbers in the hand, and its rows beside it
+    Wanted: An instrument alone in the lookbook (DR-509) is tried at any size and with any set, but its timings (the
+      wheel's rest of 160 ms, its dwell of 140 and its turn of 900; the sky's rest and its drift) are read from the
+      source and changed there; and the wheel is tried without the rows it is a second way to, so the rest that turns
+      it from a row is not tried at all | the lookbook's instruments, 28 December
+      (asks/2026-12-28-lookbook-instruments.md)
+    Status: open (28 Dec): acceptance: each instrument's timings are tokens of the page, set from its lookbook page
+      and kept in the address; the wheel has a set with its rows beside it, the page's own (ComposedRow)
+    How: the timings read from custom properties where a script holds them today (CallingWheel.rest, .dwell,
+      ComposedCreation.rest); the rows by ComposedCreation.Options in the instrument's stage
+    When: M22-beta, Instruments
+
   @OR-543 @P3 @direction
   Scenario: A lookbook (the owner, 25 November)
     Wanted: A lookbook (the owner, 25 November): `bin/kyrie lookbook` writes a design manual beside the handbooks, a

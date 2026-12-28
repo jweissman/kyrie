@@ -216,9 +216,6 @@ ol.led > li.focus-said, .unfolded-group > .focus-said { margin: 6px 0 10px; font
 /* What a tile opens is said by its chevron at the tile's edge, not on a line of its own. */
 .glance-row .act.tile.opens { padding-right: 28px; }
 .glance-row .act.tile.opens::after { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
-/* The tones by name, for a gradient through several (see Emphasis.prism). */
-:root { --tone-gold: var(--gold); --tone-green: var(--verdigris); --tone-blue: var(--azure);
-  --tone-red: var(--ember); --tone-violet: var(--violet); }
 /* What is truly several things at once: its edge a slow gradient through its tones, mixed in OKLab; still where the
    reader asks for less motion. */
 /* A led choice's own glyphs (see GlanceStage.Icons): who could join you, and going over into the next stretch of

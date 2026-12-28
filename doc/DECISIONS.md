@@ -3193,6 +3193,30 @@ Source: asks/2026-12-28-the-loop-is-the-goal.md. Adds to: DR-032, DR-136, DR-267
 Capability: II-world/expedition-economy.feature. Rows: OR-13280, OR-13281, OR-13282, OR-13283, OR-13284, OR-13285,
 OR-13286, OR-13287, OR-9867.
 
+### DR-509 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
+
+The owner: "perhaps the lookbook may be an underappreciated design tool here. If it's somewhere we can house MWEs for
+major components it seems very interesting? If we could see the sky instrument in isolation, or the circular carousel
+wheels and test them with different objects/entities/glyph sets -- it just seems like we could do much more directed and
+granular interaction design thinking".
+
+- **An instrument is a third kind of specimen,** after the frame and the element: one of the page's instruments alone,
+  answering the hand as it does in play, by the game's own component and wiring and no drawing of the lookbook's
+  (OR-13293). The wheel, the sky of the making and the sky opened in play are the first three.
+- **Each is tried with several sets,** every set a step's own cards from the lookbook's rows, and at any size its
+  window is given. A component that draws only one set's picture is widened in the game, never copied: the wheel now
+  draws a card by its painting, else its figure, else its glyph.
+- **What it holds is said under it** (attended, facing, drawn up, taken), in a tool's neutral words. The sets' links and
+  that line are the lookbook's own and no control of the game's (DR-007 stands for the game's page).
+- **The census counts them.** The Spectrum draws none of the three, which the frame census had not seen: it is held at
+  14, from 11. Nothing new diverges; three that did are now counted.
+
+Trade-off: the opened sky's reading is a stand-in of the lookbook's until its fragment has a night (OR-13294), and an
+instrument's timings are still read from the source, not set in the page (OR-13295).
+
+Source: asks/2026-12-28-lookbook-instruments.md. Adds to: DR-240, DR-399. Capability: IV-experience/paintings.feature.
+Rows: OR-13293, OR-13294, OR-13295, OR-13288.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

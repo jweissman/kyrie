@@ -5,6 +5,8 @@ import { LookbookSite } from '../src/cli/lookbook-site';
 import { FrameCensus } from '../src/cli/frame-census';
 import { Specimens } from '../web/lookbook/specimens';
 import { Elements } from '../web/lookbook/elements';
+import { Instruments } from '../web/lookbook/instruments';
+import type { LookbookRowSet } from '../web/lookbook/lookbook-app';
 
 // The lookbook (OR-543; the owner, 29 November: "nail the lookbook and some kind of way to inspect what it is we're
 // building from a foundations point of view"): its rows the engine's own answers to one fixed fragment, its specimens
@@ -35,17 +37,55 @@ describe('the lookbook', () => {
   // No parallel drawing (AGENTS.md: one projection): every component a specimen draws is the game's, imported from the
   // clients' own files; and the only markup of the lookbook's own is the containers the components' stylesheets read.
   it('draws every element by the game\'s own component, by import', () => {
-    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx']) {
+    const context = [...Elements.context, ...Instruments.context];
+    for (const file of ['web/lookbook/frames.tsx', 'web/lookbook/elements.tsx', 'web/lookbook/instruments.tsx']) {
       const text = read(file), drawn = [...text.matchAll(/<([A-Z]\w*)\.\w+/g)].map(m => m[1]!);
       const imported = new Map([...text.matchAll(/import \{([^}]+)\} from '([^']+)'/g)]
         .flatMap(m => m[1]!.split(',').map(n => [n.replace(/type /, '').trim(), m[2]!] as const)));
-      const own = drawn.filter(c => c !== 'Elements' && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
+      // An instrument is held live by a component of the lookbook's (Instruments.Wheel), which draws the game's.
+      const own = drawn.filter(c => !['Elements', 'Instruments'].includes(c) && !/^\.\.\/reader\//.test(imported.get(c) ?? ''));
       expect(own, `${file} draws a component not of the clients'`).toEqual([]);
       const classes = [...text.matchAll(/className="([^"]+)"/g)].flatMap(m => m[1]!.split(/\s+/));
-      expect(classes.filter(c => !Elements.context.includes(c)), `${file} draws markup of its own`).toEqual([]);
+      expect(classes.filter(c => !context.includes(c)), `${file} draws markup of its own`).toEqual([]);
     }
     // Each specimen drawn by at least one client.
     expect(Specimens.all.filter(s => !s.draw.mono && !s.draw.spec).map(s => s.id)).toEqual([]);
+  });
+  // The instruments (OR-13293, DR-509; the owner, 28 December: "the sky instrument in isolation, or the circular
+  // carousel wheels ... with different objects/entities/glyph sets"): each alone, by the game's own component, with
+  // every set it may be tried with. The wheel draws a card by its painting, else its figure, else its glyph; the sky
+  // as many signs as the set has, whole, in a window or one at a time; the opened sky the moon at the age it is given.
+  it('draws each instrument alone, with every set it may be tried with', () => {
+    const rows = JSON.parse(read('web/lookbook/rows.generated.json')) as LookbookRowSet;
+    const drawn = (id: string, variant: string) => LookbookSite.drawn(rows, r =>
+      Specimens.find(id)!.draw.mono!(r, { variant, told: () => undefined }));
+    const count = (html: string, mark: string) => html.split(mark).length - 1;
+    const wheel = (set: string) => {
+      const html = drawn('wheel', set);
+      return ['class="wheel-emblem"', '<img ', 'wheel-figure', 'wheel-glyph'].map(mark => count(html, mark));
+    };
+    expect(wheel('callings')).toEqual([6, 6, 0, 0]);
+    expect(wheel('figures')).toEqual([6, 0, 6, 0]);
+    expect(wheel('glyphs')).toEqual([6, 0, 0, 6]);
+    expect(wheel('signs')).toEqual([12, 0, 0, 12]);
+    expect(wheel('perks')).toEqual([7, 0, 0, 7]);
+    expect(wheel('two')[0]).toBe(2);
+    const sky = (set: string) => {
+      const html = drawn('sky', set), classes = /class="(observatory[^"]*)"/.exec(html)?.[1]?.split(' ') ?? [];
+      return [count(html, 'data-sign='), classes.includes('whole'), classes.includes('inset')];
+    };
+    expect(sky('twelve')).toEqual([12, true, false]);
+    expect(sky('window')).toEqual([12, true, true]);
+    expect(sky('six')).toEqual([6, true, false]);
+    expect(sky('one')).toEqual([12, false, false]);
+    expect(drawn('night', 'full')).toContain('data-phase="0.5"');
+    expect(drawn('night', 'quarter')).toContain('sky-sense-emblem');
+    expect(drawn('night', 'dark')).not.toContain('sky-moon');
+    // Every set of every instrument is on its page, a link each, and a line of what it holds under it.
+    for (const s of Instruments.all) {
+      expect(s.kind).toBe('instrument');
+      for (const v of s.variants ?? []) { expect(drawn(s.id, v.id)).toContain('class="lookbook-readout"'); }
+    }
   });
   // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
   // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.

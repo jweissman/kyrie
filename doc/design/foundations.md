@@ -11,16 +11,14 @@ count so that it only falls.
 
 ## Where the tokens are
 
-Two sheets define them today, written a month apart, and a third keeps a scale of its own:
+One sheet defines them (OR-13288): `web/reader/foundations.css`, read first. The faces, the colours, the type's
+roles (`--type-*`, fifteen of them), the 4 px grid (`--s1` … `--s6`), the panel and the choice row's grounds, depth,
+plates, frames, motion, the safe zone, the tones by name, a row's states, the page's zoom and the pointer. The folio's
+four sizes (`--fs-*`) are there too, set in the folio alone.
 
-- `web/reader/foundations.css`, read first: the faces, the colours, the first type scale (`--type-*`), surfaces,
-  depth, plates, frames, motion, the safe zone.
-- `web/reader/menu.css`, read eighteenth: Mission 21's design system. The 4 px grid (`--s1` … `--s8`), the type roles
-  the game's rows and tellings are set by (`--t-*`), the panel over a painting (`--panel-*`) and the choice row's
-  grounds (`--choice-*`). `foundations.css` reads three of these (`--t-choice`, `--t-aside`, `--track-label`).
-- `web/reader/folio.css`: the folio's four sizes (`--fs-title`, `--fs-subtitle`, `--fs-body`, `--fs-caption`).
-
-`web/reader/scale.css`, read last but one, sets both scales again for an upright tablet.
+Two sheets set a token again, and only so: `web/reader/scale.css`, read last but one, for a size (an upright tablet's
+type and row); a theme for its own inks (`books.css` under `[data-books]`). No other sheet sets a token on the root,
+and none is defined that nothing reads (`test/design-constraints.test.ts` holds both).
 
 ## Tokens
 
@@ -35,8 +33,8 @@ Two sheets define them today, written a month apart, and a third keeps a scale o
 | Meaning | `--ember` `--verdigris` `--azure` `--violet` | the Atlas's danger, payoff, knowledge and wonder (`--tone-*`, glance.css), each with its word beside it |
 | Measure | `--hp` `--shade-deep-blue` `--hour` | the hit points of one who is hurt, in oxblood, and nothing else; a line known for sure; the hour's tint on the ground |
 | Faces | `--do` (Source Sans 3) `--told` (Newsreader) | naming the acts and the places / telling and speaking |
-| Type, the rows' and tellings' | `--t-title` `--t-tell-lead` `--t-tell` `--t-choice` `--t-aside` `--t-label` `--t-key` | a place's name; told prose, its first line; a row; a row's aside; the small label; a key's cap |
-| Type, the first scale | `--type-heading` `--type-ask` `--type-prose` `--type-control` `--type-note` `--type-kicker` | a page's heading; its question; prose over a painting; a control; a note; the small capitals |
+| Type, the rows' and tellings' | `--type-title` `--type-tell-lead` `--type-tell` `--type-choice` `--type-aside` `--type-label` `--type-key` | a place's name; told prose, its first line; a row; a row's aside; the small label; a key's cap |
+| Type, the pages' | `--type-heading` `--type-ask` `--type-prose` `--type-body` `--type-lead` `--type-control` `--type-note` `--type-kicker` | a page's heading; its question; prose over a painting; the body; a chosen thing's sentence; a control; a note; the small capitals |
 | Tracking | `--track-kicker` `--track-control` `--track-label` | capitals' letter-spacing |
 | Space | `--s1` … `--s6` | the 4 px grid: 4, 8, 12, 16, 24, 32 |
 | Surfaces | `--panel-ground` `--panel-edge` `--panel-radius` `--panel-shadow` `--panel-blur` `--choice-ground` `--choice-edge` (each with `-hot`) `--choice-radius` `--choice-h` `--radius` | one panel over a painting; one choice row; a key's corner |
@@ -45,14 +43,16 @@ Two sheets define them today, written a month apart, and a third keeps a scale o
 | Frames | `--corner` `--corner-w` `--ring` | gold corners; a portrait's ring |
 | Motion | `--quick` `--settle` `--ease` | answer a touch; arrive (both 0 for reduced motion) |
 
-Sixteen more are defined in `foundations.css` and read by nothing (the review, §9); the test lists them, and the list
-only shrinks.
+The rest of the root's tokens are a row's states (`--row-hover` `--row-lit` `--row-press` `--row-out`, `--row-gap`,
+`--row-neutral`), how an opportunity stands (`--cond-*`), the tones by name (`--tone-*`), the title's composition
+(`--title-*`), the aside's width, the page's zoom (`--z` `--vw` `--vh`) and the pointer (`--cursor-*`). The twenty
+that nothing read on 28 December (the review, §9, and four of menu.css's) were taken out.
 
 ## Components
 
 - **The choice row** (`ChoiceRow`, `.choice-row`; menu.css its layout, row.css its states): the one row the game is
   played by, in the scene, a conversation, a fight, creation, the Book and Options, and at the title. One height
-  (`--choice-h`), one face (`--t-choice`), one corner, its mark a short line at its left in its opportunity's colour,
+  (`--choice-h`), one face (`--type-choice`), one corner, its mark a short line at its left in its opportunity's colour,
   the same in every state of the hand and the keys.
 - **The frame** (`PageFrame`): a background, a header, the narrative, the menu and the rail, each in its slot. The
   lookbook counts the pages made outside it.

@@ -46,7 +46,6 @@
   /* The neutral accent: what is chosen, focused, pressed or set apart, which is not the aim (amendment 6, C: gold is
      the aim followed and nothing else). */
   --accent: #EFE6D1; --accent-glow: rgba(239, 230, 209, .1); --accent-line: rgba(239, 230, 209, .5);
-  --gold-bright: #FFD27A; --gold-deep: #D9A53A;
   /* Under the finger or the keys: light, not gold, which is the aim's and what is marked first (PD-10). */
   --touch: rgba(236, 230, 217, .62); --touch-glow: rgba(236, 230, 217, .07);
   --ember: #FF6B45; --ember-glow: rgba(255, 107, 69, .14); --verdigris: #5FD3B6; --azure: #79AEF7; --violet: #B49CFF;
@@ -63,19 +62,17 @@
   /* The hour's light, which tints the ground: set on the shell by the time of day. */
   --hour: rgba(242, 189, 76, .10);
   /* The names the compositions knew the old page's colours by, now the lantern's. */
-  --paper: var(--surface); --ink: var(--ivory); --grey: var(--dim); --hair: var(--edge); --wash: var(--raised);
-  --blue: var(--gold); --red: var(--ember); --yellow: var(--verdigris); --river: var(--azure);
+  --paper: var(--surface); --ink: var(--ivory); --grey: var(--dim); --hair: var(--edge);
+  --blue: var(--gold); --red: var(--ember); --yellow: var(--verdigris);
   --land: #15171C; --known: #1B1E24; --wood: #17221D; --fell: #221F1A; --heath: #241C1F; --fen: #16211F;
   --peak: #24232A; --water: #142235;
   /* Two faces: Newsreader tells and speaks; Source Sans 3 names what can be done and where one is. */
   --do: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --told: 'Newsreader', 'Iowan Old Style', 'Charter', Georgia, serif;
-  --display: var(--do); --text: var(--told);
-  /* The type scale, as font shorthands, largest first: the game's name; a place's or a page's heading; the question a
-     page asks (creation's, a sheet's), in the telling voice; told prose over a painting; the body; a chosen thing's
-     sentence; a control's word; a note; the small gold capitals that say what kind of thing follows (a chapter, "Why
-     you came", "You are at"), and a quiet word (Back, Details). Each phase sets its words by these, not its own. */
-  --type-mark: 300 clamp(44px, 8vw, 116px)/1 var(--do);
+  /* The type scale, as font shorthands, largest first: a place's or a page's heading; the question a page asks
+     (creation's, a sheet's), in the telling voice; told prose over a painting; the body; a chosen thing's sentence; a
+     control's word; a note; the small capitals that say what kind of thing follows (a chapter, "Why you came", "You
+     are at"). The menu's seven roles are with them below (--type-title to --type-key). */
   --type-heading: 300 clamp(30px, 3.2vw, 40px)/1.1 var(--do);
   --type-ask: italic 400 clamp(28px, 3.4vw, 44px)/1.15 var(--told);
   --type-prose: 400 clamp(19px, 1.65vw, 23px)/1.62 var(--told);
@@ -84,14 +81,9 @@
   --type-control: 500 13.5px/1.2 var(--do);
   --type-note: 400 13.5px/1.35 var(--do);
   --type-kicker: 500 11.5px/1.3 var(--do);
-  --type-word: 500 11.5px/1 var(--do);
-  --track-kicker: .22em; --track-control: .18em; --track-word: .2em;
-  /* Surfaces drawn over a painting: a card at rest, chosen and gone quiet beside the chosen; the veil a sheet is
-     drawn on; the shadow a lifted thing casts and the stage's; the glow of what is chosen. */
-  --card-ground: linear-gradient(180deg, rgba(38, 40, 48, .88), rgba(20, 21, 27, .92));
-  --card-chosen: linear-gradient(180deg, rgba(44, 46, 55, .94), rgba(24, 25, 31, .96));
-  --card-quiet: linear-gradient(180deg, rgba(30, 32, 39, .62), rgba(16, 17, 22, .7));
-  --veil: rgba(9, 10, 13, .9);
+  --track-kicker: .22em; --track-control: .18em;
+  /* Surfaces drawn over a painting: their corner; the shadow a lifted thing casts and the stage's; the glow of what
+     is chosen. */
   --radius: 2px;
   --shadow-lift: 0 14px 34px rgba(0, 0, 0, .45); --shadow-stage: 0 30px 90px rgba(0, 0, 0, .55);
   --glow-chosen: 0 0 36px rgba(239, 230, 209, .18); --glow-go: 0 0 24px rgba(239, 230, 209, .35);
@@ -102,16 +94,71 @@
   /* Behind the choice of a life: the country seen, dim and a little soft, never a smear (M22's third review, OR-51:
      at 22 px it had read as mud, or a painting that had failed to load). */
   --plate-creating: blur(5px) saturate(.75) brightness(.34);
-  --plate-near: blur(2px) saturate(.72) brightness(.46);
   --plate-scene: saturate(.85) brightness(.84);
   /* The stage's frame: gold corners marking its bounds, not a box; and a portrait's ring. */
   --corner: 18px; --corner-w: 1.5px;
-  --ring: 1px solid var(--accent-line); --ring-chosen: 2px solid var(--accent);
-  /* Motion: quick for what answers a touch, settling for what arrives, slow for a painting coming up. */
-  --quick: 120ms; --settle: 280ms; --slow: 1.1s; --ease: cubic-bezier(.2, .7, .2, 1);
+  --ring: 1px solid var(--accent-line);
+  /* Motion: quick for what answers a touch, settling for what arrives. */
+  --quick: 120ms; --settle: 280ms; --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: dark;
 }
-@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --settle: 0ms; --slow: 0ms; } }
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --settle: 0ms; } }
+/* ---- The rest of the page's tokens, each once here (OR-13288): they had been set at the head of the sheet that first
+   read them (menu.css, row.css, glance.css, frame.css, aside.css, reader.css, folio.css). What a size asks of them is
+   scale.css's, and a theme's own inks its theme's (books.css). ---- */
+:root {
+  /* Space: one 4px grid, six steps. Nothing between them. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  /* Type: seven roles, two faces. The telling's voice (Newsreader) tells and speaks; the doing voice (Source Sans 3)
+     names what can be done and where one is. Capitals only for the one small label role, never for a choice. */
+  --type-title: 300 clamp(26px, 2.5vw, 34px)/1.12 var(--do);
+  --type-tell-lead: 400 clamp(17.5px, 1.35vw, 19.5px)/1.5 var(--told);
+  --type-tell: 400 clamp(16px, 1.2vw, 17.5px)/1.55 var(--told);
+  --type-choice: 500 15.5px/1.25 var(--do);
+  --type-aside: 400 13px/1.35 var(--do);
+  --type-label: 600 10.5px/1.2 var(--do); --track-label: .16em;
+  --type-key: 600 10.5px/1 var(--do);
+  /* Surfaces: one panel over a painting, one choice, one sheet. */
+  --panel-ground: rgba(12, 13, 17, .76); --panel-blur: blur(18px) saturate(1.12);
+  --panel-edge: rgba(236, 230, 217, .09); --panel-radius: 14px; --panel-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  --choice-ground: rgba(236, 230, 217, .045); --choice-edge: rgba(236, 230, 217, .08);
+  --choice-ground-hot: rgba(236, 230, 217, .1); --choice-edge-hot: rgba(236, 230, 217, .22);
+  --choice-radius: 10px; --choice-h: 46px; --indicator-w: 3px;
+  /* Radiance, restrained: the followed step's gold breathes a little light. */
+  --glow-step: 0 0 14px rgba(242, 189, 76, .38);
+  /* Paper: the one light composition (the book), its ink and its rules. */
+  --paper-ground: #EDE6D6; --paper-raised: #E3DAC6; --paper-ink: #29241D; --paper-dim: #6A6153; --paper-faint: #998E7C;
+  --paper-edge: rgba(41, 36, 29, .14);
+  /* One distance between one row and the next, in every menu (OR-505; test/row-spacing-browser measures it). */
+  --row-gap: 8px;
+  /* A row with no tone of its own: its mark in the neutral ink. */
+  --row-neutral: rgba(236, 230, 217, .28);
+  /* A row's states, each a share of its tone on its ground (row.css): the hand on it, lit, pressed; and how long the
+     light takes to leave. What the hand or the keys are on elsewhere, in the same shares (menu.css). */
+  --row-hover: 7%; --row-lit: 13%; --row-press: 26%; --row-out: 140ms;
+  --tint-hover: 13%; --tint-press: 26%; --edge-hover: 42%;
+  /* How an opportunity stands, one value for each condition wherever it is drawn (row.css). */
+  --cond-afar: .45; --cond-idle: .45; --cond-idle-lit: .85;
+  /* The tones by name, for a gradient through several (Emphasis.prism). */
+  --tone-gold: var(--gold); --tone-green: var(--verdigris); --tone-blue: var(--azure);
+  --tone-red: var(--ember); --tone-violet: var(--violet);
+  /* The title's composition (frame.css): its name, a way in under it, and the room between. */
+  --title-name: clamp(46px, min(15.4vw, 17vh), 118px); --title-way: 48px; --title-gap: clamp(20px, 6vh, 56px);
+  /* The aside beside the scene (aside.css): its width, and the least a scene keeps beside it. */
+  --aside-w: 360px; --scene-least: 880px;
+  /* The page's size (Options): a zoom of the whole page, its window units divided by it (reader.css). */
+  --z: 1; --vw: calc(100vw / var(--z)); --vh: calc(100dvh / var(--z));
+  /* The pointer is the reticle (menu.css): a ring at rest, over what can be chosen, and pressed. */
+  --cursor-rest: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-rest' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") 2x) 22 22, auto;
+  --cursor-act: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-act' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer;
+  --cursor-press: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' id='reticle-press' width='88' height='88' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%230A0B0E' stroke-opacity='.22' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='15' fill='none' stroke='%23ECE6D9' stroke-opacity='.85' stroke-width='1.5'/%3E%3C/svg%3E") 2x) 22 22, pointer;
+}
+/* On a phone a row is a finger's height, one line as everywhere (OR-8558). */
+@media (max-width: 600px) { :root { --choice-h: 48px; } }
+/* The folio's four sizes (OR-5145), in the folio alone: a page's title, a card's or a section's subtitle, the body, and
+   the caption every label, kicker and how is set in; no other size there. */
+[data-theme="folio"] { --fs-title: 34px; --fs-subtitle: 21px; --fs-body: 16px; --fs-caption: 12px; }
+@media (max-width: 640px) { [data-theme="folio"] { --fs-title: 28px; --fs-subtitle: 19px; } }
 
 /* ---- The small gold capitals that say what kind of thing follows: a chapter, "Why you came", "You are at". ---- */
 .kicker { font: var(--type-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--dim);
@@ -121,7 +168,7 @@
    the way on, is gold in every phase. Its words in sentence case, as every choice's: capitals are for a label, never
    for anything pressed (Mission 21's design system; the owner: "a bunch of hyperlinks"). ---- */
 .option { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center;
-  justify-content: center; gap: 10px; min-height: 46px; padding: 11px 24px; font: var(--t-choice);
+  justify-content: center; gap: 10px; min-height: 46px; padding: 11px 24px; font: var(--type-choice);
   letter-spacing: 0; text-transform: none; color: var(--ivory); border: 1px solid var(--edge-strong);
   border-radius: var(--radius); background: var(--raised); -webkit-tap-highlight-color: transparent; user-select: none;
   transition: border-color var(--quick), background var(--quick), box-shadow var(--quick); }
@@ -132,7 +179,7 @@
 .option.go:active { background: #D9CFB8; }
 .option[disabled], .option[aria-disabled="true"] { opacity: .4; cursor: default; transform: none; }
 /* A quiet word: Back, Set out now, Details, Roll again, Close. */
-.quiet-word { all: unset; box-sizing: border-box; cursor: pointer; font: var(--t-aside); letter-spacing: 0;
+.quiet-word { all: unset; box-sizing: border-box; cursor: pointer; font: var(--type-aside); letter-spacing: 0;
   text-transform: none; color: var(--dim); padding: 14px 4px; -webkit-tap-highlight-color: transparent;
   transition: color var(--quick); }
 .quiet-word:hover, .quiet-word:focus-visible { color: var(--accent); outline: none; }

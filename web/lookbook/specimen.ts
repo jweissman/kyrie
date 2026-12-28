@@ -4,14 +4,15 @@ import type { Dress, LookbookRowSet } from './lookbook-app';
 // A specimen of the lookbook (OR-543): one thing of the page, drawn by the game's own component from the lookbook's
 // rows (LookbookRows), in each client that draws it. A frame is a whole page, drawn by the game's page itself
 // (ReaderApp) at a desk's size and a phone's; an element is one part of a page, drawn by its component in the
-// smallest context its stylesheet reads. Where a client draws none, why is said (apart): a divergence between the
+// smallest context its stylesheet reads; an instrument is one of the page's instruments alone and live, answering the
+// hand as it does in play (Instruments). Where a client draws none, why is said (apart): a divergence between the
 // two clients, counted with the frame's (FrameCensus).
 export interface Variant { id: string; title: string }
 export interface Specimen {
   id: string; title: string;
   // What it is, where it may appear, and what it must never do, in a sentence or two.
   about: string;
-  kind: 'frame' | 'element';
+  kind: 'frame' | 'element' | 'instrument';
   // Its states or cases, each drawn in a page of its own (a row at rest, considered, held...).
   variants?: Variant[];
   // How high an element's page is at a desk (its iframe's height in the lookbook), in CSS pixels.

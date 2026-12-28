@@ -146,7 +146,6 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
    window is the window once zoomed (the owner, 29 November: at "Larger" the frame had stood 15% past the window on
    every page, the fight's company and rows, the title's and the Spectrum's alike, cut off at its right and foot;
    zoom scales 100vw with everything else). */
-:root { --z: 1; --vw: calc(100vw / var(--z)); --vh: calc(100dvh / var(--z)); }
 :root[data-size="smaller"] { --z: .9; }
 :root[data-size="larger"] { --z: 1.15; }
 :root[data-size] #mono { zoom: var(--z); }
