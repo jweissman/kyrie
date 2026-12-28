@@ -30,41 +30,30 @@ export interface Walked {
   // Every surface the company had earned at any step (Screen.surfaces): the compact opening earns no map.
   earned: string[];
   played: { step: number; did: string; at: string }[];
-  // Each step's rows drawn in the aim's gold, and whether the step was in a talk (OR-2036: from the aim followed, each
-  // step at the place has a gold row toward the stair).
+  // Each step's rows drawn in the aim's gold, and whether the step was in a talk, or asked in place of the four, as
+  // which way is (OR-2036: from the aim followed, each step at the place has a gold row toward the stair).
   gold: { step: number; at: string; talk: boolean; rows: string[] }[];
 }
 export class AtlasCensus {
   static readonly seed = 's0';
   // The careful player's first act on s0 in the brothers' errand, asked for by name as a tester's ?origin= asks it (a
-  // rolled life's reason is drawn by who it is: CreationFlow.circumstance): the priestess and the
-  // letter, the landing, the woodwright's house and the soldier there, the store, and up the old ride to the fallen
-  // stones and down to the stair
-  // under the fallen stones (and, in the woodwright's house, who drew the map pinned up by the door: the surveyor,
-  // OR-7282). Each a row's words as the one menu draws them, matched from its start.
-  // Re-premised 6 December (town-1210, OR-7931): the Wizard of the Wicks' door, seen, is among the store's four now,
-  // and the careful player goes up to the woods by the landing; every claim is still held to its grounds.
-  // Re-premised 13 December (talk-1213, OR-2324): a talk the four lead for a word says it as it opens, at one press
-  // (Samwise's letter, the map by Finnan's door, whether Thea would come along), no step of its own.
-  // Re-premised 28 December (speak-1228, OR-10824): told the company is bound for the stones, Finnan asks who goes with
-  // it, and is answered (Thea cuts in from the fire, and is spoken to next).
-  // Re-premised 25 December (bell-1225, DR-416): the shrine's empty frame seen, Finnan can be asked about its bell, and
-  // is, before what the old folk say; the witness's word, told as told, is held to its grounds with the rest.
-  // Re-premised 26 December (DR-441): the talk opens with the matter in the town, for the drover's red dragon is told
-  // on it; so the map by the door is asked of, and the bell after the barrow and what the old folk say of it.
-  // And again that day (OR-11795): the talk opens with what the old folk say, and the matter of the town, which Finnan
-  // has to give, stands first until it is asked; the barrow after it.
-  // Re-premised 28 December (loop-talk-1229, OR-13285): a talk is turned from by a row that does nothing, no leave
-  // taken.
-  static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask how things are',
-    'Leave it there', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
-    'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
-    'Ask who drew the map', 'Ask how things are', 'Ask about the barrow', 'Ask Finnan to go on',
-    'Ask Finnan to go on', "Ask about the shrine's bell",
-    'Leave it there', 'Talk to Thea', 'Ask Thea to join',
-    'Leave it there', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
-    'Into the old woods above Streamhold',
-    'To the old ride', 'To the fallen stones under the beeches', 'Down to the stair under the fallen stones'];
+  // rolled life's reason is drawn by who it is: CreationFlow.circumstance): the priest who has the letter, the green,
+  // the healer's house and the soldier there, the trader at the gate, and up the old ride to the fallen stones and down
+  // to the stair under them. Each a row's words as the one menu draws them, matched from its start.
+  // A talk the four lead for a word says it as it opens, at one press (Samwise's letter), no step of its own (OR-2324);
+  // told the company is bound for the stones, Finnan asks who goes with it, and is answered (OR-10824); the church's
+  // empty frame seen, he can be asked about its bell, and the witness's word, told as told, is held to its grounds with
+  // the rest (DR-416); and a talk is turned from by a row that does nothing, no leave taken (OR-13285).
+  // Re-premised 28 December (village-3, DR-510): the life begins in the village. Finnan is asked who would come along,
+  // for how things are is asked in the country's town, where the map by the door and the wizard's store are too; and a
+  // way past the first page's is asked for (More ways…), the page that asks read with the others.
+  static readonly steps: readonly string[] = ['Talk to Samwise', 'Leave it there', 'To Streamhold green',
+    'Take up this aim', "To Finnan's house", 'Talk to Finnan', 'Say you are going up to the old stones',
+    'Say you know no one here', 'Ask about the barrow', 'Ask what the old folk say', "Ask about the shrine's bell",
+    'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
+    'To Streamhold green', 'To the gate of Streamhold', 'Talk to Levan', 'Leave it there', 'To Streamhold green',
+    'Into the old woods above Streamhold', 'To the old ride', 'To the fallen stones under the beeches',
+    'Down to the stair under the fallen stones'];
   static async walk(mode: GroundsMode, steps = this.steps, origin = 'order'): Promise<Walked> {
     const was = Grounds.mode;
     const out: Walked = { traced: [], unjustified: [], diamond: [], steps: 0, earned: [], played: [], gold: [] };
@@ -96,12 +85,12 @@ export class AtlasCensus {
       : { kind: 'perform', command }) as Frame;
   }
   // The question's pages turned until the step's row stands on one, each page's claims read as they are seen, as
-  // a careful player turns them.
+  // a careful player turns them; and which way, asked where the page has a row for the rest of them (WaysRow).
   private static async turned(host: EngineHost, from: Frame,
     at: { step: string; n: number; out: Walked }): Promise<Frame> {
     let frame = from;
     for (let pages = 0; pages < 5 && !this.row(frame, at.step); pages += 1) {
-      const more = this.row(frame, 'Something else…');
+      const more = this.row(frame, 'Something else…') ?? this.row(frame, 'More ways…') ?? this.row(frame, 'More…');
       if (!more) { return frame; }
       frame = await this.press(host, more);
       this.read(frame, at.n, more.label, at.out);
@@ -119,7 +108,7 @@ export class AtlasCensus {
   private static read(f: Frame, step: number, did: string, out: Walked): void {
     const g = f.leaf.glance, at = f.screen.place.name, { rows, marks } = this.rows(f);
     out.played.push({ step, did, at });
-    out.gold.push({ step, at, talk: !!f.question?.talk,
+    out.gold.push({ step, at, talk: !!f.question?.talk || !!f.question?.place?.says,
       rows: rows.filter(r => Fold.mark(marks[r.id] ?? [], true)?.tone === 'gold').map(r => r.label) });
     for (const r of rows) {
       const mark = Fold.mark(marks[r.id] ?? [], true);
