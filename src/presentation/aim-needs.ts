@@ -8,6 +8,7 @@ import { AimFriend } from './aim-friend';
 import { AimGrown } from './aim-grown';
 import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
+import { AimKindle } from './aim-kindle';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimRecourses } from './aim-recourses';
 import { AimShutNow } from './aim-shut-now';
@@ -59,6 +60,8 @@ export class AimNeeds {
     const to = AimAside.whither(c.campaign);
     return !!to && !!SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to);
   }
+  // In the dark within a site, the light to hand (AimKindle).
+  static kindle(c: AimCase): Answer | undefined { return AimKindle.first(c); }
   // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
   // the hour its aim waits for.
   static grown(c: AimCase): Answer | undefined {
