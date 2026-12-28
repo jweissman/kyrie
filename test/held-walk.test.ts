@@ -56,6 +56,29 @@ describe('an undertaking held to from the page', () => {
       by: 'held, in the Notes alone; the page follows t__vigil' });
     expect(walk.lost!.rows).toContain('*To the shrine');
   }, 20_000);
+  // The first level's far side reached, and the bottom still to find: the one aim is met, and the page goes on to the
+  // other, which is held to in its turn. It had been written left short of its end, and so had the bottom after it
+  // (s0's warrior and four more of sixteen lives; OR-12931).
+  it('is over as its own aim is met and the page goes on to its next part, and not where the page follows another', async () => {
+    const t = await Tiny.start(`Place mouth "the mouth" is room outdoors. Place first "the first level" is room outdoors.
+  Place last "the bottom" is room outdoors. Place shrine "the shrine" is room outdoors.
+  Passage stair "the stair" is path between mouth and first. Passage shaft "the shaft" is path between first and last.
+  Passage lane "the lane" is path between mouth and shrine.
+  Company party "You" of 1 at mouth.
+  Objective old_barrow_down when not been(party, first) toward first "Find the way through the first level.".
+  Objective old_barrow_bottom when been(party, first) and not been(party, last) toward last "Find the bottom.".
+  Objective vigil when not been(party, shrine) toward shrine "Sit the vigil at the shrine.".`, { horizon: ['conflict'] });
+    Pursuit.follow(t.campaign, 't__old_barrow_down');
+    const down = Undertaken.now(new HonestPlayer(t.session).glanced)!, read = () => {
+      const { glanced } = new HonestPlayer(t.session);
+      return [down.over, down.wentOn(glanced), glanced.screen.aims?.find(a => a.followed)?.id];
+    };
+    expect(read()).toEqual([false, false, 't__old_barrow_down']);
+    await t.play('To the first level');
+    expect(read()).toEqual([false, true, 't__old_barrow_bottom']);
+    Pursuit.follow(t.campaign, 't__vigil');
+    expect(read()).toEqual([false, false, 't__vigil']);
+  }, 20_000);
   // The perk a level brings is asked for first on every page until it is taken, before the aim's own row, and a led
   // life held to never took one: the rest of it was read so.
   it('is gone on with by a player who takes the perk the page asks for first, and by no other', async () => {
