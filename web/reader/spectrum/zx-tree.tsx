@@ -22,7 +22,7 @@ export class ZxTree {
   }
   static rows(app: ReaderApp, sections: Section[], walk: { path: ZxPath; go: (p: ZxPath) => void }): ZxRow[] {
     const { path, go } = walk;
-    const top: Choice[] = sections.flatMap(s => s.choices.length === 1 || s.id === 'pace' || s.id === 'onward'
+    const top: Choice[] = sections.flatMap(s => s.choices.length === 1 || ['pace', 'clock', 'onward'].includes(s.id)
       ? s.choices : [{ id: `section:${s.id}`, label: s.title || s.id, tone: s.tone, children: s.choices } as Choice]);
     let level = top;
     for (const id of path) { level = ZxTree.flat(level.find(c => c.id === id)?.children ?? []); }

@@ -2946,7 +2946,7 @@ Source: asks/2026-12-27-gate.md. Adds to: DR-491. Capability: I-play/spellcastin
 
 A spell may change a situation outside a fight. Offer the concrete change among the company's intentions. The same change can follow an adjudicated trial through the play session, with the authority of each route kept separate. The encyclopedia can put its creatures, peoples and callings to the test in isolated automatic fights.
 
-(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. The one the player fights is OR-12920.)
+(On the branch these were called rehearsals. A rehearsal is a fight the player fights, on the fight's own page (DR-482), so the book's is called a trial: the same engine, both sides by the game's own tactics, to be read. Since 28 December it is watched on the fight's own page, and may be fought there (DR-507, OR-12920).)
 
 Source: asks/2026-12-27-world-magic.md. Adds to: DR-472, DR-482. Capabilities: I-play/spellcasting.feature and I-play/fights.feature.
 
@@ -3143,7 +3143,9 @@ of its 1,849 ms went to laying out all 732 entries, and one spell opened alone l
   browser's own find and a printing reach it. The same page loads in 320 ms, one spell in 221 (it was 1,692), and the
   creatures in 279 (OR-12418). No script draws rows as the reader scrolls.
 - **A trial is a fight on the fight's own page,** played by the one engine, which can be paused, stepped and begun again;
-  no second page of a fight is kept for the books (OR-12920).
+  no second page of a fight is kept for the books (OR-12920). It is the game's page opened at that fight, with a worker of
+  its own: played in the game's own worker, a trial would have met the game under way there, which holds its installation
+  through its waits. So a trial over a game is a second engine beside it, about 300 MB while it is open.
 - **What is left of the weight is gone through once** (OR-12419): the marks written out at every entry, the cards' words
   sent with every page, and the 7.2 MB sent for a trial.
 

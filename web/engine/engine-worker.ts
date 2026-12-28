@@ -2,6 +2,7 @@
 // Kyrie booted before anything is asked of it (the setting's parts and its paintings: worker-boot.ts).
 import './worker-boot';
 import { EngineGuard } from './engine-guard';
+import { BookHost } from './book-host';
 import { ParseKeep } from './parse-keep';
 import { EngineAhead } from './engine-ahead';
 import { SiteSnapshots } from './site-snapshots';
@@ -17,7 +18,7 @@ class EngineWorker {
   // The site's worlds made ahead, opened (no fetch: see ahead) before the host, whose starts come into the countries
   // kept beside them (EngineStarts.countryStore, OR-7850), and are checked after their first frame (owes, OR-12320).
   static readonly site = EngineWorker.sited();
-  static readonly host = new EngineGuard(EngineWorker.post);
+  static host = new EngineGuard(EngineWorker.post);
   static sited(this: void): SiteSnapshots | undefined {
     EngineStarts.owes = true;
     const site = SiteSnapshots.open();
@@ -33,6 +34,8 @@ class EngineWorker {
     try {
       await EngineWorker.keeping;
       FlightMarks.mark('handle', id);
+      // A page opened from the books for a trial plays no game (BookHost).
+      if (request.kind === 'trial') { EngineWorker.host = BookHost.of(request, EngineWorker.post); }
       const value = await EngineWorker.host.handle(request);
       FlightMarks.mark('handled', id);
       EngineWorker.post({ kind: 'reply', id, value, at: [received, EngineWorker.now()] });
