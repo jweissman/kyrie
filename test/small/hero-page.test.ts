@@ -35,7 +35,7 @@ describe('the hero page', () => {
     expect(HeroPage.of(t.screen)!.member).toBe(wenna!.id);
     expect(asked.hero.name).toBe('Odo');
     expect(asked.rows.map(r => [r.label, r.command])).toEqual([['Change gear and skills', `view:company:${odo!.id}`],
-      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Rehearse a fight', `view:company:${odo!.id}#rehearsal`], ['Back', 'view:here']]);
+      ['Turn to Wenna', `view:hero:${wenna!.id}`], ['Rehearse a fight', `view:company:${odo!.id}#asked:rehearsal`], ['Back', 'view:here']]);
     // Alone, there is no one to turn to; a development waiting is said beside the row that spends it.
     const alone = HeroPage.of({ party: [{ ...wenna!, development: { left: 1 } as never }] })!;
     expect(alone.rows.map(r => [r.label, r.note])).toEqual([['Change gear and skills', 'a development to spend'],
@@ -71,6 +71,26 @@ describe('the hero page', () => {
     expect((await open()).rows[0]!.note).toBe('Heard of · lesson learned');
     expect(await fought()).toContain('already learned');
     expect(session.checkpoint()).toEqual(after);
+  });
+  // A rehearsal offered the red dragon alone, and not the wolf the company had just agreed to kill (the careful
+  // reader's P84, OR-12956): whoever its aims and its notes name by their words, and who would fight it, is brought to
+  // mind; never who is its friend, nor whoever a job turns on and does not name.
+  it('brings to mind whoever an aim or a thing known names, and would fight', async () => {
+    const game = await Tiny.start(yard.replace('of 2', 'of 1') + `
+      Place fold "the fold" is room outdoors. Passage lane "the lane" is path between yard and fold.
+      Person wolf "the wolf of the fold" at fold { Species wolf. Numbers 1. }
+      Person hounds "the marsh hounds" at fold { Species wolf. Numbers 2. }
+      Person boar "the old boar" at fold { Species boar. Numbers 1. }
+      Person hob "Hob" at yard { Role "a shepherd". Ancestry human. Peaceable. }
+      Relation taken(group). Entity told: fact "Hob says {hounds} have come down.".
+      Topic job with hob "Ask Hob what he wants" when not taken(actor) once {
+        Says "'The wolf dead. And there are hounds.'". On discuss { Assert taken(actor). Assert knows(actor, told). } }
+      Objective kill when taken(party) and able(wolf) and able(boar) toward fold "Kill {wolf} for {hob}.".`,
+    { horizon: ['discovery', 'conflict'] });
+    const c = game.campaign, bands = () => c.within(() => DreamOpponents.of(c)).flatMap(f => f.id.startsWith('band:') ? [f.name] : []);
+    expect(bands()).toEqual([]);
+    await game.play('Ask Hob what he wants');
+    expect(bands().toSorted()).toEqual(['the marsh hounds', 'the wolf of the fold']);
   });
   it('unlocks the doubles only by winning the local glass and remembers the band from an ordinary fight', async () => {
     const game = await Tiny.start(yard.replace('of 2', 'of 1') + `

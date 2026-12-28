@@ -18,6 +18,7 @@ import { PressGuard } from './press-guard';
 import { DigitSettle } from './digit-settle';
 import type { Choice } from '../../src/presentation/choice-list';
 import { Surfaces } from '../../src/presentation/surfaces';
+import { SheetApart } from '../../src/frame/sheet-apart';
 import { Spectrum } from './spectrum/spectrum';
 import { ZxPages } from './spectrum/zx-pages';
 
@@ -173,8 +174,10 @@ export class ReaderKeys {
     }
     // I: what they carry, a page of the character's menu (SheetMenu, OR-8545), turned to where the character is open at
     // another; again, the character put away.
-    if (key === 'i' && app.state.view !== 'company') { app.show('company', undefined, 'carries'); return true; }
-    if (key === 'i' && !app.state.sheet?.startsWith('carries')) { app.setState({ sheet: 'carries', cursor: 0 }); return true; }
+    if (key === 'i' && app.state.view !== 'company') { app.show('company', undefined, SheetApart.page('carries')); return true; }
+    if (key === 'i' && !app.state.sheet?.startsWith('carries') && !SheetApart.holds(app.state.sheet, 'carries')) {
+      app.setState({ sheet: 'carries', cursor: 0 }); return true;
+    }
     if (ReaderKeys.views[key]) { app.show(ReaderKeys.views[key]); return true; }
     // A lens by its key only where it is earned (Surfaces, OR-1241), as its mark is drawn.
     const part = ReaderKeys.parts[key], rail = app.state.frame?.leaf.glance?.rail;

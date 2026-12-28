@@ -90,6 +90,18 @@ describe('a row of the four titled by a question', () => {
     // One press, two acts kept: the talk opened, then the question put in it; a replay plays them as kept.
     expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__brother)', 't__father']);
   });
+  // A question too long for its row leaves the row "Talk to Wat", which asks nothing the player has not (OR-12958:
+  // "Talk to Hadrian" had opened on "You ask Hadrian what lies under the fallen stones"): it leads the talk, to be
+  // asked there.
+  it('is not asked by a row that says only whom it talks to', async () => {
+    const long = 'Ask Wat what lies under the fallen stones by the yard gate';
+    const t = await Tiny.start(kitchen.replace('Ask Wat about Father', long), { horizon: [] });
+    const place = asked(t).question.place!, row = place.rows[0]!;
+    expect(place.depths?.[row.id]?.title ?? row.label).toBe('Talk to your brother');
+    await t.perform(row.command!);
+    expect(t.session.transcript.steps.map(s => s.command)).toEqual(['talk_to(t__brother)']);
+    expect(asked(t).question.talk!.rows[0]?.command).toBe('t__father');
+  });
   // Left unanswered, it is theirs still (OR-10821): remarked on as the company goes, and asked again as it comes back,
   // over the same answers, which had stood under a greeting that asked nothing.
   it('is asked again as the company comes back to one it never answered', async () => {

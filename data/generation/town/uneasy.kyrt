@@ -180,7 +180,7 @@
     Role "a lean grey wolf come down off the hill for the sheep". Species wolf. Variant grey. Numbers 1. Level 1. Temperament territorial. Lair {t}_th_hollow.
     Warns "A grey shape stands up out of the bracken, head low.".
   }
-  Initially Set encounterXp({t}_th_wolves) to 60.
+  Initially Set encounterXp({t}_th_wolves) to 60. Initially Assert tellsOfFoe({t}_th_wolves_known, {t}_th_wolves).
   // The four endings, each kept: his secret, the truth told, his own telling (a mystic's counsel), or the kill staged
   // for the children to find (a thief's). Kept and staged pay; told and owned do not.
   Action {t}_th_keep(actor: group, site: place) "Give Garrick Thorne the pelt, and keep his secret" {

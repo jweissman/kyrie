@@ -4,6 +4,7 @@ import type { Choice } from './choice-list';
 import { SceneModel, type Scene } from './scene';
 import { Attending } from './attending';
 import { Doable } from './doable';
+import { QuestionTitle } from './question-title';
 
 // What one of the four does that the engine leads for a word within someone's talk, titled by it ("Ask Owain how
 // many head came down", FourWords.title): it opens their talk with the word said in it, its answer told, at one press
@@ -24,9 +25,10 @@ export class FourAsks {
     // Ross" (one the offer fills the four with, not one the glance leads for a word) had asked his question at its
     // press, its label not saying so; and one called by a word the engine led it for second had said nothing at all
     // ("Ask Aiden after Payn Sallow", his talk led for the bell: blind run v3-13). What it is called and what it does
-    // are read of one row (Doable).
+    // are read of one row (Doable). Nor one whose question would not go into its room, and which says only "Talk to
+    // Hadrian" (OR-12958: it had opened on "You ask Hadrian what lies under the fallen stones", unasked).
     const called = a && g ? Doable.one(g, asked.screen, row.id, row.command) : undefined;
-    return called?.for !== undefined && called.called !== undefined
+    return called?.for !== undefined && called.called !== undefined && QuestionTitle.asks(called.called, row!.label)
       ? this.word(Attending.place(SceneModel.build(asked.screen)), { for: called.for }, row!)?.command : undefined;
   }
   // The word within someone's talk a row led for it asks, as their talk holds it; none for any other row.

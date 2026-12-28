@@ -81,7 +81,7 @@ describe('the party\'s aside', () => {
     expect(at({ aims, surfaces: ['the_journal'] })).toMatchObject({ label: 'Your aim', text: 'Find the miller. He is owed.',
       opens: { label: 'View in journal', command: 'view:journal' } });
     // With no journal the aims are on a page of the character's sheet; with none followed, the way in is there still.
-    expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}#aims`);
+    expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}#asked:aims`);
     expect(at({ aims: [], surfaces: ['the_journal'] })).toMatchObject({ text: 'None yet', opens: { command: 'view:journal' } });
     // Nothing is read in the dark, in a fight, or once the life is over.
     expect(at({ aims, dark: true })).toEqual({ label: 'Your aim', text: 'Find the miller. He is owed.' });
@@ -101,10 +101,10 @@ describe('the party\'s aside', () => {
       return QuestionMenu.drawn(now, 'company', [], { member: book.at!, page: book.page! }).page!;
     };
     expect([page().ask, page().says]).toEqual(['What you mean to do', ['An aim: Find the miller. He is owed.']]);
-    expect(page().rows.map(r => r.label)).toEqual(['Follow your aim to find the miller', 'Back']);
+    expect(page().rows.map(r => r.label)).toEqual(['Follow your aim to find the miller', 'Back to the scene']);
     held.follow('one');
     expect([page().ask, page().says]).toEqual(['What you mean to do', ['Followed: Find the miller. He is owed.']]);
-    expect(page().rows.map(r => r.label)).toEqual(['Back']);
+    expect(page().rows.map(r => r.label)).toEqual(['Back to the scene']);
     expect(PartyAside.of(frame).aim).toEqual({ label: 'Your aim', text: 'None yet' });
   });
   it('follows play: a wound, what ails them, and one down, with why', () => {

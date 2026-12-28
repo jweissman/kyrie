@@ -1,10 +1,13 @@
+import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
+import { Processes } from '../process';
 import type { ActionFeedback } from './action-feedback';
 import type { ExchangeLine } from './narrator';
 import type { PlayerSnapshot } from './player-view';
 import { FictionalTime } from '../time';
 import { AimSaid } from './aim-said';
 import { ToldConsequences } from './told-consequences';
+import { Undertakings } from './undertakings';
 
 // The aim followed, met by the act just done: said to be met, and what the company follows now in its place, said
 // with it (OR-10865). The sister's pin taken up had said "She went down for the heart of the vein", and the page went
@@ -35,13 +38,29 @@ export class AimMet {
     return ended === 'met' ? { met: on ? { on } : {} }
       : { ...ended === 'lapsed' ? { past: true } : {}, ...on ? { turned: { on } } : {} };
   }
+  // What a word with somebody gave the company to do, another aim followed or none: said to be an aim, for its own
+  // words had been a promise made and no more ("Say you will kill it for him", the careful reader's P79, OR-12955). A
+  // thing only heard of is told in the notes.
+  static given(campaign: CampaignView, event: CampaignEvent, after: PlayerSnapshot,
+    arisen: readonly { id: string }[]): Pick<ActionFeedback, 'given'> {
+    const ids = new Set(arisen.map(o => o.id).filter(id => id !== after.followed));
+    if (!ids.size || !campaign.operator(event.action)?.topic) { return {}; }
+    const aims = Undertakings.held(campaign).filter(o => ids.has(o.id));
+    const heard = new Set(Processes.heard(campaign, aims, after.actor).map(o => o.id));
+    const given = (after.objectives ?? []).filter(o => aims.some(a => a.id === o.id) && !heard.has(o.id))
+      .map(o => AimSaid.told(FictionalTime.prose(o.text)));
+    return given.length ? { given } : {};
+  }
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
   // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the
   // page went on with another aim and no word of it (OR-11664).
   // Met and led on in one sentence where the next bids something done ("Your aim is met: now bring the crown up out of
   // the barrow."): the two had been two sentences that each began "Your aim", on eighteen pages of four first hours.
   // One that lapsed is said to have, before what is followed now: the chance is gone, and nothing was won.
-  static lines({ met, turned, past }: Pick<ActionFeedback, 'met' | 'turned' | 'past'>): ExchangeLine[] {
+  static lines({ given, ...on }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'given'>): ExchangeLine[] {
+    return [...this.followed(on), ...(given ?? []).map(aim => ({ text: `An aim to take up: ${aim}`, kind: 'change' as const }))];
+  }
+  private static followed({ met, turned, past }: Pick<ActionFeedback, 'met' | 'turned' | 'past'>): ExchangeLine[] {
     const now = met?.on ?? turned?.on;
     if (past) { return [{ text: `Your aim is past doing.${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
     const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`

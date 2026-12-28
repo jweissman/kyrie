@@ -51,17 +51,10 @@ export class Pursuit {
     const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
     const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
     const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
-    // A job asked for is taken up and followed in place of the company's own errand, which is set aside to be gone back
-    // to once the job is done (OR-7985): the one aim that arose of a question put to someone, where the question is
-    // that job's own asking (by their ids, as part reads a job's parts: …_job_ask, …_job_aim), while what is followed
-    // is the errand the life itself sets (its standing's or its origin's: Earn your living, Bran's sale), which waits
-    // in the background of every job. Edith, following "Earn your living", took the corn-store's rats from Holgar, and
-    // every step of the job was "another aim", the gold leading back to the salt-house. Never a rumour a question let
-    // fall (Gesk at the windlass had told of the road-wood's writing, and the gold had gone off the sea-gate: CL-33),
-    // whatever its id, where the aim is held for knowing a thing alone (OR-12768: a storekeeper asked of the old halls
-    // had told of a stone in them, and the gold went off the wager, which nobody had chosen);
-    // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
-    // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
+    // What is followed is the player's to choose (OR-12955): asked of a woodwright what work there was, the page had
+    // put a tally-stick before the crew the player was hiring, chosen by them, and nobody had agreed to anything. A job
+    // asked for or taken on is said to be an aim (AimMet.given), and its row offers to follow it (HeldActs, raised).
+    // Until then a job asked for was followed in place of the life's own errand (OR-7985).
     // A contested opening let go of (the mill's yard left behind, OR-9648): its drama had been followed unchosen
     // (Outmatched.contested) and kept the life's own errand out of the aims held, so every aim held before is gone, and
     // nothing chosen was followed past it: the yard had led nothing and said nothing. The origin's errand is the
@@ -70,13 +63,6 @@ export class Pursuit {
       && !ContestedOpening.holds(campaign) && ContestedOpening.began(campaign)
       ? arisen.find(o => Undertakings.background(o)) : undefined;
     if (own) { current.following = { id: own.id, chosen: true }; return; }
-    const taken = arisen.length === 1 && !Processes.heard(campaign, arisen, campaign.playerActor ?? 'party').length;
-    const job = asked && taken && Undertakings.part(arisen[0]!.id, asked) ? arisen[0] : undefined;
-    const errand = followed && then.find(o => o.id === followed);
-    if (job && errand && !gone.includes(errand.id) && Undertakings.background(errand)) {
-      Pursuit.follow(campaign, job.id);
-      return;
-    }
     if (followed && gone.includes(followed)) {
       // Or the one aim of the same story that arose with its going: the feverwort given, keeping the cups (the owner, 9
       // November: the errand's next part had been one aim among the town's, and the page had led off to the rats).

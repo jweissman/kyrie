@@ -4,6 +4,7 @@ import { RehearsalRows, type DreamPage } from '../presentation/rehearsal-view';
 import { HeroPage } from './hero-page';
 import type { Note, Notes } from './notebook';
 import { Notebook } from './notebook';
+import { SheetApart } from './sheet-apart';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
 
@@ -53,12 +54,21 @@ export class SheetMenu {
     if (!m) { return undefined; }
     const rail = screen.party.length > 1 ? sections.find(s => s.id === 'members')?.choices ?? [] : [];
     // A development just spent, and what it made of them, in the place of the row it was spent from (OR-11593).
-    const pages = this.laid({ ask: m.name, says: m.made ? [m.made] : [],
-      choices: this.folded(this.doors(screen, m, sections, notes)) });
+    const doors = this.doors(screen, m, sections, notes);
+    const pages = this.laid({ ask: m.name, says: m.made ? [m.made] : [], choices: this.folded(doors) });
+    // One asked for by its name from elsewhere, laid apart, its way back to there (SheetApart).
+    const own = doors.find(d => d.children && SheetApart.holds(at.page, d.id));
+    if (own) { this.lay(pages, SheetApart.page(own.id), this.opened(own)); this.rehearsed(pages, m.id); }
     const page = this.found(pages, at.page, []);
     if (page?.of === 'rehearsal') { return this.rehearsal(page, at.dream); }
-    const companionPage = page?.inventory ? '#carries' : page?.study === 'abilities' ? '#read' : '';
+    const turned = page?.inventory ? 'carries' : page?.study === 'abilities' ? 'read' : undefined;
+    const companionPage = turned ? `#${SheetApart.holds(at.page, turned) ? SheetApart.page(turned) : turned}` : '';
     return page && { ...page, rail: rail.map(c => ({ ...c, command: `view:company:${c.id}${companionPage}` })) };
+  }
+  // A rehearsal asked for by its name is the display page's (HeroPage), and goes back to it.
+  private static rehearsed(pages: Map<string, Omit<SheetPage, 'rail'>>, member: string): void {
+    const page = pages.get(SheetApart.page(SheetApart.rehearsal));
+    if (page) { page.rows = [{ ...this.scene, label: 'Back', command: `view:hero:${member}` }]; }
   }
   private static rehearsal(page: SheetPage, dream: SheetPage['rehearsal'] = 'ready'): SheetPage {
     if (dream === 'ready') {
@@ -175,10 +185,14 @@ export class SheetMenu {
       ...back === undefined ? {} : { back }, ...list ? { list } : {},
       rows: [...rows, back === undefined ? this.scene : { ...this.scene, label: 'Back', command: `sheet:${back}` }] });
     for (const c of p.choices.filter(x => x.children)) {
-      this.lay(pages, this.under(id, c), { inventory: c.inventory ?? p.inventory, study: c.study ?? p.study,
-        ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
-        says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) }, id);
+      this.lay(pages, this.under(id, c), this.opened(c, p), id);
     }
+  }
+  // What the page a choice opens asks, and the choices on it; over: the page it is on.
+  private static opened(c: Door, over?: SheetAsk): SheetAsk {
+    return { inventory: c.inventory ?? over?.inventory, study: c.study ?? over?.study,
+      ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
+      says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) };
   }
   // The page of a choice on a page: the way to it from the first.
   private static under(page: string, c: Choice): string { return page ? `${page}>${c.id}` : c.id; }

@@ -6,7 +6,9 @@ import type { Frame } from '../../src/creation/protocol';
 import { MenuModel } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { SheetMenu, type SheetPage } from '../../src/frame/sheet-menu';
+import { SheetApart } from '../../src/frame/sheet-apart';
 import { CharacterPage } from '../../web/reader/character-page';
+import { ReaderApp } from '../../web/reader/reader-app';
 import { ReaderKeys } from '../../web/reader/reader-keys';
 import { SheetRows } from '../../web/reader/sheet-rows';
 import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
@@ -88,6 +90,24 @@ describe('the sheet\'s menu', () => {
   it('turns to the nearest page there is where the one shown is gone, a thing given away under it', () => {
     const member = frame.screen.party[0]!.id, at = (page: string) => QuestionMenu.drawn(frame, 'company', [], { member, page }).page!.id;
     expect([at('carries>a_thing_gone'), at('gone>altogether')]).toEqual(['carries', '']);
+  });
+  // Escape from the aims, opened from the party's aside, came to "Something else…", a page never opened, and the scene
+  // was two presses further (OR-12959): a page asked for by its name goes back to where it was asked for, and the pages
+  // under it to it.
+  it('goes back from a page asked for by its name to where that was, never to the page it is folded under', () => {
+    const member = frame.screen.party[0]!.id;
+    const at = (page: string) => QuestionMenu.drawn(frame, 'company', [], { member, page });
+    for (const [name, way] of [['carries', 'view:here'], ['read', 'view:here'], ['prepare', 'view:here'],
+      ['rehearsal', `view:hero:${member}`]] as const) {
+      const menu = at(SheetApart.page(name)), page = menu.page!, done: unknown[] = [];
+      expect([page.of, page.back, page.rows.at(-1)!.command]).toEqual([name, undefined, way]);
+      const app = { menu, state: { frame, view: 'company', open: [] }, setState: (s: object) => { done.push(s); },
+        choose: (c: Choice) => { done.push(c.command); } } as never;
+      ReaderApp.backOf(app);
+      expect(done).toEqual([name === 'rehearsal' ? way : expect.objectContaining({ view: 'here' })]);
+    }
+    const pack = at(SheetApart.page('carries')).page!, thing = at(SheetMenu.turned(pack.rows[0]!.command)!).page!;
+    expect([thing.of, thing.back]).toEqual([pack.rows[0]!.id, pack.id]);
   });
   // The painted page: what is read has nothing in it to press; the menu's list scrolls within the menu's own place, the
   // way back outside it. The Spectrum: the same rows, a list turned by its frame, the way back under every page of it.
