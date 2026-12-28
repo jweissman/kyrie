@@ -3071,7 +3071,8 @@ taken back:
   company down, the way to their care is the only gold (OR-13093).
 - **Whoever has their lair past a way, and is heard there, is reckoned on that way's row,** whether or not a noise would
   draw them out. The keeper of every deep place is heard so, in its art's words, and not named.
-- **Nobody sits out hours in front of people who have not let them be** (OR-13020); a few minutes, still.
+- **Nobody sits out hours in front of people who have not let them be** (OR-13020); a few minutes, still. Of
+  whoever has a temper of their own, and is not beaten: not of a yard-hand nobody had written down as harmless.
 
 Trade-off: a company goes home oftener, for hands or a night, before a hard room, and an undertaking may wait on that.
 Source: the lead's brief, under DR-359. Adds to: DR-397, DR-502. Capability: I-play/gold-thread.feature,

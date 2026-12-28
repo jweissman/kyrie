@@ -223,6 +223,8 @@ import kept from '../ratchets.json';
 // holdsCard), so that a thing taken up or put down asks no card's rules again where nobody holds any:
 // 3,501 -> 3,393, the same holding.
 // Over both, 3,397.
+// cold15-1229 (OR-13157, 28 December): whoever calls the company over from their door has a rule of their own, asked
+// again with each day and each place come to: 3,397 -> 3,400.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

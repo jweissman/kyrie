@@ -18,7 +18,7 @@ Module ombra "The Book of Faces" {
   // is kept from, and weighed on a brass scale with a sworn weight in the other pan. He wants one thing of the cellar,
   // which is a squeeze of the Warden of Locks' face, because the Warden taxes their locks.
   Person th_slee "Obadiah Slee" at maskers_lane {
-    Role "the fence of the Many Hands". Ancestry halfling. Pronouns he. Manner acerbic.
+    Role "the fence of the Many Hands". Ancestry halfling. Peaceable. Pronouns he. Manner acerbic.
     Known as "a small man in a Magpie's domino beside a barrow and a brass scale" when publicHours() and not knows(party, th_slee_name).
     Known as "a small man in his shirtsleeves with a brass scale at his knee" when privateHours() and not knows(party, th_slee_name).
     Greets "A small man with very clean hands has not looked up from the scale since you came near, and it has told him, you suspect, everything he needs. 'Weight of a coat,' he says, to nobody. 'Weight of a cough. Weight of a thing you'd as soon was not said.' He sets a brass weight on one pan and watches the other rise. 'Good day to you. I sell faces, nearly. Sometimes I sell the other thing.'".

@@ -50,7 +50,7 @@ describe('what lies here for the taking', () => {
   });
   it('waits while one of the company is down', async () => {
     const t = brought(await start(torc), 1, 0);
-    expect(four(t).slice(0, 2)).toEqual(['*Tend Thea: bind the wounds', 'Look at an aquamarine']);
+    expect(four(t).slice(0, 2)).toEqual(['*Bind Thea\'s wounds', 'Look at an aquamarine']);
   });
   it('is led once: gone on from, it stands second to the way on from then', async () => {
     const t = (await start(torc)).follow('on');

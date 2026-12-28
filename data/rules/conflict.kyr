@@ -4,7 +4,7 @@ Module world_conflict "Falling on another, and the fight it starts" {
   // that breaks runs once half of it is down, and is routed. An author whose fight waits on the band's fall reads
   // routed (the band stays able), and gives it a refuge to go to (Fair Weather's FWR-17, the Quiet in the Sky's
   // QIS-04, the cold review's REV-16). Any other band fights to the death.
-  Relation routed(group). Relation yields(group). Relation breaks(group). Relation yielded(group, group).
+  Relation yields(group). Relation breaks(group).
   // Who brought a band down, the last of it in a fight of theirs: the deed itself, whatever else it died of
   // (Aftermath.felled). The fight's own lines tell it.
   Relation felled(group, group) private.

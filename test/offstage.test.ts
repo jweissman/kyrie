@@ -20,7 +20,7 @@ describe('someone nowhere until they come', () => {
     await j.play('^To Phoenix House$', 'Wait an hour');
     expect(j.latest).toMatch(/Three wardens in brass helmets come in from the yard/);
     expect(j.at('p__wardens')).toBe('p__house');
-    await j.play('Wait an hour');
+    await j.play('Wait a while');
     expect(j.latest).toMatch(/stand their ground/);
     expect(j.at('p__ghost')).toBeUndefined();
   }, 60000);

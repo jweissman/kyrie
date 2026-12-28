@@ -29,7 +29,7 @@ const fallen = (t: Tiny): Tiny => {
 };
 const golds = (t: Tiny) => t.gold.map(a => a.label);
 const down = async (kyr: string) => fallen(await (await start(kyr)).perform('go(t__flight,t__foot)'));
-const minded = 'Temperament territorial. Lair foot.', tend = 'Tend Thea: bind the wounds';
+const minded = 'Temperament territorial. Lair foot.', tend = 'Bind Thea\'s wounds';
 
 describe('one of the company down beside a band it could not beat', () => {
   it('is led back the way they came, and the wounds bound there', async () => {

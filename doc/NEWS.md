@@ -403,6 +403,14 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-13019).
 - **The first hour's lines are plainer.** Coin is taken, a mixed band falls once, and whoever calls out has their own
   words beside the call.
+- **No company is led into a fight it may well lose.** The gold goes round it, or home; with somebody down the way to
+  care comes first; and where it turns back the page says from whom, and what the odds are (DR-503).
+- **What the page says of people is true of them.** Somebody you cannot talk with has the true reason; an inn is asked
+  after by its name; nobody asks a favour their own words deny; who eats, who calls and who is carried is said as it is;
+  and a caster's prayers have one account, from creation to the sheet (OR-13150 to OR-13162).
+- **A light falls with whoever bears it,** and is said to (OR-13156); and of several foes alike, the one that fled and
+  the one that fell are told apart (OR-13155).
+- **A press is answered sooner.** Names are found by their letters, and the page of each way on is read ahead.
 
 ## Next to land
 

@@ -34,7 +34,7 @@ Module ombra "The Book of Faces" {
   // the one place on her Wall that has never been filled. She has always known the Offices go to Menders, because she
   // sees whom she fits; she thinks it is the best thing the city does, and has kept it for thirty-one years.
   Person pavane "Madame Pavane" at fitting_room {
-    Role "the Fitter of the Maskers' Guild". Ancestry human. Pronouns she. Manner proud.
+    Role "the Fitter of the Maskers' Guild". Ancestry human. Peaceable. Pronouns she. Manner proud.
     Known as "a woman of sixty in a Fitter's grey half-mask and a plaster-dusted apron" when publicHours() and not knows(party, mk_pavane_name).
     Known as "a grey-haired woman in a quilted gown with plaster under her nails" when privateHours() and not knows(party, mk_pavane_name).
     Greets "A tall woman with plaster to the elbow and a long, mobile, unsculpted hand does not turn from her work, but she has measured the width of your face, brow to chin, before you are through the door; you feel it as you feel a draught. 'Do not apologise,' she says to the plaster. 'You are wondering whether your face is as ordinary as it feels. It is. They all are. It is the great comfort of my trade.'".
@@ -221,7 +221,7 @@ Module ombra "The Book of Faces" {
   // not on the Wall's other shelves, because he was a stranger. The mask is the best Dov has made. It falls off every
   // face in Ombra, and sits on the Bare: a face for somebody who has no one to claim him.
   Person dov "Dov Ashe" at fitting_room {
-    Role "the Fitter's apprentice". Ancestry human. Pronouns he. Manner compassionate.
+    Role "the Fitter's apprentice". Ancestry human. Peaceable. Pronouns he. Manner compassionate.
     Known as "a boy in an apprentice's half-mask, with a broom" when publicHours() and not knows(party, mk_dov_name).
     Known as "a boy in an oilcloth cape with plaster in his hair" when privateHours() and not knows(party, mk_dov_name).
     Greets "A boy of sixteen starts like a hare and puts both hands behind him, though there is nothing in them but a broom. 'I wasn't,' he says. 'I'm not meant to — I sweep.' He holds the broom across himself the way a Second holds a sword, and looks at you with the particular dread of the very young who have done one thing wrong and think it is written on them.".

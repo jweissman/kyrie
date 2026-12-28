@@ -43,7 +43,7 @@ const made = async (act: string) => {
 const yielding = async (also = '') => {
   const t = await start('l0', KyrTemplates.group(DeepTime.template, 'bargain',
     { id: 'gang', label: 'the gang', beyond: 'beyond' }, 'deep leaves').join('\n') + also);
-  await t.perform('wait_hour');
+  await t.perform('wait');
   expect(t.world.test({ kind: 'call', name: 'yielded', args: ['t__gang', 'party'] })).toBe(true);
   return t;
 };

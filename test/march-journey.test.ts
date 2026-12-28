@@ -123,7 +123,8 @@ describe('the Serewater March, three expeditions with one company', () => {
     expect(Journey.test(s, 'at', 'tower__risen', 'east__holt_green')).toBe(true);
     expect(Journey.test(s, 'watched', 'tower__stair')).toBe(false);
     expect(PlayerView.choices(s.campaign).map(c => c.choice.id)).toContain('attack(tower__risen)');
-    await Played.leg(s, 'wait_for_light');
+    // Minutes at a time: no hours are waited out in front of them (OR-13020).
+    while (Journey.test(s, 'dark')) { await Played.leg(s, 'wait'); }
     expect([Journey.test(s, 'at', 'tower__risen', 'tower__hall'), Journey.test(s, 'watched', 'tower__stair'), opened()])
       .toEqual([true, true, 6]);
   }, 120000);

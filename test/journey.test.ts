@@ -52,7 +52,7 @@ describe('journeys', () => {
     const arrival = await Played.leg(s, 'go(world__brake,world__thicket)');
     expect(Ford.said(arrival)).toContain('An owlbear stands its ground and watches you.');
     expect(arrival.combat).toEqual([]);
-    const stayed = await Played.leg(s, 'wait_hour');
+    const stayed = await Played.leg(s, 'wait');
     expect(stayed.combat.some(e => e.type === 'end')).toBe(true);
     expect(Ford.said(stayed.prelude ?? {})).toContain('An owlbear comes at you.');
   });
