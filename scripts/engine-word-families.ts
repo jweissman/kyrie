@@ -61,6 +61,9 @@ export class EngineWordFamilies {
     ['src/presentation/rehearsal-view.ts', /startsWith\('trial:'/, 'requests'],
     ['src/session/play-session.ts', /startsWith\('dream:'/, 'requests'],
     ['src/presentation/acquainted.ts', /new RegExp/, 'name-in-words'],
+    // Where a name stands in a text, and nothing more: what is made of it is its askers' (whom a page has just told of,
+    // JustTold; who has a row, QuietPeople), whose own reads these patterns do not know.
+    ['src/presentation/named-in.ts', /this\.text\.(indexOf|slice)/, 'shaping'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/presentation/affordances.ts', /'ward:'|'light:'|'mend:'/, 'requests'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
