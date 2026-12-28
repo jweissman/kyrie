@@ -35,7 +35,7 @@ Module gate "The last sea-gate" {
     Greets "The reeve looks up. 'The Brynach man is out,' she says. 'Mardle says his count was wrong. He did not say how you knew.'" when knows(party, freedword) and not knows(party, ruledword) and not knows(party, clerkkept) and not knows(party, clerkgone) and keeps(clerk, book).
     Greets "The reeve looks up. 'Twelve crowns, Mardle tells me,' she says. 'I would sooner have heard it from you.'" when knows(party, clerkkept) and keeps(clerk, book).
     Greets "The reeve looks up. 'Mardle is packing his house,' she says. 'I hear you read his book for him.' She nearly smiles." when knows(party, clerkgone) and not knows(party, ruledword) and keeps(clerk, book).
-    Greets "The reeve looks up from Mardle's tally-book, open on the table before her. 'Third drove this year,' she says, and turns a page." when keeps(reeve, book). }
+    Greets "The reeve looks up from Mardle's tally-book, open on the table before her." when keeps(reeve, book). }
   Thing notice "the reeve's notice" at green {
     State posted "A notice in a clerk's hand is nailed to the post by the well: THE SEA-GATE AT GATESEND IS TO BE MENDED BEFORE THE SPRING TIDE. THIRTY CROWNS OF THE REEVE TO WHOEVER MENDS IT. A. TALFRYN, REEVE.".
   }
@@ -163,14 +163,21 @@ Module gate "The last sea-gate" {
   // Told, she means to have the Rì's book off him (covets: the shared rules' word for a power that wants a thing kept
   // by another), and her rule has it: its custody (keeps) passes to her, which the drove's Mardle and the waterfront
   // answer, and Ifan's boat at the gate (OR-5170; CL-31 infers the telling from this, and leads with it). The company's
-  // own flag of having told her (mardleTold) had been all it wrote, and nothing of the world read it.
+  // own flag of having told her (mardleTold) had been all it wrote, and nothing of the world read it. What she wants it
+  // for is said with it (handedFor), and she hands it on, the same minute, to an honest man who can count: both hands
+  // are the world's to keep (handedOn, OR-11005), for another's story to ask after.
+  Entity short_count: fact "Three droves he counted four head short".
   Entity clerk: group "Mardle". Entity book: thing "Mardle's tally-book".
   Topic reeve_mardle with reeve "Tell the reeve how Mardle counts the droves" when knows(actor, freedword) and (knows(actor, drovedrowned) or knows(actor, forged)) and not knows(actor, ruledword) and keeps(clerk, book) and not covets(reeve, book) once {
-    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here.' She writes something on her tablet and underlines it. 'He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
+    Says "The reeve hears it out without a word. 'Third drove this year,' she says at last. 'I had wondered why the Brynach men stopped selling here. He keeps the Rì's book, and I keep the Rì's march.' She sends the customs-man at the door down to the counter for it.".
     On discuss { Assert covets(reeve, book). }
   }
   Rule reeve_has_book when covets(reeve, book) and not keeps(reeve, book) says "The customs-man comes back up from the counter with Mardle's tally-book under his arm, and the reeve opens it on the table before her." {
     Retract covets(reeve, book). Retract keeps(clerk, book). Assert keeps(reeve, book).
+    Assert handedFor(book, reeve, short_count).
+  }
+  Rule reeve_hands_book when keeps(reeve, book) and together(reeve, wright) and able(wright) says "She reads one page and holds it out to Gwil Pryce. 'You can count planks,' she says. 'Count beasts till the quarter-day.'" {
+    Retract keeps(reeve, book). Assert keeps(wright, book).
   }
   // Shown the sawn pin, she comes out to the gate herself, and is there when Ifan's boat comes (ST-03's collision).
   Relation reeveWarned(group). Relation reeveSaw(group).
