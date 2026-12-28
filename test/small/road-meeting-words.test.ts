@@ -15,11 +15,11 @@ const meetings = (): Meeting[] => template.split(/^--- road /m).slice(1).map(sec
   const name = new RegExp(`Person ${who} "([^"]+)"`).exec(section)![1]!;
   const text = /Observe meeting near \w+ when [^"]*"([^"]+)"/.exec(section)![1]!;
   // Each act of theirs, to the next: an answer where it is offered before the meeting is answered (not at the inn,
-  // not their thanks after).
+  // {inn}, which words name {{inn}}, nor their thanks after).
   const acts = section.split(/^(?=\s*(?:Action|Topic) )/m).slice(1);
   const answers = acts.flatMap(a => {
     const head = new RegExp(`^\\s*(?:Action|Topic) ${who}_\\w+[^"]*"([^"]+)"`).exec(a);
-    return head && /not answered\(|ditched\)/.test(a) && !a.includes('{inn}') ? [head[1]!] : [];
+    return head && /not answered\(|ditched\)/.test(a) && !/[^{]\{inn\}/.test(a) ? [head[1]!] : [];
   });
   return { who, name, text, answers };
 });

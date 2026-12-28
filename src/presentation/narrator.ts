@@ -12,7 +12,7 @@ import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
 import { FictionalTime } from '../time';
 import { Typography } from './typography';
-import { QuietPeople } from './quiet-people';
+import { QuietPeople } from './quiet-people'; import { Spent } from './spent';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
@@ -127,7 +127,7 @@ export class Narrator {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];
-    const quiet = QuietPeople.read(campaign, screen, told?.event),
+    const quiet = this.quiet(campaign, screen, told),
       who = told?.feedback.lit ? this.presence(screen, undefined, quiet).roll : undefined;
     const echoed = new Set(LitPlace.told(GlanceLines.lighting(campaign, screen, told, who), exchange).map(l => l.text));
     // Nor is what it told again by another name, now that what it taught names it (a doorway seen from a tower, known
@@ -344,6 +344,12 @@ export class Narrator {
     const fell = new Set((told?.event.combat ?? []).filter(e => e.type === 'death').map(e => 'actor' in e ? e.actor : ''));
     if (!fell.size) { return new Set(); }
     return new Set(campaign.live.filter(a => a.members.some(m => fell.has(m))).map(a => a.id));
+  }
+  // Whom no row of the place reaches, and what has passed between them and the company.
+  private static quiet(campaign: CampaignView, screen: Screen, told?: Told): QuietPeople {
+    const mute = QuietPeople.of(screen, Spent.here(campaign, screen.elapsed));
+    return new QuietPeople(mute, CompanySenses.spokenWith(campaign, mute),
+      CompanySenses.speakers(campaign, told?.event));
   }
   // The roll of who is here is said apart (roll), for a page that shows them by their likenesses instead: the page
   // had known it by its words ("… is here.", "Here are …": AR-05). quiet: whom no row of the place reaches, told of

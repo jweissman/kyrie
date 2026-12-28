@@ -25,7 +25,7 @@ Feature: Orders, troupes and companies
     In: what is said by and of one who goes with the company
     Test: is, in a favour, never what the rules say is not so of whoever asks it
     Status: closed (28 Dec, cold15-1229): whoever a favour is asked by was found among the company by nothing it says of
-      them; a favour's front matter says what its words claim ("never lettered", "never vowed"), and one of whom the
+      them; a favour's front matter says what its words claim ("never literate", "never vowed"), and one of whom the
       rules say it is not found for it (FoundRoles, RoleRequirements.met). Every favour's words and every hire's line
       are held to it
     When: M22-beta, World
