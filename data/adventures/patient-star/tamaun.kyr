@@ -235,7 +235,7 @@ Module season "Hold One Season" {
     Time 5 minutes.
     On success { Retract at(garret, vault). Assert at(garret, ring). Retract at(actor, vault). Assert at(actor, ring).
       Assert dragged(garret). }
-    Result "You go in among the jars, get an arm round Garret, and haul. He comes like a felled tree, stiff and very slow, and you get him out over the threshold onto the Ring.".
+    Result "You go in among the jars, get an arm round Garret, and haul. He comes like a felled tree, stiff and slow, and you get him out over the threshold onto the Ring.".
   }
   Relation dragged(group).
   Relation cameUp(group).

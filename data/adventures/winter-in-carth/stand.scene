@@ -91,7 +91,7 @@ SITUATION sowerby-porch at minster_porch
 // ── Abel Lumb ─────────────────────────────────────────────────────────────────────────────────────────────────────
 // A young proxy who has fasted eleven days for a widow's impure thoughts, and is fainting at the Stand.
 PERSON abel: Abel Lumb, at the_stand
-Role "a long, gangly young proxy, very pale, in a pen with a board that says FASTS" when not abelFed(abel).
+Role "a long, gangly young proxy, pale, in a pen with a board that says FASTS" when not abelFed(abel).
 Role "a long, gangly young man with colour in his face for the first time in a fortnight" when abelFed(abel).
 Ancestry human. Peaceable. Pronouns he. Manner cheerful.
 *The young man in the pen says, 'Fasts, threepence a day, I'm the best in the Stand for fasts, I don't feel it any more,' all in one breath, and sways a little.*

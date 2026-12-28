@@ -232,7 +232,7 @@ Module ombra "The Book of Faces" {
   Rule ct_assessor_home when (hour(clock) >= 20 or hour(clock) < 8) and not at(assessor, ct_assessor_kitchen) { Assert at(assessor, ct_assessor_kitchen). }
   Observe ct_assessor_kneads near assessor when at(assessor, ct_assessor_kitchen) and privateHours() "She is kneading, in her own face, with her sleeves pushed up: Hanne Orrow, a baker's widow of the Drip, who is the Assessor of the Pound from the Third Bell to the Ninth. The dough goes over and comes back with the sound of a slow, large, patient animal turning in its sleep." teaches ct_widow_story.
   Topic ct_assessor_beam with assessor "Ask the Assessor what the Hall will weigh" when ctDay(actor) once {
-    Says "'Anything,' says the bronze face, 'that is brought honestly and set down gently.' It is a rote answer, and she hears it. 'A pound is not a heaviness. It is a promise that two strangers can make about a thing without having to meet.' A pause, in which something shifts behind the bronze, very slightly. 'My husband said it was a promise you could eat.'".
+    Says "'Anything,' says the bronze face, 'that is brought honestly and set down gently.' It is a rote answer, and she hears it. 'A pound is not a heaviness. It is a promise that two strangers can make about a thing without having to meet.' A pause, in which something shifts behind the bronze, slightly. 'My husband said it was a promise you could eat.'".
   }
   Topic ct_assessor_cold with assessor "Say something to the Assessor" when ctBare(actor) once {
     Says "'The Hall weighs things,' says the Assessor, to the beam, and sets a cheese on it with great gentleness. 'It is not an instrument for what is not entered.'".

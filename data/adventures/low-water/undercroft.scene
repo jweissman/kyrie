@@ -14,7 +14,7 @@ SITUATION breach-scene at breach_gallery
 ---
 // The Hall of the Equals: the floor is a scale. Whoever walks it tips it, and the Equals keep it even.
 SITUATION equal-scene at equal_hall
-[id equal_scene] [when not familiar(equal_hall)] *A long hall with a floor of a single slab of grey stone, so finely set that it rocks, very slightly, under your weight; you feel it go down at your end. At the far end, the other side of the balance. Between, two figures of bronze, broad, faceless, too wide at the shoulder, stand facing each other across the floor like the two halves of something.*
+[id equal_scene] [when not familiar(equal_hall)] *A long hall with a floor of a single slab of grey stone, so finely set that it rocks, slightly, under your weight; you feel it go down at your end. At the far end, the other side of the balance. Between, two figures of bronze, broad, faceless, too wide at the shoulder, stand facing each other across the floor like the two halves of something.*
 [id equal_scene_again] [when familiar(equal_hall)] *The Hall of the Equals: the rocking floor, the stone pan on its chains, and the two bronze figures facing each other across it.*
 ---
 PERSON equals: the Equals, at equal_hall

@@ -9,7 +9,7 @@ SITUATION lb-oil-scene at oil_store
 ---
 // ── Act I: the stair and the gate ─────────────────────────────────────────────────────────────────────────────────
 SITUATION lb-head-scene at lb_head
-*A stair-head cut out of the living rock, no wider than the trap, warm: warmer than a cellar has any right to be. Whale oil and brass and, under it, a very slow tick, one to a breath, like a clock that is not hurrying. A lead pipe comes down through the ceiling and goes on down with the stair.*
+*A stair-head cut out of the living rock, no wider than the trap, warm: warmer than a cellar has any right to be. Whale oil and brass and, under it, a slow tick, one to a breath, like a clock that is not hurrying. A lead pipe comes down through the ceiling and goes on down with the stair.*
 ---
 SITUATION lb-stair-scene at lb_stair
 [id lb_stair_scene] *The stair goes down in a left-hand spiral cut from black stone, each step worn into a shallow dish on the inner edge and not on the outer: the whole of it has been walked down by people who did not much mind where they put their feet, and up by people who did. On the wall, scratched at the height of a hand, names. They go all the way down. The last one is a girl's.*
@@ -70,7 +70,7 @@ EVENT pilot_saves_the_reach when pilotLit(party) and darkAt(party) > 0
 (Set darkAt(party) to 0.)
 ---
 SITUATION reach-paid-scene at pharos_foot
-[if reachPaid] *A boat's spars lie across the strand below the Pharos, a day old, and the gulls are very quiet about them. Nobody on the island will say whose.*
+[if reachPaid] *A boat's spars lie across the strand below the Pharos, a day old, and the gulls are quiet about them. Nobody on the island will say whose.*
 ---
 SITUATION lamp-dims at pharos_lamp
 [if brakeThrown] [unless pilotLit] *The lamp room is dark. The wicks are trimmed, the oil is in, and the great bronze reflector has nothing to throw. Marren Kestle sits on the floor with her back to it, saying nothing, and the Dorothea's captain is the only one on the Reach who has noticed.*
@@ -128,7 +128,7 @@ WARNS:
 COMES:
 *The Governor takes its trimming-knife from the cage with an unhurried hand, and the number it says is yours.*
 PLEADS:
-*The Governor stops with one arm raised, and the lens in its face goes from green to a very pale amber. 'Count,' it says. 'Count. Count.'*
+*The Governor stops with one arm raised, and the lens in its face goes from green to a pale amber. 'Count,' it says. 'Count. Count.'*
 ---
 // What the Lamp Below leaves in the world. The Pharos above is the chimney of this; nothing here is a world event, and
 // only this module reads it.

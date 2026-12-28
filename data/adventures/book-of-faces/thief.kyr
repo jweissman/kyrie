@@ -416,7 +416,7 @@ Module ombra "The Book of Faces" {
     Requires carries(actor, th_keys).
     Time 20 minutes.
     On success { Spend th_keys from actor. Assert th_keys_broken(actor). Assert th_cast_broken(actor). }
-    Result "KEY goes first, since it is on top. Then POUND, which is stolid; SERENE, which does not seem to mind; and WHITE, which you hold a moment longer than the others, and then do not. The Cuff is a milky brown by the end of it. Four people in Ombra will have a very quiet night, and will not know why.".
+    Result "KEY goes first, since it is on top. Then POUND, which is stolid; SERENE, which does not seem to mind; and WHITE, which you hold a moment longer than the others, and then do not. The Cuff is a milky brown by the end of it. Four people in Ombra will have a quiet night, and will not know why.".
   }
   Action th_back_proof "Put the Menders' row and the Registrar's cast back on their shelves" at cast_cellar {
     Requires carries(actor, th_proof) and not mk_guiding(pavane) and (th_intruder(actor) or th_via_guest(actor)).

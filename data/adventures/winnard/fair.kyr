@@ -30,7 +30,7 @@ Module winnard "The Fair on Old Winnard" {
     On success { Assert knows(actor, walk_home). }
     Result "A man swallows a sword and then, to applause, apologises to it." when dice(clock) <= 10.
     Result "A woman with a tray of eels in jelly offers you a spoonful and then tells you, at length, what the eels thought of it." when dice(clock) <= 20.
-    Result "A troupe of tumblers builds a pyramid on the shell and the shell, very slightly, tilts; the top boy is deposited gently in the arms of a pie-seller, who gives him a pie." when dice(clock) <= 30.
+    Result "A troupe of tumblers builds a pyramid on the shell and the shell, slightly, tilts; the top boy is deposited gently in the arms of a pie-seller, who gives him a pie." when dice(clock) <= 30.
     Result "A fortune-teller reads your palm, gets as far as 'a long journey', and stops. 'No,' she says, 'that's all of it.'" when dice(clock) <= 40.
     Result "Two old men who have each been told the other is the Winnard's oldest friend sit at either end of a bench and do not speak." when dice(clock) <= 50.
     Result "A child asks if you want to hear the hill. You kneel, and put your ear to the ribs, and hear it: a long way down, enormous, patient, a sound like a door being opened in another house." when dice(clock) <= 60.

@@ -32,7 +32,7 @@ SITUATION ox-risen-seen at field
 [if oxSleatGone] [unless oxFought] [unless saleyShamed] [when rose()] *Sleat's winch-sled lies tipped on the turf, its cable going up into the empty sky.*
 ---
 EVENT ox_carted heard within brack once when struck(party) and at(ox_sleat, field) and not oxSold(party)
-*Before the Lodger has stopped moving, Sleat's crew are up the steeple with hooks and knives. By morning the four carts go down the Edge road, heavy and covered, and very slow.*
+*Before the Lodger has stopped moving, Sleat's crew are up the steeple with hooks and knives. By morning the four carts go down the Edge road, heavy and covered, and slow.*
 (oxSold)
 ---
 SITUATION ox-sold-seen at cross

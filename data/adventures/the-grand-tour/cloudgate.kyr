@@ -18,7 +18,7 @@ Module sennet "The Grand Tour" {
   Rule imogen_lanterns when lanternNight() and not following(imogen, party) and not at(imogen, promenade) { Assert at(imogen, promenade). }
   Rule imogen_night when (hour(clock) >= 23 or hour(clock) < 8) and not following(imogen, party) and not at(imogen, offstage) { Assert at(imogen, offstage). }
   Topic imogen_perrin with imogen "Ask Lady Halyard about her son" when true once {
-    Says "'Perrin.' She says it as if it were a word in a language she has stopped speaking. 'He wanted to be a Doorward. A Halyard, keeping other people's doors, for a salary, on the headland. I said it was beneath him. He said everything was beneath us, Mother, that was rather the point.' Her mouth moves, very slightly. 'He was the clever one. Aubrey is the eldest. The sea does not give back what goes off this rock. We are letting down an empty box on the third day, because one must let down something.'".
+    Says "'Perrin.' She says it as if it were a word in a language she has stopped speaking. 'He wanted to be a Doorward. A Halyard, keeping other people's doors, for a salary, on the headland. I said it was beneath him. He said everything was beneath us, Mother, that was rather the point.' Her mouth moves, slightly. 'He was the clever one. Aubrey is the eldest. The sea does not give back what goes off this rock. We are letting down an empty box on the third day, because one must let down something.'".
     On discuss { Assert knows(actor, imogen_grief). }
   }
   Discovery imogen_grief "Lady Halyard thought Perrin's wish to be a Doorward beneath the family; he told her everything was beneath them, that was rather the point. She is letting down an empty coffin because one must let down something.".

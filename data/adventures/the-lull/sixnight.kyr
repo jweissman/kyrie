@@ -70,5 +70,5 @@ Module lull "The Lull" {
   Kind shilling_kind "one shilling, notched" is gear worth 1 weighing 0 described "A single old silver shilling, worn, with a notch filed in its edge by somebody who meant to know it again.".
   Item shillings is wrought_shillings_kind in pay_chest.
   Item notched_shilling "one shilling, notched" is shilling_kind in pay_chest.
-  Observe chest_looked near pay_chest when tried(pay_chest, looking) "The lid is painted with the Wroughts' hammer and fleece. Chalked inside the lid, very faint: SEVENTH DAY. 1 TAKER.".
+  Observe chest_looked near pay_chest when tried(pay_chest, looking) "The lid is painted with the Wroughts' hammer and fleece. Chalked inside the lid, faint: SEVENTH DAY. 1 TAKER.".
 }

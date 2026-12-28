@@ -27,7 +27,7 @@ Module lowwater "Low Water" {
   Passage mirror_to_stair "the mud in the water, toward the stair" is path between mirror_ward and stair_foot taking 5 minutes.
   Discovery water_kept "The counted water of three thousand years lies in the Interval, still, and it has been used: somebody, or something, has built out of it, far off across the still water, a likeness of the Bowl of Ammerlin.".
   Rule still_far at still_water when at(party, still_water) and not knows(party, water_kept) says "Far off across the water, a long way, something stands up out of it: terraces, a pale ring of them, going down." teaches water_kept { }
-  Kind still_cup "a cup of the still water" is treasure worth 0 weighing 1 described "A tin cup of water from the Interval. It does not spill when you tip it. It does not warm in your hand. When you hold it to your ear you hear, very faint, the Hymn.".
+  Kind still_cup "a cup of the still water" is treasure worth 0 weighing 1 described "A tin cup of water from the Interval. It does not spill when you tip it. It does not warm in your hand. When you hold it to your ear you hear, faint, the Hymn.".
   Item still_cupful is still_cup at far_bowl.
   Event cup_orr near orr when keeps(orr, ?c) and itemKind(?c, still_cup) "Cantor Orr holds the cup to her ear for a long time. Then she sets it down on the clavichord, carefully, where she can see it while she plays. 'It's in tune,' she says. 'Of course it is.'" then { Assert orrHasCup(orr). }
   Relation orrHasCup(group).
@@ -42,7 +42,7 @@ Module lowwater "Low Water" {
   Rule aun_listened when tried(aun_image, listening) and not knows(party, aun_backwards)
     says "You put your head close to its mouth. It is singing the Fourth: high, and deep, deep, deep. Then it sings it again, and you hear that it is not: it is deep, deep, deep, and then high. Backwards. Over and over, slowly, the way you would practise a word in a language you meant to speak well. Its face, you see now, is the face carved over the Lector's bench: Aun's." teaches aun_backwards { }
   Topic isaura_aun with isaura travelling "Ask Isaura what the kneeling figure is doing" when knows(actor, aun_backwards) once {
-    Says "'Learning.' Isaura has gone very pale. 'It's learning the one voice that ever held it back, so it can say it backwards.' She is quiet. 'It's very patient. It's more patient than the Office. It has been practising one verse for three thousand years.' A breath. 'I'd like to go now. I'd like that noted. I'd like to go and I'm not going to.'".
+    Says "'Learning.' Isaura has gone pale. 'It's learning the one voice that ever held it back, so it can say it backwards.' She is quiet. 'It's very patient. It's more patient than the Office. It has been practising one verse for three thousand years.' A breath. 'I'd like to go now. I'd like that noted. I'd like to go and I'm not going to.'".
   }
   Discovery ledger_of_water "The ledger of water in the Office in the water is the count as the far side receives it, written in the machine's notation, a ninth to a page; and the water takes the mark of whoever writes in it.".
   Rule ledger_looked when tried(water_ledger, looking) and not knows(party, ledger_of_water)

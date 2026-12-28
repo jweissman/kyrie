@@ -200,7 +200,7 @@ EVENT lc_fate_gudge_beaten once when newsHour() and lcGudgeBeaten(party)
 *Of Old Gudge: he took the first defeat of his life on the tub with the net across his knees, and has since hung a new tag on the wall of the shed, which says, in the spidery hand, in place of the weight of an eel, WON. The pond is, he says, exact. He has been heard, once, to add that it is a good thing to be reminded.*
 ---
 EVENT lc_fate_gudge_kept once when newsHour() and lcGudgeKept(party) and not lcSweetBack(party)
-*Of Old Gudge: he hung the thirty-second face on the wall of the shed, with the weight of its eel written under it, and sits under it, at night, with a lantern. The pond is exact. There is, he says, nothing to be said against exactness, except that it makes a very quiet house.*
+*Of Old Gudge: he hung the thirty-second face on the wall of the shed, with the weight of its eel written under it, and sits under it, at night, with a lantern. The pond is exact. There is, he says, nothing to be said against exactness, except that it makes a quiet house.*
 ---
 EVENT lc_fate_gudge_returned once when newsHour() and lcGudgeKept(party) and lcSweetBack(party) and not lcGudgeBeaten(party)
 *Of Old Gudge: there is a space on the wall of the shed where the thirty-second face used to hang, and he has not filled it. People say it is the Drip's single oddest monument. He says nothing of it. He has been known to look at the space for a long time, at night, in the light of a lantern, and then take the net down off its nail and go out to the pond, and stand a while, in the rain, with the eels.*
