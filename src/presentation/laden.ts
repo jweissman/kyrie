@@ -36,7 +36,7 @@ export class Laden {
   static of(town: Town, at: { named: ReadonlySet<string>; hurt: boolean }): Sale | undefined {
     const { campaign, screen } = town;
     if (at.hurt || !screen.path.some(p => p.kind === 'settlement')) { return undefined; }
-    const order = [screen.place.id, ...CompanyLodging.near(screen).map(d => d.id)
+    const order = [screen.place.id, ...this.about(screen)
       .toSorted((a, b) => Number(at.named.has(b)) - Number(at.named.has(a)))];
     const all = this.sales(town, order).toSorted((a, b) => b.coin - a.coin || a.at - b.at);
     const best = all.filter((s, i) => all.findIndex(x => x.item === s.item) === i);
@@ -44,6 +44,14 @@ export class Laden {
     if (!sale || this.stopped(town) || (!short && this.presses(town))) { return undefined; }
     return { at: order[sale.at]!, coin: sale.coin, thing: Words.definite(CompanySenses.label(campaign, sale.item)),
       ...short ? { short } : {} };
+  }
+  // The places an errand goes to: through a door, or no more than half an hour across the town. From the woods above a
+  // town, whose ground they are, its buyer an hour and a half off had stood before the aim's own step on eight pages
+  // running, for a twist of betony (OR-12907).
+  private static readonly errand = 30;
+  private static about(screen: Town['screen']): string[] {
+    return [...screen.exits.filter(e => e.local).map(e => e.destination.id),
+      ...(screen.around ?? []).filter(d => d.minutes <= this.errand).map(d => d.id)];
   }
   // The sales worth the walk (AimAdvances.worthy, a dealer giving half of what a thing is worth), each at its place in
   // the order; of a thing that an aim held asks after, none.

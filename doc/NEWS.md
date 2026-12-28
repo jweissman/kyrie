@@ -330,6 +330,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **The notice can be read.** Ask the innkeeper after work and you are sent to the notice on the well-post, which says
   each job, what it pays and whom to ask; its row had gone the moment you were told of it (OR-12904). A pastime you
   walk away from is as you first found it when you come back (OR-12905).
+- **Out in the woods your aim comes first.** Something to sell sends you to its buyer while you are in the town, before
+  you leave it, and no longer from an hour and a half away (OR-12907).
 
 ## Next to land
 
