@@ -621,3 +621,13 @@ Feature: Belongings with a history
     Spec: test/features/character/the-book-tiers.pin.test.ts
     In: Character › A card in the book
     Test: offers a card in no tier where it would do nothing
+
+  @OR-13055 @P2 @defect
+  Scenario: "Gather up what lies here" takes the coin that lies there too
+    Wanted: It took a key and a stone, and "A box: gather up the coins" was a second press | impatient-presser-v3-9,
+      P57 and P58, 28 December
+    Spec: test/small/coins-gathered-at-once.test.ts
+    In: scattered coins
+    Test: are gathered with what else lies there, by the one row that takes it all
+    Status: closed (28 Dec, goldstops-1229): loose coin in a deep is taken by the pile's one act, how much told by it
+    When: M22-beta, Game
