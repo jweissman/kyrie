@@ -115,7 +115,9 @@ describe('the hires of a first town', () => {
   it('has another to tell a lone one of, where the inn\'s traveller is of their own calling', () => {
     for (const seed of worlds) {
       const { region, s } = Town.of(seed)[0]!, own = RegionRecruits.calling(s, region);
-      const other = TownHires.other(region, s)!, rooms = ['shrine', 'shop'].map(r => `${s.id}_${r}`);
+      // (In the village a life begins in, one who will come that day, at whichever of its places they stand: DR-510.)
+      const at = ReferenceSettlement.is(region, s) ? Village.places : ['shrine', 'shop'];
+      const other = TownHires.other(region, s)!, rooms = at.map(r => `${s.id}_${r}`);
       expect([seed, rooms.includes(other.at), other.id === `${s.id}_hire_${own}`]).toEqual([seed, true, false]);
     }
   });
