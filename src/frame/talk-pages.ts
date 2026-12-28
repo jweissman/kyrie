@@ -4,9 +4,6 @@ import type { Leaf } from '../presentation/fold';
 import { TalkFocus } from '../presentation/talk-focus';
 import { Paging } from './paging';
 
-// room: the rows left for what can be said; fits: how many of them all of it may fill, one fewer where the turn to the
-// place stands beside the way on (beyond), and keeps a row.
-export interface Room { room: number; fits: number }
 interface Asks<T> { said: T[]; later: T[]; spent: boolean; trade: T[]; promised?: T[] | undefined }
 export interface Shown<T> { shown: T[]; at: number; pages: number }
 // What can be said in a talk, in its order, a page at a time (TalkQuestion).
@@ -31,9 +28,8 @@ export class TalkPages {
   static hues(leaves: readonly Leaf[] | undefined): string[] {
     return Emphasis.ranked((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
   }
-  private static spread<T>(order: readonly T[], { fits, room }: Room, hues: (c: T) => string[],
-    kept: (c: T) => boolean): T[] {
-    if (order.length <= fits) { return [...order]; }
+  private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
+    if (order.length <= room) { return [...order]; }
     const first = Math.max(1, room - 1), head = order.slice(0, first), tail = order.slice(first);
     const shown = new Set(head.flatMap(hues));
     for (const t of [...tail]) {
@@ -55,12 +51,12 @@ export class TalkPages {
   // Where none gives way (Threads: no colour is past a plain row), it is first of the page after; and where what the
   // company lacks is there to be bought (sold), that stands for it. A reader who had bought at Ziven's counter turned
   // four pages to find it again.
-  static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, fits, hues, kept, weighty, shop, sold }: Room & {
-    shop: boolean; sold: Choice[]; weighty?: string[] | undefined; hues: (c: Choice | 'trade') => string[];
+  static stood(asks: (Choice | 'trade')[], tail: 'trade'[], { room, hues, kept, weighty, shop, sold }: {
+    room: number; shop: boolean; sold: Choice[]; weighty?: string[] | undefined; hues: (c: Choice | 'trade') => string[];
     kept: (c: Choice | 'trade') => boolean }): (Choice | 'trade')[] {
-    const order = [...this.spread(asks, { room, fits }, hues, kept), ...tail], n = Math.max(1, room - 1);
+    const order = [...this.spread(asks, room, hues, kept), ...tail], n = Math.max(1, room - 1);
     const first = order.slice(0, n), others = first.map(c => first.filter(x => x !== c).flatMap(hues));
-    if (!shop || order.length <= fits || first.some(c => c === 'trade' || sold.includes(c))) { return order; }
+    if (!shop || order.length <= room || first.some(c => c === 'trade' || sold.includes(c))) { return order; }
     const free = first.filter(c => !kept(c) && !(c !== 'trade' && TalkFocus.weighty(c, weighty))).reverse();
     const out = free.find(c => !hues(c).length)
       ?? free.find(c => hues(c).every(h => others[first.indexOf(c)]!.includes(h)));
@@ -70,15 +66,14 @@ export class TalkPages {
   static kept(care: Choice[], paying: string[] | undefined, c: Choice | 'trade'): boolean {
     return c !== 'trade' && (care.includes(c) || TalkFocus.kept(c, paying ?? []));
   }
-  static fits(room: number, beyond: boolean): Room { return { room, fits: room - (beyond ? 1 : 0) }; }
   // The page shown: spent, with nothing new in it (rested); or beside an answer owed (waits), what is promised alone;
   // else as many as there is room for. lead: asking them to go on stands over the first.
-  static of<T>(at: { page: number; room: number; lead: number; beyond: boolean }, asks: Asks<T>): Shown<T> {
+  static of<T>(at: { page: number; room: number; lead: number }, asks: Asks<T>): Shown<T> {
     if (asks.spent) { return this.rested(asks.later, at.room, at.page, asks.trade); }
     if (asks.promised) {
       return asks.promised.length ? { shown: asks.promised, at: 0, pages: 1 } : this.rested(asks.later, 3, at.page);
     }
-    return Paging.of(asks.said, at.room + at.lead, at.page, { lead: at.lead, beyond: at.beyond });
+    return Paging.of(asks.said, at.room + at.lead, at.page, { lead: at.lead });
   }
   // A talk with nothing new in it: its first page the leave alone, what can be asked again on the pages after.
   // lead: what stands on that first page all the same, and on none after (a shopkeeper's Trade).
