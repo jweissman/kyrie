@@ -256,7 +256,7 @@ export class SiteRest {
     return who ? `${Words.upper(who)} ${Counted.several(who) ? 'stand' : 'stands'} across the way to ${name(way.to)}. `
       + `Not yet seen: ${name(to)}.` : undefined;
   }
-  static fight(room: string): string { return `In ${room} is a fight you could fall in`; }
+  private static fight(room: string): string { return `In ${room} is a fight you could fall in`; }
   private static legs(here: string, way: string[]): Leg[] {
     return way.map((to, i) => ({ from: way[i - 1] ?? here, to }));
   }

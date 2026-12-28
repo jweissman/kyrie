@@ -15,10 +15,15 @@ export type KeptFrom = 'never' | 'last';
 // - into any other like any way, its row saying what it is.
 // None of the first two is gold. Each stands on the page still, asked before it is begun.
 export class LedFight {
-  static kept(r: Pick<Reckoning, 'danger' | 'mortal' | 'odds' | 'apt'>, alone: boolean): KeptFrom | undefined {
-    if (r.danger === 'grave' || r.danger === 'deadly' || (alone && r.mortal)
-      || (r.danger === 'hard' && (r.odds?.[0] ?? 1) < ReckonSample.likely)) { return 'never'; }
-    return r.apt ? 'last' : undefined;
+  // Of a company's, by the few of its fights the lead reads it by (never), so that no row is kept from while the lead
+  // goes to it: the spiders of a strongroom, beaten in the first twelve fights of twelve and in 148 of all 192, had
+  // held its door from a warrior led to that door six times, and out and in again (OR-13144). One those few say she
+  // should win, and its words doubt, is led to last.
+  static kept(r: Pick<Reckoning, 'danger' | 'mortal' | 'odds' | 'apt' | 'never'>, alone: boolean): KeptFrom | undefined {
+    const doubted = r.danger === 'grave' || r.danger === 'deadly'
+      || (r.danger === 'hard' && (r.odds?.[0] ?? 1) < ReckonSample.likely);
+    if (alone ? doubted || r.mortal : r.never ?? doubted) { return 'never'; }
+    return r.apt || doubted ? 'last' : undefined;
   }
   // Of the fights a company's reckoning has played so far, whether it is never led into, once they settle it; at the
   // most, by the worse side of the doubt whether it is likely won, as its words are (ReckonSample.doubt).
