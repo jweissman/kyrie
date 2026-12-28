@@ -53,8 +53,9 @@ export class CompoundEffects {
     const chosen = !aimed ? loose : recipient?.id;
     if (!chosen) { return false; }
     // An incidental spell such as a randomly drawn Flare can find its victim already immune to another dose.
-    if (aimed && recipient && inner.effects.length === 1 && !Targeting.eligible(aimed, recipient)) { return false; }
     const castingLevel = effect.castingLevel ?? options.context.castingLevel;
+    if (aimed && recipient && inner.effects.length === 1
+      && !Targeting.eligible(aimed, recipient, actor, castingLevel)) { return false; }
     const stored = effect.castingLevel !== undefined && options.context.source?.kind === 'item';
     const result = AbilityUse.perform(stored ? this.stored(inner) : inner, chosen, options.expressions, {
       ...options.context, ...stored && { storedSpell: true },

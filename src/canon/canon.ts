@@ -279,20 +279,22 @@ export class Canon {
   static vary(base: string, b: Species, ids: string[]): Species {
     const over = ids.map(v => this.variations[v]);
     if (over.some(v => !v)) { throw new Error(`Unknown species ${[base, ...ids].join('/')}`); }
-    const words = over.map(v => v!.word).filter(Boolean).join(' '), name = b.name.toLowerCase();
+    const breed = over.find(v => v?.name)?.name;
+    const words = over.map(v => v!.name ? '' : v!.word).filter(Boolean).join(' '), name = breed ?? b.name;
     const habitats = [...new Set([...b.habitats ?? [], ...over.flatMap(v => v!.habitats ?? [])])];
     const abundance = over.map(v => v!.abundance).find(a => a !== undefined) ?? b.abundance;
     // A variation's temper where its base has none or only slips away (a great rat stands its ground); its type where
     // it makes the kind another (the skeletal are undead).
     const temper = over.map(v => v!.temperament).find(Boolean), type = over.map(v => v!.type).find(Boolean);
     const said = over.map(v => v!.says).join(', and ');
-    return { ...b, ...Canon.stated(b, over as Overlay[]), name: words ? `${words.charAt(0).toUpperCase()}${words.slice(1)} ${name}` : b.name, variantOf: base,
+    const detail = `${said.charAt(0).toUpperCase()}${said.slice(1)}.`;
+    return { ...b, ...Canon.stated(b, over as Overlay[]), name: words ? `${words.charAt(0).toUpperCase()}${words.slice(1)} ${name.toLowerCase()}` : name, variantOf: base,
       variations: [...b.variations ?? [], ...ids], ...habitats.length ? { habitats } : {},
       ...abundance !== undefined ? { abundance } : {},
       ...temper && (!b.temperament || b.temperament === 'wary') ? { temperament: temper } : {},
       ...type ? { type } : {},
-      description: `${b.description} This one is ${said}.`,
-      looks: `${b.looks ?? b.description} ${said.charAt(0).toUpperCase()}${said.slice(1)}.` };
+      description: breed ? detail : `${b.description} This one is ${said}.`,
+      looks: breed ? detail : `${b.looks ?? b.description} ${detail}` };
   }
   // What a variation that is a stat block makes of its base (see Overlay.hitDice): its Hit Dice in place of the base's
   // growth or fixed hit points, its routine and hide, its saves and the bonus its blows are struck at (a fixed stat

@@ -3327,6 +3327,11 @@ Advance spell sources, lasting objects and places, creature identity, monster co
 through small playable fixes and tests of the remaining risks.
 Source: asks/2026-12-28-engine-path.md. Adds to: DR-503. Capability: I-play/spellcasting.feature.
 
+### DR-505 · Carry shared rules into the catalog · 2026-12-28 · active
+
+As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
+Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-504. Capability: I-play/spellcasting.feature.
+
 ### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
 
 "It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the

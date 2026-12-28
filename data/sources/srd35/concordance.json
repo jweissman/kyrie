@@ -406,6 +406,12 @@
    },
    "notes": "Improved grab on a hit, opposed by level and Strength, holding for one turn. Omitted attacks: pounce, rake 1d3+1."
   },
+  "monkey/ape": {"srd": "ape"},
+  "monkey/baboon": {"srd": "baboon"},
+  "lizard/monitor": {"srd": "lizard-monitor"},
+  "pony/mule": {"srd": "mule"},
+  "pony/donkey": {"srd": "donkey"},
+  "dolphin/porpoise": {"srd": "porpoise"},
   "monkey/forest_monkey": {
    "srd": "monkey"
   },
@@ -782,6 +788,7 @@
   "touch_of_fatigue": "touch-of-fatigue",
   "force_shield": "shield",
   "reduce_person": "reduce-person",
+  "darkvision": "darkvision",
   "see_invisibility": "see-invisibility",
   "scare": "scare",
   "command_undead": "command-undead",
@@ -1106,6 +1113,23 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "resurrect": "test/raised.test.ts",
+  "bulls_strength": "test/effects.test.ts",
+  "cats_grace": "test/effects.test.ts",
+  "cats_grace_mass": "test/effects.test.ts",
+  "eagles_splendor": "test/effects.test.ts",
+  "foxs_cunning": "test/effects.test.ts",
+  "foxs_cunning_mass": "test/effects.test.ts",
+  "owls_wisdom": "test/effects.test.ts",
+  "cure_light_mass": "test/effects.test.ts",
+  "cure_moderate_mass": "test/effects.test.ts",
+  "cure_serious_mass": "test/effects.test.ts",
+  "cure_critical_mass": "test/effects.test.ts",
+  "dispel_magic": "test/effects.test.ts",
+  "divine_power": "test/small/divine-power.test.ts",
+  "monkey/ape": "test/summoning.test.ts",
+  "monkey/baboon": "test/summoning.test.ts",
+  "lizard/monitor": "test/summoning.test.ts",
   "centipede/tiny_centipede": "test/long-centipede.test.ts",
   "centipede/small_centipede": "test/long-centipede.test.ts",
   "centipede/large_centipede": "test/long-centipede.test.ts",
@@ -1265,6 +1289,7 @@
   "remove_curse": "test/arcane-migration.test.ts",
   "resist_fire_arcane": "test/arcane-migration.test.ts",
   "scare": "test/arcane-migration.test.ts",
+  "darkvision": "test/arcane-migration.test.ts",
   "see_invisibility": "test/arcane-migration.test.ts",
   "touch_of_fatigue": "test/arcane-migration.test.ts",
   "touch_of_idiocy": "test/arcane-migration.test.ts",
@@ -1474,6 +1499,10 @@
   "fog_cloud_ocean": "test/spell-areas.test.ts"
  },
  "conversions": {
+  "darkvision": {
+   "save": "The creature touched accepts the spell. Only allies can receive it.",
+   "dc": "A willing subject waives the harmless Will save."
+  },
   "sound_burst": {
    "dc": "The SRD's difficulty plus half the casting level, matching Kyr's saves that add the saver's level.",
    "duration": "The instantaneous burst leaves a one-round stun on a hearing creature that fails its save."

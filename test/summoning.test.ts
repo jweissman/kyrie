@@ -1,3 +1,5 @@
+import { AttackRoutine } from '../src/attack-routine';
+import { AbilityUse } from '../src/ability-use';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
@@ -99,6 +101,38 @@ describe('summoning', () => {
     if (s.statistics!.growth?.hitPoints) {
       const g = s.statistics!.growth.hitPoints;
       expect(called.maxHp).toBe(Math.max(1, g.base + Math.round((called.constitution - 10) / 2) + g.perLevel * 3));
+    }
+  });
+  it('calls baboons, apes and monitor lizards with their own attacks from both books', () => {
+    for (const divine of [false, true]) {
+      for (const [tier, habitat, id, blows] of [
+        ['', 'wood', 'monkey/baboon', 1], ['_iii', 'wood', 'monkey/ape', 3],
+        ['_iii', 'desert', 'lizard/monitor', 1]
+      ] as const) {
+        const spell = 'summon_monster' + tier + (divine ? '_divine' : '');
+        const owner = Field.caster(spell, 7, 'human', divine ? 'cleric' : 'mage');
+        owner.environment = habitat;
+        const effect = Content.ability(spell)!.effects[0]!;
+        if (effect.kind !== 'summon') { throw new Error(spell); }
+        const context: EffectContext = { actor: owner, fighters: [owner], turn: 1, events: [],
+          content: new Content(id), abilities: [], retreat: false, location: null, expressions: new Expressions(id) };
+        for (let i = 0; i < 50 && !context.fighters.some(f => f.raceId === id); i++) {
+          Summoning.call(effect, owner, context);
+        }
+        const called = context.fighters.find(f => f.raceId === id)!;
+        expect(called, spell + ' ' + id).toBeDefined();
+        expect(called.summonedRounds).toBe(7);
+        expect(called.equipment.routine ?? [called.equipment.weapon]).toHaveLength(blows);
+        const victim = Field.foes(1)[0]!;
+        context.fighters.push(victim);
+        context.actor = called;
+        AttackRoutine.strike(called, 'melee', context.events, () => {
+          AbilityUse.perform(Content.ability('melee')!, victim.id, context.expressions!, context);
+          return false;
+        });
+        expect(context.events.filter(e => e.type === 'attack')).toHaveLength(blows);
+        expect(context.events.filter(e => e.type === 'action')).toHaveLength(1);
+      }
     }
   });
   it('calls venomous allies with their own bite and a finite service in a cave', () => {

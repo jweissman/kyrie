@@ -95,3 +95,30 @@ These tests add no monster mappings. Keep the placement and grade counts above u
 or an actual encounter changes them. The most reusable next monster proof is a spell-like ability with
 its own limits. The next world proof is loose-item custody, shared by summoning an object and by emptying
 a temporary room.
+
+### Horizontal sweep after the shared rules
+
+* Six animal records bring the total to 144 of 445. All six pass structure and resolution at ranks
+  one and seventeen. Both spellbooks can call a baboon at tier I, an ape or a monitor lizard at III.
+  The summoning test follows each ally through a melee action, including both claws and the ape’s bite.
+  The mule, donkey and porpoise remain available to authors. A placement needs a use for each animal
+  and a check of the surroundings. No new den sighting is claimed.
+* The census now counts 110 creatures passing resolution, including 24 with a named identity proof.
+  Of the 301 unpaired records, 63 have no special attack listed. A fresh set of openings and dens
+  would test whether the player meets more of these forms. The saved sample still has three passes.
+* Darkvision brings the spell count to 331 of 605. The field clock, dispel rule and darkness penalty
+  operate on the same subject. Thirteen more spider and centipede breeds can fight without light.
+  No detection distance or visibility through magical darkness is inferred.
+* Thirteen existing proofs now count in the concordance. The checks in test/effects.test.ts cover
+  seven score enhancements, four mass cures and Dispel Magic. Divine Power has its own small spec.
+  Fox’s Cunning now raises a mage’s save difficulty through Intelligence. The stored spell keeps its
+  own difficulty. Resurrection has a new field proof of a full return with the same charged item.
+  Of 331 mapped spells, 164 now pass resolution with a named proof, eight pass without one and
+  159 still miss a measured field.
+* The item files now have 45 references to 33 distinct source ids. The Magic Missile wand fires one
+  dart. Burning Hands, Dispel Magic, Disintegrate and Cure Critical Wounds scrolls cast at levels
+  one, five, eleven and seven. These keep local prices and access rules. A ray still needs a hit.
+
+The next sweep should start with the ability to choose a power’s caster level and daily budget on a
+particular creature. Check the same power in two forms across a rest and against a resistant foe.
+Keep direct spell calls, observed encounters and player preference separate in the results.
