@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.26.0: `WorldSlots.entriesOf` gives all a world holds of a name by their keys, the same map until one is written, with `nameOf` and `entryAt` to say an entry's name and to keep one; `WorldSlots.entryOf`, which found an entry's name and key anew each time it was asked, is gone.
 - 0.25.0: an ending says more where more holds (`Ending x "…" when … "…" also when barnPaid(party) "He builds it again.".`; `EndingSpec.also`, `Endings.besidesOf`), which a script's `ENDING` page writes as its guarded lines after the rest (`[when …] *…*`); a told line holds words between asterisks of its own (`*He hums *that* one.*`), and a line that opens on an asterisk or a bracket and does not close as one is refused, which had been told as it stood; `[if …]` and `[unless …]` read the glossary's phrases as `[when …]` does; and a fault found in what a script lowers to is said at the script's own line.
 - 0.24.0: an effect may fall on a fallen foe (`target: 'dead enemy'`), last some rounds of a sustained casting and not others (`during`), and be won by an opposed check on a hit (`contest`).
 - 0.23.0: a spell group can share a pool of current hit points or include its caster. An area can act on entry.

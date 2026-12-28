@@ -8,7 +8,7 @@ import type { WorldNamed } from './world-placing';
 // same as those that world holds, as the world that kept it found them (the runtime's JoinOrder, OR-7850).
 export type KeptRuns = [number, number][];
 export interface KeptSlot { relations: [string, KeptRuns][]; measures: [string, KeptRuns][] }
-// An entry of a world (a fact, a measure) by its name and key (WorldSlots.entryOf).
+// An entry of a world (a fact, a measure) by its name and key (WorldSlots.entryAt).
 export type KeptEntry = [kind: 'f' | 'm', name: string, key: string];
 type Entries = ForkedMap<string, Map<string, unknown>>;
 // What was read of a slot's names as they stood when it was last kept, by each name's entries at the slot: the entries
@@ -28,14 +28,18 @@ export class WorldSlots {
     const [names, measures] = World.named(now);
     return [this.slotted(kept.relations, names), this.slotted(kept.measures, measures)] as unknown as WorldNamed;
   }
-  // One of a world's own entries (the fact or the measure it holds, itself) by its name and key; and found again.
-  static entryOf(world: World<WorldDefinition>, entry: object): KeptEntry | undefined {
-    const measure = 'call' in entry, call = (measure ? (entry as { call: Call }).call : entry) as Call;
-    if (!Array.isArray(call?.args)) { return undefined; }
-    const key = World.key(call), [names, measures] = World.named(world);
-    return ((measure ? measures : names) as Entries).get(call.name)?.get(key) === entry
-      ? [measure ? 'm' : 'f', call.name, key] : undefined;
+  // A fact or a measure by its kind and its name, as one word (none: a thing of neither); all a world holds of that
+  // name now, by their keys, the same map until one is written; and one of them, by its key.
+  static nameOf(entry: object): string | undefined {
+    const measure = 'call' in entry, call = (measure ? (entry as { call: Call }).call : entry) as Partial<Call>;
+    return Array.isArray(call?.args) ? `${measure ? 'm' : 'f'}${call.name}` : undefined;
   }
+  static entriesOf(world: World<WorldDefinition>, name: string): ReadonlyMap<string, object> | undefined {
+    const [names, measures] = World.named(world);
+    return ((name.startsWith('m') ? measures : names) as Entries).get(name.slice(1)) as Map<string, object> | undefined;
+  }
+  static entryAt(name: string, key: string): KeptEntry { return [name[0] as KeptEntry[0], name.slice(1), key]; }
+  // One found again, by its name and key.
   static entry(world: World<WorldDefinition>, [kind, name, key]: KeptEntry): object | undefined {
     const [names, measures] = World.named(world);
     return ((kind === 'm' ? measures : names) as Entries).get(name)?.get(key) as object | undefined;
@@ -52,6 +56,12 @@ export class WorldSlots {
     if (there === now) { return [[0, now.size]]; }
     const known = reads.get(there);
     if (known?.[0] === now) { return known[1]; }
+    const same = this.inStep(there, now);
+    // All that was held, or all that stands: nothing past it is of both.
+    if (same === there.size || same === now.size) {
+      const all: KeptRuns = same ? [[0, same]] : [];
+      reads.set(there, [now, all]); return all;
+    }
     const runs: KeptRuns = [], held = there.entries();
     let i = 0, step = true;
     for (const [k, v] of now) {
@@ -64,6 +74,17 @@ export class WorldSlots {
       i++;
     }
     reads.set(there, [now, runs]); return runs;
+  }
+  // How many of both are the same, one for one, from their heads. An entry has one key, so its value alone tells it.
+  private static inStep(there: Map<string, unknown>, now: Map<string, unknown>): number {
+    const is = now.values();
+    let n = 0;
+    for (const v of there.values()) {
+      const at = is.next();
+      if (at.done || at.value !== v) { break; }
+      n++;
+    }
+    return n;
   }
   // The names kept, each with the entries of `now` at its runs (now's own, where they are all of them).
   private static slotted(kept: readonly [string, KeptRuns][], now: Entries | WorldNamed[number]): Entries {
