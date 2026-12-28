@@ -910,3 +910,14 @@ Feature: The Spectrum: the player descaled, a rendering option
     Status: closed (27 Dec, cold13-1227): the words are kept with the page they were said of (its rows, their colours, what
       its diamond holds), and shown while it stands
     When: M22-beta, Game
+
+  @OR-12892 @P3 @defect
+  Scenario: A name of two lines runs its lines into each other
+    Wanted: "GO DOWN THE STAIR BETWEEN TWO OF THE / FALLEN STONES…", an aim's own page: the feet of the first line's
+      letters touched the heads of the second's, at both sizes | the contact sheets of cold13-1227, 27 December
+    Spec: test/small/spectrum-said.test.ts
+    In: what a press costs, risks or asks, in the Spectrum
+    Test: stands under a name with room between its lines, one of a line where it always stood
+    Status: closed (27 Dec, cold13-1227): a page's name has a quarter of a letter between its lines, taken from the room
+      round it, so that a name of one line stands where it did
+    When: M22-beta, Game

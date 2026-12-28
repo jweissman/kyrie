@@ -58,7 +58,9 @@
   padding: calc(var(--zx-cell) / 2) 1ch; }
 .zx-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .zx-text::-webkit-scrollbar { display: none; }
-.zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
+/* A name of two lines has room between them, and one of a line stands where it did (OR-12892). */
+.zx-title { font: inherit; line-height: 1.25; color: var(--zx-bright); margin: -.125em 0 .875em;
+  text-transform: uppercase; }
 /* A page that is its name and its ways in (ZxParts.named, the title; OR-12571): the name in the machine's letters a
    whole number of times their size, on the screen's middle, the rows under it as wide as their words; the console
    line its marks alone. */
