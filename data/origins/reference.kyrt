@@ -59,12 +59,13 @@
 // Come over the hills: where work is heard of is known from the first, and the way to it from the landing (OR-1689).
 // Not for a house's heir, to whom work is beneath them: the aristocrat's own arrival and aim are its standing's.
 --- wanderer
-  Entity keeper: group "Whoever keeps the church". Entity told: fact "What the work is".
-  Entity heard: fact "Work is heard of at {inn}". Entity indoor: passage "The way in".
+  Entity keeper: group "Whoever keeps the church". Place church "Where work is heard of" is room. Entity told: fact "What the work is".
+  // (The church by a name of its own: "inn" is where whoever is met on the way in goes on to, Origins.prologue.)
+  Entity heard: fact "Work is heard of at {church}". Entity indoor: passage "The way in".
   Initially Assert established(heard). Initially Assert knows(party, heard).
-  Initially Assert leadsTo(heard, inn). Initially Assert leadsVia(heard, indoor).
+  Initially Assert leadsTo(heard, church). Initially Assert leadsVia(heard, indoor).
   // One aim until the work is told, which it is on the green outside, or inside at the door (Village.crypt).
-  Objective work when reasonKnown(party) and not knows(party, told) and not genteel(party) toward keeper "Ask at {inn} after the work in {home} that others will not do.".
+  Objective work when reasonKnown(party) and not knows(party, told) and not genteel(party) toward keeper "Ask at {church} after the work in {home} that others will not do.".
   // Told what the work is, finding it is done (the origin's meant).
   Rule meant_done when knows(party, told) and not genteel(party) once { Retract undertakes(party, meant). }
 // The one who draws the maps of the country, in the reference game's first town (src/world/surveyors.ts places them),
