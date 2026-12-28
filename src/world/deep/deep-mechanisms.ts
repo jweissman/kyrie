@@ -68,7 +68,8 @@ export class DeepMechanisms {
     const arrival = layout.links.find(l => l.between && level.rooms.some(r => r.id === l.b))?.b;
     const ways = layout.links.filter(l => !l.between && level.rooms.some(r => r.id === l.a));
     const lines = [...this.kyr('drowned', { level: id }),
-      ...ways.flatMap(l => this.kyr('drownedway', { ...this.way(l), kind: l.kind, level: id, flooded: w.flooded })),
+      ...ways.flatMap(l => this.kyr('drownedway', { ...this.way(l), kind: l.kind, level: id, flooded: w.flooded,
+        sinking: w.sinking })),
       ...arrival ? this.kyr('drownedarrival', { level: id, arrival, deep: w.deep, going: w.going }) : []];
     if (!spring || !pump) { return lines; }
     const gate = `${spring.id}_gate`;

@@ -75,7 +75,7 @@ describe('the Stone-Singers\' hall from the same generator as the mine', () => {
     Hall.clear(mage.s, mage.deep.id);
     Hall.enter(mage.s, mage.room('choir_deep_door'));
     expect(await Hall.take(mage.s, /^Sing the note cut over the door$/)).toContain('rolled aside');
-    expect(Hall.names(mage.s)).toContain('Take the singing door to the landing');
+    expect(Hall.names(mage.s)).toContain('Take the singing door to the lower landing');
   }, 90000);
   it('goes round the round door by the crack only for a climber or with a rope', async () => {
     const { s, deep, room } = await Hall.world();
