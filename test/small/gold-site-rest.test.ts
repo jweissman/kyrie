@@ -325,11 +325,12 @@ describe('gold back from what is beyond the company', () => {
   // From before a room with a bear in it, one alone was told to ask for a hand, and from beside the bear was led on
   // past it (OR-13287: a thief of s4, hurt, on into the room of what had broken her rest).
   it('leads one alone past nobody beyond them, where a hand is to be had, from beside them as from the door', async () => {
+    let peace = '';
     const at = async (who: string, ...ways: string[]) => (await Tiny.start(hold().replace('of 1 at door', 'of 1 at moor')
       .replace('  Company party', `
   Person bears "the bears" at hall { Role "bears". Species ${who}. Temperament wary. Lair hall. }
   Person hob "Hob" at moor { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
-  Initially Assert willing(hob, party). Initially Set hire(hob) to 0.
+  Initially Assert willing(hob, party). Initially Set hire(hob) to 0. ${peace}
   Company party`), { horizon: ['probing', 'inhabitants', 'services'] })).follow('jar')
       .play('Into the hold', ...ways);
     const asked = 'Your aim\'s fight is beyond you alone: ask Hob, at the moor, to go with you.';
@@ -338,5 +339,8 @@ describe('gold back from what is beyond the company', () => {
       expect([golden(t), t.glance.continuance]).toEqual([['Out to the moor'], expect.objectContaining({ said: asked })]);
     }
     expect(golden(await at('rat', 'To the hall'))).toEqual([expect.stringMatching(/crack|passage/)]);
+    // Those who let the company be bar nothing, as hobs parleyed with at their hold's mouth.
+    peace = 'Initially Assert tolerates(bears, party).';
+    expect(golden(await at('bear. Numbers 3', 'To the hall'))).toEqual([expect.stringMatching(/crack|passage/)]);
   });
 });

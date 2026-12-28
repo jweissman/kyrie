@@ -88,9 +88,10 @@ export class WaysOfAim {
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
     if (was?.till !== undefined && was.till <= campaign.elapsed) { return undefined; }
+    // A try that failed there twice is what is left to do there, once it is worth another, whatever else has been seen.
+    if (was?.tried) { return stop; }
     const through = this.through(campaign, place);
     if (through) { return through; }
-    if (was?.tried) { return stop; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
     return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
   }
