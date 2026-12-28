@@ -347,15 +347,19 @@ Module belongings "What the company carries" {
   Query buysKind(buyer: group, form: itemkind) means pays(buyer, form) >= 1
     or (buysValuables(buyer) and valuable(form) and dealerPays(form) >= 1).
   Query wantedElsewhere(form: itemkind, buyer: group) means wants(?other, form) and distinct(?other, buyer) and pays(?other, form) < 1.
-  Query foundSpare(ware: item, actor: group, buyer: group) means recovered(ware) and ownedItem(ware, ?m) and memberOf(?m, actor)
-    and awake(?m) and not wearing(ware, ?m) and not keepsake(ware) and not wontBuy(buyer, ware) and itemKind(ware, ?form)
-    and buysKind(buyer, ?form) and not wearable(?form) and not consumable(?form) and not lightsUp(?form)
-    and (valuable(?form) or not tradeOf(?form, ?trade)) and not wantedElsewhere(?form, buyer).
+  // What of it is no use to the company is asked of the company alone, whoever buys (findsHeld), so that no place come to
+  // asks after a buyer for a company with nothing to sell.
+  Query findHeld(ware: item, actor: group) means recovered(ware) and ownedItem(ware, ?m) and memberOf(?m, actor)
+    and awake(?m) and not wearing(ware, ?m) and not keepsake(ware) and itemKind(ware, ?form) and not wearable(?form)
+    and not consumable(?form) and not lightsUp(?form) and (valuable(?form) or not tradeOf(?form, ?trade)).
+  Query findsHeld(actor: group) means findHeld(?a, actor) and findHeld(?b, actor) and distinct(?a, ?b).
+  Query foundSpare(ware: item, actor: group, buyer: group) means findHeld(ware, actor) and not wontBuy(buyer, ware)
+    and itemKind(ware, ?form) and buysKind(buyer, ?form) and not wantedElsewhere(?form, buyer).
   Query foundSpares(actor: group, buyer: group) means foundSpare(?a, actor, buyer) and foundSpare(?b, actor, buyer) and distinct(?a, ?b).
   Action sell_finds(actor: group, buyer: group, site: place) "Sell {buyer} the things you found" {
     Time 10 minutes.
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
-      and not refusesService(buyer, actor) and foundSpares(actor, buyer).
+      and not refusesService(buyer, actor) and findsHeld(actor) and foundSpares(actor, buyer).
     On success { Assert sellsUp(actor, buyer). }
     Result "{buyer} looks over the things you found, one at a time, and counts out the coin for it.".
   }
