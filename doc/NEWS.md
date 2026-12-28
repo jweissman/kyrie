@@ -5,7 +5,7 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 27 December 2026.**
+**As of 28 December 2026.**
 
 ## The mission: M22 beta, being closed out
 
@@ -359,16 +359,17 @@ unchanged: would a player willingly make a fifth expedition?
 - **A page says what has changed, and not again** how the company stands or what was just read (OR-12911 to OR-12918).
 - **A portrait ends where the words begin,** and whoever is down in a fight can be read as down on a phone (OR-12670,
   OR-12671).
-- **A messenger, and a college that wants you.** Once somebody of yours is of the fifth level, a king's messenger rides in
-  and finds you as you wake. The College of Dun Rì would like you to come and lecture on the wild country. Say yes, no,
-  later, or nothing at all; each is answered. The College stands at the foot of the Tower of Doors: a lecture on a foe, a
-  perilous place, a town or the road pays, and gives you a room (OR-12577, DR-485).
-- **The light goes where the gold goes.** After every press the lit row is the one that leads on, never whatever moved up
-  into its place; and Enter takes the page's own row after you have looked at the side panel (OR-12675, OR-12676, DR-502).
+- **A messenger, and a college that wants you.** Once somebody of yours is of the fifth level, a king's messenger rides
+  in and finds you as you wake. The College of Dun Rì would like you to come and lecture on the wild country. Say yes,
+  no, later, or nothing at all; each is answered. The College stands at the foot of the Tower of Doors: a lecture on a
+  foe, a perilous place, a town or the road pays, and gives you a room (OR-12577, DR-485).
+- **The light goes where the gold goes.** After every press the lit row is the one that leads on, never whatever moved
+  up into its place; and Enter takes the page's own row after you have looked at the side panel (OR-12675, OR-12676,
+  DR-502).
 - **What you came for, at your feet, comes first.** A box dug up where the map said is the page's first row, before the
   page asks for help with anything (OR-12677).
-- **Every life has dice of its own.** A new life in the same world met the same beast with the same ten misses. The world
-  and its people are the same as they were; the luck is not (OR-12674).
+- **Every life has dice of its own.** A new life in the same world met the same beast with the same ten misses. The
+  world and its people are the same as they were; the luck is not (OR-12674).
 - **The first expeditions pay for something more often.** Whoever waits on the ledge comes without a fee and takes it of
   the first coin found; and a band you drew out and left standing counts as having sent you back, at the inn too
   (OR-13001, OR-13002, OR-13004).
