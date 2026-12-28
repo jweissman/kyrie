@@ -29,12 +29,13 @@ export class Acquaintance implements Acquainted {
   // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest). A
   // room with somebody in it beyond the company opens no more of it than its door had: from the door of the Delvers'
   // hall, a bear inside, s4's thief was told to ask for a hand, and from beside the bear led on past it, alone and
-  // hurt, to the mud elementals' own room (OR-13287).
+  // hurt, to the mud elementals' own room (OR-13287). Never one that lets the company be: past the hobs parleyed with
+  // at their hold's mouth, their cavern is the way on.
   spent(): string | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
     if (!next || !['toward', 'deeper', 'here'].includes(lead.source)) { return undefined; }
     const at = { campaign: this.campaign }, site = SiteOutsides.siteOf(this.places, next);
-    const among = !!site && Guarded.dreaded(this.campaign, this.here);
+    const among = !!site && Guarded.hostile(this.campaign, this.here);
     return site && SiteRest.goneInto(at, site) && (among || !SiteRest.first(at, this.here, site)) ? site : undefined;
   }
   // The site the aim goes into, never been in: at the way in, or in a house an hour from it at most. Said in a taproom,
@@ -62,7 +63,7 @@ export class Acquaintance implements Acquainted {
     const { shelter = '' } = this.places.get(this.here)?.space ?? {};
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
     const on = lead && AimLeading.along(this.campaign, lead, this.here)[0];
-    const open = !['indoors', 'underground'].includes(shelter) || Guarded.dreaded(this.campaign, this.here);
+    const open = !['indoors', 'underground'].includes(shelter) || Guarded.hostile(this.campaign, this.here);
     return !!on && open && on !== by
       && !AimAside.otherwise(this.campaign, this.here);
   }
