@@ -6,8 +6,6 @@ import tables from '../../data/origins/tables.json';
 import text from '../../data/origins/reference.kyrt' with { type: 'text' };
 import { KyrTemplates } from './kyr-template';
 import { DeepPurposes } from './deep/deep-purposes';
-import { FirstDeep } from './deep/first-deep';
-import { RegionWoods } from './region-woods';
 import type { OriginBound } from './origins';
 import type { Region, Settlement } from './region-writer';
 
@@ -24,9 +22,9 @@ export interface Arrive {
 // all"). Every life the first country offered had been sent away from it: a dead man's map and a lost sister to the
 // nearest of the makers' works two hexes off, the brothers' errand to another, the debt to the old places the inn
 // counted off, the sealed letter to the next town; and come over the hills, to an inn that had no work to tell of. Here
-// each is the same story told of the stones in the old woods: what the map marks, where she went down, where the old
-// writing is cut, what pays the debt. The way down is seen there, between the stones (RegionWoods). The sealed letter
-// is a road to another town, and is not offered here; it is told as ever in a country whose first town is not this one.
+// each is the same story told of the deep beside the town: what the map marks, where she went down, where the old
+// writing is cut, what pays the debt. The sealed letter is a road to another town, and is not offered here; it is told
+// as ever in a country whose first town is not this one.
 // Since the village (DR-510) the first way down is under its church, and each reason leads to it: the map's cross, the
 // bell and the sister in the founder's vault, the brothers' writing beyond its broken wall, the wanderer's work the
 // clearing of it. The stair among the fallen stones is a second way.
@@ -48,31 +46,19 @@ export class ReferenceOrigins {
   }
   // Under the village's church (OR-13290, DR-510: the crypt is the first way down): where a reason leads there, the
   // founder's vault, the village's word of who lies in it, and the trapdoor in the church's floor. All are known from
-  // the first, so that the aim is on the map. The map's cross, the wager's bell and the lost sister had been at the fallen stones
-  // in the woods, five places from the green.
+  // the first, so that the aim is on the map. The map's cross, the wager's bell and the lost sister had been at the
+  // fallen stones in the woods, five places from the green.
   static under(s: Settlement): Record<'delving' | 'named' | 'found', [string, string]> {
     const t = s.id;
     return { delving: [`region.${t}_crypt_vault`, 'place'], named: [`region.${t}_crypt_founder`, 'fact'],
       found: [`region.${t}_crypt_way`, 'fact'] };
   }
   // What the life's reason says of the deep the world drew (DeepPurpose.woods, OR-7353): its prize, the shrine-keeper's
-  // reading, what pays a debt; and the way up through the woods to it (RegionWoods.said).
+  // reading, what pays a debt; and the wild beside the town, the old woods (under the woods) or the headland.
   static told(region: Region): Record<string, string> {
     const words = RegionUndertown.purpose(region)?.woods ?? DeepPurposes.of('bone')!.woods!;
     const { story, short, word, sought, shrine, owed } = words;
-    return { story, short, word, sought, shrine, owed, route: RegionWoods.said(FirstDeep.approach(region), ReferenceSettlement.archetype(region)).route ?? '',
-      ...this.wild(region) };
-  }
-  // The wild beside the town, as the reasons say it: the old woods (under the woods), or the headland.
-  static wild(region: Region): Record<'wild' | 'wilds', string> {
-    const wild = ReferenceSettlement.archetype(region).words.wild;
-    return { wild, wilds: wild === 'the old woods' ? 'the woods' : wild };
-  }
-  // Where it is, said after its name: not "the barrow under the old woods, out in the old woods above" a town.
-  static where(region: Region, s: Settlement): string {
-    const wild = ReferenceSettlement.archetype(region).words.wild;
-    if (wild !== 'the old woods') { return `${wild} above ${s.name}`; }
-    return `${/woods/.test(RegionUndertown.called(region, s)) ? 'the' : 'the old'} woods above ${s.name}`;
+    return { story, short, word, sought, shrine, owed, wild: ReferenceSettlement.archetype(region).words.wild };
   }
   private static delve(region: Region, s: Settlement, by: Arrive, why: 'map' | 'lost' | 'wager'): OriginBound {
     const { start, approach } = by.arriving(region, s), lost = why === 'lost';
