@@ -2,7 +2,13 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "placed.kyr"
+    "people.scene",
+    "bear.scene",
+    "aims.scene",
+    "endings.scene",
+    "after.scene",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -19,11 +25,23 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_struck",
+    "word_shot",
+    "word_driven",
+    "word_thin"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_struck",
+    "word_shot",
+    "word_driven",
+    "word_thin"
+  ]
 }

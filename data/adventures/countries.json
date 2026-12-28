@@ -2654,6 +2654,64 @@
     "about": "the card on the milestone",
     "says": "'Ketterick Law, at Soulby, in the north hills,' says {who}. 'Every road in four counties is measured from the thorn on top of it. They took a dead shepherd out of it, and it has gone after her.'"
    }
+  },
+  {
+   "id": "bearsrind",
+   "province": true,
+   "late": true,
+   "bundle": "bearsrind/placed.json",
+   "entry": "road",
+   "marker": "quarn_drift",
+   "eponym": true,
+   "side": "west",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath",
+    "fell"
+   ],
+   "name": "the Quarn Edge",
+   "topic": "Quarn, where something has eaten the best cheeses for nine nights and left the rest",
+   "terrain": "hills",
+   "rumour": "'West in the hills there is Quarn,' says {keeper}. 'They keep their cheeses in an old lead mine, and something has eaten the best of them for nine nights and left the rest. Affery Blaise, who has the keeping of them, says it is a wolf.' {keeper} shrugs. 'The succession is open at Dun Rì, and whoever sits there next will want cheese. Their Factor is come to taste it. She tastes on the third day, whoever you are.'",
+   "heard": "West in the hills lies Quarn, which keeps its cheeses in an old lead mine. Something has eaten the best of them for nine nights, and left the rest. The Rì's succession is open, and the Rì's Cheese-Factor has come to Quarn all the same, to taste at noon on the third day.",
+   "skyline": "a few grey roofs under a hill, and a black doorway in the hill with a lamp over it",
+   "far": "something has eaten the best cheeses out of a lead mine for nine nights, and left the rest",
+   "after": {
+    "talk": "The carters in from Quarn say the Factor has tasted, and has ordered. They say there is a bear in the mine there, and that she is paid.",
+    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks at the cheese on the bar for some time.",
+    "by": {
+     "struck": {
+      "talk": "The carters in from Quarn have gone over to onions. They say the Rì's table will not look at a Quarn cheese for seven years.",
+      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese on the bar round, to see the other side of it."
+     },
+     "shot": {
+      "talk": "The carters in from Quarn say it was a bear. They have seen the skin.",
+      "told": "{keeper} hears you out about the bear. 'And there was a cub?' {keeper} asks. You say that there was a cub. {keeper} does not ask anything else."
+     },
+     "driven": {
+      "talk": "The carters in from Quarn say the hill smoked for an afternoon, and a bear came out of it with her cub in her mouth.",
+      "told": "{keeper} hears you out about the smoke. 'She will be back,' says {keeper}. 'I would be. For cheese.'"
+     },
+     "thin": {
+      "talk": "The carters in from Quarn say the Factor tasted three cheeses there, and praised them, and that there were three.",
+      "told": "{keeper} hears you out about the cheese. 'And what had been eating it?' {keeper} asks. You say that it was a bear. 'Had been?' says {keeper}."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A carter on {heart} is selling Quarn cheese cheap, and it smells of coins. A card on the cart says AUTUMN MAKE. THE BEST IS ALL EATEN. ASK BY WHAT.",
+    "ask": "merchant",
+    "about": "the cheap cheese",
+    "says": "'From Quarn, in the west hills,' says {who}. 'They age it in a mine. Something has gone in there nine nights running and eaten the best, and never touched this. The Rì's Factor is there to taste what is left.'"
+   }
   }
  ]
 }

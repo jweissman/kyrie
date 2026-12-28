@@ -1,4 +1,10 @@
 Module bearsrind "What the Bear Left" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Quarn in the country behind it: old news once the Factor has tasted, and what she found.
+  Entity word: fact "The talk of Quarn in the country behind it.".
+  Entity word_struck: fact "That Quarn is struck from the list.".
+  Entity word_shot: fact "That a bear was shot at Quarn.".
+  Entity word_driven: fact "That a bear was smoked out of the Quarn Drift.".
+  Entity word_thin: fact "That the Factor found three cheeses at Quarn.".
 }

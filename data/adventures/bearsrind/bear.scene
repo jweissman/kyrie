@@ -3,29 +3,33 @@ id: bearsrind
 title: What the Bear Left
 ---
 SITUATION share-ledge at ledge
-> [id leave_share] [when knows(party, share_custom) and tamPicked(party) and not bearSettled(party)] Set the Orris of twenty-two on the ledge, as Affery would have
+> [id leave_share] [when knows(party, share_custom) and tamPicked(party) and not bearSettled(party) and not jossWith(party)] Set the Orris of twenty-two on the ledge, as Affery would have
 *You carry it down the wet passage in both arms. You set it in the hollow where the rock is warm, crown up, and turn the cut face to the dark so that she can see what she is being given. Then you go back to the gut and sit on the old rail-bed and do not make a sound. It is two hours before she comes. She is slow, and she does not hurry for you. She sniffs it for a long time, and then she eats it, and a cub comes out of the passage behind her and eats the rind.*
 (2 hours) (bearFed)
-> [id leave_both] [when knows(party, pink_rind) and knows(party, bear_seen) and not bearSettled(party)] Set a Blaise drum and a Sourlow wheel side by side on the ledge, and wait
+> [id leave_both] [when knows(party, pink_rind) and knows(party, bear_seen) and not taintGone(party) and not bearSettled(party) and not jossWith(party)] Set a Blaise drum beside a Sourlow wheel, and wait
 *You take the Blaise drum of nineteen off its board, and one of the pink wheels off the east shelves, and carry them down together. You put them a hand apart. When the sow comes she goes to the Sourlow wheel first, sniffs it, and turns her head away as if she had been shouted at. She eats the Blaise drum to the rind.*
 (3 hours) (bearFed) (gaveBest) (learn taint_known)
 ---
 SITUATION smoke-gut at gut
-* Burn damp straw at the mouth of the wet passage and fan it down [id smoke_out; when knows(party, bear_seen) and not bearSettled(party); woodcraft against the sow's temper 13; 2 hours; cost: She comes up the passage through it.]
+* Smoke the sow out, with damp straw at the mouth of the wet passage [id smoke_out; when knows(party, bear_seen) and not bearSettled(party) and not jossWith(party); woodcraft against the sow's temper 13; 2 hours; cost: She comes up the passage through it.]
     success: *The smoke goes down the passage in a long grey rope. For a while there is only a coughing in the dark, and then a heavy dragging, and the sow goes past you up the steps with her eyes shut and her cub in her mouth. She does not look at you. The plank door bangs, and a long way up the hill a dog begins to bark.* (bearDriven)
     failure: *The straw will not take, and the draught pushes the smoke back into your own face. Down the passage something large turns over in the straw and does not hurry.*
 ---
 SITUATION kill-ledge at ledge
-* Wait on the ledge with Joss Marrick, and shoot her as she comes [id kill_sow; when jossWith(party) and not bearSettled(party); stealth against the sow's nose 14; 3 hours; cost: She does not go down at the first bolt.]
-    success: *Joss shoots from a crouch, and then again, and the sow comes the length of the ledge on her knees before she lies down. He is already counting the crowns. The cub makes a sound you have not heard an animal make.* (bearDead) (Retract jossWith(party).)
-    failure: *The first bolt takes her in the shoulder. She does not roar. She comes up the ledge at a walk, and Joss goes the wrong way past you, and for a while the dark is full of noise.*
+* Shoot the sow as she comes, with Joss Marrick [id kill_sow; when jossWith(party) and at(joss, ledge) and not bearSettled(party); stealth against the sow's nose 14; 3 hours; cost: She does not go down at the first bolt.]
+    success: *Joss shoots from a crouch, and then again, and the sow comes the length of the ledge on her knees before she lies down. He is already counting the crowns. The cub makes a sound you have not heard an animal make.* (bearDead) (joss to green) (Retract jossWith(party).)
+    failure: *The first bolt takes her in the shoulder. She does not roar. She comes up the ledge at a walk, and Joss goes the wrong way past you, and for a while the dark is full of noise.* (Assert strikes(mauling, party).)
 ---
 SITUATION cub-den at den
 > [id take_cub] [when bearDead(party) and not cubTaken(party)] Pick up the cub and carry it out
 *It bites you twice, and then it gives up and holds on to your coat. At the bottom of the hill Tam is waiting with a milk-can and a face you do not look at.*
-(an hour) (cubTaken)
+(an hour) (cubTaken) (party to green)
 ---
 SITUATION burn-byre at byre
-* Take Sourlow's autumn make out by night and burn it, without telling Dair [id burn_quiet; when knows(party, taint_known) and not taintGone(party) and not dairTold(party); stealth against the dairy's sleep 12; 4 hours; cost: Dair finds the empty shelves in the morning.]
-    success: *Forty wheels, a handcart, a kiln, and nobody woken. By morning the milk-house shelves are bare and Dair stands in front of them in his apron, understanding it, which is worse.* (taintGone) (dairWronged)
+* Take Sourlow's autumn make out by night and burn it, without telling Dair [id burn_quiet; when knows(party, taint_known) and not taintGone(party) and not dairTold(party) and not tasted(party) and dark(); stealth against the dairy's sleep 12; 4 hours; cost: Dair finds the empty shelves in the morning.]
+    success: *Forty wheels, a handcart, a kiln, and nobody woken. By morning the east shelves are bare and Dair stands in front of them in his apron, understanding it, which is worse.* (taintGone) (dairWronged)
     failure: *A cartwheel catches a stone. Upstairs a shutter opens, and you stand in the dark yard with a wheel of cheese in your arms. 'Who's that?' says Dair. After a while the shutter closes.*
+---
+EVENT sow_turns when at(party, den) and inDen(party) and watch(clock) > denAt(party) and not bearGone(party)
+*She turns over. It takes her some time, and then she is looking at you, and then she is not lying down. You are back on the ledge before you have thought about it.*
+(party to ledge)

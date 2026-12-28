@@ -1,0 +1,39 @@
+---
+id: bearsrind
+title: What the Bear Left
+---
+## Glossary
+the table is to come: not tasted(party)
+the thief is at large: not bearSettled(party)
+the loss is told: done(a_taken)
+the prints are seen: knows(party, bear_seen)
+Tam trusts you: tamTrusts(party)
+the taint is known: knows(party, taint_known)
+the nose is Tam's: knows(party, tam_nose)
+the secret is told: noseOpen(party)
+the secret is out: knows(party, nose_gone)
+the custom is known: knows(party, share_custom)
+the wheel is picked: tamPicked(party)
+the yard is seen: been(party, byre)
+Dair is told: dairTold(party)
+the cause is told: causeTold(party)
+the pink wheels are gone: taintGone(party)
+the noon is told of: heardNoon(party)
+---
+## Aims
+drift_ask: Ask in the rindhouse what has been taken. Something is at the cheeses of Quarn by night, and it eats only the best.; when the table is to come and not the prints are seen; until the loss is told; toward mouth
+drift_see: See the shelves in the upper gallery. Eleven wheels have gone from them in nine nights.; when the table is to come and the loss is told; until the prints are seen; toward upper
+drift_tell: Tell Tam what you saw in the lees. He goes about the Drift more than anybody.; when the table is to come and the thief is at large and the prints are seen; until Tam trusts you; toward tam
+drift_smell: Ask Tam to smell the Sourlow wheels. They are pink, and nothing has touched them.; when the table is to come and Tam trusts you and not the pink wheels are gone; until the taint is known; toward tam
+drift_work: Ask Tam what he does here. Affery raps each rind, and it is Tam who lifts it to his face.; when the table is to come and the thief is at large and the taint is known; until the nose is Tam's; toward tam
+drift_nose: Tell Affery that Tam does the smelling.; when the table is to come and the thief is at large and the taint is known and the nose is Tam's; until the secret is told; toward affery
+drift_long: Ask Affery how long it has been.; when the table is to come and the thief is at large and the secret is told; until the secret is out; toward affery
+drift_share: Ask Affery what she left undone this year. Nothing came up to the shelves in any other.; when the table is to come and the thief is at large and the secret is out; until the custom is known; toward affery
+drift_pick: Ask Tam which wheel the ledge should have.; when the table is to come and the thief is at large and the custom is known; until the wheel is picked; toward tam
+drift_leave: Carry the wheel down to the Hind Ledge.; when the table is to come and the thief is at large and the wheel is picked; until bearFed(party); toward ledge
+drift_byre: Look round the byre-yard at Sourlow's. Something has turned his milk, and he will want to be told what.; when the table is to come and bearSettled(party) and the taint is known and not Dair is told and not the pink wheels are gone; until the yard is seen; toward milkhouse
+drift_dair: Tell Dair that his autumn make is bitter, before the Factor does.; when the table is to come and bearSettled(party) and the taint is known and the yard is seen and not the pink wheels are gone; until Dair is told; toward dair
+drift_cause: Tell Dair what you saw in his yard.; when the table is to come and Dair is told and the yard is seen; until the cause is told; toward dair
+drift_kiln: Help Dair carry his wheels to the kiln.; when the table is to come and Dair is told and the cause is told; until the pink wheels are gone; toward dair
+drift_ready: Tell Imelda Quist that Quarn is ready.; when bearSettled(party) and the pink wheels are gone; until tasted(party); toward imelda
+drift_noon: Ask Affery how it was at noon.; when tasted(party); until the noon is told of; toward affery

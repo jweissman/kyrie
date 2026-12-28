@@ -4,7 +4,9 @@
     "site.kyr",
     "people.scene",
     "bear.scene",
-    "endings.kyr",
+    "aims.scene",
+    "endings.scene",
+    "after.scene",
     "company.kyr"
   ],
   "rules": [

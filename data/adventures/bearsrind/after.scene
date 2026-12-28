@@ -1,0 +1,53 @@
+---
+id: bearsrind
+title: What the Bear Left
+---
+// What Quarn keeps once the Factor has tasted, in a world that goes on.
+EVENT told_out when noon()
+(Set tastedOn(party) to day(clock).) (toldOut) (Imelda Quist is taken from the green)
+---
+EVENT cub_housed once when reached(e_cub)
+(tam to byre)
+---
+EVENT tam_gone once when reached(e_rug) and day(clock) > tastedOn(party) and not at(party, mouth)
+(Tam Sourlow is taken from the mouth)
+---
+SCENE a-noon with affery
+> [id noon_share] [once] [when reached(e_share)] Ask Affery how it was at noon
+AFFERY. She knew before she had her coat off.
+*She raps the rind in front of her, and listens to it.*
+AFFERY. Nobody has said it out loud. I am obliged to her.
+(heardNoon)
+> [id noon_named] [once] [when reached(e_named)] Ask Affery how it was at noon
+AFFERY. I said it in front of forty people. I had been ready all winter for them to laugh.
+*She puts the iron in the boy's hand, and shuts his fingers on it.*
+AFFERY. Nobody laughed.
+(heardNoon)
+> [id noon_best] [once] [when reached(e_best)] Ask Affery how it was at noon
+AFFERY. I told her that we had fed it to something, and she laughed.
+*Affery has not been laughed with for some time, and has not decided about it.*
+(heardNoon)
+> [id noon_burned] [once] [when reached(e_burned)] Ask Affery how it was at noon
+AFFERY. Dair has asked me why I never told him that they were bitter.
+*She raps a rind.*
+AFFERY. I said that I had not noticed. It is the truest thing I have said all year.
+(heardNoon)
+> [id noon_smoke] [once] [when reached(e_smoke)] Ask Affery how it was at noon
+AFFERY. Thirty-six. It is a good order.
+*She looks at the plank door, and so does the boy.*
+AFFERY. She will be back when the racks are full. I would be.
+(heardNoon)
+> [id noon_shot] [once] [when reached(e_cub) or reached(e_rug)] Ask Affery how it was at noon
+AFFERY. Forty wheels. And it is quiet at night.
+*She raps, and stops, and listens, and not to the wheel.*
+(heardNoon)
+> [id noon_thin] [once] [when reached(e_thin)] Ask Affery how it was at noon
+AFFERY. Three wheels, and she was civil about every one of them.
+*She looks at the plank door.*
+AFFERY. It is still down there. I can hear it, if I stop rapping.
+(heardNoon)
+> [id noon_pink] [once] [when reached(e_pink)] Ask Affery how it was at noon
+AFFERY. Seven years. I shall be eighty-five.
+*She hangs the iron on its nail, and takes it down again.*
+AFFERY. He will be nineteen. He had better have this.
+(heardNoon)

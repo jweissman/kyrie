@@ -1,0 +1,29 @@
+// What Quarn keeps, in a world that goes on past the Tasting.
+Module bearsrind_after "What the Bear Left, the days after" {
+  Spec owned "Affery Blaise has said it in front of forty people, and the Factor has gone" seed bearsrind in "after.campaign.json" {
+    Play named, ">mouth", "Ask Affery how it was at noon".
+    Expect told "Nobody laughed". Expect reached(e_named) and not reached(e_share).
+    Expect not at(imelda, green).
+  }
+
+  Spec yard "What turned Dair's milk is gone from his yard once he is told of it" seed bearsrind in "after.campaign.json" {
+    Play best_told, ">byre". Expect causeTold(party).
+    Expect told "What was left of the cattle-cake has gone into the midden".
+  }
+
+  Spec house "The cub is in the byre with Tam, and Affery works alone" seed s1 in "after.campaign.json" {
+    Play cub, ">byre". Expect at(tam, byre).
+  }
+
+  Spec bed "Where the sow was shot and the cub left to be sold, Tam is gone by morning" seed s1 in "after.campaign.json" {
+    Play kill. Expect at(tam, mouth).
+    Play "Wait until dark", "Wait until first light", ">mouth".
+    Expect not at(tam, mouth). Expect told "A cloth hangs on the end of the rack".
+  }
+
+  Spec drum "Joss Marrick, sent back to the green, lets the sow be fed" seed s1 in "after.campaign.json" {
+    Play called. Expect at(joss, ledge). Expect no choice "Set a Blaise drum".
+    Play "Send Joss back to the green". Expect at(joss, green).
+    Play "Set a Blaise drum". Expect bearFed(party).
+  }
+}
