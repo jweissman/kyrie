@@ -391,7 +391,15 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       Joygate", "Set out for the cave", "To the foot of Lonelyhill"), and stopped at its mouth after 61 steps: "You
       have been everywhere in the cave that you know a way to. What your aim waits on is still to be found." The way
       on is led where there is one; where there is none, the page says what else there is to do and where
-    Status: open (28 Dec)
+    Spec: test/small/cave-by-candle.test.ts
+    In: a cave whose store is dark
+    Test: once seen, leads home for word of it, from within and from outside, and never back in
+    Status: closed (28 Dec, ledout-1229): she stood in three dark rooms with a candle never lit, and the bell was in the
+      first. A dark room of a site is lit by the light to hand before the page says what is left or leads out
+      (AimKindle.first); one stood in unlit is still to be seen, once there is a light (SiteRest.done, CompanyRecall);
+      and a site seen through is said to be so from outside it too, with other work or the way home gold
+      (WaysOfAim.through, AimMeanwhile.nowhere). She now finds the bell at her 18th step, hangs it at her 32nd, carries
+      the shepherd's boy home, and goes on through two more ruins and a hired hand to her 142nd
     When: M22-beta, World
 
   @OR-13287 @P1 @defect

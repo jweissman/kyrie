@@ -1,4 +1,4 @@
-import type { Hand } from '../process';
+import { type Hand, Processes } from '../process';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
@@ -23,7 +23,9 @@ import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { RegionIds } from '../region-ids';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
+import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 import { Words } from './words';
 
@@ -94,15 +96,23 @@ export class AimMeanwhile {
   // Nothing the company knows of bears on the aim at all, here or anywhere: another taken up in its place, whether set
   // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands,
   // or somebody it knows no place of (AimAside.unplaced: OR-12844).
-  static nowhere(aim: AimCase, told: Said): Said | undefined {
+  // Or it has seen all of the site it names (through): other work, and with none, once what is here is seen to, the way
+  // home, where word of it is to be had (OR-13286).
+  static nowhere(aim: AimCase, told: Said, through = this.through(aim, told)): Said | undefined {
     const { campaign, screen, lead } = aim;
     const said = told.continuance?.said;
     // Somebody not met yet is looked for before any other work, by a way here never taken (OR-13145).
     if (said === AimAside.stranger && this.untaken(aim)) { return undefined; }
-    const lost = said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
-      : !!said && said === AimAside.unplaced(campaign, lead.next[0]!);
+    const lost = through || (said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
+      : !!said && said === AimAside.unplaced(campaign, lead.next[0]!));
     const other = lost ? HeldLead.elsewhere(campaign, screen, told.acts.some(a => this.goes(a))) : undefined;
-    return other && said ? { ...told, ...this.taking(other, told, said) } : undefined;
+    if (other && said) { return { ...told, ...this.taking(other, told, said) }; }
+    return through && told.acts.every(a => !!a.exit || !!a.command?.startsWith('travel:'))
+      ? this.homeward(aim, told, 'word of it') : undefined;
+  }
+  private static through({ campaign, here }: AimCase, { continuance: { said } }: Said): boolean {
+    const def = Undertakings.followed(campaign);
+    return !!def && !!said && said === SiteRest.seen({ campaign }, here, Processes.of(campaign, def).about);
   }
   private static taking(other: Promoted, told: Aimed, said: string): Said {
     return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
@@ -149,7 +159,8 @@ export class AimMeanwhile {
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
   static past(aim: AimCase, at: Ended, told: Said): Said {
-    return at.hands ? this.hands(aim, told, at) ?? this.unseen(aim, told, at.said) ?? told : told;
+    return (at.hands ? this.hands(aim, told, at) ?? this.unseen(aim, told, at.said)
+      : at.through && this.nowhere(aim, told, true)) || told;
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
   private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {

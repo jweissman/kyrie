@@ -26,6 +26,8 @@ interface Read {
   saw: Map<string, string>;
   // Whom it has been beside with light to see them by, and whether it has a light now (Strangers).
   sighted: Set<string>; lit: boolean;
+  // The places it has been in with light to see them by.
+  seenIn: Set<string>;
   // Where the company came from to where it was before the last command.
   came?: string;
   // The rooms behind the company on its way here, the nearest last, none of them twice: come again to one of them, it
@@ -104,7 +106,7 @@ export class CompanyRecall {
   private static begun(campaign: CampaignView, actor: string): Read {
     const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
       talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
-      lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
+      lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
       recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
@@ -204,6 +206,7 @@ export class CompanyRecall {
     const there = r.at.get(r.actor);
     if (delta && Delta.has(delta, '+', 'capable', [r.actor, 'light'])) { r.lit = true; }
     if (there && (r.lit || !Presence.unlit(campaign, there))) {
+      r.seenIn.add(there);
       for (const [id, at] of r.saw) { if (at === there) { r.sighted.add(id); } }
     }
     if (delta && Delta.has(delta, '-', 'capable', [r.actor, 'light'])) { r.lit = false; }
@@ -281,6 +284,11 @@ export class CompanyRecall {
   }
   // Whether the company had been here before the last command.
   been(place: string): boolean { return this.r.visited.has(place); }
+  // Whether it has only stood there in the dark, and not gone back to no purpose: what is there is still to be seen,
+  // by one with a light (SiteRest).
+  dim(place: string): boolean {
+    return this.been(place) && !this.r.seenIn.has(place) && CompanyRecall.times(this.r, place) < 2;
+  }
   // Whether it had been here before it came: set upon as it came in, the fight is a command after the coming, and the
   // place is told once it is over, for the first time (the pipe gallery, a crocodile springing out of it, had been told
   // as a place come back to: its bronze warden told nowhere and to be pushed over by the first row; OR-12528).
