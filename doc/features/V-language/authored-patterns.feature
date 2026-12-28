@@ -326,5 +326,30 @@ Feature: Generated stories that play authored patterns with local people, places
       stages renamed, and another aim arising on the same turn, its rounds and its readings of engine source counted.
       If two stages still need their names alike, the story says which follows which in Kyr | the review of 28 December,
       step 3 (DR-505)
+    Spec: test/small/why-aim.test.ts
+    In: an aim that ended, asked why
+    Test: says what to write for it to go on, and written so, either way, it does
+    Status: closed (28 Dec, why-aims-1229): no name chooses the next aim. `inspect --why process` of an Objective says
+      what ended it, which aims could have followed, which did, by which way, where each is written, and where none did,
+      why, and what to write for one to. The favour written again took two rounds on its aims, where it had taken nine,
+      with no engine source opened (authoring/2026-12-26-tethys-favour.md). The walks of the adventures, situations and
+      towns that could lean on the rule held 365 endings unlike one another. The name chose in 197, and in 189 of them
+      another way goes on into the same aim. In eight, of five pairs, the name was the only tie, and there the story now
+      says so (`Objective x after y`; kyr-lang 0.26.2): in Bounds, child_hear and child_carry, stone_elder and stone_put;
+      in Longline, tell_knots and tell_merrin; in the Straw King, up_knots and up_custom, wall_ask and wall_loaf. So do
+      five whose next was held already when the first ended (in Bounds, stone_hester and stone_elder, told_wat and
+      told_rector, child_cross and child_last; in Sallowfield, ob_news and ob_works; in the Straw King, drum_head and
+      drum_mill), and the two jobs of whoever told of a ruin, its treasure and its vermin
+      (OR-13140; renewal.kyrt).
+      One fault went with the rule: the installation had counted as a word, so that any two aims of one word were alike
+    How: What a walk is held to by is still a name (OR-12945)
+    When: M22-beta, Instruments
+
+  @OR-12945 @P3 @requirement
+  Scenario: The held walk knows an undertaking's aims by what follows what, not by their names
+    Wanted: scripts/census/held.ts and test/support/undertaken.ts count the aims of one undertaking, and the question that
+      gives it, by ids alike but for the last word (Undertaken.part), so an author who names them otherwise is measured
+      as having left it | taken out of play in OR-12937, 28 December
+    How: the aim an act gave (Undertakings.taken), and what each goes on into (AimSuccession), in place of the ids
     Status: open (28 Dec)
     When: M22-beta, Instruments

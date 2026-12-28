@@ -281,11 +281,6 @@ export class Undertakings {
   // its going, where that is the errand's or the player chose the one gone; an aim heard of is never followed for them.
   // The story an aim is part of: the installation it was written in.
   static story(id: string): string { return id.replace(/__.*$/, ''); }
-  // Whether one aim is the next part of another: their ids alike but for the last word (…_rats_job_aim, …_job_run).
-  static part(id: string, of: string): boolean {
-    const a = id.split('_'), b = of.split('_');
-    return a.length === b.length && a.length > 2 && a.slice(0, -1).join('_') === b.slice(0, -1).join('_');
-  }
   // Of the aims an act raised, those a word with somebody gave the company to do (AimMet.given): never a thing only
   // heard of.
   static taken(campaign: CampaignView, by: string, arisen: readonly { id: string }[]): Set<string> {

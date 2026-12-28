@@ -125,7 +125,8 @@ indexed near to the same relation said as a predicate, over every place of the r
 ## An objective
 
 An `Objective` is an aim the world holds while its `when` holds (`aims()`), in the order the module writes them, with
-what it is `toward`. How a page leads to it is a host's.
+what it is `toward`. How a page leads to it is a host's. One written `after` another of its module is that one's next
+step (`Objective.after`): it changes nothing of when either holds, and what is made of it is a host's too.
 
 ## Not yet
 

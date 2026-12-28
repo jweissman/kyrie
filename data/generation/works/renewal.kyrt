@@ -14,7 +14,8 @@
 // and one thing more is asked, to be taken or refused, where beasts will move in ({lair}: see `work`): smoke it out, and
 // none will; refused, whatever moves in is told them. `told if wanted` is where the work holds a rich thing of its
 // makers' ({treasure}, of the kind {rich}, called {richname}), for which they then pay {price}, its worth: left in there,
-// it is an aim from the moment they offer for it, before the next work told of (OR-12187); `next` is
+// it is an aim from the moment they offer for it, before the next work told of (OR-12187). Where both are asked, each is
+// the next step of the other once that is paid ({!fetched}, {!smoked}; OR-13140). `next` is
 // each of the two works nearest ({next}, {nextwhere}), spoken of where the company has yet to see it ({open}), which
 // the telling makes known ({known}). Been to and come away from short of its far room, nobody at home had said a word
 // of it (OR-12185): whoever keeps the next inn reads it off the company (bonds.kyr's outing_named).
@@ -82,7 +83,7 @@
     Says "'As you like,' says {{hearer}}.".
     On discuss { Assert {w}_refused(). }
   }
-  Objective {w}_smoking when {w}_asked() until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
+  Objective {w}_smoking {!fetched}when {w}_asked() until {w}_smoked() toward {lair} "Smoke out {{lair}} for {{hearer}}: 10 coin.".
   Action {w}_smoke "Smoke out {{lair}}" at {lair} {
     Requires {w}_asked() and not {w}_smoked() and not (at({comers}, {lair}) and able({comers})).
     Time 20 minutes.
@@ -103,7 +104,7 @@
     On discuss { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. Assert {w}_offered(). }
   }
   Rule {w}_wanted heard near {hearer} when {w}_answered() and not carries(party, {treasure}) and not realized({treasure}) and pays({hearer}, {rich}) < {price} says "'There should be {richname} in there,' says {{hearer}}. 'Bring it, and I'll give you {price} coin.'" { Set pays({hearer}, {rich}) to {price}. Increase quantity({hearer}, gold) by {price}. Assert {w}_offered(). }
-  Objective {w}_fetch when {w}_offered() and not realized({treasure}) until carries(party, {treasure}) toward {kept} by {lies} "Fetch {richname} out of {{w}}: {price} coin.".
+  Objective {w}_fetch {!smoked}when {w}_offered() and not realized({treasure}) until carries(party, {treasure}) toward {kept} by {lies} "Fetch {richname} out of {{w}}: {price} coin.".
   Objective {w}_fetched when {w}_offered() and carries(party, {treasure}) until realized({treasure}) toward {hearer} by {hearerat} "Sell {{hearer}} {richname}: {price} coin.".
 --- next
   Rule {w}_next{n} heard near {hearer} when {w}_answered() and not {w}_onward() and {!open} says "'Nobody has ever come back to me about {{next}}, in {nextwhere}.'" { Assert {w}_onward(). }
