@@ -332,7 +332,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       stopped for want of a way on
     Status: open (28 Dec): of the 17 lives the blind players had, 16 closed it, in 24 to 107 steps, 63 at the middle,
       and from the town back to the ruin in 5 to 60; one fell in the first ruin. Of seven others begun by hand five
-      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286)
+      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286). Measured each
+      night since (scripts/census/loop.ts, held by ratchets loop.closed, .presses, .homecoming and .nowhere): 16 lives of
+      16, in eight countries, two callings to each, in 23 to 157 presses of the page, 70 at the middle. What is left of
+      the acceptance is the two rows named, and a hundred lives
     When: M22-beta, World
 
   @OR-13281 @P1 @requirement
@@ -342,7 +345,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       service and the ruin again are kept as numbers that only fall, so that a blind play is no longer the first to
       say that a town is long. Acceptance: round within 100 presses of setting out
     Status: open (28 Dec): of 17 blind plays 2 went round, at their 117th and 144th commands; 31 commands in 100
-      opened, turned or closed a page or a fold
+      opened, turned or closed a page or a fold. The scripted reader is written and read each night (ratchets
+      loop.read closed, .read presses and .turning): 8 lives of 8 went round, in 60 to 404 presses, 149 at the middle,
+      and 54 presses in 100 did nothing but turn a page
     When: M22-beta, World
 
   @OR-13282 @P1 @requirement
