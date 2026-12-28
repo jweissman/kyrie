@@ -105,7 +105,7 @@ export class ZxScreen {
   }
   private static Keyed({ parts, kept }: { parts: ZxParts; kept: { by?: string; page: number } }) {
     const grid = ZxGrids.use(), per = ZxScreen.per(parts, grid);
-    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say] = ZxSaid.use(parts);
+    const [lit, light] = useState(parts.lit ?? -1), [armed, arm] = useState<string>(), [said, say, asked] = ZxSaid.use(parts);
     const [taken, takes] = useState<{ id: string; n: number }>();
     const take = (id: string) => takes(t => ({ id, n: (t?.n ?? 0) + 1 }));
     const [page, turn] = useState(() => ZxScreen.opens(parts, per, kept));
@@ -130,7 +130,7 @@ export class ZxScreen {
     const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
     const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
       read: (row, n) => ZxKeys.read(row, n, { light, arm, say }), ...taken ? { taken } : {},
-      said: late ? CommitHold.said : said ?? considered ?? '', ...said && !late ? { asked: said } : {} }} />;
+      said: late ? CommitHold.said : said ?? considered ?? '', ...asked ? { asked } : {} }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
     const shaking = ZxJuice.steps(parts.shake, ZxJuice.shake.length, ZxJuice.ms.shake), shaken = ZxJuice.shake[shaking];

@@ -26,8 +26,8 @@ export class AtlasRead {
     if (!atlas) { this.read.set(text, atlas = text ? this.made(MercyOntologies.read(text)) : this.none); }
     return atlas;
   }
-  private static readonly none: Atlas = { tones: {}, words: {}, asked: {}, rgb: {}, precedence: [], iconed: [], order: [],
-    signs: {}, reach: [], shades: {}, keeps: {} };
+  private static readonly none: Atlas = { tones: {}, words: {}, asked: {}, rgb: {}, precedence: [], iconed: [],
+    order: [], signs: {}, reach: [], shades: {}, keeps: {} };
   private static made(o: MercyOntology): Atlas {
     const aspects = o.instances.Aspect, tones = o.instances.Tone;
     if (!aspects || !tones) { throw new Error(`The Atlas ${o.id} declares no form Aspect or Tone`); }

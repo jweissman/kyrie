@@ -72,8 +72,8 @@ describe('a second press of a choice held', () => {
 });
 describe('the key that asks why', () => {
   // It had answered "Nothing stands out here." under a row lit in gold, and again under a red one (careful-reader-
-  // v3-11, P47, P111): of a marked row it says why that row is marked, else what the diamond holds, else nothing, and is
-  // not offered (OR-12950; test/small/why-answers).
+  // v3-11, P47, P111): of a marked row it says why that row is marked, else what the diamond holds, else nothing, and
+  // is not offered (OR-12950; test/small/why-answers).
   const row = (id: string, more: Partial<ZxRow> = {}): ZxRow => ({ id, label: id, go: () => undefined, ...more });
   const gold = row('stones', { tone: 'gold', more: 'Your aim: the map marks them', why: 'The map marks them.' }), plain = row('lane');
   const parts = (rows: ZxRow[], words: string[] = []) => ({ kind: 'page' as const, id: 'p', lines: [], rows,
@@ -82,6 +82,7 @@ describe('the key that asks why', () => {
     expect(ZxKeys.why(parts([gold, plain]), gold)).toBe('The map marks them.');
     expect(ZxKeys.why(parts([gold, plain], ['To learn: the sack']), gold)).toBe('The map marks them.');
     expect(ZxKeys.why(parts([gold, plain], ['To learn: the sack']), plain)).toBe('Here: To learn: the sack.');
-    expect([ZxKeys.why(parts([gold, plain]), plain), ZxKeys.why(parts([plain]), plain)]).toEqual([undefined, undefined]);
+    expect(ZxKeys.why(parts([gold, plain]), plain)).toBeUndefined();
+    expect(ZxKeys.why(parts([plain]), plain)).toBeUndefined();
   });
 });

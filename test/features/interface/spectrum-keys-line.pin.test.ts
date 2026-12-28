@@ -27,7 +27,8 @@ class Keys {
 
 describe('Interface › The Spectrum\'s keys said whole', () => {
   it('says each key and what it does as one, narrower than the fight\'s actions, and wraps between them', () => {
-    const { rows } = Keys.parts(), items = ZxScreen.foot(Keys.parts(), { rows, pages: 3 }), desk = ZxGrids.of(1280, 800, 1);
+    const { rows } = Keys.parts(), items = ZxScreen.foot(Keys.parts(), { rows, pages: 3 });
+    const desk = ZxGrids.of(1280, 800, 1);
     expect(items).toEqual(['Q A move', 'ENTER take', 'O P page', 'ESC back', 'M sound', 'D why']);
     // D asks why the lit row is marked: a page with no row to ask of (the serial's) offers no such key (OR-11199), nor
     // one whose rows and diamond have nothing to answer (OR-12950).

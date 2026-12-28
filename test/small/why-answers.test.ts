@@ -71,6 +71,15 @@ describe('the key that asks why', () => {
     const html = renderToStaticMarkup(createElement(ZxSaid.View, { said: why, asked: why, rows: [], fixed: false }));
     expect(html).toContain(`data-said="${why.replaceAll("'", '&#x27;')}"`);
   });
+  // The hand come to another row puts the words away, and the rows must not move from under it (OR-12965).
+  it('keeps its room once put away, so that no row moves from under the hand', async () => {
+    const t = await Tiny.start(road, { horizon: [], pages: true }), parts = Page.scene(t);
+    const { ZxSaid } = await import('../../web/reader/spectrum/zx-said');
+    const kept = ZxSaid.keeps('Why.', parts), away = ZxSaid.keeps(undefined, parts, kept), other = { ...parts, rows: [] };
+    expect([ZxSaid.still(kept, parts), ZxSaid.roomed(kept, parts)]).toEqual(['Why.', 'Why.']);
+    expect([ZxSaid.still(away, parts), ZxSaid.roomed(away, parts)]).toEqual([undefined, 'Why.']);
+    expect([ZxSaid.roomed(away, other), ZxSaid.keeps(undefined, parts)]).toEqual([undefined, undefined]);
+  });
   // "Into the mint of the dead": a warning that said "By every sign", and named none.
   it('names the signs a way is feared by: what stands there to say so, and how many they are', () => {
     const post = 'A signpost says, ‘Turn back, if you are fewer than four.’';

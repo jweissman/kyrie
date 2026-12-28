@@ -482,3 +482,11 @@ Feature: Wayfinding and bearings
     Status: closed (27 Dec, cold14-1228): only a way of ten minutes or less is a street of the town; the meadow, the
       mill and the orchards of a circus's towns are drawn as themselves by it too
     When: M22-beta, Game
+
+  @OR-12964 @P3 @defect
+  Scenario: The head of a page names no town that the place is an hour and more down the road from
+    Wanted: "The overturned cart · Streamvillage", an hour and twenty minutes from the village: the cart is written within
+      the town, and the head reads the place's ancestors (WhereTold.path), where the hex asks how far the way to it is
+      (OR-12961). One reckoning of what is a town's own, read by both | cold14-1228's drawn pages, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game

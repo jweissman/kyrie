@@ -940,3 +940,14 @@ Feature: The Spectrum: the player descaled, a rendering option
       the key only where the lit row has one; read on every page kind that shows the foot (scene, talk, trade, book,
       cards, fight). The painted page has no such key
     When: M22-beta, Game
+
+  @OR-12965 @P2 @defect
+  Scenario: The rows never move from under the hand as what a key had said is put away
+    Wanted: With the answer of the key that asks why under the rows, the hand come to another row put the answer away, and
+      every row moved down two lines: a press on "Talk to Hadrian" fell on "Talk to Pernel Hayward" | cold14-1228's
+      drawn pages, 28 December
+    Spec: test/small/why-answers.test.ts
+    In: the key that asks why
+    Test: keeps its room once put away, so that no row moves from under the hand
+    Status: closed (28 Dec, cold14-1228): the answer's room is kept for as long as the page stands, whether it is said or not
+    When: M22-beta, Game
