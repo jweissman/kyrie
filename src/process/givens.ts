@@ -1,0 +1,45 @@
+import type { Call, Module, Predicate } from 'kyr-lang';
+import { ProcessMemo } from './process-memo';
+
+type Bound = ReadonlyMap<string, string>;
+
+// What is written of a thing's changes as its world is made, and never written again: which thing a change is of, from
+// what state and to what, what it takes to do, and what a break of it is mended from and to. Read together they say
+// whether a rule could ever come to hold of a thing. The rule of a lock opened by art had asked of a wheel that no
+// lockwork turns what it asks of a lock, and every state the wheel can be put in was then a step toward setting it
+// right: its own page led with watching it go round, the governor that mends it in the company's hands.
+export class Givens {
+  static readonly names: ReadonlySet<string> = new Set(['changeOf', 'changeFrom', 'changeTo', 'needs', 'repairTo',
+    'smallBreak']);
+  // Whether all that these ask of what is given is so of some one thing, change and state at once.
+  static allow(module: Module, asked: readonly Predicate[]): boolean {
+    let ways: Bound[] = [new Map()];
+    for (const c of asked) {
+      if (c.kind !== 'call' || !this.names.has(c.name)) { continue; }
+      const facts = this.facts(module).get(c.name) ?? [];
+      ways = ways.flatMap(w => facts.flatMap(f => this.with(w, c, f)));
+      if (!ways.length) { return false; }
+    }
+    return true;
+  }
+  private static with(way: Bound, asked: Call, fact: Call): Bound[] {
+    const now = new Map(way);
+    for (const [i, x] of asked.args.entries()) {
+      const is = x.startsWith('?') ? now.get(x) : x;
+      if (is !== undefined && is !== fact.args[i]) { return []; }
+      if (is === undefined) { now.set(x, fact.args[i]!); }
+    }
+    return [now];
+  }
+  private static facts(module: Module): ReadonlyMap<string, readonly Call[]> {
+    return ProcessMemo.of(module, 'what is given', () => {
+      const by = new Map<string, Call[]>();
+      for (const { kind, call } of module.initial) {
+        if (kind !== 'assert' || !this.names.has(call.name)) { continue; }
+        const some = by.get(call.name);
+        if (some) { some.push(call); } else { by.set(call.name, [call]); }
+      }
+      return by;
+    });
+  }
+}

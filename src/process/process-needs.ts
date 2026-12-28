@@ -1,6 +1,7 @@
 import { type Call, type Module, type Objective, type Predicate, type Query, type Wanted, type Way, Bearing,
   KyrObjectives, ModuleWriter, QueryIndex } from 'kyr-lang';
 import { Bringing } from './bringing';
+import { Givens } from './givens';
 import { ProcessMemo } from './process-memo';
 
 // What a process waits on; and, for each call a rule or an act away, what of its own that would bring about.
@@ -29,6 +30,7 @@ export class ProcessNeeds {
     const read = wanted.filter(w => !['at', 'quantity'].includes(w.name));
     for (const [at, met] of Bringing.rules(module, read)) {
       for (const [when, wants] of Bringing.asked(module.rules![at]!, met)) {
+        if (!Givens.allow(module, this.conjuncts(when))) { continue; }
         this.step(toward, Bearing.asked(when, 'up', name => this.named(module, name))
           .filter(c => !wants.some(w => this.undoes(c, w))).map(c => sure ? c : { ...c, way: undefined }), wants);
       }
