@@ -80,6 +80,7 @@ export class EngineWordFamilies {
     ['src/presentation/aim-said.ts', /first\.startsWith\(this\.waits\)/, 'shaping'],
     ['src/presentation/aim-said.ts', /aim\.startsWith\(`\$\{title\}\. `\)/, 'shaping'],
     ['src/presentation/held-acts.ts', /aim\.text\.includes\(about\)/, 'shaping'],
+    ['src/presentation/held-acts.ts', /\^Go \(/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
     ['src/presentation/book-peek.ts', /exec\(p\.trim\(\)\)/, 'shaping'],
     ['src/presentation/choice-ids.ts', /this\.fold/, 'requests'],

@@ -38,7 +38,7 @@ describe('the crypt under the village\'s church', () => {
     await t.play('To the green');
     expect(t.journey.holds('knows', 'party', 't__v_crypt_told')).toBe(true);
     const rows = await walk(t, x => x.where() === 't__v_crypt');
-    expect(rows.slice(0, 2)).toEqual(['Resolve to clear the crypt under the church of Ley', 'Set out for the crypt']);
+    expect(rows.slice(0, 2)).toEqual(['Set out to clear the crypt under the church of Ley', 'Down to the crypt']);
   });
   it('gives up its prize and more silver than one can carry well, and the gold goes up to whoever buys it', async () => {
     const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], TinyCrypt.errand);

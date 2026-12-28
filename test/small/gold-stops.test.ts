@@ -202,7 +202,7 @@ describe('an aim that has come to a stop', () => {
   it('is not led back to, by gold or by a plain way on, where the one way on from it could kill', async () => {
     const t = await Tiny.start(shaft, { horizon: ['inhabitants', 'probing', 'belongings', 'conflict'] });
     const led = () => t.glance.acts.filter(a => a.exit === 'exit:t__winding' && a.why !== 'way').map(a => a.why);
-    expect(led()).toEqual(['deeper']);
+    expect(led()).toEqual(['held']);
     for (const [aim, word] of [[undefined, 'iron'], ['levy', 'tin']] as const) {
       t.follow(aim);
       for (const to of ['winding', 'forge']) { await t.perform(`go(t__drift,t__${to})`); }

@@ -109,8 +109,8 @@ export class GlanceLeads {
       && (HeldLead.fronted(campaign, screen, pull) || LedUnchosen.stood(campaign, screen.place.id, pull))) {
       return { ...leads, acts: fold.acts };
     }
-    const held = HeldWay.folded(fold, page);
-    return { ...leads, ...held, aside: HeldActs.aside({ acts: held.acts, continuance }, held.pull, screen) };
+    const held = HeldWay.folded(fold, page), aside = HeldActs.aside({ acts: fold.acts, continuance }, pull, screen);
+    return { ...leads, ...held, aside: aside.filter(a => a.choice !== held.pull?.choice) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).
   static pulled(leads: Leads, { screen }: GlancePage): Leads {
