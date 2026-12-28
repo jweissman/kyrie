@@ -79,6 +79,13 @@ export class SettlementWriter {
     const room = { innkeeper: 'taproom', traveller: 'taproom', priest: 'shrine', merchant: 'shop' }[role] as keyof typeof has;
     return has[room] ? `${s.id}_${room}` : `${s.id}_green`;
   }
+  // What whoever hears the company's news there lives by: they lodge travellers at an inn, or heal and lodge them in a
+  // house of their own (the first settlement's keeper, ReferenceSettlement.dealer), or buy and sell, or take in whoever
+  // comes where there is no inn.
+  static livesBy(region: Region, s: Settlement, role: 'innkeeper' | 'merchant'): 'lodges' | 'heals' | 'buys' | 'hosts' {
+    return role === 'merchant' ? 'buys' : ReferenceSettlement.is(region, s) ? 'heals'
+      : this.rooms(region, s).taproom ? 'lodges' : 'hosts';
+  }
   static lines(s: Settlement, i: number, region: Region): string[] {
     // The reference game's settlement: three working places, and nothing besides (see ReferenceSettlement).
     if (ReferenceSettlement.is(region, s)) { return ReferenceSettlement.lines(s, i, region); }
