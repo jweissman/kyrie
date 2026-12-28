@@ -25,7 +25,7 @@ the iron is out: state(iron, drawn)
 the bell is rung: state(bell, rung)
 ---
 ## Aims
-moor_count: Climb the hill that has a ribcage. Stranding is built against its side.; when been(party, road) and there is time; until knows(party, heart_known); toward otty by back
+moor_count: Climb the hill that has a ribcage. Stranding is built against its side.; when been(party, road) and there is time; until knows(party, heart_known); toward back
 moor_heart: Take off your boots, and feel the heart.; when knows(party, heart_known) and there is time; until she is alive; toward back
 moor_when: Ask Otty when the Dowager will stand up.; when knows(party, heart_known) and she is alive and there is time; until she is to rise; toward otty
 moor_way: Ask Otty for the way inside the Dowager.; when she is alive and she is to rise and there is time; until the way in is known; toward otty
