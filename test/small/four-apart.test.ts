@@ -27,7 +27,9 @@ describe('the four, apart', () => {
     expect(of([...people, out], [on])).toEqual([...people.map(p => p.id), out.id]);
   });
   it('count two tries on one thing as one, and of two things as two (OR-12909)', () => {
-    const push = row('gate/0', 'push(padlock)'), ear = row('gate/1', 'listen(padlock)'), other = row('door/0', 'listen(door)');
+    const tries = (id: string, does: string, target: string) => ({ ...row(id, `${does}(${target})`), does, binds: { target } });
+    const push = tries('gate/0', 'push', 'padlock'), ear = tries('gate/1', 'listen', 'padlock'),
+      other = tries('door/0', 'listen', 'door');
     expect(of([push, ear, on], [out])).toEqual([push.id, on.id, out.id, ear.id]);
     expect(of([push, other, on], [out])).toEqual([push.id, other.id, on.id]);
   });

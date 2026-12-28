@@ -18,8 +18,9 @@ export class ApartRows {
     return this.intention(a) === this.intention(b) || (!!this.tried(a) && this.tried(a) === this.tried(b));
   }
   // What a row tries by hand or ear (data/rules/probing.kyr).
+  private static readonly tries = new Set(['look_closely', 'prod', 'pry', 'push', 'listen']);
   private static tried(c: Choice): string | undefined {
-    return /^(?:look_closely|prod|pry|push|listen)\(([^,)]+)/.exec(c.command ?? '')?.[1];
+    return this.tries.has(c.does ?? '') ? c.binds?.target : undefined;
   }
   private static readonly own = new Set(['go', 'travel', 'talk_to', 'recruit', 'follow', 'change_thing']);
   private static readonly lights = new Set(['light_item', 'light_lamp', 'light_fire']);
