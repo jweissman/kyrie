@@ -37,8 +37,8 @@ export class Acceptance {
   // The experience gate's readings tonight (QUALITY_READINGS) against its baseline for where it ran, by its own bands;
   // a reading it only reports, and never holds, left out, as the world gate's reports are.
   static ofQuality(readings: Record<string, number | null>, base: Record<string, number>, source: string): Instrument {
-    const held = (m: string) => !QualityBands.reported.has(m) || QualityBands.capped[m] !== undefined;
-    const measures = Object.entries(readings).filter(([m, v]) => typeof v === 'number' && held(m)).map(([m, v]) => {
+    const measures = Object.entries(readings).filter(([m, v]) => typeof v === 'number'
+      && (!QualityBands.reported.has(m) || QualityBands.capped[m] !== undefined)).map(([m, v]) => {
       const b = base[m], holds = QualityBands.holds(m, v, b);
       const label = (QualityBands.labels as Record<string, string>)[m] ?? m;
       return { id: m, label, holds, said: b === undefined ? `${v}, no baseline` : `${v} against ≤ `
