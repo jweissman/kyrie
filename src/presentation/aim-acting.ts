@@ -12,6 +12,7 @@ import { Guarded } from './guarded';
 import { Passages } from './passages';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { TriedAgain } from './tried-again';
 import { Processes } from '../process';
 
 // The offered acts that act on the lead's step: done to or with what it names, a way to where it is, a journey to
@@ -104,11 +105,11 @@ export class AimActing {
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     const act = PlayerFrame.of(campaign).row(command)?.action;
     return act ? this.stands(campaign, recall, here, act)
-      : recall.missed(here, command) || this.repeats(campaign, command);
+      : TriedAgain.worth(campaign, here, command) || this.repeats(campaign, command);
   }
   // The same of an act at any place, the company there or not (AimLeads.there).
   static stands(campaign: CampaignView, recall: CompanyRecall, place: string, act: Operator): boolean {
-    return recall.missed(place, act.id) || this.repeats(campaign, act.id)
+    return TriedAgain.worth(campaign, place, act.id, act) || this.repeats(campaign, act.id)
       || (recall.undone(place, act.id) && this.wanted(campaign, act))
       || AimChain.steps(PlayerRevision.of(campaign), act);
   }
