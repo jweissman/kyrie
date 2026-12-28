@@ -52,97 +52,142 @@
   Item {t}_crypt_lamps "a pair of silver lamp-stands" is {t}_crypt_lamp_kind at {t}_crypt_vault.
   Item {t}_crypt_lead "a lead coffin-plate" is {t}_crypt_lead_kind at {t}_crypt_vault.
 // ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
-// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise at work or asleep, where the page
-// does not show them.
+// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise elsewhere, at work or asleep.
 // "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or
-// {she} their name as they present, {at} where they stand by their hours and {from} where they are as the life begins.
+// {she} their name as they present, and {from} where they are as the life begins. Each says as they are first spoken to
+// why they would come and for how much, so that whoever talks to them can take them on with the next press. Two of each
+// calling's three ask no more than a new life has; the third wants something first, or more coin than that. What the
+// keepers say of them (_told) names their calling and where they stand.
 --- warrior kindling 1 if green
 >> called a farmer's son
-  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
-    Says "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Six coin, and I'm yours.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Five coin, and we are yours.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 5.
+  Entity {id}_told: fact "'For a fighter, {he}, on the green.'".
 --- warrior beans 1 if edge
 >> called an old soldier
-  Person {id} "{she}" at {from} { Role "a woman mending a fence, with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'I came home from the wars to grow beans,' she says. 'The beans can manage until harvest. Six coin.'".
-    On discuss { Assert willing({id}, actor). }
+  Person {id} "{she}" at {from} { Role "a soldier come home, mending a fence with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). Greets again "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+    Says "'I came home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
   }
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 8.
+  Entity {id}_told: fact "'For a fighter, {she}, at the wood's edge.'".
 --- warrior bellows 1 if smithy
 >> called the smith's lad
-  Person {id} "{he}" at {from} { Role "a big lad working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
-    Says "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at whatever you point to.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{he}" at {from} { Role "a big lad working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he.
+    Greets "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at whatever you point to.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For a fighter, {he}, at the smithy.'".
 --- cleric wax 1 if shrine
 >> called a lay sister
-  Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'I can close a wound and say the words over it,' she says. 'Here there is only wax. Six coin, for the poor-box.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she.
+    Greets "'I can close a wound and say the words over it,' she says. 'Here there is only wax. Three coin, for the poor-box.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 3.
+  Entity {id}_told: fact "'For a healer, {she}, in the church.'".
 --- cleric cow 1 if green
 >> called a hedge-priest
-  Person {id} "{he}" at {from} { Role "a hedge-priest with his hand on a cow's forehead". Ancestry human. Calling cleric. Level 1. Peaceable. Manner cheerful. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
-    Says "'She is on the mend, and I am out of cows,' he says. 'Six coin, and I'll do the same for you.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{he}" at {from} { Role "a hedge-priest with his hand on a cow's forehead". Ancestry human. Calling cleric. Level 1. Peaceable. Manner cheerful. Pronouns he.
+    Greets "'She is on the mend, and I am out of cows,' he says. 'Four coin, and I'll do the same for you.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 4.
+  Entity {id}_told: fact "'For a healer, {he}, on the green.'".
 --- cleric feet 1 if shop
 >> called a pilgrim
-  Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Six coin, and I'll walk to yours.'".
-    On discuss { Assert willing({id}, actor). }
+  Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). Greets again "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+    Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Find me one that is, and I'll ask nothing for walking there.'".
   }
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 0.
+  Entity {id}_told: fact "'For a healer, {she}, at the gate.'".
 --- thief eggs 1 if shop
 >> called a juggler
-  Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'One of these is not paid for,' she says. 'Six coin, and I'll open anything that is shut.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she.
+    Greets "'One of these is not paid for,' she says. 'Four coin, and I'll open anything that is shut.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 4.
+  Entity {id}_told: fact "'For locks, {she}, at the gate.'".
 --- thief pew 1 if shrine
 >> called a thin man
   Person {id} "{he}" at {from} { Role "a thin man lying along the back bench with his boots off". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
-    Says "'Nobody looks for me in here,' he says. 'Six coin, and they can fail to find me somewhere else.'".
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+    Says "'Nobody looks for me in here,' he says. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
     On discuss { Assert willing({id}, actor). }
   }
+  Initially Set hire({id}) to 15.
+  Entity {id}_told: fact "'For locks, {he}, in the church.'".
 --- thief roofs 1 if green
 >> called a thatcher
-  Person {id} "{she}" at {from} { Role "a thatcher sitting on the lip of the well, with every roof mended". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{she}" at {from} { Role "a thatcher sitting on the lip of the well, with every roof mended". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
+    Greets "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For locks, {she}, on the green.'".
 --- mage mushrooms 1 if edge
 >> called a hedge-witch
-  Person {id} "{she}" at {from} { Role "a hedge-witch with a basket of the wrong mushrooms". Ancestry human. Calling mage. Level 1. Peaceable. Manner acerbic. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'They are the wrong ones on purpose,' she says. 'Six coin, and I'll show you what else I know.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{she}" at {from} { Role "a hedge-witch with a basket of the wrong mushrooms". Ancestry human. Calling mage. Level 1. Peaceable. Manner acerbic. Pronouns she.
+    Greets "'They are the wrong ones on purpose,' she says. 'Five coin, and I'll show you what else I know.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 5.
+  Entity {id}_told: fact "'For spells, {she}, at the wood's edge.'".
 --- mage candles 1 if shop
 >> called a student
-  Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
-    Says "'I read by them all winter, and now I owe for them,' he says. 'Six coin would clear it, and I know three spells.'".
-    On discuss { Assert willing({id}, actor). }
-  }
+  Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he.
+    Greets "'I read by them all winter, and now I owe for them,' he says. 'Six coin would clear it, and I know three spells.'" when willing({id}, party) and not shuns({id}, party). }
+  Initially Assert willing({id}, party).
+  Initially Set hire({id}) to 6.
+  Entity {id}_told: fact "'For spells, {he}, at the gate.'".
 --- mage names 1 if shrine
 >> called a scholar
-  Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she. }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'Six coin. I want to see them the right way round.'".
-    On discuss { Assert willing({id}, actor). }
+  Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she.
+    Greets "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). Greets again "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+    Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'I won't be the first down there. I would be the second.'".
   }
-// Their hours: come to their place as their part of the day begins and gone from it as it ends, unless they travel with the
-// company or follow it.
+  Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
+  Initially Set hire({id}) to 0.
+  Entity {id}_told: fact "'For spells, {she}, in the church.'".
+// Their hours (OR-13291): each has a place, and the hours from which and until which they stand there; the rest of the day
+// they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
+// no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four
+// callings, each by the one of its three whose hours it is. It is the one question of theirs besides news and trade, and
+// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it.
 --- hours
-  Initially Set hire({id}) to 6.
-  Rule {id}_comes when {hours} and at({id}, {away}) and able({id}) and not travelsWith({id}, party) and not following({id}, party) { Assert at({id}, {at}). }
-  Rule {id}_goes when not ({hours}) and at({id}, {at}) and able({id}) and not travelsWith({id}, party) and not following({id}, party) { Assert at({id}, {away}). }
+  Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
+  Relation {t}_asked(group).
+  Query {t}_inHours(h: group) means (hour(clock) >= {t}_from(h) and hour(clock) < {t}_until(h)) or hour(clock) + 24 < {t}_until(h).
+  Query {t}_about() means {t}_stands(?h, ?p) and at(?h, ?p).
+  Rule {t}_comes near ?h when {t}_stands(?h, ?p) and at(?h, elsewhere) and {t}_inHours(?h) and able(?h) says "{?h} comes in from the fields." { Assert at(?h, ?p). }
+  Rule {t}_goes near ?h when {t}_stands(?h, ?p) and at(?h, ?p) and not {t}_inHours(?h) and able(?h) and not addressed(?h, party) and not following(?h, party) and not waitsHere(?h, party) says "{?h} goes off to the fields." { Assert at(?h, elsewhere). }
+--- for_hire
+  Initially Assert {t}_stands({id}, {at}). Initially Set {t}_from({id}) to {comes}. Initially Set {t}_until({id}) to {goes}.
+  Initially Assert {t}_tells({id}, {id}_told).
+--- who merchant
+  Topic {t}_merchant_matter with {t}_merchant "Ask {{t}_merchant} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'Whoever wants work comes by my cart first,' says {{t}_merchant}.".
+    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_merchant, actor). }
+  }
+--- who innkeeper
+  Topic {t}_innkeeper_matter with {t}_innkeeper "Ask {{t}_innkeeper} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'I have mended most of them,' says {{t}_innkeeper}.".
+    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_innkeeper, actor). }
+  }
+--- who priest
+  Topic {t}_priest_matter with {t}_priest "Ask {{t}_priest} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'I would sooner you went with somebody,' says {{t}_priest}.".
+    On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_priest, actor). }
+  }
+--- who smith
+  Topic {t}_smith_matter with {t}_smith "Ask {{t}_smith} who would come along" when {t}_about() and not companyFull(actor) {
+    Says "'They have all been in to look at the swords,' says {{t}_smith}.".
+    On discuss { Assert {t}_asked(actor). }
+  }
+--- told
+  Rule {t}_who_told when {t}_asked(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
+  Rule {t}_who_done when {t}_asked(party) { Retract {t}_asked(party). }

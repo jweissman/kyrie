@@ -30,8 +30,6 @@ export interface ArchetypeWords {
   merchant: string; dealer: string;
   // The gate where the trader stands, and the healer's house, as they are seen.
   shop: string; tap: string;
-  // What each of the three says the matter is in the town (TownMatters.plain): the house's, the store's, the shrine's.
-  matters: [string, string, string];
   // The way down said of the town: where it is ({town}), and its sight of awe ({town}).
   named: string; found: string; awe: string;
   // What the town's heart shows of the archetype by day, after what its founding shows (the sea, for the coast).
@@ -62,9 +60,6 @@ export class SettlementArchetypes {
       dealer: 'mends whoever is carried in and hears what is seen in the woods',
       shop: 'A gap in the paling where the road comes in, and a cart drawn up beside it under an awning. Sacks and coils of rope are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'Smoke from a fire in the middle of the floor goes up through the thatch. Bunches of herbs hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
-      matters: ["'Rain on the thatch, and the price of skins,' says {keeper}. 'What comes out of the woods comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil to go up the hill, and sell me what they bring down.'",
-        "'Births and burials,' says {priest}. 'Now and then a sprain from the woods.'"],
       named: 'Under the fallen stones in the old woods above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones under the beeches, in the old woods.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its pillars go down past your light.',
@@ -79,9 +74,6 @@ export class SettlementArchetypes {
       green: 'Past the last house the grey sea comes in over the shingle.',
       shop: 'The road comes in between two whale ribs, and a cart stands beside them under a patched sail. Coils of rope and pots of tar are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'A driftwood fire burns in the middle of the floor. Dried kelp and split fish hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
-      matters: ["'Wind, and the price of fish,' says {keeper}. 'What comes in off the sea comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the boats, and now and then for the headland.'",
-        "'Births and drownings,' says {priest}. 'The sea gives, and the sea takes back.'"],
       named: 'Under the fallen stones on the headland above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the headland, beyond the strand.',
       awe: 'From a ledge you look out over a sea-cave that could hold the whole of {town}. Far down the sea moves in the dark.',
@@ -96,9 +88,6 @@ export class SettlementArchetypes {
       green: 'Past the last staithe the reeds begin, and open water shines among them.',
       shop: 'The causeway comes in over a plank bridge, and a punt lies beside it under a reed awning, heaped with goods. Poles and coils of rope lean on its side. The scales in the bow are kept bright.',
       tap: 'A peat fire burns in the middle of the floor, under the reed thatch. Bundles of bog-myrtle hang from the rafters. Behind a curtain is a cot for whoever is carried in.',
-      matters: ["'Water, and the price of eels,' says {keeper}. 'What comes in off the fen comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the punts, and now and then for the island.'",
-        "'Births and fevers,' says {priest}. 'The fen breathes them in and out.'"],
       named: 'Under the fallen stones on the island in the fen beyond {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the island in the fen.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Black water fills it from wall to wall, still as glass.',
@@ -113,9 +102,6 @@ export class SettlementArchetypes {
       green: 'Above the last roof the fell goes up in grey scree to the sky.',
       shop: 'The road comes in through a gap in a dry-stone wall, and a cart stands in the lee of it under a hide. Coils of rope and sacks are stacked against its wheel. The scales on the tailboard are kept bright.',
       tap: 'A fire of peat and heather burns in the middle of the floor. Fleeces are piled on the benches, and bunches of herbs hang over them. Behind a curtain is a cot for whoever is carried in.',
-      matters: ["'Snow, and the price of wool,' says {keeper}. 'What comes down off the fell comes through here.'",
-        "'Trade is slow,' says {merchant}. 'Folk buy rope and lamp-oil for the high pasture, and now and then for the stones.'",
-        "'Births and falls,' says {priest}. 'The fell takes its tithe in broken legs.'"],
       named: 'Under the fallen stones on the shoulder of the fell above {town} a stair goes down, into {site}.',
       found: 'The way down into {site} is between the fallen stones on the shoulder of the fell.',
       awe: 'From a ledge you look out over a hall that could hold the whole of {town}. Its far wall is the bare rock of the fell.',

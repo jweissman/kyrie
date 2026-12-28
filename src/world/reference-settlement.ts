@@ -6,7 +6,6 @@ import { RegionRecruits } from './region-recruits';
 import { RegionShops } from './region-shops';
 import { Herbals } from './herbals';
 import { Foundings } from './founding';
-import { TownMatters } from './town-matters';
 import { RegionGeography } from './region-geography';
 import { RegionRoads } from './region-roads';
 import { RegionZones } from './region-zones';
@@ -162,7 +161,7 @@ export class ReferenceSettlement {
         sides: [`${t}_shrine`, `${t}_green`] }),
       ModuleSource.asserted(this.provenance, 'restful', `${t}_shrine`),
       ...this.trader(s, f, region), ...this.dealer(s, f, region), ...this.keeper(s, f, region),
-      ...TownMatters.plain(s, this.archetype(region).words.matters), ...Village.lines(region, s),
+      ...Village.lines(region, s),
       // Someone at the fire who would come along: the country's own traveller, at Trader 2's.
       ...RegionRecruits.traveller(s, i, region, `${t}_taproom`),
       SettlementWriter.observe(`${t}_day`, `${t}_green`, { aspect: 'fixture', when: 'not dark()',
