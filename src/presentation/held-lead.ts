@@ -198,6 +198,17 @@ export class HeldLead {
     return !!site && (SiteRest.risked({ campaign }, here, site)
       || (!alone && SiteRest.dreaded({ campaign }, here, site)));
   }
+  // Whether the row to take up an aim waits for a danger where the company stands (somebody here it reckons a fight
+  // with): the company settles what is in front of it first, as it does once they come at it (HeldActs.follow). It is
+  // offered a step away, and is held in the Notes all the while; an aim about this place or whoever is in it is
+  // offered here, and one that whoever is here has just spoken of (raised). Before the grave-robbers, among five ways
+  // of meeting them, a page had asked whether to go out to Magot about a heifer (OR-12935).
+  static fronted(campaign: CampaignView, screen: Screen, pull: Promoted): boolean {
+    const held = Undertakings.held(campaign), all = [...screen.people, ...screen.things];
+    if (pull.weighs || !all.some(x => !!x.reckoning && !x.companion && !x.state)) { return false; }
+    const def = held.find(o => o.id === pull.aim), about = def ? [...Processes.of(campaign, def).about] : [];
+    return !about.some(id => id === screen.place.id || all.some(x => x.id === id));
+  }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.
   private static away(campaign: CampaignView, here: string, id: string): boolean {

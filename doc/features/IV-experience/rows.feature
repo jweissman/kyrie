@@ -1687,6 +1687,22 @@ Feature: Rows, lenses and the frame
       says only which row is chosen | a review the owner passed on, 25 December
       (asks/2026-12-25-twenty-problems.md; DR-433, 2)
     How: one spec over the engine's pages and both clients' keys, on a page holding all three
+  Scenario: The spells to prepare are the caster's own page's, and no row of the place's (OR-12934)
+    Spec: test/small/rows-to-you.test.ts
+    In: the rows of a page
+    Test: are named so on the page's own menu too, and the spells to prepare are the caster's own page's
+    Sources: DR-501
+    Status: closed (28 Dec, gate-1228). The row opened the character's page and did nothing, on 62 pages of the 164 of four
+      first hours; "Prepare another spell" stands first on that page
+
+  Scenario: An aim to take up waits till a danger here is settled (OR-12935)
+    Spec: test/small/led-unchosen.test.ts
+    In: an aim to take up, with a danger here
+    Test: waits till it is settled, or a step away, but not one that is about them
+    Sources: OR-163; DR-501
+    Status: closed (28 Dec, gate-1228). In the grave-robbers' camp, beside five ways of meeting them, the page had asked
+      whether to go out to Magot about a heifer
+
     Status: open (25 Dec): the painted client's key is mended for gold and red (test/small/press-twice); the contract
       across both is not written
     When: M22-beta, Game
