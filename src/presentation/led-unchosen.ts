@@ -64,10 +64,12 @@ export class LedUnchosen {
   }
   // The first way normally stays, even on a return. If it has been shown through a whole run of other
   // choices without leaving, let another lead for a run. Never leave the player without a lead.
-  static hold(campaign: CampaignView, cands: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
+  static hold(campaign: CampaignView, all: Candidate[], s: Pick<Situation, 'aimed'> & { here: string },
     first: (cands: Candidate[]) => string | undefined): Candidate[] {
     const log = campaign.history, by = this.logs.get(log);
-    if (!by) { return cands; }
+    if (!by) { return all; }
+    const left = all.map(c => this.unasked(by, log, c, s) ? { ...c, passed: true as const } : c);
+    const cands = first(left) ? left : all;
     // The page leads with the need where there is one, and so it is no other row that has to stay.
     const need = cands.find(c => !!c.need && !c.held && !c.barred)?.choice;
     const runs = new Map(cands.filter(c => !c.held && !c.passed && this.subject(c, s, !!need))
@@ -86,6 +88,21 @@ export class LedUnchosen {
     }
     return cands;
   }
+  // A talk led for what an aim only held would have asked of somebody, and left with that unasked twice, is passed over
+  // too, the question still in it: "Ask Ziven about the clerk" had stood in the four at every visit to his store for a
+  // hundred presses, gone by each time (OR-12986).
+  private static unasked(by: Map<number, Drawn>, log: readonly CampaignEvent[], c: Candidate,
+    s: Pick<Situation, 'aimed'>): boolean {
+    if (c.kind !== 'talk' || c.need || !c.for || !c.whys.includes('held') || this.aims(c.whys, s)
+      || c.whys.some(w => this.kept.has(w))) { return false; }
+    const key = this.key(c), oldest = Math.max(0, log.length - this.reach);
+    let left = 0;
+    for (let i = log.length - 1; left < this.lets && i >= oldest; i--) {
+      if (CompanyRecall.same(`take_leave(${c.subject})`, log[i]!.action) && by.get(i)?.led.has(key)) { left++; }
+    }
+    return left === this.lets;
+  }
+  private static readonly lets = 2;
   // Whether an aim to take up (its row) has stood in the four here for as many decisions since the company came, and
   // is still not taken up: it gives its place till they go elsewhere, its words still in the Notes. "Take up this aim"
   // had stood ten turns in Finnan's house, and thirteen for another wanderer, while they talked and played at cards.

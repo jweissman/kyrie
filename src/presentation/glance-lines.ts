@@ -169,12 +169,23 @@ export class GlanceLines {
       ...who && shown ? { who } : {}, warns: Keepers.warns.bind(Keepers, campaign),
       contents: this.contents.bind(this, campaign, screen) };
   }
+  private static ours(campaign: CampaignView): Set<string> { return new Set(['party', campaign.playerActor ?? '']); }
+  private static changed(campaign: CampaignView): Set<string> {
+    const ours = this.ours(campaign);
+    return new Set(campaign.world.related('changedBy').filter(r => ours.has(r.args[1]!)).map(r => r.args[0]!));
+  }
+  // The traps the company has itself dealt with, that hurt nobody now. One stands on a way, and is seen from both ends
+  // of it: "The enchanted object is made safe." had been told again with the room that the way it was on goes to, as if
+  // it were in there (OR-12989).
+  static dealt(campaign: CampaignView): Set<string> {
+    const traps = [...CompanySenses.traps(campaign)].filter(([, harms]) => !harms), changed = this.changed(campaign);
+    return new Set(traps.map(([id]) => id).filter(id => changed.has(id)));
+  }
   // What the company itself left changed here (a chest it opened), as it stands now: come back to, the place had been
   // told by its first sentence only, and what was done in it went unsaid (Quittance's QTC-10). By the world's record
   // of who changed what (changedBy), and the line's own subject, never the words.
   private static left(campaign: CampaignView, screen: Screen, defs: Map<string, Observation>): string[] {
-    const ours = new Set(['party', campaign.playerActor ?? '']);
-    const w = campaign.world, changed = new Set(w.related('changedBy').filter(r => ours.has(r.args[1]!)).map(r => r.args[0]!));
+    const w = campaign.world, changed = this.changed(campaign), ours = this.ours(campaign);
     // Not whoever goes with the company: a shepherd's boy untied and following "rubs his wrists" had been news at
     // every place he came to (round 5).
     const along = new Set(['following', 'memberOf'].filter(n => w.relates(n))

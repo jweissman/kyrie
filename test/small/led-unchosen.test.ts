@@ -31,6 +31,24 @@ const town = `
 const four = (t: Tiny) => t.glance.offer!.primary.map(o => o.label);
 const rest = (t: Tiny) => t.glance.offer!.rest.map(o => o.label);
 
+describe('a talk led for a question', () => {
+  // Somebody an aim only held would ask a thing of, at two talks with them gone by (OR-12986).
+  it('is of the four no more once the question has been left unasked twice', async () => {
+    const t = await start(`${town.replace('Goal false.', '').replace('Assert asked(actor).', 'Assert asked(actor). Assert knows(actor, rats).')}
+      Topic weather with mik "Ask Mik about the weather" when true { Says "'Wet,' says Mik.". }
+      Objective salt when not been(party, chapel) toward chapel "See {chapel}.". Goal false.`);
+    await t.follow('salt');
+    await t.perform('go(t__shop_door,t__shop)');
+    const led: string[] = [];
+    for (let n = 0; n < 4; n++) {
+      led.push(four(t).find(l => /Mik/.test(l)) ?? '-');
+      await t.perform('talk_to(t__mik)');
+      await t.perform('take_leave(t__mik)');
+    }
+    expect(led).toEqual(['Talk to Mik', 'Talk to Mik', '-', '-']);
+    expect(rest(t)).toContain('Talk to Mik');
+  });
+});
 describe('a row led and passed over', () => {
   it('gives its place in the four after six commands, and is still drawn among the rest', async () => {
     const t = await start(town);

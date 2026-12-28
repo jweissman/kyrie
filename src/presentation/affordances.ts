@@ -543,13 +543,13 @@ export class Affordances {
     return AimPlaces.straight(journeys.filter(d => !near.has(d.id) && this.within(d.id, r.named, r)
       && !r.idle?.has(d.id) && !r.needs.dark?.has(d.id) && d.toward?.toLowerCase() !== here), r.named).map(d => ({
       choice: `travel:${d.id}`, command: `travel:${d.id}`, kind: 'travel' as const, order: 0, minutes: d.minutes,
-      label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, marks: this.late(screen, d) ? [Marks.dusk] : [],
+      label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, marks: this.late(screen, d),
       whys: ['named' as const], notes: { named: 'your aim' } }));
   }
   // Whether a journey would come there after dark. Of one whose legs are the map's to lay (Itineraries.framed), nothing
   // is said: its row opens the map, which takes no time and says there when the company would come.
-  private static late(screen: Screen, d: { legs: readonly unknown[]; minutes: number }): boolean {
-    return d.legs.length > 0 && Marks.journey(screen.elapsed, d.minutes);
+  private static late(screen: Screen, d: { legs: readonly unknown[]; minutes: number }): Mark[] {
+    return d.legs.length > 0 ? Marks.late(screen.elapsed, d.minutes) : [];
   }
   // What the company does by itself: light a light in the dark, tend whoever is hurt, eat when hungry, camp at night
   // in the open or weary, rest when hurt, search for a sign or where the aim is, and the place's own acts.

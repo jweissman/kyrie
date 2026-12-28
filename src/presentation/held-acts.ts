@@ -27,7 +27,7 @@ export class HeldActs {
     const bound = host.bound && { choice: `travel:${host.bound.id}`, command: `travel:${host.bound.id}`,
       label: `Go on to ${host.bound.name}`, why: 'bound' as const, facets: ['here' as const, 'aimed' as const],
       tier: 1 as const, aspects: ['undertaking' as const], note: 'where you set out for',
-      marks: Marks.journey(host.elapsed ?? 0, host.bound.minutes) ? [Marks.dusk] : [] };
+      marks: Marks.late(host.elapsed ?? 0, host.bound.minutes) };
     return { bound };
   }
   // The aim to follow is one more act beside the world's, never in place of one (the terminal leads with them).

@@ -16,7 +16,7 @@ export class WalkRows {
     const notes = { named: 'your aim', held, toward: 'toward your aim', help: 'someone who would go with you' };
     return (screen.around ?? []).map(d => ({ choice: `travel:${d.id}`, command: `travel:${d.id}`,
       label: this.label(d), kind: 'travel' as const, order: 0,
-      marks: d.minutes > 10 && Marks.journey(screen.elapsed, d.minutes) ? [Marks.dusk] : [],
+      marks: d.minutes > 10 ? Marks.late(screen.elapsed, d.minutes) : [],
       minutes: d.minutes, visited: visited.has(d.id), pointed: r.pointed.has(d.id),
       whys: [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
         ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []],

@@ -31,6 +31,8 @@ describe('what a company knows, come back to', () => {
     await t.perform('change_thing(t__gate_snare_cut)');
     expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('The tripwire is made safe.');
     await t.perform('go(t__gate,t__shed)');
+    // Nor told with the first room beyond, as if it had been done in there (OR-12989).
+    expect([...t.leaf.situation, ...t.leaf.presence].join(' ')).not.toContain('tripwire');
     expect(t.glance.life?.text).toMatch(/^The wolves are here, each /);
     await t.perform('go(t__gate,t__yard)');
     expect(t.glance.changed).toEqual([]);

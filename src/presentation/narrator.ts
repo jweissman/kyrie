@@ -215,9 +215,11 @@ export class Narrator {
     // place or with what is here before them: the Lull's chair was told ravelled before the Watching that ravelled it
     // (its friction 11, LUL-08).
     const altered = told?.moved ? screen.observed.filter(o => this.altered(this.def(defs, o.id), delta)) : [];
+    const dealt = told?.moved ? GlanceLines.dealt(campaign) : undefined;
     const kept = this.unsaid(screen.observed.filter(o => this.tells(this.def(defs, o.id), { shelter, known,
       arrived: under, turned, here: screen.place.id, seen: seenBefore.has(o.id) })
-      && !(seenBefore.has(o.id) && ShutWays.once(o.id, this.def(defs, o.id))) && !altered.includes(o)), opening);
+      && !(seenBefore.has(o.id) && ShutWays.once(o.id, this.def(defs, o.id))) && !altered.includes(o)
+      && !dealt?.has(this.def(defs, o.id)?.about ?? '')), opening);
     const exchange = told && this.exchange(campaign, told, screen.place.id);
     // What the last command did to the place (a trap sprung, a wonder gone quiet) is told as what happened, not again
     // in the place's telling under it. What looking closely, prodding or listening found is the answer to it, and told
