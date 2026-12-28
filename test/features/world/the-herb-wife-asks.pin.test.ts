@@ -57,7 +57,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     const dealer = name('innkeeper'), priest = name('priest');
     // A talk, plain or led with a question by its short title ("Finnan: what is out in the country round", OR-802).
     // Or led with the question a life's aim leads to (come over the hills, the work is asked after: OR-1075).
-    const talk = (who: string) => `^(Talk to ${who}( —|$)|${who}: |Ask ${who} about the old woods$)`;
+    const talk = (who: string) => `^(Talk to ${who}( —|$)|${who}: |Ask ${who} (about the old woods$|how things are))`;
     await to('green'); await to('taproom');
     // Greeted, the herb-wife asks; nothing was pressed to be asked.
     expect(rows(s).some(x => /asks what brings you/.test(x.label))).toBe(false);
