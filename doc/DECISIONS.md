@@ -3168,9 +3168,9 @@ why, after a save. The builder's calls, each of which can be taken back:
 - **A handing has a name of its own**: the act or rule that did it, and its number. It is that name which is heard of
   (`heardOf`, as a rumour is), so that the ways word already goes (`passesTo`, `overhears`) carry it with no new rule, and
   somebody who saw the first hand knows nothing of the second.
-- **What it was for is the story's to say** (`handedFor`), in a fact another's person can repeat. Nothing guesses at it.
-- **What somebody says of a thing is what they last heard** (`saidToHave`), and may be out of date.
-- **The company is not said to have heard**: what it is told, it knows.
+- **The reason is the story's to say** (`handedFor`), in a fact another's person can repeat. Nothing guesses at it.
+- **People speak of a thing by the last hand they heard of** (`saidToHave`), and may be out of date.
+- **Nothing is written of the company's hearing it**: the player has read it.
 
 Trade-off: a thing given on a busy green writes one fact for each who was by, fifteen of them in Porthalen. And a thing
 given out of a talk, which nobody was said to keep, still leaves no record (OR-13176).
