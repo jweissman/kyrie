@@ -1,4 +1,6 @@
+import { DeclaredReads } from 'kyr-lang';
 import type { PlaySession } from '../../src/session/play-session';
+import { QuantityCaution } from './caution';
 import { QuantityStaging, type Stager } from './staging';
 
 // A hand taken on in the town, where the company's next fight is one it refuses (OR-10543; the lead, 28 December). s9's
@@ -20,6 +22,7 @@ export class QuantityHands {
   // With the Company's old hand or without her (QuantityStaging.enlists): a life read against the same without her is
   // to differ by her alone.
   static async take(s: PlaySession, d: Stager): Promise<void> {
+    await this.stood(s, d);
     if (!this.refused.has(s) || !this.waiting(s).length) { return; }
     await d.walk(s, this.house);
     for (const hand of this.waiting(s)) {
@@ -27,6 +30,21 @@ export class QuantityHands {
         const id = d.ids(s).find(x => x.startsWith(row));
         if (id && await d.act(s, id) && id.startsWith('recruit(')) { return; }
       }
+    }
+  }
+  // The Company's own hand, who goes down for nothing with a company that asks after the one of theirs who is not up
+  // (data/generation/town/notice.kyrt's {t}_stands and {t}_take_hand): asked for by one that a band has sent back,
+  // where it still would not fight them. It is the second outing that the town sets, and the reader had never asked
+  // for it (OR-13005): tazegoze's thief, monk and mage, the first level emptied but for whoever holds the way down,
+  // went back twice to the same shut way, the page naming the one who lay past it and the Company's hand at the fire.
+  private static async stood(s: PlaySession, d: Stager): Promise<void> {
+    const by = ['sentBack', 'sentHome'].flatMap(r => DeclaredReads.optional(s.campaign.world, r))
+      .filter(r => r.args[0] === 'party');
+    if (!by.some(r => QuantityCaution.mortal(s, r.args[1]!))) { return; }
+    await d.walk(s, this.house);
+    for (const row of ['region__s1_stands', 'region__s1_take_hand']) {
+      const id = d.ids(s).find(x => x.startsWith(row));
+      if (id) { await d.act(s, id); }
     }
   }
   // Who is for hire at the house at a price the purse holds, the cheapest first: not the Company's old hand, who is
