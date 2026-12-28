@@ -105,6 +105,14 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(Said.css).toContain('.zx.phone .zx-row:has(.zx-price.parts) { grid-template-columns: 1ch minmax(0, 1fr); }');
     expect(Said.css).toContain('.zx.phone .zx-price.parts { grid-column: 2; white-space: normal;');
   });
+  // "Go down the stair between two of the fallen stones…": its two lines had run into each other (OR-12892).
+  it('stands under a name with room between its lines, one of a line where it always stood', () => {
+    const rule = /\.zx-title \{([^}]*)\}/.exec(Said.css)![1]!;
+    const line = Number(/line-height: ([\d.]+);/.exec(rule)?.[1]);
+    const [, above, below] = /margin: (-?[\d.]+)em 0 ([\d.]+)em;/.exec(rule)!;
+    expect(line).toBeGreaterThanOrEqual(1.25);
+    expect(line + Number(above) + Number(below)).toBe(2);
+  });
   // "Read Senn’s notice" had been drawn "Senn˜s": the 8×8 face has its curled quotes as accents (OR-12276).
   it('is said, as its row\'s own words are, in the quotes the machine\'s face has', () => {
     const c = { id: 't', label: 'Read Senn’s notice', command: 't', note: '' } as Choice;
