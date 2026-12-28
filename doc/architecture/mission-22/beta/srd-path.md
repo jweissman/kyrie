@@ -21,8 +21,8 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 Run `bun scripts/census/srd-content.ts` for the room and item samples and
 `bun scripts/census/content-flow.ts` for the whole local catalog. The latter counts 521 things,
-655 spell entries and 137 base creature kinds. Of those, at least 483 things and 299 spells pass its
-usefulness checks. Three or more files name at least 233 integrated things, 11 integrated spells and
+655 spell entries and 137 base creature kinds. Of those, 486 things and 299 spells pass its
+usefulness checks. Three or more files name 234 integrated things, 11 integrated spells and
 52 integrated creature kinds. A mention in several files remains a proxy for integration.
 
 * Of 4,493 resident groups in 160 seeded dungeon plans, 4,372 name a species. The planned
