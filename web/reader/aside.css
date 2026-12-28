@@ -86,6 +86,9 @@
 .aside-other .aside-name { font: var(--t-choice); overflow-wrap: anywhere; }
 .aside-other .aside-named > * { display: block; }
 .aside-other .aside-how { max-width: 150px; text-align: right; }
+/* Of one who is down, why and what brings them round: two sentences, which had stood in twelve lines of two words
+   beside their name (impatient-presser-v3-9, P155; OR-13045). */
+.aside.aside .aside-other .aside-how.whole { grid-column: 1 / -1; max-width: none; margin-top: 6px; text-align: left; }
 
 /* The hex they are in: the world map near, the width of the column and past its margins to the aside's own edges, its
    own edges gone into the dark; what is on it named small. No drag or wheel is its: a finger on it scrolls the aside. */

@@ -174,6 +174,8 @@ describe('the party\'s aside', () => {
     expect(html).toMatch(new RegExp(`role="img" aria-label="2 of ${ilse.maxHp} hit points"`));
     expect(html.match(/class="aside-ring"/g)).toHaveLength(2);
     for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
+    // Of one down it is a passage under their row, and not a column beside it (OR-13045).
+    expect(html.match(/class="aside-how[^"]*"/g)).toEqual(['class="aside-how"', 'class="aside-how whole"']);
   });
   // Someone led out of a deep, who goes with the company and is not one of it, stood nowhere in it (OR-11201).
   it('has whoever follows the company after it, by name and how they go, with no ring and no page to open', () => {
