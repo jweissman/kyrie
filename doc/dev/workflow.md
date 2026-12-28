@@ -183,8 +183,8 @@ takes any of the lanes above by name, several at once, or a reading that no nigh
 `watched`, every press the specs make held to the telling's contract and the breaches summed
 ([watched.ts](../../scripts/watched.ts)), and `loops`, the five colours over a week
 ([five-loops.ts](../../scripts/five-loops.ts)). `specs` runs the spec files named, together in one job, in place of a
-heavy slot on somebody's machine: `-f run=specs -f specs="test/gold-thread.test.ts test/gold-rounds-b.test.ts"`. Some twenty runners serve every branch at once, so ask for one lane,
-once for a batch, and never as a condition of landing.
+heavy slot on somebody's machine: `-f run=specs -f specs="test/gold-thread.test.ts test/gold-rounds-b.test.ts"`. Some twenty
+runners serve every branch at once, so ask for one lane, once for a batch, and never as a condition of landing.
 
 ### The funnel
 
