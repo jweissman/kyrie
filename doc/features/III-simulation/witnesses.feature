@@ -74,3 +74,12 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       OR-12682)
     Status: open (28 Dec)
     When: M22-gamma, Game
+
+  @OR-13177 @P3 @defect
+  Scenario: Ifan at Gatesend knows that Mardle's book is gone when somebody has told him
+    Wanted: The smugglers' two answers to it (iscoed-gate's ifan_unpaid and prowling_early) ask who keeps the book, a hex
+      from the counter it was taken from, and nobody has brought them word. Acceptance: each asks what Ifan has heard
+      (saidToHave), and somebody who was in {town} comes to {hamlet} with it, or the company says it to him; until then
+      he counts on his man at the customs-house | book-handed-1229, 28 December, on the coordinator's reading of DR-506
+    Status: open (28 Dec)
+    When: M22-beta, World
