@@ -109,8 +109,12 @@ export class ThreeClients {
   // place on the page), and each row that does something by its command, in their order (OR-8080: a heading one
   // client leaves out is a difference).
   private static headed(place: NonNullable<NonNullable<Frame['question']>['place']>): string[] {
-    const paged = new Set(PlaceQuestion.paged(place).map(r => r.command));
-    return place.rows.flatMap((r, i) => [...(place.groups ?? []).filter(g => g.at === i).map(g => `## ${g.label}`),
+    const paged = new Set(PlaceQuestion.paged(place).map(r => r.command)), groups = place.groups ?? [];
+    // A kind whose every row opens a view of the page's own (Yourself's, a page by itself since OR-13284) is the page's
+    // alone, its heading with it (PlaceQuestion.headings).
+    const listed = groups.filter((g, i) => place.rows.slice(g.at, groups[i + 1]?.at)
+      .some(r => !r.command?.startsWith('view:') && r.id !== place.back?.id));
+    return place.rows.flatMap((r, i) => [...listed.filter(g => g.at === i).map(g => `## ${g.label}`),
       ...r.command && paged.has(r.command) ? [r.command] : []]);
   }
   // A client's rows with its headings before the rows they stand over.
