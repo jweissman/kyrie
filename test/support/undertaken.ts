@@ -100,6 +100,15 @@ export class Undertaken {
     return this.kind === 'favour' ? !this.ends.length || this.ends.some(e => c.world.test(e))
       : !Undertakings.held(c).some(o => this.own(o.id));
   }
+  // Whether its own aim is met and the page has gone on to the next part of it, which is an undertaking of its own from
+  // then (Held takes it up in its turn): "Find the way through the first level", come to the first level's far side, had
+  // been written left there for the bottom still to find, and the bottom then held to again (OR-12931). Never where the
+  // page follows another: the next part, dropped so, is a thread lost, and is read as one.
+  wentOn(g: Glanced): boolean {
+    const now = g.screen.aims?.find(a => a.followed)?.id;
+    return this.kind === 'aim' && now !== this.id && this.own(now)
+      && !Undertakings.held(g.campaign).some(o => o.id === this.id);
+  }
   serves(a: Promoted, followed: string | undefined): boolean {
     if (this.kind === 'favour') { return !!a.command?.includes(`${this.id}__`); }
     return a.aim ? this.own(a.aim) : !!a.continues && this.own(followed);
