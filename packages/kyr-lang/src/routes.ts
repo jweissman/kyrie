@@ -12,7 +12,9 @@ export interface RouteSpec { id: string; actors: string[]; priority: number; whe
 // condition holds (the maturity track's step 5; the requests' R41, R89). Written as a pursuit for each leg by hand
 // in Sallowfield's clock (the riders, four) and Quittance's wake (Fettiplace, two), each repeating the clock's window
 // and the condition; a Route is lowered into exactly those pursuits, so the runtime has no scheduler of its own: each
-// leg is a Pursuit `{route}_{leg}`, sought from its watch until the next leg's, the last for good.
+// leg is a Pursuit `{route}_{leg}`, sought from its watch until the next leg's, the last for good. A leg from watch 0
+// asks nothing of the clock: it is from the first, before the first morning a module brought in late counts from too
+// (ClockShift: Harrowgill's Tamsen had kept indoors on the night a company came, OR-13255).
 //   Route riders for riders priority 5 when not riders_gone(party) {
 //     scar "riding the Scar road" at lookout from watch 12.
 //     ford "riding down to the ford" at ford_stones from watch 80. }
@@ -73,12 +75,13 @@ export class Routes {
     (module.pursuits ??= []).push(...pursuits);
     SemanticLowering.route(module, r, pursuits);
   }
-  // A leg as the pursuit an author had written for it: its window on the clock first, then the route's condition,
-  // joined as the parser joins "a and b and c" (to the right), so that the two are one and the same.
+  // A leg as the pursuit an author had written for it: its window on the clock first (none from the first), then the
+  // route's condition, joined as the parser joins "a and b and c" (to the right), so that the two are one and the same.
   private static pursuit(r: RouteSpec, actor: string, leg: LegSpec, next: LegSpec | undefined): Pursuit {
-    const window = [Routes.watch('>=', leg.from), ...next ? [Routes.watch('<', next.from)] : []];
+    const window = [...leg.from ? [Routes.watch('>=', leg.from)] : [], ...next ? [Routes.watch('<', next.from)] : []];
     const parts = [...window, ...r.when ? [r.when] : []];
-    const when = parts.reduceRight((right, left) => ({ kind: 'and', left, right }));
+    const when = parts.length ? parts.reduceRight((right, left) => ({ kind: 'and', left, right }))
+      : { kind: 'boolean' as const, value: true };
     return { id: `${r.id}_${leg.id}${r.actors.length > 1 ? `_${actor}` : ''}`, actor,
       ...leg.label === undefined ? {} : { label: leg.label }, priority: r.priority, when,
       target: Routes.at(actor, leg.place) };
