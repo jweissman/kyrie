@@ -32,7 +32,8 @@ export class KeptFacts {
   private put(c: Call): number {
     const key = JSON.stringify([c.name, ...c.args]), had = this.places.get(key);
     if (had !== undefined) { return had; }
-    this.facts.push(this.word(c.name), c.args.length, ...c.args.map(a => this.word(a)));
+    this.facts.push(this.word(c.name), c.args.length);
+    for (const a of c.args) { this.facts.push(this.word(a)); }
     this.places.set(key, this.places.size);
     return this.places.size - 1;
   }
