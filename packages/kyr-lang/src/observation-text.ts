@@ -139,11 +139,14 @@ export class ObservationText {
     return EntityIndex.of(world.module.entities).byId.get(id);
   }
   // An entity's name, which may itself name others, or what the rule speaking of it bound ("{?g} stands its ground").
+  // Someone's is short of who they are, whether that is always so or only for now (Role "a boy of ten with a hare in a
+  // snare" when …: "The boy, a boy of ten with a hare in a snare goes off", OR-12951); a name they are known as is one
+  // name, its commas joined (PersonParser.PersonKnown).
   static label(world: World, id: string, binding: Record<string, string> = {}): string {
     const entity = this.entity(world, id);
     if (!entity) { return id; }
-    const name = this.knownAs(world, entity)
-      ?? (entity.type === 'group' ? entity.name.split(', ')[0]! : this.known(world, entity));
+    const known = this.knownAs(world, entity);
+    const name = entity.type === 'group' ? (known ?? entity.name).split(', ')[0]! : known ?? this.known(world, entity);
     return this.named(world, name, binding);
   }
   // A name's own references read: whom it names, their pronouns and what they are.

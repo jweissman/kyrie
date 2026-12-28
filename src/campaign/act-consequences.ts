@@ -11,13 +11,14 @@ import { ToldWitness, type Witness } from '../record/told-witness';
 
 // What of the act is read beside its writes: its events; the act (id); the things its own words, as they were said,
 // name (said), and the relations it wrote where it said words of its own (wrote: a topic's "Sib stays at the tally
-// room" retracting travelsWith).
+// room" retracting travelsWith; writes: each of them whole).
 // regarded: whose regard for the company its own changes wrote (RegardConsequences), its words said or not.
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
 // a second comparison of the two worlds (OR-9912).
 // goals: the installed modules' goals, which an aim may be met by; on: whom and what it was done to (AimsConcluded).
 export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: readonly string[];
-  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta; goals?: Concluding['goals']; on?: Concluding['on'] }
+  wrote?: readonly string[]; writes?: Operator['success']; regarded?: readonly string[]; delta?: WorldDelta;
+  goals?: Concluding['goals']; on?: Concluding['on'] }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
 // What an act did to the company, read from its delta and its events: the consequences its record keeps
@@ -36,7 +37,7 @@ export class ActConsequences {
       ...this.behind(company, before, after).map(c => said.has(c.who) ? this.covered(c, words) : c),
       ...Agreed.of(changes, company, after), ...LedOut.of(company, before, after), ...PutBy.of(changes, members, after),
       ...(combat.length ? [] : GoneOff.of(delta, company, before, after)).map(c => act.wrote?.includes('at')
-        ? this.covered(c, words) : c),
+        || (act.writes && GoneOff.sent(after.module, act.writes, c)) ? this.covered(c, words) : c),
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
@@ -70,7 +71,7 @@ export class ActConsequences {
       on: Object.values(action.bindings ?? {}),
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
-        wrote: written.map(c => c.call.name) } : {} });
+        wrote: written.map(c => c.call.name), writes: written } : {} });
     // Only the thing operated by this command. Consequent state changes elsewhere can be hidden.
     const { thing, origin, result } = action.bindings ?? {};
     if (success && action.schema === 'change_thing' && thing && origin && result && origin !== result
