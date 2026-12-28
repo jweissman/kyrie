@@ -211,6 +211,8 @@ import kept from '../ratchets.json';
 // shared), thirteen shared rules more, each asked once as the world begins and never woken over the walk, and eight
 // acts more, asked fifteen times between them and settled unmet, as no one there can cast them: rules 3,498 -> 3,511,
 // groundings 2,351 -> 2,366, giving nothing 1,874 -> 1,889. Rule by rule and act by act nothing else moved.
+// batch-1227h: fifteen pastimes left half done are as they were first seen, a rule each solved once (OR-12905), and the
+// rule of the first place stood in, woken by every move and never held again, is asked once: rules 3,498 -> 3,477.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

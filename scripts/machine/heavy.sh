@@ -15,6 +15,7 @@ if [ -n "${KYRIE_HEAVY_HELD:-}" ]; then exec "$@"; fi
 if [ ! -d "$locks" ] || ! command -v systemd-run > /dev/null || ! command -v flock > /dev/null; then exec "$@"; fi
 # The gate's turn is a lock held while it waits, let go with its slot taken or its process ended.
 first=$locks/heavy.first.lock
+[ "${KYRIE_HEAVY_FIRST:-0}" = 0 ] && KYRIE_HEAVY_FIRST=
 if [ -n "${KYRIE_HEAVY_FIRST:-}" ]; then exec 9>"$first"; flock 9; fi
 while :; do
   if [ -z "${KYRIE_HEAVY_FIRST:-}" ] && ! flock -n "$first" true; then sleep 5; continue; fi

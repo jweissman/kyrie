@@ -52,7 +52,7 @@ export interface Turn { n: number; at: string; four: string[]; aimed?: string[];
   fresh: boolean; engaged?: boolean; shown?: string[]; foes?: string[];
   coin: number; rations: number; items: number; below: boolean; fight: boolean }
 export interface Trip { from: number; to: number; rooms: string[]; foes: string[]; finds: string[]; shown?: string[];
-  same?: number }
+  same?: number; cut?: boolean }
 export interface Walked { walk: string; player: Player; turns: Turn[]; trips: Trip[] }
 export type Ratchet = 'unchosen' | 'longest' | 'told' | 'empty' | 'same';
 export interface Offender { walk: string; label: string; run: number }
@@ -234,10 +234,11 @@ export class RepetitionCensus {
       }
       items = t.items;
     }
-    if (cur) { out.push(cur); }
+    // One the walk's end cut short is not judged: it had come no further than the rooms every trip goes in by.
+    if (cur) { out.push({ ...cur, cut: true }); }
     for (const [i, trip] of out.entries()) {
       const last = out[i - 1];
-      if (!last) { continue; }
+      if (!last || trip.cut) { continue; }
       const mine = this.had(trip), theirs = new Set(this.had(last));
       trip.same = mine.length ? mine.filter(x => theirs.has(x)).length / mine.length : 1;
     }

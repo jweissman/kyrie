@@ -2969,6 +2969,20 @@ Check the new spells across repeated encounters with the same magic, the world c
 
 Source: asks/2026-12-27-review-arcane.md. Capability: I-play/spellcasting.feature.
 
+### DR-499 · A turn's time is judged beside a reckoning of the machine that ran it, and a notice read makes one aim · 2026-12-27 · active
+
+Two calls of the lead's own, under the owner's "in general don't defer to me; use your best judgment" (DR-359):
+
+- **The night's turns are judged as a share of a fixed reckoning** done on the same machine at the same time (OR-12855),
+  as the start of a life has been. The runners differ by half again, and a band wide enough to pass on the slowest hid a
+  turn that had grown by a third on the rest. The milliseconds are still read and kept; none of them gates by itself, and
+  beta's targets (DR-286) are still in milliseconds.
+- **A notice read makes one aim, not one for each job on it and not none** (OR-12910, amending HP-01): whom to ask, and
+  where, for the first of its jobs that can be done, till a first job is taken. Every other job stays a lead in the Notes.
+  With none, a company that had just read of three jobs stood on the green with nothing led to.
+
+Source: the lead, under DR-359. Adds to: DR-286, DR-415. Capability: II-world/undertakings.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

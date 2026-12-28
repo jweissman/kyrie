@@ -16,7 +16,8 @@ const first = [turn(0, 'mouth', { told: ['Stones stand in the dark.'], shown: ['
 // Down again by the same two rooms, told as the dice and the wording fall, and with whatever news the world has.
 const again = (o: { told: string[]; news?: string[] }) => RepetitionCensus.trips([...first,
   turn(4, 'mouth', { told: [o.told[0]!], shown: ['seen:mouth_scene', 'band:bats', ...o.news ?? []] }),
-  turn(5, 'passage', { told: [o.told[1]!], shown: ['seen:passage_scene'] })])[1]!.same!;
+  turn(5, 'passage', { told: [o.told[1]!], shown: ['seen:passage_scene'] }),
+  turn(6, 'green', { below: false })])[1]!.same!;
 describe('a trip below', () => {
   it('that repeats the last is the same, told in other words', () => {
     expect(again({ told: ['Standing stones make a court in the dark.', 'Slabs roof the way, low.'] }))
@@ -25,6 +26,14 @@ describe('a trip below', () => {
   it('where the world had news is not the same, in the same rooms', () => {
     expect(again({ told: ['Stones stand in the dark.', 'A passage of slabs.'],
       news: ['seen:newcomers_sign', 'band:gnolls'] })).toBeLessThan(0.75);
+  });
+});
+
+describe('a trip the walk ends in', () => {
+  it('is not judged by the rooms it had come to', () => {
+    const cut = RepetitionCensus.trips([...first, turn(4, 'mouth', { shown: ['seen:mouth_scene', 'band:bats'] })]);
+    expect(cut).toHaveLength(2);
+    expect(cut[1]!.same).toBeUndefined();
   });
 });
 

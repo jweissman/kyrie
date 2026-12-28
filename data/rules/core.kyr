@@ -154,8 +154,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // did: inhabitants.kyr's temper_let_go).
   Relation enteredFrom(group, place) exclusive private. Relation wentBack(group, place) exclusive private.
   // Where it stood as the world began, it has stood since the first watch; anywhere else, since it came.
-  // Whether the company has stood anywhere yet, asked before where it stands: once it has, no move wakes it again.
-  Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) { Assert stoodAt(?c, ?p). }
+  // Asked once: it had been woken by every move after, and never held again.
+  Rule stood_first when company(?c) and not stoodAt(?c, ?q) and at(?c, ?p) once { Assert stoodAt(?c, ?p). }
   Rule came_here when company(?c) and at(?c, ?p) and stoodAt(?c, ?q) and distinct(?p, ?q) {
     If enteredFrom(?c, ?p), Assert wentBack(?c, ?q). If not enteredFrom(?c, ?p), Retract wentBack(?c, ?q).
     Assert enteredFrom(?c, ?q). Assert stoodAt(?c, ?p). Set arrivedAt(?c) to watch(clock).
