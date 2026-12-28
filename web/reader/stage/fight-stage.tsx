@@ -183,21 +183,21 @@ export class FightStage {
     // Several of one kind once, in the plural ("The rats are down."), as the telling has them (AlikeLines).
     const fell = Counted.together(down).map(({ item: { name }, count }) => count > 1 ? Counted.plural(name) : name);
     const draw = Act.draw(app);
-    return (
-      <div className="fight-told" id="page" data-region="fight-told">
-        <div className="fight-told-col">
-          {fell.length > 0 && <p className="told-end">{Typography.curl(Words.upper(
-            `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
-          {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
-          <FightStage.Aftermath app={app} />
-          {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
-          <p className="fight-told-foot">
-            {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
-            <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />
-          </p>
-        </div>
-      </div>
-    );
+    // The one frame's page (OR-2540, DR-510): the telling its narrative, the way on and the blows' quiet word its
+    // menu, in the column the sheet places.
+    return <PageFrame.View kind="fight-told" className="fight-told" attrs={{ 'data-region': 'fight-told' }}
+      column="fight-told-col"
+      narrative={<>
+        {fell.length > 0 && <p className="told-end">{Typography.curl(Words.upper(
+          `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
+        {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
+        <FightStage.Aftermath app={app} />
+        {log && <FightLog.Memo exchanges={combat.exchanges} began={app.state.frame!.opening} />}
+      </>}
+      menu={<p className="fight-told-foot">
+        {onward && <ChoiceRow.Act choice={onward} draw={draw} label={Typography.curl(onward.label)} />}
+        <FightStage.LogMark log={log} show={show} words={log ? 'Put it away' : 'The fight, blow by blow'} />
+      </p>} />;
   }
   // What the fight cost the company, each by how they stood as it began, and what is still to do (the product-design
   // review's PD-13: an end that told what was won, never what it cost or what remained).
