@@ -29,14 +29,17 @@
     On discuss { Assert knows(actor, {id}). }
   }
 // `back` the company back from a country seen through, told what the road brought down of it ({!says}), by which way
-// it went ({key}, {!when}: not the other ways' words) before it says its own part; where its notice {notice} hangs at
-// {place}, the notice comes down. `home` that telling as an aim ({!aim}), in the town a life begins in: one of a country,
-// by whichever way it went ({!untold}: none of its tellings told yet), to whoever hears it {who}.
+// it went ({key}, {!when}: not the other ways' words) before it says its own part, and whoever hears it keeps the
+// company a bed that night for the tale (onTheHouse, OR-234); where its notice {notice} hangs at {place}, it comes
+// down. `home` that telling as an aim ({!aim}), in the town a life begins in: one of a country, by whichever way it
+// went ({!untold}: none of its tellings told yet), to whoever hears it {who}.
 --- back
   Topic {topic} with {who} {!title} when stale({id}){!when} once only {
     Says {!says}.
+--- back unless notice
+    On discuss { Assert onTheHouse({who}, actor). }
 --- back if notice
-    On discuss { Retract intact({notice}). Retract at({notice}, {place}). }
+    On discuss { Assert onTheHouse({who}, actor). Retract intact({notice}). Retract at({notice}, {place}). }
 --- back
   }
 --- home

@@ -450,7 +450,8 @@ unchanged: would a player willingly make a fifth expedition?
   be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
   have somebody along, or a tool, that makes it likelier (OR-13212).
 - **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
-  own town is the next thing the page leads to; every town had such a talk but the one a life begins in (OR-13244).
+  own town is the next thing the page leads to, and there is a bed for you there that night, with nothing to pay. Every
+  town had such a talk but the one a life begins in, and none kept anything of it (OR-13244).
 
 ## Next to land
 

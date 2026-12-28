@@ -72,7 +72,7 @@ describe('a story told of at home', () => {
       .map(a => RegionIds.tellingOf(a))).toEqual(['pquarn', undefined, undefined]);
   });
   it('is followed once the story has nothing more to do, and what was set aside for it after that', async () => {
-    const t = await Tiny.start(world(said({ innkeeper: '', merchant: 'Hild' })), { horizon: [] }), c = t.campaign;
+    const t = await Tiny.start(world(said({ innkeeper: '', merchant: 'Hild' })), { horizon: ['services'] }), c = t.campaign;
     const followed = () => Undertakings.followed(c)?.id;
     const whose = spyOn(RegionIds, 'tellingOf').mockImplementation(a => a.includes('_beyond_back_') ? 'pquarn' : undefined);
     Pursuit.follow(c, 'pquarn__errand'); Pursuit.follow(c, 'pquarn__bear'); t.look();
@@ -85,6 +85,9 @@ describe('a story told of at home', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the green']);
     await t.play('To the green', 'To the town gate', 'Talk to Hild', 'Tell Hild you have been to the Quarn Edge');
     expect(c.history.at(-1)?.response).toContain("'And it was a bear,' Hild says.");
+    // Told, it is worth a bed that night, of whoever hears it: the world has heard, and keeps something of it (OR-234).
+    expect(c.history.at(-1)?.response).toContain("'There is a bed for you here tonight,' Hild says, 'and nothing to pay.'");
+    expect(c.world.related('onTheHouse').map(f => f.args)).toEqual([['pquarn__home_merchant', 'party']]);
     expect(followed()).toBe('pquarn__errand');
     whose.mockRestore();
   }, 30000);
