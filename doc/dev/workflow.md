@@ -262,7 +262,9 @@ fall and a `max` may only rise. Census specs in `test/small` read the ledger and
 
 - the slice's P0/P1 count;
 - the start and the first act;
-- the median and p95 turn, still turn, decision and journey leg;
+- the median and p95 turn, still turn, decision and journey leg, each over a fixed reckoning run between the turns
+  ([reckoned-beside.ts](../../scripts/quality/reckoned-beside.ts)), so that the runner is not what is judged. Their
+  milliseconds are reported beside what they are owed, met or unmet, and hold nothing;
 - the heap a turn keeps;
 - the words read and the screens' crowding;
 - the continuity census's breaches and the told contract's breaches;

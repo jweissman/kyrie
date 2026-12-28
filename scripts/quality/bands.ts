@@ -21,16 +21,35 @@ export class QualityBands {
   // (29 November: 482-738 ms to the frame, 826-1138 to the act), so the start's.
   // The start over a fixed reckoning (startSteady): three runs of one commit read 218, 221 and 250 (28 December, runs
   // 51180728527, 51180734441 and 51180721631), the highest on the fastest runner; so its median, and 15% over it.
+  // A turn, a still one, a decision and a leg over the reckoning read beside each (OR-12855; ReckonedBeside), by six
+  // walks of one tree here and three more crowded on two cores, 27 December, in which the milliseconds of the same
+  // turn ran from 146 to 329: turn 4.5 to 5.4, still 4.3 to 4.9, its p95 9.8 to 12.1, the decision 0.8 to 1.2, its p95
+  // 2.0 to 3.9, the leg 0.7 to 1.3, its p95 4.6 to 7.1. So a quarter for the first three, and what the rest spread:
+  // none more than its milliseconds had, a half or twice, which were the runner's too.
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
     legDerived: 2, headless: 2, move: 2, commitment: 2, start: 1.75, atOnce: 1.75, ahead: 1.75, aheadFirst: 1.75,
     leg: 2, still95: 2, decision95: 2, leg95: 2, page: 2, page95: 2, begun: 1.1, plateau: 1.1, compile: 1.75, bind: 2,
-    country: 1.75, compose: 1.75, startSteady: 1.15 };
+    country: 1.75, compose: 1.75, startSteady: 1.15, turnSteady: 1.25, stillSteady: 1.25, still95Steady: 1.25,
+    decisionSteady: 1.4, decision95Steady: 2, legSteady: 1.75, leg95Steady: 1.6 };
   static readonly slackOf = 1.5;
+  // The walk's times held over the reckoning read beside each turn, by the milliseconds they are read from, which are
+  // reported (reported, below).
+  static readonly steady = { turn: 'turnSteady', still: 'stillSteady', still95: 'still95Steady',
+    decision: 'decisionSteady', decision95: 'decision95Steady', leg: 'legSteady', leg95: 'leg95Steady' } as const;
+  // What a time is owed, in ms: BRIEF.md §4's targets, and the owner's for the start's. None holds the gate, and each
+  // is said unmet while it is (DR-286).
+  static readonly owed: Readonly<Record<string, number>> = { start: 1000, first: 1500, atOnce: 1500, decision: 15,
+    still: 30, leg: 5 };
+  static owing(m: string, value: number | null): string | undefined {
+    const owed = this.owed[m];
+    return owed === undefined || value === null ? undefined : value <= owed ? `owed ${owed} ms: met`
+      : `owed ${owed} ms, ${(value / owed).toFixed(1)} times it: unmet`;
+  }
   static readonly walked = ['start', 'first', 'ahead', 'aheadFirst', 'turn', 'still', 'still95', 'decision', 'decision95', 'leg', 'leg95',
     'page', 'page95', 'heap', 'code', 'wide', 'begun', 'plateau', 'toFight', 'compile', 'bind', 'country', 'compose', 'readings',
-    'packless', 'packlessFirst', 'atOnce'] as const;
+    'packless', 'packlessFirst', 'atOnce', ...Object.values(QualityBands.steady)] as const;
   static readonly journeyed = ['legMove', 'legRules', 'legSchedule', 'legWorld', 'legDerived', 'headless', 'move',
     'commitment'] as const;
   // What each measure is, as the gate's table says it.
@@ -46,7 +65,14 @@ export class QualityBands {
     still95: 'p95 turn setting out on no journey (headless ms)',
     decision: 'Median decision, act and legal actions (headless ms)',
     decision95: 'p95 decision, act and legal actions (headless ms)', leg: 'Median journey leg (headless ms)',
-    leg95: 'p95 journey leg (headless ms)', page: 'Median journey leg, the page\'s host (headless ms)',
+    leg95: 'p95 journey leg (headless ms)',
+    turnSteady: 'Median turn, over a fixed reckoning read beside each (times)',
+    stillSteady: 'Median turn setting out on no journey, over a fixed reckoning read beside each (times)',
+    still95Steady: 'p95 turn setting out on no journey, over a fixed reckoning read beside each (times)',
+    decisionSteady: 'Median decision, over a fixed reckoning read beside each (times)',
+    decision95Steady: 'p95 decision, over a fixed reckoning read beside each (times)',
+    legSteady: 'Median journey leg, over a fixed reckoning read beside each (times)',
+    leg95Steady: 'p95 journey leg, over a fixed reckoning read beside each (times)', page: 'Median journey leg, the page\'s host (headless ms)',
     page95: 'p95 journey leg, the page\'s host (headless ms)', heap: 'Heap kept a turn, warrior walk (KB)',
     code: 'Code compiled as the walk first reached it (MB; reported, never a gate)',
     wide: 'Intents wider than one of the four on a phone, warrior walk',
@@ -99,9 +125,10 @@ export class QualityBands {
   // verbs of every page of four first hours together (DR-481): held at 23 since 11 December, they were 38 on the 27th
   // because the game had more in it to do, while the most on one page had gone from 11 to 10 and the middle page's
   // stood at 6. The gate holds those two in their place (pageVerbs, pageVerbsMid): the instrument was changed, and
-  // nothing in the world.
+  // nothing in the world. And the milliseconds of a turn, a decision and a leg (OR-12855), which are the runner's as
+  // much as the game's: held over the reckoning read beside each (steady), they are said here with what they are owed.
   static readonly reported: ReadonlySet<string> = new Set<string>(['packless', 'packlessFirst', 'words', 'staged',
-    'verbs']);
+    'verbs', ...Object.keys(QualityBands.steady)]);
   // And those held under a cap in place of a baseline: what a country stages (RegionElements.most, OR-10375).
   static readonly capped: Readonly<Record<string, number>> = { staged: 12 };
   static holds(m: string, value: number | null, base: number | undefined): boolean {

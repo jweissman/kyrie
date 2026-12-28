@@ -22,6 +22,7 @@ import { StartSnapshots } from '../../src/session/start-snapshots';
 import { StartSnapshotPlan } from '../start-snapshots';
 import { CompiledCode } from './compiled-code';
 import { type Asked, ReadingsAsked } from './readings-asked';
+import { ReckonedBeside, type Steady } from './reckoned-beside';
 import { ShippedParses } from './shipped-parses';
 import { StartTogether } from './start-together';
 import { Played } from '../../test/support/played';
@@ -31,7 +32,7 @@ export interface Reading { value: number | null; note: string }
 interface Held { heap: number; functions: number }
 export type Walked = 'start' | 'first' | 'ahead' | 'aheadFirst' | 'turn' | 'still' | 'still95' | 'decision' | 'decision95' | 'leg' | 'leg95'
   | 'page' | 'page95' | 'heap' | 'code' | 'wide' | 'begun' | 'plateau' | 'toFight' | 'compile' | 'bind' | 'country'
-  | 'compose' | 'readings' | 'packless' | 'packlessFirst' | 'atOnce';
+  | 'compose' | 'readings' | 'packless' | 'packlessFirst' | 'atOnce' | Steady;
 // What one turn of the walk took: whole, its decision (the engine's act and the legal actions after it, Costs' act and
 // legal), and the journey's legs within it (each Travel.step whole, as the page takes a leg).
 type Stepped = Record<'step', (...a: unknown[]) => Promise<unknown>>;
@@ -66,6 +67,8 @@ interface Turn { ms: number; act?: { n: number; ms: number }; legs: number[]; sp
 //   leg:        one leg of a journey, whole (Travel.step: the frame read, the way taken, whether to stop), median and
 //               p95: 5 ms (BRIEF.md §4); what was within reach before it set out taken up between frames, and what
 //               the next frame reads of it worked out, as the page's host does (between, EngineTakeUp.read)
+//   and each of those seven over the fixed reckoning, read between the turns and set beside each (ReckonedBeside,
+//               OR-12855): what the gate holds, the milliseconds and their budgets said beside them
 //   page:       one leg of a journey as the page's host takes it (EngineHost.leg: the way taken, told by its receipt
 //               where it can be, else its frame built), median and p95, over the first journeys of a warrior on kite
 //               told of every town (as test/journey-receipt sets out): the runner's leg above is not the page's
@@ -126,10 +129,12 @@ export class WalkTimings {
     const step = this.stepping();
     depths.take(journey.session.told?.question);
     this.asked = new ReadingsAsked().begin();
+    const beside = ReckonedBeside.begin();
     try {
       for (const line of GoldenWalk.lines()) {
         turns.push(await this.turn(r, line));
         this.idle(r);
+        beside.take();
         await this.between(r);
         depths.take(journey.session.told?.question);
         if (turns.length === 1) { held.push(this.heldNow()); }
@@ -139,7 +144,7 @@ export class WalkTimings {
     this.ended = { held, turns: turns.length };
     const wide = depths.read();
     return { ...this.started(begun, turns, costs, taken), ...this.takenAhead(ahead.dir), ...this.turned(turns),
-      ...this.decided(turns), ...this.legged(turns), ...this.toFight(turns),
+      ...this.decided(turns), ...this.legged(turns), ...beside.read(turns), ...this.toFight(turns),
       ...this.compiled(costs), ...this.read(turns), ...this.held(held),
       ...await this.hosted(),
       packless: { value: packless.start,
@@ -253,8 +258,8 @@ export class WalkTimings {
     return { turn: { value: Math.round(this.at(all, 0.5)),
       note: `p90 ${Math.round(this.at(all, 0.9))} ms over ${all.length} turns; a turn's mean by its receipts: `
         + this.where(turns.map(t => t.spent)) },
-      still: { value: Math.round(this.at(still, 0.5)), note: `over ${still.length} turns setting out on no journey, `
-        + `target 30; by its receipts: ${this.where(turns.filter(t => !t.legs.length).map(t => t.spent))}` },
+      still: { value: Math.round(this.at(still, 0.5)), note: `over ${still.length} turns setting out on no journey; `
+        + `by its receipts: ${this.where(turns.filter(t => !t.legs.length).map(t => t.spent))}` },
       still95: { value: Math.round(this.at(still, 0.95)), note: `the slowest ${Math.round(still.at(-1)!)} ms; ${Math.round(this.reading)} ms reckoned ahead between turns` } };
   }
   // The kept readings a still turn asks, on the mean: held, and worked out afresh (a check missed, or none kept).
@@ -270,7 +275,7 @@ export class WalkTimings {
   private static decided(turns: Turn[]): Pick<Record<Walked, Reading>, 'decision' | 'decision95'> {
     const acts = this.sorted(turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.act!.ms));
     const spent = turns.filter(t => t.act?.n === 1 && !t.legs.length).map(t => t.spent);
-    return { decision: { value: Math.round(this.at(acts, 0.5)), note: `over ${acts.length} acts, target 15; `
+    return { decision: { value: Math.round(this.at(acts, 0.5)), note: `over ${acts.length} acts; `
       + `by its receipts (the act its execute): ${this.where(spent)}` },
       decision95: { value: Math.round(this.at(acts, 0.95)), note: `p90 ${Math.round(this.at(acts, 0.9))} ms` } };
   }
@@ -278,7 +283,7 @@ export class WalkTimings {
     const journeys = turns.filter(t => t.legs.length), legs = this.sorted(journeys.flatMap(t => t.legs));
     const spent = journeys.flatMap(t => t.legSpent);
     return { leg: { value: this.tenth(this.at(legs, 0.5)), note: `over ${legs.length} legs of ${journeys.length} `
-      + `journeys, target 5; a leg's mean by its receipts: ${this.where(spent)}` },
+      + `journeys; a leg's mean by its receipts: ${this.where(spent)}` },
       leg95: { value: this.tenth(this.at(legs, 0.95)), note: `the slowest ${this.tenth(legs.at(-1) ?? 0)} ms; the four `
         + `slowest, each with what its expansion took: ${this.slowest(journeys)}` } };
   }

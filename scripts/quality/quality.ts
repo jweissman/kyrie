@@ -17,6 +17,11 @@
 //     turn       the median turn; still and still95, a turn that sets out on no journey, median and p95 (budget 30)
 //     decision   the engine's act and the legal actions after it, median, and decision95 its p95 (budget 15)
 //     leg        one leg of a journey whole, median, and leg95 its p95 (budget 5: BRIEF.md §4)
+//     turnSteady, stillSteady, still95Steady, decisionSteady, decision95Steady, legSteady, leg95Steady
+//                each of those over the fixed reckoning, read between the walk's turns and set beside each (OR-12855;
+//                scripts/quality/reckoned-beside.ts): these are held, since 27 December, and the milliseconds are
+//                reported with the budget they are owed and whether it is met (QualityBands.owed). In milliseconds the
+//                gate had judged the runner: one branch read 116 ms a turn on one night and 97 on the next
 //   case:      one corpus case of the play-driven specs, its six steps, in ms, and case80 the eighty watches waited
 //              after (scripts/quality/case-timings.ts: a page built every hour waited, which is what the suite pays)
 //   readings:  a count from the same walk: the kept readings a still turn asks of the world, held or worked out, on
@@ -238,9 +243,11 @@ export class Quality {
     const rows = ['| Measure | Now | Baseline | Holds | Note |', '|---|---|---|---|---|'];
     let failed = 0;
     for (const [m, r] of Object.entries(read) as [Measure, Reading][]) {
-      const ok = this.holds(m, r.value, base[m]);
+      const ok = this.holds(m, r.value, base[m]), cap = QualityBands.capped[m], owing = QualityBands.owing(m, r.value);
       if (!ok) { failed++; }
-      rows.push(`| ${this.labels[m]} | ${r.value ?? '—'} | ${base[m] ?? QualityBands.capped[m] ?? '—'} | ${ok ? 'yes' : '**no**'} | ${r.note} |`);
+      const held = !ok ? '**no**' : QualityBands.reported.has(m) && cap === undefined ? 'reported' : 'yes';
+      rows.push(`| ${this.labels[m]} | ${r.value ?? '—'} | ${base[m] ?? cap ?? '—'} | ${held} | `
+        + `${owing ? `${owing}; ` : ''}${r.note} |`);
     }
     return { rows, failed };
   }
