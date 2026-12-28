@@ -209,7 +209,7 @@
     On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Assert witnessed(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
   }
   Topic pedlar_share with pedlar "Help yourself to the pack" when not answered(actor) once {
-    Says "'Now there's a sensible face,' says the one with the lantern, and lets you have it. It has no oil in it. You go on into {home} with it. Behind you the pedlar watches you go, and says nothing.".
+    Says "'Now there's a sensible face,' says the one with the lantern. It is yours, burnt dry. You go on into {home} with it, and the pedlar watches you go.".
     On discuss { Assert answered(actor). Assert wayIn(pack_shared). Assert knows(actor, pack_shared). Assert witnessed(actor, pack_shared). Give lantern to actor. }
   }
   Topic pedlar_leave with pedlar "Leave the pedlar to them" when not answered(actor) once {
