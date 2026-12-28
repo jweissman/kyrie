@@ -1,16 +1,16 @@
 import type { CampaignView } from '../campaign-view';
-import { SpareFinds } from '../campaign/spare-finds';
 import { CompanySenses } from '../presentation/company-senses';
 import type { GroupingContext, Row, Rule } from '../presentation/grouping-types';
 import { ToldConsequences } from '../presentation/told-consequences';
 import { Words } from '../presentation/words';
+import { Sellers } from '../process';
 import { PerkWord } from './perk-word';
 import { ScreenPrices } from './screen-prices';
 
 // The row that sells a buyer all the company found (belongings.kyr's sell_finds, OR-13283): how many things they are
 // and what they fetch are its words, and what each of them is, with its coin, is read of it before it is pressed, so
 // that nothing is sold unseen. Not drawn where, what an aim asks after left out, fewer than two things would go with it
-// (SpareFinds): each is still sold by itself.
+// (Sellers.finds): each is still sold by itself.
 export class FindsRow {
   // How each sale is worded (ChoiceGrouping.rules): what it fetches is said before it is sold (the follow-up review
   // sold a lamp and learned its price after).
@@ -21,10 +21,9 @@ export class FindsRow {
     sell_valuable: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
     sell_ware: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
   };
-  private readonly finds: ReadonlyMap<string, ReturnType<typeof SpareFinds.of>>;
+  private readonly finds: ReadonlyMap<string, ReturnType<typeof Sellers.finds>>;
   constructor(private readonly campaign: CampaignView, private readonly all: readonly Row[]) {
-    const actor = campaign.playerActor ?? 'party';
-    this.finds = new Map(all.flatMap(r => this.buyer(r) ?? []).map(b => [b, SpareFinds.of(campaign, actor, b)]));
+    this.finds = new Map(all.flatMap(r => this.buyer(r) ?? []).map(b => [b, Sellers.finds(campaign, b)]));
   }
   private buyer(r: Row): string | undefined {
     return r.action.schema === 'sell_finds' ? r.action.bindings?.buyer : undefined;
