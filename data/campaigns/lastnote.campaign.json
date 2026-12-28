@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Last Note",
+  "pitch": {
+    "heading": "The Last Note",
+    "text": "Maud Ellerby, fourteen times champion of the Harrowgill Trial, died on the fell in the middle of a whistle, and her dog has waited at her stone since, for the end of it. The Trial is on the third day, on a field under a peat-face that has begun to move. Her granddaughter's coach leaves at nine."
+  },
+  "modules": [
+    {
+      "id": "lastnote",
+      "bundle": "../adventures/lastnote/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
