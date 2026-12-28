@@ -18,7 +18,7 @@ EVENT halt_graft when grafted(party) and not halted(party) and not burning(party
 (halted)
 ---
 THING trees: the orchard, at orchard
-Wonder natural unique for aesthetic, spiritual "Three hundred trees stand in rows too even for an accident, apples and pears grafted together branch to branch, and all of them are very slightly leaning the same way. Between the rows the ground is torn in long smooth furrows, the width of a boot, where roots have drawn out of it and gone on.".
+Wonder natural unique for aesthetic, spiritual "Three hundred trees stand in rows too even for an accident, apples and pears grafted together branch to branch, and all of them are slightly leaning the same way. Between the rows the ground is torn in long smooth furrows, the width of a boot, where roots have drawn out of it and gone on.".
 STANDING. The orchard stands in its rows, apple and pear, and nothing moves.
 Tries listening.
 ---

@@ -67,7 +67,7 @@
   }
   Observe {w}_last_sealed at {w}_last when true "In the little room beyond, the last of the Barrow-Kin lie together on the floor, a dozen of them, old and young, their arms about each other as they lay down. On the back of the stone they set behind them, cut by someone working in the dark: WE HAVE KEPT THE BOUND AS LONG AS THERE WERE LIVING TO KEEP IT FOR. NOW WE ARE THE BOUND." teaches {w}_end.
   Discovery {w}_end "The last of the Barrow-Kin went into their great howe of their own will and sealed it from inside. They are the bound now, they wrote.".
-  Observe {w}_flutes_sealed at {w}_flutes when state({w}_pipes, answered) "Through the flutes, very faint, the sound of many people breathing slowly together, as if asleep. Then one voice, near your ear: 'Who keeps the bound now?'".
+  Observe {w}_flutes_sealed at {w}_flutes when state({w}_pipes, answered) "Through the flutes, faint, the sound of many people breathing slowly together, as if asleep. Then one voice, near your ear: 'Who keeps the bound now?'".
 --- end broken 1 if fateb
   Observe {w}_robbers at {w}_throne when true "Before the seat lie the bones of a dozen men in iron caps, with picks and sacks, where the king met them.".
   Observe {w}_last_broken at {w}_last when true "The stone into the little room was broken through from this side, with picks, and the room beyond is empty. On every wall, cut deep in the old script, three words over and over: LET THEM WALK." teaches {w}_end.

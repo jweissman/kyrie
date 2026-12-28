@@ -61,7 +61,7 @@ EVENT imogen_turns when imogenBelieves(imogen) and (imogenMetMercy(imogen) or im
 SCENE imogen-go-up with imogen
 > [id imogen_go_up] [once] [when imogenSorry(imogen) and (knows(actor, tramontane_story) or knows(actor, ysabeau_letters)) and not giftRenewed(sennet_bay) and not following(imogen, party)] Ask Lady Halyard to come up through the Air Door with you, and say it to the North Wind herself
 LADY (CONT'D). To the North Wind. (beat) To say that we are sorry. Two hundred and thirty years late.
-*Her mouth moves, very slightly.*
+*Her mouth moves, slightly.*
 LADY. Halyards are always late; it is a mark of breeding.
 *She gets her shawl.*
 LADY. Very well. Now, before I think better of it. And you will not tell anyone that I was frightened on the stair.

@@ -49,7 +49,7 @@ Module hexworth "A Voice for Hexworth" {
     Requires able(actor) and at(actor, shed) and at(gundred, shed) and potReady() and not poured() and not trusted(party) and potAtLeast(1).
     Time 30 minutes.
     On success { Set spill() to 1. Set pouredAt() to watch(clock). Assert state(mould, poured). Assert pouredAlone(party). }
-    Result "She takes the ladle off its hooks and lifts it, and the colour is right. At the third breath it begins to move. By the fifth the metal is going over the lip of the runner and onto the sand, bright and slow, and she says, quite calmly, 'Clay was damp,' and keeps pouring. The mouth of the mould takes what is left of it, and the shed is very quiet.".
+    Result "She takes the ladle off its hooks and lifts it, and the colour is right. At the third breath it begins to move. By the fifth the metal is going over the lip of the runner and onto the sand, bright and slow, and she says, quite calmly, 'Clay was damp,' and keeps pouring. The mouth of the mould takes what is left of it, and the shed is quiet.".
   }
   Action pour_shared(actor: group) "Take the far end of the ladle, with Gundred" {
     Requires able(actor) and at(actor, shed) and at(gundred, shed) and potReady() and not poured() and trusted(party) and potAtLeast(1).

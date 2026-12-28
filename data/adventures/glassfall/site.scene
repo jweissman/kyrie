@@ -21,7 +21,7 @@ SITUATION shed-scene at shed
 ---
 SITUATION cellar-scene at fall_cellar
  *A vaulted cellar the length of the square, floored with sand and hung with felt, with benches down both sides and a plain brazier at the end. It is built to hold the whole town and has done so twice.*
-[when fallHour()] [as sound] *Overhead the whole world hums on one note, and under the note, very faint, there are people talking. The people on the benches are listening to them with their eyes shut.*
+[when fallHour()] [as sound] *Overhead the whole world hums on one note, and under the note, faint, there are people talking. The people on the benches are listening to them with their eyes shut.*
 ---
 SITUATION catch-scene at catch
 [when not fallHour()] *The Catchfield: an acre of swept grey sand ruled by twelve upright stones, each the height of a man and each with a cup worn in its head. Every stone has a name cut in it, in many hands, over and over, a stone's whole life of names, except two. A long board Stand stands at the field's edge, with benches.*

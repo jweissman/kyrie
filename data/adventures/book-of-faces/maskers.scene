@@ -13,7 +13,7 @@ SITUATION mk-shop-day at mask_shop_floor
 ---
 SITUATION mk-loft-day at mk_loft
 [id mk_loft_day] [when publicHours()] *The drying-loft: a long low room under the tiles, where damp masks hang from lines like washing, by the thousand, drying their glue. It smells of size and wet card and the inside of other people's faces. Nobody is here but the faces, and the rain ticking on the tiles over their heads.*
-[id mk_loft_night] [when privateHours()] *The drying-loft by night: a long low room under the tiles with a single lamp turned down on a crate, and the masks hanging from the lines in their thousands, turning very slightly in the draught. Those nearest the lamp have dried to the colour of tea; the far ones are still the white of a boiled egg.*
+[id mk_loft_night] [when privateHours()] *The drying-loft by night: a long low room under the tiles with a single lamp turned down on a crate, and the masks hanging from the lines in their thousands, turning slightly in the draught. Those nearest the lamp have dried to the colour of tea; the far ones are still the white of a boiled egg.*
 ---
 SITUATION mk-roof-day at maskers_roof
 [id mk_roof_day] [when publicHours()] *The Maskers' roofs are a country of wet slate and tile, cut by gutters and chimney-stacks. Over the Fitter's fitting-room a skylight of ground glass; over the parlour, set into the pitch, a smaller one on a hinge, with a bolt on the inside. The rain falls here with nothing to apologise for.*

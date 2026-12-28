@@ -6,7 +6,7 @@ description: The Glass Citadel in the outer dark, at the top of the stair that g
 PERSON assayers: the Assayers, at glass_gate
 Role "figures of glass, holding scales". Species assayer_kind. Level 4. Numbers 3.
 Called "the Assayer of what is counted", "the Assayer of what is owed", "the Assayer of whether they are equal".
-*The Assayers turn, all three, toward you, and the beams of their scales dip, very slightly, and come level.*
+*The Assayers turn, all three, toward you, and the beams of their scales dip, slightly, and come level.*
 WARNS:
 *The three Assayers turn toward you together. Their beams have tipped, all three the same way, toward you, and they are walking to level them.*
 ---

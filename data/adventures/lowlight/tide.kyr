@@ -31,7 +31,7 @@ Module lowlight "Act Three at Lowlight" {
   Initially Set slack() to (1d3) - 1.
   Query beyond() means within(party, flats) or within(party, playhouse).
   Rule sea_stills at flats when boreAt() > 0 and watch(clock) >= boreAt() - 6 and watch(clock) < boreAt() - 2 once
-    says "Far out, the sea has stopped going away. A pool at your feet begins, very slightly, to climb its own rib." { }
+    says "Far out, the sea has stopped going away. A pool at your feet begins, slightly, to climb its own rib." { }
   Rule sea_stills_in at playhouse when boreAt() > 0 and watch(clock) >= boreAt() - 6 and watch(clock) < boreAt() - 2 once
     says "Through the doors, far off over the sand, the line of the sea has stopped going away." { }
   Rule sea_hums at flats when boreAt() > 0 and watch(clock) >= boreAt() - 2 and watch(clock) < boreAt() once

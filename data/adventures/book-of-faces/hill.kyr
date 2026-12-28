@@ -58,7 +58,7 @@ Module ombra "The Book of Faces" {
     On success { Assert hl_spied(actor). Assert knows(actor, hl_tarn_cheats). }
     On failure { Assert hl_bored(actor). Set hl_bored_day(actor) to day(clock). }
     Result "You watch the game as one watches a pot, and see it at the fourth move: the bowl-end of the seventh spoon is turned half an inch, when she thinks you are looking at her face, and the spoon is put back as if it had never been touched. The Contessa has been playing a game against nobody for twenty years, and has been cheating at it, and has not once been caught. 'Oh, do,' she says, without looking up. 'Do, if you have seen it. It is such a long time since I was looked at properly.'".
-    Otherwise "She plays on, and you cannot see a thing, and the Contessa sighs very slightly. 'You are looking at my face,' she says. 'Everybody does. Come back tomorrow, when I have something to look at.'".
+    Otherwise "She plays on, and you cannot see a thing, and the Contessa sighs slightly. 'You are looking at my face,' she says. 'Everybody does. Come back tomorrow, when I have something to look at.'".
   }
   Action hl_beat_game(actor: group, site: place) "Say that she has moved the seventh spoon, and play her at Spoons, by the Book" with tarn {
     Requires hl_spied(actor) and not hl_beaten(actor) and not hl_bored(actor).

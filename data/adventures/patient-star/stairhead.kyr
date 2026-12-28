@@ -84,7 +84,7 @@ Module season "The Patient Star" {
     State resting "A clear block the size of a hearthstone sits on a cushion. It has no temperature.".
     Tries listening.
   }
-  Observe block_wind near ilis_block when tried(ilis_block, listening) "It gives back a sound, very faint, from the day it stopped, out on the heath before anyone was born. It is only wind.".
+  Observe block_wind near ilis_block when tried(ilis_block, listening) "It gives back a sound, faint, from the day it stopped, out on the heath before anyone was born. It is only wind.".
   // The Arbiters' Way (The Undersun, The Arbiters' Way): ordinary rock kept unchanged by the Virina, which nothing of
   // the Varakiiri can enter. Four gates test whoever walks it; each is answered from the world's own history.
   Observe way_door_scene at way_door_room when true "A door of white stone with no hinges, in white rock. Over it, in a hand the eye follows easily, is carved one question: WAS THE HOUR GIVEN?".

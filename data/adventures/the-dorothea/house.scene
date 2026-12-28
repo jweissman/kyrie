@@ -31,7 +31,7 @@ Likeness "merchant".
 *A tall old man in a black coat stands at the foot of the notice board, reading it as one reads a bill one has already paid. He has no ledger in his hand: only a seal on a chain, a key and a ring.*
 JOSSELIN (he says). Josselin Marchbank. You have been reading my books, in pieces. It is the usual way people read them.
 AGAIN:
-*Josselin Marchbank has read the notice board again, and gives the impression of being very slightly disappointed in it.*
+*Josselin Marchbank has read the notice board again, and gives the impression of being slightly disappointed in it.*
 JOSSELIN. You have read more. You will have found that my books are a story. I have never denied it. I only dispute the ending.
 ---
 EVENT principal_comes when reckoned(party) and at(party, quay) and not principalMet(party)

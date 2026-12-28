@@ -13,7 +13,7 @@ Module shore "The point beyond the sea-wall" {
   Action walk_point "Walk out along the sea-wall to the point, and back" at green {
     Time 1 hours.
     On success { Assert walked(actor). }
-    Result "The sea-wall ends and the path goes on along the shingle, past the last tarred boat. Out on the point it is very quiet. Overhead there are more stars than you knew there were, and the lights of {town} behind you look small and kind. The tide talks to itself among the stones. You walk back slowly." when hour(clock) >= 21 or hour(clock) < 5.
+    Result "The sea-wall ends and the path goes on along the shingle, past the last tarred boat. Out on the point it is quiet. Overhead there are more stars than you knew there were, and the lights of {town} behind you look small and kind. The tide talks to itself among the stones. You walk back slowly." when hour(clock) >= 21 or hour(clock) < 5.
     Result "The sea-wall ends and the path goes on along the shingle into the last of the light. The sun goes down red behind the fells, and the whole of the bay turns the colour of a copper pan. A heron stands in the shallows and does not move the whole time you watch it. You walk back with the lamps coming on along the quay." when hour(clock) >= 17.
     Result "The sea-wall ends and the path goes on along the shingle, past the last tarred boat. Oystercatchers go up off the mud ahead of you, shrieking, and settle again behind. Out on the point the wind has the smell of weed and salt in it, and you can see the whole coast laid out to the south, cove after cove, as far as the Gatesend light. You walk back with your cheeks stinging.".
   }

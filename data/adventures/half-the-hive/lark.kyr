@@ -15,7 +15,7 @@ Module hume "Half the Hive" {
   Person halse "Halse" at chantry_yard {
     Role "the Larkhill bailiff: a big slow lowlander with a cudgel, who touches his hat to everyone". Carries club.
     Ancestry human. Calling warrior. Level 3. Peaceable. Pronouns he. Manner stoic.
-    Greets "A big man by the chantry gate touches his hat. 'Squire's in his study. Go in. He'll want to show you the drawings.' He sighs, very slightly. 'He'll want to show you all of them.'".
+    Greets "A big man by the chantry gate touches his hat. 'Squire's in his study. Go in. He'll want to show you the drawings.' He sighs, slightly. 'He'll want to show you all of them.'".
   }
   Initially Assert serves(halse, corve).
   Topic halse_squire with halse "Ask Halse about the squire" when true once {

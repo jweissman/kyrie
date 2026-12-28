@@ -79,7 +79,7 @@ Change ci_rig "Tie a rope off round the pillar and let it down the shaft" from c
 Change ci_free_climb "Go down the shaft by the rust-stumps, without a rope" from ci_sheer to ci_rigged needing climbing.
 ---
 SITUATION ci-cellar-scene at urn_cellar
-[id ci_cellar_scene] *A cellar of black stone, square, dry, and very quiet, with the shaft in one wall and in the other a ladder of iron staples going up into a round trapdoor. Over your head, in the middle of the ceiling, a bronze plate the size of a cartwheel is let into the stone, green with the damp, with a slot in its middle like a mouth. Under it, on the floor, a shallow bronze bowl on three feet, and nothing in it but a fur of dust, undisturbed, as even as a mould.*
+[id ci_cellar_scene] *A cellar of black stone, square, dry, and quiet, with the shaft in one wall and in the other a ladder of iron staples going up into a round trapdoor. Over your head, in the middle of the ceiling, a bronze plate the size of a cartwheel is let into the stone, green with the damp, with a slot in its middle like a mouth. Under it, on the floor, a shallow bronze bowl on three feet, and nothing in it but a fur of dust, undisturbed, as even as a mould.*
 [id ci_cellar_dust] [unless you know lie_urn] [as feature] *The dust in the bowl has not been touched in a very long time. It has no marks in it at all, no tessera-edge, no print of a hand.*
 ---
 THING ci_hatch: the cellar hatch, on cellar_hatch

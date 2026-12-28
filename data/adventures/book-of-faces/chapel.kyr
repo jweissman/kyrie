@@ -73,7 +73,7 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, marrick_dead). Assert knows(actor, ch_her_hearer). }
   }
   Topic ch_ansel_gull with chaplain "Ask Father Ansel about the stranger on the steps" when wears(actor, face_gull) and publicHours() and not ch_buried(actor) and ch_body_here(actor) once {
-    Says "'You are the Gull. Then you will have seen what the Hospice left on my step in a sheet.' His voice goes very quiet. 'The Concord does not allow me to bury him. He is a Bare; he was nobody in life; I am not able to make him anybody in death. He has a number. Nine. Nine of them have gone into the Cuff since the Novena began, and nobody has said a word over any, because nobody was there to be said over.' He looks at the sheet. 'He has a boot,' he says. 'I did not look in it. I could not bear to be the one who knew.'".
+    Says "'You are the Gull. Then you will have seen what the Hospice left on my step in a sheet.' His voice goes quiet. 'The Concord does not allow me to bury him. He is a Bare; he was nobody in life; I am not able to make him anybody in death. He has a number. Nine. Nine of them have gone into the Cuff since the Novena began, and nobody has said a word over any, because nobody was there to be said over.' He looks at the sheet. 'He has a boot,' he says. 'I did not look in it. I could not bear to be the one who knew.'".
     On discuss { Assert knows(actor, ch_boot_hint). }
   }
   Discovery ch_boot_hint "A dead Bare lies in a Hospice sheet on the Chapel steps; the Concord will not let the Chaplain bury him, and Father Ansel has not been able to bear looking in his boot.".

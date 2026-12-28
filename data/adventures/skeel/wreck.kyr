@@ -54,7 +54,7 @@ Module skeel "Fair Weather" {
     Says "Something goes out of his face, and comes back. 'Jacob Brask was a pilot. The best on the Reach. When the Admiral let the station go he had nothing to do with what he knew, and he drank, and one night he took the gig out and I suppose he went where he was going.' He closes the book. 'I learned something from him, which is that the Reach does not want pilots. It wants wrecks. It has wanted wrecks for forty years. I have only ever given it what it wants, honestly, by the book.'".
   }
   Topic hender_hunger with hender "Ask Hender Brask what becomes of Skeel if the Constancy is not wreck" when knows(actor, hunger_known) once {
-    Says "'Then her owners have their grain back, and are glad of it, I am sure.' He spreads his hands flat on the book. 'And we have two failed seasons and the Admiral's factor at Martinmas, and a Lowland salt company on the Strand by spring, and the children of this town eating limpets off the Holm by February. I have counted it. I have counted it many times.' He looks at the stacked sacks, and his voice is very quiet. 'I have counted every grain in this building.'".
+    Says "'Then her owners have their grain back, and are glad of it, I am sure.' He spreads his hands flat on the book. 'And we have two failed seasons and the Admiral's factor at Martinmas, and a Lowland salt company on the Strand by spring, and the children of this town eating limpets off the Holm by February. I have counted it. I have counted it many times.' He looks at the stacked sacks, and his voice is quiet. 'I have counted every grain in this building.'".
   }
   Relation watchedHands(group).
   Action watch_hender(actor: group, site: place) "Watch Hender Brask's hands while he talks of the Lantern" before hender {
@@ -63,7 +63,7 @@ Module skeel "Fair Weather" {
     Resolve check(actor, insight, dc_fair).
     On success { Assert watchedHands(actor). Assert knows(actor, hender_shaken). }
     On failure { Assert watchedHands(actor). }
-    Result "His voice is steady; it is a good voice for numbers. His hands are not. Each time he says the word Lantern his right hand closes, very slightly, on the pen, as if on the handle of something that is burning him; and each time he says Loveday he puts the pen down altogether. Grief, you think. Or not only grief.".
+    Result "His voice is steady; it is a good voice for numbers. His hands are not. Each time he says the word Lantern his right hand closes, slightly, on the pen, as if on the handle of something that is burning him; and each time he says Loveday he puts the pen down altogether. Grief, you think. Or not only grief.".
     Otherwise "He talks well and evenly, and if there is anything under it, you do not see it.".
   }
   Discovery hender_shaken "Hender Brask's hands close on his pen whenever he names the Lantern, and he cannot hold it at all when he names Loveday Kitto.".

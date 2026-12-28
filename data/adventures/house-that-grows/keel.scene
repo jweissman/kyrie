@@ -38,7 +38,7 @@ OTTIE. My gran said when they were lit they looked at you. They used them for ni
 ---
 THING choir: forty glass cradles, at choir_room
 HUMMING. Forty glass cradles rock and hum one lullaby in one voice.
-HUSHED. The forty cradles have stopped humming. They are rocking very slightly, toward you. They are listening.
+HUSHED. The forty cradles have stopped humming. They are rocking slightly, toward you. They are listening.
 Change sing "Sing the lullaby back to the cradles" from humming to hushed.
 ---
 EVENT choir_resumes when state(choir, hushed) and not at(party, choir_room)

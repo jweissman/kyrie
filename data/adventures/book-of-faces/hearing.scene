@@ -6,7 +6,7 @@ title: The Book of Faces
 // The Watch: Vail concurs for a Bare who has been straight with her.
 SITUATION watch-concurs with vail
 > [id watch_concurs] [when warrantLive() and vailTrust(actor) >= 2 and not concurs(g_watch)] Ask Sergeant Vail for the Watch's concurrence, as one who has told her the truth
-SERGEANT (she says) (and the black hound-domino looks very slightly less like armour). The Watch concurs. In writing, the Watch concurs with whoever is the Warrant, on the ground that the Warrant has not once lied to it.
+SERGEANT (she says) (and the black hound-domino looks slightly less like armour). The Watch concurs. In writing, the Watch concurs with whoever is the Warrant, on the ground that the Warrant has not once lied to it.
 *She writes it on the grey paper and stamps it, with a stamp that is also a bare oval.*
 SERGEANT. I shall have to explain it to the Captain. I hope to be able to.
 (time 10) (Assert concurs(g_watch).)
