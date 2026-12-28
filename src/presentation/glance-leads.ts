@@ -25,6 +25,7 @@ import { Readied } from './readied';
 import { Served } from './served';
 import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
+import { TownFirst } from './town-first';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -46,8 +47,9 @@ export class GlanceLeads {
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
-    // A bed, a healing or a sale among them is the act itself (Served).
-    'served',
+    // A bed, a healing or a sale among them is the act itself (Served); and what the town is needed for comes before
+    // the aim's step out of it (TownFirst).
+    'served', 'town',
     // Before it goes on from a place, what lies there for the taking.
     'finds',
     // How they are said, and which of them on this page, in this order.
@@ -128,6 +130,9 @@ export class GlanceLeads {
   }
   static served(leads: Leads, page: GlancePage): Leads {
     return { ...leads, ...Served.led(leads, page) };
+  }
+  static town(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: TownFirst.led(leads.acts, page) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
