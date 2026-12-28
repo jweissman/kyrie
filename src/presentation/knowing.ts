@@ -199,9 +199,12 @@ export class Knowing {
   get foresight(): { teaches: (a: Operator) => boolean; sways: (a: Operator) => boolean } {
     return { teaches: this.teaches.bind(this), sways: this.sways.bind(this) };
   }
-  // Whether one who could be fought here lets the company be, as it shows: read of the world as it stands, without
-  // working out what is perceived (so a leg's reading costs no perception).
-  static tolerates(campaign: CampaignView, group: string): boolean { return Demands.tolerated(campaign, group); }
+  // Whether one who could be fought here lets the company be, as it shows, or would go back from what it brings
+  // (Demands.cows): read of the world as it stands, without working out what is perceived (so a leg's reading costs no
+  // perception).
+  static tolerates(campaign: CampaignView, group: string): boolean {
+    return Demands.tolerated(campaign, group) || Demands.cows(campaign, group);
+  }
   // Whether one here warns the company off (warned: data/rules/inhabitants.kyr; how long they wait is Patience's).
   static warns(campaign: CampaignView, group: string): boolean {
     const w = campaign.world, actor = campaign.playerActor ?? 'party';

@@ -701,6 +701,7 @@
     "temperament": "territorial",
     "refuge": "rift",
     "fears": "sunlight",
+    "heard": "At the way to {room} something whispers in your head, and stops when you listen to it.",
     "words": {
       "Warns": "A pressure builds behind your eyes. You think of a needle. A mouth in the rift cries out.",
       "Flinches": "The light of a summer noon comes into the cavern with you, and the pressure in your head becomes a sound like a held breath let go. The thing in the vein draws back from the light, slowly, into the rift at the back of the cavern."
