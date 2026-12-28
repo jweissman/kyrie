@@ -47,9 +47,11 @@ class Met {
   }
   hire(who: string): number { return this.world.number(call('hire', who)); }
   willing(who: string): boolean { return this.world.test(call('willing', who, 'party')); }
-  // What somebody here can be asked: each question of their own, and the news of the country round as one.
+  // What somebody here can be asked: each question of their own, and the news of the country round as one. Not what the
+  // life came to ask them (the lost sister's), which is its origin's.
   asks(who: string): string[] {
-    const theirs = this.s.campaign.offered().filter(o => o.speaker === who && (o.topic || o.schema === 'ask'));
+    const theirs = this.s.campaign.offered().filter(o => o.speaker === who && !o.id.startsWith('origin__')
+      && (o.topic || o.schema === 'ask'));
     return [...new Set(theirs.map(o => o.topic ? o.name : 'news'))];
   }
   static rows(s: Said) { return [...s.offer.primary, ...s.offer.rest]; }
