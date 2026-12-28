@@ -490,7 +490,7 @@ export class Affordances {
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: exit.walk ? c.note ?? '' : 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
         ...DailyNeeds.notes(dest, r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
-    ...LedFight.ventured(this.marksOf(c), whys, !!r.aim) || Marks.dreaded(exit.acts, screen.party) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {} }];
+    ...Marks.dreaded(exit.acts, screen.party) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {}, ...LedFight.ventured(this.marksOf(c), whys) ? { passed: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
   private static joins(id: string, r: Reading, joining: unknown = true): Why[] {
