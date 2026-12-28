@@ -14,6 +14,9 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   Relation partOf(identity, identity). Relation seatedIn(identity, identity).
   // Who holds an office (the Rector of the House of Doors).
   Relation holdsOffice(group, identity).
+  // One who was sent to the company (messengers.kyr), home again where whoever sent them is seated, once that is built.
+  Rule messenger_home when errandDone(?m) and watch(clock) >= messageBy(?m) and speaksFor(?m, ?s) and seatOf(?s, ?p)
+    and not at(?m, ?q) { Assert at(?m, ?p). }
   // A world event (one of the facts of data/imbar) that has befallen: asserted in play, once, and never undone.
   Relation befell(fact).
   // Where a plane's travellers arrive from elsewhere: its threshold (data/imbar names each plane's).

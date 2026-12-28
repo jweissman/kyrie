@@ -217,6 +217,12 @@ import kept from '../ratchets.json';
 // economy-1228: the one on the ledge who comes on account and is paid (OR-13001), and whoever holds the way down, heard
 // and kept clear of (OR-13004), two rules each, every one asked once as the world begins and never woken over the walk:
 // 3,490 -> 3,494.
+// messenger-1229 (OR-12577, 28 December): somebody sent to find a company is seven shared rules more, their going
+// home one and the first messenger's own three, each asked once and never again on a walk where nobody is sent:
+// 3,490 -> 3,501. Paid for by the cards: whether a company holds one is asked from the card (arcana.kyr's
+// holdsCard), so that a thing taken up or put down asks no card's rules again where nobody holds any:
+// 3,501 -> 3,393, the same holding.
+// Over both, 3,397.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

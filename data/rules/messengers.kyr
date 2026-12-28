@@ -1,0 +1,54 @@
+Module world_messengers "Somebody sent to find the company" {
+  // A company is heard of somewhere, and somebody is sent to it (the owner, 27 December: "a royal messenger that can be
+  // sent to your safe-house once your reach level five"; OR-12577). To write one:
+  // - a Person who is nowhere; whose word they carry (speaksFor), where they come into the country (comesBy), and how
+  //   many watches they are on the road (rides);
+  // - a rule of the story's own, by which the company is heard of, that asserts sentTo(them, the company);
+  // - their errand, as a question of theirs put once, `when addressed(them, actor)`, and answers to it that each assert
+  //   replied(them, said_yes), said_no or said_later.
+  // - where the errand is to go somewhere, whoever sent them asserts cameAsAsked(the company, whose word it was) once it is
+  //   done, and every aim of it, in whatever module, is held until that: a page led along one goes on to the next.
+  // The rest is here, and whoever sent them reads the answer of replied. They ride, and are on that road when they
+  // have ridden; from half a day after, they are there as the company wakes, in the town where it has taken a bed. One
+  // that sleeps in the open or under the ground, or has somebody by it who means it harm, is not called on, nor is one
+  // awake and about its business, but where it comes on them itself. They wait a day for their answer, and
+  // take home that there was none (said_nothing).
+  // Then they go home (canon.kyr's messenger_home). data/goings-on/college/rider.kyr is the first of them.
+  Relation speaksFor(group, entity). Relation comesBy(group, place). Measure rides(group).
+  Relation sentTo(group, group). Relation calledOn(group, group). Relation errandDone(group).
+  Kind bidanswer. Relation replied(group, bidanswer) exclusive.
+  Relation cameAsAsked(group, entity).
+  Entity said_yes: bidanswer "yes". Entity said_no: bidanswer "no". Entity said_later: bidanswer "later".
+  Entity said_nothing: bidanswer "no answer".
+  // The watch each part of their errand is done by: ridden here, waited, ridden home.
+  Measure messageBy(group).
+  Rule messenger_rides when sentTo(?m, ?c) and messageBy(?m) == 0 { Set messageBy(?m) to watch(clock) + rides(?m). }
+  Rule messenger_on_road when sentTo(?m, ?c) and not calledOn(?m, ?c) and messageBy(?m) > 0 and watch(clock) >= messageBy(?m)
+    and comesBy(?m, ?road) and not at(?m, ?p) { Assert at(?m, ?road). }
+  // The last of a night in a bed: one paid for or given is slept in until lastSlept, and one's own room keeps the company
+  // rested six hours past that (services.kyr's sleep_own_room).
+  Query wakesInBed(c: group) means asleep(c) and (watch(clock) == lastSlept(c)
+    or (watch(clock) + 36 == lastSlept(c) and at(c, ?p) and keepsRoom(c, ?p))).
+  Rule messenger_finds when sentTo(?m, ?c) and not calledOn(?m, ?c) and wakesInBed(?c) and able(?m) and at(?m, ?road)
+    and watch(clock) >= messageBy(?m) + 72 and at(?c, ?p) and settled(?p) and not threatened(?c) {
+    Assert at(?m, ?p). Assert calledOn(?m, ?c). Assert addressed(?m, ?c). Assert acquainted(?m, ?c).
+    Set messageBy(?m) to watch(clock) + 144.
+  }
+  Rule messenger_met when sentTo(?m, ?c) and not calledOn(?m, ?c) and together(?m, ?c) and alert(?c) and not threatened(?c) {
+    Assert calledOn(?m, ?c). Assert addressed(?m, ?c). Assert acquainted(?m, ?c). Set messageBy(?m) to watch(clock) + 144.
+  }
+  Rule messenger_unanswered when calledOn(?m, ?c) and not replied(?m, ?a) and not recalled(?m) and watch(clock) >= messageBy(?m)
+    and able(?m) and not together(?m, ?c) { Retract asks(?m, ?c). Assert replied(?m, said_nothing). }
+  // Called back by whoever sent them, the company having come of itself: they call on nobody, and go home from where they are.
+  Relation recalled(group).
+  Rule messenger_recalled when recalled(?m) and sentTo(?m, ?c) and not calledOn(?m, ?c) {
+    Assert calledOn(?m, ?c). If not at(?m, ?p), Assert errandDone(?m). Set messageBy(?m) to watch(clock) + rides(?m).
+  }
+  Rule messenger_leaves when calledOn(?m, ?c) and (replied(?m, ?a) or recalled(?m)) and not errandDone(?m) and able(?m) and at(?m, ?p) {
+    Assert errandDone(?m). Retract addressed(?m, ?c). Retract at(?m, ?p). Set messageBy(?m) to watch(clock) + rides(?m).
+  }
+  // The foe a company is known for: of all it has put down, one of the highest level.
+  Query tougher(a: group, b: group) means memberOf(?x, a) and memberOf(?y, b) and levelOf(?x) > levelOf(?y).
+  Query knownFor(c: group, g: group) means felled(c, g) and not (felled(c, ?h) and tougher(?h, g)).
+  Goal false.
+}

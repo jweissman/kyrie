@@ -107,7 +107,10 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'losses', 'tribute',
   // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
   // has heard it yet, and it is told a day after, in words, by whoever has.
-  'noised', 'ownWords'] as const;
+  'noised', 'ownWords',
+  // Somebody sent to the company (messengers.kyr, OR-12577): how far along the road they are, whether they have called,
+  // and their question taken home unanswered. They tell it themselves, as they come in and as they are met again.
+  'messageBy', 'calledOn', 'errandDone', 'replied', 'asks'] as const;
 const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'achieved', 'keyholder', 'hire'] as const;
 const merged = ['forSale', 'shelf', 'travelsWith'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
