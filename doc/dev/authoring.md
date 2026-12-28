@@ -257,6 +257,8 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   are six watches to the hour. In a world, a country's days are counted from the first morning after it is reached, and
   its hour is the world's. An ending waits for the company to have come there, without being told to. People who keep
   hours, one or a procession, are a `Route` (`Route walk for rector, mabyn priority 5 { ford "…" at ford from hour 13. }`).
+  A leg `from watch 0` is from the first, on the night a company comes as well; `watch(clock) >= 0` is not so until that
+  first morning.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). For someone

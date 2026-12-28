@@ -472,6 +472,8 @@ unchanged: would a player willingly make a fifth expedition?
   gain 22 experience: found Ironkeep", where it had said "+10 coin" (OR-13302).
 - **Every written story is told of at home, by the way it went.** Twenty-five of them had never said that they were over.
   The carters bring word of how each one ended, and whoever hears it from you has something to say to it (OR-13245).
+- **People keep their hours on the night you come.** Whoever in a story goes about by the hour had stood still until the
+  next morning; in Harrowgill you can now hear Tamsen over the yard wall on your first night there (OR-13255).
 
 - **Magic and beasts nearer the SRD** (DR-512 to DR-520). A scroll or a wand casts at the strength it was written with,
   whoever reads it. A bite's venom works twice, and a summoned viper's as a wild one's. Darkvision is a spell, and
