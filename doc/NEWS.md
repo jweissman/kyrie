@@ -427,6 +427,11 @@ unchanged: would a player willingly make a fifth expedition?
   sixty-eight stories out, eleven in the worst (OR-13237).
 - **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
   that names no skill there is lists those there are (OR-13235, OR-13236).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
 
 ## Next to land
 
