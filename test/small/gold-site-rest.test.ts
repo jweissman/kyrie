@@ -303,3 +303,23 @@ describe('gold where the way to the room the aim waits on goes in among what cou
     expect(await at('crack', 'To a spy-crack', 'To the hall')).toEqual(['deeper', ['To the passage']]);
   });
 });
+
+describe('gold back from what is beyond the company', () => {
+  // The walking dust before her at the foot of a stair, a hasty warrior was told only of "a fight you could fall in" in
+  // the room beyond, and that more hands were wanted some eighteen presses on (impatient-presser-v3-10, P37; OR-13094).
+  it('says who here is beyond the company, and what is wanted first, where it leads back from them', async () => {
+    const bears = (who: string, at: string) => `Person ${who} "the ${who}" at ${at} { Role "bears". Species bear. Numbers 3.
+      Temperament territorial. Lair ${at}. Warns "They watch you.". Comes "They come at you.". }`;
+    const t = await Tiny.start(hold().replace('  Company party', `
+  Place pit "the pit" is room within hold underground.
+  Passage chute "the chute" is shaft between crack and pit.
+  ${bears('sows', 'crack')} ${bears('bears', 'pit')}
+  Company party`), { horizon: ['probing', 'inhabitants'] });
+    await t.follow('jar').play('To the hall', 'To a spy-crack');
+    expect(golden(t)).toEqual([expect.stringMatching(/hall|passage/)]);
+    expect(t.glance.need).toContain('The sows here are beyond you as you are; more hands, or more seasoning, first.'
+      + ' Not yet seen: the passage.');
+    await t.play('To the hall');
+    expect(t.glance.need?.join(' ') ?? '').not.toContain('fight you could fall in');
+  });
+});
