@@ -263,6 +263,9 @@ export class QuantityExpeditions {
     if (pile) { at.tried.add(`${this.here(s)}:${pile}`); for (const f of this.pile(s)) { this.found.add(f); } return pile; }
     const loot = away === 'leave' ? undefined : this.loot(Journey.of(s).choices(), at.tried, act => this.kindOf(s, act), act => this.guarded(s, act));
     if (loot) { this.found.add(this.itemOf(loot)); return loot; }
+    // A lock that somebody has a hand for is tried, once, by a company that could take what it breathes out (OR-13003).
+    const lock = away === 'leave' || !QuantityCare.whole(s) ? undefined : this.lock(ids, at.tried);
+    if (lock) { return lock; }
     // A way the page says is grave (it could be lost, what lies in wait there) is gone round, not into.
     // So is a way into a room whose dwellers the page reckons, by the sound of them, could end a life if drawn out.
     const dread = QuantityCaution.dreaded(s, ids);
@@ -321,6 +324,12 @@ export class QuantityExpeditions {
     return offered.find(x => (/^(take_item|take_out)\(/.test(x.command) || x.label.startsWith('Gather up'))
       && !tried.has(x.command) && !this.kept.test(kind(x.command)) && !guarded?.(x.command))?.command;
   }
+  // The catch of a chest or a casket, worked by a hand for locks, or a spell that finds catches (rooms.kyrt's
+  // {id}_pick): a calling's own way, on the page for those alone who have it. The reader had known no such row:
+  // talirawe's thief, on the second outing, stood before two of them, listened at each, and went on (OR-13003).
+  static lock(ids: readonly string[], tried: Set<string>): string | undefined {
+    return ids.find(id => /_(casket|order)_pick(\(|$)/.test(id) && !tried.has(id));
+  }
   // What a pile taken up here holds: each thing the rules call loose here (data/rules/belongings.kyr).
   private static pile(s: PlaySession): string[] {
     const w = s.campaign.world, here = this.here(s);
@@ -374,19 +383,21 @@ export class QuantityExpeditions {
   static answer(id: string): Answer | undefined {
     const by: [RegExp, Answer][] = [[/^attack\(/, 'fight'], [/^listen\(/, 'listen'], [/^talk_round\(/, 'talk'],
       [/^pass_off\(/, 'lie'], [/^(try_art|office_at)\(/, 'art'], [/^face_down\(/, 'threaten'], [/_tells$/, 'ask'],
-      [/^search\(/, 'search'], [/^change_thing\(/, 'work'], [/^risk\(/, 'risk']];
+      [/^search\(/, 'search'], [/^change_thing\(|_pick(\(|$)/, 'work'], [/^risk\(/, 'risk']];
     return by.find(([re]) => re.test(id))?.[1];
   }
-  // Home: everything sold that is not a thing the company goes down with.
+  // Home: what was found below sold, each valuable first, but for the things the company goes down with (kept) and
+  // whatever the life set out with (OR-13000): the thieves and the monks had sold their armour, their arms and their
+  // tools at the first homecoming, which made up nine tenths of two first purses, and gone down again without them.
   private static async sell(s: PlaySession) {
     for (let i = 0; i < 20; i++) {
-      // What was found below, each valuable; and what the protagonist carries that is not gear (a companion's own
-      // arms are theirs).
-      const ids = this.ids(s), sell = ids.find(id => id.startsWith('sell_valuable('))
-        ?? ids.find(id => /^sell_ware\(/.test(id) && (id.startsWith('sell_ware(region__party_1__')
-          || this.found.has(this.itemOf(id))) && !this.kept.test(this.kindOf(s, id)));
-      if (!sell || !await this.act(s, sell)) { return; }
+      const sale = this.sale(this.ids(s), act => this.kindOf(s, act));
+      if (!sale || !await this.act(s, sale)) { return; }
     }
+  }
+  static sale(ids: readonly string[], kind: (act: string) => string): string | undefined {
+    return ids.find(id => id.startsWith('sell_valuable('))
+      ?? ids.find(id => id.startsWith('sell_ware(') && this.found.has(this.itemOf(id)) && !this.kept.test(kind(id)));
   }
   // Way by way (QuantityWay.walk).
   private static walk(s: PlaySession, to: string): Promise<void> {
