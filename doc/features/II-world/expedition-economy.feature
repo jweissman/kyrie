@@ -352,12 +352,17 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
 
   @OR-13282 @P1 @requirement
   Scenario: The game knows where the company is in its outing
-    Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (hurt,
-      laden, out of light, done), at home and what is owed there. The page, the lead, the aside and the terminal ask it,
-      and the rules that each found out their own part are deleted as it answers for them (AimNeeds' weary, hurt,
-      hungry and laden, AimCare, AimHurt, DailyNeeds, the lead to a buyer). Acceptance: no other file of
-      src/presentation decides that the company should go home, and there are fewer lines than before
-    Status: open (28 Dec): 47 files of the lead's rules, about 6,800 lines with what they lean on, and none that says it
+    Wanted: One reading of the outing, from what the world holds: making ready, below, on the way home and why (down,
+      hurt, weary, hungry, a level earned, out of light, done), at home and what is owed there, a sale among it: what
+      the company carries sends nobody home. The page, the lead and the aside ask it, and one search finds the row it
+      goes home by. The rules that each found out their own part are deleted as it answers for them (AimNeeds' down,
+      weary, hurt, hungry and grown, AimCare, AimHurt, AimGrown, CompanyBed). DailyNeeds keeps its words and asks the
+      outing for its reason; the routes past a band (WayPast) and who sells a light stay. Hurt begins at half below and
+      ends at three quarters once home; no rest is led to for a scratch before a band; of a healer and a bed, the nearer
+      by presses, else the bed. Acceptance: no other file of src/presentation decides why the company should go home or
+      by which row, held by a small spec, and there are fewer lines than before. In order: the one search, and no more
+      unless it comes out smaller; then the reasons; then what is owed at home (OR-13283)
+    Status: open (28 Dec): decided in 9 places and searched for in 5, about 650 lines that would go
     When: M22-beta, World
 
   @OR-13283 @P1 @requirement
@@ -413,7 +418,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       mage of six health, led on to "Attack the old wolf" two rooms in, and a thief of s4, alone by then with the lit
       row still going deeper. What the page leads a company to fight it can expect to win, and where it cannot the page
       leads round, or home for more hands
-    Status: open (28 Dec)
+    Spec: test/small/way-past-a-band.test.ts, test/small/foregone-fight.test.ts
+    In: the one way home past a band
+    Test: comes before no rest beside whoever could end the company; and a foregone fight is engaged as it was reckoned
+    Status: closed (28 Dec, ledout-1229): two causes. The wolf was "no match", said of the fight Engage begins, and was
+      then fought by rounds, where its gathered spring struck her dead: such a fight is engaged now (OR-13048). The
+      thief, hurt, was led to lie down again by the mud elementals that had broken her first rest: the way home past a
+      band (WayPast.better) had asked nothing of who stood there. No rest is led to beside a danger, by whatever leads
+      to one (CompanyLodging.resting)
     When: M22-beta, World
 
   @OR-13288 @P1 @requirement
