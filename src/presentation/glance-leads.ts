@@ -1,4 +1,5 @@
 import type { Aimed } from './aim-answer';
+import { AimAside } from './aim-aside';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
 import { AimPenned } from './aim-penned';
@@ -72,8 +73,12 @@ export class GlanceLeads {
   }
   // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
   static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
+    // More hands, a level's night under a roof, or something not said where: none of it is had with the way out held
+    // (OR-13190).
+    const { stop, continuance: stands } = leads;
+    const moot = stands?.kind === 'frontier' && (!!stop?.hands || stands.said === AimAside.unfound);
     const { acts, continuance, said } = WayPast.led(campaign, screen, { ...s, cands: rows.cands, acts: leads.acts,
-      continuance: leads.continuance });
+      continuance: stands, moot });
     return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
       ...said ? { past: said } : {} };
   }

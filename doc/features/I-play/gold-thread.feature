@@ -1287,3 +1287,17 @@ Feature: Aims and the gold thread
       within is asked of the way on from there too (AimStops.further); and is what an aim set aside there is kept to
       have waited on (AimAgain.waited)
     When: M22-beta, Game
+
+  @OR-13190 @P1 @defect
+  Scenario: A company held in under the ground has one lead, the way out, and through unseen where one of it can
+    Wanted: Mud elementals beyond them come to the foot of the winze, the only way home, a mage and his three were told
+      for thirteen pages to sleep under a roof first, and led between the haulage way, the long haulage and a sealed
+      stair whose keeper had turned them back, till nothing was led at all | main's full lane,
+      test/adventures-entered, s4's mage, 28 December
+    Spec: test/small/held-in-below.test.ts
+    In: a company held in below by what is beyond it
+    Test: is led through unseen where one of it moves quietly, at the odds its row says
+    Status: closed (28 Dec, goldstops2-1229): what is left to see past a room they were turned back from puts off the
+      way out no longer (WayPast.turned); beside those who hold it, the row that goes through unseen leads before the
+      door (WayPast.unseen); and the page says who holds the way out in place of a bed or more hands that lie past them
+    When: M22-beta, Game

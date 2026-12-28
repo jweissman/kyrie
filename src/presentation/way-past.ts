@@ -1,6 +1,6 @@
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
-import { ContestedOpening, Processes } from '../process';
+import { ContestedOpening, Keepers, Processes } from '../process';
 import type { Continuance } from './aim-answer';
 import { CompanyBed } from './company-bed';
 import { CompanyLight } from './company-light';
@@ -15,12 +15,13 @@ import { PlayerRevision } from './player-revision';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
 import { SiteOutsides } from './site-outsides';
+import { SiteRest } from './site-rest';
 import { Undertakings } from './undertakings';
 import { CompanySenses } from './company-senses';
 
 // The one way there passes a band: where it goes to, its first place from here, the band's own place and who they are,
-// and whether they were last seen there.
-export interface Past { whither: string; first: string; place: string; band: string; seen: boolean }
+// whether they were last seen there, and the place after theirs (on).
+export interface Past { whither: string; first: string; place: string; band: string; seen: boolean; on?: string }
 type Led = { acts: Promoted[]; continuance?: Continuance | undefined };
 
 // The way home from inside a site or under the ground, or to a light in the dark, where it passes a band the company
@@ -106,7 +107,26 @@ export class WayPast {
     const place = legs.find(id => this.dreads(campaign, id, waits));
     if (!place || this.round(campaign, here, to)) { return undefined; }
     const band = Guarded.dreading(campaign, place)!;
-    return { whither, first: legs[0]!, place, band, seen: CompanyRecall.where(campaign, band) === place };
+    const on = legs[legs.indexOf(place) + 1];
+    return { whither, first: legs[0]!, place, band, seen: CompanyRecall.where(campaign, band) === place,
+      ...on ? { on } : {} };
+  }
+  // Going through where they are unseen, out by the way on, for a company one of whom moves quietly (steal_by).
+  private static unseen(cands: readonly Candidate[], { place, on }: Past): Candidate | undefined {
+    return cands.find(c => c.does === 'steal_by' && !c.barred && !c.held && c.binds?.thruroom === place
+      && c.binds.farside === on);
+  }
+  private static readonly further: ReadonlySet<Why> = new Set(['leads', 'onward', 'deeper']);
+  // The first place on the way to what is left to see of the site, where that lies past a room come away from because
+  // somebody there would have it so, who is there still, and the aim followed is not about it: no reason, then, to put
+  // off the way out (OR-13190).
+  private static turned(campaign: CampaignView, here: string): string | undefined {
+    const { world, playerActor } = campaign, { byId } = EntityIndex.of(campaign.module.entities);
+    const site = SiteOutsides.siteOf(byId, here), on = site && SiteRest.way({ campaign }, here, site);
+    if (!on || !playerActor || !world.relates('sentBack')) { return undefined; }
+    const aim = Undertakings.followed(campaign), about = aim && Processes.of(campaign, aim).about;
+    return on.some(p => !about?.has(p) && Keepers.bands(campaign, p).some(g => !about?.has(g)
+      && !Knowing.tolerates(campaign, g) && world.test(ModuleWriter.call('sentBack', playerActor, g)))) ? on[0] : undefined;
   }
   // Such a band where a way from here goes, for the mark its row bears wherever it is drawn, the only way or not: by
   // name where they were seen there ("The goblins are").
@@ -138,8 +158,9 @@ export class WayPast {
   }
   // The four, where they lead by such a way or have nothing to lead by but ways already taken: that way first, after
   // what would better the going. cands: every candidate, those held too, for a way in among them is (Marks.dreaded).
-  static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[]; dying?: unknown }):
-    Led & { said?: string } {
+  // moot: what the page says that the aim waits on is no use to a company held in here.
+  static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[]; dying?: unknown;
+    moot?: boolean }): Led & { said?: string } {
     const { acts, continuance } = at, waits = continuance?.kind === 'frontier';
     const ways = campaign.fighting ? [] : this.of(campaign, screen.place.id, waits);
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), lead = to.get(acts[0]?.exit ?? '');
@@ -148,25 +169,31 @@ export class WayPast {
     // goes round (OR-11106: hounds at the stair's foot, robbers at the back-stone, and a company with one down led
     // round the rooms behind for good).
     const recall = CompanyRecall.of(campaign), on = ways.at(-1), between = !!screen.warned && on?.first === on?.place;
-    const idle = acts.every(a => (a.why === 'way' || (between && a.why === 'retreat')) && !a.continues
-      && recall.been(to.get(a.exit ?? '') ?? ''));
+    const turned = on && this.turned(campaign, screen.place.id);
+    const idle = acts.every(a => (!a.continues && (a.why === 'way' || (between && a.why === 'retreat'))
+      && recall.been(to.get(a.exit ?? '') ?? ''))
+      || (!!turned && (a.continues ? to.get(a.exit ?? '') === turned : this.further.has(a.why))));
     const past = ways.find(p => p.first === lead) ?? (idle ? on : undefined);
     const way = past && at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
       && to.get(c.exit ?? '') === past.first);
     if (!past || !way) { return at; }
     const said = this.said(campaign, past), door = past.first === past.place, gold = acts.find(a => a.continues);
+    // Unseen before in among them, at the odds its row says: held in by mud elementals beyond them at the foot of a
+    // winze, a mage and his three were told to sleep under a roof first, and led to and fro behind it (OR-13190).
+    const slip = door ? this.unseen(at.cands, past) : undefined;
     // Said still, and led no more, where it has gone round (OR-12212): in the dark of the halls, hounds on one side and
     // ghouls on the other, thorn's thief was led out to the one, and back from it, for as long as she pressed.
-    if (idle && this.again(campaign, screen, way)) { return { ...at, said }; }
+    if (idle && !slip && this.again(campaign, screen, way)) { return { ...at, said }; }
     const drop = screen.exits.find(e => e.id === way.exit && e.oneWay);
-    if (drop && Guarded.dreaded(campaign, past.first)) {
+    if (drop && !slip && Guarded.dreaded(campaign, past.first)) {
       return { ...this.undropped(campaign, screen, at, drop.id), said };
     }
-    const row = door || idle ? Promotion.ledFor(way, 'out') : acts[0]!;
+    const row = door || idle ? Promotion.ledFor(slip ?? way, 'out') : acts[0]!;
     const better = this.better(campaign, screen, at), rest = idle ? [] : acts.slice(1);
     const four = [...better ? [Promotion.ledFor(better, 'hurt')] : [], row,
       ...rest.filter(a => a.choice !== better?.choice)].slice(0, Promotion.all);
-    return { acts: four, said, ...door && gold ? { continuance: { kind: 'led', witness: row.choice, said, need: true } }
+    const only = gold ? door || idle : slip || at.moot;
+    return { acts: four, said, ...only ? { continuance: { kind: 'led', witness: row.choice, said, need: true } }
       : continuance ? { continuance } : {} };
   }
   // The four but the way out down a drop there is no coming back by, in among what is beyond the company: that is the
