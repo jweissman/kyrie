@@ -25,6 +25,12 @@ class Drawn {
     return Village.template.sections.filter(x => groups.includes(x.group))
       .flatMap(x => KyrTemplates.fill(x.lines, values)).join('\n');
   }
+  // Every option of what lies in the crypt at once, each thing of it by a name of its own.
+  static everything(...groups: string[]): string {
+    return Village.template.sections.filter(x => groups.includes(x.group))
+      .flatMap(x => KyrTemplates.fill(x.lines, { t: this.t })
+        .map(l => l.replace(/_crypt_(prize|[a-d])(_kind)?\b/g, `_crypt_$1_${x.option}$2`))).join('\n');
+  }
 }
 const { t } = Drawn;
 const acts = (w: Tiny) => w.screen.people.flatMap(p => ChoiceKind.leaves(p.acts));
@@ -35,24 +41,22 @@ const led = (w: Tiny) => w.leaf.glance!.acts.filter(a => a.why === 'home').map(a
 
 describe('the trade of the village a life begins in', () => {
   it('sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time', async () => {
-    let n = 0;
-    // Every prize the crypt may be drawn with, and its silver.
-    const prizes = Drawn.sections('prize').replaceAll(`${t}_crypt_prize`, () => `${t}_crypt_prize_${n++}`);
+    // Every prize the crypt may be drawn with, and every lot of silver.
     const w = await Tiny.start(`Place ${t} "Hythe" is settlement. Place ${t}_shop "the gate" is room within ${t} outdoors.
       Place ${t}_crypt_vault "the founder's vault" is room within ${t} indoors.
       Passage steps "the steps" is steps between ${t}_shop and ${t}_crypt_vault.
-      ${Drawn.person('merchant')}\n${prizes}\n${Drawn.sections('silver')}
+      ${Drawn.person('merchant')}\n${Drawn.everything('prize', 'silver')}
       Company party "You" of 1 at ${t}_crypt_vault. Goal false.`,
     { party: [{ name: 'Wenna', classId: 'warrior', raceId: 'human' } as never], horizon: ['services', 'inhabitants', 'people'] });
     await w.play('^Gather up', '^To the gate|^Up to the gate');
     const found = w.world.related('recovered').map(r => r.args[0]!);
-    expect(found).toHaveLength(8);
+    expect(found).toHaveLength(32);
     const names = found.map(f => w.campaign.module.entities.find(e => e.id === f)!.name!);
     const sold = [...does(w, 'sell_valuable'), ...does(w, 'sell_ware')].join('\n');
     expect(names.filter(name => !sold.includes(`Sell ${name} `))).toEqual([]);
-    expect(does(w, 'sell_finds')).toEqual(['Sell the 4 things you found — 66 coin']);
+    expect(does(w, 'sell_finds')).toEqual(['Sell the 24 things you found — 395 coin']);
     await w.perform(acts(w).find(a => a.does === 'sell_finds')!.command!);
-    expect([coin(w), does(w, 'sell_valuable'), does(w, 'sell_ware').some(l => l.includes('cloak'))]).toEqual([66, [], true]);
+    expect([coin(w), does(w, 'sell_valuable'), does(w, 'sell_ware').some(l => l.includes('cloak'))]).toEqual([395, [], true]);
   });
   it('sells ground by the green, and the smith puts a house on it, slept in as one\'s own and built on to', async () => {
     const w = await Tiny.start(`Place ${t} "Hythe" is settlement. Place ${t}_green "the green" is room within ${t} outdoors.
