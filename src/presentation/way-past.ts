@@ -11,6 +11,7 @@ import { Guarded } from './guarded';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { LedAgain } from './led-again';
+import { Marks } from './marks';
 import { PlayerRevision } from './player-revision';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -211,10 +212,11 @@ export class WayPast {
     return !!command && LedAgain.of(campaign).again(screen.place.id, command, whys);
   }
   // A hurt tended, or a rest that rests where any is hurt: once, never the same again at once, for what it did not mend
-  // it will not.
+  // it will not. And neither beside a danger, as for the hurt elsewhere (AimHurt.tended, CompanyLodging.resting).
   private static better(campaign: CampaignView, screen: Screen, at: { cands: readonly Candidate[]; dying?: unknown }):
     Candidate | undefined {
-    const hurt = screen.party.some(m => m.hp > 0 && m.hp < m.maxHp), last = campaign.history.at(-1)?.action;
+    const hurt = screen.party.some(m => m.hp > 0 && m.hp < m.maxHp) && !screen.people.some(p => Marks.threat(p));
+    const last = campaign.history.at(-1)?.action;
     const open = hurt ? at.cands.filter(c => !c.barred && !c.held && !!c.command && c.command !== last) : [];
     return open.find(c => c.kind === 'tend' && c.whys.includes('hurt'))
       ?? (at.dying ? undefined : open.find(c => CompanyLodging.mends(c)));

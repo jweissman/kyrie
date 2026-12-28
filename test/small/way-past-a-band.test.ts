@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import type { CreatureStore } from '../../src/creature-store';
 import { JourneyLaid } from '../../src/presentation/journey-laid';
+import { PlayerView } from '../../src/presentation/player-view';
 
 // The one way home, or to a light, past a band the company reckons could end it, which it has met there (WayPast,
 // OR-11001). On s0 a monk of two hit points, the long gallery's dwellers between him and the stair, was led back down
@@ -119,6 +120,17 @@ describe('the one way home past a band the company met there', () => {
     expect(t.screen.party.every(m => m.hp === m.maxHp)).toBe(true);
     expect(Below.led(t)[0]).toBe('Up to the yard');
     expect(t.glance.need).toContain(out);
+  });
+  // Never beside a danger: hurt on s4, the bear between her and the way out, a thief was led to lie down again by the
+  // mud elementals that had broken her first rest, and never got up (OR-13287).
+  it('comes before no rest beside whoever could end the company', async () => {
+    const crow = `Person crow "the crow-master" at vault { Role "a reaver". Ancestry human. Calling warrior. Level 8. }
+      Initially Assert restful(vault).`;
+    const t = Below.hurt(await Below.under(`${cellars({ keeper: false })}\n  ${rook('cellar')}\n  ${crow}`,
+      'yard', 'cellar', 'vault'));
+    expect(PlayerView.choices(t.campaign).some(r => r.choice.id.startsWith('rest('))).toBe(true);
+    expect(t.glance.need).toContain('The way out is by the cellar, where Captain Rook is.');
+    expect(Below.led(t)).toEqual(['To the cellar']);
   });
   // Nor does a second band that warns the company off where it stands leave it nowhere to go: between the beetles of
   // the long haulage and what had come to the hall behind them, a cleric had been led to look at coins, and then
