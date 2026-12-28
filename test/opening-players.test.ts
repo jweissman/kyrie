@@ -297,11 +297,11 @@ describe("the oubliette's knot", () => {
     expect(j.holds('toldBy', backer, 'oubliette__riders', 'oubliette__freed_mill')).toBe(true);
     resolved(j);
     expect(broken).toEqual([]);
-    // Whom he answers to (OR-9160): the store-keeper of the town, who paid for the ride, will not deal with the
-    // company in the town until the loss is made good, at the store, at its price; then deals with it again.
+    // Whom he answers to (OR-9160): the trader of the first settlement, who paid for the ride, will not deal with the
+    // company there until the loss is made good, at the gate they trade at (DR-510, 28 December), at its price; then
+    // deals with it again.
     expect([turned(j), j.holds('knows', 'party', 'oubliette__shut')]).toEqual([true, true]);
-    await j.play('To the road into', 'To the landing at');
-    await j.play(j.choices().find(c => /^To .*'s store$/.test(c.label))!.label);
+    await j.play('To the road into', '^To .* green$', '^To the gate of ');
     const buys = () => j.choices().some(c => c.label.startsWith('Buy'));
     expect(buys()).toBe(false);
     await j.play("Pay for Morrow's ride");
@@ -458,7 +458,7 @@ describe("the oubliette's cold plays", () => {
     expect([gear().includes('toll_silver'), /Aled cuts the noose/.test(j.latest), /You lay Aled by his mill/.test(j.latest)])
       .toEqual([false, false, true]);
     // Myriil says what the debt is for, asked (OR-9891).
-    await played(j, ["To Myriil's store", 'Ask Myriil what you owe'], broken);
+    await played(j, ['To the gate of Grovewatch', 'Ask Myriil what you owe'], broken);
     expect(j.latest).toMatch(/Fifty coin, for .+ you lost at the ford/);
   }, 60000);
 });
@@ -550,7 +550,7 @@ describe("World › Wenna's knowledge, paced", () => {
 
     // Asked: Morrow, his band, and who paid his ride. Where the silver lies, she is never asked.
     await sourced(j, 'Talk to Wenna Hale', 'Ask Wenna about Morrow');
-    expect(j.latest).toMatch(/A sellsword\. .+ at the store paid his ride\. His six are asleep in our barn/);
+    expect(j.latest).toMatch(/A sellsword\. .+ the trader paid his ride\. His six are asleep in our barn/);
     expect(known(j)).toEqual(['plan', 'band', 'backer']);
     expect(j.choices().some(c => /Wenna .*silver/.test(c.label))).toBe(false);
   }, 60000);
@@ -570,7 +570,7 @@ describe('the careful reader\'s third run, replayed', () => {
   it('tells the debt over the dark as the life begins', async () => {
     const debt = (await new Creation().generate('talirawe')).origins?.find(o => o.id === 'debt');
     expect(debt?.opening?.beats[0])
-      .toMatch(/^You owe Myriil, who keeps the store, fifty coin for .+ you lost at the ford last spring\./);
+      .toMatch(/^You owe Myriil, who trades here, fifty coin for .+ you lost at the ford last spring\./);
   }, 60000);
   it('says the roll, the silver, Aled, the riders and Garrick\'s wolves, the telling\'s contract held', async () => {
     const j = await ToldWalk.gytha(), c = j.campaign, walk = new ToldWalk(j), played = walk.played.bind(walk);
@@ -595,9 +595,11 @@ describe('the careful reader\'s third run, replayed', () => {
       /You lay Aled by his mill/.test(j.latest), j.holds('travelsWith', 'oubliette__miller', 'party'),
       /Forty years of tolls\. Half is yours/.test(j.latest), /see where they stop/.test(j.latest)])
       .toEqual([true, false, false, true, false]);
-    await played("To Myriil's store");
+    await played('To the gate of Grovewatch');
     expect(j.latest).toMatch(/Morrow’s riders came through\. Fifteen, or you buy nothing/);
-    await played('Pay Myriil your debt', 'To the market-place', "To Arannis's house",
+    // Garrick lives in the country's town now, and is gone to there (DR-510, 28 December).
+    const garrick = c.module.entities.find(e => e.name.startsWith('Garrick Thorne, '))!.id;
+    await played('Pay Myriil your debt', 'To Grovewatch green', "To Arannis's house", `>${garrick}`,
       ["Watch Garrick Thorne's sword hand", 'pass'], 'Ask Garrick Thorne about his hand', 'Say you will kill it for him');
     expect(j.screen().aims?.map(a => a.text)).toContain("Kill the hollow's wolf for Garrick Thorne: twelve coin.");
     expect(walk.breaches).toEqual([]);
@@ -636,14 +638,14 @@ describe("the careful reader's fourth run, replayed", () => {
     // Wenna's word and grief and no hour the clock denies (OR-10156, OR-10159; a rest wants the food Morrow took); set
     // down where the line says, the debt told as it binds, the hanging's word (OR-10154).
     saw(/He was asked\. So were you|Overhead, the wheel creaks/, /Father!/, /Wenna turns her face/, !/Late in the day/
-      .test(j.page), /marches you to Myriil.s store/, /You owe Myriil fifty coin/, /They hanged Aled Hale/,
+      .test(j.page), /marches you to the gate of Grovewatch/, /You owe Myriil fifty coin/, /They hanged Aled Hale/,
       j.at('party') === 'region__s1_shop', !j.takes('To the mill yard'));
     // And the fifth run's (careful-reader-v3-5, OR-10202): Myriil names only the house where work is heard of, and come
     // into the market the way there is among the four, beside the aim to take up; no act did nothing (OR-10200).
     await walk.played('Talk to Myriil', 'Ask Myriil what you owe', 'Ask Myriil where a person finds fifty coin',
       'Tell Myriil you will have it by market day');
     saw(!/notice by the well|the inn\b/.test(j.page), /Ask at Arannis.s house/);
-    await walk.played('Take your leave', 'To the market-place');
+    await walk.played('Take your leave', 'To Grovewatch green');
     const four = (new Runner(j.session).said() as Said).offer.primary.map(o => o.label);
     saw(four.includes('To Arannis\'s house'), !j.session.receipts.some(r => r.inert));
     // Told not to come back, the company is turned back at the ford (OR-10152); Wenna is never in the water there.

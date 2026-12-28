@@ -11,6 +11,8 @@ import { RegionShops } from './region-shops';
 import { RegionMarket } from './region-market';
 import { RegionTraffic } from './region-traffic';
 import { RegionPeoples } from './region-peoples';
+import { ReferenceSettlement } from './reference-settlement';
+import { KyrTemplates } from './kyr-template';
 
 // One authority for the names of a country's people, its stories' and its own. The people a story's author named
 // (Silkholme's Odile and Garth, Gosse's players) keep their names, and none of the country's own people is given one
@@ -43,7 +45,7 @@ export class StoryPeople {
   // each placement (named), before any of its own people but its innkeepers, priests, merchants and travellers are
   // named; those, named already, are named again where one has such a name.
   static reserve(region: Region, placements: Placement[], library: Entry[]): void {
-    const reserved = new Set<string>();
+    const reserved = new Set<string>(this.met(region));
     for (const p of placements) {
       const named = library.find(e => e.manifest.id === p.scenario)?.named ?? [];
       if (named.length) { p.named = named; }
@@ -51,6 +53,13 @@ export class StoryPeople {
     }
     region.reserved = [...reserved];
     RegionPeoples.apart(region, region.reserved);
+  }
+  // The names of those the encounters of the country's town bring (uneasy.kyrt). They stand among a full town's folk
+  // since a life begins in a village (DR-510): a fencing master called Wat had been on one green with the boy Wat.
+  private static met(region: Region): string[] {
+    if (!ReferenceSettlement.of(region)) { return []; }
+    const lines = KyrTemplates.fill(ReferenceSettlement.encounters(region).flatMap(x => x.lines), { t: 'town' });
+    return [...lines.join('\n').matchAll(this.declared)].map(m => m[2]!).filter(n => this.proper(n));
   }
   // Every name the country's people have, which a story's generated people are drawn apart from: its settled folk and
   // chandlers, its shopkeepers, the travellers on its roads, who spend their nights at its inns, and its stories'.

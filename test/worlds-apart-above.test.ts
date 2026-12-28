@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleSource } from 'kyr-lang';
+import { ReferenceSettlement } from '../src/world/reference-settlement';
 import { RegionEcology } from '../src/world/region-ecology';
 import { RegionGrowth } from '../src/world/region-growth';
 import { RegionNews } from '../src/world/region-news';
@@ -26,9 +27,13 @@ describe('two worlds above ground', () => {
       expect([id, most(role) <= worlds / 2]).toEqual([id, true]);
     }
   });
+  // The first of the three is the village a life begins in, whose green is kept spare and grows nothing to gather
+  // (DR-510, 28 December); the towns after it are held apart as it was.
   it('grow other things about the green of one town', () => {
     const grown = regions.map(r => ModuleSource.text(RegionGrowth.lines(r)).join('\n'));
-    for (const town of ['s1', 's2', 's3']) {
+    const villages = grown.filter((_, i) => ReferenceSettlement.of(regions[i]!));
+    expect([villages.length > 0, villages.filter(g => /\bs1_green_/.test(g))]).toEqual([true, []]);
+    for (const town of ['s2', 's3', 's4']) {
       const about = (r: Region) => [...new Set([...grown[regions.indexOf(r)]!
         .matchAll(new RegExp(`${town}_green_([a-z_]+?)(?=_\\d|_hid|\\W)`, 'g'))].map(m => m[1]))].join();
       expect([town, most(about) <= worlds / 2]).toEqual([town, true]);
