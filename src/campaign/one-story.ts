@@ -1,4 +1,4 @@
-import { EngineOwned, ModuleWriter, Reads, type Change, type Module, type World, type WorldRule } from 'kyr-lang';
+import { EngineOwned, ModuleWriter, Reads, type Change, type World, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick } from './campaign-tick';
 import { Happenings, type Happening } from './happening';
@@ -20,8 +20,6 @@ type Hears = (rule: WorldRule, binding: Record<string, string>) => boolean;
 export class OneStory {
   static readonly length = 3;
   private static readonly clock: ReadonlySet<string> = new Set(EngineOwned.clock);
-  // A module's rules that tell of something at length, picked out once.
-  private static readonly tellers = new WeakMap<Module, readonly WorldRule[]>();
   private readonly waited = new Map<string, World>();
   private wrote?: ReadonlySet<string>;
   constructor(private readonly before: World, private readonly done: World) {}
@@ -52,14 +50,12 @@ export class OneStory {
   private static untold(host: Host, instance: string): boolean {
     return host.tickState?.current.standing?.[instance] === undefined;
   }
-  // Whether the act has brought somebody to tell of something at length, whose turn in the pass is still to come.
-  private answered(host: Host, hears: Hears): boolean {
-    const { module } = host.world;
-    const tellers = OneStory.tellers.get(module) ?? (module.rules ?? []).filter(r => OneStory.long(r.say ?? ''));
-    OneStory.tellers.set(module, tellers);
-    return tellers.some(r => this.reads(host.world, r, this.written) && CampaignTick.instances(r, host.world)
-      .map(([effects, binding]) => OneStory.telling(r, binding, effects))
-      .some(t => this.answers(host.world, t) && hears(r, t.binding) && OneStory.untold(host, t.instance)));
+  // Whether the act has brought somebody to tell of something at length, whose turn in the pass is still to come: asked
+  // only where one that can wait is about to be told, a few times in a game.
+  private answered({ world, tickState }: Host, hears: Hears): boolean {
+    return (world.module.rules ?? []).some(r => OneStory.long(r.say ?? '') && this.reads(world, r, this.written)
+      && CampaignTick.instances(r, world).map(([effects, binding]) => OneStory.telling(r, binding, effects))
+        .some(t => this.answers(world, t) && hears(r, t.binding) && OneStory.untold({ world, tickState }, t.instance)));
   }
   // The world one that has waited was last to be heard in, by this command or the one before; none, where it is new.
   since(t: Telling): World[] {
