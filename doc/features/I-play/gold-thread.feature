@@ -1162,6 +1162,18 @@ Feature: Aims and the gold thread
     Status: closed (28 Dec, meets-1229)
     When: M22-beta, World
 
+  @OR-13140 @P2 @defect
+  Scenario: A job done leads on to the one other part of it taken on meanwhile
+    Wanted: Falkor's takings fetched for him out of the toll-house at Winebridge, his rats there still to be smoked out,
+      a warrior followed nothing for forty pages, the page's one row to a place two days off | the night's held lane,
+      kite's warrior, 28 December
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: leads on, once done, to the one other part of the same job taken on meanwhile, and not to one of two
+    Status: closed (28 Dec, goldstops2-1229): of the parts of a job, those that arose as another ended had been followed,
+      and none held already (Pursuit.meanwhile); where an aim was set aside for it, that is gone back to, as before
+    When: M22-beta, Game
+
   @OR-13141 @P2 @defect
   Scenario: In a contested opening the gold goes by nothing where the company stands for one there who minds nobody at it
     Wanted: Aled let out, the gold went by the gear in the wheel cellar, for Kell beside it was reckoned beyond the

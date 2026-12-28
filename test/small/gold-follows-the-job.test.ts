@@ -74,6 +74,21 @@ describe('a job taken up', () => {
     await t.play('Talk to Holgar', 'about the rats in the corn-store');
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__living');
   }, 30000);
+  // His takings fetched out of a toll-house, his rats there still to be smoked out, a warrior had been led by nothing
+  // for forty pages (OR-13140).
+  it('leads on, once done, to the one other part of the same job taken on meanwhile, and not to one of two', async () => {
+    const done = async (...parts: string[]) => {
+      const more = parts.map(p => `Objective rats_job_${p} when heard(party) toward shop "See to the ${p}.".`).join('\n');
+      const t = await Tiny.start(town.replace('Goal false.', `${more}\n  Goal false.`), { horizon: [], seed: 'job',
+        party: [{ name: 'Edith', raceId: 'human', classId: 'warrior' }] });
+      await t.play('Talk to Holgar', 'about the rats in the corn-store', 'for news', 'Take your leave');
+      Pursuit.follow(t.campaign, 't__rats_job_aim'); t.look();
+      await t.play('To the corn-store', 'Clear the rats out');
+      return Undertakings.followed(t.campaign)?.id;
+    };
+    expect([await done('hatch'), await done('hatch', 'floor'), await done()])
+      .toEqual(['t__rats_job_hatch', undefined, undefined]);
+  }, 30000);
   it('is not a rumour among several that a question gave rise to', async () => {
     const t = await start(), c = t.campaign;
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
