@@ -36,6 +36,18 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
     expect(buys()).toEqual([]);
     expect(t.gold.map(a => a.label)).toContain('To the green at Hythe');
   });
+  // And what the company itself is to have in hand: sent to buy a rope for the shaft in the Dowager's back, a led
+  // company stood in the ropewalker's own walk and was told that nothing there bore on its aim (OR-13210).
+  it('goes to the shop for what the company is to have in hand, and buys it', async () => {
+    const t = (await start(fever.replace('Goal false.', `Objective herbs_had when true until holding(party, herbs)
+  toward herbalist "Buy herbs of Falkor.". Goal false.`))).follow('herbs_had');
+    expect(t.gold.map(a => a.label)).toEqual(['To the herb-shop']);
+    await t.play('To the herb-shop');
+    const buys = t.gold.flatMap(a => [a.command ?? '', a.for ?? '']).filter(c => /^buy_item\(/.test(c));
+    expect(buys.length).toBeGreaterThan(0);
+    await t.perform(buys[0]!);
+    expect(t.campaign.world.test({ kind: 'call', name: 'holding', args: ['party', 'herbs'] })).toBe(true);
+  });
   // He took a mage's coin in the spring, and by noon it was a leaf: he sells this company nothing till he is brought
   // round, and a mage sent for herbs had been led in and out of his shop, and nothing said of it (OR-12491).
   it('brings a seller round first who will not deal with the company', async () => {

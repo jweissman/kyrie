@@ -1,4 +1,4 @@
-import { type Call, type Module, type Objective, EntityIndex, ModuleWriter, Spatial, WorldMade } from 'kyr-lang';
+import { type Call, type Module, type Objective, type Wanted, EntityIndex, ModuleWriter, Spatial, WorldMade } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessSupply } from './process-view';
@@ -7,7 +7,7 @@ import { Writers } from './writers';
 // What a process waits on someone keeping (the herbs, willow bark or feverwort the fevered child's mother wants), and
 // where the world has it; what is to be handed to whoever it is toward; and the facts that lead to a place.
 export class ProcessSupplies {
-  static of(from: ProcessSource, id: string, calls: readonly Call[]): ProcessSupply {
+  static of(from: ProcessSource, id: string, calls: readonly Wanted[]): ProcessSupply {
     return ProcessMemo.once(from, `${id}|${from.playerActor ?? 'party'}|supply`, () => {
       const kinds = this.kinds(from, calls), had = kinds.size > 0 && this.had(from, kinds);
       return { kinds, grown: had ? [] : this.grown(from, kinds), sold: had ? [] : this.sold(from, kinds) };
@@ -18,11 +18,15 @@ export class ProcessSupplies {
     return w.relates('ownedItem') && w.related('ownedItem').some(r => kinds.has(w.one('itemKind', r.args[0]!) ?? '')
       && w.test(ModuleWriter.call('memberOf', r.args[1]!, playerActor ?? 'party')));
   }
-  // The kinds of thing whoever it waits on keeping something wants.
-  private static kinds({ world: w }: ProcessSource, calls: readonly Call[]): ReadonlySet<string> {
+  // The kinds of thing whoever it waits on keeping something wants, and those the company itself is to have in hand: a
+  // rope for the shaft in the Dowager's back, Moult's to sell at a coin, had led nowhere in his own rope-walk
+  // (OR-13210).
+  private static kinds({ world: w, playerActor }: ProcessSource, calls: readonly Wanted[]): ReadonlySet<string> {
     const keepers = new Set(calls.filter(c => c.name === 'keeps' && !c.args[0]!.startsWith('?')).map(c => c.args[0]!));
-    return new Set(keepers.size && w.relates('wants')
-      ? w.related('wants').filter(r => keepers.has(r.args[0]!)).map(r => r.args[1]!) : []);
+    const held = calls.filter(c => c.name === 'holding' && c.way === 'up' && c.args[0] === (playerActor ?? 'party')
+      && !c.args[1]!.startsWith('?')).map(c => c.args[1]!);
+    return new Set([...held, ...keepers.size && w.relates('wants')
+      ? w.related('wants').filter(r => keepers.has(r.args[0]!)).map(r => r.args[1]!) : []]);
   }
   private static grown({ world: w, module }: ProcessSource, kinds: ReadonlySet<string>): string[] {
     if (!kinds.size || !w.relates('crop')) { return []; }
