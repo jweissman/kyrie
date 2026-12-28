@@ -42,11 +42,13 @@ describe('every blow of a turn told', () => {
       .toBe('The keeper of the vault hits Wenna with the moonlit sabre, for 1.');
   });
   // A state a blow would have laid, held off, is said of the blow (cold play 5, CL-37: "The old buck rat is not
-  // stunned." after a blow that was not told trying to stun it).
+  // stunned." after a blow that was not told trying to stun it). "It shrugs off the frozen" had been said of one.
   it('says a state held off as the blow\'s', () => {
-    const save = { type: 'save', turn: 2, actor: 'g', target: 'w', rolled: 15, difficulty: 10, success: true,
-      against: 'stunned' } as unknown as CombatEvent;
-    expect(told([...blow('claws', true, { amount: 3, hp: 6 }), save])).toContain('Wenna is not stunned by it.');
+    const save = (against: string) => ({ type: 'save', turn: 2, actor: 'g', target: 'w', rolled: 15, difficulty: 10,
+      success: true, against }) as unknown as CombatEvent;
+    for (const state of ['stunned', 'frozen']) {
+      expect(told([...blow('claws', true, { amount: 3, hp: 6 }), save(state)])).toContain(`Wenna is not ${state} by it.`);
+    }
   });
   // A blow on one marked as prey (Hunter's Mark: 1d8 more, its hook's own harm) is one number, the one the world
   // applied: the careful reader's cold run of 24 December read "hits for 3 … is hurt, for 1" and could not tell what

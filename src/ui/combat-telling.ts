@@ -383,8 +383,8 @@ export class CombatTelling {
     const who = this.name(e.target), what = e.against ? ConditionSense.name(e.against).toLowerCase() : '';
     // A band's heart, half of it down (Morale.shaken): who holds, and who loses it and runs.
     if (e.kind === 'morale') { return e.success ? `${who} holds firm.` : `${who} loses heart.`; }
-    // "stunned", "bleeding" are states one is or is not in; "armor shred" is a thing one takes or shrugs off.
-    const state = /(ed|ing)$/.test(what.split(' ')[0] ?? '');
+    // "stunned", "bleeding", "frozen" are states one is or is not in; "armor shred" is a thing one takes or shrugs off.
+    const state = /(ed|en|ing)$/.test(what.split(' ')[0] ?? '');
     // What cannot bleed does not; "cannot be bleeding" (a warded vessel, round 5) is said of no one.
     if (e.immune && e.against === 'bleed') { return `${who} does not bleed.`; }
     // What cannot take a wound's infection (the dead) is not said to: "The first zombie cannot be infected." had named
