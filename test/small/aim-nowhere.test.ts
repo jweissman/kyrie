@@ -22,7 +22,7 @@ const offered = async (...aims: string[]) => {
 };
 describe('the aim offered to be taken up', () => {
   it('is one that leads somewhere, never one held first that leads nowhere', async () => {
-    expect(await offered(dragon, smithy)).toEqual(['Resolve to ask at the smithy']);
+    expect(await offered(dragon, smithy)).toEqual(['Set out to ask at the smithy']);
   });
   it('is none where the only one held leads nowhere', async () => {
     expect(await offered(dragon)).toEqual([]);

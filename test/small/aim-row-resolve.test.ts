@@ -8,6 +8,7 @@ import { Typography } from '../../src/presentation/typography';
 import { Tiny } from '../support/tiny';
 import { HeldActs } from '../../src/presentation/held-acts';
 import { Doable } from '../../src/presentation/doable';
+import { MenuTree } from '../../src/frame/menu-tree';
 
 // The row that takes an aim up says it is a decision, in its own words, never the deed it bids (OR-8003). In the
 // customs-house, Owain out on the landing, the first of the four had read "Ask Owain how many head came down"; pressed,
@@ -23,9 +24,12 @@ const world = (aim: string) => `
   Objective head when true toward landing "${aim}".
   Goal false.`;
 
+// With no way known to the landing, so that the taking up is a row of its own.
+const shut = (aim: string) => world(aim).replace(/Passage door .*/, '');
+
 describe('the row that takes up an aim worded as a question', () => {
   it('is said as resolving to ask, with its note, and told as an aim taken up', async () => {
-    const t = await Tiny.start(world('Ask Owain how many head came down.'), { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(shut('Ask Owain how many head came down.'), { horizon: ['probing', 'inhabitants'] });
     const take = t.glance.acts.find(a => a.command === 'follow:t__head');
     expect(take).toMatchObject({ label: 'Resolve to ask Owain how many head came down',
       note: 'take it up as your aim' });
@@ -50,9 +54,7 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(opened).toEqual([{ aside: 'play', lit: frame }]);
   });
   it('is said by taking it up where the aim says how things stand, its words beside it', async () => {
-    // With no way known to the landing, none is the aim's step, and the taking up is a row of its own.
-    const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.').replace(/Passage door .*/, ''),
-      { horizon: ['probing', 'inhabitants'] });
+    const t = await Tiny.start(shut('Fifty coin by market day, owed to Owain.'), { horizon: ['probing', 'inhabitants'] });
     const take = t.glance.acts.find(a => a.command === 'follow:t__head');
     expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
     await t.perform(take!.command!);
@@ -67,6 +69,27 @@ describe('the row that takes up an aim worded as a question', () => {
     const way = t.glance.acts.find(a => a.aim === 't__head');
     expect(way).toMatchObject({ label: 'To the landing', note: 'Fifty coin by market day' });
     await t.perform(way!.command!);
+    expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__landing', 't__head']);
+  });
+  // An aim whose words bid something is said by them, the way beside: "Resolve to look for your sister" and "Set out
+  // for the founder's vault" had been two presses, one after the other, for one intention.
+  it('says what the aim bids and where it goes first, and is the one row for both, on every page that draws it', async () => {
+    const t = await Tiny.start(`${world('Ask Owain how many head came down.').replace('toward landing', 'toward weir')}
+      Place weir "the weir" is room outdoors. Passage bank "the bank" is path between landing and weir taking 5 minutes.
+      Entity heard: fact "The weir is past the landing.". Initially Assert established(heard).
+      Initially Assert knows(party, heard). Initially Assert leadsTo(heard, weir). Initially Assert leadsVia(heard, bank).`,
+    { horizon: ['probing', 'inhabitants'] });
+    const row = { label: 'Set out to ask Owain how many head came down', note: 'To the landing' };
+    expect(t.glance.acts.map(a => a.choice)).toEqual(['exit:t__landing']);
+    expect(t.glance.acts[0]).toMatchObject(row);
+    const frame = { screen: t.screen, leaf: t.leaf } as never;
+    expect(MenuTree.question(frame, { kind: 'place' }).place!.rows[0]).toMatchObject(row);
+    // Every lens says the same of it, the places' own among them, for the press there takes the aim up too.
+    const drawn = Object.values(MenuTree.of(frame).lenses!).flatMap(l => Object.values(l.levels).flatMap(v => v.rows))
+      .filter(r => 'command' in r && r.command === t.glance.acts[0]!.command);
+    expect(drawn.map(r => [r.label, r.note])).toEqual(drawn.map(() => [row.label, row.note]));
+    expect(drawn.length).toBeGreaterThan(1);
+    await t.perform(t.glance.acts[0]!.command!);
     expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__landing', 't__head']);
   });
 });

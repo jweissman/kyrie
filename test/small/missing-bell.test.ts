@@ -134,7 +134,7 @@ describe('the missing bell', () => {
     expect([had - S.coin(t, 'party') === asked && asked > 3, S.holds(t, 't__oak_bell_sold'), S.holds(t, 'keeps', 't__oak_merchant', 't__oak_shrine_bell')])
       .toEqual([true, false, false]);
     // Bought back, it is led on to her, and hung makes the bed what it was.
-    expect(t.look().glance.acts[0]?.label).toBe('Resolve to take the shrine\'s bell to Samwise');
+    expect(t.look().glance.acts[0]?.label).toBe('Set out to take the shrine\'s bell to Samwise');
     await t.play('To the green', 'To the shrine of Lugh', '^Give Samwise the bell');
     expect([fee(), S.holds(t, 't__oak_shrine_bell_hung')]).toEqual([1, true]);
   });

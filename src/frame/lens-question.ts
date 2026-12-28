@@ -125,7 +125,7 @@ export class LensQuestion {
   private static act(a: LensAct | Promoted, lens: Lens): Choice {
     const tone: Tone = lens === 'places' ? 'way' : lens === 'people' ? 'person' : lens === 'time' ? 'company' : 'thing';
     const row = { id: a.choice, label: a.label, tone, ...a.command ? { command: a.command } : {},
-      ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} };
+      ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {}, ...'takes' in a && a.note ? { note: a.note } : {} };
     // A thing of several acts is asked in place of the four (OR-8049), as every row of the place's question asks it.
     return !row.command && !row.disabled && ThingAsked.look.test(row.id) ? ThingAsked.looked(row) : row;
   }

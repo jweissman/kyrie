@@ -42,7 +42,7 @@ describe('a trouble somebody knows of', () => {
     expect(Troubled.knows(t)).toEqual(['mill']);
     expect(t.journey.latest).toContain('Ned calls you over from the door.');
     expect(t.journey.latest).toContain('Nobody grinds at the mill');
-    expect(Troubled.rows(t)).toContain('Resolve to go out to the mill about the grinding');
+    expect(Troubled.rows(t)).toContain('Set out to the mill about the grinding');
   });
   // "Aiden calls you over." had stood by itself, and his words under it read as said by one who was not there.
   it('is told in one paragraph with the call', async () => {
@@ -67,12 +67,13 @@ describe('a trouble somebody knows of', () => {
     const t = await Troubled.start(`Person gil "Gil" at hut { Role "a carter". Peaceable. }
       Initially Assert expects(gil, party).
       Objective bread when expects(gil, party) toward hut "Carry the bread to Gil.".`);
-    const offered = () => Troubled.rows(t).filter(r => r.startsWith('Resolve to'));
-    expect(offered()).toEqual(['Resolve to carry the bread to Gil']);
+    const offered = () => Troubled.rows(t).filter(r => r.startsWith('Set out'));
+    expect(offered()).toEqual(['Set out to carry the bread to Gil']);
     await t.play('To the green');
-    expect(offered()).toEqual(['Resolve to go out to the mill about the grinding']);
+    expect(offered()).toEqual(['Set out to the mill about the grinding']);
+    // The road is the way to the mill, and going by it takes that up (HeldWay): let go of, it is the errand's turn.
     await t.play('To the road');
-    expect(offered()).toEqual(['Resolve to carry the bread to Gil']);
+    expect(t.follow().glance.acts.map(a => a.label)).toContain('Set out to carry the bread to Gil');
   });
   it('is said where they are too, and once', async () => {
     const t = await Troubled.start('', 'shrine');

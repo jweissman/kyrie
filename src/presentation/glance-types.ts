@@ -128,6 +128,8 @@ export interface Promoted {
   to?: string;
   // What need of the company's a way or a talk is led for, said in its label (DailyNeeds).
   want?: Want;
+  // A way out of here said by what the aim bids that it takes up as it is gone by (HeldWay).
+  takes?: true;
   // Every reason it is worth doing, best first (why among them): what each aspect stands on (see Grounds).
   whys?: Why[];
   // The one led act that is the followed aim's known next step, where one is known (see Promotion.continued): the

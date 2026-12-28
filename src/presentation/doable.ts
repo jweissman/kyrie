@@ -379,6 +379,7 @@ export class Doable {
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
       ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
+        : act?.takes && at.led !== false ? { called: act.label }
         : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
