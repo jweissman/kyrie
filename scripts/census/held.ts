@@ -17,7 +17,7 @@ import { Met } from './met';
 //   lost      the first press that gave nothing toward it: where, why, the rows shown and what stood said (never a
 //             favour's, whose answer is all that was asked);
 //   untrue    the first that said it waits, or is beyond them, over an act there that would have moved it on;
-//   ended     over (an aim's own end met, the page gone on to its next part, which is taken up in its turn, among
+//   ended     over (an aim said to be met, the page gone on to its next part, which is taken up in its turn, among
 //             them), waits (all that is left of it only waits, on no day), stopped (the page led nowhere, or round:
 //             why), left where it was after so many presses, or fell;
 //   told      as it was over, what the page told: its end acknowledged, or what was to come of a favour come;
