@@ -157,8 +157,8 @@
 // they are elsewhere. Somebody spoken to, following or told to wait stays, and one hired is in no place and so keeps
 // no hours. The night's go on past midnight, to the 29th hour. And whoever keeps a place says who is about: the four
 // callings, each by the one of its three whose hours it is. It is the one question of theirs besides news and trade, and
-// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it, or
-// by a company with no room for anybody.
+// stands where another town's keepers are asked how things are (town-matters.ts): what else they know is asked after it, and
+// a company with no room for anybody, which cannot ask it, is told the rest as if it had.
 --- hours
   Relation {t}_stands(group, place). Measure {t}_from(group). Measure {t}_until(group). Relation {t}_tells(group, fact).
   Relation {t}_asked(group).
@@ -192,3 +192,5 @@
 --- told
   Rule {t}_who_told when {t}_asked(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
   Rule {t}_who_done when {t}_asked(party) { Retract {t}_asked(party). }
+--- full
+  Rule {t}_who_full when companyFull(party) once { Assert toldMatter({t}_merchant, party). Assert toldMatter({t}_innkeeper, party). Assert toldMatter({t}_priest, party). }
