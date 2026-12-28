@@ -298,7 +298,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       (test/small/on-account, its rules in the spec alone); careful lives pay by the second homecoming in 9 of 12; led
       lives mostly come home too poor to begin, so OR-12210 came first (closed 26 Dec).
       Read again (28 Dec, economy-1228): 81 of a hundred of the gate's 32 lives, from 72. Part of the shortfall was the
-      reading's own (OR-13000, OR-13003, OR-13005, OR-13006), part the world's (OR-13001, OR-13002, OR-13004): the robbers'
+      reading's own (OR-13000, OR-13003, OR-13005), part the world's (OR-13001, OR-13002, OR-13004): the robbers'
       captain, heard on tazegoze's first outing, is named at the inn and beaten on the second with the Company's hand.
       Still wanted: a led life in which one thing is seen, bought at the second homecoming and used on the third
     When: M22-gamma, World
