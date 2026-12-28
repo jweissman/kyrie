@@ -161,12 +161,15 @@ export class PlaceQuestion {
     return RowLit.on({ ...asked, rows: [...asked.rows.slice(0, at), SpeechOwed.row(owed), ...asked.rows.slice(at)] });
   }
   // Each row the company has done here with nothing new to give, or a way to a place with nothing new for now, said
-  // spent (Glance.spent, Glance.idle: Spent, OR-6700), for every client to draw grey.
+  // spent (Glance.spent, Glance.idle: Spent, OR-6700), for every client to draw grey. Never a row in the aim's gold:
+  // the light passes over grey, and had rested on "Pick the woundwort" and on another aim's Resolve while "Into the
+  // doorway" stood under it, gold and grey (OR-12980).
   private static greyed(frame: Pick<Frame, 'leaf'>, asked: PlaceAsked | undefined): PlaceAsked | undefined {
     const g = frame.leaf.glance, spent = new Set(g?.spent ?? []), idle = new Set(g?.idle ?? []);
     if (!asked || (!spent.size && !idle.size)) { return asked; }
-    return { ...asked, rows: asked.rows.map(c => spent.has(c.id) || (!!c.command && spent.has(c.command))
-      || idle.has(/^(?:exit|travel):(.+)$/.exec(c.id)?.[1] ?? '') ? { ...c, spent: true as const } : c) };
+    return { ...asked, rows: asked.rows.map(c => !RowLit.bears(asked, c, 'undertaking')
+      && (spent.has(c.id) || (!!c.command && spent.has(c.command))
+      || idle.has(/^(?:exit|travel):(.+)$/.exec(c.id)?.[1] ?? '')) ? { ...c, spent: true as const } : c) };
   }
   // The first page's rows seated (FourSeats), the rest laid out after them (PlaceRest), and the page asked for shown.
   private static asked(frame: Asked, at: number, reserved = 0): PlaceAsked | undefined {

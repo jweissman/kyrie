@@ -22,7 +22,8 @@ export class RowLit {
   private static safe(asked: PlaceAsked, r: Choice): boolean {
     return this.turns(r) || !r.grave && !r.risk && !this.bears(asked, r, 'danger');
   }
-  private static bears(asked: PlaceAsked, r: Choice, aspect: 'undertaking' | 'danger'): boolean {
+  // Whether a row bears a mark of this kind on the page as it is asked.
+  static bears(asked: Pick<PlaceAsked, 'marks'>, r: Choice, aspect: 'undertaking' | 'danger'): boolean {
     return (asked.marks[r.id] ?? []).some(l => l.witnesses.some(w => w.aspects.includes(aspect)));
   }
 }
