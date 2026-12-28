@@ -19,6 +19,8 @@ import text from '../../data/generation/scenes/borders.kyrt' with { type: 'text'
 // country beyond is called and what kind of country it is, and little more; what is there is drawn the first time a
 // company goes on (see Frontier).
 type Beyond = NonNullable<NonNullable<Region['beyond']>[Border['side']]>;
+// Whoever of a town hears the road's news, where they are found, and what stands in front of them there.
+interface Hearer { who: string; place: string; bar: string }
 export class RegionBorders {
   static readonly template = KyrTemplates.parse(text);
   static lines(region: Region): string[] {
@@ -98,12 +100,12 @@ export class RegionBorders {
     // been told of where its company lives.
     const home = ReferenceSettlement.of(region);
     for (const s of region.settlements) {
-      const { who, place } = this.hearer(region, s), about = beyond.topic ?? b.way;
+      const by = this.hearer(region, s), { who } = by, about = beyond.topic ?? b.way;
       const directions = s === seat ? '' : ` '${seat.name} is where ${b.way} goes out from,' {${who}} adds.`;
-      const says = beyond.rumour.replaceAll('{keeper}', `{${who}}`) + directions;
+      const says = this.heard(beyond.rumour, by) + directions;
       lines.push(...s === home ? [] : this.kyr('told', { id, sid: s.id, who, title: q(`Ask {${who}} about ${about}`),
         says: q(says), fresh }),
-      ...this.back(b, beyond, { sid: s.id, who, place, home: s === home,
+      ...this.back(b, beyond, { sid: s.id, by, home: s === home,
         posted: this.posted(region, beyond!).includes(s) }));
     }
     return lines;
@@ -197,23 +199,29 @@ export class RegionBorders {
     return [id, ...Object.keys(after?.by ?? {}).map(k => `${id}_${k}`)];
   }
   // Whoever of a settlement the news of the road is had from and brought to, by their work there: who lodges
-  // travellers, and where nobody does, who buys of them; and where they are found.
-  private static hearer(region: Region, s: Region['settlements'][number]): { who: string; place: string } {
+  // travellers, and where nobody does, who buys of them; where they are found; and a country's words of them as they
+  // say it: {keeper} their name, {bar} what stands in front of them by what they live by (borders.json's bar), since
+  // whoever heals has no bar to lean on, nor has a trader (OR-13246).
+  private static hearer(region: Region, s: Region['settlements'][number]): Hearer {
     const role = (['innkeeper', 'merchant'] as const).find(r => s[r]) ?? 'innkeeper';
-    return { who: `${s.id}_${role}`, place: SettlementWriter.standing(region, s, role) };
+    return { who: `${s.id}_${role}`, place: SettlementWriter.standing(region, s, role),
+      bar: borders.bar[SettlementWriter.livesBy(region, s, role)] };
+  }
+  private static heard(text: string, { who, bar }: Hearer): string {
+    return text.replaceAll('{keeper}', `{${who}}`).replaceAll('{bar}', bar);
   }
   // What a tale is worth to whoever hears it (the template's onTheHouse), said after it.
   private static readonly bed = "'There is a bed for you here tonight,' {keeper} says, 'and nothing to pay.'";
   // The company back from a country seen through, told what the road brought down of it before the company says its
   // own part: the report and the company's own history, said apart (a world that remembers). The notice comes down.
   private static back(b: { room: string }, beyond: NonNullable<NonNullable<Region['beyond']>[Border['side']]>,
-    { sid, who, place, home, posted }: { sid: string; who: string; place: string; home: boolean; posted: boolean }) {
+    { sid, by, home, posted }: { sid: string; by: Hearer; home: boolean; posted: boolean }) {
     if (!this.remembers(beyond)) { return []; }
-    const q = JSON.stringify, id = `${b.room}_beyond`, been = `Tell {${who}} you have been to ${beyond!.name}`;
+    const q = JSON.stringify, id = `${b.room}_beyond`, { who, place } = by, been = `Tell {${who}} you have been to ${beyond!.name}`;
     const notice = beyond.notice && posted ? `${b.room}_notice_${sid}` : '';
     const afters = this.afters(id, beyond!.after!).map(a => ({ ...a, topic: `${id}_back_${sid}${a.key}` }));
     return [...afters.flatMap(a => this.kyr('back', { topic: a.topic, who, title: q(been), id, when: a.when,
-      says: q(`${a.told} ${this.bed}`.replaceAll('{keeper}', `{${who}}`)), notice, place })),
+      says: q(this.heard(`${a.told} ${this.bed}`, by)), notice, place })),
     ...home ? this.kyr('home', { id, sid, who, place, aim: q(`${been}, and how it went.`),
       told: afters.map(a => `done(${a.topic})`).join(' or ') }) : []];
   }
