@@ -32,6 +32,12 @@ Module lastnote_journeys "The Last Note, the four endings" {
     Expect reached(scar_down).
   }
 
+  // A company come down off the fell past midnight had stood at the wall and heard nothing, where she was still in the yard.
+  Spec late_hum "she is heard humming for as long as she is out in the yard, past midnight too" seed lastnote {
+    Play arrive, osmund, tamsen, "To the Whistling Stone", "=day 1 23:40", "To the green".
+    Expect knows(party, home_heard).
+  }
+
   Spec coach "Tamsen takes the coach if she is not asked to the Stone" seed lastnote from arrive, osmund, tamsen, waitEnd {
     Expect tamsenGone(party).
   }

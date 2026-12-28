@@ -23,7 +23,7 @@ the signs are seen: evidence()
 Osmund speaks: osmundVouches(party)
 she has come: tamsenCame(party)
 the wind is up: eveningWind()
-the night is come: hour(clock) >= 21 or hour(clock) < 1
+the night is come: yardHour()
 you have the bone: holding(party, maud_whistle)
 he is let go: wickReleased(party)
 Osmund is in the Dipper: at(osmund, taproom)
