@@ -36,6 +36,16 @@ describe('a reckoning\'s fights', () => {
     }
     expect(muster.meant?.size).toBe(foes.length);
   });
+  // s1's warrior, turned against her own by a blow struck before her first turn, had no engaging to choose; a page that
+  // weighed the fight stopped at "Illegal combat command" (the world gate's fifth trip, 28 December).
+  it('are engaged only by whoever has a choice of it', () => {
+    const battle = Battle.encounter(store, sides, { seed: 'turned', maxTurns: 300, moment: 'sprung', rehearsed: true });
+    expect(foes.map(f => f.id)).toContain(battle.acting);
+    battle.offerTime = true;
+    battle.view.combatants[0]!.statuses.push({ id: 'insane', remaining: 3 }, { id: 'charmed', remaining: 3 });
+    PlainBlows.fight(battle, new Set(ours.map(c => c.id)), true);
+    expect(battle.state.outcome).toBeTruthy();
+  });
   it('throw dice alone as Deem throws them, over one stream with whatever else is asked of it', () => {
     const seed = 'dice', deem = new Deem({ seed: Expressions.seed(seed), stdlib: Expressions.stdlib });
     const thrown = new Expressions(seed);
