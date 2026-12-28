@@ -119,7 +119,7 @@ class Wild {
     // And the one who spoke of them is told how it ended, once, and says it no more.
     expect(await Wild.inTown(t, keeper)).toBe(near);
     expect([t.latest.includes(who), go()]).toEqual([false, []]);
-    await t.play(`Talk to ${near}`, `Tell ${near} ${play.tell}`);
+    await t.play(`Talk to ${near}$`, `Tell ${near} ${play.tell}`);
     expect(t.offers(`Tell ${near} ${play.tell}`)).toBe(false);
   }
   // kite, or thorn where a cache is wanted: jade's assembled country no longer draws one (7 November), nor kite's
