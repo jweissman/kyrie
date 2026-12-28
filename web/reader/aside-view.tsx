@@ -138,10 +138,11 @@ export class AsideView {
       <circle cx="50" cy="50" r="49" pathLength="100" />
       {left > 0 && <circle className="left" cx="50" cy="50" r="49" pathLength="100" strokeDasharray={`${left} 100`} />}</svg>;
   }
-  // How they are in words, where the ring does not say it: that they are down and why, and what ails them.
+  // How they are in words, where the ring does not say it: that they are down and why, and what ails them. Of one down it
+  // is a passage, under their row and as wide as it (aside.css; OR-13045).
   static How({ m }: { m: AsideMember }) {
     if (!m.down && !m.ails.length) { return null; }
-    return <p className="aside-how">{m.down && <b>{m.said}</b>}
+    return <p className={`aside-how${m.down ? ' whole' : ''}`}>{m.down && <b>{m.said}</b>}
       {m.ails.length > 0 && <span>{AsideView.words(m.ails.join(', '))}</span>}
       {m.down && <span className="aside-why">{AsideView.words(m.down)}</span>}</p>;
   }

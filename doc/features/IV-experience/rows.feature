@@ -1772,6 +1772,16 @@ Feature: Rows, lenses and the frame
       under the rows cuts, the key that asks why says whole (OR-12950)
     When: M22-beta, Game
 
+  @OR-13045 @P3 @defect
+  Scenario: What is said of one who is down stands under their row in the side panel, as wide as it
+    Wanted: "Down. Senseless: no cure reaches them …" in twelve lines of two words beside a name | impatient-presser-v3-9,
+      P155, 28 December
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: draws hit points on the hurt alone, by the ring, its figures for a reader; in words what ails them, and one down
+    Status: closed (28 Dec, forecast-1229): a passage under the row, six lines in the Spectrum and three on the painted page
+    When: M22-beta, Game
+
   @OR-12959 @P2 @defect
   Scenario: A page of a book asked for by its name goes back to where it was asked for
     Wanted: Escape from the aims, opened by the side panel, came to "Something else…", a page never opened, and the
