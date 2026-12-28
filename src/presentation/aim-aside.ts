@@ -227,7 +227,8 @@ export class AimAside {
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
     if (on) {
-      return SiteRest.held(CompanySenses.label(campaign, on), this.wanted(campaign));
+      const over = Guarded.over(campaign, on);
+      return SiteRest.held(CompanySenses.label(campaign, on), { ...this.wanted(campaign), over });
     }
     const shut = lead.source === 'deeper' && stand.ways.find(w => w.to === lead.next[0] && w.barred && !w.bars && !w.guarded);
     if (shut) { return SiteRest.unopened(CompanySenses.label(campaign, shut.to)); }
@@ -335,7 +336,8 @@ export class AimAside {
     if (!site || !SiteRest.dreaded({ campaign }, stand.here, site)) { return undefined; }
     // Never said as "nothing more is open", which is untrue beside a way open from here into a room of it not yet been
     // to (OR-10211; impatient-presser-v3-2, P33/P45).
-    return SiteRest.past(CompanySenses.label(campaign, site), this.wanted(campaign));
+    return SiteRest.past(CompanySenses.label(campaign, site),
+      { ...this.wanted(campaign), over: !SiteRest.felling({ campaign }, stand.here, site) });
   }
   private static wanted(campaign: CampaignView): { first: string; alone: boolean } {
     const { partyIds } = campaign.readout;

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { GoldRounds } from '../support/gold-rounds';
 import type { Glance } from '../../src/presentation/glance-types';
+import type { CreatureGenerationContext } from '../../src/content';
 
 // The gold's contract at every turn (OR-8752), as the sixteen lives and owner10 hold it (test/gold-rounds): with an aim
 // followed, a witnessed gold step, a grave but led step, or a stated frontier, exactly one. Here its reader is shown to
@@ -29,18 +30,28 @@ describe('the gold\'s contract', () => {
     expect(breach({ ...g, acts: plain, continuance: { kind: 'led', witness } })).toBeUndefined();
     expect(breach({ ...g, continuance: { kind: 'frontier', said: ' ' } })).toMatch(/says nothing/);
   });
-  // OR-10562: the page said "Attack Avarrax: your aim's way, at a risk", and offered no such row.
-  it('draws the row of a step it leads to at a risk, in no gold', async () => {
-    const t = (await Tiny.start(`
+  // OR-10562: the page said "Attack Avarrax: your aim's way, at a risk", and offered no such row. So of a fight the
+  // company would likely win, and the one who plays may well fall in; one beyond it is not led to at a risk (OR-13047:
+  // test/small/led-fight), but said to be what keeps the aim.
+  const foe = async (of: string, party: { name: string; classId: string; level: number }[]) => (await Tiny.start(`
       Place town "Hythe" is settlement. Place nave "the nave" is room within town.
       Place tower "the tower" is room within town. Passage stair "the stair" is stair between nave and tower.
-      Company party "You" of 1 at tower.
-      Person drake "Avarrax" at tower { Role "a troll". Species troll. Level 5. }
+      Company party "You" of ${party.length} at tower.
+      Person drake "Avarrax" at tower { Role "a foe". Species ${of}. }
       Objective slay when not dead(drake) "Avarrax stands between you and the hoard.". Goal false.`,
-    { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior', level: 3 }] })).follow('slay');
-    const g = t.glance, k = g.continuance;
-    expect(k).toMatchObject({ kind: 'led', witness: 't__drake/0:Attack' });
+  { horizon: ['inhabitants'], party: party.map(p => ({ raceId: 'human', ...p })) as CreatureGenerationContext[] })).follow('slay');
+  it('draws the row of a step it leads to at a risk, in no gold', async () => {
+    const t = await foe('goblin. Level 1', [{ name: 'Sib', classId: 'mage', level: 1 }, { name: 'Car', classId: 'warrior', level: 1 }]);
+    const g = t.glance;
+    expect(g.continuance).toMatchObject({ kind: 'led', witness: 't__drake/0:Attack' });
     expect(g.acts.map(a => [a.label, !!a.continues])).toEqual([['To the nave', false], ['Attack Avarrax', false]]);
+    expect(GoldRounds.breach(t.campaign, g, t.screen)).toBeUndefined();
+  });
+  it('leads to no fight beyond the company, and says what keeps the aim', async () => {
+    const t = await foe('troll. Level 5', [{ name: 'Tam', classId: 'warrior', level: 3 }]), g = t.glance;
+    expect(g.continuance).toEqual({ kind: 'frontier', need: true,
+      said: 'Avarrax here is beyond you as you are; more hands, or more seasoning, first.' });
+    expect(g.acts.map(a => [a.label, !!a.continues])).toEqual([['To the nave', false]]);
     expect(GoldRounds.breach(t.campaign, g, t.screen)).toBeUndefined();
   });
   // And the trust it carries (the impatient presser's third cold run, P73-P153; OR-8094): never gold on a row whose
