@@ -94,11 +94,29 @@ describe('summoning', () => {
     const called = battle.state.combatants.find(f => f.summoner === 'caster')!;
     expect(called.level).toBe(3);
     const s = Canon.creature(called.raceId);
-    expect(['wolf', 'boar', 'crocodile']).toContain(called.raceId);
+    expect(['wolf', 'boar', 'crocodile', 'centipede/large_centipede', 'spider/medium_spider', 'snake/medium_viper'])
+      .toContain(called.raceId);
     if (s.statistics!.growth?.hitPoints) {
       const g = s.statistics!.growth.hitPoints;
       expect(called.maxHp).toBe(Math.max(1, g.base + Math.round((called.constitution - 10) / 2) + g.perLevel * 3));
     }
+  });
+  it('calls venomous allies with their own bite and a finite service in a cave', () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 40 && seen.size < 3; i++) {
+      const mage = Field.caster('summon_monster_ii', 5);
+      mage.environment = 'cave';
+      const battle = Field.battle([mage, ...Field.foes(1)], 'cavern-' + i);
+      Field.until(battle, 'caster');
+      Field.cast(battle, 'summon_monster_ii');
+      const called = battle.state.combatants.find(f => f.summoner === 'caster')!;
+      if (!called.raceId.includes('/')) { continue; }
+      expect(called.team).toBe('fighters');
+      expect(called.summonedRounds).toBeGreaterThan(0);
+      expect(called.equipment.weapon.onHit?.[0]?.save?.kind).toBe('poison');
+      seen.add(called.raceId);
+    }
+    expect([...seen].sort()).toEqual(['centipede/large_centipede', 'snake/medium_viper', 'spider/medium_spider']);
   });
   it('gives a ranger the companion beast of its people', () => {
     const elf = Field.caster('summon_animal', 2, 'elf', 'ranger');

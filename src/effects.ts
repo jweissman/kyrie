@@ -418,6 +418,7 @@ export class Effects {
     // A flame in hand is one: a lantern lit puts out the candle that burned (see Flames).
     const out = Flames.out(target.statuses, effect.status);
     target.statuses = target.statuses.filter(s => !out.includes(s) && (s.id !== effect.status
+      || status.stacking === 'independent'
       || (status.stacking === 'source-refresh' && s.source !== context.source?.id)));
     const pools = Pools.laid(status.modifiers, expressions, () => Effects.context(by, castingLevel));
     const images = Images.laid(status.modifiers.images, context, target);

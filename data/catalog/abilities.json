@@ -2492,24 +2492,24 @@
     "summon_monster_ii": {
       "name": "Summon Monster II",
       "kind": "spell",
-      "description": "Call wolf, boar or crocodile to fight beside you for one round per caster level.",
+      "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_ii", "fidelity": "adapted", "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iii": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call lion, bear or snake to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, huge centipede or large viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_iii", "fidelity": "adapted", "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_vermin": {
       "name": "Summon Vermin",
@@ -2586,7 +2586,7 @@
       "description": "Restore ten hit points per caster level, up to 150, and clear afflictions from one ally.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(150, 10 * #castingLevel)"}, "target": "ally"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "ally"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "ally"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "domain": "life", "school": "conjuration"},
@@ -2693,24 +2693,24 @@
     "summon_monster_ii_divine": {
       "name": "Summon Monster II",
       "kind": "spell",
-      "description": "Call wolf, boar or crocodile to fight beside you for one round per caster level.",
+      "description": "Call a wolf, boar, crocodile, large centipede, medium spider or medium viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "wolf", "from": ["wolf", "boar", "crocodile", "centipede/large_centipede", "spider/medium_spider", "snake/medium_viper"], "level": 3, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 2, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-ii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iii_divine": {
       "name": "Summon Monster III",
       "kind": "spell",
-      "description": "Call lion, bear or snake to fight beside you for one round per caster level.",
+      "description": "Call a lion, bear, snake, huge centipede or large viper to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "lion", "from": ["lion", "bear", "snake", "centipede/huge_centipede", "snake/large_viper"], "level": 5, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 3, "school": "conjuration", "domain": "nature"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-iii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_iv_divine": {
       "name": "Summon Monster IV",
@@ -2737,13 +2737,13 @@
     "summon_monster_vi_divine": {
       "name": "Summon Monster VI",
       "kind": "spell",
-      "description": "Call elemental or wyvern to fight beside you for one round per caster level.",
+      "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 6, "school": "conjuration", "domain": "storm"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_vii_divine": {
       "name": "Summon Monster VII",
@@ -2759,24 +2759,24 @@
     "summon_monster_viii": {
       "name": "Summon Monster VIII",
       "kind": "spell",
-      "description": "Call elemental or ifrit to fight beside you for one round per caster level.",
+      "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 8, "school": "conjuration"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_viii_divine": {
       "name": "Summon Monster VIII",
       "kind": "spell",
-      "description": "Call elemental or ifrit to fight beside you for one round per caster level.",
+      "description": "Call an elemental, ifrit, colossal centipede or gargantuan spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "ifrit", "centipede/colossal_centipede", "spider/gargantuan_spider"], "level": 15, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 8, "school": "conjuration", "domain": "magic"},
-      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"kyr": true, "srd35": "spell:summon-monster-viii", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_ix": {
       "name": "Summon Monster IX",
@@ -5871,11 +5871,11 @@
       "description": "Restore each ally by ten points per caster level, to 250, and clear the afflictions a Heal can end.",
       "effects": [
         {"kind": "heal", "amount": {"kind": "deem", "expression": "min(250, 10 * #castingLevel)"}, "target": "allies"},
-        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|poison|sickened|stun|stunned", "target": "allies"}
+        {"kind": "remove", "status": "", "pattern": "blinded|color_blinded|confused|dazed|dazzled|deafened|disease|diseased|exhausted|fatigue|fatigued|feebleminded|broken_mind|fevered|insane|nauseated|numbed|venom_weak|venom_sick|poison|sickened|stun|stunned", "target": "allies"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "life"},
-      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to Numbed and Fevered; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}
+      "source": {"orsino": "divineSpell:mass_heal", "srd35": "spell:heal-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's ninth-level Heal, Mass: ten hit points per caster level to 250, and Heal's removals for each target. Kyr rolls the heal independently for every ally in the encounter, without the SRD's close range or target-count limit. Only represented afflictions are removed; ability damage is limited to represented illnesses and venoms; undead harm and the willing target's spell-resistance waiver are omitted. The extracted spell row has no heal field, so the source text's 10-per-level formula is retained here."}
     },
     "meteor_swarm": {
       "name": "Meteor Swarm",
@@ -5937,13 +5937,13 @@
     "summon_monster_vi": {
       "name": "Summon Monster VI",
       "kind": "spell",
-      "description": "Call elemental or wyvern to fight beside you for one round per caster level.",
+      "description": "Call an elemental, wyvern, gargantuan centipede or huge spider to fight beside you for one round per caster level.",
       "effects": [
-        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
+        {"kind": "summon", "target": "self", "creature": "elemental", "from": ["elemental", "wyvern", "centipede/gargantuan_centipede", "spider/huge_spider"], "level": 11, "duration": {"kind": "deem", "expression": "#castingLevel"}}
       ],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 6, "school": "conjuration"},
-      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends."}
+      "source": {"orsino": "arcaneSpell:summon_monster_vi", "srd35": "spell:summon-monster-vi", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Sor/Wiz slot and the SRD school. The local bestiary supplies one ally for one round per caster level, at most until the fight ends. The venomous breeds use the source sizes without the fiendish template."}
     },
     "summon_monster_vii": {
       "name": "Summon Monster VII",

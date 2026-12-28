@@ -1,3 +1,4 @@
+import { Venoms } from './venoms';
 import { SpellVersions } from './spell-versions';
 import { Subschools } from './subschools';
 import studies from '../../data/catalog/spell-studies.json';
@@ -116,8 +117,10 @@ export class Canon {
   };
   static readonly abilities = SpellVersions.add(Subschools.classified(
     Canon.merge<Ability>('ability', orsinoAbilities.abilities, abilities.abilities)), Canon.rules);
+  private static readonly venom = Venoms.compile(variations.variations as unknown as Record<string, Overlay>,
+    conditions.conditions);
   static readonly conditions = Canon.merge<Condition>('condition', orsinoConditions.conditions,
-    { ...conditions.conditions, ...Canon.favours() });
+    { ...conditions.conditions, ...Canon.venom.conditions, ...Canon.favours() });
   // The perks, declared in Mercy (data/rules/perks.mercy), beside the hand-written traits (OR-6090).
   static readonly traits = Canon.merge<Trait>('trait', orsinoTraits.traits, { ...traits.traits, ...PerkForms.traits() });
   // A people's size is a trait its members are born with (small, large: see Sizes), beside its own.
@@ -271,7 +274,7 @@ export class Canon {
     const [base, ...ids] = named.split('/');
     return Object.hasOwn(this.species, base!) && ids.every(v => Object.hasOwn(this.variations, v));
   }
-  static readonly variations = variations.variations as unknown as Record<string, Overlay>;
+  static readonly variations = Canon.venom.variations;
   // A base and its variations as one kind (see creature).
   static vary(base: string, b: Species, ids: string[]): Species {
     const over = ids.map(v => this.variations[v]);

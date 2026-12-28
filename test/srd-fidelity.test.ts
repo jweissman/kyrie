@@ -17,6 +17,14 @@ import { SrdSchool } from '../scripts/srd-school';
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
+const venomousBreeds = [
+  'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
+  'centipede/huge_centipede', 'centipede/gargantuan_centipede', 'centipede/colossal_centipede',
+  'spider/tiny_spider', 'spider/medium_spider', 'spider/large_spider',
+  'spider/huge_spider', 'spider/gargantuan_spider', 'spider/colossal_spider',
+  'snake/tiny_viper', 'snake/small_viper', 'snake/medium_viper',
+  'snake/large_viper', 'snake/huge_viper',
+];
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 describe('the SRD fidelity census', () => {
   it('counts travellers together and reads a limit on object size as one target', () => {
@@ -62,6 +70,12 @@ describe('the SRD fidelity census', () => {
       { id: string; grade: string; mapped: { id: string }[]; capabilities: string[] }[];
     expect(records).toHaveLength(Object.keys(CreatureFidelity.monsters).length);
     expect(records.find(r => r.id === 'rat')?.mapped.map(m => m.id)).toEqual(['rat', 'rat/cellar']);
+    expect(records.find(r => r.id === 'monstrous-spider-small')?.mapped).toMatchObject([
+      { id: 'spider', seen: true, resolution: false }, { id: 'spider/pit', seen: false, resolution: true }
+    ]);
+    expect(records.find(r => r.id === 'snake-medium-viper')?.mapped).toMatchObject([
+      { id: 'snake/medium_viper', seen: false, calls: ['summon_monster_ii', 'summon_monster_ii_divine'] }
+    ]);
     expect(records.find(r => r.id === 'badger')?.capabilities).toContain('special.attack.rage');
     expect(readFileSync('doc/architecture/mission-21/rules/srd-creature-manifest.md', 'utf8'))
       .toContain('# The SRD creature manifest');
@@ -322,6 +336,7 @@ describe('SRD durations and resolution grades', () => {
     // the midden rat's (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40,
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
+      ...venomousBreeds,
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',
