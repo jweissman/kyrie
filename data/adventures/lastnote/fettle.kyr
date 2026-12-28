@@ -6,6 +6,7 @@ Module lastnote "The Last Note" {
     State waiting "A black-and-white dog lies against the foot of the Stone with his chin on his paws and his eyes on the Scar. A hundred yards of dead bracken have been flattened round him. He has not eaten.".
     State up "Fettle is on his feet beside the Stone, and has been since the phrase ended. He is quivering from the ears to the tail, and he is looking down into the dale.".
     State away "The hollow where Fettle lay is empty, and the bracken is still flat.".
+    State home "Fettle is asleep on Maud Ellerby's chair, with his nose over the edge of it. One ear turns when the door opens.".
   }
   Thing voice_stone "the Whistling Stone" at stone {
     Tries listening.
@@ -13,6 +14,7 @@ Module lastnote "The Last Note" {
   }
   Observe stone_day near voice_stone when tried(voice_stone, listening) and not eveningWind() and not knows(party, lift_heard) "You put your ear to the bored hole. There is a hollow breath, and no tune in it. It is a stone, in the daytime. A boy with a flask going by on the fell says it only speaks when the evening wind rises.".
   Observe stone_eve near voice_stone when tried(voice_stone, listening) and eveningWind() and not knows(party, lift_heard) "The wind has come round to the west, and the stone begins to sing: two notes held, a catch of breath, and a turn that goes up the wall of the fell and out. The dog lifts his head at the second note, and puts it down at the turn." teaches lift_heard.
+  Observe stone_hollow at stone when not at(fettle, stone) "The hollow at the foot of the Stone is empty, and the bracken is still flat.".
   Kind maud_whistle "Maud Ellerby's whistle" is treasure worth 0 weighing 1 described "A sheep's shin-bone, cut and bored, worn yellow. The teeth marks at the mouth end are Maud Ellerby's, and under them a girl's.".
   Action whistle_whole "Whistle all of Maud Ellerby's phrase to Fettle: the Out, the Lift, the Home" at stone before fettle {
     Description "Three parts, in her order, on her bone.".

@@ -1,6 +1,5 @@
 Module lastnote "The Last Note" {
-  // Harrowgill lies in the bowl of a dale under Slipe Scar. The story's clock: day 1 begins at eight in the morning. The
-  // Trial opens at noon on day 3 (hour 12) and the Lady's Run is at three. The Scar goes at four.
+  // Harrowgill lies in the bowl of a dale under Slipe Scar.
   Description "Harrowgill holds its sheepdog Trial on the third day, under a peat-face that has begun to move. The champion handler is dead, and her dog is waiting at her stone for the last note of a whistle.".
   Place country "the Harrowgill dale" is region within imbar.
   Place approach "the dale road" is wilderness within country.
@@ -22,16 +21,30 @@ Module lastnote "The Last Note" {
   Passage inn_door "the door of the Dipper" is door between taproom and green.
   Passage cottage_door "the Ellerby door" is door between kitchen and yard.
   Passage yard_gate "the yard gate" is door between yard and green taking 2 minutes.
-  Passage trial_path "the course path" is path between green and allotment taking 5 minutes.
+  Passage trial_path "the course path" is path between green and allotment taking 5 minutes
+    opening when not slid(party).
   Passage fell_path "the fell path" is path between green and stone taking 40 minutes.
-  Passage scar_track "the sheep track" is path between stone and scarfoot taking 30 minutes.
+  Passage scar_track "the sheep track" is path between stone and scarfoot taking 30 minutes
+    opening when not slid(party).
   Passage crack_climb "the peat steps" is path between scarfoot and crack taking 30 minutes.
-  Passage fold_road "the fold road" is path between allotment and highfold taking 30 minutes.
+  Passage fold_road "the fold road" is path between allotment and highfold taking 30 minutes
+    opening when not slid(party).
   Passage wall_path "the wall path" is path between stone and highfold taking 20 minutes.
-  // Trial hours. A day is 24 hours from eight in the morning of day 1.
-  Query trialOpen() means day(clock) >= 3 and hour(clock) >= 12.
-  Query runHour() means day(clock) >= 3 and hour(clock) >= 15.
-  Query slideHour() means day(clock) >= 3 and hour(clock) >= 16.
-  Query coachGone() means day(clock) >= 3 and hour(clock) >= 9.
+  // The story's days are the company's: the first is the one it comes on, however old the world is by then. The Trial
+  // opens on the third at noon, the Run is at three, and the Scar goes at four.
+  Relation came(group). Measure cameOn(group). Measure slidAt(group).
+  Rule days_begin when within(party, country) and not came(party) { Assert came(party). Set cameOn(party) to day(clock). }
+  Query thirdDay() means came(party) and day(clock) - cameOn(party) == 2.
+  Query pastThird() means came(party) and day(clock) - cameOn(party) >= 3.
+  Query coachGone() means pastThird() or (thirdDay() and hour(clock) >= 9).
+  Query trialOpen() means pastThird() or (thirdDay() and hour(clock) >= 12).
+  // When whoever means to see the Run sets out for the fold wall.
+  Query wallHour() means thirdDay() and hour(clock) >= 13.
+  Query runHour() means pastThird() or (thirdDay() and hour(clock) >= 15).
+  Query slideHour() means pastThird() or (thirdDay() and hour(clock) >= 16).
+  // The Run waits for nothing but the dog; the Scar, once he is running, for the Home.
+  Query runBegins() means runHour() and wickReleased(party) and not runs(party) and not slid(party).
+  Query homeDue() means gathered(party) and runs(party) and not homeSung(party) and watch(clock) > runAt(party) + 4.
+  Query scarGoes() means slideHour() and not slid(party) and (not runs(party) or homeSung(party)).
   Query eveningWind() means hour(clock) >= 17 and hour(clock) < 23.
 }
