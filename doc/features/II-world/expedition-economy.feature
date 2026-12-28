@@ -437,6 +437,19 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       be worn is looked at first, in Trade; a sale of several things says each and its coin on a second look
     When: M22-beta, World
 
+  @OR-12947 @P1 @requirement
+  Scenario: The needs a town can meet come before the aim's step out of it
+    Wanted: of sixteen lives led home by the page, several went out again unsold, hurt or with a bounty unclaimed, the
+      bed and the buyer known (pufopude's warrior with twelve finds of 206 coin; fowigono's with a friend at 6 of 8).
+      What is owed, then the sale, then the bed; only where this town can meet it now; and the aim's gold next after
+      them | loop-home-1229, 28 December
+    Spec: test/small/town-first.test.ts
+    In: a town come home to
+    Test: is left whole, paid and rested in seven presses, hurt, laden and owed as the company came
+    Status: closed (28 Dec, loop-needs-1229): not while something presses (a danger, an answer owed, one of them down, an
+      aim that the day would take), nor for a need left standing as long as any row may
+    When: M22-beta, World
+
   @OR-13284 @P1 @requirement
   Scenario: What the company is in the middle of stands first, and no fold stands within a fold
     Spec: test/village-pages.test.ts

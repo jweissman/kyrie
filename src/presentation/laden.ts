@@ -32,8 +32,8 @@ interface Selling { item: string; kind: string; buyer: string; coin: number; at:
 // her purse and a merchant of the town who would have given her a hundred and twenty-five: at the counter the sale is
 // marked (Deals), and nothing had ever led to the counter but a debt's own aim.
 // It is a row beside the others, in a deal's colour (DR-405), and no aim: gold only where the aim followed is short of
-// coin, or where the company carries more than it can (full). Nor is it led while something presses: a hurt, somebody
-// to be brought out or home, an aim that the day would take, coin already in hand for a debt.
+// coin, or where the company carries more than it can (full). Nor is it led while something presses: one of them down,
+// somebody to be brought out or home, an aim that the day would take, coin already in hand for a debt.
 export class Laden {
   // Someone of the company carrying more than they can (the rules' laden: it goes at half its pace), who would not with
   // what a buyer it knows of at home would take off them: that is a reason to turn back, from wherever it stands, and
@@ -58,11 +58,11 @@ export class Laden {
   }
   // The best sale from here: of each thing the most that anyone would give for it, here before elsewhere, where the aim
   // goes before where it does not, then the nearest; and of the things, what sells here, then what brings most.
-  static of(town: Town, at: { named: ReadonlySet<string>; hurt: boolean }): Sale | undefined {
+  static of(town: Town, named: ReadonlySet<string>): Sale | undefined {
     const { campaign, screen } = town;
-    if (at.hurt || !screen.path.some(p => p.kind === 'settlement')) { return undefined; }
+    if (!screen.path.some(p => p.kind === 'settlement')) { return undefined; }
     const order = [screen.place.id, ...this.about(screen)
-      .toSorted((a, b) => Number(at.named.has(b)) - Number(at.named.has(a)))];
+      .toSorted((a, b) => Number(named.has(b)) - Number(named.has(a)))];
     const all = this.sales(town, order).toSorted((a, b) => b.coin - a.coin || a.at - b.at);
     const best = all.filter((s, i) => all.findIndex(x => x.item === s.item) === i);
     const sale = best.find(s => !s.at) ?? best[0];
@@ -104,13 +104,13 @@ export class Laden {
   }
   // What comes before any sale: whoever warns the company off or has put something to it, one of it down (never the
   // dead, whom no haste helps), somebody being taken home.
-  private static stopped({ campaign, screen: { party, warned, engaged } }: Town): boolean {
+  static stopped({ campaign, screen: { party, warned, engaged } }: Town): boolean {
     return !!warned || !!engaged || party.some(m => m.hp <= 0 && !Conditions.dead(m.conditions))
       || Knowing.escorts(campaign);
   }
   // An aim that comes before one it has no need of: with the coin it wants in the purse already, about somebody held,
   // or that the day would take.
-  private static presses({ campaign }: Pick<Town, 'campaign'>): boolean {
+  static presses({ campaign }: Pick<Town, 'campaign'>): boolean {
     const def = Undertakings.followed(campaign);
     if (!def) { return false; }
     const { about, waitsOn } = Processes.of(campaign, def);
@@ -118,7 +118,10 @@ export class Laden {
   }
   static said({ coin }: Sale): string { return `${coin} coin`; }
   static label(label: string, { thing }: Sale): string { return `${label}, to sell ${thing}`; }
-  // Whether a row is the one that goes there, or the talk it is made in.
+  // The row that goes there, or the talk it is made in.
+  static row(cands: readonly Candidate[], sale: Sale, here: string): Candidate | undefined {
+    return cands.find(c => this.is(c, sale, here));
+  }
   private static is(c: Candidate, sale: Sale, here: string): boolean {
     return sale.at === here ? !!c.sale : this.goes(c);
   }
@@ -129,7 +132,7 @@ export class Laden {
     return row && AimAnswer.gold(c.acts, row);
   }
   // What stands here to be dealt with before anything is sold; the way back from it is no more than one more way.
-  private static readonly first: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);
+  static readonly first: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);
   // Among the four, beside the aim's step. Before it where that step goes away from the sale, out of the shop or out of
   // the town: never before a bed, nor before what will not wait.
   static led(acts: Promoted[], cands: readonly Candidate[], sale: Sale | undefined, page: Stood): Promoted[] {
