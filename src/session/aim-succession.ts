@@ -11,7 +11,8 @@ import { RegionIds } from '../region-ids';
 export interface AimGone { aim: string; arisen: readonly Objective[]; held: readonly Objective[]; aside: boolean;
   onto?: string }
 // The ways one aim goes on into another, in the order they are asked.
-export type SucceededBy = 'end' | 'after' | 'door' | 'lone' | 'errand' | 'taught' | 'meanwhile';
+export type SucceededBy = 'end' | 'after' | 'door' | 'lone' | 'errand' | 'taught' | 'meanwhile'
+  | 'telling';
 export interface Successor { by: SucceededBy; next: Objective }
 
 // What an aim followed goes on into once it has ended, and by which way (OR-12937). Pursuit follows the first there is;
@@ -21,7 +22,8 @@ export interface Successor { by: SucceededBy; next: Objective }
 export class AimSuccession {
   // Told of each aim ended and what was chosen after it, by whoever is asking why (WhyAim); nobody, in play.
   static witness?: ((campaign: CampaignView, gone: AimGone, chosen: Successor | undefined) => void) | undefined;
-  static readonly order: readonly SucceededBy[] = ['end', 'after', 'door', 'lone', 'errand', 'taught', 'meanwhile'];
+  static readonly order: readonly SucceededBy[] = ['end', 'after', 'door', 'lone', 'errand', 'taught', 'meanwhile',
+    'telling'];
   // The first that there is.
   static of(campaign: CampaignView, gone: AimGone): Successor | undefined {
     for (const by of this.order) {
@@ -41,7 +43,8 @@ export class AimSuccession {
   static door(aim: string): string | undefined { return RegionIds.leadTo(aim) ?? RegionIds.onward(aim); }
   private static readonly by: Record<SucceededBy, (c: CampaignView, gone: AimGone) => Objective | undefined> = {
     end: AimSuccession.sameEnd, after: AimSuccession.nextStep, door: AimSuccession.pastDoor, lone: AimSuccession.alone,
-    errand: AimSuccession.ownErrand, taught: AimSuccession.opened, meanwhile: AimSuccession.waiting };
+    errand: AimSuccession.ownErrand, taught: AimSuccession.opened, meanwhile: AimSuccession.waiting,
+    telling: AimSuccession.telling };
   // The aim the one followed was led on to, held for the same end (Pursuit.onto).
   private static sameEnd(this: void, _: CampaignView, { onto, held }: AimGone): Objective | undefined {
     return onto === undefined ? undefined : held.find(o => o.id === onto);
@@ -101,6 +104,11 @@ export class AimSuccession {
     if (aside) { return undefined; }
     const story = Undertakings.story(aim), [other, ...more] = AimSuccession.within(story, held);
     return other && !more.length && AimSuccession.within(story, Processes.past(campaign)).length ? other : undefined;
+  }
+  // Last, with nothing more of the story to do, the telling of it where the company lives (RegionBorders.back,
+  // OR-13244), before what was set aside for it: no life led through a story had been led home to say so.
+  private static telling(this: void, _: CampaignView, { aim, held }: AimGone): Objective | undefined {
+    return held.find(o => RegionIds.tellingOf(o.id) === Undertakings.story(aim));
   }
   private static within(story: string, aims: readonly Objective[]): Objective[] {
     return aims.filter(o => Undertakings.story(o.id) === story);
