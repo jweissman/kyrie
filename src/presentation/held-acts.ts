@@ -195,14 +195,23 @@ export class HeldActs {
     // No prefix (OR-72: "Follow: Look along the road between Mistshaw" read as following a road). An aim that says only
     // how things stand is said by whom or what it is about, its words beside it (OR-6900: "Your sister went into the
     // fallen stones" had been a row; OR-12065: "Take up this aim", five pages' lit first row, had not said which).
-    const act = HeldActs.said(screen, pull), about = HeldActs.subject(screen, pull);
-    const label = act ?? (about && `see about ${about}`);
-    return { choice, command: choice, label: label ? HeldActs.resolving(label) : HeldActs.taking, why: 'held', aim: pull.id,
+    const act = HeldActs.said(screen, pull), bid = HeldActs.bid(screen, pull);
+    return { choice, command: choice, label: bid ? HeldActs.resolving(bid) : HeldActs.taking, why: 'held', aim: pull.id,
       facets: ['here'], tier: 1, aspects: [], note: act ? 'take it up as your aim' : AimSaid.short(pull.text), marks: [] };
   }
+  // What an aim to take up bids, by its own words, else by whom or what it is about; none where they name neither.
+  static bid(screen: Pick<Screen, 'map'>, aim: { text: string; who?: string[]; places?: string[] }): string | undefined {
+    const about = HeldActs.said(screen, aim) ? undefined : HeldActs.subject(screen, aim);
+    return about ? `see about ${about}` : HeldActs.said(screen, aim);
+  }
   static readonly taking = 'Take up this aim';
-  // The row that takes up an aim said by what it bids: a decision, never the deed.
+  // The row that takes up an aim said by what it bids: a decision, never the deed; or, where it goes there too
+  // (HeldWay), the setting out.
   static resolving(act: string): string { return `Resolve to ${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
+  static settingOut(act: string): string {
+    const going = /^Go (?:out )?(.+)/.exec(act)?.[1];
+    return `Set out ${going ?? `to ${act.charAt(0).toLowerCase()}${act.slice(1)}`}`;
+  }
   // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
   // it" had read as doing it, OR-8003), and which: "You make it your aim." had left the player to ask what (the owner,
   // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.

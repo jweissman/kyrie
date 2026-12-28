@@ -20,7 +20,7 @@ class Fork {
     'pound-heifer': { roles: this.kept, played: ['Talk to the girl', 'Ask the girl about the heifer',
       'Take your leave'], ends: ['Pay the heifer\'s fine', 'Ask Abel to forgive the fine'] },
     'crossed-lines': { roles: 'keeper bound to fisher. water bound to shore.', played: ['Talk to Abel',
-      'Ask Abel about the fishing', 'To the lakeside', 'Resolve to settle the two boats',
+      'Ask Abel about the fishing', 'To the lakeside',
       'Talk to the woman in the other boat', 'Ask the woman in the other boat about the lines', 'Take your leave'],
     ends: ['Drive a stake at the alder\'s stump', 'Cut the other boat\'s lines'] } };
   static async at(story: string, played: readonly string[] = this.of[story]!.played): Promise<Tiny> {
@@ -32,10 +32,7 @@ class Fork {
   Stage story "a small story" of ${story} at hut { ${roles} }
   Company party "You" of 1 at hut.
   Initially Set quantity(party, gold) to 5.`, { horizon: ['belongings'], seed: 'picayune' });
-    for (const act of played) {
-      const led = act.startsWith('Resolve') && t.glance.acts.find(a => a.label.startsWith(act));
-      if (led) { await t.session.command({ key: led.command! }); } else { await t.play(act); }
-    }
+    for (const act of played) { await t.play(act); }
     return t;
   }
   // The rows the page has for the ends: those it leads with, and the talks it leads to that hold them.
@@ -83,8 +80,7 @@ describe('a story that may end one way or another', () => {
       Topic when_turns with bet "Ask Bet when the tide turns" when at(bet, shore) once { Says "'At six.'". On discuss { Assert knows(actor, tide). } }
       Objective ask_bet when not knows(party, tide) toward shore "Ask at the shore when the tide turns.".
       Company party "You" of 1 at hut.`, { horizon: ['belongings'] });
-    await t.session.command({ key: t.glance.acts.find(a => a.label.startsWith('Resolve'))!.command! });
-    t.look();
+    t.follow('ask_bet');
     expect(t.glance.continuance?.said).not.toBe('This is where your aim is. How it ends is yours to choose.');
     expect(t.gold.map(a => a.label)).toEqual(['To the lane']);
   });
