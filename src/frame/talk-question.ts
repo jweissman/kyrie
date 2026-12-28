@@ -183,8 +183,7 @@ export class TalkQuestion {
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
     // it unchosen for ten turns.
-    const spent = !salient.length && !leads && !focused.answers.length && !on && !past.length && order.length > 0
-      && order.every(c => c !== 'trade' && (TalkPages.spent(asked, c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
+    const spent = !(salient.length || leads || focused.answers.length || on || past.length) && this.over(asked, order);
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
@@ -221,6 +220,13 @@ export class TalkQuestion {
     if (!beside) { return { rows: this.named(asks, campaign) }; }
     const rows = this.named(asks.flatMap(r => r === talk.leave ? [beside.row, r] : [r]), campaign);
     return { rows, onward: rows.find(r => r.id === beside.row.id)!, beside };
+  }
+  // Whether all that is left of a talk is asked already, an unlikely word by the way aside. A word by the way alone
+  // (nothing to ask again) is no such page: it stands beside the leave, and makes no fold.
+  private static over(asked: string[], order: (Choice | 'trade')[]): boolean {
+    const spent = TalkPages.spent.bind(TalkPages, asked);
+    return order.some(c => c !== 'trade' && spent(c))
+      && order.every(c => c !== 'trade' && (spent(c) || (TalkFocus.aside(c) && !TalkFocus.favoured(c))));
   }
   // How the trade opens, and what they buy; or, where they will not deal with the company, why.
   private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;

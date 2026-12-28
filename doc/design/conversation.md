@@ -45,11 +45,11 @@ Five things, each already a fact of the world or one step from it.
 
 | | Held as | Read by a talk today |
 | --- | --- | --- |
-| What they know | their own town's people and services; the talk a keeper hears; a place they were told of | asking after (services.kyr) |
-| What they think of the company | `standingWith`; won over or not | words that warm (bonds.kyr); an answer kept back |
-| How they are made | nature, five grades, manner | the difficulty of a word; the wording of an answer |
-| What they want | a trouble to bring up; a favour; a thing they would ask | `bringingUp` only |
-| What they remember | things asked, told, tried and answered | each latch, singly |
+| Their knowledge | their own town's people and services; the talk a keeper hears; a place they were told of | asking after (services.kyr) |
+| Their regard for the company | `standingWith`; won over or not | words that warm (bonds.kyr); an answer kept back |
+| Their make | nature, five grades, manner | the difficulty of a word; the wording of an answer |
+| Their wants | a trouble to bring up; a favour; a thing they would ask | `bringingUp` only |
+| Their memory of the talk | things asked, told, tried and answered | each latch, singly |
 
 The fourth row is the thin one, and it is the cause of the list. A person who wants nothing from the company has no
 reason to speak first, to test it or to hold anything back.
@@ -78,7 +78,7 @@ Four, each the engine's (DR-523).
   "Lift it · likely · one try", "Rig a bar under it · an even chance · one try", "Say that he never said how ·
   unlikely · one try".
 - **An offer.** A price, a wage, a bargain. Trade and hire have it.
-- **A thing noticed.** A row that is there because of who is in the company, with a line said of whoever noticed.
+- **A thing noticed.** A row that is there because of a member of the company, with a line naming that member.
   The condition can be written today (`when capable(actor, lore)`); the line cannot yet (OR-13322).
 
 ## 6. Six laws
@@ -87,21 +87,22 @@ Each is a test a talk passes or fails, and each can be counted.
 
 1. **An exchange changes something the world keeps, or it is not offered** (DR-045). A place told, a regard moved,
    a coin gone, a trial met.
-2. **The company's make shows.** In a talk worth having, one row is there, or is likelier, because of who is in the
-   company. A row's odds are the plainest place a player sees their character being the reason (DR-422).
+2. **The company's make shows.** In a talk worth having, one row is there, or is likelier, because of a
+   member of it. A row's odds are the plainest place a player sees their character being the reason (DR-422).
 3. **People want things.** They ask, they test, they keep back. A named person has one thing they would ask the
    company, and remembers the answer.
 4. **Knowledge has a price:** regard, a coin, a try, or news in trade. An answer anybody gives at once is a sign
    on a wall.
-5. **News is the company's own coin.** It has been where the town has not. The first thing a town wants of a
+5. **News is the company's own coin.** It has seen places the town has not. The first thing a town wants of a
    stranger is word of the road, and telling is as much a move as asking.
 6. **One line, three replies.** An exchange that needs a fold has two exchanges in it.
 
 ## 7. Built on 28 December
 
 - **Asking after** (DR-528): anybody is asked after a healer; each answers by their own knowledge, in their manner.
-- **An answer kept back** (DR-524): the close-mouthed say "Who is asking?", and are won by a coin, by the need
-  plainly told, or by a hard word. One way is tried. Laws 2, 3 and 4 in one exchange, with no topic written.
+- **An answer kept back** (DR-524): the close-mouthed say "Who is asking?". The need plainly told wins it, or
+  misses and leaves only the purse; a coin wins it surely; a hard word wins it or shuts them for good. Laws 2, 3 and
+  4 in one exchange, with no topic written.
 - **Words that warm** (DR-522): praise, a jest, heart; heard by a part of the hearer.
 - **The trial** (DR-523): `Answer id "label" by check(...) "said" otherwise "said".` inside a `Riddle`.
 - **The census** of section 1.
@@ -115,8 +116,8 @@ Cheapest and widest first.
 | OR-13307 | more to ask after: a smith, a ferry, a person by name, the way to a place, the news of a town | 4 |
 | OR-13323 | a person holds the floor: they ask the company for word of the road, and close a spent talk | 3, 5 |
 | OR-13325 | a trial written into a town's table, photographed at 1280 and 390 | 2 |
-| OR-13322 | a thing noticed says who noticed it | 2 |
-| OR-13314 | a check says by which faculty; its end is a line of the talk, not a toast | 2 |
+| OR-13322 | a thing noticed names the member who noticed it | 2 |
+| OR-13314 | a check names its faculty; its end is a line of the talk, not a toast | 2 |
 | OR-13309 | a word with an occasion; regard that cools | 1 |
 | OR-13326 | the six laws counted, and held by ratchet | all |
 

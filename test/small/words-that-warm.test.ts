@@ -52,9 +52,9 @@ describe('words that warm', () => {
     expect(t.campaign.offered().some(o => /^talk_to\(party,t__wat/.test(o.id))).toBe(true);
     expect(t.glance.acts.map(a => a.label)).not.toContain('Talk to Wat');
   });
-  // The gold-follower, led to a man under a fall, had praised him forty steps and never said what the talk was led
-  // for (test/iscoed-opening, 28 December): a word by the way is never what an open talk does.
-  it('are never what an open talk is led for, while a thing is still to be asked', async () => {
+  // The gold-follower, led to a man under a fall, had praised him and never made the promise the talk was led for
+  // (test/iscoed-opening, 28 December): a word by the way never stands for an open talk.
+  it('never stand for an open talk, while a thing is still to be asked', async () => {
     const t = await Yard.start(`
       Entity mill_lit: fact "Nobody knows who lit the mill.".
       Topic nan_mill with nan "Ask Nan who lit the mill" when true once {
@@ -114,22 +114,25 @@ describe('words that warm', () => {
       .toEqual([edged('presence'), edged('wit'), edged('warmth')]);
   });
 });
-// It never takes the place of a thing to ask, and never makes a page fold (DR-267's four): a carter's talk had lost
-// its third question behind "Something else…" to three words nobody was likely to land.
+// One word stands in a talk at most, the likeliest to land. It never takes the place of a thing to ask, never makes
+// a page fold (DR-267's four), and lengthens a fold only where it is likely: a carter's talk had lost its third
+// question behind "Something else…" to three words nobody was likely to land, a wagoner's leave had grown a second
+// page for them, and a boy's talk of two pages was four.
 describe('a word by the way, among the rest of a talk', () => {
   const row = (label: string, does: string, looks?: string): Choice =>
     ({ id: label, label, tone: 'person', does, ...looks ? { looks } : {} }) as Choice;
   const asks = ['mill', 'ford', 'weir'].map(w => row(`Ask about the ${w}`, `wat_${w}`));
   const jest = row('Jest', 'jest', 'likely'), praise = row('Praise', 'praise', 'unlikely');
+  const hearten = row('Hearten', 'hearten', 'an even chance');
   const labels = (order: (Choice | 'trade')[]) => order.map(c => c === 'trade' ? c : c.label);
   it('waits while there is something to ask, and is a page on once all of it is asked', async () => {
     const t = await Yard.start();
     await t.play('Talk to Wat');
     expect(Yard.rows(t)).toEqual(['Ask about the mill', 'Take your leave']);
     await t.play('Ask Wat about the mill');
-    expect(Yard.rows(t)).toEqual(['Take your leave', 'Something else… (1 of 3)']);
+    expect(Yard.rows(t)).toEqual(['Take your leave', 'Something else… (1 of 2)']);
     await t.perform('focus:page:1');
-    expect(Yard.rows(t).slice(0, 2)).toEqual(['Share a jest with Wat · an even chance', 'Praise Wat\'s work · unlikely']);
+    expect(Yard.rows(t).slice(0, 2)).toEqual(['Share a jest with Wat · an even chance', 'Ask again about the mill']);
   });
   it('stands on the first page, after what is asked, where it is likely to land', async () => {
     const t = await Yard.start(' Topic nan_geese with nan "Ask Nan about the geese" when true once { Says "\'Mine.\'". }');
@@ -138,18 +141,29 @@ describe('a word by the way, among the rest of a talk', () => {
     await t.play('Ask Nan about the geese');
     expect(Yard.rows(t)[0]).toBe('Share a jest with Nan · likely');
   });
-  it('gives way to a full page of questions, is within a fold already there, and stands by a counter alone', () => {
+  it('stands beside the leave, and makes no fold, where there is nothing to ask and nothing asked', async () => {
+    const t = await Yard.start();
+    await t.play('Talk to Wat', 'Take your leave', 'Talk to Odo');
+    expect(Yard.rows(t)).toHaveLength(2);
+    expect(Yard.rows(t)[1]).toBe('Take your leave');
+    expect(Yard.rows(t)[0]).toMatch(/^(Praise|Share a jest|Hearten) /);
+  });
+  it('is one alone: it gives way to a full page of questions, and is in a fold already there only where it is likely', () => {
     expect(labels(TalkFocus.unforced([...asks, jest, praise], 3, []))).toEqual(asks.map(c => c.label));
-    expect(labels(TalkFocus.unforced([...asks.slice(0, 2), jest, praise], 3, [])))
+    expect(labels(TalkFocus.unforced([...asks.slice(0, 2), praise, jest], 3, [])))
       .toEqual([...asks.slice(0, 2).map(c => c.label), 'Jest']);
-    const long = [...asks, row('Ask about the lock', 'wat_lock'), jest, praise];
-    expect(TalkFocus.unforced(long, 3, [])).toEqual(long);
-    expect(labels(TalkFocus.unforced(['trade', praise, row('Hearten', 'hearten', 'unlikely')], 3, [])))
-      .toEqual(['trade', 'Praise']);
+    expect(labels(TalkFocus.unforced([...asks.slice(0, 2), praise, hearten], 3, []))).toEqual(labels(asks.slice(0, 2)));
+    const long = [...asks, row('Ask about the lock', 'wat_lock')];
+    expect(labels(TalkFocus.unforced([...long, praise, jest], 3, []))).toEqual([...labels(long), 'Jest']);
+    expect(labels(TalkFocus.unforced([...long, praise, hearten], 3, []))).toEqual(labels(long));
+  });
+  it('is the likeliest, by a counter alone and with everything asked', () => {
+    expect(labels(TalkFocus.unforced(['trade', praise, hearten], 3, []))).toEqual(['trade', 'Hearten']);
+    expect(labels(TalkFocus.unforced([praise, hearten, asks[0]!], 3, [asks[0]!.id]))).toEqual(['Hearten', asks[0]!.label]);
   });
   it('is the likeliest first, after everything to ask and before what was asked already', () => {
     const again = { ...row('Ask again about the mill', 'wat_mill'), again: true } as Choice;
-    const focus = TalkFocus.of([praise, again, row('Hearten', 'hearten', 'an even chance'), jest, asks[1]!], { asked: [] });
+    const focus = TalkFocus.of([praise, again, hearten, jest, asks[1]!], { asked: [] });
     expect([focus.salient.map(c => c.label), focus.more.map(c => c.label)]).toEqual([
       ['Ask about the ford'], ['Jest', 'Hearten', 'Praise', 'Ask again about the mill']]);
   });

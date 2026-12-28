@@ -369,8 +369,8 @@ Feature: Conversation held to its focus
     Test: are heard by a part of the hearer: demeanor, wit and faith, and their nature
     Status: closed (28 Dec, narratology-1228): bonds.kyr's praise, jest and hearten, each a check to beat by the
       hearer's grade and nature (word_weighed), with an edge by the company's persona (word_edged); one standing where
-      it lands, one word a day to each, none past warm; in a talk after everything to ask, never in a question's
-      place, the likely on the first page where a row is free (TalkFocus.unforced)
+      it lands, one word a day to each, none past warm; in a talk one word at most, the likeliest, after everything
+      to ask, never in a question's place and never making a fold (TalkFocus.unforced; photographed at 1280 and 390)
     When: M22-beta, Game
 
   @OR-13309 @P2 @direction
@@ -387,12 +387,12 @@ Feature: Conversation held to its focus
   @OR-13324 @P2 @requirement
   Scenario: An answer is kept back by one close-mouthed, and won three ways
     Wanted: "skill checks posable 'live' in conversation (but also able to gate possible questions/interactions
-      entirely)", where nobody wrote a topic. One close-mouthed, asked after a thing they know, keeps it back; the
-      company wins it by a coin, by the need plainly told or by a hard word, one way tried; won, they answer that
-      company from then on | the owner, 28 December (asks/2026-12-28-conversation-overall.md); DR-524
+      entirely)", where nobody wrote a topic. One close-mouthed, asked after a thing they know, keeps it back. The
+      need plainly told wins it, or misses and leaves only the purse; a coin wins it surely; a hard word wins it or
+      shuts them to that company for good. Won, they answer that company from then on | the owner, 28 December (asks/2026-12-28-conversation-overall.md); DR-524
     Spec: test/small/asked-after.test.ts
     In: an answer kept back
-    Test: is won by the need plainly told, or lost by it: then he is asked no more, and another may be
-    Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts coin_down, plead_need and
-      press_for; the three are rows of the talk, the two words with their odds
+    Test: is won by the need plainly told, or lost by it: then only the purse is left with him, and another may be asked
+    Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts plead_need, coin_down and
+      press_for; the three are rows of the talk, the two words with their odds and "one try"
 

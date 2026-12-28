@@ -423,8 +423,9 @@ The first build put the three rows in every talk, and the wide ring showed the c
 lost the third behind "Something else…" (Gatesend's Nest, and her word of the sea-gate). A captain who had hailed
 the company with his six asleep was offered "Praise Captain Morrow's work", and the gold led to it. So the rule as
 it stands: a word never takes the place of a thing to ask and never makes a page fold; it is said to the peaceable
-alone; no gold follows it. A word likely to land stands on the first page where a row is free. The rest wait till
-all has been asked, and are then a page on from the leave.
+alone; no gold follows it. A word likely to land stands on the first page where a row is free. One word stands at
+most, the likeliest: photographs that evening showed three of them growing a second page under a wagoner's leave and
+doubling a boy's talk, and the rule was restated (DR-522).
 
 That is the owner's "heuristically favored more often" as built: for most companies a talk reads as it did, and for
 one with the gift the word is there on the page.

@@ -30,32 +30,34 @@ export class TalkFocus {
   // own acts), and a topic is not displaced by it (the owner's forty-step play, 17 November: "Ask them to stay here"
   // had taken a conversation's second place).
   static readonly orders = new Set(['hold_here']);
-  // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). It never takes the place of
-  // a thing to ask and never makes a page fold. One likely to land (Choice.looks) is favoured: it stands after what
-  // is asked where the page has room. The rest are within the fold where there is one already, the likeliest first.
+  // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). One is heard in a day, so
+  // one stands in a talk at most: the likeliest to land (Choice.looks). It never takes the place of a thing to ask,
+  // never makes a page fold, and lengthens a fold only where it is likely.
   static readonly asides = new Set(['praise', 'jest', 'hearten']);
   private static readonly lands = ['sure', 'likely', 'an even chance', 'unlikely', 'beyond you'];
   static aside(this: void, c: Choice | 'trade'): boolean { return c !== 'trade' && TalkFocus.asides.has(c.does ?? ''); }
   static favoured(this: void, c: Choice | 'trade'): boolean {
     return c !== 'trade' && TalkFocus.aside(c) && (c.looks === 'sure' || c.looks === 'likely');
   }
+  private static landing(c: Choice): number { return TalkFocus.lands.indexOf(c.looks ?? 'beyond you'); }
   private static byTheWay(fresh: Choice[]): { favoured: Choice[]; rest: Choice[] } {
-    const words = fresh.filter(TalkFocus.aside).sort((a, b) =>
-      TalkFocus.lands.indexOf(a.looks ?? 'beyond you') - TalkFocus.lands.indexOf(b.looks ?? 'beyond you'));
+    const words = fresh.filter(TalkFocus.aside).sort((a, b) => TalkFocus.landing(a) - TalkFocus.landing(b));
     return { favoured: words.filter(TalkFocus.favoured), rest: words.filter(c => !TalkFocus.favoured(c)) };
   }
-  // A talk's rows in their order, the words by the way kept from making a fold of a page that had none: where the rest
-  // fits the page (room), a favoured word takes a row left free and the others wait till something has been asked.
-  // With nothing left to ask, they are all kept, for the pages after the leave (TalkQuestion's rested); and with
-  // nothing ever to ask (a counter and no question), the likeliest one stands on the page.
+  // A talk's rows in their order, with the one word that stands, if any (room: the rows beside the leave). While
+  // there is something to ask, a likely word takes a row left free, or goes within a fold already there; an unlikely
+  // one waits. With everything asked it goes with the things asked again, a page past the leave. With nothing ever to
+  // ask (a deed done, a counter) it stands on the page. After a wagoner was helped, the leave alone had grown a
+  // second page for three words, and a boy's talk of two pages was four (the photographs of 28 December).
   static unforced(order: (Choice | 'trade')[], room: number, asked: readonly string[]): (Choice | 'trade')[] {
-    const plain = order.filter(c => !TalkFocus.aside(c)), words = order.filter(TalkFocus.aside);
-    if (plain.length > room || !words.length) { return order; }
-    const said = plain.filter((c): c is Choice => c !== 'trade'), free = room - plain.length;
-    if (said.length && said.every(c => asked.includes(c.id) || !!c.again)) { return order; }
-    const likely = words.filter(TalkFocus.favoured).slice(0, free);
-    const kept = new Set(said.length || likely.length ? likely : words.slice(0, Math.min(free, 1)));
-    return order.filter(c => !TalkFocus.aside(c) || kept.has(c));
+    const words = order.filter((c): c is Choice => TalkFocus.aside(c));
+    const one = [...words].sort((a, b) => TalkFocus.landing(a) - TalkFocus.landing(b))[0];
+    if (!one) { return order; }
+    const plain = order.filter(c => !TalkFocus.aside(c)), free = room - plain.length;
+    const said = plain.filter((c): c is Choice => c !== 'trade');
+    const done = said.length > 0 && said.every(c => asked.includes(c.id) || !!c.again);
+    const stands = done || (TalkFocus.favoured(one) ? free !== 0 : free > 0 && !said.length);
+    return order.filter(c => !TalkFocus.aside(c) || (stands && c === one));
   }
   static of(all: Choice[],
     at: { led?: string; marked?: string[]; heard?: string[]; asked: string[]; weighty?: string[]; paying?: string[];
