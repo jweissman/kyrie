@@ -1,0 +1,50 @@
+---
+id: lastnote
+title: The Last Note
+---
+PERSON osmund: Osmund Thirsk, at taproom
+Role "a shepherd". Ancestry human. Pronouns he. Manner stoic. Peaceable. Uses go.
+Plans 14 steps.
+*A long, stooped man sits at the end of the table with his boots off and a cup he has not touched. A boxwood whistle hangs on a bootlace round his neck. Every minute or so his lips move, and nothing comes out.*
+OSMUND (he says). The draw's on the green. The ale is Hobbet's. I'd not.
+AGAIN:
+OSMUND. Still here.
+FAREWELL:
+OSMUND. Mind the Scar track, if you go up. It's wet in the wrong places.
+---
+SCENE osmund-talk with osmund
+> [id osmund_crooks] [once] Ask Osmund about the ribbons on the crooks
+OSMUND. Fourteen gold on hers. Thirteen silver on mine.
+*He turns the cup a quarter turn on the table.*
+OSMUND. Forty-one Trials I have stood at the line, and I know the back of Maud Ellerby's head better than I knew my wife's. Two points. Three. A dog that sneezed. She never said well run. She nodded, over the wall, like that.
+*He shows you: one short dip of the chin.*
+(learn osmund_second)
+> [id osmund_dog] [once] Ask Osmund about her dog
+OSMUND. Fettle. Nine years old, off a bitch that wouldn't work for anyone else, either. He sits at her Stone and he'll not eat. Cob Hallam took him a bacon rind, and he looked at the rind and then at Cob as though they had both said something coarse.
+(learn fettle_waits)
+> [id osmund_heard] [once] [if you know osmund_second] [if you know fettle_waits] Ask Osmund where he was when she died
+OSMUND (and does not look up). At my east wall, across the dale. You can hear a whistle a mile on a still morning. I could always hear hers.
+*His thumb moves on the cup.*
+OSMUND. The Out. Then the Lift. Then she'd have given him the Home, which is the end of it, and brings him in. She stopped before the Home.
+OSMUND. I thought she'd stopped to cough. She coughed a good deal that year. I finished the course of the wall. I finished another.
+*A long pause.*
+OSMUND. It was an hour. I'd have been up the fell in forty minutes. When I got there he was lying across her feet, and he has been lying at the Stone since. He is waiting for the rest of it.
+(learn osmund_heard) (learn phrase_whole) (time 2)
+> [id osmund_out] [once] [if you know osmund_heard] [when not knows(actor, out_known)] Ask Osmund to teach you the Out
+OSMUND. What for?
+YOU. Somebody ought to finish it.
+*It takes him a good while to answer.*
+OSMUND. I can give you the Out. I had it off the dale for forty years, a note at a time, whenever she'd a mind to throw it where I could hear. The Lift is not hers. It is the Stone's: she cut it to sing the Lift when the wind comes up in the evening, so the dog could hear it where she could not. And the Home, I never had. She whistled the Home with her back turned. It was the one she wouldn't let me steal.
+*He lifts the boxwood to his mouth. Three notes climb, and a long one falls away, like a gate swinging open on a hillside.*
+OSMUND. Again. No, lower in the throat. There.
+(time 6) (learn out_known)
+> [id osmund_scar] [once] [when evidence() and not osmundVouches(party)] Tell Osmund what you found on the Scar
+*He is already nodding before you have finished.*
+OSMUND. The ewes went up on Friday. Hefted ewes don't go up. They go where the grass is. They go up when the ground does something. Maud saw that, and she went and told Hobbet.
+*He puts the cup down at last, hard.*
+OSMUND. He told her it had been going to fall since his grandfather's time. I'll speak for you. He's known me longer than he's liked me.
+(osmundVouches)
+> [id osmund_trial] [once] [if you know osmund_heard] Ask Osmund if he will run Fettle in the Trial
+OSMUND (a short, dry noise that was once a laugh). I've waited forty-one years for that dog's mistress to be out of the Run. I'll not run her dog.
+*He looks at the whistle on his lace.*
+OSMUND. But I'd stand on the wall, if the dog went. I'd like to see it done right.
