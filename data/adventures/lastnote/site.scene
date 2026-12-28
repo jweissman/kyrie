@@ -35,7 +35,7 @@ SITUATION yard-scene at yard
 *A walled yard with a pump, a washing-line and a sheep-hurdle propped against the wall, its rail worn white at the height of a child's hands. The fell stands over the wall.*
 ---
 SITUATION green-night at green
-[id green_hum] [when at(tamsen, yard) and hour(clock) >= 21 and not tamsenCame(party) and not wickReleased(party)] [as sign] [teaches home_heard] *Over the yard wall a girl is humming, under her breath, five notes going down. She gets to the end of them and starts again. She never gets to the end.*
+[id green_hum] [when at(tamsen, yard) and yardHour() and not tamsenCame(party) and not wickReleased(party)] [as sign] [teaches home_heard] *Over the yard wall a girl is humming, under her breath, five notes going down. She gets to the end of them and starts again. She never gets to the end.*
 ---
 SITUATION allotment-scene at allotment
 [id allotment_scene] *The Long Allotment: a quarter-mile of flat turf, striped with flags for the course, and benches in rows for four hundred. It is the only flat ground in the dale. The benches face the course and the course faces the fell, and over the top of the fell, very large and quiet, stands the Scar.*
