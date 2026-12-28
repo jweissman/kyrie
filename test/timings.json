@@ -2722,7 +2722,7 @@
     "test/small/book-openings.test.ts": 1500,
     "test/dealer-asks.test.ts": 6000,
     "test/small/goes-with-the-company.test.ts": 4391,
-    "test/small/held-and-along.test.ts": 2778,
+    "test/small/held-and-along.test.ts": 1552,
     "test/small/looks-cut-whole.test.ts": 958,
     "test/small/pronouns-along.test.ts": 2155,
     "test/small/searched-when-taken.test.ts": 2028,
@@ -2780,7 +2780,7 @@
     "test/serial-browser.test.ts": 24000,
     "test/small/calendar.test.ts": 400,
     "test/small/bricks.test.ts": 3100,
-    "test/small/trouble-brought-up.test.ts": 2600,
+    "test/small/trouble-brought-up.test.ts": 2099,
     "test/small/story-ends.test.ts": 6100,
     "test/roles-read.test.ts": 4400,
     "test/small/spell-asked-for.test.ts": 4051,
@@ -3092,6 +3092,7 @@
     "test/small/brought-as-asked.test.ts": 1483,
     "test/small/broken-is-said-so.test.ts": 1020,
     "test/small/one-fled-one-fell.test.ts": 726,
-    "test/small/light-fallen.test.ts": 1464
+    "test/small/light-fallen.test.ts": 1464,
+    "test/small/who-eats.test.ts": 1441
   }
 }

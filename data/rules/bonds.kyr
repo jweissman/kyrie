@@ -66,8 +66,15 @@ Module world_bonds "Standing with people, and what each of them values" {
     and not knows(c, f) and leadsTo(f, ?there) and not been(c, ?there).
   Query troubleNear() means company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and inCall(?g, ?q).
   Rule brings_up when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
-    and bringsUp(?g, ?f) and inCall(?g, ?q) and wouldBringUp(?g, ?f, ?c)
+    and bringsUp(?g, ?f) and at(?g, ?q) and wouldBringUp(?g, ?f, ?c)
     says "{?g} calls you over." {
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
+  }
+  // Somebody not here to be seen says where they call from: Aiden had spoken on the landing, and stood nowhere on the
+  // page (impatient-presser-v3-10, P112; OR-13157).
+  Rule brings_up_near when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
+    and bringsUp(?g, ?f) and inCall(?g, ?q) and not at(?g, ?q) and wouldBringUp(?g, ?f, ?c)
+    says "{?g} calls you over from the door." {
     Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
   }
   // A favour (OR-11135; DR-397): what somebody who goes with the company asks of it, once: a brick of the library staged

@@ -39,9 +39,21 @@ describe('a trouble somebody knows of', () => {
     expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the grinding'))]).toEqual([[], false]);
     await t.play('To the green');
     expect(Troubled.knows(t)).toEqual(['mill']);
-    expect(t.journey.latest).toContain('Ned calls you over');
+    expect(t.journey.latest).toContain('Ned calls you over from the door.');
     expect(t.journey.latest).toContain('Nobody grinds at the mill');
     expect(Troubled.rows(t)).toContain('Resolve to go out to the mill about the grinding');
+  });
+  // Who called is told with what they had to say, whatever else there is to tell where the company comes: home to the
+  // landing, "'Nobody is minding the market,' says Aiden", who was nowhere on the page (impatient-presser-v3-10, P112;
+  // OR-13157).
+  it('is never told without who called, and from where', async () => {
+    const t = await Troubled.start(`Observe wide at green when true "Grass runs down to the pond. Ducks sleep on it. A post leans.".
+      Person gil "Gil" at green { Role "a carter". Peaceable. }
+      Rule gil_glad when at(party, green) says "'Home,' says Gil. 'I had not thought to see it. Set me down here.'" said by gil { }`);
+    await t.perform('go(t__lane,t__green)');
+    const unsaid = new Set(t.leaf.glanced?.unsaid), told = (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    expect(told.filter(x => !unsaid.has(x) && x.includes('Ned')))
+      .toEqual(['Ned calls you over from the door.', '‘Nobody grinds at the mill,’ says Ned.']);
   });
   // It is what the page offers to take up while the company is in the town that told it, and its own errand after.
   it('is offered before the company\'s own errand in the town that told it, and after it once gone from there', async () => {

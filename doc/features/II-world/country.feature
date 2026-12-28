@@ -581,3 +581,15 @@ Feature: Countries and regions
     How: the chains and stories of data/generation/wild/chains.kyrt, filled by the bricks of OR-11104; ways of one
       choice joined
     When: M22-beta, World
+
+  @OR-13157 @P1 @defect
+  Scenario: Somebody who calls the company over is told of with what they say, and from where
+    Wanted: "'Nobody is minding the market,' says Aiden." on the landing, where he was not: he had called from his door,
+      and the line that said so had been held for room | impatient-presser-v3-10, P112, 28 December
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is never told without who called, and from where
+    Status: closed (28 Dec, cold15-1229): "Aiden calls you over from the door." (bonds.kyr's brings_up_near; "calls you
+      over" where he stands beside them), and a rule that calls the company over is a change, never held behind the
+      place's own words (RuleWords.calling)
+    When: M22-beta, World
