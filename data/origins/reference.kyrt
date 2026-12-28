@@ -5,7 +5,7 @@
 // The dead man's box holds his note of what lies at the bottom of the deep (OR-1505: a find decomposed into
 // understanding). What the deep is was drawn for the world (FirstDeep, OR-7353): {sought} its prize and where it lies,
 // {short} its prize, {word} the prize in a word, {story} what is known of it; {shrine} what the shrine-keeper reads in the brothers' copies, and
-// {owed} what pays the debt (DeepPurpose.woods); {route} the way up through the woods (RegionWoods.said).
+// {owed} what pays the debt (DeepPurpose.woods).
 --- cache
   Entity story: fact "{story}".
   Rule cache_story when carries(party, cache) and not knows(party, story) says "On the back of his paper the dead man wrote what he was after: {sought}." teaches story { }
