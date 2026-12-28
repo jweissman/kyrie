@@ -3,6 +3,7 @@ import { Counted } from '../counted';
 import { Keepers, Ways } from '../process';
 import { AimGrown } from './aim-grown';
 import type { AimLead } from './aim-lead';
+import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
@@ -16,6 +17,7 @@ import { Words } from './words';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 interface Leg { from: string; to: string }
+interface Wanted { first?: string; alone?: boolean }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
 // stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
@@ -228,12 +230,12 @@ export class SiteRest {
   }
   // Said where all that is left of a site the aim goes to lies past more than the company can take, whether or not a
   // way on into it stands open here: said two ways, it had been told over again from one room to the next (OR-12834).
-  // first: what the company wants before that (AimGrown.first).
-  static past(name: string, first = AimGrown.more): string {
-    return `What is left of ${name} lies past more than the company can take as it stands: ${first}`;
+  // first: what the company wants before that (AimGrown.first); alone: it is one, and told so (CompanySaid).
+  static past(name: string, { first = AimGrown.more, alone = false }: Wanted = {}): string {
+    return `What is left of ${name} lies past ${CompanySaid.moreNow(alone)}: ${first}`;
   }
   // Said where the way on into what is left of it goes in among such dwellers.
-  static held(room: string, first = AimGrown.more): string {
-    return `The way on, to ${room}, is held by more than the company can take as it stands: ${first}`;
+  static held(room: string, { first = AimGrown.more, alone = false }: Wanted = {}): string {
+    return `The way on, to ${room}, is held by ${CompanySaid.moreNow(alone)}: ${first}`;
   }
 }

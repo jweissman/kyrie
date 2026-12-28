@@ -50,6 +50,6 @@ describe('the keeper of the vault', () => {
     const undercroft = look();
     expect(undercroft.place).toBe('the undercroft');
     expect(undercroft.gold).toEqual(['exit:region__s1_u_drain']);
-    expect(undercroft.need.join(' ')).toMatch(/beyond you alone|beyond the company as it is/);
+    expect(undercroft.need.join(' ')).toMatch(/beyond (you as you are|the company as it is)/);
   }, 600000);
 });

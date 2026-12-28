@@ -6,6 +6,7 @@ import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimLeading } from './aim-lead';
 import { CompanyRecall } from './company-recall';
+import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { HandsSought } from './hands-sought';
 import { HeldLead } from './held-lead';
@@ -71,8 +72,8 @@ export class AimAgain {
   private static readonly counted = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
   private static why(now: number, were: number, open: string | undefined): string {
     return now > were ? `There are ${this.counted[now] ?? now} of you now` : open
-      ? `${open.charAt(0).toUpperCase()}${open.slice(1)} ${Counted.several(open) ? 'are' : 'is'} open to the company as it is`
-      : 'What kept you from it is no longer more than the company can take';
+      ? `${Words.upper(open)} ${Counted.several(open) ? 'are' : 'is'} open to ${CompanySaid.asIs(now === 1)}`
+      : `What kept you from it is no longer ${CompanySaid.more(now === 1)}`;
   }
   // The first room of its site not yet seen that it could go to now, by name. "What kept you from it is no longer more
   // than the company can take" had sent a life of two back down for one culvert left unseen, all that had kept them
