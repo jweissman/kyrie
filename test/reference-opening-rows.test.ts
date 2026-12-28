@@ -9,13 +9,16 @@ describe('the reference opening, alone', () => {
   it('says the way into the woods once', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
-    const landing = said(await r.ask(JSON.stringify({ act: 'exit:region__s1_green' })));
-    const labels = [...landing.offer.primary, ...landing.offer.rest].map(o => o.label);
+    const woods = async (act: string) => {
+      const { offer } = said(await r.ask(JSON.stringify({ act })));
+      return [...offer.primary, ...offer.rest].map(o => o.label).filter(l => /old woods/.test(l));
+    };
     // Into the old woods by a way whose name says so already is said once.
-    const woods = labels.filter(l => /old woods/.test(l));
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
-    // And again: an hour's exploring in them is another thing to do there than going in (OR-8560).
-    expect(woods).toEqual(['Explore the old woods above Streamhold, off its tracks', 'Into the old woods above Streamhold']);
+    expect(await woods('exit:region__s1_green')).toEqual(['Into the old woods above Streamhold']);
+    // And again: an hour's exploring in them is another thing to do than going in (OR-8560); since 28 December it is
+    // done from the wood's edge, a place of the village's own, and not from the green (DR-510).
+    expect(await woods('exit:region__s1_wood_edge')).toEqual(['Explore the old woods above Streamhold, off its tracks']);
   }, 30000);
   it('says what walking on from the wagoner is: leaving him to it, not only leaving', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));
