@@ -202,6 +202,8 @@ export class RegionBorders {
     const role = (['innkeeper', 'merchant'] as const).find(r => s[r]) ?? 'innkeeper';
     return { who: `${s.id}_${role}`, place: SettlementWriter.standing(region, s, role) };
   }
+  // What a tale is worth to whoever hears it (the template's onTheHouse), said after it.
+  private static readonly bed = "'There is a bed for you here tonight,' {keeper} says, 'and nothing to pay.'";
   // The company back from a country seen through, told what the road brought down of it before the company says its
   // own part: the report and the company's own history, said apart (a world that remembers). The notice comes down.
   private static back(b: { room: string }, beyond: NonNullable<NonNullable<Region['beyond']>[Border['side']]>,
@@ -211,7 +213,7 @@ export class RegionBorders {
     const notice = beyond.notice && posted ? `${b.room}_notice_${sid}` : '';
     const afters = this.afters(id, beyond!.after!).map(a => ({ ...a, topic: `${id}_back_${sid}${a.key}` }));
     return [...afters.flatMap(a => this.kyr('back', { topic: a.topic, who, title: q(been), id, when: a.when,
-      says: q(a.told.replaceAll('{keeper}', `{${who}}`)), notice, place })),
+      says: q(`${a.told} ${this.bed}`.replaceAll('{keeper}', `{${who}}`)), notice, place })),
     ...home ? this.kyr('home', { id, sid, who, place, aim: q(`${been}, and how it went.`),
       untold: afters.map(a => ` and not done(${a.topic})`).join('') }) : []];
   }
