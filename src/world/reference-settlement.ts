@@ -117,8 +117,8 @@ export class ReferenceSettlement {
   // the start's purse; these are two to eight times it.
   static readonly dearer: [string, number, number][] = [['longbow', 30, 1], ['greatsword', 30, 1], ['scale', 40, 1],
     ['healing_potion', 40, 1], ['chainmail', 50, 1], ['banded', 60, 1], ['splint', 70, 1], ['plate', 100, 1]];
-  // The chest the keeper of the town's inn has under the bench (OR-1124), one of each at catalog worth. The second rung runs from 300 to 1,200.
-  // The ring and boots bridge the gap between the potion and wand (OR-7390, nightly 51141138104).
+  // The chest the keeper of the town's inn has under the bench (OR-1124), one of each at catalog worth. The second rung
+  // runs from 300 to 1,200. The ring and boots bridge the gap between the potion and wand (OR-7390).
   static readonly chest: [string, number, number][] = Object.entries(chest).map(([id, price]) => [id, price, 1]);
   // Trader 2's: what the country gives (the settlement's own trade's stock) and the woods' remedies.
   static readonly remedies: [string, number, number][] = [['herbs', 1, 4], ['yarrow_poultice', 2, 2],

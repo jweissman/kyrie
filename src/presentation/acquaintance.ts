@@ -13,6 +13,7 @@ import { LightSought } from './light-sought';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
+import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
 // What the company knows and what it reckons, from where it stands, as the runtime asks it (Recourses, OR-8751): each
@@ -40,15 +41,22 @@ export class Acquaintance implements Acquainted {
   }
   // The site the aim goes into, never been in: at the way in, or in a house an hour from it at most. Said in a taproom,
   // of a town across the country, it held the setting out up; and let be in the town below the stones, it was said at
-  // the stones, and the gold went straight back down for them (OR-12449).
+  // the stones, and the gold went straight back down for them (OR-12449). Or the first place under the ground on the
+  // aim's way, as near, while the company has been in none: a town's cellar or crypt is no site (OR-13290: a life led
+  // straight down under the village's church came to its first fight alone, and took somebody on at press 38).
   entering(): string | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
     const site = next && lead.source === 'toward' ? KnownWays.site(this.campaign, next) : undefined;
-    if (!site || SiteRest.goneInto({ campaign: this.campaign }, site)) { return undefined; }
+    if (!next || (site && SiteRest.goneInto({ campaign: this.campaign }, site))) { return undefined; }
     const way = KnownWays.way(this.campaign, this.here,
-      id => id === next || SiteOutsides.siteOf(this.places, id) === site, { able: true });
-    return way && way.minutes <= 60 ? site : undefined;
+      id => id === next || (!!site && SiteOutsides.siteOf(this.places, id) === site), { able: true });
+    return way && way.minutes <= 60 ? site ?? this.below(way.legs.map(leg => leg.to)) : undefined;
   }
+  private below(way: readonly string[]): string | undefined {
+    const been = VisitedPlaces.of(this.campaign, this.campaign.playerActor ?? 'party');
+    return [...been].some(id => this.under(id)) ? undefined : way.find(id => this.under(id));
+  }
+  private under(place: string): boolean { return this.places.get(place)?.space?.shelter === 'underground'; }
   way(to: string): { by?: string; journey: boolean } {
     const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
     return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };

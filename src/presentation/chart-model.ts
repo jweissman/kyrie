@@ -130,14 +130,15 @@ export class ChartModel {
   // things, and only the two march-stones could be set out for (M16).
   // Not from under the ground where the company has not been: a crawl from a cave beside a town into a barrow told of
   // is no way the company knows of, and the journey had gone by it (AR-21's one way-finder, test/small/one-way-finder).
+  // But for the ways a fact tells: told of the bone-house and the vault past it, a company knows them from the church.
   private toldWays(model: Ways, visited: Set<string>): WayInfo[] {
-    const w = this.world;
-    const passages = new Set([...this.directions(),
+    const w = this.world, directions = new Set(this.directions());
+    const passages = new Set([...directions,
       ...this.country.told.flatMap(place => Spatial
         .ancestry(this.entities, place).filter(e => e.id === place || e.space?.kind === 'wilderness')
         .flatMap(e => this.into(e.id))), ...this.below(visited)]);
-    return w.related('connects').filter(c => passages.has(c.args[0]!)
-      && (visited.has(c.args[1]!) || this.entities.get(c.args[1]!)?.space?.shelter !== 'underground'))
+    return w.related('connects').filter(c => passages.has(c.args[0]!) && (directions.has(c.args[0]!)
+      || visited.has(c.args[1]!) || this.entities.get(c.args[1]!)?.space?.shelter !== 'underground'))
       .flatMap(c => model.ways(c.args[1]!).filter(x => x.passage === c.args[0] && x.to === c.args[2]));
   }
   // Across the open country the company knows (see LandModel.explored): the ways between any two stretches of it it

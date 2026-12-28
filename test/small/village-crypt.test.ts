@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { KnownWays } from '../../src/presentation/known-ways';
 import { Village } from '../../src/world/village';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { LoopCensus } from '../../scripts/census/loop';
@@ -45,5 +46,39 @@ describe('the crypt under the village\'s church', () => {
     const has = ['prize', 'a', 'b', 'c', 'd'].filter(x => t.journey.holds('carries', 'party', `t__v_crypt_${x}`));
     expect([t.where(), has]).toEqual(['t__v_shop', ['prize', 'a', 'b', 'c', 'd']]);
     expect(come.reached()).toEqual(['prize', 'full']);
+  });
+  // The way there is told with the place, under the ground as it is: a lost sister's life had been told in the church
+  // that the vault she went to was still to be found.
+  it('has the way to its vault known to whoever has been told of the founder', async () => {
+    const heard = 'Initially Assert knows(party, v_crypt_founder). Initially Assert knows(party, v_crypt_way).';
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand} ${heard}`);
+    const way = KnownWays.way(t.campaign, 't__road', id => id === 't__v_crypt_vault');
+    expect(way?.legs.map(leg => leg.to)).toEqual(
+      ['t__v_green', 't__v_shrine', 't__v_crypt', 't__v_crypt_bones', 't__v_crypt_vault']);
+  });
+  // A slab with a beast on it is not slipped past, however quiet the company (fills): the gold had gone by the beast.
+  it('has nobody past its foe to the vault but over it', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['thief'], TinyCrypt.errand);
+    await t.play('To the green'); await walk(t, x => x.where() === 't__v_crypt_bones');
+    const to = () => t.campaign.offered().map(o => o.id).filter(id => id.includes('t__v_crypt_vault'));
+    expect(to()).toEqual([]);
+    await t.perform(`attack(${TinyCrypt.foe})`);
+    expect(to()).toEqual(['go(party,t__v_crypt_slab,t__v_crypt_bones,t__v_crypt_vault)']);
+  });
+  it('is not gone down into alone past somebody at hand who would come', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand} ${TinyCrypt.hob}`);
+    await t.play('To the green');
+    const rows = await walk(t, x => x.where() === 't__v_crypt');
+    expect(rows.slice(1)).toEqual(['Talk to Hob', 'Talk to Hob', 'Set out for the crypt']);
+    expect(t.campaign.readout.partyIds.length).toBe(2);
+  });
+  it('has somebody asked for who is on the green, and not one only told of there', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand}
+      Person ned "Ned" at v_shop { Role "a pedlar". Peaceable. Class warrior. Level 1. }
+      Initially Assert willing(ned, party). Entity ned_word: fact "Ned, on the green, would go with you.".
+      Initially Assert established(ned_word). Initially Assert knows(party, ned_word).
+      Initially Assert tellsWhere(ned_word, ned, v_green). ${TinyCrypt.hob}`);
+    await t.play('To the green'); await walk(t, x => !!x.glance.need?.length);
+    expect(t.glance.need).toEqual(['Before you go in alone, ask Hob, at the green, to go with you.']);
   });
 });
