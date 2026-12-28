@@ -356,8 +356,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (frame.combat?.outcome && this.state.view === 'here' && !book && !RehearsalRows.move(pressed.command)) {
       this.onward(); return;
     }
-    // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, take_leave or
-    // focus:place).
+    // Someone talked to, or left, is the engine's, by the row's command (talk_to or focus:talk, and focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
     // page of the page's own; one of one act is that act (OR-8049).
     const choice = ThingAsked.pressed(frame, pressed);
@@ -575,7 +574,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       else { SheetRows.turn(app, back); }
     }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
-      app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);
+      app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? TalkQuestion.away);
     }
     else if (s.open.length) { app.setState({ open: s.open.slice(0, -1), cursor: 0 }); }
     // The map raised over a town or a building: a hex chosen on it let go of, then the map put away (a cold player could
@@ -583,7 +582,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.outdoors && s.frame && !WorldStage.wild(s.frame.screen)) { app.outdoor(false); app.setState({ charted: undefined }); }
     else if (s.outdoors && s.charted?.id) { app.setState({ charted: undefined }); }
     else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
-    else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
+    else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(TalkQuestion.away); }
     // From what is asked in place of the four (a thing's acts, a riddle's words), by its own way back.
     else if (app.asked?.back) { app.choose(app.asked.back); }
     // The rail's talk lens, open over the place: put away as its mark puts it away (OR-7131: it was passed over, and

@@ -2,7 +2,7 @@ import type { Choice } from '../presentation/choice-list';
 import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
 import type { Projected } from '../presentation/attest';
-import type { Question, TalkAsked } from './talk-question';
+import { type Question, type TalkAsked, TalkQuestion } from './talk-question';
 import type { Told } from './menu-tree';
 import { MenuTree } from './menu-tree';
 import { PlaceQuestion } from './place-question';
@@ -78,7 +78,7 @@ export class Threads {
     const all = this.colours(this.said(talk).flatMap(c => replies[c.id] ?? []));
     return [...views.breaches(),
       ...this.opened({ row, drawn, page: talk.rows, marks: talk.marks, all,
-        held: [talk.talk.leave, ...talk.answers].map(x => x.id) })];
+        held: [talk.talk.leave, TalkQuestion.away, ...talk.answers].map(x => x.id) })];
   }
   // A container's colours against the page it opens: each on a row of its first page, or past it with no plain row
   // standing in its place; and every colour of what it holds on the container.
