@@ -140,9 +140,13 @@ const t = await Tiny.start(world(`
     const t = await Tiny.start(world(`
       Person wen "Wen" at green { Role "a woodcutter". Ancestry human. Peaceable. Pronouns she. }
       Person bas "Bas" at green { Role "her brother". Ancestry human. Peaceable. Pronouns he. }
-      Initially Assert kin(wen, bas).`), { horizon: ['inhabitants', 'bonds'] });
+      Person ode "Ode" at green { Role "your cousin". Ancestry human. Peaceable. Pronouns they. }
+      Initially Assert kin(wen, bas).
+      Initially Assert kin(party, ode).`), { horizon: ['inhabitants', 'bonds'] });
     const joins = (who: string) => Voice.fitting('join', VoiceContext.of(t.campaign,
       { kind: 'join', actor: who, command: '' } as Parameters<typeof VoiceContext.of>[1], new Set())).map(l => l.id);
     expect([joins('t__wen'), joins('t__bas')]).toEqual([['join.leaves'], ['join.leaves']]);
+    // Never for the company itself, which they come along with.
+    expect(joins('t__ode')).not.toContain('join.leaves');
   });
 });
