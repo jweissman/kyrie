@@ -15,7 +15,8 @@
       "station": "genteel: work for one's keep is beneath a house"
     },
     "houses": {
-      "belongings": "handed: what a room has ready is given"
+      "belongings": "handed: what a room has ready is given",
+      "services": "keepsRoom: a house put up is slept in as one's own"
     },
     "discovery": {},
     "care": {

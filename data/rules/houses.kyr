@@ -42,6 +42,42 @@ Module world_houses "A house of the company's own" {
     }
     Result "You carry stone and hold beams until your hands are raw, and the {newroom} is done.".
   }
+  // Ground for sale, and the house put up on it (OR-13294): bought of whoever keeps it (keepsHome), at its price, it is
+  // the company's own; its first room is a hearth-room, on the place the ground lies by (homeFronts), which the company
+  // sleeps in as its own, with a chest in it; and the same keeper builds on to it from there (raise_room).
+  Relation homeFronts(homestead, place). Relation houseNew(place). Measure plotPrice(homestead). Initially Set roomPrice(hearth_room) to 60.
+  Query homeSold(homeheld: homestead) means ownsHome(?c, homeheld).
+  Action buy_plot(actor: group, homekeeper: group, homeheld: homestead, site: place) "Buy {homeheld}, {plotPrice(homeheld)} coin" {
+    Speaker homekeeper.
+    Requires able(actor) and keepsHome(homekeeper, homeheld) and able(homekeeper) and at(actor, site) and at(homekeeper, site)
+      and plotPrice(homeheld) > 0 and not homeSold(homeheld) and quantity(actor, gold) >= plotPrice(homeheld)
+      and not refusesService(homekeeper, actor).
+    Time 10 minutes.
+    On success { Decrease quantity(actor, gold) by plotPrice(homeheld). Assert ownsHome(actor, homeheld). }
+    Result "{homekeeper} counts the coin, and shakes your hand. {homeheld} is yours, to put a house on.".
+  }
+  Action raise_house(actor: group, homekeeper: group, homeheld: homestead, homefront: place, homeground: place, site: place)
+    "Have a house put up on {homeheld}, {roomPrice(hearth_room)} coin" {
+    Speaker homekeeper.
+    Requires able(actor) and ownsHome(actor, homeheld) and keepsHome(homekeeper, homeheld) and able(homekeeper) and at(actor, site)
+      and at(homekeeper, site) and homeStands(homeheld, homeground) and homeFronts(homeheld, homefront)
+      and not homeHas(homeheld, hearth_room) and quantity(actor, gold) >= roomPrice(hearth_room)
+      and not refusesService(homekeeper, actor).
+    Time 8 hours.
+    On success {
+      Decrease quantity(actor, gold) by roomPrice(hearth_room).
+      Make {
+        Place raised "your house" is room within homeground indoors.
+        Passage newway "the door of your house" is door between homefront and raised.
+        Entity newchest: thing "the chest by the hearth". Assert at(newchest, raised).
+        Assert roomIs(raised, hearth_room). Assert roomOf(raised, homeheld). Assert keepsRoom(actor, raised).
+        Assert receptacle(newchest). Assert houseNew(raised).
+      }
+    }
+    Result "Half the place comes to help. You haul timber all day, and at the end of it your house has a roof, a hearth and a bed.".
+  }
+  Rule house_entered when houseNew(?r) and at(?c, ?r) and keepsRoom(?c, ?r)
+    says "The house smells of sap and new thatch. A bed is made up beside the hearth." { Retract houseNew(?r). }
   // What a room of the house has ready each week, by its kind, found on going into it: a thing, or stores to carry.
   Relation roomKeeps(homeroom, itemkind). Relation roomStores(homeroom, good). Measure roomReady(place).
   Initially Assert roomKeeps(still_room, minor_healing_potion). Initially Assert roomStores(cellar_room, rations).

@@ -44,8 +44,8 @@ export class IntentCatalogue {
       'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'take_lodging_owed', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration',
       'take_feat_rest',
       'have_hurts_seen'],
-    organization: ['raise_room', 'buy_goods', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds', 'change_thing_paying',
-      'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
+    organization: ['raise_room', 'raise_house', 'buy_plot', 'buy_goods', 'buy_item', 'sell', 'sell_valuable', 'sell_ware', 'sell_finds',
+      'change_thing_paying', 'change_thing_spending', 'take_leave', 'guild_enrol', 'settle_bed'],
   };
   // Capabilities, not labels: schemas that only vary the thing acted on collapse to one.
   static readonly distinct: Record<string, string> = { take_lodging_guest: 'take_lodging',

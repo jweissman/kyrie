@@ -7,6 +7,14 @@
   Place {t}_smithy "the smithy" is room within {t} outdoors.
   Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
   Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them hang a few blades and a coat of rings, oiled against the wet.".
+// Ground by its heart, which the smith has for sale and puts a house up on (OR-13294; the acts are data/rules/houses.kyr's):
+// {heart} is the village's open middle. Dearer than a life sets out with, and within a first trip's silver; and said at
+// the smith's own door, since the green is where a life is told of the way down and who would come along.
+--- plot
+  Entity {t}_plot: homestead "the ground by {heart}".
+  Initially Assert keepsHome({t}_smith, {t}_plot). Initially Assert homeStands({t}_plot, {t}). Initially Assert homeFronts({t}_plot, {t}_green). Initially Set plotPrice({t}_plot) to 30.
+  Observe {t}_plot_board at {t}_smithy as fixture when not homeSold({t}_plot) "A board by the door says there is ground for sale by {heart}, thirty coin.".
+  Observe {t}_plot_bought at {t}_green as fixture when ownsHome(party, {t}_plot) and not homeHas({t}_plot, hearth_room) "Your ground is staked out with string, and has no house on it yet.".
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
 // broken wall through to the deep (OR-13290). The stair is open from the first day: nobody has to be asked.
 --- crypt
