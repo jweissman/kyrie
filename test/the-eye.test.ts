@@ -18,7 +18,8 @@ describe('the Eye: a mixed party against a high-danger opponent', () => {
     const wrong = seen.filter(s => Gauntlet.contradicts(s.danger.danger, s.won))
       .map(s => `${s.foe} at ${s.level}: said ${s.danger.danger}, won ${Math.round(100 * s.won)}%`);
     expect(wrong).toEqual([]);
-    expect(seen.find(s => s.foe === 'dragon' && s.level === 17)?.danger.text).toMatch(/could fall/);
+    // Won, and the warrior who leads it down in one such fight in four or more (OR-13042).
+    expect(seen.find(s => s.foe === 'dragon' && s.level === 17)?.danger.text).toMatch(/you may well fall/);
   });
   it('is lost below the monster\'s own level and won above it, the forecast going with it', () => {
     const at = (foe: string, level: number) => seen.find(s => s.foe === foe && s.level === level)!;
