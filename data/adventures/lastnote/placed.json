@@ -14,7 +14,8 @@
     "trial.scene",
     "endings.kyr",
     "endings.scene",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -31,11 +32,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_run",
+    "word_waits",
+    "word_lost"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_run",
+    "word_waits",
+    "word_lost"
+  ]
 }
