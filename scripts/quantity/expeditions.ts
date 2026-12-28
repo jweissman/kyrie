@@ -182,8 +182,9 @@ export class QuantityExpeditions {
     Object.assign(trip, QuantityDays.spent(s, from, clock));
     trip.coin = this.coin(s); trip.invested = QuantityStaging.invested.get(s) ?? 0;
     trip.watches = this.watch(s) - began;
-    trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1]!.startsWith('region__s1_ud_'))
-      .length;
+    // The rooms under the town, past the stair: the deep's, and the crypt's under the church (DR-510).
+    trip.rooms = s.campaign.world.related('been').filter(r => r.args[0] === 'party' && r.args[1] !== QuantityStaging.stair
+      && QuantityPlaces.below(s.campaign, r.args[1]!)).length;
     trip.items = this.items(s);
     QuantityHands.came(s, trip);
     trip.fell = !this.standing(s); trip.changed.options = options;
