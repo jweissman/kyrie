@@ -63,12 +63,12 @@ describe('the coast\'s first town, over a pool of seeds', () => {
       .map(seed => ReferenceSettlement.archetype(WorldAssembler.region(seed, [0, 0])).id));
     expect([...kinds].sort()).toEqual(['coast', 'marsh', 'mountain', 'woods']);
   });
-  it('has its two traders, a chandler and a net-maker, and a shrine to the sea\'s god to rest at', () => {
+  it('has a trader at its gate, a healer, and a church to the sea\'s god to rest at', () => {
     for (const { seed, text, t } of drawn) {
       const person = (who: string) => text.split('\n').find(l => l.startsWith(`  Person ${t}_${who} `)) ?? '';
-      expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')), /Role "net-maker and fishmonger/.test(person('innkeeper')),
+      expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')), /Role "healer at .* who mends whoever is carried in and hears what is seen along the shore/.test(person('innkeeper')),
         /Sells \w+ for \d+ coin/.test(person('innkeeper'))]).toEqual([seed, true, true, true]);
-      expect([seed, text.includes(`Place ${t}_shrine "the shrine of Lir"`), text.includes(`Initially Assert restful(${t}_shrine).`)])
+      expect([seed, text.includes(`Place ${t}_shrine "the church of Lir"`), text.includes(`Initially Assert restful(${t}_shrine).`)])
         .toEqual([seed, true, true]);
       expect(text).toContain(`Place ${t}_green "the strand at ${drawn.find(x => x.seed === seed)!.town!.name}"`);
     }
@@ -107,13 +107,13 @@ describe('the marsh\'s first town, over a pool of seeds', () => {
     const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     return { seed, region, town, text, t: town?.id ?? '' };
   });
-  it('is the marsh archetype on every seed, its two traders and a shrine to rest at', () => {
+  it('is the marsh archetype on every seed, its trader, its healer and a church to rest at', () => {
     expect(drawn.map(x => [x.seed, x.town && ReferenceSettlement.archetype(x.region).id]))
       .toEqual(marshes.map(s => [s, 'marsh']));
     for (const { seed, text, t } of drawn) {
       const person = (who: string) => text.split('\n').find(l => l.startsWith(`  Person ${t}_${who} `)) ?? '';
       expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')),
-        /Role "reed-cutter and eel-seller/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
+        /Role "healer at .* what is seen out on the fen/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
         .toEqual([seed, true, true, true]);
     }
   });
@@ -150,13 +150,13 @@ describe('the mountain\'s first town, over a pool of seeds', () => {
     const text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     return { seed, region, town, text, t: town?.id ?? '' };
   });
-  it('is the mountain archetype on every seed, its two traders and a shrine to rest at', () => {
+  it('is the mountain archetype on every seed, its trader, its healer and a church to rest at', () => {
     expect(drawn.map(x => [x.seed, x.town && ReferenceSettlement.archetype(x.region).id]))
       .toEqual(mountains.map(s => [s, 'mountain']));
     for (const { seed, text, t } of drawn) {
       const person = (who: string) => text.split('\n').find(l => l.startsWith(`  Person ${t}_${who} `)) ?? '';
       expect([seed, /Sells lantern .* Sells rope /.test(person('merchant')),
-        /Role "shepherd and wool-seller/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
+        /Role "healer at .* what is seen up on the fell/.test(person('innkeeper')), text.includes(`Initially Assert restful(${t}_shrine).`)])
         .toEqual([seed, true, true, true]);
     }
     // A dwarven mountain is that people's own (SettlementArchetypes.mountain.unless).

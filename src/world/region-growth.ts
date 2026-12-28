@@ -7,6 +7,7 @@ import { RegionZones } from './region-zones';
 import { RegionRoads } from './region-roads';
 import { ModuleSource } from './kyr-values';
 import { RegionKey } from './region-key';
+import { ReferenceSettlement } from './reference-settlement';
 import type { Region } from './region-writer';
 import type { Plant } from '../rules/catalog-schema';
 
@@ -86,7 +87,8 @@ export class RegionGrowth {
   // hyssop and gilliflower): two at most of what lives by houses, by the same chance, on the town's own rock.
   static readonly gardens = 2;
   private static planted(region: Region): { place: { id: string; cells: number[] }; here: [string, Plant][] }[] {
-    return region.settlements.filter(t => t.cell !== undefined).map(t => {
+    // None on the green of the village a life begins in, whose page is kept spare (DR-510).
+    return ReferenceSettlement.others(region).filter(t => t.cell !== undefined).map(t => {
       const place = { id: `${t.id}_green`, cells: [t.cell!], climate: RegionWeather.climate(region) };
       return { place, here: this.grown(this.keyed(region, place), new Set(['settlement']), this.rocks(region, place.cells))
         .filter(([, o]) => o.abundance).slice(0, this.gardens) };

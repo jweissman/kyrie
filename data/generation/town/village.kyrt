@@ -1,0 +1,148 @@
+# village: the farming village a life begins in (DR-510): its smithy, what lies under its church, and those who would come along.
+// A Kyr template (see src/world/kyr-template.ts), written for the reference game's first settlement (src/world/village.ts
+// and src/world/village-folk.ts). {t} is the settlement's id, {town} its name, {w} the deep place's under its woods, {site}
+// that one's name, {old} whoever made it. What the village holds is counted (test/small/village): a place, a person or a
+// topic more fails there.
+--- smithy
+  Place {t}_smithy "the smithy" is room within {t} outdoors.
+  Passage {t}_smithy_door "the path to the smithy" is path between {t}_smithy and {t}_green.
+  Observe {t}_smithy_scene at {t}_smithy as fixture when true "A forge and an anvil stand under a lean-to roof. Ploughshares wait in a row to be mended. Behind them hang a few blades and a coat of rings, oiled against the wet.".
+// ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
+// broken wall through to the deep (OR-13290). The stair is open from the first day: nobody has to be asked.
+--- crypt
+  Place {t}_crypt "the crypt" is room within {t} underground 1 down.
+  Place {t}_crypt_bones "the bone-house" is room within {t} underground 1 down.
+  Place {t}_crypt_vault "the founder's vault" is room within {t} underground 1 down.
+  Passage {t}_crypt_stair "the steps down into the crypt" is stair between {t}_shrine and {t}_crypt.
+  Passage {t}_crypt_arch "the low arch into the bone-house" is path between {t}_crypt and {t}_crypt_bones.
+  Passage {t}_crypt_slab "the cracked slab before the founder's vault" is path between {t}_crypt_bones and {t}_crypt_vault.
+  Passage {t}_crypt_breach "the hole broken in the vault's far wall" is path between {t}_crypt_vault and {w} taking 5 minutes.
+  Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
+  Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down.".
+  Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
+  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when true "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
+  Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. Behind him the wall has been broken in from the other side.".
+  Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
+  Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
+  Initially Assert leadsTo({t}_crypt_through, {w}).
+  Milestone {t}_crypt_reached "found the founder's vault under the church" worth 25 when been(party, {t}_crypt_vault).
+--- foe rats 2
+  Person {t}_crypt_foe "the rats of the bone-house" at {t}_crypt_bones {
+    Role "grave-rats, fat and bold". Species rat. Variant cellar. Numbers 3. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe bones 2
+  Person {t}_crypt_foe "the dead man of the bone-house" at {t}_crypt_bones {
+    Role "a sexton some years dead, still tidying the skulls". Species zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- prize cloak 2
+  Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
+--- prize bracers 2
+  Item {t}_crypt_prize "a pair of silver bracers off the stone man's wrists" is silvered_bracers at {t}_crypt_vault.
+--- prize ring 1
+  Item {t}_crypt_prize "the founder's iron ring" is ring_of_strength at {t}_crypt_vault.
+--- prize boots 1
+  Item {t}_crypt_prize "the founder's riding boots, still supple" is boots_of_swiftness at {t}_crypt_vault.
+--- silver
+  Kind {t}_crypt_cross_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
+  Kind {t}_crypt_dish_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
+  Kind {t}_crypt_lamp_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Two lamp-stands, each a coiled snake, heavy enough to stand in a wind.".
+  Kind {t}_crypt_lead_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
+  Item {t}_crypt_cross "a silver altar-cross" is {t}_crypt_cross_kind at {t}_crypt_vault.
+  Item {t}_crypt_dish "a silver alms-dish" is {t}_crypt_dish_kind at {t}_crypt_vault.
+  Item {t}_crypt_lamps "a pair of silver lamp-stands" is {t}_crypt_lamp_kind at {t}_crypt_vault.
+  Item {t}_crypt_lead "a lead coffin-plate" is {t}_crypt_lead_kind at {t}_crypt_vault.
+// ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
+// place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise at work or asleep, where the page
+// does not show them.
+// "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or
+// {she} their name as they present, {at} where they stand by their hours and {from} where they are as the life begins.
+--- warrior kindling 1 if green
+>> called a farmer's son
+  Person {id} "{he}" at {from} { Role "a farmer's son, splitting kindling with a sword too good for it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner cheerful. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
+    Says "'It was my grandfather's, and all it has ever done is split wood,' he says. 'Six coin, and I'm yours.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- warrior beans 1 if edge
+>> called an old soldier
+  Person {id} "{she}" at {from} { Role "a woman mending a fence, with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'I came home from the wars to grow beans,' she says. 'The beans can manage until harvest. Six coin.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- warrior bellows 1 if smithy
+>> called the smith's lad
+  Person {id} "{he}" at {from} { Role "a big lad working the smith's bellows". Ancestry human. Calling warrior. Level 1. Peaceable. Manner proud. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
+    Says "'{{t}_smith} says I swing like a gate,' he says. 'Six coin, and I'll swing at whatever you point to.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- cleric wax 1 if shrine
+>> called a lay sister
+  Person {id} "{she}" at {from} { Role "a lay sister scraping candle-wax off the altar step". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'I can close a wound and say the words over it,' she says. 'Here there is only wax. Six coin, for the poor-box.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- cleric cow 1 if green
+>> called a hedge-priest
+  Person {id} "{he}" at {from} { Role "a hedge-priest with his hand on a cow's forehead". Ancestry human. Calling cleric. Level 1. Peaceable. Manner cheerful. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
+    Says "'She is on the mend, and I am out of cows,' he says. 'Six coin, and I'll do the same for you.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- cleric feet 1 if shop
+>> called a pilgrim
+  Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Six coin, and I'll walk to yours.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- thief eggs 1 if shop
+>> called a juggler
+  Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'One of these is not paid for,' she says. 'Six coin, and I'll open anything that is shut.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- thief pew 1 if shrine
+>> called a thin man
+  Person {id} "{he}" at {from} { Role "a thin man lying along the back bench with his boots off". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
+    Says "'Nobody looks for me in here,' he says. 'Six coin, and they can fail to find me somewhere else.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- thief roofs 1 if green
+>> called a thatcher
+  Person {id} "{she}" at {from} { Role "a thatcher sitting on the lip of the well, with every roof mended". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- mage mushrooms 1 if edge
+>> called a hedge-witch
+  Person {id} "{she}" at {from} { Role "a hedge-witch with a basket of the wrong mushrooms". Ancestry human. Calling mage. Level 1. Peaceable. Manner acerbic. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'They are the wrong ones on purpose,' she says. 'Six coin, and I'll show you what else I know.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- mage candles 1 if shop
+>> called a student
+  Person {id} "{he}" at {from} { Role "a student sorting {merchant}'s candle-ends by length". Ancestry human. Calling mage. Level 1. Peaceable. Manner proud. Pronouns he. }
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not shuns({id}, actor) once {
+    Says "'I read by them all winter, and now I owe for them,' he says. 'Six coin would clear it, and I know three spells.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+--- mage names 1 if shrine
+>> called a scholar
+  Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she. }
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
+    Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'Six coin. I want to see them the right way round.'".
+    On discuss { Assert willing({id}, actor). }
+  }
+// Their hours: come to their place as their part of the day begins and gone from it as it ends, unless they travel with the
+// company or follow it.
+--- hours
+  Initially Set hire({id}) to 6.
+  Rule {id}_comes when {hours} and at({id}, {away}) and able({id}) and not travelsWith({id}, party) and not following({id}, party) { Assert at({id}, {at}). }
+  Rule {id}_goes when not ({hours}) and at({id}, {at}) and able({id}) and not travelsWith({id}, party) and not following({id}, party) { Assert at({id}, {away}). }

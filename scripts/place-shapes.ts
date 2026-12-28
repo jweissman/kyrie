@@ -41,11 +41,12 @@ export class PlaceShapes {
       hex: ShapeReading.of(hex), gates: hex.places.filter(p => p.id.startsWith('way_')).length };
   }
   // The town, the woods beside it and the tracks out of them: places and ways as they are written, the deep's own left
-  // out, with its second door (which goes from the woods into one of its rooms).
+  // out, with its second door (which goes from the woods into one of its rooms), and the Mint, which is the town's.
   static hex(region: Region, town: Settlement): PlaceGraph {
     const lines = [...SettlementWriter.lines(town, region.settlements.indexOf(town), region),
       ...RegionUndertown.lines(region, town)].map(l => DeclaredLines.text(l));
-    const places = lines.filter(l => /^\s*(Place|Passage) /.test(l) && !l.includes(`${town.id}_ud_`));
+    const places = lines.filter(l => /^\s*(Place|Passage) /.test(l) && !l.includes(`${town.id}_ud_`)
+      && !/\bmint_/.test(l));
     const source = ['Module hex "Hex" {', '  Place region "the country" is region.', ...places, '}'].join('\n');
     return ModuleGraph.of(ModuleParser.parse(source), `${town.id}_green`);
   }

@@ -1,0 +1,55 @@
+import text from '../../data/generation/town/village.kyrt' with { type: 'text' };
+import { KyrTemplates, type KyrSection } from './kyr-template';
+import { ModuleSource, type PersonPart } from './kyr-values';
+import { ReferenceSettlement } from './reference-settlement';
+import { RegionKey } from './region-key';
+import { RegionShops } from './region-shops';
+import { SettlementWriter } from './settlement-writer';
+import { FamilyNames } from '../canon/family-names';
+import { StoryPeople } from './story-people';
+import type { Region, Settlement } from './region-writer';
+
+// The farming village a life begins in (DR-510, the owner, 28 December: "the first place you land is much simpler -- a
+// tiny farming village"): the reference game's settlement (ReferenceSettlement), with a smith beside its three keepers
+// and a crypt under its church; and the town, its nearest neighbour by road, which has whatever had made the first
+// town full. Its words are the author's, in data/generation/town/village.kyrt.
+export class Village {
+  static readonly template = KyrTemplates.parse(text);
+  // The places of it a company can stand in, and who lives by keeping one: held by test/small/village.
+  static readonly places = ['green', 'shop', 'shrine', 'taproom', 'smithy', 'wood_edge'] as const;
+  // In a country whose first settlement is the village (Atlas.clear), it is a hamlet, and the settlement nearest it by
+  // road is the country's town, whatever ground each stands on. Said once the country is laid, peopled and named, so
+  // that each keeps the name, the people and the past the land gave it.
+  static seated(region: Region): void {
+    const { ways, seats } = region.atlas!;
+    const by = ways.filter(w => w.start === 0 || w.end === 0).sort((a, b) => a.cells.length - b.cells.length)[0];
+    const town = by ? by.start + by.end : 1;
+    seats.forEach((seat, i) => { seat.size = i === town ? 'town' : i ? seat.size : 'hamlet'; });
+    region.settlements.forEach((s, i) => { s.size = seats[i]!.size; });
+  }
+  // The country's town, where it has a village.
+  static town(region: Region): Settlement | undefined {
+    return ReferenceSettlement.of(region) && ReferenceSettlement.others(region).find(s => s.size === 'town');
+  }
+  private static readonly made = { generator: 'village', construct: 'Person' };
+  static lines(region: Region, s: Settlement): string[] {
+    const values = { t: s.id, town: s.name };
+    return [...KyrTemplates.group(this.template, 'smithy', values, 'village'), ...this.smith(region, s)];
+  }
+  // The smith: arms and armour, up to plate, and whatever arms are brought back.
+  private static smith(region: Region, s: Settlement): string[] {
+    const id = `${s.id}_smith`, key = `${RegionKey.of(region)}:${id}`, as = key.length % 2 ? 'she' : 'he';
+    const name = FamilyNames.incomer({ key, as, taken: StoryPeople.country(region) });
+    const sells = [...ReferenceSettlement.arms, ...ReferenceSettlement.dearer]
+      .map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart);
+    return SettlementWriter.purse(ModuleSource.person(this.made, { id, name, at: `${s.id}_smithy`,
+      parts: [['Role', `the smith at ${s.name}`], ['Ancestry', 'human'], ['Peaceable'], ['Pronouns', as], ...sells] }),
+    { who: id, coin: 100, generator: 'village', deals: RegionShops.dealing(id, 'arms'), treasure: false });
+  }
+  // What lies under its church, and opens into the deep under its woods ({w}): one foe and one prize, drawn.
+  static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
+    const groups = ['crypt', 'foe', 'prize', 'silver'], own = this.template.sections.filter(x => groups.includes(x.group));
+    return KyrTemplates.choose({ ...this.template, sections: own }, `${RegionKey.of(region)}:${s.id}:crypt`)
+      .flatMap((x: KyrSection) => KyrTemplates.declared(x.lines, { t: s.id, town: s.name, ...at }, 'village crypt'));
+  }
+}

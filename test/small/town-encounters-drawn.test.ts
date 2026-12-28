@@ -23,7 +23,8 @@ Passage town_wood_path "the path out of the town" is path between town_green and
 Person town_innkeeper "Hob" at town_taproom { Role "the keeper of the house". Peaceable. Pronouns he. }
 Company party "You" of 1 at town_green.
 Initially Set quantity(party, rations) to 0. Initially Set quantity(party, gold) to 0.`;
-const values = { t: 'town', s: 'town', innkeeper: 'Hob', town: 'Ashby', wild: 'the old woods' };
+const values = { t: 'town', s: 'town', innkeeper: 'Hob', town: 'Ashby', wild: 'the old woods', wilddeep: 'the old woods',
+  wilds: 'town_wood', edge: 'town_wood_edge' };
 const option = (name: string) => KyrTemplates.fill(template.sections.find(s => s.option === name)!.lines, values);
 const start = (name: string, more: string[] = []) => Tiny.start([town, ...option(name)].join('\n'), { seed: `drawn:${name}`,
   horizon: ['probing', 'inhabitants', 'belongings', ...more] });
