@@ -6,6 +6,8 @@ import type { Battle } from '../../src/battle';
 import { Played } from '../support/played';
 import { TallyTown } from '../support/tally-town';
 import { Tiny } from '../support/tiny';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { TownReturn } from '../../src/world/town-return';
 
 // A company sent back by a band that stands yet (OR-12304; conflict.kyr's sentBack, bonds.kyr's sent_home).
 // The careful player had gone down to the halls, been told that the band at the stair's foot could end it, and come
@@ -105,6 +107,36 @@ describe('a company sent back', () => {
     expect(SentBack.holds(t, 'sentBack')).toBe(false);
     await SentBack.home(t);
     expect(t.journey.latest).not.toContain(said);
+  });
+  // What is drawn out of its room (inhabitants.kyr's draw_out) warns the company off where it stands waiting for it,
+  // and the way out from there is seldom the way it came in last (OR-13002): tazegoze's company, up from a side recess,
+  // drew the robbers' captain out from the way down, left him there, and came home to a town with no word of him.
+  it('is one that drew a band out and left it standing, by whichever way it went', async () => {
+    const t = await SentBack.start(`${hounds('territorial')} Initially Assert drawable(hounds).
+      Initially Assert lair(hounds, hall). Place cell "the cell" is room within howe. Passage cell_way "the cell way" is passage between cell and mouth.`);
+    await t.play('To the mouth', 'To the cell', 'To the mouth', 'To the hall — draw out what is in there');
+    expect(t.where('t__hounds')).toBe('t__mouth');
+    await SentBack.home(t);
+    expect(t.journey.latest).toContain("'So the hounds sent you back,' says Elara.");
+    expect(SentBack.holds(t, 'forewarned')).toBe(true);
+  });
+  // tazegoze's thief heard whoever held the way down, kept out of there, and came home twice to nobody who said so
+  // (OR-13004; data/generation/town/notice.kyrt's returnholder).
+  it('is one that came as near as the room beside whoever holds the way down, and no nearer', async () => {
+    const holder = KyrTemplates.group(TownReturn.template, 'returnholder', { t: 'ley', b: 'hounds', fromroom: 'hall' }, 'spec');
+    const held = [...holder, 'Measure ley_deepest(group). Initially Set ley_deepest(party) to 1. Relation deepLevelOf(place, place).',
+      'Initially Assert deepLevelOf(mouth, howe). Initially Assert deepLevelOf(hall, howe). Initially Assert barsFrom(hounds, hall).'];
+    const t = await SentBack.start(`${hounds('territorial')}\n${held.join('\n')}`);
+    await t.play('To the mouth');
+    await SentBack.home(t);
+    expect(t.journey.latest).toContain("'So the hounds sent you back,' says Elara.");
+    expect(SentBack.holds(t, 'forewarned')).toBe(true);
+    // Told once for each time it has been down: not again for going out into the green.
+    await t.play('To the green', 'To the inn');
+    expect([t.journey.latest.includes(said), SentBack.holds(t, 'sentBack')]).toEqual([false, false]);
+    await t.play('To the green', 'To the mouth');
+    await SentBack.home(t);
+    expect(SentBack.holds(t, 'sentBack')).toBe(true);
   });
   it('is one that ran from its fight', async () => {
     const t = await SentBack.start(hounds('savage'));

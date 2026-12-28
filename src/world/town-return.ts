@@ -33,6 +33,8 @@ export class TownReturn {
       ...this.put(values, 'reached'),
       ...foot.flatMap(b => [...this.put(values, 'foot', this.band(at, b)),
         ...this.dead(at, b) ? this.put(values, 'footdead', this.band(at, b)) : []]),
+      // Whoever holds the way down on the first level.
+      ...at.bands.filter(b => b.room === link.a).flatMap(b => this.put(values, 'holder', this.band(at, b))),
       ...this.put(values, 'hail'), ...this.depths(at), ...this.veteran(at, values),
       ...at.bands.filter(b => this.dead(at, b)).flatMap(b => this.put(values, 'dead', this.band(at, b))),
       ...this.comers(at).flatMap(b => this.put(values, 'warn', { ...this.band(at, b),
