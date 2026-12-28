@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import type { CreatureStore } from '../../src/creature-store';
-import { QuestionAsked } from '../../src/frame/question-asked';
-import type { Frame } from '../../src/creation/protocol';
+import { Tiny } from './support/tiny';
+import type { CreatureStore } from '../src/creature-store';
+import { QuestionAsked } from '../src/frame/question-asked';
+import type { Frame } from '../src/creation/protocol';
 
 // Talk as a query of the world (the owner, 12 December: "using dialogue to query the system ('what's the nearest
 // x?')"; 28 December: "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13319). A company with one
@@ -88,7 +88,7 @@ describe('asking after a healer', () => {
     const t = await Village.start(ruth);
     expect(Village.asked(t)).toEqual(['Ask Hob Ware after a healer', 'Ask Ansa Pell after a healer']);
     await t.play('Talk to Hob Ware');
-    expect(Village.talk(t)).toEqual(['Ask after a healer', 'Take your leave']);
+    expect(Village.talk(t)).toEqual(['Ask after a healer', 'Talk to Ansa Pell — ask after a healer', 'Leave it there…']);
   });
   it('is answered with their own town\'s healer by name and place, which the world keeps, and asked no more', async () => {
     const t = await Village.start(ruth);
@@ -141,7 +141,7 @@ describe('an answer kept back', () => {
     const frame = { screen: t.screen, leaf: t.leaf } as Frame;
     expect((QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label)).toEqual([
       'Tell Hob Ware the need plainly · an even chance · one try', 'Put a coin down for Hob Ware',
-      'Press for it · an even chance · one try', 'Take your leave']);
+      'Press for it · an even chance · one try', 'Leave it there…']);
   });
   it('is bought for a coin, which he keeps, and he answers that company from then on', async () => {
     const t = await Village.kept(), had = Village.coin(t);

@@ -33,7 +33,7 @@ export class TalkFocus {
   // A word by the way (bonds.kyr's words that warm: DR-522), by what it is (Choice.does). One is heard in a day, so
   // one stands in a talk at most: the likeliest to land (Choice.looks). It never takes the place of a thing to ask,
   // never makes a page fold, and lengthens a fold only where it is likely.
-  static readonly asides = new Set(['praise', 'jest', 'hearten']);
+  static readonly asides = Services.asides;
   private static readonly lands = ['sure', 'likely', 'an even chance', 'unlikely', 'beyond you'];
   static aside(this: void, c: Choice | 'trade'): boolean { return c !== 'trade' && TalkFocus.asides.has(c.does ?? ''); }
   static favoured(this: void, c: Choice | 'trade'): boolean {

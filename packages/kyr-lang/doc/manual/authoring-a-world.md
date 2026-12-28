@@ -493,7 +493,7 @@ test in data/generation/town/woods.kyrt).
 A trial is a question met by doing: a `Riddle` whose answers are tried, each by a faculty of its own. Each way is a
 row of the talk with its odds and "one try". The trial is met once: solved where a check is made, answered wrong
 where it is not. `Again` gives another try on new grounds. Write three ways at most; with the leave they fill the page
-(test/small/trial.test.ts).
+(test/trial.test.ts).
 
 ```text
   Riddle anvil with smith "Ask the smith for the loan of his cart" when true until knows(actor, cart_lent) {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { Tiny } from '../support/tiny';
-import { TalkFocus } from '../../src/presentation/talk-focus';
-import type { Choice } from '../../src/presentation/choice-list';
-import { QuestionAsked } from '../../src/frame/question-asked';
-import type { Frame } from '../../src/creation/protocol';
+import { Tiny } from './support/tiny';
+import { TalkFocus } from '../src/presentation/talk-focus';
+import type { Choice } from '../src/presentation/choice-list';
+import { QuestionAsked } from '../src/frame/question-asked';
+import type { Frame } from '../src/creation/protocol';
 
 // Words that warm (the owner, 28 December: "several conversation-carried actions that are available to everyone
 // (inspire, praise/compliment/etc...) and give minor relational bonuses; for most people these are unlikely to have
@@ -125,28 +125,34 @@ describe('a word by the way, among the rest of a talk', () => {
   const jest = row('Jest', 'jest', 'likely'), praise = row('Praise', 'praise', 'unlikely');
   const hearten = row('Hearten', 'hearten', 'an even chance');
   const labels = (order: (Choice | 'trade')[]) => order.map(c => c === 'trade' ? c : c.label);
-  it('waits while there is something to ask, and is a page on once all of it is asked', async () => {
+  it('waits while there is something to ask, holds no talk open, and is a page on for one who turns back', async () => {
     const t = await Yard.start();
     await t.play('Talk to Wat');
-    expect(Yard.rows(t)).toEqual(['Ask about the mill', 'Take your leave']);
+    expect(Yard.rows(t)).toEqual(['Ask about the mill', 'Leave it there…']);
+    // The last thing asked, the talk is over (OR-13285): a word left to say is nothing it goes on for.
     await t.play('Ask Wat about the mill');
-    expect(Yard.rows(t)).toEqual(['Take your leave', 'Something else… (1 of 2)']);
+    expect(Yard.rows(t)).toEqual([]);
+    expect(t.journey.holds('addressed', 'wat', 'party')).toBe(false);
+    await t.play('Talk to Wat');
+    expect(Yard.rows(t)).toEqual(['Leave it there…', 'Something else… (1 of 2)']);
     await t.perform('focus:page:1');
     expect(Yard.rows(t).slice(0, 2)).toEqual(['Share a jest with Wat · an even chance', 'Ask again about the mill']);
   });
   it('stands on the first page, after what is asked, where it is likely to land', async () => {
     const t = await Yard.start(' Topic nan_geese with nan "Ask Nan about the geese" when true once { Says "\'Mine.\'". }');
     await t.play('Talk to Nan');
-    expect(Yard.rows(t)).toEqual(['Ask about the geese', 'Share a jest with Nan · likely', 'Take your leave']);
+    expect(Yard.rows(t)).toEqual(['Ask about the geese', 'Share a jest with Nan · likely', 'Talk to Wat', 'Leave it there…']);
     await t.play('Ask Nan about the geese');
-    expect(Yard.rows(t)[0]).toBe('Share a jest with Nan · likely');
+    expect(Yard.rows(t)).toEqual([]);
   });
   it('stands beside the leave, and makes no fold, where there is nothing to ask and nothing asked', async () => {
     const t = await Yard.start();
     await t.play('Talk to Wat', 'Take your leave', 'Talk to Odo');
-    expect(Yard.rows(t)).toHaveLength(2);
-    expect(Yard.rows(t)[1]).toBe('Take your leave');
+    // (The way on from the talk stands between them, where the page has a row to spare: OR-13285.)
+    expect(Yard.rows(t).filter(r => /^(Praise|Share a jest|Hearten) /.test(r))).toHaveLength(1);
     expect(Yard.rows(t)[0]).toMatch(/^(Praise|Share a jest|Hearten) /);
+    expect(Yard.rows(t).at(-1)).toBe('Leave it there…');
+    expect(Yard.rows(t).some(r => /Something else/.test(r))).toBe(false);
   });
   it('is one alone: it gives way to a full page of questions, and is in a fold already there only where it is likely', () => {
     expect(labels(TalkFocus.unforced([...asks, jest, praise], 3, []))).toEqual(asks.map(c => c.label));

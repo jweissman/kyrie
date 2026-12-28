@@ -3131,13 +3131,13 @@
     "test/small/spent-try.test.ts": 4142,
     "data/adventures/lotforty/specs": 15100,
     "test/small/read-when-idle.test.ts": 1200,
-    "test/small/talk-not-its-leave.test.ts": 2040,
     "test/small/sound.test.ts": 1768,
-    "test/small/asked-after.test.ts": 3680,
-    "test/small/words-that-warm.test.ts": 2030,
     "test/small/talk-forms.test.ts": 610,
-    "test/small/trial.test.ts": 1580,
-    "test/small/found-by-known-name.test.ts": 2030,
-    "test/circus-trial.test.ts": 4010
+    "test/circus-trial.test.ts": 4010,
+    "test/talk-not-its-leave.test.ts": 2040,
+    "test/asked-after.test.ts": 3680,
+    "test/words-that-warm.test.ts": 2030,
+    "test/trial.test.ts": 1580,
+    "test/found-by-known-name.test.ts": 2030
   }
 }

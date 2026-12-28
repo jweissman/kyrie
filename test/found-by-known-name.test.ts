@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test';
-import '../../src/campaign/node-bundle-source';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { RegionWriter } from '../../src/world/region-writer';
-import { Content } from '../../src/content';
+import '../src/campaign/node-bundle-source';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { RegionWriter } from '../src/world/region-writer';
+import { Content } from '../src/content';
 import { ObservationText } from 'kyr-lang';
-import { Tiny } from '../support/tiny';
+import { Tiny } from './support/tiny';
 
 // A place found is said by the name the company knows it by. "You gain 11 experience: found Marsh Hold." had named a
 // walled keep on its rise to a company that had only walked up to it (the narration audit's walk in the fen, 28

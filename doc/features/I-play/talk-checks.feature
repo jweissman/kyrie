@@ -44,7 +44,7 @@ Feature: Checks put in conversation
       row saying its faculty and its odds, the trial met once, its end a line of the talk and a fact the world keeps.
       Acceptance: a trial met three ways by three faculties, a spec on each end | the owner, 28 December
       (asks/2026-12-28-talk-forms.md); DR-523
-    Spec: test/small/trial.test.ts
+    Spec: test/trial.test.ts
     In: a trial put in a talk
     Test: is met once: a way that fails answers it wrong, and it is tried again only on new grounds
     Status: closed (28 Dec, narratology-1228): kyr-lang's Riddle takes `Answer id "label" by check(...) "said"
