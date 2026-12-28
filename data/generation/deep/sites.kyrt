@@ -64,8 +64,9 @@
   Initially Assert restful({room}).
 --- wanders
   // The savage and the territorial of a level go about it, and now and then one comes to wherever the company is on
-  // their level: one watch in twenty.
-  Rule {id}_wanders when able({id}) and at({id}, ?o) and at(party, ?p) and deepLevelOf(?p, {level}) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 says {!says} {
+  // their level: one watch in twenty. Never into a room whose own dwellers still stand in it: the way in is reckoned by
+  // them alone (OR-13074).
+  Rule {id}_wanders when able({id}) and at({id}, ?o) and at(party, ?p) and deepLevelOf(?p, {level}) and deepLevelOf(?o, {level}) and distinct(?o, ?p) and dice({id}) <= 5 and not (lair(?x, ?p) and at(?x, ?p) and able(?x)) says {!says} {
     Retract at({id}, ?o). Assert at({id}, ?p). }
 --- homeward
   // What went about its level and came on the company, or was drawn out of its room, goes home: it is in its own lair
