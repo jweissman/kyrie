@@ -15,6 +15,8 @@ export interface PersonaHost {
   functions?: ReadonlySet<string>;
   // The closed sets a front key names: a likeness (a painting's id), a people, a calling.
   likeness?: ReadonlySet<string>; people?: ReadonlySet<string>; calling?: ReadonlySet<string>;
+  // The skills a check may ask, said where one names none of them (`survival against the sow's temper 13`).
+  skills?: readonly string[];
 }
 export interface PersonaBinds {
   table: SymbolTable; unit: string; lowered: LoweredScene; text: string;
@@ -31,8 +33,8 @@ export class PersonaBinding {
       if (r.file !== b.lowered.file || !this.sought.has(r.sought) || r.role === 'type') { continue; }
       if (r.binding.status === 'unresolved' && !(r.sought === 'function' && b.host?.functions?.has(r.name))
         && !this.member(b, r)) {
-        this.add(out, this.said(b, r, `binds to nothing: no ${this.what[r.sought]!} of the module, the shared rules or the `
-          + 'language is called that'));
+        this.add(out, this.checked(b, this.said(b, r, `binds to nothing: no ${this.what[r.sought]!} of the module, the `
+          + 'shared rules or the language is called that')));
       } else if (r.binding.status === 'ambiguous') {
         this.add(out, this.said(b, r, `binds to ${r.binding.candidates.length} declarations (${r.binding.candidates
           .map(c => `${c.namespace} in ${c.file}`).join(', ')}): name one`));
@@ -55,6 +57,13 @@ export class PersonaBinding {
   private static member(b: PersonaBinds, r: SymbolReference): boolean {
     const who = r.sought === 'entity' ? /^member_(\w+)_person$/.exec(r.name)?.[1] : undefined;
     return !!who && b.table.resolve(b.unit, who, 'entity').status === 'bound';
+  }
+  // A name written as a check's skill (`<skill> against …`): the skills there are, which no author could find listed
+  // (What the Bear Left: `survival` and `ranged` bound to nothing, and the rules were searched).
+  private static checked(b: PersonaBinds, u: Unbound): Unbound {
+    const after = b.text.split('\n')[u.line - 1]?.slice(u.column - 1 + u.name.length) ?? '';
+    return !b.host?.skills || !/^\s+against\s/.test(after) ? u : { ...u,
+      message: `${u.name} is no skill a check can ask: ${b.host.skills.join(', ')}` };
   }
   private static add(out: Map<string, Unbound>, u: Unbound): void { out.set(`${u.line}:${u.column}:${u.name}`, u); }
   // Said where the persona wrote it: a front entry's own column; else the first line of its declaration's page (from

@@ -57,6 +57,10 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       Archaeology (21 Dec, P18): and later, generated variation editable: an author chooses among several
       realisations, inspects their origins, alters particular features and keeps the result without making it
       incompatible with later generation | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, P18).
+      Measured at the terminal, 28 December (why-aims-1229), the machine's seconds alone, no engine source opened: from a
+      row live on the page to its new question asked, 11 s in The Borrowed Bell, 13 in Skeel, 11 in Lowlight, and 49 in
+      s0's drawn country (70 from a cold start). The slowest step was the lint, 4 s of a campaign and 22 of a country;
+      it is 15 to 18 now, with the same findings. The step that failed was finding the source: OR-12942, OR-12943
     Status: open (9 Dec)
 
   @OR-8697 @P3 @direction
@@ -301,6 +305,33 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       | the owner, 26 December (asks/2026-12-26-hosted-table.md)
     How: KYRIE_MAX_LIVE beside KYRIE_MAX_SESSIONS; the RSS ceiling unchanged
     Status: open (26 Dec): recorded, not activated; in no slice or queue
+
+  @OR-12942 @P2 @defect
+  Scenario: The inspector says where an act of a scene is written
+    Wanted: `inspect --why command` gave a Topic's file and line (Skeel's skeel.kyr:69), and of an act of a scene
+      (The Borrowed Bell's ask_loan, Lowlight's t_prompter) its id alone, so that two of three rows were found by a
+      search of the folder; `kyrie inspect "<row>"` says where none is written | OR-8136's exercise, 28 December
+    How: LintSource.at says the script's own line and column already; WhySources.declared looks for a keyword before the
+      id, which a scene does not write
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
+
+  @OR-12943 @P2 @defect
+  Scenario: The inspector names the author's file for a row of a drawn country
+    Wanted: s0's "Ask the wagoner what he is carrying, and where" is said to be written at
+      world-s0/origin/origin.kyr:79, which is on no disk; its author's line is data/origins/prologue.kyrt:92 | OR-8136's
+      exercise, 28 December
+    How: a template's lines keep the file and line they were filled from, as a scene's do (SceneMap)
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
+
+  @OR-12944 @P3 @defect
+  Scenario: One script of a module's several is linted by itself without its neighbours' names called unknown
+    Wanted: `kyrie scene lint data/adventures/borrowedbell/story.scene` finds ten errors ("bell_shard binds to
+      nothing"), and the folder none | OR-8136's exercise, 28 December
+    How: a file named alone is linted with its module's other scripts read, and only its own faults said
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
 
   @OR-13301 @P2 @requirement
   Scenario: A ruling's power is tried by a set of telling attempts, and what it is asked for often becomes the engine's

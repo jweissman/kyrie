@@ -90,7 +90,9 @@ Kyr <: KyrEffect {
          | "near" term -- near
          | "beside" ident WayEnd? -- beside
          | "within" term -- within
-  Objective = "Objective" ident "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
+  Objective = "Objective" ident ObjectiveAfter? "when" Predicate ObjectiveUntil? ObjectiveToward? string "."
+  // The aim it is the next step of (OR-12937): that one ended, a player who followed it follows this one.
+  ObjectiveAfter = "after" ident
   ObjectiveUntil = "until" Predicate
   ObjectiveToward = "toward" NonemptyListOf<ident, ","> ObjectiveRoute?
   ObjectiveRoute = "by" ident

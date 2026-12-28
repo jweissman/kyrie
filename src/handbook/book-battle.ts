@@ -32,7 +32,7 @@ export class BookBattle {
     const cr = source?.cr, rating = cr?.split('/').map(Number);
     const ratio = rating && rating[0]! / (rating[1] ?? 1);
     const level = Math.max(1, Math.min(20, Math.ceil(ratio || stats.level || 1)));
-    const hd = Number(stats.hitDice?.split('d')[0]) || stats.level || level;
+    const hd = BookOpposition.dice(id, level);
     const opponents = [{ raceId: id, level: hd, name: BookOpposition.species(id).name }];
     if (!source) { return { level, opponents, reference: 'Local creature. No matching SRD challenge rating.' }; }
     return { level, opponents, reference: 'SRD ' + source.name + ', CR ' + cr + '.' };

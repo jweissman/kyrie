@@ -232,7 +232,16 @@
     "soulby__pasture": "scene-meadow-lane",
     "soulby__flank": ["scene-valley", "scene-valley-night"],
     "soulby__crown": "scene-heath",
-    "soulby__bed": "scene-valley-clearing"
+    "soulby__bed": "scene-valley-clearing",
+    "bearsrind__road": "scene-valley-road",
+    "bearsrind__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "bearsrind__milkhouse": "scene-larder",
+    "bearsrind__byre": ["scene-byre", "scene-byre-night"],
+    "bearsrind__mouth": "scene-quarry-adit",
+    "bearsrind__upper": "scene-cellar",
+    "bearsrind__gut": "scene-mine-gallery",
+    "bearsrind__ledge": "scene-mine-tunnel",
+    "bearsrind__den": "scene-cave"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

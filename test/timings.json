@@ -3117,6 +3117,10 @@
     "test/small/handed-on.test.ts": 2400,
     "test/small/aims-ended-told.test.ts": 600,
     "test/small/given-things-said.test.ts": 600,
-    "test/small/loop-census.test.ts": 420
+    "test/small/loop-census.test.ts": 420,
+    "test/small/why-aim.test.ts": 900,
+    "data/adventures/bearsrind/specs": 18200,
+    "test/come-late.test.ts": 8100,
+    "test/small/book-trial.test.ts": 4500
   }
 }

@@ -492,6 +492,10 @@ export interface RegionChart {
 export interface CombatScreen {
   time?: { beat: number; full: number; move: string; mark?: string; threat?: string; running?: true };
   company?: { direct: boolean; order: import('../model').CompanyOrder };
+  // A fight that plays itself, nobody's hand in it (a trial of the books', DR-507): the rows it is watched by, how long
+  // each blow of it is shown (ms), and which showing of it this is, counted from the first, so that one begun again is
+  // drawn from its start. skipped: shown to here at once, none of the blows before it played.
+  watched?: { rows: Choice[]; beat: number; showing: number; skipped?: true };
   turn: number; actor: string; actorName: string; ours: boolean; outcome: string | null;
   // The one who plays, by the fighter they are; and whose turn it is, in words ("Your turn", "The rat acts"), none
   // once it is over.

@@ -1169,9 +1169,10 @@ Feature: Aims and the gold thread
       kite's warrior, 28 December
     Spec: test/small/gold-follows-the-job.test.ts
     In: a job taken up
-    Test: leads on, once done, to the one other part of the same job taken on meanwhile, and not to one of two
-    Status: closed (28 Dec, goldstops2-1229): of the parts of a job, those that arose as another ended had been followed,
-      and none held already (Pursuit.meanwhile); where an aim was set aside for it, that is gone back to, as before
+    Test: leads on, once done, to its next step taken on meanwhile, as its author says, and to nothing where none is said
+    Status: closed (28 Dec, goldstops2-1229; why-aims-1229): of the parts of a job, those that arose as another ended had
+      been followed, and none held already. The herbalist's rats are written as the next step of his takings, and his
+      takings of his rats (Objective … after; data/generation/works/renewal.kyrt), where a name had told it (OR-12937)
     When: M22-beta, Game
 
   @OR-13141 @P2 @defect

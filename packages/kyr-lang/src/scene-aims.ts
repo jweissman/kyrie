@@ -3,7 +3,8 @@ import { SceneNames } from './scene-names';
 import type { SceneFile } from './scene-types';
 
 // The aims the script offers, in words (OR-8097; ## Aims): each what the company is told it might do next, when, and
-// toward what, its condition in the glossary's words; and, where that does not say it, what it is for (until …).
+// toward what, its condition in the glossary's words; and, where that does not say it, what it is for (until …). The
+// next step of another may say so, by that one's id (after o_pit; Objective … after).
 //   ## Aims
 //   o_pit: Climb out of the pit, through the grate.; when the grate is forced and you have yet to see the cellar;
 //       toward the cellar
@@ -14,12 +15,14 @@ export class SceneAims {
     const beats = file.pages.find(p => p.kind === 'AIMS')?.beats ?? [];
     return beats.flatMap(b => {
       if (b.kind !== 'plain' || !b.text.trim()) { return []; }
-      const m = /^(\w+):\s*(.+?);\s*when\s+(.+?)(?:;\s*until\s+(.+?))?(?:;\s*toward\s+(.+))?$/.exec(b.text.trim());
-      if (!m) { throw new Error(`${file.file}:${b.line}: an aim is <id>: <what it says>; when <words>`
+      const m = /^(\w+):\s*(.+?);(?:\s*after\s+(\w+);)?\s*when\s+(.+?)(?:;\s*until\s+(.+?))?(?:;\s*toward\s+(.+))?$/
+        .exec(b.text.trim());
+      if (!m) { throw new Error(`${file.file}:${b.line}: an aim is <id>: <what it says>[; after <aim>]; when <words>`
         + '[; until <words>][; toward <what>]'); }
-      const until = m[4] ? ` until ${this.said(m[4], file, b.line)}` : '';
-      const toward = m[5] ? ` toward ${this.toward(m[5], names, { file, line: b.line })}` : '';
-      return [`Objective ${m[1]} when ${this.said(m[3]!, file, b.line)}${until}${toward} ${JSON.stringify(m[2]!.trim())}.`];
+      const until = m[5] ? ` until ${this.said(m[5], file, b.line)}` : '';
+      const toward = m[6] ? ` toward ${this.toward(m[6], names, { file, line: b.line })}` : '';
+      const id = `${m[1]}${m[3] ? ` after ${m[3]}` : ''}`;
+      return [`Objective ${id} when ${this.said(m[4]!, file, b.line)}${until}${toward} ${JSON.stringify(m[2]!.trim())}.`];
     });
   }
   private static said(words: string, file: SceneFile, line: number): string {
