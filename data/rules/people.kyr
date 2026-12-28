@@ -9,6 +9,28 @@ Module world_people "Company and intention" {
     Retract following(?person, ?company). Assert cameHome(?person). Assert grateful(?person, ?company).
     Increase quantity(?company, gold) by thanks(?person).
   }
+  // A disposition: how somebody is inclined toward whoever comes, before anything is done (the owner, 27 December: "a
+  // disposition in addition to a temperament"; OR-12575). It is read from what they are already, their manner and what
+  // they can do, and never declared. What they make of a thing done before them is read from it in turn (roles.kyr).
+  // - Stern: proud or grim, or one who can face people down. They hold their ground.
+  // - Curious: one who knows lore, locks or a stage.
+  // - Easy: cheerful or jovial. Timid: compassionate.
+  // - Greedy: whoever is left. What a thing costs comes first.
+  Kind disposition.
+  Entity lean_stern: disposition "stern". Entity lean_curious: disposition "curious". Entity lean_easy: disposition "easy".
+  Entity lean_timid: disposition "timid". Entity lean_greedy: disposition "greedy".
+  Query holdsGround(g: group) means capable(g, intimidation) or manner(g, manner_proud) or manner(g, manner_grim).
+  Query wellRead(g: group) means capable(g, lore) or capable(g, lockwork) or capable(g, performance).
+  Query leans(g: group, d: disposition) means (not distinct(d, lean_stern) and holdsGround(g))
+    or (not distinct(d, lean_curious) and wellRead(g) and not holdsGround(g))
+    or (not distinct(d, lean_easy) and (manner(g, manner_cheerful) or manner(g, manner_jovial)) and not holdsGround(g) and not wellRead(g))
+    or (not distinct(d, lean_timid) and manner(g, manner_compassionate) and not holdsGround(g) and not wellRead(g))
+    or (not distinct(d, lean_greedy) and not holdsGround(g) and not wellRead(g) and not manner(g, manner_cheerful)
+      and not manner(g, manner_jovial) and not manner(g, manner_compassionate)).
+  // Who will not go along with a company: whoever will not deal with it; and one stern or timid who saw or heard it
+  // force somebody's thing, until that is put right with whose it was (OR-13170).
+  Query shuns(g: group, c: group) means refusesService(g, c) or (knowsForced(g, c, ?t) and keyholder(?o, ?t) and soured(?o, c)
+    and (leans(g, lean_stern) or leans(g, lean_timid))).
   // Who someone is to the one who plays: family (kin), or someone expecting them with a letter or an errand (expects);
   // what they owe someone is dominion's owes. An origin says so at the outset; what people say and do follows it.
   Relation kin(group, group). Relation expects(group, group).
@@ -53,7 +75,8 @@ Module world_people "Company and intention" {
     Time 5 minutes.
     Description "They fight beside you from now on, and what they can do, you can.".
     Requires able(actor) and company(actor) and able(recruit) and distinct(actor, recruit) and at(actor, site)
-      and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit) and not companyFull(actor).
+      and at(recruit, site) and willing(recruit, actor) and quantity(actor, gold) >= hire(recruit) and not companyFull(actor)
+      and not shuns(recruit, actor).
     Resolve enlist(recruit, actor).
     On success { Decrease quantity(actor, gold) by hire(recruit). Retract willing(recruit, actor). Retract at(recruit, site).
       Assert travelsWith(recruit, actor). }
