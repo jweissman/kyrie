@@ -74,9 +74,9 @@ describe('an errand for what opens the way', () => {
     await t.play('To the Green', "To the wood's edge", ...inside, 'To the gallery', 'To the mouth', "To the wood's edge");
     expect([t.glance.lead?.source, gold(t)]).toEqual(['beyond', ['Into the old halls']]);
   });
-  // Old workings with a fall of rock at one end that wants a shovel, and a lift cage to be wound up a room back from it:
-  // the shaft is the way on, and nothing is bought for the fall (s12's cleric, sent out to buy a shovel with a crowbar in
-  // hand for the wheel, and at the way out led in again to it).
+  // Old workings with a fall of rock at one end that wants a shovel, and a lift cage to be wound up a room back from
+  // it: the shaft is the way on, and nothing is bought for the fall (s12's cleric, sent out to buy a shovel with a
+  // crowbar in hand for the wheel, and at the way out led in again to it).
   const pits = `
   Place town "Vine" is settlement.
   Place store "Nan's store" is room within town indoors.
@@ -110,7 +110,7 @@ describe('an errand for what opens the way', () => {
   const kept = (kyr: string, party: { name: string; raceId: string; classId: string }[]) =>
     Tiny.start(kyr, { horizon: ['services', 'exploring', 'probing', 'care'], party: party.map(p => ({ ...p, outfit: 'own' as const })) });
   const warrior = { name: 'Wenna', raceId: 'human', classId: 'warrior' };
-  const lit = pits.replace(/  Initially Assert unlit.*\n/g, '');
+  const lit = pits.replace(/ {2}Initially Assert unlit.*\n/g, '');
   it('is not begun where another way on is open to the company as it is', async () => {
     const t = await kept(`${lit} Company party "You" of 1 at store. Goal false.`, [warrior]);
     t.follow('down');

@@ -75,7 +75,9 @@ export class Marks {
     else if (exit && c.command && this.heard(exit)) { marks.push(this.met(act?.reckoned)); }
     const warned = this.warned(c, s, here);
     if (warned) { marks.push(warned); }
-    if (exit && c.command && (c.minutes ?? 0) > 10) { marks.push(...this.late(here.screen.elapsed, c.minutes!)); }
+    if (exit && c.command && (c.minutes ?? 0) > 10) {
+      for (const m of this.late(here.screen.elapsed, c.minutes!)) { marks.push(m); }
+    }
     return marks;
   }
   // Into a site no company like this one has any business in (ExitRow.warded), naming nothing that is in there: a
