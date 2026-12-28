@@ -82,6 +82,23 @@ describe('a rule held to the clock', () => {
     const there = tickless(w, 5).apply([{ kind: 'assert', call: call('met', 'guest') }]);
     expect(CampaignTick.instances(leaves, there)).toHaveLength(1);
   });
+  // A query's reads are filed by name alone (KeyedReads.of), and one that read the clock had not been seen to: a rule
+  // that asked the clock once itself and once through a query was held to the first, and never asked at the second
+  // (the messenger who comes in the last watch of a night: OR-12577).
+  it('is not held to one reading of the clock where a query of its own asks another', () => {
+    const night = ModuleParser.parse(`Module v "V" { Kind thing. Kind clock. Entity clock: clock "the clock".
+      Measure watch(clock). Measure wakes(thing). Measure due(thing). Relation asleep(thing). Relation called(thing).
+      Entity you: thing "you".
+      Query waking(t: thing) means asleep(t) and watch(clock) == wakes(t).
+      Rule calls when asleep(?t) and watch(clock) >= due(?t) and waking(?t) and not called(?t) { Assert called(?t). }
+      Goal false. }`), calls = night.rules![0]!;
+    let w = tickless(new World(night).apply([{ kind: 'assert', call: call('asleep', 'you') },
+      { kind: 'set', call: call('due', 'you'), value: ModuleWriter.number(2) },
+      { kind: 'set', call: call('wakes', 'you'), value: ModuleWriter.number(5) }]), 1);
+    const found: number[] = [];
+    for (let n = 1; n <= 6; n++) { w = tickless(w, n); if (CampaignTick.instances(calls, w).length) { found.push(n); } }
+    expect(found).toEqual([5]);
+  });
   it('holds a closed part to its watch, and a reading that falls to where it waits', () => {
     let w = tick(new World(m).apply([...m.initial, { kind: 'assert', call: call('shut') }]), 1);
     for (const r of [bell!, dusk!]) { expect(CampaignTick.instances(r, w)).toEqual([]); }

@@ -64,7 +64,10 @@ export class RuleTimers {
         const at = this.read(world, part);
         if (!at || at.operator === '!=') { return []; }
         const key = Stamps.key(at.call.name, 'clock'), rest = parts.filter(p => p !== part);
-        return [{ part, at, key, rest, rereads: this.reads(world, [...rest, at.other]).includes(key) }];
+        // A query's reads are filed by name alone (KeyedReads.of): one that reads the clock rereads it too (the
+        // messenger who comes in the last watch of a night was held to the watch her road let her, and never asked).
+        const read = this.reads(world, [...rest, at.other]);
+        return [{ part, at, key, rest, rereads: read.includes(key) || read.includes(at.call.name) }];
       });
       by.set(rule, readings);
     }
