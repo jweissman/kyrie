@@ -39,3 +39,43 @@ srd-feat-manifest.ts). Keep the [5.2.1 glossary comparison](srd-core.md) separat
 Close a rule with a source comparison, a reachable positive case, a refusal or expiry case and a replay.
 Record deliberate adaptations separately from matches. Rerun the manifests and the encounter comparison after
 each batch. A new pairing alone cannot establish parity. The [mission](BRIEF.md) keeps full SRD coverage outside beta acceptance.
+
+## Monster pipeline after the venom proof
+
+Read the local form table in the creature manifest alongside the source grades. The opening and den
+samples contain 29 mapped source records. Only three have a resolution pass on a form actually sampled.
+The previous count of 19 allowed an unseen breed to supply the grade. For example, the sample has
+the ordinary spider, while the pit breed has the play proof. The samples are historical and omit
+authored encounters elsewhere. Summon pools show a separate route, subject to terrain and spell access.
+
+Seventeen breeds cover fourteen previously unpaired titles. The [centipede](https://www.d20srd.org/srd/monsters/monstrousCentipede.htm),
+[spider](https://www.d20srd.org/srd/monsters/monstrousSpider.htm) and [viper](https://www.d20srd.org/srd/monsters/snake.htm)
+use one venom rule. Each penetrating bite rolls an immediate save and leaves a separate dose.
+Cleanse can stop the second roll. Heal also clears the attribute loss. The second roll comes a watch later.
+Loss clears after a day, scores stop at one, and Constitution loss leaves maximum health unchanged.
+Local poison saves, spider Ensnare, senses and vermin Intelligence remain adaptations.
+
+Both books can call nine of the breeds at tiers [II](https://www.d20srd.org/srd/spells/summonMonsterII.htm),
+[III](https://www.d20srd.org/srd/spells/summonMonsterIII.htm), [VI](https://www.d20srd.org/srd/spells/summonMonsterVI.htm)
+and [VIII](https://www.d20srd.org/srd/spells/summonMonsterVIII.htm). The local roll chooses a single ally
+without the fiendish template. Test a cave call against a living foe, then a poison-immune one.
+A useful next play test is whether players can anticipate the difference and choose a better spell.
+Before stocking dens, measure each breed against a lone adventurer, give a sign of the danger before
+contact and verify that a player can avoid it or treat the wound. Automated proof leaves enjoyment open.
+
+### Candidates beyond 300
+
+Of the remaining 307 records, group by the first applicable label in specialAttacks (case insensitive).
+These counts measure demand. Each candidate still needs an appropriate local body and individual review.
+
+| First group | Additional titles | Cumulative ceiling | Next proof |
+| --- | ---: | ---: | --- |
+| Mapped | 138 | 138 | Verify the actual form at each placement. |
+| Empty special attack list | 69 | 207 | Try a hydra. Distinguish fast healing from regeneration and prove its full routine. |
+| Spell-like abilities | 52 | 259 | Cast an innate power with a fixed caster level and daily uses, then verify resistance and recovery. |
+| Improved grab | 45 | 304 | Keep a paired hold through turns. Check escape, release and a follow-up attack. |
+| Poison | 21 | 325 | Try a sting with a separate attack bonus and different losses at each stage. |
+
+Across these groups, 70 unpaired creatures lack at least one ability score. Teach saves and effect
+eligibility about absent scores before claiming parity for constructs, vermin or undead. For perception,
+207 specify darkvision at 60 feet. Test a changed detection outcome in darkness before expanding that list.

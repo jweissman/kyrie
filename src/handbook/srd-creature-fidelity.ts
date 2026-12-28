@@ -99,6 +99,7 @@ export class CreatureFidelity {
     const attacker = Effects.combatant(f);
     const theirs = m.attacks.flatMap(a => Array.from({ length: a.count }, () => this.blow(a.dice, a.plus)));
     const ours = (f.equipment.routine ?? [f.equipment.weapon]).map(w => {
+      if (/^\d+$/.test(w.damage) && w.damageBonus === 0) { return w.damage; }
       const match = /^(\d+)d(\d+)([+-]\d+)?$/.exec(w.damage.replace(/\s+/g, ''));
       if (!match) { return undefined; }
       const stat = w.missile ? attacker.dexterity : attacker.strength;

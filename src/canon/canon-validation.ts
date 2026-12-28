@@ -17,7 +17,6 @@ import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check'; import { CatalogFields } from './catalog-fields';
 import { Subschools } from './subschools'; import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
-import variationsData from '../../data/catalog/variations.json';
 import type { Variation } from '../creature-variants';
 import { CreatureConcepts } from './creature-concepts';
 
@@ -26,7 +25,7 @@ import { CreatureConcepts } from './creature-concepts';
 // variant must name a species, and so on. Run when content loads and by `kyrie lint`.
 export class CanonValidation {
   // The variations as the catalog writes them (CreatureVariants.variations reads the same file).
-  static readonly variationTable = variationsData.variations as Record<string, Variation>;
+  static readonly variationTable = Canon.variations as Record<string, Variation>;
   static readonly creatureTypes = ['beast', 'humanoid', 'undead', 'construct', 'dragon', 'giant', 'demon', 'elemental',
     'aberration', 'celestial', 'fey', 'spirit'];
   static readonly deviceTypes = ['engine', 'ward', 'barrier', 'charge', 'vessel'];

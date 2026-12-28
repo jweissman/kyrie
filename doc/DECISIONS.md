@@ -3315,6 +3315,12 @@ Compare monster, item, spell and ability coverage and identify shared engine wor
 Keep source mappings separate from measured resolution and focused play proofs.
 Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
 
+### DR-503 · Follow each creature into play · 2026-12-28 · active
+
+Aim beyond 300 mapped monsters. Track the form actually encountered, the rules it demonstrates
+and the choices it gives a player. Prioritize shared engine gaps and carry each proof into play.
+Source: asks/2026-12-28-monster-pipeline.md. Adds to: DR-494, DR-502. Capability: II-world/creatures.feature.
+
 ### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
 
 "It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the
