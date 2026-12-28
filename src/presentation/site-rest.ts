@@ -1,6 +1,6 @@
 import { EntityIndex, Spatial } from 'kyr-lang';
 import { Counted } from '../counted';
-import { Keepers, Ways } from '../process';
+import { Keepers, Lights, Ways } from '../process';
 import { AimClears } from './aim-clears';
 import { AimGrown } from './aim-grown';
 import { AimSought } from './aim-sought';
@@ -10,6 +10,7 @@ import { CompanySaid } from './company-said';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
+import { Knowing } from './knowing';
 import { PlayerRevision } from './player-revision';
 import { RegionIds } from '../region-ids';
 import { Shut } from './shut';
@@ -152,9 +153,20 @@ export class SiteRest {
     return PlayerRevision.once({ campaign }, `site-rest|${campaign.playerActor}|${here}|${site}`,
       () => this.read({ campaign }, here, site));
   }
+  // The rooms the company has done with: those it has been in, but for one it only stood in unlit while it has a light
+  // to hand. Out of three dark rooms with a candle never lit, a monk was told that she had been everywhere in a cave,
+  // and what she sought was in the first of them (OR-13286).
+  private static done(campaign: Read['campaign']): Set<string> {
+    const { world, playerActor: party = 'party' } = campaign, been = VisitedPlaces.of(campaign, party);
+    const recall = CompanyRecall.of(campaign), dim = [...been].filter(id => recall.dim(id));
+    // Lit a moment since, the room it stands in is seen now.
+    const lit = dim.length && !Ways.dark(world, party) ? Knowing.here(campaign) : undefined;
+    if (dim.length && !Lights.wanted(campaign)) { dim.forEach(id => id !== lit && been.delete(id)); }
+    return been;
+  }
   private static read({ campaign }: Read, here: string, site: string): Rest {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), read = new Set<string>();
+    const been = this.done(campaign), read = new Set<string>();
     // The ways to those passed over, in the order they were read.
     const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
     const doors: string[][] = [], out: string[][] = [], manned: string[][] = [], next: string[][] = [];
@@ -218,7 +230,7 @@ export class SiteRest {
   // Whether a way that shows to whoever stands in a room of the site goes on to one of it not yet been to.
   private static further({ campaign }: Read, room: string, site: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
+    const been = this.done(campaign);
     return Ways.from(campaign, room).some(w => !been.has(w.to) && SiteOutsides.siteOf(byId, w.to) === site
       && KnownWays.shows(campaign, w.passage, room));
   }
@@ -297,9 +309,10 @@ export class SiteRest {
   // Said in a site the aim names whole, once the company has been everywhere in it that it knows a way to, with nothing
   // of it shut or past what it can take: the gold had led a ranger to the last room of the old workings she had not
   // seen, and the page there had said that nothing that would further her aim could be done in it now (OR-12485).
+  // Said outside it too, of a room of it been to (WaysOfAim.had).
   static seen(at: Read, here: string, about: ReadonlySet<string>): string | undefined {
     const site = SiteOutsides.siteOf(EntityIndex.of(at.campaign.module.entities).byId, here);
-    if (!site || !about.has(site)) { return undefined; }
+    if (!site || !about.has(site) || !this.done(at.campaign).has(here)) { return undefined; }
     const { way, shunned, drops, stuck, closed } = this.of(at, here, site);
     const name = CompanySenses.label.bind(CompanySenses, at.campaign);
     // A room of it shut off, by nothing the company knows how to open: that is what is still to be found (OR-13050).
