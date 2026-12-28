@@ -1,4 +1,5 @@
 import text from '../../data/generation/town/threads.kyrt' with { type: 'text' };
+import { Foundings } from './founding';
 import { Draw } from './land/draw';
 import { KyrTemplates } from './kyr-template';
 import { RegionGeography } from './region-geography';
@@ -24,7 +25,8 @@ export class RegionThreads {
     return [ModuleSource.field({ field: 'measure', value: { name: 'heard_threads', types: ['group'], exclusive: false } },
       '  Measure heard_threads(group).', { generator: 'threads', construct: 'Measure' }), ...region.settlements.flatMap(s => ReferenceSettlement.is(region, s) ? [] : (() => {
       const option = options.get(s.id)!, near = RegionRumours.nearest(region, s, seats)[0];
-      const values = { t: s.id, town: s.name, kingdom: region.history?.successors.name ?? 'the old kingdom',
+      const { host } = Foundings.house(region, s), hostup = host.charAt(0).toUpperCase() + host.slice(1);
+      const values = { t: s.id, town: s.name, hostup, kingdom: region.history?.successors.name ?? 'the old kingdom',
         deity: region.deity, ...near ? { site: near.site.id, sitename: near.site.name,
           where: RegionSites.where(near, region) } : {} };
       return this.template.sections.filter(x => x.option === option).flatMap(x => KyrTemplates.declared(x.lines, values, 'threads'));

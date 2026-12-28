@@ -5,7 +5,7 @@ Module oldcoin "The stranger who pays in old coin" {
   Place ruin "The old place" is room.
   Entity named: fact "The old place's name".
   Relation read(group). Relation asked(group).
-  Entity coin_talk: fact "A stranger at the inn pays in old coin, and asks the way to {ruin}.".
+  Entity coin_talk: fact "A stranger at {taproom} pays in old coin, and asks the way to {ruin}.".
   Initially Assert established(coin_talk).
 
   Person scholar "The stranger" at taproom { Role "a scholar of the old tongue, who pays in old coin". Calling mage. Peaceable. }

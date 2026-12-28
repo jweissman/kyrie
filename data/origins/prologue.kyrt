@@ -36,7 +36,7 @@
     Change heave "Heave the wheel out with him" from ditched to righted needing brawn or crowbar.
     }
   Topic carter_thanks with carter "Hear the wagoner's thanks" when state(cart, righted) and not wayIn(cart_righted) and not wayIn(cart_bargained) once {
-    Says "'Eat at the inn tonight at my cost,' says the wagoner. He gives you two coins as well, and will not take them back.".
+    Says "'Eat at {{inn}} tonight at my cost,' says the wagoner. He gives you two coins as well, and will not take them back.".
     On discuss { Assert wayIn(cart_righted). Increase quantity(actor, gold) by 2. }
   }
   // However it came out of the ditch, it was answered.
@@ -199,7 +199,7 @@
   Rule robbers_run when routed(robbers) and at(robbers, {approach}) says "The two of them get up and run over the field, the smaller holding his ribs. The pedlar gets up, picks the lantern out of the mud, and puts it in your hands. 'Keep it,' he says. 'You earned it the hard way.'" said by pedlar {
     Retract at(robbers, {approach}). Give lantern to party.
   }
-  Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at the inn, both.'" said by pedlar {
+  Rule robbers_win when yielded(party, robbers) and at(robbers, {approach}) says "You are sitting in the road with blood in your mouth. They go off over the field laughing, with a fistful of the pack. The pedlar helps you up. 'Brave,' he says, 'and a fool. I'll say so at {{inn}}, both.'" said by pedlar {
     Retract at(robbers, {approach}).
   }
   // Paid, helped or walked past, they go on their way with what they have.

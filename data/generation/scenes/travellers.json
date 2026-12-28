@@ -1,5 +1,5 @@
 {
-  "about": "The travellers at a generated country's inns who would go along with a company (src/world/region-recruits.ts): each settlement's traveller follows one of these callings, which is a class (a drover can fight, a pilgrim pray, a tinker open locks), and says what brings them there when asked; near: the classes one turns to whose own people could not take the calling's (a halfling scholar a bard, not a warrior: PT-13), though whoever is for hire is human now (DR-487); passing: what one with no calling here says; hire: what the company knows from the first of one looking for work ({where} they are, {town}, {one}: who they are, or 'a traveller'; {country}): the inn's traveller, or, where that one is of the lone protagonist's own calling, another of the town's (src/world/town-hires.ts); where: how the places they may be are said ({merchant}'s {shop}); hiring: what the innkeeper says while the traveller waits, and hiringat, where another waits elsewhere ({traveller}, {another} and {keeper} are the world's names for them).",
+  "about": "The travellers at a generated country's inns who would go along with a company (src/world/region-recruits.ts): each settlement's traveller follows one of these callings, which is a class (a drover can fight, a pilgrim pray, a tinker open locks), and says what brings them there when asked; near: the classes one turns to whose own people could not take the calling's (a halfling scholar a bard, not a warrior: PT-13), though whoever is for hire is human now (DR-487); passing: what one with no calling here says; hire: what the company knows from the first of one looking for work ({where} they are, the town with it, {one}: who they are, or 'a traveller'; {country}): the inn's traveller, or, where that one is of the lone protagonist's own calling, another of the town's (src/world/town-hires.ts); where: how the places they may be are said ({merchant}'s {shop}; the traveller's is the house where travellers sleep, by its name: Foundings.house); hiring: what the innkeeper says while the traveller waits, and hiringat, where another waits elsewhere ({traveller}, {another} and {keeper} are the world's names for them).",
   "callings": {
     "drover": {
       "class": "warrior",
@@ -88,8 +88,8 @@
     ]
   },
   "passing": "Passing through, like everyone.",
-  "where": { "inn": "the inn", "shrine": "the shrine", "shop": "{merchant}'s {shop}" },
-  "hire": "At {where} at {town}, {one} is looking for work, and would come with you for a few coins and their keep; the inns of {country}'s other towns have others.",
+  "where": { "shrine": "the shrine", "shop": "{merchant}'s {shop}" },
+  "hire": "At {where}, {one} is looking for work, and would come with you for a few coins and their keep; the other towns of {country} have others.",
   "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work.'",
   "hiringat": "{keeper}{house} nods toward the door. '{another}, at {where}. That one is looking for work.'"
 }

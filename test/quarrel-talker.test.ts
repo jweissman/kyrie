@@ -16,7 +16,7 @@ describe('the boundary stones', () => {
       origin: 'wanderer', party: [{ name: 'Wynn', raceId: 'human', classId: 'bard' }] });
     const j = Journey.of(await PlaySession.start(w.path, 'a1', w.source));
     const aim = Glanced.of(j.session).screen.aims?.find(a => /boundary stones/.test(a.text));
-    expect(aim?.text).toMatch(/inn's back garden/);
+    expect(aim?.text).toMatch(/back garden/);
     await j.play('>region__s1_shrine', 'how things are', 'about the stones');
     // What is known is of the priest by name, not "the priest" of a shrine kept by a priestess (OR-30).
     const knows = Glanced.of(j.session).screen.knowledge.map(k => k.text).find(t => /boundary stones stood/.test(t));

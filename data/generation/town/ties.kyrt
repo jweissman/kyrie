@@ -2,7 +2,8 @@
 // A Kyr template (see src/world/kyr-template.ts), written for every settlement and its nearest site (not a great work,
 // a deep site or the Empire's posting-house). {t} the town's id, {town} its name, {site} the site's id, {sitename} its
 // name, {where} how it is told, and the people of the town by reference ({{t}_innkeeper}, {{t}_priest},
-// {{t}_merchant}, {{t}_traveller}). One shape is drawn for each, by the settlement's own key.
+// {{t}_merchant}, {{t}_traveller}); {house} the house where travellers sleep, by its name, and {host} who keeps it, by
+// their work (an inn and its innkeeper only where it is one: OR-13151). One shape is drawn for each, by the settlement's own key.
 //
 // Every shape is ONE structure told in a different dramatic form. The structure (base, below): a named person of the town
 // asks (and that asking starts a count of watches); the site holds a trace the company may bring back; a THIRD PARTY, who
@@ -30,7 +31,7 @@
   // adventure branch: a debtor's gold had led to the tie's measure as coin, and lost the debt).
   Initially Assert owns({t}_tie_nan, {t}_tie_token).
   Person {t}_tie_nan "the old woman in the doorway" at {t}_green {
-    Role "the innkeeper's mother, who has not been out of her chair since the harvest and who asks, every morning, whether the lamp has been lit". Ancestry human. Peaceable. Manner stoic. Pronouns she.
+    Role "{host}'s mother, who has not been out of her chair since the harvest and who asks, every morning, whether the lamp has been lit". Ancestry human. Peaceable. Manner stoic. Pronouns she.
     Seen when not {t}_tie_lost(party).
     Greets "A very old woman has been set in a chair in the lee of the door with a blanket to her chin and a rosary of dried peas. 'Is it lit?' she says, not to you. 'It is lit, Mam,' somebody says from inside. 'Then I may sit,' she says.".
   }
@@ -57,12 +58,12 @@
     Says "{{t}_innkeeper} holds the pouch as if it were still warm. 'Two days: she asked about the lamp the morning she went, and it was lit. Take this.'".
     On discuss { Assert {t}_tie_done(party). Give 4 gold to actor. }
   }
-  Rule {t}_tie_dies heard at {t}_green when not {t}_tie_done(party) and not {t}_tie_lost(party) and ((not {t}_tie_asked(party) and watch(clock) >= 288) or ({t}_tie_asked(party) and watch(clock) >= {t}_tie_at(party) + 144)) says "Somewhere in {town} a door is shut softly, and a cloth is tied round the lamp in the window of the inn." { Assert {t}_tie_lost(party). }
+  Rule {t}_tie_dies heard at {t}_green when not {t}_tie_done(party) and not {t}_tie_lost(party) and ((not {t}_tie_asked(party) and watch(clock) >= 288) or ({t}_tie_asked(party) and watch(clock) >= {t}_tie_at(party) + 144)) says "Somewhere in {town} a door is shut softly, and a cloth is tied round the lamp in the window of {house}." { Assert {t}_tie_lost(party). }
   Observe {t}_tie_waning at {t}_green when watch(clock) >= 200 and not {t}_tie_lost(party) and not {t}_tie_done(party) "The herb-wife's pony stands tied at a door, and the shutters upstairs are half closed in the middle of the day. Nobody is talking above a murmur.".
-  Observe {t}_tie_gone at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) "A grey cloth is tied round the lamp in the window. The chair in the lee of the door is empty, with a rosary of dried peas still on its arm. The innkeeper sits on the step beside it.".
+  Observe {t}_tie_gone at {t}_green when {t}_tie_lost(party) and not {t}_tie_done(party) "A grey cloth is tied round the lamp in the window. The chair in the lee of the door is empty, with a rosary of dried peas still on its arm. {{t}_innkeeper} sits on the step beside it.".
   Observe {t}_tie_late_after at {t}_green when {t}_tie_lost(party) and {t}_tie_done(party) "The cloth is off the lamp in the window and it burns again, low and steady. A small grey pouch with red letters on it is nailed up beside it, where a man would have to look.".
-  Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and not {t}_tie_nan_first(party) "The lamp in the window burns with the door open now, and the innkeeper has carried a stool out to the door to sit there. In the doorway an old woman holds a grey pouch in her lap and tells the carters what she has been given.".
-  Observe {t}_tie_after_nan at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and {t}_tie_nan_first(party) "The old woman sits in the doorway with a grey pouch flat in her lap. The innkeeper has said nothing to you since you went to her first, and has twice brought out more tea than she can drink.".
+  Observe {t}_tie_after at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and not {t}_tie_nan_first(party) "The lamp in the window burns with the door open now, and {{t}_innkeeper} has carried a stool out to the door to sit there. In the doorway an old woman holds a grey pouch in her lap and tells the carters what she has been given.".
+  Observe {t}_tie_after_nan at {t}_green when {t}_tie_done(party) and not {t}_tie_lost(party) and {t}_tie_nan_first(party) "The old woman sits in the doorway with a grey pouch flat in her lap. {{t}_innkeeper} has said nothing to you since you went to her first, and has twice brought out more tea than she can drink.".
   Observe {t}_tie_after_hope at {t}_green when {t}_tie_hope(party) and not {t}_tie_lost(party) "The old woman in the doorway asks every cart, 'Have you seen a lad on the road?', and every carter, who has been told what to answer, says, 'Not yet, mother.'".
   // How it ended, as it is told in the next towns.
   Entity {t}_tie_given: fact "An old woman in {town} has her son's pouch in her lap at last.".

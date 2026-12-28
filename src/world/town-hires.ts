@@ -1,5 +1,6 @@
 import { FamilyNames } from '../canon/family-names';
 import { KyrTemplates, type KyrSection, type KyrTemplate } from './kyr-template';
+import { Foundings } from './founding';
 import { Draw } from './land/draw';
 import { ReferenceSettlement } from './reference-settlement';
 import { RegionKey } from './region-key';
@@ -45,7 +46,7 @@ export class TownHires {
   }
   private static of(region: Region, s: Settlement, start = `${s.id}_green`): Hire[] {
     const had = this.had(region, s), places = this.places(region, s), key = `${RegionKey.of(region)}:${s.id}:hires`;
-    const taken = StoryPeople.country(region), stood: string[] = [];
+    const taken = StoryPeople.country(region), stood: string[] = [], { house } = Foundings.house(region, s);
     return this.callings.filter(c => !had.has(c)).map(calling => {
       const all = this.template.sections.filter(x => x.group === calling);
       const open = all.filter(x => places[x.when!] && places[x.when!] !== start), from = open.length ? open : all;
@@ -59,7 +60,7 @@ export class TownHires {
       const at = places[place] ?? `${s.id}_green`;
       taken.push(name); stood.push(at);
       return { calling, section, name, at, place,
-        values: { id: `${s.id}_hire_${calling}`, [as]: name, at, t: s.id, merchant: s.merchant } };
+        values: { id: `${s.id}_hire_${calling}`, [as]: name, at, t: s.id, merchant: s.merchant, house } };
     });
   }
   // How many of them stand at a place already.

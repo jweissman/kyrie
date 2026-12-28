@@ -122,7 +122,8 @@ export class CommunityWriter {
       sells: (r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join(''),
       pronoun: r.pronoun, manner: r.manner, seen: this.met(r.seen, r, s.name),
       tavern: tavern ? this.met(r.tavern, r, s.name) : '',
-      about: place && !place.common ? place.name : `${their} work`, talk: this.said(r.talk, r, s.name) };
+      about: place && !place.common ? place.name : `${their} work`,
+      talk: this.said(Foundings.fill(r.talk, { house: Foundings.house(region, s).house }), r, s.name) };
     return [...this.placedWhere('resident', at), ...this.knowing(region, c, r), ...this.telling(region, c, r),
       ...this.recognising(r), ...this.placedWhere('round', at)];
   }

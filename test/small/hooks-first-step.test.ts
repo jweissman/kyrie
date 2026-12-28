@@ -7,7 +7,7 @@ const root = join(import.meta.dir, '../..');
 // A hook names its first step (the owner's OR-60, 17 November: "most of the story hooks don't really onboard you"):
 // what is going on in a town (data/goings-on) and what is still to find in a work of the makers once it is named (a
 // work's `_sought`, the aim offered next when the first is seen through) is said as something to do, and where, before
-// why: "Look at the boundary stones in the inn's back garden: the innkeeper and the merchant are at odds over them".
+// why: "Look at the boundary stones in the back garden: the innkeeper and the merchant are at odds over them".
 // They had been said as how things stand ("The innkeeper and the merchant are at odds over…", "Whatever was buried with
 // the dead of Shadowrest lies there still"): 31 of 31 named no act (round 9's diagnosis, onboarding-diagnosis.md).
 const verbs = new Set(['Look', 'Tell', 'Take', 'Find', 'Keep', 'Pay', 'Hear', 'Watch', 'Leave', 'Go', 'Follow', 'Open',

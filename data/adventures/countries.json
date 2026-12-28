@@ -758,11 +758,11 @@
     "fen"
    ],
    "after": {
-    "talk": "There is a plate over the inn door now, a little crooked, that was not there before, and the landlord will not say what it is for. They say Quittance has come through its Reckoning, one way or another; the travellers who come down the north road have stopped asking after their hats.",
+    "talk": "There is a plate over the door now, a little crooked, that was not there before, and nobody will say what it is for. They say Quittance has come through its Reckoning, one way or another; the travellers who come down the north road have stopped asking after their hats.",
     "told": "{keeper} hears you out with a cloth in one hand and a pot in the other, and the pot does not move for a long time. 'Well,' {keeper} says at last. 'I always said it was a lot to put on one bell.' And sets the pot down, and pours you the first, and will not take your coin."
    },
    "lead": {
-    "seen": "A tin plate is nailed over the inn door, stamped with a sun. The innkeeper says it came from Quittance.",
+    "seen": "A tin plate is nailed over the door of {house}, stamped with a sun. {who} says it came from Quittance.",
     "ask": "innkeeper",
     "about": "the tin plate",
     "says": "'A fire-plate, from Quittance up the north road,' says {who}. 'Every house there wears one, to say which Office will put out its fire. The Offices take on adjusters, if you can add.'"
