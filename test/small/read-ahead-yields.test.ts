@@ -1,7 +1,8 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
-import { Acts } from '../../src/process';
+import { Supposed } from '../../src/campaign/supposed';
+import { PlayerView } from '../../src/presentation/player-view';
 import { CampaignGrounding } from '../../src/campaign/campaign-grounding';
 import { ReadsOracle } from '../../src/campaign/reads-oracle';
 import { Twins } from '../support/twins';
@@ -89,17 +90,19 @@ describe('what the next page reads, worked out ahead', () => {
       expect(run.mock.calls.length).toBe(1);
     } finally { EngineTakeUp.grace = grace; }
   });
-  // And each way on nobody has walked is asked as if the company stood where it leads (OR-5350): once for each place,
+  // And the page of each way on nobody has walked is read as if the company stood where it leads (OR-5350, OR-13110;
+  // what it comes to is test/small/page-ahead's): once for each place,
   // and what is offered there when it comes is what a cold grounding gives, none of it held from the step supposed.
   it('asks once what is offered where each way not yet walked leads, and the step finds it as it is', async () => {
     const t = await Tiny.start(`${yard} Place aheadbarn "the barn" is room indoors.
       Passage aheaddoor "a door" is path between aheadyard and aheadbarn.
       Item aheadpail "a pail" is torch at aheadbarn.`, { horizon: ['inhabitants', 'belongings'] });
-    const ahead = spyOn(Acts, 'ahead'), c = t.campaign, ids = () => c.offered().map(o => o.id);
+    const ahead = spyOn(PlayerView, 'observe'), c = t.campaign, ids = () => c.offered().map(o => o.id);
     try {
       const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined), session = taken(t.session);
       await up.soon(session); await up.soon(session);
-      expect(ahead.mock.calls.map(([, place]) => place)).toEqual(['t__aheadbarn']);
+      const supposed = new Set(ahead.mock.calls.flatMap(([at]) => at instanceof Supposed ? [at] : []));
+      expect([...supposed].map(at => at.world.one('at', 'party'))).toEqual(['t__aheadbarn']);
       const here = ids();
       expect(here).toEqual(await Twins.afresh(() => CampaignGrounding.cold(c).map(o => o.id)));
       await ReadsOracle.during(async () => {

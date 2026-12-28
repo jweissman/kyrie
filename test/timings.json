@@ -1909,6 +1909,7 @@
     "test/small/pack-alight.test.ts": 1000,
     "test/small/pack-scripts.test.ts": 500,
     "test/small/page-acts.test.ts": 375,
+    "test/small/page-ahead.test.ts": 2700,
     "test/small/page-commanded.test.ts": 840,
     "test/small/page-controls.test.ts": 17,
     "test/small/page-slots.test.ts": 11,
