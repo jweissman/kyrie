@@ -39,10 +39,9 @@ describe('one who comes alone', () => {
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');
     }, 120000);
   // Of the calling of the one the house tells of, whoever comes alone is told of another (DR-487, OR-12618): in s0's
-  // Streamhold, a village whose hands keep hours (DR-510), a warrior is told of the pilgrim who rests by the trader's
-  // cart in the morning. The first page says nothing of anybody for hire; found there, she is asked whether she would
-  // come along, says why she would and for what, and is of the company from then, for coin the purse a life sets out
-  // with has.
+  // Streamhold, a village whose hands keep hours (DR-510), a warrior is told of one about in the morning who will come
+  // that day: the hedge-witch at the wood's edge. The first page says nothing of anybody for hire; spoken to there, she
+  // says why she would come and for what, and is of the company from then, for coin the purse a life sets out with has.
   it('of the calling of the one at the inn is told of another in the town, who says why they would come, and joins',
     async () => {
       const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
@@ -52,12 +51,12 @@ describe('one who comes alone', () => {
       expect(j.page).not.toMatch(new RegExp(`${name}|looking for work`));
       const { world } = j.session.campaign, who = world.related('tellsWhere').map(r => r.args[1]!)[0]!;
       await j.play(`>${world.one('at', who)!.replace('region__', '')}`);
-      expect(j.offers(`${name} to join the company`)).toBe(false);
-      expect(await j.step(`Ask ${name} whether \\w+ would come along`)).toMatch(/Six coin/);
+      await j.step(`Talk to ${name}`);
+      expect(j.page).toMatch(/Five coin/);
       const purse = () => j.measure('quantity', 'party', 'gold'), had = purse();
       await j.step(`Ask ${name} to join the company`);
       expect(j.holds('travelsWith', who, 'party')).toBe(true);
-      expect(had - purse()).toBe(6);
+      expect(had - purse()).toBe(5);
       const of = j.session.campaign.world.related('memberOf').filter(r => r.args[1] === 'party');
       expect(new Set(of.map(r => j.session.campaign.world.one('hasCalling', r.args[0]!))).size).toBe(2);
     }, 60000);

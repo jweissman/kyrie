@@ -89,6 +89,7 @@
   },
   "passing": "Passing through, like everyone.",
   "where": { "shrine": "the shrine", "shop": "{merchant}'s {shop}" },
+  "village": { "shrine": "the church", "shop": "{merchant}'s cart", "green": "the well", "smithy": "the smithy", "edge": "the wood's edge" },
   "hire": "At {where}, {one} is looking for work, and would come with you for a few coins and their keep. The other towns of {country} have others.",
   "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work.'",
   "hiringat": "{keeper}{house} nods toward the door. '{another}, at {where}. That one is looking for work.'"
