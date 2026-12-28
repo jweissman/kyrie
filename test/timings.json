@@ -3155,6 +3155,7 @@
     "test/somebody-behind.test.ts": 4600,
     "test/small/each-creature.test.ts": 2300,
     "test/a-keeper-out.test.ts": 3225,
-    "test/small/served.test.ts": 2730
+    "test/small/served.test.ts": 2730,
+    "test/small/town-first.test.ts": 3700
   }
 }
