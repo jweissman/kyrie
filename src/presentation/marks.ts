@@ -192,13 +192,16 @@ export class Marks {
   // What spends the last of a warner's patience begins their fight, and where that fight is one the page asks of before
   // it is begun (asks), it is marked as beginning it is: never gold, and asked before it is done (OR-10913: toward the
   // foot of a walled stair the gold had been "break the wall down" under the eyes of the dead set to keep it, and they
-  // felled the one who followed it).
-  static rouses(screen: Pick<Screen, 'warned' | 'people'>): Mark {
+  // felled the one who followed it). And kept from as any fight is (LedFight): "Cross the plate in one long stride",
+  // under the eyes of spiders three of the second level would lose to, had been the first of the four, and they fell.
+  static rouses(screen: Pick<Screen, 'warned' | 'people' | 'party'>): Mark {
     const { by, id, also = [] } = screen.warned!, said = Patience.note(by);
-    const fight = screen.people.flatMap(p => [id, ...also].includes(p.id) && p.reckoning ? [p.reckoning] : [])
-      .find(r => this.asks(r));
-    return fight ? { kind: 'fight', said: `${said}, and it means a fight: ${fight.text}`, danger: fight.danger, ask: true }
-      : { kind: 'warned', said };
+    const fights = screen.people.flatMap(p => [id, ...also].includes(p.id) && p.reckoning
+      ? [{ ...p.reckoning, kept: this.kept(p.reckoning, screen.party) }] : []);
+    const fight = fights.find(r => r.kept === 'never') ?? fights.find(r => r.kept) ?? fights.find(r => this.asks(r));
+    if (!fight) { return { kind: 'warned', said }; }
+    const { text, danger, kept } = fight;
+    return { kind: 'fight', said: `${said}, and it means a fight: ${text}`, danger, ask: true, ...kept ? { kept } : {} };
   }
   // What is said of a journey that ends after dark, or goes on through the night: by its own line where it is night
   // already, and would be still ("You would come there after dark." had been said at midnight: OR-12989).

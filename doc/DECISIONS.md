@@ -3058,6 +3058,7 @@ taken back:
 - **Never led to** (LedFight): a fight a company may well lose, one time in four or more, and for one alone any they
   could fall in (DR-397, kept). It is not led "at a risk" either. The page says what keeps the aim, and what would change
   that is the gold: hands, a level to sleep for, rooms not yet seen, other work, the way to the town.
+  An act that would spend the last of a keeper's patience is as beginning its fight.
 - **Led to last:** a fight the company would likely win, and that the one who plays may well fall in. What is worth doing
   first is gold while there is any of it; after that the way is led plain, at a risk. To one under half their hit points
   it is never led to.
