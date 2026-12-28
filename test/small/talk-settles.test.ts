@@ -51,7 +51,7 @@ describe('a talk', () => {
   });
 });
 // OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card". Since
-// DR-503 it stands where a place's name does on its own page, never on the line between likeness and words.
+// DR-527 it stands where a place's name does on its own page, never on the line between likeness and words.
 describe('whoever is spoken with', () => {
   it('is named on a card of their own, by their name and what they are', () => {
     const app = { menu: { talk: { subject: { portrait: { large: 'x.webp' } } } } } as unknown as ReaderApp;
@@ -61,7 +61,7 @@ describe('whoever is spoken with', () => {
       + '<p class="r">Keeper of the store at Mossrest</p></div></header>');
   });
 });
-// DR-503 (the owner, 28 December: "I don't think we should emphasize that borderline; ideally conversation reads as
+// DR-527 (the owner, 28 December: "I don't think we should emphasize that borderline; ideally conversation reads as
 // 'just' the scene page with the individual interlocutor sitting presented against the normal scene background"): the
 // stylesheet's own word for it, the pages themselves photographed and measured in test/talk-composed-browser.
 describe('a talk drawn in the place', () => {

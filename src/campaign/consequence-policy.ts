@@ -48,6 +48,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'sorelyHurt', 'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
   // Eating sooner for where they are: said beside the hour of the meal, as that is (PartyAside.facts).
   'hungryWork',
+  // A difficulty weighed by whoever hears the word, and its edge by whoever says it (bonds.kyr): the rules' own
+  // reckoning, said on the row as how the check looks.
+  'toBeat', 'edge',
   // A binding tried and not come off is not tried again while they lie there (care.kyr): the rules' own reckoning.
   'bindingTried',
   // What a member can wield, said only of the kinds they carry (belongings.kyr; OR-9360): the rules' reckoning of a

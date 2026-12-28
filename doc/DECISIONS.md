@@ -581,7 +581,7 @@ Source: asks/2026-12-17-design-threads.md. Supersedes: DR-065, DR-042. Capabilit
 "it makes sense for there to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment ('back', 'take your leave') without needing a menu item", so "remove 'take your leave' from conversation options unless there's literally nothing else", with "analogous affordances for all clients".
 Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
 
-### DR-502 · A talk is never only its leave · 2026-12-28 · active
+### DR-526 · A talk is never only its leave · 2026-12-28 · active
 
 "No diving into conversations that have only 'take your leave' (a longstanding bug)". A cloud builder's calls, each of which can be taken back:
 
@@ -590,9 +590,9 @@ Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows
 - **Within a talk the leave still stands alone once the last thing is asked** (DR-332), with the turn to what can be asked again beside it.
 - **One who is still asked a deed in so many words keeps their talk** with what was asked of them before ("Offer the wagoner a hand", OR-8659): it holds more than its leave.
 
-Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13000.
+Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13310.
 
-### DR-503 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active
+### DR-527 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active
 
 "the interlocutors' name now shows up in a box on the border between the portrait and the conversation area. I don't think we should emphasize that borderline; ideally conversation reads as 'just' the scene page with the individual interlocutor sitting presented against the normal scene background." A cloud builder's calls, looked at in photographs at 1280, 1366 by 650, 820 and 390, each of which can be taken back:
 
@@ -600,10 +600,53 @@ Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-p
 - **Their name stands where the place's name stands on its own page,** on the same ground at the same corner, in the title's type, clear of their face. It is still out of the reading (the owner, 25 December). The card on the line between likeness and words (OR-11373's choice of three) is withdrawn.
 - **What is said is in the column the place's telling and rows stand in,** on the telling's ground, as tall as what is in it; the place is seen about it.
 - **On an upright screen** the place is behind the likeness in its band, the band's foot goes into the page's ground, and their name is the ground's first line with no rule under it. The scroll's own measures (TalkScroll, Scrolled) are as they were.
-- **A toast in a talk is said at the page's foot,** where it stood over the card. The trade-off: it lies over the figure's coat; what a check came to belongs in what is said (OR-13004), and the toast goes from the talk then.
-- **Not done:** on an upright screen the name is not yet at the place's corner over the band (it would stand over the face at 390, and the band's sign that more was said hangs from the name's line: OR-13005).
+- **A toast in a talk is said at the page's foot,** where it stood over the card. The trade-off: it lies over the figure's coat; what a check came to belongs in what is said (OR-13314), and the toast goes from the talk then.
+- **Not done:** on an upright screen the name is not yet at the place's corner over the band (it would stand over the face at 390, and the band's sign that more was said hangs from the name's line: OR-13315).
 
-Source: asks/2026-12-28-narratology.md. Supersedes in part: DR-422 (the card of OR-11373). Adds to: DR-018, DR-027. Capability: IV-experience/voices.feature, I-play/talk-focus.feature. Rows: OR-13003, OR-13004, OR-13005.
+Source: asks/2026-12-28-narratology.md. Supersedes in part: DR-422 (the card of OR-11373). Adds to: DR-018, DR-027. Capability: IV-experience/voices.feature, I-play/talk-focus.feature. Rows: OR-13313, OR-13314, OR-13315.
+
+### DR-528 · A company in want asks anybody after it, and each answers by their own knowledge · 2026-12-28 · active
+
+The owner, 28 December: "Please try to continue, especially on conversation as a query-mechanism for the world." The first slice of DR-215, the builder's call under DR-359, each part of which can be taken back.
+
+- **A want is a thing of the world** (services.kyr's `want`): a healer, for a company with one of it down or sorely hurt; a bed, for one that is weary. A world adds its own as an entity, with the people set to answer it (`answersWant`) and the company in need of it (`inNeedOf`).
+- **The question is offered only while it is of use:** the company has the want, knows of nobody to answer it, and stands with somebody peaceable under no threat. It is one row in their talk ("Ask after a healer"), and anybody with it has a row at the place. The first answer that names somebody ends it for everybody.
+- **Three grades of answer, by the one asked.** Everybody knows the people of their own town and of next door, and names one with the place. Those with a town's talk (the innkeeper, the merchant, the priest: `hearsTalk`) have heard of the towns its word comes from, and say so as hearsay. Anybody else names one of those to ask, and the company asks nobody else there meanwhile. With none of the three, the answer is no, and the question waits a day.
+- **The place told is kept by the world** (`toldWhere`; DR-045) and read as a telling is (Knowing.toldAt), so an aim that names the person leads there. With one of the company down, the page leads to somebody to ask ("no healer is known: somebody here may know of one"), and after the answer toward the healer told of, by a place it has never stood in.
+- **An answer is in the manner of the one asked,** three ways for now: plainly, gladly, shortly.
+
+The trade-offs. The question is narrow by design: two wants, and never offered to a company that already knows an answer, so that it adds no row to a page that has no use for it. Hearsay is always true in this slice. A healer who has moved on is still told of as before.
+
+Source: asks/2026-12-28-asking-and-kind-words.md; the builder, under DR-359. Adds to: DR-215, DR-045. Capability: I-play/talk-focus.feature. Rows: OR-13319, OR-13307.
+
+### DR-522 · Words that warm: praise, a jest and a heartening word, heard by a part of the hearer · 2026-12-28 · active
+
+The owner, 28 December: "start incorporating some basic psychological models -- ie several conversation-carried actions that are available to everyone (inspire, praise/compliment/etc...) and give minor relational bonuses; for most people these are unlikely to have much effect but if you have high charisma or other perks they may be heuristically favored more often". The builder's call under DR-359, each part of which can be taken back.
+
+- **Three words, open to every company with anybody it is talking with** (bonds.kyr): praise of their work, a jest, a heartening word. They are said in an open talk alone, to somebody peaceable, by a company under no threat. They are no reason for a talk: nobody spent keeps a row for a word (DR-526), and no row returns by the day alone (DR-093).
+- **Each is a check, hard for most,** by a different skill: praise by persuasion, a jest by performance, heart by insight. So charisma carries two of them and wisdom the third.
+- **Each is heard by a part of the hearer,** from the grades bonds.kyr already draws for a town's people. Praise is weighed by their demeanor, a jest by their wit, heart by their faith: sixteen to beat at a grade of three, one less for each grade above and one more for each below. Each of the four natures takes to a word or two, two easier: guardians and artisans to praise, artisans and rationals to a jest, idealists to heart.
+- **A company with one of presence, of wit or of warmth** (persona words of four or more) says the matching word with an edge, two dice and the higher kept.
+- **Minor, and bounded.** A word that lands is one standing. One word a day to each person, hit or miss. Words alone warm nobody past warm (three): trust is for deeds.
+- **A word never takes the place of a thing to ask, and never makes a page fold** (DR-267). One likely to land stands on the first page, after everything to ask, where a row is free. The rest are within the fold where there is one already, the likeliest first, and otherwise wait till all has been asked; then they are a page on from the leave. With a counter and no question, the likeliest one stands by it.
+- **No word leads.** The gold follows none of them, and a talk is led for none (Leaves.aside); so with a healer asked after (DR-528), which leads only by the hurt.
+
+The trade-offs. A miss costs only the day's word, so there is no reason not to try once a day in a talk that is open anyway; that is the price of "minor". The hearer's grades are not shown to the player, who reads them off the odds on the row. The edge is by persona, which perks are offered by, and no perk names a word yet. Somebody with one question and no trade is given one word in all, since nothing brings their row back: the people a company returns to are the people it can warm.
+
+Source: asks/2026-12-28-asking-and-kind-words.md; the builder, under DR-359. Adds to: DR-526, DR-093. Capability: I-play/talk-focus.feature. Rows: OR-13308, OR-13309.
+
+
+### DR-523 · A talk has a few forms, each the engine's; its flow is Kyr's rules, and no second interpreter · 2026-12-28 · active
+
+The owner, 28 December: "questions to the player, skill checks posable 'live' in conversation (but also able to gate possible questions/interactions entirely)? It's almost like we need a little interpreter just for the conversation flow, or at least permit semi-arbitrary widgets (trials, questions etc)" (asks/2026-12-28-talk-forms.md). The builder's distillation, each line a call that can be taken back.
+
+- **One interpreter.** A talk's flow is rules over the talk's own facts (who is addressed, the question that stands, the things asked, the patience left). A form of exchange is written as a block and lowered to topics, acts and rules, as `Riddle` is (kyr-lang's riddle-names). No engine of its own, no script of turns.
+- **A closed set of forms, not arbitrary widgets** (DR-006, DR-007). Each is a step the engine hints and every client draws, the terminal and the Spectrum among them: a question put to the company; a trial; an offer; a thing noticed. A new form is a ruling, never a page's invention.
+- **A trial is a riddle met by any faculty.** The person sets it in words; each way of meeting it is a row that names its faculty and its odds; it is met once; its end is a line of the talk and a fact of the world (DR-045). `Riddle` is widened to carry it, and no new word is added to Kyr (DR-023).
+- **A faculty may open a thing to ask.** Shut, it is no row (DR-267: four rows are too few to spend on one that cannot be pressed). The talk says the shut thing in a line where the person would let it show, and says who noticed when it opens.
+- **A person holds the floor in turn.** They ask before they answer, set a trial before they trust, and close a talk whose patience is spent. A talk in which only the company moves is a list.
+
+Rows: OR-13320, OR-13322, OR-13323; the look of each on the page is OR-13314's.
 
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
@@ -787,7 +830,7 @@ Source: asks/2026-12-13-prose-mouthfeel-and-overnight.md (archived: docs-decisio
 - **Two lists of words kept back** (data/editorial/reserved-words.json, the owner's to add to and strike from): the unlovely, once an adventure, as DR-227 has it; and the worn, found by counting (ledger, tally, chalk, slate, clerk, wax, seal, brass, bronze, wet, damp), a few times an adventure.
 - **The trade-off:** the plain-prose ratchets all take away (no long sentence, no list, no simile), and what they leave is short and all beats; this count is the first that asks for air. Where it and clause-load disagree over a sentence, clause-load holds, and the count is brought down by the word chosen.
 
-Source: asks/2026-12-28-narratology.md. Adds to: DR-227, DR-017. Capability: II-world/lore.feature, IV-experience/voices.feature. Rows: OR-8555, OR-9502, OR-13001, OR-13002.
+Source: asks/2026-12-28-narratology.md. Adds to: DR-227, DR-017. Capability: II-world/lore.feature, IV-experience/voices.feature. Rows: OR-8555, OR-9502, OR-13311, OR-13312.
 
 ### DR-239 · The Hologram Mage: a paragon quest of light and sound · 2026-12-14 · held
 

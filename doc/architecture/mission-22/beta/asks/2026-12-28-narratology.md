@@ -11,6 +11,6 @@ The owner's words, to a cloud builder. Word for word:
 > * In general our prose has monstrous mouthfeel and very little phonaesthetics -- we should try to find ways to measure sonority, but I feel like that requires extensive NLP if not modelling vocal tracts? But maybe there's some baseline checks we can do (we should have a list of gross/banned words but maybe there's more there)
 
 The builder's reading: a review with its measures ([doc/reviews/2026-12-28-narratology.md](../../../../reviews/2026-12-28-narratology.md)),
-and with it the mends that are small enough to make at once. Rulings: DR-502 (a talk is never only its leave), DR-503
+and with it the mends that are small enough to make at once. Rulings: DR-526 (a talk is never only its leave), DR-527
 (a talk is drawn in the place, whoever is spoken with set in it, and no card on the line), DR-525 (prose is measured for its
-sound). Rows: OR-13000 to OR-13008.
+sound). Rows: OR-13310 to OR-13318.

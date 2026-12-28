@@ -207,6 +207,7 @@ Feature: Conversation held to its focus
   Scenario: Talk as a query of the world: anyone asked what they would know
     Wanted: Any person may be asked a question the world can answer ("where's the nearest smith?", "who buys furs?", "is there a healer near?"), answered from what that person would know (their place, their trade, their bonds, what they have seen and heard), in their voice, and shaped by what the company needs now (hurt: the healer; poor: work; lost: the road); a wrong or partial answer where they know no better, never the system's omniscience. One query layer over what is known (OR-7718), asked through talk. Acceptance: in the reference town, three people asked the same question answer by what each would know | the owner, 12 December (asks/2026-12-12-voice-and-generativity.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec)
+    How: the first slice is built as OR-13319 (a healer and a bed asked after, DR-528); OR-13307 holds the next
     When: M23, Game
 
   @OR-8595 @P3 @direction
@@ -315,12 +316,12 @@ Feature: Conversation held to its focus
       led to Malvane and to nothing after)
     When: M22-beta, Game
 
-  @OR-13000 @P1 @defect
+  @OR-13310 @P1 @defect
   Scenario: A talk is never only its leave
     Wanted: "No diving into conversations that have only 'take your leave' (a longstanding bug)": a carter asked his one
       question kept "Talk to Wat" among the four, which opened on "Wat turns to you." over the leave and a turn to
       what could be asked again; so with nearly everyone in a town, whose questions are asked once | the owner, 28
-      December (asks/2026-12-28-narratology.md); DR-502
+      December (asks/2026-12-28-narratology.md); DR-526
     Spec: test/small/talk-not-its-leave.test.ts
     In: a talk is never only its leave
     Test: has no row for one of whom everything has been asked, and tells of them as having nothing to say
@@ -330,3 +331,55 @@ Feature: Conversation held to its focus
       last thing is asked, and what was asked can be asked again from there (DR-332). One still asked a deed in so many
       words keeps their talk, which holds that deed (test/small/blue-teaches)
     When: M22-beta, Game
+
+  @OR-13319 @P2 @requirement
+  Scenario: A company in want asks anybody after it, and is answered by their own knowledge
+    Wanted: "conversation as a query-mechanism for the world": the first slice of OR-8358. A company with one of it
+      down and no healer known, or weary with no bed known, asks anybody it can speak with after one; a townsman
+      names their own town's by name and place, the keeper of a town's talk the next town's by hearsay, anybody else
+      a name to ask; the place told is kept by the world, and the page leads there | the owner, 28 December
+      (asks/2026-12-28-asking-and-kind-words.md); DR-528
+    Spec: test/small/asked-after.test.ts
+    In: asking after a healer
+    Test: is answered with their own town's healer by name and place, which the world keeps, and asked no more
+    Status: closed (28 Dec, narratology-1228): services.kyr's ask_after and its five answers; the place told kept as
+      toldWhere and read as a telling (Knowing.toldAt); the care step leads to somebody to ask, then toward the
+      healer told of (AimCare, CompanyBed.told, Leaves.asked). A world's own want is asked after the same way
+    When: M22-beta, Game
+
+  @OR-13307 @P2 @requirement
+  Scenario: More is asked after, and hearsay may be wrong
+    Wanted: OR-13319's remainder. The wants a company has most: a buyer for a full pack, the next place or person its
+      aim names, work. Hearsay that is out of date or wrong, said as hearsay (DR-045), and a healer gone from the
+      place told. An answer in the voice of the one asked, by OR-13317's habits, in place of three manners. The
+      question put to a company that is hurt and not yet down | DR-528's trade-offs
+    Status: open (28 Dec)
+    How: acceptance: a want of each kind asked after in a tiny world on services' horizon, and one answer that is
+      stale told as hearsay and found so
+    When: M23, Game
+
+  @OR-13308 @P2 @requirement
+  Scenario: Words that warm: praise, a jest and a heartening word, heard by a part of the hearer
+    Wanted: "several conversation-carried actions that are available to everyone (inspire, praise/compliment/etc...)
+      and give minor relational bonuses; for most people these are unlikely to have much effect but if you have high
+      charisma or other perks they may be heuristically favored more often" | the owner, 28 December
+      (asks/2026-12-28-asking-and-kind-words.md); DR-522
+    Spec: test/small/words-that-warm.test.ts
+    In: words that warm
+    Test: are heard by a part of the hearer: demeanor, wit and faith, and their nature
+    Status: closed (28 Dec, narratology-1228): bonds.kyr's praise, jest and hearten, each a check to beat by the
+      hearer's grade and nature (word_weighed), with an edge by the company's persona (word_edged); one standing where
+      it lands, one word a day to each, none past warm; in a talk after everything to ask, never in a question's
+      place, the likely on the first page where a row is free (TalkFocus.unforced)
+    When: M22-beta, Game
+
+  @OR-13309 @P2 @direction
+  Scenario: A word has an occasion, and regard is read and worn
+    Wanted: OR-13308's remainder, toward a model of regard. A word with an occasion of the world's: thanks for a
+      service done, praise for a fight seen, heart for one hurt or in trouble, each easier for it. A word that goes
+      badly wrong costs something with the proud. The hearer's nature shown as the company comes to know them, so that
+      the choice of word is read and not guessed. Regard that cools with a season's absence. A companion's own word
+      for the company. A perk that names a word. A word for one with nothing left to be asked, by an occasion and
+      never by the day alone (DR-093) | DR-522's trade-offs
+    Status: open (28 Dec)
+    When: M23, Game

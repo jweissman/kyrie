@@ -28,7 +28,8 @@ export class IntentCatalogue {
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'read_thought', 'pay_way', 'smooth_over',
       'wish_welcome', 'limited_wish_welcome', 'miracle_welcome', 'break_silence',
-      'show_wrong', 'pay_last', 'pay_worth', 'answer_for', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing'],
+      'show_wrong', 'pay_last', 'pay_worth', 'answer_for', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by', 'tell_outing',
+      'ask_after', 'praise', 'jest', 'hearten'],
     manipulation: ['take_item', 'take_pile', 'take_from', 'take_out', 'put_item', 'put_in', 'give', 'give_back', 'give_valuable',
       'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'rouse', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'wish_clear', 'miracle_clear', 'limited_wish_clear', 'bury_companion', 'raise_quality', 'change_thing'],
@@ -53,7 +54,8 @@ export class IntentCatalogue {
     appraise_beyond: 'appraise', wait_hour: 'wait', wait_watch: 'wait', rest_unfed: 'rest', sell_ware: 'sell', sell_finds: 'sell',
     sell_valuable: 'sell', buy_item: 'buy_goods', haggle_wares: 'haggle', wait_for_dark: 'wait', wait_for_light: 'wait',
     take_raising: 'take_healing', take_restoration: 'take_healing', have_hurts_seen: 'take_healing', learn_from: 'learn_skill',
-    show_quiet: 'learn_skill', answer_for: 'pay_last', pay_worth: 'pay_last', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey' };
+    show_quiet: 'learn_skill', answer_for: 'pay_last', pay_worth: 'pay_last', ask_worth: 'appraise', rouse: 'draw_out', office_at: 'try_art', guild_no_lead: 'guild_survey',
+    jest: 'praise', hearten: 'praise' };
   // The proof a family has, a spec in which the player meets, recognizes, does and is told the result of its intent
   // (an authoritative fixture or a real walk); none, and the family is named as unproven, not claimed. (15 November)
   static readonly pins: Record<Family, string | undefined> = {

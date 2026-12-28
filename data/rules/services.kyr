@@ -210,7 +210,7 @@ Module world_services "Lodging, goods and camping" {
   Rule thanks_priced_item when grateful(?seller, ?company) and soldBy(?ware, ?seller) and forSale(?ware) and price(?ware) > 1
     and not thanksPricedItem(?ware) { Decrease price(?ware) by 1. Assert thanksPricedItem(?ware). }
   // Asking after (the owner, 12 December: "using dialogue to query the system ('what's the nearest x?')"; 28 December:
-  // "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13009). A want is a thing a company may be in
+  // "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13319). A want is a thing a company may be in
   // need of: a healer with one of it laid low, a bed when it is weary. While it has the want and knows of nobody to
   // answer it, anybody it speaks with is asked after it, and answers by their own knowledge. Everybody knows the
   // people of their own town, and of next door. Those with a town's talk (discovery.kyr's hearsTalk) have heard of the
@@ -220,8 +220,8 @@ Module world_services "Lodging, goods and camping" {
   Kind want. Relation answeredBy(want, servicekind). Relation answersWant(group, want). Relation inNeedOf(group, want).
   Entity want_healer: want "a healer". Entity want_bed: want "a bed".
   Initially Assert answeredBy(want_healer, healing). Initially Assert answeredBy(want_bed, lodging).
-  Relation toldWhere(group, group, place). Relation inquiredOf(group, group, want).
-  Relation inquiring(group, group, want) private. Relation sentTo(group, group, want). Measure askedVainly(group, want).
+  Relation toldWhere(group, group, place). Relation inquiredOf(group, group, want) private.
+  Relation inquiring(group, group, want) private. Relation pointedTo(group, group, want). Measure askedVainly(group, want).
   Query healerWanted(c: group) means memberOf(?m, c) and (fallen(?m) or sorelyHurt(?m)).
   Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c))
     or inNeedOf(c, w).
@@ -229,7 +229,7 @@ Module world_services "Lodging, goods and camping" {
   Query knowsOne(c: group, w: want) means provides(?h, w) and (toldWhere(c, ?h, ?p) or (at(?h, ?q) and been(c, ?q))).
   Query townsfolk(h: group, g: group) means townSize(?t, ?z) and within(g, ?t) and within(h, ?t).
   Query neighbourOf(h: group, g: group) means townsfolk(h, g) or (at(g, ?here) and at(h, ?p) and connects(?way, ?here, ?p)).
-  Query sentElsewhere(c: group, g: group, w: want) means sentTo(c, ?k, w) and distinct(?k, g) and not inquiredOf(c, ?k, w).
+  Query sentElsewhere(c: group, g: group, w: want) means pointedTo(c, ?k, w) and distinct(?k, g) and not inquiredOf(c, ?k, w).
   Query openHanded(g: group) means manner(g, manner_cheerful) or manner(g, manner_compassionate).
   Query closeMouthed(g: group) means manner(g, manner_grim) or manner(g, manner_acerbic).
   Action ask_after(actor: group, informant: group, wanted: want, site: place) "Ask {informant} after {wanted}" {
@@ -264,7 +264,7 @@ Module world_services "Lodging, goods and camping" {
   Rule after_sent heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and hearsTalk(?k, ?town, ?talk)
     and neighbourOf(?k, ?g) and distinct(?k, ?g) and not inquiredOf(?c, ?k, ?w) and at(?k, ?p)
     says "'Not me,' says {?g}. 'Ask {?k}, at {?p}. All the talk of the road comes there.'" {
-    Assert sentTo(?c, ?k, ?w). Assert toldWhere(?c, ?k, ?p).
+    Assert pointedTo(?c, ?k, ?w). Assert toldWhere(?c, ?k, ?p).
   }
   Rule after_none heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not sentElsewhere(?c, ?g, ?w)
     says "'No,' says {?g}. 'None here, and none near that I have heard of.'" {

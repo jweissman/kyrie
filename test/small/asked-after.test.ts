@@ -5,7 +5,7 @@ import { QuestionAsked } from '../../src/frame/question-asked';
 import type { Frame } from '../../src/creation/protocol';
 
 // Talk as a query of the world (the owner, 12 December: "using dialogue to query the system ('what's the nearest
-// x?')"; 28 December: "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13009). A company with one
+// x?')"; 28 December: "conversation as a query-mechanism for the world"; DR-215, DR-528, OR-13319). A company with one
 // of it laid low and no healer known asks anybody it can speak with after one. Each answers by their own knowledge:
 // their own town's healer by name and place; the next town's by hearsay, from one with the road's talk; else a name
 // to ask. The place told is kept by the world, and the page leads there.

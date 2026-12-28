@@ -19,10 +19,10 @@
   Passage {t}_wood_burnway "the burners' track" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
   Passage {t}_wood_runs "the boar-runs through the holly" is path between {t}_wood_ride and {t}_wood_wallow taking 30 minutes hidden until {t}_wood_tracks.
   Passage {t}_wood_down "the dark slot between the fallen stones" is stair between {t}_wood_stones and {w} hidden until {t}_wood_door.
-  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A track goes in under the trees, once a cart's width, now a walker's.".
+  Observe {t}_wood_edge_scene at {t}_wood_edge as fixture when not dark() "Oak and holly come down to the last field of {town}. A cart-track goes in under the trees, no wider now than a walker.".
   Observe {t}_wood_edge_dark at {t}_wood_edge as fixture when dark() "The trees are a black wall above the field. The track under them is lost.".
   Observe {t}_wood_ride_scene at {t}_wood_ride as fixture when not dark() "The old ride runs straight between the oaks, grassed over. Holly closes in on both sides.".
-  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy beast moves off through the holly, unhurried.".
+  Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy animal moves off through the holly, unhurried.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "Knee-deep mist lies in the ride. Three deer stand in it, watch you, and are gone.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Where the ride is wet, cloven feet bigger than a pig's have churned the ground. A hip-high run, rubbed with mud and bristle, goes off through the holly." teaches {t}_wood_tracks.
   Entity {t}_wood_tracks: fact "A boar's runs go off the old ride through the holly, to wherever it wallows.".
@@ -43,13 +43,13 @@
     State still "One stone lies apart from the rest, on its back, and moss will not grow on its face.".
   }
   Observe {t}_wood_doorstone_heard near {t}_wood_doorstone when tried({t}_wood_doorstone, listening) "Ear to the stone, you hear it hum, low, like a struck bell. A door is cut in its face, drawn shut." teaches {t}_wood_mark.
-  Discovery {t}_wood_door "Between two of the fallen stones a slot goes down into the dark, with steps in it.".
+  Discovery {t}_wood_door "Between two of the fallen stones a narrow slot goes down by steps into the dark.".
   // The burners' hut: what they left, and why they left (found by searching here, or told by the herb-wife once she
   // trusts the company): a lamp, and on the bench the mark the old ones cut on the stones, which the shrine-keeper asks.
   Item {t}_wood_lamp "a burner's old lamp" is lantern at {t}_wood_burners hidden until {t}_wood_hut.
   // The oil the finding says is in it is there to burn (OR-685).
   Item {t}_wood_oil "the burner's lamp-oil, in a stoppered flask" is lamp_oil at {t}_wood_burners hidden until {t}_wood_hut.
-  Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched in the bench above it is a door drawn shut." {
+  Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched on the bench above it is a door, shut." {
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil in it. Scratched above it are a row of stones and a shut door.".
   }
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
@@ -90,7 +90,7 @@
   // grief about the king's door are asked by), not the way down, which no one needs telling once they stand there.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) until been(party, {t}_wood_stones) or knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, under the beeches. Nobody in {town} goes there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
-  Objective {t}_wood_below after {t}_wood_go when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between two of the fallen stones in the old woods.".
+  Objective {t}_wood_below after {t}_wood_go when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Go down the stair between the fallen stones in the woods.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
   // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a
   // young one takes its wallow; rain shows the boar's runs to anyone; and once the company has been down under the
@@ -104,14 +104,14 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "The runs through the holly are churned fresh. A new boar has taken the old one's wallow.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "The runs through the holly are churned fresh. Another boar has taken over the wallow.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is in the old woods now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
-    Says "'There's a young boar in the old one's wallow,' says {{dealer}}. 'And woundwort's come back on the ride.'".
+    Says "'There's a young boar in the wallow already,' says {{dealer}}. 'And woundwort's come back on the ride.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain has turned the ride to mud. The boar's runs show plain in it, going off through the holly." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the oak's roots" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
-  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. The torn earth under its roots is full of old stones.".
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "An oak has come down across the ride in the wind. The earth torn up under its roots is full of cut stone.".
   // Down the last field below the woods, a room of glass that grows while nobody looks at it (data/situations/
   // growing-room, OR-5950; decomposed from The House That Grows): a company coming back from below finds it bigger
   // than it left it, a new room in it and something in that room, and its last growth breaks through to the stair.
@@ -291,7 +291,7 @@
   Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Up the slope ahead the oaks give way to beeches. Grey stones lie in a broken row among them." teaches {t}_wood_stones_known.
-  Discovery {t}_wood_stones_known "The old stones lie under the beeches, up the slope from the old ride.".
+  Discovery {t}_wood_stones_known "The old stones lie under the beeches, up the slope from the ride.".
   Initially Assert leadsTo({t}_wood_stones_known, {t}_wood_stones).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path).
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_into). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
@@ -367,7 +367,7 @@
 --- tale
   Entity {t}_tr_story1: fact "Two winters ago the old boar broke its tusk on the spear of the traveller's friend. The friend died of the wound.".
   Entity {t}_tr_story2: fact "The charcoal-burners buried the traveller's friend under a cold hearth in their clearing, the winter before they left.".
-  Entity {t}_tr_tusk: fact "The old boar's tusk lies on the cold hearth in the burners' clearing, over the traveller's friend.".
+  Entity {t}_tr_tusk: fact "The old boar's tusk lies on the hearth in the burners' clearing, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old woods" when travelsWith({t}_traveller, actor) once {
     Says "'The old boar broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
     On discuss { Assert knows(actor, {t}_tr_story1). }
@@ -456,7 +456,7 @@
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark below you the sea booms in a cave.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A sea-fret lies on the headland. Gulls go over in it, crying, and are gone.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Gull feathers and fish-heads lie on a ledge below the path. A beast drags its kills up out of a pool there." teaches {t}_wood_tracks.
-  Entity {t}_wood_tracks: fact "Ledges go round from the cliff path to a deep pool where a big beast feeds.".
+  Entity {t}_wood_tracks: fact "Ledges go round from the cliff path to a deep pool where a big animal feeds.".
   Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A shingle cove under the cliff, rusted salt-pans on stone hearths, a turf hut at its back. Nobody has boiled salt here for years.".
   Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A deep pool among the rocks, black-green, filled by every tide. Weed sways in it.".
   Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells of weed, and of old fish.".
@@ -508,14 +508,14 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fish-heads lie on the ledge below the path. A new beast has taken the old conger's pool.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fish-heads lie on the ledge below the path. Another has taken the conger's pool.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out on the headland now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young conger come in where the big one lived,' says {{dealer}}. 'And the scurvy-grass is back on the cliff.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain runs off the cliff-top in streams. Below the path it shows a line of ledges, going round the point to a pool." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the fallen cliff-edge" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
-  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "A piece of the cliff-edge has come down in the gale. The torn turf beside the path is full of old stones.".
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "A piece of the cliff-edge has come down in the gale. The turf torn up beside the path is full of cut stone.".
   // Out past the foot of the headland, the room of glass the woods' town has below its woods (data/situations/
   // growing-room, OR-5950): its field drawn by the country (the trampled snow of the frost country), found on coming up
   // from below, grown on each return; {dealer} pays for a true drawing of it.
@@ -680,7 +680,7 @@
   Observe {t}_wood_ride_dark at {t}_wood_ride as fixture when dark() "In the dark a heavy fish rolls in the water close by. The reeds hiss.".
   Observe {t}_wood_ride_mist at {t}_wood_ride as ambience when hour(clock) >= 5 and hour(clock) < 7 "A white mist lies on the fen to the height of a man. A bittern booms in it, near and then far.".
   Observe {t}_wood_ride_tracks at {t}_wood_ride as sign noticed by woodcraft when not knows(party, {t}_wood_tracks) "Duck feathers float in a run through the reeds, and a heron's leg lies on the stones, bitten through. A beast feeds off this way." teaches {t}_wood_tracks.
-  Entity {t}_wood_tracks: fact "A run through the reeds goes from the causeway to a black mere where a big beast feeds.".
+  Entity {t}_wood_tracks: fact "A run through the reeds goes from the causeway to a black mere where a big animal feeds.".
   Observe {t}_wood_burners_scene at {t}_wood_burners as fixture when true "A staithe of old piles stands out over the open water, cut reed stacked on it. A hut of reed and turf is at its back. Nobody has cut here since the winter.".
   Observe {t}_wood_wallow_scene at {t}_wood_wallow as fixture when true "A round mere among the reeds, black and still. Lily-pads lie on it, and nothing else moves.".
   Observe {t}_wood_wallow_reek at {t}_wood_wallow as ambience by smell when true "It smells of rotting reed, and of fish.".
@@ -732,14 +732,14 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. A new beast has taken the old pike's mere.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh feathers float in the run off the causeway. Another has taken the pike's mere.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is out in the fen now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young pike come up into the mere where the big one lived,' says {{dealer}}. 'And the bog-myrtle is back on the causeway.'".
   }
   Observe {t}_wood_ride_rain at {t}_wood_ride as sign when {!wet} and not knows(party, {t}_wood_tracks) "The rain beats the reeds flat along the causeway. Where they lie down, a run shows going off through them to open water." teaches {t}_wood_tracks.
   Item {t}_wood_windfall_ring "a ring of green bronze from the torn bank" is grave_rings at elsewhere.
   Rule {t}_wood_windfall when been(party, {w}) and {!windy} and at({t}_wood_windfall_ring, elsewhere) and not at(party, {t}_wood_ride) { Retract at({t}_wood_windfall_ring, elsewhere). Assert at({t}_wood_windfall_ring, {t}_wood_ride). }
-  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "The gale has torn away a bank of peat beside the causeway. The black face of it is full of old stones.".
+  Observe {t}_wood_windfall_seen at {t}_wood_ride as fixture when at({t}_wood_windfall_ring, {t}_wood_ride) "The gale has torn away a bank of peat beside the causeway. The face of it is full of cut stone.".
   // Out past the end of the causeway, the room of glass the woods' town has below its woods (data/situations/
   // growing-room, OR-5950): its field drawn by the country (the flattened reeds of the fen), found on coming up from
   // below, grown on each return; {dealer} pays for a true drawing of it.
@@ -940,7 +940,7 @@
   }
   Initially Set encounterXp({t}_wood_boar) to 100.
   // Seen from the town: the ground for asking after the fell.
-  Entity {t}_wood_seen: fact "Above the last roofs of {town} the fell goes up to a shoulder of stones.".
+  Entity {t}_wood_seen: fact "Above the roofs of {town} the fell goes up to a shoulder of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) until been(party, {t}_wood_stones) or knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {w}_named) until knows(party, {w}_named) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
@@ -958,7 +958,7 @@
   Initially Set encounterXp({t}_wood_young) to 50.
   Rule {t}_wood_boar_days when not able({t}_wood_boar) and untilLight(clock) == 1 and {t}_wood_boarless({t}_wood) > 0 { Decrease {t}_wood_boarless({t}_wood) by 1. }
   Rule {t}_wood_boar_back when not able({t}_wood_boar) and {t}_wood_boarless({t}_wood) == 0 and at({t}_wood_young, elsewhere) and not at(party, {t}_wood_wallow) { Retract at({t}_wood_young, elsewhere). Assert at({t}_wood_young, {t}_wood_wallow). }
-  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. A new beast has taken the old bear's cave.".
+  Observe {t}_wood_young_sign at {t}_wood_ride as sign when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) "Fresh fleece hangs torn on the wall by the trod. Another has taken the bear's cave.".
   Topic {t}_wood_young_news with {dealer} "Ask {{dealer}} what is up on the fell now" when at({t}_wood_young, {t}_wood_wallow) and able({t}_wood_young) once {
     Says "'There's a young bear come up into the cave where the big one lived,' says {{dealer}}. 'And the thyme is back on the drove-way.'".
   }
