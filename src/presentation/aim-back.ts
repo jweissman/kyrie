@@ -1,5 +1,5 @@
-import type { CampaignView } from '../campaign-view';
 import { AimAnswer } from './aim-answer';
+import type { AimCase } from './aim-case';
 import { Guarded } from './guarded';
 import { Knowing } from './knowing';
 import type { Candidate } from './promotion';
@@ -11,7 +11,7 @@ import type { Screen } from './screen-types';
 // second row; and talirawe's to light a candle beside the haulers, whose own row said that it meant that fight. Both
 // died of it. Never back to another such band.
 export class AimBack {
-  static from(campaign: CampaignView, { exits }: Pick<Screen, 'exits'>, cands: readonly Candidate[]):
+  static from(campaign: AimCase['campaign'], { exits }: Pick<Screen, 'exits'>, cands: readonly Candidate[]):
     { way: Candidate; by: string } | undefined {
     const here = Knowing.here(campaign), band = here && Guarded.dreading(campaign, here);
     if (!band) { return undefined; }
