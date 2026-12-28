@@ -1090,3 +1090,13 @@ Feature: Aims and the gold thread
     Test: counts a friend at a quarter, or at their last hit point, as one blow from falling
     Status: closed (28 Dec, meets-1229): a quarter or less, or the last one
     When: M22-beta, Game
+
+  @OR-13073 @P2 @defect
+  Scenario: Whoever dealt with what lived in a ruin has answered for it by saying so
+    Wanted: Only the reply to the one thing more that is asked had ended "Take word of Palelake to Sable", so that a
+      warrior and a thief of kite's were told for fifty moves that nothing at the taproom bore on their aim | OR-11772
+    Spec: test/ruins-answered.test.ts
+    In: the end of a ruin
+    Test: is answered by that word itself, before the one thing more is replied to
+    Status: closed (28 Dec, meets-1229)
+    When: M22-beta, World
