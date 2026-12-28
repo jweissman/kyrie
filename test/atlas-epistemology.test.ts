@@ -5,7 +5,7 @@ import { AtlasCensus } from '../scripts/atlas-census';
 // opportunity the player sees, why this particular character is justified in seeing it? The census's proving sequence
 // (doc/history/reviews/atlas-epistemology-census-2026-11-28.md (archived: docs-archive-2026-12-28)): "A new life, at
 // once" on s0, a careful player's first
-// act through Oakhythe and up into the old woods to the fallen stones, every glance in strict mode (Grounds), which
+// act through the village and up into the old woods to the fallen stones, every glance in strict mode (Grounds), which
 // fails on any claim the company has no grounds for, or a question more specific than its grounds. Each indicator drawn
 // on a row or a likeness carries its ground; the world map stays unearned throughout. The mends it holds: OR-2030 (the
 // king-barrow asked by its own name), OR-2031 (the road's toll asked of a traveller unprompted), OR-2032 (the soldier
@@ -23,7 +23,7 @@ describe('the Atlas\'s claims in the first act', () => {
     expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
     expect(w.diamond.flatMap(d => d.aspects.filter(a => !d.why?.some(y => y.aspect === a && y.source))
       .map(a => `${d.step} ${a}`))).toEqual([]);
-    // OR-2036: from the aim followed (step 4, at the shrine), every step at a place has a row in its gold, toward the
+    // OR-2036: from the aim followed (step 4, on the green), every step at a place has a row in its gold, toward the
     // stair, as far as the stair itself; in a talk, nothing need be.
     expect(w.gold.filter(g => g.step >= 4 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
   }, 180000);
