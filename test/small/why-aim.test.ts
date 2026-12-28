@@ -18,8 +18,9 @@ const favour = (first: string, next: string, { until = 'told(party)', and = '' }
   Objective ${next} when asked(party) until told(party) toward quay "Tell the harbourmaster of her.".
   Objective ship_bell when asked(party) until rung(party) toward quay "Find who rang the bell.".
   Goal false.`;
+const packs = ['services', 'needs', 'probing'];
 const why = async (kyr: string, aim: string, ...steps: string[]) => {
-  const t = await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing'] });
+  const t = await Tiny.start(kyr, { horizon: packs });
   const o = WhyAim.found(t.campaign.module, aim)[0]!, endings = await WhyAim.play(t.journey, steps, o.id);
   return { told: (await WhyAim.report(t.journey, o, endings)).map(l => l.trim()),
     followed: Undertakings.followed(t.campaign)?.id };
@@ -54,9 +55,10 @@ describe('an aim that ended, asked why', () => {
   });
   it('is not begun where it is after no aim of the module, or after itself', async () => {
     const kyr = favour('ask_her', 'harbourmaster after nobody', { until: 'asked(party)' });
-    await expect(Tiny.start(kyr)).rejects.toThrow('is after nobody, which is no aim of the module');
+    await expect(Tiny.start(kyr, { horizon: packs })).rejects.toThrow('is after nobody, which is no aim of the module');
     await expect(Tiny.start(favour('ask_her after ship_bell', 'harbourmaster').replace('Objective ship_bell',
-      'Objective ship_bell after ask_her'))).rejects.toThrow('is after itself: ask_her after ship_bell after ask_her');
+      'Objective ship_bell after ask_her'), { horizon: packs })).rejects
+      .toThrow('is after itself: ask_her after ship_bell after ask_her');
   });
   it('says that one end ties the two, whatever they are called', async () => {
     const { told, followed } = await why(favour('ask_her', 'harbourmaster', { and: ' and not asked(party)' }), 'ask_her', ask);

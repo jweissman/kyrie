@@ -1,5 +1,6 @@
 import type { Campaign } from '../campaign/campaign';
 import type { SetAside, Waited } from '../campaign/campaign-types';
+import { AimsConcluded } from '../campaign/aims-concluded';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAgain } from '../presentation/aim-again';
 import { AimAside } from '../presentation/aim-aside';
@@ -64,7 +65,9 @@ export class Pursuit {
     if (followed && gone.includes(followed)) {
       // What it goes on into, by the first way there is (AimSuccession).
       const aside = this.aside(kept ?? {}, a => now.has(a));
-      const ended = { aim: followed, arisen, held, aside: !!aside.aside }, on = AimSuccession.of(campaign, ended);
+      const onto = this.onto(campaign, followed);
+      const ended = { aim: followed, arisen, held, aside: !!aside.aside, ...onto ? { onto } : {} };
+      const on = AimSuccession.of(campaign, ended);
       AimSuccession.witness?.(campaign, ended, on);
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
@@ -103,5 +106,13 @@ export class Pursuit {
     const here = Knowing.here(campaign), as = Undertakings.as(campaign, id);
     return !here || (!AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }))
       && !AimAgain.waits(campaign, id, waited));
+  }
+  // The aim one that ended was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
+  // one that came with a country drawn since that record was made (the road to the College over the march, and then
+  // the way to its hall: OR-12577).
+  private static onto(campaign: Campaign, aim: string): string | undefined {
+    const by = (campaign.history.at(-1)?.consequences ?? [])
+      .flatMap(c => c.kind === 'aim' && c.aim === aim && c.ended === 'led-on' ? [c.by] : [])[0];
+    return by ?? AimsConcluded.onward(campaign, aim);
   }
 }

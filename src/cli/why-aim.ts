@@ -1,5 +1,5 @@
 import { KyrObjectives, ModuleSource, type Module, type Objective, type Predicate } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
+import type { CampaignView } from '../campaign-view';
 import { Undertakings } from '../presentation/undertakings';
 import { AimSuccession, type AimGone, type SucceededBy, type Successor } from '../session/aim-succession';
 import type { Journey } from '../session/journey';
@@ -40,7 +40,7 @@ export class WhyAim {
         const at = j.taken.length;
         await j.step(step);
         const act = j.taken.slice(at).at(-1);
-        endings.push(...seen.splice(0).map(e => ({ ...e, step: act?.label ?? step, watch: j.watch() })));
+        for (const e of seen.splice(0)) { endings.push({ ...e, step: act?.label ?? step, watch: j.watch() }); }
         await this.follow(j, aim, endings);
       }
     } finally { AimSuccession.witness = before; }
@@ -52,7 +52,7 @@ export class WhyAim {
     if (endings.some(e => e.aim === aim) || Undertakings.followed(campaign)?.id === aim) { return; }
     if (Undertakings.held(campaign).some(o => o.id === aim)) { await j.perform(`follow:${aim}`); }
   }
-  private static witnessed(seen: Omit<Ending, 'step' | 'watch'>[], campaign: Campaign, gone: AimGone) {
+  private static witnessed(seen: Omit<Ending, 'step' | 'watch'>[], campaign: CampaignView, gone: AimGone) {
     const how = (campaign.history.at(-1)?.consequences ?? [])
       .flatMap(c => c.kind === 'aim' && c.aim === gone.aim ? [{ how: c.ended, by: c.by }] : [])[0];
     seen.push({ aim: gone.aim, ...how ? { ended: how } : {}, gone, ways: AimSuccession.all(campaign, gone) });

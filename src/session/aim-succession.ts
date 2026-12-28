@@ -1,15 +1,15 @@
 import { EntityIndex, type Objective } from 'kyr-lang';
-import type { Campaign } from '../campaign/campaign';
-import { AimsConcluded } from '../campaign/aims-concluded';
+import type { CampaignView } from '../campaign-view';
 import { CompanyRecall } from '../presentation/company-recall';
 import { Knowing } from '../presentation/knowing';
 import { Undertakings } from '../presentation/undertakings';
 import { Processes } from '../process';
 import { RegionIds } from '../region-ids';
 
-// An aim followed that a command ended: the aims that arose with its going, those held now, and whether one set aside
-// before it waits to be gone back to.
-export interface AimGone { aim: string; arisen: readonly Objective[]; held: readonly Objective[]; aside: boolean }
+// An aim followed that a command ended: the aims that arose with its going, those held now, whether one set aside
+// before it waits to be gone back to, and the aim it was led on to, held for the same end, where there is one.
+export interface AimGone { aim: string; arisen: readonly Objective[]; held: readonly Objective[]; aside: boolean;
+  onto?: string }
 // The ways one aim goes on into another, in the order they are asked.
 export type SucceededBy = 'end' | 'after' | 'door' | 'lone' | 'errand' | 'taught' | 'meanwhile';
 export interface Successor { by: SucceededBy; next: Objective }
@@ -20,10 +20,10 @@ export interface Successor { by: SucceededBy; next: Objective }
 // where the name had been the only tie, the author says now which step is next (Objective … after).
 export class AimSuccession {
   // Told of each aim ended and what was chosen after it, by whoever is asking why (WhyAim); nobody, in play.
-  static witness?: ((campaign: Campaign, gone: AimGone, chosen: Successor | undefined) => void) | undefined;
+  static witness?: ((campaign: CampaignView, gone: AimGone, chosen: Successor | undefined) => void) | undefined;
   static readonly order: readonly SucceededBy[] = ['end', 'after', 'door', 'lone', 'errand', 'taught', 'meanwhile'];
   // The first that there is.
-  static of(campaign: Campaign, gone: AimGone): Successor | undefined {
+  static of(campaign: CampaignView, gone: AimGone): Successor | undefined {
     for (const by of this.order) {
       const next = this.by[by](campaign, gone);
       if (next) { return { by, next }; }
@@ -31,7 +31,7 @@ export class AimSuccession {
     return undefined;
   }
   // Every one that there is, in their order: the second is what it would go on into, were the first not so.
-  static all(campaign: Campaign, gone: AimGone): Successor[] {
+  static all(campaign: CampaignView, gone: AimGone): Successor[] {
     return this.order.flatMap(by => {
       const next = this.by[by](campaign, gone);
       return next ? [{ by, next }] : [];
@@ -39,24 +39,19 @@ export class AimSuccession {
   }
   // The adventure an aim leads to the way into, by the town's word or the road's.
   static door(aim: string): string | undefined { return RegionIds.leadTo(aim) ?? RegionIds.onward(aim); }
-  private static readonly by: Record<SucceededBy, (c: Campaign, gone: AimGone) => Objective | undefined> = {
+  private static readonly by: Record<SucceededBy, (c: CampaignView, gone: AimGone) => Objective | undefined> = {
     end: AimSuccession.sameEnd, after: AimSuccession.nextStep, door: AimSuccession.pastDoor, lone: AimSuccession.alone,
     errand: AimSuccession.ownErrand, taught: AimSuccession.opened, meanwhile: AimSuccession.waiting };
-  // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
-  // one that came with a country drawn since that record was made (the road to the College over the march, and then
-  // the way to its hall: OR-12577).
-  private static sameEnd(this: void, campaign: Campaign, { aim, held }: AimGone): Objective | undefined {
-    const by = (campaign.history.at(-1)?.consequences ?? [])
-      .flatMap(c => c.kind === 'aim' && c.aim === aim && c.ended === 'led-on' ? [c.by] : [])[0];
-    const on = by ?? AimsConcluded.onward(campaign, aim);
-    return on === undefined ? undefined : held.find(o => o.id === on);
+  // The aim the one followed was led on to, held for the same end (Pursuit.onto).
+  private static sameEnd(this: void, _: CampaignView, { onto, held }: AimGone): Objective | undefined {
+    return onto === undefined ? undefined : held.find(o => o.id === onto);
   }
   // The aim its author says is the next step of it (Objective … after), where that is held: the word grown up with
   // heard, the wand asked for, beside the telling of it, which arose with the same answer (Bounds). Held already or
   // not: his takings fetched for a herbalist out of a toll-house, a warrior had his rats there still to smoke out, and
   // was led by nothing for forty pages, the page's one row to a place two days off (OR-13140). One held already gives
   // way to an aim the player set aside, which is gone back to.
-  private static nextStep(this: void, _: Campaign, gone: AimGone): Objective | undefined {
+  private static nextStep(this: void, _: CampaignView, gone: AimGone): Objective | undefined {
     const { aim, arisen, held, aside } = gone;
     return (aside ? arisen : held).find(o => o.after === aim);
   }
@@ -64,7 +59,7 @@ export class AimSuccession {
   // journey was toward it, and an aim set aside before had been gone back to at its door. Or, where it has none that
   // leads, the road in's, to the first of its people (FirstFolk, OR-11209); and from them, the adventure's own that
   // waited meanwhile.
-  private static pastDoor(this: void, _: Campaign, { aim, arisen, held }: AimGone): Objective | undefined {
+  private static pastDoor(this: void, _: CampaignView, { aim, arisen, held }: AimGone): Objective | undefined {
     const led = AimSuccession.door(aim);
     return led === undefined ? undefined : arisen.find(o => RegionIds.onward(o.id) === led)
       ?? (RegionIds.onward(aim) ? held : arisen).find(o => Undertakings.story(o.id) === led);
@@ -72,7 +67,7 @@ export class AimSuccession {
   // The one aim that arose with its going, of the same story or the company's own errand: the feverwort given,
   // keeping the cups (the owner, 9 November: the errand's next part had been one aim among the town's, and the page
   // had led off to the rats).
-  private static alone(this: void, campaign: Campaign, { aim, arisen }: AimGone): Objective | undefined {
+  private static alone(this: void, campaign: CampaignView, { aim, arisen }: AimGone): Objective | undefined {
     const [one, ...more] = arisen;
     return one && !more.length && (Undertakings.errand(campaign, one)
       || Undertakings.story(one.id) === Undertakings.story(aim)) ? one : undefined;
@@ -80,7 +75,7 @@ export class AimSuccession {
   // Where the same command gave rise to aims of other stories as well, the company's own errand of its story alone: the
   // brothers' letter given, the errand's next part had arisen with the woods' own aim to go down, and nothing was
   // followed on, so that no way out of the shrine was gold (OR-2036, the Atlas census).
-  private static ownErrand(this: void, campaign: Campaign, { aim, arisen }: AimGone): Objective | undefined {
+  private static ownErrand(this: void, campaign: CampaignView, { aim, arisen }: AimGone): Objective | undefined {
     const same = arisen.filter(o => Undertakings.errand(campaign, o)
       && Undertakings.story(o.id) === Undertakings.story(aim));
     return same.length === 1 ? same[0] : undefined;
@@ -90,14 +85,14 @@ export class AimSuccession {
   // whose word to an adventure is held: which of the two is the player's to choose, and the page offers the word first
   // (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been sent on so for the bane the
   // writing told of, back down the barrow, and died there (OR-8125).
-  private static opened(this: void, campaign: Campaign, { aim, arisen, held }: AimGone): Objective | undefined {
+  private static opened(this: void, campaign: CampaignView, { aim, arisen, held }: AimGone): Objective | undefined {
     return AimSuccession.told(campaign, held) ? undefined : Undertakings.opened(campaign, aim, arisen);
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
   // OR-11254): the one other aim of it still held, meanwhile, where none set aside waits. The sea-gate wound shut and
   // the reeve to be told over the edge, the company goes on after whoever sawed the pawl's pin; nothing had been
   // followed, with the story half done.
-  private static waiting(this: void, campaign: Campaign, { aim, held, aside }: AimGone): Objective | undefined {
+  private static waiting(this: void, campaign: CampaignView, { aim, held, aside }: AimGone): Objective | undefined {
     if (aside) { return undefined; }
     const story = Undertakings.story(aim), [other, ...more] = AimSuccession.within(story, held);
     return other && !more.length && AimSuccession.within(story, Processes.past(campaign)).length ? other : undefined;
@@ -107,7 +102,7 @@ export class AimSuccession {
   }
   // Whether the town's word to an adventure is held, and the company in a town, where whoever knows more of it is to be
   // asked.
-  private static told(campaign: Campaign, held: readonly Objective[]): boolean {
+  private static told(campaign: CampaignView, held: readonly Objective[]): boolean {
     const here = Knowing.here(campaign), { byId } = EntityIndex.of(campaign.module.entities);
     return !!here && !!CompanyRecall.town(byId, here) && held.some(o => !!RegionIds.leadTo(o.id));
   }
