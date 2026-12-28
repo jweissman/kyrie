@@ -9,9 +9,10 @@ import { BoredomCensus } from '../boredom-census';
 // dungeon or anything meaningful to do"; OR-1972). The cold-play agents had begun every life by "A new life, at once",
 // which is always one reason (the brothers' errand), so a life begun otherwise was never walked. Here each origin the
 // creation page offers in a reference country (Creation.generate's own list, never a list kept by hand) is begun on
-// each seed and followed by the page's own leads (HonestPlayer, the gold-follower) until the company stands at the
-// stair under the fallen stones, the deep's mouth: the moves (the page's steps, each a choice the player makes) and
-// the game minutes it took, or null when it never came there within the moves allowed.
+// each seed and followed by the page's own leads (HonestPlayer, the gold-follower) until the company stands under the
+// village: in the crypt under its church, the first way down (DR-510), or at the stair under the fallen stones, the
+// second. Given are the moves (the page's steps, each a choice the player makes) and the game minutes it took, or null
+// when it never came there within the moves allowed.
 export interface Found { seed: string; origin: string; moves: number | null; minutes: number | null; log?: string[] }
 export class QuantityOrigins {
   static readonly seeds = ['s0', 's4'];
@@ -35,23 +36,24 @@ export class QuantityOrigins {
   }
   static async one(seed: string, origin: string, log = false): Promise<Found> {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', this.as, '--origin', origin]));
-    const s = journey.session, h = new HonestPlayer(s), stair = this.stair(s), start = BoredomCensus.minutes(s);
+    const s = journey.session, h = new HonestPlayer(s), ways = this.ways(s), start = BoredomCensus.minutes(s);
     let moves: number | null = null;
     for (let i = 0; i <= this.most && s.campaign.running; i++) {
-      if (this.at(s, stair)) { moves = i; break; }
+      if (this.at(s, ways)) { moves = i; break; }
       if (i === this.most || !await h.step().catch(() => false)) { break; }
     }
     return { seed, origin, moves, minutes: moves === null ? null : BoredomCensus.minutes(s) - start,
       ...log ? { log: h.log } : {} };
   }
-  // The stair under the fallen stones: the room the woods' deep place is come down to (RegionWoods).
-  private static stair(s: PlaySession): string {
-    const stones = s.campaign.module.entities.find(e => /_wood_stones$/.test(e.id))?.id;
-    return stones ? stones.replace(/_wood_stones$/, '_ud') : '';
+  // The crypt under the village's church, and the stair under the fallen stones, which the woods' deep place is come
+  // down to (Village.crypt, RegionWoods).
+  private static ways(s: PlaySession): string[] {
+    const stones = s.campaign.module.entities.find(e => e.id.endsWith('_wood_stones'))?.id;
+    return stones ? ['_crypt', '_ud'].map(way => stones.replace('_wood_stones', way)) : [];
   }
-  private static at(s: PlaySession, stair: string): boolean {
+  private static at(s: PlaySession, ways: string[]): boolean {
     const here = BoredomCensus.here(s);
-    return !!stair && (here === stair || here.startsWith(`${stair}_`));
+    return ways.some(way => here === way || here.startsWith(`${way}_`));
   }
 }
 
