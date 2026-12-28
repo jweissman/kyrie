@@ -3011,6 +3011,20 @@ Over the same pages, played again on the code before and after (scripts/census/t
 What a test of finding said (two blind readers, twelve kept pages, 27 December): both the old page and the new had every row found, twelve of twelve; the old took 38 presses and the new 29. Every first press was the turn, whatever it was called, but on the page that says its person has nothing to say, where nothing was pressed. The order and those words, and not the turn's name, saved the presses. A reader sent to find somebody already believes that they can be found, so this does not measure whether a player who is not sent looks behind the turn at all.
 
 Source: the lead, under DR-359. Adds to: DR-005, DR-006, DR-267. Capability: I-play/scene-acts.feature.
+### DR-501 · An act stands with whom or what it is of, and with the place only when it is of the place · 2026-12-28 · active
+
+Calls of the lead's builder, under DR-359, to bring the most verbs on one page back to ten and the middle page's to six:
+
+- **A light is put out for good in the pack** (OR-12932), on the row of the light and in the pack of whoever carries it,
+  as a light by day already was. It spends the light, and is seldom wanted.
+- **A favour's answers are rows where it is asked, and after that are said in talk with whoever asked** (OR-12933), as is
+  anything said to somebody that is too long for a row (QuestionTitle). The talk's row says "waits for your answer".
+- **The spells to prepare are the caster's page's alone** (OR-12934): the place's row only opened that page.
+- **An aim to take up is not offered before a danger** that it has nothing to do with (OR-12935), while anything else is
+  led: it is offered a step away, and is in the Notes throughout.
+
+Each can be taken back by itself. Source: the lead's builder, under DR-359. Adds to: DR-267, DR-481. Capability:
+IV-experience/rows.feature.
 
 ## Done
 

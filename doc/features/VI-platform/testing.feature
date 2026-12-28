@@ -825,6 +825,14 @@ Feature: Testing instruments
       100, 78 and 2, with eighteen still held to when the walk let them go and four cut off by a death, nothing untrue
       said and no life stopped. A share of a hundred as small as those lost may rise by three before a night is red
 
+  Scenario: An aim that the record has met is over, though the page goes on to its next part (OR-12931)
+    Spec: test/held-walk.test.ts
+    In: an undertaking held to from the page
+    Test: is over as its own aim is met and the page goes on to its next part, and not where the page follows another
+    Sources: OR-11282
+    Status: closed (28 Dec, gate-1228). The way through the barrow's first level was met after twelve presses, and written as
+      let go of unfinished after sixty, for the page had gone on at once to the level below
+
   Scenario: What the specs' own play breaches of the telling is summed, one fault once
     Spec: test/small/watched.test.ts
     In: every press the specs make, watched

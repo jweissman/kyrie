@@ -1321,6 +1321,13 @@ Feature: Rows, lenses and the frame
     In: one lens on at a time
     Test: draws one mark pressed on the page, whichever is open
 
+  Scenario: The check of a lens knows the aim's step by the act its look leads to (OR-12930)
+    Spec: test/small/lens-kept.test.ts
+    In: a lens opened
+    Test: reaches a grave step of the aim's by the act its look leads to
+    Status: closed (28 Dec, gate-1228). On talirawe the aim's step was a look at the river rail that leads to cutting the
+      three down from it. The things lens drew that act itself, in gold, and the check had asked for the look
+
   Scenario: The diamond takes the colours of the pips of the lenses it folds (OR-9215)
     Spec: test/small/diamond-takes-pips.test.ts
     In: the diamond
@@ -1680,13 +1687,6 @@ Feature: Rows, lenses and the frame
       land stands on it only where the engine has something to do with it, so that no row opens on nothing (DR-008)
     When: M22-gamma, Game
 
-  @OR-11667 @P2 @requirement
-  Scenario: A row's why gives the reason that made its mark, in both clients
-    Wanted: A row is chosen by its identity, the reason that put its mark there is read, and "why" answers with that
-      reason: for a gold row, for one in danger, and for one with no mark, which says that nothing marks it. The client
-      says only which row is chosen | a review the owner passed on, 25 December
-      (asks/2026-12-25-twenty-problems.md; DR-433, 2)
-    How: one spec over the engine's pages and both clients' keys, on a page holding all three
   Scenario: The spells to prepare are the caster's own page's, and no row of the place's (OR-12934)
     Spec: test/small/rows-to-you.test.ts
     In: the rows of a page
@@ -1703,6 +1703,13 @@ Feature: Rows, lenses and the frame
     Status: closed (28 Dec, gate-1228). In the grave-robbers' camp, beside five ways of meeting them, the page had asked
       whether to go out to Magot about a heifer
 
+  @OR-11667 @P2 @requirement
+  Scenario: A row's why gives the reason that made its mark, in both clients
+    Wanted: A row is chosen by its identity, the reason that put its mark there is read, and "why" answers with that
+      reason: for a gold row, for one in danger, and for one with no mark, which says that nothing marks it. The client
+      says only which row is chosen | a review the owner passed on, 25 December
+      (asks/2026-12-25-twenty-problems.md; DR-433, 2)
+    How: one spec over the engine's pages and both clients' keys, on a page holding all three
     Status: open (25 Dec): the painted client's key is mended for gold and red (test/small/press-twice); the contract
       across both is not written
     When: M22-beta, Game
