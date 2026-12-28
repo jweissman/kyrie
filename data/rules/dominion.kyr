@@ -1,7 +1,7 @@
 Module dominion "Who holds what, how a power stands toward a company, and how its agents go about the land" {
   Kind byway.
   Relation holds(group, place). Relation keeps(group, entity). Relation covets(group, entity).
-  // A thing handed on (OR-11005, DR-508): who had it, who has it now, the thing, and the handing itself, which is what
+  // A thing handed on (OR-11005, DR-509): who had it, who has it now, the thing, and the handing itself, which is what
   // word goes of (heardOf: discovery.kyr's). Written by the engine as an act or a rule gives something kept or carried
   // into other hands (src/campaign/handed-on.ts), each in its turn, two in one command as well, and none by an act
   // refused or undone; so no story writes it, and any may ask it. Both who had it and who has it have heard of it, and

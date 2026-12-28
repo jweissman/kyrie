@@ -1,7 +1,7 @@
 import { ActionIdentities, type Change, ModuleWriter, type Operator, type World } from 'kyr-lang';
 import { Witnesses } from './witnesses';
 
-// A thing handed on, kept as it is done (DR-508, OR-11005): dominion.kyr's handedOn(who had it, who has it now, the
+// A thing handed on, kept as it is done (DR-509, OR-11005): dominion.kyr's handedOn(who had it, who has it now, the
 // thing, the handing). Read where an act's writes, or a rule's, become the world (Campaign.commitPaid), never from the
 // world before a command and after it: a thing passed on twice within one command keeps both hands. A handing is known
 // by the act or rule that did it and its number among all there have been, so that no two are one. Both of them have

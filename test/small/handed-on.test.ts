@@ -3,7 +3,7 @@ import { ModuleWriter, type World } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
 import { Tiny } from '../support/tiny';
 
-// A thing handed on, kept as it was done (OR-11005, DR-508): the engine writes each hand it goes through as the act or
+// A thing handed on, kept as it was done (OR-11005, DR-509): the engine writes each hand it goes through as the act or
 // the rule that moves it is committed (dominion.kyr's handedOn), whoever the two are, and who was by has heard of it.
 class Candle {
   static person(id: string, name: string, at: string, more = ''): string {
