@@ -2686,11 +2686,11 @@
    "far": "something has eaten the best cheeses out of a lead mine for nine nights, and left the rest",
    "after": {
     "talk": "The carters in from Quarn say the Factor has tasted, and has ordered. They say there is a bear in the mine there, and that she is paid.",
-    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks at the cheese on the bar for some time.",
+    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks for some time at the cheese from the cart.",
     "by": {
      "struck": {
       "talk": "The carters in from Quarn have gone over to onions. They say the Rì's table will not look at a Quarn cheese for seven years.",
-      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese on the bar round, to see the other side of it."
+      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese from the cart round, to see the other side of it."
      },
      "shot": {
       "talk": "The carters in from Quarn say it was a bear. They have seen the skin.",
