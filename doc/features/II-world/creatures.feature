@@ -377,3 +377,13 @@ Feature: Creatures with lore
     Spec: test/daily-uses.test.ts
     In: spell-like powers
     Test: keeps separate powers through fights and restores each once per day
+
+  Scenario: Each hydra heals before biting
+    Spec: test/srd-defenses.test.ts
+    In: hydras
+    Test: heals before acting and rolls one bite per head at any rank
+
+  Scenario: The flooded halls can have a hydra at the hoard
+    Spec: test/srd-defenses.test.ts
+    In: hydras
+    Test: draws the five-headed hydra as a warden in the flooded halls

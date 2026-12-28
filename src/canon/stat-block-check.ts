@@ -1,6 +1,11 @@
+import type { Defense } from '../rules/defenses';
 import type { InnateSpells } from '../rules/daily-uses';
 // A record's fixed stat block as the canon's validation reads it (FixedStatBlock is how play reads it).
 export class StatBlockCheck {
+  static validDefenseAmount(d: Defense): boolean {
+    if (d.kind === 'fastHealing') { return Number.isSafeInteger(d.amount) && d.amount > 0; }
+    return d.kind !== 'spellResistance' || Number.isSafeInteger(d.amount);
+  }
   static powers(powers: InnateSpells | undefined, spells: Record<string, { spell?: object }>): string[] {
     return Object.entries(powers ?? {}).flatMap(([id, power]) => {
       if (!spells[id]?.spell) { return [`unknown innate spell ${id}`]; }
@@ -16,10 +21,13 @@ export class StatBlockCheck {
   // numbers, and only where the record's Hit Dice make it fixed (an ordinary creature keeps the saves and blows its
   // level gives it); and its own six scores (srd-proving-cases.md case 65), each a whole number of one or more, beside
   // Hit Dice and with no attributes of its own to add to them.
-  static refused(st: { saves?: object; attackBonus?: number; hitDice?: string; scores?: object;
+  static refused(st: { saves?: object; attackBonus?: number; hitDice?: string; listedHp?: number; scores?: object;
     attributes?: object | string; attacks?: string[];
     strikes?: { attackBonus: number; damageBonus: number }[] }): string[] {
     const out: string[] = [], saves = Object.entries(st.saves ?? {}), scores = Object.entries(st.scores ?? {});
+    if (st.listedHp !== undefined && (!st.hitDice || !Number.isSafeInteger(st.listedHp) || st.listedHp < 1)) {
+      out.push('listed hit points require Hit Dice and a positive whole number');
+    }
     if (st.saves && (saves.length !== 3 || saves.some(([k, n]) => !['fortitude', 'reflex', 'will'].includes(k)
       || !Number.isInteger(n)))) { out.push('saves are Fortitude, Reflex and Will, each a whole number'); }
     if (st.attackBonus !== undefined && !Number.isInteger(st.attackBonus)) { out.push('attack bonus not whole'); }
