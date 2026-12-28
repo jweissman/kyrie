@@ -76,7 +76,7 @@ describe('a level earned and not yet taken', () => {
       .replace('toward mouth', 'toward hall');
     const t = await Grown.at('delve', held);
     await t.play('To the barrow\'s mouth');
-    const wants = () => t.glance.need?.find(n => /beyond|more than the company/.test(n));
+    const wants = () => t.glance.need?.find(n => /beyond|more than you can/.test(n));
     expect(wants()).toContain(AimGrown.more);
     Grown.earned(t);
     expect(wants()).toEndWith('a night under a roof first, for you are ready for level 2.');

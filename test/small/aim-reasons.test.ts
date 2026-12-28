@@ -218,9 +218,9 @@ describe('an aim in a site whose way on is held', () => {
     const t = (await Tiny.start(hold, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] })).follow('aim');
     await t.play('>t__hall', '>t__recess');
-    expect(t.glance.need).toContain(SiteRest.past('the old hold'));
+    expect(t.glance.need).toContain(SiteRest.past('the old hold', { alone: true }));
     await t.play('>t__hall');
-    expect(t.glance.need).toContain(SiteRest.past('the old hold'));
+    expect(t.glance.need).toContain(SiteRest.past('the old hold', { alone: true }));
     expect(gold(t)).toEqual([]);
   }, 30000);
 });

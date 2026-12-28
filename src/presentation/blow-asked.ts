@@ -10,7 +10,7 @@ export interface Apart { t: Target; tells: string; alike: Target[] }
 // second of them acts next. One row stands for all that are the same, and one that is not says how: it acts next, it is
 // hurt, or what it is under, or whom it goes for where they go for more than one. All the same, nothing is asked.
 // What differs in how the blow would find them (its chance, its harm, what it breaks) is on the row already.
-export class ToldApart {
+export class BlowAsked {
   static of(c: CombatScreen, targets: readonly Target[]): Apart[] {
     const all = targets.map(t => this.alike(c, t)), next = this.next(c), rows: Apart[] = [];
     const seen = new Map<string, Apart>();
@@ -26,10 +26,11 @@ export class ToldApart {
     }
     return rows;
   }
-  // A foe picked out by its number among its kind, and the name they share; anyone else is of no kind but their own.
+  // A foe told apart from others of its name (told is given to no other), and the name they share; anyone else is of
+  // no kind but their own.
   private static alike(c: CombatScreen, t: Target): Alike {
-    const foe = c.foes.find(f => f.id === t.id && f.told !== undefined && f.told === t.name && / \d+$/.test(f.told));
-    return foe ? { t, foe, kin: foe.told!.replace(/ \d+$/, '') } : { t, kin: t.id };
+    const foe = c.foes.find(f => f.id === t.id && f.told !== undefined && f.told === t.name);
+    return foe ? { t, foe, kin: foe.name.toLowerCase() } : { t, kin: t.id };
   }
   // The first of the other side to act of those still to act this round.
   private static next(c: CombatScreen): string | undefined {
