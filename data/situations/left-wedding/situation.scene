@@ -29,10 +29,10 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *Bells come over the hill. 'That is my wedding,' says {asker}. 'I said I was going out for some air. In three hours they will stop waiting.' {They asker} looks at you as if you had been to one before.*
 ---
 SCENE THE ANSWER with asker
-* Send {asker} back to say it to their faces [persuasion against cold feet 12; when nobody has answered; an hour]
+* Send {asker} back to call off the wedding [persuasion against cold feet 12; when nobody has answered; an hour]
     success: *{asker} is an hour gone, and comes back with one sleeve torn and most of a cake. 'They were relieved,' {they asker} says. 'Both families. There was clapping.'* (it is said to their faces) (+4 rations) ({asker} is obliged to you)
     failure: *{asker} gets as far as the churchyard wall, looks over it, and comes back without {their asker} shoes.* (you walk on) ({asker} likes you)
-* Walk faster [when nobody has answered]
+* Hurry {asker} away from the wedding [when nobody has answered]
     *{asker} takes off a pair of very good shoes, leaves them standing, and walks faster than anybody.*
     (you walk on) ({asker} likes you)
 ---

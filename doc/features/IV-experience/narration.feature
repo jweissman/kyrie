@@ -1009,3 +1009,55 @@ Feature: Narration
       race (said to hold back the pond after it was raised), and the lamps, the bed and the seams of The House That Grows
       are each told by their own line alone, and a spec holds the rest
     When: M22-beta, World
+
+  @OR-12914 @P2 @defect
+  Scenario: How the company stands is told once, and again when it changes
+    Wanted: "Wenna: filth fever coming on, numbed." stood on page after page, 51 of 565 saying again what the page before
+      had; one who was down was said to be so twice in one line, and told as newly down after each of three fights she lay
+      through | eight led lives read page by page, 565 pages, reader-1228, 27 December
+    Spec: test/small/need-told-once.test.ts
+    In: how the company stands
+    Test: is told once, and again when it changes or the company comes in to a site
+    Status: closed (27 Dec, reader-1228): the need's three parts (the company's state, what bars the way, why the gold
+      stops) are each told once and again when they change or on coming in to a site (NeedStood); 51 on 565 pages to 1
+    When: M22-beta, Game
+
+  Scenario: One who is down is said to be so once in a page's need (OR-12914)
+    Spec: test/small/need-told-once.test.ts
+    In: how the company stands
+    Test: says once of one who is down that they are
+
+  Scenario: A fight names as down only those who fell in it (OR-12914)
+    Spec: test/small/fight-fates.test.ts
+    In: a fight the company ran from
+    Test: leaves whoever a fight won left down named on the page after, and none where all fell
+
+  @OR-12915 @P3 @defect
+  Scenario: What a life's first page showed is not told again after the talk it began with
+    Wanted: Kite's "two columns of smoke stand on the ridge" and Iscoed's four lines of the landing were each told whole on
+      the first page and whole again after the first talk was left | eight led lives read page by page, 565 pages,
+      reader-1228, 27 December
+    Spec: test/small/scene-traps.test.ts
+    In: the scene dialect's traps, at the author's line
+    Test: tells no line of a life's first page again once the talk it began with is left
+    Status: closed (27 Dec, reader-1228): TaughtSigns counts the first page among those already read. Of 8 lines told again
+      on a later page, the 6 left are an act done over (a padlock listened at three times, an inscription read twice) or
+      a danger still so
+    When: M22-beta, Game
+
+  @OR-12918 @P3 @defect
+  Scenario: Names are said inside a sentence as a sentence says them
+    Wanted: "So are Hesper Lowe, the surveyor's son, Ffion Wyn …" read as three people or two; "To The moot-house" and "By
+      the market street and The Walkers' camp"; "The rat-runs is a few minutes from here" | eight led lives read page by
+      page, 565 pages, reader-1228, 27 December
+    Spec: test/small/roll-plain.test.ts
+    In: the roll of who is here
+    Test: says one more alone, and one alone as before
+    Status: closed (27 Dec, reader-1228): whoever is called by what they are has a sentence of their own after the names; a
+      place's name has a small article in every file of data's situations, goings-on and generation; a plural place "are"
+    When: M22-beta, Game
+
+  Scenario: A place's name is written with a small article (OR-12918)
+    Spec: test/small/rows-say-whom.test.ts
+    In: a place
+    Test: is written with a small article, for a sentence to say it in

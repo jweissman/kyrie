@@ -283,3 +283,16 @@ Feature: Conversation held to its focus
     Spec: test/small/who-comes-asks.test.ts
     In: whoever comes with a question
     Test: says nothing first to a company that comes to them
+
+  @OR-12916 @P2 @defect
+  Scenario: Whoever is asked answers before anyone else speaks, and is not heard again as the talk is left
+    Wanted: Asked to join, Averne answered after a stranger across the green had spoken; and the page the talk was left for
+      told all of the last exchange again, 12 times on 565 pages | eight led lives read page by page, reader-1228,
+      27 December
+    Spec: test/small/speech-in-talk.test.ts
+    In: what is said to someone
+    Test: has their answer before what anyone else then says, and is not told again on the page it is left for
+    Status: closed (27 Dec, reader-1228): the answer is told before the world's events (Narrator.exchange), and a talk left
+      leaves the place's page only what happened and what the rules say (EngineAside.heard); 12 on 565 pages to 2, a
+      joining said once more by the page after its talk, and a foe still on its way
+    When: M22-beta, Game

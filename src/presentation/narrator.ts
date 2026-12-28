@@ -27,7 +27,7 @@ import { SceneBudget } from './scene-budget'; import { Voice } from '../narrativ
 import { GlanceLines } from './glance-lines';
 import { AskedAbout } from './asked-about'; import { HeardAlike } from './heard-alike';
 import { PlaceParagraphs } from './place-paragraphs'; import { MadeOut } from './made-out'; import { FeedbackSights } from './feedback-sights';
-import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways';
+import { TaughtSigns } from './taught-signs'; import { Words } from './words'; import { Charge } from './charge'; import { ShutWays } from './shut-ways';
 import type { Glance as GlanceView } from './glance-types'; import type { Asked } from './travel-question';
 
 // One line of what came of a command: someone's words, the telling of what happened, an event that broke in, a
@@ -399,13 +399,16 @@ export class Narrator {
   static readonly rolled = 3;
   private static roll(named: { who: string; short: string; many: boolean }[]): string | undefined {
     const said = named.slice(0, this.rolled).map(n => this.here(n.who, n.many));
-    const rest = named.slice(this.rolled), names = rest.map(n => n.short);
-    if (rest.length) {
-      const all = names.length < 2 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-      said.push(`So ${rest.length > 1 || rest[0]!.many ? 'are' : 'is'} ${all}.`);
-    }
+    const rest = named.slice(this.rolled);
+    // Whoever is called by what they are is said apart from those called by name, for one after a name is read as what
+    // that one is: "So are Hesper Lowe, the surveyor's son, Ffion Wyn …" were three, on a life's first page (OR-12918).
+    const what = rest.length > 2 ? rest.filter(n => Words.bare(n.short) !== n.short) : [];
+    const apart = what.length < rest.length ? what : [], who = rest.filter(n => !apart.includes(n));
+    if (who.length) { said.push(`So ${this.are(who)} ${Words.listed(who.map(n => n.short))}.`); }
+    if (apart.length) { said.push(`${this.upper(Words.listed(apart.map(n => n.short)))} ${this.are(apart)} here too.`); }
     return said.length ? said.join(' ') : undefined;
   }
+  private static are(of: { many: boolean }[]): string { return of.length > 1 || of[0]!.many ? 'are' : 'is'; }
   private static here(who: string, many: boolean): string {
     return `${this.upper(who)}${who.includes(', ') ? ',' : ''} ${many ? 'are' : 'is'} here.`;
   }
@@ -437,7 +440,7 @@ export class Narrator {
     const informant = action?.schema === 'ask' ? action.bindings?.informant : undefined;
     const speaker = informant ? this.nameOf(campaign, informant) : undefined;
     const spoken = speaker ? feedback.discoveries.map(d => Spoken.speech(d, speaker)) : [];
-    const fight = event.combat.some(e => e.type === 'end');
+    const fight = event.combat.some(e => e.type === 'end'), consequent = ToldConsequences.lines(campaign, event);
     // What the voice tables told of it (someone joining, a dog patted) stands for the bare result of the command.
     // How a skilled act went (feat) is told before what it came to: the lock picked, then the padlock open (BP-06).
     const [feat = [], voiced = []] = [true, false].map(f => (event.voiced ?? []).filter(v => !Voice.apart(v.kind)
@@ -470,12 +473,14 @@ export class Narrator {
     // A chapter opens the telling, of a walk or a wait; one come to by an act that passed the time follows the act (the
     // Grand Tour's "Sennet wakes to the winch-gang's horn" was told before the night's bed and supper: GTR-X05).
     const opened = chapter ? [{ text: chapter.text, kind: 'opening' as const }] : [], first = told.moved || waiting;
-    const rolled = Spoken.rolled(event.speaker, fight, feedback), consequent = ToldConsequences.lines(campaign, event);
+    // Whoever is asked to come along answers before the world goes on (Hamo had told his fortune between the asking and
+    // Averne's answer: OR-12916), but for a warning, which the answer is given in the face of.
+    const answer = action?.schema === 'recruit' && !events.some(e => e.halts) ? voiced : [], rolled = Spoken.rolled(event.speaker, fight, feedback);
     const lines: ExchangeLine[] = [...before,
       ...first ? opened : [], ...(feedback.way ?? []).map(({ kept, ...l }) => ({ ...l, kind: kept ? 'change' as const : 'event' as const })),
       ...waiting ? seen.filter(l => l.text !== feedback.result) : [], ...feat, ...changing ? events : [],
       ...rolled, ...done, ...first ? [] : opened, ...spoken.map(text => ({ text, kind: 'speech' as const, by: speaker! })),
-      ...changing || fight ? [] : events, ...voiced, ...put, ...asks,
+      ...answer, ...changing || fight ? [] : events, ...answer.length ? [] : voiced, ...put, ...asks,
       ...feedback.immediate.filter(l => !rolled.some(r => r.text === l.text) && !consequent.some(c => c.folds.includes(l.item ?? ''))).map(l => ({ ...l, text: l.witnessed ?? l.text, kind: feedback.lapsed?.includes(l.text)
         ? 'event' as const : fight ? 'fight' as const : l.rolled ? 'roll' as const : 'event' as const })),
       ...outcome, ...consequent,

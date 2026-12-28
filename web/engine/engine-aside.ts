@@ -53,16 +53,20 @@ export class EngineAside {
   // Gone on from the opening into the place, what came of the answer on the road was told on its last page, and is
   // not told again under the place (OR-2412: the page had cleared it itself): undefined, for the place is come to for
   // the first time, and its frame is told so (FirstPlace).
+  // Nor what a talk told in its own lines, under the place once it is left (OR-12916): of its last act, only what came
+  // of it is said there ("Hawise Tolley joins you."), and what the world said meanwhile, whose answers are rows there.
   // keep: the command done (Commanded), held by the host as its last, and the game kept.
   async again(session: PlaySession, command: string, keep: (done: Commanded) => void): Promise<Frame | undefined> {
     // Told nothing of but what is said (Given.quiet): nothing perceived before it, no telling worked out for it.
     const answered = FirstPlace.answered(session), opening = session.focus.kind === 'opening';
+    const talk = session.focus.kind === 'talk' ? session.conversation?.lines : undefined;
     const done = await session.command({ key: command, quiet: true });
     const said = done.result.response; keep(done);
     if (this.first.come(session, answered)) { return undefined; }
     const shown = EngineAside.over(this.shown);
     const left = opening && session.focus.kind !== 'opening' && shown
-      ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
+      ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } }
+      : talk && shown && session.focus.kind === 'place' ? EngineAside.heard(shown, talk) : shown;
     const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
     return this.tell({ ...QuestionAsked.drawn(session, was), transcript: session.transcript });
@@ -76,6 +80,13 @@ export class EngineAside {
     delete rest.serial;
     if (frame.combat?.outcome) { delete rest.combat; }
     return rest;
+  }
+  private static heard(frame: Frame, talk: readonly { text: string }[]): Frame {
+    const { exchange } = frame.leaf, told = new Set(talk.map(l => l.text));
+    const lines = exchange?.lines.filter(l => l.kind === 'event' || l.source?.startsWith('rule:') || !told.has(l.text))
+      ?? [];
+    const left = exchange && lines.length ? { ...exchange, lines } : undefined;
+    return { ...frame, leaf: { ...frame.leaf, exchange: left } };
   }
   private static spoken(frame: Frame, text: string): Frame {
     const g = frame.leaf.glanced;

@@ -273,7 +273,7 @@
   Place {t}_u_nest "the shelf over the drain" is room within {t} underground 2 down.
   Passage {t}_u_nest_way "a crawl going down" is crawl between {t}_u_warren and {t}_u_nest taking 2 minutes.
   Observe {t}_u_cellar_scene at {t}_u_cellar as fixture when true "A low brick cellar under the corn-store, damp to the touch. Spilled grain is trodden into the floor, and there are no droppings in it.".
-  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. At its end, sacking is heaped into a bed, with a rag doll on it and the crusts of a loaf.".
+  Observe {t}_u_warren_scene at {t}_u_warren as fixture when true "A crawlway of earth and old brick runs behind the cellar wall. At its end, sacking is heaped into a bed, with the crusts of a loaf.".
   Observe {t}_u_nest_scene at {t}_u_nest as fixture when true "A dry shelf above the drain water. The ashes of a small fire are here, made more than once. The dust beside it is pressed flat where a small body slept.".
   Person {t}_u_runaway "the hungry girl" at {t}_u_warren {
     Role "a girl of ten or so, all eyes and elbows, run from a hard master to live on the merchant's grain". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns she.
@@ -317,7 +317,7 @@
     Requires at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
     Time 1.
     On success { Assert {t}_u_runaway_sheltered({t}_u_runaway_job). Assert {t}_u_done({t}_u_runaway_job). Retract at({t}_u_runaway, {t}_u_warren). Assert at({t}_u_runaway, {priestat}). }
-    Result "She knows the shrine. She takes the doll and goes up the stair ahead of you. She does not run.".
+    Result "She knows the shrine. She takes a rag doll out of the sacking and goes up the stair ahead of you. She does not run.".
   }
   Action {t}_u_runaway_given_up "Take the girl up to {{t}_merchant}, to answer for the grain" at {t}_u_warren {
     Requires at({t}_u_runaway, {t}_u_warren) and {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job).
@@ -951,10 +951,11 @@
   // notice, the drain, the undercroft and the vault under it never led to (the first quarter hour's census, 19
   // November; the owner: "a random chain of quests that don't circle back"). By the room that job ended in, whose ways
   // down are then the aim's (AimRoute.onward): toward a place never seen, nothing in the town had been gold.
-  Entity {t}_u_onward_told: fact "The old ways under {town} go on past the corn-store's cellar. The rat-runs lead into an old drain. Steps go down behind the ossuary's bone-heaps, and a breach opens in the quarry gallery's floor. They meet below, in {{t}_u_undercroft}.".
-  Objective {t}_u_onward_sought when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_warren) toward {t}_u_undercroft by {t}_u_warren "{{t}_u_onward_told}".
-  Objective {t}_u_onward_sought_yard when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_ossuary) toward {t}_u_undercroft by {t}_u_ossuary "{{t}_u_onward_told}".
-  Objective {t}_u_onward_sought_pit when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_gallery) toward {t}_u_undercroft by {t}_u_gallery "{{t}_u_onward_told}".
+  // Said of the one way the company has seen, and what to do: three rooms it had not been to and a fourth below them had
+  // been named to it, and nothing said to go down (OR-12913).
+  Objective {t}_u_onward_sought when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_warren) toward {t}_u_undercroft by {t}_u_warren "Find where the old ways under {town} lead, down below {{t}_u_warren}.".
+  Objective {t}_u_onward_sought_yard when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_ossuary) toward {t}_u_undercroft by {t}_u_ossuary "Find where the old ways under {town} lead, down behind {{t}_u_ossuary}.".
+  Objective {t}_u_onward_sought_pit when {t}_u_done({t}_u_onward) and not been(party, {t}_u_undercroft) and not {t}_u_restock_held() and {t}_u_onward_by({t}_u_gallery) toward {t}_u_undercroft by {t}_u_gallery "Find where the old ways under {town} lead, down below {{t}_u_gallery}.".
   Objective {t}_u_floor_sought when knows(party, {t}_u_flag_seen) and not knows(party, {t}_u_vault_found) toward {t}_u_undercroft "Something is under the floor of {{t}_u_undercroft}: one flag cut with letters does not sit level. The same ring may be cut somewhere in the ways down to it.".
   Place {t}_u_undercroft "the undercroft" is room within {t} underground 2 down.
   Passage {t}_u_drain_mouth "the mouth of the drain" is passage between {t}_u_drain and {t}_u_undercroft taking 2 minutes.
@@ -995,7 +996,7 @@
   // Seen, the flag is known: the aim of it had come with being in the undercroft, in the dark, before anything could be
   // seen there (cold play 6, CL-56).
   Entity {t}_u_flag_seen: fact "One flag in the undercroft floor is cut with a ring of letters, and does not sit level.".
-  Observe {t}_u_undercroft_flag at {t}_u_undercroft as sign when not knows(party, {t}_u_vault_found) "One flag in the middle of the floor is cut with a ring of letters nobody here can read. It does not sit quite level with the rest." teaches {t}_u_flag_seen.
+  Observe {t}_u_undercroft_flag at {t}_u_undercroft as sign when not knows(party, {t}_u_vault_found) "One flag in the middle of the floor is cut with a ring of letters. It does not sit quite level with the rest." teaches {t}_u_flag_seen.
   Person {t}_u_crawler "a great centipede" at {t}_u_drain {
     Role "a centipede as long as a man, living in the old drain". Species centipede. Variant long. Numbers 1. Level 2. Temperament territorial. Lair {t}_u_drain.
   }
@@ -1089,7 +1090,7 @@
   }
   // Pressing the letters, or reading them, wants them seen: in the undercroft's pitch dark they had been offered to be
   // pressed (cold play 6). Levering the flag up is done by feel.
-  Action {t}_u_flag_pressed "Press the three deep-cut letters on the flag, as the ring below has them" at {t}_u_undercroft {
+  Action {t}_u_flag_pressed "Press the three deep-cut letters on the flag" at {t}_u_undercroft {
     Requires knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     On success { Assert knows(actor, {t}_u_vault_found). }

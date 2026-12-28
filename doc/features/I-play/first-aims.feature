@@ -29,3 +29,22 @@ Feature: First Aims, nested and optional
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
     When: M22-gamma, Game
+
+  @OR-12913 @P2 @defect
+  Scenario: The aim of the old ways under a town names the one way seen, and says what to do
+    Wanted: "The old ways under Riverview go on past the corn-store's cellar. The rat-runs lead into an old drain. Steps go
+      down behind the ossuary's bone-heaps, and a breach opens in the quarry gallery's floor": an aim of four places, three
+      of them never been to, with nothing said to do; and a flag cut with "letters nobody here can read" over a mage's row
+      that reads them | eight led lives read page by page, 565 pages, reader-1228, 27 December
+    Spec: test/small/rows-say-whom.test.ts
+    In: the old ways under a town
+    Test: are an aim of the one way seen, and what to do
+    Status: closed (27 Dec, reader-1228): "Find where the old ways under Riverview lead, down below the rat-runs.", of
+      whichever way the company has come on; the flag's letters are said to be cut, and nothing of who can read them; 7
+      and 4 on 565 pages, and none on the same lives read again
+    When: M22-beta, World
+
+  Scenario: The letters on the flag under a town are told as every company finds them (OR-12913)
+    Spec: test/small/rows-say-whom.test.ts
+    In: the old ways under a town
+    Test: say of the flag's letters only what every company finds so

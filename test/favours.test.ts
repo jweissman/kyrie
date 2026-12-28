@@ -119,7 +119,7 @@ describe('a favour asked, and its answers', () => {
   it('a debt paid is settled on the road; one left has a man with an adze behind it', async () => {
     const paid = await Country.asked('tin-bird');
     expect(paid.journey.latest).toContain('I sold him a tin bird');
-    await paid.play("Add six coins to Hob Ware's four", ...Country.hours(4));
+    await paid.play("Add six coins to Hob Ware's four, and pay the man back", ...Country.hours(4));
     expect(paid.journey.latest).toContain('puts a tin bird on the ground between them');
     expect(paid.journey.measure('quantity', 'party', 'gold')).toBe(3);
     const left = await Country.asked('tin-bird');
@@ -132,12 +132,12 @@ describe('a favour asked, and its answers', () => {
   }, 30_000);
   // Beaten, he sat in the road with four coins before him, and no row spoke to him or gave him anything (OR-12600).
   it('one beaten for it is talked with, paid or helped up where he sits, and is gone once the company goes on', async () => {
-    const sits = 'sits by the road with four coins', roof = 'Help him up, and hold the other end of his roof';
+    const sits = 'sits by the road with four coins', roof = 'Help the man with the adze up, and hold the other end of his roof';
     const faced = async () => {
       const t = await Country.asked('tin-bird');
       t.journey.roll('fail');
       const from = t.campaign.elapsed;
-      await t.perform(t.journey.find('Walk back with Hob Ware and face him')!.command);
+      await t.perform(t.journey.find('Walk back with Hob Ware and face the man with the adze')!.command);
       t.journey.roll();
       // An hour, as its row says, and then the fight; and he is beaten and yields in one line of it (OR-12601).
       expect(t.campaign.elapsed - from).toBe(7);
@@ -233,15 +233,15 @@ describe('a favour asked, and its answers', () => {
   }, 20_000);
   // The six of 27 December (OR-12456): each asks, is answered or let be, and comes back.
   const comes: [brick: string, asks: string, answer: string, hours: number, back: string][] = [
-    ['warm-egg', 'an egg the size of a loaf', 'Have Hob Ware set the egg down for her', 5, 'folds the blanket very small'],
+    ['warm-egg', 'an egg the size of a loaf', 'Have Hob Ware set the egg down for its mother', 5, 'folds the blanket very small'],
     ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 4, 'A claw clicks on stone behind you'],
     ['warm-egg', 'I would like to keep it', 'Let Hob Ware keep the egg', 6, 'and eats buttons'],
     ['hares-in-the-wall', 'My father cut hares on everything', 'Tell Hob Ware the wall will keep', 6, 'goes'],
-    ['white-horse', 'A white horse will be the end of me', 'Walk in front of Hob Ware', 6, 'nine coins and an apple'],
-    ['white-horse', 'It is today', 'Tell Hob Ware it was a waste of a penny', 6, 'goes into the ditch'],
-    ['left-wedding', 'That is my wedding', 'Walk faster', 4, 'They put a pair of good shoes down'],
+    ['white-horse', 'A white horse will be the end of me', 'Walk in front of Hob Ware, to meet the white horse', 6, 'nine coins and an apple'],
+    ['white-horse', 'It is today', 'Tell Hob Ware the fortune was a waste of a penny', 6, 'goes into the ditch'],
+    ['left-wedding', 'That is my wedding', 'Hurry Hob Ware away from the wedding', 4, 'They put a pair of good shoes down'],
     ['bad-tooth', 'It is a tooth', "Pay the smith, and hold Hob Ware's hand", 7, 'eats a whole onion'],
-    ['bad-tooth', 'It is a tooth', 'Tell Hob Ware it will pass', 7, 'the size of a turnip'],
+    ['bad-tooth', 'It is a tooth', 'Tell Hob Ware the tooth will settle', 7, 'the size of a turnip'],
     ['unread-letter', 'I never learned to read', 'Read Hob Ware the letter as it stands', 5, 'Not when he sank the last one']];
   it('is one of three for each ground, and which is the country\'s to draw', async () => {
     const { complication } = await Bun.file('data/situations/bricks.json').json() as { complication: { groups:
@@ -339,7 +339,7 @@ describe('where and by whom a favour is answered', () => {
     const tooth = await Country.asked('bad-tooth');
     await tooth.play('To the mine');
     const smith = tooth.journey.offers("Pay the smith, and hold Hob Ware's hand");
-    expect([smith, tooth.journey.offers('Draw it yourself')]).toEqual([false, true]);
+    expect([smith, tooth.journey.offers("Draw Hob Ware's tooth yourself")]).toEqual([false, true]);
   }, 20_000);
   it('is not answered by, nor comes back on, whoever lies senseless, until they wake', async () => {
     const t = await Country.asked('hares-in-the-wall'), keep = 'Tell Hob Ware the wall will keep';

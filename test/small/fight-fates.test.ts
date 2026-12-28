@@ -91,5 +91,9 @@ describe('a fight the company ran from', () => {
     expect(FightFates.left(won, each(['you', true], ['Laucian', true]))).toEqual({});
     expect(FightFates.left(won, each(['you', false], ['Laucian', false]))).toEqual({});
     expect(FightFates.left([], each(['you', true], ['Laucian', false]))).toEqual({});
+    // Nor one who lay there as it began, told so already (OR-12914).
+    const [you, laucian, wenna] = each(['you', true], ['Laucian', false], ['Wenna', false]), lay = { ...laucian!, lay: true as const };
+    expect(FightFates.left(won, [you!, lay])).toEqual({});
+    expect(FightFates.left(won, [you!, lay, wenna!])).toEqual({ after: 'Wenna is down.' });
   });
 });

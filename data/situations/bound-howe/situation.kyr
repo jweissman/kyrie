@@ -30,10 +30,10 @@ Module bound_howe "The Bound Howe" {
   Place shaft_head "the head of the robbers' shaft" is room within ridge outdoors.
   Place ring "the ring of standing stones" is room within ridge outdoors.
   Place survey "the survey cairn" is room within ridge outdoors.
-  Place howe "The king-howe" is site within land.
-  Place ridge "The Long Ridge" is site within land.
+  Place howe "the king-howe" is site within land.
+  Place ridge "the Long Ridge" is site within land.
   Place front "Before the howe" is level within howe.
-  Place inner "The howe" is level within howe.
+  Place inner "the howe" is level within howe.
   Place below "Under the howe" is level within howe.
   Place forecourt "the forecourt of the howe" is room within front outdoors.
   Place gallery "the gallery of kings" is room within inner underground.

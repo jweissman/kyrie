@@ -49,10 +49,10 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *'There is a man on the road behind us,' says {asker}. 'I sold him a tin bird to hang over his hearth, the mark of a fire-office that had shut. His house burned on Sunday. In three hours he will be here, with an adze. He paid me ten coins. I have four.'*
 ---
 SCENE THE ANSWER with asker
-* Add six coins to {asker}'s four [when nobody has answered; 10 minutes]
+* Add six coins to {asker}'s four, and pay the man back [when nobody has answered; 10 minutes]
     *{asker} leaves the ten on a stone by the way, and scratches the shape of a bird round them.*
     (he is paid) (pay 6 gold) ({asker} is obliged to you) (the inns hear of bird paid)
-* Walk back with {asker} and face him [persuasion against his temper 12; when nobody has answered; an hour]
+* Walk back with {asker} and face the man with the adze [persuasion against his temper 12; when nobody has answered; an hour]
     success: *He looks at {asker}, and lowers the adze. 'I have a roof to cut,' he says. 'You can hold the other end.' {asker} is an hour holding it.* (he has heard you out) (he has a hand with the roof) ({asker} is obliged to you)
     failure: *He does not let {asker} finish.* (he has heard you out) ({asker} likes you) (fight the man with the adze)
 * Tell {asker} it is no debt of yours [when nobody has answered]
@@ -61,7 +61,7 @@ SCENE THE ANSWER with asker
 * Add six coins to the four [when he sits in the road]
     *He picks up all ten, and leaves a tin bird in the road where they were.*
     (he is up) (the man with the adze goes) (pay 6 gold) ({asker} is obliged to you)
-* Help him up, and hold the other end of his roof [when he sits in the road and {asker} is awake; an hour]
+* Help the man with the adze up, and hold the other end of his roof [when he sits in the road and {asker} is awake; an hour]
     *He gives {asker} the adze to carry.*
     (he is up) (the man with the adze goes) (he has a hand with the roof) ({asker} is obliged to you)
 ---

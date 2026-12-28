@@ -12,12 +12,12 @@ Module unquiet_tower "The unquiet tower" {
 
   // The keep: a walled bailey with a chapel and a stable, the tower on its north side (hall, library, study, roof),
   // and under it the old garrison's undercroft, where the necromancer keeps what matters to him.
-  Place tower "The tower" is site within land. Initially Assert landform(tower, land_tower).
-  Place ward "The bailey" is level within tower.
+  Place tower "the tower" is site within land. Initially Assert landform(tower, land_tower).
+  Place ward "the bailey" is level within tower.
   Place inside "Inside the tower" is level within tower.
-  Place upper "The library floor" is level within tower.
-  Place top "The top of the tower" is level within tower.
-  Place leads "The roof" is level within tower.
+  Place upper "the library floor" is level within tower.
+  Place top "the top of the tower" is level within tower.
+  Place leads "the roof" is level within tower.
   Place under "Under the tower" is level within tower.
   Place chapel "the garrison chapel" is room within ward.
   Place bailey "the bailey" is room within ward.

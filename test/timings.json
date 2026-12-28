@@ -2083,7 +2083,7 @@
     "test/small/scene-script-plays.test.ts": 2353,
     "test/small/scene-script.test.ts": 1880,
     "test/small/scene-told.test.ts": 1544,
-    "test/small/scene-traps.test.ts": 815,
+    "test/small/scene-traps.test.ts": 1800,
     "test/small/scene-values.test.ts": 1403,
     "test/small/screen-economy.test.ts": 348,
     "test/small/screen-once.test.ts": 1230,
@@ -2132,7 +2132,7 @@
     "test/small/species-composed.test.ts": 2337,
     "test/small/species-own-looks.test.ts": 1200,
     "test/small/spectrum-busy-place.test.ts": 771,
-    "test/small/speech-in-talk.test.ts": 1020,
+    "test/small/speech-in-talk.test.ts": 2000,
     "test/small/speech-prose.test.ts": 3340,
     "test/small/speech-turns.test.ts": 925,
     "test/small/speech-verbatim.test.ts": 1593,
@@ -3061,7 +3061,7 @@
     "test/meal-before-a-fight.test.ts": 1264,
     "test/turns-told.test.ts": 1561,
     "test/small/light-lit-from-the-last.test.ts": 1900,
-    "test/small/need-told-once.test.ts": 1600,
+    "test/small/need-told-once.test.ts": 2100,
     "test/small/no-rest-in-reach.test.ts": 1800,
     "test/small/row-lit.test.ts": 1200,
     "test/small/site-door-last.test.ts": 2900,
@@ -3074,6 +3074,8 @@
     "data/adventures/soulby/specs": 24000,
     "test/told-of-census.test.ts": 9440,
     "test/small/told-of-first.test.ts": 808,
-    "test/small/oracle-walks-others-first.test.ts": 1040
+    "test/small/oracle-walks-others-first.test.ts": 1040,
+    "test/small/one-way-one-row.test.ts": 1200,
+    "test/small/rows-say-whom.test.ts": 700
   }
 }
