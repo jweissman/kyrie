@@ -8,6 +8,7 @@ import { HeroPage } from '../src/frame/hero-page';
 import type { CreationState } from '../web/engine/engine-creation';
 import { Creation } from '../web/engine/creation';
 import { CreationRules } from '../src/creation/creation-rules';
+import { ComposedGo } from '../web/reader/creation/composed-go';
 
 // OR-08: a life made through the engine's own making (EngineCreation) has its start made ready once it is whole and
 // only setting out is left (EngineStarts.readying), and Set out takes the one made ready for the life as it stands. Not
@@ -101,5 +102,10 @@ describe('a life made by the engine, set out on', () => {
     // A commoner's own dagger, no calling's arms.
     expect([shown.line, shown.figures.find(x => x.id === 'hand')?.value]).toEqual(['Human commoner, level 1', 'Dagger']);
     expect([before?.across, before?.down]).toEqual([after?.across, after?.down]);
+    // Come home to a family, it is told by the family's name, and the page draws the whole of it under the name the
+    // making has (OR-12907); under a name the engine has not answered for, the name alone.
+    expect([made.named, shown.name]).toEqual(['Elfred', 'Elfred Underhill']);
+    expect([ComposedGo.shown(made, 'Elfred'), ComposedGo.shown(made, '')]).toEqual([made.hero!, made.hero!]);
+    expect([ComposedGo.shown(made, 'Odo').name, ComposedGo.shown(made, 'Odo').line]).toEqual(['Odo', '\u00a0']);
   }, 240000);
 });
