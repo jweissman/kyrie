@@ -297,9 +297,7 @@ Module belongings "What the company carries" {
     Requires able(actor) and at(actor, site) and able(owner) and at(owner, site) and memberOf(carrier, actor)
       and awake(carrier) and ownedItem(gift, carrier) and owns(owner, gift) and objected(owner, gift).
     Resolve drop(gift, carrier).
-    // One who made no enemy of it (roles.kyr's taken_asked) deals again.
-    On success { Assert keeps(owner, gift). If soured(owner, actor) and not hostile(owner, actor), Assert sweetened(owner, actor).
-      Retract hostile(owner, actor). }
+    On success { Assert keeps(owner, gift). Retract hostile(owner, actor). }
     Result "{carrier} holds out {gift}, and {owner} takes it back without a word.".
   }
   Action sell(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Sell {ware} to {buyer}" {
