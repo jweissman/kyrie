@@ -3089,6 +3089,7 @@
     "test/small/quiet-people-why.test.ts": 2160,
     "test/small/no-inn-named.test.ts": 2671,
     "test/small/claims-agree.test.ts": 2517,
-    "test/small/brought-as-asked.test.ts": 1483
+    "test/small/brought-as-asked.test.ts": 1483,
+    "test/small/broken-is-said-so.test.ts": 1020
   }
 }
