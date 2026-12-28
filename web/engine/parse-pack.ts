@@ -12,6 +12,10 @@ export class ParsePack implements ParseStorage {
   constructor(private readonly store: ParseStorage | undefined, private readonly pack: Map<string, Module>) {}
   get(key: string): Module | undefined { return this.store?.get(key) ?? this.pack.get(TextHash.of(key)); }
   set(key: string, module: Module): void { this.store?.set(key, module); }
+  // A script is kept by its file's path within the root (KeptFiles), as the page's build names its files. A process
+  // reading them from its disk names them whole, and it is the store beneath that knows its root: unsaid, none of the
+  // pack's scripts was found there, and the gate's start read 41 of them again by the grammar (OR-13112).
+  get root(): string | undefined { return this.store?.root; }
   private static text?: Promise<string | undefined>;
   private static read?: Promise<void>;
   // The pack under its key, fetched from the site's store; none from a file, or a site built without one.
