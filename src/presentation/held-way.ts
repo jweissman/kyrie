@@ -1,31 +1,44 @@
 import type { GlancePage } from './glance-page';
 import type { Promoted } from './glance-types';
 import { HeldActs, type Held } from './held-acts';
+import { Itineraries } from './itinerary';
 import { LedUnchosen } from './led-unchosen';
+import type { Candidate } from './promotion';
 import { Undertakings } from './undertakings';
 
-// The aim to take up, where what it would have the company do from here is to go by one of the ways the page has: one
-// row, the way itself, which takes the aim up as it is gone by (DR-510, OR-13284; as an act that is its step does,
-// HeldLead.fold, OR-466). "Take up this aim" and "To Grovewatch green" had stood one over the other on the first page
-// of a life, two rows and two presses for one intention, and the first of them did nothing that could be seen.
-// Which way that is, is read as the page would be with the aim followed (GlancePage.following), so that it is the very
-// row the gold would rest on. Where the gold would be anything else (somebody to be asked along first), the aim stays
-// a decision of its own, and the ways it leads by stay among the place's (HeldActs.beside). So does an aim whose words
-// say what to do ("Resolve to ask Owain how many head came down"), or name whom or what it is about: a way's row has no
-// place for them, and "To the smithy" would take it up unsaid.
+// The aim to take up, where what it would have the company do from here is to go: one row, which goes by the way out of
+// here that is its step, or the first of its journey, and takes the aim up as it is gone by (DR-510, OR-13284; as an
+// act that is its step does, HeldLead.fold, OR-466). "Take up this aim" and "To Grovewatch green" had stood one over
+// the other on the first page of a life, two rows and two presses for one intention, and the first of them did nothing
+// that could be seen; so had "Resolve to look for your sister" and "Set out for the founder's vault", one after the
+// other. The row says both: the aim, by what it bids, and beside it the way ("Set out to look for your sister": To
+// Grovewatch green). An aim whose words bid nothing is said by the way, its words beside it.
+// Which way that is, is read as the page would be with the aim followed (GlancePage.following), so that it goes where
+// the gold would. Where the gold would be anything else (somebody to be asked along first), the aim stays a decision
+// of its own ("Resolve to clear the crypt"), and the ways it leads by stay among the place's (HeldActs.beside).
 export class HeldWay {
   static folded(held: Held, page: GlancePage): Held {
-    const { pull, acts } = held;
-    if (!pull?.aim || pull.label !== HeldActs.taking || Undertakings.followed(page.campaign)) { return held; }
-    const gold = page.following(pull.aim).leads.acts.find(a => a.aspects.includes('undertaking'));
-    const way = gold && !gold.unmet && this.going(gold) ? page.rows.led.find(c => c.choice === gold.choice) : undefined;
-    if (!gold || !way || way.barred || way.held) { return held; }
-    return { ...held, acts: acts.filter(a => a.choice !== gold.choice), pull: { ...pull, choice: gold.choice,
-      ...gold.command ? { command: gold.command } : {}, ...gold.exit ? { exit: gold.exit } : {}, label: gold.label,
-      marks: gold.marks } };
+    const { pull, acts } = held, aim = page.screen.aims?.find(a => a.id === pull?.aim);
+    if (!pull?.choice.startsWith('follow:') || !aim || Undertakings.followed(page.campaign)) { return held; }
+    const way = this.way(page, aim.id), bid = HeldActs.bid(page.screen, aim);
+    if (!way) { return held; }
+    const { choice, label, marks, command, exit } = way, beside = HeldActs.beside(held, pull, page.screen);
+    return { ...held, acts: acts.filter(a => a.choice !== choice && !beside.has(a.choice)),
+      pull: { ...pull, choice, marks, ...command ? { command } : {}, ...exit ? { exit } : {},
+        ...bid ? { label: HeldActs.settingOut(bid), note: label, takes: true } : { label } } };
+  }
+  // The way out of here the aim would have gone by, open: the gold itself, or the first leg of the journey it is.
+  private static way(page: GlancePage, aim: string): Promoted | Candidate | undefined {
+    const { campaign, rows } = page, gold = page.following(aim).leads.acts.find(a => a.aspects.includes('undertaking'));
+    const to = gold && !gold.unmet && gold.command?.startsWith('travel:') ? HeldActs.to(gold) : undefined;
+    const first = to && Itineraries.plan(campaign, to)?.legs[0]?.to;
+    const way = rows.led.find(c => c.choice === (first ? `exit:${first}` : gold?.choice));
+    return !way || !this.going(way) || gold!.unmet || way.barred || way.held ? undefined : first ? way : gold;
   }
   // A step out of here: of a journey only its legs are done, and none of them is the row.
-  private static going(a: Promoted): boolean { return !!a.command && a.choice.startsWith('exit:'); }
+  private static going(a: Pick<Promoted, 'command' | 'choice'>): boolean {
+    return !!a.command && a.choice.startsWith('exit:');
+  }
   // The way a page shown has for the aim, kept with the page (LedUnchosen.remembered): only the row the player saw
   // takes an aim up, never the same way gone by with no page between (a leg of a journey, a line of a script).
   static led(page: GlancePage, pull: Promoted | undefined): void {

@@ -37,7 +37,9 @@ export class LensDrawn {
   // A look or a talk that holds one act is that act (Row.only), in its words, not the thing's or the person's name
   // (MT-18, the parity measure's page words: "Talk to Reeve Annis Talfryn" for asking her about the sea-gate).
   static worded<T extends LensAct>(at: FourAt, a: T): T {
-    const { glance: g, screen } = at;
+    const { glance: g, screen } = at, taking = g?.acts.find(p => p.takes && p.choice === a.choice);
+    // A way that takes an aim up as it is gone by says so here too (HeldWay).
+    if (taking) { return { ...a, label: taking.label, note: taking.note, takes: true }; }
     const one = g && screen && /#(look|talk)$/.test(a.choice) ? Doable.one(g, screen, a.choice, a.command) : undefined;
     return one?.only ? { ...a, label: one.label, ...!a.command && one.does ? { command: one.does } : {} } : a;
   }
