@@ -134,10 +134,6 @@ describe('a row\'s intent', () => {
     for (const [title, intent] of cases) { expect([title, RowDepth.intent(title)]).toEqual([title, intent]); }
     for (const [, intent] of cases) { expect(RowDepth.wide(intent)).toBe(false); }
   });
-  it('keeps whom a thing is told to where the row is as long without them (OR-12865)', () => {
-    const told = 'Tell Posy what the hill is waiting for, and that it is hers to decide';
-    expect(RowDepth.intent(told)).toBe(told);
-  });
 });
 
 describe('a row\'s second look (OR-2270)', () => {

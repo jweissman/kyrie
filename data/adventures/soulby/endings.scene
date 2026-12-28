@@ -42,4 +42,3 @@ ENDING sat_on_unwarned: The Hill Sits Down on Soulby when state(hill, onvillage)
 *It comes down on the churchyard in the dark with a sound like a very large person sitting down in a very small chair, and the village, in its nightshirts, is in the lane, because the hill hums for a mile before it arrives and nobody in Soulby can sleep through a hum. Nobody is hurt. Eleven cottages are under it and the church is halfway up its flank, entire. In the morning the Fair's tents are on the Law's brow, with the damsons, and the reeve, who has done a sum, sits in the grass beside the sexton and does not say that she told them so.*
 [when knows(party, pace_known)] *You knew the hour. Nobody has asked you.*
 [when reevePaid(party)] *Nor does she ask for her thirty crowns.*
----

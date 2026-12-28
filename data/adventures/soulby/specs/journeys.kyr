@@ -75,7 +75,7 @@ Module soulby_journeys "The Hill Goes Home, its journeys" {
   }
 
   Spec rope "The reeve cuts her rope before the tower comes with it" seed soulby {
-    Play ">orchard", "Ask Hepsibah about the rope", "Say that the rope", ">churchyard".
+    Play ">orchard", "Ask Hepsibah about the rope", "Say the rope will", ">churchyard".
     Expect ropeCut(party). Expect told "A yard of cut hawser".
   }
 
