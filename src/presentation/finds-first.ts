@@ -1,5 +1,6 @@
 import type { GlancePage } from './glance-page';
 import type { Promoted, Why } from './glance-types';
+import { Laden } from './laden';
 import { LedUnchosen } from './led-unchosen';
 import { Promotion, type Candidate } from './promotion';
 
@@ -10,14 +11,16 @@ type Stood = Pick<GlancePage, 'campaign' | 'here' | 's'>;
 // the way next to it. With a gold way on on nearly every page nothing else was led to: s0's warrior went through a
 // king's treasury, past his torc, a golden idol, a ring of protection and a mantle of charisma, each the second row,
 // and came up as poor and as badly armed as she went down.
-// Never while something presses: a danger here or its warning, the dark, an answer owed, somebody of the company down.
+// Never while something presses: a danger here or its warning, the dark, an answer owed, somebody of the company down;
+// nor once it carries more than it can (Laden.full).
 // One left lying is the player's choice: led once and gone on from, it stands second from then on.
 export class FindsFirst {
   private static readonly presses: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned',
     'retreat']);
   static led(acts: Promoted[], cands: readonly Candidate[], { campaign, here, s }: Stood): Promoted[] {
     const [first] = acts;
-    if (!first || !this.leaves(first) || s.down || s.dark || acts.some(a => this.presses.has(a.why))) { return acts; }
+    if (!first || !this.leaves(first) || s.down || s.dark || acts.some(a => this.presses.has(a.why))
+      || Laden.full(campaign)) { return acts; }
     const lying = cands.filter(c => this.lies(c) && !LedUnchosen.left(campaign, here, c)
       && !LedUnchosen.stood(campaign, here, c));
     const find = lying.find(c => acts.some(a => a.choice === c.choice)) ?? lying[0];
