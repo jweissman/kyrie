@@ -1,8 +1,7 @@
-import type { Battle } from '../battle';
 import type { CampaignView } from '../campaign-view';
 import { DangerSense } from './danger-sense';
 import { Outmatched } from './outmatched';
-import { StandingAhead } from './standing-ahead';
+import { Tending } from './tending';
 import type { Weighs } from './weighed';
 
 // What is reckoned of fights while the player reads (OR-145 (b), OR-4540), a step at a time, by any client that has
@@ -18,19 +17,23 @@ export class ReckonedAhead {
   static readonly slice = 8;
   // Those left to a caller that takes them one by one, until there is nothing left to reckon (nothing done between:
   // they are one rest's). Who would fight, and where, is a step of its own: as long as a fight, for a band first met.
-  static *steps(campaign: CampaignView, ways: 1 | 2 = 2): Generator<void> {
+  // after: the company as an act here would leave it, for a caller that has that read too (StandingAhead).
+  static *steps(campaign: CampaignView,
+    after?: (campaign: CampaignView, lasting: (technique: string) => boolean) => CampaignView[]): Generator<void> {
     for (const band of Outmatched.ahead(campaign)) {
       yield;
       while (DangerSense.advance(campaign, band) === undefined) { yield; }
     }
-    for (const band of DangerSense.near(campaign, ways)) { yield* this.weighed(campaign, band); }
+    for (const band of DangerSense.near(campaign, 2)) { yield* this.weighed(campaign, band); }
+    if (!after) { return; }
     yield;
-    for (const after of StandingAhead.of(campaign)) { yield* this.asked(campaign, after); }
+    for (const left of after(campaign, spell => !!Tending.ward(spell))) { yield* this.asked(campaign, left); }
   }
   // While a fight waits on the player, and could end with their next blow: what the page after it will ask, of the
   // company as it would come out (OR-13131): the bands about where it stands, and all that the pages before it asked.
-  static *won(campaign: CampaignView, battle: Battle): Generator<void> {
-    const after = StandingAhead.won(campaign, battle);
+  // left: that company, once the fight is near its end (StandingAhead.won).
+  static *won(campaign: CampaignView, left: () => CampaignView | undefined): Generator<void> {
+    const after = left();
     if (!after) { return; }
     for (const band of DangerSense.near(after, 2)) { yield* this.weighed(after, band); }
     yield* this.asked(campaign, after);

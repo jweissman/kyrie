@@ -2,12 +2,10 @@ import { EntityIndex, ModuleWriter, type Operator } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { Creature } from '../creature';
 import type { Battle } from '../battle';
-import { Environment } from '../campaign/environment';
-import { FieldResolver } from '../campaign/field-resolver';
 import { CreatureStore } from '../creature-store';
 import { FightLease } from '../fight-lease';
-import { PlayerRevision } from './player-revision';
-import { Tending } from './tending';
+import { Environment } from './environment';
+import { FieldResolver } from './field-resolver';
 
 // The company as an act offered here would leave it: rested (a bed, a camp, a healer's hour), warded, with a light lit
 // in the dark, or with whoever would join it. Every fight a page weighs is another fight for a company that stands
@@ -15,12 +13,13 @@ import { Tending } from './tending';
 // bands again at the act: 534 fights and 318, more than a second (OR-13131). While the player reads the page that
 // offers it, they are played for the company it would leave (ReckonedAhead). A guess at what is worth playing, never
 // at what is said: each fight is kept by who stands in it and how, so one guessed wrong is never read.
+// lasting: whether a spell is a ward that lasts, as the page leads one (Tending.ward).
 export class StandingAhead {
-  static of(campaign: CampaignView): CampaignView[] {
+  static of(campaign: CampaignView, lasting: (technique: string) => boolean): CampaignView[] {
     const out = new Map<string, CampaignView>(), { partyIds } = campaign.readout;
     const now = this.key(this.those(campaign, partyIds));
-    for (const act of PlayerRevision.of(campaign).offered) {
-      const left = this.after(campaign, act);
+    for (const act of campaign.offered()) {
+      const left = this.after(campaign, act, lasting);
       if (!left || this.key(left) === now) { continue; }
       out.set(this.key(left), this.standing(campaign, left, left.map(c => c.id)));
     }
@@ -51,10 +50,11 @@ export class StandingAhead {
     return ids.flatMap(id => readout.creatures.filter(c => c.id === id));
   }
   // The company's creatures after an act: by the rule the act itself comes to (FieldResolver), on a copy of them.
-  private static after(campaign: CampaignView, act: Operator): Creature[] | undefined {
+  private static after(campaign: CampaignView, act: Operator, lasting: (technique: string) => boolean):
+    Creature[] | undefined {
     const { partyIds, inhabitants } = campaign.readout, does = act.resolve?.name;
     if (does === 'enlist') { return this.those(campaign, [...partyIds, ...inhabitants[act.resolve!.args[0]!] ?? []]); }
-    if (!this.rests(campaign, act) && !this.wards(campaign, act)) { return undefined; }
+    if (!this.rests(campaign, act) && !(this.wards(campaign, act) && lasting(act.bindings!.technique ?? ''))) { return undefined; }
     const store = new CreatureStore(campaign.catalog, this.those(campaign, partyIds));
     FieldResolver.resolve(act, { module: campaign.module, creatures: store, world: campaign.world,
       actors: [...campaign.live], seed: 'ahead' });
@@ -63,9 +63,9 @@ export class StandingAhead {
   private static rests({ playerActor }: CampaignView, { resolve }: Operator): boolean {
     return ['recover', 'rough', 'tend'].includes(resolve?.name ?? '') && resolve!.args[0] === playerActor;
   }
-  // A lasting ward raised on the one who plays, as the page leads it (Wards.choices).
+  // A spell laid on the one who plays.
   private static wards({ module, partyIds }: CampaignView, { resolve, bindings: b }: Operator): boolean {
-    return resolve?.name === 'invoke' && !!b?.recipient && !!Tending.ward(b.technique ?? '')
+    return resolve?.name === 'invoke' && !!b?.recipient
       && EntityIndex.of(module.entities).byId.get(b.recipient)?.creatureId === partyIds[0];
   }
   // The campaign as it stands, with these creatures so, and the company of these.

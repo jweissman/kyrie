@@ -1,4 +1,5 @@
 import { appendFile } from 'node:fs/promises'; import { Config } from '../ports/config';
+import { StandingAhead } from '../campaign/standing-ahead';
 import type { PlaySession } from '../session/play-session'; import { Costs } from '../costs';
 import { PlayerFrame } from '../presentation/player-frame';
 import { Narrator, type Exchange, type Leaf, type Told } from '../presentation/narrator';
@@ -301,7 +302,7 @@ export class Runner {
     if (!c.running || this.fight.fighting || c.command) { return; }
     this.session.spend('background', () => {
       AttentionReads.ready(c);
-      Array.from(ReckonedAhead.steps(c));
+      Array.from(ReckonedAhead.steps(c, (at, lasting) => StandingAhead.of(at, lasting)));
     });
   }
   // A line from an agent, answered by what the turn then says, or an error. Never thrown (the owner, 30 November;
