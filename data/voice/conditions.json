@@ -59,11 +59,13 @@
   },
   "burning": {
    "begins": "{target} is on fire.",
-   "ends": "The flames on {target} go out."
+   "ends": "The flames on {target} go out.",
+   "held": "{target} does not catch fire."
   },
   "frozen": {
    "begins": "{target} is frozen stiff by the cold.",
-   "ends": "{target} thaws."
+   "ends": "{target} thaws.",
+   "held": "{target} does not freeze."
   },
   "entangled": {
    "begins": "{target} is tangled: slower to strike, and easier to hit.",
@@ -391,7 +393,7 @@
   },
   "preparing_to_charge": {
    "begins": "{target} gathers to charge.",
-   "ends": "{target} gives up the charge."
+   "ends": "{target}'s charge is over."
   },
   "agility": {
    "begins": "{target} moves lightly.",

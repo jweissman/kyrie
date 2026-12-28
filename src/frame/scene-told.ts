@@ -173,7 +173,13 @@ export class SceneTold {
     const dark = told.some(p => p.kind === 'dark');
     const lines = told.flatMap((p): readonly (string | { text: string })[] => 'lines' in p ? p.lines : []);
     const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ').toLowerCase();
-    const said = need.filter(n => !(dark && n === 'No light') && !this.again(heard, n.slice(n.indexOf(': ') + 2)));
+    // Nor how the company is, in a word, where the telling or another want says it: "You are weary." over "Weary. You
+    // are weary: rest before you go on." (OR-12979). A want told of so says only what is to be done.
+    const stated = need.filter(n => !(/^\w+$/.test(n) && [heard, ...need.filter(o => o !== n)]
+      .some(t => new RegExp(`\\b${n}\\b`, 'i').test(t))));
+    const said = stated.filter(n => !(dark && n === 'No light') && !this.again(heard, n.slice(n.indexOf(': ') + 2)))
+      .map(n => /^You are \w+: /.test(n) && heard.includes(n.slice(0, n.indexOf(':')).toLowerCase())
+        ? Words.upper(n.slice(n.indexOf(': ') + 2)) : n);
     return said.length ? [...told, { kind: 'need', text: Words.passage(said), rest: true }] : [...told];
   }
   private static again(heard: string, words: string): boolean {
@@ -220,16 +226,31 @@ export class SceneTold {
     const { leaf } = at, glanced = leaf.glanced ?? { situation: leaf.situation, presence: leaf.presence, held: [] };
     const beside = new Set(this.beside(at.subjects));
     // Just after the opening's pages, the place's own line is said only where they told all of it (see untold).
+    // Nor a thing of the place that whoever is here is told by, in the same words and more: "A red scarf hangs on a
+    // nail by the door.", over "A red scarf hangs on a nail by the door. The market's man wears one…" (OR-12973).
+    const more = glanced.presence.map(p => Typography.curl(p));
     const lines = this.untold([...beats.length ? [] : this.sight(leaf, glanced), ...glanced.situation]
-      .filter(p => !beside.has(Typography.curl(p))), beats, leaf);
+      .filter(p => !beside.has(Typography.curl(p)) && !more.some(m => m.startsWith(`${Typography.curl(p)} `))),
+    beats, leaf);
     const life = leaf.glance?.life?.text, about = life && Typography.curl(life);
     const presence = this.presence(at, glanced.presence
-      .filter(l => !about || !about.includes(this.first(Typography.curl(l)))));
+      .filter(l => !about || !about.includes(this.first(Typography.curl(l))))
+      .filter(l => !leaf.glance?.life?.danger || !!this.rolled(Typography.curl(l), about)));
     // The roll beside them, for a client that draws no likeness of who is here (the Spectrum: OR-11881); less whoever
     // is told to be here just above it, in the same words (the keeper, at every coming home: OR-12345).
-    const roll = about && leaf.roll ? Typography.curl(leaf.roll).replace(about, '').trim() : leaf.roll;
+    // And less a danger told of just above by its name, whatever else is said of it there: "The snakes are here, each
+    // an adder" had "The snakes are here." under it (OR-12973).
+    const danger = leaf.glance?.life?.danger ? about : undefined;
+    const roll = about && leaf.roll ? this.rolled(Typography.curl(leaf.roll).replace(about, '').trim(), danger) : leaf.roll;
     return { kind: 'setting', lines, presence, held: glanced.held, ...this.sure(leaf, [...lines, ...glanced.held]),
       ...roll ? { roll } : {} };
+  }
+  private static rolled(roll: string, danger: string | undefined): string {
+    const told = danger?.toLowerCase();
+    return !told ? roll : this.sentences(roll).filter(s => {
+      const m = /^(.+?)(?:, .+,)? (?:is|are) here\.$/.exec(s) ?? /^In the dark you can hear (.+) close by\.$/.exec(s);
+      return !m || !told.includes(m[1]!.toLowerCase());
+    }).join(' ');
   }
   // What the company sees first on coming, where the place's telling does not say it: a line changed since the company
   // was last here is left out of the place's telling as what has changed, and out of what has changed as the glance's

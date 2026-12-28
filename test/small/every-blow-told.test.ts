@@ -47,7 +47,8 @@ describe('every blow of a turn told', () => {
     const save = (against: string) => ({ type: 'save', turn: 2, actor: 'g', target: 'w', rolled: 15, difficulty: 10,
       success: true, against }) as unknown as CombatEvent;
     for (const state of ['stunned', 'frozen']) {
-      expect(told([...blow('claws', true, { amount: 3, hp: 6 }), save(state)])).toContain(`Wenna is not ${state} by it.`);
+      expect(told([...blow('claws', true, { amount: 3, hp: 6 }), save(state)]))
+        .toContain(state === 'frozen' ? 'Wenna does not freeze.' : `Wenna is not ${state} by it.`);
     }
   });
   // A blow on one marked as prey (Hunter's Mark: 1d8 more, its hook's own harm) is one number, the one the world
