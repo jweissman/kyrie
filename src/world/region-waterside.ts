@@ -51,7 +51,7 @@ export class RegionWaterside {
     return [...ReferenceSettlement.others(region).flatMap(t => this.lines(region, t)), ...this.lead(region)];
   }
   // A lead to the waterside nearest the reference game's first town, where it has one and the country has a waterside
-  // (Fun Friday, 24 December): a girl seen rowing in to its landing, and Trader 2 asked where she comes from.
+  // (Fun Friday, 24 December): a girl seen on its green with eels, and Trader 2 asked where she comes from.
   static lead(region: Region): string[] {
     const home = ReferenceSettlement.of(region), land = RegionGeography.atlas(region).land;
     if (!home || home.cell === undefined) { return []; }
