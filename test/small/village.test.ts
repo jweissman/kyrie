@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
+import { RegionRecruits } from '../../src/world/region-recruits';
 import { RegionWriter } from '../../src/world/region-writer';
+import { TownHires } from '../../src/world/town-hires';
 import { Village } from '../../src/world/village';
 import { VillageFolk } from '../../src/world/village-folk';
 import { WorldAssembler } from '../../src/world/world-assembler';
@@ -51,6 +53,23 @@ describe('the village a life begins in', () => {
     }
     expect(new Set(hands.map(h => h.name)).size).toBe(12);
     expect(new Set(hands.map(h => h.section.option)).size).toBe(12);
+  });
+  // A life of one in talirawe had not loaded: the smithy, where the smith's hand was told of, was no place the country
+  // names to another module (DR-510).
+  it('names each of its places to the module that tells one who comes alone who would come along, wherever they are', () => {
+    for (const seed of seeds) {
+      const { region, s, t } = written(seed), alone = { size: 1, contacts: [] };
+      const calling = RegionRecruits.calling(s, region);
+      const { country, comers } = RegionWriter.manifests(region, { company: alone, taken: {} });
+      const named = { ...country.exports, ...comers!.exports }, other = TownHires.other(region, s);
+      expect([seed, !!other]).toEqual([seed, true]);
+      for (const place of Village.places) {
+        const another = { ...other!, at: `${t}_${place}` };
+        const { imports } = RegionRecruits.arrival(region, { ...alone, calling, another })!;
+        expect(imports.whereabouts).toBe(`region.${t}_${place}`);
+        expect([seed, place, Object.values(imports).filter(i => !named[i.replace('region.', '')])]).toEqual([seed, place, []]);
+      }
+    }
   });
   it('has the way down under its church, which goes on into the deep', () => {
     for (const seed of seeds) {
