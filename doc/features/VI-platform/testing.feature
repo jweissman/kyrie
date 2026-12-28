@@ -1057,6 +1057,15 @@ Feature: Testing instruments
       under the nightly's name, and what a person asks for is On demand's
     When: M22-beta, Instruments
 
+  @OR-13309 @P2 @requirement
+  Scenario: A red night says, for each lane, its first failure and the cheapest spec that shows it
+    Wanted: The health page names each red lane of last night's run with the first test that failed in it, what it said,
+      whether it failed the night before, and the cheapest spec that fails for the same reason, or that there is none |
+      the review of 28 December (asks/2026-12-28-first-expedition-and-the-second.md)
+    How: scripts/health/last-night.ts reads the run; the junit reports are kept as artifacts of each lane
+    Status: open (28 Dec): read by hand every morning
+    When: M22-beta, Instruments
+
   @OR-13306 @P2 @requirement
   Scenario: The specs too dear to keep as they are, made cheaper, put lower or retired
     Wanted: "Cheapening or retiring tests that are too painful to keep in their current form." Read from the kept times:
