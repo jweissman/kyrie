@@ -11,8 +11,8 @@ import { FightWorn } from './fight-worn';
 import { Scrolled } from './scrolled';
 
 // A fight's threshold (OR-10899, DR-378): the place's own composition, the place's name at the left, what is told over
-// the rows at the right. Told: who stands against the company in a sentence, how it is reckoned, which Engage or Flee
-// turns on, how it came to this (and any blow struck before one of them could act) and what their skills tell. Under the place's name, the company as
+// the rows at the right. Told: who stands against the company in a sentence, how it is reckoned and what they have and
+// do, which Engage or Flee turns on, how it came to this (and any blow struck before one of them could act) and what their skills tell. Under the place's name, the company as
 // the fight shows them. The rows are the engine's two. Engaged, the page goes to the left and the fight comes in from
 // the right (fight.css, .across).
 export class FightAtThreshold {
@@ -46,7 +46,7 @@ export class FightAtThreshold {
       narrative={<><div className="before" data-region="threshold" ref={told}>
         <div className="meeting"><FightAtThreshold.Met foes={combat.foes} />
           <h1 className="against">{of('against')}</h1></div>
-        {of('reckoning', 'moment').map((l, i) => <p key={`m${i}`} className="reckoning" data-region="reckoning">{l}</p>)}
+        {of('reckoning', 'moment', 'weight').map((l, i) => <p key={`m${i}`} className="reckoning" data-region="reckoning">{l}</p>)}
         {of('began', 'blow', 'latest').map((l, i) => <p key={`o${i}`} className="began">{l}</p>)}
         {of('known').map((l, i) => <p key={`k${i}`} className="known">{l}</p>)}
       </div>

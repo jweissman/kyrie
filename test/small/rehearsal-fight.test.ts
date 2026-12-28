@@ -71,7 +71,8 @@ describe('a rehearsal', () => {
     const keys = (f: Frame) => Object.keys(f.combat!).filter(k => !own.has(k)).sort();
     expect(keys(mine)).toEqual(keys(theirs));
     expect(Object.keys(mine.question!).sort()).toEqual(Object.keys(theirs.question!).sort());
-    expect(mine.combat!.threshold).toEqual({ against: 'The grey hound stands against you.' });
+    expect(mine.combat!.threshold).toMatchObject({ against: 'The grey hound stands against you.',
+      weight: { said: expect.stringMatching(/^It has \d+ health and hits for \d/) } });
     expect(mine.combat!.foes[0]!.intent).toBeTruthy();
     expect(mine.screen.place.name).toBe('A rehearsal');
     expect(mine.opening).toEqual(['You piece the grey hound together from the telling.']);

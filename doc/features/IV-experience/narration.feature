@@ -744,6 +744,68 @@ Feature: Narration
     Status: open (26 Dec)
     When: M22-beta, Instruments
 
+  @OR-13040 @P1 @defect
+  Scenario: "Likely" is said of a fight only once the fights played are clear of its line
+    Wanted: "Emeny Crane reckons you would likely beat it, but you could fall", of a water elemental met at 9 of 15 health
+      and 2 of 4; both were dead in three rounds | impatient-presser-v3-9, P84-P91, 28 December
+    Spec: test/small/forecast-says-doubt.test.ts
+    In: a hard fight's forecast
+    Test: plays "likely" clear of its line where the one who plays could fall, as where nobody would
+    Status: closed (28 Dec, forecast-1229): where the one who plays was sure to fall one time in ten, the reckoning
+      stopped playing for the line "likely" turns on along with the one it need not play for (ReckonSample.settled), and
+      said it on ten fights won of twelve. Of 462 fights drawn from s0, pufopude,
+      nuvabefu and talirawe, by a warrior alone, with a mage and by three, whole and hurt, 26 were told as better than
+      they were by five points or more and 23 as worse; now 7 and 3 (with OR-13041 and OR-13042). A company hurt was told
+      wrongly no oftener than a whole one: the word was wrong, for both
+    When: M22-beta, Game
+
+  @OR-13041 @P1 @defect
+  Scenario: A forecast before a fight is of the fight that Engage begins
+    Wanted: every forecast, and the calibration that holds its words to the fights, played a fight by rounds, which the
+      page keeps for whoever asks; its first row engages in active time | forecast-1229, 28 December
+    Spec: test/small/forecast-calibrated.test.ts
+    In: a fight's forecast, held to the fights it forecasts
+    Test: plays the fight the page would begin: engaged in active time, but by rounds where that was chosen
+    Status: closed (28 Dec, forecast-1229): a fight nobody has acted in is reckoned engaged (Place.offered,
+      Battle.offerTime), the one who plays fighting as "Fight on" fights their turns and by plain blows, in turns, the
+      rest by the company's order (PlainBlows.fight); the calibration fights it so too
+    When: M22-beta, Game
+
+  @OR-13042 @P1 @defect
+  Scenario: A fight the one who plays falls in one time in four says that they may well fall
+    Wanted: "you could fall" stood after "you would likely beat it" for one chance of falling in ten and for one in two
+      alike | impatient-presser-v3-9, P84, 28 December
+    Spec: test/small/forecast-says-doubt.test.ts
+    In: a hard fight's forecast
+    Test: says you may well fall where you do in one fight in four or more, and no hope before it
+    Spec: test/small/forecast-calibrated.test.ts
+    In: a fight's forecast, held to the fights it forecasts
+    Test: says the one who plays may well fall in the drowned cistern, and not that they would likely win
+    Status: closed (28 Dec, forecast-1229): "you could beat it, but you may well fall" (ReckonedWords), a line the
+      reckoning is played clear of (ReckonSample.apt); and "you may well lose to it" for a fight lost one time in four or
+      more, which "could be lost" had been said of. The same is said of a fight heard from the next room (ChoiceFight)
+    When: M22-beta, Game
+
+  @OR-13046 @P2 @direction
+  Scenario: A forecast says what a turn's guard is worth against a foe who gathers heavy blows
+    Wanted: Engaged in active time, a warrior alone who guards when a heavy blow is gathered ("Fight on" does) wins 19
+      more fights in a hundred than one who strikes every turn, on the mean of 154 bands met; with a mage 10 more, with
+      three 6. The most: 78 against 8 (the keeper of a chorus), 87 against 17 (two hollow-stalkers). The words are the
+      mean of the two and say nothing of it, so one who only strikes wins less often than "likely" says at 7 bands of the
+      83 it is said of. Where the two part by a word, the forecast says so before Engage: "if you guard when it gathers
+      itself" | forecast-1229, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-13047 @P3 @direction
+  Scenario: The gold leads into no fight the one who plays may well fall in
+    Wanted: Which way is led by is read from the odds of winning alone (DangerSense.shuns, three in four), so a company of
+      two is led "at a risk" to nine rats that the one who plays may well fall to (one time in four, though they win).
+      Read the line the words are said at (ReckonSample.apt) too, once the walks are held to it | forecast-1229,
+      28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
   @OR-10212 @P1 @requirement
   Scenario: An act offered does something or says why not; a told event is never told again as new
     Spec: test/small/told-identity.test.ts

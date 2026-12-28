@@ -246,7 +246,7 @@ export class FightStage {
       case 'round': case 'blow': case 'latest': return <p className={`told ${kind}`} data-fresh={fresh || undefined}>{said}</p>;
       case 'halted': return <p className="moment halted" data-region="halted">{said}</p>;
       case 'after': return <p className="after" data-fresh={!!combat.outcome || undefined}>{said}</p>;
-      case 'against': case 'law': case 'order': case 'grind': case 'cost': case 'still':
+      case 'against': case 'weight': case 'law': case 'order': case 'grind': case 'cost': case 'still':
         return null;
     }
   }

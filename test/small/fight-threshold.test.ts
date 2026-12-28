@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
@@ -9,7 +10,11 @@ import { FightThreshold } from '../../src/presentation/fight-threshold';
 import type { Frame } from '../../src/creation/protocol';
 import type { CombatScreen } from '../../src/presentation/screen-types';
 import type { PlaySession } from '../../src/session/play-session';
-import type { Battle } from '../../src/battle';
+import { Battle } from '../../src/battle';
+import { CreatureStore } from '../../src/creature-store';
+import { ItemCatalog } from '../../src/item-catalog';
+import { FightTold } from '../../src/frame/fight-told';
+import type { Creature } from '../../src/creature';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // A fight's threshold (OR-10899; the owner, 28 December, DR-378: "the right menu action list becomes very simple:
@@ -61,12 +66,43 @@ describe('a fight\'s threshold', () => {
       .toBe('The hobgoblin chief and two hobgoblins stand against you.');
     expect(FightThreshold.against(['the boar'])).toBe('The boar stands against you.');
   });
+  // OR-13043 (impatient-presser-v3-9, P86-P87): before "Engage" the page had only "22/22 → you 4 to 9" of the drowned
+  // cistern's elemental, and "That could bring you down" was said when it had been pressed.
+  it('says, before Engage, what they have and what they do, and whom that could bring down', () => {
+    const kept = (JSON.parse(readFileSync('test/fixtures/forecast/pufopude-drowned.json', 'utf8')) as {
+      encounter: { participants: never[]; options: object }; creatures: Creature[] }[])[0]!;
+    const weighed = (hp: number, mate: number) => {
+      const creatures = structuredClone(kept.creatures);
+      creatures[0]!.state.hp = hp; creatures[1]!.state.hp = mate;
+      const battle = Battle.encounter(new CreatureStore(ItemCatalog.canon, creatures), kept.encounter.participants,
+        { ...kept.encounter.options, seed: 'weighed', laws: [] } as never);
+      return FightThreshold.weight({ ...battle.state, you: creatures[0]!.id });
+    };
+    expect(weighed(9, 2)?.said)
+      .toBe('It has 22 health and hits for 4 to 9. It could bring you or Emeny Crane down in one turn.');
+    expect(weighed(15, 4)?.said).toBe('It has 22 health and hits for 4 to 9. It could bring Emeny Crane down in one turn.');
+    // In the dark nobody can see how hurt it is.
+    expect(weighed(15, 4)?.unseen).toBe('It hits for 4 to 9. It could bring Emeny Crane down in one turn.');
+    // Of a fight reckoned no match for them, nothing: there is nothing to weigh.
+    const c = frame.combat!, dark = { ...frame.screen, dark: true } as unknown as Frame['screen'];
+    expect(FightThreshold.of({ ...c, danger: 'slight' })?.weight).toBeUndefined();
+    const told = (screen: Frame['screen']) => FightTold.parts({ screen, combat: c, opening: [] }).find(p => p.kind === 'weight')?.text;
+    expect([told(frame.screen), told(dark)]).toEqual(['They have 2 health among them and hit for 1.', 'They hit for 1.']);
+    // After how it is reckoned, whichever way that is said: a phone's log holds four lines of it in view.
+    const kinds = (part: object) => FightTold.parts({ screen: frame.screen, combat: { ...c, ...part }, opening: ['So.'] })
+      .map(p => p.kind).slice(0, 4);
+    expect(kinds({})).toEqual(['against', 'reckoning', 'began', 'weight']);
+    expect(kinds({ standing: undefined, moment: 'seen', reckoned: 'It is more than you can take.' }))
+      .toEqual(['against', 'began', 'moment', 'weight']);
+    expect(FightTold.parts({ screen: frame.screen, combat: c, opening: [] }, { read: true }).some(p => p.kind === 'weight'))
+      .toBe(false);
+  });
   it('is drawn as a page of the place: who stands there, the company, two rows, and none of the fight\'s own', () => {
     const sections = frame.question?.fight?.sections ?? [], app = { state: { frame }, menu: { sections } };
     const html = renderToStaticMarkup(createElement(FightStage.View, { app: app as unknown as ReaderApp }));
     expect(frame.combat!.threshold?.against).toBe('Two rats stand against you.');
-    expect([html.includes('Two rats stand against you.'), html.includes('Ilse'), html.includes('data-action="engage"')])
-      .toEqual([true, true, true]);
+    expect([html.includes('Two rats stand against you.'), html.includes('Ilse'), html.includes('data-action="engage"'),
+      html.includes('They have 2 health among them and hit for 1.')]).toEqual([true, true, true, true]);
     expect([html.includes('data-action="attack"'), html.includes('class="foes'), /class="[^"]*\bacross\b/.test(html)])
       .toEqual([false, false, false]);
   });

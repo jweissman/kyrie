@@ -117,7 +117,7 @@ export interface Act {
   // it brings on (failed: words to a band that talks, OR-2091). band: whose it is. heard: one the company should win,
   // heard where a way goes: the way's mark is what is heard there (Marks), and the aim still leads by it (OR-12811).
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string;
-    band?: string; heard?: true; odds?: readonly [number, number] };
+    band?: string; heard?: true; odds?: readonly [number, number]; apt?: true };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels, and which it is, counted
@@ -515,8 +515,9 @@ export interface CombatScreen {
   // hobgoblin's next blow."
   halted?: string;
   // The fight stands at its threshold (FightThreshold, OR-10899): none of the company has acted in it, and who stands
-  // against them is said in a sentence.
-  threshold?: { against: string };
+  // against them is said in a sentence; weight: what they have and what they do, before anyone engages them, and the
+  // same where they stand in the dark, their health unseen.
+  threshold?: { against: string; weight?: { said: string; unseen: string } };
   // What the other side means to do before the company's turn comes round again, in words (see FoeIntents).
   coming?: string[];
   foes: CombatantRow[]; allies: CombatantRow[];

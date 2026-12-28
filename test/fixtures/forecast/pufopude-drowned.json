@@ -1,0 +1,254 @@
+[
+ {
+  "label": "pufopude/warrior drowned_hall_dwellers",
+  "reckoning": {
+   "danger": "hard",
+   "text": "Emeny Crane reckons you would likely beat it, but you could fall.",
+   "odds": [
+    0.75,
+    0.75
+   ],
+   "falls": "you"
+  },
+  "encounter": {
+   "seed": "pufopude-drowned",
+   "group": "region__s1_ud_cistern_drowned_hall_dwellers",
+   "participants": [
+    {
+     "creatureId": "region__party_1",
+     "team": "fighters"
+    },
+    {
+     "creatureId": "region__s1_hire_mage_person",
+     "team": "fighters"
+    },
+    {
+     "creatureId": "region__s1_ud_cistern_drowned_hall_dwellers_person",
+     "team": "goblins"
+    }
+   ],
+   "options": {
+    "environment": "urban",
+    "laws": [],
+    "terms": {
+     "morale": true
+    }
+   }
+  },
+  "creatures": [
+   {
+    "id": "region__party_1",
+    "name": "Leofric",
+    "raceId": "human",
+    "classId": "warrior",
+    "persona": "42232532425232524453335452",
+    "role": "architect",
+    "base": {
+     "strength": 18,
+     "dexterity": 16,
+     "intelligence": 12,
+     "wisdom": 12,
+     "constitution": 14,
+     "charisma": 14,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "guard",
+      "cleave",
+      "second_wind"
+     ],
+     "maxHp": 15,
+     "maxMana": 0,
+     "speed": 3
+    },
+    "state": {
+     "hp": 9,
+     "mana": 0,
+     "gold": 9,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": [
+      {
+       "id": "region__party_1__battleaxe",
+       "definition": "battleaxe",
+       "equipped": true
+      },
+      {
+       "id": "region__party_1__chainmail",
+       "definition": "chainmail",
+       "equipped": true
+      },
+      {
+       "id": "region__party_1__dead_mans_map",
+       "definition": "dead_mans_map"
+      },
+      {
+       "id": "region__party_1__torch",
+       "definition": "torch"
+      },
+      {
+       "id": "region__party_1__pole",
+       "definition": "pole"
+      },
+      {
+       "id": "region__party_1__candle",
+       "definition": "candle"
+      }
+     ]
+    },
+    "backgroundId": "drifter",
+    "sign": "sign_hart",
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile",
+     "brave",
+     "star_quick",
+     "star_wary",
+     "tactician"
+    ]
+   },
+   {
+    "id": "region__s1_hire_mage_person",
+    "name": "Emeny Crane",
+    "raceId": "human",
+    "classId": "mage",
+    "persona": "44533333252443523343436234",
+    "role": "supervisor",
+    "base": {
+     "strength": 10,
+     "dexterity": 12,
+     "intelligence": 17,
+     "wisdom": 17,
+     "constitution": 10,
+     "charisma": 9,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "conjure_light",
+      "acid_splash",
+      "animate_animal",
+      "borrowed_jeers",
+      "coldsnap",
+      "count_the_teeth",
+      "dancing_lights",
+      "daze",
+      "disrupt_undead",
+      "flare",
+      "frostbite",
+      "ghost_touch",
+      "glass_chime",
+      "mend_object",
+      "minor_distract",
+      "minor_foretelling",
+      "minor_ward",
+      "pocket_hymn",
+      "ray_of_frost",
+      "resistance",
+      "scald",
+      "shock_pulse",
+      "soot_cloud",
+      "touch_of_fatigue",
+      "silent_image",
+      "color_spray",
+      "obscuring_mist"
+     ],
+     "maxHp": 4,
+     "maxMana": 0,
+     "speed": 1,
+     "maxSlots": [
+      2
+     ]
+    },
+    "state": {
+     "hp": 2,
+     "mana": 0,
+     "gold": 0,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "slots": [
+      2
+     ],
+     "ready": [
+      [
+       "silent_image",
+       "color_spray"
+      ]
+     ],
+     "prepared": [
+      [
+       "silent_image",
+       "color_spray"
+      ]
+     ],
+     "inventory": [
+      {
+       "id": "region__s1_hire_mage_person__dagger",
+       "definition": "dagger",
+       "equipped": true
+      },
+      {
+       "id": "region__s1_hire_mage_person__cloth",
+       "definition": "cloth",
+       "equipped": true
+      },
+      {
+       "id": "region__s1_hire_mage_person__spellbook",
+       "definition": "spellbook"
+      },
+      {
+       "id": "region__s1_hire_mage_person__candle",
+       "definition": "candle"
+      }
+     ]
+    },
+    "traits": [
+     "humanoid",
+     "adaptable",
+     "versatile",
+     "illusionist"
+    ]
+   },
+   {
+    "id": "region__s1_ud_cistern_drowned_hall_dwellers_person",
+    "name": "the water elemental",
+    "raceId": "elemental",
+    "base": {
+     "strength": 16,
+     "dexterity": 19,
+     "intelligence": 12,
+     "wisdom": 13,
+     "constitution": 16,
+     "charisma": 12,
+     "level": 1,
+     "abilities": [
+      "defend",
+      "drench"
+     ],
+     "maxHp": 22,
+     "maxMana": 0,
+     "speed": 4
+    },
+    "state": {
+     "hp": 22,
+     "mana": 0,
+     "gold": 0,
+     "experience": 0,
+     "learnedAbilities": [],
+     "conditions": [],
+     "inventory": []
+    },
+    "traits": [
+     "elemental",
+     "water_affinity",
+     "earth_vulnerability"
+    ],
+    "variations": [
+     "water_element"
+    ]
+   }
+  ]
+ }
+]
