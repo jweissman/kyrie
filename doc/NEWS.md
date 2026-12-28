@@ -437,6 +437,10 @@ unchanged: would a player willingly make a fifth expedition?
   sixty-eight stories out, eleven in the worst (OR-13237).
 - **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
   that names no skill there is lists those there are (OR-13235, OR-13236).
+- **The page after a wait, a road or a night comes sooner.** How the fights about you would go is worked out while you
+  read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
+  a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
+  (OR-13220 to OR-13223; what is left is OR-13133).
 
 ## Next to land
 
