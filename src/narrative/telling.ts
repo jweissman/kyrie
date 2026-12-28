@@ -45,8 +45,10 @@ export class Telling {
       .filter(h => !talking || h.kind !== 'greet' || h.actor === Telling.spokenTo(campaign, event))
       .filter(h => this.priority[h.kind] !== undefined)
       .filter(h => !(h.kind === 'part' && home.has(h.actor)))
-      // Taking leave is a farewell; walking off from someone mid-word is not.
-      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave')
+      // Their question left unanswered is remarked on (take_leave). A talk over any other way is told by what they say
+      // of their own as it is, and by nothing where they come along, or in a fight (OR-13285).
+      .filter(h => h.kind !== 'farewell' || action?.schema === 'take_leave' || (!event.combat.length
+        && this.words(campaign, 'farewelling', h.actor ?? '').length > 0 && !this.along(campaign, h.actor ?? '', company)))
       // The dead and the senseless say nothing at all.
       .filter(h => !h.actor || !this.silent(campaign, h.actor))
       .filter(h => !(['turn', 'object', 'part'].includes(h.kind) && this.named(campaign, said, h.actor ?? '')))
@@ -75,6 +77,10 @@ export class Telling {
       Editor.said(used, said.id);
     }
     return told;
+  }
+  private static along(campaign: CampaignView, actor: string, company: string): boolean {
+    return ['travelsWith', 'following'].some(along => campaign.world.relates(along)
+      && campaign.world.test(ModuleWriter.call(along, actor, company)));
   }
   private static talking(campaign: CampaignView, action: string): boolean {
     const op = campaign.operator(action);

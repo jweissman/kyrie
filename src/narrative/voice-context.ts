@@ -3,7 +3,6 @@ import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
-import { Processes } from '../process';
 import { Manners } from '../manners';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';
@@ -24,7 +23,7 @@ export class VoiceContext {
     const bond = this.bond(campaign, actor, company), kept = bond === 'neighbour' && this.kept(campaign, company);
     return { bond, ...this.acquaintance.has(bond) || this.tied(campaign, h, company) ? { known: 'yes' } : {},
       ...kept ? { home: 'kept' } : {},
-      ...this.owes(campaign, h, shelter), manner: this.manner(campaign, actor),
+      ...this.plight(campaign, h, shelter), manner: this.manner(campaign, actor),
       pronoun: this.pronoun(campaign, actor, kind), kind, ...species ? { species: this.base(species) } : {},
       ...this.temper(campaign, actor), ...this.mood(campaign, actor), ...this.owing(campaign, h),
       // Under the ground (or the sea) there is no hour to speak of: clerks in a lamp-lit hall under the sea said "Mind
@@ -35,7 +34,7 @@ export class VoiceContext {
       // Whether the company can see them: in the pitch dark they are a voice, never a look or a turned back (OR-9931:
       // Wenna "looks at you for longer than is comfortable" in the oubliette's dark).
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
-      ...this.free(campaign, actor, company), ...this.idle(campaign, actor, shelter) ? { idle: 'yes' } : {},
+      ...this.free(campaign, actor), ...this.idle(campaign, actor, shelter) ? { idle: 'yes' } : {},
       ...['greet', 'address'].includes(h.kind) && kind === 'person' ? this.seen(campaign, actor, company) : {},
       ...h.kind === 'join' && this.kinHere(campaign, actor, company) ? { leaves: 'kin' } : {},
       shelter,
@@ -72,14 +71,10 @@ export class VoiceContext {
       ...station && station !== 'hero' ? { station: station === 'prince' ? 'aristocrat' : station } : {},
       ...people && people !== 'human' && us.some(c => c.raceId === people) ? { people: 'own' } : {} };
   }
-  // Whether they go with the company (one of it, or led by it), and whether they are free to move: held by someone
-  // (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind the grille, had nodded "and works on until you
-  // speak"; Gilbert Thorne, his leg broken and gone along with the company, had said "Look after yourself" to it
-  // (careful-reader-v3-8, #33, #38; impatient-presser-v3-4, P75, P76: OR-10875).
-  private static free(campaign: CampaignView, actor: string, company: string): { going?: string; held?: string } {
-    const bound = this.held(campaign, actor);
-    return { ...this.holds(campaign, 'travelsWith', actor, company) || this.holds(campaign, 'following', actor, company)
-      ? { going: 'with' } : {}, ...bound ? { held: 'bound' } : this.holds(campaign, 'hobbled', actor) ? { held: 'lame' } : {} };
+  // Whether they are free to move: held by someone (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind
+  // the grille, had nodded "and works on until you speak" (careful-reader-v3-8, #33, #38: OR-10875).
+  private static free(campaign: CampaignView, actor: string): { held?: string } {
+    return this.held(campaign, actor) ? { held: 'bound' } : this.holds(campaign, 'hobbled', actor) ? { held: 'lame' } : {};
   }
   // Whether they have nothing in hand, for the lines that suppose work: somebody underground, or who would hire out,
   // but for whoever keeps a house or a counter. Edwy, come down a stair in the dark after his brother, had finished
@@ -127,16 +122,10 @@ export class VoiceContext {
     return ['greet', 'address'].includes(h.kind) && campaign.module.initial.some(c => c.kind === 'assert'
       && c.call.name === 'acquainted' && c.call.args[0] === h.actor && c.call.args[1] === company);
   }
-  // What the moment is to them besides: as they are left, whether anything they gave the company is still to do, and
-  // they may be told of it; and as they come along, whether they are in some plight that it takes them out of
-  // (OR-7995: a boy shut in an old drift with a beast between him and the day had joined with "It's not as if anything
-  // is keeping me here").
-  private static owes(campaign: CampaignView, h: Happening, shelter: string): { errand?: string; plight?: string } {
-    const actor = h.actor ?? '';
-    if (h.kind === 'farewell') {
-      return { errand: Processes.given(campaign, actor) && Processes.hears(campaign, actor) ? 'out' : 'done' };
-    }
-    return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, actor).mood) ? { plight: 'yes' } : {};
+  // Whether, as they come along, they are in some plight that it takes them out of (OR-7995: a boy shut in an old
+  // drift with a beast between him and the day had joined with "It's not as if anything is keeping me here").
+  private static plight(campaign: CampaignView, h: Happening, shelter: string): { plight?: string } {
+    return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, h.actor ?? '').mood) ? { plight: 'yes' } : {};
   }
   // Whether somebody of their own family stands where they do, and is left there as they come along (OR-13183: "It's
   // not as if anything is keeping me here", said the woodcutter, her wounded brother in bed in the same house): never
