@@ -61,7 +61,7 @@ describe('the counters here, drawn by a talk', () => {
     await Played.perform(t.session, `talk_to(${dace})`);
     const done = asked(t).question.talk!;
     expect(done.trades).toBe(true);
-    expect(done.rows[0]?.command).toBe(done.talk.leave.command);
+    expect(done.rows.slice(0, 2).map(r => r.command)).toEqual([done.onward?.command, done.talk.leave.command]);
     const commands = [];
     for (let n = 1; n < done.page.of; n++) {
       await Played.perform(t.session, `focus:page:${n}`);
