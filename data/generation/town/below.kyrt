@@ -22,10 +22,10 @@
   Discovery {w}_ledge_cache "Under a loose slab at the back of the ledge, an earlier party's cache." {
     Found by searching {w} "A slab rocks under your hand. Under it lies a bundle in oilcloth, left by a party that meant to come back.".
   }
-  Item {w}_left_lantern "a hooded lantern, oil still in it" is lantern at {w} hidden until {w}_ledge_cache.
-  // The oil said to be in it is there to burn (OR-685: "oil still in it", and none to light it with).
+  Item {w}_left_lantern "a hooded lantern" is lantern at {w} hidden until {w}_ledge_cache.
+  // Its oil beside it, to burn (OR-685).
   Item {w}_left_oil "the lantern's oil, in a stoppered flask" is lamp_oil at {w} hidden until {w}_ledge_cache.
-  Item {w}_left_food "hard bread and cheese in oilcloth" is bread_and_cheese at {w} hidden until {w}_ledge_cache.
+  Item {w}_left_food "hard bread and cheese" is bread_and_cheese at {w} hidden until {w}_ledge_cache.
   Item {w}_left_rope "a coil of rope, dry" is rope at {w} hidden until {w}_ledge_cache.
 --- waiting delver 2
   // One who came down by the stair for what is below, and lost their nerve on the ledge alone.
@@ -134,8 +134,8 @@
     Time 2 hours.
     Resolve check(actor, brawn, dc_fair).
     On success { Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Retract at(actor, site). Assert at(actor, {house}). Assert {w}_wt_saved(actor). Give lesser_hope to actor. }
-    Result "You bring him up on the rope, level by level, and lay him by the Company's fire. He gives you the card that kept him: Hope.".
-    Otherwise "Halfway up the first shaft the rope slips, and you let him down again, gently.".
+    Result "You bring him up on the rope and lay him by the Company's fire. He gives you the card that kept him: Hope.".
+    Otherwise "Halfway up the first shaft the rope slips, and you let him down again.".
   }
   Action {w}_wt_bind(actor: group, site: place) "Bind {name}'s brother's leg with herbs, so that he can walk out with you" {
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, herbs) and not {w}_wt_saved(actor) and not travelsWith({w}_wt_brother, actor).
@@ -148,10 +148,17 @@
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and travelsWith({w}_waiting, actor) and not {w}_wt_saved(actor).
     Time 10 minutes.
     On success { Retract travelsWith({w}_waiting, actor). Retract at({w}_waiting, site). Assert at({w}_waiting, {house}). Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(actor). Assert {w}_wt_settled(actor). Give lesser_hope to actor. }
-    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. His brother gives you the card that kept him: Hope. They go slowly back toward the stair.".
+    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. His brother gives you the card that kept him: Hope.".
   }
   Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lets himself down by the Company's fire. 'Home,' he says. He gives you the card that kept him: Hope." said by {w}_wt_brother { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). Give lesser_hope to party. }
   Observe {w}_wt_brothers at {house} as fixture when {w}_wt_saved(party) and at({w}_wt_brother, {house}) "{name}'s brother sits by the Company's fire with his leg up, telling all comers what lies at the bottom of {site}.".
+// Whoever waits there, asked by a company whose purse will not hold the fee, comes for it out of the first coin they
+// find together (OR-13001): a life whose last six had gone to a favour on the road was told a price it had not got,
+// went down two strong to a band it could not take, and came home with nothing.
+--- account
+  Relation {w}_waiting_owed(group).
+  Rule {w}_waiting_trusts heard at {w} when willing({w}_waiting, party) and at({w}_waiting, {w}) and at(party, {w}) and hire({w}_waiting) > quantity(party, gold) says "'Owe it me,' says {name}. 'Out of the first we find.'" said by {w}_waiting { Set hire({w}_waiting) to 0. Assert {w}_waiting_owed(party). }
+  Rule {w}_waiting_paid when {w}_waiting_owed(party) and travelsWith({w}_waiting, party) and quantity(party, gold) >= {fee} says "{name} takes the {fee} coin you owe." { Decrease quantity(party, gold) by {fee}. Retract {w}_waiting_owed(party). }
 // The ledge companion's arc, whichever waits there (OR-7452): what the turn bound them to, played out. Bound for the
 // deep, at the last level {he} says so; an hour on, unless talked out of it, {he} goes on alone into the dark and is
 // not the company's again. Talked out of it, or bound for home, {he} keeps a quiet life at the Company's house.
