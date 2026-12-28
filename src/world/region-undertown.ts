@@ -145,18 +145,37 @@ export class RegionUndertown {
     const paid = troubles.map(x => `${t}_u_paid(${t}_u_${x.option}_job)`).join(' and ');
     const told = givers.map(g => ` Assert toldMatter(${g}, actor).`).join('');
     return [...this.posted('notice', { t, notice, said: JSON.stringify(said), open, told }),
-      ...givers.flatMap(giver => this.posted('asked', { notice, giver })), ...this.posted('spent', { notice, paid })];
+      ...givers.flatMap(giver => this.posted('asked', { notice, giver })),
+      ...this.unasked(notice, troubles, { ...values, t }), ...this.posted('spent', { notice, paid })];
+  }
+  // Till a first job is taken, the first of them there is yet is the aim: whom to ask, and where. After it the jobs'
+  // own aims lead, and what they open below (a next one off the notice had called a company up from under the town).
+  private static unasked(notice: string, troubles: KyrSection[], values: Record<string, string>): string[] {
+    const t = values.t!, jobs = troubles.flatMap(x => {
+      const id = `${t}_u_${x.option}`, asked = this.asking(x);
+      // Short enough for the row that takes it up: "the rats in the corn-store" are the rats (AimSaid.room).
+      return asked ? [{ id, giver: `${t}${asked.by}`, at: values[`${asked.by.slice(1)}at`]!,
+        ask: asked.words.replaceAll('{t}', t).replace(/ (?:in|under) the .+$/, '') }] : [];
+    });
+    const taken = jobs.map(j => `not ${t}_u_given(${j.id}_job) and not ${t}_u_done(${j.id}_job)`);
+    return jobs.flatMap((j, i) => this.posted('unasked', { ...j, notice,
+      free: [`able(${j.id})`, ...jobs.slice(0, i).map(b => `not able(${b.id})`), ...taken].join(' and ') }));
   }
   // A group of the notice's template filled: the notice itself, one who is asked of it, or its spending.
   private static posted(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.notices, group, values, 'undertown notice');
   }
+  // The topic a trouble's job is asked for by: whom it is with, and its words.
+  private static asking(x: KyrSection): { by: string; words: string } | undefined {
+    const ask = new RegExp(`Topic \\{t\\}_u_${x.option}_job_ask with \\{t\\}(_\\w+) "([^"]+)"`);
+    const at = x.lines.map(l => ask.exec(l)).find(Boolean);
+    return at ? { by: at[1]!, words: at[2]! } : undefined;
+  }
   // Who each job on the notice is asked of: its giver, the one its _job_ask topic is with.
   private static givers(t: string, troubles: KyrSection[]): string[] {
     const givers = new Set<string>();
     for (const x of troubles) {
-      const ask = new RegExp(`Topic \\{t\\}_u_${x.option}_job_ask with \\{t\\}(_\\w+)`);
-      const by = x.lines.map(l => ask.exec(l)?.[1]).find(Boolean);
+      const by = this.asking(x)?.by;
       if (by) { givers.add(`${t}${by}`); }
     }
     return [...givers];

@@ -8,7 +8,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 // work is heard of; and asked, they tell of it. The aim had been seen through on the threshold (OR-310), at first with
 // nothing said of any work (round 9's diagnosis of the owner's OR-60): it stands until its keeper is spoken with, who
 // is led to in gold, and who sends the company to the notice on the well-post, its aim till it is read: a lead then in
-// the Notes, each job an aim only when its giver is asked (HP-01).
+// the Notes, whoever gives its first job the aim (OR-12910), and each job one only when its giver is asked (HP-01).
 describe('the wanderer come to the inn', () => {
   it('is told where the work is, and led to the notice, which says the jobs', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'thorn', '--origin', 'wanderer',
@@ -37,7 +37,7 @@ describe('the wanderer come to the inn', () => {
     const notes = () => ScreenModel.build(journey.session.campaign).knowledge.map(k => k.text).join(' ');
     expect(notes()).not.toMatch(/A notice on the post by the well/);
     const led = [];
-    for (let i = 0; i < 4 && s.aims?.length; i++) {
+    for (let i = 0; i < 4 && s.aims?.some(a => /^Read the notice/.test(a.text)); i++) {
       const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues)!;
       led.push(next.label);
       s = await r.ask(JSON.stringify({ act: next.command ?? next.choice })) as Said;
@@ -46,6 +46,10 @@ describe('the wanderer come to the inn', () => {
     // Read, it says each job, what it pays and whom to ask; each an aim only when that one is asked (HP-01).
     expect(s.scene.lines.join(' ')).toMatch(/A notice on the post by the well.* coin.* Ask [^.']+ at /);
     expect((s.aims ?? []).filter(a => /_u_\w+_job/.test(a.id))).toEqual([]);
+    // And whom to ask is the aim now, by what it is about and where they are; taken up, the gold goes there.
+    expect(s.aims?.map(a => a.text)).toEqual([expect.stringMatching(/^Ask \S+ about .+, at .+: it is on the notice/)]);
+    s = await r.ask(JSON.stringify({ act: `follow:${s.aims![0]!.id}` })) as Said;
+    expect(Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.continues).length).toBe(1);
     expect(notes()).toMatch(/A notice on the post by the well.* Ask [^.']+ at /);
   }, 120000);
 });

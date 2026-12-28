@@ -25,6 +25,10 @@
 // it had stayed among them after (FH-05). One "asked" for each who gives a job on it.
 --- asked
   Initially Assert askedOf({notice}, {giver}).
+// Read, its first job is the aim till one of them is asked for: with the notice read there had been no aim at all, the
+// jobs known and nothing leading to any (OR-12910).
+--- unasked
+  Objective {id}_on_notice when knows(party, {notice}) and {!free} toward {giver}, {at} "{!ask}, at {{at}}: it is on the notice.".
 --- spent
   Rule {notice}_spent when {!paid} and not stale({notice}) { Assert stale({notice}). }
 // ---- The tally-board: a town's standing work, and its Company (the groups base to lost below).
