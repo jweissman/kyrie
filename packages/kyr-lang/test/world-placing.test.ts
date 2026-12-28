@@ -63,8 +63,11 @@ describe('a world given late what it would have held from the first', () => {
     expect(Placed.listed(now)).not.toEqual(Placed.listed(whole));
     expect(Placed.listed(now.placed(opened, found, Placed.placing(new Map(), 1)))).toEqual(Placed.listed(whole));
     const entry = before.related('seen')[0]!;
-    expect(WorldSlots.entry(opened, WorldSlots.entryOf(before, entry)!)).toEqual(entry);
-    expect(WorldSlots.entryOf(before, { ...entry })).toBeUndefined();
+    const name = WorldSlots.nameOf(entry)!, [key] = [...WorldSlots.entriesOf(before, name)!].find(e => e[1] === entry)!;
+    expect(WorldSlots.entry(opened, WorldSlots.entryAt(name, key))).toEqual(entry);
+    // The same map of them until one is written.
+    expect(WorldSlots.entriesOf(before.apply([assert('at', 'k', 'r')]), name)).toBe(WorldSlots.entriesOf(before, name)!);
+    expect(WorldSlots.entriesOf(before.apply(command), name)).not.toBe(WorldSlots.entriesOf(before, name)!);
   });
   it('leaves the names it held where they stood, a name emptied and written again', () => {
     const before = slot.apply(later);

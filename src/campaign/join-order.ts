@@ -7,6 +7,7 @@ import { RuleWakes } from './rule-wakes';
 import { ModuleInstallations } from './module-installations';
 import { KeptJoins, type KeptJoinOrder, type SlotHeld } from './kept-joins';
 import { JoinLookups } from './join-lookups';
+import { PlacedRead } from './placed-read';
 import { SlotsRead } from './slots-read';
 
 // What a campaign is as a module joins it: its module, its definition, its world and its creatures.
@@ -68,24 +69,25 @@ export class JoinOrder {
   // Kept with a game, while it holds a slot (see KeptJoins): by what each list and each name of the world holds still.
   kept(now: Joined): KeptJoinOrder | undefined {
     if (!this.slots.size) { return undefined; }
+    return { slots: [...this.slotted(now)], ...this.taken(now) };
+  }
+  private taken(now: Joined) {
+    this.read.placed ??= new PlacedRead(this.ranks, Math.max(...[...this.slots.values()].map(s => s.rank)));
+    return this.read.placed.kept(now.world, now.module);
+  }
+  private *slotted(now: Joined): Generator<KeptJoinOrder['slots'][number]> {
     const is = { ...now, creatures: JoinOrder.ids(now.store) }, keys = { module: JoinOrder.module,
       definition: JoinOrder.definition, read: this.read };
-    const out: KeptJoinOrder = { slots: [...this.slots].map(([id, slot]) => KeptJoins.slot(id, slot, is, keys)),
-      ranks: [], entries: [], listed: [] };
-    let listed: Map<unknown, [string, number]> | undefined;
-    // What was placed after every slot still held is never read again (see earlier).
-    const top = Math.max(...[...this.slots.values()].map(s => s.rank));
-    for (const [k, rank] of this.ranks) {
-      if (rank >= top) { continue; }
-      if (typeof k === 'string') { out.ranks.push([k, rank]); continue; }
-      const entry = WorldSlots.entryOf(now.world, k as object);
-      if (entry) { out.entries.push([entry, rank]); continue; }
-      listed ??= new Map(['initial', 'semantic'].flatMap(list =>
-        KeptJoins.read(now.module, list).map((x, i): [unknown, [string, number]] => [x, [list, i]])));
-      const at = listed.get(k);
-      if (at) { out.listed.push([...at, rank]); }
-    }
-    return out;
+    for (const [id, slot] of this.slots) { yield KeptJoins.slot(id, slot, is, keys); }
+    this.read.done();
+  }
+  // What the next keep reads of the slots and of what was placed, a slot at a time, before it is asked for (the engine,
+  // while the player reads): the first of a life, some fifty milliseconds in one piece, had begun as the first press
+  // was made (OR-12924).
+  static *ahead(c: Campaign): Generator<void> {
+    const slots = c.joins.slotted(this.joined(c));
+    while (!slots.next().done) { yield; }
+    if (c.joins.slots.size) { c.joins.taken(this.joined(c)); }
   }
   // A campaign's, for its save (none where it holds no slot).
   static keptOf(c: Campaign): { joins?: KeptJoinOrder } {

@@ -1,5 +1,5 @@
 {
- "version": "0.25.1",
+ "version": "0.26.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -56,7 +56,7 @@
   "WorldMemo": "class { of, static carrying, static lately }",
   "WorldNamed": "type readonly [ Named<Call>, Named<{ call: Call; value: number; }> ]",
   "WorldReads": "class { static all, static apart, static depth, static fresh, static note, static noted, static of, static pick, static required, static saw, static under }",
-  "WorldSlots": "class { static entry, static entryOf, static found, static kept }",
+  "WorldSlots": "class { static entriesOf, static entry, static entryAt, static found, static kept, static nameOf }",
   "WorldState": "interface { measures, relations }"
  },
  "language": {
