@@ -92,6 +92,8 @@ Module college "The College of Dun Rì" {
     says "'Come in and sit, if you like,' says Morfudd Vaughan. 'We teach the wild country here. When you have been about in it a while, come back, and I will ask you to tell the hall about it.'" said by vaughan { Assert acquainted(vaughan, party). }
   // Whoever is out on the road with the College's letter is called back, once the company has come without it.
   Rule called_back when sought() and acquainted(vaughan, party) and speaksFor(?m, mages_college) and sentTo(?m, party) { Assert recalled(?m). }
+  // Her errand done, she rides home to the foot of the Tower.
+  Rule rider_home when speaksFor(?m, mages_college) and errandDone(?m) and not goesHomeTo(?m, towerfoot) { Assert goesHomeTo(?m, towerfoot). }
   // The room was made up for a company that said it would come; for any other it is the thanks for a lecture.
   Rule bed_made_up when answered(said_yes) and acquainted(vaughan, party) and not keepsRoom(party, guest) { Assert keepsRoom(party, guest). }
 

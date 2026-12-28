@@ -38,6 +38,7 @@ describe('a row\'s title on one line', () => {
     const cases: [string, string][] = [
       ['Sit down across from Morwen Ashlock and let her deal you in, a penny a hand', 'Sit down across from Morwen'],
       ['To the road between Porthalen and Brookfield', 'To the Porthalen–Brookfield road'],
+      ['To the way into Tolleth and the Skerrow passage', 'To the way into Tolleth'],
       // Come to on the way home, where a journey is broken off in a field (OR-11135).
       ['Gather a handful of bleeding heart flowers', 'Gather bleeding heart flowers'],
       ['Gather a trailing strand of moneywort', 'Gather moneywort'],

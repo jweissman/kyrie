@@ -13,7 +13,7 @@ Module world_messengers "Somebody sent to find the company" {
   // that sleeps in the open or under the ground, or has somebody by it who means it harm, is not called on, nor is one
   // awake and about its business, but where it comes on them itself. They wait a day for their answer, and
   // take home that there was none (said_nothing).
-  // Then they go home (canon.kyr's messenger_home). data/goings-on/college/rider.kyr is the first of them.
+  // Then they go home (goesHomeTo). data/goings-on/college/rider.kyr is the first of them.
   Relation speaksFor(group, entity). Relation comesBy(group, place). Measure rides(group).
   Relation sentTo(group, group). Relation calledOn(group, group). Relation errandDone(group).
   Kind bidanswer. Relation replied(group, bidanswer) exclusive.
@@ -46,6 +46,11 @@ Module world_messengers "Somebody sent to find the company" {
   }
   Rule messenger_leaves when calledOn(?m, ?c) and (replied(?m, ?a) or recalled(?m)) and not errandDone(?m) and able(?m) and at(?m, ?p) {
     Assert errandDone(?m). Retract addressed(?m, ?c). Retract at(?m, ?p). Set messageBy(?m) to watch(clock) + rides(?m).
+  }
+  // Home again, once whoever sent them says where that is (goesHomeTo).
+  Relation goesHomeTo(group, place).
+  Rule messenger_home when errandDone(?m) and watch(clock) >= messageBy(?m) and goesHomeTo(?m, ?p) and not at(?m, ?q) {
+    Assert at(?m, ?p).
   }
   // The foe a company is known for: of all it has put down, one of the highest level.
   Query tougher(a: group, b: group) means memberOf(?x, a) and memberOf(?y, b) and levelOf(?x) > levelOf(?y).

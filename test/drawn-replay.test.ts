@@ -80,7 +80,8 @@ describe('a game in a generated world', () => {
     expect(Played.dice(second.session)).not.toBe(Played.dice(first.session));
     expect(second.session.scenario).toBe(first.session.scenario);
     expect(Played.dice(await Traces.begun(second.session.transcript))).toBe(Played.dice(second.session));
-    const { save, transcript } = second.session.checkpoint();
-    expect(Played.dice(PlaySession.resume({ version: 1, save, transcript }))).toBe(Played.dice(second.session));
+    // Kept by the page's own way, which waits for what the page is reading ahead.
+    const kept = JSON.parse(await second.host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };
+    expect(Played.dice(PlaySession.resume(kept.checkpoint))).toBe(Played.dice(second.session));
   }, 180000);
 });
