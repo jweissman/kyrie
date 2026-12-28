@@ -1,0 +1,44 @@
+---
+id: lotforty
+title: Lot Forty-One
+description: The sale of a dead woman's house. The catalogue has forty-one lots, and the last one is the cellar.
+---
+SITUATION road-scene at road
+[id road_scene] *The lane climbs between hedges to a long brown house with its shutters open. A board at the gate, in chalk: SALE TODAY. TEN SHARP. ALL ON VIEW EXCEPT 41.*
+[id road_coats] [as ambience] *People are walking up in their best coats, slowly, as if the lane were longer than it is.*
+---
+SITUATION yard-scene at yard
+[id yard_scene] *Trestles stand in the yard of Larkhall with the small lots on them: a clock with no hands, a stuffed heron, forty teacups, a hip-bath. Mr. Whistler's clerk has tied a numbered card to each.*
+[id yard_coats] [as ambience] *Several of the people standing about were raised in this house, and they have come back to bid for a teapot.*
+---
+SITUATION parlour-scene at parlour
+[id parlour_scene] *The parlour has been cleared to the walls and set with kitchen chairs facing a table with a gavel on it. A window on the garden side is open to the sill, and the sill has been cleared.*
+[id parlour_floor] [as ambience] *The boards are scrubbed pale, and the middle of the floor, under the table, is a little higher than the rest.*
+---
+SITUATION kitchen-scene at kitchen
+[id kitchen_scene] *A long kitchen, swept and cold. A cat's basket stands by the range, with a cushion in it and no hair on the cushion.*
+[id kitchen_pot] [as ambience] *On the back of the range a pot as big as a bucket is keeping warm.*
+---
+SITUATION garden-scene at garden
+[id garden_scene] *Cabbages, a pump, a wall, and in the ground by the wall two heavy doors on a stone ramp, chained, like the doors of a brewhouse. Beside them an iron vent is set in the turf.*
+---
+SITUATION cellar-scene at cellar
+[id cellar_scene] *A cellar the size of a chapel, cut out under the whole house, with pillars of brick. A lantern has been left burning at the foot of the steps. At the far end, in the dark, a great figure sits with its back to an oak beam as thick as a boat, and both hands up flat against the boards of the parlour floor.*
+---
+THING lot6: Lot 6, at parlour
+WAITING. *Lot 6 stands on the side table under its card: an iron-bound joiner's chest with the lid tied down. Mr. Whistler calls it at eleven.*
+BLOCK. *Lot 6, the joiner's chest, is on the block. Mrs. Nutting has her catalogue open on her knee. Mr. Spick sits two rows behind her.*
+MINE. *Lot 6 is gone. You have the chest.*
+RING. *Lot 6 went to Mrs. Nutting. The chest is on her knee with her hand flat on the lid.*
+---
+THING lot41: Lot 41, at parlour
+WAITING. *The card for Lot 41 is on the table by the gavel. It says: THE CELLAR, WITH FIXTURES AND FITTINGS. AT THREE.*
+BLOCK. *Lot 41, the cellar, is on the block. Mrs. Nutting has put down her catalogue. Mr. Whistler is speaking more quietly than before.*
+RING. *Lot 41 is sold. Mrs. Nutting has the card in her glove.*
+SOLD GURDA. *Lot 41 is sold. The card has gone out of the window in a hand the size of a door.*
+WITHDRAWN. *The card for Lot 41 has been struck through, and Mr. Whistler has initialled it.*
+PASSED. *The card for Lot 41 lies face down. The room did not bid.*
+---
+THING hatch: the cellar doors, at garden
+CHAINED. *The two doors are chained and padlocked. Below them, faintly, something hums.*
+OPEN. *The cellar doors stand open on a long stone ramp.*

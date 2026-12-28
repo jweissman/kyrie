@@ -1,0 +1,29 @@
+// Lot Forty-One, played by the labels a player sees: one walk to each ending (specs/walks.json).
+Module lotforty_first "Lot Forty-One, the endings" {
+  Spec gurdas "Under New Management: Gurda's salt buys the cellar, Wennie sets the post, Tuck walks out" seed lotforty from gurdas {
+    Expect reached(e_gurdas).
+    Expect tuckFree(party) and propped(party) and state(lot41, sold_gurda).
+  }
+  Spec vacant "Vacant Possession: the post is set and the dealer buys a hole" seed lotforty from vacant {
+    Expect reached(e_vacant).
+    Expect tuckFree(party) and state(lot41, ring).
+  }
+  Spec kept "Not a Fixture: Mr. Whistler kneels at the vent and strikes the lot out" seed lotforty from kept {
+    Expect reached(e_kept).
+    Expect state(lot41, withdrawn) and tuckFree(party).
+  }
+  Spec standing "A House That Stands on Someone: the lot is withdrawn, the beam is not mended" seed lotforty from standing {
+    Expect reached(e_standing).
+    Expect not tuckFree(party).
+  }
+  Spec roof "The Roof Comes Off: nobody acts, and the dealer buys the cellar" seed lotforty from roof {
+    Expect reached(e_roof).
+    Expect state(lot41, ring).
+  }
+  Spec split "Split the ring: the signal Mr. Spick knows, sent back, and the chest for ten gold" seed lotforty from split {
+    Expect ringSplit(party) and holding(party, thorn_chest).
+  }
+  Spec kin "Rue is told what the cat was, and is not surprised" seed lotforty from kin {
+    Expect rueTold(party).
+  }
+}

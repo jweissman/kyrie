@@ -1,0 +1,91 @@
+---
+id: lotforty
+title: Lot Forty-One
+---
+PERSON gurda: Gurda, at garden
+Role "a giantess of the Shoulder Hall". Species shoulder_kin. Level 8. Peaceable. Manner stoic. Pronouns she.
+*A woman sits against the back wall of Larkhall with her knees drawn up. The wall comes to her shoulder-blades. One hand is lifted to the parlour window and laid on the sill, palm up, and the other is flat on the grass beside her. She has been in the cabbages since dawn, and nobody has asked her to move.*
+GURDA. Small one. I will not move. I have asked.
+AGAIN:
+GURDA. I am waiting for the hammer.
+---
+SCENE gurda-talk with gurda
+> [id g_who] [once] Ask Gurda who she is
+GURDA. Gurda. Of the Shoulder Hall, on Thrume. The hold had a hard winter forty-one of your winters ago, and I had a child that would not stop crying, and in the salt markets they said there was a house at Pelle where a woman minded the small, any small, and asked nothing. So I carried him down, and put him on her step, and she said, come back when he is grown.
+*She turns her palm up and looks at it.*
+GURDA. The mountain turned over in its sleep last month. The hold sent hunters down. I sent myself. It is the first time I have been in a country where everything is so close together.
+(learn gurda_known)
+> [id g_bid] [once] Ask Gurda what she meant by 'one'
+GURDA. In the salt markets, you say a number at a thing, and it is yours. I said a number. Everyone smiled. I do not know what is funny. The man with the hammer said it was a bid.
+*She considers this.*
+GURDA. I would like to do it again, correctly.
+> [id g_why] [once] [when knows(actor, gurda_known)] Ask Gurda why she has not taken him out
+GURDA. I can hear him. He is under the floor, and he is holding something up. If I pull him, it falls, and I do not know on whom. A guest does not break the host's roof.
+*She looks at the window, at the people moving about behind it in their good coats.*
+GURDA. The woman is dead. They told me. I thought it would be later. The small are always sooner than I think.
+> [id g_word] [once] [when tuckKnowsMother(actor) and not gurdaPays(actor)] Tell Gurda what Tuck said
+*You tell her that he asked if she was tall. That he said to tell her yes, it was a good house. That he is holding the beam because he was told to, and for no other reason, and that he is sorry about the cabbages.*
+*Gurda does not move for some time. Then she opens the hand on the grass, and there is a lump of red salt in it, the size of a loaf.*
+GURDA. Take this. It is what we pay in, in the hold. I do not know the sums here. They want a number said at the cellar. Say it for me, with this. I will not have him sold into a case.
+(+90 gold) (gurdaPays)
+> [id g_wait] [once] [when gurdaPays(actor)] Ask Gurda to wait for the carpenter
+GURDA. Until the hammer. After the hammer, if he is under another's name, and still holding, I will not wait.
+*She says it as plainly as she said her name.*
+---
+PERSON tuck: Tuck, at cellar
+Role "Mother Peverin's youngest". Species shoulder_kin. Level 5. Peaceable. Manner cheerful. Pronouns he.
+*He is twelve feet tall sitting down. He looks up at you from under the beam with the face of a very large boy who has been told to wait.*
+TUCK. Hello. I can't get up, I'm sorry. Is it the carpenter?
+AGAIN:
+TUCK. Hello again.
+---
+SCENE tuck-talk with tuck
+> [id t_hold] [once] Ask Tuck what he is holding
+TUCK. The summer beam. It went in the night, with a noise like a door. Mother said, Hold that for me, Tuck, till I fetch the carpenter. And she went up for her cloak.
+*He flexes the fingers of his left hand, one at a time, against the boards.*
+TUCK. She did not come back. Dilys told me. I know. But she said till the carpenter, so I thought I would wait for the carpenter.
+(learn word_known) (learn beam_known)
+> [id t_sale] [once] Ask Tuck what he thinks of the sale
+TUCK. I have heard all of it. The boards are thin, directly over my head. Lot 12 was a kettle and it went for six. I think that was too much. Lot 19 was a bath, and it went for nothing, and I would have liked to bid. Mr. Whistler has a lovely voice. He never says what he thinks, you notice, only what it is worth.
+> [id t_letgo] [once] [when knows(actor, word_known)] Ask Tuck whether he could let go
+TUCK. Oh, I could. I am not stuck. If I let go, the parlour comes down on the people.
+*He says it simply, as one would say it was raining.*
+TUCK. But I said I would. It is not hard. It is only long.
+> [id t_thorn] [once] [when knows(actor, thorn_known)] Tell Tuck that Old Thorn's daughter is in the yard
+TUCK. Thorn! He sang while he sawed. He was the only one who ever did. I could hear him through the floor, planing, and I could tell it was walnut. His adze rang flat, like a spoon on a jug.
+*His face does something slow.*
+TUCK. If it was Thorn's girl, with Thorn's adze, I think that would be a carpenter.
+> [id t_mother] [once] [when knows(actor, gurda_known)] Tell Tuck who is sitting in the garden
+*Tuck is silent for as long as it takes to count the beams in the cellar.*
+TUCK. Is she tall?
+*You say that she is as tall as the eaves.*
+TUCK. I thought the cat was a sort of thing I'd made up. I thought, perhaps I am a sort of cat. Does she want to know if it was a good house?
+*You say you think so.*
+TUCK. Tell her yes. Tell her I'm not cross about the winter. And tell her about the cabbages.
+(tuckKnowsMother)
+---
+SITUATION post-set with tuck
+> [id post_set] [once] [when at(wennie, site) and holding(actor, thorn_chest) and not propped(actor)] Let Wennie set the post
+*Wennie opens the chest on the cellar floor and takes out the jack. She does not speak. She works for two hours with a lamp on a brick, shaping a post from an oak baulk she finds behind the coal, and Tuck does not move his hands. She sets the jack, and winds it, and the beam creaks, and settles, and stops. Then she picks up the adze and strikes a chip from the top of the post to seat it. It rings flat, like a spoon on a jug.*
+*'That's Thorn's adze,' says Tuck, quietly, to nobody.*
+(2 hours) (propped)
+> [id post_letgo] [once] [when propped(actor) and not tuckFree(actor)] Ask Tuck to let go
+TUCK. Is she the carpenter?
+*Wennie wipes her hands. She looks at the post, and at the beam, and at the twelve-foot boy sitting under it with his arms up.*
+WENNIE. I'm the carpenter. That'll hold till the house is a ruin. You can put them down.
+*Tuck lowers his hands. It takes him a long time, because he has forgotten how. He stands, bent under the joists, and puts a palm on the post, and presses. The post does not move. He looks at it for a while, and then sits down again and cries, quietly, with his whole face, like a boy who has been brave.*
+TUCK. I held it.
+WENNIE. You did.
+*Dilys is at the top of the steps with her small key. By the time you have climbed to the kitchen, she has the chain off the garden doors.*
+(30 minutes) (tuckFree) (hatch is open) (Assert at(tuck, garden).) (Assert at(wennie, yard).)
+---
+SITUATION vent-acts at garden
+> [id listen_vent] [once] Kneel at the iron vent and listen
+*The vent breathes cold cellar air and a smell of oats. For a long time there is nothing. Then, underneath the wind, a hum: so low it is a thing in the stones of the wall rather than a sound. It stops when someone scrapes a chair in the parlour, as if listening, and starts again.*
+(10 minutes) (learn hum_heard)
+> [id call_vent] [once] [when knows(actor, hum_heard)] Call down the vent
+*You say hello, feeling foolish. The hum stops. 'Oh,' says the vent, slowly and politely, in a voice you feel in the knees. 'Hello. I can't get up, I'm sorry. Is it the carpenter?' You say no. There is a pause like a large person arranging his face. 'That's all right,' says the vent. 'Are you in the sale? Lot nineteen was a bath. I would have liked to bid.' In a quarter of an hour you have the rest: a beam, a promise, a woman who went up for her cloak.*
+(20 minutes) (tuckMet) (learn word_known) (learn beam_known)
+---
+SITUATION garden-free at garden
+[id garden_free] [when tuckFree(party)] *The cellar doors are open, and Tuck is lying on his back in the cabbages with his arms out, looking at the sky. Gurda has not got up. She has put her hand flat on his chest as if to check that it is still there.*
