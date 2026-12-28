@@ -3127,6 +3127,7 @@
     "test/small/carried-kind.test.ts": 1500,
     "data/adventures/lastnote/specs": 23000,
     "test/small/told-at-home.test.ts": 2608,
-    "test/small/spent-try.test.ts": 4142
+    "test/small/spent-try.test.ts": 4142,
+    "test/small/village.test.ts": 6290
   }
 }

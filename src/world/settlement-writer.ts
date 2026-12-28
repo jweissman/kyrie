@@ -17,6 +17,7 @@ import { RegionNews } from './region-news';
 import { TownMatters } from './town-matters';
 import { TownMerchant } from './town-merchant';
 import { ReferenceSettlement } from './reference-settlement';
+import { Village } from './village';
 import type { Region, Settlement } from './region-writer';
 import forms from '../../data/catalog/forms.json';
 import { KyrTemplates } from './kyr-template';
@@ -172,7 +173,9 @@ export class SettlementWriter {
         this.of(s, 'innkeeper', region), ...work, ['Peaceable'], ...this.pronoun(s, 'innkeeper', f),
         ['Sells', 'rations', stock.price, none ? Math.min(2, stock.stock) : stock.stock],
         ['Sells', 'torch', 1, none ? 1 : 3], ['Sells', 'candle', 1, none ? 2 : 4],
-        ...s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart) : []] });
+        ...s.size === 'hamlet' ? Outfitters.hamlet.map(([what, fee, n]) => ['Sells', what, fee, n] as PersonPart) : [],
+        // And in the town near the village a life begins in, the wonders that come up out of the old places.
+        ...Village.town(region) === s ? ReferenceSettlement.sells(ReferenceSettlement.chest) : []] });
   }
   // A townsperson made as a value, by the settlement writer (OR-8067).
   private static readonly made = { generator: 'settlement-writer', construct: 'Person' };
@@ -211,10 +214,11 @@ export class SettlementWriter {
   // (each fact its value, on its one line: ModuleSource.sharing, OR-8067). As Kyr, the one line of the writer's it was;
   // as values, the person's line and the facts', counted with the newline between them (pad), so that a country's
   // files part where they did.
-  static purse(person: string[], p: { who: string; coin: number; deals: readonly Change[]; generator: string }):
+  static purse(person: string[], p: { who: string; coin: number; deals: readonly Change[]; generator: string;
+    treasure?: false }):
     string[] {
     const provenance = { generator: p.generator, construct: 'Initially' };
-    const facts = ModuleSource.sharing([ModuleSource.change('assert', 'buysValuables', p.who),
+    const facts = ModuleSource.sharing([...p.treasure === false ? [] : [ModuleSource.change('assert', 'buysValuables', p.who)],
       ModuleSource.set('purse', [p.who], p.coin), ModuleSource.set('quantity', [p.who, 'gold'], p.coin), ...p.deals]
       .map(initial => ({ initial, provenance })), true);
     return ModuleSource.asText ? [...person.slice(0, -1), `${person.at(-1)!}\n${facts}`] : [...person, facts];
