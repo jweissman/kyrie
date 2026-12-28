@@ -20,6 +20,6 @@ describe('an aim', () => {
   });
   // Only ever lowered: an adventure's new aim names its end.
   it('of an adventure does so, but for those counted', () => {
-    expect(EndsTold.under('data/adventures').length).toBeLessThanOrEqual(115);
+    expect(EndsTold.under('data/adventures').length).toBeLessThanOrEqual(17);
   });
 });

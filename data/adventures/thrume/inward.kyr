@@ -95,6 +95,6 @@ Module thrume "Thrume" {
   Item master_hammer "the Smith-Master's little hammer" is smith_token at master_cell.
   Observe gate_teaches at delving_gate when true "WHAT WAKES, KILLS. WHAT KILLS, WAKES." teaches doctrine_known.
   Discovery court_feeds "Something is eating Thrume's dreams from the edges.".
-  Objective stop_cutting when cutting(brannoc) and knows(party, salt_is_blood) "Every day Brannoc cuts, Thrume stirs. The Margravine's seal would stop him, or the mountain itself.".
+  Objective stop_cutting when knows(party, salt_is_blood) until not cutting(brannoc) "Every day Brannoc cuts, Thrume stirs. The Margravine's seal would stop him, or the mountain itself.".
   Objective go_down when knows(party, hush_named) and not freed(col) "The sleepers from the Red Lantern were taken down to Hush.".
 }
