@@ -13,7 +13,8 @@ export interface After { talk: string; told: string; by?: Record<string, { talk?
 export interface Country {
   id: string; bundle: string; entry: string; marker: string; name: string; terrain: string; side: Side;
   beside: string[]; among?: string;
-  // What the folk of the first region say of it ({keeper}: whoever keeps travellers where it is asked), what it is
+  // What the folk of the first region say of it ({keeper}: whoever keeps travellers where it is asked, by whatever else
+  // they live by; {bar}: what stands in front of them, a bar at an inn and a healer's dresser at home), what it is
   // asked about, what the company knows of it once told, and the notice nailed up in every town, for news that is
   // posted.
   rumour?: string; heard?: string; topic?: string; notice?: { name: string; text: string; talk: string };
