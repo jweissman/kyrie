@@ -91,7 +91,7 @@
     Result "You burn damp straw until the whole place stinks of it.".
   }
   Observe {w}_smoke_kept at {lair} when {w}_smoked() "It stinks of old smoke here. Nothing has slept in it since.".
-  Objective {w}_smelt when {w}_asked() and {w}_smoked() until {w}_paid() toward {hearer} by {hearerat} "Tell {{hearer}} {{lair}} is smoked out.".
+  Objective {w}_smelt after {w}_word when {w}_asked() and {w}_smoked() until {w}_paid() toward {hearer} by {hearerat} "Tell {{hearer}} {{lair}} is smoked out.".
   Topic {w}_told_smoked with {hearer} "Tell {{hearer}} {{lair}} is smoked out" when {w}_asked() and {w}_smoked() and not {w}_paid() once {
     Says "'We smelt it from here.' {{hearer}} counts out 10 coin.".
     On discuss { Assert {w}_paid(). Increase quantity(actor, gold) by 10. }

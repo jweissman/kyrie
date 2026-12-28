@@ -50,10 +50,15 @@ export class AimSuccession {
   // heard, the wand asked for, beside the telling of it, which arose with the same answer (Bounds). Held already or
   // not: his takings fetched for a herbalist out of a toll-house, a warrior had his rats there still to smoke out, and
   // was led by nothing for forty pages, the page's one row to a place two days off (OR-13140). One held already gives
-  // way to an aim the player set aside, which is gone back to.
-  private static nextStep(this: void, _: CampaignView, gone: AimGone): Objective | undefined {
-    const { aim, arisen, held, aside } = gone;
-    return (aside ? arisen : held).find(o => o.after === aim);
+  // way to an aim the player set aside, which is gone back to. A step that is not held is passed over for the one after
+  // it: nobody asked the company to smoke a ruin out, and its treasure is still to be fetched for whoever offered.
+  private static nextStep(this: void, campaign: CampaignView, gone: AimGone): Objective | undefined {
+    const { aim, arisen, held, aside } = gone, steps = (campaign.module.objectives ?? []).filter(o => o.after);
+    for (let from = [aim]; from.length; from = steps.filter(o => from.includes(o.after!)).map(o => o.id)) {
+      const next = (aside ? arisen : held).find(o => o.after && from.includes(o.after));
+      if (next) { return next; }
+    }
+    return undefined;
   }
   // Led by the town's word to an adventure and come to its way in, the adventure's own first aim (OR-8125): the
   // journey was toward it, and an aim set aside before had been gone back to at its door. Or, where it has none that
