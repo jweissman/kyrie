@@ -33,9 +33,19 @@ describe('an errand to somebody in the country round', () => {
     await t.play('Talk to Magot');
     expect(t.screen.aims?.some(a => a.id === 't__magot_go') ?? false).toBe(false);
   }, 20_000);
-  it('is so in every story of the country\'s', () => {
-    const aims = [...chains.matchAll(/^ {2}Objective \{e\}_go when (.*?) toward /gm)].map(m => m[1]);
-    expect(aims.length).toBeGreaterThan(7);
-    expect(new Set(aims)).toEqual(new Set(['knows(party, {e}_told) and not acquainted({e}, party)']));
+  // Met by a good day, it had said so with nothing yet spoken of (OR-12972): by their telling of it, then, in every
+  // story whose trouble is theirs to tell; the heifer's is the girl's, at the pinder's gate.
+  it('is met by their telling of it, where it is theirs to tell', async () => {
+    const told = /^ {2}Stage \{e\}_\w+ ".*?" of ([\w-]+) at [\s\S]*?^ {2}Objective \{e\}_go when (.*?) toward /gm;
+    const stories = [...chains.matchAll(told)];
+    expect(stories.length).toBeGreaterThan(7);
+    for (const [, situation, when] of stories) {
+      const files = [...new Bun.Glob('situation.{kyr,scene}').scanSync(`data/situations/${situation}`)];
+      const text = await Bun.file(`data/situations/${situation}/${files[0]}`).text();
+      const theirs = /Topic \w+ with keeper [^\n]*\n[^\n]*\n\s*On discuss \{ Assert knows\(actor/.test(text)
+        || /^> .*Ask \{keeper\} /m.test(text);
+      expect(`${situation}: ${when}`).toBe(`${situation}: knows(party, {e}_told) and not ${
+        theirs ? 'heardFrom(party, {e})' : 'acquainted({e}, party)'}`);
+    }
   });
 });
