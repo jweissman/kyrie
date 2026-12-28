@@ -111,7 +111,7 @@ export class TallyTown {
     return Tiny.start(this.kyr(key, coin, extra, second), { horizon: second ? [...this.horizon, 'people'] : this.horizon,
       seed: 'tally', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }
-  // Told by the keeper, as it was met, who is not up; and below already, so that the Company's hand has come in (DR-510).
+  // Told by the keeper, as it was met, who is not up; and been below, so that the Company's hand is in (DR-510).
   static readonly unup = ['Initially Assert established(oak_unup).', 'Initially Assert knows(party, oak_unup).',
     'Initially Set oak_deepest(party) to 1.'];
   // The town with its second expedition (TownReturn): hailed already, where asked, as a first return leaves it.
