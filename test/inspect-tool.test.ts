@@ -62,6 +62,6 @@ describe('kyrie play --world', () => {
   it('plays a generated world by where to go and the labels a player sees', async () => {
     const out = await Tool.run(PlayTool, '--world', 'wren', '--as', 'elf/ranger/Aud', '>z3_deep', 'the turf hut: Examine');
     expect(out.at(-2)).toContain('Stuck in the turf over the doorway is a pine-knot torch');
-    expect(out.at(-1)).toBe('-- watch 67, at region__z3_deep');
+    expect(out.at(-1)).toBe('-- watch 67, at region__z3_deep, 7:10 p.m.');
   }, 120000);
 });

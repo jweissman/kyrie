@@ -201,3 +201,12 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     expect(page).not.toContain('A notice is nailed');
   });
 });
+// Every other description is written between stars. A thing's was taken for a direction there, and dropped, so that
+// two lots of a sale were seen as nothing at all (Lot Forty-One's friction, OR-13248).
+describe('a thing of a script', () => {
+  it('takes what it is seen as between stars, as it does without them', () => {
+    const seen = (words: string) => /State lit \\"(.*?)\\"/.exec(SceneLowering.lower([{ file: 'trap.scene',
+      text: [...head, 'THING lamp: the lamp, at cell', `LIT. ${words}`].join('\n') }], phrases).modules[0]!.kyr)?.[1];
+    expect([seen('*The lamp is lit.*'), seen('The lamp is lit.')]).toEqual(['The lamp is lit.', 'The lamp is lit.']);
+  });
+});
