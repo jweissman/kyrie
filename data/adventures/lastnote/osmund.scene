@@ -51,6 +51,7 @@ OSMUND. He told her it had been going to fall since his grandfather's time. I'll
 OSMUND (a short, dry noise that was once a laugh). I've waited forty-one years for that dog's mistress to be out of the Run. I'll not run her dog.
 *He looks at the whistle on his lace.*
 OSMUND. But I'd stand on the wall, if the dog went. I'd like to see it done right.
+(learn osmund_wall)
 > [id osmund_run] [once] [when slid(party) and wickReleased(party) and at(osmund, taproom)] Ask Osmund what he made of the Run
 *He turns the cup a quarter turn on the table.*
 OSMUND. Well run.
@@ -61,3 +62,10 @@ OSMUND. No. The Stone sang last night. I was at my east wall.
 *His thumb moves on the cup.*
 OSMUND. He'll have heard it. I'd the first two parts in my mouth, and I did what I did the last time. I listened.
 (spokenOf)
+> [id seat_reflection] [once] [when slid(party) and at(osmund, taproom)] Ask Osmund about the letter from Dun Rì
+OSMUND. They want a man up there for the seating. Not for whoever gets the chair. For the others.
+*He turns the cup a quarter turn on the table.*
+OSMUND. The Ash wrote first. The Ash wants to know how it's borne. I wrote back that you stand at the wall, and you say well run.
+*His thumb moves on the cup.*
+OSMUND. It was forty-one years before I'd the breath for it. So I'm going. Somebody ought to get it quicker.
+(learn seat_witness)

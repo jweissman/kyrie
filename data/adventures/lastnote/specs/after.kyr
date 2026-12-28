@@ -1,0 +1,20 @@
+// What Harrowgill keeps, in a world that goes on past the Scar's coming down.
+Module lastnote_after "The Last Note, the days after" {
+  Spec well_run "Osmund Thirsk says at last to somebody what Maud Ellerby never said" seed lastnote in "after.campaign.json" {
+    Play arrive, osmund, tamsen, humming, tamsenComes, tamsenWhistles, waitEnd, ">taproom", "Wait an hour?".
+    Play "Ask Osmund what he made of the Run".
+    Expect told "Well run".
+  }
+
+  Spec witness "Osmund Thirsk is asked to Dun Rì, for whoever is not seated" seed lastnote in "after.campaign.json" {
+    Play arrive, waitEnd, ">taproom", "Ask Osmund about the letter from Dun Rì".
+    Expect knows(party, seat_witness).
+  }
+
+  Spec purse "The drove-master's purse goes to whoever got the dog down" seed lastnote in "after.campaign.json" {
+    Play arrive, osmund, tamsen, humming, tamsenComes, tamsenWhistles, waitEnd, ">highfold".
+    Mark quantity(party, gold).
+    Play "Ask the Reeve what becomes of the drove-master's purse".
+    Expect measure quantity(party, gold) = 30 more.
+  }
+}
