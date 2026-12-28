@@ -708,8 +708,10 @@ expect(t.journey.offers('Put your shoulder to the wheel')).toBe(true);
 package (a `Thing` needs `probing`). Omit it to load every shared rule (slower).
 
 **Lint and compile.** `bin/kyrie compile <module.kyr>` prints the lowered module or the error at its line.
-`bin/kyrie lint <campaign.json>` loads and lints a campaign in seconds; `--world <seed>` lints a whole generated
-world (about 90 s). `bin/kyrie scene lint <file|dir>` lints scripts.
+`bin/kyrie lint <campaign.json>` loads and lints a campaign in some four seconds, and `bin/kyrie lint <file.kyrt>` one
+template by its grammar in one or two, which is enough for a line added to it; `--world <seed>` lints a whole generated
+world (about 20 s). `bin/kyrie scene lint <dir>` lints a module's scripts, all of them at once: one named alone takes
+what its neighbours declare for unknown (OR-12944).
 
 **Play by the labels a player sees.**
 
