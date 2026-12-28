@@ -81,7 +81,7 @@ describe('the coast\'s first town, over a pool of seeds', () => {
         has(`Passage ${t}_wood_path .* between ${t}_green and ${t}_wood_edge`),
         has(`Place ${t}_wood_stones "the fallen stones on the headland" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
-        has(`Objective ${t}_wood_go when .* toward ${t}_wood_stones`), has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
+        has(`Objective ${t}_wood_go when .* toward ${t}_wood_stones`), has(`Objective ${t}_wood_below after ${t}_wood_go when .* toward ${t}_ud `),
         has(`Initially Assert leadsTo\\(${t}_wood_stones_known, ${t}_wood_stones\\)`)])
         .toEqual([seed, true, true, true, true, true, true, true, true]);
     }
@@ -124,7 +124,7 @@ describe('the marsh\'s first town, over a pool of seeds', () => {
         has(`Place ${t}_wood "the fen beyond .*" is site within ${t}\\.`),
         has(`Place ${t}_wood_stones "the fallen stones on the island" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
-        has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
+        has(`Objective ${t}_wood_below after ${t}_wood_go when .* toward ${t}_ud `),
         has(`Initially Assert leadsTo\\(${t}_wood_stones_known, ${t}_wood_stones\\)`)])
         .toEqual([seed, true, true, true, true, true, true]);
     }
@@ -169,7 +169,7 @@ describe('the mountain\'s first town, over a pool of seeds', () => {
         has(`Place ${t}_wood "the fell above .*" is site within ${t}\\.`),
         has(`Place ${t}_wood_stones "the fallen stones on the shoulder of the fell" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
-        has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
+        has(`Objective ${t}_wood_below after ${t}_wood_go when .* toward ${t}_ud `),
         has(`Initially Assert leadsTo\\(${t}_wood_stones_known, ${t}_wood_stones\\)`)])
         .toEqual([seed, true, true, true, true, true, true]);
     }
