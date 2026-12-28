@@ -69,7 +69,7 @@ export interface Act {
   // What doing it takes from the purse, whatever its words say (ChoiceWording.costs): a talk opened never says such a
   // word as it opens (OR-9890).
   costs?: number;
-  // The minutes a try that may fail spends, an hour or more (ChoiceWording.spends).
+  // The minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
@@ -117,7 +117,7 @@ export interface Act {
   // it brings on (failed: words to a band that talks, OR-2091). band: whose it is. heard: one the company should win,
   // heard where a way goes: the way's mark is what is heard there (Marks), and the aim still leads by it (OR-12811).
   reckoned?: { danger: Danger; text: string; mortal?: boolean; failed?: true; bout?: true; cause?: string;
-    band?: string; heard?: true; odds?: readonly [number, number]; apt?: true };
+    band?: string; heard?: true; odds?: readonly [number, number]; apt?: true; never?: boolean };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
 // how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels, and which it is, counted
@@ -492,6 +492,10 @@ export interface RegionChart {
 export interface CombatScreen {
   time?: { beat: number; full: number; move: string; mark?: string; threat?: string; running?: true };
   company?: { direct: boolean; order: import('../model').CompanyOrder };
+  // A fight that plays itself, nobody's hand in it (a trial of the books', DR-507): the rows it is watched by, how long
+  // each blow of it is shown (ms), and which showing of it this is, counted from the first, so that one begun again is
+  // drawn from its start. skipped: shown to here at once, none of the blows before it played.
+  watched?: { rows: Choice[]; beat: number; showing: number; skipped?: true };
   turn: number; actor: string; actorName: string; ours: boolean; outcome: string | null;
   // The one who plays, by the fighter they are; and whose turn it is, in words ("Your turn", "The rat acts"), none
   // once it is over.

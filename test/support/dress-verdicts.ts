@@ -26,6 +26,7 @@ export class DressVerdicts {
       ['turn', 'actor', 'actorName', 'ours', 'outcome', 'you', 'round', 'abilities', 'unavailable', 'danger', 'log'],
     'engine: a fight\'s clock is seen on each fighter and never named (DR-482), and the order followed is said on its row':
       ['time', 'company'],
+    'engine: a fight that plays itself says so by its rows, the hand\'s (TrialBook.watched)': ['watched'],
     'painted only: which of its two layouts to draw; the Spectrum has the one the hint was named for': ['stage', 'layout'],
   });
   static readonly combatant = new ToldFields<CombatantRow>().all({

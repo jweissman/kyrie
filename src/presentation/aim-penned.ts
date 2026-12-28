@@ -47,8 +47,8 @@ export class AimPenned {
     return !bed && !past
       && !KnownWays.way(campaign, here, id => SiteOutsides.siteOf(byId, id) !== site, { barred: true });
   }
-  // What was said, less what the company would want first.
-  private static beyond(campaign: Campaign, said: string): string {
+  // What was said, less what the company would want first (as it was, where it wants nothing first).
+  static beyond(campaign: Campaign, said: string): string {
     const first = AimGrown.first(CompanyLodging.earned(campaign));
     return said.endsWith(first) ? `${said.slice(0, -first.length).replace(/[:;]\s*$/, '')}.` : said;
   }

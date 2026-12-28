@@ -1,4 +1,5 @@
 import type { CampaignView } from '../campaign-view';
+import { VoiceContext } from '../narrative/voice-context';
 import { PersonWords } from '../ports/person-words';
 import { Roles } from '../ports/roles';
 import { CampaignReading } from './campaign-reading';
@@ -32,6 +33,6 @@ export class BondsShown {
   // The one word someone is said by, from what the world holds of them now.
   static word(campaign: CampaignView, id: string): string {
     const grades = Knowing.grades(campaign, id), coin = Knowing.coin(campaign, id);
-    return PersonWords.said(grades, coin);
+    return PersonWords.said(grades, coin, VoiceContext.manner(campaign, id));
   }
 }

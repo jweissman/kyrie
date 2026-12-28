@@ -36,6 +36,7 @@ export class VoiceContext {
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
       ...this.free(campaign, actor), ...this.idle(campaign, actor, shelter) ? { idle: 'yes' } : {},
       ...['greet', 'address'].includes(h.kind) && kind === 'person' ? this.seen(campaign, actor, company) : {},
+      ...h.kind === 'join' && this.kinHere(campaign, actor, company) ? { leaves: 'kin' } : {},
       shelter,
       moment: kept ? 'again' : this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
       // The skill a feat was done by (see Telling.feat).
@@ -125,6 +126,17 @@ export class VoiceContext {
   // drift with a beast between him and the day had joined with "It's not as if anything is keeping me here").
   private static plight(campaign: CampaignView, h: Happening, shelter: string): { plight?: string } {
     return h.kind === 'join' && (shelter === 'underground' || this.mood(campaign, h.actor ?? '').mood) ? { plight: 'yes' } : {};
+  }
+  // Whether somebody of their own family stands where they do, and is left there as they come along (OR-13183: "It's
+  // not as if anything is keeping me here", said the woodcutter, her wounded brother in bed in the same house): never
+  // the company they come along with, nor anyone already in it.
+  private static kinHere(campaign: CampaignView, actor: string, company: string): boolean {
+    return campaign.module.initial.some(c => c.kind === 'assert' && c.call.name === 'kin' && c.call.args.includes(actor)
+      && c.call.args.every(id => id === actor || this.staysBy(campaign, id, { actor, company })));
+  }
+  private static staysBy(campaign: CampaignView, id: string, { actor, company }: Record<'actor' | 'company', string>) {
+    return id !== company && this.given(campaign, 'at', id) === this.given(campaign, 'at', actor)
+      && !this.holds(campaign, 'travelsWith', id, company);
   }
   private static home(campaign: CampaignView, company: string): string | undefined {
     return campaign.world.module.relations.some(r => r.name === 'homeOf')

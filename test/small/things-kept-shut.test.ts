@@ -32,6 +32,11 @@ describe('what a town\'s keepers keep shut', () => {
     }
     expect(drawn.size).toBeGreaterThan(4);
   });
+  const manner = (text: string, id: string) => new RegExp(`manner\\(${id}, manner_(\\w+)\\)`).exec(text)![1]!;
+  it('is by keepers of three manners in each town, and not the same three in every country', () => {
+    for (const { s, text } of towns) { expect(new Set(RegionShut.keepers.map(k => manner(text, `${s.id}_${k}`))).size).toBe(3); }
+    expect(new Set(towns.map(({ s, text }) => manner(text, `${s.id}_innkeeper`))).size).toBeGreaterThanOrEqual(4);
+  });
   // A taproom with its fiddle and its cards: a row more had made its menu a page longer (test/one-menu-census). The
   // reference game's has neither.
   it('is in the shop and not the inn of a town the company begins in: three things still, and none alike', () => {
@@ -45,8 +50,8 @@ describe('what a town\'s keepers keep shut', () => {
       expect(written(RegionShut.inn(region, s, s)).includes(`${s.id}_shut_innkeeper`)).toBe(ReferenceSettlement.is(region, s));
     }
   });
-  it('is answered by its keeper when it is broken open before them, and what is in it is theirs still', async () => {
-    const { region, s, text } = towns[0]!;
+  it('is answered by a proud keeper when it is broken open before them, and what is in it is theirs still', async () => {
+    const { region, s, text } = towns.find(t => manner(t.text, `${t.s.id}_innkeeper`) === 'proud')!;
     const rooms = [...new Set(RegionShut.keepers.map(k => SettlementWriter.standing(region, s, k)))];
     const person = (k: typeof RegionShut.keepers[number]) => `Person ${s.id}_${k} "Finnan" at
       ${SettlementWriter.standing(region, s, k)} { Role "a neighbour". Ancestry human. Peaceable. Pronouns he. }`;
@@ -61,7 +66,7 @@ describe('what a town\'s keepers keep shut', () => {
     expect([row(`take_out(party,${had}`), row(`listen(party,${thing}`)]).toEqual([undefined, undefined]);
     expect(t.glance.acts.map(a => a.subject)).not.toContain(thing);
     await t.perform(row(`change_thing(party,${thing}_break`)!);
-    expect(told()).toMatch(/Finnan comes to look at the .*‘Three coin,’ and not a word more\./);
+    expect(told()).toMatch(/Finnan comes to look at the .*‘Under my nose! Nothing for you until it is paid for\.’/);
     expect(t.world.test(ModuleWriter.call('refusesService', keeper, 'party'))).toBe(true);
     await t.perform(row(`take_out(party,${had}`)!);
     expect(told()).toContain('‘That is mine.’');

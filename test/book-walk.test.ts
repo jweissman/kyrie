@@ -6,6 +6,7 @@ import { HandbookPublisher } from '../src/handbook/publish';
 import { EncyclopediaData } from '../src/handbook/encyclopedia-data';
 import { BookPages, type BookSources } from '../src/creation/book-pages';
 import type { BookEntry, BookSection } from '../src/presentation/books';
+import { TrialBook } from '../src/ui/trial-book';
 import { Creation } from '../web/engine/creation';
 
 // A navigational read of the books in the frame (OR-8552; the owner, 13 December: "it just feels very broken
@@ -35,14 +36,13 @@ const walked = (() => {
 describe('a navigational read of the books', () => {
   it('opens the same trial from a reference, a calling and a people in the frame', () => {
     const site = { ...from, book: new EncyclopediaData(book).data(true) };
-    for (const [at, chapter, entry] of [
-      ['entry:species-owlbear', 'creatures', 'species-owlbear'],
-      ['calling:thief', 'callings', 'class-thief'],
-      ['peoples:elf', 'peoples', 'ancestry-elf'],
+    for (const [at, entry, level] of [
+      ['entry:species-owlbear', 'species:owlbear', 4],
+      ['calling:thief', 'class:thief', 5],
+      ['peoples:elf', 'ancestry:elf', 5],
     ] as const) {
       const row = BookPages.page(at, site, now, true).rows.find(r => r.id === 'trial');
-      expect(row?.act).toEqual({ kind: 'read',
-        href: 'encyclopedia/' + chapter + '.html?entry=' + entry + '&trial=1' });
+      expect(row?.act).toEqual({ kind: 'read', href: TrialBook.address(entry, level) });
       expect(page(at).rows.some(r => r.id === 'trial')).toBeFalse();
     }
   });

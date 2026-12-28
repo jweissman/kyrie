@@ -62,7 +62,7 @@ Module silent_bell "A silent bell" {
     Result "You build it high and dry. It will burn till morning, if somebody feeds it.".
   }
 
-  Objective a_voice when knows(party, fault) and not rung(bell) and not nightfall() "Give {bell} a voice again before dark: {keeper} knows how.".
+  Objective a_voice when knows(party, fault) and not nightfall() until rung(bell) "Give {bell} a voice again before dark: {keeper} knows how.".
   Milestone m_rung "gave a silent town its bell again" worth 200 when rung(bell).
 
   // ── Dark ───────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -1,15 +1,13 @@
-import { EntityIndex, type Objective } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
-import { AimsConcluded } from '../campaign/aims-concluded';
 import type { SetAside, Waited } from '../campaign/campaign-types';
+import { AimsConcluded } from '../campaign/aims-concluded';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAgain } from '../presentation/aim-again';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
-import { CompanyRecall } from '../presentation/company-recall';
-import { ContestedOpening, Processes } from '../process';
-import { RegionIds } from '../region-ids';
+import { ContestedOpening } from '../process';
+import { AimSuccession } from './aim-succession';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
 // command into its next part or a job taken up, and gone back to once the command that set it aside has ended. Moved
@@ -65,70 +63,26 @@ export class Pursuit {
       ? arisen.find(o => Undertakings.background(o)) : undefined;
     if (own) { current.following = { id: own.id, chosen: true }; return; }
     if (followed && gone.includes(followed)) {
-      // Or the one aim of the same story that arose with its going: the feverwort given, keeping the cups (the owner, 9
-      // November: the errand's next part had been one aim among the town's, and the page had led off to the rats).
-      // Or, among several that arose, the one that is the same job's next part, by its id alone (the rats' cellar
-      // cleared, the nest down their run, beside the old ways onward: the owner's play of 11 November had fallen back
-      // from the rats, chosen, to the errand, and no way was gold).
-      const part = arisen.filter(o => Undertakings.part(o.id, followed));
-      // Or, where the same command gave rise to aims of other stories as well, the company's own errand of its story
-      // alone: the brothers' letter given, the errand's next part had arisen with the woods' own aim to go down, and
-      // nothing was followed on, so that no way out of the shrine was gold (OR-2036, the Atlas census).
-      const story = Undertakings.story(followed);
-      const same = arisen.filter(o => Undertakings.errand(campaign, o) && Undertakings.story(o.id) === story);
-      const lone = arisen.length === 1 && (Undertakings.errand(campaign, arisen[0]!)
-        || Undertakings.story(arisen[0]!.id) === story) ? arisen[0] : same.length === 1 ? same[0] : undefined;
-      // Or, led by the town's word to an adventure and come to its way in, the adventure's own first aim (OR-8125): the
-      // journey was toward it, and an aim set aside before had been gone back to at its door.
-      // Or the one aim that what it taught opened (OR-10865: the sister's pin found, and what she went down for told by
-      // it, the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses).
-      // Or, where it has none that leads, the road in's, to the first of its people (FirstFolk, OR-11209); and from
-      // them, the adventure's own that waited meanwhile.
-      const on = RegionIds.onward(followed), led = RegionIds.leadTo(followed) ?? on;
-      const come = led && (arisen.find(o => RegionIds.onward(o.id) === led)
-        ?? (on ? held : arisen).find(o => Undertakings.story(o.id) === led));
-      // Not in the town whose word to an adventure is held: which of the two is the player's to choose, and the page
-      // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
-      // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).
+      // What it goes on into, by the first way there is (AimSuccession).
       const aside = this.aside(kept ?? {}, a => now.has(a));
-      const next = this.ledOn(campaign, followed, held) ?? (part.length === 1 ? part[0] : (come || lone)
-        ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
-        ?? (aside.aside ? undefined : this.meanwhile(campaign, story, held));
+      const onto = this.onto(campaign, followed);
+      const ended = { aim: followed, arisen, held, aside: !!aside.aside, ...onto ? { onto } : {} };
+      const on = AimSuccession.of(campaign, ended);
+      AimSuccession.witness?.(campaign, ended, on);
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
       // Gone back to once the command has ended, where it has a step then (see resume).
       // (Never at an adventure's door: come to where the town's word led, what was set aside is not gone back to.)
-      if (!next) { delete current.following; if (aside.aside && !led) { current.resume = aside; } return; }
-      const passed = !!asked && Undertakings.part(next.id, asked);
-      current.following = { id: next.id, chosen: true,
+      if (!on) {
+        delete current.following;
+        if (aside.aside && !AimSuccession.door(followed)) { current.resume = aside; }
+        return;
+      }
+      const passed = !!asked && Undertakings.taken(campaign, asked, [on.next]).has(on.next.id);
+      current.following = { id: on.next.id, chosen: true,
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }
-  }
-  // The aim the one followed was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
-  // one that came with a country drawn since that record was made (the road to the College over the march, and then
-  // the way to its hall: OR-12577).
-  private static ledOn(campaign: Campaign, followed: string, held: readonly Objective[]): Objective | undefined {
-    const by = (campaign.history.at(-1)?.consequences ?? [])
-      .flatMap(c => c.kind === 'aim' && c.aim === followed && c.ended === 'led-on' ? [c.by] : [])[0];
-    const on = by ?? AimsConcluded.onward(campaign, followed);
-    return on === undefined ? undefined : held.find(o => o.id === on);
-  }
-  // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
-  // OR-11254): the one other aim of it still held, meanwhile. The sea-gate wound shut and the reeve to be told over the
-  // edge, the company goes on after whoever sawed the pawl's pin; nothing had been followed, with the story half done.
-  private static meanwhile(campaign: Campaign, story: string, held: readonly Objective[]): Objective | undefined {
-    const [other, ...more] = this.of(story, held);
-    return other && !more.length && this.of(story, Processes.past(campaign)).length ? other : undefined;
-  }
-  private static of(story: string, aims: readonly Objective[]): Objective[] {
-    return aims.filter(o => Undertakings.story(o.id) === story);
-  }
-  // Whether the town's word to an adventure is held (held: the aims held, by id), and the company in a town, where
-  // whoever knows more of it is to be asked.
-  private static told(campaign: Campaign, held: ReadonlySet<string>): boolean {
-    const here = Knowing.here(campaign), { byId } = EntityIndex.of(campaign.module.entities);
-    return !!here && !!CompanyRecall.town(byId, here) && [...held].some(id => !!RegionIds.leadTo(id));
   }
   // Back to the aim last set aside, once the command that ended the one chosen over it has ended, where that aim has a
   // step now; one beyond the company where it stands is passed over (the first quarter hour's gold walks: the Hall's
@@ -152,5 +106,13 @@ export class Pursuit {
     const here = Knowing.here(campaign), as = Undertakings.as(campaign, id);
     return !here || (!AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }))
       && !AimAgain.waits(campaign, id, waited));
+  }
+  // The aim one that ended was led on to, held for the same end, as the act's own record has it (AimsConcluded); or
+  // one that came with a country drawn since that record was made (the road to the College over the march, and then
+  // the way to its hall: OR-12577).
+  private static onto(campaign: Campaign, aim: string): string | undefined {
+    const by = (campaign.history.at(-1)?.consequences ?? [])
+      .flatMap(c => c.kind === 'aim' && c.aim === aim && c.ended === 'led-on' ? [c.by] : [])[0];
+    return by ?? AimsConcluded.onward(campaign, aim);
   }
 }

@@ -15,7 +15,7 @@ Module lentlamp "The lamp the water took" {
     On discuss { Assert knows(actor, lamp_lent). }
   }
   // Told of it, there is the water to go to, and that done, somebody to go back to.
-  Objective find_lamp when knows(party, lamp_lent) and not lampFound(keeper) and not lampLeft(keeper) toward water "Look for the lamp in the water.".
+  Objective find_lamp when knows(party, lamp_lent) and not lampLeft(keeper) until lampFound(keeper) toward water "Look for the lamp in the water.".
   Objective bring_lamp when lampFound(keeper) and not lampHung(keeper) toward home "Take the lamp back to {keeper}.".
   Action dive "Dive for the lamp off the stones" at water {
     Requires knows(actor, lamp_lent) and not lampFound(keeper).

@@ -37,15 +37,6 @@ export class SiteBuild {
   // What every script for the browser is built with.
   static readonly browser = [{ name: 'single-ohm', setup: SiteBuild.singleOhm },
     { name: 'web-crypto', setup: SiteBuild.webCrypto }];
-  static async bundle(entry: string, out: string, naming: string, minify = true) {
-    await AssetCatalog.write(this.root);
-    const result = await Bun.build({
-      entrypoints: [join(this.root, entry)], target: 'browser', format: 'iife', outdir: out,
-      naming, minify, sourcemap: minify ? 'linked' : 'none', plugins: SiteBuild.browser,
-    });
-    if (!result.success) { throw new AggregateError(result.logs, `Browser build failed for ${entry}`); }
-    return result.outputs.reduce((sum, o) => sum + o.size, 0);
-  }
   // The engine runs in a worker, from a script of its own beside the page's (see EngineClient and worker()).
   // A build for browser tests also carries the test fixtures, so a test can play one, and an author's preview carries
   // the campaign's own directory; the bundle on disk carries data/ alone.
@@ -131,9 +122,7 @@ export class SiteBuild {
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
     await HandbookPublisher.html(handbooks, join(out, 'handbook'));
-    const books = join(out, 'encyclopedia');
-    await HandbookPublisher.encyclopedia(handbooks, books, true);
-    await this.bundle('web/engine/book-bouts.ts', books, 'book-bouts.js');
+    await HandbookPublisher.encyclopedia(handbooks, join(out, 'encyclopedia'), true);
     return size;
   }
   // /health (health.html, web/reader/health-main.ts): the engine's own short walk and its census, beside the page,
@@ -206,7 +195,7 @@ export class SiteBuild {
     + 'try{seen=sessionStorage.getItem("kyrie.ident")==="1";}catch(e){}'
     + `var play=(${OpeningPages.stabbed.toString()})({starting:true,seen:seen,asked:a,`
     + 'still:matchMedia("(prefers-reduced-motion: reduce)").matches,automation:!!navigator.webdriver});'
-    + 'if(!play||/[?&](name|studio)=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
+    + 'if(!play||/[?&](name|studio|trial)=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
     + 'if(/[?&]campaign=/.test(q)){document.documentElement.className+=" own-world";}'
     + `try{var w=new Worker("${EngineClient.script}");w.onerror=function(){w.${EngineClient.failed}=true;};`
     + `window.${EngineClient.begun}=w;}catch(e){}})();</script>`;

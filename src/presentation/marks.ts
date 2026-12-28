@@ -123,7 +123,7 @@ export class Marks {
     return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
   }
   // How far the page keeps from leading to it (LedFight).
-  private static kept(r: Pick<Reckoning, 'danger' | 'mortal' | 'odds' | 'apt'>, party: Screen['party']):
+  private static kept(r: Pick<Reckoning, 'danger' | 'mortal' | 'odds' | 'apt' | 'never'>, party: Screen['party']):
     KeptFrom | undefined {
     return LedFight.kept(r, party.filter(m => m.hp > 0).length < 2);
   }

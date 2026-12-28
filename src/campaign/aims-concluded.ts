@@ -1,6 +1,7 @@
-import { type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing, Delta, KyrObjectives,
-  QueryIndex } from 'kyr-lang';
+import { type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing, Delta,
+  KyrObjectives, QueryIndex } from 'kyr-lang';
 import type { CombatEvent } from '../model';
+import { ActBrought } from './act-brought';
 import type { ActConsequence } from '../record/act-consequence';
 import type { Witness } from '../record/told-witness';
 
@@ -9,9 +10,9 @@ import type { Witness } from '../record/told-witness';
 // there: it meets only an aim that led to where it was done.
 interface Reason { by: string; witness: Witness; reads: ReadonlySet<string>; there?: true }
 interface Leaf { leaf: Predicate; denied: boolean }
-// on: whom and what the act was done to, as it was bound.
+// on: whom and what the act was done to, as it was bound; own: what it writes itself, as its author has it.
 export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[]; on?: readonly string[] | undefined;
-  goals?: readonly { id: string; goal: Predicate }[] }
+  own?: readonly Change[] | undefined; goals?: readonly { id: string; goal: Predicate }[] }
 
 // The aims an act met, and why (OR-11280, OR-11209). Any aim gone in the same act as any milestone's experience had
 // been said met, so that one that lapsed as another story was seen through would be; and one met by arriving, which
@@ -23,13 +24,19 @@ export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
 // Where its author says what it is for (until …), it is met as that comes to be so, and by nothing else.
 // Or it lapses: what it stood on goes, and what its author says it is for has not come (OR-11552, DR-470); or it is led
 // on, where another aim is held now for the same end (OR-12076). The record has which, and by what, and the page reads
-// it there. Of one whose author does not say, and which nothing seen through accounts for, neither can be told, and
-// nothing is recorded of it.
+// it there.
+// Where its author does not say, its end is the one thing that its condition denies, the rest being its guard
+// (`lampFound(keeper) and not lampHung(keeper)`; KyrObjectives.denied, doc/dev/authoring.md): it is met as that comes
+// to be so by the act's own doing, and never by the hour alone (ActBrought). A lamp hung, a man brought home and a road
+// asked after had each ended with "Your aim is over" and no word of its being done (OR-13180). Of one that denies more
+// than one thing, or that ends some other way, neither can be told, and nothing is recorded of it.
 export class AimsConcluded {
   static of(company: string, before: World, after: World, act: Concluding): ActConsequence[] {
     const reasons = this.reasons(company, before, after, act);
+    const brought = new ActBrought(after.module, act.delta, act.own);
     return (after.module.objectives ?? []).flatMap((o): ActConsequence[] => {
-      if (!(o.until ?? reasons.length) || !before.test(o.when) || after.test(o.when)) { return []; }
+      const denied = o.until ? undefined : KyrObjectives.denied(o);
+      if (!(o.until ?? denied ?? reasons.length) || !before.test(o.when) || after.test(o.when)) { return []; }
       // Told where it was followed (AimMet), and in the journal, whichever it was.
       const aim = { kind: 'aim' as const, aim: o.id, handled: 'covered' as const };
       const own = `note:${o.id}` as const, waits = this.waits(o, after.module);
@@ -40,10 +47,19 @@ export class AimsConcluded {
         return [on ? { ...aim, ended: 'led-on', by: on, witness: own }
           : { ...aim, ended: 'lapsed', by: this.gone(o, before, after), witness: own }];
       }
+      const end = o.until ?? (denied && this.done(denied, { before, after }, brought) ? denied : undefined);
       return why ? [{ ...aim, ended: 'met', by: why.by, witness: why.witness }]
-        : o.until ? [{ ...aim, ended: 'met', by: this.come(o.until, before, after), witness: own }] : [];
+        : end ? [{ ...aim, ended: 'met', by: this.come(end, before, after), witness: own }] : [];
     });
   }
+  // Whether the one thing an aim denies is so now, by the act's doing. Not where it is something to be found out, or
+  // somebody to be met: that meets the aim where the aim led, and not wherever else it is come by (reasons).
+  private static done(denied: Predicate, worlds: { before: World; after: World }, brought: ActBrought): boolean {
+    const { before, after } = worlds;
+    return after.test(denied) && brought.any(denied) && !this.leaves(this.opened(denied, after.module))
+      .some(({ leaf }) => leaf.kind === 'call' && this.learned.has(leaf.name) && before.test(leaf) !== after.test(leaf));
+  }
+  private static readonly learned: ReadonlySet<string> = new Set(['knows', 'acquainted', 'toldBy']);
   // The aim now held for the same end, a further step of one errand (Dova Osei spoken to, and then Okafor told of her):
   // the first is led on to it, and nothing is lost.
   private static next(o: Objective, after: World): string | undefined {

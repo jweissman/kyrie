@@ -129,7 +129,7 @@ Module caught_below "Someone caught below" {
   }
 
   Objective find when asked(relative, party) and not freedBy(guest, party) "{relative} asked you to find {guest} in {workings}. {water} closes {closing_way} at about watch {closesAt(water)}.".
-  Objective bring when freedBy(guest, party) and not reunited(guest) and not returned(guest) "Get {guest} home to {home}.".
+  Objective bring when freedBy(guest, party) and not returned(guest) until reunited(guest) "Get {guest} home to {home}.".
   Objective report when reunited(guest) and not grateful(relative, party) "{guest} is back with {relative}, who will want a word with you.".
   Goal returned(guest).
 }

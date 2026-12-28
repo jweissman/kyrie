@@ -84,7 +84,7 @@ Module hob_folk "Hobs" {
   // is asked of the company any longer.
   Relation regained(entity). Relation hung(entity).
   Rule bell_regained when carries(party, handbell) and not regained(handbell) { Assert regained(handbell). }
-  Objective bell_sought when knows(party, bell_taken) and not been(party, outside) and not regained(handbell)
+  Objective bell_sought when knows(party, bell_taken) until been(party, outside) or regained(handbell)
     "Hobs took a bell from its frame, and hold out at {outside}.".
   Objective bell_within when knows(party, bell_taken) and been(party, outside) and not regained(handbell) toward handbell, keep
     "The stolen bell is somewhere in the hobs' hold at {outside}, where bells hang on the walls with their clappers torn out.".
@@ -112,8 +112,7 @@ Module hob_folk "Hobs" {
     On discuss { Assert knows(actor, bell_dread). Assert knows(actor, bell_taken). }
   }
   // Told what hobs cannot abide, a bell rung in the hold is a way through it, until the hobs are dealt with.
-  Objective ring when knows(party, bell_dread) and able(gaffer) and not routed(gaffer) and not paid(gaffer)
-    and not freed(captive) "Hobs cannot abide a bell: rung in their hold at {outside}, one would send them running.".
+  Objective ring when knows(party, bell_dread) and able(gaffer) and not paid(gaffer) and not freed(captive) until routed(gaffer) "Hobs cannot abide a bell: rung in their hold at {outside}, one would send them running.".
 
   Topic boy_way with captive "Ask {captive} how the hobs come and go" when true once {
     Says "'There's a back way,' he says. 'I've seen them go out of it with sacks and come in without. I don't know where it comes out.'".

@@ -94,9 +94,12 @@ export class AimMeanwhile {
   // Nothing the company knows of bears on the aim at all, here or anywhere: another taken up in its place, whether set
   // aside for it or itself wanting more than the company is (OR-12237). Its lead then is only where the company stands,
   // or somebody it knows no place of (AimAside.unplaced: OR-12844).
-  static nowhere({ campaign, screen, lead }: AimCase, told: Said): Said | undefined {
+  static nowhere(aim: AimCase, told: Said): Said | undefined {
+    const { campaign, screen, lead } = aim;
     const said = told.continuance?.said;
-    const lost = said === AimAside.unfound ? lead.source === 'here'
+    // Somebody not met yet is looked for before any other work, by a way here never taken (OR-13145).
+    if (said === AimAside.stranger && this.untaken(aim)) { return undefined; }
+    const lost = said === AimAside.unfound || said === AimAside.stranger ? lead.source === 'here'
       : !!said && said === AimAside.unplaced(campaign, lead.next[0]!);
     const other = lost ? HeldLead.elsewhere(campaign, screen, told.acts.some(a => this.goes(a))) : undefined;
     return other && said ? { ...told, ...this.taking(other, told, said) } : undefined;
@@ -153,7 +156,7 @@ export class AimMeanwhile {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim), over = known && hands !== 'asked' ? `${said} ${known.said}` : said;
-    return known && (this.lying(aim) ? this.stays(told, over) : this.sent(aim, told, known.step, over));
+    return known && this.sent(aim, told, known.step, over);
   }
   // What lies here to be had comes before work elsewhere, or going to whoever would come: a life in the gallery of a
   // barrow's halls had been led out to ask a question in the town, over a burst coffer's coins at its feet, and came

@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimChain } from './aim-chain';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, type Operator } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
 import { PlayerRevision } from './player-revision';
 import { Itineraries } from './itinerary';
@@ -103,13 +103,18 @@ export class AimActing {
   // the pot thrown out).
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
     const act = PlayerFrame.of(campaign).row(command)?.action;
-    return recall.missed(here, command) || this.repeats(campaign, command)
-      || (recall.undone(here, command) && this.wanted(campaign, command))
-      || (!!act && AimChain.steps(PlayerRevision.of(campaign), act));
+    return act ? this.stands(campaign, recall, here, act)
+      : recall.missed(here, command) || this.repeats(campaign, command);
+  }
+  // The same of an act at any place, the company there or not (AimLeads.there).
+  static stands(campaign: CampaignView, recall: CompanyRecall, place: string, act: Operator): boolean {
+    return recall.missed(place, act.id) || this.repeats(campaign, act.id)
+      || (recall.undone(place, act.id) && this.wanted(campaign, act))
+      || AimChain.steps(PlayerRevision.of(campaign), act);
   }
   // Whether what it concludes is what the aim waits on, and does not hold (Process.advancedBy).
-  private static wanted(campaign: CampaignView, command: string): boolean {
-    const def = Undertakings.followed(campaign), act = PlayerFrame.of(campaign).row(command)?.action;
-    return !!def && !!act && Processes.of(campaign, def).advancedBy(act);
+  private static wanted(campaign: CampaignView, act: Operator): boolean {
+    const def = Undertakings.followed(campaign);
+    return !!def && Processes.of(campaign, def).advancedBy(act);
   }
 }

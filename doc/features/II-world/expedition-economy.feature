@@ -332,7 +332,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       stopped for want of a way on
     Status: open (28 Dec): of the 17 lives the blind players had, 16 closed it, in 24 to 107 steps, 63 at the middle,
       and from the town back to the ruin in 5 to 60; one fell in the first ruin. Of seven others begun by hand five
-      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286)
+      went round four to seven times in 260 steps, one fell (OR-13287) and one was led nowhere (OR-13286). Measured each
+      night since (scripts/census/loop.ts, held by ratchets loop.closed, .presses, .homecoming and .nowhere): 16 lives of
+      16, in eight countries, two callings to each, in 23 to 157 presses of the page, 70 at the middle. What is left of
+      the acceptance is the two rows named, and a hundred lives
     When: M22-beta, World
 
   @OR-13281 @P1 @requirement
@@ -342,7 +345,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       service and the ruin again are kept as numbers that only fall, so that a blind play is no longer the first to
       say that a town is long. Acceptance: round within 100 presses of setting out
     Status: open (28 Dec): of 17 blind plays 2 went round, at their 117th and 144th commands; 31 commands in 100
-      opened, turned or closed a page or a fold
+      opened, turned or closed a page or a fold. The scripted reader is written and read each night (ratchets
+      loop.read closed, .read presses and .turning): 8 lives of 8 went round, in 60 to 404 presses, 149 at the middle,
+      and 54 presses in 100 did nothing but turn a page
     When: M22-beta, World
 
   @OR-13282 @P1 @requirement
@@ -401,4 +406,67 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       row still going deeper. What the page leads a company to fight it can expect to win, and where it cannot the page
       leads round, or home for more hands
     Status: open (28 Dec)
+    When: M22-beta, World
+
+  @OR-13288 @P1 @requirement
+  Scenario: A life begins in a village of six places and few people
+    Wanted: A new life stands in a small farming village: the green, the gate, the church, the healer's house, the smithy
+      and the wood's edge. Eight people at most live there, two at most stand on a page, and each has at most three
+      things to talk of. Acceptance: a check counts places, people and topics over twenty drawn countries of every
+      terrain, and fails when one is added
+    Status: open (28 Dec): the first town holds 24 to 26 people in about 20 places
+    When: M22-beta, World
+
+  @OR-13289 @P1 @requirement
+  Scenario: The opening comes to its five milestones within their presses
+    Wanted: Counted in presses from the first page in the world, for a reader who turns each new page once and speaks to
+      everybody once: somebody taken on by the 10th, under ground by the 20th, a fight by the 30th, a prize by the
+      50th, a full pack by the 70th. Acceptance: the middle life of each night's reading inside all five
+    Status: open (28 Dec): the reading is written (test/support/milestones.ts). In the first country read, a reader took
+      somebody on at 24, went down at 38, fought at 107 and had a prize at 150; the lit row did so at 18, 6, 22 and 34
+    When: M22-beta, World
+
+  @OR-13290 @P1 @requirement
+  Scenario: The crypt under the village church is the first way down, and opens into the deep
+    Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
+      prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
+      in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
+    Status: open (28 Dec): the deep's doors are among the fallen stones in the woods, five or more places from the green
+    When: M22-beta, World
+
+  @OR-13291 @P1 @requirement
+  Scenario: Each basic calling is for hire in the village as three people, who keep hours
+    Wanted: Warriors, clerics, thieves and mages, three of each with their own reasons, three or four of them about at any
+      hour and each at a place of their own, so that another day or hour finds somebody else. Acceptance: over a drawn
+      day and night each calling is met at least once, and never more than two for hire on a page
+    Status: open (28 Dec): the first town has one of each of eight callings, who stand where they were put
+    When: M22-beta, World
+
+  @OR-13292 @P2 @requirement
+  Scenario: The trader at the gate buys whatever was found
+    Wanted: One buyer at the village gate takes every kind of find, all of it in one press with the count and the coin on the
+      row, or a thing at a time. Acceptance: no find of the crypt is refused at the gate for its kind
+    Status: open (28 Dec): the store buys treasures, the house buys wonders and herbs, and each find is its own press
+    When: M22-beta, World
+
+  @OR-13293 @P1 @requirement
+  Scenario: The country's town is the village's nearest neighbour by road
+    Wanted: What made the first town full stands in the next settlement: its encounters, card table, mapmaker, wonders for
+      sale, the other callings for hire, and the stories placed in a town. The village says where the town is and what
+      it is for. Acceptance: a road joins the two in every drawn country, and nothing of the first town is lost
+    Status: open (28 Dec): the four other settlements are villages and hamlets of 11 to 18 people
+    When: M22-beta, World
+
+  @OR-13294 @P2 @requirement
+  Scenario: A plot of land can be bought in the village, and a house put up on it
+    Wanted: The plot is offered in the village by somebody whose it is, with its price; a house is put up on it by the rules
+      a home of one's own already has. Acceptance: a life buys the plot, builds and sleeps there
+    Status: open (28 Dec): a home can be had by the houses rules, and none is offered near where a life begins
+    When: M22-beta, World
+
+  @OR-13295 @P2 @requirement
+  Scenario: What the origins and stories led to in the first town is found in the village or in the town
+    Wanted: Every origin and installed story that names a person or place of the first town leads to one that is there.
+      Acceptance: each origin begun in five countries, and each story, walks to its first aim
+    Status: open (28 Dec): twelve origins and about 230 specs name places of the first town
     When: M22-beta, World

@@ -181,7 +181,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Objective colonel_told when voyageReady(wapshotts) and not wapshottAboard(wapshotts) toward wapshott "Sir Gervase has chartered the Sundial. The Colonel will want to be told.".
   Objective crate_ask when crateCome(wapshotts) and not knows(party, crate_known) toward crewe "A crate has come for Colonel Wapshott, who signed himself Keeper of the Menagerie Royal. Mate Crewe in the yard will say who sent it.".
   Objective hatch_ask when crateOpened(wapshotts) and not eggsHatched(wapshotts) toward billie "The eggs will not wait. Billie, Honoria's oven, a lamp: they hatch tonight.".
-  Objective loose_ask when hatchlingsLoose(wapshotts) toward billie "Eleven young hook-claws are loose in the town, and the geese are screaming.".
+  Objective loose_ask when hatchlingsLoose(wapshotts) until not hatchlingsLoose(wapshotts) toward billie "Eleven young hook-claws are loose in the town, and the geese are screaming.".
   Objective sarn_ask when knows(party, sarn_known) and not voyaged(wapshotts) toward fenwick "The crate came from the Isle of Sarn, where the Progress once kept its beasts. Sir Gervase will charter the Sundial.".
 
   Milestone m_crate "learned who sent the crate" worth 80 when knows(party, crate_known).

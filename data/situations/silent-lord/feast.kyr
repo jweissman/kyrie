@@ -97,11 +97,11 @@ Module silent_lord "The silent lord" {
 
   // ---- The aims.
   Objective keep_rumoured when knows(party, lord_unseen) and not entered(house) toward outside "A crier in the castellan's colours has read a levy on the green. The keep it comes from is {outside}, in {land}, a day or so along the roads from here, and its lord has not been seen in eleven days.".
-  Objective keep_lord when entered(house) and not knows(party, lord_dead) and not reckoned(house) toward chaplain "The lord is unseen, his cup is filled and cleared untouched, and the old dog howls toward the chapel. Find where he is.".
-  Objective keep_writs when entered(house) and knows(party, lord_dead) and not knows(party, herald_false) and not reckoned(house) toward herald "The lord is dead, and a herald with a levy-writ has not been told. His seal is a plain crown; the king's, someone says, is not.".
+  Objective keep_lord when entered(house) and not reckoned(house) until knows(party, lord_dead) toward chaplain "The lord is unseen, his cup is filled and cleared untouched, and the old dog howls toward the chapel. Find where he is.".
+  Objective keep_writs when entered(house) and knows(party, lord_dead) and not reckoned(house) until knows(party, herald_false) toward herald "The lord is dead, and a herald with a levy-writ has not been told. His seal is a plain crown; the king's, someone says, is not.".
   Objective keep_feast when entered(house) and not reckoned(house) toward hall "The feast is in the hall on the evening of the {feastDay(house)}th day. The household will all be there, and so will the herald.".
-  Objective keep_prisoner when knows(party, captive_story) and not freed(captive) and not reckoned(house) toward undercroft "A man in the oubliette says he is the king's rider. The steward's key, the marshal's, or a strong back will lift the bar.".
-  Objective keep_pay when knows(party, arrears) and not paid_off(house) and not reckoned(house) toward marshal "The garrison is owed eighty crowns. A garrison that has not been paid will not stand for anyone.".
-  Objective keep_will when knows(party, heir_sought) and not knows(party, will_read) and not reckoned(house) toward clerk "The lord's will is in the muniment press in the chancery, and the clerk holds the key.".
+  Objective keep_prisoner when knows(party, captive_story) and not reckoned(house) until freed(captive) toward undercroft "A man in the oubliette says he is the king's rider. The steward's key, the marshal's, or a strong back will lift the bar.".
+  Objective keep_pay when knows(party, arrears) and not reckoned(house) until paid_off(house) toward marshal "The garrison is owed eighty crowns. A garrison that has not been paid will not stand for anyone.".
+  Objective keep_will when knows(party, heir_sought) and not reckoned(house) until knows(party, will_read) toward clerk "The lord's will is in the muniment press in the chancery, and the clerk holds the key.".
   Objective keep_leaguer when knows(party, letter_marks_steward) or knows(party, letter_marks_marshal) or knows(party, letter_marks_clerk) toward chancery "Someone in the household wrote to the herald's master. The hand in the letter has a tell, and the keep's papers have the same tells.".
 }

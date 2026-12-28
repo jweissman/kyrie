@@ -1161,3 +1161,188 @@ Feature: Aims and the gold thread
     Test: is answered by that word itself, before the one thing more is replied to
     Status: closed (28 Dec, meets-1229)
     When: M22-beta, World
+
+  @OR-13140 @P2 @defect
+  Scenario: A job done leads on to the one other part of it taken on meanwhile
+    Wanted: Falkor's takings fetched for him out of the toll-house at Winebridge, his rats there still to be smoked out,
+      a warrior followed nothing for forty pages, the page's one row to a place two days off | the night's held lane,
+      kite's warrior, 28 December
+    Spec: test/small/gold-follows-the-job.test.ts
+    In: a job taken up
+    Test: leads on, once done, to its next step taken on meanwhile, as its author says, and to nothing where none is said
+    Status: closed (28 Dec, goldstops2-1229; why-aims-1229): of the parts of a job, those that arose as another ended had
+      been followed, and none held already. The herbalist's rats are written as the next step of his takings, and his
+      takings of his rats (Objective … after; data/generation/works/renewal.kyrt), where a name had told it (OR-12937)
+    When: M22-beta, Game
+
+  @OR-13141 @P2 @defect
+  Scenario: In a contested opening the gold goes by nothing where the company stands for one there who minds nobody at it
+    Wanted: Aled let out, the gold went by the gear in the wheel cellar, for Kell beside it was reckoned beyond the
+      two of them, up through the mill, into the wet pen and out again, and down to the cellar for it last, thirty
+      minutes and six rooms more | main's full lane, test/features/world/the-contested-opening, 28 December
+    Spec: test/small/contested-aim.test.ts
+    In: the first of a contested opening's aims
+    Test: leads beside someone beyond the company who minds nobody at it
+    Status: closed (28 Dec, goldstops2-1229): for a company of two or more, a band that an aim does not name, that
+      stands where they stand and lets them be, is no reason to go by the aim (Outmatched.outmatches); one alone is
+      still led to a friend first. The order is as it was, gear before the way up
+    When: M22-beta, Game
+
+  @OR-13142 @P1 @defect
+  Scenario: Where the room that comes first is behind a bar that can be worked at here, that work is the gold's step
+    Wanted: At an adit's crossing the first room left was behind a barricade; the page led by the old stope beside it
+      and turned back there for the head of the winze, over and over, until the mage fell | main's full lane,
+      test/adventures-entered, s4's mage, 28 December; from OR-13052
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to by the bar across the way to the first of them, where it can be worked at here
+    Status: closed (28 Dec, goldstops2-1229): the bar is the step before the next room beside it (AimLeading.deeper);
+      the same mage drags the barricade apart at her 28th move and goes on to the Delvers' hall with no turning back
+    When: M22-beta, Game
+
+  @OR-13143 @P2 @defect
+  Scenario: Where the aim's way on is a row at a risk, the page says which row it is
+    Wanted: At a shaft head the way over a pressure plate stood plain among the four, no row gold and no word that it
+      was the aim's, and so did the way to the back-stone in a barrow | the night's held lane, talirawe's and s0's
+      clerics, held.silent 2, 28 December
+    Spec: test/small/risk-told.test.ts
+    In: the aim's way on, where it is at a risk
+    Test: is said on the page that offers it, and on every page while no row is gold
+    Status: closed (28 Dec, goldstops2-1229): what the engine led by was never drawn; it is told as any stop of the
+      gold is (GoldSaid.stops), "Your aim's way on is to the back-stone, at a risk."
+    When: M22-beta, Game
+
+  @OR-13144 @P1 @defect
+  Scenario: A row into a room is kept from the lead by the reading of the fight there that the lead goes by
+    Wanted: In the counting-room of Winebridge, the strongroom she was after behind the next door, a warrior was told
+      six times that the place was still to be explored, and led out and in again until nothing was led | the night's
+      held lane, kite's warrior, 28 December
+    Spec: test/small/shunned-way.test.ts
+    In: the aim's way on, its row kept back for the fight in there
+    Test: is led at a risk, on the page, where the lead reads a fight they should win and the row's words doubt it
+    Status: closed (28 Dec, goldstops2-1229): the row was kept back by the odds of all the fights reckoned, and the
+      lead read by as few as settle it, which said she should win. The reckoning carries what those few say, and the
+      one rule of which fights are led into reads it (LedFight.kept): where they say she should win and the words doubt
+      it, the way is led to last, at a risk
+    When: M22-beta, Game
+
+  @OR-13145 @P3 @defect
+  Scenario: An aim that only somebody not met yet can move on says that it does, and other work waits on the ways here
+    Wanted: Promised that the seven names would be cast on the bell, a cleric was told "what it waits on is still to be
+      found", and led to other work, on five pages of the same small town, the bell-founder who would cut them on a
+      road out of it she had not taken | the night's held lane, s0's cleric, 28 December; as before goldstops-1229 too
+    Spec: test/small/stranger-waited-for.test.ts
+    In: an aim that waits on somebody not met yet
+    Test: says so, and is not left for other work while a way here was never taken
+    Status: closed (28 Dec, goldstops2-1229): "Your aim waits for somebody you have not met yet." where every act that
+      would move it on is somebody's, and the company knows none of them (AimAside.stranger); never who
+    When: M22-beta, Game
+
+  @OR-13146 @P1 @defect
+  Scenario: Toward a room known to lie further in, by no way the company knows, the gold goes into what is not yet seen
+    Wanted: On the Bridge of Weights in the Numbered House, for the hall past it, the gold turned back to the near end;
+      there, and in the middle again, the page said that the House was still to be explored, and nothing was gold | the
+      night's held lane, kite's thief, 28 December
+    Spec: test/small/room-further-in.test.ts
+    In: the way on to a room known to lie further in, by no way the company knows
+    Test: goes into what is not yet seen, and never back to the place the aim is told by, once been to
+    Status: closed (28 Dec, goldstops2-1229): the first room not yet seen is the step there, as it is where nothing is
+      known to lie within (AimLed.deeper); and a place the aim is told by is no step once it has been come to
+      (AimGold.sought)
+    When: M22-beta, Game
+
+  @OR-13147 @P1 @defect
+  Scenario: The way to more hands is gold past what lies here to be had
+    Wanted: Sent out of a barrow for a hand to hire, a cleric came into the long passage, an offering of coins beside
+      her, and was told that the barrow was still to be explored, nothing gold | the night's held lane, s0's cleric, 28
+      December
+    Spec: test/small/hands-from-afar.test.ts
+    In: more hands wanted before a fight that whoever plays may well fall in
+    Test: are led to past what lies on the way to be had
+    Status: closed (28 Dec, goldstops2-1229): a find is led first by a rule of its own since OR-13070 (FindsFirst), so
+      the way to the hands gives way to it no more (AimMeanwhile.hands), and stands gold beside it
+    When: M22-beta, Game
+
+  @OR-13148 @P1 @defect
+  Scenario: The level the company is on is seen before a quiet room of the next
+    Wanted: In the old workings under s4's beeches a commoner of four hit points was led off the first level, a room of
+      it left past goblins his three should beat, to the quiet foot of a winze, and what goes about the level under it
+      killed him | main's full lane, test/adventures-entered, s4, 28 December; from OR-13052
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to by those of the company's own level, before a quiet one of the next
+    Status: closed (28 Dec, goldstops2-1229): the order of a site's rooms goes level by level (SiteRest.read); he lives
+      his hundred and twenty moves, and is in Wrayford by the hundredth
+    When: M22-beta, Game
+
+  @OR-13149 @P1 @defect
+  Scenario: More hands are wanted still from along the road to them
+    Wanted: Sent out of the toll-house at Winebridge for a hand to hire in Glenwatch, a warrior was told an hour along
+      the road that Winebridge was an hour from there, nothing gold, and led back to it in the morning without one; and
+      a thief, told there of the rats his aim waited on, set it aside for other work and was never led back to it | the
+      night's held lane, kite's warrior and thief, 28 December
+    Spec: test/small/hands-from-afar.test.ts
+    In: more hands wanted before a fight that whoever plays may well fall in
+    Test: are wanted still where the way back goes to the outside of the site alone
+    Status: closed (28 Dec, goldstops2-1229): from afar the aim leads to the outside of a site, and what stopped it
+      within is asked of the way on from there too (AimStops.further); and is what an aim set aside there is kept to
+      have waited on (AimAgain.waited)
+    When: M22-beta, Game
+
+  @OR-13190 @P1 @defect
+  Scenario: A company held in under the ground has one lead, the way out, and through unseen where one of it can
+    Wanted: Mud elementals beyond them come to the foot of the winze, the only way home, a mage and his three were told
+      for thirteen pages to sleep under a roof first, and led between the haulage way, the long haulage and a sealed
+      stair whose keeper had turned them back, till nothing was led at all | main's full lane,
+      test/adventures-entered, s4's mage, 28 December
+    Spec: test/small/held-in-below.test.ts
+    In: a company held in below by what is beyond it
+    Test: is led through unseen where one of it moves quietly, at the odds its row says
+    Status: closed (28 Dec, goldstops2-1229): what is left to see past a room they were turned back from puts off the
+      way out no longer (WayPast.turned); beside those who hold it, the row that goes through unseen leads before the
+      door (WayPast.unseen); and the page says who holds the way out in place of a bed that only lies past them
+    When: M22-beta, Game
+
+  @OR-13191 @P2 @defect
+  Scenario: Come down from Gault's rail, the gold does not go back to his locked door for each thing done in the town
+    Wanted: Sent down from the gatehouse leads, a company that would bury Wrayford's dead was told at the Bridge End that
+      the door to the leads is locked; once the sheets were bought up, the Market Cross led it back there in gold, to be
+      told so again | the met lives of 28 December, talirawe's thief (press 92) and cleric (87)
+    Spec: test/small/gold-stops.test.ts
+    In: an aim stopped by a door
+    Test: is not led back to for what was done there and is led to there no more
+    Status: closed (28 Dec, goldstops2-1229): what could be done at a place for the aim, asked from afar, is no act done
+      there already that its own page leads no more (AimLeads.there, AimActing.stands)
+    When: M22-beta, Game
+
+  @OR-13193 @P2 @defect
+  Scenario: Told all round the Bridge End that Gault's door is locked, a company is not led there once more to hear it
+    Wanted: Led from the Bridge End along the bridge, and then to the burned toll-house, a company was told at each end of
+      that that the door to the leads is locked; the Market Cross still led it to the Bridge End in gold, whose page then
+      said so for the first time | the met lives of 28 December, talirawe's thief (press 85) and cleric (80)
+    Status: open (28 Dec): a stop is kept for the place that said it, and the Bridge End had said none, its ways about
+      not yet looked along; acceptance: neither life is led from the Market Cross to the Bridge End while the door is
+      shut and nothing there opens it, and a gate that only its hour opens is still gone to and waited for
+    When: M22-beta, Game
+
+  @OR-13192 @P2 @defect
+  Scenario: An aim that waits names nobody it could be moved on by as one to ask along who is no help to it
+    Wanted: At Glenwatch's edge the page said that an aim to get past a door under the hill waits, while asking a goat,
+      Bramble, to come along was read as what would move it on | kite's warrior in the held lane, 28 December, once, on
+      the branch as it stood that morning, and not since
+    Status: open (28 Dec): acceptance: the held lane's kite warrior, followed past the doors, reads no act on Bramble as
+      the aim's (ProcessView.advancedBy)
+
+  @OR-13180 @P1 @defect
+  Scenario: A deed done is said to be done
+    Wanted: s2's warrior hung the fisherman's lamp at the 63rd move and was told only that the aim was over; of the aims
+      of sixteen led lives, eighty moves each, nineteen of eighty-eight ended with neither met nor lapsed said |
+      scripts/census/ends.ts, 28 December
+    Spec: test/small/aim-ended.test.ts
+    In: an aim that denies one thing, and says no more
+    Test: is met by what a rule does in answer to the act, and not by what a rule does at its hour
+    Status: closed (28 Dec, untils-1229): nineteen to none, seventy-nine met and nine lapsed. AimsConcluded reads the one
+      thing denied (KyrObjectives.denied), brought about by the act and not by the hour (ActBrought); aims that deny none or
+      several name their end, but for six of the world's and seventeen of the adventures', which
+      test/small/aims-ended-told counts
+    When: M22-beta, Game

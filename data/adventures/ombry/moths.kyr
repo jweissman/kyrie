@@ -79,7 +79,7 @@ Module ombry "When the Moths Are Late" {
   // ── What the night makes ─────────────────────────────────────────────────────────────────────────────────────────
   Objective o_ask when flight() == 0 and watch(clock) >= 0 and not heardAny(party) toward sweep "The moths wait on the Lantern Scarp and will not come down. The old Caller used to answer them, and she is dead.".
   Objective o_listen when flight() == 0 and watch(clock) >= 60 and not heardAny(party) toward ledge "At dusk the moths sing from the scarp. Go up without a light and listen.".
-  Objective o_answer when flight() == 0 and heardAny(party) toward calling "Answer the moths from the Calling Terrace, in the shape turned over, before they go over the ridge at two.".
+  Objective o_answer when flight() == 0 and heardAny(party) until flight() >= 1 and flight() <= 3 toward calling "Answer the moths from the Calling Terrace, in the shape turned over, before they go over the ridge at two.".
   Objective o_dawn when flight() == 1 and spared() == 0 and watch(clock) >= 126 toward calling "The sweepers wait at the foot of the orchard. Hesper waits to be told what to sweep.".
   Milestone m_heard "heard what the moths are asking" worth 100 when heardAny(party).
   Milestone m_turn "learned how the Caller answered" worth 150 when knows(party, turn_known).

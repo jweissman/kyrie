@@ -416,9 +416,34 @@ unchanged: would a player willingly make a fifth expedition?
   a name (OR-12679), and a client that reads rows by their order is led out by the only way there is (OR-12567).
 - **The encyclopedia is light again.** The card of a cross-reference hovers by its word and moves nothing (OR-12939); the
   page of spells opens in a third of a second where it took nearly two, and one spell alone in a quarter (OR-12418).
+- **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
+  nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
+  where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **People answer you by who they are:** break something in front of a careful shopkeeper and their prices go up; a hired
+  hand of an upright turn will not come along after it. A band that hears its captain is dead may lay its arms down. Each
+  is read from the manner and the calling they already had (OR-12575).
+- **A thing remembers whose hands it came through:** give the reeve Mardle's tally-book and she hands it to Gwil Pryce in
+  front of you. Ffion, who saw it, says so afterwards; the innkeeper only once word has reached him (OR-11005).
+- **An aim says how it ended:** 19 of 88 aims in the led lives had gone from the page with nothing said. None does now,
+  and a row that takes half an hour says so before it is pressed (OR-13180, OR-13181).
+- **Whether a life gets round is read every night:** down into a ruin, home, a service, and down again. All 24 lives do,
+  16 by the lit row alone and 8 looking about first. Of a hundred presses by whoever looks about, 54 only turn a page,
+  and that is what is worked on next (OR-13280, OR-13281).
+- **What the Bear Left**, a new adventure. West in the hills there is Quarn, which keeps its cheeses in an old lead mine;
+  something has eaten the best of them for nine nights and left the rest, and the Rì's Factor tastes at noon on the third
+  day. Nine ends, by what is done about the bear, a pink rind and a boy's nose. The days are yours, however late you come,
+  and Affery Blaise says afterward how it was (OR-13230, OR-13231).
+- **Every written story has a way in, in every world.** The country was full, and one world in three had left some of its
+  sixty-eight stories out, eleven in the worst (OR-13237).
+- **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
+  that names no skill there is lists those there are (OR-13235, OR-13236).
 
 ## Next to land
 
+- **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
+  one by road; the opening held to a count of presses (DR-510).
+- **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
+  talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
 - **Fewer words in the first hour:** what is said twice, and the longest screens.
 

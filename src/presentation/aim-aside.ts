@@ -440,7 +440,7 @@ export class AimAside {
   static led(given: Promoted[], row: Promoted): { acts: Promoted[]; continuance: Continuance } {
     const acts = AimBesides.risksLast(given, row);
     return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
-      continuance: { kind: 'led', witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
+      continuance: { kind: 'led', risk: true, witness: row.choice, said: Guarded.risky(row.label, !!row.exit && !!row.to) } };
   }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never
   // that the site is still to be explored.
@@ -456,8 +456,12 @@ export class AimAside {
     const away = def && AimWaits.away(campaign, def, here);
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }
     return (def && (AimWaits.ahead(campaign, def) ?? this.idle(campaign, here, def) ?? this.apart(campaign, here, def)))
-      ?? this.unfound;
+      ?? (def && AimWaits.unmet(campaign, def) ? this.stranger : this.unfound);
   }
+  // Only somebody the company does not know could do what it waits on: said so, and never who. Promised that seven
+  // names would be cast on a bell, a cleric read on five pages of a small town that what it waited on was still to be
+  // found, and was led to other work, the founder's road out of its green never taken (OR-13145).
+  static readonly stranger = 'Your aim waits for somebody you have not met yet.';
   private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, { about } = Processes.of(campaign, def);
     const line = new Set(Spatial.ancestry(byId, here).map(e => e.id)), at = [...about].some(id => line.has(id));

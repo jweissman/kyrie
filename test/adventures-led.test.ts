@@ -49,13 +49,20 @@ const led: Led[] = [
     until: ['lay_out', 'return_knots'], answers: 'Untie each knot', reached: ['e_sworn'], pauses: 9,
     first: ['up_cake', 'up_knots', 'up_custom', 'lady_ask', 'lady_ears', 'drum_mill', 'drum_ismay', 'drum_seeks', 'drum_head',
       'drum_ass', 'drum_needs', 'drum_kit', 'race_ask', 'race_pond', 'race_dare', 'race_told', 'race_say'],
-    last: ['tin_harp', 'tin_tin', 'tin_dai', 'tin_read', 'bean_tinker', 'bell_sit', 'up_hear', 'race_barn', 'drum_oath',
-      'race_chair', 'up_marged', 'up_out', 'up_stone'] },
+    last: ['tin_harp', 'tin_tin', 'tin_dai', 'tin_read', 'bean_tinker', 'bell_sit', 'up_hear', 'race_barn', 'race_chair',
+      'up_marged', 'drum_oath', 'up_out', 'up_stone'] },
   // Two nights of it: Posy asks the hill on the first, and on the second it has thought.
   { adventure: 'soulby', from: 'the dale road', to: 'Posy Ketterick, in the hollow the hill has left',
     until: ['posy_after'], did: ['posy_gentle', 'ask_hill', 'posy_yes', 'sing_still', 'play_last'], reached: ['told_at_last'],
     first: ['hill_see', 'hill_wait', 'hill_tune', 'hill_tell', 'hill_ask', 'hill_hear'],
     last: ['hill_pipe', 'hill_sing', 'hill_play', 'hill_told'] },
+  // The sow is fed and the marked wheels burned on the first day, and Imelda told that Quarn is ready; how the Tasting
+  // was is Affery's to say, in the days after.
+  { adventure: 'bearsrind', from: 'the road into Quarn', to: 'Affery Blaise, who pays in cheese',
+    until: ['owed_wheel'], did: ['leave_share'], reached: ['e_share'],
+    first: ['drift_ask', 'drift_see', 'drift_tell', 'drift_smell', 'drift_work', 'drift_nose', 'drift_long', 'drift_share',
+      'drift_pick', 'drift_leave'],
+    last: ['drift_byre', 'drift_dair', 'drift_cause', 'drift_kiln', 'drift_ready', 'drift_noon', 'drift_wheel'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },

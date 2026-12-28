@@ -30,6 +30,9 @@ const taken = async (kyr = shaft, follow = true) => {
   return t.perform('take_item(t__pin,t__member_party_1)');
 };
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /aim/i.test(l));
+// The same with no milestone, its aim denying two things and its author not saying which of them it is for.
+const either = shaft.replace(/ {2}Milestone.*\n/, '').replace('gone when not carries(party, pin)',
+  'gone when not carries(party, pin) and not raised(party)');
 
 describe('an aim met', () => {
   it('is said to be met, with the aim it opened, which is followed, its way gold', async () => {
@@ -145,8 +148,9 @@ describe('an aim met', () => {
   });
   // Another put in its place by the story, and nothing seen through: what is followed now is said all the same
   // (OR-11664; the watched reading of 25 December: a ladder found behind a wheel, the aim another with no word of it).
+  // Which of two things it denies it was for, nobody has said, so it is not said to be met (OR-13180).
   it('is said to be another where its story goes on to the next, and never said met', async () => {
-    const t = await taken(shaft.replace(/ {2}Milestone.*\n/, ''));
+    const t = await taken(either);
     expect(told(t)).toEqual(['Your aim now: Bring the heart of the vein up out of the workings.']);
   });
   // The story's own end leaves the last aim met, and nothing to go on to: the door knocked through at the Warm Wall was
@@ -158,6 +162,6 @@ describe('an aim met', () => {
   });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
-    expect(told(await taken(shaft.replace(/ {2}Milestone.*\n/, ''))).filter(l => l.startsWith('Your aim is met'))).toEqual([]);
+    expect(told(await taken(either)).filter(l => l.startsWith('Your aim is met'))).toEqual([]);
   });
 });

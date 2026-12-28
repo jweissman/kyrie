@@ -311,6 +311,10 @@ export type Request =
   // company again (company). Its fight is asked turn by turn as any other's is, by frames; the answer is the frame
   // after it.
   | { kind: 'rehearsal'; move: string }
+  // The books' four heroes gathered, in a world of their own, to face what an entry is of (DR-507): asked by a page
+  // that plays no game. Answered with where they stand; then a rehearsal's moves: watch, or foe:<entry> to fight it.
+  // level: the heroes', as the book reckoned it.
+  | { kind: 'trial'; entry: string; level?: number }
   // Whether the page kept the world it was sent (see the saved message): until it says so, the world is sent again.
   | { kind: 'kept'; key: string; ok: boolean }
   // What a developer needs to reproduce what is seen (the oracle, OR-1151): an OracleReport.

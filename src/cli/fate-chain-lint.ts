@@ -52,10 +52,15 @@ export class FateChainLint {
     const changes = [...module.actions.flatMap(a => WorldMade.written([...a.success, ...a.failure])),
       ...(module.rules ?? []).filter(r => !mine.has(r.id)).flatMap(r => r.effects)];
     for (const c of changes) { if (c.kind === 'assert') { elsewhere.add(JSON.stringify(c.call)); } }
-    for (const s of steps.values()) {
-      for (const r of (module.rules ?? []).filter(x => s.rules.includes(x.id) === false && mine.has(x.id))) {
-        if (r.effects.some(c => c.kind === 'assert' && JSON.stringify(c.call) === s.fact)) { elsewhere.add(s.fact); }
+    // Which rules of the steps assert each fact, read of each rule once.
+    const by = new Map<string, Set<string>>();
+    for (const r of (module.rules ?? []).filter(x => mine.has(x.id))) {
+      for (const c of r.effects) {
+        if (c.kind === 'assert') { const fact = JSON.stringify(c.call); by.set(fact, (by.get(fact) ?? new Set()).add(r.id)); }
       }
+    }
+    for (const s of steps.values()) {
+      if ([...by.get(s.fact) ?? []].some(id => !s.rules.includes(id))) { elsewhere.add(s.fact); }
     }
     return new Set([...steps.keys()].filter(f => !elsewhere.has(f)));
   }

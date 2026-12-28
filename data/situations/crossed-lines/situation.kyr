@@ -21,7 +21,7 @@ Module crossedlines "The crossed lines" {
     On discuss { Assert knows(actor, alder_told). }
   }
   // Told of it, there is the water to go to, and that done, somebody to go back to.
-  Objective part_lines when knows(party, lines_told) and not staked(keeper) and not cut(keeper) and not linesLeft(keeper) toward water "Settle the two boats' quarrel at the crossed lines.".
+  Objective part_lines when knows(party, lines_told) and not linesLeft(keeper) until staked(keeper) or cut(keeper) toward water "Settle the two boats' quarrel at the crossed lines.".
   Objective bring_word when (staked(keeper) or cut(keeper)) and not answered(keeper) toward home "Go back to {keeper} about the lines.".
   Action stake "Drive a stake at the alder's stump" at water {
     Requires knows(actor, alder_told) and not staked(keeper) and not cut(keeper).

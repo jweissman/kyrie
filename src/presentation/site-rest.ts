@@ -3,6 +3,7 @@ import { Counted } from '../counted';
 import { Keepers, Ways } from '../process';
 import { AimClears } from './aim-clears';
 import { AimGrown } from './aim-grown';
+import { AimSought } from './aim-sought';
 import type { AimLead } from './aim-lead';
 import { CompanyRecall } from './company-recall';
 import { CompanySaid } from './company-said';
@@ -45,6 +46,9 @@ export class SiteRest {
   // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
   // Then one past a fight it should win: a quiet room beside it was left, a lair a step off gone through first, and the
   // gold turned back for it from the far side (OR-13052; impatient-presser-v3-9, P46 to P62).
+  // A level of it is seen before another: a quiet room of the level the company is on, one past such a fight there, and
+  // then those of the next. Hurt, and a room of the first level of some old workings left past its goblins, a commoner
+  // had been led down the winze for a quiet one under it, and what goes about that level killed him (OR-13148).
   // And a door of the site seen from within after every room of it that is none and no danger; one that shows
   // no way on but to where the company has been only where nothing else of it is left, not even past what the company
   // can take. Gone in by a culvert, the gold went from the gate-hall to the doorway, straight back, and only then on by
@@ -153,7 +157,7 @@ export class SiteRest {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), read = new Set<string>();
     // The ways to those passed over, in the order they were read.
     const shut: string[][] = [], risky: string[][] = [], drops: string[][] = [], shunned: string[][] = [];
-    const doors: string[][] = [], out: string[][] = [], manned: string[][] = [];
+    const doors: string[][] = [], out: string[][] = [], manned: string[][] = [], next: string[][] = [];
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
     // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
     // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
@@ -173,12 +177,14 @@ export class SiteRest {
       const last = Stranded.shuns(campaign, all) ? shunned : way.legs.some(l => this.sealed({ campaign }, l)) ? shut
         : Stranded.on(campaign, all) ? drops : legs.some(id => Guarded.dreading(campaign, id)) ? risky
           : this.door({ campaign }, here, room) ? this.further({ campaign }, room, site) ? doors : out
-            : legs.some(id => Guarded.fallOn(campaign, id)) ? manned : undefined;
+            : legs.some(id => Guarded.fallOn(campaign, id)) ? manned
+              : this.level({ campaign }, here, legs) ? undefined : next;
       if (!last) { return this.led({ campaign }, legs, { risky, drops, shunned }); }
       read.add(room);
       last.push(legs);
     }
-    if (manned[0]) { return this.led({ campaign }, manned[0], { risky, drops, shunned }); }
+    const on = manned.find(w => this.level({ campaign }, here, w)) ?? next[0] ?? manned[0];
+    if (on) { return this.led({ campaign }, on, { risky, drops, shunned }); }
     // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
     // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
     // life's ninety presses). Before it, it is what bars the way, and is said.
@@ -197,6 +203,11 @@ export class SiteRest {
     return { way, shunned: shunned.length + kept.length, past: [...shunned, ...kept], drops: drops.length,
       risk: risky.length > 0, ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {},
       ...!stuck && left[0] ? { closed: left[0].to } : {} };
+  }
+  // Whether that way comes to a room of the level it goes from.
+  private static level({ campaign }: Read, here: string, way: string[]): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    return AimSought.level(byId, way.at(-1)!) === AimSought.level(byId, here);
   }
   // The way to the first of them, with how many were passed over for it, and why.
   private static led(at: Read, way: string[], { risky, drops, shunned }:
