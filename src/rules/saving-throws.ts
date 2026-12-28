@@ -14,6 +14,14 @@ export class SavingThrows {
   // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
   // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; only local categories exhaust their saves. Attribute
   // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
+  private static face(target: Fighter, context: EffectContext) {
+    const modifiers = Effecting.given.modifiers(target);
+    const first = Fighting.natural(() => context.expressions!.number('1d20'), modifiers);
+    if (!context.advantage) { return first; }
+    const second = Fighting.natural(() => context.expressions!.number('1d20'), modifiers);
+    context.advantage.face = Math.max(first, second);
+    return context.advantage.face;
+  }
   static resolve(roll: { save: Save; target: Fighter; difficulty: number }, expressions: Expressions,
     context: EffectContext) {
     const { save, target, difficulty } = roll;
@@ -22,7 +30,8 @@ export class SavingThrows {
     if (!actor) { throw new Error('Effects require a source identity'); }
     const stat = Effecting.given.scores(target)[save.stat as Attribute];
     if (stat === undefined) { throw new Error(`Unknown saving stat ${save.stat}`); }
-    const die = Fighting.d20(() => expressions.number('1d20'), Effecting.given.modifiers(target));
+    const face = this.face(target, { ...context, expressions });
+    const die = Math.max(1, face + (Effecting.given.modifiers(target).allRolls ?? 0));
     const modifier = Fighting.statMod(stat) + this.saveModifier(target) + StrikeMagic.saveBonus(target, context);
     const total = die + modifier, success = total >= difficulty;
     context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: save.stat,
@@ -51,7 +60,7 @@ export class SavingThrows {
     }
     const attribute = RuleConstants.saveKinds[kind] as Attribute;
     const broad = ModifierSet.broadSaves.includes(kind), modifiers = Effecting.given.modifiers(target);
-    const face = Fighting.natural(() => context.expressions!.number('1d20'), modifiers);
+    const face = this.face(target, context);
     const die = broad ? face : Math.max(1, face + (modifiers.allRolls ?? 0));
     const modifier = Fighting.statMod(Effecting.given.scores(target)[attribute]);
     const bonus = this.saveModifier(target, kind) + StrikeMagic.saveBonus(target, context)

@@ -171,7 +171,7 @@ describe('magic on a particular weapon', () => {
       expect(wield(s, 'other').weapon.enhancement).toBeUndefined();
     }
   });
-  it('keeps the stronger enchantment, caps it at five and ends it on release', () => {
+  it('keeps the stronger enchantment, caps it at five and clears it from the former bearer', () => {
     const id = 'greater_magic_weapon', s = armed(id, 20);
     const mage = s.acquire(['mage']);
     try {
@@ -183,6 +183,37 @@ describe('magic on a particular weapon', () => {
     expect(wield(s).weapon.enhancement).toBe(5);
     Items.drop(s, 'hero', 'a');
     expect(s.get('hero').state.conditions.filter(c => c.source === 'a')).toEqual([]);
+  });
+  it('keeps the blade and its remaining spell through a watch on the ground and a reload', () => {
+    const s = armed('greater_magic_weapon'), lease = s.acquire(['hero']);
+    try {
+      lease.creatures[0]!.state.inventory![0]!.material = 'silver';
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    enchant(s, 'greater_magic_weapon');
+    Items.drop(s, 'hero', 'a');
+    const before = s.held();
+    FieldUse.advance(s, 1, []);
+    const back = new CreatureStore(s.catalog, s.snapshot, JSON.parse(JSON.stringify(s.loose.snapshot)));
+    expect(() => Items.take(back, 'other', { id: 'a', definition: 'dagger' })).toThrow();
+    expect(() => back.loose.collect('a', () => { throw new Error('rejected'); })).toThrow('rejected');
+    Items.take(back, 'other', { id: 'a', definition: 'longsword' }, true);
+    expect(() => Items.take(back, 'hero', { id: 'a', definition: 'longsword' })).toThrow('already owned');
+    expect(wield(back, 'other').weapon.enhancement).toBe(4);
+    expect(back.get('other').state.inventory![0]!.material).toBe('silver');
+    expect(back.get('other').state.conditions.find(c => c.source === 'a')!.remaining).toBe(101);
+    expect(back.loose.size).toBe(0);
+    expect(before.loose.get('a')!.spells[0]!.remaining).toBe(102);
+  });
+  it('lets a short weapon spell run out while nobody holds the blade', () => {
+    const s = armed('magic_weapon');
+    enchant(s, 'magic_weapon');
+    Items.drop(s, 'hero', 'a');
+    FieldUse.advance(s, 1, []);
+    expect(s.loose.get('a')!.spells[0]!.remaining).toBe(1);
+    FieldUse.advance(s, 2, []);
+    Items.take(s, 'hero', { id: 'a', definition: 'longsword' }, true);
+    expect(wield(s).weapon.enhancement).toBeUndefined();
   });
   it('offers a held weapon, never a bare hand or an already magical blade', () => {
     const s = armed('magic_weapon');

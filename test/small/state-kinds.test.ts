@@ -4,6 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { CombatProjection } from '../../src/combat-projection';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
+import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
 // A thing is of the kind its state says it is (OR-10601), in the world and in the hands that hold it.
@@ -40,6 +41,25 @@ const of = (t: { campaign: PlaySession['campaign'] }) => {
 };
 
 describe('What a thing is, by its state (OR-10601)', () => {
+  it('recovers a wand from the floor after resuming without replenishing its charges', async () => {
+    const t = await start(yard('Item rod "a copper wand" is wand_of_lightning at yard.'));
+    const take = t.journey.choices().find(c => c.command.startsWith('take_item(') && c.command.includes('t__rod'))!.command;
+    await t.perform(take);
+    const store = t.campaign.creatureStore, owner = t.campaign.readout.creatures
+      .find(c => c.state.inventory?.some(i => i.id === 't__rod'))!.id;
+    const lease = store.acquire([owner]);
+    try {
+      lease.creatures[0]!.state.inventory!.find(i => i.id === 't__rod')!.charges = 3;
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    await t.perform('put_item(t__rod)');
+    const back = PlaySession.resume(structuredClone(t.session.checkpoint()));
+    await Played.leg(back, take);
+    const held = back.campaign.creatureStore.get(owner).state.inventory!;
+    expect(held.find(i => i.id === 't__rod')!.charges).toBe(3);
+    expect(back.campaign.creatureStore.loose.size).toBe(0);
+    expect(t.campaign.creatureStore.loose.get('t__rod')!.item.charges).toBe(3);
+  });
   it('strikes as the keener kind once whetted, and as it did once dulled', async () => {
     const t = await armed(), before = of(t);
     expect(before).toMatchObject({ world: ['longsword'], held: 'longsword', worn: true });

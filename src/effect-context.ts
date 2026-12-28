@@ -1,6 +1,6 @@
 import type { Content } from './content';
 import type { Expressions } from './rules/expressions';
-import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { Area, ArenaAbility, Effect, Save } from 'kyr-lang';
 import type { CombatEvent, Fighter } from './model';
 import type { HookKey } from './rules/catalog-schema';
 import type { Recovery } from './rules/daily-uses';
@@ -25,6 +25,9 @@ export interface EffectContext {
   spell?: boolean;
   spellProfile?: ArenaAbility['spell'];
   spellCastId?: string;
+  // A single-target saving throw can redirect the whole spell before its first effect.
+  spellSaves?: Map<Save, boolean>;
+  advantage?: { face?: number };
   // The conditions what is being done lays on by itself (a venomous bite's poison): its harm's kind does not also
   // trigger them, so it has one chance to, not two (CB-14, the lead's ruling).
   applies?: ReadonlySet<string>;

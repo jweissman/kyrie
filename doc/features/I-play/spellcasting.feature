@@ -1403,3 +1403,18 @@ Feature: Spellcasting
     Spec: test/arcane-corrections.test.ts
     In: spellbook effects in combat
     Test: turns a charmed foe against its side and gives command only for domination
+
+  Scenario: A blade on the ground keeps the unspent duration of its spell
+    Spec: test/field-magic.test.ts
+    In: magic on a particular weapon
+    Test: keeps the blade and its remaining spell through a watch on the ground and a reload
+
+  Scenario: A natural twenty turns a targeted spell back on its caster
+    Spec: test/fight-carried.test.ts
+    In: a thing that casts a spell
+    Test: turns the whole spell on a natural twenty with the original save DC and one slot
+
+  Scenario: The Wand of Wonder draws for up to five foes
+    Spec: test/fight-carried.test.ts
+    In: a thing that casts a spell
+    Test: draws the wand’s nine wonders across seeds, up to five per charge

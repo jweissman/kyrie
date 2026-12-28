@@ -27,6 +27,7 @@ export interface Modifiers {
   saveVersusAll?: number; saves?: Record<string, number>; attributes?: Partial<Record<Attribute, number>>;
   // The share of a blow its holder sends back on whoever dealt it (Orsino's reflect).
   reflectDamagePercent?: number;
+  turnOnSave?: boolean; reflectSpellChance?: number; spellSaveDamage?: Dice;
   resistances?: Record<string, number>; immune?: string[]; noActions?: boolean; noSpellcasting?: boolean;
   bonusHealing?: Dice; bonusSpellDC?: number; onTurnEnd?: Periodic[];
   // What stands before its holder's hit points, thrown as the condition is laid (see Pools): a barrier, until its
@@ -69,29 +70,29 @@ export interface Modifiers {
   // it in what falls on many (see Targeting.candidates).
   untargetable?: boolean;
 }
-export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
+export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing' | 'spellSaveDamage';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent'
   | 'spellPenetration' | 'missChance' | 'weaponPenalty';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
   | 'noMissiles' | 'flee' | 'invisible' | 'seeInvisible' | 'darkvision' | 'ignoreConcealment'
   | 'rerollNaturalOnes' | 'untargetable'
-  | 'rerollConcealment';
+  | 'turnOnSave' | 'rerollConcealment';
 
 export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
     'initiative', 'allRolls', 'saveVersusAll', 'bonusSpellDC', 'bonusSpellDamage', 'extraAttacksPerTurn',
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
     'reflectDamagePercent', 'spellPenetration', 'missChance', 'weaponPenalty'];
-  static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
+  static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing', 'spellSaveDamage'];
   static readonly broadSaves = ['fortitude', 'reflex', 'will'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
     'controlledActions', 'noMissiles', 'flee', 'invisible', 'seeInvisible', 'darkvision', 'ignoreConcealment',
     'rerollNaturalOnes', 'untargetable',
-    'rerollConcealment'];
+    'turnOnSave', 'rerollConcealment'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
     'resistances', 'immune', 'barrier', 'absorbs', 'tempHp', 'reduces', 'onTurnEnd', 'force', 'resist', 'images',
-    'concealment', 'rangedConcealment',
+    'concealment', 'rangedConcealment', 'reflectSpellChance',
     'xpMultiplier'];
   // Orsino's gatherEffects: numbers add, maps add per key, flags and lists accumulate.
   static sum(list: Modifiers[]): Modifiers {
@@ -118,6 +119,9 @@ export class ModifierSet {
       if (m.force !== undefined) { out.force = Math.max(out.force ?? 0, m.force); }
       // Multipliers of experience compound (two of a tenth more come to 1.21), as Orsino's one would were there two.
       if (m.xpMultiplier !== undefined) { out.xpMultiplier = (out.xpMultiplier ?? 1) * m.xpMultiplier; }
+      if (m.reflectSpellChance !== undefined) {
+        out.reflectSpellChance = Math.max(out.reflectSpellChance ?? 0, m.reflectSpellChance);
+      }
       if (m.concealment !== undefined) { out.concealment = Math.max(out.concealment ?? 0, m.concealment); }
       if (m.rangedConcealment !== undefined) {
         out.rangedConcealment = Math.max(out.rangedConcealment ?? 0, m.rangedConcealment);

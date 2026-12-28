@@ -16,6 +16,8 @@ export class StateKinds {
     if (!now.length) { return false; }
     const kinds = new Map(now.map(r => [r.args[0]!, r.args[2]!]));
     this.carried(host, kinds);
+    const store = host.tickState.creatures;
+    if (store.loose.size) { store.loose.remake(store.catalog, kinds); }
     host.commitWorld(world.apply([...kinds].flatMap(([item, kind]): Change[] => [
       ...world.related('itemKind', item).map(r => ({ kind: 'retract' as const, call: ModuleWriter.call('itemKind', ...r.args) })),
       { kind: 'assert', call: ModuleWriter.call('itemKind', item, kind) }])));

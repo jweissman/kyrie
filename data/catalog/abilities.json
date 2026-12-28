@@ -1,6 +1,23 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "wand_wonders": {
+      "name": "Wonders",
+      "kind": "technique",
+      "description": "Draw a spell for each of up to five foes.",
+      "effects": [{"kind": "random", "target": "random enemies", "count": {"kind": "literal", "value": 5}, "effects": [
+        {"kind": "cast", "ability": "magic_missile", "target": "enemy"},
+        {"kind": "cast", "ability": "fireball", "target": "enemy"},
+        {"kind": "cast", "ability": "lightning_bolt", "target": "enemy"},
+        {"kind": "cast", "ability": "cone_of_cold", "target": "enemy"},
+        {"kind": "cast", "ability": "invisibility", "target": "self"},
+        {"kind": "cast", "ability": "flight", "target": "self"},
+        {"kind": "cast", "ability": "heal", "target": "self"},
+        {"kind": "cast", "ability": "summon_monster", "target": "self"},
+        {"kind": "cast", "ability": "summon_elemental", "target": "self"}
+      ]}],
+      "source": {"kyr": true, "notes": "The nine draws of Orsino’s Wand of Wonder, at the wielder’s level."}
+    },
     "lesser_planar_binding": {"name": "Planar Binding, Lesser", "kind": "spell", "description": "Call a medium fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/medium_fire_elemental", "target": "self", "level": 4}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding-lesser", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
     "planar_binding": {"name": "Planar Binding", "kind": "spell", "description": "Call a large fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/large_fire_elemental", "target": "self", "level": 8}], "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
     "greater_planar_binding": {"name": "Planar Binding, Greater", "kind": "spell", "description": "Call a huge fire elemental to fight for you, if it fails a Will save and an opposed Charisma check.", "effects": [{"kind": "summon", "creature": "elemental/huge_fire_elemental", "target": "self", "level": 16}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "bargain": true}, "source": {"kyr": true, "srd35": "spell:planar-binding-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One specified elemental and one service for the encounter. Assumes the circle and preparation. No escape attempts, counteroffers or reprisals."}},
