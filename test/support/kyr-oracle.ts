@@ -190,6 +190,8 @@ export class KyrOracle {
       if (this.differs && hosted) { this.differs = "the host's own act"; this.left = true; }
       if (this.differs && (talked || this.put(world))) { this.differs = 'talk the host opens'; this.left = true; }
     }
+    this.parted ||= !this.left && this.ruled(world);
+    if (this.differs && !this.left && this.parted) { this.differs = "a shared package's rule"; this.left = true; }
     const verdict = this.left ? 'outside' : this.differs ? 'differ' : 'agree';
     const v: Verdict = { n: this.at.n, spec: this.at.spec, module: this.module.id, verdict, steps: this.steps,
       ...this.differs ? { why: this.differs } : {} };
@@ -204,6 +206,27 @@ export class KyrOracle {
     const more = host.filter(x => !ours.includes(x));
     return !!more.length && ours.every(x => host.includes(x)) && more.every(x => asked.includes(x));
   }
+  // Whether the shared packages' rules had, at this step or one before it, a hand in what the fragment reads.
+  private parted = false;
+  // Whether what the two differ in came of the shared packages' own rules, which the host fires and the reference has
+  // not: a fact those rules write and a rule or an act of the fragment's asks for, true of one and not of the other
+  // (sentBack, taken back once the company is told of it); or one of the fragment's own people stood elsewhere, of
+  // whom a package that moves people says something (a messenger, once sent).
+  private ruled(world: World): boolean {
+    const { written, moving } = KyrOracle.sharedRules(), prefix = `${this.module.id}__`;
+    const asked = JSON.stringify([this.module.rules ?? [], this.module.actions.map(a => a.requires)]);
+    const names = new Set([...written].filter(n => asked.includes(`"name":"${n}"`)));
+    const host = this.facts(world, prefix), ours = this.facts(this.run.world), of = (facts: string[]) =>
+      facts.filter(f => names.has(f.slice(0, f.indexOf('(')))).sort().join(' ');
+    if (of(host) !== of(ours)) { return true; }
+    const at = (own: string[], g: string) => this.where(own, g);
+    return this.module.entities.some(e => e.type === 'group' && at(host, e.id) !== at(ours, e.id)
+      && host.some(f => moving.has(f.slice(0, f.indexOf('('))) && f.slice(f.indexOf('(') + 1).startsWith(`${e.id}, `)));
+  }
+  private facts(world: World, prefix = ''): string[] {
+    const plain = (s: string) => KyrOracle.plain(s, prefix);
+    return world.snapshot.relations.map(r => `${plain(r.name)}(${r.args.map(plain).join(', ')})`);
+  }
   private difference(world: World, after: string): string | undefined {
     const host = this.own(world, `${this.module.id}__`), ours = this.own(this.run.world);
     const only = (a: string[], b: string[]) => a.filter(x => !b.includes(x));
@@ -213,9 +236,7 @@ export class KyrOracle {
   }
   // The fragment's own facts and measures, and where its own entities are, as the reference names them.
   private own(world: World, prefix = ''): string[] {
-    const plain = (s: string) => prefix && s.startsWith(`${prefix}own_`) ? s.slice(prefix.length + 4)
-      // What an act made is named for what it was made with (WorldMade), each named by the host within it too.
-      : prefix && s.startsWith(prefix) ? s.slice(prefix.length).replaceAll(`__${prefix}`, '__') : s;
+    const plain = (s: string) => KyrOracle.plain(s, prefix);
     const m = this.module, own = new Set(m.entities.filter(e => !KyrOracle.sharedNames().entities.has(e.id))
       .map(e => e.id));
     const names = new Set([...m.relations, ...m.measures].map(s => s.name)
@@ -226,6 +247,12 @@ export class KyrOracle {
       .map(r => `${r.name}(${r.args.join(', ')})`),
     ...measures.map(x => ({ name: plain(x.call.name), args: x.call.args.map(plain), value: x.value }))
       .filter(x => names.has(x.name)).map(x => `${x.name}(${x.args.join(', ')})=${x.value}`)].sort();
+  }
+  // A name of the host's as the reference has it.
+  private static plain(s: string, prefix: string): string {
+    return prefix && s.startsWith(`${prefix}own_`) ? s.slice(prefix.length + 4)
+      // What an act made is named for what it was made with (WorldMade), each named by the host within it too.
+      : prefix && s.startsWith(prefix) ? s.slice(prefix.length).replaceAll(`__${prefix}`, '__') : s;
   }
   // The host's world as it begins, as the reference names it: each fact and measure of a name the module (or the
   // kernel) declares, the host's own (able, company, what is known) with the fragment's.
@@ -356,6 +383,17 @@ export class KyrOracle {
     const others = Object.keys(declared.packages).filter(n => !declared.kernel.includes(n));
     return this.shared = [...this.kernelModules(), ...others.map(n => ModuleParser.parseWithin(
       VocabularyContext.none.fork(), readFileSync(join(root, `${n}.kyr`), 'utf8')))];
+  }
+  // The facts the shared packages' own rules write, the kernel's apart; and the relations of each package that has a
+  // rule which puts somebody somewhere.
+  private static rules?: { written: Set<string>; moving: Set<string> };
+  private static sharedRules() {
+    const writes = (m: Module) => [...JSON.stringify((m.rules ?? []).map(r => r.effects))
+      .matchAll(/"kind":"(?:assert|retract)","call":\{"kind":"call","name":"(\w+)"/g)].map(x => x[1]!);
+    const kernel = new Set(this.kernelModules().flatMap(m => m.relations.map(r => r.name)));
+    const others = this.sharedModules().filter(m => !this.kernelModules().includes(m));
+    return this.rules ??= { written: new Set(others.flatMap(writes).filter(n => !kernel.has(n))),
+      moving: new Set(others.filter(m => writes(m).includes('at')).flatMap(m => m.relations.map(r => r.name))) };
   }
   private static names?: { entities: Set<string>; functions: Set<string> };
   private static sharedNames() {
