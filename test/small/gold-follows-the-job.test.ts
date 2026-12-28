@@ -88,8 +88,8 @@ describe('a job taken up', () => {
     };
     expect([await done('hatch after rats_job_aim'), await done('rats_job_hatch')]).toEqual(['t__hatch', undefined]);
   }, 30000);
-  // Osmund's Out learned, an aim to Tamsen and an aim to the fell arose by that one answer, and the page went off to the
-  // work set aside (OR-13243).
+  // Osmund's Out learned, an aim to Tamsen and an aim to the fell arose by that one answer, and the page went off to
+  // the work set aside (OR-13243).
   it('leads on to the one of two parts that its author says is next, both arisen by one act, before what was set aside', async () => {
     const done = async (hatch: string) => {
       const kyr = town.replace('Goal false.', `Objective rats_job_floor when cleared(party) toward shop "See to the floor.".
