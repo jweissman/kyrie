@@ -176,7 +176,8 @@ export class LedAgain {
   again(place: string, command: string, whys: readonly Why[]): boolean {
     const back = this.r.came.get(place) === this.r.mark;
     // A try that failed is worth another or not by what it turned on (OR-13212), however often it has been led.
-    if (whys.some(w => LedAgain.aimed.has(w)) && TriedAgain.worth(this.#campaign, place, command)) { return false; }
+    if (whys.some(w => LedAgain.aimed.has(w))
+      && TriedAgain.worth(PlayerFrame.of(this.#campaign), place, command)) { return false; }
     const waits = command.startsWith('travel:') && LedAgain.waits(whys);
     const journey = waits || (command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w)));
     return [...this.r.done.get(place) ?? []].some(([led, d]) => {
@@ -221,7 +222,7 @@ export class LedAgain {
   // Of one the world can be asked of, it is, and nothing counted (WaysOfAim.stopped).
   stopped(place: string, aim = this.aim): Stop | undefined {
     const stop = this.stop(place, aim), shut = !!stop?.bar && !stop.bar.works;
-    if (stop?.tried && !TriedAgain.spent(this.#campaign, place, stop.tried.act)) { return undefined; }
+    if (stop?.tried && !TriedAgain.spent(PlayerFrame.of(this.#campaign), place, stop.tried.act)) { return undefined; }
     return stop && (shut || (this.r.bore.get(aim) ?? 0) - stop.bore < 2 ** (stop.times - 1)) ? stop : undefined;
   }
   // The same, lapsed or not.
@@ -232,7 +233,7 @@ export class LedAgain {
   get spent(): { from: string; tried: Spent } | undefined {
     return [...this.r.stops].flatMap(([at, { tried }]) => {
       const i = at.lastIndexOf('|'), from = at.slice(i + 1);
-      return at.slice(0, i) === this.aim && tried && TriedAgain.spent(this.#campaign, from, tried.act)
+      return at.slice(0, i) === this.aim && tried && TriedAgain.spent(PlayerFrame.of(this.#campaign), from, tried.act)
         ? [{ from, tried }] : [];
     }).at(-1);
   }
