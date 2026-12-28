@@ -65,16 +65,19 @@ export class KeptJoins {
   static read(m: object, list: string): readonly unknown[] {
     return (m as Record<string, unknown[] | undefined>)[list] ?? this.none;
   }
-  // Read in step with the list as it stands while they are the same (a list a join appends to), the rest by identity;
-  // once for each list as a slot held it and as it stands (see SlotsRead).
+  // Counted in step with the list as it stands while they are the same (a join appends to a list: nearly all of nearly
+  // every one, with nothing made for an entry of it, OR-12924), the rest by identity; once for each list as a slot
+  // held it and as it stands (see SlotsRead).
   private static list(slot: readonly unknown[], now: readonly unknown[], fields: readonly string[], read: SlotsRead):
     KeptList {
     const known = read.lists.get(slot);
     if (known?.[0] === now) { return known[1]; }
-    const out: KeptList = [];
-    let index: Map<unknown, number> | undefined;
-    for (const [n, x] of slot.entries()) {
-      const i = now[n] === x ? n : (index ??= new Map(now.map((y, j) => [y, j]))).get(x), last = out.at(-1);
+    let n = 0;
+    while (n < slot.length && n < now.length && now[n] === slot[n]) { n++; }
+    const out: KeptList = n ? [[0, n]] : [];
+    for (; n < slot.length; n++) {
+      const x = slot[n], last = out.at(-1);
+      const i = now[n] === x ? n : read.places(now).get(x);
       if (i === undefined) { out.push({ x: this.named(x, fields) }); } else if (Array.isArray(last) && last[1] === i) {
         last[1]++;
       } else { out.push([i, i + 1]); }

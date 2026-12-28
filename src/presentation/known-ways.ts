@@ -70,8 +70,8 @@ export class KnownWays {
     return this.grouped(this.known(campaign, roam), this.flags(campaign.module, { clear, roam, barred }));
   }
   // Every way the company knows, one barred among them, and one off into the open country, which no journey is laid
-  // over (edges): for a map of them (HexView).
-  static every(campaign: CampaignView): readonly WayInfo[] { return this.known(campaign, false); }
+  // over (edges): for a map of them (HexView). roam: and those across the open country, as a search that roams asks.
+  static every(campaign: CampaignView, roam = false): readonly WayInfo[] { return this.known(campaign, roam); }
   // The site a place the company is sent to is a room of, or stands outside of (the mound a barrow's door is in).
   static site(campaign: CampaignView, place: string): string | undefined {
     return SiteOutsides.site(campaign.world, EntityIndex.of(campaign.module.entities).byId, place);
