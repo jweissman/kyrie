@@ -73,11 +73,13 @@ Module world_services "Lodging, goods and camping" {
   // takes the word of a stranger who has not the coin (OR-13170). That it is owed is a fact beside how much,
   // so that settling is asked of whoever owes and of nobody else.
   Relation owesBed(group, group). Measure owedBed(group, group).
+  // Asked of the company alone, before any host is: one with four coin has the price of a night in any inn.
+  Query bedOnWord(c: group) means companyHolds(c, good_for_it) or quantity(c, gold) < 4.
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
     Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
+      and bedOnWord(actor) and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
       and (companyHolds(actor, good_for_it) or (quantity(actor, gold) < fee(service) and leans(host, lean_easy))).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Assert owesBed(host, actor). Set owedBed(host, actor) to fee(service).
@@ -151,6 +153,8 @@ Module world_services "Lodging, goods and camping" {
   // than its wares, each "Haggle with Soveliss for a lantern" (OR-1852, cold round A1).
   Relation haggledWith(group, group). Relation haggledDown(group). Relation haggledUp(group).
   Relation haggledItem(item). Relation haggled(group, good).
+  // Asked again once a turn's other rules have written, so that a price somebody says has moved is the price on the page.
+  Rules settle.
   Query haggleable(m: group, site: place) means (soldBy(?w, m) and forSale(?w) and at(?w, site) and price(?w) > 1)
     or (sells(m, ?g) and quantity(m, ?g) >= 1 and goodsPrice(m, ?g) > 1).
   Action haggle_wares(actor: group, merchant: group, site: place) "Haggle with {merchant}" {

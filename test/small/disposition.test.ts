@@ -80,17 +80,14 @@ describe('one thing broken before its owner', () => {
   it('is put on the price of everything by one who is greedy, and taken off again when it is paid for', async () => {
     const t = await Shop.broken(finnan(`Manner stoic. ${Shop.oil}`));
     expect(Shop.told(t)).toContain('‘That goes on the price of everything.’');
-    await t.perform('wait(party)');
     expect([Shop.price(t), Shop.holds(t, 'refusesService', 'finnan', 'party')]).toEqual([4, false]);
     expect(t.journey.choices().some(c => c.label.startsWith('Pay Finnan for the damage'))).toBe(true);
     await Shop.does(t, 'pay_last(');
-    await t.perform('wait(party)');
     expect([Shop.price(t), Shop.holds(t, 'soured', 'finnan', 'party')]).toEqual([3, false]);
   });
   it('makes one who is timid give way to a company of the first level', async () => {
     const t = await Shop.broken(finnan(`Manner compassionate. ${Shop.oil}`));
     expect(Shop.told(t)).toContain('Finnan looks at you, and backs away.');
-    await t.perform('wait(party)');
     expect(Shop.price(t)).toBe(2);
   });
   it('shuts the door of one who is stern, each time until it is paid for', async () => {
@@ -132,11 +129,46 @@ describe('a thing taken from whoever keeps a house', () => {
     expect(Shop.holds(timid, 'owns', 'finnan', 'ring')).toBe(false);
     expect(Shop.told(greedy)).toContain('‘Put it back, or pay for it.’');
   });
+  it('handed back settles the taking alone, where what was broken is on the price of everything', async () => {
+    const t = await Shop.does(await Shop.broken(finnan(`Manner stoic. ${Shop.oil}`)), 'take_out(party,t__ring');
+    expect([stands(t), !!Shop.row(t, 'carry_water('), !!Shop.row(t, 'pay_last(')]).toEqual([['refusesService'], false, false]);
+    await Shop.does(t, 'give_back(');
+    expect([stands(t), Shop.price(t)]).toEqual([[], 4]);
+    await Shop.does(t, 'pay_last(');
+    expect(Shop.price(t)).toBe(3);
+  });
   it('is handed back, or paid for at its worth, and then dealt over again', async () => {
     const back = await taken('Manner stoic.'), paid = await taken('Manner stoic.');
     expect(Shop.row(paid, 'pay_last(')).toBeUndefined();
     await Shop.does(back, 'give_back('); await Shop.does(paid, 'pay_worth(');
     expect([back, paid].map(stands)).toEqual([[], []]);
     expect(Shop.holds(paid, 'owns', 'finnan', 'ring')).toBe(false);
+  });
+});
+describe('a band whose better the company put down', () => {
+  // Come in from the hall upon the gang, with their captain fallen in his den.
+  const met = async (more: string, site = 'Initially Assert peril(old_mint).') => {
+    const band = (id: string, name: string, at: string, level: number) => `Person ${id} "${name}" at ${at} { Role "robbers".
+      Ancestry human. Calling commoner. Level ${level}. Temperament territorial. Lair ${at}. ${id === 'gang' ? more : ''} }
+      Initially Assert bandSort(${id}, sort_folk).`;
+    const t = await Tiny.start(`
+      Place old_mint "the old mint" is wilderness.
+      Place hall "the hall" is room within old_mint.
+      Place den "the den" is room within old_mint.
+      Place loft "the loft" is room within old_mint.
+      Passage arch "the arch" is doorway between hall and den taking 1 minute.
+      Company party "You" of 1 at hall.
+      ${band('gang', 'the gang', 'den', 1)} ${band('captain', 'the captain', 'loft', 4)} ${site}
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 1 }] });
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('felled', 'party', 't__captain') }]));
+    return Shop.does(t, 'go(');
+  };
+  it('lays down its arms as the company comes in, unless it is stern or it was in another place', async () => {
+    const t = await met('');
+    expect(Shop.told(t)).toContain('hands held open: ‘We heard what you did to the captain. Take it all.’');
+    expect([Shop.holds(t, 'yielded', 'gang', 'party'), Shop.holds(t, 'tolerates', 'gang', 'party')]).toEqual([true, true]);
+    for (const other of [met('Manner proud.'), met('', '')]) {
+      expect(Shop.holds(await other, 'yielded', 'gang', 'party')).toBe(false);
+    }
   });
 });
