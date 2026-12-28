@@ -143,6 +143,10 @@ export class Foundings {
     const W = land.width, near = [-W, -1, 1, W, -W - 1, -W + 1, W - 1, W + 1].map(d => at + d);
     return near.some(c => land.cover[c] === 'sea') ? 'sea' : undefined;
   }
+  // The village a life begins in is small, and has more than its size would give it (DR-510): a house travellers sleep
+  // in, a church, and a trader's yard at its gate. Read as a hamlet's, its traveller had been said to be on the green,
+  // and its priest to keep a cross by the way.
+  private static readonly village = { keeping: 'alehouse', holy: 'shrine', selling: 'shop' } as const;
   private static make(region: Region, s: Settlement, kind: Kind): Founding {
     const e = this.table.foundings[kind], draw = new Draw(`${RegionKey.of(region)}:${s.id}:founding`);
     const crossed = kind === 'crossing' ? this.crossing(region, region.settlements.indexOf(s)) : undefined;
@@ -159,8 +163,8 @@ export class Foundings {
       ...scenes?.length ? { scene: this.fill(draw.pick(scenes), words) } : {},
       ...e.life ? { life: this.fill(draw.pick(e.life), words) } : {},
       ...place ? { place: this.filled(place, words) } : {},
-      keeping: e.keep[s.size as keyof Sized] as Keeping, holy: e.holy[s.size as keyof Sized] as Holy,
-      selling: e.sell[s.size as keyof Sized] as 'shop' | 'door', works: e.works };
+      ...ReferenceSettlement.is(region, s) ? this.village : { keeping: e.keep[s.size as keyof Sized] as Keeping,
+        holy: e.holy[s.size as keyof Sized] as Holy, selling: e.sell[s.size as keyof Sized] as 'shop' | 'door' }, works: e.works };
   }
   private static place(e: Entry, s: Settlement): FoundingPlace | undefined {
     if (!e.place) { return undefined; }
