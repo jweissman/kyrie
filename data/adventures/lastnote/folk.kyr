@@ -1,0 +1,14 @@
+Module lastnote "The Last Note" {
+  // Tamsen keeps to her grandmother's kitchen, comes out into the yard at night, and goes to the Hessel coach on the third
+  // morning at eight unless something has asked her to stay.
+  Route tamsen_round for tamsen priority 5 when not tamsenStays(party) and not tamsenGone(party) and not tamsenCame(party) {
+    home "at home" at kitchen from watch 0.
+    night "in the yard" at yard from day 1 hour 21.
+    bed "indoors" at kitchen from day 2 hour 1.
+    night2 "in the yard" at yard from day 2 hour 21.
+    bed2 "indoors" at kitchen from day 3 hour 1.
+    coach "waiting for the coach" at road from day 3 hour 8.
+  }
+  Rule tamsen_coach when coachGone() and not tamsenStays(party) and not tamsenCame(party) and not tamsenGone(party) and at(tamsen, ?p)
+    says "Down the dale road, small and far, the Hessel coach goes over the bridge with its lamps lit against the grey, and a girl's bag on the roof." { Retract at(tamsen, ?p). Assert tamsenGone(party). }
+}

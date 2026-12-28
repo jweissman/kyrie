@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "source": [
+    "facts.kyr",
+    "site.kyr",
+    "site.scene",
+    "fettle.kyr",
+    "folk.kyr",
+    "osmund.scene",
+    "tamsen.scene",
+    "hobbet.scene",
+    "trial.kyr",
+    "trial.scene",
+    "endings.kyr",
+    "endings.scene",
+    "company.kyr"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}
