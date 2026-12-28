@@ -3137,6 +3137,7 @@
     "test/small/words-that-warm.test.ts": 2030,
     "test/small/talk-forms.test.ts": 610,
     "test/small/trial.test.ts": 1580,
-    "test/small/found-by-known-name.test.ts": 2030
+    "test/small/found-by-known-name.test.ts": 2030,
+    "test/circus-trial.test.ts": 4010
   }
 }

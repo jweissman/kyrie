@@ -50,7 +50,7 @@ Feature: Checks put in conversation
     Status: closed (28 Dec, narratology-1228): kyr-lang's Riddle takes `Answer id "label" by check(...) "said"
       otherwise "said".`; the answer is a topic of the talk resolved by its check, the riddle solved where it is made
       and answered wrong where not, its latch written by both ends. The rows read "Lift it · likely · one try". A
-      trial written into a town's table, and its photographs, are OR-13325
+      trial that stands in play, with its photographs, is OR-13325
 
   @OR-13322 @P2 @requirement
   Scenario: A faculty opens a thing to ask, and the talk names the one who noticed
@@ -74,11 +74,26 @@ Feature: Checks put in conversation
     When: M23, Game
 
   @OR-13325 @P2 @requirement
-  Scenario: A trial stands in a town's table, and is looked at on the page
-    Wanted: OR-13320's remainder. One trial written into a table of data/generation (a smith, a ferryman, a
-      gate), met three ways by three faculties, with a second try on new grounds; its page photographed at 1280 and
-      390 with the trial standing and after each end (DR-019). Its words are paid for by pruning, for the corpus's
-      count only falls | DR-523, DR-524
+  Scenario: A trial stands in play, and is looked at on the page
+    Wanted: "Please try to make sure at least a simple example is actually integrated into the playable experience."
+      One trial where a life comes to it, met three ways by three faculties, with a second try on new grounds; its
+      page photographed at 1280 and 390 (DR-019); its words paid for by pruning | the owner, 28 December
+      (asks/2026-12-28-a-trial-in-play.md); DR-523, DR-524
+    Spec: test/circus-trial.test.ts
+    In: Honoria's trial at the cookhouse table
+    Test: is met once: lost, no way is left, till one who has learned the Feint has it again
+    Status: closed (28 Dec, narratology-1228): Honoria Bulstrode's arm-wrestling in Wapshott's circus, which every
+      first country keeps (data/goings-on/circus/art.kyr), is a Riddle of three tried answers: brawn, insight,
+      performance; lost, it is had again with Mumchance's Feint. Photographed in the drawn country a1 at 1280 and
+      390, standing and after a miss: each row says its odds and "one try", and at 1280 whoever tries it. Paid for
+      by 112 cuts of "very" in telling. A trial in a drawn town's own table is OR-13321
+    When: M22-beta, World
+
+  @OR-13321 @P3 @requirement
+  Scenario: A trial stands in a drawn town's own table
+    Wanted: OR-13325's remainder. One trial written into a table of data/generation (a smith, a ferryman, a gate),
+      so that every town drawn has somebody who sets one, in the town's own dress; outside the first hour while it
+      takes mends alone (DR-506) | DR-523
     Status: open (28 Dec)
     When: M23, World
 
@@ -86,7 +101,7 @@ Feature: Checks put in conversation
   Scenario: The six laws of a talk are counted, and held
     Wanted: doc/design/conversation.md §6 as an instrument. `scripts/support prose talks` counts a talk's forms as
       written (3,502 topics, 374 answers, 14 questions put by a person, 6 things a faculty opens, 0 topics resolved
-      by a check, 2 riddles). Wanted: the same by walk in the first hour (of the people met, the share who ask
+      by a check, 3 riddles with 5 answers tried). Wanted: the same by walk in the first hour (of the people met, the share who ask
       anything; of the talks had, the share with a row that shows the company's make, and the share that change
       something the world keeps), each a ratchet that only rises | DR-524
     Status: open (28 Dec)
