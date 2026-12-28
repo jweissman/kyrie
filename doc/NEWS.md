@@ -427,6 +427,9 @@ unchanged: would a player willingly make a fifth expedition?
   sixty-eight stories out, eleven in the worst (OR-13237).
 - **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
   that names no skill there is lists those there are (OR-13235, OR-13236).
+- **What has failed twice is not lost.** The page led you to try a thing twice, and never again, and said that nothing could
+  be done there. It says now that it has failed, turns you to other work, and brings you back once you have slept on it or
+  have somebody along, or a tool, that makes it likelier (OR-13212).
 
 ## Next to land
 
