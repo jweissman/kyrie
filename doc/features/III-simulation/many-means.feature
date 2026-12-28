@@ -27,3 +27,9 @@ Feature: Intervention by body, word, wealth, wit or magic
     How: the negative space OR-8651 names (dexterity and constitution); the encounter-pressure tables (OR-9695) its
       combat half; situations' dimensions (OR-9689) give the occasions
     When: M22-gamma, World
+
+  @OR-13298 @P2 @direction
+  Scenario: Anybody can be won over to the company: by magic, by a wish, or by a ruling
+    Wanted: Whoever stands in front of the company can come to be of it, whether or not anybody wrote them for hire. Charm Person cast on them where they stand has them come along for as long as it lasts, and they know it afterwards; a stronger enchantment lasts longer and costs more; a wish does it outright; and a ruling may. What they can do is read from what they are, a miller no warrior. Acceptance: a shopkeeper, a guard and a priest each charmed along in talk, each fighting as what they are, each leaving with their mind made up about it when the spell is over, and their shop, gate or shrine standing without them meanwhile | the owner, 28 December (asks/2026-12-28-six-things-to-investigate.md, DR-511)
+    Status: open (28 Dec)
+    When: M22-gamma, Game

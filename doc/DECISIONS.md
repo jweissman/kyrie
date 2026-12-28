@@ -3283,6 +3283,32 @@ Source: asks/2026-12-28-a-village-first.md. Design: architecture/mission-22/beta
 DR-267. Capability: II-world/expedition-economy.feature. Rows: OR-13288, OR-13289, OR-13290, OR-13291, OR-13292,
 OR-13293, OR-13294, OR-13295.
 
+### DR-511 · Gear that earns, the company drawn close, anyone won over, cycles by terrain, and more that is possible than is offered · 2026-12-28 · active
+
+"Much more should be _possible_ and modelable", of six things the owner asked to have looked into, in no order.
+
+What was found the same day:
+
+- **The company already stands together** in a fight, backstage and over a sheet, shoulders overlapping (DR-487). The
+  panel beside play still gives each a row of their own (OR-12534).
+- **Charm Person is an act of a fight alone,** which turns a foe for as long as it lasts. Nothing in talk reads it, and
+  nobody without a hire written for them can be asked along.
+- **A ruling may already make somebody willing** ("you can recruit …"); what they are worth once they come, and how
+  far a ruling reaches beside that, has been tried by nobody.
+- **Fishing is one written scene** by the water, once; a hook and a net are for sale, and do nothing there.
+
+The lead's calls, which can be taken back:
+
+- **None goes before the opening** (DR-510). The panel's company is the one small enough for beta. The others are
+  gamma's, each begun by a look at what is there, and the fishing pole is the first slice of gear that earns.
+- **Possible is not offered.** An act that helps nobody is legal, has its consequence, and is found by typing it, by
+  the lens of the thing it is done to, or by a ruling. It takes no row of a page and no gold (DR-267, DR-369).
+- **What rulings reach for is counted,** and what is reached for often becomes an act of the engine's. That is how the
+  possible grows, and the tests of a ruling's power are the list it grows from.
+
+Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
+OR-13301.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
