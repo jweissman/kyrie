@@ -62,7 +62,19 @@ const shells = `
 const news = stair.replace('  Goal false.', `
   Action ask_foot "Ask what lies at the foot of the stair" at top { Requires not been(party, foot). Time 1. Result "Dust.". }
   Goal false.`);
+// A lesson not yet earned (DR-510), asked for at the stair-head until the company has been to the foot and time has
+// passed: still offered once it has stood everywhere, and ended by the wait that settles the world.
+const lesson = stair.replace('  Goal false.', `
+  Thing master "the master-at-arms" at top {
+    State doubting "He looks you over, and is not much struck.".
+    State struck "He nods to you.".
+  }
+  Initially Assert state(master, doubting).
+  Rule earned when been(party, foot) and state(master, doubting) { Retract state(master, doubting). Assert state(master, struck). }
+  Action ask_early "Ask the master-at-arms for a lesson" at top { Requires state(master, doubting). Time 1. Result "Come back when you have done something.". }
+  Goal false.`);
 const start = () => Tiny.start(stair, { party, horizon: ['probing', 'belongings'] });
+const real = ActScan.tried.bind(ActScan);
 describe('the hard scan', () => {
   it('stands the company everywhere with every means, presents and performs each act, and finds nothing here', async () => {
     const t = await start(), r = await ActScan.scan(t.journey);
@@ -81,6 +93,19 @@ describe('the hard scan', () => {
     const refused = await ActScan.scan(s.journey);
     expect(refused.gone).toEqual([]);
     expect(ActScan.said(refused.found)).toEqual([expect.stringMatching(/Unavailable command: .*free/)]);
+  });
+  it('performs an act the settling itself ended as it was offered, the wait taken back (DR-510)', async () => {
+    const t = await Tiny.start(lesson, { party, horizon: ['probing', 'belongings'] }), told: string[] = [];
+    const tried = spyOn(ActScan, 'tried').mockImplementation(async (...[j, at, act, found]) => {
+      const done = await real(j, at, act, found);
+      if (act.includes('ask_early')) { told.push(`${j.holds('state', 'master', 'struck')} ${done}`); }
+      return done;
+    });
+    try {
+      const r = await ActScan.scan(t.journey);
+      expect([r.gone, ActScan.said(r.found)]).toEqual([[], []]);
+      expect(told).toEqual(['true false', 'false true']);
+    } finally { tried.mockRestore(); }
   });
   it('reads the question an occasion leaves: its moves the four, no row idle (OR-6160)', async () => {
     const t = await Tiny.start(shells, { party, horizon: ['inhabitants', 'probing', 'belongings'] }), r = await ActScan.scan(t.journey);
