@@ -15,6 +15,10 @@ describe('what is gained, told', () => {
     // One whose name is of several, with none (a bunch picked was "a healing herbs": OR-11051).
     expect(CombatPresenter.format(gain('Healing herbs', 1), state)).toBe('Ilse takes healing herbs.');
   });
+  it('says the article a name opens with small, within its line', () => {
+    expect(CombatPresenter.format(gain('An Aenean counting-coin', 1), state)).toBe('Ilse takes an Aenean counting-coin.');
+    expect(CombatPresenter.got(gain('The green lens of a Pharos', 1) as never, 'Ilse')?.what).toBe('the green lens of a Pharos');
+  });
   it('keeps counts as counts, and a thing already said with its article as it is', () => {
     expect(CombatPresenter.format(gain('Lantern', 2), state)).toBe('Ilse gains 2 lanterns.');
     expect(CombatPresenter.format(gain('experience', 1), state)).toBe('Ilse gains 1 experience.');

@@ -1,3 +1,4 @@
+import { Counted } from '../counted';
 import { Attending } from './attending';
 import type { Choice } from './choice-list';
 import { NamedIn } from './named-in';
@@ -21,8 +22,14 @@ export class QuietPeople {
     const rows = Attending.all([...scene.subjects.flatMap(s => s.choices), ...scene.near, ...scene.far, ...scene.you])
       .filter(r => !!r.command && this.left(r, spent)).map(r => Typography.curl(r.label));
     return new Set(scene.subjects.filter(s => s.kind === 'person' && !s.state && !s.choices.some(c => this.left(c, spent))
-      && !rows.some(r => NamedIn.of(s.name).test(r))
+      && !rows.some(r => NamedIn.of(this.counted(s.name)).test(r))
       && ![...said, ...screen.observed].some(l => this.speaks(s.name, l.text))).map(s => s.id));
+  }
+  // Several called by how many they are, as a row names them: "Stand up to the robbers" is a word with "the two
+  // robbers", of whom a life's first page had said that they had nothing to say to the company now.
+  private static counted(name: string): string {
+    const [, first, rest] = /^the ([a-z]+) (.+)$/i.exec(name) ?? [];
+    return first && rest && Counted.words.indexOf(first.toLowerCase()) > 1 ? `the ${rest}` : name;
   }
   private static speaks(name: string, line: string): boolean {
     const who = name.split(', ')[0]!, at = line.indexOf(who);

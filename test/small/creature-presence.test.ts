@@ -39,4 +39,12 @@ describe('a creature present', () => {
     { horizon: ['probing', 'inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
     expect(t.look().glance.life?.text).toBe('The forgotten centipedes are here, each long and many-legged.');
   });
+  // "The beetles are here, each a beetle as big as a hand." (two readers of drawn lives, 28 December)
+  it('names a band\'s kind once where its looks begin with it', async () => {
+    const t = await start(`${Atlas.ground}
+      Person beetles "the beetles" at green { Role "beetles of the old drains". Species beetle.
+        Numbers 2. Level 1. Temperament territorial. Lair green. }`,
+    { horizon: ['probing', 'inhabitants'], party: [{ name: 'Aud', raceId: 'human', classId: 'warrior' }] });
+    expect(t.look().glance.life?.text).toBe('The beetles are here, each as big as a hand.');
+  });
 });

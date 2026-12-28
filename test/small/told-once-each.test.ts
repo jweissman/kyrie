@@ -57,6 +57,17 @@ describe('a page says a thing once', () => {
     expect(quiet('‘Dear,’ says Bask.')).toEqual([]);
     expect(quiet('Bask calls you over.')).toEqual([]);
   });
+  // "Stand up to the robbers" stood on the page that said the two robbers had nothing to say to the company.
+  it('nor of several whom a row of it names without their number', async () => {
+    const said = async (act: string) => {
+      const t = await Tiny.start(yard.replace('Goal false.', `
+        Person robbers "the two robbers" at yard { Role "men of the road". Ancestry human. Numbers 2. Peaceable. }
+        Action stand(actor: group, site: place) "${act}" { Requires at(actor, site) and at(bask, site). } Goal false.`),
+      { horizon: ['probing', 'inhabitants'] });
+      return QuietPeople.of(t.look().screen).has('t__robbers');
+    };
+    expect([await said('Stand up to the robbers'), await said('Sit on the wall')]).toEqual([false, true]);
+  });
   it('opens a fight on a line once, whichever stop it ends on', () => {
     expect(FightBegun.once(['The cantor comes at you.', 'It goes the wrong way. The cantor comes at you!']))
       .toEqual(['It goes the wrong way. The cantor comes at you!']);

@@ -10,6 +10,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { ExchangeLine } from '../../src/presentation/narrator';
 import { ToldConsequences } from '../../src/presentation/told-consequences';
+import { ToldBodies } from '../../src/presentation/told-bodies';
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
 import { BodyConsequences } from '../../src/campaign/body-consequences';
@@ -51,6 +52,15 @@ describe('the body told from the command\'s delta', () => {
       'You are ready for level 4, taken at the next sheltered rest.');
     expect(walk.breaches).toEqual([]);
   }, 20000);
+  it('tells a level several earned at once in one line, and another level in its own', () => {
+    const ready = (who: string, name: string, level = 2) => ({ kind: 'level-ready' as const, who, name, level,
+      handled: 'told' as const });
+    const { ready: lines } = ToldBodies.of(['tam', 'naivara', 'edwy'], [ready('tam', 'Tam'), ready('naivara', 'Naivara', 3),
+      ready('edwy', 'Edwy')]);
+    expect(lines.map(l => [l.text, l.told.length])).toEqual([
+      ['You and Edwy are ready for level 2, taken at the next sheltered rest.', 2],
+      ['Naivara is ready for level 3, taken at the next sheltered rest.', 1]]);
+  });
   it('catches experience and mana moved in the delta with no line, a level unsaid, and a purse its count is not', () => {
     const count = { of: 9 }, world = { measured: () => [{ call: { args: ['party', 'gold'] } }], number: () => count.of };
     const c = { playerActor: 'party', world, readout: { partyIds: ['tam'],
