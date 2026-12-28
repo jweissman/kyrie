@@ -1,4 +1,4 @@
-import { type Change, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Change, DeclaredReads, type Operator, ModuleWriter } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 
 type From = Pick<CampaignView, 'world' | 'module' | 'playerActor' | 'offered'>;
@@ -28,6 +28,13 @@ export class Demands {
   // Whether one who could be fought lets the company be, as it shows: no threat to it. Read of the world as it stands.
   static tolerated({ world: w, playerActor: actor = 'party' }: Company, group: string): boolean {
     return w.relates('tolerates') && w.test(ModuleWriter.call('tolerates', group, actor));
+  }
+  // Whether it would go back to its refuge from what the company brings, as it is come in to (inhabitants.kyr's
+  // temper_shies: the king under the mound, from daylight kept in a jar): no fight with it lies on the way in.
+  static cows({ world: w, playerActor: actor = 'party' }: Company, group: string): boolean {
+    const refuge = DeclaredReads.optional(w, 'refuge', group)[0]?.args[1];
+    return !!refuge && w.one('at', group) !== refuge && DeclaredReads.optional(w, 'fears', group)
+      .some(f => w.relates('capable') && w.test(ModuleWriter.call('capable', actor, f.args[1]!)));
   }
   private static lets({ success }: { success?: readonly Change[] }, keepers: readonly string[]): boolean {
     return !!success?.some(c => c.kind === 'assert' && c.call.name === 'tolerates'

@@ -1,5 +1,6 @@
-import type { Operator, World } from 'kyr-lang';
+import { DeclaredReads, type Operator, type World } from 'kyr-lang';
 import { Conjuncts } from '../campaign/conjuncts';
+import { Demands } from './demands';
 import { Ways } from './ways';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
@@ -38,22 +39,31 @@ export class Provocation {
   // (OR-11151).
   // Or one that keeps its ground and can be heard there: it warns before it falls on the company, but a way in to a
   // fight that would end it is said before it is gone in at (OR-10761: a wyvern in its ring-room, up a broken wall it
-  // could not be drawn down).
+  // could not be drawn down). Whether or not a noise would draw it out: whoever has its lair there keeps it, and the
+  // keeper of a deep place's last hall was told of by nothing, the way in to it gold with no word on it, and four of
+  // the second level were led in and fell (OR-13021).
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
     if (!world || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) { return undefined; }
-    const drawn = world.relates('drawable') ? world.related('drawable') : [];
-    const bands = this.signed(action, world) ? [...drawn, ...world.related('lurks')] : drawn;
+    const kept = [...DeclaredReads.optional(world, 'drawable'),
+      ...DeclaredReads.optional(world, 'lair').filter(f => f.args[1] === to)];
+    const bands = this.signed(action, world) ? [...kept, ...world.related('lurks')] : kept;
     return bands.map(f => f.args[0]!).find(g => world.one('at', g) === to
       && this.heard(world, g, here) && !this.holds(world, 'routed', g)
-      && this.falls(world, g, b.actor) && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
+      && this.falls(world, g, b.actor) && !this.lets(world, g, b.actor));
   }
   // Whether a band falls on whoever comes in to it (arrival), told of somewhere the company may stand, from wherever it
   // stands now: what a room is weighed by before the page leads toward it (Guarded.dreading, OR-12837).
   static comes(world: World, band: string, actor?: string): boolean {
-    return ['drawable', 'lurks'].some(r => world.relates(r) && world.related(r).some(f => f.args[0] === band))
+    return (['drawable', 'lurks'].some(r => DeclaredReads.optional(world, r, band).length > 0)
+      || DeclaredReads.optional(world, 'lair', band).some(f => world.one('at', band) === f.args[1]))
       && this.heard(world, band) && !this.holds(world, 'routed', band) && this.falls(world, band, actor)
-      && !(actor && this.holds(world, 'tolerates', band, actor));
+      && !this.lets(world, band, actor);
+  }
+  // Whether it lets the company be, or would go back from what the company brings.
+  private static lets(world: World, band: string, actor?: string): boolean {
+    return !!actor && (Demands.tolerated({ world, playerActor: actor }, band)
+      || Demands.cows({ world, playerActor: actor }, band));
   }
   // Whether what a way's going leads into lies in wait there, its sign showing at the way (Ways.lurking).
   private static signed(action: Operator, world: World): boolean {

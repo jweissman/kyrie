@@ -85,7 +85,8 @@ export class DeepSites {
       ...DeepParley.lines(layout, content),
       ...DeepLoosed.lines(layout, content, purpose.mechanisms.seal),
       ...DeepHistory.lines(layout, after, values),
-      ...this.keeper(purpose, layout), ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
+      ...this.keeper(purpose, layout), ...this.kept(purpose, layout),
+      ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
       ...DeepForks.lines(layout, content), ...DeepTold.lines(plan),
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],
@@ -240,6 +241,14 @@ export class DeepSites {
     return this.kyr('keeper', { id, site: layout.site, label: q(k.label), heart: heart.id, role: q(k.role),
       species: k.species!, varied, level: String(k.level), temperament: k.temperament, shrinks, words,
       item: q(purpose.objective.item), kind: purpose.objective.kind, robbed: k.robbed ? q(k.robbed) : '"{?o}"' });
+  }
+  // What is heard of the keeper from each way in to it, in its own words or its kind's, while it is there: whoever is
+  // at the way in can tell that something keeps the hall, and is told how a fight with it would go
+  // (Provocation.arrival; OR-13021). It keeps its ground: no noise draws it out, and it leaves no track.
+  private static kept(purpose: DeepPurpose, layout: DeepLayout): string[] {
+    const { id, heart } = DeepPlans.kept(layout), { species, temperament, heard } = purpose.keeper;
+    return DeepSounds.lines(layout,
+      { id, room: heart.id, temperament, ...heard ? { heard } : {}, ...DeepSounds.of(species!) });
   }
   // Where the makers left what the keeper cannot bear, and what reading their words tells of it. Once it is known, by
   // whatever way (the innkeeper's saying before setting out, the words cut below, the priest won over), it is an aim
