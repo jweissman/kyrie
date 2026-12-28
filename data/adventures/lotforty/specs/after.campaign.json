@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "Larkhall, once the sale is over",
+  "modules": [
+    {
+      "id": "lotforty",
+      "bundle": "../module.json",
+      "chapter": true
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

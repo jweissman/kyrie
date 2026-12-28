@@ -2766,6 +2766,64 @@
     "about": "the Harrowgill bill",
     "says": "'He means Fettle, Maud Ellerby's dog, in the dale east of here,' says {who}. 'She died on the fell in the middle of a whistle. He is lying there yet, waiting for the rest of it.'"
    }
+  },
+  {
+   "id": "lotforty",
+   "province": true,
+   "late": true,
+   "bundle": "lotforty/placed.json",
+   "entry": "road",
+   "marker": "lot41",
+   "eponym": true,
+   "side": "south",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "the Pelle lanes",
+   "topic": "the sale at Larkhall, in Pelle, where nobody may look at the last lot",
+   "terrain": "hills",
+   "rumour": "'South, down the lanes, there is Pelle,' says {keeper}. 'Mother Peverin is dead there, who kept a house for children nobody could keep. They are selling it up, in forty-one lots, and the last of them is the cellar, and nobody may look at it.' {keeper} thinks about that. 'The succession is open at Dun Rì, and they had written to ask her how you hold up a house with nobody at the head of it. The Ash has written that a house is only so many lots.'",
+   "heard": "South down the lanes lies Pelle, where Mother Peverin kept a house for children nobody could keep. She is dead, and Larkhall is to be sold up in forty-one lots. The last is the cellar, and nobody may look at it. The Rì's succession is open. Dun Rì had written to ask her how a house is held up with nobody at the head of it, and the Ash has written that a house is only so many lots.",
+   "skyline": "a long brown house at the top of a lane with all its shutters open, and somebody sitting in the garden whose head is level with the eaves",
+   "far": "a house is to be sold up in forty-one lots, and nobody may look at the last, which is the cellar",
+   "after": {
+    "talk": "The carters in from Pelle say there was a sale at Larkhall, and the house was not sold. There are nine people in it, they say, and one more, and at night it hums.",
+    "told": "You tell {keeper} about the cellar. 'Nineteen days,' says {keeper}, 'because he was told to?' You say until the carpenter came. {keeper} looks up at the beams for some time. 'And does she travel?' says {keeper}.",
+    "by": {
+     "kept": {},
+     "bought": {
+      "talk": "The carters in from Pelle say there is a back gate there where you can have your cart lifted. They had nothing the matter with theirs, they say, and went twice.",
+      "told": "You tell {keeper} about the sale. 'A giantess bought the cellar?' says {keeper}. You say for eighty, in salt. 'Whatever for?' You say that her son was in it. 'Well, then,' says {keeper}. 'Eighty is not a great deal.'"
+     },
+     "hole": {
+      "talk": "The carters in from Pelle say a dealer from Gaunt paid six gold there for a hole in the ground. She seemed pleased with it, they say.",
+      "told": "You tell {keeper} about Lot 41. 'And did she know that it was empty?' {keeper} asks. You say that she knew before anybody. 'Then it was kindly done,' says {keeper}. You say that she would rather it did not get about."
+     },
+     "roof": {
+      "talk": "The carters in from Pelle say there is a house there with no roof, and a roof in the next field with no house. A cow has gone in, they say.",
+      "told": "You tell {keeper} about the roof. 'Clean off?' says {keeper}. You say like the lid of a pie. 'And nobody hurt?' You say that they were laughing. {keeper} has a look at the rafters, and seems to count the pegs."
+     },
+     "stands": {
+      "talk": "The carters in from Pelle say there is somebody there holding up a house. You take your boots off in the parlour, they say. Everybody does.",
+      "told": "You tell {keeper} about Tuck. 'And he is down there now?' {keeper} asks. You say yes. 'Holding it up?' You say yes. {keeper} goes to sit down, and thinks, and sits down more gently."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A sale-bill is nailed up on {heart}: LARKHALL, AT PELLE. ALL ON VIEW EXCEPT LOT 41. Somebody has written under it, IS IT THE CAT?",
+    "ask": "merchant",
+    "about": "the sale at Larkhall",
+    "says": "'Pelle, down the south lanes,' says {who}. 'Mother Peverin's house, who took in children nobody could keep. It is forty lots of teacups, and a cellar nobody may look into.'"
+   }
   }
  ]
 }

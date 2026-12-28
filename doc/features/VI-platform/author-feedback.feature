@@ -179,3 +179,15 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Wanted: `bin/kyrie names --in <id>` says every relation, measure, query, rule and ending of the adventure's own that the shared rules or the canon have, together. Four had been met one at a time, by a load that stopped at each | the friction.md of The Hill Goes Home (adventure/soulby), 27 December
     Status: closed (27 Dec, soulby-1227): it reads the module's own files, the flags and pages of its scenes among them, and ends with how many names it read
     When: M22-beta, Instruments
+
+  @OR-13253 @P3 @requirement
+  Scenario: A story can say once what a clock calls, and what a draw names
+    Wanted: Two things an author wrote out by hand. A lot that is put up at eleven, stands an hour, and goes to somebody
+      if nobody has it by then is a thing with three states, two rules and a query to each hour. And an act that goes by
+      what the seed drew (tap your nose, pull your ear, cough) is three acts, three sights and three discoveries, for a
+      label cannot say what a measure holds. A walk through a check that may fail writes the act three times over, two of
+      them passed over where the first came off | Lot Forty-One's friction.md, 28 December
+    Status: open (28 Dec)
+    How: a THING's state with an hour to it ("at eleven: block; at one, unsold: ring"); a label that takes a word from a
+      list by a measure; a walk's step that is tried until it comes off, or names the roll it is played with
+    When: M22-beta, Instruments

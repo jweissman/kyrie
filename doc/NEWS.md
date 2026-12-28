@@ -479,6 +479,11 @@ unchanged: would a player willingly make a fifth expedition?
   beasts that have it fight in the dark. Hydras of five heads to twelve heal as they bite, and one may keep the hoard in
   the flooded halls. A wand of wonder and two rings of turning do what they say, and a blade put down keeps what is left
   of the spell on it. What is left is OR-13226 to OR-13229.
+- **Lot Forty-One**, a new adventure. South in the Pelle lanes a house is sold up in forty-one lots, a hand the size of a
+  door bids one from the parlour window, and nobody may look at the last lot, which is the cellar. Five ends, by who buys
+  it and by whether somebody can be let go of what he is holding up (OR-13251).
+- **A checkout with nothing made says how to make it,** and a walk played in the terminal ends with the hour (OR-13250,
+  OR-13249).
 
 ## Next to land
 

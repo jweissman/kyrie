@@ -1,5 +1,5 @@
 Module lotforty "Lot Forty-One" {
-  Query saleDone() means within(party, country) and lot41Settled() and (tuckFree(party) or hour(clock) >= 17).
+  Query saleDone() means within(party, country) and lot41Settled() and (tuckFree(party) or fiveCame()).
 
   Ending e_vacant "Vacant Possession" when saleDone() and tuckFree(party) and state(lot41, ring)
     "At three Mr. Whistler calls Lot 41 as the cellar, now vacant, with every fixture and fitting but the one you came for. Mrs. Nutting buys it for six gold and does not look toward the garden, where Tuck is lying on his back in the cabbages telling the sky about the bath. She is a dealer. She knows a bad bargain when she has made it on purpose. A month later Wennie Thorn has a commission from Gaunt for forty stairs, and a letter that says only: the marks were lovely. The post holds. The beam will outlast the house.".

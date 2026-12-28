@@ -2,6 +2,23 @@
 
 What it is for, who comes to it, and what is open.
 
+A sale is two clocks and a floor. Lot 6, a dead joiner's tools, is called at eleven; Lot 41, the cellar, at three; and
+under the parlour sits Tuck, a giant fostered by a human house, who has held up a cracked beam for nineteen days because
+he was told to "till I fetch the carpenter". Nobody can let go of anything. The answer is small and literal: somebody
+must be the carpenter, with the carpenter's own adze, which he knows by its ring. (The story as it was first told, and
+the author's report, are kept on the branch adventure/lotforty, b1a8f9622e.)
+
+- **Its days** are the company's. The sale is on the day it comes, or on the next where it comes after ten, and then the
+  day before is a viewing. The book can be kept for Mr. Whistler from ten to eleven, and teaches the hand Mr. Spick
+  answers to, as watching him does. Lot 6 stands till noon, or till one where the dealers are at odds or the company has
+  kept the book. Lot 41 stands from three to four, or till five once Wennie is at work under it. At five the room goes home. At night everybody but Dilys and the two
+  giants is down in Pelle, and Dilys lets a bed.
+- **Its ends** turn on two things: whether Tuck is let go (the post wants Wennie, and she wants the chest), and who has
+  Lot 41: Gurda, by the salt she pays in; nobody, by Mr. Whistler's word or by Mrs. Nutting's; or Mrs. Nutting.
+- **The chest** is thirty gold against the ring, ten while the ring is split, or sixty of Mrs. Nutting afterward.
+- **What stands after it.** Tuck answers the letter from Dun Rì that came for Mother Peverin. The nine keep the house
+  where nobody bought the cellar, and Rue is in the kitchen. The roof, if it came off, is in the next field.
+
 ## Before you hand it in
 
 ```

@@ -1,0 +1,63 @@
+---
+id: lotforty
+title: Lot Forty-One
+---
+// Two clocks and a floor: the joiner's chest at eleven, the cellar at three, and under them somebody who has been told to
+// hold on. A step at a time, each learned of the one before and said to be after it. The house can be saved without the
+// salt, or without the ring, and each step says what it can do with whatever the company has.
+
+## Glossary
+the sale is on: not lot41Settled()
+he holds it up: tuckHolds()
+the lots are told: knows(party, lots_known)
+the tools are Thorn's: knows(party, tools_wennie)
+the beam is told of: knows(party, thorn_known)
+the cat is told of: knows(party, hum_heard)
+he is spoken to: tuckMet(party)
+she is known: knows(party, gurda_known)
+the key is given: cellarOpen(party)
+he has been told of her: tuckKnowsMother(party)
+she has paid: gurdaPays(party)
+the tell is known: knowsTell()
+the ring is split: ringSplit(party)
+Lot 6 is up: state(lot6, block)
+Lot 6 is to come: state(lot6, waiting)
+the dealer has the chest: state(lot6, ring)
+Lot 41 is up: state(lot41, block)
+Lot 41 is to come: state(lot41, waiting)
+you have the chest: holding(party, thorn_chest)
+she has her chest: chestGiven(party)
+the post is set: propped(party)
+he has let go: tuckFree(party)
+you can bid: (ringSplit(party) and quantity(party, gold) >= 10) or quantity(party, gold) >= 30
+Lot 6 can be had: state(lot6, block) and (knowsTell() or quantity(party, gold) >= 30)
+you can pay sixty: quantity(party, gold) >= 60
+you have her salt: gurdaPays(party) and quantity(party, gold) >= 80
+there is time to sit: lot41Settled() or (state(lot41, waiting) and gurdaPays(party) and quantity(party, gold) >= 80)
+he is being let go: propped(party) and not tuckFree(party)
+the book is open: saleOn() and not elevenCame() and not clerked(party)
+---
+## Aims
+lot_ask: Ask Mr. Whistler what is called when. He has the block, in the parlour.; when the sale is on; until the lots are told; toward whistler
+lot_wennie: Ask the woman with her arms folded about Lot 6. She has come for one thing.; after lot_ask; when he holds it up and the lots are told and not she has her chest and not you have the chest; until the tools are Thorn's; toward wennie
+lot_beam: Ask Wennie what her father mended here.; after lot_wennie; when he holds it up and the tools are Thorn's; until the beam is told of; toward wennie
+lot_cat: Ask Rue Marlby about the cellar. She grew up over it.; after lot_beam; when he holds it up and the lots are told and not Lot 6 can be had; until the cat is told of; toward rue
+lot_vent: Something hums under the house. The garden has a vent.; after lot_cat; when he holds it up and the cat is told of; until he is spoken to; toward garden
+lot_gurda: Ask the giantess in the cabbages who she is.; after lot_vent; when he holds it up and he is spoken to; until she is known; toward gurda
+lot_key: Tell Dilys that you know. She has the key to the cellar.; after lot_gurda; when he holds it up and he is spoken to; until the key is given; toward dilys
+lot_mother: Tell Tuck who is sitting in the garden.; after lot_key; when he holds it up and the key is given and she is known; until he has been told of her; toward tuck
+lot_word: Tell Gurda what Tuck said.; after lot_mother; when the sale is on and he holds it up and he has been told of her; until she has paid; toward gurda
+lot_ten: Be in the parlour at ten on the day of the sale.; after lot_word; when the sale is on and he holds it up and Lot 6 is to come and not tenCame(); until tenCame(); toward parlour
+lot_book: Take the book for Mr. Whistler for an hour. From his table you can see who is looking at whom.; after lot_ten; when he holds it up and Lot 6 is to come and the book is open; until clerked(party); toward whistler
+lot_eleven: Wait for eleven, when Old Thorn's tools are called.; after lot_book; when he holds it up and Lot 6 is to come and tenCame() and not the book is open; until Lot 6 is up; toward parlour
+lot_ring: Give Mr. Spick his own signal, as Lot 6 opens.; after lot_eleven; when he holds it up and Lot 6 is up and the tell is known; until the ring is split; toward parlour
+lot_tools: Bid for Old Thorn's tools.; after lot_ring; when he holds it up and Lot 6 is up and you can bid; until you have the chest; toward parlour
+lot_sixty: Offer Mrs. Nutting sixty gold for the chest.; after lot_tools; when he holds it up and roomIn() and the dealer has the chest and you can pay sixty and not she has her chest; until you have the chest; toward nutting
+lot_give: Give Wennie her father's chest, and tell her what is under the floor.; after lot_tools; when he holds it up and you have the chest and the key is given and he is spoken to; until she has her chest; toward wennie
+lot_post: Let Wennie set the post.; after lot_give; when he holds it up and she has her chest; until the post is set; toward cellar
+lot_letgo: Ask Tuck to let go.; after lot_post; when he holds it up and the post is set; until he has let go; toward tuck
+lot_free: Tell Mr. Whistler what was in Lot 41, before he sells it.; after lot_letgo; when the sale is on and he has let go and not you have her salt; until not the sale is on; toward whistler
+lot_meet: Go out to the garden. He has not seen his mother for forty-one years.; after lot_letgo; when he has let go and there is time to sit; until done(g_meet); toward garden
+lot_three: Be in the parlour at three, when Lot 41 is called.; after lot_meet; when he has let go and Lot 41 is to come and you have her salt; until Lot 41 is up; toward parlour
+lot_bid: Bid eighty for Lot 41, in Gurda's name.; after lot_three; when Lot 41 is up and you have her salt and not he is being let go; until state(lot41, sold_gurda); toward parlour
+lot_strike: Tell Mr. Whistler what is in Lot 41, before he sells it.; when the sale is on and he holds it up and he is spoken to and the dealer has the chest and not you can pay sixty; until not the sale is on; toward whistler

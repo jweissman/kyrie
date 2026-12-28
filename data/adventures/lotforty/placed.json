@@ -1,8 +1,17 @@
 {
   "version": 1,
   "source": [
+    "site.scene",
     "site.kyr",
-    "placed.kyr"
+    "aims.scene",
+    "sale.scene",
+    "sale.kyr",
+    "folk.scene",
+    "folk.kyr",
+    "cellar.scene",
+    "endings.kyr",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -19,11 +28,25 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_kept",
+    "word_bought",
+    "word_hole",
+    "word_roof",
+    "word_stands"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_kept",
+    "word_bought",
+    "word_hole",
+    "word_roof",
+    "word_stands"
+  ]
 }

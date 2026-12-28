@@ -3,6 +3,7 @@
   "source": [
     "site.scene",
     "site.kyr",
+    "aims.scene",
     "sale.scene",
     "sale.kyr",
     "folk.scene",

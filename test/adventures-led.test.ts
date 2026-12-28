@@ -117,6 +117,12 @@ const led: Led[] = [
     first: ['note_dog', 'note_crooks', 'note_hour', 'note_out', 'note_tell', 'note_ewes', 'note_beck', 'note_vouch',
       'note_reeve', 'note_wind', 'note_lift', 'note_dark', 'note_hum', 'note_home', 'note_come', 'note_whistle'],
     last: ['note_run', 'note_down', 'note_after', 'note_purse'] },
+  // One day of it, by two clocks: the clerk's hour from ten, the joiner's chest at eleven, and the cellar at three. The
+  // post is set by the middle of the afternoon, and Mr. Whistler told what was in Lot 41 before he sells it.
+  { adventure: 'lotforty', from: 'the lane to Larkhall', to: 'the cabbages, where Tuck and Gurda look at one hand and the other',
+    until: ['g_meet'], did: ['w_job', 'call_vent', 'd_key', 'wn_down', 'post_set', 'post_letgo', 'w_free'], reached: ['e_kept'],
+    first: ['lot_ask', 'lot_ten', 'lot_book', 'lot_ring', 'lot_tools', 'lot_cat', 'lot_vent', 'lot_gurda', 'lot_key', 'lot_mother'],
+    last: ['lot_give', 'lot_post', 'lot_letgo', 'lot_free', 'lot_meet'] },
   { adventure: 'tailrace', from: 'the loch road', to: 'Agnel Thord, who asked to be told', until: ['agnel_told'],
     reached: ['lit_water'], first: ['calf_see', 'calf_ask', 'calf_hay', 'calf_cocks', 'calf_mallet'], last: ['calf_told'],
     offers: ['Take two flasks of Agnel\'s lamp-oil'] },
