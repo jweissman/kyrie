@@ -300,7 +300,9 @@ describe('Pleasure › A lead to the waterside', () => {
     const r = new Runner(journey.session), c = journey.session.campaign;
     const knows = (fact: string) => c.world.test(ModuleWriter.call('knows', 'party', fact));
     // Not asked on grounds the character has not got: Finnan has nothing to say of it before the boat is seen.
-    let s = await RunnerFind.act(r, r.said() as Said, /^To Finnan's house/);
+    // (The village's green, and his house a door off it: DR-510, 28 December.)
+    let s = await RunnerFind.act(r, r.said() as Said, /^To Streamhold green/);
+    s = await RunnerFind.act(r, s, /^To Finnan's house/);
     expect(all(s).some(o => /girl with the eels/.test(o.label))).toBe(false);
     s = await RunnerFind.act(r, s, /^To Streamhold green/);
     for (let i = 0; i < 10 && !knows('region__s1_ws_seen'); i++) { s = await RunnerFind.act(r, s, /^Wait an hour/); }
@@ -308,6 +310,8 @@ describe('Pleasure › A lead to the waterside', () => {
     // Found, not handed out: not among the four on coming back to the house.
     s = await RunnerFind.act(r, s, /^To Finnan's house/);
     expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
+    // Asked first who would come along, as every keeper of the village is, and then of what was seen.
+    s = await RunnerFind.act(r, s, /^(Ask Finnan|Finnan:) who would come along/);
     s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels comes from/);
     expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. '\w+ keeps the boats there/);
     expect(knows('region__s1_ws_heard')).toBe(true);
