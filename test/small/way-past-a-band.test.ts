@@ -202,7 +202,7 @@ const pass = (stope: boolean) => `
   Passage gap "the gap" is path between head and top taking 10 minutes.
   Passage chute "the ore pass" is shaft between top and bin taking 1 minutes one way.
   Passage drift "the drift" is stair between bin and green taking 5 minutes.
-  Person render "the grey render" at head { Role "a beast". Species wolf. Numbers 1. Level 3. Temperament territorial.
+  Person render "the grey render" at head { Role "a beast". Species wolf. Numbers 1. Level 6. Temperament territorial.
     Lair head. }
   Person mud "the mud elementals" at far { Role "what lies in the bin". Species ghoul. Numbers 5. Level 6.
     Temperament territorial. Lair bin. }
