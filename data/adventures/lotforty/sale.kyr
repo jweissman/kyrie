@@ -1,0 +1,15 @@
+Module lotforty "Lot Forty-One" {
+  // The sale runs on the clock. A lot unsold at its hour goes to the room.
+  Rule lot6_up when hour(clock) >= 11 and state(lot6, waiting) { Assert state(lot6, block). }
+  Rule lot6_goes when hour(clock) >= 12 and state(lot6, block) { Assert state(lot6, ring). }
+  Rule lot41_up when hour(clock) >= 15 and state(lot41, waiting) { Assert state(lot41, block). }
+  Rule lot41_passes when hour(clock) >= 16 and state(lot41, block) and nuttingStands(party) { Assert state(lot41, passed). }
+  Rule lot41_goes when hour(clock) >= 16 and state(lot41, block) and not nuttingStands(party) { Assert state(lot41, ring). }
+
+  Initially Assert state(lot6, waiting).
+  Initially Assert state(lot41, waiting).
+  Initially Assert state(hatch, chained).
+  Observe spick_nose at parlour when (done(watch_spick) or clerked(party)) and tellNose() "Mr. Spick taps the side of his nose just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_nose.
+  Observe spick_ear at parlour when (done(watch_spick) or clerked(party)) and tellEar() "Mr. Spick pulls his left ear just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_ear.
+  Observe spick_cough at parlour when (done(watch_spick) or clerked(party)) and tellCough() "Mr. Spick coughs once, dryly, just before every bid, a half-second after Mrs. Nutting lifts the corner of her catalogue." teaches tell_cough.
+}
