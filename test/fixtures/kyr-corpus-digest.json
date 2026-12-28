@@ -1,6 +1,26 @@
 {
  "about": "What Kyr makes of each text of the corpus, as hashes (scripts/kyr-corpus-digest.ts; OR-2230)",
  "digests": {
+  "data/adventures/bearsrind/company.kyr": {
+   "text": "drjxiiy4ojvp",
+   "made": "150e2xwhu13fm"
+  },
+  "data/adventures/bearsrind/placed.kyr": {
+   "text": "apbvsfn7s7kc",
+   "made": "e5wablqa3p5b"
+  },
+  "data/adventures/bearsrind/site.kyr": {
+   "text": "27gsleyy0wd0r",
+   "made": "1k5ezggrutli0"
+  },
+  "data/adventures/bearsrind/specs/after.kyr": {
+   "text": "12d1psqkbyrl2",
+   "made": "2a3sm74cnmbdl"
+  },
+  "data/adventures/bearsrind/specs/first.kyr": {
+   "text": "ohtc3zo9bvq6",
+   "made": "1dpgjj51h45h8"
+  },
   "data/adventures/book-of-faces/aftermath.kyr": {
    "text": "2z86263yg0ck5",
    "made": "f8il6n1b2shj"
