@@ -9,6 +9,19 @@ import type { Act, Screen } from '../presentation/screen-types';
 export class Foregone {
   // The reckonings a fight is foregone at.
   static readonly dangers: ReadonlySet<string> = new Set(['slight']);
+  // The fights a command brings: whether the first of them is one, as the row said, and those begun.
+  private first: boolean;
+  private readonly begun = new WeakSet<Battle>();
+  constructor(screen?: Screen, command = '') { this.first = Foregone.is(screen, command); }
+  // Whether this one is pressed through, asked at its every turn with whether it is pressed on now: at its first turn,
+  // by its own reckoning, whatever was so of the fight before it (one foregone, and the next that fell on the company
+  // had been fought out with it unasked); after it, as it stands.
+  through(battle: Battle, pressing: boolean): boolean {
+    if (this.begun.has(battle)) { return pressing; }
+    const said = this.first;
+    this.begun.add(battle); this.first = false;
+    return said || (!battle.activeTime && Foregone.met(battle));
+  }
   // Whether a command begins a foregone fight: an attack on someone the company reckons it would easily beat.
   static is(screen: Screen | undefined, command: string): boolean {
     return !!screen?.people.some(p => p.reckoning && this.dangers.has(p.reckoning.danger)

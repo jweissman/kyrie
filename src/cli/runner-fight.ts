@@ -39,6 +39,7 @@ export class RunnerFight {
   // told with the turn it stopped at.
   private rest = false;
   private pressed = new Pressing();
+  private readonly foregone = new Foregone();
   private halted?: string;
   private opened = false;
   private ground = false;
@@ -54,10 +55,10 @@ export class RunnerFight {
     if (this.battle !== battle) { this.left = this.left.concat(RoundsTold.onset(battle)); }
     this.battle = battle;
     // One it would easily win is fought through, as the page's host fights it (Foregone).
-    this.rest ||= Foregone.met(battle);
+    this.rest = this.foregone.through(battle, this.rest);
     if (this.rest || battle.company?.halted) {
       this.halted = this.pressed.halt(battle) && FightStopped.why(this.pressed, battle);
-      if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
+      if (!this.halted) { return Promise.resolve(Pressing.turn(battle)); }
       this.rest = false;
     }
     return new Promise(resolve => { this.pending = { battle, resolve }; this.waking?.(); });

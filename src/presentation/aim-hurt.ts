@@ -28,8 +28,7 @@ export class AimHurt {
   static readonly said = 'You are hurt: rest before you go on into what you have not seen.';
   static readonly braced = 'You are hurt, and your aim\'s way is at a risk: rest first.';
   static needs(who: string): string { return this.said.replace('You are', `${who} is`); }
-  // Never a rest beside a danger: the mud elementals that had broken the first rest stood there, more than the company
-  // could take, and it was led to lie down again.
+  // Never a rest beside a danger (CompanyLodging.resting).
   static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'> & Partial<Pick<Screen, 'people'>>,
     at: { acts: Promoted[]; cands: Candidate[]; world: Pick<AimStand, 'braces'>; chosen?: true;
       sited?: () => boolean },
@@ -51,7 +50,7 @@ export class AimHurt {
         said: said.replace(/\brest(?= before| first)/, 'see to it'), need: true } };
     }
     const rest = host ? CompanyLodging.letting(host) : home || !into.visited
-      ? open.find(c => CompanyLodging.mends(c) && !screen.people?.some(p => Marks.threat(p))) ?? open.find(c => c.whys.includes('night'))
+      ? CompanyLodging.resting(open, screen) ?? open.find(c => c.whys.includes('night'))
         ?? (home ? bed() : undefined)
       : undefined;
     if (!rest || rest.choice === gold?.choice) { return undefined; }

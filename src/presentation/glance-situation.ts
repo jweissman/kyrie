@@ -31,7 +31,7 @@ export class GlanceSituation {
       const cands = scope.filter(c => !c.held);
       const home = townward(cands);
       if (home.length) { return home; }
-      const rest = CompanyLodging.rest(cands, at, Promotion);
+      const rest = CompanyLodging.rest(cands, { ...at, threat: at.s.threat }, Promotion);
       if (rest.length) { return rest; }
     }
     return Promotion.pick(at.leadable.filter(c => !c.whys.some(w => LensKept.continuing.includes(w))), at.s)

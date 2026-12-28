@@ -4,6 +4,10 @@ import { Foregone } from '../../src/ui/foregone';
 import { Terminal } from '../../src/cli/terminal';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
+import { EngineHost } from '../../web/engine/engine-host';
+import type { Frame, Message } from '../../src/creation/protocol';
+import type { Battle } from '../../src/battle';
+import { ReadyClock } from '../../src/ready-clock';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
@@ -17,6 +21,8 @@ const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
   Company party "You" of 1 at cellar.`, { horizon: ['inhabitants', 'canon'],
   party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level }] });
 const attack = (t: Tiny) => PlayerView.choices(t.campaign).find(r => r.action.schema === 'attack')!.choice;
+// What the last command's fight was opened with, as the session keeps it.
+const opened = (t: Tiny) => t.session.transcript.steps.at(-1)?.combat?.[0]?.ability;
 describe('a foregone fight', () => {
   it('is reckoned so for a rat, and not for an owlbear', async () => {
     const rat = await cellar('rat'), ogre = await cellar('owlbear');
@@ -34,5 +40,24 @@ describe('a foregone fight', () => {
     // The scene's question, then the scene's again after the fight: no turn of it was asked.
     expect(asked).toHaveLength(2);
     expect(t.session.campaign.readout.creatures.find(c => c.id.startsWith('t__foe'))?.state.hp ?? 0).toBeLessThanOrEqual(0);
+    expect(opened(t)).toBe(ReadyClock.engage.id);
+  });
+  // The word and the fight are one (OR-13048): "no match" is said of the fight Engage begins, and it had been fought
+  // through by rounds. A cleric of the adit under talirawe, told so of an old wolf, was struck dead by the blow it had
+  // gathered, in a fight that, engaged, she wins three hundred times in three hundred (OR-13287).
+  it('is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns', async () => {
+    const t = await cellar('rat'), fights: Frame[] = [];
+    const host = new EngineHost((m: Message) => { if (m.kind === 'frame' && m.frame.combat) { fights.push(m.frame); } });
+    host.adopt(t.session);
+    await host.handle({ kind: 'perform', command: attack(t).id });
+    expect([opened(t), fights.length]).toEqual([ReadyClock.engage.id, 0]);
+  });
+  it('is one fight: the next of the same command is reckoned for itself, and one handed back is the player\'s', async () => {
+    const [rat, ogre] = [await cellar('rat'), await cellar('owlbear')], foregone = new Foregone(rat.screen, attack(rat).id);
+    const [first, next] = [rat, ogre].map(t => t.campaign.encounterBattle(PlayerView.choices(t.campaign)
+      .find(r => r.action.schema === 'attack')!.action.id)) as [Battle, Battle];
+    expect([foregone.through(first, false), foregone.through(first, true), foregone.through(first, false)])
+      .toEqual([true, true, false]);
+    expect(foregone.through(next, true)).toBe(false);
   });
 });

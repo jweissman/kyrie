@@ -1,5 +1,8 @@
 import type { CampaignView } from '../campaign-view';
+import { AimAnswer, type Answer } from './aim-answer';
 import { AimBesides } from './aim-besides';
+import type { AimCase } from './aim-case';
+import { SiteOutsides } from './site-outsides';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
@@ -24,6 +27,15 @@ export class AimKindle {
     const rest = at.acts.filter(a => a.choice !== light.choice).map(a => AimBesides.plain(a));
     return { acts: Promotion.continued([Promotion.gild(light), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: light.choice, said: AimKindle.said } };
+  }
+  // With an aim followed, a room of a site stood in unlit is lit before the page says what is left of the site, leads
+  // on or sends the company home for hands: nothing of it is seen till then. With a candle to hand a monk was led into
+  // three dark rooms of a cave and out of each, the bell she had come for in the first, and told at the end that she
+  // had been everywhere in it (OR-13286). Never where lighting it would begin a fight.
+  static first({ campaign, screen, here, acts, open }: AimCase): Answer | undefined {
+    const light = screen.dark ? open.find(c => c.kind === 'light' && !c.barred && !AimAnswer.risky(c)) : undefined;
+    return light && SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here)
+      ? AimAnswer.interim(acts, light) : undefined;
   }
   // Whether the dark stands within a place a held aim names (its site, its room), never the country it is all in:
   // only there does the aim's way go on into it. An opening's confinement (the hole, the ravine's scree, the
