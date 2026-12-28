@@ -54,7 +54,7 @@ describe('World › The second expedition', () => {
     await w.first(); await w.back('main'); await w.next();
     // At the back-stone the stick is searched for there, not the way on past the portal stone (the gold had gone to
     // its counterweight).
-    const at = w.steps.findLast(x => x.trip === 'two' && /^Down to the back-stone/.test(x.label));
+    const at = w.steps.findLast(x => x.trip === 'two' && /^(Down to|To) the back-stone/.test(x.label));
     expect(at?.gold).toContain('Search here');
     expect(w.breaches).toEqual([]);
   }, 600000);
