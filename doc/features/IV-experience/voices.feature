@@ -123,3 +123,23 @@ Feature: Voices and dialogue
     Status: closed (27 Dec, cold13-1227): the voice tables read whether they are idle (below ground, or for hire, and
       keeping no house or counter), and the six lines that suppose work are not said of the idle
     When: M22-beta, World
+
+  @OR-13183 @P2 @defect
+  Scenario: Nobody whose family stands beside them says that nothing keeps them there
+    Wanted: "'It's not as if anything is keeping me here'", said by a woodcutter with her wounded brother in the house |
+      careful-reader-v3-15, P79, 28 December
+    Spec: test/small/greeted-by-sight.test.ts
+    In: somebody who joins the company, one of their own family there
+    Test: says that they will not be long
+    Status: closed (28 Dec, untils-1229): the tie is written (kin), and read where they join (VoiceContext.kinHere)
+    When: M22-beta, Game
+
+  @OR-13185 @P3 @defect
+  Scenario: A lantern given without oil is said to have none
+    Wanted: a lantern was put in the reader's hands on the road, and was "a lamp, and no oil for it" underground |
+      careful-reader-v3-15, P40 and P127, 28 December
+    Spec: test/small/given-things-said.test.ts
+    In: whoever gives or finds a lantern
+    Test: says that it is dry, where no oil comes with it
+    Status: closed (28 Dec, untils-1229): the pedlar's, the woodcutter's, the merchant's and the lodger's
+    When: M22-beta, Game

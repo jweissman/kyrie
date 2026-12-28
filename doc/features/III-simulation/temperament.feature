@@ -142,3 +142,12 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       one and not the other | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
     Status: open (27 Dec)
     When: M22-gamma, Game
+
+  @OR-13184 @P3 @defect
+  Scenario: A person is said by no word that their manner belies
+    Wanted: "Arannis, callous", of a kind herb-wife | careful-reader-v3-15, P30 and P82, 28 December
+    Spec: test/small/town-natures.test.ts
+    In: the one word a bond is said by
+    Test: leaves out the end of a scale that the manner denies: never callous of the compassionate, nor grim of the jovial
+    Status: closed (28 Dec, untils-1229): PersonWords.said reads the manner; the drawn grades stand as they were
+    When: M22-beta, Game

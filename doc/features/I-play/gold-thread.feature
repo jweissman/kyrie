@@ -1161,3 +1161,16 @@ Feature: Aims and the gold thread
     Test: is answered by that word itself, before the one thing more is replied to
     Status: closed (28 Dec, meets-1229)
     When: M22-beta, World
+
+  @OR-13180 @P1 @defect
+  Scenario: A deed done is said to be done
+    Wanted: s2's warrior hung the fisherman's lamp at the 63rd move and was told only that the aim was over; of the aims
+      of sixteen led lives, eighty moves each, nineteen of eighty-eight ended with neither met nor lapsed said |
+      scripts/census/ends.ts, 28 December
+    Spec: test/small/aim-ended.test.ts, test/small/aims-ended-told.test.ts
+    In: an aim that ends by the company's own doing
+    Test: is met: by the end its author names, or as an act brings about the one thing its condition denies
+    Status: closed (28 Dec, untils-1229): nineteen to none, seventy-nine met and nine lapsed. AimsConcluded reads the one
+      thing denied (KyrObjectives.denied), brought about by the act and not by the hour (ActBrought); aims that deny none or
+      several name their end, but for six of the world's and seventeen of the adventures', which the spec counts
+    When: M22-beta, Game
