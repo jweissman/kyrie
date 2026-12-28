@@ -188,6 +188,17 @@ export class ModuleCompiler {
     this.predicate(module, o.when); this.text(module, o.text);
     const missing = [...o.toward ?? [], ...o.route ? [o.route] : []].find(t => !this.type(module, t));
     if (missing) { throw new Error(`Objective ${o.id} is toward ${missing}, which is not an entity`); }
+    this.afterAim(module, o);
+  }
+  // The aim it is the next step of: one of the module's, and by none of them itself.
+  private afterAim(module: Module, o: NonNullable<Module['objectives']>[number]) {
+    const by = [o.id];
+    for (let at = o; at.after; by.push(at.id)) {
+      const next = module.objectives!.find(x => x.id === at.after);
+      if (!next) { throw new Error(`Objective ${at.id} is after ${at.after}, which is no aim of the module`); }
+      if (by.includes(next.id)) { throw new Error(`Objective ${o.id} is after itself: ${[...by, next.id].join(' after ')}`); }
+      at = next;
+    }
   }
   // Each checked once while nothing it looks up changes (CheckedActions), its lookups noted as it is checked: an
   // action, a rule, an observation.

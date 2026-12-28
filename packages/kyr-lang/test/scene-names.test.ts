@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { SceneAims } from '../src/scene-aims';
 import { SceneNames } from '../src/scene-names';
+import type { SceneFile } from '../src/scene-types';
 
 // A thing a script names is never a person by a word of their role (OR-8613): the Light on Scarth Holm's
 // `[if tide is low]` had read as state(piers, low), Piers being "a clerk of the Tide Board", so that Dib's line along
@@ -74,5 +76,16 @@ describe('what an aim in a script leads toward', () => {
     expect(names.toward('gap')).toBe('bridge_gap');
     names.sets.push({ id: 'gap', name: 'the Weaver\'s Gap', also: [], roles: [] });
     expect([names.toward('gap'), names.toward('the Weaver\'s Gap')]).toEqual(['gap', 'gap']);
+  });
+});
+// An aim's parts, each in its place, and the aim it is the next step of by that one's id (OR-12937).
+describe('an aim a script offers', () => {
+  it('may say which aim it is the next step of', () => {
+    const beats = ['yard_ask: Ask her.; when open(party)', 'yard_get: Get it back.; after yard_ask; when told(party)']
+      .map((text, i) => ({ kind: 'plain', text, line: i + 1 }));
+    const [first, next] = SceneAims.lower({ file: 'yard.scene', pages: [{ kind: 'AIMS', beats }] } as unknown as SceneFile,
+      new SceneNames());
+    expect(first).toStartWith('Objective yard_ask when ');
+    expect(next).toStartWith('Objective yard_get after yard_ask when ');
   });
 });
