@@ -91,17 +91,19 @@ describe('whether a fight asks before it is begun', () => {
 
   // Three bands of the barrow and its halls, where the one who plays falls 18, 19 and 11 times in 192, asked by two
   // falls in the first six or four in eighteen: 182 readings of the 513 of one walk (OR-13130; test/danger-verdict).
+  // And the ossuary's, five in eighteen of nineteen in 192, held to 99 in 100 by then (OR-13132).
   // Looked for after every six, a yes has one chance more to be misled at each look, so it is held to more.
   it('takes no yes of a few unlucky first fights, where she falls less than one time in ten', () => {
     const says = (n: number, fell: number) => ReckonSample.asks(Array.from({ length: n },
       (_, k) => ({ won: k >= fell, lead: k < fell })), 0.6);
-    expect([says(6, 2), says(18, 4)]).toEqual([undefined, undefined]);
+    expect([says(6, 2), says(18, 4), says(18, 5)]).toEqual([undefined, undefined, undefined]);
     // What is plain in six is said in six.
     expect([says(6, 4), says(6, 6)]).toEqual([true, true]);
-    // Fought to the end of its reckoning, settled or at the most: it had parted 59 times in these 1,200.
+    // Fought to the end of its reckoning, settled or at the most: it had parted 59 times in these 1,200, and nine
+    // times held to 99 in 100.
     const { all, parted } = lives([0.95], [0.03, 0.05, 0.07], 200);
     expect(all).toBe(1200);
-    expect(parted.length / all).toBeLessThanOrEqual(1 / 100);
+    expect(parted.length / all).toBeLessThanOrEqual(1 / 400);
   }, 30000);
 });
 
