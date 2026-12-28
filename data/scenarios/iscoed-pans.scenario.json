@@ -24,7 +24,8 @@
         "trader": "@town.merchant",
         "fuelvillage": "@fuelvillage",
         "fuelgreen": "@fuelvillage.green",
-        "green": "@town.green"
+        "green": "@town.green",
+        "book": "drove.book"
       }
     }
   ],

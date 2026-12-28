@@ -79,13 +79,17 @@ export class ChoiceWording {
   static costs(world: World, action: Operator, player?: string): number {
     return action.schema === 'recruit' ? 0 : this.fee(world, action, player);
   }
-  // How long a try that may fail takes, in minutes, where it is an hour or more of the day: a stake as its coin is
-  // (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); and what is paid for so
-  // (paid: a lesson's coin was on its row, its hour was not, OR-12071). None for what neither fails nor costs.
+  // How long a press takes, in minutes, where it is half an hour or more of the day: a try that may fail, a stake as
+  // its coin is (OR-11654: two hours over a missing wheel's teeth, and nothing on the row said so); what is paid for
+  // (paid: a lesson's coin was on its row, its hour was not, OR-12071); and an act of a story's own, whatever comes of
+  // it (OR-13181: a stove stoked, and cabinets gone through, half an hour each, known only once it was spent). None for
+  // the rules' own acts that neither fail nor cost: a wait and a rest say their hours in their names.
   static spends(world: World, action: Operator, paid = false): number | undefined {
-    const minutes = paid || action.resolve?.name === 'check' ? ActionTime.minutes(action, world) : 0;
-    return minutes >= 60 ? minutes : undefined;
+    const told = paid || action.resolve?.name === 'check' || !!action.schema?.includes('__');
+    const minutes = told ? ActionTime.minutes(action, world) : 0;
+    return minutes >= this.long ? minutes : undefined;
   }
+  private static readonly long = 30;
   // What the act takes from the company's coin when it comes off (Decrease quantity(actor, gold) by …).
   private static fee(world: World, action: Operator, player?: string): number {
     const actor = action.bindings?.actor ?? player ?? 'party';

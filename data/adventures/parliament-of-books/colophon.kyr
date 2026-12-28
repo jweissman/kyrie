@@ -13,15 +13,15 @@ Module calamy "A Parliament of Books" {
   // What the company is trying to do, as it comes to know it.
   Objective why_speak when knows(party, almanack_one) and not knows(party, sewing_is_sleep) toward almanack "Find out why Calamy's books have begun to speak.".
   Objective what_sewing when knows(party, sewing_is_sleep) and not knows(party, kindling_is_rite) toward runner "Find out what the Sewing is, who made it, and what was promised for it.".
-  Objective go_there when knows(party, kindling_is_rite) and not inCommonplace(party) and not colophonSealed(chamber) and not kindlingDone(ashpit) toward chained_room "Before the Kindling, find a way to where the books go, and be heard by their Parliament.".
-  Objective be_heard when inCommonplace(party) and not colophonSealed(chamber) and not kindlingDone(ashpit) toward chamber "Find the members of the Parliament of the Bound where they live, learn where each stands, and bring what will move them.".
+  Objective go_there when knows(party, kindling_is_rite) and not colophonSealed(chamber) and not kindlingDone(ashpit) until inCommonplace(party) toward chained_room "Before the Kindling, find a way to where the books go, and be heard by their Parliament.".
+  Objective be_heard when inCommonplace(party) and not kindlingDone(ashpit) until colophonSealed(chamber) toward chamber "Find the members of the Parliament of the Bound where they live, learn where each stands, and bring what will move them.".
   Objective kindling_home when colophonSealed(chamber) and not kindlingDone(ashpit) toward ashpit "Be at the Ashpit on Kindling night, when the city burns the old year.".
-  Objective find_library when knows(party, library_vanished) and not knows(party, collection_emigrated) and not corvellTold(corvell) "Find out how Sir Gideon Corvell's library left a locked room.".
+  Objective find_library when knows(party, library_vanished) until knows(party, collection_emigrated) or corvellTold(corvell) "Find out how Sir Gideon Corvell's library left a locked room.".
   Objective plead_pask when advocate(party, pask) and not paskHeard(court) "Plead the Treatise's cause at the Court of Pleas, at ten on the fourth day.".
   Objective cure_ague when knows(party, orme_remedy) and not cured(nance) "Find Mother Orme's cut chapter on the marsh ague, and calamus dug at low water, for Goody Nance.".
   Objective sluice_q when knows(party, sluice_quarrel) and not sluiceSettled(sluice) "Find out who shuts the millrace sluice at night.".
   Objective bond_q when knows(party, bond_trouble) and not bestiaryQuiet(bestiary) "Quiet whatever walks the Customs bond at night.".
-  Objective awls_q when knows(party, awls_plan) and not awlsStopped(saul) and not pressBroken(doble) "Keep the Awls from breaking Doble's press on the fourth night.".
+  Objective awls_q when knows(party, awls_plan) and not pressBroken(doble) until awlsStopped(saul) "Keep the Awls from breaking Doble's press on the fourth night.".
   // The ague: Orme's fifteenth chapter, and calamus root, brought to Goody Nance.
   Relation nanceHasPages(group). Relation nanceHasRoot(group). Relation nanceTried(group).
   Event nance_pages near nance when keeps(nance, orme_pages) and not nanceHasPages(nance) "Goody Nance unties the tape with unsteady hands and reads, moving her lips, then sits down on the truckle bed. 'That's my gran's. Calamus dug at the bottom of the tide, honey of the bog-myrtle, feverfew, boiled twice, and the fourth thing: horehound. Of course it's horehound.' She looks up. 'Have you fresh calamus? I've none.'" then {

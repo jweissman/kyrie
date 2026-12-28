@@ -179,7 +179,11 @@ describe('petitions in the world', () => {
       expect(offered(t, action)).toBeUndefined();
       expect(offered(t, 'take_lodging(')).toBeDefined();
       const back = Campaign.restore(JSON.parse(JSON.stringify(t.campaign.save())));
-      expect(back.world.test(ModuleWriter.call('sweetened', 't__keeper', 'party'))).toBeTrue();
+      // Brought round is no longer soured, and nothing of it is kept that would undo what they are soured by next
+      // (roles.kyr's brought_round, OR-13170).
+      for (const kept of ['soured', 'sweetened', 'refusesService']) {
+        expect(back.world.test(ModuleWriter.call(kept, 't__keeper', 'party'))).toBeFalse();
+      }
       expect(() => back.execute(command!)).toThrow('Unavailable');
     }
   });

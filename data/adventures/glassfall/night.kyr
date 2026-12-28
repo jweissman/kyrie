@@ -1,6 +1,6 @@
 Module glassfall "The Night of the Glassfall" {
   // A promise to Ruel is an errand the company carries (it had changed only its own row).
-  Objective look_at_nine when promisedHolin(party) and not holding(party, vail_bead) and not holinHeard(party) and not holinShards(party) and not soldVail(party) toward catch "You told Ruel Kettle you would check the ninth stone for whatever falls there.".
+  Objective look_at_nine when promisedHolin(party) until holding(party, vail_bead) or holinHeard(party) or holinShards(party) or soldVail(party) toward catch "You told Ruel Kettle you would check the ninth stone for whatever falls there.".
   Milestone gl_ms_nim "kept a child under the felt" worth 100 when nimSafe(party).
   Milestone gl_ms_stone "said something to the sky" worth 40 when spoke(party).
   Milestone gl_ms_stand "kept the Stand's visitors from the Fall" worth 80 when standSafe(party).

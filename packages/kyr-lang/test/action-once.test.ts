@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleParser, ModuleWriter, SymbolTable, Transitions, VocabularyContext, World, WorldReceipts,
-  KyrInterpreter } from 'kyr-lang';
+import { ModuleParser, ModuleSource, ModuleWriter, SymbolTable, Transitions, VocabularyContext, World, WorldReceipts,
+  KyrInterpreter, type Declared } from 'kyr-lang';
 
 // `Action … once` and `done(<act>)` (DIRECTION's instruments item; OR-700/1370/1371's lift): an act written once is
 // offered until it succeeds, and its success is the world's receipt, a fact kept as any other (saved, resumed and
@@ -86,6 +86,26 @@ describe('a receipt, the act\'s own (OR-7634)', () => {
     expect(broken.test(watched.actions[0]!.requires)).toBe(true);
     const kept = Transitions.run(w0, t, {}, { kept: Acts.yes }).world;
     expect(WorldReceipts.held(kept)).toEqual([{ installation: 'w', declaration: 'keep_watch' }]);
+  });
+  // A life's own module is written by a generator and read back of its JSON, where an aim's end is no longer the same
+  // object as in its condition: the weir's aim, ended by its act, had stopped the turn with "Unknown predicate done".
+  it('is what ends an aim that waits for the act, written in the text or as a generator\'s value', () => {
+    const aim = '  Objective roof when true until done(mend_roof) "Mend the roof.".';
+    const [head, ...rest] = source.split('\n'), lines = [...rest.slice(0, -2), aim, ...rest.slice(-2)];
+    const text = ModuleParser.parse([head, ...lines].join('\n')), whole = JSON.stringify(text.objectives);
+    const settled = '"name":"receipt","args":["r:act:mend_roof"]', read = '"name":"done","args":["mend_roof"]';
+    const raw = JSON.parse(whole.replaceAll(settled, read)) as [object];
+    const value = ModuleSource.value({ field: { field: 'objective', value: raw[0] }, kyr: aim,
+      provenance: { generator: 'origins', construct: 'Objective' } } as unknown as Declared);
+    const parted = ModuleSource.parted('r.kyr', [...rest.slice(0, -2), value, ...rest.slice(-2)], head!.length + 1);
+    const made = ModuleParser.parseWithin(VocabularyContext.none.fork(), [head, ...parted.text].join('\n'),
+      parted.source.declared);
+    for (const module of [text, made]) {
+      const w0 = new World(module).apply(module.initial), ends = module.objectives![0]!.until!;
+      expect(w0.test(ends)).toBe(false);
+      expect(Transitions.run(w0, act('mend_roof'), {}).world.test(ends)).toBe(true);
+    }
+    expect(JSON.stringify(made.objectives)).toBe(whole);
   });
   it('refuses a receipt written by hand: only the act writes its own', () => {
     const checked = KyrInterpreter.check(`Module f "F" {

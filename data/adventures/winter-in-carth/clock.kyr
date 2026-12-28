@@ -46,7 +46,7 @@ Module gaunt "A Winter in Carth" {
   // ── Aims the page can lead with ───────────────────────────────────────────────────────────────────────────────────
   Objective who_paid_for_carth when knows(party, vigil_kept) and not knows(party, thackray_vigil)
     toward annis "Someone paid the Scaifes of Carth to sit forty nights without a fire. The coin carries a little cut log.".
-  Objective under_the_window when knows(party, hal_plan) and not hernFreed(hern) and not verdictGiven(consistory)
+  Objective under_the_window when knows(party, hal_plan) and not verdictGiven(consistory) until hernFreed(hern)
     "Hal Metcalfe means to be under the gaol window at eleven on Fastens' Eve with a ladder and a file.".
   Objective ash_day_sitting when knows(party, beadle_offer) and not verdictGiven(consistory)
     toward chapter_house "The Consistory of Gaunt sits on Ninian Hern on Ash Day.".

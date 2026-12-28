@@ -79,7 +79,7 @@ Module thrume "Thrume" {
     Found by searching vein_foot "A ladder of fine grey rope hangs out of a hole in the cave roof, swaying in the warm air. It goes up toward the workings.".
   }
   // Skarn throws down the thane if the hold is roused and blood is spilled; the young bloods go to war.
-  Objective free_miners when not freed(aud) and not razed(scree) toward pens "Forty miners are held in the Shoulder Hall, and the young bloods mean to kill them on the second night.".
+  Objective free_miners when not razed(scree) until freed(aud) toward pens "Forty miners are held in the Shoulder Hall, and the young bloods mean to kill them on the second night.".
   // What she keeps is told for what the miners found, which Aud Brenning hid (OR-12074): the aim had led back to her
   // with nothing in hand, and said that what it waited on was still to be found.
   Objective learn_why when knows(party, song_seen) until saltWanted(rememberer) or knows(party, thrume_known) toward rememberer "The giants keep something, and their song says what.".
@@ -87,5 +87,5 @@ Module thrume "Thrume" {
   Objective find_salt when saltWanted(rememberer) and knows(party, salt_hidden) and not saltReturned(rememberer) until carries(party, salt_lump) toward salt_lump by midden "Fetch the red salt from the midden.".
   Objective bring_salt when saltWanted(rememberer) and carries(party, salt_lump) until saltReturned(rememberer) toward rememberer "Bring the Rememberer the red salt.".
   Objective ask_warm when saltWanted(rememberer) and saltReturned(rememberer) until knows(party, thrume_known) toward rememberer "Ask the Rememberer who is warm.".
-  Objective close_wound when sworn(morrach) and cutting(brannoc) "You swore to Thane Mórrach to stop the cutting.".
+  Objective close_wound when sworn(morrach) until not cutting(brannoc) "You swore to Thane Mórrach to stop the cutting.".
 }

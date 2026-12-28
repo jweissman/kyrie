@@ -1,5 +1,5 @@
 {
- "version": "0.26.2",
+ "version": "0.26.3",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -147,7 +147,7 @@
   "KyrDice": "interface { check }",
   "KyrFiring": "interface { because, binding, changed, rule, said? }",
   "KyrInterpreter": "class { aims, learn, module, offered, perceived, reached, static capabilities, static check, static intrinsic, static kinds, static offers, static start, take, world }",
-  "KyrObjectives": "class { static ending, static held }",
+  "KyrObjectives": "class { static denied, static ending, static held }",
   "KyrObservations": "class { static capable, static learned, static noticed, static noticing, static read, static ruled, static sure, static swing, static taught, static within }",
   "KyrSeen": "interface { about?, id, sign?, sure?, text }",
   "KyrTrace": "interface { act, came?, changed, fired, identity?, reached, said? }",
@@ -190,7 +190,7 @@
   "MovementMode": "type 'walk' | 'enter' | 'leave' | 'ascend' | 'descend' | 'travel' | 'cross_plane'",
   "Named": "type (name: string) => Query | undefined",
   "Noticing": "type 'missed' | 'told' | 'sure'",
-  "Objective": "interface { id, route?, text, toward?, until?, when }",
+  "Objective": "interface { after?, id, route?, text, toward?, until?, when }",
   "Observation": "interface { about?, against?, anchor?, aspect?, by?, from?, id, instead?, place, sense?, teaches?, text, view?, when }",
   "ObservationSetting": "interface { near }",
   "ObservationView": "type { part: 'sight'; bearing: string; reach: string; seen: string; } | { part: 'known'; name: string; } | { part: 'way'; way: string; } | { part: 'beyond'; beyond: string; }",

@@ -205,7 +205,8 @@ export class ModuleNamespace {
     return { ...o, id: `${this.bindings.id}__${o.id}`, installation: this.bindings.id,
       when: this.predicate(o.when), text: this.text(o.text), ...o.until ? { until: this.predicate(o.until) } : {},
       ...o.toward ? { toward: o.toward.map(t => this.entities[t] ?? t) } : {},
-      ...o.route ? { route: this.entities[o.route] ?? o.route } : {} };
+      ...o.route ? { route: this.entities[o.route] ?? o.route } : {},
+      ...o.after ? { after: `${this.bindings.id}__${o.after}` } : {} };
   }
   // A thing to notice, its place, words and what it teaches in the installation's own names, and whose it is.
   private observation(o: NonNullable<Module['observations']>[number]): NonNullable<Module['observations']>[number]

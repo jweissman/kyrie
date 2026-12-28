@@ -25,11 +25,21 @@ export class PersonWords {
   // Wealth as a grade of five (impoverished one, comfortable two … opulent and decadent five), weighed beside the rest.
   static wealthGrade(coin: number): number { return Math.min(5, this.wealthFrom.filter(n => coin >= n).length + 1); }
   static standing(n: number): string { return this.steps.find(([at]) => n >= at)![1]; }
+  // The grades a person's manner gives the lie to (Orsino's seven, src/manners.ts): the feature, and its low end or its
+  // high. They are drawn apart from the manner, and it is the manner that anyone who meets them hears.
+  private static readonly belied: Readonly<Record<string, readonly [Feature, 'low' | 'high'] | undefined>> = {
+    compassionate: ['empathy', 'low'], cheerful: ['demeanor', 'low'], jovial: ['demeanor', 'low'],
+    grim: ['demeanor', 'high'], acerbic: ['demeanor', 'high'] };
+  private static lie(f: Feature, grade: number, manner = ''): boolean {
+    const [of, end] = this.belied[manner] ?? [];
+    return f === of && (end === 'low' ? grade < 3 : grade > 3);
+  }
   // The one word a person is said by: the feature farthest from the middle of its scale, the drawn ones before their
-  // wealth where two are as far (never a list).
-  static said(grades: Partial<Record<Feature, number>>, coin?: number): string {
-    const drawn = this.features.filter(f => grades[f] !== undefined).map(f => ({ word: this.of(f, grades[f]!),
-      far: Math.abs(grades[f]! - 3) }));
+  // wealth where two are as far (never a list), and none that their manner belies ("Arannis, callous", said of a kind
+  // herb-wife, OR-13184).
+  static said(grades: Partial<Record<Feature, number>>, coin?: number, manner?: string): string {
+    const drawn = this.features.filter(f => grades[f] !== undefined && !this.lie(f, grades[f]!, manner))
+      .map(f => ({ word: this.of(f, grades[f]!), far: Math.abs(grades[f]! - 3) }));
     const wealth = coin === undefined ? [] : [{ word: this.wealth(coin), far: Math.abs(this.wealthGrade(coin) - 3) }];
     const all = [...drawn, ...wealth];
     return all.reduce((best, x) => x.far > best.far ? x : best, all[0] ?? { word: '', far: -1 }).word;

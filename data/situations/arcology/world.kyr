@@ -21,11 +21,11 @@ Module arcology "The Numbered House" {
   Observe carters_tell at first_taproom as hearsay when day(clock) >= 3 and not knows(party, rumour) "A carter with the road to his knees is telling the long table that the old paved road runs dead straight for forty miles and then bends once, round a hill with nothing in it, and that every carter leaves a coin at the bend and drives past without turning his head. 'Some say the hill hums,' he says. 'I never stopped to hear.'" teaches rumour.
   Initially Assert established(rumour). Initially Assert established(culvert_talk). Initially Assert established(hum_talk).
   Objective heard when (knows(party, rumour) or knows(party, hum_talk)) and not been(party, landing) toward outside "The old road bends round a hill with nothing in it at {outside}, and the ground there is said to hum.".
-  Objective doors when been(party, landing) and not counted(party) and not been(party, terrace) toward lodge "The brass doors of the House stand a hand's breadth open, and something inside it is counting.".
+  Objective doors when been(party, landing) until counted(party) or been(party, terrace) toward lodge "The brass doors of the House stand a hand's breadth open, and something inside it is counting.".
   Objective tiers when been(party, terrace) and not been(party, hall) toward bridge_near "The tiers climb above the road; a bridge crosses the dark to a hall that hums.".
   Objective answering when been(party, hall) and not been(party, reckoning) toward hall "The Question Hall answers, at a price in noise. Learn what it can tell you before the keepers wake.".
   Objective kept when counted(party) and been(party, reckoning) and not been(party, quiet) toward reckoning "The disc in the Reckoning Room rises for the counted, at noon.".
-  Objective water when knows(party, wheels_known) and state(spring, failing) toward valves "Three wheels below the Void send the water; one of them sends it to the town's shrine, and the spring there has been failing.".
+  Objective water when knows(party, wheels_known) until not state(spring, failing) toward valves "Three wheels below the Void send the water; one of them sends it to the town's shrine, and the spring there has been failing.".
 
   // --- the town's spring ----------------------------------------------------------------------------------------
   Entity alms: thing "the shrine's alms box".

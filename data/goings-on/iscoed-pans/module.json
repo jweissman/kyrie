@@ -14,7 +14,8 @@
     "shop",
     "trader",
     "fuelvillage",
-    "fuelgreen"
+    "fuelgreen",
+    "book"
   ],
   "roles": {
     "party": {
@@ -37,6 +38,9 @@
     },
     "green": {
       "type": "place"
+    },
+    "book": {
+      "type": "thing"
     }
   },
   "exports": {
