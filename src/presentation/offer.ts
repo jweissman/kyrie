@@ -279,10 +279,12 @@ export class Offers {
       : /^(camp|rest)/.test(s) ? 'rest' : s === 'search' ? 'search' : s === 'eat' ? 'eat' : /light|kindle/.test(s) ? 'light'
         : /^(go|travel|walk|enter|leave|climb|descend)/.test(s) ? 'way' : 'act';
   }
-  // The journey set out on, at the head of the four (see Glance.held): what it put out of the four goes to the rest.
-  static headed(offer: Offer, bound: Promoted): Offer {
+  // The journey set out on, at the head of the four (see Glance.held), or after what comes before the going on (asked):
+  // what it put out of the four goes to the rest.
+  static headed(offer: Offer, bound: Promoted, asked?: string): Offer {
     const head: Offered = { ...this.promoted(bound, undefined), type: 'journey' };
-    const all = [head, ...offer.primary.filter(o => o.choice !== bound.choice)];
+    const four = offer.primary.filter(o => o.choice !== bound.choice), first = four.filter(o => o.choice === asked);
+    const all = [...first, head, ...four.filter(o => o.choice !== asked)];
     return { primary: all.slice(0, this.four),
       rest: [...all.slice(this.four), ...offer.rest.filter(o => o.choice !== bound.choice)] };
   }

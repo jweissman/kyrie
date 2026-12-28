@@ -789,6 +789,12 @@ Feature: Aims and the gold thread
     Test: is looked for there once, and not again
     Sources: OR-12948; DR-510
 
+  Scenario: A journey stopped short is gone on with after what the aim asks first where the company stands, which alone is gold
+    Spec: test/small/village-crypt.test.ts
+    In: the crypt under the village's church
+    Test: is gone on to, a journey stopped short of it, after what the aim asks first: somebody at hand, a light lit
+    Sources: OR-12949; DR-510
+
   Scenario: The way to the hands an aim waits on is led from each room on the way out to them
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop
