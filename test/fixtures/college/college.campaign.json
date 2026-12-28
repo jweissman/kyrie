@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "Probe: the College of Dun Rì and its messenger",
+  "modules": [
+    {
+      "id": "country",
+      "bundle": "country/module.json"
+    },
+    {
+      "id": "rider",
+      "bundle": "../../../data/goings-on/college/rider.module.json",
+      "imports": {
+        "party": "country.party",
+        "road": "country.road"
+      }
+    },
+    {
+      "id": "college",
+      "bundle": "../../../data/goings-on/college/module.json",
+      "imports": {
+        "party": "country.party",
+        "city": "country.city",
+        "green": "country.green",
+        "tower": "country.tower"
+      }
+    }
+  ],
+  "party": [
+    {
+      "name": "Aud",
+      "raceId": "human",
+      "classId": "warrior",
+      "level": 5
+    }
+  ]
+}
