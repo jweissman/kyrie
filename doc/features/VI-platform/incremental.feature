@@ -1477,11 +1477,12 @@ Feature: Incremental computation
       (AimLeading.weighed), which was turned off and changed nothing. Guarded.hostile over every way (glance.ts, the
       dwellers beyond each reckoned by DangerSense, up to 192 fights a band) is the first to profile
     Status: closed (28 Dec, danger-1228): test/small/forecast-asks. The glance asks only whether a band's fight could be
-      lost or end the one who plays, and that is settled by fewer of the same fights (DangerSense.asks): on life 13's
-      36 turns in the barrow and the halls its median 26 ms and its longest 142, where it had been 1553. The page had
-      felt all of it, only bands one way on having been reckoned while the player reads: two ways on now
-      (ReckonedAhead), and there the screen and the glance together are 57 ms at the median, 187 at the most (1727
-      before). What a walk with no time between acts still pays is OR-10430
+      lost or end the one who plays, and that is settled by fewer of the same fights (DangerSense.asks); bands two ways
+      on, not one, are reckoned while the player reads (ReckonedAhead). Its figures then (26 ms at the median and 142 at
+      the longest on life 13's 36 turns below) hold no more: the question alone is held to more fights since (OR-13130,
+      OR-13132), and a page asks as much again of the same bands otherwise. What a page after an act that leaves the
+      company otherwise paid is OR-13131; what is left, the worst page and its figures, OR-13133; a walk with no time
+      between acts, OR-10430
     When: M22-beta r5, Instruments
 
   @OR-10430 @P2 @requirement
@@ -1518,10 +1519,82 @@ Feature: Incremental computation
     Status: closed (28 Dec, forecast2-1229): the question is asked after every six fights, each one chance more to be
       misled, so a yes is held to bounds at 99 in 100, a no to 95 as before, and where the whole reckoning would stop this
       stops with it (ReckonSample.asks). Over 462 bands of s0, pufopude, nuvabefu and talirawe it had parted from the whole
-      3 times and now never, by 31 fights a band for 25 (the whole plays 88); at an assault's one in twenty, once and now
-      never, 26 for 24. A floor of 24 fights before a yes still parted once, by 33. A band that sits on the line is played
+      3 times and then never, by 31 fights a band for 25 (the whole plays 88); at an assault's one in twenty, once and
+      then never, 26 for 24. One band more did part, and the bound was raised again: OR-13132. A floor of 24 fights before a yes still parted once, by 33. A band that sits on the line is played
       to the most, as the whole is: over 25 pages of s0's barrow and halls, asked cold, 3,534 fights for 1,632
     When: M22-beta, Game
+
+  @OR-13131 @P1 @defect
+  Scenario: The page after a night's rest, a friend asked along, a light lit or a fight won is not waited for
+    Wanted: Every fight a page weighs is another fight for a company that stands otherwise, and what was reckoned while
+      the player read was reckoned for the company as it stood: on s0's monk the page after a night at the shrine played
+      534 fights (1.4 s), after a companion joined 318, and after a fight at the stair's foot 372 | reading what each page
+      of a led life plays cold, 28 December
+    Spec: test/small/standing-ahead.test.ts
+    In: the bands about a company, once an act has left it otherwise
+    Test: are weighed by fights played before a rest, and told the same
+    Status: closed (28 Dec, forecast2-1229): what the pages lately asked of fights is noted by band (Weighed), and asked
+      again while the player reads, of the company as an act offered there would leave it (StandingAhead: rested, warded,
+      a light lit in the dark, a companion joined), and in a fight, once it is half won, of the company as it would come
+      out (DangerAhead, between the player's blows): in 15 fights of 16 the last blow left it as it stood when asked. The
+      same fights by the same keys, so no word changes. Over 60 steps each of four lives (s0's monk and cleric, s4's
+      mage, s1's warrior; 285 pages) the pages play 3,846 fights for 9,756, and 12 wait for more than 150 ms of them where
+      27 had; on the monk's the fights take 22 ms of a page at the 95th in 100 for 1,029, and at the worst still 2 s
+      (OR-13133). Most pages play none, before and after. The host plays the more for it while the player reads: 6,048
+      fights over the monk's 60 steps
+    When: M22-beta, Game
+
+  @OR-13132 @P1 @defect
+  Scenario: Five unlucky fights in the first eighteen send no company round a band that it should beat
+    Wanted: "a fight asked of on the way down" was answered yes of the ossuary's dwellers, where the whole says no, in 12
+      readings of one standing (the monk at 4 hit points, two friends beside him): 5 falls in the first 18 fights, 19 in
+      192, 72 in 1,000 | the full lane of join-1229, CI 52302979092, 28 December
+    Spec: test/small/forecast-asks.test.ts
+    In: whether a fight asks before it is begun
+    Test: takes no yes of a few unlucky first fights, where she falls less than one time in ten
+    Status: closed (28 Dec, forecast2-1229): the quick verdict's fault and not the spec's sampling. A yes held to 99 in
+      100 at each of up to 32 looks parts from the whole 16 times in 12,600 fights drawn again from 504 real ones, one
+      led life in twenty; held to one in ten thousand (ReckonSample.strict), never, by 40 fights a band for 32 (the whole
+      plays 88). None of the 504 parts
+    When: M22-beta, Game
+
+  @OR-13133 @P1 @requirement
+  Scenario: The worst page of a led life waits for no more than 150 ms of fights
+    Wanted: OR-13131 leaves twelve pages of 285 that wait for more than 150 ms of fights, the worst of them two
+      seconds. They are the page after two hours waited, in which the candle and the armour of a spell go out (s4's mage:
+      774 fights); a site's far rooms asked of for the first time once the band before them is dead (s0's monk: 462 and
+      324); one who joins or comes in during the night (192 to 240); and a story written between two pages, which makes
+      the catalog anew and lets every forecast kept of the old one go (288). A fight costs 2 to 2.5 ms on this machine,
+      97 parts in 100 of it the fight itself and none of it set-up made again, so 150 ms is some 70 fights; and one band
+      whose fight sits on a line plays all 192, some 400 ms. So no asking of less mends it: what is wanted is that more of
+      it is read ahead (the hours an act would take; the rooms past a band as if it were dead), that a story put in keeps
+      the forecasts of the bands it does not touch, or that a fight costs less (OR-10430) | OR-13131's remainder, 28 December
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  Scenario: The bands about a company that a friend joins are weighed before he does
+    Spec: test/small/standing-ahead.test.ts
+    In: the bands about a company, once an act has left it otherwise
+    Test: are weighed by fights played before a friend joins
+    Sources: OR-13131; forecast2-1229, 28 Dec
+
+  Scenario: The bands about a company in the dark are weighed before a torch is lit
+    Spec: test/small/standing-ahead.test.ts
+    In: the bands about a company, once an act has left it otherwise
+    Test: are weighed by fights played before a torch is lit
+    Sources: OR-13131; forecast2-1229, 28 Dec
+
+  Scenario: The bands about a company in a fight are weighed before the fight is won
+    Spec: test/small/standing-ahead.test.ts
+    In: the bands about a company, once an act has left it otherwise
+    Test: are weighed by fights played before a fight is won
+    Sources: OR-13131; forecast2-1229, 28 Dec
+
+  Scenario: A company come out of a fight is weighed once the fight is half won, and its foes as down
+    Spec: test/small/standing-ahead.test.ts
+    In: the bands about a company, once an act has left it otherwise
+    Test: are weighed of a company come out of a fight only once the fight is half won, and of its foes as down
+    Sources: OR-13131; forecast2-1229, 28 Dec
 
   Scenario: A fight played out only to be reckoned is the fight itself, event for event
     Spec: test/small/forecast-asks.test.ts
