@@ -4,6 +4,7 @@ import { CreationRules } from '../../src/creation/creation-rules';
 import { CreationFlow, type CreationChoice, type CreationStep, type CreationStepId } from '../../src/creation/creation-flow';
 import type { Starting } from './engine-starts';
 import type { Catalog, Member, Setting } from '../../src/creation/protocol';
+import type { Memorial } from '../../src/memorial';
 import type { PageHints } from '../../src/creation/opening-pages';
 import { CreationReview, type Reviewed } from '../../src/creation/creation-review';
 import type { Held } from '../../src/presentation/press';
@@ -135,11 +136,11 @@ export class EngineCreation {
     return (origins.find(o => o.id === chosen && o.opening?.dark) ?? origins.find(o => o.opening?.dark))?.opening;
   }
   // What a set-out begins: the life drawn whole (rolled) or as it stands, coming for the reason an address names
-  // (a tester's, ?origin=) where the country holds it, as if chosen.
-  setting(origin: string | undefined, rolled?: boolean): Starting {
+  // (a tester's, ?origin=) where the country holds it, as if chosen; and who died in it before (memorial).
+  setting(origin: string | undefined, rolled?: boolean, memorial?: Memorial): Starting {
     const flow = this.made();
     if (origin && flow.setting.origins?.some(o => o.id === origin)) { flow.choose('origin', origin); }
-    return rolled ? this.rolled() : this.starting();
+    return { ...rolled ? this.rolled() : this.starting(), ...memorial ? { memorial } : {} };
   }
   // The life drawn whole from the flow's own defaults, to set out with at once (see CreationFlow.rolled).
   rolled(): Starting { this.made().rolled(); return this.starting(); }
