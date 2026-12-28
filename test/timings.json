@@ -3092,6 +3092,7 @@
     "test/small/back-from-a-band.test.ts": 5110,
     "test/small/finds-first.test.ts": 2830,
     "test/small/pack-scripts.test.ts": 500,
-    "test/small/named-in.test.ts": 500
+    "test/small/named-in.test.ts": 500,
+    "test/small/page-ahead.test.ts": 2700
   }
 }
