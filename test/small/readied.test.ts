@@ -30,6 +30,13 @@ describe('a hard fight ahead', () => {
     expect(led(gold, dagger, ward)).toEqual([ward, gold, dagger].map(a => a.label));
     expect(led(dagger, gold, ward)).toEqual([dagger, gold, ward].map(a => a.label));
   });
+  it('that somebody could fall in, led here, comes after a ward on the page beside it (OR-13075)', () => {
+    const ward = row('Cast Mage Armor', 'ward'), gold = { ...hall, continues: true as const };
+    const bats = row('Attack the bats', 'danger', { marks: [{ ...fight('hard')[0]!, ask: undefined } as unknown as Mark] });
+    expect(led(bats, gold, ward)).toEqual([ward, bats, gold].map(a => a.label));
+    expect(led(gold, bats, ward)).toEqual([ward, bats, gold].map(a => a.label));
+    expect(led(gold, beetles, ward)).toEqual([beetles, gold, ward].map(a => a.label));
+  });
   it('moves nothing where the first row is no way, or no such fight', () => {
     const fair = { ...stair, marks: fight('fair') };
     for (const first of [fair, dagger]) { expect(led(first, hall, beetles)[0]).toBe(first.label); }
