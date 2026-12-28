@@ -76,17 +76,22 @@ export class LoopWalk {
   }
   // In the town, each door that opens on where they stand gone in by once, looked about in, and come out of again.
   private async doors(): Promise<void> {
-    const { player: p } = this, hub = p.glanced.screen.place.id;
+    const { player: p } = this, { place, exits } = p.glanced.screen;
     if (this.where() !== 'town') { return; }
-    for (const door of p.glanced.screen.exits.filter(e => e.destination.indoors && !this.seen.has(e.destination.id))) {
-      const go = `go(${door.id},${door.destination.id})`;
-      if (p.glanced.screen.place.id !== hub || !await p.shown(go)) { return; }
+    for (const { destination: { id, indoors } } of exits) {
+      const go = indoors && !this.seen.has(id) ? this.way(id) : undefined;
+      if (!go || p.glanced.screen.place.id !== place.id || !await p.shown(go)) { continue; }
       await p.glanced.perform(go);
       await this.look();
-      const out = p.glanced.screen.exits.find(e => e.destination.id === hub);
+      const out = this.way(place.id);
       if (!out) { return; }
-      await p.glanced.perform(`go(${out.id},${hub})`);
+      await p.glanced.perform(out);
     }
+  }
+  // The page's own row for the way to a place, on whichever of its pages.
+  private way(to: string): string | undefined {
+    const { rows = [], others = [] } = this.player.question().place ?? {};
+    return [...rows, ...others].find(r => r.command?.startsWith('go(') && r.command.endsWith(`,${to})`))?.command;
   }
   private async ask(): Promise<void> {
     for (let i = 0; i < 6; i++) {
