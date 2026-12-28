@@ -1,3 +1,5 @@
+import { Summoning } from '../src/summoning';
+import { ShakingOff } from '../src/rules/shaking-off';
 import { StrikeMagic } from '../src/rules/strike-magic';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
@@ -166,5 +168,38 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     expect(CreatureFidelity.row('owlbear/fell', actor).specials.verdict).toBe('differs');
     // Orsino's owlbear, the hive's and the circus's, keeps its own body until those placements are fought.
     expect(CreatureFidelity.row('owlbear').grades.resolution).toBe('fail');
+  });
+});
+
+describe('a departing grappler', () => {
+  it('releases only its own physical holds on flight, expiry, dismissal or replacement', () => {
+    for (const way of ['flight', 'expiry', 'dismissal', 'replacement']) {
+      const owner = content.character('mage', 'owner', 'goblins');
+      const bear = content.creature('owlbear/fell', 'bear', 'goblins');
+      const victim = content.character('warrior', 'victim', 'fighters');
+      const ctx: EffectContext = { fighters: [owner, bear, victim], turn: 1, events: [], content,
+        abilities: [], retreat: false, location: null };
+      victim.statuses.push({ id: 'held_fast', by: bear.id, remaining: 2, grapple: true },
+        { id: 'held_fast', by: owner.id, remaining: 1, grapple: true },
+        { id: 'held_fast', by: bear.id, remaining: 1 });
+      if (way === 'flight') { ShakingOff.depart(bear, ctx); }
+      else {
+        bear.summoner = owner.id;
+        bear.summonedRounds = 0;
+        if (way === 'expiry') { Summoning.tick(ctx); }
+        if (way === 'dismissal') { Summoning.dismiss(bear, ctx); }
+        if (way === 'replacement') {
+          for (let i = 0; i < Summoning.limit(owner); i++) {
+            ctx.fighters.push({ ...bear, id: 'new' + i });
+          }
+          Summoning.trim(owner, ctx);
+        }
+      }
+      expect(ctx.fighters.includes(bear), way).toBe(false);
+      expect(ShakingOff.depart(bear, ctx)).toBe(false);
+      expect(ctx.fighters).toContain(victim);
+      expect(victim.statuses).toEqual([{ id: 'held_fast', by: owner.id, remaining: 1, grapple: true },
+        { id: 'held_fast', by: bear.id, remaining: 1 }]);
+    }
   });
 });

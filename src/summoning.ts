@@ -1,3 +1,4 @@
+import { ShakingOff } from './rules/shaking-off';
 import { SpellResistance } from './rules/spell-resistance';
 import { Fighting } from './rules/fighting';
 import { Lasting } from './rules/lasting';
@@ -150,9 +151,7 @@ export class Summoning {
   }
   // A timed summons can be sent home early. A companion or an answering band stays.
   static dismiss(f: Fighter, context: EffectContext) {
-    const at = context.fighters.indexOf(f);
-    if (at < 0 || !f.summoner || f.summonedRounds === undefined) { return; }
-    context.fighters.splice(at, 1);
+    if (!f.summoner || f.summonedRounds === undefined || !ShakingOff.depart(f, context)) { return; }
     context.events.push({ type: 'dismiss', turn: context.turn, actor: f.summoner, target: f.id, detail: f.name });
   }
   // Summons enter the next initiative roll. A one-round ally gets that round in full.
@@ -166,7 +165,7 @@ export class Summoning {
   static trim(owner: Fighter, context: EffectContext) {
     const owned = context.fighters.filter(f => f.summoner === owner.id && f.hp > 0);
     for (const gone of owned.slice(0, Math.max(0, owned.length - Summoning.limit(owner)))) {
-      context.fighters.splice(context.fighters.indexOf(gone), 1);
+      if (!ShakingOff.depart(gone, context)) { continue; }
       context.events.push({ type: 'dismiss', turn: context.turn, actor: owner.id, target: gone.id, detail: gone.name });
     }
   }

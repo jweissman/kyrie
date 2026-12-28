@@ -82,6 +82,10 @@ describe('the SRD fidelity census', () => {
     expect(records.find(r => r.id === 'snake-medium-viper')?.mapped).toMatchObject([
       { id: 'snake/medium_viper', seen: false, calls: ['summon_monster_ii', 'summon_monster_ii_divine'] }
     ]);
+    const review = SrdCreatureManifest.placementReview(SrdCreatureManifest.entries());
+    expect(review.find(r => r.form === 'spider/great/cave')).toMatchObject({
+      alternatives: ['spider/medium_spider'], openings: 3, dens: 35 });
+    expect(review.some(r => r.form === 'spider/medium_spider')).toBe(false);
     expect(records.find(r => r.id === 'badger')?.capabilities).toContain('special.attack.rage');
     expect(readFileSync('doc/architecture/mission-21/rules/srd-creature-manifest.md', 'utf8'))
       .toContain('# The SRD creature manifest');
@@ -92,6 +96,11 @@ describe('the SRD fidelity census', () => {
       id: string; grade: string; missing: string[]; mapped?: string }[];
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
+    expect(records.find(r => r.id === 'power-word-kill')).toMatchObject({ mapped: 'power_word_kill', differences: [] });
+    expect(records.find(r => r.id === 'aid')).toMatchObject({ grade: 'E3', differences: [] });
+    expect(records.find(r => r.id === 'barkskin')).toMatchObject({ grade: 'E3', differences: ['level'] });
+    expect(records.find(r => r.id === 'bears-endurance')).toMatchObject({
+      grade: 'E1', differences: expect.arrayContaining(['save', 'dc']) });
     expect(records.find(r => r.id === 'dispel-magic'))
       .toMatchObject({ grade: 'E3', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
@@ -357,6 +366,7 @@ describe('SRD durations and resolution grades', () => {
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
+      'aid', 'false_life', 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
       ...provedEnhancementsAndRestoration, ...venomousBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',

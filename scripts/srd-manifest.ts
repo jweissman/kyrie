@@ -18,7 +18,7 @@ import { AtomicFile } from '../src/cli/atomic-file';
 type Grade = 'E0' | 'E1' | 'E2' | 'E3';
 export interface SrdManifestEntry {
   id: string; name: string; levels: string; school: string; family: string; needs: string[];
-  missing: string[]; mapped?: string; grade: Grade; path?: string }
+  differences?: string[]; missing: string[]; mapped?: string; grade: Grade; path?: string }
 
 export class SrdManifest {
   static readonly spells = (srd as unknown as { spells: Record<string, SrdSpell> }).spells;
@@ -117,12 +117,16 @@ export class SrdManifest {
       const passes = row?.grades.resolution === 'pass';
       const grade: Grade = !row ? 'E0' : passes && row.grades.identity === 'proved' ? 'E3' : passes ? 'E2' : 'E1';
       return { id, name: s.name, school: s.school, family, needs, missing, grade,
+        ...row ? { differences: [...SpellFidelity.structural, ...SpellFidelity.resolution]
+          .filter(k => row[k].verdict === 'differs') } : {},
         ...!row && route.has(id) ? { path: route.get(id)! } : {},
         levels: Object.entries(s.levels).map(([list, n]) => `${list} ${n}`).join(', '), ...ours ? { mapped: ours } : {} };
     }).sort((a, b) => a.id.localeCompare(b.id));
   }
   static rank(row: SpellRow): number {
-    return row.grades.resolution !== 'pass' ? 1 : row.grades.identity === 'proved' ? 3 : 2;
+    // Prefer a matching list and school when two implementations have the same execution grade.
+    const grade = row.grades.resolution !== 'pass' ? 1 : row.grades.identity === 'proved' ? 3 : 2;
+    return 2 * grade + Number(row.grades.structural === 'pass');
   }
   private static counter(es: SrdManifestEntry[]): (f: (e: SrdManifestEntry) => boolean) => number {
     return SrdManifest.tally.bind(undefined, es);
@@ -180,6 +184,23 @@ export class SrdManifest {
       ...this.book(tradition).map(r => '| ' + r.level + ' | ' + r.mapped.length + ' | ' + r.total
         + ' | ' + (r.gaps.join(', ') || '—') + ' | ' + (r.elsewhere.join(', ') || '—') + ' |'), ''];
   }
+  private static differences(es: SrdManifestEntry[]): string[] {
+    const fields = [...SpellFidelity.structural, ...SpellFidelity.resolution];
+    const rows = fields.map(field => ({ field, entries: es.filter(e => e.differences?.includes(field)) }));
+    const saves = es.filter(e => e.differences?.some(k => k === 'save' || k === 'dc'));
+    const harmless = saves.filter(e => /harmless/i.test(this.spells[e.id]!.save));
+    const passed = es.filter(e => e.grade === 'E2' || e.grade === 'E3');
+    const structural = passed.filter(e => e.differences?.length);
+    return ['## Differences on mapped titles', '',
+      'Each title uses the local spell selected for its grade. Fields overlap. A focused test proves only its scenario.',
+      `Of ${passed.length} resolution passes, ${passed.length - structural.length} also pass structure.`,
+      ...structural.length ? [`Check list level or school on ${structural.map(e => e.id).join(', ')}.`] : [],
+      `${saves.length} titles differ on a save or its difficulty. The source marks ${harmless.length} of those harmless.`,
+      '', '| Field | Titles | Only differing field |', '|---|---:|---:|',
+      ...rows.map(r => `| ${r.field} | ${r.entries.length} | ${r.entries.filter(e => e.differences?.length === 1).length} |`),
+      ''];
+  }
+
   static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const families = [...new Set(es.map(e => e.family))].sort();
@@ -194,7 +215,7 @@ export class SrdManifest {
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
       `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
+      '', ...this.differences(es), ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
       '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
       '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',

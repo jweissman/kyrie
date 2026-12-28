@@ -1122,6 +1122,14 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "aid": "test/arcane-corrections.test.ts",
+  "false_life": "test/arcane-corrections.test.ts",
+  "charm": "test/arcane-corrections.test.ts",
+  "charm_monster": "test/arcane-corrections.test.ts",
+  "dominate_person": "test/arcane-corrections.test.ts",
+  "daze_monster": "test/arcane-corrections.test.ts",
+  "fear_cone": "test/arcane-corrections.test.ts",
+  "silence_divine": "test/arcane-corrections.test.ts",
   "resurrect": "test/raised.test.ts",
   "bulls_strength": "test/effects.test.ts",
   "cats_grace": "test/effects.test.ts",

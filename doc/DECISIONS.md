@@ -3347,6 +3347,11 @@ Source: asks/2026-12-28-fast-healing.md. Adds to: DR-513. Capability: II-world/c
 Rebase the SRD worktree onto current main between batches and verify the combined changes.
 Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-514.
 
+### DR-516 · Review the SRD work against play · 2026-12-28 · active
+
+Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
+Source: asks/2026-12-28-srd-review.md. Adds to: DR-514. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+
 ### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
 
 "It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the

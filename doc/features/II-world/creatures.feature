@@ -387,3 +387,8 @@ Feature: Creatures with lore
     Spec: test/srd-defenses.test.ts
     In: hydras
     Test: draws the five-headed hydra as a warden in the flooded halls
+
+  Scenario: A departing creature lets go of its victim
+    Spec: test/fell-owlbear.test.ts
+    In: a departing grappler
+    Test: releases only its own physical holds on flight, expiry, dismissal or replacement

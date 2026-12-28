@@ -190,6 +190,30 @@ describe('venomous breeds', () => {
     cure('heal');
     expect(victim.statuses).toEqual([]);
   });
+  it('blocks a penetrating bite and its delayed venom through the dretch’s own poison immunity', () => {
+    const victim = c.creature('fiend/dretch', 'dretch', 'fighters', 1);
+    victim.hp = victim.maxHp = 500;
+    let wound = false;
+    for (let i = 0; i < 80 && !wound; i++) {
+      const events = strike('snake/huge_viper', victim, 'fang-' + i);
+      wound = events.some(e => e.type === 'damage' && e.amount > 0);
+      if (wound) {
+        expect(events).toContainEqual(expect.objectContaining({ type: 'save', kind: 'poison', immune: true }));
+      }
+    }
+    expect(wound).toBe(true);
+    expect(victim.statuses.some(s => s.id === 'venom_sick' || s.id === 'huge_viper_venom')).toBe(false);
+  });
+  it('lowers a fixed creature’s Fortitude until its Constitution recovers', () => {
+    const victim = c.creature('owlbear/fell', 'bear', 'fighters', 17);
+    const fortitude = () => Fighting.statMod(Effects.scores(victim).constitution)
+      + victim.level + Effects.saveModifier(victim, 'fortitude');
+    expect(fortitude()).toBe(9);
+    victim.statuses.push({ id: 'venom_sick', amount: 4, remaining: 1, clock: 'world-time' });
+    expect(fortitude()).toBe(7);
+    Effects.advance(victim, 'world-time', field(victim, 'recover'));
+    expect(fortitude()).toBe(9);
+  });
   it('keeps two doses independent and blocks both stages on an immune or unwounded target', () => {
     for (const shield of ['none', 'immune', 'guard']) {
       const victim = bitten();

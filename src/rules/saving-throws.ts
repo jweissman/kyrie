@@ -31,7 +31,7 @@ export class SavingThrows {
   }
   static saveModifier(fighter: Fighter, kind?: string): number {
     const m = Effecting.given.modifiers(fighter);
-    const block = kind ? FixedStatBlock.save(fighter, kind, Effecting.given.scores(fighter)) : 0;
+    const block = kind ? FixedStatBlock.save(fighter, kind) : 0;
     const quality = kind ? RuleConstants.saveKinds[kind] : undefined;
     const base = quality && ModifierSet.broadSaves.find(name => RuleConstants.saveKinds[name] === quality);
     const broad = base && base !== kind ? (m.saves?.[base] ?? 0) - (m.savesTwice?.[`${base}:${kind}`] ?? 0) : 0;
