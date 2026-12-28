@@ -507,12 +507,14 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
     Spec: test/small/village-crypt.test.ts, test/small/village.test.ts
     In: the crypt under the village's church
-    Test: has another foe, another prize and other silver in each of the four countries the site hands out; and gives up
-      its prize and more silver than one can carry well
-    Status: closed (28 Dec, crypt-1231): the priest calls to whoever comes on the green, and the aim he gives is taken up
+    Test: has another foe, another prize and other silver in each of the four countries the site hands out; gives up its
+      prize and more silver than one can carry well; has nobody past its foe to the vault but over it; and is not gone
+      down into alone past somebody at hand who would come
+    Status: closed (28 Dec, crypt-2): the priest calls to whoever comes on the green, and the aim he gives is taken up
       before the errand a life came on; the dead man's map, the lost sister and the wager lead to the founder's vault,
-      and the brothers' errand through it. One foe, one prize and one lot of silver are drawn for each country, each from
-      a table of village.kyrt
+      and the brothers' errand through it. One alone is led to somebody for hire who is at hand before the first way
+      down. One foe, one prize and one lot of silver are drawn for each country, each from a table of village.kyrt; the
+      foe holds the slab before the vault
     When: M22-beta, World
 
   @OR-13291 @P1 @requirement

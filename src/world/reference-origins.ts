@@ -114,9 +114,9 @@ export class ReferenceOrigins {
     const { start, approach } = by.arriving(region, s);
     const incident = KyrTemplates.written(this.template, 'wanderer', {}).replace(/\n$/, '');
     // Where work is heard of is said as the aim says it (OR-1688).
-    const hear = ` The first village is ${s.name}. It has no inn. Ask at {inn}: {keeper} has work that nobody in the village will do.`;
+    const hear = ` The first village is ${s.name}. It has no inn. Ask at {church}: {keeper} has work that nobody in the village will do.`;
     return { values: { ...by.approach(region, s), incident, hear }, start,
-      imports: { approach, inn: [`region.${s.id}_shrine`, 'place'], keeper: [`region.${s.id}_priest`, 'group'],
+      imports: { approach, church: [`region.${s.id}_shrine`, 'place'], keeper: [`region.${s.id}_priest`, 'group'],
         indoor: [`region.${s.id}_shrine_door`, 'passage'], told: [`region.${s.id}_crypt_told`, 'fact'] } };
   }
 }

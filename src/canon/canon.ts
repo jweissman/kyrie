@@ -294,7 +294,12 @@ export class Canon {
       ...temper && (!b.temperament || b.temperament === 'wary') ? { temperament: temper } : {},
       ...type ? { type } : {},
       description: breed ? detail : `${b.description} This one is ${said}.`,
-      looks: breed ? detail : `${b.looks ?? b.description} ${detail}` };
+      looks: breed ? detail : this.looked(b.looks ?? b.description, detail, over.some(v => v!.axis === 'undeath')) };
+  }
+  // The dead of a kind look dead before they look like it: a church cat out of its grave had been "a lean tabby cat on
+  // a wall-top" (its painting is the dead's too: CreaturePortraits).
+  private static looked(kind: string, varied: string, dead: boolean): string {
+    return dead ? `${varied} ${kind}` : `${kind} ${varied}`;
   }
   // What a variation that is a stat block makes of its base (see Overlay.hitDice): its Hit Dice in place of the base's
   // growth or fixed hit points, its routine and hide, its saves and the bonus its blows are struck at (a fixed stat

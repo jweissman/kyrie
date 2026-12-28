@@ -208,7 +208,9 @@ export class Recourses {
     const ranked: Hand[][] = [[], [], []], { possible, dear } = Companions.among(from);
     for (const who of possible) {
       const at = known.where(who), hire = at ? Companions.hire(from.world, who) : 0;
-      if (!at || hire > purse) { continue; }
+      // Told of here, and not here to be seen: they are nowhere it knows (OR-13290: on a village's green, the one its
+      // board had looking for work in the taproom, the need had named him and not whoever sat on the well).
+      if (!at || hire > purse || (at === here && from.world.one('at', who) !== here)) { continue; }
       ranked[at === here ? 0 : known.met(who) ? 1 : 2]!.push({ who, at, ...hire > 0 ? { paid: true as const } : {} });
     }
     const more = dear.flatMap(who => {
