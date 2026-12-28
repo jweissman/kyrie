@@ -11,7 +11,7 @@ import { MetNight } from './met-night';
 //   bun scripts/census/held-night.ts [--moves=140] [--from=held.jsonl] [--update]
 export class HeldNight {
   static readonly rising = ['over'];
-  static readonly falling = ['lost', 'empty', 'untrue', 'stopped'];
+  static readonly falling = ['lost', 'empty', 'untrue', 'stopped', 'silent'];
   // The aims and the jobs: a favour's answer is all that is asked of whoever gives it.
   static asked(lives: readonly HeldLife[]): HeldTo[] {
     return lives.flatMap(l => l.undertaken).filter(u => u.kind !== 'favour');
@@ -25,14 +25,16 @@ export class HeldNight {
   // taken: aims and jobs held to; over: of a hundred held to for as long as they were to be, those that came to their
   // end; lost: of a hundred, those that came to a press with nothing toward them; empty: such presses, of a hundred;
   // untrue: those told to wait beside an act that would have moved them on; stopped: those the page led nowhere, or
-  // round, before their end; waits: those let go of once all that was left of them was a wait (not held to a number).
+  // round, before their end; waits: those let go of once all that was left of them was a wait (not held to a number);
+  // silent: the pages of a life with an aim followed where no row bore the gold and no line said why (OR-13051).
   static read(lives: readonly HeldLife[], most = 60): Record<string, number> {
     const all = this.asked(lives), whole = this.whole(lives, most);
     const presses = all.reduce((n, u) => n + u.presses, 0), empty = all.reduce((n, u) => n + (u.kept.nothing ?? 0), 0);
     return { taken: all.length, over: this.share(whole.filter(u => u.ended === 'over').length, whole.length),
       lost: this.share(all.filter(u => u.lost).length, all.length), empty: this.share(empty, presses),
       untrue: all.filter(u => u.untrue).length, stopped: all.filter(u => u.ended === 'stopped').length,
-      waits: all.filter(u => u.ended === 'waits').length };
+      waits: all.filter(u => u.ended === 'waits').length,
+      silent: lives.reduce((n, l) => n + (l.gold?.silent ?? 0), 0) };
   }
   static ledger(now: Record<string, number>): RatchetLedger {
     return Object.fromEntries([...this.rising, ...this.falling].map(k => [`held.${k}`,
@@ -58,7 +60,8 @@ export class HeldNight {
       '#### Told to wait beside an act that would move it on', '', ...this.each(lives, u => u.untrue), '',
       '#### Stopped, or left unended', '', ...this.each(lives, u => u.ended === 'over' ? undefined
         : `${u.ended} after ${u.presses} (${Object.entries(u.kept).map(([k, n]) => `${k} ${n}`).join(', ')})${u.why ? `: ${u.why}` : ''}`),
-      ''].join('\n');
+      '#### An aim followed, with neither its gold nor a word why', '',
+      ...lives.flatMap(l => (l.silent ?? []).map(x => `- ${l.life}, ${x}`)), ''].join('\n');
   }
   private static async walked(moves: string): Promise<string> {
     const runs = MetNight.seeds.map(seed => Bun.spawn(['bun', 'scripts/census/held.ts', `--moves=${moves}`, seed],

@@ -19,7 +19,15 @@ class Undertook {
 describe('what is undertaken, read every night', () => {
   it('counts aims and jobs, and no favour, of those held to for as long as they were to be', () => {
     expect(HeldNight.read(Undertook.lives)).toEqual({ taken: 4, over: 33, lost: 25, empty: 33, untrue: 1, stopped: 1,
-      waits: 0 });
+      waits: 0, silent: 0 });
+  });
+  it('counts every page with an aim followed and neither its gold nor a word why, and names each', () => {
+    const [warrior, mage] = Undertook.lives as [HeldLife, HeldLife];
+    const lives = [{ ...warrior, gold: { gold: 90, said: 8, silent: 1 }, silent: ['the_landing: Up the stair / Look'] }, mage];
+    const now = HeldNight.read(lives);
+    expect(now.silent).toBe(1);
+    expect(HeldNight.short(now, { ...now, silent: 0 })).toEqual(['silent: 1, kept 0']);
+    expect(HeldNight.table(lives, now, now)).toContain('- s0 warrior, the_landing: Up the stair / Look');
   });
   it('counts one let go of, all that was left of it a wait, apart: neither come to its end nor short of it', () => {
     const [warrior, mage] = Undertook.lives as [HeldLife, HeldLife];

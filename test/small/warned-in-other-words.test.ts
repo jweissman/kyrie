@@ -79,7 +79,8 @@ describe('a band that warns the company', () => {
       text: expect.stringMatching(/^The goblins would still have you gone\. You have \d+ minutes, no more\.$/),
       source: 'rule:temper_warns' });
     expect(Glance.came({} as Parameters<typeof Glance.came>[0], { to: 'the mill', arrived: done.arrived, ...Travel.why(done),
-      legs: [{ place: 'the lane', at: '9:00 a.m.' }] }, t.leaf).came).toBe('You stopped short of the mill.');
+      legs: [{ place: 'the lane', at: '9:00 a.m.' }] }, t.leaf).came)
+      .toBe('You stopped short of the mill, warned off.');
   }, 20000);
   // Nor is the place told whole again for a menu of it opened and shut (Trade, then Back: s0's shrine three times).
   it('is not made again by a menu of the place opened and shut, and is by a look asked for', async () => {

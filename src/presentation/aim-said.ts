@@ -40,6 +40,14 @@ export class AimSaid {
       ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
   }
   static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
+  // Why the aim waits, in short, for a page after the one that told it whole: its first sentence, and of one that names
+  // what stands in the way and then what is wanted ("What is left of the barrow lies past more than you can take as you
+  // stand: more hands, or more seasoning, first."), what is wanted alone.
+  static waiting(why: string): string {
+    const [first = why] = this.sentences(why), at = first.indexOf(': ');
+    return at < 0 || first.startsWith(this.waits) ? first : `${this.waits}${first.slice(at + 2)}`;
+  }
+  private static readonly waits = 'Your aim waits: ';
   // An aim by its first clause, as a title: what the aim is, before what it says of it. A comma or a point within a
   // number ends no clause ("Follow your aim to keep 9", of 9,000 coin: OR-12953).
   static title(aim: string): string {
