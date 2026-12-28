@@ -42,8 +42,9 @@
      token; the faintest, still a text's. */
   --ivory: #E8E0D5; --dim: #B3ADA2; --faint: #8F897E; --text-meta: var(--dim); --edge: rgba(236, 230, 217, .10); --edge-strong: rgba(236, 230, 217, .24);
   /* Ink and shade, each a short ladder (DR-514, OR-13291): the page's ivory at a few strengths, a wash, an edge
-     (--edge), a firmer edge, a strong edge (--edge-strong), then the strengths words and marks are set at (--touch
-     among them); and black at three, under a lifted thing and over a painting. A sheet names a step, never an alpha. */
+     (--edge), a firmer edge, a strong edge (--edge-strong), then the strengths words and marks are set at; and black
+     at three, under a lifted thing and over a painting. A sheet names a step, never an alpha. (What stands under the
+     hand or the keys reads --touch, a role and no step of the ladder.) */
   --ivory-4: rgba(236, 230, 217, .04); --ivory-16: rgba(236, 230, 217, .16); --ivory-35: rgba(236, 230, 217, .35);
   --ivory-55: rgba(236, 230, 217, .55); --ivory-78: rgba(236, 230, 217, .78); --ivory-90: rgba(236, 230, 217, .9);
   --black-35: rgba(0, 0, 0, .35); --black-55: rgba(0, 0, 0, .55); --black-75: rgba(0, 0, 0, .75);

@@ -39,7 +39,7 @@ and none is defined that nothing reads (`test/design-constraints.test.ts` holds 
 | Space | `--s1` … `--s6` | the 4 px grid: 4, 8, 12, 16, 24, 32 |
 | Surfaces | `--panel-ground` `--panel-edge` `--panel-shadow` `--panel-blur` `--choice-ground` `--choice-edge` (each with `-hot`) `--choice-h` | one panel over a painting; one choice row; a key's corner |
 | Corners | `--radius` `--radius-mark` `--radius-control` `--radius-row` `--radius-panel` `--radius-pill` | square; a mark, 3; a control, 6; a row, 10; a panel, 14; a pill. Round is 50%. A sheet writes no other (DR-514) |
-| Ink's ladder | `--ivory-4` `--edge` `--ivory-16` `--edge-strong` `--ivory-35` `--ivory-55` `--touch` `--ivory-78` `--ivory-90` `--ivory` | ivory by strength: a wash, an edge, a firmer one, a strong one, then the strengths marks and words are set at |
+| Ink's ladder | `--ivory-4` `--edge` `--ivory-16` `--edge-strong` `--ivory-35` `--ivory-55` `--ivory-78` `--ivory-90` `--ivory` | ivory by strength: a wash, an edge, a firmer one, a strong one, then the strengths marks and words are set at |
 | Shade | `--black-35` `--black-55` `--black-75` | black under a lifted thing and over a painting |
 | Halo | `--halo` `--halo-wide` `--halo-soft` | the dark about a word over a painting: close, close and wide, soft |
 | Ring | `--focus` `--focus-gap` | where the keys stand: one ring in the accent |
@@ -64,7 +64,11 @@ that nothing read on 28 December (the review, §9, and four of menu.css's) were 
 - **`.kicker`**: small capitals in the meta ink naming the kind of thing that follows: a chapter, *You are at*.
 - **`.ask`**: the question a page asks. `--type-ask` sets it in the telling voice; creation sets its own in the doing
   face.
-- **`.quiet-word`**: the Book's way back, the fight's log: never an instruction.
+- **The pressable** (`Pressable`, web/reader/pressable.tsx): what is pressed and is no row; the page writes a button
+  nowhere else but the row's and the engine's choice (`Act.View`). `Pressable.View` draws the forms whose look is the
+  atom's: a **mark** (`.rail-mark`: a glyph in a round of 44 px, named aloud) and a **quiet word** (`.quiet-word`: the
+  Book's way back, the fight's log; never an instruction). `Pressable.Own` draws a pressed thing whose look is still
+  its component's, a card or a tile or the game's mark; those are counted and the count only falls (DR-515).
 - **`.option`**, **`.option.go`**: a key pressed, and the way on in the accent's warm white. From 7 November; the Book's
   way to the country is the one element that still bears it.
 - **`.card`**: a choice held up (the campaigns' and creation's decks).

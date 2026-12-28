@@ -3372,7 +3372,7 @@ slight touchup" (asks/2026-12-28-design-system-polish.md).
   `--radius-panel` 14 and `--radius-pill`; round is 50%. Twenty values became these; a sheet writes no corner of its
   own (test/design-constraints.test.ts).
 - **Ink and shade:** ivory at named strengths (`--ivory-4`, `--edge`, `--ivory-16`, `--edge-strong`, `--ivory-35`,
-  `--ivory-55`, `--touch`, `--ivory-78`, `--ivory-90`, `--ivory`) and black at three (`--black-35`, `--black-55`,
+  `--ivory-55`, `--ivory-78`, `--ivory-90`, `--ivory`) and black at three (`--black-35`, `--black-55`,
   `--black-75`). 106 alphas written by hand name a step; a word's colour was never moved to a weaker one. Gradients
   keep their own stops. The colours written out fell from 478 to 346 (OR-13291 stays open: its acceptance is 150).
 - **The dark about a word** over a painting: `--halo`, `--halo-wide`, `--halo-soft`; twenty text shadows became
@@ -3382,7 +3382,8 @@ slight touchup" (asks/2026-12-28-design-system-polish.md).
 - **Time:** a transition of 60 to 170 ms is `--quick`, and an easing keyword on one is `--ease`. Longer movements
   (a sky's drift, a card's turn, a page's arrival) keep their own times; they are choreography, each pinned by a spec.
 - **One pressable** (web/reader/pressable.tsx, `Pressable`): the button that is no row, in two forms so far, a rail's
-  mark and a quiet word. Eight of the 46 written out are drawn by it; the count is 39 (test/small/buttons-written).
+  mark and a quiet word. ~~Eight of the 46 written out are drawn by it; the count is 39 (test/small/buttons-written).~~ Every one is,
+  since DR-515.
   The page's allowed controls (test/small/page-controls) read its uses where they stand, by name, as before.
 - **The lookbook** shows the scales on its first rung, each swatch drawn from the page's token (web/lookbook/scales.tsx),
   and the pressable among its atoms.

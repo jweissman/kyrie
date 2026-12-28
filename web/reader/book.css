@@ -250,7 +250,7 @@
 @keyframes board-found { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
 @media (prefers-reduced-motion: reduce) { .board-sign.found i::after, .board-town.found::after { animation: none; } }
 .board-sign[data-known="heard"] i, .board-sign[data-known="unknown"] i { border-style: dashed; background: rgba(11, 12, 15, .45); }
-.board-sign[data-known="heard"] i { width: 17px; height: 17px; margin: 0 5px; border-color: var(--touch);
+.board-sign[data-known="heard"] i { width: 17px; height: 17px; margin: 0 5px; border-color: var(--ivory-55);
   box-shadow: 0 0 10px 3px rgba(207, 198, 180, .14); }
 .board-sign[data-known="heard"] { color: #d6ccb6; gap: 6px; font-size: 14px; }
 .board-sign[data-known="unknown"] { color: #cfc6b4; }

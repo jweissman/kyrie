@@ -5,8 +5,8 @@ import type { CSSProperties } from 'react';
 // here is a value of the lookbook's: every swatch reads its token, so a scale changed in the sheet is seen here.
 export class Scales {
   static readonly corners = ['radius', 'radius-mark', 'radius-control', 'radius-row', 'radius-panel', 'radius-pill'];
-  static readonly ink = ['ivory-4', 'edge', 'ivory-16', 'edge-strong', 'ivory-35', 'ivory-55', 'touch', 'ivory-78',
-    'ivory-90', 'ivory'];
+  static readonly ink = ['ivory-4', 'edge', 'ivory-16', 'edge-strong', 'ivory-35', 'ivory-55', 'ivory-78', 'ivory-90',
+    'ivory'];
   static readonly shade = ['black-35', 'black-55', 'black-75'];
   static readonly halos = ['halo', 'halo-wide', 'halo-soft'];
   static readonly times = ['quick', 'settle'];
