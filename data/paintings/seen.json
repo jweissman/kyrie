@@ -1,5 +1,5 @@
 {
- "about": "What each painting of the corpus shows, recorded by looking at it (bun scripts/paintings.ts reads this into the registry): its form (a portrait of one person, a group, a scene, a landscape, an interior, an object, an animal); for a portrait, the sitter as seen (a man or a woman; child, young, adult or old; their station by dress and setting); the era of its manner (early: before about 1700; late: after; modern: dress or manner of the last century and a half); where the face sits, as a percentage of the height, for cropping; and a few words of what it shows; for a sitter painted for the talk page (sitting-…, the owner's of 28 December), the callings they sit for, the works and what someone is to others that their dress and years could be, and for one who is a child the years they could be, the fewest and the most. Nothing here names a painter or a title: those come only from the image itself.",
+ "about": "What each painting of the corpus shows, recorded by looking at it (bun scripts/paintings.ts reads this into the registry): its form (a portrait of one person, a group, a scene, a landscape, an interior, an object, an animal); for a portrait, the sitter as seen (a man or a woman; child, young, adult or old; their station by dress and setting); the era of its manner (early: before about 1700; late: after; modern: dress or manner of the last century and a half); where the face sits, as a percentage of the height, for cropping; and a few words of what it shows; for a sitter painted for the talk page (sitting-…, the owner's of 28 December), the callings they sit for, the works and what someone is to others that their dress and years could be, and their people where they are not human; and for a child the years they could be, the fewest and the most. Nothing here names a painter or a title: those come only from the image itself.",
  "paintings": {
   "abbess": {
    "form": "portrait",
@@ -1078,7 +1078,11 @@
    "era": "late",
    "sex": "man",
    "age": "child",
-   "face": 20
+   "face": 32,
+   "years": [
+    5,
+    9
+   ]
   },
   "charm-seller": {
    "form": "group",
@@ -2237,7 +2241,11 @@
    "sex": "man",
    "age": "child",
    "station": "labouring",
-   "face": 25
+   "face": 36,
+   "years": [
+    10,
+    14
+   ]
   },
   "fight": {
    "form": "scene",
@@ -2333,7 +2341,11 @@
    "sex": "man",
    "age": "child",
    "station": "high",
-   "face": 25
+   "face": 29,
+   "years": [
+    11,
+    15
+   ]
   },
   "folio": {
    "form": "object",
@@ -6201,7 +6213,7 @@
    "shows": "girl in a black lace mantilla with roses in her hair",
    "era": "late",
    "sex": "woman",
-   "age": "child",
+   "age": "young",
    "station": "middling",
    "face": 22
   },

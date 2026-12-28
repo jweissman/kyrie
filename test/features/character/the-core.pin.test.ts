@@ -17,8 +17,8 @@ import type { Region } from '../../../src/world/region-writer';
 // ranger (the mystic one calling with the monk: the owner, 9 December); and every perk offered at creation, asked last.
 // The touch grammar's how is said at the first step that is asked. A life set out at once is of the same set. Every
 // other drawn country offers the same callings (the owner, 28 November, evening, OR-2250; the ranger and the mystic, 29
-// November), its people and perks whole: an elf, who is no monk nor mystic, is offered four. A setting that offers
-// nothing in particular offers the whole catalog, as the specs of the wider sets do.
+// November), its perks whole, to the peoples who have sat for a company (DR-487). A setting that offers nothing in
+// particular offers the whole catalog, as the specs of the wider sets do.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { she: ['Aelin'], he: ['Ivo'],
   they: ['Sefa'] } };
 const wide: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -48,17 +48,19 @@ describe('Character › The core\'s making', () => {
     expect([flow.member.raceId, flow.member.classId, flow.member.perk]).toEqual(['human', 'ranger', 'haggler']);
     expect(flow.life()[0]).toBe('A human ranger.');
   });
-  // Every other drawn country offers the same callings, its people and perks whole (the owner, 28 November,
-  // evening: "just figure out four classes for now, not seven"); the other callings stay the world's.
-  it('offers the same callings in every other country, its people and its perks whole', () => {
+  // Every other drawn country offers the same callings, its perks whole (the owner, 28 November, evening: "just figure
+  // out four classes for now, not seven"); the other callings stay the world's.
+  it('offers the same callings in every other country, its perks whole, to the peoples who have sat for a company', () => {
     const offers = ReferenceSettlement.offers({ settlements: [] } as unknown as Region) as Setting['offers'];
     // The black cards too, in every drawn country (the arcana: OR-2580), and the standings
     // (doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
-    expect(offers).toEqual({ callings: making.callings, unasked: ['before', 'trade'], cards: making.cards,
+    expect(offers).toEqual({ ancestries: ['human'], callings: making.callings, unasked: ['before', 'trade'], cards: making.cards,
       standings: making.standings });
     const steps = new CreationFlow({ ...wide, offers }, Creation.catalog()).steps();
-    expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'ranger']);
-    expect(steps.map(s => s.id)).toContain('you');
+    // All six, a human's to follow; the elf this setting is written for could follow four of them.
+    expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id).sort()).toEqual([...making.callings].sort());
+    // Every sitter is human: a people is not asked where one alone is offered (DR-487, OR-12854).
+    expect(steps.map(s => s.id)).not.toContain('you');
     expect(steps.map(s => s.id)).toContain('perk');
     // And what the life did before is asked nowhere drawn (OR-2227).
     expect(steps.map(s => s.id).filter(id => id === 'before' || id === 'trade')).toEqual([]);

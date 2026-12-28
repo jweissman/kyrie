@@ -50,9 +50,10 @@ export interface OriginManifest {
 }
 // An origin as the creation page offers it; with the background it makes the protagonist, if it makes one.
 // kinds: the kinds of past whose lives begin so, beyond its own background's (see CreationFlow.circumstance).
-// gear, otherwise: what it puts in their pack (Origins.member), for the life made to be shown as it will set out.
+// gear, otherwise: what it puts in their pack (Origins.member), for the life made to be shown as it will set out;
+// family: the family it comes home to (Origins.called), for it to be shown by the name it will have.
 export interface OriginChoice { id: string; title: string; choice: string; background?: string; kinds?: string[];
-  gear?: string[]; otherwise?: string[]; fits?: OriginManifest['fits']; opening?: OriginOpening }
+  gear?: string[]; otherwise?: string[]; family?: string; fits?: OriginManifest['fits']; opening?: OriginOpening }
 // What an origin is bound to in one world: the words its text is filled with, the entities it imports (with their
 // types), and where the protagonist begins.
 export interface OriginBound { values: Record<string, string>; imports: Record<string, [string, string]>; start: Start }
@@ -83,10 +84,11 @@ export class Origins {
     return loaded.flatMap(o => {
       const bound = this.held(o, region, placements);
       const opening = bound && OriginOpenings.of(this.fill(o.source, bound.values), o.manifest.title, vocabulary);
+      const family = this.family(o.manifest, region, placements);
       return bound ? [{ id: o.manifest.id, title: o.manifest.title, choice: this.fill(o.manifest.choice, bound.values),
         ...opening ? { opening } : {}, ...o.manifest.background ? { background: o.manifest.background } : {},
         ...o.manifest.gear ? { gear: o.manifest.gear } : {},
-        ...o.manifest.otherwise ? { otherwise: o.manifest.otherwise } : {},
+        ...o.manifest.otherwise ? { otherwise: o.manifest.otherwise } : {}, ...family ? { family } : {},
         ...o.manifest.kinds ? { kinds: o.manifest.kinds } : {},
         ...o.manifest.fits ? { fits: o.manifest.fits } : {} }] : [];
     });
@@ -142,12 +144,21 @@ export class Origins {
     const { region, placements } = at, member = this.member(origin, chosen, at.chosen);
     // The answer to a letter home is from their own people: by the origin, else by their background (RegionLetters).
     RegionLetters.give(region, origin.id, member);
+    return this.called(member, this.family(origin, region, placements));
+  }
+  // The family an origin comes home to, by the key its names are drawn by.
+  private static family(origin: OriginManifest, region: Region, placements: Placement[]): string | undefined {
     const p = origin.binder === 'kin' ? this.placed(placements, 'drover') : undefined;
     const town = p && this.home(region, p.bindings.town ?? '');
-    if (!town || !member.name) { return member; }
+    return town && `${RegionKey.town(region, town)}:drover`;
+  }
+  // Somebody as they are called in that family. The making's last page shows them so too (EngineHero, OR-12855): their
+  // ways are drawn by their name, and it had shown Elfred, an inspector, who set out Elfred Underhill, a champion.
+  static called<T extends CreatureGenerationContext>(member: T, family?: string): T {
+    if (!family || !member.name) { return member; }
     const as = member.pronouns === 'she' || member.pronouns === 'he' ? member.pronouns : 'they';
-    return { ...member, name: FamilyNames.household({ key: `${RegionKey.town(region, town)}:drover`, people: member.raceId ?? 'human',
-      roster: '', own: member.name, as }).you ?? member.name };
+    return { ...member, name: FamilyNames.household({ key: family, people: member.raceId ?? 'human', roster: '',
+      own: member.name, as }).you ?? member.name };
   }
   // The origin's module, written against this world, for the campaign to install after the region.
   // opening: a stock opening the life begins in first; once out of it, the life is told its reason in place of the

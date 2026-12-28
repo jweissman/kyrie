@@ -40,9 +40,10 @@ export interface Setting {
   // Each with its opening as its own module tells it, before the world is made (OR-23: shown while it is); where the
   // life begins in a stock opening, that opening's own first lines over the dark (dark: OR-8078).
   // fits: the lives it is drawn for where the past is not asked (CreationFlow.circumstance), by calling and standing.
-  // gear, otherwise: what it puts in their pack, and what besides where they follow another trade than its own.
+  // gear, otherwise: what it puts in their pack, and what besides where they follow another trade than its own; family:
+  // the one it comes home to (Origins.called).
   origins?: { id: string; title: string; choice: string; background?: string; gear?: string[]; otherwise?: string[];
-    kinds?: string[];
+    kinds?: string[]; family?: string;
     fits?: { callings?: string[]; standings?: string[] }; opening?: { title: string; beats: string[]; dark?: true } }[];
   // The same, as a life that takes a perk with an opening of its own is told them, by the perk (Origins.told).
   begun?: Record<string, Setting['origins']>;

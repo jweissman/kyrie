@@ -61,7 +61,7 @@ export class TerminalPlay {
   static page(title: EnginePage): EnginePage { return { ...title, rows: [...title.rows, TerminalPlay.quit] }; }
   static readonly quit: EnginePage['rows'][number] = { id: 'quit', label: 'Quit', said: 'Quit: put the game away, kept as it is',
     act: { kind: 'quit' } };
-  // The seed of a new life of the people asked (--people lizardfolk), begun at its own home; none where none is asked.
+  // The seed of a new life in the country of the people asked (--people lizardfolk); none where none is asked.
   static people(all: string[]): string | undefined {
     const i = all.indexOf('--people'), people = i >= 0 ? all[i + 1] : undefined;
     return people ? FreshSeeds.seed(FirstChoice.seed, people) : undefined;

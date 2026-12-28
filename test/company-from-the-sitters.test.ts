@@ -3,6 +3,7 @@ import { Canon } from '../src/canon/canon';
 import { CompanySitters } from '../src/paintings/company-sitters';
 import { Joiners } from '../src/paintings/joiners';
 import { Likeness } from '../src/paintings/likeness';
+import { LikenessWords } from '../src/paintings/likeness-words';
 import { Sittings } from '../src/paintings/sittings';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { PlaySession } from '../src/session/play-session';
@@ -20,8 +21,8 @@ describe('a company painted from the sitters', () => {
   const seeds = ['a1', 's0', 'thorn'];
   it('is of one make, no face of theirs worn by another', async () => { for (const seed of seeds) { await one(seed); } }, 120000);
   const one = async (seed: string) => {
-    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }] });
+    const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, {
+      origin: seed === 'a1' ? 'wager' : 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', pronouns: 'she' }] });
     worlds.push(w as { remove?: () => unknown });
     const { campaign } = await PlaySession.start(w.path, seed, w.source), { readout, module } = campaign;
     const me = ScreenModel.build(campaign).party[0]!.face!.id;
@@ -37,6 +38,15 @@ describe('a company painted from the sitters', () => {
     expect(faces.filter((f, i) => faces.indexOf(f) !== i)).toEqual([]);
     const worn = Sittings.written(campaign).filter(([id, f]) => f && faces.includes(f) && !who.some(x => x.id === id));
     expect(worn).toEqual([]);
+    // A child is painted as one, or by nobody, and nobody grown as a child (OR-12900): the boy with the hare whom a
+    // life begun by the wager meets, who could come along, had been the youngest who sat for a company, a grown man.
+    const kids = Sittings.written(campaign).map(([id, face]) => {
+      const [name = '', ...role] = module.entities.find(e => e.id === id)!.name.split(', ');
+      return { id, face, child: LikenessWords.small({ name, role: role.join(', ') }),
+        shown: !!Likeness.sitter(face ?? '')?.years };
+    });
+    expect(kids.filter(k => k.child ? !!k.face && !k.shown : k.shown)).toEqual([]);
+    expect(kids.filter(k => k.child && k.shown).length).toBeGreaterThan(0);
     keepers[seed] = module.entities.filter(e => /^region__s\d+_innkeeper$/.test(e.id))
       .map(e => Sittings.of(campaign, e.id));
   };

@@ -207,7 +207,9 @@ export class PlayTool {
     if (!made && setting.origins?.some(o => o.id === 'wanderer')) { return 'wanderer'; }
     const catalog = Creation.catalog();
     const you = { ...setting.party[0]!, raceId: member.raceId, classId: member.classId, name: member.name } as Member;
-    const flow = new CreationFlow(setting, catalog, you);
+    // Of the people it was written as, whoever creation offers there (DR-487: a lizardfolk named in --as).
+    const theirs = { ...setting.offers, ...member.raceId ? { ancestries: [member.raceId] } : {} };
+    const flow = new CreationFlow({ ...setting, offers: theirs }, catalog, you);
     const kind = catalog.backgrounds.find(b => b.id === member.backgroundId)?.kind;
     // A life scripted with no past begins as its country's first, as the recorded walks were played; one made at
     // creation is drawn by who it is (CreationFlow.circumstance).

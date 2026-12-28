@@ -10,12 +10,13 @@ interface Look { said: RegExp; shown: RegExp; contrary?: RegExp }
 // for the talk page is given to nobody whose words they do not answer (Sitters), and scripts/likeness-census.ts counts
 // the people whose painting goes against their words.
 export class LikenessWords {
-  // Years said as a number, five to nineteen, as a role says them ("a girl of eight", "a drover's boy, fourteen").
+  // Years said as a number, five to nineteen, as a role says them ("a girl of eight", "a drover's boy, fourteen", "the
+  // stoker's daughter, aged eight").
   static readonly numbers = ['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
     'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   static readonly grown = 16;
-  private static readonly counted = new RegExp(`(?:^|\\b(?:girl|boy|lad|lass|child|youth) of |, )(${
-    this.numbers.join('|')})(?: or so)?(?=,|$| who| (?:in|with)\\b)`, 'i');
+  private static readonly counted = new RegExp(`(?:^|\\b(?:girl|boy|lad|lass|child|youth) of |, )(?:aged )?(${
+    this.numbers.join('|')})(?: or so| years old)?(?=,|$| who| (?:in|with)\\b)`, 'i');
   static readonly ages: [RegExp, Years][] = [
     [/\b(?:old|oldest|elderly|aged|white-haired|gr[ea]y-haired|gr[ea]y (?:wo)?man|crone|grandmother|grandfather|gaffer|gammer)\b/i, 'old'],
     [/\b(?:young|youth|lad|lass|boy|girl)\b/i, 'young'], [/\b(?:middle-aged|grown)\b/i, 'adult']];
@@ -64,13 +65,26 @@ export class LikenessWords {
     const n = this.numbers.indexOf(this.counted.exec(at.role ?? '')?.[1]?.toLowerCase() ?? '');
     return n < 0 ? undefined : n + 5;
   }
-  static small(at: Said): boolean { return (this.numbered(at) ?? 13) < 13; }
+  static small(at: Said): boolean { return this.childhood(at) !== undefined; }
+  // A child's years, where they are one: as said in a number under thirteen; eight, where they are only said to be a
+  // child ("a child on a heap of iron", "a small girl in a red hood"), never somebody's ("a digger's child", grown).
+  static childhood(at: Said): number | undefined {
+    const n = this.numbered(at), called = [at.role, at.name].some(t => this.children.test(t ?? ''));
+    return n === undefined ? called ? 8 : undefined : n < 13 ? n : undefined;
+  }
+  // A child's sex by the word they are called ("a Lifted boy of eleven"), where no pronoun says it.
+  static called(at: Said): 'man' | 'woman' | undefined {
+    const word = /\b(?:(boy|lad)|girl|lass)\b/i.exec(`${at.role ?? ''}, ${at.name ?? ''}`);
+    return word ? word[1] ? 'man' : 'woman' : undefined;
+  }
+  private static readonly children = new RegExp('^(?:an?|the) (?:(?:[\\w-]+ )?child(?![\\w\'’-])'
+    + '|(?:small|little|tiny) (?:boy|girl|lad|lass)\\b)', 'i');
   // The years their words give someone, or none. Their name says it too ("Old Ashby"; never "the younger", which tells
   // two of one name apart).
   static years(at: Said): Years | undefined {
     const role = at.role ?? '', name = (at.name ?? '').replace(/\bthe (?:younger|elder)\b/i, '');
     const n = this.numbered(at);
-    if (n !== undefined) { return n < this.grown ? 'child' : 'young'; }
+    if (n !== undefined || this.small(at)) { return (n ?? 0) < this.grown ? 'child' : 'young'; }
     // What is seen of someone says what they are only where it begins with them ("A boy sits among the stolen sheep").
     const met = (at.seen ?? []).map(t => /^(?:An?|The) (?:[\w-]+,? ){0,3}(?:boy|girl|man|woman|lad|lass)\b/.exec(t)?.[0] ?? '');
     const words = [this.own(role), ...role.split(', ').slice(1).map(r => /^an? .*/i.test(r) ? this.own(r) : ''),

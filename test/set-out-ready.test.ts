@@ -43,7 +43,7 @@ class Making {
     const session = host.played!;
     return { checkpoint: JSON.stringify(session.checkpoint()), digest: Digest.of(session.campaign) };
   }
-  static readonly first: [CreationChoice, string][] = [['you', 'human'], ['calling', 'mage']];
+  static readonly first: [CreationChoice, string][] = [['presenting', 'he'], ['calling', 'mage']];
   static readonly last: [CreationChoice, string][] = [['calling', 'warrior'], ['presenting', 'she'], ['name', 'Ysolde']];
 }
 
@@ -79,7 +79,7 @@ describe('a life made by the engine, set out on', () => {
   it('sets out with the weapon its name page shows in hand, the one struck best with', async () => {
     const { host } = Making.host();
     await host.handle({ kind: 'world', seed: Making.seed });
-    await Making.choose(host, [['you', 'human'], ['calling', 'warrior']]);
+    await Making.choose(host, [['presenting', 'she'], ['calling', 'warrior']]);
     const { member } = await host.handle({ kind: 'creation' }) as CreationState, catalog = Creation.catalog();
     const calling = catalog.callings.find(c => c.id === member.classId)!;
     const shown = CreationRules.best(calling.weapons, member, catalog)?.id;
@@ -94,12 +94,12 @@ describe('a life made by the engine, set out on', () => {
   it('shows the life whole before setting out, the one the country then begins with', async () => {
     const { host } = Making.host();
     await host.handle({ kind: 'world', seed: Making.seed });
-    await Making.choose(host, [['you', 'dwarf'], ['standing', 'commoner']]);
+    await Making.choose(host, [['presenting', 'he'], ['standing', 'commoner']]);
     const made = await Making.whole(host), f = await host.handle({ kind: 'set-out', opening: 'none' }) as Frame, now = HeroPage.of(f.screen)!.hero;
     const { likeness: before, ...shown } = made.hero!, { likeness: after, ...played } = now;
     expect(shown).toEqual(played);
     // A commoner's own dagger, no calling's arms.
-    expect([shown.line, shown.figures.find(x => x.id === 'hand')?.value]).toEqual(['Dwarf commoner, level 1', 'Dagger']);
+    expect([shown.line, shown.figures.find(x => x.id === 'hand')?.value]).toEqual(['Human commoner, level 1', 'Dagger']);
     expect([before?.across, before?.down]).toEqual([after?.across, after?.down]);
   }, 240000);
 });

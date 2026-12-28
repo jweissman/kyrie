@@ -433,6 +433,8 @@ export class CreationFlow {
     if (step === 'minor' && (here !== step || !this.calling()?.specializations.some(t => t.minor && t.id === value))) { return; }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }
     if (step === 'face') { this.turned.add(value); return; }
+    // A people the setting does not offer is not taken, whoever asks for it (DR-487).
+    if (step === 'you' && !this.catalog.ancestries.some(a => a.id === value)) { return; }
     // A card shut is not taken (a way the people may not take, a spell that would leave none of the art).
     if (step === here && [...this.steps(), ...this.spells()]
       .some(x => x.id === here && x.cards.some(c => c.id === value && c.shut))) { return; }

@@ -1,6 +1,7 @@
 import { EntityIndex, type Entity } from 'kyr-lang';
 import { BandFaces } from './band-faces';
 import { Likeness, type Asked } from './likeness';
+import { LikenessWords } from './likeness-words';
 import { Sitters } from './sitters';
 import { CompanyPortraits } from './company-portraits';
 import { CompanySitters } from './company-sitters';
@@ -216,15 +217,19 @@ export class Sittings {
   private static joiner(campaign: Peopled, id: string, at: Painting): string | undefined {
     const m = this.member(campaign, id, at.creatures)!, held = [...at.kept, ...at.given.keys()];
     const who = { ...this.asked(campaign, id, at.creatures), seen: at.seen.get(id) ?? [],
-      key: this.key(campaign, id),
+      key: this.key(campaign, id), raceId: m.raceId,
       ...m.classId ? { classId: m.classId } : {}, ...m.backgroundId ? { backgroundId: m.backgroundId } : {} };
-    return CompanySitters.of(who, new Set([...held, ...at.shun ?? []])) ?? CompanySitters.of(who, new Set(held))
-      ?? CompanySitters.of(who, at.kept);
+    const apart = new Set([...held, ...at.shun ?? []]);
+    // A child who could come along is met as a child, before any other child is (OR-12900).
+    if (LikenessWords.small(who)) {
+      return Likeness.of({ ...who, taken: apart }) ?? Likeness.of({ ...who, taken: new Set(held) });
+    }
+    return CompanySitters.of(who, apart) ?? CompanySitters.of(who, new Set(held)) ?? CompanySitters.of(who, at.kept);
   }
   // Whoever could come along and is of a people that has sat.
   private static joining(campaign: Peopled, creatures: Map<string, Creature>): Set<string> {
     return new Set([...Joiners.of(campaign)].filter(id =>
-      Sitters.folk.has(this.member(campaign, id, creatures)?.raceId ?? '')));
+      CompanySitters.peoples.has(this.member(campaign, id, creatures)?.raceId ?? '')));
   }
   // What a choice among paintings is drawn by. A generated country's people are keyed by its world too: by id alone,
   // the first town's innkeeper of every world (region__s1_innkeeper) had been one face, the art-dealer's (CO-03).
@@ -296,10 +301,12 @@ export class Sittings {
   static readonly masters = new Set(['human']);
   // Whether someone is painted in a portrait of their own people (see masters): where their people's sheets paint
   // their calling at all; where none does, by the old masters by their work, as one of the folk the masters painted
-  // is, never by their emblem alone.
+  // is, never by their emblem alone. No people's sheets show a child of it (an elf boy of ten had been a grown elf):
+  // a child is painted as the masters' children are, or by nobody (Likeness.child).
   private static portrayed(campaign: Peopled, id: string, creatures?: Map<string, Creature>): boolean {
     const member = this.member(campaign, id, creatures);
-    return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id) && CompanyPortraits.covers(member);
+    return !!member && !this.masters.has(member.raceId) && !this.own(campaign, id) && CompanyPortraits.covers(member)
+      && !LikenessWords.small(this.asked(campaign, id, creatures));
   }
   // The portrait of their own people for one who is not of the folk the old masters painted: of their calling, their
   // station, how the world says they present (else drawn from who they are), one none of their country hangs in
@@ -355,9 +362,11 @@ export class Sittings {
     const masters = { ...asked, key, seen, taken: at.taken, ...at.held ? { held: at.held } : {},
       ...sole !== undefined ? { sole } : {}, ...at.near ? { near: true } : {} };
     // A sitter painted for the talk page first, where one fits (DR-379).
-    const sitter = asked.own ? undefined : Sitters.of({ ...masters,
-      folk: this.member(campaign, id, at.creatures)?.raceId ?? '' });
+    const folk = this.member(campaign, id, at.creatures)?.raceId ?? '';
+    const sitter = asked.own ? undefined : Sitters.of({ ...masters, folk });
     if (sitter) { return sitter; }
+    // No child's painting is a lizardfolk's, nor another's whose people have a beast's head.
+    if (!asked.own && LikenessWords.small(asked) && CompanyPortraits.beasts.has(folk)) { return undefined; }
     // Their own people's portrait, else, where every one of them is taken in their country, the old masters' by their
     // work (an elf innkeeper of a green of elves had been met by her emblem, a talk with no portrait: the world gate's
     // paintings, 22 of 834 first frames, once portraits-1129 painted every other people by their own sheets).

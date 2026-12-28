@@ -11,10 +11,11 @@ import { ReferenceSettlement } from './reference-settlement';
 // no land laid), a few draws in all, since a forest is the first country's most common terrain (16 of 40).
 export class FreshSeeds {
   static readonly tries = 64;
-  // Or, for a life of a people asked for (bin/kyrie adventure --people lizardfolk, the page's ?people=lizardfolk: a
-  // quick way in for testing a people, the owner, 29 November, night), one whose first country is that people's own,
-  // where its life begins at home (a lizardfolk's marsh, named in Vyrmál): never the reference game's, whose core is
-  // human. Drawn so many times more, since a people's own country is rarer than a forest.
+  // Or, for a people asked for (bin/kyrie adventure --people lizardfolk, the page's ?people=lizardfolk: a quick way in
+  // for testing a people, the owner, 29 November, night), one whose first country is that people's own (a lizardfolk
+  // marsh, its folk named in Vyrmál): never the reference game's, whose core is human. Who the life is there is
+  // creation's to offer, of the peoples who have sat (ReferenceSettlement.offers); bin/kyrie play --as is of any.
+  // Drawn so many times more, since a people's own country is rarer than a forest.
   static seed(draw: () => string, people?: string): string {
     let seed = draw();
     for (let i = 1; i < this.tries * (people ? 8 : 1) && !this.fits(seed, people); i++) { seed = draw(); }

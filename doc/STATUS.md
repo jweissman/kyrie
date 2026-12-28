@@ -95,7 +95,7 @@ scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledg
 
 ## What you can do in it
 
-A life begins as one person on the road into a small town: an ancestry, a calling, a standing (commoner to prince), an
+A life begins as one person on the road into a small town: a human, with a calling, a standing (commoner to prince), an
 origin and a perk drawn or chosen to fit them. From there you can:
 - take the town's jobs from its tally-board, hear of trouble in the country round, and follow one thing as your aim;
 - explore the old woods, and go down into the deep below; retreat, and come back changed by what you found;
