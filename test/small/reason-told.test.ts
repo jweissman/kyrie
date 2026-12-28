@@ -7,7 +7,6 @@ import { OpeningAfter } from '../../src/world/opening-after';
 import { Origins } from '../../src/world/origins';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionUndertown } from '../../src/world/region-undertown';
-import { RegionWoods } from '../../src/world/region-woods';
 import { StockOpenings } from '../../src/world/stock-openings';
 import { WorldAssembler } from '../../src/world/world-assembler';
 
@@ -111,11 +110,10 @@ describe('what a life is said to have come with and to have come for', () => {
   it('sends its seeker to one place by one name, in words that fit it', async () => {
     for (const seed of ['pufopude', 'talirawe', 'nuvabefu', 'tazegoze']) {
       const region = WorldAssembler.region(seed, [0, 0]), town = ReferenceSettlement.of(region)!;
-      const words = RegionUndertown.purpose(region)!.woods!, woods = RegionWoods.lines(town, { w: 'w', site: 'the deep',
-        old: 'the makers', vent: 'v', words }), { text } = (await Reason.written(seed)).find(l => l.id === 'lost')!;
-      const drawn = new RegExp(`Place ${town.id}_wood_top "([^"]*)"`).exec(ModuleSource.text(woods).join('\n'))![1]!;
-      expect(text).toContain(`Your sister went into ${drawn}, in `);
-      expect(text).toContain(`At ${words.mouth} a cloak-pin`);
+      const text = (await Reason.written(seed)).find(l => l.id === 'lost')!.text;
+      // Under the village's church, a few presses from the road in (DR-510), by the name the crypt's own room has.
+      expect(text).toContain(`Your sister went into the founder's vault, in the crypt under the church of ${town.name}`);
+      expect(text).toContain('At the hole in the vault\'s wall a cloak-pin');
       // Until her pin is found: the aim is then to find her, down in the deep by its name (OR-12835).
       const before = text.split('Place bottom')[0]!;
       expect({ seed, told: before.includes(RegionUndertown.called(region, town)), door: / at the door/.test(text) })
