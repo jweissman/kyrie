@@ -220,7 +220,7 @@
   // Helped, each of them has a word for the company while it is still on the road with them (DR-500: a new life's first
   // page had said "the gatherer is here", with a place among its four empty, and no row of hers on any page).
   Topic pedlar_road with pedlar "Ask the pedlar how his head is" when at(pedlar, {approach}) and (wayIn(pack_saved) or wayIn(pack_bought)) once {
-    Says "'It has been hit before,' says the pedlar. 'I am going into {home} to have it tied up beside a fire. Come and sit with me there, and I will tell you who buys.'".
+    Says "'It has been hit before,' he says. 'I'll have it tied up in {home}. Sit with me there, and I'll tell you who buys.'".
   }
   // His pack saved on the road, or bought back, he would come along; never with one who helped themselves to it (the owner, 19 November: the very first choices, to help someone or not and to go with companions or alone, the one
   // met on the road someone who could come along; AT-08).
@@ -290,7 +290,7 @@
     Retract at(gatherer, {approach}). Assert at(gatherer, {inn}).
   }
   Topic gatherer_road with gatherer "Ask the gatherer where she is going" when at(gatherer, {approach}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) once {
-    Says "'Into {home}, to a chair by a fire, with my feet on the floor,' says the gatherer. 'Look for me there. I am paying for your supper.'".
+    Says "'To a chair in {home}, with my feet on the floor,' she says. 'Look for me there. I'm paying for your supper.'".
   }
   Topic gatherer_come with gatherer "Ask the gatherer whether she would come with you" when at(gatherer, {inn}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) and not willing(gatherer, actor) and not travelsWith(gatherer, actor) once {
     Says "'I spent the morning up a tree,' says the gatherer. 'Whatever you are going to do, it will be better than that. I'll come.'".
@@ -353,7 +353,7 @@
     Retract at(woodcutter, {approach}). Assert at(woodcutter, {inn}). Retract at(brother, {approach}). Assert at(brother, {inn}).
   }
   Topic woodcutter_road with woodcutter "Ask the woodcutter where she is taking him" when at(woodcutter, {approach}) and (wayIn(brother_carried) or wayIn(brother_tended)) once {
-    Says "'To a bed in {home}, with a fire near it,' says the woodcutter. 'Come and eat with us there. He will tell you about the bet again, and you can have my share of that.'".
+    Says "'To a bed in {home},' she says. 'Eat with us there. He will tell you about the bet again.'".
   }
   Topic woodcutter_come with woodcutter "Ask the woodcutter whether she would come with you" when at(woodcutter, {inn}) and (wayIn(brother_carried) or wayIn(brother_tended)) and not willing(woodcutter, actor) and not travelsWith(woodcutter, actor) once {
     Says "The woodcutter turns her axe over on her knees. 'He'll be a month in bed, and talk the whole of it,' she says. 'I'll come.'".
