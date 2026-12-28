@@ -102,8 +102,9 @@ describe('World › Gold past the snare', () => {
     for (const c of ['follow:origin__marked', 'travel:region__s1_wood_stones', 'search(region__s1_wood_stones)',
       'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',
       // Asked by hand: the aim that the dead man's box opened is followed here (OR-10865), and leads on in, where with
-      // none followed the four had led the talk for the asking.
-      'talk_to(region__s1_ud_waiting)', 'recruit(region__s1_ud_waiting)', 'focus:place',
+      // none followed the four had led the talk for the asking. "Talk to someone" asks him nothing (OR-12958): he is
+      // asked in his talk, in gold, whether he would come.
+      'talk_to(region__s1_ud_waiting)', 'region__s1_ud_waiting_ask', 'recruit(region__s1_ud_waiting)', 'focus:place',
       'light_item(region__party_1__torch)', 'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
       'go(region__s1_ud_porch_mouth__s1_ud_porch_doors,region__s1_ud_porch_doors)',
       'go(region__s1_ud_porch_doors__s1_ud_porch_gallery,region__s1_ud_porch_gallery)',

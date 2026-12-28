@@ -19,7 +19,14 @@ type Engagement = Pick<Screen, 'warned' | 'engaged'>;
 export class Leaves {
   // A box with nothing left to be done but to put things in it is done with: one an aim was toward took all a company
   // carried, a press at a time, the crown it was opened for beside it (OR-12187).
-  static stowing(leaves: Choice[]): boolean { return leaves.length > 0 && leaves.every(c => c.does === 'put_in'); }
+  private static stowing(leaves: Choice[]): boolean { return leaves.length > 0 && leaves.every(c => c.does === 'put_in'); }
+  // Whether they have been talked to. Whom the aim followed names has not, for its sake, while only their greeting has
+  // been said and there is a word to say to them, or its gold led to Malvane's talk and to nothing in it (OR-12958: the
+  // first word had been asked at the press that opened it).
+  static talked(id: string, { leaves, fresh, r }: { leaves: Choice[]; fresh: readonly Choice[]; r: Reading }): boolean {
+    const word = r.named.has(id) && r.greeted?.has(id) && fresh.some(c => !r.done.has(c.command!));
+    return this.stowing(leaves) || (r.talked.has(id) && !word);
+  }
   // With no talk to open, the act that has someone join, where they could: one that enlists them outright first (the
   // rope thrown at Wenna's feet, OR-7728; Reading.enlists), else one not a risk, else any.
   static joining(choices: Choice[], r: Reading): Choice | undefined {

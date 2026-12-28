@@ -24,8 +24,10 @@ export class QuestionTitle {
   // Whether a talk led for a question is titled by it: not where the question would not go into the room, and the row
   // says only whom it talks to (OR-12958).
   static asks(title: string, talk: string): boolean {
-    return title !== talk && title !== Words.upper(/^Talk to (.+)$/.exec(talk)?.[1] ?? talk);
+    return title !== talk && title !== Words.upper(this.whom(talk) ?? talk);
   }
+  // Whom a talk is to, as its row names them.
+  private static whom(talk: string): string | undefined { return /^Talk to (.+)$/.exec(talk)?.[1]; }
   // full: the words the row would have; talk: the talk it is led within ("Talk to Eogan"); question: what is asked
   // ("Ask Eogan what is out in the country round", or "Ask what…" as it stands under the talk).
   static of(full: string, talk: string | undefined, question: string): string {
@@ -36,7 +38,7 @@ export class QuestionTitle {
     const long = full.length > this.room;
     if (!/^Ask /.test(question)) { return talk && long && full !== question ? talk : full; }
     if (!long && !nobody) { return full; }
-    const who = talk && /^Talk to (.+)$/.exec(talk)?.[1];
+    const who = talk && this.whom(talk);
     if (!who) { return full; }
     // Asked by one of their names ("Ask Gosse what has happened", in the talk to Absalom Gosse: titled "Absalom Gosse:
     // Gosse what has happened" in a cold play, 2 December, OR-7261).

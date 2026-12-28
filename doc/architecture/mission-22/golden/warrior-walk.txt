@@ -35,7 +35,7 @@
 {"act": "go(pans__staithe_lane,pans__staithe)"}
 {"act":"talk:pans__ianto"}
 {"act":"pans__pole_boat"}
-{"act":"regionfavourroad__walk_in_front_of_asker"}
+{"act":"regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse"}
 {"act":"travel:region__s1"}
 {"act":"travel:region__s1_shop"}
 {"act":"pans__boat_come"}

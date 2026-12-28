@@ -305,5 +305,7 @@ Feature: Conversation held to its focus
     In: a row of the four titled by a question
     Test: is not asked by a row that says only whom it talks to
     Status: closed (27 Dec, cold14-1228): a question too long for its row leaves the row the talk's, and is then the
-      talk's first row, to be asked there; one the row is titled by is asked at the press, as before
+      talk's first row, to be asked there; one the row is titled by is asked at the press, as before. The aim's gold goes
+      on to it in the talk, and stays on the talk while only a greeting has been said (Leaves.talked; Tethys's gold had
+      led to Malvane and to nothing after)
     When: M22-beta, Game

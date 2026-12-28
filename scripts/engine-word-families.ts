@@ -154,6 +154,7 @@ export class EngineWordFamilies {
     ['src/frame/four-words.ts', /\^exit:/, 'shaping'],
     ['src/frame/health-walk.ts', /focus:page:/, 'requests'],
     ['src/frame/menu-model.ts', /advance:|prepare:|view:|follow:/, 'requests'],
+    ['src/frame/mark-asked.ts', /test\(said\)/, 'shaping'],
     ['src/frame/menu-model.ts', /\(Ask\|Tell|\\w\+\( \\w\+\)\?/, 'shaping'],
     ['src/frame/menu-tree.ts', /travel:/, 'requests'],
     ['src/frame/notebook.ts', /includes\(', '\)/, 'shaping'],

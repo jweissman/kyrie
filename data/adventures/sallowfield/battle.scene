@@ -206,37 +206,37 @@ EVENT yield_dear when grainGiven(party) and parleyTried(party) and not bellSilen
 ---
 // Wyre's intelligence, as it shows from the high places: where the weight of the column is, and so what he has guessed.
 SITUATION wyre-plan-tower-roof-ford at tower_roof
-[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford, Captain Wyre's grey at its head. Men are cutting fascines.*
 ---
 SITUATION wyre-plan-lookout-ford at lookout
-[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford, Captain Wyre's grey at its head. Men are cutting fascines.*
 ---
 SITUATION wyre-plan-east-road-ford at east_road
-[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford and Captain Wyre's grey is at the head of it. Men are cutting fascines.*
+[if planned] [unless dawned] [when thrust(ford_stones) >= thrust(bridge) and thrust(ford_stones) >= thrust(mill_yard) and thrust(ford_stones) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The column has halted opposite the ford, Captain Wyre's grey at its head. Men are cutting fascines.*
 ---
 SITUATION wyre-plan-tower-roof-bridge at tower_roof
-[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, Wyre's standard beside them. Ladders are being roped.*
 ---
 SITUATION wyre-plan-lookout-bridge at lookout
-[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, Wyre's standard beside them. Ladders are being roped.*
 ---
 SITUATION wyre-plan-east-road-bridge at east_road
-[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, and Wyre's standard is planted beside them. Ladders are being roped.*
+[if planned] [unless dawned] [when thrust(bridge) > thrust(ford_stones) and thrust(bridge) >= thrust(mill_yard) and thrust(bridge) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The wagons are drawn up opposite the bridge, Wyre's standard beside them. Ladders are being roped.*
 ---
 SITUATION wyre-plan-tower-roof-mill at tower_roof
-[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre with them. The wagons stand harnessed.*
 ---
 SITUATION wyre-plan-lookout-mill at lookout
-[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre with them. The wagons stand harnessed.*
 ---
 SITUATION wyre-plan-east-road-mill at east_road
-[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre has gone with them. The wagons are not unharnessed.*
+[if planned] [unless dawned] [when thrust(mill_yard) > thrust(ford_stones) and thrust(mill_yard) > thrust(bridge) and thrust(mill_yard) >= thrust(nave) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *The led horses are going round by the marsh edge toward the mill, and Wyre with them. The wagons stand harnessed.*
 ---
 SITUATION wyre-plan-tower-roof-nave at tower_roof
-[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre has a glass on the chapel tower.*
 ---
 SITUATION wyre-plan-lookout-nave at lookout
-[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre has a glass on the chapel tower.*
 ---
 SITUATION wyre-plan-east-road-nave at east_road
-[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre is looking at the chapel tower with a glass.*
+[if planned] [unless dawned] [when thrust(nave) > thrust(ford_stones) and thrust(nave) > thrust(bridge) and thrust(nave) > thrust(mill_yard) and (watch(clock) < assaultAt(wyre) - 54 or watch(clock) >= assaultAt(wyre) - 36)] *Archers are being sent up the Scar path, and Wyre has a glass on the chapel tower.*

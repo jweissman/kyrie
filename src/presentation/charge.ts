@@ -82,6 +82,10 @@ export class Charge {
     const told = lines.filter(l => this.line(l.id));
     return told.length ? { told, kept: lines.filter(l => !told.includes(l)) } : { told: lines, kept: [] };
   }
+  // Of what a life's first page had before it, the lines it told: the charge's, where one stood; else all of them.
+  static told<T extends { id: string; text: string }>(campaign: At, screen: Pick<Screen, 'aims' | 'place'>, lines: T[]): T[] {
+    return Charge.at(campaign, { ...screen, observed: lines })?.split(lines).told ?? lines;
+  }
   // The opening's glance: the charge's paragraphs, told whole, not held to the glance's three sentences (the incident
   // had been cut to "Porthalen came at first light", the rest held), and no one else's doings; the rest of the place
   // held for a look, after what the budget holds. Undefined where all of it is the charge's.

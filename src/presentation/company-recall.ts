@@ -16,8 +16,9 @@ interface Read {
   actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
   // Up to the command before the last: the places been to, the observations seen (by id and by their words).
   visited: Set<string>; seen: Set<string>; texts: Set<string>;
-  // Up to the command before the last: whom the company has spoken with, and what it has done where.
-  talked: Set<string>; done: Map<string, Set<string>>;
+  // Up to the command before the last: whom the company has spoken with, whom it has said a word to past their greeting
+  // (a talk opened and no more is a greeting: OR-12958), and what it has done where.
+  talked: Set<string>; asked: Set<string>; done: Map<string, Set<string>>;
   // Where the company last spoke with each one it has spoken with: its own experience, not where they are now.
   spoke: Map<string, string>;
   // Where the company last stood in a place with each one and each thing it has been in a place with: where it last
@@ -61,9 +62,9 @@ interface Read {
 interface Made { module: Module; last?: CampaignEvent; is: CompanyRecall }
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
-  private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
-    from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
-    eased?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined> }) {}
+  private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; asked?: string;
+    done: Set<string>; from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number;
+    failed?: boolean; eased?: boolean; met?: string[]; heard: Set<string>; went: Map<string, string | undefined> }) {}
   get met(): readonly string[] { return this.lastly.met ?? this.r.met; }
   private static learned(delta: WorldDelta): string[] { return Delta.facts(delta, 'knows').map(args => args[1]!); }
   // In an enclosed place (indoors, under the ground, in a building or a site: one rule with the compass, see
@@ -102,7 +103,7 @@ export class CompanyRecall {
   // What it remembers before anything is done: where each thing begins, and whom and what it begins beside.
   private static begun(campaign: CampaignView, actor: string): Read {
     const r: Read = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(),
-      talked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
+      talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), sighted: new Set(),
       lit: false, behind: [], acts: 0, stay: 0, idle: new Map(),
       failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
       recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
@@ -125,7 +126,9 @@ export class CompanyRecall {
     const came = moved ? from : r.came, left = moved && !r.stay ? from : undefined;
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
       : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
-    return new CompanyRecall(r, { talked, done, went, heard: new Set(last ? this.own(last) : []),
+    const asked = last && this.asking(campaign, last);
+    return new CompanyRecall(r, { talked, ...asked ? { asked } : {}, done, went,
+      heard: new Set(last ? this.own(last) : []),
       ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
       ...moved ? { met: this.learned(campaign.changed(last)) } : {},
@@ -137,6 +140,8 @@ export class CompanyRecall {
   private static take(campaign: CampaignView, r: Read, event: CampaignEvent) {
     const here = r.at.get(r.actor), whom = this.whom(campaign, event), delta = campaign.changed(event);
     if (whom) { r.talked.add(whom); r.lately.set(whom, r.read + 1); }
+    const asked = this.asking(campaign, event);
+    if (asked) { r.asked.add(asked); }
     for (const own of this.own(event)) { r.heard.add(own); }
     if (whom && here) { r.spoke.set(whom, here); r.saw.set(whom, here); }
     if (here && event.result === 'failure') {
@@ -231,6 +236,10 @@ export class CompanyRecall {
       if (dest && dest !== place) { out.set(id!, r.visited.has(dest) ? dest : undefined); }
     }
     return out;
+  }
+  // Whom a command said a word to past their greeting: whom it spoke with, but for a talk opened.
+  private static asking(campaign: CampaignView, event: CampaignEvent): string | undefined {
+    return campaign.operator(event.action)?.schema === 'talk_to' ? undefined : this.whom(campaign, event);
   }
   // Whom a command spoke with: talking to them, asking them something, or one of the things written to be asked them.
   static whom(campaign: CampaignView, event: CampaignEvent): string | undefined {
@@ -351,6 +360,8 @@ export class CompanyRecall {
   sighted(id: string): boolean { return this.r.sighted.has(id); }
   // Whether the company has spoken with them, the last command included.
   talkedTo(id: string): boolean { return this.r.talked.has(id) || this.lastly.talked.has(id); }
+  // Whether it has opened a talk with them and said nothing in it yet, the last command included.
+  greeted(id: string): boolean { return this.talkedTo(id) && !this.r.asked.has(id) && this.lastly.asked !== id; }
   // How many commands there had been when it last spoke with them, that one among them, the last command included.
   talkedAt(id: string): number | undefined {
     return this.lastly.talked.has(id) ? this.r.read + 1 : this.r.lately.get(id);
