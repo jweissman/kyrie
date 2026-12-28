@@ -25,7 +25,9 @@ export class QualityBands {
   // walks of one tree here and three more crowded on two cores, 27 December, in which the milliseconds of the same
   // turn ran from 146 to 329: turn 4.5 to 5.4, still 4.3 to 4.9, its p95 9.8 to 12.1, the decision 0.8 to 1.2, its p95
   // 2.0 to 3.9, the leg 0.7 to 1.3, its p95 4.6 to 7.1. So a quarter for the first three, and what the rest spread:
-  // none more than its milliseconds had, a half or twice, which were the runner's too.
+  // none more than its milliseconds had, a half or twice, which were the runner's too. CI's baselines begin at the
+  // middle of the last seven nights' over the reckoning read as each job ended, for none had read it beside a turn yet:
+  // so held, a turn of 5.0 times on a runner that reads it in 17.65 ms, where 99 ms had been let by, 5.6 times.
   // A journey's parts (OR-8443) are a leg's, so its slack; the microsecond readings (move, commitment) twice, a
   // median of thousands of runs that a collection moves.
   static readonly slack: Readonly<Record<string, number>> = { legMove: 2, legRules: 2, legSchedule: 2, legWorld: 2,
