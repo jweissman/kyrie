@@ -1,5 +1,7 @@
 import { EntityIndex } from 'kyr-lang';
 import type { AimCase } from './aim-case';
+import { AimSaid } from './aim-said';
+import type { Promoted } from './glance-types';
 import { LedAgain } from './led-again';
 import { SiteOutsides } from './site-outsides';
 
@@ -10,8 +12,9 @@ export interface Wants { state: string[]; bars: string[]; gold: string[] }
 // Which of it the company has been told already. "What is left of the old cisterns lies past more than the company can
 // take as it stands" had stood on eighteen pages running, unread (OR-12834; impatient-presser-v3-8, P20 to P37): a
 // warning is said once, and again when it changes, and it is still what the page is led by (Glance.need).
-// - Why the gold stops is told again on coming in to a site, where it is what there is to decide by; and so is how the
-//   company stands: "Wenna: filth fever coming on, numbed." had stood on fifty pages of ninety (OR-12914).
+// - Why the gold stops is told again whole on coming in to a site, where it is what there is to decide by, and in short
+//   on every other page while it does (still); how the company stands is told again there too: "Wenna: filth fever
+//   coming on, numbed." had stood on fifty pages of ninety (OR-12914).
 // - What bars a way is told again on coming back to where it stands.
 // A page taken up from a save tells all of it, for what was told is no part of the save.
 export class NeedStood {
@@ -22,6 +25,12 @@ export class NeedStood {
     const stands = last && !this.entered(campaign, last.here, here) ? last.wants.state : [];
     return [...state.filter(s => stands.includes(s)), ...bars.filter(b => barred.includes(b)),
       ...gold.filter(g => stopped.includes(g))];
+  }
+  // Why no row is gold, where it has been told: in short (AimSaid.waiting), on every page while none is. Told once and
+  // never again, it had left a player at the edge of a drowned hall for eleven pages with no gold and no word
+  // (OR-13051; impatient-presser-v3-9, P74 to P84), and 67 of 468 pages of four led lives so.
+  static still(acts: readonly Promoted[], [why]: readonly string[], stood: readonly string[]): string | undefined {
+    return why && stood.includes(why) && !acts.some(a => a.continues) ? AimSaid.waiting(why) : undefined;
   }
   // Whether going from one place to another is coming in to a site.
   private static entered(campaign: Campaign, from: string, to: string): boolean {

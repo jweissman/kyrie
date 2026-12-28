@@ -74,6 +74,7 @@ export class EngineWordFamilies {
     ['src/presentation/aim-named.ts', /e\.name\.includes/, 'kyr-syntax'],
     ['src/presentation/aim-said.ts', /exec\(title\b/, 'shaping'],
     // An aim's own words cut for saying: its second sentence after its first, and whether a name stands in them.
+    ['src/presentation/aim-said.ts', /first\.startsWith\(this\.waits\)/, 'shaping'],
     ['src/presentation/aim-said.ts', /aim\.startsWith\(`\$\{title\}\. `\)/, 'shaping'],
     ['src/presentation/held-acts.ts', /aim\.text\.includes\(about\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
@@ -219,7 +220,7 @@ export class EngineWordFamilies {
   static readonly shapes: readonly (readonly [RegExp, string])[] = [
     [/startsWith\('\?'\)/, 'kyr-syntax'],
     [/\b(travel|follow|advance|prepare|focus|view|exit|to|hex|thing|take-up)\)?:|place:kind:/, 'requests'],
-    [/#\(?(talk|look)|'(note|fight|rule):'|\(rule\|observation\)/, 'row-ids'],
+    [/#\(?(talk|look)|'(note|fight|rule|act):'|\(rule\|observation\)/, 'row-ids'],
     [/\[aeiou(AEIOU)?\]|\^\((a\|an\|the|the\|a\|an|A\|An\|The)\b/, 'articles'],
   ];
   static named(file: string, line: string): { family: string; class: WordReadClass } | undefined {
