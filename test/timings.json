@@ -2291,6 +2291,7 @@
     "test/woods-go-on.test.ts": 5200,
     "test/small/word-failed-told.test.ts": 737,
     "test/small/words-apart.test.ts": 375,
+    "test/small/words-at-a-toss.test.ts": 2600,
     "test/small/world-caches.test.ts": 556,
     "test/small/world-door.test.ts": 618,
     "test/small/world-keying.test.ts": 1770,

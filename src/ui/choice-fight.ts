@@ -66,7 +66,10 @@ export class ChoiceFight {
   // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band
   // round "· likely" is led, at "· an even chance" it is not).
   static readonly falls = 'Failed, it comes to a fight: they fall on you first.';
-  static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
+  static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || this.toss(odds); }
+  // Whether words come off less often than likely. Where their failure is a fight, however it would go, they are the
+  // player's to choose, and never led before the blow (Affordances.threat).
+  static toss(odds?: Odds): boolean { return odds !== 'sure' && odds !== 'likely'; }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
   // As heard, or by its sign where it lies in wait and makes no sound, with why it changed (ForecastCause).
