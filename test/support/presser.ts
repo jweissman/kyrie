@@ -1,0 +1,79 @@
+import type { PlaySession } from '../../src/session/play-session';
+import type { Frame } from '../../src/creation/protocol';
+import { Focusing } from '../../src/session/focus';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Question } from '../../src/frame/talk-question';
+import { HonestPlayer } from './honest-player';
+
+// What a press of the page is for: a row taken that does something in the world; a page or a fold turned, or a trade
+// opened; somebody turned to, or spoken to; a talk left; a way or a journey gone.
+export type Use = 'does' | 'turns' | 'talks' | 'leaves' | 'goes';
+
+// The page's lit row taken, each press of it counted as the page asks it: a talk left, a page turned back.
+export class Presser extends HonestPlayer {
+  readonly uses: Record<Use, number> = { does: 0, turns: 0, talks: 0, leaves: 0, goes: 0 };
+  onAct?: (command: string) => void;
+  private journeying = false;
+  constructor(s: PlaySession) {
+    super(s);
+    const g = this.glanced, perform = g.perform.bind(g);
+    g.perform = async (command: string) => {
+      if (!this.journeying) { await this.shown(command); this.count(command); }
+      return perform(command);
+    };
+  }
+  get presses(): number { return Object.values(this.uses).reduce((n, x) => n + x, 0); }
+  // A journey is one press, however many its legs, and the pause told of its end none.
+  override async journey(command: string): Promise<void> {
+    await this.shown(command);
+    this.uses.goes++; this.journeying = true;
+    try { await super.journey(command); } finally { this.journeying = false; }
+  }
+  question(): Question {
+    const { screen, leaf } = this.glanced;
+    const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
+    return MenuTree.question(frame, this.s.focus, this.s.conversation, this.s.campaign);
+  }
+  private count(command: string): void {
+    this.onAct?.(command);
+    const op = this.s.campaign.offered().find(o => o.id === command);
+    const use = command.startsWith('go(') ? 'goes' : op?.speaker || op?.topic || /^(talk_to|recruit)\(/.test(command)
+      ? 'talks' : 'does';
+    this.uses[use]++;
+  }
+  // The rows of the page as it stands, turned to where a command is among them, a press for each page.
+  async shown(command: string): Promise<boolean> {
+    for (let i = 0; i < 20; i++) {
+      const q = this.question(), rows = q.talk?.rows ?? q.place?.rows ?? [];
+      if (rows.some(r => r.command === command)) { return true; }
+      const next = q.talk ? this.within(q.talk, command) : this.along(q, command);
+      if (!next) { return false; }
+      await this.turn(next);
+    }
+    return false;
+  }
+  // In a talk: the trade opened for a thing bought or sold, else its next page; or the talk left, where it is none of
+  // theirs.
+  private within(talk: NonNullable<Question['talk']>, command: string): string | undefined {
+    const op = this.s.campaign.offered().find(o => o.id === command), trade = /^(buy|sell)/.test(command);
+    if (!Focusing.theirs(op, talk.talk.subject.id)) {
+      return talk.trading ? 'focus:trade:off'
+        : talk.rows.find(r => r.command?.startsWith('take_leave('))?.command ?? 'focus:place';
+    }
+    if (talk.trading !== trade) { return trade ? talk.opens : 'focus:trade:off'; }
+    return talk.page.at + 1 < talk.page.of ? `focus:page:${talk.page.at + 1}` : undefined;
+  }
+  // At the place: a row of its first page (what it leads with) is turned back to, any other looked for page by page.
+  private along({ place }: Question, command: string): string | undefined {
+    if (!place) { return undefined; }
+    const { at, of } = place.page, { acts } = this.glanced.glance;
+    const led = acts.some(a => a.command === command || a.for === command);
+    if (led || !place.others?.some(o => o.command === command)) { return at ? 'focus:page:0' : undefined; }
+    return at + 1 < of ? `focus:page:${at + 1}` : undefined;
+  }
+  async turn(command: string): Promise<void> {
+    this.uses[/^take_leave\(|^focus:place$/.test(command) ? 'leaves' : 'turns']++;
+    await this.s.command({ key: command });
+    this.glanced.look();
+  }
+}
