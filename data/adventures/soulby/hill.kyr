@@ -86,9 +86,8 @@ Module soulby "The Hill Goes Home" {
     On success { Give 1 soulby_pipe to actor. }
     Result "The tomb under the thorn is a stone box with its lid cracked across. Water has stood in it. At the head, where a pillow would be, a pipe lies in a nest of dry elder-leaf, as if someone had put it down for a moment.".
   }
-  Action pay_barn "Pay Gerrold fifteen coin for the barn" once at pasture with gerrold {
-    Requires quantity(actor, gold) >= 15.
-    On success { Decrease quantity(actor, gold) by 15. Increase quantity(gerrold, gold) by 15. Assert barnPaid(actor). }
+  Action pay_barn "Pay Gerrold fifteen coin for the barn" once at pasture with gerrold for 15 gold {
+    On success { Assert barnPaid(actor). }
     Result "Gerrold counts it twice, standing in the open end of what was his barn, with his cow looking over his shoulder. 'It is not the barn,' he says. 'But I will say that it was paid.'".
   }
   Action sing_still "Sing the three verses to the hill" at flank {

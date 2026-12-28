@@ -78,21 +78,21 @@ export class Endings {
   // the order written, each where it holds in the watch the ending is reached in and never after (five adventures'
   // authors wrote an ending of its own for each, or a ladder of rules before it: OR-405, OR-421, OR-1115, OR-12860).
   private static lowerAlso(module: Module, e: EndingSpec, also: readonly EndingAlso[]) {
-    const call = (name: string, ...args: string[]) => ({ kind: 'call' as const, name, args });
-    const and = (left: Predicate, right: Predicate): Predicate => ({ kind: 'and', left, right });
-    const now = call('watch', 'clock'), at = call(Endings.concludedAt);
+    const now = this.call('watch', 'clock'), at = this.call(Endings.concludedAt);
     if (!module.measures.some(m => m.name === Endings.concludedAt)) {
       module.measures.push({ name: Endings.concludedAt, types: [], exclusive: false });
     }
     module.rules!.find(r => r.id === e.id)!.effects.push({ kind: 'set', call: at, value: now });
     for (const [i, a] of also.entries()) {
-      const id = Endings.also(e.id, i), told = call(`${id}_once`);
+      const id = Endings.also(e.id, i), told = this.call(`${id}_once`);
       module.relations.push({ name: told.name, types: [], exclusive: false, private: true });
+      const asked: Predicate[] = [this.call('reached', e.id), { kind: 'compare', operator: '==', left: at, right: now },
+        a.when, { kind: 'not', value: told }];
       module.rules!.push({ id, say: a.text, settles: true, effects: [{ kind: 'assert', call: told }],
-        when: and(and(call('reached', e.id), { kind: 'compare', operator: '==', left: at, right: now }),
-          and(a.when, { kind: 'not', value: told })) });
+        when: asked.reduce((left, right) => ({ kind: 'and', left, right })) });
     }
   }
+  private static call(name: string, ...args: string[]) { return { kind: 'call' as const, name, args }; }
   // What an ending tells besides is a rule of its own, by the ending's id and its place among them.
   static also(id: string, at: number): string { return `${id}_also_${at + 1}`; }
   static tellsBesides(rule: { id: string; settles?: boolean }): boolean {
