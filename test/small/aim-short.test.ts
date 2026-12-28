@@ -22,6 +22,15 @@ describe('an aim as a row says it', () => {
   it('cuts an aim that says how things stand at a joint, not at its first word', () => {
     expect(AimSaid.short('The toll-boy is in the lockup for a toll he says he paid.')).toBe('The toll-boy is in the lockup');
   });
+  // The careful reader's P33 and P80 (OR-12953): "Follow your aim to keep 9", of 9,000 coin, and "Follow your aim:
+  // The old stones lie".
+  it('cuts no number in two, and leaves how things stand with what it says of them', () => {
+    expect(AimSaid.short('Keep 9,000 coin together, by the fifth day.')).toBe('Keep 9,000 coin together');
+    expect(AimSaid.short('The old stones lie under the beeches by the charcoal-burners\' clearing, up the deer-path.'))
+      .toBe('The old stones lie under the beeches');
+    expect(AimSaid.short('The old stones lie under the tall white-barked beeches.'))
+      .toBe('The old stones lie under the tall white-barked beeches');
+  });
   // The owner's Tethys (15 December): "Resolve to find out why the survey outpost", a question left open by the cut.
   it('never cuts inside a question it has begun', () => {
     expect(AimSaid.short('Find out why the survey outpost on Tethys IV went silent.'))

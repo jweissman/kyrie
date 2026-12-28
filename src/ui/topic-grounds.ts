@@ -5,8 +5,8 @@ import { GroundRules } from '../presentation/ground-rules';
 // How the company knows enough to ask it (the owner's play, 27 November, OR-1680: "Where did I get the information I
 // needed to ask him these questions?"). A question about something in particular is offered only on grounds the
 // company has (composition by contrast: something seen, read or heard, a deduction, a check), and its row says which,
-// briefly: "you had it from the brothers' letter", "Veyas told you", "you saw it yourself". The ground is read from the
-// topic's own condition, never declared by its author: what in it the company must know, or have been to; and how it
+// briefly: "you had it from the brothers' letter", "Veyas told you", "you know it from what you saw at the green". The
+// ground is read from the topic's own condition, never declared by its author: what in it the company must know, or have been to; and how it
 // came to know it, as the company's own knowledge holds it (the projection's: PlayerSnapshot.knowledge, never the
 // world). A question anyone may put to anyone (what the matter is, news, where they are going) has no ground in its
 // condition, and says none.
@@ -55,6 +55,6 @@ export class TopicGrounds {
   // How a fact was come by, in a few words: from whom or what, or by the company's own eyes.
   private static known(seen: Seen, fact: string): string | undefined {
     const k = seen.knowledge.find(x => x.id === fact);
-    return GroundRules.came(k?.source, this.short(k?.from));
+    return GroundRules.came(k?.source, this.short(k?.from), this.short(k?.where));
   }
 }

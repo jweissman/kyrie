@@ -355,7 +355,7 @@
   Action mint_notice "Read a torn notice" at {t}_taproom {
     Requires not knows(actor, mint_letter) and not mint_burial().
     Time 1.
-    On success { Assert knows(actor, mint_letter). }
+    On success { Assert knows(actor, mint_letter). Assert readIn(actor, mint_letter). }
     Result "‘Father walks again. Ask the keeper.’".
   }
   Topic mint_carrier with {t}_innkeeper "Ask about Senn’s notice" when knows(actor, mint_letter) and not mint_burial() once {

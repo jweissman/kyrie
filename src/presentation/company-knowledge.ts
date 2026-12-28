@@ -1,6 +1,6 @@
 import type { Names } from './known-names';
 import { KeptParts } from './kept-parts';
-import { type Entity, type Observation, EntityIndex, ModuleWriter, ObservationText, type World, QueryIndex, Delta } from 'kyr-lang';
+import { type Entity, type Observation, EntityIndex, ModuleWriter, ObservationText, type World, type WorldDelta, QueryIndex, Delta } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import type { PlayerSnapshot } from './player-view';
 import { RegionIds } from '../region-ids';
@@ -14,6 +14,8 @@ interface Sources {
   sights: Set<string>; sounds: Set<string>; writings: Map<string, string | undefined>;
 }
 
+// When something was learned, by which act, and where the company stood after it.
+interface Learned { at: number; action: string; place?: string }
 // What the company knows, and how: seen with its own eyes, found in a source, read, or heard from someone; and when
 // it learned it.
 export class CompanyKnowledge {
@@ -52,21 +54,32 @@ export class CompanyKnowledge {
       const seen = CompanyKnowledge.holds(world, 'witnessed', actor, e.id),
         read = CompanyKnowledge.holds(world, 'readIn', actor, e.id);
       const by = learned.get(e.id);
+      // Done by the company, though to somebody and in a word with them: theirs to tell only where they told it.
+      const did = !!by && (seen || !told) && this.did(campaign, by.action, e.id);
       const own = !seen && !found && !read && !told && by ? this.own(campaign, by.action, e.id, sources) : undefined;
-      const source = seen ? 'seen' as const : found ? 'found' as const : read ? 'read' as const : told ? 'heard' as const
+      const source = did ? 'did' as const : seen ? 'seen' as const : found ? 'found' as const : read ? 'read' as const : told ? 'heard' as const
         : own?.source;
       // What a fact read by an act stands written in (discovery.kyr's writtenIn), where no reading of the page's own
       // says: the notice on the well-post, a letter carried (OR-8009).
       const writing = read ? sources.writings.get(e.id) ?? this.rows(world, 'writtenIn', e.id)[0]?.args[1] : undefined;
       const from = found ? labels.get(found.args[1]!) : read && writing ? labels.get(writing)
-        : told ? labels.get(told.args[1]!) : own?.from ? labels.get(own.from) : undefined;
+        : told && !did ? labels.get(told.args[1]!) : own?.from ? labels.get(own.from) : undefined;
+      const at = !did && !sources.sights.has(e.id) && this.where(campaign, told?.args[1], from ? undefined : by);
+      const where = at ? labels.get(at) : undefined;
       return { id: e.id, text: ObservationText.render(e.name, world), ...source ? { source } : {},
-        ...told && (seen || found || read || reached.has(e.id) || this.borne(world, actor, e.id))
+        ...told && !did && (seen || found || read || reached.has(e.id) || this.borne(world, actor, e.id))
           ? { confirmed: true as const } : {},
         ...(source === 'heard' || source === 'read') && wrong.has(e.id) ? { mistaken: true as const } : {},
-        ...from ? { from } : {}, ...by ? { at: by.at } : {},
+        ...where ? { where } : from ? { from } : {}, ...by ? { at: by.at } : {},
         ...sources.sights.has(e.id) ? { placed: true as const } : {} };
     });
+  }
+  // Where the company stood as it came to know something, where nobody and no writing gave it (OR-12952): what is seen
+  // may be a sign of the thing, never the thing (a wolf killed twenty winters ago, in the children's play), and talk
+  // overheard is a place's (hearsay: Perceptions.how), which tells nobody anything.
+  private static where(campaign: CampaignView, teller: string | undefined, by?: Learned): string | undefined {
+    const place = teller && EntityIndex.of(campaign.module.entities).byId.get(teller)?.type === 'place';
+    return place ? teller : by && (by.place ?? campaign.world.one('at', campaign.playerActor ?? ''));
   }
   // What the company was told that something else it knows tells against: a report that bears a claim out (belief.kyr:
   // supports), the claim refuted by a fact it knows as well. The report stands as it was made; it is only known wrong.
@@ -90,12 +103,13 @@ export class CompanyKnowledge {
   // as their telling ("the wagoner told you" that you got him out of the ditch: NP-03). And heard, where what taught it
   // is a sound (Perceptions.how): a whisper in the dark is never "seen for yourself" (OR-10046).
   private static own(campaign: CampaignView, action: string, fact: string, sources: Sources)
-    : { source: 'did' | 'heard' | 'seen'; from?: string } {
+    : { source: 'heard' | 'seen'; from?: string } {
     const op = campaign.operator(action), speaker = op?.speaker ?? op?.bindings?.informant;
-    const did = (op?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
+    return speaker ? { source: 'heard', from: speaker } : { source: sources.sounds.has(fact) ? 'heard' : 'seen' };
+  }
+  private static did(campaign: CampaignView, action: string, fact: string): boolean {
+    return (campaign.operator(action)?.success ?? []).some(c => c.kind === 'assert' && !Outcome.learnt.has(c.call.name)
       && c.call.args.includes(fact));
-    return did ? { source: 'did' } : speaker ? { source: 'heard', from: speaker }
-      : { source: sources.sounds.has(fact) ? 'heard' : 'seen' };
   }
   // What is over: every fact the world marks stale (data/rules/discovery.kyr: stale), the spent leads among them.
   static over(world: World): Set<string> {
@@ -104,9 +118,9 @@ export class CompanyKnowledge {
   // When the company learned each thing it knows, from the log: read once, and then only what the log has added since
   // (a log cut back, by a command undone, is read again).
   private static readonly learnt = new WeakMap<readonly CampaignEvent[],
-    { actor: string; read: number; last?: CampaignEvent; learned: Map<string, { at: number; action: string }>;
+    { actor: string; read: number; place?: string; last?: CampaignEvent; learned: Map<string, Learned>;
       sources?: Sources }>();
-  private static learned(campaign: CampaignView, actor: string): Map<string, { at: number; action: string }> {
+  private static learned(campaign: CampaignView, actor: string): Map<string, Learned> {
     const log = campaign.history;
     let kept = KeptParts.keeping ? this.learnt.get(log) : undefined;
     if (!kept || kept.actor !== actor || kept.read > log.length || log[kept.read - 1] !== kept.last) {
@@ -114,15 +128,24 @@ export class CompanyKnowledge {
       if (KeptParts.keeping) { this.learnt.set(log, kept); }
     }
     for (; kept.read < log.length; kept.read++) {
-      const e = log[kept.read]!;
-      for (const [who, fact, ...more] of Delta.facts(campaign.changed(e), 'knows')) {
+      const e = log[kept.read]!, delta = campaign.changed(e);
+      this.stood(kept, delta);
+      for (const [who, fact, ...more] of Delta.facts(delta, 'knows')) {
         if (who === actor && fact && !more.length && !kept.learned.has(fact)) {
-          kept.learned.set(fact, { at: e.elapsed, action: e.action });
+          kept.learned.set(fact, { at: e.elapsed, action: e.action, ...kept.place ? { place: kept.place } : {} });
         }
       }
     }
     kept.last = log[kept.read - 1];
     return kept.learned;
+  }
+  // Where the company stands after an act; and, the first time it goes, where what it had learned till then was.
+  private static stood(kept: { actor: string; place?: string; learned: Map<string, Learned> },
+    delta: WorldDelta): void {
+    const [from, to] = (['-', '+'] as const).map(sign => Delta.facts(delta, 'at', sign)
+      .find(([who]) => who === kept.actor)?.[1]);
+    if (from && !kept.place) { for (const l of kept.learned.values()) { l.place ??= from; } }
+    kept.place = to ?? kept.place;
   }
   // Whether what a fact told of, and showed (a thing or a way hidden until it was known), is since in the company's
   // hands or under its feet: heard of and since taken, it is not "heard, not yet seen" (the dyke-reeve's rod). So with

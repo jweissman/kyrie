@@ -186,11 +186,7 @@ export class ScreenModel {
   // What the company knows, newest first, with how (seen, found, told, or known before: what the letter says).
   private static knowledge(view: PlayerSnapshot, world: World, names: KnownNames): Screen['knowledge'] {
     return [...view.knowledge].sort((a, b) => (b.at ?? -1) - (a.at ?? -1)).map(k => ({
-      ...ScreenKnowledge.about(world, names, k.id), text: FictionalTime.prose(k.text), how: [k.source === 'seen' ? 'you saw it' : k.source === 'did' ? 'you did it'
-        : k.source === 'found' ? `from ${k.from ?? 'what you found'}`
-        : k.source === 'read' ? `as ${k.from ?? 'what is written'} has it`
-        : k.source === 'heard' ? `${k.from ?? 'someone'}${k.from?.includes(', ') ? ',' : ''} told you` : '', k.mistaken ? 'and was wrong' : '',
-      k.at !== undefined ? FictionalTime.at(k.at) : ''].filter(Boolean).join(', '),
+      ...ScreenKnowledge.about(world, names, k.id), text: FictionalTime.prose(k.text), how: ScreenKnowledge.how(k),
       kind: k.mistaken ? 'mistaken' as const : k.confirmed ? 'confirmed' as const : k.source === 'heard' || k.source === 'read' ? 'reported' as const
         : k.source ? 'seen' as const : 'known' as const })).filter((k, i, all) => all.findIndex(x => x.text === k.text) === i);
   }

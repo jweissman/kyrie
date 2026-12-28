@@ -4,6 +4,7 @@ import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { KnownNames } from '../../src/presentation/known-names';
 import { PlayerView } from '../../src/presentation/player-view';
+import { GroundRules } from '../../src/presentation/ground-rules';
 import { TopicGrounds } from '../../src/ui/topic-grounds';
 import { Tiny } from '../support/tiny';
 import { KyrTemplates } from '../../src/world/kyr-template';
@@ -45,6 +46,34 @@ const green = (edit: (kyr: string) => string = x => x) => `
     said: JSON.stringify(said), open: 'able(priest)' }, 'a notice').join('\n'))}
   Topic noises with priest "Ask Orym about the noises" when knows(actor, oak_u_notice) { Says "Bones.". }
   Goal false.`;
+// A thing learnt by each way there is: seen in something else, heard as a sound, overheard, told, and done.
+const ways = `
+  Place yard "the yard" is room outdoors.
+  Place lane "the lane" is room outdoors.
+  Place taproom "the taproom" is room indoors.
+  Passage gate "the gate" is door between yard and lane.
+  Passage door "the door" is door between lane and taproom.
+  Company party "You" of 1 at yard.
+  Person garrick "Garrick" at taproom { Role "an old man". Ancestry human. Peaceable. Pronouns he. }
+  Person tolman "Tolman" at taproom { Role "a pilgrim". Ancestry human. Peaceable. Pronouns she. }
+  Entity wolf: fact "Garrick killed the wolf, twenty winters ago.". Entity geese: fact "Geese are penned behind the wall.".
+  Entity toll: fact "The toll is doubled.". Entity mill: fact "The mill burned.".
+  Entity hare: fact "You bought a hare of Garrick.". Relation bought(fact).
+  Observe play at lane as ambience when true "Children fight with sticks. One is the wolf, and one is Garrick." teaches wolf.
+  Observe gabble at lane as sound when true "Geese gabble behind the wall." teaches geese.
+  Observe talk at taproom as hearsay when true "'Doubled,' somebody says of the toll, 'since the spring.'" teaches toll.
+  Event burned at taproom when at(party, taproom) "'The mill burned,' says Garrick." said by garrick teaches mill then { }
+  ${['wolf', 'geese', 'toll', 'mill', 'hare'].map(x =>
+    `Topic of_${x} with garrick "Ask Garrick about the ${x}" when knows(actor, ${x}) { Says "Ay.". }`).join('\n  ')}
+  Topic buy with garrick "Buy the hare" when true once { Says "He takes the coin.".
+    On discuss { Assert bought(hare). Assert knows(actor, hare). Assert witnessed(actor, hare). } }
+  Topic matter with garrick "Ask Garrick what the matter is" when true once { Says "Taxes.".
+    On discuss { Assert toldMatter(garrick, actor). } }
+  Topic come with tolman "Ask Tolman whether she would come along" when true once { Says "I would.".
+    On discuss { Assert willing(tolman, actor). Assert toldMatter(tolman, actor). } }
+  Topic towers with tolman "Ask Tolman about the towers" when true once { Says "Round.". }
+  Topic quarrel with tolman "Ask Tolman about the taxes" when toldMatter(garrick, actor) once { Says "High.". }
+  Goal false.`;
 // What the page says a question rests on, as its row draws it.
 const ground = (t: Tiny, topic: string) => TopicGrounds.said(PlayerView.observe(t.campaign), new KnownNames(t.campaign),
   'party', t.campaign.module.actions.find(a => a.id === topic)!);
@@ -60,7 +89,7 @@ describe('where what is known came from', () => {
     await t.play('To the taproom');
     const event = c.history.at(-1)!, feedback = ActionFeedbackView.read(c, event, snapshot);
     const drawn = Narrator.leaf(c, ScreenModel.build(c), { event, feedback, moved: true }).glanced!.situation.join(' ');
-    expect([ground(t, 't__whose'), /boots stands at the stair-foot/.test(drawn)]).toEqual(['you saw it yourself', true]);
+    expect([ground(t, 't__whose'), /boots stands at the stair-foot/.test(drawn)]).toEqual(['you know it from what you saw at the taproom', true]);
   });
   // OR-8009: read, never seen: nothing under the churchyard had been, nor the churchyard come to.
   it('is the notice, where a notice was read', async () => {
@@ -71,7 +100,8 @@ describe('where what is known came from', () => {
     };
     expect(await asked()).toEqual(['you read it in the notice', 'as the notice on the well-post has it']);
     // Broken: the reading not said to be one, the notice is the company's own eyes again.
-    expect(await asked(kyr => kyr.replace(' Assert readIn(actor, oak_u_notice).', ''))).toEqual(['you saw it yourself', 'you saw it']);
+    expect(await asked(kyr => kyr.replace(' Assert readIn(actor, oak_u_notice).', ''))).toEqual(
+      ['you know it from what you saw at the green', 'from what you saw at the green']);
   });
   it('is the letter, where a letter carried was read', async () => {
     const t = await Tiny.start(`
@@ -86,5 +116,30 @@ describe('where what is known came from', () => {
       Goal false.`, { pages: true, horizon: ['belongings'] });
     await t.play('^Take', "the miller's letter: Read");
     expect(ground(t, 't__owed')).toBe("you read it in the miller's letter");
+  });
+  // Each note's source is so, by every way a thing is come to be known (OR-12952; the careful reader's P64, P69: "you
+  // saw it yourself", of a wolf killed twenty winters ago, which the children's play in the lane had told).
+  it('is what is so, by each way it was learnt', async () => {
+    const t = await Tiny.start(ways, { pages: true, horizon: ['inhabitants', 'probing'] });
+    await t.play('To the lane', 'To the taproom');
+    expect(['wolf', 'geese', 'toll', 'mill'].map(x => ground(t, `t__of_${x}`))).toEqual([
+      'you know it from what you saw at the lane', 'you heard it at the lane', 'you heard it at the taproom',
+      'Garrick told you']);
+    await t.play('Buy the hare');
+    const how = (re: RegExp) => t.screen.knowledge.find(k => re.test(k.text))?.how.split(',')[0];
+    expect([ground(t, 't__of_hare'), how(/bought a hare/), how(/killed the wolf/), how(/toll is doubled/), how(/mill/)])
+      .toEqual(['you did it yourself', 'you did it', 'from what you saw at the lane', 'from what you heard at the taproom',
+        'Garrick']);
+  });
+  // "Tolman told you how things are", of a pilgrim asked only whether she would come along, beside a question about
+  // the towers, which waits on nothing she said.
+  it('is nobody\'s telling, where the question waits on none', async () => {
+    const t = await Tiny.start(ways, { pages: true, horizon: ['inhabitants', 'probing'] });
+    const why = (id: string) => GroundRules.topic(GroundRules.at(t.campaign, t.screen),
+      t.campaign.module.actions.find(a => a.id === `t__${id}`)!)?.said;
+    await t.play('To the lane', 'To the taproom', 'Ask Tolman whether');
+    expect([why('towers'), why('quarrel')]).toEqual(Array(2).fill('Tolman may tell you something'));
+    await t.play('Ask Garrick what the matter is');
+    expect([why('towers'), why('quarrel')]).toEqual(['Tolman may tell you something', 'Garrick told you how things are']);
   });
 });
