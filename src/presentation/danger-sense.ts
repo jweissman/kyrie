@@ -242,8 +242,7 @@ export class DangerSense {
   private static readonly scopes = new ForecastScopes();
   private static get scope(): Scope { return this.scopes.now; }
   private static within(campaign: CampaignView): number {
-    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]),
-      ForecastKeys.rules(campaign.catalog));
+    return this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]), ForecastKeys.rules);
   }
   // A game begun, or taken up from where it was kept: nothing has been said in it yet of how any fight would go.
   static begun<T extends { campaign: CampaignView }>(g: T): T { this.within(g.campaign); return this.scopes.begun(g); }
