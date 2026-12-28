@@ -283,10 +283,7 @@ export class RegionUndertown {
       ...wooded ? Village.crypt(region, s, { w, site: site.name }) : [],
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
-      ...wooded && s.cell !== undefined ? [ModuleSource.asserted({ generator: 'mint',
-        construct: 'Initially' }, 'mint_known', `t${s.cell}`)] : [],
-      ...wooded ? MintSite.lines(s, MintSite.neighbour(region),
-        `${region.world}:${RegionKey.town(region, s)}`) : [],
+      ...wooded ? this.mint(region, s) : [],
       ...KyrTemplates.group(this.template, 'glass', dreams, 'undertown'),
       ...wooded ? KyrTemplates.group(this.template, 'dragon', dreams, 'undertown') : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
@@ -296,6 +293,13 @@ export class RegionUndertown {
         ...depths,
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
+  }
+  // The Mint, off the road by the country's town, which is found from that town's inn, and whose work goes to the
+  // village (DR-510: it had been found from the first town's own fire).
+  private static mint(region: Region, s: Settlement): string[] {
+    const town = Village.town(region), by = town ?? s, provenance = { generator: 'mint', construct: 'Initially' };
+    return [...by.cell === undefined ? [] : [ModuleSource.asserted(provenance, 'mint_known', `t${by.cell}`)],
+      ...MintSite.lines(by, town ? s : MintSite.neighbour(region), `${region.world}:${RegionKey.town(region, s)}`)];
   }
   // Where the town's tally-board hangs, and its Company meets: its keeper's own room; none where nothing lies under it.
   static board(region: Region, s: Settlement): string | undefined {

@@ -104,7 +104,7 @@
 >> called a juggler
   Person {id} "{she}" at {from} { Role "a young woman juggling three of {merchant}'s eggs". Ancestry human. Calling thief. Level 1. Peaceable. Manner cheerful. Pronouns she. }
   Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not shuns({id}, actor) once {
-    Says "'One of these is not paid for, and {merchant} can't tell which,' she says. 'Six coin, and I'll open anything that is shut.'".
+    Says "'One of these is not paid for,' she says. 'Six coin, and I'll open anything that is shut.'".
     On discuss { Assert willing({id}, actor). }
   }
 --- thief pew 1 if shrine

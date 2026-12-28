@@ -2264,6 +2264,7 @@
     "test/small/update-typed.test.ts": 620,
     "test/small/vault-told.test.ts": 1399,
     "test/small/venturing-surveys.test.ts": 2827,
+    "test/small/village.test.ts": 6290,
     "test/small/vocabulary-port.test.ts": 377,
     "test/small/wait-mends.test.ts": 732,
     "test/small/walk-error.test.ts": 752,

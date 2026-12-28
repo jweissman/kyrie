@@ -11,8 +11,8 @@ export interface VillageHand { id: string; calling: string; name: string; place:
   section: KyrSection; values: Record<string, string> }
 
 // Those in the village who would come along (DR-510, OR-13291): each of the four basic callings three times over, one
-// to each part of the day, so that whoever comes at another hour finds somebody else, and a calling looked for is always
-// about somewhere. In one part of the day no two of them stand at one place. Otherwise they are in the fields.
+// to each part of the day, so that whoever comes at another hour finds somebody else, and a calling looked for is
+// always about somewhere. In one part of the day no two of them stand at one place. Otherwise they are in the fields.
 export class VillageFolk {
   static readonly callings = ['warrior', 'cleric', 'thief', 'mage'] as const;
   static readonly hours = ['hour(clock) >= 5 and hour(clock) < 12', 'hour(clock) >= 12 and hour(clock) < 19',
@@ -29,8 +29,9 @@ export class VillageFolk {
       const name = FamilyNames.incomer({ key: `${key}:${calling}${hours || ''}`, as, taken });
       taken.push(name);
       const place = section.when!, at = `${t}_${place === 'edge' ? 'wood_edge' : place}`, away = `${t}_fields`;
-      return { id, calling, name, place, at, hours, section,
-        values: { id, [as]: name, at, away, from: hours ? away : at, t, merchant: s.merchant, hours: this.hours[hours]! } };
+      const values = { id, [as]: name, at, away, from: hours ? away : at, t, merchant: s.merchant,
+        hours: this.hours[hours]! };
+      return { id, calling, name, place, at, hours, section, values };
     }));
   }
   // Which of each calling's sections has which part of the day: the first drawn arrangement in which every part has its
