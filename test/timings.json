@@ -3111,6 +3111,7 @@
     "test/small/who-eats.test.ts": 1441,
     "test/small/prayers-one-account.test.ts": 2189,
     "test/small/whose-wounds.test.ts": 2158,
-    "test/small/standing-ahead.test.ts": 6200
+    "test/small/standing-ahead.test.ts": 6200,
+    "test/small/standing-led.test.ts": 5500
   }
 }

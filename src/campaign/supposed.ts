@@ -36,6 +36,7 @@ export class Supposed implements CampaignView {
   within<T>(run: () => T): T { return this.of.within(run); }
   changed(by: Changing) { return this.of.changed(by); }
   operator(id: string) { return this.of.operator(id); }
+  fieldSeed(action: Operator) { return this.of.fieldSeed(action); }
   // The rest is the campaign's own, as it stands.
   get module() { return this.of.module; } get catalog() { return this.of.catalog; }
   get installations() { return this.of.installations; } get installed() { return this.of.installed; }

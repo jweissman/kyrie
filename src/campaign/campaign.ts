@@ -390,6 +390,8 @@ export class Campaign implements WatchHost {
     const key = RandomStreams.action(this.installations, action);
     return RandomStreams.command(this.current.luck ?? this.current.seed, domain, key, this.record.ledger);
   }
+  // The dice it would throw were it done next (what it does to the company, read ahead of it: StandingAhead).
+  fieldSeed(action: Operator): string { return this.randomSeed(action, 'field'); }
   // The dice of a life that is not the first in its world (CampaignState.luck).
   fortuned(luck: string): void { this.current.luck = luck; }
   // What an act's draws are keyed by, if it is one of the world as it stands (CommandRecord).
@@ -397,7 +399,7 @@ export class Campaign implements WatchHost {
   // What it brings, added to the command's events.
   private field(action: Operator, combat: CombatEvent[]): CombatEvent[] {
     const made = FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
-      actors: this.live, seed: this.randomSeed(action, 'field'), forced: this.forced });
+      actors: this.live, seed: this.fieldSeed(action), forced: this.forced });
     for (const e of made) { combat.push(e); } return made;
   }
   get tickState() { return { definition: { ...this.definition!, actors: this.live }, creatures: this.creatures,
