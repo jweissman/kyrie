@@ -341,5 +341,9 @@
 --- told
   Rule {t}_who_told when {t}_asked(party) and {t}_tells(?h, ?w) and {t}_stands(?h, ?p) and at(?h, ?p) says "{?w}" again "{?w}" { }
   Rule {t}_who_done when {t}_asked(party) { Retract {t}_asked(party). }
+--- calls
+  // Whoever is for hire on the green, which every way into the village crosses, speaks to one who comes by alone, once in
+  // a life: a journey stops there, so that nobody goes by those who would come with them and down into the ground alone.
+  Rule {t}_calls near ?h when {t}_stands(?h, {t}_green) and at(?h, {t}_green) and at(party, {t}_green) and willing(?h, party) and not severalOf(party) once says "'By yourself?' says {?h}, and looks past you down the road." { }
 --- full
   Rule {t}_who_full when companyFull(party) once { Assert toldMatter({t}_merchant, party). Assert toldMatter({t}_innkeeper, party). Assert toldMatter({t}_priest, party). }

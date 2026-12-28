@@ -23,7 +23,7 @@ export class VillageFolk {
   static lines(region: Region, s: Settlement): string[] {
     const values = { t: s.id }, hands = this.of(region, s);
     return [...this.group('hours', values), ...this.group('who', values), ...hands.flatMap(x => this.hand(x)),
-      ...['told', 'full'].flatMap(g => this.group(g, values))];
+      ...['told', 'calls', 'full'].flatMap(g => this.group(g, values))];
   }
   private static hand({ section, values }: VillageHand): string[] {
     return [...KyrTemplates.declared(section.lines, values, 'village folk'), ...this.group('for_hire', values)];
