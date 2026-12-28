@@ -16,7 +16,11 @@
   Observe {t}_plot_board at {t}_smithy as fixture when not homeSold({t}_plot) "A board by the door says there is ground for sale by {heart}, thirty coin.".
   Observe {t}_plot_bought at {t}_green as fixture when ownsHome(party, {t}_plot) and not homeHas({t}_plot, hearth_room) "Your ground is staked out with string, and has no house on it yet.".
 // ---- Under the church: a few rooms, a fight near the stair, a prize past it, silver too heavy to carry all of, and a
-// broken wall through to the deep (OR-13290). The stair is open from the first day: nobody has to be asked.
+// broken wall into the deep under the woods ({w}). Each country draws one foe, one prize and one lot of silver from the
+// tables below (Village.crypt), so that no two of the countries the site hands out are alike under their church. A foe is
+// one that somebody of any of the four basic callings can beat alone with some care, and two can beat without much: held
+// by the fights' own odds in test/small/village-crypt, which a new one has to pass. ">> heard" is what the priest says of
+// it ({heard}), so that whoever goes down has been told what sort of thing to ready for.
 --- crypt
   Place {t}_crypt "the crypt" is room within {t} underground 1 down.
   Place {t}_crypt_bones "the bone-house" is room within {t} underground 1 down.
@@ -26,39 +30,143 @@
   Passage {t}_crypt_slab "the cracked slab before the founder's vault" is path between {t}_crypt_bones and {t}_crypt_vault.
   Passage {t}_crypt_breach "the hole broken in the vault's far wall" is path between {t}_crypt_vault and {w} taking 5 minutes.
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
-  Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down.".
+  Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when true "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. Behind him the wall has been broken in from the other side.".
   Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
   Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
   Initially Assert leadsTo({t}_crypt_through, {w}).
+  // What a life's own reason may have told it before it comes (ReferenceOrigins.under).
+  Entity {t}_crypt_founder: fact "Whoever founded {town} lies in a vault under its church, with his silver.".
+  Entity {t}_crypt_way: fact "A trapdoor in the floor of the church at {town} goes down to its crypt.".
+  Initially Assert established({t}_crypt_founder). Initially Assert established({t}_crypt_way).
+  Initially Assert leadsTo({t}_crypt_founder, {t}_crypt_vault). Initially Assert leadsTo({t}_crypt_way, {t}_crypt).
+  Initially Assert leadsVia({t}_crypt_way, {t}_crypt_stair).
   Milestone {t}_crypt_reached "found the founder's vault under the church" worth 25 when been(party, {t}_crypt_vault).
---- foe rats 2
-  Person {t}_crypt_foe "the rats of the bone-house" at {t}_crypt_bones {
-    Role "grave-rats, fat and bold". Species rat. Variant cellar. Numbers 3. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  // The first thing a new life is told in {town}, unasked, by whoever keeps the church: from its door to a company on the
+  // green, or to its face inside. It is a trouble brought up (bringsUp: data/rules/bonds.kyr), so that the page offers it
+  // before the life's own errand; said by a rule of its own, since the priest's tongue is held of every other trouble
+  // until the company has been below (notice.kyrt's returnbase).
+  Entity {t}_crypt_told: fact "Whoever clears the crypt under the church of {town} may keep all they can carry out of it.".
+  Initially Assert leadsTo({t}_crypt_told, {t}_crypt). Initially Assert bringsUp({t}_priest, {t}_crypt_told).
+  Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest} calls you over from the church door. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
+  Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
+  Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys whatever is found.".
+  Objective {t}_crypt_on when knows(party, {t}_crypt_through) and not {t}_crypt_silver() and not been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+--- foe rat
+>> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
+  Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
+    Role "a grey rat the size of a dog, fat and bold". Species rat. Variant great. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
   }
---- foe bones 2
-  Person {t}_crypt_foe "the dead man of the bone-house" at {t}_crypt_bones {
-    Role "a sexton some years dead, still tidying the skulls". Species zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+--- foe cat
+>> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
+  Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
+    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
   }
---- prize cloak 2
+--- foe spider
+>> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
+  Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
+    Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe centipede
+>> heard There are feet under my floor at prayers. A great many, and all in step.
+  Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
+    Role "a centipede as long as an arm, wound in and out of the skulls". Species centipede. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe badger
+>> heard Something has dug its way into my crypt, and it snores all through the sermon.
+  Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
+    Role "an old badger, bedded down in somebody's ribs". Species badger. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe adder
+>> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
+  Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
+    Role "an old adder, coiled in a skull too small for it". Species snake. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe candle
+>> heard A light goes round my crypt after dark, and nobody is carrying it.
+  Person {t}_crypt_foe "the corpse-candle of the bone-house" at {t}_crypt_bones {
+    Role "a cold blue light that goes from skull to skull, as if reading them". Species wisp. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- foe owl
+>> heard Something white came up my crypt steps at me without a sound, and took the candle.
+  Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
+    Role "a white owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones.
+  }
+--- prize cloak
   Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
---- prize bracers 2
+--- prize bracers
   Item {t}_crypt_prize "a pair of silver bracers off the stone man's wrists" is silvered_bracers at {t}_crypt_vault.
---- prize ring 1
+--- prize ring
   Item {t}_crypt_prize "the founder's iron ring" is ring_of_strength at {t}_crypt_vault.
---- prize boots 1
+--- prize boots
   Item {t}_crypt_prize "the founder's riding boots, still supple" is boots_of_swiftness at {t}_crypt_vault.
---- silver
-  Kind {t}_crypt_cross_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
-  Kind {t}_crypt_dish_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
-  Kind {t}_crypt_lamp_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Two lamp-stands, each a coiled snake, heavy enough to stand in a wind.".
-  Kind {t}_crypt_lead_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
-  Item {t}_crypt_cross "a silver altar-cross" is {t}_crypt_cross_kind at {t}_crypt_vault.
-  Item {t}_crypt_dish "a silver alms-dish" is {t}_crypt_dish_kind at {t}_crypt_vault.
-  Item {t}_crypt_lamps "a pair of silver lamp-stands" is {t}_crypt_lamp_kind at {t}_crypt_vault.
-  Item {t}_crypt_lead "a lead coffin-plate" is {t}_crypt_lead_kind at {t}_crypt_vault.
+--- prize amulet
+  Item {t}_crypt_prize "the founder's amulet, warm to the hand" is amulet_of_health at {t}_crypt_vault.
+--- prize helm
+  Item {t}_crypt_prize "the founder's plain helm" is helm_of_intellect at {t}_crypt_vault.
+--- prize mantle
+  Item {t}_crypt_prize "the founder's blue mantle, with not a moth-hole in it" is mantle_of_charisma at {t}_crypt_vault.
+--- prize shoes
+  Item {t}_crypt_prize "the founder's grey shoes, their soles hardly worn" is boots_of_elvenkind at {t}_crypt_vault.
+--- silver altar
+  Kind {t}_crypt_a_kind "a silver altar-cross" is treasure worth 60 weighing 12 described "A silver cross as long as an arm, on a foot of solid metal.".
+  Kind {t}_crypt_b_kind "a silver alms-dish" is treasure worth 36 weighing 9 described "A dish wide as a shield, with a hunt beaten into the rim.".
+  Kind {t}_crypt_c_kind "a pair of silver lamp-stands" is treasure worth 28 weighing 10 described "Two lamp-stands, each a coiled snake, heavy enough to stand in a wind.".
+  Kind {t}_crypt_d_kind "a lead coffin-plate" is treasure worth 8 weighing 14 described "A sheet of lead with a name and a year. Somebody would pay for the lead.".
+  Item {t}_crypt_a "a silver altar-cross" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a silver alms-dish" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a pair of silver lamp-stands" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "a lead coffin-plate" is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver bells
+  Kind {t}_crypt_a_kind "a silver sanctus-bell" is treasure worth 58 weighing 13 described "A silver bell as big as a bucket. A crack runs up one side, and it says only 'tock'.".
+  Kind {t}_crypt_b_kind "a rack of hand-bells" is treasure worth 38 weighing 10 described "Seven hand-bells of silver on an oak bar, from a thumb's height to a fist's. The fourth is missing.".
+  Kind {t}_crypt_c_kind "a bell-wheel's bronze rim" is treasure worth 22 weighing 12 described "Half of a bronze hoop, worn bright in the groove where the rope ran.".
+  Kind {t}_crypt_d_kind "an iron bell-clapper" is treasure worth 7 weighing 13 described "A clapper as long as a leg. It is good iron, and it is nothing else.".
+  Item {t}_crypt_a "a silver sanctus-bell" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a rack of hand-bells" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a bell-wheel's bronze rim" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "an iron bell-clapper" is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver table
+  Kind {t}_crypt_a_kind "a silver wine-jar" is treasure worth 56 weighing 13 described "A two-handled jar, chased with vines. There is a dry red crust in the bottom of it.".
+  Kind {t}_crypt_b_kind "a salt-cellar like a ship" is treasure worth 44 weighing 8 described "A silver ship on wheels, to be pushed down a long table. The salt went in the hold.".
+  Kind {t}_crypt_c_kind "a pair of silver candlesticks" is treasure worth 27 weighing 10 described "Two candlesticks as tall as a child, each with three feet like a lion's.".
+  Kind {t}_crypt_d_kind "a stack of pewter plates" is treasure worth 9 weighing 14 described "Two dozen pewter plates, with knife-marks on all but one.".
+  Item {t}_crypt_a "a silver wine-jar" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a salt-cellar like a ship" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a pair of silver candlesticks" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "a stack of pewter plates" is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver arms
+  Kind {t}_crypt_a_kind "a silver-faced shield" is treasure worth 62 weighing 14 described "A tall shield with a face of beaten silver. It was made to be carried behind a coffin, and would stop nothing.".
+  Kind {t}_crypt_b_kind "a gilt helm-crest" is treasure worth 40 weighing 8 described "A gilded boar with its bristles up, made to stand on a helm. One tusk is gone.".
+  Kind {t}_crypt_c_kind "a set of silver harness" is treasure worth 25 weighing 10 described "Bit, bosses and bells for one horse, tied up in what is left of a blanket.".
+  Kind {t}_crypt_d_kind "a sword rusted into its sheath" is treasure worth 8 weighing 12 described "A long sword that will never be drawn. There is some silver wire on the grip.".
+  Item {t}_crypt_a "a silver-faced shield" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a gilt helm-crest" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a set of silver harness" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "a sword rusted into its sheath" is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver saint
+  Kind {t}_crypt_a_kind "a saint's silver arm" is treasure worth 64 weighing 12 described "An arm of silver plate, hollow, with two fingers raised. A bone knocks about inside it.".
+  Kind {t}_crypt_b_kind "a silver-bound psalter" is treasure worth 35 weighing 9 described "Boards cased in silver, with a clasp like a hand. The mice have had the psalms.".
+  Kind {t}_crypt_c_kind "a silver censer on its chains" is treasure worth 30 weighing 9 described "A censer like a little church, with smoke-holes for windows.".
+  Kind {t}_crypt_d_kind "a marble head" is treasure worth 10 weighing 15 described "Some bishop's head in white marble, with a kind face and no nose.".
+  Item {t}_crypt_a "a saint's silver arm" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a silver-bound psalter" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a silver censer on its chains" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "a marble head" is {t}_crypt_d_kind at {t}_crypt_vault.
+--- silver tithe
+  Kind {t}_crypt_a_kind "a silver corn-measure" is treasure worth 54 weighing 12 described "A silver tub to measure the tithe in. The inside is a finger smaller than it should be.".
+  Kind {t}_crypt_b_kind "a sack of black pennies" is treasure worth 42 weighing 11 described "Old pennies gone black, stuck together in the shape of the sack.".
+  Kind {t}_crypt_c_kind "a nest of bronze weights" is treasure worth 24 weighing 13 described "Eight bronze weights, one inside another. The largest has been hollowed out from beneath.".
+  Kind {t}_crypt_d_kind "an iron strongbox" is treasure worth 9 weighing 15 described "An empty strongbox with three locks and one key, which fits none of them.".
+  Item {t}_crypt_a "a silver corn-measure" is {t}_crypt_a_kind at {t}_crypt_vault.
+  Item {t}_crypt_b "a sack of black pennies" is {t}_crypt_b_kind at {t}_crypt_vault.
+  Item {t}_crypt_c "a nest of bronze weights" is {t}_crypt_c_kind at {t}_crypt_vault.
+  Item {t}_crypt_d "an iron strongbox" is {t}_crypt_d_kind at {t}_crypt_vault.
 // ---- Those who would come along (OR-13291): each of the four basic callings three times over, each of the three at a
 // place and in a part of the day of their own (src/world/village-folk.ts chooses which), and otherwise elsewhere, at work or asleep.
 // "if green" is where a section is written for; ">> called" how one who names them speaks of them. {id} is theirs, {he} or
