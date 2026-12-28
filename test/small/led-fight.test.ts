@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { DangerSense } from '../../src/presentation/danger-sense';
+import { Guarded } from '../../src/presentation/guarded';
 import { LedFight } from '../../src/presentation/led-fight';
 import { ChoiceList } from '../../src/presentation/choice-list';
 import { Marks } from '../../src/presentation/marks';
@@ -86,4 +87,10 @@ describe('the fights the page leads into', () => {
       'What is left of the workings lies past more than the company can take as it stands: more hands, or more seasoning, '
         + 'first. Look for either at Holm.']);
   }, 60000);
+  // "Your aim's way on is to to the last hall — risk the pressure plate — you go first, at a risk."
+  it('are led at a risk in a sentence, whether the row is a way or a deed', () => {
+    expect([Guarded.risky('To the last hall — risk the plate', false), Guarded.risky('Break the wall down', false)])
+      .toEqual(['Your aim\'s way on is to the last hall — risk the plate, at a risk.',
+        'Your aim\'s way on is to break the wall down, at a risk.']);
+  });
 });
