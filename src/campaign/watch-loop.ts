@@ -2,6 +2,7 @@ import { ActionTime } from '../time/action-time';
 import { CampaignTick, type Happening, type TickDecision, type TickHost } from './campaign-tick';
 import { Consequences } from './consequences';
 import { Engagement } from './engagement';
+import { OneStory } from './one-story';
 import { Interruption, type BrokenBy } from './interruption';
 import { Arrivals } from './arrivals';
 import { Comers } from './comers';
@@ -10,7 +11,7 @@ import { QuietWatches } from './quiet-watches';
 import { type Operator, type World, Transitions } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 
-interface Passing { before: World; combat: CombatEvent[]; journey?: { leg: Leg; arrive: () => void } }
+interface Passing { before: World; combat: CombatEvent[]; journey?: { leg: Leg; arrive: () => void }; page?: OneStory }
 // What the campaign gives the loop: one watch's bookkeeping before the world moves and after it has.
 export interface WatchHost extends TickHost {
   readonly persistent: boolean;
@@ -32,8 +33,9 @@ export class WatchLoop {
   // (see CampaignTick.endings).
   // What an act says holds while it runs (Meanwhile) holds for its watches, and not after (LUL-02).
   static pass(host: WatchHost, action: Operator, at: Passing) {
+    const page = new OneStory(at.before, host.world);
     this.meanwhile(host, action, 'assert');
-    const passed = this.watches(host, action, at);
+    const passed = this.watches(host, action, { ...at, page });
     this.meanwhile(host, action, 'retract');
     if (host.persistent && this.fallen(host)) { CampaignTick.endings(host, passed.happenings); }
     QuietWatches.witness?.(host);
@@ -53,7 +55,7 @@ export class WatchLoop {
     return members.length > 0 && members.every(id => creatures.peek(id).state.hp <= 0);
   }
   // On a journey, every watch but the last is spent on the way; the company arrives for the last.
-  private static watches(host: WatchHost, action: Operator, { before, combat, journey }: Passing) {
+  private static watches(host: WatchHost, action: Operator, { before, combat, journey, page }: Passing) {
     const npc: TickDecision[] = [], happenings: Happening[] = [];
     const player = host.playerActor, watches = WatchLoop.spend(host, ActionTime.minutes(action, before));
     const watch = Interruption.begin(host.world, action, player, host.tickState.current.elapsed);
@@ -61,7 +63,7 @@ export class WatchLoop {
     // Something done in no time at all, or in a few minutes (a word, a pat on the head, a lid lifted), takes no watch,
     // but the world still answers it: its rules, and whatever it sets off.
     if (!watches && host.persistent) {
-      CampaignTick.rules(host, happenings);
+      CampaignTick.rules(host, happenings, host.world, { page });
       Arrivals.tell(host.world, player, present, happenings);
       Comers.speak(host, asking, happenings);
       Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);
@@ -82,7 +84,7 @@ export class WatchLoop {
         const said = happenings.length, began = host.world;
         CampaignTick.npcs(host, npc);
         present = Arrivals.tell(host.world, player, present, happenings);
-        CampaignTick.rules(host, happenings, began);
+        CampaignTick.rules(host, happenings, began, { page });
         present = Arrivals.tell(host.world, player, present, happenings);
         asking = Comers.speak(host, asking, happenings, began);
         Consequences.strike(host, combat); Consequences.hand(host, combat); Consequences.restore(host);

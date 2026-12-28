@@ -17,7 +17,7 @@ import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
 import { BegunRules } from './begun-rules';
-import { RuleTelling, type RuleTold } from './rule-telling';
+import { RuleTelling, type RuleTold } from './rule-telling'; import { OneStory } from './one-story';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
@@ -54,6 +54,8 @@ export interface TickHost extends RuleHost {
   applyAction(action: Operator, success?: boolean): void; refreshProjection(): void; recordObservations(): void;
   commitWorld(world: World): void;
 }
+// What a pass over the rules adds to and is asked in: what is told, the world as its watch began, the command's page.
+interface Passed { happenings: Happening[]; began: World; page?: OneStory | undefined }
 // seen: whether the company perceived it as it happened (it was where the company was, or came or went from there,
 // and the company noticed them in the light).
 export interface TickDecision {
@@ -157,10 +159,11 @@ export class CampaignTick {
   // Tessary Owes' W10, the black wall that shut a watch late). began is the world as the watch began, before anyone
   // acted in it: what the company perceived then it heard said in the watch (see heard).
   // rules: those asked, the module's by default (a game begun asks those that say nothing: CampaignAssembly.begin).
+  // page: what the command has told, where a story at length waits for the next (OneStory).
   static rules(host: RuleHost, happenings: Happening[], began: World = host.world,
-    rules: readonly WorldRule[] = host.module.rules ?? []) {
-    this.pass(host, rules, false, { happenings, began });
-    this.pass(host, rules, true, { happenings, began });
+    { rules = host.module.rules ?? [], page }: { rules?: readonly WorldRule[]; page?: OneStory } = {}) {
+    this.pass(host, rules, false, { happenings, began, page });
+    this.pass(host, rules, true, { happenings, began, page });
     CampaignTick.ruled?.(host.world);
   }
   // A placement taken up late (see PendingPlacements) caught up: its own rules run through every watch it was held back
@@ -185,7 +188,7 @@ export class CampaignTick {
     // Begun as the world installed whole began (CampaignAssembly.begin): the rules that say nothing fired once at the
     // start, before the first watch, the company's where it stands left out as in the watches before.
     current.elapsed = 0; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed: 0 })));
-    this.rules(host, [], host.world, BegunRules.caught(also.shared ?? before, rules, before));
+    this.rules(host, [], host.world, { rules: BegunRules.caught(also.shared ?? before, rules, before) });
     for (let elapsed = 1; elapsed <= end; elapsed++) {
       current.elapsed = elapsed; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed })));
       const began = host.world, last = elapsed === end, these = last ? also.shared ?? [] : before;
@@ -226,15 +229,14 @@ export class CampaignTick {
   // One pass over the rules in their order (again: the upkeep and the late), asking only those a write has woken (see
   // RuleWakes): what a rule writes may wake one after it, read again from the world it left. A sweep that wrote is
   // followed by one over the rules that settle (Rules settle), not yet fired, to the pass's fixed point (OR-7793).
-  private static pass(host: RuleHost, rules: readonly WorldRule[], again: boolean,
-    { happenings, began }: { happenings: Happening[]; began: World }) {
+  private static pass(host: RuleHost, rules: readonly WorldRule[], again: boolean, { happenings, ...at }: Passed) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     // Those not asleep read off the rules filed nowhere, the woken and the timed (RuleWakes' awake), in their order:
     // the rest are passed over unasked, as asking each would pass them (OR-4881: 206,712 rules asked asleep over the
     // golden walk's legs, for 5,026 awake).
     const awake = this.afresh ? undefined
       : RulePass.ahead(rules, again, { wakes, asleep, timed: this.timed.get(world.module) }, -1);
-    if (!awake) { this.each(host, this.passed(rules, again), { happenings, began }); return; }
+    if (!awake) { this.each(host, this.passed(rules, again), { happenings, ...at }); return; }
     let next = awake, last = -1, wrote = false, later = false;
     for (const fired = new Set<number>(); ;) {
       const k = next.findIndex(n => n > last), i = k < 0 ? undefined : next.splice(k, 1)[0];
@@ -248,7 +250,7 @@ export class CampaignTick {
       }
       const rule = rules[last = i]!;
       if (wakes.sleeps(asleep, rule) && !this.due(rule, world)) { this.oracle?.(rule, world, 'asleep'); continue; }
-      this.fire(host, rule, happenings, { began });
+      this.fire(host, rule, happenings, at);
       if (host.world === world) { continue; }
       const was = { wakes, n: asleep.n, fired: fired.add(i), wrote: wrote = true };
       world = host.world; wakes = RuleWakes.of(world.module); asleep = wakes.asleep(world);
@@ -258,7 +260,7 @@ export class CampaignTick {
           ?? RulePass.rest(rules, again, i);
     }
   }
-  private static each(host: RuleHost, passed: readonly WorldRule[], at: { happenings: Happening[]; began: World }) {
+  private static each(host: RuleHost, passed: readonly WorldRule[], { happenings, ...at }: Passed) {
     let world = host.world, wakes = RuleWakes.of(world.module), asleep = wakes.asleep(world);
     // Swept again while a sweep wrote, over the rules that settle, each writing once a pass (OR-7793).
     for (let wrote = true, sweep = 0, fired = new Set<WorldRule>(); wrote; sweep++) {
@@ -268,7 +270,7 @@ export class CampaignTick {
         if (!this.afresh && wakes.sleeps(asleep, rule) && !this.due(rule, world)) {
           this.oracle?.(rule, world, 'asleep'); continue;
         }
-        this.fire(host, rule, at.happenings, { began: at.began });
+        this.fire(host, rule, happenings, at);
         if (host.world === world) { continue; }
         fired.add(rule); wrote = true; world = host.world; asleep = (wakes = RuleWakes.of(world.module)).asleep(world);
       }
@@ -355,7 +357,7 @@ export class CampaignTick {
     return !world.agrees(reads, since.stamped(reads));
   }
   private static fire(host: RuleHost, rule: WorldRule, happenings: Happening[],
-    { began, since }: { began: World; since?: World }) {
+    { began, since, page }: { began: World; since?: World; page?: OneStory | undefined }) {
     // A rule said within an area waits for the company to be there: news of the city is told, and done, when the
     // company comes up from under the sea (What Tessary Owes' W1, the Road's F9). One only heard within it happens
     // regardless: the Sexton goes back up the tower whether or not anyone is under the water (the Grand Tour's 22).
@@ -370,6 +372,9 @@ export class CampaignTick {
       if (Object.keys(binding).length && !host.world.test(rule.when, binding)) { continue; }
       // Only what the learning makes hold answers it (see answer): what held before fires in a watch, as it did.
       if (since?.test(rule.when, binding)) { continue; }
+      // A second story on the page waits for the next (OneStory).
+      const telling = OneStory.telling(rule, binding, effects), { instance } = telling;
+      if (page?.waits(host, telling, happenings, (r, b) => this.heard(host, r, [host.world], b))) { continue; }
       // Whoever follows the company comes along when a rule carries it off (a chair to the downs: the Banns at
       // Hessel's friction 6, which kept its own rule for it).
       const prior = host.world, next = Journey.along(prior, prior.apply(this.yielding(host, rule, effects)),
@@ -378,12 +383,10 @@ export class CampaignTick {
       // from every fact (Mission 15's profile: most of a command's time in a country of several regions).
       host.commitPaid(next);
       if (!rule.say && !CampaignTick.witness) { continue; }
-      // Each binding has its own identity for the trace and for whoever hears the rule.
-      const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
       CampaignTick.witness?.(instance, next.changes(prior));
       const told = host.tickState?.current;
       if (!rule.say || !told || RuleTelling.holds(told, rule, instance, { prior, next })) { continue; }
-      if (this.heard(host, rule, [began, prior, next], binding)) {
+      if (this.heard(host, rule, [...page?.since(telling) ?? [], began, prior, next], binding)) {
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
         happenings.push(Happenings.heard(instance, RuleTelling.of(told, rule, instance), rule,
           { prior, next, effects, player: host.playerActor, binding, you: Membership.you(host) }));
