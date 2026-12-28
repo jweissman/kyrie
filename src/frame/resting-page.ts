@@ -74,11 +74,19 @@ export class RestingPage {
       return o && RestingPage.chosen(this.frame, this.all, o);
     });
   }
-  // What gives its place among the four to nothing: the aim's gold or its way at a risk, a danger, what will not wait,
-  // and whoever has something new to say.
+  // What gives its place among the four to nothing: the aim's gold or its way at a risk, what it waits on done here,
+  // a danger, what will not wait, and whoever has something new to say.
   stays(c: Choice): boolean {
     return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
-      || this.risked(c);
+      || c === this.advance || this.risked(c);
+  }
+  // The first that does here what the aim waits on. The box the map had marked, dug up a moment before, had given its
+  // place to the way to the town, and lay under "Time" (impatient-presser-v3-9, P12 and P94; OR-12677).
+  private get advance(): Choice | undefined {
+    return this.once('advance', () => {
+      const n = (this.frame.leaf.glance?.offer?.primary ?? []).findIndex(o => o.whys?.includes('advance'));
+      return n < 0 ? undefined : this.led[n]?.[0];
+    });
   }
   // The first the engine leads to for something new to say to the company (Anew, OR-12411), owed a place among the four
   // until they are spoken to: led fourth, they had been put off the page by the way out of the room. None while a perk

@@ -23,6 +23,7 @@ import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { SiteOutsides } from './site-outsides';
 import { WayPast } from './way-past';
+import type { Recourse } from '../process';
 
 // What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
 export class AimNeeds {
@@ -69,7 +70,7 @@ export class AimNeeds {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   static help(c: AimCase): Answer | undefined {
     const help = c.stand.help;
-    if (!help) { return undefined; }
+    if (!help || this.ready(c, help)) { return undefined; }
     const said = Outmatched.need(c.campaign, help), step = this.helper(c);
     if (step) { return AimAnswer.first(step, AimAnswer.plain(c.acts, step.choice), said); }
     // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its
@@ -82,6 +83,13 @@ export class AimNeeds {
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
     const way = AimMeanwhile.to(c, help.hand);
     return way ? { ...told, ...AimMeanwhile.sent(c, told, way, said) } : told;
+  }
+  // What the aim waits on can be done here and now, at no danger, and no band is what stands in the way: it is done
+  // first, for it needs nobody. The box a map had marked lay dug up, and the page asked for a companion to a fight that
+  // was not there (impatient-presser-v3-9, P12; OR-12677).
+  private static ready(c: AimCase, help: Recourse): boolean {
+    return help.by !== 'band' && help.by !== 'keeper' && c.able.some(x => !x.exit && x.whys.includes('advance')
+      && !x.marks.some(m => AimAnswer.grave.includes(m.kind)));
   }
   private static helper(c: AimCase): Promoted | undefined {
     const led = c.acts.find(a => a.why === 'help' || c.cands.some(x => x.choice === a.choice && x.whys.includes('help')));
