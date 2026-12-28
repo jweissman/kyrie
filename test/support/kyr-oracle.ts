@@ -126,9 +126,9 @@ export class KyrOracle {
   // A step the host took that is not the fragment's act: where it moved one of the fragment's companies (a way, or
   // several on one itinerary), the reference walks it there by the kernel's go, the fewest ways first; where none
   // takes it there, the two differ. A step that moves nobody (the host's wait) is the host's alone.
-  // One that no way takes there is asked again once the others are walked: the fragment's own rule may have put it there
-  // as they came in (Rook, brought up to the yard by the company's coming to the vault, and written before it in the
-  // file: OR-12936).
+  // One that no way takes there is asked again once the others are walked: the fragment's own rule may have put it
+  // there as they came in (Rook, brought up to the yard by the company's coming to the vault, and written before it in
+  // the file: OR-12936).
   private walk(world: World, label: string) {
     this.hosted = true;
     const groups = this.module.entities.filter(e => e.type === 'group').map(e => e.id);
