@@ -3,6 +3,9 @@ import { Tiny } from '../support/tiny';
 import { SpeechCensus } from '../../src/cli/speech-census';
 import { Attending } from '../../src/presentation/attending';
 import { SceneModel } from '../../src/presentation/scene';
+import type { Frame } from '../../src/creation/protocol';
+import { SceneTold } from '../../src/frame/scene-told';
+import { EngineAside } from '../../web/engine/engine-aside';
 
 // What is said to someone is said in their talk (OR-9500; the owner, 21 December: "I'd rather expand conversation to
 // handle multiple speakers than have conversation that isn't semantically conversation in the engine!"). The rules'
@@ -20,7 +23,7 @@ const inn = `
   Action ask_rue(actor: group, site: place) "Ask Nell for rue for the road" with nell { On success { Assert rue(actor). } }
   Topic weather with nell "Ask Nell about the weather" when true { Says "'Rain by dark,' says Nell.". }
   Goal false.`;
-const start = () => Tiny.start(inn, { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], horizon: ['services'] });
+const start = (more = '') => Tiny.start(inn.replace('  Goal false.', `${more}  Goal false.`), { party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }], horizon: ['services'] });
 
 describe('what is said to someone', () => {
   it('is counted where an act says it outside their talk, and the rules\' own outside it each say why', async () => {
@@ -46,5 +49,23 @@ describe('what is said to someone', () => {
     expect(t.campaign.events.at(-1)?.speaker).toBe('t__cyril');
     expect(t.world.test({ kind: 'call', name: 'travelsWith', args: ['t__cyril', 'party'] })).toBe(true);
     expect(t.session.focus).toMatchObject({ kind: 'talk', with: 't__cyril' });
+  }, 30000);
+  // "You ask Averne Notley to join the company. 'I paid a woman at a fair to tell my fortune,' says Hamo … 'For that,
+  // I'll go as far as you like,' says Averne Notley." And the page after the talk told all of it again (OR-12916).
+  it('has their answer before what anyone else then says, and is not told again on the page it is left for', async () => {
+    const t = await start(`Rule hail when travelsWith(cyril, party) once says "'Hail coming,' says Nell." { Assert rue(party). }`);
+    const aside = new EngineAside(() => ({ session: t.session, screen: t.screen, acting: false }), () => undefined,
+      () => Promise.resolve());
+    const joins = t.campaign.offered().find(o => o.schema === 'recruit')!;
+    await t.perform('talk_to(party,t__cyril,t__taproom)');
+    await t.perform(joins.id);
+    const asked = aside.asked(t.session, { screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const said = asked.question!.talk!.lines.map(l => l.text);
+    const at = (words: string) => said.findIndex(x => x.includes(words));
+    expect(at('says Cyril')).toBeGreaterThan(0);
+    expect(at('Hail coming')).toBeGreaterThan(at('says Cyril'));
+    const left = await aside.again(t.session, 'focus:place', () => undefined);
+    expect(SceneTold.drawn(left!.question!.told!).map(l => l.text)).toEqual(['‘Hail coming,’ says Nell.',
+      'Cyril joins you.']);
   }, 30000);
 });

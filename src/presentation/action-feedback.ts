@@ -474,7 +474,7 @@ export class ActionFeedbackView {
       ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...FightFates.downed(event.combat, before, after),
-        ...this.bout(event) } : {}, ...FightFates.told(event.combat, after),
+        ...this.bout(event) } : {}, ...FightFates.told(event.combat, before, after),
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).

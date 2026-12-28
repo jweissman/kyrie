@@ -28,6 +28,10 @@ describe('the roll of who is here', () => {
   it('says one more alone, and one alone as before', async () => {
     const four = await start(green(['Ann:miller', 'Bet:weaver', 'Cob:smith', 'Dan:carter']));
     expect(four.leaf.roll).toEndWith('So is Dan.');
+    // One called by what they are is never read as what somebody else is (OR-12918).
+    const six = await start(green(['Ann:miller', 'Bet:weaver', 'Cob:smith', 'Hesper Lowe:boat-wright\'s apprentice',
+      'the surveyor\'s son:surveyor\'s son with a chain', 'Ffion Wyn:carter']));
+    expect(six.leaf.roll).toEndWith('So are Hesper Lowe and Ffion Wyn. The surveyor\'s son is here too.');
     const one = await start(green(['Ann:miller']));
     expect(one.leaf.roll).toBe('Ann, the miller, is here.');
   });

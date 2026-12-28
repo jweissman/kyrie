@@ -197,6 +197,15 @@ describe('a row\'s second look (OR-2270)', () => {
 });
 
 describe('the engine\'s question', () => {
+  // "Make much of", with nobody named, and "Up to the old quarry pit — look at the padlock on the adit gate — Listen at
+  // it" were drawn past the four, whose words are whole (OR-12911).
+  it('gives a row past the four the words it stands alone in', async () => {
+    const t = await start(), frame = framed(t), place = MenuTree.question(frame, { kind: 'place' }).place!;
+    const row = { ...place.rows.at(-1)!, id: 'dog', label: 'Make much of', alone: 'Make much of the grey dog' };
+    const { depths } = RowDepths.placed(frame, { ...place, rows: [...place.rows, row] },
+      QuestionMenu.drawn(frame, 'here', []));
+    expect(depths!.dog!.title).toBe('Make much of the grey dog');
+  });
   it('gives every row of the place its depths, the four\'s titles the words the page draws them in', async () => {
     const t = await start(), frame = framed(t);
     const place = MenuTree.question(frame, { kind: 'place' }).place!;

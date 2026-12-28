@@ -36,7 +36,7 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *{asker} unrolls a blanket. In it is an egg the size of a loaf, warm, with a green stripe. 'I took it out of a nest,' {they asker} says. 'The mother has walked behind us ever since. She will be here in four hours. I would like to keep it.'*
 ---
 SCENE THE ANSWER with asker
-* Have {asker} set the egg down for her [when nobody has answered; 10 minutes]
+* Have {asker} set the egg down for its mother [when nobody has answered; 10 minutes]
     *You stand well off. A long animal barred with rust comes in low. It turns the egg over with its chin, and carries it out in its mouth. On each foot is a claw like a reaping-hook.*
     (the egg is put down)
 * Let {asker} keep the egg [when nobody has answered]

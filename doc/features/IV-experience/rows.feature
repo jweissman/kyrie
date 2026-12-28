@@ -1702,3 +1702,38 @@ Feature: Rows, lenses and the frame
     Wanted: Buying ignores what the company already carries | UNT-105
     Status: open · progress (19 Nov, audit): a purchase of something worn says it beside what its buyer wears (src/ui/purchase-compare.ts on buy_item's row). Open: buy_item takes no account of what the company carries; nothing compares a carried-not-worn thing or a consumable (a second coil of rope); no spec holds the comparison (none names PurchaseCompare)
     When: M21, playability
+
+  @OR-12911 @P2 @defect
+  Scenario: A row past the four is titled by the words it stands alone in
+    Wanted: "Make much of", with nobody named, and "Up to the old quarry pit — look at the padlock on the adit gate — Listen
+      at it": a row's words in its fold were drawn where it stood with no fold about it | iscoed's warrior, page 56, and
+      thorn's mage, pages 42 and 51; eight led lives read page by page, 565 pages, reader-1228, 27 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: gives a row past the four the words it stands alone in
+    Status: closed (27 Dec, reader-1228): RowDepths titles every row past the four by the words it has alone, as the four
+      are; 3 on 565 pages, and none on the same lives read again
+    When: M22-beta, Game
+
+  @OR-12912 @P2 @defect
+  Scenario: The rows that answer a companion say whom and what they are about
+    Wanted: "Have Sarra Godsell set the egg down for her", "Walk faster", "Draw it yourself", "Help him up": on the page a
+      companion's asking is answered from, hours of road may lie between the asking and the row | eight led lives read page
+      by page, 565 pages, reader-1228, 27 December
+    Spec: test/small/rows-say-whom.test.ts
+    In: what a companion asks
+    Test: is answered by rows that each name somebody or something, and never only him, her or them
+    Status: closed (27 Dec, reader-1228): five of the country's favours reworded (the left wedding, the warm egg, the white
+      horse, the bad tooth, the tin bird); 8 on 565 pages, and none on the same lives read again
+    When: M22-beta, World
+
+  @OR-12917 @P3 @defect
+  Scenario: A journey held is not gone on with beside the way that already leads to its end
+    Wanted: "To the old corn-store", in gold, over "Go on to the old corn-store": one step to one door, on two rows | iscoed's
+      warrior; eight led lives read page by page, 565 pages, reader-1228, 27 December
+    Spec: test/small/one-way-one-row.test.ts
+    In: a journey held
+    Test: is gone on with first, but where its end is a step off and led to already
+    Status: closed (27 Dec, reader-1228): the row that goes on with a journey is left out where an act by the way to its end
+      leads the page (Glance.held); 2 on 565 pages, and none on the same lives read again
+    When: M22-beta, Game

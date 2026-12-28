@@ -79,8 +79,8 @@ const bank = (more = '') => `Place holm "Holm" is settlement. Place green "the g
   Company party "You" of 1 at green.
   Objective see when at(party, green) toward bank "Look at the sea-bank.". Goal false.`;
 describe('an aim whose place is known, and nothing here leads there', () => {
-  const walked = async (more?: string, last: string[] = []) => {
-    const t = await Tiny.start(bank(more), { horizon: ['services', 'probing'] });
+  const walked = async (more?: string, last: string[] = [], place = 'the sea-bank') => {
+    const t = await Tiny.start(bank(more).replace('the sea-bank', place), { horizon: ['services', 'probing'] });
     const steps = ['go(t__out,t__lane)', 'go(t__down,t__bank)', 'go(t__down,t__lane)', ...last, 'go(t__out,t__green)'];
     for (const step of steps) { await t.perform(step); }
     return t;
@@ -88,6 +88,8 @@ describe('an aim whose place is known, and nothing here leads there', () => {
   const said = (t: Tiny) => AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__bank'] }, false);
   it('says how far it is and by where, its place by its whole name', async () => {
     expect(said(await walked())).toBe('The sea-bank at Holm is 50 minutes from here, by the drove lane.');
+    // "The rat-runs is a few minutes from here" (OR-12918).
+    expect(said(await walked(undefined, [], 'the sea-walls'))).toBe('The sea-walls at Holm are 50 minutes from here, by the drove lane.');
   });
   // At the ore pass, two rooms from the miner it had found, the page knew "no way there from here" (OR-11798).
   it('says so of someone too, by where the company knows them to be', async () => {

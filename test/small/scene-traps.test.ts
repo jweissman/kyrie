@@ -165,4 +165,19 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
     expect(page).toContain('A boy runs off toward the reeve');
     expect(t.journey.holds('knows', 'party', 't__poisoned')).toBe(true);
   });
+  // Nor after the talk a life began with, that asked it from the same page (OR-12915); what came to be seen in the talk
+  // is told once it is over.
+  it('tells no line of a life\'s first page again once the talk it began with is left', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room. Company party "You" of 1 at yard.
+      Entity poisoned: fact "The well in the yard is poisoned.". Entity warned: fact "The reeve has been warned.".
+      Relation rang(group). Person moll "Moll" at yard { Role "a brewer". Ancestry human. Peaceable. Pronouns she. }
+      Observe notice at yard as sign when true "A notice is nailed to the well-post: the water is bad." teaches poisoned.
+      Observe bell at yard as sign when rang(party) "A boy runs off toward the reeve's house." teaches warned.
+      Topic ring with moll "Ask Moll to ring the bell" when true once { Says "'There,' says Moll.". On discuss { Assert rang(actor). } }`,
+    { pages: true, horizon: ['canon'] });
+    await t.play('Talk to Moll', 'Ask Moll to ring the bell', 'Take your leave');
+    const page = t.journey.latest;
+    expect(page).toContain('A boy runs off toward the reeve');
+    expect(page).not.toContain('A notice is nailed');
+  });
 });

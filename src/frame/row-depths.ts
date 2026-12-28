@@ -13,7 +13,9 @@ import { RowStakes } from './row-stakes';
 // The three depths of every row a question asks (OR-2223, RowDepth), by the row's id: worked out here once a question
 // for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
 // and both saying its title and its why on asking. The four's titles are the engine's words for them (FourWords), each
-// also by the act the glance leads with (its choice), as the page draws them; every other row's is its own label.
+// also by the act the glance leads with (its choice), as the page draws them; every other row's is its own label, in
+// the words it stands alone in where it has them (Choice.alone), for no row of the place stands under what it is done
+// to: "Make much of", and "Up to the pit — look at the padlock on the gate — Listen at it", had been drawn (OR-12911).
 // A row of the place or a talk is taken at a press (OR-185), so each that has more says it is reached beside it
 // (Depth.more: 'beside'), but for one its act says is held (Press hold.: the oubliette's matches), read at a press.
 export class RowDepths {
@@ -25,7 +27,8 @@ export class RowDepths {
     const party = frame.screen.party, by = Acting.of(party), rows = Hand.rows(place.rows, party);
     rows.forEach((r, i) => {
       const led = i < place.promoted ? primary[i]?.choice : undefined, title = led && titles.get(led);
-      const depth = RowDepth.of(title ? Hand.led(r, title, by) : r.label, place.marks[r.id], r.press, stakes.of(r));
+      const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
+      const depth = RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r));
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });

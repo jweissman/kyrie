@@ -29,10 +29,10 @@ SCENE THE ASKING at home
 [as sound] [when it is new] *'I paid a woman at a fair to tell my fortune,' says {asker}. 'A white horse will be the end of me. She said what day. It is today. Walk in front of me for five hours.'*
 ---
 SCENE THE ANSWER with asker
-* Walk in front of {asker} [when nobody has answered]
+* Walk in front of {asker}, to meet the white horse [when nobody has answered]
     *You walk in front. {asker} keeps a hand on your pack, and looks round you at every corner.*
     (you walk in front) ({asker} is obliged to you)
-* Tell {asker} it was a waste of a penny [when nobody has answered]
+* Tell {asker} the fortune was a waste of a penny [when nobody has answered]
     *'Yes,' says {asker}, and walks behind you anyway.*
     (it is nonsense) ({asker} is refused)
 ---

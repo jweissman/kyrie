@@ -18,7 +18,7 @@ Module arcology "The Numbered House" {
 
   // The shape of the place, from the road in and down: the shelf, the tiers, the Great Void, the halls, the deeps and
   // the kept floor.
-  Place works "The Numbered House" is site within land.
+  Place works "the Numbered House" is site within land.
   Place outerlevel "the shelf below the doors" is level within works.
   Place tiers "the tiers" is level within works.
   Place well "the Great Void" is level within works.
