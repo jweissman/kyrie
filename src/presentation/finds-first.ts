@@ -1,0 +1,34 @@
+import type { GlancePage } from './glance-page';
+import type { Promoted, Why } from './glance-types';
+import { LedUnchosen } from './led-unchosen';
+import { Promotion, type Candidate } from './promotion';
+
+type Stood = Pick<GlancePage, 'campaign' | 'here' | 's'>;
+
+// What lies here for the taking is had before the company goes on from here (OR-13070): where the page would lead first
+// by a way out of the place, a find or loose coin that is nobody's, had by one act at no risk, stands before it, and
+// the way next to it. With a gold way on on nearly every page nothing else was led to: s0's warrior went through a
+// king's treasury, past his torc, a golden idol, a ring of protection and a mantle of charisma, each the second row,
+// and came up as poor and as badly armed as she went down.
+// Never while something presses: a danger here or its warning, the dark, an answer owed, somebody of the company down.
+// One left lying is the player's choice: led once and gone on from, it stands second from then on.
+export class FindsFirst {
+  private static readonly presses: ReadonlySet<Why> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned',
+    'retreat']);
+  static led(acts: Promoted[], cands: readonly Candidate[], { campaign, here, s }: Stood): Promoted[] {
+    const [first] = acts;
+    if (!first || !this.leaves(first) || s.down || s.dark || acts.some(a => this.presses.has(a.why))) { return acts; }
+    const lying = cands.filter(c => this.lies(c) && !LedUnchosen.left(campaign, here, c)
+      && !LedUnchosen.stood(campaign, here, c));
+    const find = lying.find(c => acts.some(a => a.choice === c.choice)) ?? lying[0];
+    if (!find) { return acts; }
+    const led = acts.find(a => a.choice === find.choice) ?? Promotion.ledFor(find, 'spoils', [...find.whys]);
+    return [led, ...acts.filter(a => a !== led)].slice(0, Promotion.all);
+  }
+  private static leaves(a: Promoted): boolean { return !!(a.exit ?? a.command?.startsWith('travel:')); }
+  // Had by one act at no risk: never a buyer's offer, nor the way to one, nor what would rouse whoever is here.
+  static lies(c: Candidate): boolean {
+    return !c.barred && !c.held && !c.spent && !c.passed && !c.sale && !['way', 'travel'].includes(c.kind)
+      && !c.marks.length && c.whys.includes('spoils');
+  }
+}

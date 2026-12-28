@@ -6,6 +6,7 @@ import { AimRelit } from './aim-relit';
 import { CompanySenses } from './company-senses';
 import { DoableJourneys } from './doable-journeys';
 import { EmptyBelow } from './empty-below';
+import { FindsFirst } from './finds-first';
 import type { GlancePage, GlancePass } from './glance-page';
 import { GlanceSituation } from './glance-situation';
 import type { Promoted } from './glance-types';
@@ -40,6 +41,8 @@ export class GlanceLeads {
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
+    // Before it goes on from a place, what lies there for the taking.
+    'finds',
     // How they are said, and which of them on this page, in this order.
     'worded', 'mapped', 'spared', 'readied');
   static of(page: GlancePage): Leads {
@@ -106,6 +109,9 @@ export class GlanceLeads {
   }
   static laden(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: Laden.led(leads.acts, page.rows.led, page.reading.needs.sale, page) };
+  }
+  static finds(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
