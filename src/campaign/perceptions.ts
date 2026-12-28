@@ -60,7 +60,9 @@ export class Perceptions {
   // read, an ending on that: see CampaignTick.answer); all that is seen, learned and answered in the same moment, a few
   // times over at most. Each thing perceived is told once; what is learned, and what the rules then do, is committed
   // to the host, and noted among the command's changes; answered says whether the rules did anything.
-  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[]; first?: boolean }):
+  // parting: what somebody it was talking with said as it walked off from them (TalkOver), told after the rest.
+  static settle(host: TickHost, seen: { before: World; after: World; happenings: Happening[]; first?: boolean;
+    parting?: NonNullable<CampaignEvent['perceptions']> }):
     { perceptions: CampaignEvent['perceptions']; noted: WorldDelta; answered: boolean } {
     // Its module read as it stands (host.module): the rules' answer may bring something into the world.
     const player = host.playerActor;
@@ -72,6 +74,7 @@ export class Perceptions {
       this.after(host.module, { before: seen.before, after: seen.before, player, happenings: [] })) : undefined;
     if (opened?.changes.length) { host.commitWorld(host.world.apply(opened.changes)); }
     let world = host.world, perceived = this.after(host.module, { ...seen, player }), answered = false;
+    if (seen.parting?.length) { perceived = [...perceived ?? [], ...seen.parting]; }
     const all = [...opened?.told ?? [], ...perceived ?? []], noted: Changed[] = [...opened?.noted ?? []];
     let came: readonly Entity[] = [];
     for (let pass = 0; perceived && pass < 3; pass++) {

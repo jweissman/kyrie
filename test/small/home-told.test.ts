@@ -123,11 +123,4 @@ describe('home from a journey', () => {
     expect(found.length).toBeGreaterThan(15);
     expect(found.filter(g => !g.peril && !apart[g.id]).map(g => g.id)).toEqual([]);
   });
-  it('is asked for at parting only by one who can be told', async () => {
-    const t = await Home.start();
-    await t.play('Talk to Hadrian', 'Ask Hadrian what is wanted');
-    const priest = await Home.leaving(t, 'hadrian');
-    await t.play('Talk to Wat', 'Ask Wat what is wanted');
-    expect([priest, await Home.leaving(t, 'wat')].map(l => /how it goes|Tell me after/.test(l))).toEqual([true, false]);
-  });
 });

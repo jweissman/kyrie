@@ -2,6 +2,7 @@ import type { Runner, Said } from '../../src/cli/runner';
 import { RunnerFight } from '../../src/cli/runner-fight';
 import { RunnerFind } from './runner-find';
 import { KnownWays } from '../../src/presentation/known-ways';
+import { LeaveWalked } from '../../src/session/leave-walked';
 
 // A kept play's line asked as it was meant, by what it does and to whom, not by where its row stood (MT-15: the
 // owner, 19 November). A line is its act's id, as the play sent it; where the world has more in it than when it was
@@ -16,6 +17,8 @@ import { KnownWays } from '../../src/presentation/known-ways';
 //   tactics ("Press on to the end"), as a player who pressed on would, before the line after it.
 // - a wait until dark, where the walk comes to it by night already (the hour that somebody who goes along takes of it:
 //   OR-11135), is a wait of an hour: a watch goes by, as it did.
+// - a leave taken of somebody whose talk was over with the last thing said in it, or with what was done since
+//   (OR-13285), is passed over: the page is as it stands.
 // Nothing else is changed: a line refused for any other reason is refused, as the play's own log kept it.
 export class AsMeant {
   static async ask(r: Runner, line: string): Promise<Said | { error: string }> {
@@ -30,6 +33,10 @@ export class AsMeant {
       }
     }
     if (typeof act !== 'string') { return said; }
+    const left = /^take_leave\(([^,)]+)/.exec(act)?.[1];
+    if (left && (AsMeant.left.get(r) ?? AsMeant.kept(r)).over(r.session.campaign, who => who === left)) {
+      return r.ask('{"look":true}');
+    }
     for (const way of AsMeant.ways(r, act)) {
       const step = way.length > 1 ? await r.ask(JSON.stringify({ act: way[0] })) : undefined;
       if (step && 'error' in step) { continue; }
@@ -39,6 +46,8 @@ export class AsMeant {
     }
     return said;
   }
+  private static readonly left = new WeakMap<Runner, LeaveWalked>();
+  private static kept(r: Runner): LeaveWalked { const l = new LeaveWalked(); this.left.set(r, l); return l; }
   // Every line, as meant.
   static async play(r: Runner, lines: readonly string[]): Promise<(Said | { error: string })[]> {
     const out: (Said | { error: string })[] = [];

@@ -1,7 +1,6 @@
 import { type Objective, type Operator, type Predicate, type World, ModuleWriter } from 'kyr-lang';
 import { BeyondEdge } from './beyond-edge';
 import { ContestedOpening } from './contested-opening';
-import { Errands } from './errands';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
 import { LeadAims } from './lead-aims';
@@ -58,20 +57,6 @@ export class Processes {
       }
       return by;
     });
-  }
-  // Whether something that someone gave the company is still to do: an aim held that their own words opened (Errands).
-  // Leif, his job told and paid, had called "Come back and tell me how it goes!" after it (OR-8011).
-  static given(campaign: ProcessSource, giver: string): boolean {
-    const own = Errands.of(campaign.module).get(giver);
-    return !!own && this.held(campaign).some(p => own.has(p.id));
-  }
-  // Whether they may be told of it after: whoever keeps a house in a town (bonds.kyr's mayBeTold), or one whom an aim
-  // their own words open leads back to. A drover with no word to be brought back had called "Tell me after."
-  // (OR-12378).
-  static hears(campaign: ProcessSource, giver: string): boolean {
-    const { module, world } = campaign, own = Errands.of(module).get(giver);
-    return (module.queries.some(q => q.name === 'mayBeTold') && world.test(ModuleWriter.call('mayBeTold', giver)))
-      || !!own && !!module.objectives?.some(o => own.has(o.id) && !!o.toward?.includes(giver));
   }
   // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.
   static past(campaign: ProcessSource): readonly Objective[] {

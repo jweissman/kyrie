@@ -488,7 +488,9 @@ politely forever.
 ## 6. Talk
 
 Conversation as it stands: a person has topics; the company opens a talk with them; the page draws that person's
-topics alone and their leave-taking. Long answers are said three things a turn, the rest asked for
+topics alone, and beside them the way on from the talk. A talk is over with the last thing there is to say, or with
+anything done that is not theirs (`src/campaign/talk-over.ts`), so a rule that waits for `not addressed(them, party)` goes
+off then; a line of theirs for it is a `Farewell`. Long answers are said three things a turn, the rest asked for
 (`doc/features/I-play/talk-focus.feature`). It is moving toward one scrolling page and then an engine-owned dialectic
 (OR-149, OR-165); write topics and acts, not page layout.
 
