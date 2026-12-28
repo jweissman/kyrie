@@ -9,6 +9,7 @@ import { MonoBrowser } from './support/mono-browser';
 import type { MonoDriver } from './support/mono-driver';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // The interior walk in the browser (the owner, 14 November: CN-08, the half of the acceptance the page shows; the
 // headless half is test/interior-walk). In a1's undertown at Fenkeep, under the corn-store: the salter talked to in
@@ -93,7 +94,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the interior walk, in the browser',
     const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height }, { site, query: '?world=a1&origin=kin&earned' });
     const w = new Interior(page, d, `${width}x${height}`), steps: string[] = [];
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // Someone talked to: the salter on the green, of the rats in the corn-store.
     await w.to('region__s2_green');

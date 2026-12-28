@@ -83,6 +83,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('Set out now in the page', () => {
     await page.evaluate(() => document.querySelector<HTMLElement>('[data-action="begin"]')!.click());
     await page.evaluate(() => document.querySelector<HTMLElement>('[data-action="build"]')!.click());
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
+    // The first page is its question and its three cards; the ways out are under its one small arrow (OR-13304).
+    expect(await page.locator('[data-action="start"]').count()).toBe(0);
+    await page.click('[data-action="step-fold"]');
     expect(await page.textContent('[data-action="start"]')).toBe('Set out now');
     expect(errors).toEqual([]);
     await page.close();

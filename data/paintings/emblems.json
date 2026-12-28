@@ -269,6 +269,19 @@
         "craft": "⚒"
       }
     },
+    "presenting": {
+      "about": "How one presents, on the three cards that ask it (OR-13304): the signs of three of the wandering stars, Venus, Mars and, for neither, Mercury.",
+      "paths": {
+        "as_she": "M24 6a11 11 0 1 1 0 22a11 11 0 1 1 0-22M24 28V43M17 36H31",
+        "as_he": "M19 18a11 11 0 1 1 0 22a11 11 0 1 1 0-22M26.8 21.2L40 8M30 8H40V18",
+        "as_they": "M24 13a9 9 0 1 1 0 18a9 9 0 1 1 0-18M15 5a9 9 0 0 0 18 0M24 31V44M18 38H30"
+      },
+      "text": {
+        "as_she": "♀",
+        "as_he": "♂",
+        "as_they": "☿"
+      }
+    },
     "figures": {
       "about": "Those met who have no likeness and no people of their own drawn: an animal by a paw, anyone else by a hooded head and shoulders.",
       "paths": {

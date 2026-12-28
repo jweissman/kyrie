@@ -2,6 +2,7 @@
 import { MonoBrowser } from '../test/support/mono-browser';
 import type { MonoDriver } from '../test/support/mono-driver';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { SetOut } from '../test/support/set-out';
 
 // A lake in a generated country and somebody living by it (OR-10375): out from the first town across country to the
 // lake's shore, the fishing-hut on it, and its fisher asked (the hut's mark on the map is
@@ -23,7 +24,7 @@ export class SheetLake {
     const cam = SheetWalks.camera(run, page, 'lake', d);
     await cam.step('start', 'The first town', async () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     await cam.step('country', 'The country beside the lake', async () => {

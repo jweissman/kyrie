@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => { site = await mkdtemp(join(tmpdir(), 'kyrie-k-')); await SiteBuild.site(site, {}); browser = await MonoBrowser.launch(); }, 300000);
@@ -17,7 +18,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a game kept in the browser', () => 
   it('is kept as it goes, the world apart, and taken up again after a reload', async () => {
     const { page, driver } = await MonoBrowser.page(browser, { width: 1280, height: 800 }, { site, pointer: false, query: '?world=a1&origin=kin&stock=none' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // A step anywhere in the town (no stock opening asked, so the life begins in it, OR-8672): the place it leads to is
     // the one kept.

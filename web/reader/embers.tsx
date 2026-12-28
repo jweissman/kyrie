@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Backdrop as Kind } from '../../src/creation/opening-pages';
+import { SkyCanvas } from './creation/sky-canvas';
 import { EmberLoop } from './ember-loop';
 
 // Sparks going up through the dark, as off a fire out of sight below the page (IG-14, the owner: the title was much
@@ -17,13 +18,13 @@ export class Embers {
 }
 
 // What stands behind an engine page, as its hints say (PageHints.backdrop), drawn by the frame and never chosen by the
-// page: the embers going up in the dark (the title's); the black curtain with the embers before it (creation's, the
-// owner, 27 November: "I'd prefer black curtain and embers"; no painting, and nothing panned or zoomed); the dark
-// alone; or nothing of the frame's (a country's painting is the shell's, behind the frame).
+// page: the embers going up in the dark (the title's); the night sky (every page of creation: the owner, 28 December;
+// OR-13303), one from its first step to setting out, never drawn again as the step changes; the dark alone; or nothing
+// of the frame's (a country's painting is the shell's, behind the frame).
 export class Backdrop {
   static View({ kind }: { kind?: Kind }) {
     if (kind === 'embers') { return <Embers.View />; }
-    if (kind === 'curtain') { return <div className="curtain" data-backdrop="curtain" aria-hidden="true"><Embers.View /></div>; }
+    if (kind === 'sky') { return <div className="night" data-backdrop="sky" aria-hidden="true"><SkyCanvas.Behind /></div>; }
     return null;
   }
 }

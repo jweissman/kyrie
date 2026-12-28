@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // One action grammar (the owner, 15 November: a stray "Follow this" sent the player to the roadmap, and nothing at the
 // end of it said what to do): an aim held and not followed is offered as an act among the four, never as a button of
@@ -14,7 +15,7 @@ import { Rail } from './support/rail';
 class Journey {
   static async open(page: Page) {
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     // The opening's own first page, not the loading page that shows it while the world is made (OR-23: the same words,
     // a prologue-page too, data-mode loading); Esc there is before there is an opening to leave.
     await page.waitForSelector('.prologue-page:not(.loading)', { timeout: 120000 });

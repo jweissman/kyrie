@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // The pointer is the reticle (IG-15, the owner: "target reticule" meant the mouse cursor), and the buttons answer the
 // hand (IG-16). At a laptop's 1280 by 800 with a mouse: wherever the hand is, the cursor is a ring (twice the size
@@ -74,7 +75,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pointer is the reticle', () => 
     const option = '.composed-rows [data-option]:not(:disabled)';
     const rowsOf = await Hand.press(page, `${option} >> nth=0`, option);
     expect([rowsOf.over, rowsOf.down]).toEqual([['act', rowsOf.before], ['press', rowsOf.before]]);
-    await d.click('[data-action="start"]');
+    await SetOut.now(page); await d.settle();
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 }); await d.settle(); await page.waitForTimeout(900);
     // The scene: a row of the four, over and pressed, every row where it was; lit in one neutral tone whatever its
     // mark's, the colour its indicator's alone (the lead's ruling of 24 November: rows never tint in their tone).

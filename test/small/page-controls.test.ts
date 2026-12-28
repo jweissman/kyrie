@@ -54,7 +54,8 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/company-page.tsx': [['back-to-campaigns', 'before play'], ['preset', 'before play'],
     ['alone', 'before play'], ['start', 'before play'], ['campaigns', 'before play']],
   'web/reader/companion-card.tsx': [['change-companion', 'before play']],
-  'web/reader/creation/composed-creation.tsx': [['creation-mark', 'before play']],
+  // Its ways out, and the one small arrow that folds the rest of a step's page (CreationStep.fold, OR-13304).
+  'web/reader/creation/edge-mark.tsx': [['creation-mark', 'before play']],
   // An ancestry's card, which turns over to its page (OR-1801), and taken by a hold where the engine holds the choice
   // (OR-1975); and the page's two leaves, the pages either side, turned to while it is open (OR-1974): the book's own.
   'web/reader/creation/creation-cards.tsx': [['card', 'before play'], ['book-page', 'book']],

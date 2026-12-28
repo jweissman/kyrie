@@ -7,6 +7,7 @@ import { SkyCanvas } from './sky-canvas';
 import { SkyTexture } from './sky-texture';
 import { SkyTurn } from './sky-turn';
 import { SkyDrift } from './sky-drift';
+import { SkyStand } from './sky-stand';
 import { SkyLens } from './sky-lens';
 
 type Sign = Catalog['signs'][number];
@@ -85,6 +86,9 @@ export class Observatory {
     const asks = { near: asked, turn: hand.turn, turned: turned.current };
     const [shown, dipping] = SkyDrift.useShown(asks, `${asked}:${Math.round(hand.turn * 10)}:${Math.round(turned.current)}`,
       still && !hand.dragging);
+    // On a wide page the sky is the page's own, turned with the ring; a phone's window has one of its own, on its ground.
+    const stood = { pan: shown.turned * Observatory.pan, follow: shown.turn * Observatory.pan };
+    SkyStand.use(inset || still ? undefined : stood);
     const near = shown.near, drawn = near >= 0 ? signs[near] : undefined;
     const aim = drawn && svg.current ? SkyLens.aim(svg.current, Observatory.centred(drawn, place(drawn, near) + shown.turn),
       Observatory.field, 2 * Observatory.r * .66) : undefined;
@@ -96,7 +100,7 @@ export class Observatory {
         {...attention ? { 'data-attention': attention } : {}}
         {...aim ? { 'data-anchor': `${Math.round(aim.anchor.x)} ${Math.round(aim.anchor.y)} ${Math.round(aim.anchor.size)}` } : {}}
         onClick={near >= 0 && onOut ? Observatory.open.bind(null, onOut) : undefined} {...hand.handlers}>
-        <SkyCanvas.View pan={shown.turned * Observatory.pan} follow={shown.turn * Observatory.pan} still={still} />
+        {inset && <SkyCanvas.View {...stood} still={still} />}
         <svg ref={svg} viewBox={view.box} preserveAspectRatio={view.align} focusable="false">
           <g className="obs-lens" ref={lensed}>
           <g className="obs-turned" style={{ '--turn': `${shown.turned}deg` } as CSSProperties}>

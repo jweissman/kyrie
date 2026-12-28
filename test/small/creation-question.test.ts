@@ -4,8 +4,8 @@ import { CreationFlow } from '../../src/creation/creation-flow';
 import type { Setting } from '../../src/creation/protocol';
 
 // Creation's page is the engine's question (PA-04, the owner, 17 November): the step asked now, its options, which is
-// chosen, how it may be drawn (cards, rows, one dense list, the sky) and what else it offers (another hand, a field to
-// write in), the flow keeping where it stands; no client keeps a page or a cursor of its own per step.
+// chosen, how it may be drawn (cards, large cards, rows, one dense list, the sky) and what else it offers (another
+// hand, a field to write in), the flow keeping where it stands; no client keeps a page or a cursor of its own per step.
 const names = { human: { she: ['Wenna', 'Alis'], he: ['Odo', 'Hew', 'Aldo', 'Berin', 'Cade', 'Dunn', 'Edric', 'Fulk',
   'Gamel', 'Hamo', 'Ivo', 'Jory'], they: ['Wren'] } };
 const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
@@ -15,7 +15,7 @@ describe('creation as the engine asks it', () => {
   it('says how each step may be drawn, and with what beside its options', () => {
     const steps = new CreationFlow(setting, Creation.catalog()).steps();
     const of = (id: string) => steps.find(x => x.id === id)!;
-    expect(steps.map(x => [x.id, x.present])).toEqual([['presenting', 'rows'], ['you', 'cards'], ['sign', 'sky'],
+    expect(steps.map(x => [x.id, x.present])).toEqual([['presenting', 'large'], ['you', 'cards'], ['sign', 'sky'],
       ['calling', 'rows'], ['before', 'list'], ['name', 'list'], ['perk', 'rows']]);
     // A step shown whole as rows is four at most, the menu's four (the census's 28 November: five perks as rows).
     expect(steps.filter(x => x.present === 'rows' && x.all && x.cards.length > 4).map(x => x.id)).toEqual([]);

@@ -7,6 +7,7 @@ import type { MonoDriver } from '../test/support/mono-driver';
 import { Rail } from '../test/support/rail';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { SetOut } from '../test/support/set-out';
 
 // The party's aside (DR-382), in both dresses: a place with the mark alone, and with the aside unfolded over it or
 // beside it, for companies of one, three (hurt and held by conditions) and five; beside it, what the page is while it
@@ -102,7 +103,9 @@ export class SheetAside {
     });
     await Rail.aside(page, false);
     await cam.step('set-out', 'Set out into a town, the aside unfolded', async () => {
-      await page.locator('[data-action="start"], .zx :is([data-row], .zx-mark)', { hasText: /set out/i }).first().click();
+      if (await page.locator('.zx').count()) {
+        await page.locator('.zx :is([data-row], .zx-mark)', { hasText: /set out/i }).first().click();
+      } else { await SetOut.now(page); }
       await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"], .zx[data-template="scene"]');
       await d.settle(); await SheetAside.unfold(page);
     });

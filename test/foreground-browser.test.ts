@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { MonoDriver } from './support/mono-driver';
+import { SetOut } from './support/set-out';
 
 // One foreground menu (the owner, 15 November: at most four items, every gameplay action through one of them; the
 // deployed play met compound menus, a fifth row, duplicate names). The first minutes of an ordinary player's journey,
@@ -51,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the foreground, as a player meets i
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 1180, height: 820 }, { site,
       pointer: true, query: `?world=${world}&opening` });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     const broke: string[] = [];
     let explored = 0;
     // Each state read once the engine has answered (on CI's runner a world made and a journey walked had taken several

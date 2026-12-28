@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 const look = (page: Page) => page.evaluate(() => ({
   dark: !!document.querySelector(':is(.world-page, .scene-page).dark'),
@@ -28,7 +29,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the dark, and a light made', () => 
       async () => {
         const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: '?world=iscoed' });
         await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-        await page.click('[data-action="start"]');
+        await SetOut.now(page);
         await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
         await d.settle(); await page.waitForTimeout(800);
         const dark = await look(page);

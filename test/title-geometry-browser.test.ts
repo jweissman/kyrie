@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // The title's foreground is geometrically exact (the owner, 15 November: buttons of one width and alignment, concise
 // labels, the saved game's description apart from the rows), measured in boxes, with and without a saved game, on a
@@ -78,7 +79,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title page geometry', () => {
       const base = page.url().split('?')[0]!;
       await page.goto(`${base}?world=a1&origin=kin&render=painted`);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await page.waitForFunction(() => !!localStorage.getItem('kyrie.mono.v1.summary'), null, { timeout: 60000 });
       await page.goto(`${base}?render=painted`);

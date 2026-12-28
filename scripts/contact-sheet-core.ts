@@ -6,6 +6,7 @@ import type { SheetCamera } from './contact-sheet-camera';
 import { SheetHour } from './contact-sheet-hour';
 import { PlacePages } from '../test/support/place-pages';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { SetOut } from '../test/support/set-out';
 
 // The core pages, each pictured at its full resolution for a design review (OR-1091, the owner's review of the
 // tablet sheet): the title, creation, a place at rest, a conversation, trade and a fight, at a desk's size, an
@@ -25,7 +26,7 @@ export class SheetCore {
     // Where the life begins, played by the engine's question (OR-8082: the walk had gone to Millholm's green, and timed
     // out once a1's life began on the causeway into Lowmouth).
     await cam.step('resting', 'A place at rest: where the life begins', async () => {
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     });
     if (await page.locator(PlacePages.more).count()) {

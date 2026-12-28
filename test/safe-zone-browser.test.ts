@@ -11,6 +11,7 @@ import { SafeZone } from './support/safe-zone';
 import { LensPages } from './support/lens-pages';
 import { Rail } from './support/rail';
 import { Turned } from './support/turned';
+import { SetOut } from './support/set-out';
 
 // Everything that can be touched stays inside the safe zone the page itself draws (?safe), through the first hour's
 // pages, as a player goes through them: the life chosen, the road in, the town, Go… opened, a talk, the corn-store and
@@ -63,7 +64,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       const p = new Pages(page, driver);
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await p.check('creation');
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await p.check('opening');
       await p.to('region__s2_green');

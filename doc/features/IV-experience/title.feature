@@ -171,10 +171,10 @@ Feature: The title and Play
     In: Interface › The first five seconds
     Test: offers nothing it cannot yet use: its two rows at most and the rail's three marks, each a way somewhere
 
-  Scenario: hangs the curtain with no light at all: the embers on a flat dark
+  Scenario: draws the embers on a flat dark, with no light at all behind them
     Spec: test/features/interface/embers-particles.pin.test.ts
     In: Interface › The embers, a field with depth
-    Test: hangs the curtain with no light at all: the embers on a flat dark
+    Test: draws the embers on a flat dark, with no light at all behind them
 
   @OR-4853 @P2 @direction
   Scenario: lets heat rise and cool: the hot quicker, each slowing, paling to blue-white and going out

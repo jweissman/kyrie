@@ -7,6 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import type { Page } from 'playwright-core';
 import { Rail } from './support/rail';
+import { SetOut } from './support/set-out';
 
 // Talk is reached from the resting scene by pointer and by key, at a desk and on a phone, with the lenses folded behind
 // their diamond (OR-1084), which refuses presses until it is taken up. A builder's walk had timed out on a talk row
@@ -38,7 +39,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
   const begun = async (width: number, height: number, touch: boolean, earned = false) => {
     const opened = await MonoBrowser.page(browser, { width, height }, { site, pointer: touch, query: '?world=a1&origin=lost' });
     await opened.page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await opened.page.click('[data-action="start"]'); await opened.driver.settle();
+    await SetOut.now(opened.page); await opened.driver.settle();
     if (earned) { await Rail.earn(opened.page); }
     return opened;
   };

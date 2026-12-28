@@ -8,6 +8,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
 import { RunnerSpeed } from './support/runner-speed';
+import { SetOut } from './support/set-out';
 
 // Every input answered at once (OR-91; the owner, 18 November: "we really should never have a user input that we don't
 // respond to immediately somehow"), and nothing held (OR-185, 23 November: "No long presses"; a journey had been held
@@ -296,7 +297,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('every input answered at once', () =
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(opened(file));
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await Answered.idle(page);
     return { context, page, errors };

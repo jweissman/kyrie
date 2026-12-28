@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { SetOut } from './support/set-out';
 
 // Play is held to the screen (Mission 17's commission, IV): the whole page never scrolls, at a desktop's size or a
 // phone's, and what is long scrolls within its own leaf. A place opens at a glance (OWN-18, OWN-19): its own line,
@@ -57,7 +58,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       const { page, errors, driver } = await MonoBrowser.page(browser, { width, height },
         { site, pointer: width < 500, query: '?world=kite&origin=kin' });
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-      await page.click('[data-action="start"]');
+      await SetOut.now(page);
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       expect((await MonoBrowser.metrics(page)).scroll).toBe(false);
       await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
@@ -104,7 +105,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
     const { page, errors, driver } = await MonoBrowser.page(browser, { width: 820, height: 1180 },
       { site, pointer: true, query: '?world=kite&origin=kin' });
     await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
-    await page.click('[data-action="start"]');
+    await SetOut.now(page);
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     await driver.pick(c => /^To the bridge-foot/.test(c.label), 'the bridge-foot');
     await driver.pick(c => /^Into the Merry Sun/.test(c.label), 'the inn');

@@ -397,7 +397,6 @@
     "test/features/interface/character-does.pin.test.ts": 833,
     "test/features/interface/commit-grammar.pin.test.ts": 2944,
     "test/features/interface/committed-press.pin.test.ts": 384,
-    "test/features/interface/creation-curtain.pin.test.ts": 2155,
     "test/features/interface/creation-phases.pin.test.ts": 2015,
     "test/features/interface/creation-stages.pin.test.ts": 1899,
     "test/features/interface/crystal-ball-back.pin.test.ts": 169,
@@ -3130,6 +3129,8 @@
     "test/small/told-at-home.test.ts": 2608,
     "test/small/spent-try.test.ts": 4142,
     "data/adventures/lotforty/specs": 15100,
-    "test/small/read-when-idle.test.ts": 1200
+    "test/small/read-when-idle.test.ts": 1200,
+    "test/features/interface/creation-sky.pin.test.ts": 2155,
+    "test/presenting-cards-browser.test.ts": 40000
   }
 }

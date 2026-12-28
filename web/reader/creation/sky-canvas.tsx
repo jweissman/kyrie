@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react';
 import { SkyRng } from './sky-rng';
 import { NightSky, type SkyStar, type SkyLayer } from '../instrument/night-sky';
 import { SkyDrift } from './sky-drift';
+import { SkyStand, type Stood } from './sky-stand';
 
 interface Strip { canvas: HTMLCanvasElement; slide: number }
 
-// The sky behind the sign's page, drawn live (the owner, 17 November: "pixellated; jerky; not dynamic or suggestive enough
+// The sky behind the making's pages (OR-13303), and in the sign's window on a phone, drawn live (the owner, 17 November: "pixellated; jerky; not dynamic or suggestive enough
 // of spatial depth"; 29 November, "the sky should just be the sky", OR-2517): Imbar's one night sky (NightSky, the
 // catalogue and projection every instrument showing the sky reads) on a canvas at the screen's own pixel density, so
 // that no star is a scaled-up picture of one; its four depths slide past one another as the sky turns (the far ones
@@ -128,14 +129,14 @@ export class SkyCanvas {
   // The canvas, filling what it is in; pan: where the ring has turned to, in the page's units, which it drifts to as the
   // sky does (SkyDrift: the same time and ease, from wherever it stands); follow: where the hand's turn has it, which is
   // eased already (SkyTurn) and followed as it is.
-  static View({ pan, follow = 0, still }: { pan: number; follow?: number; still: boolean }) {
-    const canvas = useRef<HTMLCanvasElement>(null), target = useRef(pan), hand = useRef(follow);
+  // stand: asked at each frame in their place, where what turns the sky is not what draws it (Behind).
+  static View({ pan = 0, follow = 0, still, stand }: { pan?: number; follow?: number; still: boolean; stand?: () => Stood }) {
+    const canvas = useRef<HTMLCanvasElement>(null), at = useRef<Stood>({ pan, follow });
     const drift = useRef({ from: pan, to: pan, since: 0, now: pan });
-    target.current = pan; hand.current = follow;
+    at.current = { pan, follow };
     useEffect(() => {
       const el = canvas.current, g = el?.getContext('2d');
       if (!el || !g) { return undefined; }
-      const begun = performance.now();
       let frame = 0, w = 0, h = 0, dpr = 1, strips: Strip[] = [], was: number[] = [];
       const size = () => {
         strips = []; was = [];
@@ -144,10 +145,11 @@ export class SkyCanvas {
         w = Math.max(1, Math.round(box.width * dpr)); h = Math.max(1, Math.round(box.height * dpr));
         el.width = w; el.height = h;
       };
-      const tick = (at: number) => {
-        // Drifted by time, not by frame: the same drift at any rate of frames.
-        const pan = SkyDrift.toward(at, drift.current, target.current, still) + hand.current;
-        const t = still ? 0 : (at - begun) / 1000;
+      const tick = (now: number) => {
+        // Drifted by time, not by frame: the same drift at any rate of frames; and by the one clock wherever the sky is
+        // drawn, so that a page come to finds its stars where the page before had them.
+        const to = stand?.() ?? at.current, pan = SkyDrift.toward(now, drift.current, to.pan, still) + to.follow;
+        const t = still ? 0 : (now - SkyCanvas.begun(now)) / 1000;
         was = SkyCanvas.frame(g, strips, { w, h, dpr, margin: Math.ceil(w / 2) }, pan, t, was);
         frame = document.hidden ? 0 : requestAnimationFrame(tick);
       };
@@ -158,7 +160,15 @@ export class SkyCanvas {
         cancelAnimationFrame(frame); window.removeEventListener('resize', size);
         document.removeEventListener('visibilitychange', resume);
       };
-    }, [still]);
+    }, [still, stand]);
     return <canvas ref={canvas} className="obs-canvas" aria-hidden="true" />;
   }
+  // The making's one sky, the frame's backdrop under every step of it: it stands where the instrument read through it
+  // has turned it (SkyStand).
+  static Behind() {
+    const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return <SkyCanvas.View still={still} stand={SkyStand.now} />;
+  }
+  private static since?: number;
+  static begun(now: number): number { return this.since ??= now; }
 }

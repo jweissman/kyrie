@@ -6,12 +6,13 @@ import { Ident } from '../../web/reader/ident';
 import { TitlePage } from '../../web/reader/title-page';
 import { Backdrop } from '../../web/reader/embers';
 import { EmberField } from '../../web/reader/ember-field';
+import { SkyCanvas } from '../../web/reader/creation/sky-canvas';
 import { ColourCensus } from '../support/colour-census';
 
 // The opening passage, the studio's stab into the title into creation (TO-03), as the owner asked it on 25 November.
 // The stab is the wizard and his ring (OR-11139), in one ink, never a light that flows or flashes (OR-2510); the
-// title's embers are tilted cool and kept on one clock, so that each page that draws them carries them on, the
-// choosing's curtain among them (OR-530, OR-1800).
+// title's embers are tilted cool and kept on one clock, so that each page that draws them carries them on (OR-530);
+// and creation's sky is on one clock too, from its first page to its last (OR-13303).
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 
 describe('the opening passage', () => {
@@ -26,13 +27,15 @@ describe('the opening passage', () => {
     expect(EmberField.cool).toEqual([212, 224, 248]);
     expect(ColourCensus.greyless(`rgb(${EmberField.cool.join(', ')})`)).toBe(false);
   });
-  it('carries the embers on one field, from the title on to creation\'s curtain', () => {
+  it('carries the embers on one field, whichever page draws them, and creation\'s sky on one clock', () => {
     // Each page draws a canvas of the one field (EmberLoop.field), which goes on where it was whichever draws it.
     const first = renderToStaticMarkup(createElement(TitlePage.Motes));
     expect(first).toBe('<div class="motes" aria-hidden="true"><canvas></canvas></div>');
-    // Creation draws them before its curtain (OR-1800), where they had gone out as its painting came up (OR-530).
-    const later = renderToStaticMarkup(createElement(Backdrop.View, { kind: 'curtain' }));
-    expect(later).toMatch(/^<div class="curtain"[^>]*><div class="motes"[^>]*><canvas>/);
+    expect(renderToStaticMarkup(createElement(Backdrop.View, { kind: 'embers' }))).toBe(first);
     expect(readFileSync('web/reader/ember-loop.ts', 'utf8')).toMatch(/static readonly field = new EmberField\(\)/);
+    // Creation leaves them for the night sky, each of its pages the same one (OR-13303).
+    const sky = renderToStaticMarkup(createElement(Backdrop.View, { kind: 'sky' }));
+    expect(sky).toMatch(/^<div class="night"[^>]*><canvas/);
+    expect(SkyCanvas.begun(4000)).toBe(SkyCanvas.begun(9000));
   });
 });

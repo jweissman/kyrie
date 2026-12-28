@@ -13,6 +13,7 @@
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape } from '../../test/support/mono-driver';
+import { SetOut } from '../../test/support/set-out';
 
 interface Row { id: string; label: string; aspects?: string[] }
 export class PageRunner {
@@ -174,7 +175,7 @@ export class PageRunner {
     const made = creation === undefined ? undefined : await PageRunner.create(page, creation);
     if (made) { /* made through creation, row by row */ } else if (await page.$('[data-action="set-out-now"]')) {
       await page.click('[data-action="set-out-now"]');
-    } else { await page.click('[data-action="start"]'); }
+    } else { await SetOut.now(page); }
     // Attached, not visible: on the deployed page of 29 November (4266b4fb) the play's root is never seen as visible
     // to Playwright though the scene is drawn, so waiting to see it timed out on every life (cold round D2's start).
     await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]',
