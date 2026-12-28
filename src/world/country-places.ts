@@ -12,12 +12,17 @@ export class CountryPlaces {
   // (StockOpenings), and every line where values are written so (ModuleSource.asText).
   private static readonly value = /"field":"(?:place|passage|company)"|\{"passage":/;
   private static readonly kyr = /^\s*(?:Place|Passage|Company) /;
+  // A value a place, a way, its hours or who comes in is read from, however it is written.
+  private static readonly lays = /"field":"(?:place|passage|company)"|\{"passage":|"space":|connects|travelTime/;
   private static readonly heart = /heartOf\((\w+?)_q_([a-z]+), (\w+)\)/g;
   // The country's lines by the files they are filed in, each a module's text of its own: one that declares any of
-  // these as Kyr is read as Kyr, by itself.
+  // these as Kyr is read as Kyr, by itself, with only those of its values that lay a place or a way. The part of who
+  // comes with a stock opening's five rooms is 2,500 lines, and 180 of them say where anything is: read whole for
+  // them, it took 82 ms of a start, and takes 23.
   static of(files: readonly string[][], vocabulary: VocabularyContext): CountryPlan {
     const read = files.map(lines => lines.some(l => this.kyr.test(l))
-      ? Geography.of(WrittenKyr.of(lines, vocabulary).module) : this.declared(lines));
+      ? Geography.of(WrittenKyr.of(lines.filter(l => !ModuleSource.is(l) || this.lays.test(l)), vocabulary).module)
+      : this.declared(lines));
     const company = read.find(r => r.company)?.company;
     return { places: read.flatMap(r => r.places), ways: read.flatMap(r => r.ways), ...company ? { company } : {},
       hearts: this.hearts(files.flat()) };
