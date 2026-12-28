@@ -505,11 +505,9 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: A door in the church's floor goes down to a crypt of a few rooms: a fight near the stair that two can win, a
       prize placed further in, heavy silver past it, and a broken wall through to the deep under the woods. Acceptance:
       in twenty drawn countries the crypt is reached from the church in one press, and the deep from the crypt
-    Spec: test/small/village-crypt.test.ts, test/small/village.test.ts
+    Spec: test/small/village-crypt.test.ts
     In: the crypt under the village's church
-    Test: has another foe, another prize and other silver in each of the four countries the site hands out; gives up its
-      prize and more silver than one can carry well; has nobody past its foe to the vault but over it; and is not gone
-      down into alone past somebody at hand who would come
+    Test: is told of on the green, unasked, and is what the lit row leads to before the errand a life came on
     Status: closed (28 Dec, crypt-2): the priest calls to whoever comes on the green, and the aim he gives is taken up
       before the errand a life came on; the dead man's map, the lost sister and the wager lead to the founder's vault,
       and the brothers' errand through it. One alone is led to somebody for hire who is at hand before the first way
