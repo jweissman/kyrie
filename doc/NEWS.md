@@ -441,9 +441,6 @@ unchanged: would a player willingly make a fifth expedition?
   read, for the company as the act that the page leads with would leave it: at the end of its road, by its own dice, with
   a candle burnt out or a ward run out by then. A story that comes in meanwhile no longer undoes that work
   (OR-13220 to OR-13223; what is left is OR-13133).
-- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark and The Pitch of
-  the Glass each give a company an aim, a step at a time as it is learned, and the gold follows it to an ending
-  (OR-13200 to OR-13203).
 - **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
   Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
   Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
