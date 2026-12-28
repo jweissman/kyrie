@@ -207,6 +207,10 @@ import kept from '../ratchets.json';
 // and the evening he cost is not spent: held 595 -> 586, the rules the same by their names but for the favour's own.
 // What lingers held 230 -> 220 times, two townsfolk's nights and a tinker's works once fewer, the hill's weather twice
 // more.
+// srd-land-1227: the SRD's spells of the world (a view kept of a friend, a survey, a ward on a place, a circle, a meal
+// shared), thirteen shared rules more, each asked once as the world begins and never woken over the walk, and eight
+// acts more, asked fifteen times between them and settled unmet, as no one there can cast them: rules 3,498 -> 3,511,
+// groundings 2,351 -> 2,366, giving nothing 1,874 -> 1,889. Rule by rule and act by act nothing else moved.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

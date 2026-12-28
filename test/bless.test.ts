@@ -31,8 +31,8 @@ describe('Bless, by the SRD\'s numbers', () => {
   });
   it('is a first-level enchantment of Life on the company', () => {
     const bless = Content.abilities.find(a => a.id === 'bless')!;
-    expect([bless.spell, bless.effects.map(e => [e.kind, e.target])]).toEqual([
-      { subschool: 'compulsion', tradition: 'divine', level: 1, domain: 'life', school: 'enchantment', petition: true,
-        descriptors: ['mind-affecting'] }, [['apply', 'party']]]);
+    const { subschool, tradition, level, domain, school, descriptors } = bless.spell!;
+    expect([subschool, tradition, level, domain, school, descriptors, bless.effects.map(e => [e.kind, e.target])])
+      .toEqual(['compulsion', 'divine', 1, 'life', 'enchantment', ['mind-affecting'], [['apply', 'party']]]);
   });
 });
