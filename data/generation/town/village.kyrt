@@ -123,7 +123,7 @@
   Entity {id}_told: fact "'For locks, {she}, at the gate.'".
 --- thief pew 1 if shrine
 >> called a thin man
-  Person {id} "{he}" at {from} { Role "a thin man lying along the back bench with his boots off". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
+  Person {id} "{he}" at {from} { Role "a thin man who sleeps with his boots on". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
   Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
     Says "'Nobody looks for me in here,' he says. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
     On discuss { Assert willing({id}, actor). }
@@ -132,7 +132,7 @@
   Entity {id}_told: fact "'For locks, {he}, in the church.'".
 --- thief roofs 1 if green
 >> called a thatcher
-  Person {id} "{she}" at {from} { Role "a thatcher sitting on the lip of the well, with every roof mended". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
+  Person {id} "{she}" at {from} { Role "a thatcher who has run out of roofs to mend". Ancestry human. Calling thief. Level 1. Peaceable. Manner proud. Pronouns she.
     Greets "'I go up walls for a living,' she says. 'Down should be easier. Six coin.'" when willing({id}, party) and not shuns({id}, party). }
   Initially Assert willing({id}, party).
   Initially Set hire({id}) to 6.
