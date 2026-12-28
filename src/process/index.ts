@@ -14,7 +14,6 @@ export { Provocation } from './provocation';
 export { Recourses } from './recourses';
 export { RefusalReasons } from './refusal-reasons';
 export { Sellers } from './sellers';
-export { SpareFinds } from './spare-finds';
 export { Spells } from './spells';
 export { WayBars } from './way-bars';
 export { WayFinds } from './way-finds';

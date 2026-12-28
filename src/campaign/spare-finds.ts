@@ -1,5 +1,4 @@
 import { EntityIndex, ModuleWriter, Spatial, type Module, type World } from 'kyr-lang';
-import { ProcessMemo } from './process-memo';
 
 // A thing found that a buyer will take, and what they give for it.
 export interface Find { item: string; kind: string; coin: number }
@@ -45,14 +44,17 @@ export class SpareFinds {
   // Each thing and kind that an act asks for by name (a chain to be hung again in its shrine, a spoon somebody would
   // know): whatever a story still has a use for, whether or not an aim says so.
   private static storied(module: Module): ReadonlySet<string> {
-    return ProcessMemo.of(module, 'things acts ask for', () => {
-      const { byId } = EntityIndex.of(module.entities), named = new Set<string>();
-      for (const a of module.actions) {
-        ModuleWriter.conditionCalls(a.requires, c => { c.args.forEach(x => named.add(x)); return c; });
-      }
-      return new Set([...named].filter(x => ['item', 'itemkind'].includes(byId.get(x)?.type ?? '')));
-    });
+    const kept = this.named.get(module);
+    if (kept) { return kept; }
+    const { byId } = EntityIndex.of(module.entities), named = new Set<string>();
+    for (const a of module.actions) {
+      ModuleWriter.conditionCalls(a.requires, c => { c.args.forEach(x => named.add(x)); return c; });
+    }
+    const things = new Set([...named].filter(x => ['item', 'itemkind'].includes(byId.get(x)?.type ?? '')));
+    this.named.set(module, things);
+    return things;
   }
+  private static readonly named = new WeakMap<Module, ReadonlySet<string>>();
   // Whoever else of the buyer's town would name a price.
   private static rivals(w: World, buyer: string): string[] {
     const town = this.town(w, buyer);
