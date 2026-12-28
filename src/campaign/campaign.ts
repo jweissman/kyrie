@@ -16,7 +16,7 @@ import { Battle } from '../arena';
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
-import { CompanyMirror } from './company-mirror'; import { Beside } from './beside';
+import { CompanyMirror } from './company-mirror'; import { Beside } from './beside'; import { type Done, HandedOn } from './handed-on';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import type { Everyone } from './campaign-types'; import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
@@ -422,11 +422,13 @@ export class Campaign implements WatchHost {
   private apply(action: Operator, success: boolean) {
     const before = this.world, done = HostTransitions.apply(before, action, this.operators.schema(action), success);
     const after = Crossing.kept(this, action, before, Journey.along(before, done, this.playerActor));
-    this.commitPaid(after);
+    this.commitPaid(after, { act: action });
   }
-  // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between.
-  commitPaid(next: World) {
-    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); } this.commit(next);
+  // A world committed, the gold it moved counted into and out of the purses of whoever it moved it between, and the
+  // things it handed on kept as handed on (HandedOn).
+  commitPaid(next: World, done: Done = {}) {
+    if (this.definition) { CreatureFacts.commitMoney(this.world, next, this.live, this.creatures); }
+    this.commit(HandedOn.record(this.world, next, { ...done, player: this.playerActor }));
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
   // What it gave, as an event may tell it.

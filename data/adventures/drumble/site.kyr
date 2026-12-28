@@ -88,17 +88,17 @@ Module drumble "A Move at Drumble" {
   Query blocked() means free() and not reeveAllows(party).
   Objective ask_reeve when free() and not knows(party, deadline_known) toward barn "Drumble's Caller is dead, and a move is due on the Table. Ask the Reeve in the moot barn what the village has to decide.".
   Objective ask_last when free() and knows(party, deadline_known) and not knows(party, last_stone_known) toward barn "One of Drumble's three stones is never moved. Ask the Reeve about it.".
-  Objective ask_key when free() and knows(party, last_stone_known) and not hasKey(party) and not boxOpen(party) toward mill "Hetty Kettlewell had the whole game in her head. Ask at Scrimmet's mill whether she left anything behind.".
+  Objective ask_key when free() and knows(party, last_stone_known) until hasKey(party) or boxOpen(party) toward mill "Hetty Kettlewell had the whole game in her head. Ask at Scrimmet's mill whether she left anything behind.".
   Objective read_box when free() and (hasKey(party) or boxOpen(party)) and not knows(party, book_known) toward cottage "Hetty Kettlewell left a box under the window of her cottage. Read what is in it.".
   Objective ask_night when blocked() and knows(party, book_known) and not knows(party, sledge_known) toward yard "The Moot will not have Hetty's last stone moved. Ask in Clegg's sledge-yard about the night she set it.".
-  Objective ask_lamp when blocked() and knows(party, sledge_known) and not knows(party, lamp_known) and not knows(party, tracks_known) toward rock "No team of Drumble's set that stone. Ask the lantern-boy on the Watch Rock about Hetty's lantern.".
+  Objective ask_lamp when blocked() and knows(party, sledge_known) until knows(party, lamp_known) or knows(party, tracks_known) toward rock "No team of Drumble's set that stone. Ask the lantern-boy on the Watch Rock about Hetty's lantern.".
   Objective see_place when blocked() and knows(party, sledge_known) and knows(party, lamp_known) and not knows(party, tracks_known) toward rock "Have Tobe Hobnail show you where Hetty Kettlewell was found.".
   Objective put_together when blocked() and knows(party, sledge_known) and knows(party, tracks_known) and not knows(party, placed_by_dame) toward bench "The prints by the bench are as long as doors, and the sledge stopped short. Put the two together.".
   Objective ask_dame when blocked() and knows(party, placed_by_dame) and not knows(party, second_game) toward chair "The Dame set the Caller's Last where it stands. Cross the Table, climb the Sitting to the Dame's Chair, and tell her that you know.".
   Objective ask_leave when blocked() and knows(party, second_game) and not knows(party, dame_leave) toward chair "Ask the Dame whether the stone may be moved.".
-  Objective tell_leave when blocked() and knows(party, dame_leave) toward barn "The Dame says the stone may be moved. Tell the Reeve so in the moot barn.".
+  Objective tell_leave when blocked() and knows(party, dame_leave) until reeveAllows(party) toward barn "The Dame says the stone may be moved. Tell the Reeve so in the moot barn.".
   Objective have_team when free() and reeveAllows(party) and not yoked(party) toward yard "The Reeve will have the stone moved. Ask Nat Clegg in his sledge-yard to yoke the oxen.".
-  Objective draw_home when free() and reeveAllows(party) and yoked(party) and knows(party, book_known) toward table "The team is at the Table. Have the stone drawn home to its own square, as Hetty's book says.".
+  Objective draw_home when free() and reeveAllows(party) and yoked(party) and knows(party, book_known) until ledDraw(party) toward table "The team is at the Table. Have the stone drawn home to its own square, as Hetty's book says.".
   Objective a_caller when free() and done(a_boy) and holding(party, hetty_book) and not tobeTaught(party) toward rock "The Dame would play somebody with a lamp. Show Tobe Hobnail on the Watch Rock what is in Hetty's book.".
 
   Milestone m_book "read what Hetty Kettlewell left in her box" worth 40 when knows(party, book_known).

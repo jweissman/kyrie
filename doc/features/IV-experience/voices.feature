@@ -108,9 +108,11 @@ Feature: Voices and dialogue
       every world, greeted and answered in it. Acceptance: over ten countries the first innkeeper has four manners or
       more, drawn by the country, and the page's voice and the rules (roles.kyr's forcedTell) read the same one | the
       builder's reading of who answers for a thing forced, 27 December
-    Status: open (27 Dec)
-    How: RegionShut says each keeper's manner as a fact already; draw it by the country there, and re-read the specs that
-      quote a keeper's greeting
+    Spec: test/small/things-kept-shut.test.ts
+    In: what a town's keepers keep shut
+    Test: is by keepers of three manners in each town, and not the same three in every country
+    Status: closed (28 Dec, disposition-1229): RegionShut draws the three manners by the country's key and the town's, none
+      alike in one town, and says them as facts, which the page's voice and the rules both read
     When: M22-gamma, World
 
   @OR-12762 @P3 @defect
@@ -123,3 +125,23 @@ Feature: Voices and dialogue
     Status: closed (27 Dec, cold13-1227): the voice tables read whether they are idle (below ground, or for hire, and
       keeping no house or counter), and the six lines that suppose work are not said of the idle
     When: M22-beta, World
+
+  @OR-13183 @P2 @defect
+  Scenario: Nobody whose family stands beside them says that nothing keeps them there
+    Wanted: "'It's not as if anything is keeping me here'", said by a woodcutter with her wounded brother in the house |
+      careful-reader-v3-15, P79, 28 December
+    Spec: test/small/greeted-by-sight.test.ts
+    In: a greeting
+    Test: is never of nothing to keep them, with one of their family there
+    Status: closed (28 Dec, untils-1229): the tie is written (kin), and read where they join (VoiceContext.kinHere)
+    When: M22-beta, Game
+
+  @OR-13185 @P3 @defect
+  Scenario: A lantern given without oil is said to have none
+    Wanted: a lantern was put in the reader's hands on the road, and was "a lamp, and no oil for it" underground |
+      careful-reader-v3-15, P40 and P127, 28 December
+    Spec: test/small/given-things-said.test.ts
+    In: a thing given
+    Test: that burns oil, and comes with none, is said to have none
+    Status: closed (28 Dec, untils-1229): the pedlar's, the woodcutter's, the merchant's and the lodger's
+    When: M22-beta, Game

@@ -290,3 +290,14 @@ Feature: Jobs, debts and payoffs
     Spec: test/second-expedition.test.ts
     In: the second expedition
     Test: shows the hurt man met by his sister, once
+
+  @OR-13187 @P3 @defect
+  Scenario: A thing the board pays to have back is no shop's to buy
+    Wanted: the lost hand's tally-stick, sold for a coin where the board pays for its return | the quantity's
+      expeditions, 28 December
+    Spec: test/small/given-things-said.test.ts
+    In: a thing given
+    Test: that the board pays for is worth nothing over a counter
+    Status: closed (28 Dec, untils-1229): worth 0, as the drover's tally is; oil and chalk given for a job stay wares, a coin
+      or two to buy again
+    When: M22-beta, Game

@@ -140,5 +140,66 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       what they have heard, apart from their temperament, which says how they act on it. Acceptance: two of one
       temperament and different dispositions meet a stranger differently, and what the company then does can move the
       one and not the other | the owner, 27 December (asks/2026-12-27-simple-title-and-a-world-that-answers.md)
-    Status: open (27 Dec)
+    Spec: test/small/disposition.test.ts
+    In: a disposition
+    Test: is read from what somebody is already, and everybody has one and one alone
+    Status: closed (28 Dec, disposition-1229): everybody is stern, curious, easy, timid or greedy, read from their manner
+      and what they can do (people.kyr's leans), and never declared. A host who is easy lets a stranger with no coin have
+      a bed on their word. One box broken in front of its keeper is laughed off once by one easy or curious, put on the
+      price of everything by one greedy, met with a bed or a coin off by one timid, and shuts the door of one stern until
+      it is paid for. Who comes along for hire is OR-13170; a thing taken, OR-12682; a band that has heard, OR-13172
+    How: DR-504
     When: M22-gamma, Game
+
+  @OR-13170 @P3 @requirement
+  Scenario: Whoever is for hire answers for themselves a thing broken or a fight before them
+    Wanted: Somebody for hire saw a keeper's box broken open and came along for the same six coin as before. Acceptance:
+      of three who saw it, one will not come until it is put right, one comes for nothing, and one comes at the price
+      asked; and nobody says "Gladly" who will not come | the brief of 28 December, on the owner's ask of 27 December
+    Spec: test/small/disposition.test.ts
+    In: a thing broken before somebody for hire
+    Test: keeps one who is stern from coming along until it is put right, and has one who is curious come for nothing
+    Status: closed (28 Dec, disposition-1229): people.kyr's shuns takes the row to join from one stern or timid until
+      whose it was is paid; one easy or curious, or who saw robbers put down, wants no coin
+    When: M22-beta, Game
+
+  @OR-13172 @P3 @requirement
+  Scenario: A band whose better the company put down lays down its arms
+    Wanted: The robbers' captain dead, his grave-robbers next door barred the way as if nothing had happened. Acceptance:
+      in the first deep, folk who live there and are weaker than one of their neighbours the company has felled yield as
+      it comes in; one stern does not, nor anybody come in since | the brief of 28 December, on the owner's ask of
+      27 December
+    Spec: test/small/disposition.test.ts
+    In: a band whose better the company put down
+    Test: lays down its arms as the company comes in, unless it is stern or it was in another place
+    Status: closed (28 Dec, disposition-1229): inhabitants.kyr's temper_cowed. In s0 the grave-robbers after their captain,
+      in a1 the goblins after their chief
+    When: M22-beta, Game
+
+  @OR-13173 @P3 @requirement
+  Scenario: A gift, a fight lost and a hurt bound up are read by disposition
+    Wanted: What is broken, taken and won before somebody is answered by who they are; a gift is thanked alike by
+      everybody, and nobody has a word for a company they saw beaten, or saw bind up a stranger. Acceptance: one gift
+      before three dispositions is answered three ways, one of them by more than words; a keeper who saw the company
+      carried from a fight offers a bed or asks for the coin first | the builder's reading of what was left, 28 December
+    Status: open (28 Dec)
+    How: roles.kyr's answers, read off gifts (belongings.kyr) and off witnessedAttack with the company routed
+    When: M22-gamma, Game
+
+  @OR-13174 @P3 @requirement
+  Scenario: Somebody stern sends for the watch, in a town that has one
+    Wanted: The worst that comes of a thing forced is a door shut, or its owner told. No town has a watch to send for.
+      Acceptance: where a town has somebody who keeps its peace, one stern who sees a thing forced sends for them; they
+      come, and name what will settle it | the builder's reading of what was left, 28 December
+    Status: open (28 Dec)
+    How: an ordinary arrival whose cause the world holds, as the footpads' institution is (OR-12576)
+    When: M22-gamma, World
+
+  @OR-13184 @P3 @defect
+  Scenario: A person is said by no word that their manner belies
+    Wanted: "Arannis, callous", of a kind herb-wife | careful-reader-v3-15, P30 and P82, 28 December
+    Spec: test/small/town-natures.test.ts
+    In: the natures of the first town's people
+    Test: are said by no word that their manner belies
+    Status: closed (28 Dec, untils-1229): PersonWords.said reads the manner; the drawn grades stand as they were
+    When: M22-beta, Game

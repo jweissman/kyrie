@@ -157,9 +157,9 @@ export class RegionUndertown {
       return asked ? [{ id, giver: `${t}${asked.by}`, at: values[`${asked.by.slice(1)}at`]!,
         ask: asked.words.replaceAll('{t}', t).replace(/ (?:in|under) the .+$/, '') }] : [];
     });
-    const taken = jobs.map(j => `not ${t}_u_given(${j.id}_job) and not ${t}_u_done(${j.id}_job)`);
-    return jobs.flatMap((j, i) => this.posted('unasked', { ...j, notice,
-      free: [`able(${j.id})`, ...jobs.slice(0, i).map(b => `not able(${b.id})`), ...taken].join(' and ') }));
+    const asked = jobs.map(j => `${t}_u_given(${j.id}_job) or ${t}_u_done(${j.id}_job)`).join(' or ');
+    return jobs.flatMap((j, i) => this.posted('unasked', { ...j, notice, asked,
+      free: [`able(${j.id})`, ...jobs.slice(0, i).map(b => `not able(${b.id})`)].join(' and ') }));
   }
   // A group of the notice's template filled: the notice itself, one who is asked of it, or its spending.
   private static posted(group: string, values: Record<string, string>): string[] {

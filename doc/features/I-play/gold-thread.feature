@@ -1331,4 +1331,17 @@ Feature: Aims and the gold thread
       the branch as it stood that morning, and not since
     Status: open (28 Dec): acceptance: the held lane's kite warrior, followed past the doors, reads no act on Bramble as
       the aim's (ProcessView.advancedBy)
+
+  @OR-13180 @P1 @defect
+  Scenario: A deed done is said to be done
+    Wanted: s2's warrior hung the fisherman's lamp at the 63rd move and was told only that the aim was over; of the aims
+      of sixteen led lives, eighty moves each, nineteen of eighty-eight ended with neither met nor lapsed said |
+      scripts/census/ends.ts, 28 December
+    Spec: test/small/aim-ended.test.ts
+    In: an aim that denies one thing, and says no more
+    Test: is met by what a rule does in answer to the act, and not by what a rule does at its hour
+    Status: closed (28 Dec, untils-1229): nineteen to none, seventy-nine met and nine lapsed. AimsConcluded reads the one
+      thing denied (KyrObjectives.denied), brought about by the act and not by the hour (ActBrought); aims that deny none or
+      several name their end, but for six of the world's and seventeen of the adventures', which
+      test/small/aims-ended-told counts
     When: M22-beta, Game

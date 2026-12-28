@@ -419,6 +419,16 @@ unchanged: would a player willingly make a fifth expedition?
 - **What you set out to do is not lost on the way.** Of sixteen lives held to what they undertook, none is left with
   nothing toward it, and none is led to a stop. Held in underground, you are led to the way out, and through it unseen
   where one of you can; a locked door is not gone back to for every other thing you do (OR-13190, OR-13191).
+- **People answer you by who they are:** break something in front of a careful shopkeeper and their prices go up; a hired
+  hand of an upright turn will not come along after it. A band that hears its captain is dead may lay its arms down. Each
+  is read from the manner and the calling they already had (OR-12575).
+- **A thing remembers whose hands it came through:** give the reeve Mardle's tally-book and she hands it to Gwil Pryce in
+  front of you. Ffion, who saw it, says so afterwards; the innkeeper only once word has reached him (OR-11005).
+- **An aim says how it ended:** 19 of 88 aims in the led lives had gone from the page with nothing said. None does now,
+  and a row that takes half an hour says so before it is pressed (OR-13180, OR-13181).
+- **Whether a life gets round is read every night:** down into a ruin, home, a service, and down again. All 24 lives do,
+  16 by the lit row alone and 8 looking about first. Of a hundred presses by whoever looks about, 54 only turn a page,
+  and that is what is worked on next (OR-13280, OR-13281).
 
 ## Next to land
 

@@ -28,8 +28,8 @@ Module leftoff "A Hill Left Off" {
   Kind lo_cord "the Bannow cord" is gear worth 0 weighing 1 described "A cord of undyed wool as long as a field, knotted at uneven spaces. Each knot has a different shape. Somebody has walked every one.".
 
   // What the company might go after; none is one of the ways the reading may go, which stand as they are (OR-11112).
-  Objective up_the_hill when knows(party, bannow_way) and not been(party, crugwen) and not boundsDone(party) toward crugwen by stile "Go up to Crugwen: say the hill's name at the stile.".
-  Objective whose_cup when knows(party, teg_sister) and knows(party, cup_marked) and not nestMended(party) and not boundsDone(party) toward nest by taproom "Tell Nest Hobday whose the second cup is.".
+  Objective up_the_hill when knows(party, bannow_way) and not boundsDone(party) until been(party, crugwen) toward crugwen by stile "Go up to Crugwen: say the hill's name at the stile.".
+  Objective whose_cup when knows(party, teg_sister) and knows(party, cup_marked) and not boundsDone(party) until nestMended(party) toward nest by taproom "Tell Nest Hobday whose the second cup is.".
   Objective at_the_stone when knows(party, bounds_known) and not boundsDone(party) toward doon_stone "Be at the Doon stone at the third dusk, when the Sheet is read.".
 
   Milestone m_nest "gave Nest Hobday her sister's name" worth 100 when nestMended(party).

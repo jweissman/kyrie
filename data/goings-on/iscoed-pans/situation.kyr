@@ -122,6 +122,11 @@ Module pans "The cold pans" {
     Says "'Burning,' says Ffion, 'and my rakers back at them, and paid.' She counts four coin into your hand. 'For the third. {trader} won't forget it, and nor will I.'".
     On discuss { Increase quantity(actor, gold) by 4. }
   }
+  // The Rì's toll on her salt is counted in the same book as the droves. Whose hands it has come through she has from
+  // having stood by, or from word of it, and never from what another story keeps for itself (OR-11005): the shared
+  // record of a thing handed on (handedOn, handedFor: data/rules/dominion.kyr), and what she has heard of it.
+  Entity book: thing "The Rì's tally-book".
+  Rule ffion_book when addressed(ffion, party) and saidToHave(ffion, ?now, book) and handedOn(?had, ?took, book, ?h) and heardOf(ffion, ?h) and handedFor(book, ?took, ?why) and distinct(?now, ?took) once says "'{?took} had the book off {?had},' says Ffion. '{?why}. Now {?now} has it, and my salt is in it too.'" { }
   Topic ffion_left with ffion "Ask Ffion how her pans go" when fuelled(party) and not shared(party) once {
     Says "'Cold,' says Ffion. 'What fuel there was went to {trader}. My rakers have gone up the river road to look for work.' She does not look at you.".
   }
@@ -140,10 +145,10 @@ Module pans "The cold pans" {
   }
   Milestone m_fuelled "kept {trader}'s pans burning" worth 100 when fuelled(party).
   // Meeting Ianto explains the delay. The same errand still needs somebody to move the fuel.
-  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not fuelled(party) and not spoiled(party) and not carted(party) and not afloat(party) and not aground(party) and not holding(party, fuel_sack_kind) toward ianto by staithe "Get charcoal from Ianto's fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
-  Objective cold_stranded when aground(party) and not holding(party, fuel_sack_kind) and not fuelled(party) and not spoiled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
-  Objective cold_carry when holding(party, fuel_sack_kind) and not afloat(party) and not carted(party) and not fuelled(party) and not spoiled(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
-  Objective cold_down when (afloat(party) or carted(party)) and not fuelled(party) and not spoiled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
+  Objective cold_aim when (knows(party, cold) or knows(party, boatman)) and not spoiled(party) and not aground(party) until holding(party, fuel_sack_kind) or afloat(party) or carted(party) or fuelled(party) toward ianto by staithe "Get charcoal from Ianto's fuel boat at {fuelvillage}: the salt-pans at {town} go cold in three days without it.".
+  Objective cold_stranded when aground(party) and not spoiled(party) until holding(party, fuel_sack_kind) or fuelled(party) toward sacks by staithe "Take two sacks from the staithe. The boat is aground.".
+  Objective cold_carry when holding(party, fuel_sack_kind) and not spoiled(party) until fuelled(party) or afloat(party) or carted(party) toward trader by shop "Give {trader} the charcoal at the salt-house in {town}.".
+  Objective cold_down when (afloat(party) or carted(party)) and not spoiled(party) until fuelled(party) toward trader by shop "Bring the boat to {town} and tell {trader} at the salt-house who gets the fuel.".
   Rule word_old when fuelled(party) and not stale(cold) { Assert stale(cold). }
   // The boat at the staithe is over once it has left it, and Ffion's want once the fuel has gone where it went
   // (FH-25: the Notes had kept both after the pans were lit).

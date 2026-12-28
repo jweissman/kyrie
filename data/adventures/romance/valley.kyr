@@ -16,5 +16,5 @@ Module romance "The Rose of Orlane" {
     Result "Moss gives way under your hand. The letters beneath it read: STEEL FOR THE PROUD; THE OPEN HAND FOR THE BOUND.".
   }
   // Toward the dragon's own lair, not the gate below it: an aim that ended at the gate led back to it for good.
-  Objective climb_when_told when knows(party, dragon_tale) and not dead(avarrax) and not dragonSpared(party) toward tower "Avarrax holds Saint Arda's abbey from its bell-tower, with Orlane's bell in its hoard. Three treasure-seekers are alive beneath.".
+  Objective climb_when_told when knows(party, dragon_tale) until dead(avarrax) or dragonSpared(party) toward tower "Avarrax holds Saint Arda's abbey from its bell-tower, with Orlane's bell in its hoard. Three treasure-seekers are alive beneath.".
 }

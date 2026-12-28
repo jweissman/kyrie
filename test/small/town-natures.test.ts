@@ -47,6 +47,14 @@ describe('the natures of the first town\'s people', () => {
     // A drawn feature farther from the middle is said before a poor purse: a zealous keeper is zealous.
     expect(PersonWords.said({ ...even, faith: 5 }, 3)).toBe('zealous');
   });
+  // The grades are drawn apart from the manner: "Arannis, callous", of a kind herb-wife (OR-13184).
+  it('are said by no word that their manner belies', () => {
+    const said = (manner: string) => PersonWords.said({ ...even, empathy: 1, faith: 4 }, undefined, manner);
+    expect([said('proud'), said('compassionate')]).toEqual(['callous', 'devout']);
+    const merry = { ...even, demeanor: 5, wit: 2 };
+    expect([PersonWords.said(merry, undefined, 'jovial'), PersonWords.said(merry, undefined, 'grim')])
+      .toEqual(['sunny', 'earnest']);
+  });
   it('speak in a voice of their own, droll or grim, each line within the speech rules', () => {
     const lines = (grades: Partial<typeof even>) => S.kyr(S.nature('provider', 'guardian', grades));
     const warm = (kyr: string) => /Rule oak_warm heard at oak_shrine .* says "([^"]*)"/.exec(kyr)?.[1];
