@@ -7,8 +7,8 @@ import { Village } from '../../src/world/village';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { Tiny } from '../support/tiny';
 
-// What the village's trade is for (DR-510): whatever comes up from under its church is sold at its gate. Each of its
-// people as a drawn country writes them, in a fragment of it.
+// What the village's trade is for (DR-510): whatever comes up from under its church is sold at its gate, and the coin
+// buys ground by the green and a house on it. Each of its people as a drawn country writes them, in a fragment of it.
 class Drawn {
   private static readonly region = WorldAssembler.region('talirawe', [0, 0]);
   static readonly town = Drawn.region.settlements[0]!;
@@ -30,6 +30,8 @@ const { t } = Drawn;
 const acts = (w: Tiny) => w.screen.people.flatMap(p => ChoiceKind.leaves(p.acts));
 const does = (w: Tiny, act: string) => acts(w).filter(a => a.does === act && !a.disabled).map(a => a.label);
 const coin = (w: Tiny) => w.journey.measure('quantity', 'party', 'gold');
+const told = (w: Tiny) => w.journey.taken.at(-1)?.told ?? '';
+const led = (w: Tiny) => w.leaf.glance!.acts.filter(a => a.why === 'home').map(a => a.label);
 
 describe('the trade of the village a life begins in', () => {
   it('sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time', async () => {
@@ -51,5 +53,33 @@ describe('the trade of the village a life begins in', () => {
     expect(does(w, 'sell_finds')).toEqual(['Sell the 4 things you found — 66 coin']);
     await w.perform(acts(w).find(a => a.does === 'sell_finds')!.command!);
     expect([coin(w), does(w, 'sell_valuable'), does(w, 'sell_ware').some(l => l.includes('cloak'))]).toEqual([66, [], true]);
+  });
+  it('sells ground by the green, and the smith puts a house on it, slept in as one\'s own and built on to', async () => {
+    const w = await Tiny.start(`Place ${t} "Hythe" is settlement. Place ${t}_green "the green" is room within ${t} outdoors.
+      ${Drawn.sections('smithy')}\n${Drawn.person('smith')}\n${Drawn.sections('plot')}
+      Company party "You" of 1 at ${t}_green. Initially Set quantity(party, gold) to 140. Goal false.`,
+    { horizon: ['houses', 'inhabitants', 'people'] });
+    // Said at the smith's door, and not on the green, where a life begins.
+    expect(w.leaf.situation.join(' ')).not.toMatch(/for sale|coin/);
+    await w.play('^To the smithy');
+    expect(told(w)).toContain('there is ground for sale by the green, thirty coin.');
+    expect([does(w, 'buy_plot'), does(w, 'raise_house'), led(w)])
+      .toEqual([['Buy the ground by the green, 30 coin'], [], [expect.stringMatching(/^Talk to /)]]);
+    await w.play('^Buy the ground');
+    expect([coin(w), told(w)]).toEqual([110, expect.stringContaining('The ground by the green is yours, to put a house on.')]);
+    expect([does(w, 'buy_plot'), does(w, 'raise_house'), led(w)])
+      .toEqual([[], ['Have a house put up on the ground by the green, 60 coin'], [expect.stringMatching(/^Talk to /)]]);
+    await w.play('^Have a house put up');
+    expect([coin(w), told(w), does(w, 'raise_house')]).toEqual([50, expect.stringContaining('a roof, a hearth and a bed'), []]);
+    await w.play('?^Take your leave', '^To the green', '^To your house');
+    expect(told(w)).toContain('The house smells of sap and new thatch.');
+    expect(led(w)).toContain('Sleep in your own room');
+    await w.play('^Sleep in your own room');
+    expect(w.screen.clock).toStartWith('Day 2');
+    // Something left in its chest stays there, and the smith builds on to it.
+    await w.play('^Put in a ten-foot pole');
+    expect(w.world.related('inside').filter(r => /newchest/.test(r.args[1]!))).toHaveLength(1);
+    await w.play('^To the green', '^To the smithy', '^Have a still-room built on to your house');
+    expect(w.world.related('roomOf').map(r => r.args[1])).toEqual([`t__${t}_plot`, `t__${t}_plot`]);
   });
 });
