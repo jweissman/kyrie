@@ -76,6 +76,15 @@ describe('the gold with one of the company down', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded',
       said: 'Thea is down, and nothing here mends them: carried to a healer, first.' });
   });
+  // With two of four down, a room "beyond you" was lit in gold beside the way up to a healer, for being the aim's way
+  // on, and the page said nothing of why (impatient-presser-v3-10, P107; OR-13093).
+  it('leaves the aim\'s way on no gold beside it, and says what the gold is for', async () => {
+    const t = await down();
+    expect(t.glance.following).toBeUndefined();
+    expect(t.glance.need).toContain('Thea is down: the wounds bound before anything else.');
+    const well = (await Tiny.start(wood(true), { party })).follow('onward');
+    expect(well.glance.following).toEqual([expect.stringMatching(/far/)]);
+  });
   it('leads to a healer there, whose dressing binds the wounds, so that she comes round', async () => {
     const t = await down({ herbwife: true, seed: 'shock0' });
     t.campaign.forced = 'fail';
