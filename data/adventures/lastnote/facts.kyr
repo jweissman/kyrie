@@ -1,0 +1,35 @@
+Module lastnote "The Last Note" {
+  // The three parts of Maud Ellerby's phrase, and what the company knows of the Scar. The parts are Discoveries: to know
+  // one is to have it. The Out is Osmund's, the Lift is the Stone's, the Home is Tamsen's.
+  Discovery trial_known "The Harrowgill Trial is on the Long Allotment on the third day, from noon. The Lady's Run, the last, is at three, and is Maud Ellerby's: the champion's dog works the whole flock alone.".
+  Discovery fettle_waits "Fettle, Maud Ellerby's dog, sits by the Whistling Stone where she died. He will not eat, and will not work for anyone's whistle.".
+  Discovery osmund_second "Osmund Thirsk was second to Maud Ellerby in thirteen Trials. He learned her whistle by listening across the dale.".
+  Discovery osmund_heard "Osmund heard Maud's whistle stop in the middle of a phrase, from across the dale, and waited an hour before he climbed to see why.".
+  Discovery out_known "The Out: three notes up and a long fall, which send a dog wide and away. Osmund Thirsk taught it, as Maud Ellerby whistled it.".
+  Discovery lift_heard "The Lift: the Whistling Stone sings it when the evening wind rises, two notes held and a turn. Maud Ellerby cut the stone to sing it.".
+  Discovery home_heard "A girl's humming in the Ellerby yard at night: a falling phrase of five notes, over and over, unfinished.".
+  Discovery home_known "The Home: five falling notes. Maud whistled it to end a lesson, and to call a dog in. Tamsen hums it when she thinks she is alone.".
+  Discovery phrase_whole "Maud Ellerby's phrase has three parts, the Out, the Lift and the Home. She died after the second. Fettle is waiting for the third.".
+  Discovery tam_maud "Tamsen Ellerby was made to whistle in the fold at five every morning of her childhood, and was never told well done.".
+  Discovery tam_hessel "Tamsen has a place as second flute in the Hessel Season band, and the coach leaves for Hessel on the third morning at nine.".
+  Discovery ewes_gone "The Ellerby ewes have left the lower pasture and stand packed on the high ground above the Stone. Fettle lies facing the Scar, not the village.".
+  Discovery beck_dry "The beck that rises at the foot of Slipe Scar has stopped. Its bed is dry stones, and a little way up the wet begins again behind a bank of peat.".
+  Discovery scar_crack "A crack the width of a forearm runs along the peat-face of Slipe Scar, and it is wider than it was. A dropped stone is a long time reaching the bottom. Everything below it, the Long Allotment first, lies in the line of the fall.".
+  Discovery scar_told "The Reeve has been told that Slipe Scar is moving.".
+  Discovery osmund_wall "Osmund Thirsk will not run Maud Ellerby's dog. He would stand on the wall to see it run by somebody else.".
+  Discovery tam_fold "Tamsen Ellerby is Maud's granddaughter, and left the fold. Everybody tells her what her grandmother would have wanted.".
+  Discovery tam_yes "Tamsen wrote yes to the Hessel band before her grandmother died, and has not taken it back.".
+  Discovery tam_stopped "Tamsen has not whistled to Fettle in three years. She says he will not come for her.".
+  Discovery tam_hummed "Maud Ellerby never whistled the Home to Tamsen. She hummed it, when she thought the girl was asleep.".
+  Entity seat_witness: fact "Osmund Thirsk will stand at Dun Rì beside whoever is not seated, and tell them how it is borne.".
+
+  Relation osmundVouches(group). Relation osmundAsked(group). Relation reeveWaved(group). Relation reeveMoved(group).
+  Relation tamsenTrust(group). Relation tamsenCame(group). Relation tamsenStays(group). Relation tamsenGone(group).
+  Relation wickReleased(group). Relation releasedByTamsen(group). Relation releasedByYou(group).
+  Relation gathered(group). Relation homeSung(group). Relation slid(group).
+  Relation runs(group). Measure runAt(group). Relation missedIt(group). Relation spokenOf(group).
+  Relation fatedTamsen(group). Relation fatedOsmund(group). Relation fatedHobbet(group). Relation fatedFettle(group).
+
+  Query evidence() means (knows(party, scar_crack) and knows(party, beck_dry)) or (knows(party, scar_crack) and knows(party, ewes_gone)) or (knows(party, beck_dry) and knows(party, ewes_gone)).
+  Query phraseKnown() means knows(party, out_known) and knows(party, lift_heard).
+}

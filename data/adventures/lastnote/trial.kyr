@@ -1,0 +1,6 @@
+Module lastnote "The Last Note" {
+  // Which dogs go out first, a different two in each world. The Run and the slide are trial.scene's.
+  Measure runA(). Measure runB().
+  Initially Set runA() to (1d6). Initially Set runB() to (1d6).
+  Hazard peat "the peat" means { Deal (1d8) physical damage to ally unless dexterity save against (13). }
+}

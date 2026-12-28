@@ -359,13 +359,16 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    On a `>` line a bare label ends at its colon, and what follows is told as it is taken; a colon of the label's own
    wants quotes, `> "Proclaim: the masks are off"`. What cannot be taken back is asked first, `[grave: That is one of
    your three.]`. A few of something to spend, three decrees or three matches, is a kind the company holds, `(-1
-   decree)` by each act: it shows among their things, and an act it cannot pay for is not offered.
+   decree)` by each act: it shows among their things, and an act it cannot pay for is not offered. Whether they have
+   one of a kind is `holding(party, decree)`; `carries(party, long_key)` asks for one thing declared by itself (`Item
+   long_key …`). Each is refused where the other is meant.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
 9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
    off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is
    theirs to put, and not the company's, is `> [id captain_who] [asks] Who you are`, put as they are spoken with; what
    may be said to it is `> [answers captain_who] Say nothing`, one answer and no more. A choice that takes time, or
-   whose `OTHERWISE:` does something, is an act with them, offered in the same talk.
+   whose `OTHERWISE:` does something, is an act with them, offered in the same talk. How long is `(an hour)`, `(2 hours)`
+   or `(30 minutes)`, with `time` before it if you like.
 10. **Thing pages**: `THING egg: the egg, at loft`, then what is seen of it in each state, the first how it begins:
    `HALF FULL. …` is `(egg is half_full)` in an act and `[if egg is half_full]` in a guard. A state is a name of the
    module, so no person or place may have it too. A thing is moved as a person is, `(Assert at(egg, barn).)`, and is
@@ -753,7 +756,7 @@ Spec paid "the way down is shut until Malvane is paid" seed "halcyon-paid" {
 
 | Step | Does |
 |---|---|
-| `Play "…", "…".` | takes each choice by its label, or a walk of `specs/walks.json` by its name (`Play arrive.`) |
+| `Play "…", "…".` | takes each choice by its label, or a walk of `specs/walks.json` by its name (`Play arrive.`); `">green"` goes to a place by its id, however the page words the way there |
 | `Fight "…".` | takes a choice that begins a fight, and fights it out |
 | `Roll pass.` / `fail.` / `free.` | how every check comes out from here on; `free` gives the die back |
 | `Coin 12.`, `Give lamp to party.` | the company's coin, or a thing, without the steps that would |

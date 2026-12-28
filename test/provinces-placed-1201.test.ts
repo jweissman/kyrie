@@ -196,7 +196,8 @@ describe('The provinces placed after the first country filled (OR-5910)', () => 
       // A Hill Left Off and The Long Line on 25 December, and the rest on the 26th.
       expect(late.map(p => p.country))
         .toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl', 'borrowedbell', 'leftoff', 'longline',
-          'gaddow', 'drumble', 'crowle', 'bounds', 'strawking', 'soulby', 'bearsrind']);
+          'gaddow', 'drumble', 'crowle', 'bounds', 'strawking', 'soulby', 'bearsrind',
+          'lastnote']);
       for (const p of late) {
         expect(Terrain.distance(atlas.land, town.cell!, p.gate.cell)).toBeGreaterThanOrEqual(Provinces.apart);
         expect(roads.has(p.gate.cell)).toBe(false);

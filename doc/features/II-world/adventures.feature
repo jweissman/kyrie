@@ -999,6 +999,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into soulby by its sign on the green
 
+  Scenario: leads a life from the first town into lastnote by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into lastnote by its sign on the green
+
   Scenario: leads a life from the first town into bearsrind by its sign on the green
     Spec: test/features/world/the-town-leads-on.pin.test.ts
     In: World › The town leads on
@@ -1552,6 +1557,46 @@ Feature: Adventures and their endings
     Spec: data/adventures/soulby/specs/journeys.kyr
     Test: Posy will not play the verse to a hill that is walking, or if she has not been told
 
+  Scenario: Osmund Thirsk says at last to somebody what Maud Ellerby never said
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: Osmund Thirsk says at last to somebody what Maud Ellerby never said
+
+  Scenario: Osmund Thirsk is asked to Dun Rì, for whoever is not seated
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: Osmund Thirsk is asked to Dun Rì, for whoever is not seated
+
+  Scenario: The drove-master's purse goes to whoever got the dog down
+    Spec: data/adventures/lastnote/specs/after.kyr
+    Test: The drove-master's purse goes to whoever got the dog down
+
+  Scenario: the road comes onto the green
+    Spec: data/adventures/lastnote/specs/first.kyr
+    Test: the road comes onto the green
+
+  Scenario: Tamsen finishes the phrase and Fettle gathers the dale
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: Tamsen finishes the phrase and Fettle gathers the dale
+
+  Scenario: the Trial goes up the hill and Fettle works the last run
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the Trial goes up the hill and Fettle works the last run
+
+  Scenario: the company whistles all three parts with the borrowed bone
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the company whistles all three parts with the borrowed bone
+
+  Scenario: the Trial is moved and the dog is never let go
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: the Trial is moved and the dog is never let go
+
+  Scenario: nobody does anything, and the Scar comes down on the Trial
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: nobody does anything, and the Scar comes down on the Trial
+
+  Scenario: Tamsen takes the coach if she is not asked to the Stone
+    Spec: data/adventures/lastnote/specs/journeys.kyr
+    Test: Tamsen takes the coach if she is not asked to the Stone
+
   Scenario: Affery Blaise has said it in front of forty people, and the Factor has gone
     Spec: data/adventures/bearsrind/specs/after.kyr
     Test: Affery Blaise has said it in front of forty people, and the Factor has gone
@@ -1968,6 +2013,17 @@ Feature: Adventures and their endings
     Status: open (28 Dec)
     How: for each, the word its endings mark (`stale(word)`), and a line of `talk` and of `told` for each way it may go,
       in its author's voice
+
+  @OR-13239 @P3 @requirement
+  Scenario: The Last Note's thin parts: its worst end is told and not stood in, and Cob Hallam is never met
+    Wanted: The Last Note's thin parts. Where nobody moves the field and nobody finishes the phrase, the Scar comes down on
+      four hundred people in four lines, and there is nothing to be done there in the hour after. Cob Hallam, who took the
+      dog a bacon rind, and the Rì's drove-master with his purse are named and never met. What goes amiss at the Trial is
+      two dice for its comedy, and turns nothing. No person has played it | its friction.md (adventure/last-note
+      2ba78b4ed3), integrated 28 December
+    Status: open (28 Dec): mended as it was integrated: its days are the company's own; the Run and the Scar are told by
+      where the company stands; the Reeve says whom he would listen to; the purse is given up; the days after stand
+    How: the hour after the Scar as a place to dig in, with whoever was on the wall; Cob Hallam at the Stone by day
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

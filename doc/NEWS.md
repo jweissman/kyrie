@@ -433,6 +433,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **Somebody at home asks where you have been.** Once a story is seen through, telling it to whoever keeps the inn in your
   own town is the next thing the page leads to, and there is a bed for you there that night, with nothing to pay. Every
   town had such a talk but the one a life begins in, and none kept anything of it (OR-13244).
+- **The Last Note**, a new adventure. East in the dales Maud Ellerby, fourteen times champion, has died in the middle of a
+  whistle, and her dog waits at her stone for the rest of it, three days before the Trial and under a hill that is moving.
+  Four ends, by who finishes the phrase and who is believed about the hill (OR-13238).
+- **Things keep their owners' names.** Maud Ellerby's whistle, Dame Hawise's ring and fifty-four more had been said in small
+  letters (OR-13240). In Thrume a draught from a door is felt at last by whoever has the token (OR-13241).
 
 ## Next to land
 

@@ -1,0 +1,33 @@
+Module lastnote "The Last Note" {
+  // Fettle, Maud Ellerby's dog, waits at the Whistling Stone. Three parts make her phrase; the company can sing the Out and
+  // the Lift, but the Home is Tamsen's, in her mouth or in the company's by what she has taught it.
+  Thing fettle "Fettle" at stone {
+    Tries looking.
+    State waiting "A black-and-white dog lies against the foot of the Stone with his chin on his paws and his eyes on the Scar. A hundred yards of dead bracken have been flattened round him. He has not eaten.".
+    State up "Fettle is on his feet beside the Stone, and has been since the phrase ended. He is quivering from the ears to the tail, and he is looking down into the dale.".
+    State away "The hollow where Fettle lay is empty, and the bracken is still flat.".
+    State home "Fettle is asleep on Maud Ellerby's chair, with his nose over the edge of it. One ear turns when the door opens.".
+  }
+  Thing voice_stone "the Whistling Stone" at stone {
+    Tries listening.
+    State standing "A gritstone pillar, cut with channels, and bored through at the shoulder.".
+  }
+  Observe stone_day near voice_stone when tried(voice_stone, listening) and not eveningWind() and not knows(party, lift_heard) "You put your ear to the bored hole. There is a hollow breath, and no tune in it. It is a stone, in the daytime. A boy with a flask going by on the fell says it only speaks when the evening wind rises.".
+  Observe stone_eve near voice_stone when tried(voice_stone, listening) and eveningWind() and not knows(party, lift_heard) "The wind has come round to the west, and the stone begins to sing: two notes held, a catch of breath, and a turn that goes up the wall of the fell and out. The dog lifts his head at the second note, and puts it down at the turn." teaches lift_heard.
+  Observe stone_hollow at stone when not at(fettle, stone) "The hollow at the foot of the Stone is empty, and the bracken is still flat.".
+  Kind maud_whistle "Maud Ellerby's whistle" is treasure worth 0 weighing 1 described "A sheep's shin-bone, cut and bored, worn yellow. The teeth marks at the mouth end are Maud Ellerby's, and under them a girl's.".
+  Action whistle_whole "Whistle all of Maud Ellerby's phrase to Fettle: the Out, the Lift, the Home" at stone before fettle {
+    Description "Three parts, in her order, on her bone.".
+    Requires state(fettle, waiting) and knows(actor, out_known) and knows(actor, lift_heard) and knows(actor, home_known) and holding(actor, maud_whistle) and not wickReleased(actor).
+    Time 20 minutes.
+    On success { Retract state(fettle, waiting). Assert state(fettle, up). Assert wickReleased(actor). Assert releasedByYou(actor). Assert knows(actor, phrase_whole). }
+    Result "You put the bone to your mouth and send the Out, wide and away, and the dog's ears come up. You send the Lift. He is on his feet, a stiff-legged half-step toward the dale, and you give him the Home as you were taught it: five falling notes, the last one short. Fettle stands for a while with his head down. Then he comes to your knee and leans there, hard, the way a dog does when it has been let off a very long lead.".
+  }
+  Action whistle_pair "Whistle the Out and the Lift, and leave the Home to Tamsen" at stone before fettle {
+    Description "Tamsen has the bone. She has not said she will use it.".
+    Requires state(fettle, waiting) and knows(actor, out_known) and knows(actor, lift_heard) and tamsenCame(actor) and at(tamsen, stone) and not wickReleased(actor).
+    Time 20 minutes.
+    On success { Retract state(fettle, waiting). Assert state(fettle, up). Assert wickReleased(actor). Assert releasedByTamsen(actor). Assert knows(actor, phrase_whole). }
+    Result "You whistle the Out through your teeth, badly, and then the Lift. Fettle has lifted his head. Tamsen has the bone whistle in her fist and is not looking at anyone. She lets you get to the end of the second part and stand there with nothing left to whistle. Then she puts the bone in her mouth and gives him the Home: five notes, falling, the last one short. It does not shake. Fettle comes across the grass to her low and fast, and she goes down on her knees in the heather with her face in his neck, and says, into his coat, 'Yes, I know. I know. All right.'".
+  }
+}

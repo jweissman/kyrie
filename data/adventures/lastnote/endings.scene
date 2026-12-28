@@ -1,0 +1,48 @@
+---
+id: lastnote
+title: The Last Note
+---
+EVENT fo_tamsen_whistled when over() and releasedByTamsen(party) and not fatedTamsen(party)
+*Tamsen Ellerby did not take the Friday coach either. In the spring she goes to Hessel with her grandmother's whistle in her bag, and plays second flute at the Season, and writes to Osmund Thirsk every month, and signs it with a bar of five falling notes.*
+(fatedTamsen)
+---
+EVENT fo_tamsen_you when over() and releasedByYou(party) and not fatedTamsen(party)
+*Tamsen Ellerby took the coach, in the end, with the carpet-bag and no whistle. She sends a card from Hessel at the end of the Season. It says, in a hand that has been working hard to be neat: Is he eating.*
+(fatedTamsen)
+---
+EVENT fo_tamsen_gone when over() and tamsenGone(party) and not fatedTamsen(party)
+*Tamsen Ellerby is in Hessel, and plays second flute. She has been told by letter what happened at the Stone. She has not answered it, and is said to have stopped practising for an afternoon.*
+(fatedTamsen)
+---
+EVENT fo_tamsen_stayed when over() and not fatedTamsen(party)
+*Tamsen Ellerby is still in the Ellerby kitchen, and has not unpacked. She sits at the table most evenings with the bone whistle in front of her, and does not pick it up.*
+(fatedTamsen)
+---
+EVENT fo_osmund_run when over() and wickReleased(party) and not fatedOsmund(party)
+*Osmund Thirsk stood on the fold wall and watched the dog work, and was seen to nod, once, a short dip of the chin. It is thought he meant it for the hill.*
+(fatedOsmund)
+---
+EVENT fo_osmund_still when over() and not fatedOsmund(party)
+*Osmund Thirsk went up the fell on the fourth day and sat at the Whistling Stone until dusk with the boxwood on his knee. If he whistled, the wind had it.*
+(fatedOsmund)
+---
+EVENT fo_hobbet_moved when over() and reeveMoved(party) and not fatedHobbet(party)
+*Eben Hobbet has had a board put up on the High Fold: HARROWGILL TRIAL. THE THIRD DAY, NOON. THE FIELD IS HIGHER THIS YEAR. Three stallholders have asked him whether the Trial might go back down, and he has told all three to look at the Allotment.*
+(fatedHobbet)
+---
+EVENT fo_hobbet_gathered when over() and gathered(party) and not reeveMoved(party) and not fatedHobbet(party)
+*Eben Hobbet says he was never in danger, and that he walked up the fold road of his own accord. He has had the Trial's silver cup engraved with the dog's name, and will not explain why a cup for the Lady's Run should say FETTLE, GATHERER.*
+(fatedHobbet)
+---
+EVENT fo_hobbet_lost when over() and not fatedHobbet(party)
+*Eben Hobbet stands at the bottom of the lane behind the Dipper, looking at the new, black, perfectly level ground. He has not spoken since the third night. Somebody has put a cup of tea in his hand, and he is holding it.*
+(fatedHobbet)
+---
+EVENT fo_fettle_gathered when over() and gathered(party) and not fatedFettle(party)
+*Fettle sleeps in the Ellerby kitchen now, on Maud's chair, which nobody has had the heart to stop. He is the only dog in the dale who will not herd anything that is walking away from him.*
+(fatedFettle)
+---
+EVENT fo_fettle_waits when over() and not fatedFettle(party)
+*Fettle is at the Whistling Stone still. In the evenings, when the wind rises, the Stone sings the Lift. He lifts his head every time.*
+(fatedFettle)
+---

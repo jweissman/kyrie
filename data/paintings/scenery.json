@@ -241,7 +241,17 @@
     "bearsrind__upper": "scene-cellar",
     "bearsrind__gut": "scene-mine-gallery",
     "bearsrind__ledge": "scene-mine-tunnel",
-    "bearsrind__den": "scene-cave"
+    "bearsrind__den": "scene-cave",
+    "lastnote__road": "scene-valley-road",
+    "lastnote__green": ["scene-valley-hamlet", "scene-valley-hamlet-night"],
+    "lastnote__taproom": "scene-inn-village",
+    "lastnote__kitchen": ["scene-kitchen", "scene-kitchen-evening"],
+    "lastnote__yard": "scene-farmhouse",
+    "lastnote__allotment": "scene-valley-fields",
+    "lastnote__stone": ["scene-valley-stones", "scene-valley-night"],
+    "lastnote__scarfoot": "scene-peat-banks",
+    "lastnote__crack": "scene-valley-overlook",
+    "lastnote__highfold": "scene-heath"
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},
