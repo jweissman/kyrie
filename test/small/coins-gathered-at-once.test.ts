@@ -49,4 +49,15 @@ describe('scattered coins', () => {
     expect(told[0]).toBe('Nine coin, all told.');
     expect(t.campaign.offered().some(o => o.id.includes('vault_coins'))).toBe(false);
   });
+  // "Gather up what lies here" left "A box: gather up the coins" to a second press (impatient-presser-v3-9, P57 and
+  // P58; OR-13055).
+  it('are gathered with what else lies there, by the one row that takes it all', async () => {
+    const t = await Tiny.start([vault, 'Item coil "a coil of rope" is rope at vault.',
+      'Item brand "a torch" is torch at vault.'].join('\n'), { horizon: ['belongings', 'probing'] });
+    const before = gold(t), pile = t.journey.choices().find(c => c.command?.startsWith('take_pile('))!;
+    await t.perform(pile.command!);
+    expect(gold(t) - before).toBe(9);
+    expect((t.leaf.exchange?.lines ?? []).map(l => l.text)).toContain('Nine coin, all told.');
+    expect(t.journey.choices().filter(c => c.command === gathering)).toEqual([]);
+  });
 });
