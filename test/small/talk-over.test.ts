@@ -4,9 +4,9 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import type { Told } from '../../src/frame/menu-tree';
 import { TalkQuestion } from '../../src/frame/talk-question';
 
-// To leave somebody is no act of its own (OR-13285): a talk is over with the last thing said in it, or with anything done
-// that is not theirs. A page of it turns to the place's own rows, which does nothing, and where it has a row to spare it
-// has the way on too.
+// To leave somebody is no act of its own (OR-13285): a talk is over with the last thing said in it, or with anything
+// done that is not theirs. A page of it turns to the place's own rows, which does nothing, and where it has a row to
+// spare it has the way on too.
 const shop = (more = '') => `
   Place shop "the shop" is room indoors.
   Place lane "the lane" is room outdoors.
@@ -56,6 +56,14 @@ describe('a talk is over', () => {
   it('from the same world however it is done again', async () => {
     const play = async () => { const t = await Talk.with(road); await t.play('Knock on the crate'); return t.campaign.world.key; };
     expect(await play()).toBe(await play());
+  });
+});
+describe('somebody asked again, the talk over', () => {
+  it('answers, and takes it as no new greeting within the hour', async () => {
+    const t = await Talk.with(road);
+    await t.play('Knock on the crate');
+    await t.perform('t__well');
+    expect(t.campaign.history.at(-1)!.voiced!.map(v => v.kind)).toEqual(['answer']);
   });
 });
 describe('the rows of a talk', () => {
@@ -136,7 +144,7 @@ describe('what is said as a talk ends', () => {
 describe('a walk that takes leave', () => {
   it('goes on where the talk is over already, and fails of anybody it was not with', async () => {
     const t = await Talk.with();
-    await t.play('Ask Mabel about the well', 'Take your leave');
+    await t.play('Ask Mabel about the well', '^Take your leave');
     expect(t.journey.taken.map(x => x.label)).toEqual(['Ask Mabel about the well']);
     expect(await t.play('Take your leave').then(() => 'passed', () => 'failed')).toBe('failed');
     await t.perform('talk_to(party,t__mabel,t__shop)');

@@ -162,7 +162,7 @@ export class MonoHour {
   }
   // A talk: its first question not yet asked, once; then its leave.
   private async talk() {
-    const who = (await this.d.inspect()).choices.find(c => /#leave$/.test(c.id))?.id ?? 'someone';
+    const who = await this.page.locator('.talk .speaker h1').first().textContent().catch(() => undefined) ?? 'someone';
     const ask = this.page.locator('.talk .replies:not(.leave) li:not(.asked) > .choice-row').first();
     if (!this.talked.has(who) && await ask.count()) {
       this.talked.add(who);

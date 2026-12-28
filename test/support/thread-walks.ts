@@ -88,7 +88,7 @@ export class ThreadWalks {
     const i = this.draw(key, rows.length);
     if (player === 'wanderer') { return rows[i]; }
     // The adversary: leave a talk at once, else an unmarked row it has tried least, else anything.
-    const leave = rows.find(o => /^(take_leave\(|focus:place$)/.test(o.does ?? o.id));
+    const leave = rows.find(o => TalkWay.leaves(o));
     if (leave && i % 2 === 0) { return leave; }
     const plain = rows.filter(o => !o.aspects.length).sort((a, b) => (tried.get(a.id) ?? 0) - (tried.get(b.id) ?? 0));
     return i % 3 === 0 ? rows[i] : plain[0] ?? rows[i];

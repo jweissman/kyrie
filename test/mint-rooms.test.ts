@@ -74,13 +74,14 @@ describe('Senn and the dead carter', () => {
     expect(t.glance.life?.text).toContain('He’s my father');
     expect(t.screen.observed.map(o => o.id)).not.toContain('t__mint_writ');
     expect(offered(t, 't__mint_shown')).toBeUndefined();
-    await play(t, 'talk_to(t__mint_senn', 'wages_due');
-    expect(told(t)).toContain('under the hand with the cart rope');
-    // What names a contact in town waits till she has been heard out and turned from: it had pushed her own words off
-    // the page, and then come in the middle of them, found by nobody (OR-12960).
+    // What names a contact in town waits till she has been heard out: it had pushed her own words off the page, and
+    // then come in the middle of them, found by nobody (OR-12960). Her talk is over with her last word (OR-13285), and
+    // it is told after that.
+    await play(t, 'talk_to(t__mint_senn');
     expect(t.screen.observed.map(o => o.id)).not.toContain('t__mint_writ');
-    await play(t, 'take_leave');
-    expect(t.screen.observed.map(o => o.id)).toContain('t__mint_writ');
+    await play(t, 'wages_due');
+    expect(told(t)).toContain('under the hand with the cart rope');
+    expect(t.leaf.exchange!.lines.map(l => l.source)).toEqual(['act:t__mint_wages_due', 'observation:t__mint_writ']);
     await play(t, 'go(t__mint_enter', '1_try0', 'go(t__mint_enter');
     expect(t.glance.sight?.text).toContain('A cart lies overturned');
     expect(t.glance.life?.text).toContain('Did you find the penny');
