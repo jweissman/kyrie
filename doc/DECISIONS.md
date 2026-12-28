@@ -3352,6 +3352,15 @@ Source: asks/2026-12-28-srd-rebase.md. Adds to: DR-514.
 Repair gaps in the branch and distinguish source coverage, resolution, focused tests and access in play.
 Source: asks/2026-12-28-srd-review.md. Adds to: DR-514. Review: [closeout](architecture/mission-22/beta/srd-path.md).
 
+### DR-517 · Follow SRD content into encounters and trade · 2026-12-28 · active
+
+Review items, spells, creatures and encounter tables together. Prioritise shared gaps in play and repair them.
+Source: asks/2026-12-28-srd-content.md. Adds to: DR-516. Review: [closeout](architecture/mission-22/beta/srd-path.md).
+Make both wonders work. Source: asks/2026-12-28-srd-wonders.md.
+Use the owner’s rule for Spell Turning and keep the older effects on the Ring of Reprisal.
+Source: asks/2026-12-28-srd-turning.md.
+Review and push the repaired branch. Source: asks/2026-12-28-srd-branch.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

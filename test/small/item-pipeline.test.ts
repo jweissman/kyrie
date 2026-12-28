@@ -21,7 +21,14 @@ describe('the things of the catalog, defined to integrated', () => {
     expect(staff.tiers).toEqual(['legendary']);
     expect(staff.stages).toContain('useful');
     expect(staff.stages).not.toContain('integrated');
-    expect(of('wand_of_wonder')).toEqual(['defined', 'placed']);
+    for (const id of ['scroll_of_dispel_magic', 'wand_of_lightning', 'ring_of_fire_resistance']) {
+      expect(readings.find(r => r.id === id)!.named).toContain('generation/town/chest.json');
+      expect(of(id)).toContain('useful');
+    }
+    expect(of('wand_of_wonder')).toContain('useful');
+    for (const id of ['boots_of_speed', 'boots_of_levitation', 'ring_of_invisibility']) {
+      expect(of(id)).toContain('useful');
+    }
     expect(readings.find(r => r.id === 'box')!.tiers).toEqual([]);
     expect(readings.filter(r => !r.named.length && !r.tiers.length).map(r => r.id)).toEqual([]);
   });

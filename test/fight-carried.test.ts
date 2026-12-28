@@ -82,6 +82,124 @@ describe('a thing that casts a spell', () => {
     expect(read.some(e => e.type === 'damage' && e.target === 'foe' && e.damageType === 'fire')).toBe(true);
     expect(store.get('hero').state.inventory).toEqual([]);
   });
+  it('applies the boots and ring as the fight opens only while worn', () => {
+    for (const [definition, status] of Object.entries({ ring_of_invisibility: 'invisible',
+      boots_of_levitation: 'high_ground', boots_of_speed: 'srd_hastened' })) {
+      const content = new Content(definition);
+      const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
+      const enemy = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'human', classId: 'warrior' });
+      hero.state.inventory = [{ id: 'worn', definition, equipped: true }];
+      enemy.state.inventory = [{ id: 'packed', definition }];
+      const store = new CreatureStore(ItemCatalog.canon, [hero, enemy]);
+      const battle = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+        { creatureId: 'foe', team: 'goblins' }], { seed: 'entry' });
+      expect(battle.state.combatants.filter(c => c.statuses.some(s => s.id === status)).map(c => c.id)).toEqual(['hero']);
+      battle.close();
+    }
+  });
+  it('draws the wand’s nine wonders across seeds, up to five per charge', () => {
+    const wand = ItemCatalog.canon.use('wand_of_wonder')!, seen = new Set<string>();
+    for (let n = 0; n < 16; n++) {
+      const mage = adept([wand.id], 5), enemies = Array.from({ length: 6 }, (_, i) => foe('foe' + i));
+      mage.hp = 100;
+      const { context } = trial(mage, enemies);
+      context.source = { kind: 'item', id: 'rod' };
+      const slots = [...mage.slots!];
+      AbilityUse.perform(wand, mage.id, new Expressions('wonder' + n), context);
+      const actions = context.events.flatMap(e => e.type === 'action' ? [e.command] : []).slice(2);
+      expect(actions.length).toBeGreaterThan(0);
+      expect(actions.length).toBeLessThanOrEqual(5);
+      for (const action of actions) {
+        seen.add(action.ability);
+        if (['heal', 'flight', 'invisibility'].includes(action.ability)) { expect(action.target).toBe('mage'); }
+      }
+      expect(mage.slots).toEqual(slots);
+    }
+    expect([...seen].sort()).toEqual(['cone_of_cold', 'fireball', 'flight', 'heal', 'invisibility',
+      'lightning_bolt', 'magic_missile', 'summon_elemental', 'summon_monster']);
+  });
+  it('spends one of ten charges in battle for a whole draw', () => {
+    const definition = 'wand_of_wonder', content = new Content('wonder');
+    const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
+    hero.state.inventory = [{ id: 'wand', definition }];
+    const enemy = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'goblin', classId: 'thief' });
+    const store = new CreatureStore(ItemCatalog.canon, [hero, enemy]);
+    const battle = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+      { creatureId: 'foe', team: 'goblins' }], { seed: 'scroll' });
+    Carried.toHero(battle);
+    const command = battle.legalCommands().find(c => c.ability === 'item-wand_of_wonder')!;
+    const events = battle.step(command);
+    expect(events.filter(e => e.type === 'action')).toHaveLength(3);
+    battle.close();
+    expect(store.get('hero').state.inventory).toEqual([{ id: 'wand', definition, charges: 9 }]);
+  });
+  it('turns the whole spell on a natural twenty with the original save DC and one slot', () => {
+    const mage = adept(['pain']), enemy = foe();
+    enemy.equipment.modifiers = { ...ItemCatalog.canon.get('ring_of_spell_turning').modifiers };
+    const { context, cast } = trial(mage, [enemy], 'mirror2');
+    cast('pain', enemy.id);
+    expect(enemy.hp).toBe(300);
+    expect(mage.hp).toBeLessThan(200);
+    expect(context.events.filter(e => e.type === 'save').slice(0, 2)).toMatchObject([
+      { target: 'foe', die: 20, difficulty: 19 }, { target: 'mage', difficulty: 19 }]);
+    expect(context.events.filter(e => e.type === 'intercept' && e.turned)).toHaveLength(1);
+    expect(mage.slots!.reduce((a, b) => a + b)).toBe(17);
+  });
+  it('keeps the better die even above seventh level and never turns an eighth-level slot', () => {
+    for (const id of ['domination', 'hold_person']) {
+      const mage = adept([id]), enemy = foe();
+      mage.ready!.fill([], 0, 7);
+      enemy.equipment.modifiers = { turnOnSave: true };
+      const { context, cast } = trial(mage, [enemy], 'mirror2');
+      const rolls = new Expressions('mirror2');
+      const dice = [rolls.number('1d20'), rolls.number('1d20')];
+      cast(id, enemy.id);
+      expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ die: Math.max(...dice) }]);
+      expect(context.events.some(e => e.type === 'intercept' && e.turned)).toBeFalse();
+      expect(mage.slots![id === 'hold_person' ? 7 : 8]).toBe(1);
+    }
+  });
+  it('leaves blasts and spells without saves alone', () => {
+    for (const id of ['fireball', 'magic_missile']) {
+      const run = (worn: boolean) => {
+        const mage = adept([id]), enemy = foe();
+        if (worn) { enemy.equipment.modifiers = { turnOnSave: true }; }
+        const { context, cast } = trial(mage, [enemy], 'mirror2');
+        cast(id, enemy.id);
+        return context.events;
+      };
+      expect(run(true)).toEqual(run(false));
+    }
+  });
+  it('turns a direct spell once even when both sides wear a ring', () => {
+    const turns = new Set<boolean>();
+    for (let n = 0; n < 16; n++) {
+      const mage = adept(['magic_missile'], 1), enemy = foe();
+      for (const f of [mage, enemy]) {
+        f.equipment.modifiers = { ...ItemCatalog.canon.get('ring_of_reprisal').modifiers };
+      }
+      const { cast, context } = trial(mage, [enemy], 'ring' + n);
+      cast('magic_missile', enemy.id);
+      const turned = context.events.filter(e => e.type === 'intercept' && e.turned);
+      expect(turned.length).toBeLessThanOrEqual(1);
+      turns.add(!!turned.length);
+      expect(mage.hp < 200).toBe(!!turned.length);
+      expect(enemy.hp < 300).toBe(!turned.length);
+      expect(mage.slots![0]).toBe(1);
+    }
+    expect(turns.size).toBe(2);
+  });
+  it('answers a successful save against an area spell without turning the blast', () => {
+    const mage = adept(['fireball'], 5), enemy = foe();
+    enemy.dexterity = 90;
+    enemy.equipment.modifiers = { ...ItemCatalog.canon.get('ring_of_reprisal').modifiers };
+    const { cast, context } = trial(mage, [enemy]);
+    cast('fireball', enemy.id);
+    expect(context.events.some(e => e.type === 'intercept' && e.turned)).toBeFalse();
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'save', target: 'foe', success: true }));
+    expect(context.events).toContainEqual(expect.objectContaining({ type: 'damage', target: 'mage', damageType: 'true' }));
+    expect(200 - mage.hp).toBeWithin(1, 7);
+  });
   it('spends one charge to cast Lightning Bolt at the wand’s level and difficulty', () => {
     const definition = 'wand_of_lightning', content = new Content('lightning');
     expect(ItemCatalog.canon.use(definition)!.effects[0]).toMatchObject({ castingLevel: 5 });

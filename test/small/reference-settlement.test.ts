@@ -77,7 +77,11 @@ describe('the reference game\'s settlement', () => {
     for (const [what, fee, n] of ReferenceSettlement.chest) {
       expect(person(`${t}_innkeeper`)).toContain(`Sells ${what} for ${fee} coin from ${n}.`);
       expect([Canon.items[what]?.value, n]).toEqual([fee, 1]);
-      expect(Canon.items[what]?.source?.orsino).toBeTruthy();
+      const item = Canon.items[what]!;
+      if (what === 'ring_of_spell_turning') { expect(item.modifiers?.turnOnSave).toBeTrue(); }
+      else { expect(item.source?.orsino ?? item.source?.srd35).toBeTruthy(); }
+      expect(item.unsupported).toBeUndefined();
+      expect(item.use ?? item.modifiers).toBeTruthy();
     }
     expect(person(`${t}_innkeeper`)).toContain('Sells silvered_bracers for 80 coin from 1.');
     expect(person(`${t}_innkeeper`)).toContain('Sells ring_of_strength for 150 coin from 1.');

@@ -302,7 +302,7 @@ export class CanonValidation {
       // meal cooked in it, which the shared rules ask of a thing in hand (servesAs: needs.kyr, care.kyr).
       for (const s of (i.serves ?? []).filter(s => s === id || !(Canon.items[s] || Canon.skills[s] || s === 'cooking'
         || Object.values(Canon.conditions).some(c => c.grants?.includes(s))))) { this.fail(where, `serves for unknown ${s}`); }
-      // A use Kyr cannot run yet is said (unsupported.use: a wand of wonder's random effect), never left out.
+      // A use Kyr cannot run yet is said (unsupported.use), never left out.
       if (i.category === 'consumable' && !i.use && !i.unsupported?.use) { this.fail(where, 'a consumable needs a use'); }
       if (i.casterLevel !== undefined && (!Number.isSafeInteger(i.casterLevel) || i.casterLevel < 1)) {
         this.fail(where, 'caster level must be a positive whole number');

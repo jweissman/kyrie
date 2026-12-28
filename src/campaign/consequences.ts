@@ -135,7 +135,7 @@ export class Consequences {
     for (const [group, what] of spent.map(r => r.args as [string, string])) {
       const carriers = (definition.actors.find(a => a.id === group)?.members ?? []).map(id => creatures.get(id));
       const [carrier, thing] = this.spendable(carriers, what, 'id') ?? this.spendable(carriers, what, 'definition') ?? [];
-      if (carrier && thing) { Items.drop(creatures, carrier.id, thing.id); }
+      if (carrier && thing) { Items.drop(creatures, carrier.id, thing.id, 'spend'); }
     }
     host.commitWorld(world.introduce(came, changes));
     host.refreshProjection();

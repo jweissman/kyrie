@@ -4,6 +4,7 @@ import { StrikeMagic } from './rules/strike-magic';
 import { WeaponMagic } from './rules/weapon-magic';
 import { SpellTargets } from './rules/spell-targets';
 import { ApparentTime } from './apparent-time';
+import { SpellSaves } from './spell-saves';
 import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
 import { Conditions } from './ports/conditions';
@@ -130,6 +131,7 @@ export class AbilityUse {
     const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
     if (first && !ability.spell?.centered && effects.every((e, i) => !(i ? this.targets(e, targetId, expressions,
       context) : first).length && !this.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
+    const level = SpellTurning.level(ability, context);
     if (!this.begin(ability, chosenId, context)) {
       Object.assign(context, { spell, spellCastId, spellProfile });
       context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
@@ -139,7 +141,9 @@ export class AbilityUse {
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
-    const turned = SpellTurning.resolve(ability, targetId, context), whole = turned === ability;
+    const prior = context.spellSaves;
+    context.spellSaves = undefined;
+    const turned = SpellTurning.resolve(ability, targetId, context, { level, effects }), whole = turned === ability;
     const landed = whole ? effects : turned.effects.filter(e => this.conditionMet(e, actor, context, expressions));
     const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
       area: !!area || !whole }); let applied = 0, failed = 0;
@@ -153,6 +157,7 @@ export class AbilityUse {
       if (took !== 'full') { failed++; }
       return !!took;
     });
+    context.spellSaves = prior;
     if (!context.free && actor?.channel?.spell === ability.id && context.resisting) {
       actor.channel.resistance = Object.fromEntries(context.resisting);
     }
@@ -195,7 +200,10 @@ export class AbilityUse {
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
       for (const target of [...touched].filter(t => area || t.team !== actor.team)) {
         if (SpellTurning.ward(ability, actor, target) || !SpellResistance.overcomes(target, context)) { continue; }
-        if (Effects.save(target, ability.resist.kind, dc, context)) { resisted.add(target.id); }
+        if (context.spellSaves?.get(ability.resist) ?? Effects.save(target, ability.resist.kind, dc, context)) {
+          resisted.add(target.id);
+          if (!Effects.immune(target, ability.resist.kind)) { SpellSaves.saved(target, context); }
+        }
       }
     }
     return resisted;
@@ -219,23 +227,6 @@ export class AbilityUse {
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
         && !g.statuses.some(s => Effects.skips(s.id))
         && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
-  }
-  private static partial(effect: Effect, target: Fighter, { context, expressions }: {
-    context: EffectContext; expressions: Expressions }, values: Record<string, number>) {
-    if (effect.kind === 'apply' && (effect.save?.lesser || effect.save?.lesserStatus)) {
-      Effects.apply(SaveOutcome.reduced(effect, target), target, 0, context);
-      return true;
-    }
-    if (effect.kind === 'damage' && effect.survive) {
-      Effects.apply(effect, target, expressions.harm(effect.survive, values), context);
-      return true;
-    }
-    if (effect.kind !== 'kill' || !effect.survive) { return false; }
-    Effects.damage(target, { amount: expressions.harm(effect.survive, values), type: 'untyped' }, context);
-    if (effect.stun) {
-      Effects.condition({ kind: 'apply', target: 'enemy', status: effect.stun, duration: 1 }, target, context);
-    }
-    return true;
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
@@ -275,15 +266,11 @@ export class AbilityUse {
       }
       amount = Math.floor(amount / 2); took = 'partial';
     }
-    if (effect.save) {
-      const difficulty = expressions.amount(effect.save.difficulty, values);
-      if (AbilityUse.save({ save: effect.save, target, difficulty }, expressions, context)) {
-        // A partial save's lesser hold (see SaveOutcome), never on whoever is proof against it.
-        const proof = !!effect.save.kind && Effects.immune(target, effect.save.kind);
-        if (!proof && AbilityUse.partial(effect, target, options, values)) { return 'partial'; }
-        if (effect.save.success !== 'half') { return false; }
-        amount = Math.floor(amount / 2); took = 'partial';
-      }
+    if (effect.save && SpellSaves.succeeds(effect.save, target, options, values)) {
+      const proof = !!effect.save.kind && Effects.immune(target, effect.save.kind);
+      if (!proof && SpellSaves.partial(effect, target, options, values)) { return 'partial'; }
+      if (effect.save.success !== 'half') { return false; }
+      amount = Math.floor(amount / 2); took = 'partial';
     }
     const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
     const effectContext = WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target)

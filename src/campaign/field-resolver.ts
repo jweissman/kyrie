@@ -132,7 +132,10 @@ export class FieldResolver {
     if (call.name === 'transfer_item') {
       return Items.transfer(creatures, { id: call.args[0]!, label }, call.args[1]!, call.args[2]!);
     }
-    if (call.name === 'drop') { return Items.drop(creatures, call.args[1]!, call.args[0]!); }
+    if (call.name === 'drop') {
+      const spent = action.schema === 'change_thing_spending';
+      return Items.drop(creatures, call.args[1]!, call.args[0]!, spent ? 'spend' : 'keep');
+    }
     if (call.name === 'douse') { return Items.douse(creatures, call.args[0]!); }
     if (call.name === 'realize') { return this.realize(call, host); }
     if (call.name === 'check') {
