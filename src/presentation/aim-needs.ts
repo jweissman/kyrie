@@ -55,13 +55,17 @@ export class AimNeeds {
       { acts, cands: c.cands, world: c.stand, sited: this.sited.bind(this, c), ...chosen ? { chosen } : {} },
       () => c.tended);
   }
-  // Whether the aim followed goes on to somewhere in a site.
-  private static sited(c: AimCase): boolean {
-    const to = AimAside.whither(c.campaign);
-    return !!to && !!SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to);
+  // The site of the place the aim followed goes on to; none known, undefined; one in no site, null.
+  private static site(c: AimCase, to = AimAside.whither(c.campaign)): string | null | undefined {
+    return to && (SiteOutsides.siteOf(EntityIndex.of(c.campaign.module.entities).byId, to) ?? null);
   }
-  // In the dark within a site, the light to hand (AimKindle).
-  static kindle(c: AimCase): Answer | undefined { return AimKindle.first(c); }
+  private static sited(c: AimCase): boolean { return !!this.site(c); }
+  // In the dark within a site, the light to hand (AimKindle): never where the aim goes on out of it, back up a shaft's
+  // rungs into the daylight (OR-10862), which wants no light.
+  static kindle(c: AimCase): Answer | undefined {
+    const to = this.site(c);
+    return to === undefined || to === this.site(c, c.here) ? AimKindle.first(c) : undefined;
+  }
   // A level earned, the night that takes it before the company sets out (AimGrown); never one that would take it past
   // the hour its aim waits for.
   static grown(c: AimCase): Answer | undefined {
