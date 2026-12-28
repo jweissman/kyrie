@@ -7,7 +7,7 @@ import { RandomStreams } from '../rules/random-streams';
 import { Agency } from './agency';
 import { ActionTime } from '../time/action-time'; import { EventDelta } from '../record/event-delta';
 import { Planner } from './planner';
-import { ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change, type LineMark,
+import { Endings, ModuleLine, ModuleWriter, World, KeyedReads, Reads, WorldReads, type Call, type Change, type LineMark,
   type Module, type Operator, type Predicate, type WorldRule, type WorldState, KyrObservations } from 'kyr-lang';
 import { Anchoring } from './anchoring';
 import { Journey } from './journey';
@@ -309,7 +309,7 @@ export class CampaignTick {
   static endings(host: TickHost, happenings: Happening[]) {
     const began = host.world;
     for (const rule of host.module.rules ?? []) {
-      if (rule.effects.some(c => c.kind === 'assert' && c.call.name === 'reached')) {
+      if (rule.effects.some(c => c.kind === 'assert' && c.call.name === 'reached') || Endings.tellsBesides(rule)) {
         this.fire(host, rule, happenings, { began });
       }
     }

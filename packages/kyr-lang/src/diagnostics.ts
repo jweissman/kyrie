@@ -1,3 +1,5 @@
+import { SceneMap } from './scene-map';
+
 // Where a load error is in the author's files, and what else has the name it is about. Kyr's errors name an entity
 // or a call; this finds the line that declares or uses it in the module's own files, and, for a name that collides,
 // the line in the shared rules that already has it ("marsh" is a terrain kind in data/rules/core.kyr).
@@ -115,7 +117,9 @@ export class Diagnostics {
   private static line(files: SourceFile[], pattern: RegExp): string | undefined {
     for (const f of files) {
       const i = f.text.split('\n').findIndex(l => pattern.test(l) && !/^\s*\/\//.test(l));
-      if (i >= 0) { return `${this.short(f.path)}:${i + 1}`; }
+      // A script's text is the Kyr it lowered to: said at the script's own line (a manner misspelt had been said at
+      // its second, whoever's it was: OR-12862).
+      if (i >= 0) { return `${this.short(f.path)}:${SceneMap.at(f.text, i + 1)?.line ?? i + 1}`; }
     }
     return undefined;
   }

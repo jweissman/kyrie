@@ -22,6 +22,15 @@ describe('a parse error', () => {
     expect(finished).not.toContain('"Milestone"');
     expect(finished).toMatch(/^data\/adventures\/x\/a\.kyr:3:/);
   });
+  // The Hill Goes Home's friction (OR-12861): `Expected "\"", "<", ">"…` of an `as sign` after its condition, and
+  // `Expected a letter or "?"` of gold spent.
+  it('says the order of an Observe, and that gold is a measure, where each is written as it is said', () => {
+    expect(Parsed.error('Observe o at a when at(b, a) as sign "It is coming up the lane.".'))
+      .toContain('Hint: what a line is, and how it is perceived, stand before its condition: Observe <id> at <place> as sign');
+    expect(Parsed.error('Action pay "Pay them" at a { On success { Spend 15 gold. } }'))
+      .toContain('Hint: gold is a measure of whoever has it: Decrease quantity(actor, gold) by 15.');
+    expect(Parsed.error('Observe o at a when at(b, a) also "It is coming.".')).not.toContain('Hint');
+  });
   // Tethys's papercut 1: `with` before `at` was answered `Expected "{" or "for"`.
   it('says the order of an Action\'s head where its parts are said in another', () => {
     const order = 'an Action says its parts in one order: its words, `once`, `at` its place, `with` or `before` whom';
