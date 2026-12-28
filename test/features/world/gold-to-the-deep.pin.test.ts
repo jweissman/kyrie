@@ -12,7 +12,9 @@ import { HouseKit } from '../../support/house-kit';
 // November, afternoon, the third time that day: "I still feel like I'm wandering and can't find a dungeon"; OR-2036,
 // OR-2130). Each life the creation page offers in the reference country, begun as the page begins it and played by
 // the gold alone (the row drawn in the aim's gold; where none is, the aim taken up, the player's own choice; in a
-// talk with nothing gold, leaving it: GoldFollower), stands at the stair under the fallen stones within a dozen acts.
+// talk with nothing gold, leaving it: GoldFollower), and the one fight that holds its way taken, stands within a dozen
+// acts in the founder's vault under the village's church, whose broken wall opens on the deep, or at the stair under
+// the fallen stones (DR-510, 28 December; to the stair alone, by the woods, until then).
 // Where the gold had stopped:
 // - the brothers' letter given, the errand's next part was not followed on, and no way out of the shrine was gold
 //   (the field path up from the town's heart was no part of the way the stones were told by);
@@ -22,7 +24,7 @@ import { HouseKit } from '../../support/house-kit';
 //   nothing gold, and the talk was left and taken up again until the walk gave up;
 // - and on the old ride the gold went round by the burners' clearing, not up the slope to the stones.
 describe('World › Gold to the deep', () => {
-  it('leads every life creation offers on s0 to the stair under the stones by gold within twelve acts', async () => {
+  it('leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts', async () => {
     const offered = await GoldFollower.offered('s0');
     expect(offered.length).toBeGreaterThanOrEqual(5);
     const walked = [];
@@ -112,20 +114,23 @@ class Unmapped {
 // was gold at the stair in the dark, and the way back up and the gold down again went round three times): in the dark
 // with a light carried, lighting it is the gold step (AimKindle), and the gold goes on into the barrow, never back up.
 describe('World › Gold to the deep', () => {
-  it('lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones', async () => {
+  it('lights what it carries in the dark under the church, and goes on into the barrow, never back up', async () => {
     const host = new EngineHost(() => undefined), places: string[] = [];
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'tazegoze', origin: 'map', opening: 'none',
       party: [{ name: 'Randal', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    // Sixteen acts: since the reckoning plays plain blows too (OR-10310), the crown's fight is beyond Randal alone, and
-    // the gold takes him back out of the barrow's mouth to the stair for Hamo, who waits there, then in again.
+    // Sixteen acts: by the green, where he is led to somebody who would go down with him, and the crypt (DR-510), where
+    // the light is first and the dead cat on the founder's slab is fought.
+    let lit: string | undefined;
     for (let i = 0; i < 16 && !/barrow_passage$/.test(f.screen.place.id); i++) {
       places.push(f.screen.place.id);
-      const pick = GoldFollower.pick(f);
+      const pick = GoldFollower.pick(f) ?? GoldFollower.fight(f);
+      if (/^light_item/.test(pick?.command ?? '')) { lit ??= f.screen.place.id; }
       expect(pick?.command, `nothing led at ${f.screen.place.id}`).toBeDefined();
       f = await Walked.fought(host, pick!.command!);
     }
     expect(f.screen.place.id).toMatch(/barrow_passage$/);
+    expect(lit).toBe('region__s1_crypt');
     const below = places.slice(places.findIndex(p => /_ud$/.test(p)));
-    expect(below.some(p => /wood_stones$/.test(p)), places.join(' ')).toBe(false);
+    expect(below.some(p => /_(wood_stones|crypt\w*)$/.test(p)), places.join(' ')).toBe(false);
   }, 120000);
 });
