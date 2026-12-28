@@ -971,3 +971,26 @@ Feature: Testing instruments
     Wanted: Landings cost fifteen minutes each, serially, docs included. The owner, 9 December: "definitely consider batching and not maxing out GH wall minutes just because we can here! Certainly obvious docs changes can be aggregated and batched once daily". A landing is rebase and check:fast (~4.5 min behind the heavy-run lock), test:small (~4 min), land.sh's wait for an idle main, and main's push CI (~5 min); on 9 December about ten docs-only commits each paid all of it. Acceptance: gate.sh runs the register specs alone for a landing whose changes are all under doc/ (registers, asks, designs, records); the queue takes a daily docs batch; the next code gate overlaps main's CI and never pushes onto red; the minutes a day's landings cost reported in the sprint's close-out | the owner, 9 December (asks/2026-12-09-batching.md)
     Status: open (9 Dec)
     When: M22-beta, Instruments
+
+  @OR-12666
+  Scenario: A blind player marks apart whether they followed what happened, and whether they could find what to do
+    Spec: test/small/cold-play-health.test.ts
+    In: cold-play evidence
+    Test: reads the two marks a player gives in the place of clarity, and an older run's one as it was (OR-12666)
+    Wanted: one mark of clarity asked both, and stood at 5 or 6 in thirteen runs of thirteen, whatever was mended. Two
+      marks, each with what a 5, a 7 and a 9 mean, in the brief every player is given; a run before them read as it was
+      | the lead, 27 December (DR-500)
+    Status: closed (27 Dec, find-1228): briefs/common.md and scripts/cold-play/prompt.md ask the two; cold/window.json
+      takes them as followed and found, and scripts/health/played.ts shows them beside the older runs' one
+    When: M22-beta, Instruments
+
+  @OR-12667
+  Scenario: Whoever a page says is here has a row on a page of it, and those its turn does not name are counted
+    Spec: test/told-of-census.test.ts
+    In: whoever a page says is here
+    Test: has a row on a page of it, and those the turn does not name are no more than the count kept
+    Wanted: a census kept as a script, with a cheap spec that holds: nobody told of as here who has no row, and a ratchet
+      for those neither among the four nor named on the turn | the lead, 27 December (DR-500)
+    Status: closed (27 Dec, find-1228): scripts/census/told-of.ts plays the kept games of blind play again on the code
+      as it stands; the spec holds the first steps of one of them (told-of.behind in ratchets.json)
+    When: M22-beta, Instruments

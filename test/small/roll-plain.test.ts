@@ -8,12 +8,13 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 // Who is here, said plainly (DN-06, the owner on Lowmouth's green: "Here are Aldous Fenn, the reeve of the
 // wood-wardens, who regulate who cuts what …; Hesper Lowe, …; and Jem Pudding, the players' clown" was one sentence
-// of five semicolons). Three are said each in a sentence with what they are; the rest by name, in one more.
+// of five semicolons). Three are said each in a sentence with what they are; the rest by name, in one more. Each has
+// something to be asked: one who has nothing is not told of so (QuietPeople; test/small/told-of-first).
 const green = (people: string[]) => `
   Place green "the green" is room outdoors.
   Company party "You" of 1 at green.
-  ${people.map((p, i) => `Person p${i} "${p.split(':')[0]}" at green { Role "${p.split(':')[1]}". Ancestry human. Peaceable. }`)
-    .join('\n  ')}
+  ${people.map((p, i) => `Person p${i} "${p.split(':')[0]}" at green { Role "${p.split(':')[1]}". Ancestry human. Peaceable. }
+  Topic asked${i} with p${i} "Ask about the weather" when at(actor, green) once { Says "'Rain,' they say.". }`).join('\n  ')}
   Goal false.`;
 describe('the roll of who is here', () => {
   it('says each of a few in a sentence, and the rest by name', async () => {
