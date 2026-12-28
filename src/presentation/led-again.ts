@@ -8,7 +8,7 @@ import { CompanyRecall } from './company-recall';
 import type { GlancePage } from './glance-page'; import type { Wants } from './need-stood';
 import { AimLeading } from './aim-lead'; import { AimWaits } from './aim-waits';
 import { LeadBears, type Toward } from './lead-bears';
-import { PlayerFrame } from './player-frame'; import { TriedAgain } from './tried-again';
+import { PlayerFrame } from './player-frame'; import { TriedAgain } from './tried-again'; import type { Spent } from './tries';
 import { VisitedPlaces } from './visited-places';
 
 // What the page led with, what of it the company did where, and how much of its story had happened when it did
@@ -61,7 +61,7 @@ interface Gold { from: string; to: string; bore: number; aim: string; held: bool
 // site the aim names has been seen (SiteRest.seen).
 export interface Bar { thing: string; at: string; works?: true }
 // tried: the try that failed there twice, where that stopped it: no stop once it is worth another (TriedAgain).
-export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true; tried?: string;
+export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true; tried?: Spent;
   risks?: string; to?: string; till?: number; last?: true; through?: true }
 // stops: each by the aim and the place, with how much had borne on the aim when the company was last shown it (bore),
 // and how many times running it has come to the same stop there.
@@ -222,12 +222,20 @@ export class LedAgain {
   // Of one the world can be asked of, it is, and nothing counted (WaysOfAim.stopped).
   stopped(place: string, aim = this.aim): Stop | undefined {
     const stop = this.stop(place, aim), shut = !!stop?.bar && !stop.bar.works;
-    if (stop?.tried && TriedAgain.worth(this.#campaign, place, stop.tried)) { return undefined; }
+    if (stop?.tried && !TriedAgain.spent(this.#campaign, place, stop.tried.act)) { return undefined; }
     return stop && (shut || (this.r.bore.get(aim) ?? 0) - stop.bore < 2 ** (stop.times - 1)) ? stop : undefined;
   }
   // The same, lapsed or not.
   stop(place: string, aim = this.aim): (Stop & { bore: number; times: number }) | undefined {
     return this.r.stops.get(`${aim}|${place}`);
+  }
+  // The act of the aim followed that stopped it somewhere, worth no other try yet, and where (Tries).
+  get spent(): { from: string; tried: Spent } | undefined {
+    return [...this.r.stops].flatMap(([at, { tried }]) => {
+      const i = at.lastIndexOf('|'), from = at.slice(i + 1);
+      return at.slice(0, i) === this.aim && tried && TriedAgain.spent(this.#campaign, from, tried.act)
+        ? [{ from, tried }] : [];
+    }).at(-1);
   }
   // Whether any aim, followed at a place, was shown to go no further there, on a page since the last command or before
   // it, and that stands.
