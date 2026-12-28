@@ -86,6 +86,7 @@ export class WaysOfAim {
   static stopped(campaign: Campaign, place: string): Stop | undefined {
     const led = LedAgain.of(campaign), was = led.stop(place), stop = was?.kept ? undefined : led.stopped(place);
     if (was?.till !== undefined && was.till <= campaign.elapsed) { return undefined; }
+    if (was?.tried) { return stop; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
     return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
   }
