@@ -41,8 +41,8 @@ export class FightThreshold {
     }
     if (!harms.length) { return undefined; }
     const many = foes.length > 1, who = many ? 'They' : this.one(foes[0]!);
-    const hits = `${many ? 'hit' : 'hits'} for ${FightStakes.harm([Math.min(...harms.map(h => h[0])),
-      Math.max(...harms.map(h => h[1]))])}.`;
+    const hits = `${many ? 'hit' : 'hits'} for ${FightStakes.harm(harms.reduce(([least, most], h) =>
+      [Math.min(least, h[0]), Math.max(most, h[1])]))}.`;
     const whom = ours.filter(f => falls.has(f)).map(f => SecondPerson.called(f.name, f.id === state.you));
     const fells = whom.length ? ` ${many ? 'One of them' : who} could bring ${Words.listed(whom, 'or')} down in one turn.` : '';
     const health = `${many ? 'have' : 'has'} ${foes.reduce((n, f) => n + f.hp, 0)} health${many ? ' among them' : ''}`;
