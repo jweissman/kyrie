@@ -122,7 +122,7 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
     s = await RunnerFind.act(r, s, /^Ask Oswy Hart about the antlers/);
     expect(text(s)).toContain("The seventeenth isn't delighting nobody.");
     s = await RunnerFind.act(r, s, /^Take your leave of Oswy Hart/);
-    s = await RunnerFind.act(r, s, /^To the bare room over the taproom/);
+    s = await RunnerFind.act(r, s, /^(?:Out t|T)o the bare room over the taproom/);
     s = await RunnerFind.act(r, s, /^Ask Bet Hart what the room should be/);
     expect(text(s)).toContain('A room, not a forest!');
     s = await RunnerFind.act(r, s, /^Wash the walls green/);
@@ -151,7 +151,7 @@ describe('World › The fading folk hero', () => {
     // The house's keeper is asked once Garrick has told his own tale (6 December, town-1210).
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Take your leave of Garrick Thorne/);
-    s = await RunnerFind.act(r, s, /^Ask .+ about Garrick Thorne/);
+    s = await RunnerFind.act(r, s, /^(?:Ask .+|Talk to .+ — ask) about Garrick Thorne$/);
     expect(text(s)).toContain('His fingers shake so, he drinks with two.');
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
     expect(text(s)).toContain('Twelve coin, and not a word to the children.');
@@ -176,7 +176,7 @@ describe('World › The fading folk hero', () => {
     let s = said(r);
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Take your leave of Garrick Thorne/);
-    s = await RunnerFind.act(r, s, /^Ask .+ about Garrick Thorne/);
+    s = await RunnerFind.act(r, s, /^(?:Ask .+|Talk to .+ — ask) about Garrick Thorne$/);
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
     s = await RunnerFind.act(r, s, /^Say you will kill it for him/);
     s = await RunnerFind.act(r, s, landing);
@@ -289,7 +289,7 @@ describe('Pleasure › The night sky, for every life', () => {
 });
 // Pleasure › A lead to the waterside (Fun Friday, 24 December; the Fun Friday review of 23 December: the waterside's
 // boat, riddle and drawing were a map journey from the first town, and nobody there spoke of them). Of an afternoon a
-// girl rows in to the landing at Streamhold; one who has seen her asks Finnan where she comes from, and is told the
+// girl brings eels to the green at Streamhold; one who has seen her asks Finnan where she comes from, and is told the
 // village by name and why to go (RegionWaterside.lead). Known, it is on the map once a map is bought: a reason to open
 // it that is not a fight. Never among the four on arrival, and never gold.
 describe('Pleasure › A lead to the waterside', () => {
@@ -304,11 +304,11 @@ describe('Pleasure › A lead to the waterside', () => {
     expect(all(s).some(o => /girl with the eels/.test(o.label))).toBe(false);
     s = await RunnerFind.act(r, s, /^To Streamhold green/);
     for (let i = 0; i < 10 && !knows('region__s1_ws_seen'); i++) { s = await RunnerFind.act(r, s, /^Wait an hour/); }
-    expect(text(s)).toContain('A girl rows in to the quay with a basket of eels.');
+    expect(text(s)).toContain('A girl crosses the green with a basket of eels, her skirts wet from rowing.');
     // Found, not handed out: not among the four on coming back to the house.
     s = await RunnerFind.act(r, s, /^To Finnan's house/);
     expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
-    s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels rows in from/);
+    s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels comes from/);
     expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. '\w+ keeps the boats there/);
     expect(knows('region__s1_ws_heard')).toBe(true);
     // A lead, not an aim: no gold toward it.
@@ -321,7 +321,10 @@ describe('Pleasure › A lead to the waterside', () => {
     expect(all(s).map(o => o.label)).toContain('Set out for the waterside at Brookfast');
     // Gone to, the boat is lent and rowed out in the evening.
     s = await RunnerFind.act(r, s, /^Set out for the waterside at Brookfast/);
-    expect(c.world.one('at', 'party')).toBe('region__s3_waterside');
+    // (Called over to the town's green on the way, the company goes on from there.)
+    expect(c.world.one('at', 'party')).toMatch(/^region__s3_/);
+    if (c.world.one('at', 'party') !== `${town}_waterside`) { s = await RunnerFind.act(r, s, /^To the waterside at Brookfast/); }
+    expect(c.world.one('at', 'party')).toBe(`${town}_waterside`);
     s = await RunnerFind.act(r, s, /^Ask \w+ for the loan of a boat/);
     s = await RunnerFind.act(r, s, /^Row out from the jetty/);
     expect(text(s)).toMatch(/You pull out/);
