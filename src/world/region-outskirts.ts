@@ -11,6 +11,7 @@ import { RegionGeography } from './region-geography';
 import { RegionSites } from './region-sites';
 import type { Region, Settlement } from './region-writer';
 import { RegionKey } from './region-key';
+import { Village } from './village';
 
 // Two places a short walk from the town the company begins in, to go and look at (the owner, 10 November): the Hall,
 // the house of whoever holds the land now, and the first makers' stones on the hill above the town. What they are is
@@ -60,7 +61,9 @@ export class RegionOutskirts {
     const peopled = this.peopled(region, s), key = `${RegionKey.of(region)}:${s.id}`, filled = { ...all, ...this.others(region, s) };
     const sections = [...KyrTemplates.choose(this.template, `${key}:outskirts`, all),
       ...KyrTemplates.choose(this.deepened, `${key}:outskirts-deep`, all),
-      ...peopled ? [...KyrTemplates.choose(this.neighbourly, `${key}:neighbours`, all),
+      ...peopled ? [...KyrTemplates.choose(this.neighbourly, `${key}:neighbours`, all)
+        // The village's town has its table in the country's own lines (CountryLines).
+        .filter(x => x.group !== 'table' || s !== Village.town(region)),
         ...KyrTemplates.choose(this.troubled, `${key}:troubles`, all),
         ...KyrTemplates.choose(this.contested, `${key}:conflict`, filled)] : []];
     return { sections, filled, peopled };

@@ -48,28 +48,28 @@ describe('Character › The commoner lives in the engine', () => {
     // No coin and a dagger (the wealth chart, OR-7451: "commoner should start with literally nothing"); nobody's; the
     // living to make the one aim of the standing.
     expect([n('quantity', 'party', 'gold'), holds('stationOf', 'party', 'station_commoner')]).toEqual([0, true]);
-    await act('^To the landing');
+    await act('^To Streamhold green');
     expect(aims()).toContain('standing__living');
     let days = 0;
     while (n('wages', 'party') < 20 && days++ < 8) {
-      await act("^To Levan's store");
+      await act('^To the gate of Streamhold');
       // A ration bought for the morrow where the purse runs to it.
       if (n('quantity', 'party', 'rations') < 1 && n('quantity', 'party', 'gold') >= 2) { await act('^Buy › A ration'); }
       // Levan sells nothing to a coat like hers until she has worked a day for him (OR-11386).
       expect(holds('refusesService', P('merchant'), 'party')).toBe(days === 1);
       await act('^Hire on');
       expect(holds('refusesService', P('merchant'), 'party')).toBe(false);
-      await act('^To the landing'); await act("^To Finnan's house");
+      await act('^To Streamhold green'); await act("^To Finnan's house");
       await act('^Split wood');
       // Spent: nobody takes on a weary body.
       expect(holds('weary', 'party')).toBe(true);
       expect(labels().some(l => /^Split wood/.test(l))).toBe(false);
-      await act('^To the landing'); await act('^To the shrine');
+      await act('^To Streamhold green'); await act('^To the church');
       // Weary, as at night, the shrine's keeper is led for the bed, the row doing it and saying so
       // ("Talk to Samwise — take a pallet…": TB-01, CL-45; OR-7534).
-      await act('^(Talk to Samwise — )?Take .*pallet');
+      await act('^(Talk to Samwise — )?(Take .*pallet|Rest six hours)');
       expect(holds('weary', 'party')).toBe(false);
-      await act('^To the landing');
+      await act('^To Streamhold green');
     }
     // Four days of it, the wages all told; vouched for, a hero now, and the living no longer the aim.
     expect(days).toBe(4);
