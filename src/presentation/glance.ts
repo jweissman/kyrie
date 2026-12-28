@@ -65,19 +65,21 @@ export class Glance {
   private static said(page: GlancePage): Pick<View, 'aim' | 'goal' | 'need' | 'stood' | 'after'> {
     const { campaign, screen, told, reading, rows: { cands } } = page, wants = this.wants(page);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred),
-      !!reading.needs.dark || !!reading.needs.shops), ...wants.bars, ...wants.gold,
+      !!reading.needs.dark || !!reading.needs.shops), ...wants.state, ...wants.bars, ...wants.gold,
       ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)];
-    const stood = NeedStood.of(campaign, page.here, wants);
+    // What holds one who can only lie there is said for as long as it does (the owner's trap, 11 November).
+    const held = page.leads.acts.some(a => a.why === 'helpless');
+    const stood = NeedStood.of(campaign, page.here, held ? { ...wants, state: [] } : wants);
     const aim = this.aim(page), after = told && this.after(page, told);
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = page.arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
     return { ...aim ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {},
       ...stood.length ? { stood } : {}, ...after ? { after } : {} };
   }
-  // What it says of the way on: what bars it, and why the gold stops.
+  // What it says of the company and of the way on: how each stands, what bars it, and why the gold stops.
   private static wants({ campaign, screen, reading, helped, leads: { acts, continuance, past } }: GlancePage): Wants {
-    return { bars: Threshold.barred(screen, reading.named, campaign),
-      gold: GoldSaid.drawn(continuance, helped, acts, past) };
+    const gold = GoldSaid.drawn(continuance, helped, acts, past);
+    return { state: this.state(screen, gold), bars: Threshold.barred(screen, reading.named, campaign), gold };
   }
   // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when the
   // aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).
@@ -103,9 +105,12 @@ export class Glance {
   // The host's part: the journey set out on and not yet come to the end of is gone on with first of what the aims ask
   // ("Go on to Gaudumport"), and the game taken up again opens as a return.
   // Engaged (at: the frame it was made for), no journey is gone on with until the threat is answered (OR-163), or the
-  // occasion left (OR-177).
-  static held(glance: View, host: Host, at?: Pick<Screen, 'warned' | 'engaged'>): View {
-    const { bound } = at && Engaged.holds(at) ? { bound: undefined } : HeldActs.of(host);
+  // occasion left (OR-177). Nor beside the way there itself, led with already: "Go on to the old corn-store" had stood
+  // over the gold "To the old corn-store" next door (OR-12917).
+  static held(glance: View, host: Host, at?: Pick<Screen, 'warned' | 'engaged' | 'exits'>): View {
+    const next = at?.exits.filter(e => e.destination.id === host.bound?.id).map(e => e.id) ?? [];
+    const { bound } = at && (Engaged.holds(at) || glance.acts.some(a => next.includes(a.exit ?? '')))
+      ? { bound: undefined } : HeldActs.of(host);
     const acts = bound ? this.first(glance.acts, bound) : glance.acts;
     const offer = bound && glance.offer ? Offers.headed(glance.offer, bound) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,
@@ -143,11 +148,17 @@ export class Glance {
   // arbitrate between the two (the blind playtest, 13 November).
   // So with the dark ahead, nothing to see it by: why the way down is not led with (see CompanyLight). And dark with a
   // light to hand says the light is there: "Need: Dark" had read as a want of the dark (cold play 5, CL-38).
-  private static need({ expedition: e, dark, party }: Screen, lightable: boolean, ahead: boolean): string[] {
+  private static need({ expedition: e, dark }: Screen, lightable: boolean, ahead: boolean): string[] {
     return [...e.hungry ? ['Hungry'] : [], ...e.weary ? ['Weary'] : [],
-      ...dark ? [lightable ? 'Dark, a light to hand' : 'No light'] : ahead ? ['No light'] : [],
-      ...party.filter(m => m.hp < m.maxHp / 2 || m.conditions.length).map(m => `${m.name}: ${[
-        ...m.hp < m.maxHp / 2 ? [Words.hurt(m.hp, m.maxHp)] : [],
-        ...m.conditions.map(c => c.toLowerCase())].join(', ')}`)];
+      ...dark ? [lightable ? 'Dark, a light to hand' : 'No light'] : ahead ? ['No light'] : []];
+  }
+  // How each of them stands. Down is not said twice in one breath: "Wenna: down. Wenna is down, and no way to a bed or
+  // a healer is known from here." (OR-12914), where what stops the gold names them.
+  private static state({ party }: Screen, gold: readonly string[]): string[] {
+    return party.flatMap(m => {
+      const low = m.hp < m.maxHp / 2 && (m.hp > 0 || !gold.some(g => g.includes(m.name)));
+      const said = [...low ? [Words.hurt(m.hp, m.maxHp)] : [], ...m.conditions.map(c => c.toLowerCase())];
+      return said.length ? [`${m.name}: ${said.join(', ')}`] : [];
+    });
   }
 }

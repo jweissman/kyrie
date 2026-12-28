@@ -11,8 +11,8 @@ import type { ActionFeedback } from './action-feedback';
 // golem felled Laucian and Tam fled, and "You get away. You are clear of the fight." was all that any page said of
 // either). The company goes whole, whoever can stand carrying whoever cannot; one who follows it and does not come is
 // said to be left behind, and where (ActConsequences.behind). Read from how each stands, never from the fight's words.
-// Each: the company, the one who plays first and called "you".
-export interface Fated { name: string; down: boolean }
+// Each: the company, the one who plays first and called "you"; lay: already down as the fight began.
+export interface Fated { name: string; down: boolean; lay?: true }
 interface Company { party: readonly { id: string; name: string; hp: number }[] }
 export class FightFates {
   // How a fight ended, and who in the company fell in it: of several in one command, the last (OR-8701: a first fight
@@ -21,7 +21,7 @@ export class FightFates {
     const ended = events.findLast(e => e.type === 'end');
     if (ended?.type !== 'end') { return undefined; }
     const down = this.downed(events, before, after).downed;
-    const said = this.told(events, after).fates?.told ?? (down ? Narration.downed(down) : '');
+    const said = this.told(events, before, after).fates?.told ?? (down ? Narration.downed(down) : '');
     return `${ended.outcome === 'fighters' ? FightEnd.won(ended) : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
       ? 'Your opponent flees, and the ground is yours.' : 'You are clear of the fight.'
       : ended.outcome === 'goblins' ? ended.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.'
@@ -33,8 +33,10 @@ export class FightFates {
     const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
     return fallen.length ? { downed: fallen.map(p => LineMoments.fell(after, p)) } : {};
   }
-  static told(events: readonly CombatEvent[], after: Company): { fates?: { told?: string; after?: string } } {
-    const fates = this.left(events, this.led(after.party, after.party[0]?.id));
+  static told(events: readonly CombatEvent[], before: Company, after: Company):
+    { fates?: { told?: string; after?: string } } {
+    const lay = new Set(before.party.filter(p => p.hp <= 0).map(p => p.id));
+    const fates = this.left(events, this.led(after.party, after.party[0]?.id, lay));
     return Object.keys(fates).length ? { fates } : {};
   }
   // On the fight's own page, and in the telling of one that had none: everyone in it, by name. One who fights alone is
@@ -55,11 +57,13 @@ export class FightFates {
     return `${Words.upper(who)} are down, and ${all} ${carry} you${down.length > 2 ? ' all' : down.length > 1 ? ' both' : ''}.`;
   }
   // What a command's last fight left to be told of the company: as it is told with its end (told), and on the first
-  // page after (after), where a fight won or lost leaves someone down too, and the company stands where it fought.
+  // page after (after), where a fight won or lost leaves someone down too, and the company stands where it fought: who
+  // fell in it, for "Alma Wade is down." had been told as new after each of three fights she lay through (OR-12914).
   static left(events: readonly CombatEvent[], each: readonly Fated[]): { told?: string; after?: string } {
     if (!events.some(e => e.type === 'end')) { return {}; }
-    const ran = this.ran(events), { up, down } = this.apart(each), told = ran ? this.fled(each) : undefined;
-    const after = ran ? this.carried(each) : up.length && down.length ? Narration.downed(down) : undefined;
+    const ran = this.ran(events), { up } = this.apart(each), told = ran ? this.fled(each) : undefined;
+    const fell = this.apart(each.filter(f => !f.lay)).down;
+    const after = ran ? this.carried(each) : up.length && fell.length ? Narration.downed(fell) : undefined;
     return { ...told ? { told } : {}, ...after ? { after } : {} };
   }
   // The act's telling where it is how a fight ended, each line the fight's, with who it left down and what became of
@@ -84,9 +88,11 @@ export class FightFates {
     const ours = state.combatants.filter(f => f.team === 'fighters' && !f.summoner);
     return this.led(ours, state.you);
   }
-  static led(ours: readonly { id: string; name: string; hp: number }[], you: string | undefined): Fated[] {
+  static led(ours: readonly { id: string; name: string; hp: number }[], you?: string,
+    lay?: ReadonlySet<string>): Fated[] {
     return [...ours].sort((a, b) => Number(b.id === you) - Number(a.id === you))
-      .map(f => ({ name: SecondPerson.who(SecondPerson.called(f.name, f.id === you)), down: f.hp <= 0 }));
+      .map(f => ({ name: SecondPerson.who(SecondPerson.called(f.name, f.id === you)), down: f.hp <= 0,
+        ...lay?.has(f.id) ? { lay: true as const } : {} }));
   }
   private static are(names: readonly string[]): string { return names.length > 1 || names[0] === 'you' ? 'are' : 'is'; }
   private static apart(each: readonly Fated[]): { up: string[]; down: string[] } {

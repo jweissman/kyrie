@@ -2,10 +2,10 @@ Module brood_hollow "A brood under the hill" {
   Description "Cave spiders nest under a hill. A silk-gatherer lives by their silk; a shepherd loses a ewe to them every night. Burn them out, fight them, or feed their mother and keep the peace.".
   Entity party: group "Your company".
   Place hollow "The hollow" is site.
-  Place mouth "The way down" is room within hollow.
+  Place mouth "the way down" is room within hollow.
   Place workroom "Where the silk is worked" is room within hollow.
-  Place below "The cave below" is room within hollow.
-  Place nest "The nest" is room within hollow.
+  Place below "the cave below" is room within hollow.
+  Place nest "the nest" is room within hollow.
   Place pasture "Where the flock grazes" is room.
   Place gossip "Where news is passed on" is room.
   Entity web_way: passage "The way into the nest".

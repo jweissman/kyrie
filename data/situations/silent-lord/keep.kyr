@@ -36,12 +36,12 @@ Module silent_lord "The silent lord" {
   Initially Set feastDay(house) to 12.
 
   // ---- The keep: three levels, nineteen rooms.
-  Place hold "The keep" is site within land. Initially Assert landform(hold, land_tower).
-  Place ward_l "The outer ward" is level within hold.
-  Place keep_l "The keep itself" is level within hold.
+  Place hold "the keep" is site within land. Initially Assert landform(hold, land_tower).
+  Place ward_l "the outer ward" is level within hold.
+  Place keep_l "the keep itself" is level within hold.
   Place below_l "Below the keep" is level within hold.
   // Up the stairs from the hall (MT-11: the stairs had gone nowhere higher): the solar and the guest chamber.
-  Place upper_l "The top of the keep" is level within hold.
+  Place upper_l "the top of the keep" is level within hold.
 
   Place gatehouse "the gatehouse" is room within ward_l indoors.
   Place ward "the ward" is room within ward_l outdoors.

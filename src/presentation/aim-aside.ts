@@ -508,7 +508,7 @@ export class AimAside {
     if (!plan?.legs.length) { return `You know of ${name}, and of no way there from here.`; }
     const first = CompanySenses.label(campaign, plan.legs[0]!.to), on = plan.legs.length > 1;
     const far = `${this.time(plan.minutes)} from here${on ? `, by ${first}` : ''}`;
-    return `${this.upper(name)} is ${plan.toward ? `somewhere in ${plan.toward}, ` : ''}${far}.`;
+    return `${this.upper(name)} ${Counted.several(name) ? 'are' : 'is'} ${plan.toward ? `somewhere in ${plan.toward}, ` : ''}${far}.`;
   }
   // To the nearest ten minutes, as a walk is reckoned by those who take it.
   private static time(minutes: number): string {

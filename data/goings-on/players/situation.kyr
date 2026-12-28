@@ -144,7 +144,7 @@ Module players "The players on the green" {
     Assert hatHome(gosse). }
 
   // ── Paying, or making the money ─────────────────────────────────────────────────────────────────────────────────
-  Action pay_reckoning(actor: group, site: place) "Pay {keeper} the players' reckoning, eight coin" with keeper {
+  Action pay_reckoning(actor: group, site: place) "Pay {keeper} the players' reckoning" with keeper {
     Time 2 minutes.
     Requires stuck(gosse) and not gone(gosse)
       and quantity(actor, gold) >= 8 and (knows(actor, on_green) or toldMatter(keeper, actor)).

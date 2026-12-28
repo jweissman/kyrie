@@ -35,10 +35,10 @@ SCENE THE ANSWER with asker
 * Pay the smith, and hold {asker}'s hand [when nobody has answered and you are by the green; 30 minutes]
     *{asker} does hit him. The smith has had worse, and gives {them asker} the tooth in a twist of paper.*
     (the tooth is out) (pay 3 gold) ({asker} is obliged to you)
-* Draw it yourself [brawn against a good root 13; when nobody has answered; 10 minutes]
+* Draw {asker}'s tooth yourself [brawn against a good root 13; when nobody has answered; 10 minutes]
     success: *It comes on the third pull, and you both sit down on the floor.* (the tooth is out) ({asker} is obliged to you)
     failure: *You get a tooth. It is not the tooth.* (a tooth is out) ({asker} disliked that)
-* Tell {asker} it will pass [when nobody has answered]
+* Tell {asker} the tooth will settle [when nobody has answered]
     *{asker} nods, carefully.*
     (the tooth stays in) ({asker} is refused)
 ---

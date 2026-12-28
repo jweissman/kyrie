@@ -26,7 +26,9 @@ export class TaughtSigns {
     if (!learnt.size) { return []; }
     // Nor what stands because of a happening told with it (WentBy).
     const { held } = WentBy.signs({ campaign }, told);
-    const before = new Set(past.slice(0, talk).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
+    // A life whose first act is a talk had the place told on the page it was asked from: what its greeting perceived
+    // stood there ("two columns of smoke stand on the ridge", told whole again seven pages on: OR-12915).
+    const before = new Set(past.slice(0, talk || 1).flatMap(e => (e.perceptions ?? []).map(p => p.id)));
     // What the page showed before any act perceived it (a life's first page: the dark's own lines, told over the
     // loading) was read there, and only teaches now: a line that teaches had been read twice (the oubliette's rebuild).
     const witnessed = new Set(past.flatMap(e => (e.perceptions ?? []).map(p => p.id)));
