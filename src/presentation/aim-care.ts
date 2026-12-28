@@ -1,3 +1,4 @@
+import { AimBack } from './aim-back';
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import { Conditions as ConditionSense } from '../ports/conditions';
@@ -40,6 +41,10 @@ export class AimCare {
     if (!down.length) { return undefined; }
     const who = this.names(down.map(d => d.m.name)), is = down.length > 1 ? 'are' : 'is';
     const open = at.cands.filter(c => !c.barred && !c.held);
+    const back = down.some(d => !d.bound) ? AimBack.from(campaign, screen, open) : undefined;
+    if (back) {
+      return { step: back.way, said: `${who} ${is} down, with ${back.by} at hand: go back, and bind the wounds there.` };
+    }
     const tend = open.find(c => c.kind === 'tend' && down.some(d => !d.bound && c.choice === `mend:${d.m.id}`));
     if (tend) { return { step: tend, said: `${who} ${is} down: the wounds bound before anything else.` }; }
     // A rest that rests (CompanyLodging.mends): else the way to a bed or a healer, where a ration is to be had.
