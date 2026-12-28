@@ -29,7 +29,7 @@ it('a night in a bed, broken into, is told as a rest broken, and one that is not
   expect([!!cut.event.cut, told.startsWith(Interruption.unrested), cut.broken]).toEqual([true, true, []]);
   expect(told).not.toContain('sleep long');
   expect([!!whole.event.cut, whole.event.response]).toEqual([false,
-    'You eat what is put in front of you, and sleep long, under a roof.']);
+    'You eat a hot supper and sleep long under a roof.']);
 });
 
 // "Your rest is broken. ‘Two days,’ says Thamior", of a favour done the day before, and the six hours were to begin

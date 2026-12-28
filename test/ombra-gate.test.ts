@@ -51,7 +51,7 @@ describe('The Gate of Strangers: Mother Tibb, the Almanack and the sheet', () =>
     await g.play('=day 1 21:30', 'To the Hospice dormitory');
     expect(g.j.offers('^Take a bed')).toBe(true);
     await g.play('Take a bed');
-    expect(g.page).toMatch(/sleep long, under a roof/);
+    expect(g.page).toMatch(/sleep long under a roof/);
   });
 
   it('refuses the bed to a mask, and says why: a mask in the hall is a burglar who has not made up his mind', async () => {
