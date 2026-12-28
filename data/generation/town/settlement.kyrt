@@ -70,6 +70,7 @@
   Observe {t}_tolled at {at} when {!tolled} "Everyone here grumbles about {?collector} and the toll on the road. Food is dearer, and there is less of it.".
   Rule {t}_toll_told when {t}_toll_priced() and at(party, {at}) and not {t}_toll_heard() { Assert {t}_toll_heard(). }
   Rule {t}_toll_over when {!open} and {t}_toll_heard() and at(party, {at}) says "‘No more toll,’ {{t}_innkeeper} says. ‘Meals are a coin cheaper.’" { Retract {t}_toll_heard(). }
+--- dear
   Topic {t}_dear_asked with {t}_innkeeper "Ask why food is dear" when {t}_toll_priced() once {
     Says "‘The toll. The carter pays at the bar, and I pay the carter. It is a coin on each meal until the road is open.’".
   }
