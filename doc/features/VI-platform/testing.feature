@@ -1031,4 +1031,13 @@ Feature: Testing instruments
     Status: closed (28 Dec, join-1229): whether an aim only waits is asked of the aim (AimWaits.idle), by the page and by
       the count, never of its words; s4's warrior, who had held to the penny for sixty presses with nothing gold, lets go
       of it at once, and none of the lives' other nine aims comes to a press with nothing toward it
+
+  @OR-13044 @P3 @defect
+  Scenario: A blind session says a line the page draws twice running as drawn twice
+    Wanted: "a second Strike at the crocodile showed no result": the page had told both misses, in the same words, and the
+      kit dropped the second | impatient-presser-v3-9, P45 and P146, 28 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: says a line the page draws twice running as drawn twice
+    Status: closed (28 Dec, forecast-1229): "(drawn 2 times)" after it (BlindPage.said)
     When: M22-beta, Instruments
