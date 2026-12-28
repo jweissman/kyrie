@@ -7,6 +7,7 @@ import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
 import { ContestedOpening } from '../process';
+import { RegionIds } from '../region-ids';
 import { AimSuccession } from './aim-succession';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
@@ -47,7 +48,10 @@ export class Pursuit {
   static after(campaign: Campaign, before: string[], asked?: string) {
     const current = campaign.tickState.current, kept = current.following, held = Undertakings.held(campaign);
     const was = new Set(before), now = new Set(held.map(o => o.id));
-    const arisen = held.filter(o => !was.has(o.id)), gone = before.filter(id => !now.has(id));
+    // (The telling of a story at home, which arises as it is seen through, vies with no part of it: it is asked last,
+    // AimSuccession.telling.)
+    const arisen = held.filter(o => !was.has(o.id) && !RegionIds.tellingOf(o.id));
+    const gone = before.filter(id => !now.has(id));
     const then = (campaign.module.objectives ?? []).filter(o => was.has(o.id));
     const followed = kept?.chosen && then.some(o => o.id === kept.id) ? kept.id : undefined;
     // What is followed is the player's to choose (OR-12955): asked of a woodwright what work there was, the page had
@@ -79,7 +83,8 @@ export class Pursuit {
         if (aside.aside && !AimSuccession.door(followed)) { current.resume = aside; }
         return;
       }
-      const passed = !!asked && Undertakings.taken(campaign, asked, [on.next]).has(on.next.id);
+      // One that asking gave them to do is chosen over what was set aside, as one pressed in the notes is (waiting).
+      const passed = !!asked && arisen.includes(on.next) && Undertakings.agreed(campaign, [on.next]).has(on.next.id);
       current.following = { id: on.next.id, chosen: true,
         ...passed ? this.aside({ ...aside, waited: this.waiting(campaign, aside.waited) }, () => true) : aside };
     }

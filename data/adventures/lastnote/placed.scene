@@ -1,0 +1,15 @@
+---
+id: lastnote
+title: The Last Note
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_run_old when reached(whole_dale) and not stale(word_run)
+(Assert stale(word_run).)
+---
+EVENT word_waits_old when reached(higher_ground) and not stale(word_waits)
+(Assert stale(word_waits).)
+---
+EVENT word_lost_old when reached(scar_down) and not stale(word_lost)
+(Assert stale(word_lost).)

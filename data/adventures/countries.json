@@ -2686,11 +2686,11 @@
    "far": "something has eaten the best cheeses out of a lead mine for nine nights, and left the rest",
    "after": {
     "talk": "The carters in from Quarn say the Factor has tasted, and has ordered. They say there is a bear in the mine there, and that she is paid.",
-    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks at the cheese on the bar for some time.",
+    "told": "{keeper} hears you out about the cheese. 'And it was a bear,' {keeper} says. You say that it was, and that she had good taste. {keeper} looks for some time at the cheese from the cart.",
     "by": {
      "struck": {
       "talk": "The carters in from Quarn have gone over to onions. They say the Rì's table will not look at a Quarn cheese for seven years.",
-      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese on the bar round, to see the other side of it."
+      "told": "{keeper} hears you out about the cheese. 'Seven years,' {keeper} says. You say that it was the autumn make, and that it was pink. {keeper} turns the cheese from the cart round, to see the other side of it."
      },
      "shot": {
       "talk": "The carters in from Quarn say it was a bear. They have seen the skin.",
@@ -2711,6 +2711,59 @@
     "ask": "merchant",
     "about": "the cheap cheese",
     "says": "'From Quarn, in the west hills,' says {who}. 'They age it in an old mine, and the best of it has been eaten there, nine nights running. This was never touched, and the Rì's Factor is there to taste what is left.'"
+   }
+  },
+  {
+   "id": "lastnote",
+   "province": true,
+   "late": true,
+   "bundle": "lastnote/placed.json",
+   "entry": "road",
+   "marker": "scarfoot",
+   "side": "east",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "fell",
+    "heath",
+    "meadow"
+   ],
+   "name": "the Harrowgill dale",
+   "topic": "Harrowgill, where a champion's dog will not work for anybody",
+   "terrain": "hills",
+   "rumour": "'East, in the dales, there is Harrowgill,' says {keeper}. 'Maud Ellerby is dead there, who won the sheepdog Trial fourteen years. She died with a whistle in her mouth, half way through. Her dog is sitting where she fell, and he will not eat. They hold the Trial all the same, on the third day.' {keeper} thinks about that. 'Osmund Thirsk was second to her thirteen times. The succession is open at Dun Rì, and the Ash has written to ask him how it is borne.'",
+   "heard": "East in the dales lies Harrowgill, under a cliff of black peat. Maud Ellerby, who won its sheepdog Trial fourteen years, died in the middle of a whistle, and her dog waits at her stone and will not eat. The Trial is held all the same, on the third day. The Rì's succession is open, and the Ash has written to Harrowgill, to the man who was always second, to ask how it is borne.",
+   "skyline": "forty slate roofs in the bowl of a dale, and a black cliff over them with a bright line across its top",
+   "far": "a champion's dog sits by a stone and waits for the end of a whistle, three days before the Trial",
+   "after": {
+    "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and there was nobody on it.",
+    "told": "{keeper} hears you out about the dog. 'And he brought them all up,' {keeper} says. You say that he did, and the Reeve too, who argued. {keeper} whistles to the dog under the table, five notes, badly. It comes.",
+    "by": {
+     "run": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the Trial field, and everybody had been moved up off it that morning. They say it, and then they talk about the dog.",
+      "told": "{keeper} hears you out about the dog. 'And who whistled the end of it?' {keeper} asks. You say who it was. {keeper} whistles to the dog under the table, five notes, badly. It comes."
+     },
+     "waits": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the old Trial field, and there was nobody on it. They say there was no Run this year. There was a horn, and then a silence.",
+      "told": "{keeper} hears you out about the hill. 'And the dog?' {keeper} asks. You say that he is at the Stone. {keeper} gives the dog under the table the end of a loaf, and does not say what it is for."
+     },
+     "lost": {
+      "talk": "The drovers in from Harrowgill say the hill came down on the Trial. They do not say any more than that, and nobody asks them to.",
+      "told": "{keeper} hears you out, and does not ask you anything. The dog under the table gets up and goes to the door, and {keeper} lets it out."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A drover on {heart} is nailing up a bill: HARROWGILL TRIAL, THE THIRD DAY, NOON. Under it somebody has written: WILL HE RUN?",
+    "ask": "innkeeper",
+    "about": "the Harrowgill bill",
+    "says": "'The dale east of here,' says {who}. 'He means Fettle, Maud Ellerby's dog, who worked for her until she died on the fell in the middle of a whistle. He is lying there yet, waiting for the rest of it.'"
    }
   }
  ]

@@ -3120,7 +3120,11 @@
     "test/small/loop-census.test.ts": 420,
     "test/small/why-aim.test.ts": 900,
     "data/adventures/bearsrind/specs": 18200,
-    "test/come-late.test.ts": 8100,
-    "test/small/book-trial.test.ts": 4500
+    "test/come-late.test.ts": 10800,
+    "test/small/book-trial.test.ts": 4500,
+    "test/small/told-at-home.test.ts": 2608,
+    "test/small/spent-try.test.ts": 4142,
+    "test/small/carried-kind.test.ts": 1500,
+    "data/adventures/lastnote/specs": 23000
   }
 }

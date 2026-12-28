@@ -1,6 +1,7 @@
 import { EntityIndex } from 'kyr-lang';
 import { Processes } from '../process';
 import { AimAdvances } from './aim-advances';
+import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { Bar } from './led-again';
@@ -24,6 +25,7 @@ import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SnareRound } from './snare-round';
 import { Stranded } from './stranded';
+import { TriedAgain } from './tried-again';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
 
@@ -103,6 +105,7 @@ export class AimLed {
   static retry(c: AimCase): Answer | undefined {
     const last = c.campaign.history.at(-1);
     const again = last?.result === 'failure' ? c.cands.find(x => !x.barred && x.command === last.action) : undefined;
+    if (again && AimAgain.spent(c.campaign, c.here)) { return undefined; }
     return again && AimAnswer.stands(c.acts, `${again.label.split(' · ')[0]}: that try did not come off.`
       + ' Another may, or more hands.', {});
   }
@@ -120,8 +123,19 @@ export class AimLed {
     return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
       : undefined;
   }
-  // Nothing here acts on the aim's step: what stands, said.
+  // Nothing here acts on the aim's step: what stands, said. An act of its own here that is worth no other try as things
+  // stand is never said to be nothing that would further it (OR-13212: at the Dowager's iron, its row for a third try
+  // under the look).
   static stands(c: AimCase): Said {
+    const tried = AimAgain.spent(c.campaign, c.here);
+    if (!tried) { return this.nothing(c); }
+    // Another aim meanwhile; with none, whatever else is here, and a way never taken.
+    const said = TriedAgain.said(PlayerFrame.of(c.campaign), tried);
+    const told = AimAnswer.stands(c.acts, said, { stop: { held: false, tried } });
+    const other = AimMeanwhile.barred(c, told);
+    return other === told ? AimMeanwhile.until(c, told) : other;
+  }
+  private static nothing(c: AimCase): Said {
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
     // letters are read): never "nothing here opens it".
     const tried = PlayerFrame.of(c.campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
