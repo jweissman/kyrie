@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { CreationCard } from '../../../src/creation/creation-flow';
 import type { Press } from '../../../src/presentation/press';
@@ -53,13 +54,13 @@ export class CallingWheel {
       window.clearTimeout(dwell.current);
       if (ComposedRow.moved()) { dwell.current = window.setTimeout(() => told.look(card.id), CallingWheel.dwell); }
     };
-    return <button type="button" className="wheel-emblem" data-control="emblem" data-emblem={card.id} tabIndex={-1}
+    return <Pressable.Own className="wheel-emblem" data-control="emblem" data-emblem={card.id} tabIndex={-1}
       {...i === at ? { 'data-front': true } : {}} {...lit ? { 'data-considered': true } : {}}
       {...taken ? { 'data-taken': true } : {}} aria-label={`${card.name}: what it is`}
       onMouseEnter={come} {...pressed} onMouseLeave={() => window.clearTimeout(dwell.current)}
       style={{ ...pressed.style as CSSProperties, '--at': `${i / n}turn`, zIndex: near } as CSSProperties}>
       <CallingWheel.Face card={card} />
-    </button>;
+    </Pressable.Own>;
   }
   // The picture an emblem is drawn by, whichever its card has: the owner's painted emblem (a calling's), else its
   // figure at the design system's whole size, else its line glyph. A card with none of them stands as an empty place

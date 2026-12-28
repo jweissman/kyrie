@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Scrolled } from './scrolled';
 import { Glyphs } from '../creation/glyphs';
@@ -159,9 +160,9 @@ export class WorldStage {
   static Still({ subject: x, fell, children }: { subject: SceneSubject; fell: string; children: ReactNode }) {
     const [told, tell] = useState(false), why = WorldStage.why(x);
     useEffect(() => { if (!told) { return; } const t = setTimeout(() => tell(false), 3200); return () => clearTimeout(t); }, [told]);
-    return <button type="button" data-action="likeness-still" className={`portrait still${fell}${told ? ' told' : ''}`} aria-disabled="true"
+    return <Pressable.Own data-action="likeness-still" className={`portrait still${fell}${told ? ' told' : ''}`} aria-disabled="true"
       aria-label={`${x.name}: ${why}`} onClick={() => tell(true)}>{children}
-      {told && <span className="still-why" role="status">{why}</span>}</button>;
+      {told && <span className="still-why" role="status">{why}</span>}</Pressable.Own>;
   }
   // One of the company down is said as the Company page says it (round 8, N: "down", and nothing said what it meant);
   // someone never spoken to has no talk to be had, not "nothing more" (round 8, M; OR-13150). One at their own business

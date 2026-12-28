@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { ReaderApp } from '../reader-app';
@@ -129,10 +130,10 @@ export class Act {
     // One page has no tabs.
     if (sheets.length < 2) { return null; }
     return (
-      <ul {...PageFrame.slot('rail')} className="sheets" aria-label="Books">{sheets.map(([view, label, key]) => <li key={view}><button type="button"
+      <ul {...PageFrame.slot('rail')} className="sheets" aria-label="Books">{sheets.map(([view, label, key]) => <li key={view}><Pressable.Own
         className="sheet-key" data-action="mode" data-view={view} data-key={key}
         aria-pressed={app.state.view === view}
-        onClick={Act.open.bind(null, app)}>{label}<kbd>{key.toUpperCase()}</kbd></button></li>)}</ul>
+        onClick={Act.open.bind(null, app)}>{label}<kbd>{key.toUpperCase()}</kbd></Pressable.Own></li>)}</ul>
     );
   }
   // Taken by its id, as the engine named it (data-choice), never by its place in the menu, which may have changed

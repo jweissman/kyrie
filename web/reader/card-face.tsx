@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import type { CardPicture } from '../../src/ports/card-picture';
 import { CardTilt } from './card-tilt';
@@ -21,8 +22,8 @@ export class CardFace {
     const classes = `card-face${className ? ` ${className}` : ''}`;
     const own = { 'data-card-face': true, ...picture.pixel ? { 'data-pixel': true } : {} };
     if (!open) { return <span ref={outer} className={classes} aria-hidden="true" {...own}>{leaf}</span>; }
-    return <button ref={o => { outer.current = o; }} type="button" className={classes} data-action="card-whole"
-      aria-label={`${open}: the whole picture`} onClick={() => CardWhole.open(picture, open)} {...own}>{leaf}</button>;
+    return <Pressable.Own ref={o => { outer.current = o; }} className={classes} data-action="card-whole"
+      aria-label={`${open}: the whole picture`} onClick={() => CardWhole.open(picture, open)} {...own}>{leaf}</Pressable.Own>;
   }
   // A painting cut as the card: the crop's window stretched over the card's (the crops are a card's shape); without
   // one, the painting covers the card about its middle.

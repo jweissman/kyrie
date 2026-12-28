@@ -48,8 +48,8 @@ export class BookStage {
             <PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</Pressable.View>
             : <p className="quiet-word at-place"><PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</p>}
           {!map && <Act.Sheets app={app} />}
-          {plan && <nav {...PageFrame.slot('rail')} aria-label="The map"><button type="button" className="option to-country"
-            data-action="country" onClick={() => toCountry(true)}>The country</button></nav>}
+          {plan && <nav {...PageFrame.slot('rail')} aria-label="The map"><Pressable.Own className="option to-country"
+            data-action="country" onClick={() => toCountry(true)}>The country</Pressable.Own></nav>}
         </header>
         {!map && <SheetRows.Roster app={app} />}
         {!pack && <div key={reading} ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>

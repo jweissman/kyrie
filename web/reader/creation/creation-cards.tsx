@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { CreationCard, CreationStep } from '../../../src/creation/creation-flow';
 import { Typography } from '../../../src/presentation/typography';
@@ -78,13 +79,13 @@ export class CreationCards {
     // A press opens its page; held (where the engine holds the choice), it is taken.
     const pressed = HeldPress.use(press, { choice: c.id, read: () => open(c.id),
       take: () => { if (Presses.held(press)) { choose(c.id); } else { open(c.id); } } });
-    return <button type="button" className={`card${turning ? ' turning' : ''}`} data-control="card" data-card={c.id}
+    return <Pressable.Own className={`card${turning ? ' turning' : ''}`} data-control="card" data-card={c.id}
       data-considered={lit || undefined} aria-label={`${c.name}: open its page`}
       onMouseEnter={() => consider(c.id)} onFocus={() => consider(c.id)} {...pressed}>
       {c.emblem && <Glyphs.View id={c.emblem} className="card-glyph" />}
       <b>{Typography.curl(c.name)}</b>
       {c.line && <span>{Typography.curl(c.line)}</span>}
-    </button>;
+    </Pressable.Own>;
   }
   // How long a card takes to turn over before its page is up, in milliseconds (none for one who asks for less motion).
   static readonly turn = 200;
@@ -140,10 +141,10 @@ export class CreationCards {
           <nav className="book-pages" aria-label="The other pages">
             {/* The pages either side, and between them the way back to the cards as a leaf of the book is drawn,
                 never a row of the four (OR-8367): one kind of control, the book's leaf. */}
-            {CreationCards.leaves({ before, after, out, turn, back }).map(l => <button key={l.key} type="button"
+            {CreationCards.leaves({ before, after, out, turn, back }).map(l => <Pressable.Own key={l.key}
               className={`book-leaf ${l.key}`} data-control="book-page" {...l.leaf ? { 'data-leaf': l.leaf } : { 'data-nav': true }}
               aria-label={l.said} {...PressGuard.once(l.press)}>
-              <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(l.name)}</span></button>)}
+              <Glyphs.View id="back" className="leaf-glyph" /><span>{Typography.curl(l.name)}</span></Pressable.Own>)}
           </nav></footer>
       </article>
     </aside>;

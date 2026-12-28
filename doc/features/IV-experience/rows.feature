@@ -658,20 +658,28 @@ Feature: Rows, lenses and the frame
       the others are held to), then the resting scene with OR-2540, then the fight
     When: M22-beta, Game
 
-  @OR-13297 @P2 @requirement
-  Scenario: One button beside the one row
-    Wanted: The one row is written once and drawn at some sixty places (ChoiceRow). What is pressed and is no row has
-      no one component: 46 buttons are written out in 29 files of the page, in 27 classes (a rail's mark five times,
-      a quiet word, a way back, a card, a portrait, ten with no class at all), each with its own type, label and
-      press | the owner, 28 December: "exactly one page-level template, as well as menu-action item component and
-      button" (asks/2026-12-28-one-template-and-the-embers.md, DR-510)
-    Status: open (28 Dec): acceptance: one atom draws every pressable that is no row, in three forms and no more (a
-      mark, a word, a way on), each a specimen of the lookbook's atoms in every state; the count of buttons written
-      out (test/small/buttons-written.test.ts, 46) at the atom's own and the row's
-    Note: the atom is Pressable (web/reader/pressable.tsx, DR-514), in two forms, a mark and a quiet word; eight
-      are drawn by it and 39 are written out, in 27 files (OR-13309)
-    How: the atom from the rail's mark and the quiet word as they are drawn today, pixel for pixel; a file at a
-      time, the count lowered with each
+  @OR-13297 @P2
+  Scenario: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
+    Spec: test/small/buttons-written.test.ts
+    In: the buttons of the page
+    Test: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
+    Sources: OR-13297 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button" (asks/2026-12-28-one-template-and-the-embers.md, DR-510); and "Finish the buttons"
+      (asks/2026-12-28-design-system-polish.md, DR-515))
+    Status: closed (28 Dec): 46 buttons had been written out in 29 files; a button is now written by the engine's
+      choice (Act.View), the row (ChoiceRow), the Spectrum's row (ZxRows) and the atom (Pressable), and nowhere else on
+      the page; the atom a specimen of the lookbook's atoms in its states. What is left is OR-13311: the looks
+
+  @OR-13311 @P3 @requirement
+  Scenario: A pressed thing's look is one of the atom's forms
+    Wanted: 33 pressed things in 23 files are drawn by the atom's second door (Pressable.Own), each with a class
+      and a look of its own: the game's mark, a way back, a card five ways, a tile, a likeness, a map's three controls,
+      a stage's dot, the oracle's two | left by DR-515, which gave every one the atom's element and none its look
+    Status: open (28 Dec): acceptance: the forms named (a mark, a word, a way on, a face that is a picture), each a
+      specimen of the lookbook's atoms in every state; the count of looks of their own
+      (test/small/buttons-written.test.ts, 33) under ten, and each of those said why
+    How: the marks first (the game's, the skip, the map's shut and a way let go are a glyph in a circle, as the
+      rail's are); a look at a time, on a contact sheet at 1280 and 390, the count lowered with each
     When: M22-beta, Game
 
   @OR-13308 @P2
@@ -691,9 +699,9 @@ Feature: Rows, lenses and the frame
     Test: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
     Sources: OR-13309 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
       and button"; DR-514; the first of OR-13297's forms)
-    Status: closed (28 Dec): Pressable draws the title's marks, the making's edge marks, the scene rail's three and the
-      folded lenses' diamond, and the two quiet words that are pressed; a specimen of the lookbook's atoms in three
-      states; no button of the painted page bears rail-mark or quiet-word by hand
+    Status: closed (28 Dec): Pressable draws the title's marks, the making's edge marks, the scene rail's four, the
+      folded lenses' diamond and the Spectrum's, and the two quiet words that are pressed; a specimen of the lookbook's
+      atoms in three states; neither class is written on a button or handed to the atom's other door
 
   @OR-13298 @P2
   Scenario: is read as a ladder from the foundations to the templates, the one template measured on a page of its own

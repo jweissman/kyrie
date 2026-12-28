@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useEffect } from 'react';
 import { BookContent } from './book-content';
 import type { ReaderApp } from './reader-app';
@@ -104,8 +105,8 @@ export class BookPage {
     const own = { 'data-nav': true, 'data-action': row.id, ...row.said ? { 'aria-label': row.said } : {} };
     return row.act.kind === 'read'
       ? <a key={row.id} className="book-card" href={row.act.href} target="_blank" rel="noopener" {...own}>{inside}</a>
-      : <button key={row.id} type="button" className="book-card" data-control="book-card" {...own}
-        {...PressGuard.once(take(row))}>{inside}</button>;
+      : <Pressable.Own key={row.id} className="book-card" data-control="book-card" {...own}
+        {...PressGuard.once(take(row))}>{inside}</Pressable.Own>;
   }
   // What a row to an entry says of it, shown while the row is hovered or reached by the keyboard (OR-9990): the
   // entry's head, as the engine gives it (BookPeek), set under the row in the menu's own column, never over the page's
