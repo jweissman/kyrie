@@ -531,7 +531,11 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
   Scenario: The trader at the gate buys whatever was found
     Wanted: One buyer at the village gate takes every kind of find, all of it in one press with the count and the coin on the
       row, or a thing at a time. Acceptance: no find of the crypt is refused at the gate for its kind
-    Status: open (28 Dec): the store buys treasures, the house buys wonders and herbs, and each find is its own press
+    Spec: test/small/village-trade.test.ts
+    In: the trade of the village a life begins in
+    Test: sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time
+    Status: closed (28 Dec, village-trade-2): the trader buys every prize the crypt may be drawn with and all its silver;
+      the silver goes in one press, with the count and the coin on the row, and a wonder that could be worn is sold alone
     When: M22-beta, World
 
   @OR-13293 @P1 @requirement
