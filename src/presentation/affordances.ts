@@ -337,10 +337,9 @@ export class Affordances {
     // (the priest led for his job had stood for his care of the wounded, the innkeeper for a bed); else what the
     // company needs of them.
     ...!answer && (kin || named || held) && asked ? { for: asked.command! }
-      : !answer && moving[0] ? { for: moving[0].command! } : !answer && within.sways ? { for: within.sways }
-        // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
-        // (Kynes, with a job to give, led for ten questions running: OR-10845).
-        : !answer && (leading ?? within.owed) ? { for: leading ?? within.owed! } : {} })];
+      // Led for what they owe the company, for the asking that gives it, never each thing there is to ask first
+      // (Kynes, with a job to give, led for ten questions running: OR-10845).
+      : answer ? {} : Leaves.led(moving[0]?.command ?? Leaves.put(within, r) ?? leading ?? within.owed) })];
   }
   // What pays the company, said to someone with something for it now (see Owed): the act inside their talk's payoff.
   private static owes(s: SceneSubject, leaves: Choice[], screen: Screen): Choice | undefined {
