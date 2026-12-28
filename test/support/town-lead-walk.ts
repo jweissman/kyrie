@@ -5,6 +5,7 @@ import { WorldDrawings } from '../../src/world/world-drawings';
 import { Countries } from '../../src/world/countries';
 import { Provinces } from '../../src/world/provinces';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { TalkWay } from './talk-way';
 import { TwoExpeditions } from './two-expeditions';
 import type { Expander } from '../../src/session/play-session';
 
@@ -55,7 +56,7 @@ export class TownLeadWalk {
         if (!('error' in held)) { w.s = held; }
       }
       const rows = w.rows(), next = rows.find(x => x.aspects.includes('undertaking'))
-        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => /^Take your leave/.test(x.label));
+        ?? rows.find(x => /^Attack /.test(x.label)) ?? rows.find(x => TalkWay.leaves(x));
       if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${rows.map(x => x.label).join(' | ')}`); }
       await w.say(next.id, next.label);
     }

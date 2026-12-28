@@ -40,8 +40,7 @@ describe('a topic', () => {
     expect(Topics.offered(s)).toEqual(['Hob']);
     await Topics.choose(s, /^Talk to Hob/);
     await Topics.choose(s, /what he is doing/);
-    expect(Topics.offered(s)).toEqual(['Hob']);
-    await Topics.choose(s, /^Take your leave/);
+    // (His talk is over with the one answer he has: OR-13285.)
     expect(Topics.offered(s)).toEqual(['Hob']);
     const outside = await Topics.choose(s, /what he is doing/);
     expect([outside.response, Topics.labels(s).some(l => /^Take your leave/.test(l))]).toEqual(["'Lamps,' says Hob.", false]);

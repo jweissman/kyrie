@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { TalkWay } from '../../support/talk-way';
 import { TwoExpeditions } from '../../support/two-expeditions';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { HonestPlayer } from '../../support/honest-player';
@@ -41,7 +42,7 @@ describe('World › The town leads out', () => {
       // Its way in is in the town's own hex (OR-8125): a track off the old woods, hidden until Finnan told of it.
       for (let i = 0; i < 12 && w.at() !== 'region__way_lull' && !w.wiped(); i++) {
         const gold = w.rows().find(x => x.aspects.includes('undertaking'));
-        const leave = w.rows().find(x => /^Take your leave/.test(x.label));
+        const leave = w.rows().find(x => TalkWay.leaves(x));
         const next = gold ?? leave;
         if (!next) { throw new Error(`nothing leads on at ${w.at()}: ${w.rows().map(x => x.label).join(' | ')}`); }
         await w.say(next.id, next.label);

@@ -40,9 +40,7 @@ describe('the crown of the first king, sold', () => {
     expect(said(await take(r, /^Sell the crown of the first king to the Guldríce agent/)).scene.lines.join(' '))
       .toContain('pays you 380 coin');
     expect(c.world.test(ModuleWriter.call('won', 'region__w8_rivals'))).toBe(true);
-    // Back from his trade, and his leave taken (the place's acts are the place's: OR-1451), then a while waited.
-    await take(r, /^Back$/);
-    await take(r, /^Take your leave/);
+    // With nothing left to be had of him his talk is over (OR-13285), and a while is waited.
     await take(r, /^Wait a while/);
     expect((await asks(r)).filter(l => /about the king-barrow/.test(l))).toEqual([]);
     const again = PlaySession.resume(JSON.parse(JSON.stringify(journey.session.checkpoint())));

@@ -39,9 +39,10 @@ describe('lives begun into a country kept', () => {
     const host = new EngineHost(() => undefined), installs = spyOn(ModuleBundle, 'load');
     const ids = () => installs.mock.calls.map(c => (c[0] as { id: string }).id);
     try {
-      // The first life makes the country, and changes its world by acting in it.
+      // The first life makes the country, and changes its world by acting in it: somebody talked to, then a while
+      // waited, which ends the talk (a talk just opened is told as the next page is asked, and so after a save).
       await host.handle(life('Wenna'));
-      for (let i = 0; i < 3; i++) { await act(host); }
+      for (let i = 0; i < 2; i++) { await act(host); }
       const first = JSON.stringify((JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as
         { checkpoint: unknown }).checkpoint);
       // A second life: the country taken up, a company of its own, nothing of Wenna's.

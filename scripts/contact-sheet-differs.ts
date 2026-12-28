@@ -22,7 +22,7 @@ export class SheetDiffers {
       ['in', 'Into the inn', /^exit:region__s1_taproom$/],
       ['known', 'Thea, who worked the same barges', /^(Talk to Thea|Thea: )/],
       ['helped', 'Her ring fetched', /^Fetch Thea/],
-      ['left', 'Thea left', /^Take your leave/],
+      ['left', 'Thea left', /^(Take your leave|Leave it there)/],
       ['innkeeper', 'Finnan, of the scratched lock', /^(Talk to Finnan|Finnan: )/],
       ['bound', 'Finnan answered', /^Say you are going up to the old stones/],
       ['alone', 'Finnan answered again', /^Say you go better alone/],
