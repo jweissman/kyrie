@@ -1,5 +1,6 @@
 import type { PlaySession } from '../../src/session/play-session';
 import type { Frame } from '../../src/creation/protocol';
+import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { Focusing } from '../../src/session/focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
@@ -36,10 +37,16 @@ export class Presser extends HonestPlayer {
   }
   private count(command: string): void {
     this.onAct?.(command);
-    const op = this.s.campaign.offered().find(o => o.id === command);
+    const op = this.op(command);
     const use = command.startsWith('go(') ? 'goes' : op?.speaker || op?.topic || /^(talk_to|recruit)\(/.test(command)
       ? 'talks' : 'does';
     this.uses[use]++;
+  }
+  // The act a command is of, as the session reads it (a command says less than an act's id); none, of the page's own.
+  private op(command: string) {
+    if (Focusing.own(command) || command.startsWith('travel:')) { return undefined; }
+    const id = CommandCoordinator.act(this.s.campaign, command);
+    return this.s.campaign.offered().find(o => o.id === id);
   }
   // The rows of the page as it stands, turned to where a command is among them, a press for each page.
   async shown(command: string): Promise<boolean> {
@@ -56,19 +63,19 @@ export class Presser extends HonestPlayer {
   // Whoever a word or a sale is with, turned to first: a word led with is said at the press that turns to them (the
   // four's own rows, OR-2324), a sale at one after it.
   private async turnedTo(command: string): Promise<boolean> {
-    const offered = this.s.campaign.offered(), op = offered.find(o => o.id === command);
-    const to = op && op.schema !== 'talk_to'
-      ? offered.find(o => o.schema === 'talk_to' && Focusing.theirs(op, Focusing.whom(o)!)) : undefined;
-    if (!to) { return false; }
+    const offered = this.s.campaign.offered(), op = this.op(command);
+    const who = op && op.schema !== 'talk_to' ? offered.filter(o => o.schema === 'talk_to').map(o => Focusing.whom(o))
+      .find(p => p && Focusing.theirs(op, p)) : undefined;
+    if (!who) { return false; }
     if (/^(buy|sell)/.test(command)) { this.uses.talks++; }
-    await this.s.command({ key: to.id });
+    await this.s.command({ key: `talk_to(${who})` });
     this.glanced.look();
     return true;
   }
   // In a talk: the trade opened for a thing bought or sold, else its next page; or the talk left, where it is none of
   // theirs.
   private within(talk: NonNullable<Question['talk']>, command: string): string | undefined {
-    const op = this.s.campaign.offered().find(o => o.id === command), trade = /^(buy|sell)/.test(command);
+    const op = this.op(command), trade = /^(buy|sell)/.test(command);
     if (!Focusing.theirs(op, talk.talk.subject.id)) {
       return talk.trading ? 'focus:trade:off'
         : talk.rows.find(r => r.command?.startsWith('take_leave('))?.command ?? 'focus:place';
