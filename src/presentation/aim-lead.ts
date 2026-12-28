@@ -278,9 +278,11 @@ export class AimLeading {
     // Nor from within to the way out of it while a room that is none is still to be gone to (OR-12830).
     const out = !!into && SiteRest.door({ campaign }, stand.here, into.to);
     // Nor to a room beside this one before one that comes first from wherever in the site it stands (OR-13052); yet
-    // past whoever holds a way that it can go by unseen (OR-12515).
+    // past whoever holds a way that it can go by unseen (OR-12515). Shut here by a bar the company can work at, that
+    // work is the step: a barricade at an adit's crossing left for the room beside it, a mage had been turned back for
+    // what lay behind it from there, and led out and in again, till she fell (OR-13142).
     const other = !!into && !into.barred && SiteRest.before({ campaign }, stand.here, into.to, inward.map(w => w.to));
-    return (!into || held || out || other ? this.unfinished(campaign, stand, aim, !!held || out) : undefined)
+    return (!into || held || out || other ? this.unfinished(campaign, stand, aim, !!held || out || other) : undefined)
       ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // Whether whoever holds a way is one the company can go by unseen, and that could not end it: that way is open to it,
