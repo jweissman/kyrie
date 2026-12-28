@@ -39,19 +39,6 @@ export class TownMatters {
     const [, first, end, rest] = /^(.*?)([.?!])(?:\s+(.*))?$/.exec(news)!;
     return `'${first}${end === '.' ? ',' : end}' says {${who}}.${rest ? ` '${rest}'` : ''}`;
   }
-  // In the reference game's town, thin and mundane (the owner, 26 November: "extremely simple and mostly mundane, and
-  // very thin for the first town, so that plot hooks stand out as you uncover them"): there is no lodger, debt or
-  // cellar to ask after, and its three say so in their own words (OR-1082).
-  // Each archetype's three say it in their own words (SettlementArchetypes: the woods' and the coast's).
-  static plain(s: Settlement, said: [string, string, string]): string[] {
-    const keeper = `${s.id}_innkeeper`, merchant = `${s.id}_merchant`, priest = `${s.id}_priest`;
-    return [keeper, merchant, priest].flatMap((who, i) => {
-      const says = said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`)
-        .replace('{priest}', `{${priest}}`);
-      return [...TownMatters.asked(who, TownMatters.label(s, who), says, this.helped),
-        ...TownMatters.firstWord(who, says)];
-    });
-  }
   private static firstWord(who: string, says: string): string[] {
     return [ModuleSource.entity(this.provenance, `${who}_word`, 'fact', says.replaceAll(`{${who}}`, '{?g}')),
       ModuleSource.asserted(this.provenance, 'firstWord', who, `${who}_word`)];
