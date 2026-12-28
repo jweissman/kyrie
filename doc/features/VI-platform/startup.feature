@@ -1013,8 +1013,9 @@ Feature: Start-up and loading
       it names the seed and hands it over (SiteSnapshots.given); a start's facts are written once, apart from its save
       (KeptFacts), 12.8 MB; the build lowers the abilities (WorkerAbilities); the rest waits until the engine has been
       asked nothing for two seconds (EngineLull), or until the player reads. The kept frame is still held the same as
-      the engine's own. The spec's own line, main (2bd206f791) and this by turns on one busy machine, twelve of
-      each, the median: 3,190 ms then 2,355; a new world unkept, four of each, 4,013 then 2,792
+      the engine's own. The spec's own line, main (cf9f29c68f) and this by turns on one busy machine, the median: 3,193
+      ms then 2,359, eight of each; a new world unkept, four of each, 4,013 then 2,792; and one that no site made ahead,
+      drawn in the page, no slower: sixteen of each, 13,117 then 12,288, the quickest 7,213 and 7,169
     When: M22-beta, Instruments
 
   Scenario: The start is fetched by the page while its engine's script is read
