@@ -1513,3 +1513,14 @@ Feature: Fights that cost
       or standing, as the SRD has it, so the warrior who had fallen to the cantor has as much as those behind; the dead learn
       nothing of it, nor whoever was down before it began, and there is no rule left to tell
     When: M22-beta, Game
+
+  @OR-13019 @P2 @defect
+  Scenario: Whoever has the turn a blow from falling finds the way out one press past their own best moves
+    Wanted: at 2 of 15, in a fight reckoned an easy one, Flee was reached by More…, More…, Other… and More other…, five
+      presses for the one act wanted | impatient-presser-v3-10, P154 to P159, 28 December
+    Spec: test/small/fight-way-out.test.ts
+    In: a fight's way out
+    Test: is then the first row past the moves of their own that would do most
+    Status: closed (28 Dec, join-1229): at a quarter of their health or less, whoever has the turn finds Flee the first row
+      under More…, whatever the fight was reckoned, and never above their own best moves, so it is two presses and not five
+    When: M22-beta, Game
