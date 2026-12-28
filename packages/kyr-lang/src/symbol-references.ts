@@ -43,6 +43,15 @@ export class SymbolReferences {
     }
     return refs.out.filter(o => o.call?.of !== undefined);
   }
+  // What ends an aim, by the receipts it reads (`until done(<act>)`). Its condition denies the same calls, and reads
+  // them once for both; but an aim a generator wrote is read of its JSON, where each has its own copy (FileValues).
+  static ends(module: Module): SymbolOccurrence[] {
+    const refs = new SymbolReferences();
+    for (const o of module.objectives ?? []) {
+      if (o.until) { refs.predicate(o.until, { namespace: 'objective', name: o.id }, new Set()); }
+    }
+    return refs.out.filter(o => o.call?.of !== undefined);
+  }
   // The question a topic answers (Topic … answering q) and the one it asks again (recalls): an act each, named by its
   // declaration (OR-7968). Read last, so that every reference read before keeps its place among them.
   private questions(m: Module) {

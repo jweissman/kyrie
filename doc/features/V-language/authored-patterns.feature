@@ -337,8 +337,9 @@ Feature: Generated stories that play authored patterns with local people, places
       another way goes on into the same aim. In eight, of five pairs, the name was the only tie, and there the story now
       says so (`Objective x after y`; kyr-lang 0.26.2): in Bounds, child_hear and child_carry, stone_elder and stone_put;
       in Longline, tell_knots and tell_merrin; in the Straw King, up_knots and up_custom, wall_ask and wall_loaf. So do
-      three of Bounds whose next was held already when the first ended (stone_hester and stone_elder, told_wat and
-      told_rector, child_cross and child_last), and the two jobs of whoever told of a ruin, its treasure and its vermin
+      five whose next was held already when the first ended (in Bounds, stone_hester and stone_elder, told_wat and
+      told_rector, child_cross and child_last; in Sallowfield, ob_news and ob_works; in the Straw King, drum_head and
+      drum_mill), and the two jobs of whoever told of a ruin, its treasure and its vermin
       (OR-13140; renewal.kyrt).
       One fault went with the rule: the installation had counted as a word, so that any two aims of one word were alike
     How: What a walk is held to by is still a name (OR-12945)
