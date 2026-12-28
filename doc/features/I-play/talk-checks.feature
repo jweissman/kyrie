@@ -42,10 +42,15 @@ Feature: Checks put in conversation
       check; it stands twice in 3,502 topics, and no topic resolves a check. Wanted: `Riddle` widened so that any
       answer may be met by a check (`Answer lift "Lift it" by check(actor, athletics, dc_fair) "…" else "…"`), each
       row saying its faculty and its odds, the trial met once, its end a line of the talk and a fact the world keeps.
-      Acceptance: one trial in a town's table met three ways by three faculties, a spec on each end, and the page at
-      1280 and 390 | the owner, 28 December (asks/2026-12-28-talk-forms.md); DR-523
-    Status: open (28 Dec)
-    When: M23, Instruments then Game
+      Acceptance: a trial met three ways by three faculties, a spec on each end | the owner, 28 December
+      (asks/2026-12-28-talk-forms.md); DR-523
+    Spec: test/small/trial.test.ts
+    In: a trial put in a talk
+    Test: is met once: a way that fails answers it wrong, and it is tried again only on new grounds
+    Status: closed (28 Dec, narratology-1228): kyr-lang's Riddle takes `Answer id "label" by check(...) "said"
+      otherwise "said".`; the answer is a topic of the talk resolved by its check, the riddle solved where it is made
+      and answered wrong where not, its latch written by both ends. The rows read "Lift it · likely · one try". A
+      trial written into a town's table, and its photographs, are OR-13325
 
   @OR-13322 @P2 @requirement
   Scenario: A faculty opens a thing to ask, and the talk says who noticed
@@ -54,6 +59,8 @@ Feature: Checks put in conversation
       with one who has it, with a line said of whoever noticed ("Wenna has seen that ledger hand before") the first
       time it is offered. Shut, it is no row. Acceptance: one topic a reader of the old script alone is offered, and
       a spec of a company with and without one | the owner, 28 December; DR-523
+    How: the condition is written today (`when capable(actor, lore)`), six times in 3,502 topics; the line said of
+      whoever noticed is the engine's to add, and the authoring is the rest
     Status: open (28 Dec)
     When: M23, Instruments then Game
 
@@ -65,4 +72,23 @@ Feature: Checks put in conversation
       talk's own and rules read them; no script of turns | the owner, 28 December; DR-523
     Status: open (28 Dec)
     When: M23, Game
+
+  @OR-13325 @P2 @requirement
+  Scenario: A trial stands in a town's table, and is looked at on the page
+    Wanted: OR-13320's remainder. One trial written into a table of data/generation (a smith, a ferryman, a
+      gate), met three ways by three faculties, with a second try on new grounds; its page photographed at 1280 and
+      390 with the trial standing and after each end (DR-019). Its words are paid for by pruning, for the corpus's
+      count only falls | DR-523, DR-524
+    Status: open (28 Dec)
+    When: M23, World
+
+  @OR-13326 @P2 @requirement
+  Scenario: The six laws of a talk are counted, and held
+    Wanted: doc/design/conversation.md §6 as an instrument. `scripts/support prose talks` counts a talk's forms as
+      written (3,502 topics, 374 answers, 14 questions put by a person, 6 things a faculty opens, 0 topics resolved
+      by a check, 2 riddles). Wanted: the same by walk in the first hour (of the people met, the share who ask
+      anything; of the talks had, the share with a row that shows the company's make, and the share that change
+      something the world keeps), each a ratchet that only rises | DR-524
+    Status: open (28 Dec)
+    When: M23, Instruments
 

@@ -383,3 +383,16 @@ Feature: Conversation held to its focus
       never by the day alone (DR-093) | DR-522's trade-offs
     Status: open (28 Dec)
     When: M23, Game
+
+  @OR-13324 @P2 @requirement
+  Scenario: An answer is kept back by one close-mouthed, and won three ways
+    Wanted: "skill checks posable 'live' in conversation (but also able to gate possible questions/interactions
+      entirely)", where nobody wrote a topic. One close-mouthed, asked after a thing they know, keeps it back; the
+      company wins it by a coin, by the need plainly told or by a hard word, one way tried; won, they answer that
+      company from then on | the owner, 28 December (asks/2026-12-28-conversation-overall.md); DR-524
+    Spec: test/small/asked-after.test.ts
+    In: an answer kept back
+    Test: is won by the need plainly told, or lost by it: then he is asked no more, and another may be
+    Status: closed (28 Dec, narratology-1228): services.kyr's after_kept and the acts coin_down, plead_need and
+      press_for; the three are rows of the talk, the two words with their odds
+

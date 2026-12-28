@@ -530,4 +530,5 @@ On widgets: a closed set of four (a question, a trial, an offer, a thing noticed
 is a control the engine does not own (DR-006, DR-007). The trade is fewer shapes for a talk in exchange for every
 shape working everywhere and being held by a spec.
 
-Not built today. The first slice is OR-13320 in the language and one trial in a town's table.
+Built the same evening, on the owner's word: the trial (OR-13320), an answer kept back and won three ways
+(OR-13324, DR-524), and a census of a talk's forms. The model they belong to is doc/design/conversation.md.

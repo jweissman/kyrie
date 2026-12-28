@@ -5,7 +5,7 @@ import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
-import { WalkRows } from './walk-rows';
+import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
@@ -365,7 +365,8 @@ export class Affordances {
   // teaches it nothing (Taklinn, whom the spiders job names, had been led nineteen turns running for rumours).
   // Talk, trade and services: what is done with someone, never an act on them that is new (see newest).
   private static readonly talkish = new RegExp(['talk_to', 'take_leave', 'look_closely', 'ask', 'buy_', 'sell_', 'take_lodging',
-    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle', 'sell$'].map(k => `^${k}`).join('|'));
+    'take_healing', 'make_offering', 'learn_', 'train_', 'sing_', 'work_', 'pay_', 'haggle', 'sell$', 'praise', 'jest',
+    'hearten', 'coin_down', 'plead_need', 'press_for'].map(k => `^${k}`).join('|'));
   private static newest(leaves: Choice[], r: Reading): Choice | undefined {
     return leaves.find(c => !r.done.has(c.command!) && (r.serves?.has(c.command!) || (!r.speakers.has(c.command!)
       && !this.talkish.test(r.schema.get(c.command!) ?? ''))));
@@ -635,12 +636,13 @@ export class Affordances {
   // An opener's own command is its talk where it has one, and never a trade: done by a headless player, "Talk to
   // Mik", once he had been spoken to, had bought a coil of rope, a torch, rashers of bacon, ten times over (the
   // runner's blind walk, 15 November: TB-04).
-  // One with a focus (a riddle to read) is none of its tries: it is opened, and read (CL-34).
+  // One with a focus (a riddle to read) is none of its tries: it is opened, and read (CL-34). Nor a word by the way
+  // (TalkFocus.asides): led to Dai Probert under the fall, the gold-follower never promised to get him out.
   private static command(c: Choice): string | undefined {
-    if (c.command) { return c.command; }
-    if (c.focus) { return undefined; }
+    if (c.command || c.focus) { return c.command; }
     const open = Attending.all(c.children ?? []).filter(k => k.command && !k.disabled && !k.grave && !k.risk);
-    return (open.find(k => k.does === 'talk_to') ?? open.find(k => !/^(buy|sell)_/.test(k.does ?? '')))?.command;
+    return (open.find(k => k.does === 'talk_to')
+      ?? open.find(k => !/^(buy|sell)_/.test(k.does ?? '') && !TalkFocus.aside(k)))?.command;
   }
   private static risky(c: Choice): boolean {
     return !!c.risk || (!!c.children?.length && c.children.every(k => this.risky(k)));

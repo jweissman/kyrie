@@ -14,7 +14,8 @@ interface Asked {
   id: string; label: string; says: string; when: Predicate; success: Change[];
   extra?: { once?: true; answers?: string };
 }
-interface Answer { id: string; label: string; right: boolean; says: string }
+// An answer said (right or not), or tried `by` a check: right where the check is made, `otherwise` said where not.
+interface Answer { id: string; label: string; right: boolean; says: string; by?: Call; otherwise?: string }
 export interface RiddleSpec {
   id: string; speaker: string; title: string; when: Predicate; until: Predicate;
   asks: { says: string; teaches: string }; answers: Answer[];
@@ -38,6 +39,7 @@ export interface RiddleSpec {
 //     Asks "'Tell me what is cut on them.'" teaches rite_asks.
 //     Answer rite_sun "Say a sun, rising" "'A sun? Go up and look.'".
 //     Answer rite_door "Say a door, drawn shut" rightly "'Then you've seen it.'".
+//     Answer rite_lift "Lift the slab off it" by check(actor, athletics, dc_hard) "It comes up." otherwise "It stays.".
 //     Recall rite_recall "Think back" by check(actor, lore, dc_fair) "You say so." otherwise "It won't come.".
 //     Again rite_again "Tell her a shut door is cut there" when wrong(actor) and been(actor, stones) "'So it is.'".
 //     Wrong teaches rite_look.
@@ -51,7 +53,8 @@ export class Riddles {
     const r = Riddles;
     return { Riddle: r.Riddle, RiddleHead: r.RiddleHead, RiddleWho: r.second, RiddleWhen: r.RiddleWhen,
       RiddleUntil: r.second, RiddleBody: r.RiddleBody, RiddleRest: r.RiddleRest, RiddleEnd: r.RiddleEnd,
-      RiddleAsks: r.RiddleAsks, RiddleTeaches: r.RiddleTeaches, RiddleAnswer: r.RiddleAnswer, RiddleSays: r.RiddleSays,
+      RiddleAsks: r.RiddleAsks, RiddleTeaches: r.RiddleTeaches, RiddleAnswer: r.RiddleAnswer,
+      RiddleReply: r.RiddleReply, RiddleSays: r.RiddleSays,
       RiddleRecall: r.RiddleRecall, RiddleBy: r.RiddleBy, RiddleOtherwise: r.RiddleTeaches, RiddleAgain: r.RiddleAgain,
       RiddleGrounds: r.RiddleGrounds, RiddleWrong: r.RiddleWrong, RiddleSolved: r.RiddleSolved };
   }
@@ -89,8 +92,15 @@ export class Riddles {
   static RiddleTeaches(this: void, _w: Node, value: Node, _dot: Node): unknown {
     return value.ctorName === 'ident' ? value.sourceString : Riddles.ast(value);
   }
-  static RiddleAnswer(this: void, _a: Node, id: Node, label: Node, says: Node): Answer {
-    return { id: id.sourceString, label: Riddles.ast(label) as string, ...Riddles.ast(says) as Pick<Answer, 'right' | 'says'> };
+  static RiddleAnswer(this: void, _a: Node, id: Node, label: Node, reply: Node): Answer {
+    const said = Riddles.ast(reply) as Omit<Answer, 'id' | 'label'>;
+    return { id: id.sourceString, label: Riddles.ast(label) as string, ...said };
+  }
+  // RiddleReply = RiddleBy | RiddleSays: a try's result is what it says, right by its check alone.
+  static RiddleReply(this: void, reply: Node): Omit<Answer, 'id' | 'label'> {
+    const read = Riddles.ast(reply) as Partial<Answer> & { result?: string };
+    return read.by ? { right: false, says: read.result!, by: read.by, otherwise: read.otherwise! }
+      : { right: !!read.right, says: read.says! };
   }
   static RiddleSays(this: void, right: Node, says: Node, _dot: Node) {
     return { right: right.children.length > 0, says: Riddles.ast(says) };
@@ -143,8 +153,9 @@ export class Riddles {
     return [
       topic({ id: r.id, label: r.title, says: r.asks.says, when: and(r.when, open), extra: { once: true },
         success: [assert(put), assert(call('knows', 'actor', r.asks.teaches))] }),
-      ...r.answers.map(a => topic({ id: a.id, label: a.label, says: a.says, when: yes, extra: { answers: r.id },
-        success: a.right ? r.solved : wrong })),
+      ...r.answers.map(a => a.by ? Riddles.tried(r, a, Riddles.answering(r, module, asked), wrong)
+        : topic({ id: a.id, label: a.label, says: a.says, when: yes, extra: { answers: r.id },
+          success: a.right ? r.solved : wrong })),
       ...r.recall ? [Riddles.recall(r, put, wrong)] : [],
       ...r.again ? [topic({ id: r.again.id, label: r.again.label, says: r.again.says, extra: { once: true },
         when: and(Riddles.wronged(r.again.when, doubted), open), success: r.solved })] : []];
@@ -157,6 +168,25 @@ export class Riddles {
       speaker: r.speaker, source: { form: 'Riddle', id: r.id } };
     return { transition: Transitions.latched(plain, t.extra ?? {}, module),
       offer: { description: '', topic: true, report: t.says, ...t.extra, latched: true } };
+  }
+  // An answer tried by a check (a trial): the riddle solved where the check is made, answered wrong where not, and
+  // answered either way, its latch written by both ends (a choice's two means are the whole of an act the host runs).
+  private static tried(r: RiddleSpec, a: Answer, open: Predicate, wrong: Change[]): Act {
+    return { transition: { id: a.id, name: a.label, parameters: Riddles.parameters(), requires: open,
+      steps: [Transitions.resolved(a.by!, Riddles.ends(r, a, r.solved), Riddles.ends(r, a, wrong))],
+      takes: { cost: 1, watches: 0 }, speaker: r.speaker, source: { form: 'Riddle', id: r.id } },
+    offer: { description: '', topic: true, report: a.says, otherwise: a.otherwise!, answers: r.id, latched: true } };
+  }
+  // What either end of a try writes: its changes as the speaker tells them, and the riddle answered.
+  private static ends(r: RiddleSpec, a: Answer, changes: Change[]): Change[] {
+    const read = Guards.read(`Answer ${a.id}`, changes, new Set(['actor', 'site']));
+    return [...PersonParser.told(read, r.speaker), Riddles.assert(Riddles.call(`answered_${r.id}`))];
+  }
+  // While an answer to it may be given: in talk with its speaker, the riddle put, and none given yet (as a said
+  // answer's latch requires it: Transitions.latched).
+  private static answering(r: RiddleSpec, module: string, asked: Predicate): Predicate {
+    return Transitions.latched({ id: r.id, name: r.title, parameters: Riddles.parameters(), requires: asked,
+      steps: [], speaker: r.speaker, source: { form: 'Riddle', id: r.id } }, { answers: r.id }, module).requires;
   }
   private static call(this: void, name: string, ...args: string[]): Call { return { kind: 'call', name, args }; }
   private static and(this: void, left: Predicate, right: Predicate): Predicate { return { kind: 'and', left, right }; }

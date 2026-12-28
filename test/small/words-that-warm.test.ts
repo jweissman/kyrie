@@ -52,6 +52,20 @@ describe('words that warm', () => {
     expect(t.campaign.offered().some(o => /^talk_to\(party,t__wat/.test(o.id))).toBe(true);
     expect(t.glance.acts.map(a => a.label)).not.toContain('Talk to Wat');
   });
+  // The gold-follower, led to a man under a fall, had praised him forty steps and never said what the talk was led
+  // for (test/iscoed-opening, 28 December): a word by the way is never what an open talk does.
+  it('are never what an open talk is led for, while a thing is still to be asked', async () => {
+    const t = await Yard.start(`
+      Entity mill_lit: fact "Nobody knows who lit the mill.".
+      Topic nan_mill with nan "Ask Nan who lit the mill" when true once {
+        Says "'Nobody knows,' says Nan.".
+        On discuss { Assert knows(actor, mill_lit). }
+      }`);
+    await t.play('Talk to Nan');
+    expect(Yard.said(t)).toHaveLength(3);
+    const people = t.glance.lenses?.people, theirs = [...people?.promoted ?? [], ...people?.rest ?? []];
+    expect(theirs.find(a => a.choice === 't__nan#talk')?.command).toBe('t__nan_mill');
+  });
   it('are heard by a part of the hearer: demeanor, wit and faith, and their nature', async () => {
     const t = await Yard.start();
     await t.play('Talk to Wat');
