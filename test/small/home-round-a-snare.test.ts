@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Wounded } from '../support/wounded';
 
-// The way to a bed goes round a snare the company knows from wherever it stands (AimCare.bed). In the old halls the
+// The way to a bed goes round a snare the company knows from wherever it stands (Homeward.way). In the old halls the
 // quick way from the long gallery to the stair is by the hall of the bones, a glyph on the way out of it, and a slower
 // one goes straight there: hurt, a cleric's company was led from the gallery into the hall, toward a bed, and from the
 // hall, whose page goes over no snare, round by the gallery, to and fro for as long as they pressed

@@ -9,6 +9,7 @@ import { AimStride } from './aim-stride';
 import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
+import { HomeTown } from './home-town';
 import { KnownWays } from './known-ways';
 import { Outmatched } from './outmatched';
 import type { PlayerRevision } from './player-revision';
@@ -38,7 +39,7 @@ export class HandsSought {
   // ranger thirty pages round his town past everyone in it, and he earned nothing; with what each place has before it,
   // he had his coin in seventeen.
   private static about(c: AimCase, told: Said): Said | undefined {
-    const { campaign, screen, here } = c, inTown = WayPast.townly(campaign), recall = CompanyRecall.of(campaign);
+    const { campaign, screen, here } = c, inTown = HomeTown.rooms(campaign), recall = CompanyRecall.of(campaign);
     if (!inTown(here)) { return undefined; }
     const on = told.acts.every(a => !!a.exit || !!a.command?.startsWith('travel:'))
       ? WayPast.clear(campaign, here, id => inTown(id) && !recall.been(id)) : undefined;
@@ -58,7 +59,7 @@ export class HandsSought {
     if (!next || !bar?.dear || (['hidden', 'taught'].includes(lead.source) && next === here)) { return undefined; }
     const to = CompanyRecall.where(campaign, next), at = CompanyRecall.where(campaign, bar.what);
     // Never of a step about the town that comes before the fight: somebody to be asked, something to be fetched.
-    const before = lead.source !== 'route' && !!to && to !== at && WayPast.townly(campaign)(to);
+    const before = lead.source !== 'route' && !!to && to !== at && HomeTown.rooms(campaign)(to);
     return before && !KnownWays.site(campaign, to) ? undefined
       : { room: at ?? next, said: Outmatched.need(campaign, bar) };
   }

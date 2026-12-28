@@ -11,6 +11,7 @@ import type { GlancePage } from './glance-page';
 import type { Glance as View } from './glance-types';
 import { Guarded } from './guarded';
 import { Headings } from './headings';
+import { HomeTown } from './home-town';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
 import { LandModel } from './land-model';
@@ -173,7 +174,7 @@ export class WaysLed {
   // led with nothing at all: Mission 20's honest play; OR-8094: the root cellar's way out down the seam to the stair).
   private static outward({ campaign, screen }: At, site: string): Set<string> {
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const first = WayPast.first(campaign, screen.place.id, WayPast.townly(campaign))
+    const first = WayPast.first(campaign, screen.place.id, HomeTown.rooms(campaign))
       ?? WayPast.first(campaign, screen.place.id, id => SiteOutsides.siteOf(byId, id) !== site);
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return new Set(exit ? [`^${exit.id}`] : []);

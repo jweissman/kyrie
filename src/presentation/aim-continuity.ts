@@ -15,12 +15,12 @@ import { AimRecourses } from './aim-recourses';
 import { CompanyRecall } from './company-recall';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { Homeward } from './homeward';
 import { Means } from './means';
 import type { Screen } from './screen-types';
 import type { Shut } from './shut';
 import { SnareRound } from './snare-round';
 import { Undertakings } from './undertakings';
-import { WayPast } from './way-past';
 
 export type { Continuance } from './aim-answer';
 
@@ -53,7 +53,7 @@ export class AimContinuity {
   private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
     const actor = campaign.playerActor;
     return AimHurt.homeward(actor, screen, acts, () => AimHurt.tended(actor, screen, at.cands)
-      ?? AimCare.bed(campaign, screen, at.cands.filter(c => !c.held), { grave: AimAnswer.grave }).bed);
+      ?? Homeward.way(campaign, screen, at.cands.filter(c => !c.held)).bed);
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const lead = AimLeading.at(campaign, screen);
@@ -76,14 +76,14 @@ export class AimContinuity {
   // den and back till every way had been taken, and the page led nowhere).
   private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const cands = at.cands.filter(c => !c.held), grave = AimAnswer.grave;
-    const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...AimCare.bed(campaign, screen, cands, { grave }) })
+    const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...Homeward.way(campaign, screen, cands) })
       : undefined;
     if (care?.step) { return AimAnswer.needed(AimAnswer.interim(at.acts, care.step, care.said)); }
     const on = SnareRound.led(this.homeward(campaign, screen, at, at.acts),
       SnareRound.past(screen, at.cands, grave, Guarded.hostile.bind(Guarded, campaign)));
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), recall = CompanyRecall.of(campaign);
     const walked = on.length > 0 && on.every(a => a.why === 'way' && recall.been(to.get(a.exit ?? '') ?? ''));
-    const acts = walked ? WayPast.townward(campaign, { ...at, acts: on }) : on;
+    const acts = walked ? Homeward.led(campaign, { ...at, acts: on }) : on;
     return HeldLead.pull(campaign, screen) ? AimAnswer.stands(acts, this.unfollowed, {}) : { acts };
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
