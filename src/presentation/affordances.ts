@@ -1,7 +1,7 @@
 import type { Mark, Why } from './glance-types';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
 import type { Choice } from './choice-list';
-import { Anew, type News } from './anew'; import { AimRoute } from './aim-route';
+import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
@@ -536,9 +536,9 @@ export class Affordances {
       || r.named.has(screen.region?.within[e.destination.id] ?? '')) && !r.idle?.has(e.destination.id))) {
       return [];
     }
-    return journeys.filter(d => !near.has(d.id) && this.within(d.id, r.named, r) && !r.idle?.has(d.id)
-      && !r.needs.dark?.has(d.id) && d.toward?.toLowerCase() !== here).map(d => ({ choice: `travel:${d.id}`,
-      command: `travel:${d.id}`, kind: 'travel' as const, order: 0, minutes: d.minutes,
+    return AimPlaces.straight(journeys.filter(d => !near.has(d.id) && this.within(d.id, r.named, r)
+      && !r.idle?.has(d.id) && !r.needs.dark?.has(d.id) && d.toward?.toLowerCase() !== here), r.named).map(d => ({
+      choice: `travel:${d.id}`, command: `travel:${d.id}`, kind: 'travel' as const, order: 0, minutes: d.minutes,
       label: `Set out ${d.toward ? 'toward' : 'for'} ${d.name}`, marks: this.late(screen, d) ? [Marks.dusk] : [],
       whys: ['named' as const], notes: { named: 'your aim' } }));
   }
