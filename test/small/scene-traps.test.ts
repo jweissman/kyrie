@@ -132,8 +132,7 @@ describe('the scene dialect\'s traps, at the author\'s line', () => {
   it('names both choices that give one difficulty two numbers', () => {
     const page = (n: number, whose = 'pride') => lower([...head, 'SCENE moll-talk with moll',
       '* Ask her [persuasion against her pride 14]', '    *She shrugs.*', `* Beg her [persuasion against her ${whose} ${n}]`, '    *She shrugs.*'].join('\n'));
-    expect(page(15)).toMatch(new RegExp('^trap\\.scene:15:\\d+: \\[persuasion against her pride 15\\]: .*, '
-      + '\\[persuasion against her pride 14\\] at trap\\.scene:13: '));
+    expect(page(15)).toMatch(/^trap\.scene:15:\d+: \[persuasion against her pride 15\]: .*, at trap\.scene:13: /);
     expect(page(14)).toBe('lowered');
     expect(page(15, 'temper')).toBe('lowered');
   });

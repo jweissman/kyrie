@@ -169,17 +169,16 @@ export class SceneOptions {
   // same. The first of two had stood and the other gone unread, and which was first turned on the order of the pages
   // (OR-11274).
   private static once(id: string, kyr: string, by: { page: PageWhere; line: number; item: string }): void {
-    const { declared, file } = by.page, first = this.said.get(declared) ?? new Map<string, string>();
+    const { declared, file, origins } = by.page, first = origins[id];
     if ((declared.get(id) ?? kyr) !== kyr) {
-      throw new Error(`${file}:${by.line}: [${by.item}]: said otherwise in another choice, ${first.get(id) ?? 'before it'}: `
+      throw new Error(`${file}:${by.line}: [${by.item}]: said otherwise in another choice, at `
+        + `${first ? `${first.file}:${first.line}` : 'its page'}: `
         + 'a difficulty has one number in all the module\'s pages, and eases one way. Give this one words of its own '
         + '(against his pride, against his temper), or the same number');
     }
     declared.set(id, kyr);
-    this.said.set(declared, first.set(id, first.get(id) ?? `[${by.item}] at ${file}:${by.line}`));
+    origins[id] ??= { file, line: by.line };
   }
-  // Where each was first said, by the module's declarations: named where another choice says it otherwise.
-  private static readonly said = new WeakMap<Map<string, string>, Map<string, string>>();
   // A difficulty eased where a condition holds (`brawn against the grate 15, or 10 when Wenna is with you`): set to the
   // lower number while the condition holds and it stands above it.
   private static eased(check: RegExpExecArray, by: { page: PageWhere; line: number }): void {
