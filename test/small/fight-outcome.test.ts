@@ -39,7 +39,7 @@ describe('a fight told by how it turned out', () => {
     const lines = [...wisps().filter(l => l.from !== 'flee').slice(0, -1), away, { ...away }, wisps().at(-1)!];
     expect(said(Narration.tidied(lines, true)).slice(1)).toEqual(['Two wisps fall.', 'Two wisps get away.', 'The fight is won.']);
     expect(said(Narration.tidied(lines.filter((_, i) => i !== lines.length - 2), true)).slice(1))
-      .toEqual(['Two wisps fall.', 'The wisp gets away.', 'The fight is won.']);
+      .toEqual(['Two wisps fall.', 'One wisp gets away.', 'The fight is won.']);
   });
   it('unseen, is told whole: no page of it was seen', () => {
     expect(said(Narration.tidied(wisps(), false))).toEqual(said(wisps()));
