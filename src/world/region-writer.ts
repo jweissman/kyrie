@@ -457,8 +457,8 @@ export class RegionWriter {
         ...has.shop ? [`${s.id}_shop`] : [], `${s.id}_innkeeper`, `${s.id}_priest`, `${s.id}_merchant`, `${s.id}_traveller`,
         `${s.id}_country_told`,
         // The deep place under the reference game's woods, for a life's reason to lead to (ReferenceOrigins).
-        // And each place of the village, for whoever is told of somebody there (TownHires.other).
-        ...ReferenceSettlement.is(region, s) ? [...Village.places.map(p => `${s.id}_${p}`), `${s.id}_ud`, `${s.id}_ud_named`,
+        // And each place of the village and its crypt, for whoever is told of somebody there (TownHires.other).
+        ...ReferenceSettlement.is(region, s) ? [...Village.exported(s), `${s.id}_ud`, `${s.id}_ud_named`,
           `${s.id}_wood_stones`, `${s.id}_wood_stones_known`, `${s.id}_wood_door`, `${s.id}_ud_story`, `${s.id}_ud_bane`,
           // Its second door, the vent's head in the woods, where the lost sister went in (OR-7353).
           `${s.id}_wood_top`, ...this.vented(region, s), ...RegionGates.ways(region, s)] : []];
