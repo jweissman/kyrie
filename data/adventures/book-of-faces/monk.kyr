@@ -254,7 +254,7 @@ Module ombra "The Book of Faces" {
     Requires able(actor) and company(actor) and at(actor, cloister_garth) and at(mo_wick, cloister_garth) and mo_open(mo_q5) and not mo_done(actor, mo_q5).
     Time 1 minute.
     On success { Assert mo_done(actor, mo_q5). Assert moQuiet(actor, mo_q5). Assert mo_wick_gone(actor). Assert at(mo_wick, offstage). }
-    Result "You say nothing. He looks at you for a moment, in case. Then he picks up the bundle and goes out through the garth door with his hood back, into the rain, and the door is a long time swinging after him. Somewhere in the cloister a Brother who saw him go has begun, very softly, to sweep. It is a thing the Rule is for, you suppose. You do not feel that it was for him.".
+    Result "You say nothing. He looks at you for a moment, in case. Then he picks up the bundle and goes out through the garth door with his hood back, into the rain, and the door is a long time swinging after him. Somewhere in the cloister a Brother who saw him go has begun, softly, to sweep. It is a thing the Rule is for, you suppose. You do not feel that it was for him.".
   }
   // ── 6. The Hoard: the Flood, and the Order's last sacks ────────────────────────────────────────────────────────────────
   // To hoard. The Flood sends the low islands up the hill to the cloister; the Order's last store is for the ninth night,

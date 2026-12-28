@@ -22,7 +22,7 @@ PERRIN. They got the rest out of the hymn-books in Lir's. So they all talk like 
 ---
 // The Nexus floor: a square of black metal nobody has opened (the top of the Aenean shaft; undertow.kyr).
 SITUATION nexus-hatch at nexus
-[when not openedBelow(sennet_bay)] *Set into the boards beside the Door of Doors is a square of black metal the size of a trapdoor, flush with the floor, with no handle and no hinge. It is cold, and if you lay your hand on it, very faintly, it hums, the way the chain hums in the Ascent yard.*
+[when not openedBelow(sennet_bay)] *Set into the boards beside the Door of Doors is a square of black metal the size of a trapdoor, flush with the floor, with no handle and no hinge. It is cold, and if you lay your hand on it, faintly, it hums, the way the chain hums in the Ascent yard.*
 ---
 // The cold in the cellar, before anyone tells you why.
 SITUATION cellar-cold at wine_cellar

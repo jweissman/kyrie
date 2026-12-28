@@ -54,7 +54,7 @@ EVENT hatch_quiet_yes heard within winnard when hatchBegun(party) and quietMade(
 (hQuiet) (brood +1)
 ---
 EVENT hatch_quiet_no heard within winnard when hatchBegun(party) and not quietMade(party) and not hQuiet(party)
-*And the Great Brass plays on, because it is written in the part, and under it, very faintly, the hill says its one note and nobody hears it.*
+*And the Great Brass plays on, because it is written in the part, and under it, faintly, the hill says its one note and nobody hears it.*
 (hQuiet)
 ---
 EVENT hatch_note_yes heard within winnard when hatchBegun(party) and quietMade(party) and noteGiven(party) and not hNote(party)

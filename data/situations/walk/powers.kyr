@@ -61,7 +61,7 @@ Module walk "The Walk of the Milestones" {
     Requires holding(actor, roll_kind) and knows(actor, hal_named) and not names_spoken(walk).
     Time 10 minutes.
     On success { Assert names_spoken(walk). Assert reprieve(walk). }
-    Result "{dray} reads down the roll with a finger, which is not how he reads anything else, and stops. For some time he does not say anything. 'My mother,' he says at last, 'does not know I have heard that name aloud in eleven years.' He puts the roll down very gently. 'I will hold the Bench's hand until noon. I do not say more than that. Do not make me say more.'".
+    Result "{dray} reads down the roll with a finger, which is not how he reads anything else, and stops. For some time he does not say anything. 'My mother,' he says at last, 'does not know I have heard that name aloud in eleven years.' He puts the roll down gently. 'I will hold the Bench's hand until noon. I do not say more than that. Do not make me say more.'".
   }
   Action grant_to_bench(actor: group, site: place) "Lay the milestone's grant of the road before {dray}" with dray {
     Requires knows(actor, stone_true) and not grant_shown(walk).

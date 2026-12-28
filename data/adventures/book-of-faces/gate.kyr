@@ -339,7 +339,7 @@ Module ombra "The Book of Faces" {
   Relation gt_moll_asked(group). Relation gt_letter_held(group). Relation gt_letter_read(group). Relation gt_letter_done(group). Relation gt_letter_lost(group).
   Relation gt_letter_rill(group). Relation gt_letter_cosimo(group). Relation gt_letter_watch(group). Relation gt_moll_trust(group). Relation gt_moll_lent(group).
   Relation gt_faces_known(group).
-  Kind gt_letter_kind "an unsent letter, folded eight times" is gear worth 0 weighing 0 described "A letter folded eight times and thumbed at the folds, with no direction on it. It was found in the lining of a gull-domino. It smells very faintly of lamp-oil, and of a hand that has carried it a long time next to a heart and been ashamed of it.".
+  Kind gt_letter_kind "an unsent letter, folded eight times" is gear worth 0 weighing 0 described "A letter folded eight times and thumbed at the folds, with no direction on it. It was found in the lining of a gull-domino. It smells faintly of lamp-oil, and of a hand that has carried it a long time next to a heart and been ashamed of it.".
   Item gt_letter "an unsent letter" is gt_letter_kind at offstage.
   Discovery gt_swap_tryst "On the night of the Swap, at the Ninth Bell, 'C.' will wait in a cockle-domino at the Gull's ferry stage to know his Lamplight by her lantern: a letter that was written to her, and never sent.".
   Topic gt_moll_bare with moll "Ask Moll why he speaks to the counter" when not masked(actor) and publicHours() once {

@@ -8,7 +8,7 @@ SITUATION square-scene at measures_square
 [id square_scene_again] [when familiar(measures_square)] *Measures Square, the Office down one side and the Sounding up the other, and the old fountain brimming between them.*
 [id fountain_hums] [when starved(reckoner)] *The fountain in the square is humming, low and steady, and the water in its basin stands up in fine rings.*
 [id fountain_humming] [when humming(ammerlin)] *The fountain in the square is humming, low and steady, and children are standing round it with their hands on its rim, feeling it.*
-[id fountain_still] [when broken(reckoner)] *The fountain in the square brims as it always has. Something about it has changed and it takes you a while to know what: the water in the basin no longer trembles, very faintly, as all the water in the Bowl did. It is only water now.*
+[id fountain_still] [when broken(reckoner)] *The fountain in the square brims as it always has. Something about it has changed and it takes you a while to know what: the water in the basin no longer trembles, faintly, as all the water in the Bowl did. It is only water now.*
 ---
 // The Office.
 SITUATION hall-scene at office_hall

@@ -75,7 +75,7 @@
     On discuss { Assert {t}_rooke_warned(party). }
   }
   Topic {t}_rooke_stand with {t}_rooke "Stand by it: the seal is a forgery" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {
-    Says "'Boys,' says Maudlin Rooke, very softly. 'Show the gentleman how a road is kept.'".
+    Says "'Boys,' says Maudlin Rooke, softly. 'Show the gentleman how a road is kept.'".
     On discuss { Assert {t}_rooke_challenged(party). }
   }
   Topic {t}_rooke_back with {t}_rooke "Say you were mistaken, and go" when {t}_rooke_warned(party) and not {t}_rooke_backed(party) and not {t}_rooke_challenged(party) and not {t}_rooke_end(party) once {

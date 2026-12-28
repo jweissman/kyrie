@@ -10,7 +10,7 @@ title: The Book of Faces
 // asked what he saw. He is needed at the Drawing, because the Serene calls the Urn. He is moved neither by proof nor by
 // argument but by seeing someone sit bare in front of him and be all right.
 SITUATION cooperage-scene at cooperage_floor
-[id cooperage_scene] [when publicHours()] *A long low shed of staves and shavings, smelling of oak and boiled water and, very faintly, of something that is nearly fear. Hoops are stacked to the roof on one side and, on the other, barrels in the middle of becoming barrels. At a bench under the one window a broad man in a white-and-gold mask sits adzing a stave, and does not stop when you come in.*
+[id cooperage_scene] [when publicHours()] *A long low shed of staves and shavings, smelling of oak and boiled water and, faintly, of something that is nearly fear. Hoops are stacked to the roof on one side and, on the other, barrels in the middle of becoming barrels. At a bench under the one window a broad man in a white-and-gold mask sits adzing a stave, and does not stop when you come in.*
 [id cooperage_night] [when privateHours()] *The cooperage at night is oak-dark and rain-loud. A single lamp burns on the bench. The man in the white-and-gold mask has not taken it off.*
 ---
 PERSON hobb: the Serene, at cooperage_floor

@@ -161,7 +161,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Requires exhibit(bramble) and fairFirst() and dark() and not pinGuarded(wapshotts).
     Interrupted when raidOn(wapshotts).
     On success { Assert pinGuarded(wapshotts). Assert pinTried(wapshotts). Assert sleeCaught(slee). Increase evidence(actor) by 3. }
-    Result "You sit in the straw in the dark with your back to the iron-strapped cage and Bramble breathing on your neck through the bars, warm and enormous and smelling of mutton. The hours go by. In the grey before dawn the menagerie flap lifts, very softly, and a man in a grey topper comes in with a dark-lantern, goes to the cage door, and puts his gloved hand on the pin. You stand up. Bramble, behind you, screams. Varney Slee drops the lantern and runs into a tent-pole, and you are on him before he can get up, and he sits in the straw and laughs, quite pleasantly. 'Ah,' he says. 'Well. Madame need not know. Need she?'".
+    Result "You sit in the straw in the dark with your back to the iron-strapped cage and Bramble breathing on your neck through the bars, warm and enormous and smelling of mutton. The hours go by. In the grey before dawn the menagerie flap lifts, softly, and a man in a grey topper comes in with a dark-lantern, goes to the cage door, and puts his gloved hand on the pin. You stand up. Bramble, behind you, screams. Varney Slee drops the lantern and runs into a tent-pole, and you are on him before he can get up, and he sits in the straw and laughs, quite pleasantly. 'Ah,' he says. 'Well. Madame need not know. Need she?'".
   }
   Relation sleeCaught(group).
   Topic slee_caught with slee "Ask Slee whether Madame Sallow sent him to let the owlbear out" when sleeCaught(slee) once {
@@ -171,7 +171,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Time 3.
     Requires evidence(actor) >= 2 and not sleeExposed(slee).
     On success { Assert sleeExposed(slee). Assert sleeGone(slee). Assert offstage(slee). }
-    Result "You set down what you have: the lad's words, the ticket in the hymnal, the grease on the ladder, the grey glove on the cage pin. Madame Sallow listens without a movement. When you have finished she closes her account-book, very gently, as if it were asleep. 'Varney,' she says, not loudly. Slee is there, in the tent door, smiling. 'Your wages to the end of the month,' she says, 'and a horse, and the road, and if I see you within a day's ride of anything of mine I will have the camel sit on you.' He goes. The lamps are put out around her. 'I have never cheated,' she says, to nobody. 'Not once. Not even Florian.'".
+    Result "You set down what you have: the lad's words, the ticket in the hymnal, the grease on the ladder, the grey glove on the cage pin. Madame Sallow listens without a movement. When you have finished she closes her account-book, gently, as if it were asleep. 'Varney,' she says, not loudly. Slee is there, in the tent door, smiling. 'Your wages to the end of the month,' she says, 'and a horse, and the road, and if I see you within a day's ride of anything of mine I will have the camel sit on you.' He goes. The lamps are put out around her. 'I have never cheated,' she says, to nobody. 'Not once. Not even Florian.'".
   }
   // A brother not mended by the Fair is a brother Slee can buy.
   Rule dunstan_bought when fairFirst() and hour(clock) >= 12 and not feudMended(hal) and not dunstanGone(dunstan) and not sleeExposed(slee) {
@@ -230,7 +230,7 @@ Module circus "Wapshott's Peregrine Circus" {
     says "Bombazine plants himself in front of you, nose to nose, so that his breath smells of peppermint. 'Go on,' he says, very loud. 'Say something FUNNY. I dare you. The whole Fair's waiting. Even the GEESE are waiting.'" { Assert jabTold(bombazine). }
   Rule flyting_won when boutWon(party, bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell. 'The Fair has spoken!' he cries, though it is still speaking, and loudly, and mostly about you. 'The Flyting to Wapshott's!' Mumchance, who has not moved, unfolds his hands." {
     Assert flytingDone(wapshotts). Increase fairScore(wapshotts) by 2. Increase standing(tober_a) by 1. Increase regard(mumchance) by 2. }
-  Rule flyting_lost when boutLost(party, bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell. 'The Flyting to the Hippodrome!' Bombazine is carried off on the shoulders of the Hippodrome's canvasmen. Mumchance pats your arm, once, as he passes, and says very softly: 'I lost my first Flyting at Dunmere to a man with a trumpet. Never mind.'" {
+  Rule flyting_lost when boutLost(party, bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell. 'The Flyting to the Hippodrome!' Bombazine is carried off on the shoulders of the Hippodrome's canvasmen. Mumchance pats your arm, once, as he passes, and says softly: 'I lost my first Flyting at Dunmere to a man with a trumpet. Never mind.'" {
     Assert flytingDone(wapshotts). Decrease fairScore(wapshotts) by 1. }
   Rule flyting_drawn heard near pettigrew when flytingCalled(wapshotts) and not inBout(bombazine) and not flytingDone(wapshotts) says "Master Pettigrew rings his bell, and consults nobody, and declares the Flyting a draw by ancient precedent, and goes to lunch." {
     Assert flytingDone(wapshotts). }

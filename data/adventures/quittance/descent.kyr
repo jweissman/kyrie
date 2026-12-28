@@ -339,7 +339,7 @@ Module quittance "Quittance" {
       and holding(actor, tench_ledger) and ds_read(actor) < 11.
     Time 60 minutes.
     On success { Increase ds_read(actor) by 1. }
-    Result "You read a hundred names, and the date against each. The Fire does not stir, but at every name, the coal, very faintly, ticks.".
+    Result "You read a hundred names, and the date against each. The Fire does not stir, but at every name, the coal, faintly, ticks.".
   }
   Observe ds_slight_one near ds_fire when ds_slight(party) == 1 and not fireWrathful(party) "'Careful,' says the Fire.".
   Observe ds_slight_two near ds_fire when ds_slight(party) == 2 and not fireWrathful(party) "'I am counting,' says the Fire. The hall is hot enough to hurt.".

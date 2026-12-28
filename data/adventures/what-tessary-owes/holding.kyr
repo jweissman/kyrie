@@ -88,7 +88,7 @@ Module tessary "What Tessary Owes" {
     Requires carries(actor, held_deeds)
       and not deedsDelivered(ossel) and not matured(ossel).
     On success { Assert deedsDelivered(ossel). }
-    Result "You go down the files with the casket open, reading the names off the deeds, finding the faces. Pargeter. Haskett. Moll Bryer. The Lucey twins, side by side. Teazle, D. Every hand takes the paper as you put it there, the way a sleeping hand will close on whatever is put in it, and holds it. When you come to the end of the last file the casket is empty, and all down the Ranks, very faintly, there is a sound like a great many people breathing out.".
+    Result "You go down the files with the casket open, reading the names off the deeds, finding the faces. Pargeter. Haskett. Moll Bryer. The Lucey twins, side by side. Teazle, D. Every hand takes the paper as you put it there, the way a sleeping hand will close on whatever is put in it, and holds it. When you come to the end of the last file the casket is empty, and all down the Ranks, faintly, there is a sound like a great many people breathing out.".
   }
   // ── The pledge ────────────────────────────────────────────────────────────────────────────────────────────────────
   // One pledge to a person, for there is one name to a person: laid on the Notary's desk, it redeems one held thing.

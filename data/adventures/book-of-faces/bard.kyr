@@ -252,7 +252,7 @@ Module ombra "The Book of Faces" {
     Time 10 minutes.
     Requires bd_tested(actor) and not bd_test_done(actor) and not knows(actor, lacke_taxed).
     On success { Assert bd_test_done(actor). Assert knows(actor, bd_cuts_known). Increase bd_ludd_regard(actor) by 1. }
-    Result "You do not know, and you say so, and you mean it. The first is about a locksmith; the second about a great deal of bread; the third about a rather grand sort of cat. Orlick closes the book very gently. 'Passed,' he says. 'Passed, passed, and passed.' For a moment he looks almost bereft. 'Nobody ever fails to know. I had begun to think it was only the doorman.' You have heard three jokes, and you will not forget them.".
+    Result "You do not know, and you say so, and you mean it. The first is about a locksmith; the second about a great deal of bread; the third about a rather grand sort of cat. Orlick closes the book gently. 'Passed,' he says. 'Passed, passed, and passed.' For a moment he looks almost bereft. 'Nobody ever fails to know. I had begun to think it was only the doorman.' You have heard three jokes, and you will not forget them.".
   }
   Action bd_test_honest(actor: group, site: place) "Tell him truthfully whom the three jokes are about" with ludd {
     Time 10 minutes.

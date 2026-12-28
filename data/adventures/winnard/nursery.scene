@@ -5,7 +5,7 @@ title: The Fair on Old Winnard
 // ── The Gullet: where the pearls come from ──────────────────────────────────────────────────────────────────────
 THING hollows: the hollows of the Nursery, at gullet
 Wonder natural unique for aesthetic, scientific, spiritual "A hundred warm hollows in the underside of a hill, each with its clutch of pale stones asleep in it, and over all of it, a long way off, the slow beat of the largest heart in the world.".
-SLEEPING. Every hollow holds its pearls, packed close, pale as hen's eggs. They tick, very faintly, all together, like a roomful of clocks that have begun to agree.
+SLEEPING. Every hollow holds its pearls, packed close, pale as hen's eggs. They tick, faintly, all together, like a roomful of clocks that have begun to agree.
 TOUCHED. Your hand lies in a hollow of warm pearls, and the whole nursery has gone still around it, and the beat overhead has missed once, and caught up.
 Change lay_hand_in "Lay your hand among the pearls in a hollow" from sleeping to touched.
 ---

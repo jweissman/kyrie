@@ -18,7 +18,7 @@ Module hume "Half the Hive" {
   Relation brennaShamed(group). Relation pimConsents(group). Relation breckPierced(group). Relation emerged(entity). Relation castTomorrow(group). Relation castWent(group).
   Relation stung(entity). Relation caged(entity). Relation royalCell(entity).
   Thing cell_breck "the Breck princess-cell" at royal_gallery {
-    State sealed "The first princess-cell, the Brecks', is fatter than the others, and darker, and very faintly moving.".
+    State sealed "The first princess-cell, the Brecks', is fatter than the others, and darker, and faintly moving.".
     State pierced "The first princess-cell, the Brecks', hangs with a slit in its side, dark and wet.".
     State open "The first princess-cell, the Brecks', hangs open at the bottom like a cup, empty.".
   }

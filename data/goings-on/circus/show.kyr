@@ -273,7 +273,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Set spangledDay(actor) to day(clock). Assert spangled(wapshotts). Increase regard(hench) by 1. }
     On failure { Set spangledDay(actor) to day(clock). }
     Result "An hour on the wardrobe wagon's steps with a lapful of the Sylph's bodice and a saucer of spangles, while Hench works through the Quinceys' jerseys beside you and tells you, without looking up, which margrave fainted at which wedding and why. At the end he holds your work up to the light, and says, 'Adequate.' He puts it on the rail with the others, which is where he puts the work he will not have to do again.".
-    Otherwise "An hour on the wardrobe wagon's steps with a lapful of spangles, and when you hold the bodice up half of them fall off again. Hench takes it from you very gently, as if from a child holding a knife.".
+    Otherwise "An hour on the wardrobe wagon's steps with a lapful of spangles, and when you hold the bodice up half of them fall off again. Hench takes it from you gently, as if from a child holding a knife.".
   }
   Rule spangles_shine near ringpost when showOn(wapshotts) and act(wapshotts) == 1 and spangled(wapshotts) and not spangleTold(wapshotts)
     says "Every spangle on every costume in the Grand Entry is where it ought to be tonight, and under the lamps the whole company glitters like a shoal of fish; and somewhere at the back of the house a child says 'Oh' out loud." {

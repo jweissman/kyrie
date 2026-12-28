@@ -118,7 +118,7 @@ Module lull "The Lull" {
     Assert clockGiven(tobias). Assert tobiasConfessed(tobias). Assert corinKnowsWindow(corin). Assert tobiasLovePath(tobias). Retract at(corin_clock, green). Assert at(corin_clock, hester_room).
   }
   Rule clock_given_grief at green when corinClockHeld(corin) and lullDusk() and at(tobias, green) and hesterDeadByHim() and not clockGiven(tobias)
-    says "Corin picks the clock up off the grass and walks the length of the Long Table with it, to the top, and puts it into her grandfather's hands. Tobias holds it to his ear. Then he gives it back to her, very gently, and gets up, and goes home without a word, and the Table watches him go." {
+    says "Corin picks the clock up off the grass and walks the length of the Long Table with it, to the top, and puts it into her grandfather's hands. Tobias holds it to his ear. Then he gives it back to her, gently, and gets up, and goes home without a word, and the Table watches him go." {
     Assert clockGiven(tobias). Retract at(corin_clock, green). Assert at(corin_clock, lindsell_kitchen).
   }
   Query hesterDeadByHim() means diedBy(hester, tobias) and not tobiasForgiven(tobias).
