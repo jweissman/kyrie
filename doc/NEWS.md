@@ -484,6 +484,9 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
   one by road; the opening held to a count of presses (DR-510).
+- **The village's pages:** no place of it opens on more than two, where it was three to five. Waiting is one row, a
+  house gives its way out and the green has the rest, an aim and the way to it are one row, and what you have begun
+  comes first (OR-13284).
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).

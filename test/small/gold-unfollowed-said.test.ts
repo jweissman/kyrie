@@ -37,7 +37,8 @@ describe('the gold with an aim held and none followed', () => {
     await t.play('To the far end of the path');
     expect(t.where()).toBe('t__far');
     expect(unled(t)).toEqual({ followed: undefined, gold: [], going: said, breach: undefined });
-    expect(t.glance.acts.some(a => a.choice === 'follow:t__stones_go')).toBe(true);
+    // The stones' aim is offered in the row of the way there (OR-13284), and not gold until it is gone by.
+    expect(t.glance.acts.filter(a => a.aim === 't__stones_go').map(a => a.label)).toEqual(['To the old stones']);
   });
   it('says nothing where nothing is held', async () => {
     const t = (await Tiny.start(path(false), { horizon: [] })).follow('onward');

@@ -35,7 +35,7 @@ class FirstScene {
     }
     const taking = HeldActs.taken(acts, { aims: aims as Screen['aims'] });
     for (const a of taking ? acts : []) {
-      if (HeldActs.leadsBy(a, taking!.pull, taking!.places)) { out.push(`the aim to take up beside a way it leads by, "${a.label}"`); }
+      if (HeldActs.leadsBy(a, taking!.pull, taking!.about)) { out.push(`the aim to take up beside a way it leads by, "${a.label}"`); }
     }
     return out;
   }

@@ -1,3 +1,4 @@
+import { AskedRows } from './asked-rows';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Frame } from '../../src/creation/protocol';
@@ -80,8 +81,8 @@ export class MenuCensus {
   static unreached(frame: Frame): string[] {
     const first = frame.question?.place;
     if (!first) { return []; }
-    const rows = Array.from({ length: first.page.of }, (_, n) =>
-      MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
+    const rows = AskedRows.whole(frame, Array.from({ length: first.page.of }, (_, n) =>
+      MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat());
     // The way back is its way's own row (WayBack), and stands for the tries at that way as the way does
     // (PlaceRest.gone).
     const back = frame.leaf.glance?.back;
@@ -117,6 +118,9 @@ export class MenuCensus {
       const q = MenuTree.question(frame, { kind: 'place', page: at.page }).place;
       for (const r of [...q?.rows ?? [], ...q?.controls ?? []]) {
         if (r.command && !out.has(r.command)) { out.set(r.command, at.n); }
+        for (const { row, presses } of AskedRows.behind(frame, r)) {
+          if (!out.has(row.command!)) { out.set(row.command!, at.n + presses); }
+        }
         const to = Number(/^focus:page:(\d+)$/.exec(r.command ?? '')?.[1] ?? 0);
         if (!been.has(to)) { been.add(to); queue.push({ page: to, n: at.n + 1 }); }
       }
@@ -148,7 +152,7 @@ export class MenuCensus {
     ...frame.screen.people.map(p => p.id)]);
     const chain = first.page.own ?? first.page.of;
     return [...new Set(Array.from({ length: Math.max(0, chain - 1) }, (_, n) =>
-      MenuTree.question(frame, { kind: 'place', page: n + 1 }).place).flatMap(q => (q?.rows ?? [])
+      MenuTree.question(frame, { kind: 'place', page: n + 1 }).place).flatMap(q => AskedRows.whole(frame, q?.rows ?? [])
       .filter(r => r.id !== q?.back?.id && !/^travel:/.test(r.command ?? '') && !ids.has(r.id)
         && !ids.has(r.command ?? '') && !ids.has(/^(.+?)[#/]/.exec(r.id)?.[1] ?? ''))
       .map(r => `${r.id} (${r.label})`)))];

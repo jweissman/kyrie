@@ -1285,7 +1285,7 @@
     "test/small/aim-lead.test.ts": 1292,
     "test/small/aim-reasons.test.ts": 2100,
     "test/small/aim-row-act.test.ts": 1392,
-    "test/small/aim-row-resolve.test.ts": 1770,
+    "test/small/aim-row-resolve.test.ts": 2000,
     "test/small/aim-said-where-it-bears.test.ts": 574,
     "test/small/aim-short.test.ts": 13,
     "test/small/aim-target-lint.test.ts": 650,
@@ -2573,7 +2573,7 @@
     "data/adventures/let-one-remember/specs": 2864,
     "test/small/a-bout-fall-stands.test.ts": 923,
     "test/small/adventures-raised.test.ts": 465,
-    "test/small/around-town.test.ts": 1311,
+    "test/small/around-town.test.ts": 1900,
     "test/small/at-hand-folds.test.ts": 1215,
     "test/small/bestiary-port.test.ts": 383,
     "test/small/book-heads.test.ts": 1605,
@@ -3129,6 +3129,9 @@
     "data/adventures/lastnote/specs": 23000,
     "test/small/told-at-home.test.ts": 2608,
     "test/small/spent-try.test.ts": 4142,
-    "test/small/village.test.ts": 6290
+    "test/small/village.test.ts": 6290,
+    "test/small/place-rows-gathered.test.ts": 1700,
+    "test/village-pages.test.ts": 18800,
+    "test/village-pages-pufopude.test.ts": 16200
   }
 }
