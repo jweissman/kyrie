@@ -52,7 +52,7 @@ describe('the care to be had here', () => {
     for (const [world, seed] of [[pallet, 'shock0'], [town, 'shock0'], [pallet, 'shock1'], [pallet, 'shock2'],
       [pallet, 'shock3']] as const) {
       const t = await down(world, seed);
-      expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Ruth Coll about a bed',
+      expect(t.gold.map(a => [a.label, a.command])).toEqual([['Take a pallet by the fire · 1 coin',
         expect.stringMatching(/^take_lodging\(/)]]);
       expect(t.glance.continuance?.said).toBe('Wenna is down, and Ruth Coll here can tend them.');
       expect(BannerClaims.breaches(t.campaign, t.glance)).toEqual([]);
@@ -73,8 +73,8 @@ describe('the care to be had here', () => {
   it('is led to and said as here, never "no way to a bed or a healer", where the priestess here gives it', async () => {
     const t = await down();
     // Led for her dressing, and never said to be for a bed (OR-11311).
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Ruth Coll']);
-    expect(t.gold[0]!.for).toMatch(/^take_healing\(/);
+    expect(t.gold.map(a => a.label)).toEqual(['Ask Ruth Coll for a dressing, and a prayer said over it, 2 coin']);
+    expect(t.gold[0]!.command).toMatch(/^take_healing\(/);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: 'Wenna is down, and Ruth Coll here can tend them.' });
     expect(BannerClaims.breaches(t.campaign, t.glance)).toEqual([]);
   });

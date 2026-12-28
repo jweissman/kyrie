@@ -22,6 +22,7 @@ import { LedWords } from './led-words';
 import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
+import { Served } from './served';
 import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
 import { Undertakings } from './undertakings';
@@ -45,6 +46,8 @@ export class GlanceLeads {
     'undertaken', 'weighed', 'folded', 'pulled',
     // And what the company carries that someone in the town would buy, before it goes from there.
     'laden',
+    // A bed, a healing or a sale among them is the act itself (Served).
+    'served',
     // Before it goes on from a place, what lies there for the taking.
     'finds',
     // How they are said, and which of them on this page, in this order.
@@ -122,6 +125,9 @@ export class GlanceLeads {
   }
   static finds(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: FindsFirst.led(leads.acts, page.rows.led, page) };
+  }
+  static served(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, ...Served.led(leads, page) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
