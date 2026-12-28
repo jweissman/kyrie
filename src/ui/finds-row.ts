@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { SpareFinds } from '../process';
+import { SpareFinds } from '../campaign/spare-finds';
 import { CompanySenses } from '../presentation/company-senses';
 import type { GroupingContext, Row, Rule } from '../presentation/grouping-types';
 import { ToldConsequences } from '../presentation/told-consequences';
