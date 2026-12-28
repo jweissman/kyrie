@@ -354,7 +354,7 @@
   Entity mint_letter: fact "Senn’s notice. Her dead father walks the Mint road.".
   Action mint_notice "Read a torn notice" at {t}_taproom {
     Requires not knows(actor, mint_letter) and not mint_burial().
-    Time 1.
+    Time 1 minute.
     On success { Assert knows(actor, mint_letter). Assert readIn(actor, mint_letter). }
     Result "‘Father walks again. Ask the keeper.’".
   }
@@ -375,10 +375,10 @@
   Person mint_senn "Senn" at mint_stone { Role "the carter’s daughter". Ancestry human. Peaceable. Pronouns she. Manner stoic. }
   Observe mint_plea near mint_senn as feature when not mint_1_solved() and not mint_freed() "‘He’s my father,’ says Senn. ‘They have his face on a penny in there. Put it in the stone king’s mouth, and he’ll lie still!’" teaches mint_debt.
   Observe mint_found near mint_senn as feature when mint_1_solved() and not mint_freed() "Senn looks up. ‘Did you find the penny with his face on it?’".
-  // What names a contact in town is seen once Senn has been heard out, or on coming back out: the cart, the signpost and
-  // she are enough for the first page.
+  // What names a contact in town is seen once Senn has been heard out and turned from, or on coming back out: the cart,
+  // the signpost and she are enough for the first page, and it is no part of what she says (OR-12960).
   Relation mint_heard().
-  Query mint_looked() means mint_heard() or mint_alarm().
+  Query mint_looked() means mint_alarm() or (mint_heard() and not addressed(mint_senn, party)).
   Topic mint_wages_due with mint_senn "Ask about her father" when not mint_1_solved() and not mint_freed() once {
     Says "‘He got up again for his wages. The dead are paid in the court, just inside. His will be under the hand with the cart rope.’".
     On discuss { Assert knows(actor, mint_debt). Assert mint_heard(). }

@@ -156,14 +156,19 @@ export class HexView {
   }
   // The rooms of a town that no other room of it opens on, come to from outside it: drawn as themselves. The stair
   // under the fallen stones, an hour and forty minutes from the town it is written in, had been drawn as the town, and
-  // a company standing over it was told that its aim was there (careful-reader-v3-13, P102; OR-12766).
+  // a company standing over it was told that its aim was there (careful-reader-v3-13, P102; OR-12766). Nor is a room
+  // of it that only a longer way than a street opens on: the overturned cart, an hour and twenty minutes down the pay
+  // road from the inn, had been "Here: Streamvillage" (careful-reader-v3-14, P101; OR-12961).
   private static apart(byId: Map<string, Entity>, rooms: PlaceGraph['places'], ways: PlaceGraph['ways']) {
     const town = new Map(rooms.map(p => [p.id, this.town(Spatial.ancestry(byId, p.id))]));
-    const within = new Set(ways.flatMap(w => town.get(w.a) && town.get(w.a) === town.get(w.b) ? [w.a, w.b] : []));
+    const within = new Set(ways.flatMap(w => w.minutes <= this.street && town.get(w.a)
+      && town.get(w.a) === town.get(w.b) ? [w.a, w.b] : []));
     const towns = new Set([...within].map(id => town.get(id)!));
     return new Set(ways.flatMap(w => [w.a, w.b])
       .filter(id => !within.has(id) && towns.has(town.get(id) ?? '') && town.get(id) !== id));
   }
+  // The most minutes a way between two rooms of a town takes, and is a street of it.
+  private static readonly street = 10;
   // The town a place is a room of, in no site of its own there.
   private static town(line: readonly Entity[]): string | undefined {
     return line.some(e => e.space!.kind === 'site') ? undefined : line.find(e => e.space!.kind === 'settlement')?.id;
