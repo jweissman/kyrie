@@ -324,6 +324,11 @@ export class Knowing {
   static toldAt(campaign: CampaignView, who: string): string | undefined {
     return this.tellings.of(campaign.world, campaign.playerActor ?? 'party').get(who);
   }
+  // Every fact that says where somebody is to be found, known or not yet.
+  static tells(campaign: CampaignView): { fact: string; who: string; place: string }[] {
+    return DeclaredReads.optional(campaign.world, 'tellsWhere')
+      .map(({ args: [fact, who, place] }) => ({ fact: fact!, who: who!, place: place! }));
+  }
   private static readonly tellings = new PresenterNode<string, Map<string, string>>('told where',
     { read: Knowing.tellsWhere });
   private static tellsWhere(this: void, w: World, actor: string): Map<string, string> {

@@ -24,7 +24,7 @@ export class Acquaintance implements Acquainted {
   beyond(band: string): boolean { return DangerSense.beyond(this.campaign, band); }
   fells(band: string): boolean { return DangerSense.fells(this.campaign, band); }
   slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
-  where(who: string): string | undefined { return CompanyRecall.where(this.campaign, who); }
+  where(who: string): string | undefined { return CompanyRecall.found(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
   held(): string | undefined { return AimAside.keeper(this.campaign, { place: { id: this.here } })?.room; }
   // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest). A
@@ -77,7 +77,7 @@ export class Acquaintance implements Acquainted {
   }
   onward(): readonly string[] | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } });
-    const step = new Set(lead?.next.map(id => this.where(id) ?? id));
+    const step = new Set(lead?.next.map(id => CompanyRecall.where(this.campaign, id) ?? id));
     if (!lead || step.has(this.here)) { return undefined; }
     const first = KnownWays.first(this.campaign, this.here, id => id !== this.here && step.has(id), { able: true });
     return first && first === CompanyRecall.of(this.campaign).came ? undefined : lead.next;
@@ -85,7 +85,8 @@ export class Acquaintance implements Acquainted {
   // (Where the company knows the one it names to be, never where they went unseen: OR-880.)
   step(): string | undefined {
     const lead = AimLeading.at(this.campaign, { place: { id: this.here } }), next = lead?.next[0];
-    return next && !['barred', 'means', 'placed', 'route'].includes(lead.source) ? this.where(next) : undefined;
+    return next && !['barred', 'means', 'placed', 'route'].includes(lead.source)
+      ? CompanyRecall.where(this.campaign, next) : undefined;
   }
   lit(): string | undefined {
     const seen = CompanyLight.wanted(this.campaign, this.here);
