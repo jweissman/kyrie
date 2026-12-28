@@ -35,7 +35,7 @@ export interface WayNode extends Way {
 export class PlaceWays {
   static of(frame: Pick<Frame, 'screen' | 'leaf'>, menu: Menu): WayNode[] {
     const g = frame.leaf.glance, all = this.choices(menu), chosen = MenuModel.lead.bind(MenuModel, menu);
-    const next = g?.acts.find(x => x.continues), step = next && chosen(next.choice)?.id;
+    const next = g?.acts.find(x => x.continues), step = next && (chosen(next.choice)?.id ?? next.choice);
     const idle = new Set(g?.idle ?? []);
     return this.ways(frame.screen, g, all).map(w => {
       const to = this.to(w), sensed = g?.sensed?.find(x => x.to === to || w.holds?.includes(x.to));
@@ -51,9 +51,10 @@ export class PlaceWays {
     return scene ? [...scene.near, ...scene.far, ...menu.around ?? []] : [];
   }
   // What a way bears, as witnesses the glance gave (Attest): the aim followed's way, gold (where it is the aim's next
-  // step, or none is known: never on a way on while the step is here); else what it is led with, its gold the next
-  // step's alone; and whoever is perceived along it. As leaves (Fold): the way's own step, with the aim's gold and
-  // whoever is perceived along it (kept toward it, Fold.step), and the leaves of what it is led with.
+  // step, or none is known: never on a way on while the step is here, nor while it is the way back, a row of its own);
+  // else what it is led with, its gold the next step's alone; and whoever is perceived along it. As leaves (Fold): the
+  // way's own step, with the aim's gold and whoever is perceived along it (kept toward it, Fold.step), and the leaves
+  // of what it is led with.
   private static marks(g: Projected | undefined, w: Way,
     { step, chosen }: { step?: string; chosen: (id: string) => Choice | undefined }): WayNode['marks'] {
     const to = this.to(w), aimed = w.aim === 'followed' && (!step || step === w.c.id || step === w.way.id);

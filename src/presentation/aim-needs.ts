@@ -1,6 +1,6 @@
 import { EntityIndex } from 'kyr-lang';
 import { AimAgain } from './aim-again';
-import { AimAnswer, type Answer } from './aim-answer';
+import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
@@ -37,9 +37,10 @@ export class AimNeeds {
   }
   // One of the company down (AimCare).
   static down(c: AimCase): Answer | undefined {
-    return this.interim(c, AimCare.of(c.campaign, c.screen, { cands: c.open, ...c.at.s.down ? c.care() : {} }));
+    const care = this.interim(c, AimCare.of(c.campaign, c.screen, { cands: c.open, ...c.at.s.down ? c.care() : {} }));
+    return care && AimAnswer.needed(care);
   }
-  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined): Answer | undefined {
+  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined): Said | undefined {
     return at && (at.step ? AimAnswer.interim(c.acts, at.step, at.said)
       : AimAnswer.stands(AimAnswer.plain(c.acts), at.said));
   }
