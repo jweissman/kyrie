@@ -79,7 +79,7 @@ export class CompanyKnowledge {
   // overheard is a place's (hearsay: Perceptions.how), which tells nobody anything.
   private static where(campaign: CampaignView, teller: string | undefined, by?: Learned): string | undefined {
     const place = teller && EntityIndex.of(campaign.module.entities).byId.get(teller)?.type === 'place';
-    return place ? teller : by && (by.place ?? campaign.world.one('at', campaign.playerActor ?? ''));
+    return place ? teller : by && (by.place ?? this.rows(campaign.world, 'at', campaign.playerActor ?? '')[0]?.args[1]);
   }
   // What the company was told that something else it knows tells against: a report that bears a claim out (belief.kyr:
   // supports), the claim refuted by a fact it knows as well. The report stands as it was made; it is only known wrong.
