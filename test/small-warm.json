@@ -1393,7 +1393,7 @@
   "test/small/town-natures.test.ts": 196,
   "test/small/town-roles-matter.test.ts": 21,
   "test/small/town-shapes-drawn.test.ts": 190,
-  "test/small/town-standing.test.ts": 4812,
+  "test/small/town-standing.test.ts": 4200,
   "test/small/town-stands-for-its-rooms.test.ts": 40,
   "test/small/trace-kept-steps.test.ts": 1,
   "test/small/traces-verdict.test.ts": 13,
