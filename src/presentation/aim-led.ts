@@ -130,7 +130,8 @@ export class AimLed {
     const tried = AimAgain.spent(c.campaign, c.here);
     if (!tried) { return this.nothing(c); }
     // Another aim meanwhile; with none, whatever else is here, and a way never taken.
-    const told = AimAnswer.stands(c.acts, TriedAgain.said(c.campaign, tried), { stop: { held: false, tried } });
+    const said = TriedAgain.said(PlayerFrame.of(c.campaign), tried);
+    const told = AimAnswer.stands(c.acts, said, { stop: { held: false, tried } });
     const other = AimMeanwhile.barred(c, told);
     return other === told ? AimMeanwhile.until(c, told) : other;
   }
