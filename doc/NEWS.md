@@ -486,14 +486,20 @@ unchanged: would a player willingly make a fifth expedition?
   OR-13249).
 - **The first press of a new life is answered sooner,** by about a quarter. The page brings the world while its engine is
   still beginning, and nothing is read before that press that the press does not ask (OR-13225).
+- **A life begins in a village** (DR-510). Six places: the green, the gate, the church, the smithy, the healer's house and
+  the wood's edge, no page of them more than two deep. A buyer stands at the gate. Twelve people of the four basic
+  callings are for hire, and keep hours: who is about in the morning is not who is about at night. The smith has ground
+  to sell, and will put a house on it. The big town, with everything it had, is the next one by road (OR-13284,
+  OR-13288, OR-13291, OR-13292, OR-13294).
+- **The way down is under the church** (OR-13290). Every reason for coming leads there first: a foe one can beat, a prize,
+  and more silver than can be carried. For somebody who turns every page and speaks to everybody, the middle life now
+  hires by the 13th press, is under ground by the 14th, fights by the 19th, has the prize by the 33rd and a full pack by
+  the 37th. The night fails if any of them comes later (DR-522).
+- **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
+  run by name in one job of their own (OR-13306).
 
 ## Next to land
 
-- **A village to begin in:** six places and few people, the way down under its church, and today's first town the next
-  one by road; the opening held to a count of presses (DR-510).
-- **The village's pages:** no place of it opens on more than two, where it was three to five. Waiting is one row, a
-  house gives its way out and the green has the rest, an aim and the way to it are one row, and what you have begun
-  comes first (OR-13284).
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
   talk that costs nothing to leave (DR-508).
 - **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
