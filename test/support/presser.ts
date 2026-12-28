@@ -19,8 +19,14 @@ export class Presser extends HonestPlayer {
     super(s);
     const g = this.glanced, perform = g.perform.bind(g);
     g.perform = async (command: string) => {
-      if (!this.journeying) { await this.shown(command); this.count(command); }
-      return perform(command);
+      if (this.journeying) { return perform(command); }
+      const was = this.op(command), use = this.use(command);
+      await this.shown(command);
+      this.onAct?.(command);
+      // Said already, at the press that turned to whoever it is said to (OR-2324).
+      const said = !!was && !this.op(command);
+      this.uses[said ? 'talks' : use]++;
+      return said ? g.look() : perform(command);
     };
   }
   get presses(): number { return Object.values(this.uses).reduce((n, x) => n + x, 0); }
@@ -35,17 +41,15 @@ export class Presser extends HonestPlayer {
     const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
     return MenuTree.question(frame, this.s.focus, this.s.conversation, this.s.campaign);
   }
-  private count(command: string): void {
-    this.onAct?.(command);
+  private use(command: string): Use {
     const op = this.op(command);
-    const use = command.startsWith('go(') ? 'goes' : op?.speaker || op?.topic || /^(talk_to|recruit)\(/.test(command)
+    return command.startsWith('go(') ? 'goes' : op?.speaker || op?.topic || /^(talk_to|recruit)\(/.test(command)
       ? 'talks' : 'does';
-    this.uses[use]++;
   }
-  // The act a command is of, as the session reads it (a command says less than an act's id); none, of the page's own.
+  // The act a command is of (it says less than an act's id), as the page's own row for it carries; none, of the page's
+  // own turns, or of what is offered no more.
   private op(command: string) {
-    if (Focusing.own(command) || command.startsWith('travel:')) { return undefined; }
-    const id = CommandCoordinator.act(this.s.campaign, command);
+    const id = CommandCoordinator.given(this.s.campaign, command)?.act ?? command;
     return this.s.campaign.offered().find(o => o.id === id);
   }
   // The rows of the page as it stands, turned to where a command is among them, a press for each page.
