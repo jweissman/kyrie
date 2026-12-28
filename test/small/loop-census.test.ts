@@ -17,7 +17,8 @@ class Walked {
 describe('whether the loop closes, read every night', () => {
   it('counts the lives that went down again, and the presses of a middling one of them, reading ones apart', () => {
     expect(LoopCensus.read(Walked.lives)).toEqual({ closed: 50, presses: 50, homecoming: 15, 'read closed': 0,
-      'read presses': 600, turning: 7, nowhere: 1, unmet: 33 });
+      'read presses': 600, turning: 7, nowhere: 1, unmet: 33, 'to company': 600, 'to down': 90, 'to fight': 600,
+      'to prize': 600, 'to full': 600 });
   });
   it('fails a night on which fewer close, by more than a tenth, or one more is led nowhere, and says where each ended', () => {
     const now = LoopCensus.read(Walked.lives);
@@ -26,7 +27,12 @@ describe('whether the loop closes, read every night', () => {
     const table = LoopCensus.table(Walked.lives, now, now);
     expect(table).toContain('| s4 thief |  | 9 | 12 |  |  |  |  |  | 4 | 3 | rest | fell at the_hall |');
     // And the opening's milestones beside their budget (DR-510): 600 presses where a middle life never came to one.
-    expect(table).toContain('| company | 10 | 600 | 600 |');
+    expect(table).toContain('| company | 10 | 600 | 4 of 4 | 600 | 1 of 1 |');
+    expect(table).toContain('| down | 20 | 9.5 | 0 of 4 | 90 | 0 of 1 |');
+  });
+  it('fails a night on which whoever looks about comes later to a milestone of the opening (DR-522)', () => {
+    const now = LoopCensus.read(Walked.lives);
+    expect(LoopCensus.short(now, { ...now, 'to down': 60 })).toEqual(['to down: 90, kept 60']);
   });
   it('gives every country its lives: the site\'s four led and read, the others led', () => {
     expect(LoopCensus.lives('talirawe')).toEqual(['talirawe:warrior', 'talirawe:warrior:read', 'talirawe:cleric', 'talirawe:cleric:read']);
