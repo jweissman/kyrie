@@ -12,7 +12,7 @@ import type { Choice, Section } from '../../src/presentation/choice-list';
 // level (FightMoves: seven rows at most, a kind's four moves with More… and Back beside them).
 const act = (subject: string, n: number): LensAct => ({ choice: `${subject}/${n}`, label: `Do ${subject} ${n}`,
   command: `do(${subject},${n})`, subject });
-const at = (lensed: Lensed): FourAt => ({ glance: { lenses: { things: lensed } } as unknown as FourAt['glance'],
+const at = (lensed: Lensed): FourAt => ({ glance: { acts: [], lenses: { things: lensed } } as unknown as FourAt['glance'],
   menu: { choices: [], sections: [], scene: { subjects: [{ id: 'chest', name: 'the chest', choices: [] }] } } as unknown as
     FourAt['menu'] });
 describe('a lens\'s question', () => {
