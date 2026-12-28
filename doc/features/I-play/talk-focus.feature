@@ -111,10 +111,15 @@ Feature: Conversation held to its focus
     In: what is said to someone
     Test: is counted where an act says it outside their talk, and the rules' own outside it each say why
 
-  Scenario: asks someone to join in their talk, spoken with them, the talk going on
+  Scenario: asks someone to join in their talk, spoken with them, the talk going on while there is more to say
     Spec: test/small/speech-in-talk.test.ts
     In: what is said to someone
-    Test: asks someone to join in their talk, spoken with them, the talk going on
+    Test: asks someone to join in their talk, spoken with them, the talk going on while there is more to say
+
+  Scenario: is over once they have come along with no more to say, their answer told where the company is
+    Spec: test/small/speech-in-talk.test.ts
+    In: what is said to someone
+    Test: is over once they have come along with no more to say, their answer told where the company is
 
   Scenario: counts no word of the rules said outside a talk without a reason, and no more said outside one than it did
     Spec: test/consequence-census.test.ts

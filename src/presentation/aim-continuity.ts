@@ -1,9 +1,11 @@
+import { ItemNames } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
+import { AimActing } from './aim-acting';
 import { AimAnswer, type Aimed, type Led } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
 import { AimCase } from './aim-case';
-import { AimErrand } from './aim-errand';
+import { AimErrand, type Errand } from './aim-errand';
 import { AimHurt } from './aim-hurt';
 import { AimKindle } from './aim-kindle';
 import { AimLeading } from './aim-lead';
@@ -13,6 +15,7 @@ import { AimRecourses } from './aim-recourses';
 import { CompanyRecall } from './company-recall';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { Means } from './means';
 import type { Screen } from './screen-types';
 import type { Shut } from './shut';
 import { SnareRound } from './snare-round';
@@ -32,8 +35,20 @@ export class AimContinuity {
       SnareRound.unstayed(screen, at, Guarded.besets.bind(Guarded, campaign)));
     // Its way beyond the company, the hurt are led home as they are with no aim followed (AimHurt.homeward): s0's
     // warrior, at six of fourteen at the foot of the stair, was led on into the hall of the bones, and all three fell.
-    return AimErrand.said(campaign, screen, at, led.continuance?.kind !== 'frontier' ? led
-      : { ...led, acts: this.homeward(campaign, screen, at, led.acts) });
+    const out = led.continuance?.kind !== 'frontier' ? led
+      : { ...led, acts: this.homeward(campaign, screen, at, led.acts) };
+    return !out.acts.some(a => a.continues) ? out
+      : AimErrand.said(screen, at.cands, out, this.errand(campaign, screen, at));
+  }
+  // The errand the lead is on, where it is one for a thing. None while what holds the place it is wanted at is beyond
+  // the company: the page says that, and of whom to go to for help, first (s1's cleric, the door-spider at the wheel
+  // of the stair).
+  private static errand(campaign: CampaignView, screen: Screen, { cands }: Led): Errand | undefined {
+    const lead = AimLeading.at(campaign, screen), [kind] = lead?.source === 'means' ? lead.kinds ?? [] : [];
+    if (!lead || !kind || (lead.bar && Guarded.hostile(campaign, lead.bar.at))) { return undefined; }
+    return { what: ItemNames.called(Means.item(campaign.catalog, kind) ?? kind), next: lead.next,
+      acting: new Set(AimActing.of(campaign, screen, lead, cands).map(c => c.choice)),
+      along: new Set(AimLeading.along(campaign, lead, screen.place.id)) };
   }
   private static homeward(campaign: CampaignView, screen: Screen, at: Led, acts: Led['acts']): Led['acts'] {
     const actor = campaign.playerActor;
