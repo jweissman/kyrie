@@ -42,9 +42,21 @@ export class AimLed {
     return AimAnswer.stands(AimAnswer.plain([...ends, ...rest].slice(0, Promotion.all)), AimAside.forked, {});
   }
   // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
+  // So where the room the aim waits to be come to is known to lie further in, by no way the company knows: into what of
+  // the site is not yet seen. On a bridge in the Numbered House, the far side a step off and the hall past it the aim,
+  // the page had said that the House was still to be explored, nothing gold (OR-13146).
   static deeper(c: AimCase): Answer | undefined {
-    const into = c.lead.source === 'deeper' ? this.inward(c) : undefined;
+    const into = c.lead.source === 'deeper' ? this.inward(c, c.lead.next[0]) : this.unmapped(c);
     return into?.continuance.kind === 'frontier' ? this.ended(c) ?? into : into;
+  }
+  private static unmapped(c: AimCase): Said | undefined {
+    const { campaign, here, lead: { source, next } } = c, room = next[0];
+    if (source !== 'beyond' || !room || c.stepping.length || KnownWays.way(campaign, here, id => id === room, { barred: true })) {
+      return undefined;
+    }
+    const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here);
+    const into = this.inward(c, site ? SiteRest.first({ campaign }, here, site) : undefined);
+    return into.continuance.kind === 'gilded' ? into : undefined;
   }
   // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why. Somewhere
   // lit, the aim's way on into it, the way toward the town, where a light is had, is the step (a lone warrior's candle
@@ -76,7 +88,7 @@ export class AimLed {
     return grave && (AimKept.of(c, grave) ?? AimAside.led(c.acts, AimAnswer.plain([Promotion.gild(grave)])[0]!));
   }
   static within(c: AimCase): Answer | undefined {
-    const into = c.stand.within ? this.inward(c) : undefined;
+    const into = c.stand.within ? this.inward(c, c.lead.next[0]) : undefined;
     return into?.continuance.kind === 'gilded' ? into : undefined;
   }
   // Its way comes to a stop further on (AimStops): that said here as it was there, and what leads besides, or the way
@@ -133,8 +145,9 @@ export class AimLed {
   // the debt's gold had ended at the forecourt, and twenty acts went by with nothing gold; OR-7351, OR-7352. It had
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
-  private static inward(c: AimCase): Said {
-    const { unlit } = c, said = c.stand.deeper, next = c.lead.next[0], to = new Map(c.exits);
+  // next: the room its step there goes to.
+  private static inward(c: AimCase, next: string | undefined): Said {
+    const { unlit } = c, said = c.stand.deeper, to = new Map(c.exits);
     // Back through a room been to where that is the lead's step, whatever is beside this one (SiteRest).
     const back = !!next && CompanyRecall.of(c.campaign).been(next);
     const into = back ? [] : c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
