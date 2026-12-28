@@ -971,3 +971,18 @@ Feature: Testing instruments
     Wanted: Landings cost fifteen minutes each, serially, docs included. The owner, 9 December: "definitely consider batching and not maxing out GH wall minutes just because we can here! Certainly obvious docs changes can be aggregated and batched once daily". A landing is rebase and check:fast (~4.5 min behind the heavy-run lock), test:small (~4 min), land.sh's wait for an idle main, and main's push CI (~5 min); on 9 December about ten docs-only commits each paid all of it. Acceptance: gate.sh runs the register specs alone for a landing whose changes are all under doc/ (registers, asks, designs, records); the queue takes a daily docs batch; the next code gate overlaps main's CI and never pushes onto red; the minutes a day's landings cost reported in the sprint's close-out | the owner, 9 December (asks/2026-12-09-batching.md)
     Status: open (9 Dec)
     When: M22-beta, Instruments
+
+  @OR-12963 @P3 @defect
+  Scenario: A blind session plays the world it is asked for, and says the one it played
+    Wanted: about.txt said tovenalu and the life was pufopude's: the world asked for was put on the front page's
+      address, whose doors carry nothing on | careful-reader-v3-14, 27 December
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: opens the game's own page where a world is asked for, and the front page where none is
+    Spec: test/small/blind-address.test.ts
+    In: a blind session
+    Test: says the world the life was played in, once, whatever was asked for
+    Status: closed (27 Dec, cold14-1228): with a world asked for the kit opens the game's own page, which reads it,
+      and about.txt ends with the world played, by the life's own word. returner-v3-2 was misreported alike (talirawe
+      asked for, nuvabefu played)
+    When: M22-beta, Instruments

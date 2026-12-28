@@ -1737,3 +1737,25 @@ Feature: Rows, lenses and the frame
     Status: closed (27 Dec, reader-1228): the row that goes on with a journey is left out where an act by the way to its end
       leads the page (Glance.held); 2 on 565 pages, and none on the same lives read again
     When: M22-beta, Game
+
+  @OR-12957 @P2 @defect
+  Scenario: A row that asks somebody along names them, however narrow the page
+    Wanted: "Ask whether she would come along", with nobody named, and its note cut at "T…" | careful-reader-v3-14,
+      P48, 27 December
+    Spec: test/small/row-depths.test.ts
+    In: a row's intent
+    Test: gives a row past the four the words it stands alone in
+    Status: closed (27 Dec, cold14-1228): where the whole is too wide it is "Ask Tolman to come along"; what the line
+      under the rows cuts, the key that asks why says whole (OR-12950)
+    When: M22-beta, Game
+
+  @OR-12959 @P2 @defect
+  Scenario: A page of a book asked for by its name goes back to where it was asked for
+    Wanted: Escape from the aims, opened by the side panel, came to "Something else…", a page never opened, and the
+      scene was two presses further | careful-reader-v3-14, P82 to P89, 27 December
+    Spec: test/small/sheet-menu.test.ts
+    In: the sheet's menu
+    Test: goes back from a page asked for by its name to where that was, never to the page it is folded under
+    Status: closed (27 Dec, cold14-1228): the same of a rehearsal gathered from the character's page, a development or
+      a spell asked for from a place, and the pack by its key
+    When: M22-beta, Game

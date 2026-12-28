@@ -161,3 +161,24 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     In: the false pay office
     Test: shatters the glass trip bar at the cost of the wand and leaves the press usable
     Sources: DR-455, asks/2026-12-25-false-pay.md
+
+  @OR-12960 @P2 @defect
+  Scenario: What lies by the Mint road is seen once Senn is turned from, never in the middle of what she says
+    Wanted: "A lead tube by the road holds a written confession", in Senn's answer about her father, found by nobody |
+      careful-reader-v3-14, P103, 27 December
+    Spec: test/mint-rooms.test.ts
+    In: Senn and the dead carter
+    Test: are at the cart till he is buried, and she is asked, and shown the penny
+    Status: closed (27 Dec, cold14-1228): it waits till her talk is left. Every sight of a place that a word said
+      there brings into view was read (19 more): each is that word's own consequence
+    When: M22-beta, World
+
+  @OR-12962 @P3 @defect
+  Scenario: A notice of seven words is read in a minute
+    Wanted: "Read a torn notice" took ten minutes and did not say so | careful-reader-v3-14, P49, 27 December
+    Spec: test/mint-rooms.test.ts
+    In: Senn and the dead carter
+    Test: is a notice of seven words at first, read in a minute
+    Status: closed (27 Dec, cold14-1228): its time is a minute. Ten minutes is still said on
+      no row: what a try costs is OR-8144's
+    When: M22-beta, World
