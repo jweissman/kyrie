@@ -1,7 +1,6 @@
 import { type Hand, Processes } from '../process';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
-import { AimCare } from './aim-care';
 import { AimAnswer, type Aimed, type Ended, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
@@ -9,13 +8,14 @@ import { AimGrown } from './aim-grown';
 import { AimHurt } from './aim-hurt';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
-import { CompanyBed } from './company-bed';
 import { CompanyRecall } from './company-recall';
 import { CompanySenses } from './company-senses';
 import { FindsFirst } from './finds-first';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
+import { HomeTown } from './home-town';
+import { Homeward } from './homeward';
 import { LedAgain } from './led-again';
 import { LensKept } from './lens-kept';
 import { Outmatched } from './outmatched';
@@ -141,7 +141,7 @@ export class AimMeanwhile {
     const into = this.leading(aim, c => !aim.exits.get(c.exit!)?.visited
       && c.whys.some(w => LensKept.continuing.includes(w)));
     if (into) { return { ...told, acts: [...led, Promotion.ledFor(into, 'unvisited')] }; }
-    const up = screen.place.underground ? WayPast.townward(campaign, { ...aim.at, acts: led }) : [];
+    const up = screen.place.underground ? Homeward.led(campaign, { ...aim.at, acts: led }) : [];
     if (up.length) { return { ...told, acts: up }; }
     if (!led.every(a => aim.cands.find(c => c.choice === a.choice)?.taken)) { return { ...told, acts: led }; }
     const other = HeldLead.instead(campaign, screen, !led.length), said = told.continuance?.said;
@@ -287,7 +287,7 @@ export class AimMeanwhile {
     if (!help || help.at === screen.place.id) { return undefined; }
     const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
     return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
-      ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
+      ?? (HomeTown.rooms(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, help.by);
   }
   // Where the way there is one the page asks about, and it is dark: the night waited out here first. The cold come down
@@ -326,11 +326,9 @@ export class AimMeanwhile {
   }
   private static why(c: Candidate): Why | undefined { return c.whys.find(w => this.on.has(w)); }
   private static home({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
-    if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }
-    const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
-    const { grave } = AimAnswer, inTown = WayPast.townly(campaign);
+    const inTown = HomeTown.rooms(campaign), town = inTown(screen.place.id) ? undefined : HomeTown.of(campaign);
     // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
-    const step = town ? AimCare.bed(campaign, screen, open, { grave, cures: false }).bed
+    const step = town ? Homeward.way(campaign, screen, open, false).bed
       ?? open.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
         && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
     return step && { step, name: CompanySenses.label(campaign, town!) };

@@ -161,7 +161,7 @@ export class Guarded {
     return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g));
   }
   // The first band there that would fall on the company in a fight it could lose or that could end the one who plays
-  // (as hostile; a door's dreaded mark), by id: no room to carry one of the company down into (AimCare.past, OR-10022).
+  // (as hostile; a door's dreaded mark), by id: no room to carry one of the company down into (Homeward.way, OR-10022).
   // Struck at first, or, heard and one that falls on whoever comes in, as it would fall on them (Provocation.comes),
   // which is how the row of the way in is reckoned: the dead at the stair's foot, a fair fight begun by the company and
   // a hard one begun by them, had held the way on, marked a danger, under "still to be explored" (OR-12837).

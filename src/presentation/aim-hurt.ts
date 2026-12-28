@@ -1,9 +1,9 @@
 import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
-import { AimBesides } from './aim-besides'; import { Marks } from './marks';
+import { Marks } from './marks';
 import { Conditions } from '../ports/conditions';
 import type { Promoted } from './glance-types';
-import type { Continuance } from './aim-answer';
+import { AimAnswer, type Said } from './aim-answer';
 import type { AimStand } from './aim-stand';
 import type { Screen } from './screen-types';
 
@@ -32,7 +32,7 @@ export class AimHurt {
   static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'> & Partial<Pick<Screen, 'people'>>,
     at: { acts: Promoted[]; cands: Candidate[]; world: Pick<AimStand, 'braces'>; chosen?: true;
       sited?: () => boolean },
-    bed: () => Candidate | undefined): { acts: Promoted[]; continuance: Continuance } | undefined {
+    bed: () => Candidate | undefined): Said | undefined {
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     const into = step?.exit && screen.exits.find(e => e.id === step.exit);
     const on = into || step?.kind === 'travel' || (!gold && at.chosen);
@@ -45,20 +45,12 @@ export class AimHurt {
     const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
     const home = !into || !!at.sited?.() || screen.path.some(p => p.kind === 'site') || at.world.braces;
     const tended = host ? undefined : this.tended(actor, screen, open);
-    if (tended) {
-      return { acts: this.first(tended, at.acts), continuance: { kind: 'gilded', witness: tended.choice,
-        said: said.replace(/\brest(?= before| first)/, 'see to it'), need: true } };
-    }
+    if (tended) { return AimAnswer.before(at.acts, tended, said.replace(/\brest(?= before| first)/, 'see to it')); }
     const rest = host ? CompanyLodging.letting(host) : home || !into.visited
       ? CompanyLodging.resting(open, screen) ?? open.find(c => c.whys.includes('night'))
         ?? (home ? bed() : undefined)
       : undefined;
-    if (!rest || rest.choice === gold?.choice) { return undefined; }
-    return { acts: this.first(rest, at.acts), continuance: { kind: 'gilded', witness: rest.choice, said, need: true } };
-  }
-  private static first(step: Candidate, acts: Promoted[]): Promoted[] {
-    const others = AimBesides.of(acts).filter(a => a.choice !== step.choice);
-    return Promotion.continued([Promotion.gild(step), ...others].slice(0, Promotion.all));
+    return rest && rest.choice !== gold?.choice ? AimAnswer.before(at.acts, rest, said) : undefined;
   }
   // What would mend them here and now, a spell of somebody's or a thing carried (Tending), before any walk to a bed:
   // pufopude's warrior, at five of twelve in the gate-hall, was led out of the workings, down the ride and to the
