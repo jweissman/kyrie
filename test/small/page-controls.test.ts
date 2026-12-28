@@ -130,11 +130,11 @@ class Source {
   static row(t: string): string {
     return /action: '([^']+)'/.exec(t)?.[1] ?? /data=\{\{ (\w+)/.exec(t)?.[1] ?? '(unnamed)';
   }
-  // A file's controls: its buttons written out, and those it draws by the one atom (Pressable, OR-13297), each named
-  // where it stands; the atom's own button is the atom, and names none.
+  // A file's controls: its buttons written out (a row's), and those it draws by the one atom (Pressable, OR-13297),
+  // by either door, each named where it stands; the atom's own button is the atom, and names none.
   static controls(src: string, file: string): string[] {
     const own = file.endsWith('/pressable.tsx') ? [] : Source.tags(src, '<button');
-    return [...own, ...Source.tags(src, '<Pressable.View')].map(t => Source.button(t));
+    return [...own, ...Source.tags(src, '<Pressable.View'), ...Source.tags(src, '<Pressable.Own')].map(t => Source.button(t));
   }
   static async scan(read: (src: string, file: string) => string[]): Promise<Record<string, string[]>> {
     const out: Record<string, string[]> = {};

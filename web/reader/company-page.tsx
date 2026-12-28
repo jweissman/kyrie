@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import type { MouseEvent } from 'react';
 import type { ReaderApp } from './reader-app';
 import { CompanionCard } from './companion-card';
@@ -13,7 +14,7 @@ export class CompanyPage {
       <div className="opening company-page" data-mode="create">
         <main className="company-sheet">
           <header className="opening-head">
-            <button type="button" className="back" data-action="back-to-campaigns" onClick={app.opening.campaigns}>{setting.title}</button>
+            <Pressable.Own className="back" data-action="back-to-campaigns" onClick={app.opening.campaigns}>{setting.title}</Pressable.Own>
             <h1>{setting.pitch.heading}</h1>
           </header>
           <div className="prose"><p>{setting.pitch.text}</p></div>
@@ -21,10 +22,10 @@ export class CompanyPage {
             <h2>Your company</h2>
             <p className="presets">Ready companies:{' '}
               {catalog.presets.map(p => (
-                <button type="button" key={p.id} data-action="preset" data-id={p.id}
-                  onClick={CompanyPage.preset.bind(null, app)}>{p.label}</button>))}
-              {setting.generated && s.party.length > 1 && <button type="button" data-action="alone"
-                onClick={app.opening.alone}>Go alone</button>}
+                <Pressable.Own key={p.id} data-action="preset" data-id={p.id}
+                  onClick={CompanyPage.preset.bind(null, app)}>{p.label}</Pressable.Own>))}
+              {setting.generated && s.party.length > 1 && <Pressable.Own data-action="alone"
+                onClick={app.opening.alone}>Go alone</Pressable.Own>}
             </p>
             <ol className="companions">
               {s.party.map((m, i) => <CompanionCard.View key={i} app={app} index={i} member={m}
@@ -38,10 +39,10 @@ export class CompanyPage {
               Together they are a <b>{f.name}</b>.</p>)}
           </section>}
           <div className="set-out">
-            <button type="button" className="primary" data-nav data-action="start" onClick={app.opening.begin}>
-              Set out</button>
-            <button type="button" data-nav data-action="campaigns" onClick={app.opening.campaigns}>
-              Choose another campaign</button>
+            <Pressable.Own className="primary" data-nav data-action="start" onClick={app.opening.begin}>
+              Set out</Pressable.Own>
+            <Pressable.Own data-nav data-action="campaigns" onClick={app.opening.campaigns}>
+              Choose another campaign</Pressable.Own>
           </div>
         </main>
         <Toast.View app={app} />

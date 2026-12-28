@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { JourneyCourse } from './journey-course';
 import { Guidance } from './guidance';
 import { Aims } from './aims';
@@ -60,8 +61,8 @@ export class MapView {
         <header className="field-head"><p className="where"><span className="title">{app.state.frame!.title}</span>
           <span>The map</span></p><h1 className="place">{Typography.curl(Words.upper(screen.place.name))}</h1></header>
         <MapView.Plan app={app} screen={screen} chosen={chosen} clear={forget} pointed={pointed} view={choose} />
-        <button type="button" className="field-shut" data-action="close" aria-label="Back to where you are" onClick={app.back}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <Pressable.Own className="field-shut" data-action="close" aria-label="Back to where you are" onClick={app.back}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></Pressable.Own>
         <Notices.View app={app} map />
       </section>
     );

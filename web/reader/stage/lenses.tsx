@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
@@ -31,14 +32,14 @@ export class Lenses {
         {tiles.map(t => <li key={t.id}>
           {/* One with a picture is its face and name; one without, its name and pip alone (a chip), with the way's
               direction where it goes out of the place. */}
-          <button type="button" data-action="lens-tile" className={`lens-tile${t.picture ? '' : ' bare'}${t.chosen ? ' chosen' : ''}`
+          <Pressable.Own data-action="lens-tile" className={`lens-tile${t.picture ? '' : ' bare'}${t.chosen ? ' chosen' : ''}`
             + `${t.dim ? ' dim' : ''}`} data-tile={t.id} {...t.act ? { 'data-act': t.act } : {}} aria-pressed={t.chosen}
             onClick={t.pick}>
             {t.picture ? <span className="lens-face" aria-hidden="true"><img src={t.picture} alt="" decoding="async" /></span>
               : t.glyph && t.glyph !== '·' && <span className="lens-glyph" aria-hidden="true">{t.glyph}</span>}
             <Pip.View mark={t.mark} />
             <span className="lens-name">{Typography.curl(Words.upper(t.name))}</span>
-          </button></li>)}
+          </Pressable.Own></li>)}
       </ul>
     );
   }

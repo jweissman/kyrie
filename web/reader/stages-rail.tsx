@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { Stages, type Stage } from '../../src/presentation/stages';
 import { Typography } from '../../src/presentation/typography';
 import { Figures } from './creation/figures';
@@ -19,8 +20,8 @@ export class StagesRail {
     return <nav className="stages-rail" aria-label={label} data-region="stages">
       <ol>{stages.map(s => <li key={s.id} data-stage={s.state} data-phase={s.id}
         {...s.state === 'here' ? { 'aria-current': 'step' } : {}}>
-        {s.reach ? <button type="button" data-control="stage" data-stage-id={s.to ?? s.id} onClick={() => go(s.to ?? s.id)}
-          aria-label={`Back to ${s.label}`}><StagesRail.Mark stage={s} /></button>
+        {s.reach ? <Pressable.Own data-control="stage" data-stage-id={s.to ?? s.id} onClick={() => go(s.to ?? s.id)}
+          aria-label={`Back to ${s.label}`}><StagesRail.Mark stage={s} /></Pressable.Own>
           : <span className="stage-mark"><StagesRail.Mark stage={s} /></span>}</li>)}</ol>
     </nav>;
   }

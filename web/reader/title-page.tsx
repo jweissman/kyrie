@@ -142,8 +142,8 @@ export class TitlePage {
   // On the page itself, beside the early mark (which is the page's, not the app's: SiteBuild.mark), so that it stands
   // above it.
   static Skip({ skip }: { skip: () => void }) {
-    const button = <button type="button" className="skip-mark" data-action="skip" aria-label="Skip"
-      {...PressGuard.once(skip)}><i className="skip-ring" aria-hidden="true" /><span>Skip</span></button>;
+    const button = <Pressable.Own className="skip-mark" data-action="skip" aria-label="Skip"
+      {...PressGuard.once(skip)}><i className="skip-ring" aria-hidden="true" /><span>Skip</span></Pressable.Own>;
     return typeof document === 'undefined' ? button : createPortal(button, document.body);
   }
   // The click that follows a pointerdown which skipped the opening, wherever it lands, is the skip's, however long the

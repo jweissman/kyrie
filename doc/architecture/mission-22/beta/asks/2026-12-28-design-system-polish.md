@@ -21,3 +21,13 @@ Verbatim, the owner's, after the star passage landed on its branch:
 
 DR-514. OR-13305 to OR-13309 are met on their specs; OR-13291 (the colours written out) and OR-13297 (the one button)
 stay open with their counts lowered.
+
+## Later the same day
+
+Asked which to take next, the remaining buttons or a scale for shadows and layers, the owner:
+
+> Finish the buttons
+
+Read as OR-13297 taken to its end: no button written out on the page but the row's and the one atom's. It became
+DR-515; OR-13297 closed on its spec, and what is left of it is OR-13311 (a pressed thing's look is the atom's).
+

@@ -3589,3 +3589,23 @@ Calls that can be taken back: the nearest step took each value, so some corners 
 control is 6, a 9 px row is 10) and some faint washes by a hundredth; three values pinned by specs were left as
 written (two drawers' cast shadows and the sky's cross-fade). Box shadows and layers have no scale yet (OR-13310).
 
+### DR-515 · A button is written in four places: the choice, the row, the Spectrum's row and the one atom · 2026-12-28 · active
+
+The owner: "Finish the buttons" (asks/2026-12-28-design-system-polish.md), of OR-13297 and DR-514's one pressable.
+
+- **Four places and no other** (test/small/buttons-written): an engine's choice (Act.View, which the one row and a
+  glyph both draw by), the row's own (ChoiceRow), the Spectrum's row (ZxRows), and the atom (Pressable). 46 buttons
+  were written out in 29 files that morning.
+- **The atom has two doors.** `Pressable.View` draws the forms whose look is the atom's: a mark (eight places, the
+  map's and the Spectrum's diamond among them; it must be named aloud, which the types hold) and a quiet word. `Pressable.Own`
+  draws a pressed thing whose look is still its component's: a card, a tile, a likeness, the game's mark, a map's
+  control. The element and its contract are the atom's there; the class is the place's.
+- **Counted, and only falling:** 33 pressed things have a look of their own, in 23 files. A look becomes a
+  form one at a time, each looked at on a contact sheet (OR-13311).
+- **The allowed controls** (DR-007, test/small/page-controls) are read where they stand through either door, by the
+  same names; their count is unchanged at 46.
+
+Calls that can be taken back: a second door and not a class handed to the first, so that a look of its own is
+visible in the source and countable; the engine's choice kept as a button of its own, since it is the row's, in
+both its looks. No look changed in this: every page draws the markup it drew.
+

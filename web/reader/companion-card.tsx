@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { BackgroundCatalog } from '../../src/rules/background-catalog';
 import type { ChangeEvent, MouseEvent } from 'react';
 import type { CompanyView, Member } from '../../src/creation/protocol';
@@ -23,8 +24,8 @@ export class CompanionCard {
           <b>{member.name || `Companion ${index + 1}`}</b>, {CompanionCard.a(ancestry)} {ancestry}{' '}
           {calling?.name.toLowerCase()}{member.level && member.level > 1 ? ` of level ${member.level}` : ''}
           {background ? `, once a ${BackgroundCatalog.called(background, member.pronouns).toLowerCase()}` : ''}.{' '}
-          <button type="button" className="change" data-action="change-companion" data-index={index} aria-expanded={editing}
-            onClick={CompanionCard.toggle.bind(null, app)}>{editing ? 'done' : 'change'}</button>
+          <Pressable.Own className="change" data-action="change-companion" data-index={index} aria-expanded={editing}
+            onClick={CompanionCard.toggle.bind(null, app)}>{editing ? 'done' : 'change'}</Pressable.Own>
         </p>
         {preview && <p className="practice">{preview.practice}</p>}
         {brings && <p className="brings">{brings.charAt(0).toUpperCase() + brings.slice(1)}.</p>}

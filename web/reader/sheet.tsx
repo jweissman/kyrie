@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import type { Entry, Frame } from '../../src/creation/protocol';
 import type { Screen } from '../../src/presentation/screen-types';
 import type { ReaderApp } from './reader-app';
@@ -64,13 +65,13 @@ export class Sheet {
   static Card({ note: n, app, fresh }: { note: Note; app: ReaderApp; fresh: boolean }) {
     const at = app.menu.choices.findIndex(c => c.id === `note:${n.id}`), row = app.menu.choices[at];
     const lit = !!app.state.keyed && at === app.state.cursor;
-    return <button type="button" className={`book-card note-card${n.followed ? ' followed' : ''}${lit ? ' sel' : ''}`}
+    return <Pressable.Own className={`book-card note-card${n.followed ? ' followed' : ''}${lit ? ' sel' : ''}`}
       data-nav data-action="note" data-note={n.id} data-choice={row?.id} data-act={row?.id} aria-current={lit || undefined}
       onClick={() => { if (row) { app.choose(row); } }}>
       <span className="book-card-n">{Typography.curl(n.kicker)}{fresh ? ' · new' : ''}</span>
       <h2>{Typography.curl(n.title)}</h2>
       {n.say && <p>{Typography.curl(n.say)}</p>}
-    </button>;
+    </Pressable.Own>;
   }
   // A note's page: its heading, the word it stands under, what is known of it (each with how) and its parts. What can
   // be done of it (followed by name, seen on the map) and its way back are the frame's menu's (SheetMenu.notes).

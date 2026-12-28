@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
 import { CommitHold } from '../commit-hold';
@@ -186,11 +187,11 @@ export class ZxScreen {
   private static Aside() {
     const mark = useContext(ZxConsole.Aside);
     if (!mark) { return null; }
-    return <button type="button" className="zx-mark zx-game" data-control="game-mark"
+    return <Pressable.Own className="zx-mark zx-game" data-control="game-mark"
       data-action="aside" aria-label={mark.said} aria-expanded={false}
       onClick={e => { PressGuard.unfocused(e); mark.go(); }}>
       <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
+        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></Pressable.Own>;
   }
   // That the game can no longer be kept, over the rows as what an act came to is; and the save to take instead, a mark in
   // the console line on every page, the fight's among them (Notices.Unkept, OR-11910).
@@ -207,10 +208,10 @@ export class ZxScreen {
   // under the hand or the keys; its words said to a pointer and a reader.
   private static Mark({ mark }: { mark: ZxMark }) {
     const cell = mark.glyph ? ZxScreen.udg[mark.glyph] : undefined;
-    return <button type="button" className={`zx-mark${cell ? '' : ' words'}`} data-control="rail-mark" data-action={mark.id}
+    return <Pressable.Own className={`zx-mark${cell ? '' : ' words'}`} data-control="rail-mark" data-action={mark.id}
       aria-label={mark.said ?? mark.label} aria-pressed={mark.on} onClick={mark.go}>
       {cell ? <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
-        <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</button>;
+        <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</Pressable.Own>;
   }
   // The rail's emblems as the machine draws them, a character cell of eight rows of eight pixels each (# lit): the
   // book open, its two pages meeting at the spine; the hammer from the side, its face at the left of its head, its
@@ -327,10 +328,10 @@ export class ZxScreen {
   // the engine says it; dim where nothing does (and before play, where there is no engine of play to say).
   private static Diamond({ parts, say }: { parts: ZxParts; say: (s?: string) => void }) {
     const d = parts.diamond;
-    return <button type="button" className={`rail-mark zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
+    return <Pressable.View form="mark" className={`zx-diamond${d?.tone ? ` tone-${d.tone}` : ' dim'}`} data-action="diamond"
       aria-label={d?.words.length ? `What stands out here: ${d.words.join('; ')}` : 'Nothing stands out here'}
       onPointerEnter={() => say(ZxKeys.held(parts))} onPointerLeave={() => say(undefined)}
-      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</button>;
+      {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.held(parts))}>{d?.tone ? '◆' : ''}</Pressable.View>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
   // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is

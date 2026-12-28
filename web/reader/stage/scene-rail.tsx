@@ -136,14 +136,15 @@ export class SceneRail {
   // Inside an enclosed place, none: the compass is the way out (RailMarks lists it only where it stands).
   static MapMark({ app, mark: listed }: { app: ReaderApp; mark: RailMark }) {
     const onMap = listed.on, local = onMap ? SceneRail.local(app) : undefined, lit = onMap ? undefined : SceneRail.map(app);
-    const mark = onMap ? { className: 'rail-mark pressed', 'data-action': 'back-to-place', 'aria-pressed': true,
+    const mark = onMap ? { className: 'pressed', 'data-action': 'back-to-place', 'aria-pressed': true,
       'aria-label': listed.label, 'data-tone': local?.tone, go: () => app.outdoor(false) }
-      : { className: `rail-mark${lit ? ' lit' : ''}`, 'data-action': 'mode', 'data-view': 'map',
+      : { className: lit ? 'lit' : undefined, 'data-action': 'mode', 'data-view': 'map',
         'aria-label': listed.label, go: () => app.show('map') };
     const { go, ...attrs } = mark;
-    return <button type="button" data-control="map-mark" {...attrs} data-names={RailMarks.hover(listed)} onClick={go}>
-      <Glyphs.View id={listed.glyph} className="rail-glyph" />
-      {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}</button>;
+    return <Pressable.View form="mark" glyph={listed.glyph} data-control="map-mark" {...attrs}
+      data-names={RailMarks.hover(listed)} onClick={go}>
+      {onMap ? <Pip.View mark={local} label={`Where you are: ${local?.words ?? ''}`} /> : <Pip.View mark={lit} />}
+    </Pressable.View>;
   }
   // Its pip (see Pip): lit, of the tone of what the rows it opens bear (see SceneRail.go), and a companion's icon
   // where one of them is someone who might join; none with nothing; and the whole mark lowered (dim) with nothing new.

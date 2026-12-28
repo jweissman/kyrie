@@ -1,3 +1,4 @@
+import { Pressable } from '../pressable';
 import type { CreationCard, CreationStep } from '../../../src/creation/creation-flow';
 import type { DrawnFace } from '../../../src/creation/card-draw';
 import { Typography } from '../../../src/presentation/typography';
@@ -28,13 +29,13 @@ export class DrawSpread {
     const read = () => { if (face.down) { turn(c.id); } else { consider(c.id); } };
     const take = () => { if (Presses.held(step.press)) { choose(c.id); } else { read(); } };
     const pressed = HeldPress.use(step.press, { read, take, ...face.down ? {} : { choice: c.id } });
-    return <button type="button" className={`draw-card${face.down ? ' down' : ''}`} data-control="draw-card"
+    return <Pressable.Own className={`draw-card${face.down ? ' down' : ''}`} data-control="draw-card"
       data-card={c.id} data-considered={lit || undefined} {...face.down ? { 'data-down': true } : {}}
       {...step.chosen === c.id ? { 'aria-current': true } : {}}
       aria-label={face.down ? `${c.name}, face down: press to turn it over` : c.name}
       onMouseEnter={() => consider(c.id)} onFocus={() => consider(c.id)} {...pressed}>
       {face.down ? <span className="draw-back" aria-hidden="true"><i /></span> : <DrawSpread.Face card={c} face={face} />}
-    </button>;
+    </Pressable.Own>;
   }
   static Face({ card: c, face }: { card: CreationCard; face: DrawnFace }) {
     return <>

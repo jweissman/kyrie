@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useRef } from 'react';
 import type { RegionChart, Screen } from '../../src/presentation/screen-types';
 import { Scrolled } from './stage/scrolled';
@@ -46,9 +47,9 @@ export class RouteCard {
         </div>}
         {!over && <MapMenu.View app={app} screen={screen} chosen={chosen} put={() => RouteCard.put(app)}
           {...view ? { view } : {}} />}
-        {clear && !over && <button type="button" className="unchoose" data-action="map-unchoose"
+        {clear && !over && <Pressable.Own className="unchoose" data-action="map-unchoose"
           aria-label={`Let go of ${way.name}`} onClick={clear}><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" /></svg></button>}
+            <path d="M6 6l12 12M18 6L6 18" /></svg></Pressable.Own>}
       </aside>
     );
   }

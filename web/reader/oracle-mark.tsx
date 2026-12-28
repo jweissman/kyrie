@@ -1,3 +1,4 @@
+import { Pressable } from './pressable';
 import { useState } from 'react';
 import type { ReaderApp } from './reader-app';
 import { Build } from './build';
@@ -46,12 +47,12 @@ export class OracleMark {
     };
     const copy = () => { if (text) { void OracleMark.copy(text).then(setCopied); } };
     return <aside className="oracle" data-region="oracle">
-      <button type="button" className="oracle-mark" data-control="oracle" aria-expanded={text !== undefined}
+      <Pressable.Own className="oracle-mark" data-control="oracle" aria-expanded={text !== undefined}
         aria-label="The oracle: what is seen, for a developer" onClick={toggle} />
       {text !== undefined && <div className="oracle-panel" role="dialog" aria-label="The oracle">
         <pre data-id="oracle-report">{text}</pre>
-        <button type="button" className="oracle-copy" data-control="oracle-copy" onClick={copy}>
-          {copied ? 'Copied' : 'Copy'}</button>
+        <Pressable.Own className="oracle-copy" data-control="oracle-copy" onClick={copy}>
+          {copied ? 'Copied' : 'Copy'}</Pressable.Own>
       </div>}
     </aside>;
   }
