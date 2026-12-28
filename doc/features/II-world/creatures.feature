@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A venomous bite calls for separate saves on injury and one watch later
+    Spec: test/long-centipede.test.ts
+    In: venomous breeds
+    Test: carries each breed’s own venom through the bite and the next watch
+
+  Scenario: A summoned viper can fight for the company
+    Spec: test/summoning.test.ts
+    In: summoning
+    Test: calls venomous allies with their own bite and a finite service in a cave
+
   Scenario: A clay golem needs both the right material and the right kind of blow
     Spec: test/srd-slices.test.ts
     In: the SRD golems and elementals

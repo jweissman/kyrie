@@ -386,7 +386,7 @@ export class AbilityUse {
     const inner: EffectContext = { ...context, actor, hooking: true };
     for (const rider of riders) {
       if (target.hp === 0 || actor.hp === 0) { return; }
-      if (Wounds.none(rider, target, context.events)) { continue; }
+      if (Wounds.blocked(rider, target, context.events)) { continue; }
       AbilityUse.effectOn(rider, target, { expressions: context.expressions!, context: inner });
     }
   }
