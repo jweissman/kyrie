@@ -37,7 +37,7 @@ class Audit {
     out.push(...[...seen].filter(([, n]) => n > 1).map(([sentence]) => `said twice: ${sentence}`));
     // One who calls the company over from the door they are at is there to speak, though not on the green (bonds.kyr's
     // brings_up, OR-11113: Reed, from the shrine by it).
-    const called = all.flatMap(t => /^(\S+(?: \S+)?) calls you over\.$/.exec(t)?.[1] ?? []);
+    const called = all.flatMap(t => /^(\S+(?: \S+)?) calls you over(?: from the door)?\.$/.exec(t)?.[1] ?? []);
     for (const t of all) {
       if (/\b[a-z0-9]+__[a-z0-9_]+\b/.test(t) || /\{[A-Za-z?]+\}/.test(t)) { out.push(`raw text: ${t}`); }
       for (const m of t.matchAll(/[’'],? (?:says|asks|calls|shouts|mutters|answers) ([A-Z][\w-]+(?: [A-Z][\w-]+)?)/g)) {

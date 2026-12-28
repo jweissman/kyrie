@@ -2,12 +2,14 @@ import type { CampaignView } from '../campaign-view';
 import type { CampaignEvent } from '../record';
 import { FictionalTime } from '../time';
 import type { Voiced } from './telling';
-import { EntityIndex, type Module } from 'kyr-lang';
+import { EntityIndex, type Module, type WorldRule } from 'kyr-lang';
 
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
 // (OR-10066), never by its words.
 type Line = { text: string; kind: 'event' | 'change'; update?: true; halts?: true; source?: string; utterance?: string };
+
+type Taught = Record<'teaching' | 'noting' | 'halting' | 'calling', Set<string>>;
 
 // A put question is a whole utterance, including the attribution that follows it.
 // asks: a question they put, which the company's answers are offered under: said whole, never owed (SpeechOwed).
@@ -42,22 +44,26 @@ export class RuleWords {
   // flow's (ScreenEconomy). Known by the rule's declaration (its words are the fact's own, and it writes nothing),
   // never by its words read (OR-5203).
   static noting(module: Module): Set<string> { return this.taught(module).noting; }
-  private static taught(module: Module): Record<'teaching' | 'noting' | 'halting', Set<string>> {
+  private static taught(module: Module): Taught {
     const kept = this.teachers.get(module);
     if (kept) { return kept; }
     // halting: those that stop the company where it stands, to be answered before anything else (a band's or a keeper's
     // warning).
+    // calling: those that call the company over to somebody, whose own rule then says what they have to say
+    // (bonds.kyr's brings_up).
     // A question someone puts may teach something in its words (PutQuestions): it is said, their speech, and no wonder.
     const every = module.rules ?? [], rules = every.filter(r => r.teaches && r.say && !this.question(module, r.id));
     const facts = EntityIndex.of(module.entities).byId;
     const made = { teaching: new Set(rules.map(r => r.id)),
       noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)),
-      halting: new Set(every.filter(r => r.effects.some(c => c.kind === 'assert' && c.call.name === 'halts'))
-        .map(r => r.id)) };
+      halting: this.asserting(every, 'halts'), calling: this.asserting(every, 'bringingUp') };
     this.teachers.set(module, made);
     return made;
   }
-  private static readonly teachers = new WeakMap<object, Record<'teaching' | 'noting' | 'halting', Set<string>>>();
+  private static asserting(rules: readonly WorldRule[], relation: string): Set<string> {
+    return new Set(rules.filter(r => r.effects.some(c => c.kind === 'assert' && c.call.name === relation)).map(r => r.id));
+  }
+  private static readonly teachers = new WeakMap<object, Taught>();
   // The rules whose words come with what the company has changing (its coin, its rations: quantity), by id: what came
   // to the purse is said with it, never held back for room (OR-696, cold play 3: six coin picked up where rats warned,
   // the purse 6 → 12 with no line).
@@ -127,11 +133,13 @@ export class RuleWords {
     return module.entities.find(e => e.id === who)?.name.split(', ')[0] ?? who;
   }
   // What was told, as event lines: the questions put, and the rest; what came to the purse with the world's words is a
-  // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
+  // change among the rest, said whatever the room (OR-696), and so is who calls the company over (calling: "'Nobody is
+  // minding the market,' says Aiden", come home to the landing, with no word that he had called from his door:
+  // OR-13157); and the words of a rule that notes (noting) an update.
   static parted(module: Module, heard: readonly { id: string; text: string; lines?: import('kyr-lang').EventLine[] }[],
     told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], (Line | QuestionLine)[]] {
     const asked = RuleWords.askers(module, heard), paid = new Set(told.paid);
-    const { noting, halting } = RuleWords.taught(module);
+    const { noting, halting, calling } = RuleWords.taught(module);
     const questions: QuestionLine[] = [], events: (Line | QuestionLine)[] = [];
     for (const p of heard) {
       if (p.text === told.besides) { continue; }
@@ -142,7 +150,7 @@ export class RuleWords {
         questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker), asks: true });
         continue;
       }
-      const kind = paid.has(p.id) ? 'change' : 'event';
+      const kind = paid.has(p.id) || calling.has(id) ? 'change' : 'event';
       if (!p.lines) { events.push({ ...source, text: p.text, kind }); continue; }
       for (const [index, { text, by }] of p.lines.entries()) {
         const part = { ...source, text, utterance: `${p.id}#${index}` };

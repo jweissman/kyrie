@@ -29,8 +29,9 @@ describe('who is held, and who goes along', () => {
     await t.play('Take your leave');
     expect(oneOf(t.journey.page, said('farewell', 'lame'))).toBe(true);
     await t.play('Talk to Gilbert', 'Ask Gilbert to come with you', 'Take your leave');
-    expect(t.journey.page).not.toMatch(/Look after yourself/);
-    expect(oneOf(t.journey.page, said('farewell', 'with'))).toBe(true);
+    // Nor "After you", nor falls in behind, on one leg and leaning on them (impatient-presser-v3-10, P111; OR-13158).
+    expect(oneOf(t.journey.page, said('farewell', 'carried'))).toBe(true);
+    expect(oneOf(t.journey.page, [...said('farewell', 'with'), 'Look after yourself'])).toBe(false);
   });
   it('has one whose leg is broken helped up to come, however they are asked', () => {
     const fit = Voice.fitting('join', { bond: 'escort', kind: 'person', manner: 'compassionate', held: 'lame', going: 'with' });

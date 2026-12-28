@@ -9,13 +9,19 @@ export class Acting {
   static of(party: readonly { name: string; hp: number }[]): string | undefined {
     return party[0] && party[0].hp <= 0 ? party.find(m => m.hp > 0)?.name.split(', ')[0] : undefined;
   }
+  // Who acts for the company as it now stands, for what comes of an act and is nobody's doing (a meal): the one who
+  // plays felled in a fight had been told "You eat a ration" of the hour after it (OR-13158).
+  static now(campaign: CampaignView): string | undefined { return this.of(this.party(campaign)); }
   // Who did what this event tells: whoever made its check, else the first still up; none where the one who plays was
   // up as it began.
   static did(campaign: CampaignView, event: CampaignEvent): string | undefined {
-    const { partyIds, creatures } = campaign.readout, felled = Delta.facts(campaign.changed(event), 'fallen').length > 0;
-    const party = partyIds.flatMap(id => creatures.filter(c => c.id === id)
-      .map(c => ({ id, name: c.name, hp: c.state.hp }))), first = felled ? undefined : this.of(party);
+    const felled = Delta.facts(campaign.changed(event), 'fallen').length > 0;
+    const party = this.party(campaign), first = felled ? undefined : this.of(party);
     const maker = first && event.combat.find(e => e.type === 'check')?.actor;
     return maker ? party.find(m => m.id === maker)?.name.split(', ')[0] ?? first : first;
+  }
+  private static party(campaign: CampaignView): { id: string; name: string; hp: number }[] {
+    const { partyIds, creatures } = campaign.readout;
+    return partyIds.flatMap(id => creatures.filter(c => c.id === id).map(c => ({ id, name: c.name, hp: c.state.hp })));
   }
 }

@@ -301,3 +301,16 @@ Feature: Acts offered in a scene
     Status: closed (28 Dec, cold15-1229): "One centipede gets away. The fight is won: the other has fallen. It cost you 1 HP
       (14 left)." A fight whose blows are not told says at its end what each has lost and has left (FightSummed)
     When: M22-beta, Game
+
+  @OR-13158 @P1 @defect
+  Scenario: What comes of an act is told of whoever is up to do it
+    Wanted: the mage who plays senseless on the floor, "You eat a ration (none left)."; and "'After you,' says Payn", his
+      leg broken, his arm over their shoulder | impatient-presser-v3-10, P100 and P111, 28 December
+    Spec: test/small/who-eats.test.ts
+    In: a meal come due as somebody falls
+    Test: is eaten by whoever is still up
+    Status: closed (28 Dec, cold15-1229): "Naivara eats a ration (none left)." (Acting.now: a meal is nobody's act, and is
+      told of whoever stands when it is eaten); and the lame who go along have two lines of their own as they are left off
+      talking to ("'Ready,' says Payn Sallow, and leans on you again."), never the four of one who walks
+      (test/small/held-and-along)
+    When: M22-beta, Game
