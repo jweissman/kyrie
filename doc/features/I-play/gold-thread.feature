@@ -1054,3 +1054,54 @@ Feature: Aims and the gold thread
       the job is taken, and the scene has the row to resolve on it; a company that follows nothing follows it at once,
       as before
     When: M22-beta, Game
+
+  @OR-13050 @P1 @defect
+  Scenario: A way that something set going will clear is led to: its works, then the wait beside it
+    Wanted: At the edge of a drowned hall, the sluice opened and the wheel going, eleven pages had no gold row, no
+      reason and no way on; whether to wait, fight or go back was not said | impatient-presser-v3-9, P73 to P84, 28
+      December
+    Spec: test/small/way-that-clears.test.ts
+    In: a way that something set going clears
+    Test: leads to each of its works, the nearest first, waits beside it, and goes on in
+    Status: closed (28 Dec, goldstops-1229): where a way opens by a count, the rules that run the count are read
+      (WayClears): the works still idle are the step, then the wait is gold; beside a threat it says how long, and
+      to fight or wait elsewhere
+    When: M22-beta, Game
+
+  @OR-13051 @P1 @defect
+  Scenario: While no row is gold, every page says why
+    Wanted: A reason was told on the first page it held for and dropped from the rest: 67 of 468 pages with an aim
+      followed, in four led lives of a warrior, had neither the gold nor a word why | impatient-presser-v3-9, P65 to
+      P84, 28 December; it takes back, for pages with no gold row alone, that a reason is told once (OR-12834)
+    Spec: test/small/need-told-once.test.ts
+    In: why no row is gold
+    Test: is said on in its first sentence once it has been told, for as long as none is
+    Status: closed (28 Dec, goldstops-1229): told whole once, then in short, what is wanted alone (NeedStood.still);
+      none of the four lives' pages is so now. Counted every night over the lives held to: held.silent
+      (scripts/census/held.ts, HeldNight)
+    When: M22-beta, Game
+
+  @OR-13052 @P2 @defect
+  Scenario: The rooms of a site are led to in one order from wherever in it the company stands, the quiet ones first
+    Wanted: The gold went by a lair before a quiet hall as near, and turned back for the hall from the lair's far
+      side; from the foot of a stair it went for the room beside, by twenty minutes of pipe, and came back past the foot
+      | impatient-presser-v3-9, P41 to P56, 28 December
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to by the quiet ones first, before one past a fight the company should win
+    Status: closed (28 Dec, goldstops-1229): a room past a fight comes after the quiet ones (SiteRest), and that order
+      holds over the room beside this one, unless both are beside it and neither is the quieter
+    When: M22-beta, Game
+
+  @OR-13053 @P1 @defect
+  Scenario: No way home is led that will not be set out on, nor down a drop in among what is beyond the company
+    Wanted: At the head of an ore pass, a grey render come into the room behind, the gold was on a journey to the town
+      that stopped before its first leg, five presses over; and then the one row led was the pass itself, down among mud
+      elementals that felled all four | main's nightly of 28 December, talirawe's cleric
+    Spec: test/small/way-past-a-band.test.ts
+    In: two ways home, each past a band
+    Test: is led down no drop in among them, where the other way is beyond them further on
+    Status: closed (28 Dec, goldstops-1229): a journey whose first leg there is no coming back by is not led
+      (JourneyLaid.halts), and the way out goes past what one of them could fall to before what is beyond them all; the
+      cleric's life goes on to the next town
+    When: M22-beta, Game
