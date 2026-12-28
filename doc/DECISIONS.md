@@ -2928,7 +2928,7 @@ Two calls of the lead's own, under the owner's "in general don't defer to me; us
   where, for the first of its jobs that can be done, till a first job is taken. Every other job stays a lead in the Notes.
   With none, a company that had just read of three jobs stood on the green with nothing led to.
 
-Source: the lead, under DR-359. Adds to: DR-286, DR-415. Capability: II-world/undertakings.feature.
+Source: the lead, under DR-359. Adds to: DR-286, DR-415. Capability: I-play/first-aims.feature.
 
 ## Done
 
