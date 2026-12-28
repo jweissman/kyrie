@@ -951,3 +951,18 @@ Feature: The Spectrum: the player descaled, a rendering option
     Test: keeps its room once put away, so that no row moves from under the hand
     Status: closed (28 Dec, cold14-1228): the answer's room is kept for as long as the page stands, whether it is said or not
     When: M22-beta, Game
+
+  @OR-12679 @P3 @defect
+  Scenario: What an act does, and what a row is for, are said in whole clauses, each of them once
+    Wanted: Backstage, a monk's Flurry of Blows read "A weapon blow at one foe, and a weapon blow at one foe, and …",
+      four times over; and the line under the first scene's rows ended in the middle of a name, "To learn: Sibyl Bywater
+      may tell you something · A companion: Sibyl Bywate…" | the contact sheets of join-1229 (52311168412), looked at on
+      28 December
+    Spec: test/small/blows-counted.test.ts
+    In: what an ability does, in a line
+    Test: counts the blows of a flurry, and says no clause of any ability twice
+    Status: closed (28 Dec, join-1229): a flurry's weapon blows are counted, "Four weapon blows at one foe", and no
+      ability's line says a clause twice over (SpellLines.others); the line under the rows lets go of its last clause
+      whole where there is no room for it, and never ends in the middle of a companion's name (SaidRoom.useWhole),
+      looked at on the walk to the stair at 390 (test/spectrum-browser.test.ts, ZxWalk.cut), where two had
+    When: M22-beta, Game

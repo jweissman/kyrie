@@ -3,6 +3,7 @@ import { EngineHost } from '../web/engine/engine-host';
 import type { Request } from '../src/creation/protocol';
 import { ChartHeld } from '../web/reader/chart-held';
 import { ReaderOpening } from '../web/reader/reader-opening';
+import { WhoYouAre } from '../src/presentation/who-you-are';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
 import { Shell } from '../web/reader/shell';
 import { LoadingPage } from '../web/reader/loading-page';
@@ -65,11 +66,14 @@ describe('the way from Set out now to the first scene', () => {
       expect(beats.length).toBeLessThanOrEqual(2);
       expect(beats.at(-1)).toStartWith('\'Wake up!\'');
       const asked = frame.question?.opening;
-      expect([asked?.told.dark, asked?.told.beats, asked?.page?.kind])
-        .toEqual([true, beats.map(b => Typography.curl(b)), 'beat']);
+      // A life set out with at once is told first who it is (WhoYouAre, OR-13013).
+      const who = /^You are [A-Z][a-z]+, an? [a-z]+\./.exec(asked?.told.beats?.[0] ?? '')?.[0];
+      expect(who).toBeDefined();
+      const pages = WhoYouAre.beats(beats, who).map(b => Typography.curl(b));
+      expect([asked?.told.dark, asked?.told.beats, asked?.page?.kind]).toEqual([true, pages, 'beat']);
       // Kept in the story as its first entry.
       expect((await page.host.handle({ kind: 'story' } as Request) as { lines: string[] }[])[0]?.lines)
-        .toEqual(beats.map(b => Typography.curl(b)));
+        .toEqual(pages);
       // Each page gone on from by its one row, the last into the first place.
       let first = frame;
       const commands: string[] = [];

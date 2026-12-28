@@ -1687,3 +1687,14 @@ Feature: Incremental computation
     Wanted: A kept reading decides whether what it picked of a name written was written by diffing the name's facts between the world it was kept in and this one (KeptReading.holds), so that a grounding left asleep while others were brought up reads the diff from a world of its own: filed by what they picked, the kept groundings cost the legal actions 2 to 3 ms an act more for none fewer asked again (OR-1700, 28 November). The stamps of the things picked (KeyedReads' first and second places) could answer it with no diff | the reads-1128 builder, 28 November (OR-1700)
     Status: open (28 Nov)
     When: M22-beta, Instruments
+
+  @OR-12938 @P2 @requirement
+  Scenario: An hour's wait reads the few creatures it moves, and not every one there is
+    Wanted: On two countries read, an hour waited reads all 392 and all 506 creatures, for the transcript's digest
+      (Digest.of) and for the conditions that tick; everything else that reads them wants one to six. Wanted: the digest
+      taken of the same values, in the same order, from what is kept of each creature, and the creatures with a condition
+      running kept as a set; each command, an undoing, a replay and a resuming held to the whole reading; the reads
+      counted, and the first frame and an act pressed at once timed old and new in pairs | the review of 28 December,
+      step 5 (DR-505); design-lazy-activation.md
+    Status: open (28 Dec)
+    When: M22-beta, Instruments
