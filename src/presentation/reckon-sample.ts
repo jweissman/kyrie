@@ -21,8 +21,8 @@ export class ReckonSample {
   static readonly sure = 0.9;
   static readonly lines = [0.25, this.likely, this.sure];
   static readonly z = 1.6449;
-  // The bound a yes taken early is held to (asks): 99 in 100, one-sided.
-  static readonly strict = 2.3263;
+  // The bound a yes taken early is held to (asks): one in ten thousand, one-sided.
+  static readonly strict = 3.719;
   static settled(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean {
     const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
@@ -48,10 +48,11 @@ export class ReckonSample {
   // before, and by what the fights played say, as the whole reckoning's words are.
   // A yes is one look's word against every fight still to come, and it is looked for after every six: at 95 in 100 two
   // falls in the first six had settled one fight in ten, and three bands of the barrow and its halls, where she falls
-  // 18, 19 and 11 times in 192, asked in 182 readings of 513 of one walk (OR-13130). So a yes is held to 99 in 100
-  // (strict), at every look. Over 462 fights of four worlds it had parted from the whole reckoning three times, and
-  // now never, for a fifth more fights (31 a band for 25; the whole plays 88); a floor of so many fights before a yes
-  // costs more and errs oftener, for most of the fights that ask are plain in six.
+  // 18, 19 and 11 times in 192, asked in 182 readings of 513 of one walk (OR-13130). At 99 in 100 one fight still
+  // parted on such a walk: five falls in the first eighteen, of nineteen in 192 (seven in a hundred, over a thousand),
+  // the dwellers of the ossuary (OR-13132). So a yes is held to one in ten thousand (strict), at every look. Of the
+  // 504 fights of four worlds none parts from the whole reckoning, nor of 12,600 more drawn from the same fights,
+  // where 16 had at 99 in 100; for 40 fights a band where it was 32, and the whole plays 88.
   static asks(played: readonly { won: boolean; lead: boolean }[], line: number, mortality = this.mortality):
     boolean | undefined {
     const n = played.length, won = played.filter(t => t.won).length, fell = played.filter(t => t.lead).length;
