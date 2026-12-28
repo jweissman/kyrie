@@ -90,7 +90,10 @@ Module world_arcana "The arcana: cards that are charms" {
   Initially Assert teachesQuality(lesser_autumn, dexterity). Initially Assert teachesQuality(lesser_faith, wisdom).
   Initially Assert teachesQuality(lesser_hope, constitution). Initially Assert teachesQuality(lesser_time, intelligence).
   Measure heldSince(group, itemkind). Relation learntFrom(member, itemkind).
-  Rule card_taken_up when company(?c) and holding(?c, ?k) and arcanum(?k) and heldSince(?c, ?k) < 1 {
+  // Whether a company holds a card is asked from the card, and who has it: of the company's own things, every one of them
+  // taken up or put down asked each card's rules again, where nobody held any.
+  Query holdsCard(c: group, k: itemkind) means itemKind(?i, k) and ownedItem(?i, ?m) and memberOf(?m, c).
+  Rule card_taken_up when company(?c) and arcanum(?k) and holdsCard(?c, ?k) and heldSince(?c, ?k) < 1 {
     Set heldSince(?c, ?k) to watch(clock) + 1.
   }
   Rule card_let_go when company(?c) and arcanum(?k) and heldSince(?c, ?k) >= 1 and not holding(?c, ?k) { Set heldSince(?c, ?k) to 0. }
@@ -176,19 +179,19 @@ Module world_arcana "The arcana: cards that are charms" {
   // read (none joins the company while it is carried); its gift, that no grudge outlasts the company's leaving.
   // Paid by the day (day(clock): a rule woken once a day, never each watch).
   Measure maskedHeartPaid(group).
-  Rule heart_due when company(?c) and holding(?c, masked_heart) and maskedHeartPaid(?c) < 1 {
+  Rule heart_due when company(?c) and holdsCard(?c, masked_heart) and maskedHeartPaid(?c) < 1 {
     Set maskedHeartPaid(?c) to day(clock).
   }
-  Rule heart_toll when company(?c) and holding(?c, masked_heart) and maskedHeartPaid(?c) >= 1
+  Rule heart_toll when company(?c) and holdsCard(?c, masked_heart) and maskedHeartPaid(?c) >= 1
     and day(clock) > maskedHeartPaid(?c) and not firstHeld(?c, masked_heart)
     says "A coin is gone from the purse. The Masked Heart takes its due each day." {
     Decrease quantity(?c, gold) by 1 or to nothing. Set maskedHeartPaid(?c) to day(clock).
   }
-  Rule heart_unfollowed when company(?c) and holding(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
+  Rule heart_unfollowed when company(?c) and holdsCard(?c, masked_heart) and willing(?r, ?c) and not secondHeld(?c, masked_heart)
     says "{?r} looks at you as if at someone they have not met, and thinks better of going anywhere with you." {
     Retract willing(?r, ?c).
   }
-  Rule heart_forgets when company(?c) and holding(?c, masked_heart) and hostile(?o, ?c) and peaceable(?o)
+  Rule heart_forgets when company(?c) and holdsCard(?c, masked_heart) and hostile(?o, ?c) and peaceable(?o)
     and not perceives(?o, ?c) { Retract hostile(?o, ?c). }
   // ---- The Horned Bride: a hunger (the company eats twice as often), and no quarter (no band hostile to her bearer
   // yields);
@@ -196,13 +199,13 @@ Module world_arcana "The arcana: cards that are charms" {
   // Each meal set, the next is brought half as far off (woken by the meal, never by the clock; brideMeal is one past
   // the meal brought in, so that an unset meal is seen as new).
   Measure brideMeal(group).
-  Rule bride_hunger when company(?c) and holding(?c, horned_bride) and eats(?c) and nextMeal(?c) + 1 != brideMeal(?c)
+  Rule bride_hunger when company(?c) and holdsCard(?c, horned_bride) and eats(?c) and nextMeal(?c) + 1 != brideMeal(?c)
     and not firstHeld(?c, horned_bride) { Set brideMeal(?c) to nextMeal(?c) - 71. Set nextMeal(?c) to nextMeal(?c) - 72. }
-  Rule bride_no_quarter when company(?c) and holding(?c, horned_bride) and hostile(?b, ?c) and yields(?b)
+  Rule bride_no_quarter when company(?c) and holdsCard(?c, horned_bride) and hostile(?b, ?c) and yields(?b)
     and not secondHeld(?c, horned_bride) says "They have seen what you carry. Nobody here will be asking for quarter." {
     Retract yields(?b).
   }
-  Rule bride_keeps_watch when company(?c) and holding(?c, horned_bride) and weary(?c) {
+  Rule bride_keeps_watch when company(?c) and holdsCard(?c, horned_bride) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
   }
   // ---- The Bonfire: a fever (the company grows weary after twelve hours awake, not eighteen), and it will not be
@@ -210,9 +213,9 @@ Module world_arcana "The arcana: cards that are charms" {
   // Each sleep, the waking is counted half a day earlier: weary at twelve hours, by the needs' own rule (woken by the
   // sleep, never by the clock; feverSlept one past the waking counted).
   Measure feverSlept(group).
-  Rule bonfire_fever when company(?c) and holding(?c, bonfire) and sleeps(?c) and lastSlept(?c) + 1 != feverSlept(?c)
+  Rule bonfire_fever when company(?c) and holdsCard(?c, bonfire) and sleeps(?c) and lastSlept(?c) + 1 != feverSlept(?c)
     and not firstHeld(?c, bonfire) { Set feverSlept(?c) to lastSlept(?c) - 35. Set lastSlept(?c) to lastSlept(?c) - 36. }
-  Rule bonfire_seen when company(?c) and holding(?c, bonfire) and unseen(?c, ?o) and not secondHeld(?c, bonfire) {
+  Rule bonfire_seen when company(?c) and holdsCard(?c, bonfire) and unseen(?c, ?o) and not secondHeld(?c, bonfire) {
     Retract unseen(?c, ?o).
   }
   // Its gift, the light, is the card's own (data/catalog/items/arcana.json's charm gives): whoever has it about them
@@ -221,27 +224,27 @@ Module world_arcana "The arcana: cards that are charms" {
   // ---- Aphrodite: jealousy (no one joins the company while a companion travels in it), and every eye on her bearer
   // (no one the company would go unseen by fails to see it); her gift, that whoever has met the company forgives it
   // once it is out of their sight.
-  Rule aphrodite_jealous when company(?c) and holding(?c, aphrodite) and memberOf(?m, ?c) and companion(?m)
+  Rule aphrodite_jealous when company(?c) and holdsCard(?c, aphrodite) and memberOf(?m, ?c) and companion(?m)
     and willing(?r, ?c) and not firstHeld(?c, aphrodite)
     says "{?r} sees who already walks beside you, and stays behind." { Retract willing(?r, ?c). }
-  Rule aphrodite_seen when company(?c) and holding(?c, aphrodite) and unseen(?c, ?o) and not secondHeld(?c, aphrodite) {
+  Rule aphrodite_seen when company(?c) and holdsCard(?c, aphrodite) and unseen(?c, ?o) and not secondHeld(?c, aphrodite) {
     Retract unseen(?c, ?o).
   }
-  Rule aphrodite_forgiven when company(?c) and holding(?c, aphrodite) and hostile(?o, ?c) and peaceable(?o)
+  Rule aphrodite_forgiven when company(?c) and holdsCard(?c, aphrodite) and hostile(?o, ?c) and peaceable(?o)
     and acquainted(?o, ?c) and not perceives(?o, ?c) { Retract hostile(?o, ?c). }
   // ---- Winter: dearth (a ration spoils in the pack each day), and the cold keeps others off (none joins the company
   // while it is carried); its gift, that the cold keeps the bearer awake (the company never grows weary).
   // Paid by the day, as the Masked Heart's coin (day(clock): a rule woken once a day, never each watch).
   Measure winterSpoiled(group).
-  Rule winter_due when company(?c) and holding(?c, winter) and winterSpoiled(?c) < 1 { Set winterSpoiled(?c) to day(clock). }
-  Rule winter_dearth when company(?c) and winterSpoiled(?c) >= 1 and holding(?c, winter)
+  Rule winter_due when company(?c) and holdsCard(?c, winter) and winterSpoiled(?c) < 1 { Set winterSpoiled(?c) to day(clock). }
+  Rule winter_dearth when company(?c) and winterSpoiled(?c) >= 1 and holdsCard(?c, winter)
     and day(clock) > winterSpoiled(?c) and not firstHeld(?c, winter)
     says "A ration has spoiled in the pack. Winter takes its due each day." {
     Decrease quantity(?c, rations) by 1 or to nothing. Set winterSpoiled(?c) to day(clock).
   }
-  Rule winter_apart when company(?c) and holding(?c, winter) and willing(?r, ?c) and not secondHeld(?c, winter)
+  Rule winter_apart when company(?c) and holdsCard(?c, winter) and willing(?r, ?c) and not secondHeld(?c, winter)
     says "{?r} feels the cold on you, and keeps their distance." { Retract willing(?r, ?c). }
-  Rule winter_wakeful when company(?c) and holding(?c, winter) and weary(?c) {
+  Rule winter_wakeful when company(?c) and holdsCard(?c, winter) and weary(?c) {
     Retract weary(?c). Set lastSlept(?c) to watch(clock).
   }
   // ---- The Major Arcana (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28), the Major Arcana): each card carried gives a gift
@@ -280,31 +283,31 @@ Module world_arcana "The arcana: cards that are charms" {
   // But not a perilous site, nor what lies in one, nor a place somebody told the company of: an aim met by coming there
   // was held again at every step out of it, and a led life went up and down one stair sixty presses (OR-12971).
   Query foolKeeps(c: group, p: place) means peril(p) or (within(p, ?s) and peril(?s)) or (knows(c, ?f) and leadsTo(?f, p)).
-  Rule fool_forgets when company(?c) and holding(?c, the_fool) and been(?c, ?p) and not at(?c, ?p) and not foolKeeps(?c, ?p) { Retract been(?c, ?p). }
+  Rule fool_forgets when company(?c) and holdsCard(?c, the_fool) and been(?c, ?p) and not at(?c, ?p) and not foolKeeps(?c, ?p) { Retract been(?c, ?p). }
   // ---- II, the High Priestess: she cannot lie (deception renounced: no lie is told). Her gift waits (OR-6239).
   Initially Assert cardWithholds(arcanum_priestess, deception).
   // ---- III, the Empress: the company's rations go further, each meal holding it half a day longer (woken by the
   // meal, as the Horned Bride's hunger is; empressMeal one past the meal brought in). Her drawback waits (OR-6240).
   Measure empressMeal(group).
-  Rule empress_plenty when company(?c) and holding(?c, arcanum_empress) and eats(?c) and nextMeal(?c) + 1 != empressMeal(?c)
+  Rule empress_plenty when company(?c) and holdsCard(?c, arcanum_empress) and eats(?c) and nextMeal(?c) + 1 != empressMeal(?c)
     { Set empressMeal(?c) to nextMeal(?c) + 73. Set nextMeal(?c) to nextMeal(?c) + 72. }
   // ---- V, the Hierophant: received at any shrine as one of its own, the observance kept with no offering (the
   // shrines' own act: data/rules/devotion.kyr's keep_as_kin); bound by a vow of peace (sparing, above).
   // ---- VIII, Strength: a beast that meets the holder's eyes lets the company be (it tolerates them), and the holder
   // never strikes first at one (sparing, above).
-  Rule strength_calms when company(?c) and holding(?c, arcanum_strength) and at(?c, ?p) and at(?b, ?p) and beast(?b)
+  Rule strength_calms when company(?c) and holdsCard(?c, arcanum_strength) and at(?c, ?p) and at(?b, ?p) and beast(?b)
     and distinct(?b, ?c) and not assails(?b, ?c) and not tolerates(?b, ?c)
     says "{?b} meets your eyes, and lets you be." { Assert tolerates(?b, ?c). }
   // ---- IX, the Hermit: alone (no companion in the company), the holder sees what is hidden (perception: an ambusher
   // is seen before it springs); and no more than two companions walk with the holder: a third who would join is
   // turned away. Studying at double speed waits (OR-6244).
   Relation hermitSees(group).
-  Rule hermit_alone when company(?c) and holding(?c, arcanum_hermit) and not accompanied(?c) and not hermitSees(?c) {
+  Rule hermit_alone when company(?c) and holdsCard(?c, arcanum_hermit) and not accompanied(?c) and not hermitSees(?c) {
     Assert granted(?c, perception). Assert hermitSees(?c).
   }
   Rule hermit_joined when hermitSees(?c) and accompanied(?c) { Retract granted(?c, perception). Retract hermitSees(?c). }
   Rule hermit_put_down when hermitSees(?c) and not holding(?c, arcanum_hermit) { Retract granted(?c, perception). Retract hermitSees(?c). }
-  Rule hermit_apart when company(?c) and holding(?c, arcanum_hermit) and memberOf(?a, ?c) and companion(?a)
+  Rule hermit_apart when company(?c) and holdsCard(?c, arcanum_hermit) and memberOf(?a, ?c) and companion(?a)
     and memberOf(?b, ?c) and companion(?b) and distinct(?a, ?b) and willing(?r, ?c)
     says "{?r} sees the two who already walk beside you, and stays behind." { Retract willing(?r, ?c). }
   // ---- XIX, the Sun: never benighted (sunlight carried into any dark, and what fears the sun fears its holder); and
