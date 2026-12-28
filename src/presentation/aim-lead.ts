@@ -492,9 +492,8 @@ export class AimLeading {
     const recall = CompanyRecall.of(campaign);
     const legs = site ? KnownWays.way(campaign, from, id => AimSought.site(byId, id) === site && !recall.been(id),
       { barred: true })?.legs : undefined;
-    const shut = legs?.some(l => SiteRest.sealed({ campaign }, l));
-    const round = shut ? SiteRest.clear({ campaign }, from, site!) : undefined;
-    return legs ? [from, ...round ?? legs.map(l => l.to)] : [];
+    const round = legs?.some(l => SiteRest.sealed({ campaign }, l)) && SiteRest.clear({ campaign }, from, site!);
+    return legs ? [from, ...round || legs.map(l => l.to)] : [];
   }
   // Where each place's ways go, read once for each world (PlayerRevision.once).
   private static joins(campaign: CampaignView): Map<string, string[]> {

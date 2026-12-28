@@ -193,7 +193,8 @@ export class SiteRest {
   // The way to the first of them, with how many were passed over for it, and why.
   private static led(at: Read, way: string[], { risky, drops, shunned }:
     Record<'risky' | 'drops' | 'shunned', readonly string[][]>): Rest {
-    return { way, clear: true, shunned: shunned.length, drops: drops.length, ...this.feared(at, [...risky, ...shunned]) };
+    return { way, clear: true, shunned: shunned.length, drops: drops.length,
+      ...this.feared(at, [...risky, ...shunned]) };
   }
   // Whether a way that shows to whoever stands in a room of the site goes on to one of it not yet been to.
   private static further({ campaign }: Read, room: string, site: string): boolean {
