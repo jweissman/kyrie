@@ -40,7 +40,7 @@ export class Attending {
       // talk drawn as that blow (OR-698, cold plays 1 and 4). But one with words of their own for what has changed
       // since is talked to for those (Anew). Nor is one of whom everything has been asked already: "Talk to Wat"
       // stood among the four still, and opened on "Wat turns to you." over the leave alone (the owner, 28 December: "No
-      // diving into conversations that have only 'take your leave'"; DR-502). Asking again is theirs while their talk
+      // diving into conversations that have only 'take your leave'"; DR-526). Asking again is theirs while their talk
       // is open; an order to one of the company stands on their sheet (TalkFocus.orders). A deed they are asked in so
       // many words is said in their talk too (OR-8659): while it is to be done, the talk that holds it and what was
       // asked is not only its leave, and stands as it did.

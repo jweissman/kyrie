@@ -47,7 +47,7 @@ describe('words that warm', () => {
     expect(Yard.said(t)).toEqual([]);
     await t.play('Talk to Wat');
     expect(Yard.said(t)).toEqual(['Praise Wat\'s work', 'Share a jest with Wat', 'Hearten Wat with a word']);
-    // Asked his one question and left, Wat has no row for a word that might still be said to him (DR-502).
+    // Asked his one question and left, Wat has no row for a word that might still be said to him (DR-526).
     await t.play('Ask Wat about the mill', 'Take your leave');
     expect(t.campaign.offered().some(o => /^talk_to\(party,t__wat/.test(o.id))).toBe(true);
     expect(t.glance.acts.map(a => a.label)).not.toContain('Talk to Wat');

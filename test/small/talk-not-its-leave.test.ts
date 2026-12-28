@@ -6,7 +6,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { QuietPeople } from '../../src/presentation/quiet-people';
 
 // A talk is never only its leave (the owner, 28 December: "No diving into conversations that have only 'take your
-// leave' (a longstanding bug)"; DR-502, OR-13000). A carter asked his one question kept "Talk to Wat" among the four,
+// leave' (a longstanding bug)"; DR-526, OR-13310). A carter asked his one question kept "Talk to Wat" among the four,
 // and it opened on "Wat turns to you." over "Take your leave" and a turn to what could be asked again: so with nearly
 // everyone in a town, whose questions are asked once. Whoever has been asked everything is told of as having nothing
 // to say for now (DR-500) and has no row, till something new can be said to them; and one who only greets is heard at

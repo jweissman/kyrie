@@ -52,6 +52,7 @@ export class EngineWordWide {
     ['src/presentation/known-ways.ts', /_q_green|startsWith\(`\$\{t\}_`\)/, 'kind-by-name'],
     ['src/presentation/known-ways.ts', /To\|Into\|Take/, 'script-steps'],
     ['src/presentation/leads-on.ts', /~/, 'row-ids'],
+    ['src/presentation/leaves.ts', /\(buy\|sell\)_/, 'act-by-spelling'],
     ['src/presentation/leaving.ts', /take_leave/, 'act-by-spelling'],
     ['src/presentation/led-unchosen.ts', /go\\\(|take_leave/, 'act-by-spelling'],
     ['src/presentation/likeness-frame.ts', /pcs/, 'catalog-words'],

@@ -24,7 +24,7 @@ export class ToastLine {
     return Math.max(5.5, 2 + said.split(/\s+/).length / 3).toFixed(1);
   }
   // How high the company's likenesses stand at the foot of the painting, where it has any. In a talk nothing stands
-  // there but whoever is spoken with (DR-503), and it is said at the page's foot.
+  // there but whoever is spoken with (DR-527), and it is said at the page's foot.
   private static above(at: RefObject<HTMLElement | null>) {
     useLayoutEffect(() => {
       const faces = at.current?.parentElement?.querySelector('.surface .portraits');

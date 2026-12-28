@@ -10,7 +10,7 @@
     "station": {},
     "services": {
       "needs": "hungry, nextMeal, lastSlept, weary: a bed and a supper",
-      "care": "fallen, levelDrained: raising the dead and restoring",
+      "care": "fallen, levelDrained, sorelyHurt: raising the dead and restoring, and a healer asked after",
       "belongings": "forSale, soldBy, price: haggling over goods for sale",
       "station": "genteel: work for one's keep is beneath a house"
     },

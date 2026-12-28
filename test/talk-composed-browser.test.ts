@@ -10,7 +10,7 @@ import { WholeLines } from './support/whole-lines';
 
 // The conversation page composes with a painting and without one (OR-1092, OR-1088, the owner, 26 November: its
 // composition had been borrowed from the portraits, the name set large over them, and broke without one). Nothing is
-// set over the likeness. The page is the place's own (DR-503, the owner, 28 December: "ideally conversation reads as
+// set over the likeness. The page is the place's own (DR-527, the owner, 28 December: "ideally conversation reads as
 // 'just' the scene page with the individual interlocutor sitting presented against the normal scene background"): on
 // a wide screen the place's painting over the whole page, whoever is spoken with in it, their name where the place's
 // stands on its own page (out of what is read: OR-11373), level with what is said and clear of it and of their face,
