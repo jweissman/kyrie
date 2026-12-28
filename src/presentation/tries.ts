@@ -15,6 +15,8 @@ import { FictionalTime } from '../time/fictional-time';
 // times: how many times running it has failed as things stood. rested: the nights slept and the days turned, then.
 // chance: its chance then, none where nothing was checked. grown: how often the company had grown (CompanyRecall).
 export interface Try { times: number; rested: number; grown: number; chance?: number }
+// An act worth no other try as things stand, by its id, and its row's own words.
+export interface Spent { act: string; label: string }
 type Standing = Pick<Try, 'rested' | 'grown'>;
 export class Tries {
   // A try failed: the next as things stood when it last failed, or the first since they changed. rests: whether the try

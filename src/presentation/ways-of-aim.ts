@@ -90,6 +90,7 @@ export class WaysOfAim {
     if (was?.till !== undefined && was.till <= campaign.elapsed) { return undefined; }
     const through = this.through(campaign, place);
     if (through) { return through; }
+    if (was?.tried) { return stop; }
     if (stop) { return stop.bar && !stop.bar.works && Shut.opened(campaign, stop.bar) ? undefined : stop; }
     return was && !was.bar && this.still(campaign, was, place) ? was : this.had(campaign, place);
   }

@@ -1,6 +1,7 @@
-import { EntityIndex, type Operator } from 'kyr-lang';
+import { EntityIndex } from 'kyr-lang';
 import { Processes } from '../process';
 import { AimAdvances } from './aim-advances';
+import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer, type Said } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { Bar } from './led-again';
@@ -10,7 +11,6 @@ import { AimClears } from './aim-clears';
 import { AimGold } from './aim-gold';
 import { AimInstead } from './aim-instead';
 import { AimKept } from './aim-kept';
-import { AimLeads } from './aim-leads';
 import { AimMeanwhile } from './aim-meanwhile';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
@@ -105,7 +105,7 @@ export class AimLed {
   static retry(c: AimCase): Answer | undefined {
     const last = c.campaign.history.at(-1);
     const again = last?.result === 'failure' ? c.cands.find(x => !x.barred && x.command === last.action) : undefined;
-    if (again && this.spent(c)) { return undefined; }
+    if (again && AimAgain.spent(c.campaign, c.here)) { return undefined; }
     return again && AimAnswer.stands(c.acts, `${again.label.split(' · ')[0]}: that try did not come off.`
       + ' Another may, or more hands.', {});
   }
@@ -123,20 +123,15 @@ export class AimLed {
     return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
       : undefined;
   }
-  // The aim's own act here, failed until it is worth no other try as things stand (TriedAgain): never said to be
-  // nothing that would further the aim (OR-13212: at the Dowager's iron, its row for a third try under the look).
-  private static spent(c: AimCase): { act: Operator; label: string } | undefined {
-    const { rows } = PlayerFrame.of(c.campaign), aims = AimLeads.advances(c.campaign, rows);
-    const row = rows.find(r => aims.has(r.choice.id) && TriedAgain.spent(c.campaign, c.here, r.action));
-    return row && { act: row.action, label: row.choice.name.split(' · ')[0]! };
-  }
-  // Nothing here acts on the aim's step: what stands, said.
+  // Nothing here acts on the aim's step: what stands, said. An act of its own here that is worth no other try as things
+  // stand is never said to be nothing that would further it (OR-13212: at the Dowager's iron, its row for a third try
+  // under the look).
   static stands(c: AimCase): Said {
-    const spent = this.spent(c);
-    if (spent) {
-      return AimMeanwhile.barred(c, AimAnswer.stands(c.acts, TriedAgain.said(c.campaign, spent.act, spent.label),
-        { stop: { held: false, tried: spent.act.id } }));
-    }
+    const tried = AimAgain.spent(c.campaign, c.here);
+    return !tried ? this.nothing(c) : AimMeanwhile.barred(c, AimAnswer.stands(c.acts,
+      TriedAgain.said(c.campaign, tried), { stop: { held: false, tried } }));
+  }
+  private static nothing(c: AimCase): Said {
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
     // letters are read): never "nothing here opens it".
     const tried = PlayerFrame.of(c.campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
