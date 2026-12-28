@@ -34,7 +34,7 @@ describe('the dead man\'s map, its cross dug', () => {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'map',
       party: [{ name: 'Leofric', raceId: 'human', classId: 'warrior' }] });
-    for (const c of ['travel:region__s1_crypt', 'light_item(region__party_1__torch)',
+    for (const c of ['travel:region__s1_green', 'travel:region__s1_crypt', 'light_item(region__party_1__torch)',
       'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'attack(region__s1_crypt_foe)',
       'go(region__s1_crypt_slab,region__s1_crypt_vault)']) { await Walked.fought(host, c); }
     const page = await host.handle({ kind: 'perform', command: 'search(region__s1_crypt_vault)' }) as Frame;
