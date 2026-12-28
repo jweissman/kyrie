@@ -126,10 +126,10 @@ SITUATION muffle
 (time 6) (-1 blanket) (muffled) (Set muffledUntil(actor) to watch(clock) + 18.) (Assert tolerates(stalkers, actor).)
 ---
 SITUATION cloth-drying at quiet_gallery
-[if muffled] [when watch(clock) >= muffledUntil(party) - 3] [as sign] *The wet cloth across your mouth has gone stiff at the edges. Another half hour, and it will not hold your breath in.*
+[if muffled] [when watch(clock) >= muffledUntil(party) - 3] [as sign] *The wet cloth across your mouth has gone stiff at the edges. In half an hour it will not hold your breath.*
 ---
 SITUATION cloth-drying-dial at dial_room
-[if muffled] [when watch(clock) >= muffledUntil(party) - 3] [as sign] *The wet cloth across your mouth has gone stiff at the edges. Another half hour, and it will not hold your breath in.*
+[if muffled] [when watch(clock) >= muffledUntil(party) - 3] [as sign] *The wet cloth across your mouth has gone stiff at the edges. In half an hour it will not hold your breath.*
 ---
 EVENT unmuffle when muffled(party) and watch(clock) >= muffledUntil(party)
 (no longer muffled) (Retract tolerates(stalkers, party).)

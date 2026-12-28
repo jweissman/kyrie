@@ -13,10 +13,10 @@ SITUATION lc-bargain
 QUARTERMASTER. Three rations. He says he will take three. Do not ask me to call it kindness.
 (an hour) (lcBargained) (learn lc_bargained_cost)
 > [id lc_buy_withdrawal] [if you know lc_withdrawal_cost] [unless lcBargained] [unless lcTruce] [when at(lc_ferryman, site) and able(lc_ferryman) and lc_enemy_present() and quantity(actor, rations) >= 4] Give the Ferryman four rations to withdraw his men
-*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.' He sends the word along the west road.*
+*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.'*
 (an hour) (Decrease quantity(actor, rations) by 4.) (Increase quantity(lc_ferryman, rations) by 4.) (Set lcFoeFood(actor) to 4.) (lcTruce)
 > [id lc_buy_bargained] [if lcBargained] [unless lcTruce] [when at(lc_ferryman, site) and able(lc_ferryman) and lc_enemy_present() and quantity(actor, rations) >= 3] Give the Ferryman three rations to withdraw his men
-*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.' He sends the word along the west road.*
+*The Ferryman counts the food himself. 'My men leave the bank and the old road,' he says. 'This buys Swallet a breathing-space, not the end of the war.'*
 (an hour) (Decrease quantity(actor, rations) by 3.) (Increase quantity(lc_ferryman, rations) by 3.) (Set lcFoeFood(actor) to 3.) (lcTruce)
 ---
 EVENT lc_raiders_withdraw when lcTruce(party) and at(lc_raiders, bank) and able(lc_raiders)
