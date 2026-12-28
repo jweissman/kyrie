@@ -35,7 +35,8 @@ export class StandingWords {
   static readonly shapes: Shape[] = ['stale', 'role', 'untraced', 'unspoken', 'countdown', 'nowhere'];
   static readonly fixed = new Set(['thing', 'item', 'scenery', 'passage', 'place', 'feature']);
   static readonly deaths = new Set(['dead', 'slain', 'struckDead', 'fallen', 'able']);
-  private static readonly restraint = new RegExp('\\b(?:roped|bound|chained|tied|trapped|caged|pinned|asleep|sleeping|lying|'
+  // (Never the last half of a word that is joined: a brass-bound book holds nobody.)
+  private static readonly restraint = new RegExp('(?<!-)\\b(?:roped|bound|chained|tied|trapped|caged|pinned|asleep|sleeping|lying|'
     + 'hanging|kneeling|waiting|standing|sitting|stuck|sits|stands|lies|waits|hangs)\\b'
     + '|\\b(?:in|behind|under) (?:(?:the|a|an) )?(?:\\w+ )?(?:water|grille|cage|pit|cell|snare|trap|net|stocks)\\b');
   private static readonly soon = new RegExp('\\b(?:in|within) (?:a few|a couple of|[a-z]+) (?:minutes?|hours?|moments?)\\b'

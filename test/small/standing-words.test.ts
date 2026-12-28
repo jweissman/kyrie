@@ -27,6 +27,7 @@ describe('the census of words that do not know the world', () => {
     const boy = (role: string) => `Person boy "Dannel Hobb" at pit { ${role} Peaceable. Pronouns he. }
       Action untie(actor: group) "Cut him loose" { On success { Assert freedBy(boy, actor). } }`;
     expect(shapes(boy('Role "a boy roped to the wall".'))).toEqual(['role boy boy']);
+    expect(shapes(boy('Role "a boy with a brass-bound book".'))).toEqual([]);
     expect(shapes(boy('Role "a boy roped to the wall" when not freedBy(boy, party). Role "a boy" when freedBy(boy, party).')))
       .toEqual([]);
   });
