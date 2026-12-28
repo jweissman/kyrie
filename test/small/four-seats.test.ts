@@ -57,8 +57,12 @@ describe('the resting page\'s four rows', () => {
     const glance = at.frame.leaf.glance!, offer = glance.offer!;
     glance.onward = ['one', 'two', 'three'].map(n => `exit:t__room_${n}`);
     const four = () => FourSeats.of(new RestingPage(at.frame, at.menu, 1)).four.map(c => c.id);
+    // The bell led after the aim's step, a thing of the place's own (one lying for the taking is led first: OR-13070).
+    const bell = offer.primary.find(o => o.choice === 't__bell#look')!, ways = offer.primary.filter(o => o !== bell);
+    const led = (whys: typeof bell.whys) => { offer.primary = [ways[0]!, { ...bell, whys }, ...ways.slice(1)]; };
+    led(['own']);
     expect(four()).not.toContain('t__bell#look');
-    offer.primary = offer.primary.map(o => o.choice === 't__bell#look' ? { ...o, whys: ['favour'] } : o);
+    led(['favour']);
     expect(four()).toEqual(['exit:t__mill', 't__bell#look', OnwardRows.id]);
   }, 20000);
   // Led fourth in the taproom, the innkeeper with something new to say had given her row to the way out of it, and
