@@ -127,8 +127,9 @@ describe('a sale is not led', () => {
     t.campaign.refreshProjection();
     return t.look();
   };
-  it('to the hurt, or with one of the company down, as it is with one dead', async () => {
-    await none(brought(await home('far'), 0, 2));
+  // To the hurt it is, since they stay in the town for a bed, which costs coin (OR-13283).
+  it('with one of the company down, as it is with one dead or hurt', async () => {
+    expect(sale(brought(await home('far'), 0, 2))).toBeDefined();
     await none(brought(await home('far'), 1, 0));
     expect(sale(brought(await home('far'), 1, 0, true))).toBeDefined();
   });

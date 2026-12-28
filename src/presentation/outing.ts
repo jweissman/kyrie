@@ -20,7 +20,7 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 // - Hurt, below ground and out of doors, is under half their hit points, for the one who plays; a friend's is a reason
 //   to turn back at a quarter or at their last point (an heir led straight back from the healer with Hob at one of
 //   twelve went down with him into the hall of the bones, and neither came up: OR-11106). At home it is under three
-//   quarters, and a friend's under half: nobody sets out again half mended. No less than that is one: what is known of
+//   quarters, whoever's: nobody sets out again half mended. No less than that is one: what is known of
 //   a fight ahead is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
 // It comes before a way on into what is not yet seen, before any way of a site's, and before a journey: never before
@@ -32,7 +32,7 @@ export class Outing {
   // until the life was over (OR-11696).
   static needing(actor: string | undefined, screen: Party): Member[] {
     const me = this.me(actor, screen), home = this.home(screen);
-    return screen.party.filter(m => (m === me && home ? 4 * m.hp < 3 * m.maxHp : 2 * m.hp < m.maxHp)
+    return screen.party.filter(m => (home ? 4 * m.hp < 3 * m.maxHp : 2 * m.hp < m.maxHp)
       && !Conditions.dead(m.conditions)).toSorted((a, b) => Number(b === me) - Number(a === me));
   }
   // Whose hurt turns the company back.
