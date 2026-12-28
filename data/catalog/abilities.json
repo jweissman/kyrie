@@ -5221,7 +5221,7 @@
       "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for whatever bites with pincers." }
     },
     "bearing_leap": {
-      "name": "Bearing Leap",
+      "name": "Leap at the Throat",
       "kind": "natural",
       "description": "Leap at one enemy's throat and bear them down.",
       "effects": [

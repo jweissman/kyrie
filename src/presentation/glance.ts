@@ -106,11 +106,12 @@ export class Glance {
   // ("Go on to Gaudumport"), and the game taken up again opens as a return.
   // Engaged (at: the frame it was made for), no journey is gone on with until the threat is answered (OR-163), or the
   // occasion left (OR-177). Nor beside the way there itself, led with already: "Go on to the old corn-store" had stood
-  // over the gold "To the old corn-store" next door (OR-12917).
+  // over the gold "To the old corn-store" next door (OR-12917); nor beside a way led to it from further off.
   static held(glance: View, host: Host, at?: Pick<Screen, 'warned' | 'engaged' | 'exits'>): View {
     const next = at?.exits.filter(e => e.destination.id === host.bound?.id).map(e => e.id) ?? [];
-    const { bound } = at && (Engaged.holds(at) || glance.acts.some(a => next.includes(a.exit ?? '')))
-      ? { bound: undefined } : HeldActs.of(host);
+    const { bound: held } = HeldActs.of(host), led = !!held && glance.acts.some(a => a.choice !== held.choice
+      && (next.includes(a.exit ?? '') || a.to === host.bound!.id || a.command === held.command));
+    const bound = at && (Engaged.holds(at) || led) ? undefined : held;
     const acts = bound ? this.first(glance.acts, bound) : glance.acts;
     const offer = bound && glance.offer ? Offers.headed(glance.offer, bound) : undefined;
     return { ...glance, ...host.resumed ? { arrival: 'resume' as const } : {}, acts,

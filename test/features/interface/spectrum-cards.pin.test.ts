@@ -38,7 +38,7 @@ describe('Interface › The cards in the Spectrum', () => {
     expect(ZxCards.face('winter')).toEqual({ kind: 'black', at: 0, sheet: 'winter' });
     expect(ZxCards.tricks(table)).toBe('YOU ■□   HER □□');
     expect(ZxCards.leaders(table)).toBe('Her leader: the Magician. Yours: the Masked Heart.');
-    expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You have no leader.');
+    expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You have no leader to lay.');
     // The dealer's words are shown, not how the cards lie, which the table draws; until something is said, the place's
     // last line (OR-11572).
     const said = (...ls: ZxLine[]) => ZxCards.said(ls).map(l => l.text), fire = { text: 'A fire burns.' };

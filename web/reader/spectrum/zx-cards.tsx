@@ -79,7 +79,7 @@ export class ZxCards {
   }
   static leaders(t: CardTable): string {
     const her = faces.major.find(m => m.id === t.theirs)?.name, yours = ZxCards.name(t.yours);
-    return [her ? `Her leader: ${her}.` : '', yours ? `Yours: ${yours}.` : 'You have no leader.'].filter(Boolean).join(' ');
+    return [her ? `Her leader: ${her}.` : '', yours ? `Yours: ${yours}.` : 'You have no leader to lay.'].filter(Boolean).join(' ');
   }
   static name(id?: string): string | undefined {
     if (!id) { return undefined; }

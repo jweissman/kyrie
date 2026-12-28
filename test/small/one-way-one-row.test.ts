@@ -22,4 +22,13 @@ describe('a journey held', () => {
     await t.perform('go(t__lane,t__street)');
     expect(led().filter(l => l.includes('the corn-store'))).toEqual(['To the corn-store']);
   });
+  // "Go on to the fishing-hut" beside "To the fishing-hut", by the landing and the ride (two readers, 28 December).
+  it('is not gone on with beside a way led to its end from further off', async () => {
+    const t = (await Tiny.start(street, { horizon: [] })).follow('rats');
+    const bound = { id: 't__store', name: 'the corn-store', minutes: 2 }, [way] = t.glance.acts;
+    const led = (to: string) => Glance.held({ ...t.glance, acts: [{ ...way!, label: 'To the corn-store', to }] }, { bound },
+      t.screen).acts.map(a => a.label);
+    expect(led('t__store')).toEqual(['To the corn-store']);
+    expect(led('t__street')).toContain('Go on to the corn-store');
+  });
 });

@@ -35,6 +35,13 @@ describe('whoever joins the company, told once (OR-8574)', () => {
     expect(lines(t)[0]).toBe('Cyril takes up a place beside you again.');
     expect(lines(t).filter(l => /joins you/.test(l))).toEqual([]);
   });
+  // "Talk to Averne Crane" had stood open after she joined on "Take your leave" alone (two readers, 28 December).
+  it('closes the talk it was asked in, there being no leave to take of one who comes along', async () => {
+    let t = await act(await Tiny.start(inn, { horizon: [] }), 'talk_to(party,t__cyril');
+    expect(t.session.focus.kind).toBe('talk');
+    t = await act(t, 'recruit');
+    expect([t.session.focus.kind, lines(t).at(-1)]).toEqual(['place', 'Cyril joins you.']);
+  });
   it('leaves one an author\'s topic brings along to its words', async () => {
     let t = await Tiny.start(inn, { horizon: [] });
     if (!t.campaign.offered().some(o => o.id.startsWith('t__come'))) { t = await act(t, 'talk_to(party,t__ama'); }
