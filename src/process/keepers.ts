@@ -43,6 +43,12 @@ export class Keepers {
     // In the order the world keeps its bands.
     return here.length < 2 ? here : Object.keys(inhabitants).filter(g => here.includes(g));
   }
+  // The same of those that have sent the company back: from a room it was warned out of, or a fight it ran from.
+  static turning(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
+    const { world: w, playerActor: who } = campaign;
+    return who && w.relates('sentBack')
+      ? this.bands(campaign, place).filter(g => w.test(ModuleWriter.call('sentBack', who, g))) : [];
+  }
   private static peaceable(w: At['world'], who: Call['args']): boolean {
     return w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', ...who));
   }
