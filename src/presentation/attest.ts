@@ -158,13 +158,14 @@ export class Attest {
       .map(a => this.make(a.choice, ['undertaking'], 'now', { grounds: index.get(a.choice)?.grounds }));
     return [...own.map(w => acts.some(a => a.choice === c.id && a.continues) ? w : this.less(w, 'undertaking')!), ...inside, ...next];
   }
-  // The acts inside every opener of a glance, each once, in the order the openers give them: the four's, the lenses',
-  // then the rest of the offer's. Gathered for each row drawn, they had been gone through again for every one.
+  // The acts inside every opener of a glance, each once, in the order the openers give them: the led, the lenses', then
+  // the offer's, the four's among them (a row that filled the four had none of what its act bears: OR-13095). Gathered
+  // for each row drawn, they had been gone through again for every one.
   private static insides(g: Projected): readonly string[] {
     const kept = this.inside.get(g);
     if (kept) { return kept; }
     const openers = [...g.acts ?? [], ...Object.values(g.lenses ?? {}).flatMap(l => l.promoted),
-      ...g.offer?.rest ?? []];
+      ...g.offer?.primary ?? [], ...g.offer?.rest ?? []];
     const all = [...new Set(openers.flatMap(a => (a.inside ?? []).flatMap(x => x.command ? [x.command] : [])))];
     this.inside.set(g, all);
     return all;

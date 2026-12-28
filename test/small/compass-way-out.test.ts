@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Compass } from '../../src/presentation/compass';
 import type { Offer, Offered } from '../../src/presentation/offer';
-import type { Route } from '../../src/presentation/glance-types';
+import type { Promoted, Route } from '../../src/presentation/glance-types';
+import { HeldActs } from '../../src/presentation/held-acts';
 
 // The way out of an enclosed place is a row of the engine's own offer (OR-188; CN-02, CN-03), drawn as every row is:
 // the page had drawn it as a row of its own making beside the menu, an arrow where the indicator stands. Its words and
@@ -31,6 +32,13 @@ describe('the way out, in the engine offer', () => {
     const got = Compass.offered(offer(4), out, true, 'a3')!;
     expect([got.primary.map(o => o.choice), got.rest.map(o => o.choice)])
       .toEqual([['a0', 'a1', 'a3', 'travel:yard'], ['a2']]);
+  });
+  // Nor from any other row the page says the aim is led by, at a risk (OR-13095).
+  it('nor from a step of the aim\'s led at a risk', () => {
+    const acts = offer(4).primary as unknown as Promoted[];
+    expect(HeldActs.risk({ acts, continuance: { kind: 'led', witness: 'a3', said: 'Your aim\'s way on is that, at a risk.' } })
+      ?.choice).toBe('a3');
+    expect(HeldActs.risk({ acts, continuance: { kind: 'step', witness: 'a3' } })).toBeUndefined();
   });
   it('in a house of a town, takes no place from four that are full (CL-25)', () => {
     const full = offer(4, [act('r0')]);
