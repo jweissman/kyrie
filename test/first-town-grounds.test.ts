@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { FirstQuestions } from './support/first-questions';
+import { GeneratedWorld } from './support/generated';
+import { Played } from './support/played';
 import { QuantityOrigins } from '../scripts/quantity/origins';
 
 // A question asked on grounds (OR-1680; the pin is test/features/choice/grounded-questions), in a whole fresh life: the
@@ -16,12 +18,17 @@ describe('a fresh life\'s first town', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'fresh1', '--origin', 'order',
       '--as', 'human/warrior/Wenna']));
     const grounds = FirstQuestions.census(journey.session).flatMap(a => a.grounds);
-    expect(grounds.map(([label]) => label).join(' | ')).not.toMatch(/about the old woods|king-barrow|walled stair/);
-    expect(grounds.filter(([label]) => /old folk say/.test(label))).toEqual([
-      ['Ask what the old folk say of the old halls under the beeches', "you had it from the brothers' letter"]]);
+    expect(grounds.map(([label]) => label).join(' | '))
+      .not.toMatch(/about the old woods|king-barrow|walled stair|old folk say/);
     const anyone = new RegExp(['how things are', 'news of', 'for news$', 'where (he|she|they) (is|are) going',
       'the country (off the road|round about)', 'about the wood$', 'whether .* would come'].join('|'));
     expect(grounds.filter(([label, by]) => !by && !anyone.test(label) && !/brothers' letter/.test(label))).toEqual([]);
+    // What else the healer knows is asked once they are asked who would come along (DR-510), and says its grounds.
+    GeneratedWorld.put(journey.session, 's1_taproom');
+    await Played.leg(journey.session, 'region__s1_innkeeper_matter');
+    const then = FirstQuestions.census(journey.session).flatMap(a => a.grounds);
+    expect(then.filter(([label]) => /old folk say/.test(label))).toEqual([
+      ['Ask what the old folk say of the old halls under the beeches', "you had it from the brothers' letter"]]);
   }, 30000);
   // Over the reference seed (s0, the owner's) and every life creation offers there (OR-1082, the owner: "you shouldn't
   // just start being able to ask incredibly specific questions about the world without grounding it somehow"): every
