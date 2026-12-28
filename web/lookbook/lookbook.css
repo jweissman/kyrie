@@ -83,6 +83,17 @@ html[data-specimen] .lookbook-instrument .lookbook-stage .calling-wheel { positi
   height: auto; }
 html[data-specimen] .lookbook-instrument .lookbook-stage .sky-window { position: relative; top: auto; }
 .lookbook-instrument .lookbook-head { position: absolute; left: 24px; top: 12px; }
+/* A page's embers in a motion of the lookbook's (the embers' trial): the title's are let up from its foot, where the
+   game keeps them, since a sky is the whole dark. The game has no such dress. */
+html[data-embers] .title-page[data-mode="title"] .motes { mask-image: none; }
+/* The Spectrum's embers have the whole stage too, on its own black. */
+.lookbook-instrument .lookbook-stage.zx-app { background: #000; }
+.lookbook-instrument .lookbook-stage.zx-app .zx { position: absolute; inset: 0; }
+/* The embers' stage is the whole dark, and pressed (EmbersInstrument): a button with nothing of a button's look. */
+.lookbook-instrument .lookbook-embers { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none;
+  cursor: var(--cursor-act); }
+.lookbook-instrument .lookbook-embers:disabled { cursor: var(--cursor-rest); }
+.lookbook-instrument .lookbook-embers:focus-visible { outline: 1px solid var(--edge-strong); outline-offset: -1px; }
 .lookbook-readout { flex: none; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; padding: 8px 14px;
   border-top: 1px solid var(--edge); font: 400 12.5px/1.5 ui-monospace, monospace; color: var(--dim); }
 .lookbook-readout b { font-weight: 400; color: var(--ivory); }

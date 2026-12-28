@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Specimens } from './specimens';
 
 interface Box { x: number; y: number; w: number; h: number }
+interface Edges { left: number; top: number; right: number; bottom: number }
 interface Asked { key: string; title: string; href: string }
 // A page measured: the element that is the page and whether the one frame made it, where its rows stand together
 // (their column, however many to a line), and each slot of the frame it marks.
@@ -103,17 +104,22 @@ export class TemplateSheet {
       look();
     });
   }
+  // The one box about several, to the pixel: none about none.
+  static about(boxes: Edges[]): Box | undefined {
+    if (!boxes.length) { return undefined; }
+    const all = boxes.reduce((a, r) => ({ left: Math.min(a.left, r.left), top: Math.min(a.top, r.top),
+      right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom) }));
+    return { x: Math.round(all.left), y: Math.round(all.top), w: Math.round(all.right - all.left),
+      h: Math.round(all.bottom - all.top) };
+  }
   static read(doc: Document): Omit<Measured, keyof Asked> {
     const page = doc.getElementById('page'), view = doc.defaultView ?? window;
     // Where an element stands: its own box, or what it holds where it lays nothing out (display: contents).
     const box = (el: Element | null): Box | undefined => {
       if (!el) { return undefined; }
       const own = view.getComputedStyle(el).display === 'contents' ? [...el.children].map(c => c.getBoundingClientRect())
-        : [el.getBoundingClientRect()], seen = own.filter(r => r.width && r.height);
-      if (!seen.length) { return undefined; }
-      const x = Math.min(...seen.map(r => r.left)), y = Math.min(...seen.map(r => r.top));
-      return { x: Math.round(x), y: Math.round(y), w: Math.round(Math.max(...seen.map(r => r.right)) - x),
-        h: Math.round(Math.max(...seen.map(r => r.bottom)) - y) };
+        : [el.getBoundingClientRect()];
+      return TemplateSheet.about(own.filter(r => r.width && r.height));
     };
     const slots = Object.fromEntries(TemplateSheet.slots.flatMap(s => {
       const at = box(doc.querySelector(`[data-slot="${s}"]`));
@@ -121,9 +127,7 @@ export class TemplateSheet {
     }));
     // The rows' column: from the leftmost row's edge to the rightmost's, the first row's top to the last's foot.
     const rows = [...doc.querySelectorAll('[data-slot="menu"] .choice-row')], each = rows.flatMap(r => box(r) ?? []);
-    const x = Math.min(...each.map(r => r.x)), y = Math.min(...each.map(r => r.y));
-    const row = each.length ? { x, y, w: Math.max(...each.map(r => r.x + r.w)) - x,
-      h: Math.max(...each.map(r => r.y + r.h)) - y } : undefined;
+    const row = TemplateSheet.about(each.map(r => ({ left: r.x, top: r.y, right: r.x + r.w, bottom: r.y + r.h })));
     return { made: page ? `${page.tagName.toLowerCase()}.${page.classList[0] ?? ''}` : 'no page',
       framed: !!page?.classList.contains('page-frame'), rows: rows.length, slots, ...row ? { row } : {} };
   }

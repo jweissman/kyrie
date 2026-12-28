@@ -3,6 +3,9 @@ import '../page-boot';
 import { useLayoutEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { LookbookRowSet } from './lookbook-app';
+import { EmberLoop } from '../reader/ember-loop';
+import { EmberTrial, type TrialId } from './ember-trial';
+import { EmbersInstrument } from './embers-instrument';
 import { Hands } from './hands';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
@@ -27,6 +30,7 @@ class SpecimenMain {
     window.addEventListener('hashchange', () => location.reload());
     Hands.dress(document.documentElement, at.hand);
     if (at.exchanged) { document.documentElement.dataset.sides = 'exchanged'; }
+    if (at.motion) { SpecimenMain.move(at.motion); }
     const draw = s?.draw[at.dress];
     if (!s || !draw) { el.textContent = s?.apart?.[at.dress] ?? 'No such specimen.'; return; }
     const node = draw(rows as unknown as LookbookRowSet, { ...at.variant ? { variant: at.variant } : {},
@@ -35,6 +39,12 @@ class SpecimenMain {
     </SpecimenMain.Page>);
   }
   private static quiet(): void { /* drawn once */ }
+  // A page's embers given a motion of the lookbook's, after the fire has been seen for a beat (the embers' trial).
+  private static move(motion: TrialId) {
+    document.documentElement.dataset.embers = motion;
+    const figure = (rows as unknown as LookbookRowSet).making.catalog.signs[0]?.stars ?? [];
+    window.setTimeout(() => EmberTrial.set(EmberLoop.field, new EmberTrial(motion, figure)), EmbersInstrument.beat);
+  }
   static Page({ specimen, variant, outline, children }: { specimen: Specimen; variant?: string; outline: boolean;
     children: ReactNode }) {
     useLayoutEffect(() => {

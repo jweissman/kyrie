@@ -31,6 +31,9 @@ export interface Ember {
   plume?: boolean;
 }
 export type Rgb = readonly [number, number, number];
+// Another motion than the fire's: what the sparks do in a step, given the field (its air, its wind, its sparks). The
+// game sets none, and with none the field is the fire's, as it was; the lookbook tries others (DR-511).
+export interface EmberMotion { step(field: EmberField, d: number): void }
 export class EmberField {
   // The hot and the cooled, both pale (no channel more than 40 from another: within grey, ColourCensus.greyless).
   static readonly hot: Rgb = [255, 233, 216];
@@ -68,6 +71,7 @@ export class EmberField {
   // Seconds since the field was lit: the field's one clock, carried on wherever it is drawn.
   t = 0;
   w = 0; h = 0;
+  motion?: EmberMotion;
   constructor(seed = 7919) { this.seed = seed >>> 0 || 1; this.plume = this.between(EmberField.plumes); }
   // How many sparks a page of this size holds.
   static count(w: number, h: number): number {
@@ -94,6 +98,7 @@ export class EmberField {
   step(dt: number) {
     const d = Math.min(Math.max(dt, 0), 1 / 20);
     this.t += d;
+    if (this.motion) { this.motion.step(this, d); return; }
     if (this.t >= this.plume && this.w) { this.settle(); }
     for (let i = 0; i < this.embers.length; i++) {
       const e = this.embers[i]!;
@@ -113,7 +118,7 @@ export class EmberField {
     e.x += e.vx * d; e.y += e.vy * d;
   }
   // The air's own stirring at a spark: a few slow waves across the dark, each spark at its own phase in them.
-  private turbulence(e: Ember): [number, number] {
+  turbulence(e: Ember): [number, number] {
     const t = this.t, k = EmberField.stir * (0.4 + 0.6 * e.z);
     return [k * Math.sin(e.y * 0.013 + t * 0.9 + e.phase) * Math.cos(e.x * 0.006 - t * 0.35),
       k * 0.2 * Math.sin(e.x * 0.011 - t * 0.6 + e.phase * 1.7)];
