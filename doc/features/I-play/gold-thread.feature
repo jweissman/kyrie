@@ -1213,13 +1213,15 @@ Feature: Aims and the gold thread
     When: M22-beta, Game
 
   @OR-13145 @P3 @defect
-  Scenario: A promise that waits on somebody not met yet says that it does
+  Scenario: An aim that only somebody not met yet can move on says that it does, and other work waits on the ways here
     Wanted: Promised that the seven names would be cast on the bell, a cleric was told "what it waits on is still to be
       found", and led to other work, on five pages of the same small town, the bell-founder who would cut them on a
-      green she had not been to; so of the bell's hum | the night's held lane, s0's cleric, 28 December; as before
-      goldstops-1229 too
-    Status: open (28 Dec): acceptance: an aim that only somebody unmet can move on says that it waits on someone the
-      company has yet to meet, and leads to the places of that town not yet been to before other work
+      road out of it she had not taken | the night's held lane, s0's cleric, 28 December; as before goldstops-1229 too
+    Spec: test/small/stranger-waited-for.test.ts
+    In: an aim that waits on somebody not met yet
+    Test: says so, and is not left for other work while a way here was never taken
+    Status: closed (28 Dec, goldstops2-1229): "Your aim waits for somebody you have not met yet." where every act that
+      would move it on is somebody's, and the company knows none of them (AimAside.stranger); never who
     When: M22-beta, Game
 
   @OR-13146 @P1 @defect

@@ -456,7 +456,16 @@ export class AimAside {
     const away = def && AimWaits.away(campaign, def, here);
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }
     return (def && (AimWaits.ahead(campaign, def) ?? this.idle(campaign, here, def) ?? this.apart(campaign, here, def)))
-      ?? this.unfound;
+      ?? (def && this.unmet(campaign, def) ? this.stranger : this.unfound);
+  }
+  // Only somebody the company does not know could do what it waits on: said so, and never who. Promised that seven
+  // names would be cast on a bell, a cleric read on five pages of a small town that what it waited on was still to be
+  // found, and was led to other work, the founder's road out of its green never taken (OR-13145).
+  static readonly stranger = 'Your aim waits for somebody you have not met yet.';
+  private static unmet(campaign: CampaignView, def: Objective): boolean {
+    const process = Processes.of(campaign, def), by = process.advancesBy;
+    const acts = campaign.module.actions.filter(a => by.has(a.id) && process.advancedBy(a));
+    return acts.length > 0 && acts.every(a => !!a.speaker && !CompanyRecall.where(campaign, a.speaker));
   }
   private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, { about } = Processes.of(campaign, def);
