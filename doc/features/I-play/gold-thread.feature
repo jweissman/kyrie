@@ -1200,16 +1200,16 @@ Feature: Aims and the gold thread
     When: M22-beta, Game
 
   @OR-13144 @P1 @defect
-  Scenario: Where the aim's way on is kept back for the fight in there, the page says so, and what is wanted first
+  Scenario: A row into a room is kept from the lead by the reading of the fight there that the lead goes by
     Wanted: In the counting-room of Winebridge, the strongroom she was after behind the next door, a warrior was told
       six times that the place was still to be explored, and led out and in again until nothing was led | the night's
       held lane, kite's warrior, 28 December
     Spec: test/small/shunned-way.test.ts
     In: the aim's way on, its row kept back for the fight in there
-    Test: is said to be that, and what is wanted first, where the first few fights say otherwise
-    Status: closed (28 Dec, goldstops2-1229): the row was kept back by all of the fights reckoned, and the page's
-      words read by the first few, which said she should win; both read the row now (AimLed.shunned). She is told of
-      the fight, and led to Caradoc, who would go with her
+    Test: is led at a risk, on the page, where the lead reads a fight they should win and the row asks of it
+    Status: closed (28 Dec, goldstops2-1229): the row was kept back by the odds of all the fights reckoned, and the
+      lead read by as few as settle it, which said she should win; both go by the lead's now (GlanceReading.dreaded).
+      The row stands on the page with what it risks, and the page says that it is the aim's way
     When: M22-beta, Game
 
   @OR-13145 @P3 @defect
@@ -1220,4 +1220,29 @@ Feature: Aims and the gold thread
       goldstops-1229 too
     Status: open (28 Dec): acceptance: an aim that only somebody unmet can move on says that it waits on someone the
       company has yet to meet, and leads to the places of that town not yet been to before other work
+    When: M22-beta, Game
+
+  @OR-13146 @P1 @defect
+  Scenario: Toward a room known to lie further in, by no way the company knows, the gold goes into what is not yet seen
+    Wanted: On the Bridge of Weights in the Numbered House, for the hall past it, the gold turned back to the near end;
+      there, and in the middle again, the page said that the House was still to be explored, and nothing was gold | the
+      night's held lane, kite's thief, 28 December
+    Spec: test/small/room-further-in.test.ts
+    In: the way on to a room known to lie further in, by no way the company knows
+    Test: goes into what is not yet seen, and never back to the place the aim is told by, once been to
+    Status: closed (28 Dec, goldstops2-1229): the first room not yet seen is the step there, as it is where nothing is
+      known to lie within (AimLed.deeper); and a place the aim is told by is no step once it has been come to
+      (AimGold.sought)
+    When: M22-beta, Game
+
+  @OR-13148 @P1 @defect
+  Scenario: The level the company is on is seen before a quiet room of the next
+    Wanted: In the old workings under s4's beeches a commoner of four hit points was led off the first level, a room of
+      it left past goblins his three should beat, to the quiet foot of a winze, and what goes about the level under it
+      killed him | main's full lane, test/adventures-entered, s4, 28 December; from OR-13052
+    Spec: test/small/quiet-room-first.test.ts
+    In: the rooms of a site still to be seen
+    Test: are led to by those of the company's own level, before a quiet one of the next
+    Status: closed (28 Dec, goldstops2-1229): the order of a site's rooms goes level by level (SiteRest.read); he lives
+      his hundred and twenty moves, and is in Wrayford by the hundredth
     When: M22-beta, Game
