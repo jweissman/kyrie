@@ -53,9 +53,9 @@ export class AimSuccession {
   }
   // The aim its author says is the next step of it (Objective … after), where that is held: the word grown up with
   // heard, the wand asked for, beside the telling of it, which arose with the same answer (Bounds). Held already or
-  // not: his takings fetched for a herbalist out of a toll-house, a warrior had his rats there still to smoke out, and was
-  // led by nothing for forty pages, the page's one row to a place two days off (OR-13140). One held already gives way
-  // to an aim the player set aside, which is gone back to.
+  // not: his takings fetched for a herbalist out of a toll-house, a warrior had his rats there still to smoke out, and
+  // was led by nothing for forty pages, the page's one row to a place two days off (OR-13140). One held already gives
+  // way to an aim the player set aside, which is gone back to.
   private static nextStep(this: void, _: Campaign, gone: AimGone): Objective | undefined {
     const { aim, arisen, held, aside } = gone;
     return (aside ? arisen : held).find(o => o.after === aim);
