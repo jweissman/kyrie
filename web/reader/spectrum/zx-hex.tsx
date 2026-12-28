@@ -36,6 +36,7 @@ export class ZxHex {
         <path className="edge" d={path(ZxHex.edge())} />
         <path className="ways" d={path(ZxHex.ways(hex.drawn, placed))} />
         {placed.map(p => <ZxHex.Sign key={p.place.id} p={p} lit={p === lit} look={look} />)}
+        <ZxHex.Pennant at={ZxHex.flown(placed)} />
       </svg>
       <p className="zx-hex-said">{lit ? words(lit.place.name)
         : ZxHex.said(hex.drawn).map(line => <span key={line}>{words(line)}</span>)}</p>
@@ -53,11 +54,20 @@ export class ZxHex {
       data-lit={lit || undefined} onMouseEnter={own} onPointerDown={own}>
       <rect className="ground" x={left - 1} y={top - 1} width={9} height={9} />
       <path d={ZxHex.path(ZxHex.dots(ZxHex.sign(place), [left, top]))} />
-      {place.aim && !place.here && <>
-        <rect className="ground" x={x + 3} y={top - 9} width={7} height={9} />
-        <path className="pennant" d={ZxHex.path(ZxHex.dots(ZxHex.pennant, [x + 4, top - 8]))} /></>}
       <rect className="reach" x={x - 6} y={y - 6} width={13} height={13} />
     </g>;
+  }
+  // The pennant over where the aim goes, drawn after every sign, or one beside it hides its staff (OR-12890).
+  private static Pennant({ at }: { at?: Dot }) {
+    return at ? <g pointerEvents="none"><rect className="ground" x={at[0]} y={at[1]} width={7} height={9} />
+      <path className="pennant" d={ZxHex.path(ZxHex.dots(ZxHex.pennant, [at[0] + 1, at[1] + 1]))} /></g> : null;
+  }
+  // Its corner: above the sign and to its right, or to its left where another sign is in the way there and none here.
+  static flown(placed: readonly Placed[]): Dot | undefined {
+    const aim = placed.find(p => p.place.aim && !p.place.here), [x, y] = aim?.at ?? [0, 0];
+    const sides: Dot[] = [[x + 3, y - 12], [x - 9, y - 12]];
+    return aim && (sides.find(([a, b]) => placed.every(p => p === aim || Math.abs(a + 3 - p.at[0]) > 7
+      || Math.abs(b + 4 - p.at[1]) > 8)) ?? sides[0]);
   }
   // Each place at its own point, and one that would lie over another moved off it to the nearest clear pixel.
   static placed(places: readonly HexPlace[]): Placed[] {

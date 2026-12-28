@@ -35,6 +35,11 @@ describe('Interface › Your notes, your encyclopedia', () => {
     // The line under a title begins with a word, never with the stop its title ended at.
     const dark = Notebook.of(screen({ aims: [{ id: 'light', text: 'Pitch dark. Make a light.', followed: true }] } as never));
     expect(Notebook.all(dark)[0]).toMatchObject({ title: 'Pitch dark', say: 'Make a light.' });
+    // A place is titled as a row is, with a capital: "the edge of the old woods" had stood among rows (OR-12891).
+    const edge = Notebook.of(screen({ surfaces: ['the_map'], map: [{ id: 'edge', name: 'the edge of the woods' }],
+      knowledge: [{ text: 'A path goes in.', about: [{ id: 'edge', name: 'the edge of the woods', kind: 'place' }] }] } as never));
+    expect(Notebook.all(edge).find(n => n.id === 'edge')).toMatchObject({ title: 'The edge of the woods',
+      rows: [{ label: 'The edge of the woods, on the map' }, Notebook.back] });
     // Nothing learned, nothing set down.
     expect(Notebook.of(screen({ objectives: [], aims: [], knowledge: [] })).groups).toEqual([]);
   });

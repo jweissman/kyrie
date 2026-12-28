@@ -100,6 +100,18 @@ describe('the hex at a glance', () => {
     expect(zx).not.toContain('<button');
     expect(drawn(true, { surfaces: ['the_map'] })).toMatch(/<button[^>]*view:map|<button[^>]*aside-map/);
   });
+  // At the fallen stones the hall's own sign had stood over the staff of the pennant beyond it, and the aim showed as a
+  // blot (the sheets of cold13-1227; OR-12890).
+  it('flies the pennant over every sign, on the side of the aim that has room for it', () => {
+    const at = (id: string, x: number, y: number, more = {}): HexPlace => ({ id, name: id, kind: 'open', x, y, ...more });
+    const aim = at('aim', 0.6, 0.5, { aim: true }), here = at('here', 0.3, 0.5, { here: true });
+    const flown = (...more: HexPlace[]) => ZxHex.flown(ZxHex.placed([here, aim, ...more]));
+    const [x, y] = ZxHex.placed([here, aim])[1]!.at, right = at('mill', 0.72, 0.4), left = at('hut', 0.5, 0.4);
+    expect([flown(), flown(left), flown(right), flown(left, right)]).toEqual([[x + 3, y - 12], [x + 3, y - 12],
+      [x - 9, y - 12], [x + 3, y - 12]]);
+    expect(ZxHex.flown(ZxHex.placed([{ ...aim, here: true }]))).toBeUndefined();
+    expect(drawn(true)).toMatch(/class="pennant"[^>]*><\/path><\/g><\/svg>/);
+  });
   it('lays no sign over another, each as near its own point as there is room', () => {
     const at = (id: string, x: number, y: number): HexPlace => ({ id, name: id, kind: 'open', x, y });
     const near = [at('stage', 0.17, 0.49), at('hut', 0.16, 0.49), at('shed', 0.173, 0.5),

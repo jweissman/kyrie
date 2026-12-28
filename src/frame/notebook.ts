@@ -79,7 +79,7 @@ export class Notebook {
       : a.follow ? [{ id: `notes:follow:${a.id}`, label: `Follow ${named}`, act: { kind: 'follow', command: a.follow } }]
         : [];
     const map: NoteRow[] = place && Surfaces.has(screen, 'the_map')
-      ? [{ id: `notes:chart:${place.id}`, label: `${place.name}, on the map`, act: { kind: 'chart', place: place.id } }]
+      ? [{ id: `notes:chart:${place.id}`, label: `${Words.upper(place.name)}, on the map`, act: { kind: 'chart', place: place.id } }]
       : [];
     return { id: a.id, kind: 'matter', title, kicker: a.followed ? 'Followed' : a.story?.title ?? 'An aim',
       ...rest ? { say: rest } : {}, facts: [{ text: a.text }, ...(a.about ?? []).map(t => ({ text: t }))],
@@ -88,7 +88,7 @@ export class Notebook {
   }
   // Someone or somewhere the company's knowledge names: a page of their own, what is known of them on it.
   private static named(into: Map<string, Note>, n: Named): Note {
-    const note: Note = { id: n.id, kind: n.kind, title: n.name.split(', ')[0]!, kicker: n.kind === 'person'
+    const note: Note = { id: n.id, kind: n.kind, title: Words.upper(n.name.split(', ')[0]!), kicker: n.kind === 'person'
       ? 'Someone you know of' : 'Somewhere you know of', ...n.name.includes(', ')
       ? { say: Words.upper(n.name.split(', ').slice(1).join(', ')) } : {}, facts: [], rows: [this.back] };
     into.set(n.id, note);

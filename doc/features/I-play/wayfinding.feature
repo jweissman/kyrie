@@ -460,3 +460,14 @@ Feature: Wayfinding and bearings
     Status: closed (27 Dec, cold13-1227): a room of a town that opens on none of its other rooms, and is come to from
       outside it, is drawn by its own name and kind ("the stair under the fallen stones"), the town beside it
     When: M22-beta, Game
+
+  @OR-12890 @P3 @defect
+  Scenario: The pennant over the aim flies whole in the Spectrum's hex, whatever stands beside it
+    Wanted: At the fallen stones, and on the stair, the pennant over the way below was a blot: each sign clears its own
+      ground, and one drawn after the pennant's had taken its staff | the sheets of cold13-1227, 27 December
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: flies the pennant over every sign, on the side of the aim that has room for it
+    Status: closed (27 Dec, cold13-1227): the pennant is drawn after every sign, to the right of the aim's own, or to its
+      left where another stands in the way there
+    When: M22-beta, Game

@@ -179,7 +179,7 @@
 .zx-hex :is(.edge, .ways) { fill: #9A9A9A; }
 .zx-hex .ground { fill: #000000; }
 .zx-hex .reach { fill: none; pointer-events: all; }
-.zx-hex .sign:not([data-been], [data-here]) > path:not(.pennant) { fill: #9A9A9A; }
+.zx-hex .sign:not([data-been], [data-here]) > path { fill: #9A9A9A; }
 .zx-hex .sign[data-here] > .ground { fill: #D7D7D7; }
 .zx-hex .sign[data-here] > path { fill: #000000; }
 .zx-hex .sign[data-lit] > .ground { fill: #FFFFFF; }
