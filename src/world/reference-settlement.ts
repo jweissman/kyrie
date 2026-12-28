@@ -265,7 +265,7 @@ export class ReferenceSettlement {
     const t = s.id;
     // A cleric: one the company may come to ask along (TownStanding).
     return ModuleSource.person(this.made, { id: `${t}_priest`, name: s.priest, at: `${t}_shrine`,
-      parts: [['Role', `priest of the church of ${RegionFaith.cults(region)[region.settlements.indexOf(s)]!.name}`],
+      parts: [['Role', SettlementWriter.called(region, s)],
         SettlementWriter.of(s, 'priest', region), ['Profession', 'priest'], ['Calling', 'cleric'], ['Peaceable'], ...SettlementWriter.pronoun(s, 'priest', f),
         ['Offers', 'lodging', 'a pallet by the church\'s stove, and a bowl of what is in the pot', 1],
         ['Offers', 'healing', 'a dressing, and a prayer said over it', 2], ['Offers', 'restoring', 'a restoration', 100]] });

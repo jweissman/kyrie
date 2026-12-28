@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Origins } from '../../src/world/origins';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { SettlementWriter } from '../../src/world/settlement-writer';
 import { ModuleSource } from 'kyr-lang';
 import { WorldAssembler } from '../../src/world/world-assembler';
@@ -15,7 +16,8 @@ describe('the brothers\' letter', () => {
     for (const seed of ['a1', 'b2', 'kite', 'thorn', 'wren', 's0', 'c3', 'jade']) {
       const region = WorldAssembler.region(seed, [0, 0]), files: Record<string, string> = {};
       if (!Origins.write(order, { region, placements: [], protagonist: 'Nest', root: 'x', files })) { continue; }
-      const s = region.settlements.find(t => t.size === 'town') ?? region.settlements[0]!;
+      // The church of the village a life begins in, where the country has one (28 December, DR-510), else the town's shrine.
+      const s = ReferenceSettlement.of(region) ?? region.settlements.find(t => t.size === 'town') ?? region.settlements[0]!;
       const i = region.settlements.indexOf(s), role = /Person \w+_priest "[^"]*" at \w+ \{ Role "([^"]+)"/
         .exec(ModuleSource.text(SettlementWriter.lines(s, i, region)).join('\n'))![1]!;
       expect(SettlementWriter.called(region, s)).toBe(role);
