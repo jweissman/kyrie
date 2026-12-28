@@ -63,6 +63,7 @@ AFFERY. I have never lost a Tasting.
 AFFERY. I rap it. The rind says everything. A fool lifts it and sniffs and tells you it is nutty.
 *She does not look at the boy.*
 AFFERY. Ask me something about cheese.
+(learn nose_asked)
 > [id a_nose_tam] [once] [if you know tam_nose] [unless you know nose_gone] Tell Affery that Tam does the smelling
 *The room stops. Tam stands very still with the cloth in his hand.*
 AFFERY. He has told you.
@@ -86,6 +87,7 @@ AFFERY. At the first frost I chose a wheel, not the best and not the worst. I ca
 AFFERY. I stood in front of the shelves for an hour. I could not tell which wheel was the wrong one. It was going already, I suppose.
 *She looks at the plank door.*
 AFFERY. I went home. I never thought of the ledge once, after that. I am a woman who has been proud about it for sixty years.
+(learn share_missed)
 ---
 SCENE a-name with affery
 * Ask Affery to name Tam at the Tasting, and say what he is [id a_name; speaker Affery; when knows(party, nose_gone) and not afferyNames(party) and not tasted(party); persuasion against pride 13, or 8 when knows(party, tam_nose); 30 minutes]
@@ -105,6 +107,7 @@ TAM. It does talk.
 TAM. A wolf, the mistress says.
 *He rubs the cloth between his hands.*
 TAM. A wolf would not go to the trouble of lifting the boards.
+(learn not_wolf)
 > [id t_prints] [once] [if you know bear_seen] [unless tamTrusts] [when not bearGone(party)] Tell Tam what you saw in the lees
 *Tam looks at you for a long time. Then at the plank door.*
 TAM. There's a cub. I've seen it twice, from the ledge, when I took the lamp down.
@@ -133,6 +136,7 @@ TAM. I thought it was me. I thought, I'm only twelve. They're my uncle's.
 TAM. If I told, she'd be put out. Dair says a dairy house keeps its oldest in the best chair until they die in it. If I told, I'd be the one who made her not.
 *He is silent for a moment.*
 TAM. I think she knows I know.
+(learn tam_fear)
 > [id t_pick] [once] [if you know share_custom] [if tamTrusts] [unless tamPicked] [when not bearSettled(party)] Ask Tam which wheel the ledge should have
 *Tam does not hesitate.*
 TAM. The Orris of twenty-two, third shelf, the one with the sunk crown. It's sound. It's sulky.
@@ -146,6 +150,7 @@ SCENE d-wheels with dair
 DAIR. Best milk I have had in nineteen years. The herd came off the hill fat as butter and it showed in the pail. Forty wheels, and not a leaker. Affery has said nothing about them, which from Affery is a medal.
 *He wipes his arm on the apron, beaming.*
 DAIR. The Factor will have a Sourlow drum on her board at noon on the third day if I have to carry it to her on my back.
+(learn dair_proud)
 > [id d_tam] [once] Ask Dair about Tam
 DAIR. My sister's boy. Got him in myself. She said, he talks to nobody, find him a place where that is a virtue.
 *He shrugs, pleased with himself.*
@@ -202,6 +207,7 @@ IMELDA. This one is lying. It wants to be a good cheese and it is only a nice on
 IMELDA. My mother's wright used to say a cave is not a cellar unless something lives in it that you do not pay.
 *She shrugs.*
 IMELDA. He had been in a lot of caves. I never knew what he meant. I think it was a thing about mice.
+(learn cave_rent)
 > [id i_ready] [once] [when taintGone(party) and bearSettled(party)] [unless tasted] Tell Imelda that Quarn is ready for her
 IMELDA. Early. People either have nothing to hide or have a great deal.
 *She stands, and brushes the curd off her coat.*

@@ -26,4 +26,9 @@ Module bearsrind_after "What the Bear Left, the days after" {
     Play "Send Joss back to the green". Expect at(joss, green).
     Play "Set a Blaise drum". Expect bearFed(party).
   }
+
+  Spec witness "Affery Blaise is asked to Dun Rì, to say which of its stores are hollow" seed bearsrind in "after.campaign.json" {
+    Play named, ">mouth", "Ask Affery about the letter from Dun Rì".
+    Expect knows(party, seat_witness).
+  }
 }

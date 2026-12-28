@@ -2661,7 +2661,7 @@
    "late": true,
    "bundle": "bearsrind/placed.json",
    "entry": "road",
-   "marker": "quarn_drift",
+   "marker": "quarn",
    "eponym": true,
    "side": "west",
    "beside": [
@@ -2680,8 +2680,8 @@
    "name": "the Quarn Edge",
    "topic": "Quarn, where something has eaten the best cheeses for nine nights and left the rest",
    "terrain": "hills",
-   "rumour": "'West in the hills there is Quarn,' says {keeper}. 'They keep their cheeses in an old lead mine, and something has eaten the best of them for nine nights and left the rest. Affery Blaise, who has the keeping of them, says it is a wolf.' {keeper} shrugs. 'The succession is open at Dun Rì, and whoever sits there next will want cheese. Their Factor is come to taste it. She tastes on the third day, whoever you are.'",
-   "heard": "West in the hills lies Quarn, which keeps its cheeses in an old lead mine. Something has eaten the best of them for nine nights, and left the rest. The Rì's succession is open, and the Rì's Cheese-Factor has come to Quarn all the same, to taste at noon on the third day.",
+   "rumour": "'West in the hills there is Quarn,' says {keeper}. 'They keep their cheeses in an old lead mine, and something has eaten the best of them for nine nights and left the rest. Affery Blaise, who has the keeping of them, says it is a wolf.' {keeper} shrugs. 'The succession is open at Dun Rì, and whoever sits there next will want cheese. Their Factor tastes at Quarn on the third day. The Ash has offered for every wheel in the place, whatever it tastes of.'",
+   "heard": "West in the hills lies Quarn, which keeps its cheeses in an old lead mine. Something has eaten the best of them for nine nights, and left the rest. The Rì's succession is open, and the Rì's Cheese-Factor has come to Quarn all the same, to taste at noon on the third day. The Ash has offered for every wheel there, whatever it tastes of.",
    "skyline": "a few grey roofs under a hill, and a black doorway in the hill with a lamp over it",
    "far": "something has eaten the best cheeses out of a lead mine for nine nights, and left the rest",
    "after": {
@@ -2707,10 +2707,10 @@
     }
    },
    "lead": {
-    "seen": "A carter on {heart} is selling Quarn cheese cheap, and it smells of coins. A card on the cart says AUTUMN MAKE. THE BEST IS ALL EATEN. ASK BY WHAT.",
+    "seen": "A carter on {heart} is selling Quarn cheese cheap, and it smells of coins. A card on the cart says THE BEST IS ALL EATEN, ASK BY WHAT.",
     "ask": "merchant",
     "about": "the cheap cheese",
-    "says": "'From Quarn, in the west hills,' says {who}. 'They age it in a mine. Something has gone in there nine nights running and eaten the best, and never touched this. The Rì's Factor is there to taste what is left.'"
+    "says": "'From Quarn, in the west hills,' says {who}. 'They age it in an old mine, and the best of it has been eaten there, nine nights running. This was never touched, and the Rì's Factor is there to taste what is left.'"
    }
   }
  ]

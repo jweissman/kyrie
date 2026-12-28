@@ -423,6 +423,10 @@ unchanged: would a player willingly make a fifth expedition?
   something has eaten the best of them for nine nights and left the rest, and the Rì's Factor tastes at noon on the third
   day. Nine ends, by what is done about the bear, a pink rind and a boy's nose. The days are yours, however late you come,
   and Affery Blaise says afterward how it was (OR-13230, OR-13231).
+- **Every written story has a way in, in every world.** The country was full, and one world in three had left some of its
+  sixty-eight stories out, eleven in the worst (OR-13237).
+- **For authors:** a page that writes choices with both `>` and `*` is refused, where it lost its talk in silence; a check
+  that names no skill there is lists those there are (OR-13235, OR-13236).
 
 ## Next to land
 

@@ -50,6 +50,13 @@ Module bearsrind "What the Bear Left" {
   Discovery tasting_known "Imelda Quist, the Rì's Cheese-Factor, will taste what Quarn has at noon on the third day, in the rindhouse.".
   Discovery bear_bounty "Joss Marrick will take the Rì's eight crowns for a bear, and thinks it is a favour to the town.".
   Discovery dair_nephew "Tam Sourlow is Dair Sourlow's sister's boy, and Dair got him his place.".
+  Discovery nose_asked "Affery Blaise will not say why she never lifts a rind to her face.".
+  Discovery share_missed "No wheel went down to the Hind Ledge last autumn. Affery Blaise could not tell which one had gone wrong, and she went home.".
+  Discovery dair_proud "Dair Sourlow thinks his autumn make the best in nineteen years. Affery has said nothing about it, and he takes that for praise.".
+  Discovery cave_rent "Imelda Quist was told as a girl that a cave is not a cellar unless something lives in it that is not paid.".
+  Discovery not_wolf "Tam Sourlow does not think that a wolf would lift the boards of a shelf.".
+  Discovery tam_fear "Tam Sourlow has told nobody that he does the smelling, because Affery Blaise would be put out of her chair.".
+  Entity seat_witness: fact "Affery Blaise will go along the stores at Dun Rì with her iron, and say which of them are hollow before anybody has to live on them.".
 
   Rule days_begin when within(party, country) and not came(party) { Assert came(party). Set cameOn(party) to day(clock). }
   Rule first_raid when oneNight() and not firstRaid(party) and not bearSettled(party) { Assert firstRaid(party). }

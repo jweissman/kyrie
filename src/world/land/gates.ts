@@ -17,19 +17,24 @@ export interface Gate { id: string; side: Side; seat: number; cell: number; road
 // lie anywhere in from its side, on the country's interior land, where the edge has no room left.
 export interface Wanted { id: string; side: Side; covers: Cover[]; shore?: boolean; apart?: number }
 // keep: the cells no firth may be cut over (whatever stands or runs there: towns, sites, roads, rivers, marches).
-interface Around { seats: Seat[]; built: Set<number>; taken: number[]; keep?: number[] }
+// clear: how many hexes from any of those taken, and from a town, a way in stands (two, where nothing says).
+interface Around { seats: Seat[]; built: Set<number>; taken: number[]; keep?: number[]; clear?: number }
 export class Gates {
   // How far in from its side a way in may lie: never on the edge itself, where the march-stone is.
   static readonly depths = [2, 3, 4, 5, 6];
   // around: the country's settlements, the cells its roads cross, and the cells already taken (marches, sites).
+  // One the country has no room for so is looked for again once all the rest have theirs, beside another's way in: a
+  // country that holds sixty-eight had left one to three of them out of a world, with no way there (OR-13237).
   static make(land: Land, around: Around, wanted: Wanted[]): Gate[] {
     const gates: Gate[] = [];
-    for (const w of wanted) {
-      const gate = this.one(land, { ...around, taken: [...around.taken, ...gates.map(g => g.cell)],
-        keep: [...around.keep ?? [], ...gates.flatMap(g => [g.cell, ...g.road.cells, ...g.firth ?? []])] }, w);
-      if (gate) { gates.push(gate); }
+    for (const clear of [2, 1]) {
+      for (const w of wanted.filter(x => !gates.some(g => g.id === x.id))) {
+        const gate = this.one(land, { ...around, clear, taken: [...around.taken, ...gates.map(g => g.cell)],
+          keep: [...around.keep ?? [], ...gates.flatMap(g => [g.cell, ...g.road.cells, ...g.firth ?? []])] }, w);
+        if (gate) { gates.push(gate); }
+      }
     }
-    return gates;
+    return wanted.flatMap(w => gates.find(g => g.id === w.id) ?? []);
   }
   private static one(land: Land, at: Around, w: Wanted): Gate | undefined {
     const order = at.seats.map((s, i) => ({ i, d: Borders.depth(land, w.side, s.cell) })).sort((a, b) => a.d - b.d);
@@ -40,7 +45,8 @@ export class Gates {
     for (const [covers, shore] of tries) {
       const clear = [...at.seats.map(s => s.cell), ...at.taken];
       const apart = w.apart && at.seats[0] ? { from: at.seats[0].cell, hexes: w.apart, built: at.built } : undefined;
-      for (const cell of this.cells(land, w.side, { covers, shore, keep, ...apart ? { apart } : {} }, clear)) {
+      const kinds = { covers, shore, keep, ...at.clear ? { hexes: at.clear } : {}, ...apart ? { apart } : {} };
+      for (const cell of this.cells(land, w.side, kinds, clear)) {
         const firth = shore ? this.firth(land, cell, w.side, keep) : undefined;
         const to = { w, cell, firth, order }, gate = this.road(land, at, to, false) ?? this.road(land, at, to, true);
         if (gate) { return gate; }
@@ -74,14 +80,16 @@ export class Gates {
   // most wanted, then nearest the middle of the side. One wanted beside the sea may be on any cell but the edge that
   // is beside it, or that a firth can be cut to cleanly from the side (the shallowest, the shortest firth).
   // One placed apart (see Wanted) stands its hexes or more from the first town, on no road, at any depth in.
-  private static cells(land: Land, side: Side, { covers, shore, keep, apart }: { covers: Cover[]; shore: boolean;
-    keep: Set<number>; apart?: { from: number; hexes: number; built: Set<number> } }, clear: number[]): number[] {
+  // Clear by two hexes, or by as many as are said (hexes: see make).
+  private static cells(land: Land, side: Side, { covers, shore, keep, hexes = 2, apart }: { covers: Cover[];
+    shore: boolean; keep: Set<number>; hexes?: number;
+    apart?: { from: number; hexes: number; built: Set<number> } }, clear: number[]): number[] {
     const middle = side === 'north' || side === 'south' ? (land.width - 1) / 2 : (land.height - 1) / 2;
     return land.cover.map((cover, c) => ({ c, rank: covers.indexOf(cover), depth: Borders.depth(land, side, c) }))
       .filter(x => x.rank >= 0
         && (shore ? x.depth >= 1 : apart ? x.depth >= this.depths[0]! : this.depths.includes(x.depth))
         && (!apart || (Terrain.distance(land, apart.from, x.c) >= apart.hexes && !apart.built.has(x.c)))
-        && clear.every(o => Terrain.distance(land, o, x.c) >= 2)
+        && clear.every(o => Terrain.distance(land, o, x.c) >= hexes)
         && (!shore || this.shore(land, x.c) || !!Firth.clear(land, x.c, side, keep)))
       .sort((a, b) => a.depth - b.depth || a.rank - b.rank
         || this.off(land, side, a.c, middle) - this.off(land, side, b.c, middle))

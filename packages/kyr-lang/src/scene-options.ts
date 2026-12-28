@@ -57,6 +57,7 @@ export class SceneOptions {
     return page.beats.some(b => b.kind === 'option' && !/^when\s/.test(b.label));
   }
   static lower(page: ScenePage, within: PageWhere): void {
+    this.alone(page, within.file);
     const head = SceneHeads.read(page, within.front, within), id = SceneNames.ident(page.id);
     const at: PageWhere = { ...within, page: id, here: head.at ?? (head.with && '?here') };
     // Its prose before its first bullet, told where it holds.
@@ -75,6 +76,14 @@ export class SceneOptions {
         this.choice(option, beats, { head, at, n: i + 1 });
       }
     }
+  }
+  // A page writes its choices one way: a `>` topic beside a `*` choice was dropped, with nothing said of it (What the
+  // Bear Left: its author lost a talk to it, OR-13235). Refused at the first topic.
+  private static alone(page: ScenePage, file: string): void {
+    const topic = page.beats.find(b => b.kind === 'choice');
+    if (!topic || !page.beats.some(b => b.kind === 'option')) { return; }
+    throw new Error(`${file}:${topic.line}: > ${topic.label}: a ">" line and a "*" choice on one page (${page.id}): put `
+      + 'the ">" lines on a page of their own, at the same place or with the same person, or write them all with "*"');
   }
   // Each bullet and the lines under it, to the next.
   private static options(page: ScenePage): { option: Option; beats: Beat[] }[] {
@@ -160,12 +169,17 @@ export class SceneOptions {
   // same. The first of two had stood and the other gone unread, and which was first turned on the order of the pages
   // (OR-11274).
   private static once(id: string, kyr: string, by: { page: PageWhere; line: number; item: string }): void {
-    if ((by.page.declared.get(id) ?? kyr) !== kyr) {
-      throw new Error(`${by.page.file}:${by.line}: [${by.item}]: said otherwise in another choice: a difficulty has one `
-        + 'number, and eases one way (two of them are two difficulties, each its own name)');
+    const { declared, file } = by.page, first = this.said.get(declared) ?? new Map<string, string>();
+    if ((declared.get(id) ?? kyr) !== kyr) {
+      throw new Error(`${file}:${by.line}: [${by.item}]: said otherwise in another choice, ${first.get(id) ?? 'before it'}: `
+        + 'a difficulty has one number in all the module\'s pages, and eases one way. Give this one words of its own '
+        + '(against his pride, against his temper), or the same number');
     }
-    by.page.declared.set(id, kyr);
+    declared.set(id, kyr);
+    this.said.set(declared, first.set(id, first.get(id) ?? `[${by.item}] at ${file}:${by.line}`));
   }
+  // Where each was first said, by the module's declarations: named where another choice says it otherwise.
+  private static readonly said = new WeakMap<Map<string, string>, Map<string, string>>();
   // A difficulty eased where a condition holds (`brawn against the grate 15, or 10 when Wenna is with you`): set to the
   // lower number while the condition holds and it stands above it.
   private static eased(check: RegExpExecArray, by: { page: PageWhere; line: number }): void {

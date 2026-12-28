@@ -188,6 +188,9 @@ describe('The provinces placed after the first country filled (OR-5910)', () => 
       const { region } = await WorldDrawings.of(seed, NodeBundleSource.shared);
       const atlas = RegionGeography.atlas(region), town = region.settlements[0]!;
       const roads = new Set(atlas.ways.flatMap(w => w.cells));
+      // And no story without a way in: a country of sixty-eight had left up to eleven of them out of a world (OR-13237).
+      const given = new Set((region.provinces ?? []).map(p => p.country));
+      expect([seed, Countries.provinces.map(c => c.id).filter(id => !given.has(id))]).toEqual([seed, []]);
       const late = (region.provinces ?? []).filter(x => Countries.provinces.find(c => c.id === x.country)!.late);
       // Borrowed Bell joined the late provinces with the corpus raised (abc097a41: countries.json marks it late); and
       // A Hill Left Off and The Long Line on 25 December, and the rest on the 26th.

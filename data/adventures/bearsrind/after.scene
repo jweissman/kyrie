@@ -51,3 +51,10 @@ AFFERY. Seven years. I shall be eighty-five.
 *She hangs the iron on its nail, and takes it down again.*
 AFFERY. He will be nineteen. He had better have this.
 (heardNoon)
+> [id seat_reflection] [once] [when toldOut(party)] Ask Affery about the letter from Dun Rì
+AFFERY. They have laid in stores for the seating, and for what may come after it. They want somebody to go along the shelves and say which are hollow.
+*She raps the board beside her.*
+AFFERY. The Ash wrote as well. The Ash will buy every wheel I have, whatever it tastes of.
+*She looks at the letter for some time, and then she wraps a rind in it.*
+AFFERY. So I am going to the others.
+(learn seat_witness)

@@ -346,7 +346,14 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    against 11`. Acts in parentheses are glossary phrases or Mercy phrases from `data/rules/scene.mercy`: `(Wenna joins
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
    one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
-   A difficulty has one number, said once or said the same each time.
+   A check asks one of these: astronomy, brawn, climbing, concentration, deception, digging, insight, intimidation,
+   lockwork, lore, mathematics, mending, perception, performance, persuasion, rites, stealth, trapwork, tumbling,
+   wayfinding, woodcraft (or a capability of your module's own).
+   A difficulty has one number in all the module's pages: `against his pride 14` in one choice and `against his pride 15`
+   in another is refused, and the second wants words of its own (`against his temper 15`).
+   A page writes its choices all with `*` or all with `>`, never both: a talk with topics and one check in it is two
+   pages with the same person. In a `*` bracket, `when`, `if` and `unless` take what they take on a `>` line, a phrase
+   (`if you know nose_clue`) or a condition of the world's (`when knows(party, nose_clue)`).
    On a `>` line a bare label ends at its colon, and what follows is told as it is taken; a colon of the label's own
    wants quotes, `> "Proclaim: the masks are off"`. What cannot be taken back is asked first, `[grave: That is one of
    your three.]`. A few of something to spend, three decrees or three matches, is a kind the company holds, `(-1
