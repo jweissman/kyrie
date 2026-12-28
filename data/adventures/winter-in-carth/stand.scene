@@ -58,7 +58,7 @@ SCENE sowerby-told with sowerby
 > [id sowerby_told] [once] [if you know dinsdale_hiring] [when not sowerbyRaised(sowerby)] Tell Master Sowerby that Mistress Dinsdale is hiring proxies by the dozen for the gilding
 *Master Sowerby goes the colour of one of his own bolts, a good scarlet.*
 MASTER (CONT'D). By the dozen.
-*He lays the measuring-rod down very gently on the counter.*
+*He lays the measuring-rod down gently on the counter.*
 MASTER. Then I shall hire by the score.
 *He takes a purse out of the till and shakes it.*
 MASTER. Two to fast, and two to walk, every day until Wednesday. And a vigil every night on the Steps.

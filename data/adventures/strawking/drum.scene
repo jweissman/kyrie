@@ -7,7 +7,7 @@ SITUATION floor-scene at floor
 *Four stones stand idle under their hoppers. The race runs below, and the whole building hums with it.*
 [id floor_ladder] [if you know kit_known] [as feature] *A ladder goes up through a hatch in the roof of the floor.*
 [id floor_drum] [teaches drum_heard] [unless you know kit_known] [when not kitFate()] [as feature] *Somewhere over your head, so soft it might be rain on the roof, someone is playing a roll on a sack.*
-[id floor_hid] [when over() and kitHid(party)] [as feature] *Somewhere over your head somebody is playing very softly on a sack. The miller says that it is rain.*
+[id floor_hid] [when over() and kitHid(party)] [as feature] *Somewhere over your head somebody is playing softly on a sack. The miller says that it is rain.*
 ---
 SITUATION loft-scene at loft
 *Sacks, a slatted window that looks over the pond, a nest of blankets. A drum would fit in the nest, and there isn't one.*

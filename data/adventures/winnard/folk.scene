@@ -17,7 +17,7 @@ THORNE. Mind the shell. It's warm. It's the only thing on the hill that's not fo
 SCENE thorne-pole with thorne
 > [id thorne_pole] [once] Ask Thorne how he came to run the fair
 THORNE (and takes it down from the back of the booth: ash, ten feet, banded in brass with sixty-one years' worth of names). The Long Pole. Whoever holds it runs the Landing. Marcus Pell held it forty years, waiting. Died in July. In his bed, with the bills printed.
-*He hangs it up again very gently.*
+*He hangs it up again gently.*
 LUDO. Nine weeks I've held it. A thousand lanterns. A wedding. Fourteen horns. None of them has done this before. Nor have I. I would like it to go well.
 (learn pole_known)
 > [id thorne_pearls] [once] Ask Thorne where the pearls come from

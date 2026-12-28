@@ -188,7 +188,7 @@ EVENT gt_fate_quill once when newsHour() and not gt_lens_bought(party)
 *Of Cyprian Lorimer: he sold the last of the lenses at the Drawing to a party of Heron-clerks, at twice the price, who held them up to the Chapel door and said they could see the whole matter quite clearly. He is putting up his prices for the next.*
 ---
 EVENT gt_fate_maro once when newsHour()
-*Of Maro Tilt: on the last night he drummed, very softly, in the Hospice, and the Mother did not stop him; and in the Square a Watch domino was seen to tap, once, on the Gatehouse door, in time.*
+*Of Maro Tilt: on the last night he drummed, softly, in the Hospice, and the Mother did not stop him; and in the Square a Watch domino was seen to tap, once, on the Gatehouse door, in time.*
 ---
 EVENT gt_fate_tibb_said_yes once when newsHour() and gt_face_yes(party) and not faceTaken(party)
 *Of Mother Tibb: you told her you would take the face, and did not, and she has not mentioned it. She goes on Thursdays to the stall in the Drip all the same, and buys two rolls.*

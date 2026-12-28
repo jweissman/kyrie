@@ -107,7 +107,7 @@ Module sennet "The Grand Tour" {
   Rule rector_at_top when rectorClimbing(quance) and rectorFree() and not doorOpen(sennet_bay) and not at(quance, nexus) and watch(clock) >= climbAt(quance) + 1 {
     Assert at(quance, nexus). Assert rectorAbout(quance). }
   Rule rector_opens_seen at nexus when rectorAll() and at(quance, nexus) and doorOpen(sennet_bay) and at(party, nexus) once
-    says "The Rector sets the four petals in the rose of the Door of Doors without looking, as if she had done it in her sleep a thousand times; and turns the Rose, and the Door opens, and the wind of everywhere lifts the hair off her forehead. 'Oh,' says Isadora Quance, very softly, like a girl." { }
+    says "The Rector sets the four petals in the rose of the Door of Doors without looking, as if she had done it in her sleep a thousand times; and turns the Rose, and the Door opens, and the wind of everywhere lifts the hair off her forehead. 'Oh,' says Isadora Quance, softly, like a girl." { }
   Rule rector_goes_through when doorOpen(sennet_bay) and at(quance, nexus) and rectorFree() and not firstThrough(party) and watch(clock) >= openedAt(sennet_bay) + 2 and not accomplice(party) and not rectorBarred(quance) {
     Assert rectorThrough(quance). Retract at(quance, nexus). Assert at(quance, offstage). }
   Rule rector_follows when doorOpen(sennet_bay) and at(quance, nexus) and rectorFree() and firstThrough(party) and not rectorThrough(quance) and not rectorBarred(quance) and watch(clock) >= firstAt(party) + 1

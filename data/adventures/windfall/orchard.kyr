@@ -10,7 +10,7 @@ Module windfall "Windfall" {
   // The orchard takes a step each night toward the churchyard: stage 0 in the Ash Field, 1 at the head of the field, 2 in the
   // lane, 3 at the churchyard wall (or 4, on the commons, when the way has been trailed with windfalls).
   Query stands() means halted(party) or reprieved(party) or bryonyEased(party).
-  Observe trees_listened near trees when tried(trees, listening) "You put your ear to a trunk. Inside it is the sound a pipe makes when water is going through, and under that a slow tick, like a clock in another room, and under that, very faintly, the sound of a great many people not quite saying a word." teaches salt_known.
+  Observe trees_listened near trees when tried(trees, listening) "You put your ear to a trunk. Inside it is the sound a pipe makes when water is going through, and under that a slow tick, like a clock in another room, and under that, faintly, the sound of a great many people not quite saying a word." teaches salt_known.
   Observe mother_seen at orchard when true "In the middle rank stands an old pippin with a split trunk, bound with iron hoops gone to lace. Every other tree in the Walk leans a hair toward it, or from it." teaches mother_known.
   Discovery mother_known "The orchard's Mother Tree is the split-trunked pippin in the middle of the Walk.".
 }

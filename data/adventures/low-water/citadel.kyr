@@ -193,7 +193,7 @@ Module lowwater "Low Water" {
     Requires knows(actor, lector_words) and knows(actor, auditor_heard).
     Time 2.
     On success { Assert longWatch(actor). }
-    Result "You begin. High, and deep. The voice in the room does not interrupt. After a while it begins, very softly, to sing it with you, backward.".
+    Result "You begin. High, and deep. The voice in the room does not interrupt. After a while it begins, softly, to sing it with you, backward.".
   }
   // If nobody holds it back, in the end the Mere stands up: not as a monster, but as it was. It comes back in one night
   // to the fourth step of the Ward landing, where Isaura learned to swim, copied from the Auditor's memory of it.

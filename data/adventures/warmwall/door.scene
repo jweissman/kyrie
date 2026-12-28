@@ -169,7 +169,7 @@ EVENT song_heard when songSung(party) and not songDone(party)
 EVENT third_part when songDone(party) and not thirdPart(party) and memberOf(?m, party) and hasCalling(?m, calling_bard) and awake(?m) and at(party, steam)
 *{?m} takes the third part before anyone has decided to: low, a little under the note. Ottoline stops with her mouth open.*
 OTTOLINE. That, (beat) is exactly where it went.
-*Through the wall, very faintly, someone on the Cold Side takes a breath and sings the first line again.*
+*Through the wall, faintly, someone on the Cold Side takes a breath and sings the first line again.*
 (thirdPart)
 ---
 // ── What each learns of the other ──────────────────────────────────────────────────────────────────────────────

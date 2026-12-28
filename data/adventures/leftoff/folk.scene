@@ -104,7 +104,7 @@ ELUNED. I walked it as a girl. There is a hill. I am telling you there is a hill
 > [id eluned_pencil] [once] [when done(eluned_hill) and knows(party, clerk_pencil)] Tell Eluned you know what the clerk wrote
 *The pumice stops.*
 ELUNED. Fit to march. Beside the young ones, in pencil, on a good clean form. Two hundred and twelve, and he had not even looked up. I stood there with my hand on the Sheet, and I thought, there is a cloth that can be taken away and there is a hill that cannot. And I had a pumice.
-*She sets it down very gently.*
+*She sets it down gently.*
 ELUNED. I did not know it would take the valley with it. A Sheet that is wrong is wrong for everyone. I have been scraping my own table for a week to see if I can feel what I did. Nest Hobday sets out a cup, and I know who for.
 (learn eluned_proof)
 > [id eluned_cord] [once] [when knows(party, cord_known) and not boundsDone(party)] Ask Eluned whether a cord could put the hill back
