@@ -189,7 +189,7 @@ describe('What Tessary Owes: failure and its costs', () => {
     await g.play(...phase('void', 'day1'), 'To the Withies', 'To the Landgate', 'To Panhythe', 'Into Factor Sault', 'Ask the Factor about the veterans',
       'Out to Panhythe', 'To the Landgate', 'To the Withies', 'To the Watersteps', '=110', 'Ask the Valuer where the soldiers',
       'Ask the Valuer to come with you', 'Ask the Ninth Valuer to join', 'To the head of the Swatch', '=156', 'To the foot of the Swatch',
-      'To the Weed', 'To the Drowned Forum', 'Into the Hall of Oaths', 'torch.*Light', 'Into the Strongrooms', 'To the Antechamber');
+      'To the Weed', 'To the Drowned Forum', 'Into the Hall of Oaths', 'torch.*Light$', 'Into the Strongrooms', 'To the Antechamber');
     expect(g.j.offers('Tell the Valuer that Factor Sault hired you')).toBe(true);
     await g.play('Tell the Valuer that you are in no one');
     expect(g.holds('brokeFaith', 'party')).toBe(true);
@@ -211,7 +211,7 @@ describe('What Tessary Owes: failure and its costs', () => {
     await g.play(...phase('void', 'day1'), 'To the Withies', 'Into the Muffled Drum', 'Ask Durrance about the soldiers', 'Out to the Withies', 'To the Watersteps',
       '=110', 'Ask the Valuer where the soldiers', 'Ask the Valuer to come with you', 'Ask the Ninth Valuer to join',
       'To the head of the Swatch', '=156', 'To the foot of the Swatch', 'To the Weed', 'To the Drowned Forum', 'Into the Hall of Oaths',
-      'torch.*Light', 'Into the Strongrooms', 'To the Antechamber', 'To the Hall of Clerks', "To the Comptroller's office",
+      'torch.*Light$', 'Into the Strongrooms', 'To the Antechamber', 'To the Hall of Clerks', "To the Comptroller's office",
       'Ask the Comptroller to strike', 'Promise the Comptroller');
     expect(g.holds('durranceSpared', 'ossel')).toBe(true);
     await g.play('=1130');
@@ -227,7 +227,7 @@ describe('What Tessary Owes: failure and its costs', () => {
     // The Valuer takes the company down and through the Door before the Settlement.
     await g.play(...phase('void', 'day1'), '=110', 'Ask the Valuer where the soldiers', 'Ask the Valuer to come with you',
       'Ask the Ninth Valuer to join', 'To the head of the Swatch', '=156', 'To the foot of the Swatch', 'To the Weed', 'To the Drowned Forum',
-      'Into the Hall of Oaths', 'torch.*Light', 'Into the Strongrooms', 'To the Antechamber', 'To the Hall of Clerks', 'To the Gallery of Pans',
+      'Into the Hall of Oaths', 'torch.*Light$', 'Into the Strongrooms', 'To the Antechamber', 'To the Hall of Clerks', 'To the Gallery of Pans',
       'four lines: Take', 'five lines: Take', 'Put in › A brass weight of four', 'Put in › A brass weight of five', 'To the Weighing Chamber',
       'Through to the threshold', "To the Notary's desk", 'Ask the Notary how the called', 'Lay your name.*Davy');
     expect(g.holds('pledgedSelf', 'party')).toBe(true);
@@ -245,7 +245,7 @@ describe('What Tessary Owes: more than one key', () => {
     await g.play('To the Landgate', 'Into Pitch', 'Buy › A torch', 'Buy › A torch', 'Out to the Landgate', 'Into Saint Evenhand',
       'Ask Brother Ancel who Saint', 'Ask Brother Ancel what the saint said', 'Ask Brother Ancel what the hollow',
       'Ask Brother Ancel for the weight', 'Out to the Landgate', 'To the Withies', ...lowtide, 'To the Street of Scales',
-      'Into the bath-house', 'torch.*Light', 'To the plunge-room');
+      'Into the bath-house', 'torch.*Light$', 'To the plunge-room');
     expect(g.knows('evenhand_saying')).toBe(true);
     expect(g.page).toMatch(/hold out their hands, palm up/);
     await g.play('Hold out the weight');

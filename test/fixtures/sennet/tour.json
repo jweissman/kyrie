@@ -38,7 +38,7 @@
   "Ask the Speaker",
   "what he would do",
   "Ask Chert to",
-  "Pack › .*candle.*› Light",
+  "Pack › .*candle.*› Light$",
   "Ask Chert whether he might fetch",
   ">sennet__minutes",
   "about the round stones",
