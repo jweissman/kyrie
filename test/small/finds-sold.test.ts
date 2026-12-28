@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { TradeQuestion } from '../../src/frame/trade-question';
+import { Attending } from '../../src/presentation/attending';
 import { ChoiceKind } from '../../src/presentation/choice-kind';
+import { SceneModel } from '../../src/presentation/scene';
 import { TalkFocus } from '../../src/presentation/talk-focus';
 
 // All that was found, sold in one act to whoever here buys such things (belongings.kyr's sell_finds, OR-13283): nine
@@ -30,6 +32,9 @@ const home = async (...facts: string[]) => {
   return t;
 };
 const sales = (t: Tiny) => t.screen.people.flatMap(p => ChoiceKind.leaves(p.acts)).filter(a => /^sell/.test(a.does ?? ''));
+// The same, as the talk's Trade reads them.
+const offers = (t: Tiny) => Attending.all(Attending.place(SceneModel.build(t.screen)).subjects.flatMap(s => s.choices))
+  .filter(c => /^sell/.test(c.does ?? ''));
 const all = (t: Tiny) => sales(t).find(a => a.does === 'sell_finds');
 const purse = (t: Tiny, who = 'party') => t.journey.measure('quantity', who, 'gold');
 describe('all that was found, sold at once', () => {
@@ -41,7 +46,7 @@ describe('all that was found, sold at once', () => {
     expect(sales(t).map(a => a.label)).toContain('Sell a garnet — 30 coin');
   });
   it('comes first of what the buyer would buy, in Trade opened on that side', async () => {
-    const t = await home(), { sales: offered, rest } = TalkFocus.parted(sales(t).map(a => ({ ...a, does: a.does! })));
+    const t = await home(), { sales: offered, rest } = TalkFocus.parted(offers(t));
     const { rows } = TradeQuestion.rows({ sales: offered, services: rest, wares: [], short: [] },
       { page: 0, who: 'Osk', purse: 10 });
     expect(rows[0]!.label).toStartWith('Sell the 4 things you found');
