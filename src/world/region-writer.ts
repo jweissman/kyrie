@@ -294,7 +294,7 @@ export class RegionWriter {
   private static notice(region: Region, company?: Company): string[] {
     const t = company?.start?.approach?.settlement ?? /^(s\d+)_/.exec(company?.start?.place ?? '')?.[1];
     const home = company && (region.settlements.find(s => s.id === t) ?? region.settlements[0]);
-    return home && RegionUndertown.noticed(region, home) ? [`${home.id}_u_notice`] : [];
+    return home && RegionUndertown.noticed(region, home) ? [`${home.id}_u_notice`, `${home.id}_u_notice_post`] : [];
   }
   // The workings under that town, which the First Aims recognise being gone into (FirstAims, OR-443).
   private static workings(region: Region, company?: Company): string[] {

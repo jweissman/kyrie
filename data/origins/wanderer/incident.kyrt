@@ -8,11 +8,14 @@
 --- whose
   Entity {id}: group "Who stops you".
 // Come over the hills to no trouble in particular, the first aim is whoever keeps the inn, where work is heard of; asked,
-// they tell of it, if the town has a notice: they send the company to it, and it knows what is on it. Never on the
-// threshold: walking in had seen the aim through (OR-310).
+// they send the company to the town's notice, if it has one, and that is its aim until it is read. Never on the
+// threshold: walking in had seen the aim through (OR-310). Told of it, the company had been taken to know what is on
+// it: the notice could not be read any more, and no page ever said what the jobs were (OR-12904).
 --- unhired
   Entity keeper: group "The keeper".
   Objective work when reasonKnown(party) and not acquainted(keeper, party) toward keeper "Ask at {inn} after work: there is work in {home} for one who will do what others will not.".
 --- unhired notice if told
   Entity notice: fact "What the notice on the well-post says".
-  Rule work_told when acquainted(keeper, party) and not knows(party, notice) says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Ask after any of them in here or round the town.’" said by keeper teaches notice { }
+  Entity post: thing "The notice on the well-post".
+  Rule work_told when acquainted(keeper, party) once says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Read it, and ask after any of them round the town.’" said by keeper { }
+  Objective posted when acquainted(keeper, party) and not knows(party, notice) and not stale(notice) toward post "Read the notice on the well-post: there are jobs on it.".

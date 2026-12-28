@@ -26,13 +26,13 @@ SCENE THE DRAWING at home when not dark()
 [as feature] [when she wants a face] *A woman with charcoal on her nose wants somebody to sit still and be drawn. 'I can do hands,' she tells you. 'I can't do faces. Sit there.'*
 [as feature] [when you sat still and you have been away] *Your picture is pinned up by the stairs, between a bishop and a prize pig. It has your nose. It has somebody else's chin.*
 [as feature] [when you made her laugh and you have been away] *Your picture is pinned up by the stairs, between a bishop and a prize pig. It is nearly all teeth. People go past it and smile, and do not know why.*
-* Sit still, with your hands on your knees [when she wants a face and one of you is a warrior; 30 minutes]
+* Sit for the woman with the charcoal, your hands on your knees [when she wants a face and one of you is a warrior; 30 minutes]
     *She does your hands first, with every split knuckle. She is so pleased with them that she nearly leaves it there.*
     (you sat still) (the inns hear of picture hung)
-* Sit still, and put your inky fingers away [when she wants a face and one of you is a mage and not one of you is a warrior; 30 minutes]
+* Sit for the woman with the charcoal, your inky fingers put away [when she wants a face and one of you is a mage and not one of you is a warrior; 30 minutes]
     *She has seen them. She gets the ink exactly, and the place on your sleeve where you wipe it.*
     (you sat still) (the inns hear of picture hung)
-* Sit still, where you can see the door [when she wants a face and one of you is a thief and not one of you is a warrior and not one of you is a mage; 30 minutes]
+* Sit for the woman with the charcoal, where you can see the door [when she wants a face and one of you is a thief and not one of you is a warrior and not one of you is a mage; 30 minutes]
     *'You keep looking at the door,' she says. So she draws the door as well.*
     (you sat still) (the inns hear of picture hung)
 * Sit still for the woman with the charcoal [when she wants a face and not one of you is a warrior and not one of you is a mage and not one of you is a thief; 30 minutes]
