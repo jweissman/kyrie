@@ -3245,8 +3245,14 @@ Trade-off, and a call that can be taken back: nothing of the three main flows' m
 ownership is a page-by-page change behind the contact sheet, and the browser suites that hold those pages are CI's;
 today's part is the measure, the ladder and the two ratchets.
 
+Two pages left the census the same day, fourteen to twelve. The fight told by its end is drawn by the one frame, its
+boxes and pixels as they were at four sizes, its rows in the scene's own column. The place's glance page was drawn
+by nothing, and is deleted (its rules in the sheets are OR-13300's). The resting scene and the place's page had
+shared one obstacle, which the scene still has: the telling and the rows are one component (GlanceStage), and the
+frame wants them apart, a narrative and a menu.
+
 Source: asks/2026-12-28-one-template-and-the-embers.md. Adds to: DR-007, DR-026, DR-240, DR-509. Capability:
-IV-experience/rows.feature. Rows: OR-13296, OR-13297, OR-13298, OR-2540.
+IV-experience/rows.feature. Rows: OR-13296, OR-13297, OR-13298, OR-13300, OR-2540.
 
 ### DR-511 · The embers are a material: tried in other motions in the lookbook, the game given none yet · 2026-12-28 · active
 

@@ -596,11 +596,27 @@ Feature: Rows, lenses and the frame
       December, its page deleted (OR-9300); held at fourteen again the same day, the three instruments the Spectrum
       does not draw counted (DR-509). The lookbook's template sheet (lookbook/template.html, DR-510) says of each
       page whether the one frame made it: the resting scene, the held page and the character's are the three that
-      are their own
+      are their own. Thirteen the same day: the fight told by its end is drawn by the one frame (FightStage.Told:
+      its telling the narrative, its way on and the blows' word the menu), every box and every pixel as it was at
+      four sizes (1280 by 800, 1024 by 600, 820 by 1180, 390 by 844), and its rows in the scene's own column.
+      Twelve: the place's glance page (PlaceStage.View) was drawn by nothing, and is deleted; its parts, which the
+      resting scene draws, stay
     How: the frame's slots given what WorldStage lays out today (its painting, head, told column, menu and rail),
       then the Book and the fight told; the Spectrum's ZxScreen made a dress of PageFrame (its slots its
       regions), not a frame of its own
     When: M22-beta, Instruments
+
+  @OR-13300 @P3 @requirement
+  Scenario: The deleted glance page's rules are still in the sheets
+    Wanted: The place's glance page (PlaceStage.View) was drawn by nothing and was deleted on 28 December (OR-2540).
+      Its rules stay in two sheets, matching nothing: thirty-one lines of glance.css and stage.css name .scene-page,
+      .glance-page or .place-head, classes no component writes now | found deleting the view, 28 December (DR-510)
+    Status: open (28 Dec): acceptance: no rule of web/reader's sheets names .scene-page, .glance-page or .place-head;
+      the three browser specs that list .scene-page or .on-pane beside the live page's classes
+      (darkness-and-light, glance, opening) name the live ones alone; the core contact sheet pixel-equal before
+      and after
+    How: by hand, a rule at a time (several stand in media blocks beside live rules)
+    When: M22-beta, Game
 
   @OR-13296 @P2 @requirement
   Scenario: The frame places the menu, and no page a formula of its own

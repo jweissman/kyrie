@@ -29,6 +29,11 @@ describe('a foregone fight on the page', () => {
   it('is told by its end: who fell, what it gained and cost, and the way on, not a fight page', () => {
     const html = fight(true);
     expect(html).toContain('data-region="fight-told"');
+    // The one frame's page (OR-2540, DR-510): the telling in its narrative, the way on and the blows' word in its menu.
+    expect(html).toMatch(/^<article class="page-frame fight-told" id="page" data-page="fight-told"/);
+    expect(html).toMatch(/data-slot="narrative"><p class="told-end">/);
+    expect(html).toMatch(/data-slot="menu" data-menu="true"><p class="fight-told-foot"><button[^>]*data-act="onward"/);
+    expect(html.split('<button').length - 1).toBe(html.split('data-slot="menu"')[1]!.split('<button').length - 1);
     expect(html).toMatch(/The first rat and the second rat are down\./);
     expect(html).toContain('The rat-runs are quiet.');
     expect(html).toContain('data-act="onward"');
