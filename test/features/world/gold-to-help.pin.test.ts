@@ -105,8 +105,11 @@ describe('World › Gold past the snare', () => {
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'nuvabefu', origin: 'map', opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
-    for (const c of ['follow:origin__marked', 'travel:region__s1_wood_stones', 'search(region__s1_wood_stones)',
-      'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',
+    for (const c of ['follow:origin__marked', 'travel:region__s1_crypt', 'light_item(region__party_1__torch)',
+      // The map's cross is in the founder's vault under the church, whose far wall opens on the stair's foot.
+      'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'attack(region__s1_crypt_foe)',
+      'go(region__s1_crypt_slab,region__s1_crypt_vault)', 'search(region__s1_crypt_vault)',
+      'take_item(origin__cache,region__member_party_1)', 'go(region__s1_crypt_breach,region__s1_ud)',
       // Asked by hand: the aim that the dead man's box opened is followed here (OR-10865), and leads on in, where with
       // none followed the four had led the talk for the asking. "Talk to someone" asks him nothing (OR-12958): he is
       // asked in his talk, in gold, whether he would come.

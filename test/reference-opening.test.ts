@@ -10,8 +10,8 @@ import { Typography } from '../src/presentation/typography';
 // tells the first place says again in no line of its own (OR-1687: the cart in the ditch had been told by the opening,
 // then again as the place's life, then "You see the cart."); where work is heard of is said as the aim says it, and why
 // it is not an inn (OR-1688); the first aim, followed from the road, leads in gold the way to the house it names
-// (OR-1689: it had said nothing here bore on it); and the next aim's words are short, the woodwright's description his
-// own (OR-1690). A whole drawn life, about ten seconds: CI's lane (test/lanes.json).
+// (OR-1689: it had said nothing here bore on it), which is the church (DR-510: the work is the crypt under it). A whole
+// drawn life, about ten seconds: CI's lane (test/lanes.json).
 describe('the reference opening, over the hills', () => {
   it('tells nothing twice, says where work is heard of as the aim does, and leads there in gold', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
@@ -23,25 +23,20 @@ describe('the reference opening, over the hills', () => {
     const placed = [glance.sight?.text, glance.life?.text, glance.contents?.text].filter((t): t is string => !!t);
     expect(placed.filter(t => told.includes(Typography.plain(t)))).toEqual([]);
     expect(glance.contents).toBeUndefined();
-    // Why the house: the town has no inn; the opening names the house the aim names.
-    const house = c.module.entities.find(e => e.id === 'region__s1_taproom')!.name;
-    expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`It has no inn. Ask at ${house}: `);
-    expect(screen.objectives[0]).toContain(`Ask at ${house} after the work`);
-    // Followed from the road, the gold is the way to the house.
+    // Why the church: the village has no inn; the opening names the place the aim names.
+    const church = c.module.entities.find(e => e.id === 'region__s1_shrine')!.name;
+    expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`It has no inn. Ask at ${church}: `);
+    expect(screen.objectives[0]).toContain(`Ask at ${church} after the work`);
+    // Followed from the road, the gold is the way there.
     Pursuit.follow(c, 'origin__work');
     const gold = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.aspects.includes('undertaking'));
-    expect(gold.map(a => a.command)).toEqual(['travel:region__s1_taproom']);
-    // At the house the aim stands until its keeper is asked (it had been seen through by walking in, OR-310), and the
-    // gold goes on to him, where it had stopped at the door; what he is asked of ends it.
-    // By the green, as the way goes: the old woods are seen from it, which he is asked about.
+    expect(gold.map(a => a.command)).toEqual(['travel:region__s1_shrine']);
+    // On the green its keeper calls the company over and says what the work is: there is nothing left to ask after, and
+    // the work itself is the aim (OR-13290).
     j.put('party', 'region__s1_green');
     await j.play('Wait a while');
-    j.put('party', 'region__s1_taproom');
-    await j.play('Wait a while');
-    expect(ScreenModel.build(c).objectives[0]).toBe(screen.objectives[0]!);
-    const led = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.filter(a => a.aspects.includes('undertaking'));
-    expect(led.map(a => a.command)).toEqual(['talk_to(region__s1_innkeeper)']);
-    await j.play('Ask Finnan about the old woods');
-    expect(ScreenModel.build(c).objectives.some(o => o.includes('after the work'))).toBe(false);
+    const held = ScreenModel.build(c).objectives, town = c.module.entities.find(e => e.id === 'region__s1')!.name;
+    expect(held.some(o => o.includes('after the work'))).toBe(false);
+    expect(held).toContain(`Clear the crypt under the church of ${town}.`);
   }, 60000);
 });
