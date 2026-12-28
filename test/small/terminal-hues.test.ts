@@ -67,7 +67,9 @@ async function keyed(depth: 'true' | '256') {
   expect(painted).toMatch(new RegExp(`${esc}\\[38;[25];[0-9;]+m▎`));
   expect(hues(painted)).toEqual([]);
 }
-const keys = ['down', 'down', 'up', 'return', 'down', 'return', 'down', 'down', 'return', 'escape', 'return'];
+// The rest unfolded and a wait taken; then the aim taken up by the aims' own key (28 December, DR-510: the way it goes
+// by and "Take up this aim" are one row), so that its way is marked.
+const keys = ['down', 'down', 'up', 'return', 'down', 'return', 'down', 'down', 'return', 'escape', 'a', 'return'];
 
 describe('the terminal\'s hues (OR-7703)', () => {
   it('reads a hue off an indicator, and refuses it', () => {
