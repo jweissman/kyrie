@@ -2601,6 +2601,59 @@
     "about": "the straw crown",
     "says": "'That is Nanthaver, in the south hills,' says {who}. 'A stranger off the road is King there for a day, until the dusk bell. They do three things the King says, and they have never crowned a neighbour.'"
    }
+  },
+  {
+   "id": "soulby",
+   "province": true,
+   "late": true,
+   "bundle": "soulby/placed.json",
+   "entry": "road",
+   "marker": "ketterick",
+   "eponym": true,
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "meadow",
+    "heath"
+   ],
+   "name": "the Soulby dale",
+   "topic": "Soulby, where a green hill has got up after six hundred years and is walking toward the village",
+   "terrain": "hills",
+   "rumour": "'North in the hills there is Soulby,' says {keeper}. 'They have a green hill there that stood still for six hundred years, and now it has got up and is coming toward the village. They moved a dead shepherd off it, and it is going after her.' {keeper} shrugs. 'The succession is open at Dun Rì, and they have written to old Dorrit Sedgwick there to ask how the last one was seated. The Ash has written that she need not come.'",
+   "heard": "North in the hills lies Soulby, whose green hill has got up after six hundred years and is walking toward the village, after the bones of a shepherd who used to sing to it. The Rì's succession is open. Dun Rì has asked Soulby's oldest woman how the last one was seated, and the Ash has written that she need not come.",
+   "skyline": "a village in damson orchards, and a round green hill with one thorn on it, at the end of a mile of torn hedge",
+   "far": "a green hill has got up and is walking toward a village, after a dead shepherd's bones",
+   "after": {
+    "talk": "The carters in from Soulby say the hill is back where it was. They say it as they would of a cow.",
+    "told": "{keeper} hears you out about the hill. 'And it went home,' {keeper} says. You say that it did, once she was in front of it. {keeper} thinks about this. 'Did anybody ask it?' says {keeper}.",
+    "by": {
+     "gone": {
+      "talk": "The carters in from Soulby say the hill has gone, south-east, at a walk. There is a hollow there that is warm to sit in, and a wind in the orchards.",
+      "told": "{keeper} hears you out about the hill. 'Gone where?' {keeper} asks. You say south-east, upon its own affairs. {keeper} looks for some time at the south-east corner of the room."
+     },
+     "sat": {
+      "talk": "The carters in from Soulby say the hill has sat down on the village. They hold the Fair on top of it.",
+      "told": "{keeper} hears you out about the hill. 'On the church?' {keeper} asks. You say that the church is half way up it, and that the bell still works. 'Then it got there,' says {keeper}."
+     },
+     "still": {
+      "talk": "The carters in from Soulby say the hill has stopped. It is not where it was, and it leans, and nobody likes to be the one to mention it.",
+      "told": "{keeper} hears you out about the hill. 'And it stopped for a song,' {keeper} says. You say that it took all three verses. 'I should keep hold of the words,' says {keeper}."
+     }
+    }
+   },
+   "lead": {
+    "seen": "The milestone on {heart} has a card tied to it, written with a very small pencil. ALL DISTANCES FROM KETTERICK THORN ARE WITHDRAWN, it says. THE HILL HAS MOVED.",
+    "ask": "priest",
+    "about": "the card on the milestone",
+    "says": "'Ketterick Law, at Soulby, in the north hills,' says {who}. 'Every road in four counties is measured from the thorn on top of it. They took a dead shepherd out of it, and it has gone after her.'"
+   }
   }
  ]
 }

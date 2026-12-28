@@ -45,8 +45,9 @@ Some things to know about these checks:
   the others want journeys of their own.
 - **A rule that only tells, once.** `Rule <id> when … once says "…" { }` needs no change in its braces, and lint asks
   for none. `once` comes before `says`.
-- **Deadlines.** Talk takes no time, so a deadline's slack is not felt in a conversation. Find a sensible one by
-  playing the paths against it (AU-30).
+- **Deadlines.** Talk takes no time unless its choice says so (`(30 minutes)`, `(2 hours)`), so a deadline that is to
+  be felt wants what is asked for to cost hours, or an answer that comes tomorrow. Play the shortest path to each ending
+  against it (AU-30).
 - **Names of the canon's.** A relation, measure or query of a name the shared rules or the engine use already, and a
   rule and an ending of one name, fail `verify`'s names (`bin/kyrie names <word>` says which; AU-35).
 - **Heard everywhere.** `verify` counts the telling rules with no anchor, each by name: heard wherever the company is.

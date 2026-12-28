@@ -1,0 +1,50 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+EVENT hill_orchard heard within dale when hedgeHour() and standsBy(hill, pasture) and state(hill, walking)
+*The hill moves in the afternoon, between one look and the next. A hedge goes down with a noise like a long breath, and where the far side of the damson orchard was there is now a green wall. Behind it Gerrold Bedlow's barn stands in the daylight again, like the stone out of a plum.*
+(Assert standsBy(hill, orchard).)
+---
+EVENT hill_ropes heard within dale when not ropeOff(churchyard) and (ropeHour() and state(hill, walking) or state(hill, trailing) or state(hill, gone))
+*The hawser on the church tower sings one clear note, and parts. Someone in the village shouts. The rope lies across the churchyard like a dropped line of washing, and the weathercock, which was leaning, straightens.*
+(Assert ropeOff(churchyard).)
+---
+EVENT hill_green heard within dale when fairNight() and dark() and not standsBy(hill, green) and state(hill, walking)
+*The hill comes over the orchard wall at dusk with every lantern on the green lit and facing it. It does not hurry. The damson trees go over under its toe one by one, softly, like people kneeling.*
+(Assert standsBy(hill, green).) (Assert treesDown(orchard).)
+---
+// She is taken up, and it comes to meet her: by the straight way, or round by the road.
+EVENT hill_comes heard within dale when state(hill, trailing) and not comes(hill)
+*Behind you, far off, the dale gives a long groan and begins to move. It does not come fast.*
+(Assert comes(hill).)
+---
+EVENT comes_straight heard within dale when state(hill, trailing) and comes(hill) and not goesRound() and not treesDown(orchard)
+*It comes the way a dog comes when the gate has been left open, and it comes the straight way, and one after another you hear the damson trees go over.*
+(Assert treesDown(orchard).) (Assert standsBy(hill, orchard).)
+---
+EVENT comes_led once heard within dale when state(hill, trailing) and comes(hill) and posyLeads(party)
+*It comes round by the road, and in front of it, in the dark, a child is humming.*
+---
+EVENT comes_sung once heard within dale when state(hill, trailing) and comes(hill) and sungStill(party) and not posyLeads(party)
+*It comes round by the road, as a thing does that has been spoken to.*
+---
+EVENT bones_back when state(hill, trailing) and holding(party, soulby_bones) and not dark() and watch(clock) >= liftedAt(hill) + 12
+*It is light, and she is not in the Bed. Corwen Thripp has come out to look for you, and holds out both hands for the box. 'She cannot be about the lanes by day,' he says. Behind him the hill has lost her, and begins to lean toward the churchyard.*
+(-1 soulby_bones) (hill is walking) (Retract comes(hill).)
+---
+EVENT hill_sits heard within dale when midnight() and state(hill, walking)
+*It stops at the churchyard wall. For a long moment nothing happens. Then the hill sits down.*
+(hill is onvillage) (Assert standsBy(hill, green).) (Assert treesDown(orchard).)
+---
+EVENT hill_arrives heard within dale when laidDown(party) and state(hill, trailing) and not dark() and watch(clock) >= laidAt(hill) + 12
+*The hill comes the last yards over the lip of its Bed and lowers itself into it by degrees, as a sleeper does who has been on a journey. The thorn on its crown shakes once and is still. The sheep go up it as if nothing had been said.*
+(hill is bedded) (Assert standsBy(hill, bed).)
+---
+EVENT yeldham_goes once when state(hill, gone) and not posyPushed(party) and within(party, dale)
+*Down on the road somebody is running after the hill with a brass rod on a tripod over his shoulder, and a very small pencil in his teeth.*
+(Perrin Yeldham is taken from the green)
+---
+// A hill sung still, and told afterwards, when the story of it was thought to be done.
+EVENT gone_later once when state(hill, gone) and reached(sung_still) and within(party, dale)
+*Ketterick Law goes down the dale at seventeen yards an hour, some time after everybody had got used to it. Soulby turns out to watch. Dorrit Sedgwick says to nobody, 'Well. About time.'*

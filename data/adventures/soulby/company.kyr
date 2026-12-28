@@ -1,0 +1,4 @@
+Module soulby "The Hill Goes Home" {
+  Company party "You" of 1 at road.
+  Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 3.
+}

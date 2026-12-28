@@ -82,9 +82,12 @@ Every situation, site, going-on, opening and adventure is a folder with a `modul
 ```
 
 - `source` may mix `.kyr`, `.scene` and `.persona` files; they are one module (`data/goings-on/factors/module.json`
-  mixes all three kinds).
+  mixes all three kinds). Their order is the order their rules and endings are asked in: what follows on from an
+  event in the same breath stands after it. A name may be used before the file that declares it.
 - `rules` are the packages of `data/rules` it reads (packages.json). `core` gives coin and `rations`; to `Give` any
-  other kind (`lamp_oil`) name `belongings` too, and in its Tiny spec's `horizon`.
+  other kind (`lamp_oil`) name `belongings` too, and in its Tiny spec's `horizon`; for somebody's regard (`(Nell likes
+  you)`), `bonds`. Coin is a measure, paid by `(pay Nell 15 gold)` or `Decrease quantity(actor, gold) by 15.`; `Spend`
+  is for things.
 - `unclocked` says why nothing of it goes by the clock, where nothing does (test/goings-on-clocks asks one or the
   other).
 - `imports` are placeholders the module declares (`Place road "the road" is room.`) and a campaign or scenario binds to
@@ -135,6 +138,11 @@ Passage steps "the steps down" is stair between mouth and hall.
 
 A rule that every way in a kind of place keeps (a climb that needs a rope, a drop nobody climbs back up) is said once,
 in a Passage's own words: `Entity sheer: law "the hanging links" needing rope.`, `Initially Assert law(ledge, sheer).`
+
+A thing that moves and is climbed (a hill, a ship, a house on a cart) wants one way up and one fact of where it stands:
+`Relation standsBy(thing, place) exclusive.`, an event that says it, and a rule that takes the way's foot after it by
+its `connects(<way>, ?from, ?to)` facts (`slope_moves`, `data/adventures/soulby/hill.kyr`). A gated way for each place it
+comes to has to be shut everywhere it is not.
 
 Say what each place is within, which ways join them, and how deep it lies; never where it is on the map. The map is
 worked out from those (`src/topology/plan-layout.ts`; DR-426), and `at x, y` is refused. An adventure written
@@ -327,6 +335,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    An event of its own is `EVENT seen once when …`; it teaches one fact, by an act after its line (`*The stone is
    gone.* (learn stone_gone)`), and never by a bracket. What a place's `.kyr` observes is told before a page's own
    lines: write it on the page, `[teaches fact]` before it, for it to fall in order.
+   An ending is a page, `ENDING sat_on: The Hill Sits Down when …`, and says more where more holds: its guarded lines
+   (`[when barnPaid(party)] *…*`) stand after the rest and are told with it (`data/adventures/soulby/endings.scene`).
+   A told line may set words between asterisks of its own (`*He hums *that* one.*`).
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
    `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A link changes nothing a
    page asks: that the pit is lit is said by the choice that lights it, `(the pit is lit) -> the pit, lit`, and the

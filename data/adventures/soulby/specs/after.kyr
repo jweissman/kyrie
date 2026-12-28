@@ -1,0 +1,40 @@
+// The mornings after: what Soulby keeps, in a world that goes on past the third night.
+Module soulby_after "The Hill Goes Home, the mornings after" {
+  Spec stakes "The damsons it walked over are stood up again, by whoever stays to do it" seed soulby in "after.campaign.json" {
+    Play corwen, leave, dusk, lift, lay, "Wait until first light", ">orchard", "Stand the fallen damsons".
+    Expect treesStaked(orchard).
+    Play ">green", ">orchard". Expect told "They lean a little".
+  }
+
+  Spec barn "The barn that was paid for is built again, with a door where the hill was" seed soulby in "after.campaign.json" {
+    Play barn, corwen, leave, dusk, lift, lay, "Wait until first light", ">pasture".
+    Expect told "a door in the end where the hill was".
+  }
+
+  Spec wage "The reeve will not have her thirty crowns back" seed soulby in "after.campaign.json" {
+    Play hush, corwen, leave, dusk, lift, lay, "Wait until first light", ">orchard", "Offer Hepsibah her thirty".
+    Expect told "It was a wage".
+  }
+
+  Spec church "A church half way up a hill is come to by the hill" seed soulby in "after.campaign.json" {
+    Play to_midnight, to_morning, ">green". Expect no choice "^To the churchyard".
+    Play ">flank", "^To the churchyard", "Talk to Corwen". Expect at(party, churchyard).
+  }
+
+  Spec hollow "Posy Ketterick is in the hollow, and it is warm yet" seed soulby in "after.campaign.json" {
+    Play verses, gentle, asked, pipe, answered, sing, play, ">bed", "Ask Posy what it is like".
+    Expect at(posy, bed) and not at(yeldham, green).
+    Expect no choice "^To the flank".
+  }
+
+  Spec later "A hill sung still may still be told, when everybody has got used to it" seed soulby in "after.campaign.json" {
+    Play verses, pipe, sing, to_morning, gentle, asked, dusk, "Ask Posy what the hill said", play.
+    Expect state(hill, gone) and reached(sung_still) and not reached(told_at_last).
+    Expect told "Well. About time".
+  }
+
+  Spec witness "Dorrit Sedgwick is asked to Dun Rì, and has something to tell the next one" seed soulby in "after.campaign.json" {
+    Play corwen, leave, dusk, lift, lay, "Wait until first light", ">green", "Ask Dorrit about the letter".
+    Expect knows(party, seat_witness).
+  }
+}

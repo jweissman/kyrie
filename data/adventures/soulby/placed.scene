@@ -1,0 +1,15 @@
+---
+id: soulby
+title: The Hill Goes Home
+---
+EVENT word_old when over() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_gone_old when state(hill, gone) and not stale(word_gone)
+(Assert stale(word_gone).)
+---
+EVENT word_sat_old when state(hill, onvillage) and not stale(word_sat)
+(Assert stale(word_sat).)
+---
+EVENT word_still_old when state(hill, still) and over() and not stale(word_still)
+(Assert stale(word_still).)
