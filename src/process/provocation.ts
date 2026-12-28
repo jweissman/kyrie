@@ -45,9 +45,11 @@ export class Provocation {
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
     if (!world || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) { return undefined; }
+    const lurks = DeclaredReads.optional(world, 'lurks'), waits = new Set(lurks.map(f => f.args[0]));
+    // One that lies in wait in its own lair is known by its sign alone: in the dark nothing tells of it.
     const kept = [...DeclaredReads.optional(world, 'drawable'),
-      ...DeclaredReads.optional(world, 'lair').filter(f => f.args[1] === to)];
-    const bands = this.signed(action, world) ? [...kept, ...world.related('lurks')] : kept;
+      ...DeclaredReads.optional(world, 'lair').filter(f => f.args[1] === to && !waits.has(f.args[0]))];
+    const bands = this.signed(action, world) ? [...kept, ...lurks] : kept;
     return bands.map(f => f.args[0]!).find(g => world.one('at', g) === to
       && this.heard(world, g, here) && !this.holds(world, 'routed', g)
       && this.falls(world, g, b.actor) && !this.lets(world, g, b.actor));
