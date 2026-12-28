@@ -58,8 +58,8 @@ describe('a story told of at home', () => {
   it('is told to whoever lodges travellers there, or where nobody does, to who buys of them; and is an aim', () => {
     const inn = said({ innkeeper: 'Finnan', merchant: 'Levan' }), gate = said({ innkeeper: '', merchant: 'Hild' });
     expect(inn).toContain('Topic gate_quarn_beyond_back_home with home_innkeeper "Tell {home_innkeeper} you have been to the Quarn Edge"');
-    expect(inn).toContain('Objective gate_quarn_beyond_back_home_aim when stale(gate_quarn_beyond) and not '
-      + 'done(gate_quarn_beyond_back_home) and not done(gate_quarn_beyond_back_home_struck) toward home_innkeeper by home_taproom ');
+    expect(inn).toContain('Objective gate_quarn_beyond_back_home_aim when stale(gate_quarn_beyond) until '
+      + 'done(gate_quarn_beyond_back_home) or done(gate_quarn_beyond_back_home_struck) toward home_innkeeper by home_taproom ');
     expect(gate).toContain('Topic gate_quarn_beyond_back_home with home_merchant "Tell {home_merchant} you have been to the Quarn Edge"');
     expect(gate).toMatch(/Objective gate_quarn_beyond_back_home_aim when .* toward home_merchant by home_gate /);
     // The home town is asked nothing of a country nobody has been to; any other town may be, and has no aim of it.
