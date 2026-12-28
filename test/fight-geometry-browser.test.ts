@@ -163,8 +163,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     if (process.env.KYRIE_SHOT) { await page.screenshot({ path: `${process.env.KYRIE_SHOT}/fight-${width}.png` }); }
     const targets = page.locator('.fight .foes .fighter.target');
     expect(await targets.count()).toBeGreaterThan(1);
-    // And asked in place of the hand's rows, one row for each (OR-116, OR-1296): clicking a card is not the only way.
-    expect(await page.locator('.fight .hand .whom [data-action="whom"]').count()).toBe(await targets.count());
+    // And asked in place of the hand's rows (OR-116, OR-1296): clicking a card is not the only way. One row for each
+    // that anything tells from the rest, and one for all of a kind that nothing does (OR-12810).
+    const asked = await page.locator('.fight .hand .whom [data-action="whom"]').count();
+    expect([asked > 1, asked <= await targets.count()]).toEqual([true, true]);
     expect(await page.locator('.fight .hand-menu:not(.whom)').count()).toBe(0);
     // Where the hand's rows stood (OR-1563), at the left of a wide screen.
     expect(await Walk.column(page)).toBe(true);
