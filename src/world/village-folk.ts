@@ -21,10 +21,15 @@ export class VillageFolk {
   // The coin a life of the plainest standing sets out with, less a torch's.
   static readonly purse = 6;
   static lines(region: Region, s: Settlement): string[] {
-    const values = { t: s.id }, own = (group: string, of: Record<string, string>) =>
-      KyrTemplates.group(Village.template, group, of, 'village folk');
-    return [...own('hours', values), ...own('who', values), ...this.of(region, s).flatMap(x => [
-      ...KyrTemplates.declared(x.section.lines, x.values, 'village folk'), ...own('for_hire', x.values)]), ...own('told', values)];
+    const values = { t: s.id }, hands = this.of(region, s);
+    return [...this.group('hours', values), ...this.group('who', values), ...hands.flatMap(x => this.hand(x)),
+      ...this.group('told', values)];
+  }
+  private static hand({ section, values }: VillageHand): string[] {
+    return [...KyrTemplates.declared(section.lines, values, 'village folk'), ...this.group('for_hire', values)];
+  }
+  private static group(group: string, values: Record<string, string>): string[] {
+    return KyrTemplates.group(Village.template, group, values, 'village folk');
   }
   static of(region: Region, s: Settlement): VillageHand[] {
     const key = `${RegionKey.of(region)}:${s.id}:hires`, taken = StoryPeople.country(region), t = s.id;
@@ -55,7 +60,7 @@ export class VillageFolk {
       open = open.flatMap(chosen => next.map(o => [...chosen, o])).filter(x => this.apart(x));
     }
     const chosen = open.find(x => this.hours.every((_, h) => x.filter(o => this.today(o[h]!)).length >= 2));
-    if (!chosen) { throw new Error(`village.kyrt leaves two for hire at one place, or nobody a new life can pay, in every arrangement (${key})`); }
+    if (!chosen) { throw new Error(`village.kyrt: two for hire at one place, or none a new life can pay (${key})`); }
     return this.hours.map((_, h) => chosen.map(o => o[h]!));
   }
   // Whether in every part of the day those chosen stand at places of their own.
