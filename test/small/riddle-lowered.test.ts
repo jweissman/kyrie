@@ -23,7 +23,7 @@ const hand = readFileSync('test/fixtures/riddle/rite-by-hand.kyrt', 'utf8');
 // written by hand, by the riddle's own flags.
 const aim = woods.find(l => l.startsWith('  Objective {t}_wood_answer'))!;
 const aimByHand = '  Objective {t}_wood_answer when {t}_rite_put(party) and not {t}_rite_doubted(party) and not knows(party, '
-  + '{t}_wood_door) and not knows(party, {w}_named) toward {t}_priest "x".';
+  + '{w}_named) until knows(party, {w}_named) toward {t}_priest "x".';
 const filled = (t: string) => t.replaceAll('{{t}_priest}', 'Mother Ash').replaceAll('{t}_', '').replaceAll('{w}_', 'barrow_')
   .replaceAll('{site}', 'the barrow');
 const world = (rite: string) => `Place shrine "the shrine" is room. Company party "You" of 1 at shrine.
@@ -106,7 +106,7 @@ describe('a riddle put by someone', () => {
   // and not yet answered), so that no author names the flags the form keeps for itself; it holds exactly when the
   // hand-written aim over those flags held, asked, answered wrong, and answered right.
   it('is read by its phase in an aim, which holds as the aim over its flags held', async () => {
-    expect(aim).toMatch(/when \{t\}_rite\(put\) and not knows\(party, \{t\}_wood_door\)/);
+    expect(aim).toMatch(/when \{t\}_rite\(put\) and not knows\(party, \{w\}_named\) until /);
     expect(aim).not.toMatch(/_rite_put|_rite_doubted/);
     const holds = async (rite: string, objective: string, ...steps: string[]) => {
       const t = await Tiny.start(world(`${rite}\n${filled(objective)}`), { horizon: [] });

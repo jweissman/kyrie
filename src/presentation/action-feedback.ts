@@ -102,9 +102,9 @@ export interface ActionFeedback {
   // What a word with somebody gave it to do, not followed (AimMet.given), each in its words.
   given?: string[];
   // The aim followed, past doing: what it stood on has gone (AimsConcluded).
-  past?: true;
+  past?: string;
   // The aim followed, over by nothing the record can name, with none followed in its place (AimMet).
-  over?: true;
+  over?: string;
   // Light brought by it to where the company stood in the dark (LitPlace).
   lit?: true;
 }

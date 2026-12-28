@@ -36,7 +36,9 @@ export class AimMet {
     // One that ended by nothing the record can name, and none followed after it, is said to be over all the same: the
     // page had dropped it without a word (OR-13015).
     const over = !kept && !ended && !on && after.running !== false;
-    return { ...ended === 'lapsed' ? { past: true } : {}, ...on ? { turned: { on } } : {}, ...over ? { over: true } : {} };
+    // Which it was is said with it: "Your aim is over." had left the player to remember it.
+    const which = mine ? AimSaid.title(FictionalTime.prose(mine)) : '';
+    return { ...ended === 'lapsed' ? { past: which } : {}, ...on ? { turned: { on } } : {}, ...over ? { over: which } : {} };
   }
   // What a word with somebody gave the company to do, another aim followed or none: said to be an aim, for its own
   // words had been a promise made and no more ("Say you will kill it for him", the careful reader's P79, OR-12955). A
@@ -55,13 +57,17 @@ export class AimMet {
   static lines({ given, ...on }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'over' | 'given'>): ExchangeLine[] {
     return [...this.followed(on), ...(given ?? []).map(aim => ({ text: `An aim to take up: ${aim}`, kind: 'change' as const }))];
   }
+  private static named(aim: string): string {
+    return !aim ? '.' : `: ${AimSaid.doing(aim) ? this.led(aim) : aim}.`;
+  }
+  private static led(aim: string): string { return `${aim.charAt(0).toLowerCase()}${aim.slice(1)}`; }
   private static followed({ met, turned, past, over }: Pick<ActionFeedback, 'met' | 'turned' | 'past' | 'over'>):
     ExchangeLine[] {
-    if (over) { return [{ text: 'Your aim is over.', kind: 'change' }]; }
+    if (over !== undefined) { return [{ text: `Your aim is over${this.named(over)}`, kind: 'change' }]; }
     const now = met?.on ?? turned?.on;
-    if (past) { return [{ text: `Your aim is past doing.${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
+    if (past !== undefined) { return [{ text: `Your aim is past doing${this.named(past)}${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
     const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`
-      : AimSaid.doing(now) ? `Your aim is met: now ${now.charAt(0).toLowerCase()}${now.slice(1)}` : `Your aim is met. Your aim now: ${now}`;
+      : AimSaid.doing(now) ? `Your aim is met: now ${this.led(now)}` : `Your aim is met. Your aim now: ${now}`;
     return text ? [{ text, kind: 'change' }] : [];
   }
 }

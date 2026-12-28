@@ -130,7 +130,7 @@ describe('an aim met', () => {
     expect(await walk('not been(party, foot)')).toEqual([[{ kind: 'aim', aim: 't__gone', ended: 'met', by: 't__foot',
       handled: 'covered', witness: 'at:t__foot' }], ['Your aim is met.']]);
     // By nothing on the record, it is said to be over (OR-13015).
-    expect(await walk('at(party, top)')).toEqual([[], ['Your aim is over.']]);
+    expect(await walk('at(party, top)')).toEqual([[], ['Your aim is over: search the head of the shaft for any sign of her.']]);
   });
   // Or by finding out what it was to find out, or meeting whom it was to meet, where it led (OR-11508; the observer, 25
   // December: "Ask at Finnan's house after the work" was asked, and the aim was on no page after, with no word of it).

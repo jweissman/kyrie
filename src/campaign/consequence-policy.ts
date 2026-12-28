@@ -111,6 +111,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
   // has heard it yet, and it is told a day after, in words, by whoever has.
   'noised', 'ownWords',
+  // Whom the company has told where it has been, and what it did there (bonds.kyr): the talk's own words tell it, or
+  // the thing they were waiting to hear of, done.
+  'outingNamed', 'heardOuting', 'heardDeed',
   // Somebody sent to the company (messengers.kyr, OR-12577): how far along the road they are, whether they have called,
   // and their question taken home unanswered. They tell it themselves, as they come in and as they are met again.
   'messageBy', 'calledOn', 'errandDone', 'replied', 'asks'] as const;

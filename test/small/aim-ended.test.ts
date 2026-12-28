@@ -37,7 +37,7 @@ describe('an aim ended, written out and by its names', () => {
     });
     it(`lapses as what it stood on goes, and is never said met (${how})`, async () => {
       expect(await after(aim, 'Send the watch home')).toEqual({ ended: [['t__signal', 'lapsed', 't__posted(t__gate)']],
-        said: ['Your aim is past doing.'] });
+        said: ['Your aim is past doing: light the beacon for the watch.'] });
     });
     it(`set aside, is said nothing of, whatever becomes of it (${how})`, async () => {
       expect((await after(aim, 'Light the beacon', false)).said).toEqual([]);
