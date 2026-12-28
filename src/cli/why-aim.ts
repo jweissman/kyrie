@@ -3,6 +3,7 @@ import type { Campaign } from '../campaign/campaign';
 import { Undertakings } from '../presentation/undertakings';
 import { AimSuccession, type AimGone, type SucceededBy, type Successor } from '../session/aim-succession';
 import type { Journey } from '../session/journey';
+import { AimUntied } from './aim-untied';
 import type { WhySources } from './why-sources';
 
 // An aim ended in the steps played: the step, the watch, how it ended and by which fact (AimsConcluded's record; none
@@ -95,7 +96,15 @@ export class WhyAim {
       : ['    could have followed: none, no aim having arisen with its going'],
     ...passed.length ? [`    held already, and so not gone on into: ${passed.map(o => this.local(o)).join(', ')}`] : [],
     `    followed: ${on ? `${this.local(on.next)}, as it ${this.ways[on.by]}` : 'none'}`,
-    ...on ? [`    chosen by a name: ${on.by === 'name' ? this.renamed(on, next) : 'no'}`] : []];
+    ...on ? [`    chosen by a name: ${on.by === 'name' ? this.renamed(on, next) : 'no'}`] : [this.untied(at, e.gone)]];
+  }
+  // Why none was, and what the author would write for one to be.
+  private static untied(at: Objective, gone: AimGone): string {
+    const { why, on, more } = AimUntied.of(at, gone), end = on && AimUntied.end(on);
+    if (!on || !end) { return `    why none: ${why}; an aim of its story with the same end (until) would be followed`; }
+    const until = `until ${this.condition(on, end)}`, name = this.local(on);
+    return `    why none: ${why}; one end (until) ties ${more ? 'one of its story' : name} to it${more ? `, as ${name}` : ''}: `
+      + `${this.local(at)} when ${this.condition(at, at.when)} ${until}${on.until ? '' : `, and ${name} ${until}`}`;
   }
   // What would have been followed, had the two not been named alike.
   private static renamed(on: Successor, next: Successor | undefined): string {

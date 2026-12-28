@@ -40,6 +40,14 @@ describe('an aim that ended, asked why', () => {
     expect(followed).toBeUndefined();
     expect(told).toContain('harbourmaster: arose with its going; nothing ties it to this one');
     expect(told).toContain('followed: none');
+    expect(told.at(-1)).toBe('why none: 2 aims arose with its going, and nothing says which of them is next; one end (until) '
+      + 'ties one of its story to it, as harbourmaster: ask_her when not told(party) and not asked(party) until told(party)');
+  });
+  it('says what to write for it to go on, and written so it does', async () => {
+    const kyr = favour('ask_her', 'harbourmaster', { until: 'asked(party)' }), { told } = await why(kyr, 'ask_her', ask);
+    const written = told.at(-1)!.split('harbourmaster: ')[1]!;
+    const { followed } = await why(kyr.replace(/Objective ask_her when .*? until \S+/, `Objective ${written}`), 'ask_her', ask);
+    expect([written.startsWith('ask_her when '), followed]).toEqual([true, 't__harbourmaster']);
   });
   it('says that one end ties the two, whatever they are called, and that no name chose it', async () => {
     const { told, followed } = await why(favour('ask_her', 'harbourmaster', { and: ' and not asked(party)' }), 'ask_her', ask);
