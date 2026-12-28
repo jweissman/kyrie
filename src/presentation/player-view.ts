@@ -51,7 +51,7 @@ export interface PresentEntity {
   // role: who they are, where their name says it with them (Entity.role).
   id: string; name: string; type: string; role?: string;
   members?: { name: string; raceId: string; classId?: string; level: number; hp: number; maxHp: number;
-    backgroundId?: string; professionId?: string }[];
+    backgroundId?: string; professionId?: string; variations?: readonly string[] }[];
   state?: 'dead' | 'incapacitated'; intact?: boolean; activity?: string; condition?: string;
   // The container it is seen in, and whether it lies on it (a shelf, a surface) rather than in it.
   within?: string; on?: true;
@@ -424,6 +424,7 @@ export class PlayerView {
         members: ids.map(id => ReadoutReads.creature(campaign, id)!).map(c => ({ name: c.name, raceId: c.raceId,
           classId: c.classId, level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp,
           ...c.backgroundId ? { backgroundId: c.backgroundId } : {},
+          ...c.variations?.length ? { variations: c.variations } : {},
           ...c.professionId ? { professionId: c.professionId } : {} })),
         ...(this.test(world, 'dead', e.id) ? { state: 'dead' as const } :
           !this.test(world, 'able', e.id) ? { state: 'incapacitated' as const } : {}) };

@@ -9,6 +9,8 @@ import { Tiny } from './tiny';
 export class TinyCrypt {
   static readonly errand = `Person gil "Gil" at road { Role "a carter". Peaceable. }
   Objective bread when at(gil, road) toward gil "Carry the bread to Gil.".`;
+  static readonly hob = `Person hob "Hob" at v_green { Role "a ditcher". Peaceable. Class warrior. Level 1. }
+  Initially Assert willing(hob, party).`;
   static sections(group: string): KyrSection[] { return Village.template.sections.filter(x => x.group === group); }
   static options(group: string): string[] { return this.sections(group).map(x => x.option); }
   static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '')

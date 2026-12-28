@@ -8,6 +8,7 @@ import { EngineHost } from '../web/engine/engine-host';
 import { RowLit } from '../src/frame/row-lit';
 import type { Frame } from '../src/creation/protocol';
 import { Played } from './support/played';
+import { Walked } from './support/walked';
 
 // What the dead man's map marked, found, is said and seen through: the cross on the map had given a box the catalog
 // calls empty, with no word of it and nothing for the finding (round 7, K 139-142).
@@ -33,8 +34,10 @@ describe('the dead man\'s map, its cross dug', () => {
     const host = new EngineHost(() => undefined);
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'pufopude', origin: 'map',
       party: [{ name: 'Leofric', raceId: 'human', classId: 'warrior' }] });
-    await host.handle({ kind: 'travel', destination: 'region__s1_wood_stones' });
-    const page = await host.handle({ kind: 'perform', command: 'search(region__s1_wood_stones)' }) as Frame;
+    for (const c of ['travel:region__s1_crypt', 'light_item(region__party_1__torch)',
+      'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'attack(region__s1_crypt_foe)',
+      'go(region__s1_crypt_slab,region__s1_crypt_vault)']) { await Walked.fought(host, c); }
+    const page = await host.handle({ kind: 'perform', command: 'search(region__s1_crypt_vault)' }) as Frame;
     const place = page.question!.place!, row = place.rows.find(r => r.id === place.lit)!;
     expect(row.command).toStartWith('take_item(origin__cache,');
     expect(RowLit.bears(place, row, 'undertaking')).toBe(true);
