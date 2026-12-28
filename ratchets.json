@@ -265,7 +265,7 @@
   "knowledge-door.[\"src/session/travel.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/session/travel.ts\",\"facts\"]": {"direction":"min","value":20},
   "knowledge-door.[\"src/session/travel.ts\",\"rules\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/session/travel.ts\",\"world\"]": {"direction":"min","value":14},
+  "knowledge-door.[\"src/session/travel.ts\",\"world\"]": {"direction":"min","value":13},
   "knowledge-door.[\"src/session/ways-found.ts\",\"facts\"]": {"direction":"min","value":8},
   "knowledge-door.[\"src/ui/choice-grouping.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/ui/choice-grouping.ts\",\"world\"]": {"direction":"min","value":8},

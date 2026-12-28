@@ -48,7 +48,7 @@ export class Stranded {
   // A journey that would set out down one, and so go nowhere (JourneyLaid.halts).
   private static halts(campaign: CampaignView, { kind, choice }: Candidate): boolean {
     return kind === 'travel' && choice.startsWith('travel:')
-      && JourneyLaid.halts(campaign, choice.slice('travel:'.length));
+      && JourneyLaid.halts({ campaign }, choice.slice('travel:'.length));
   }
   // The four, none of them first that goes by a snare whose worst could end the one who plays as they stand, where one
   // is beside it that does not, or another way stands open here (cands): at four hit points, in the runs under a town,
