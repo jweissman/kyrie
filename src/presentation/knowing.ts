@@ -48,6 +48,11 @@ export class Knowing {
   static here(campaign: CampaignView): string | undefined {
     return campaign.playerActor ? campaign.world.one('at', campaign.playerActor) : undefined;
   }
+  // What the company itself has changed, by the world's record of who changed what (changedBy).
+  static changed(campaign: CampaignView): Set<string> {
+    const w = campaign.world, ours = new Set(['party', campaign.playerActor ?? '']);
+    return new Set(w.related('changedBy').filter(r => ours.has(r.args[1]!)).map(r => r.args[0]!));
+  }
   // The kind of a thing the company is offered or sees (a ware on a counter: Streamvillage's iron spikes,
   // AimMeans.kit).
   static kind(campaign: CampaignView, id: string): string | undefined { return this.kindIn(campaign.world, id); }
