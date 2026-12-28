@@ -19,6 +19,8 @@ const hythe = (...facts: string[]) => `
   Passage adit "the adit" is path between green and mine.
   Passage track "the track" is path between green and den taking 20 minutes.
   Passage road "the road" is road between green and mill taking 60 minutes.
+  Place wood "the wood over Hythe" is room within hythe outdoors.
+  Passage ride "the ride" is path between green and wood taking 80 minutes.
   Person mabel "Mabel" at shop { Role "a jeweller". Ancestry human. Peaceable. Pronouns she. }
   Person hob "Hob" at inn { Role "innkeeper". Ancestry human. Peaceable. Pronouns he. }
   Topic loan with hob "Pay Hob the thirty coin" when quantity(party, gold) >= 30 and not paid(party) once {
@@ -136,6 +138,15 @@ describe('a sale is not led', () => {
     const now = (await home('far')).journey.measure('watch', 'clock');
     await none(await home('save', tide(now + 12)));
     expect(sale(await home('save', tide(now + 1440)))).toBeDefined();
+  });
+  it('from the town\'s own woods, an hour and more from its buyer', async () => {
+    const t = await home('far');
+    await t.play('^To the wood over Hythe');
+    expect(t.where()).toBe('t__wood');
+    await none(t);
+    expect(four(t)[0]).toMatch(/^\*/);
+    await t.play('^(To|Back to) the green');
+    expect(four(t)[0]).toBe("To Mabel's shop, to sell the aquamarine");
   });
   it('of what an aim held asks after, nor of somebody\'s own, nor to one who has not the coin or will not deal', async () => {
     await none(await home('far', 'Objective back when carries(party, gem) and not raised(party) toward hob "Give {hob} the stone.".'));

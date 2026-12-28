@@ -352,7 +352,7 @@
   Passage mint_road "the Mint pay road" is path between {t}_taproom and mint_stone taking 80 minutes.
   Passage mint_enter "the threshold that wakes Orra’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
   Entity mint_letter: fact "Senn’s notice. Her dead father walks the Mint road.".
-  Action mint_notice "Read Senn’s notice" at {t}_taproom {
+  Action mint_notice "Read a torn notice" at {t}_taproom {
     Requires not knows(actor, mint_letter) and not mint_burial().
     Time 1.
     On success { Assert knows(actor, mint_letter). }
