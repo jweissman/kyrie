@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { PlayerView } from '../../src/presentation/player-view';
 import { Tiny } from '../support/tiny';
 
 // A disposition beside the temperament (OR-12575, DR-504; the owner, 27 December: "it would be nice if people had a
@@ -165,7 +164,7 @@ describe('a band whose better the company put down', () => {
   };
   it('lays down its arms as the company comes in, unless it is stern or it was in another place', async () => {
     const t = await met('');
-    expect(Shop.told(t)).toContain('hands held open: ‘We heard what you did to the captain. Take it all.’');
+    expect(Shop.told(t)).toContain('hands held open: ‘We heard about the captain. Take it all.’');
     expect([Shop.holds(t, 'yielded', 'gang', 'party'), Shop.holds(t, 'tolerates', 'gang', 'party')]).toEqual([true, true]);
     for (const other of [met('Manner proud.'), met('', '')]) {
       expect(Shop.holds(await other, 'yielded', 'gang', 'party')).toBe(false);
