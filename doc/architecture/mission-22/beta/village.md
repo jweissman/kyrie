@@ -34,8 +34,10 @@ reader's. The lit row meeting it says only that the gold knows the way.
   the twelve for hire. Two at most stand on a page, and each has at most three things to talk of: who would come along,
   what is worth going to see, what is bought and sold.
 - **The basic callings,** warrior, cleric, thief and mage, are each there three times over, as different people with
-  their own reasons. Three or four are about at any hour, each at their own place, and they keep hours: whoever is at
-  the well in the morning is at the healer's fire by night.
+  their own reasons. One of each is about at any hour, each at their own place, and they keep hours: as one goes off to
+  the fields another comes in. Two at least of the four ask no more than a new life sets out with.
+- **Whoever keeps a door says who is about** when asked who would come along: one of each calling, and where. What else
+  they know, the woods, the works and what the church is short of, can be asked after it.
 - **A plot of land** is for sale by the green, and a house can be put up on it.
 - **A path goes to the town,** which the village speaks of as the town.
 

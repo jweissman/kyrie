@@ -3122,6 +3122,8 @@
     "test/come-late.test.ts": 8100,
     "test/small/book-trial.test.ts": 4500,
     "test/small/standing-led.test.ts": 5500,
-    "test/small/village.test.ts": 6290
+    "test/small/village.test.ts": 6290,
+    "test/small/village-hours.test.ts": 4200,
+    "test/village-folk.test.ts": 15000
   }
 }
