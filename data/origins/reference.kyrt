@@ -49,6 +49,7 @@
 // trade comes in at, and the way to it (OR-2036's walk of every origin); between, the woods' own aims lead, to the
 // shrine-keeper, who knows what is under the stones (RegionWoods).
 --- debt
+  Relation sent(group, group). Initially Assert sent(party, keeper).
   Entity door: fact "The way down".
   Entity house: fact "{keeper} buys what comes out of {wild}, at {inn}". Entity indoor: passage "The way in".
   Initially Assert established(house). Initially Assert knows(party, house).
