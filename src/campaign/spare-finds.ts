@@ -1,7 +1,8 @@
-import { EntityIndex, ModuleWriter, Spatial, type Module, type World } from 'kyr-lang';
+import { Caches, EntityIndex, ModuleWriter, Spatial, type Module, type World } from 'kyr-lang';
 
 // A thing found that a buyer will take, and what they give for it.
 export interface Find { item: string; kind: string; coin: number }
+interface Named { of: WeakRef<Module>; things: ReadonlySet<string> }
 
 // What the company found and has no more use for, that one buyer takes in one act (belongings.kyr's sell_finds, whose
 // `foundSpare` says which things those are; OR-13283): dearest first, as far as the coin in the buyer's house goes.
@@ -42,19 +43,22 @@ export class SpareFinds {
     return asked;
   }
   // Each thing and kind that an act asks for by name (a chain to be hung again in its shrine, a spoon somebody would
-  // know): whatever a story still has a use for, whether or not an aim says so.
+  // know): whatever a story still has a use for, whether or not an aim says so. Kept for the module last asked of, and
+  // no hold on it: going through a country's two thousand acts is five milliseconds, and a buyer's page asks each time.
   private static storied(module: Module): ReadonlySet<string> {
-    const kept = this.named.get(module);
-    if (kept) { return kept; }
+    const kept = this.kept.get('last');
+    if (kept?.of.deref() === module) { return kept.things; }
     const { byId } = EntityIndex.of(module.entities), named = new Set<string>();
     for (const a of module.actions) {
       ModuleWriter.conditionCalls(a.requires, c => { c.args.forEach(x => named.add(x)); return c; });
     }
     const things = new Set([...named].filter(x => ['item', 'itemkind'].includes(byId.get(x)?.type ?? '')));
-    this.named.set(module, things);
+    this.kept.set('last', { of: new WeakRef(module), things });
     return things;
   }
-  private static readonly named = new WeakMap<Module, ReadonlySet<string>>();
+  private static weighed(this: void, _: string, { things }: Named): number { return 64 * things.size; }
+  private static readonly kept = Caches.make<string, Named>({ name: 'things an act asks for by name', layer: 'runtime',
+    scope: 'process', weigh: this.weighed, most: 1 });
   // Whoever else of the buyer's town would name a price.
   private static rivals(w: World, buyer: string): string[] {
     const town = this.town(w, buyer);
