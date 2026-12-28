@@ -44,9 +44,11 @@ export class TalkFocus {
     // conversation's second place beside topics that could be taken (the owner's play, 17 November).
     const spent = said.filter(c => at.asked.includes(c.id) || !!c.again || !!c.disabled);
     const fresh = said.filter(c => !spent.includes(c)), heard = new Set(at.heard ?? []);
-    // What pays the company first: someone marked as having something for it says what (see Owed). Then its
-    // journey told, which they have asked for, or asked to be told of (bonds.kyr's tell_outing).
-    const led = [...fresh.filter(c => TalkFocus.pays(c, at.paying)), ...fresh.filter(c => TalkFocus.tells(c)),
+    // What they wait to be answered, first of all (OR-12933). What pays the company next: someone marked as having
+    // something for it says what (see Owed). Then its journey told, which they have asked for, or asked to be told of
+    // (bonds.kyr's tell_outing).
+    const led = [...fresh.filter(c => c.awaited), ...fresh.filter(c => TalkFocus.pays(c, at.paying)),
+      ...fresh.filter(c => TalkFocus.tells(c)),
       ...at.led ? fresh.filter(c => c.command === at.led || c.id === at.led
         || !!c.children?.some(k => k.command === at.led)) : [],
     // What the glance found in them, that their likeness is drawn for (see Promoted.inside): never under the fold.
@@ -109,8 +111,10 @@ export class TalkFocus {
   static tells(c: Choice): boolean { return c.does === 'tell_outing'; }
   // With that first, whatever else is to be said, a riddle of theirs still to be answered among it.
   static told(all: Choice[]): Choice[] { return [true, false].flatMap(t => all.filter(c => TalkFocus.tells(c) === t)); }
-  // What gives its place on the first page to no colour.
-  static kept(c: Choice, paying?: string[]): boolean { return TalkFocus.tells(c) || TalkFocus.pays(c, paying); }
+  // What gives its place on the first page to no colour, an answer they wait for among it.
+  static kept(c: Choice, paying?: string[]): boolean {
+    return !!c.awaited || TalkFocus.tells(c) || TalkFocus.pays(c, paying);
+  }
   // What the company has come to say or to settle with them, before what they might tell it (see TalkWeight): news it
   // brings (the rats' report to Beak, fifth under Something else in the second fresh playtest of 7 November), the debt
   // paid, asking someone to come along, being told where something is; and taking on one looking for work. By what

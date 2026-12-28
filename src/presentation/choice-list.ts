@@ -63,8 +63,9 @@ export interface Choice {
   // spent: done here with nothing new to give, for now (Spent, OR-6700): drawn in neutral grey by every client.
   // lesson: what a lesson teaches, by name (see Act.lesson).
   // kindles: it lights the dark the company stands in (Kindling).
-  answer?: boolean; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true; lesson?: string;
-  kindles?: true;
+  // awaited: an answer to what one of the company asked of it (Act.awaited).
+  answer?: boolean; awaited?: true; own?: boolean; deed?: boolean; spoken?: boolean; again?: true; spent?: true;
+  lesson?: string; kindles?: true;
   // What it risks, said on it before it is chosen (see Marks).
   marks?: Mark[];
   // The emblem drawn beside its words: a spell's school or domain (see SpellSchools), an icon in ink, never a tone.
@@ -330,6 +331,7 @@ export class ChoiceList {
       ...ChoiceKind.of(a),
       ...(a.moves ? { moves: true } : {}), ...(a.teaches ? { teaches: true } : {}),
       ...(a.grave ? { grave: a.grave } : {}), ...(a.answer ? { answer: true } : {}), ...(a.own ? { own: true } : {}),
+      ...a.awaited ? { awaited: true } : {},
       ...(a.deed ? { deed: true } : {}), ...(a.spoken ? { spoken: true } : {}), ...a.versus ? { versus: a.versus } : {},
       ...(a.again ? { again: true } : {}), ...(a.alone ? { alone: a.alone } : {}), ...(a.news ? { news: true } : {}),
       ...(a.apart ? { apart: a.apart } : {}), ...(a.instead ? { instead: a.instead } : {}),
