@@ -330,7 +330,7 @@
   }
 --- who priest
   Topic {t}_priest_matter with {t}_priest "Ask {{t}_priest} who would come along" when {t}_about() and not companyFull(actor) {
-    Says "'I would sooner you went with somebody,' says {{t}_priest}.".
+    Says "'I would sooner you did not go alone,' says {{t}_priest}.".
     On discuss { Assert {t}_asked(actor). Assert toldMatter({t}_priest, actor). }
   }
 --- who smith
