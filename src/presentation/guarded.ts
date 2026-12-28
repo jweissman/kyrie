@@ -58,10 +58,10 @@ export class Guarded {
   }
   // Or any band met there whose fights would fell the one who plays as the company stands (OR-412): the page leads
   // into none, and the aim's way back in to it had been led again at once, the weir route's buck rat to and fro.
-  // Weighed, never said: read of the forecast alone (there), so that why it changed is kept for the page that says it.
+  // Weighed, never said, and by that question alone (fells): why it changed is kept for the page that says it.
   private static felling(campaign: CampaignView, place: string): string | undefined {
     return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
-      && !!DangerSense.there(campaign, g)?.mortal);
+      && DangerSense.fells(campaign, g));
   }
   // Whether a room holds dwellers the page leads into no fight with, as the company would meet them there
   // (DangerSense.shuns: beyond it, or for someone alone one they could fall in; Marks.dreaded at the door; OR-412,

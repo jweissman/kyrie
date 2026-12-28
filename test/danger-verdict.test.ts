@@ -28,11 +28,18 @@ describe('a fight beyond the company', () => {
 // the whole reckoning of the same band at every asking of a walk that goes down into the barrow (s0's life 13): the
 // robbers, the stair's spirits and the recess's dead, met whole, hurt and with a hand more (test/small/forecast-asks
 // holds the rest). Read in passing: the whole is reckoned beside each answer, and changes nothing it is asked of.
-const asks = DangerSense.asks;
-afterEach(() => { DangerSense.asks = asks; });
+// And whether the one who plays would fall in it (fells, OR-13221), the same way.
+const { asks, fells } = DangerSense;
+afterEach(() => { Object.assign(DangerSense, { asks, fells }); });
 describe('a fight asked of on the way down', () => {
   it('is said as the whole reckoning says it, band by band', async () => {
     const said: { band: string; asked: boolean; whole: boolean }[] = [], bands = new Set<string>();
+    const fallen: boolean[][] = [];
+    DangerSense.fells = (campaign, group) => {
+      const falls = fells.call(DangerSense, campaign, group);
+      fallen.push([falls, !!DangerSense.there(campaign, group)?.mortal]);
+      return falls;
+    };
     DangerSense.asks = (campaign, group) => {
       const asked = asks.call(DangerSense, campaign, group), r = DangerSense.there(campaign, group);
       said.push({ band: group, asked, whole: !!r && (DangerSense.grave.has(r.danger) || !!r.mortal) });
@@ -48,11 +55,13 @@ describe('a fight asked of on the way down', () => {
       const { exits, party } = h.glanced.screen, stood = party.map(m => m.hp).join();
       for (const band of exits.flatMap(e => Keepers.bands(c, e.destination.id))) {
         if (met.has(`${band}|${stood}`)) { continue; }
-        met.add(`${band}|${stood}`); DangerSense.asks(c, band);
+        met.add(`${band}|${stood}`); DangerSense.asks(c, band); DangerSense.fells(c, band);
       }
     }
     expect(said.filter(s => s.asked !== s.whole)).toEqual([]);
     expect(bands.size).toBeGreaterThan(3);
     expect(new Set(said.map(s => s.asked)).size).toBe(2);
+    expect(fallen.filter(([falls, whole]) => falls !== whole)).toEqual([]);
+    expect(new Set(fallen.map(([falls]) => falls)).size).toBe(2);
   }, 240000);
 });
