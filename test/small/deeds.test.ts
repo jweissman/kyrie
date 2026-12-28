@@ -11,8 +11,9 @@ describe('deeds', () => {
   it('are earned by thresholds of what is done, each said once, none for a fresh company', () => {
     expect(Deeds.earned(none)).toEqual([]);
     expect(Deeds.earned({ ...none, won: 1 }).map(d => d.id)).toEqual(['first_blood']);
-    // True of three fights won as of one (OR-12808).
-    expect(Deeds.earned({ ...none, won: 3 }).map(d => d.text)).toEqual(['You have won your first fight.']);
+    // As many as were won: a life that won three was told of its first (OR-12808, OR-13057).
+    const fights = [1, 3, 6].map(won => [...new Set(Deeds.earned({ ...none, won }).map(d => d.text))]);
+    expect(fights).toEqual([['You have won your first fight.'], ['You have won three fights.'], ['You have won six fights.']]);
     expect(Deeds.earned({ ...none, won: 5, camps: 1, visited: 8, done: 1, party: 3, coin: 100 }).map(d => d.id))
       .toEqual(['first_blood', 'blooded', 'afield', 'seen_through', 'open_sky', 'fellowship', 'well_found']);
   });

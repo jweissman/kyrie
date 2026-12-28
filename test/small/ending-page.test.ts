@@ -55,6 +55,22 @@ describe('the end of a life', () => {
     const e = EndingPage.of({ screen, leaf, ending: Obituary.ending(t.campaign) });
     expect([e.title, ...e.lines]).toEqual(['The snow keeps you', 'Nobody there knew your name.']);
   });
+  // "Begun again, the country … remembers you", over a next life met with "A new face": what is there of this one is
+  // the stones, over the one who plays, and never over somebody of the country who is alive in it again (OR-13058).
+  it('says what the country begun again has of the life lost, and over whom', async () => {
+    const t = await Tiny.start(`Place height "the height" is room outdoors.
+      Hazard white_cold "the cold of the height" means "Deal (40d10) cold damage to ally.".
+      Action lie(actor: group, site: place) "Lie down in the snow" at height {
+        Requires able(actor) and at(actor, site). Time 1 minute.
+        On success { Assert strikes(white_cold, actor). } Result "You lie down.". }
+      Company party "You" of 2 at height. Goal false.`, { horizon: ['conflict'],
+      party: ['Tam', 'Emeny'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) });
+    while (t.campaign.running) { await t.perform('t__lie(party,t__height)'); }
+    const ending = Obituary.ending(t.campaign);
+    expect(ending.lines.at(-1)).toBe('What you did there is in the story so far. Begun again, the country is as it was '
+      + 'on its first day, but for stones heaped where Tam lies.');
+    expect(ending.memorial).toMatchObject({ name: 'Tam', how: 'The cold of the height killed Tam.' });
+  });
   it('is drawn by the Spectrum as a page of its own, its rows the engine\'s', () => {
     const app = { state: { phase: 'play', frame: frame(true), view: 'here', open: [] },
       opening: { again: () => undefined, title: () => undefined }, props: { query: new URLSearchParams() },
