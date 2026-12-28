@@ -95,10 +95,10 @@ Feature: Aims and the gold thread
     In: an aim across the hex
     Test: is not held before the map is had, and is led by the map once it is; none held ever lies dead
 
-  Scenario: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+  Scenario: leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
-    Test: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
+    Test: leads every life creation offers on s0 into the vault under the church, or down to the stair, by gold within twelve acts
 
   Scenario: leads the jar of day from the shrine to the fallen stones by gold, at every place on the way
     Spec: test/features/world/gold-past-the-errand.pin.test.ts
@@ -511,10 +511,10 @@ Feature: Aims and the gold thread
     Status: closed (8 Dec, befe9c796; closed 17 Dec in the lead's review of the sprint's backlog): the followed aim kept in
       view on the resting scene beside the purse, its title and its parts done counted (AimSaid.resting)
 
-  Scenario: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
+  Scenario: lights what it carries in the dark under the church, and goes on into the barrow, never back up
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep
-    Test: lights what it carries in the dark at the stair, and goes on into the barrow, never back to the stones
+    Test: lights what it carries in the dark under the church, and goes on into the barrow, never back up
 
   Scenario: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
     Spec: test/features/world/gold-to-the-deep.pin.test.ts

@@ -24,10 +24,10 @@ export class GoldFollower {
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     return (setting.origins ?? []).map(o => o.id);
   }
-  // Whether the company stands in the deep: on the stair under the fallen stones, its mouth (RegionWoods), or in a room
-  // of it. The lost sister's aim met at the air shaft, her pin's own aim goes in by the shaft (OR-10865), which
-  // comes out past the stair.
-  static deep(f: Frame): boolean { return /_ud(_|$)/.test(f.screen.place.id); }
+  // Whether the company stands in the deep: in the founder's vault under a village's church, whose wall opens on it
+  // (Village.crypt, DR-510: every reason but the debt goes in by it), past whatever holds the way there; on the stair
+  // under the fallen stones, its mouth (RegionWoods); or in a room of it.
+  static deep(f: Frame): boolean { return /_(ud(_|$)|crypt_vault$)/.test(f.screen.place.id); }
   // One host to a country, a life after another on it, as New Game begins one: the country drawn once for them all, a
   // life's beginning at half the time (OR-11338).
   private static kept?: { seed: string; host: EngineHost };
@@ -44,7 +44,7 @@ export class GoldFollower {
     for (let acts = 0; acts <= most; acts++) {
       each?.(f);
       if (this.deep(f)) { return { origin, reached: true, acts, log }; }
-      const pick = this.pick(f);
+      const pick = this.pick(f) ?? this.fight(f);
       if (!pick || acts === most) {
         const stopped = `at ${f.screen.place.name}: ${this.drawn(f)}`;
         return { origin, reached: false, acts, log, stopped };
@@ -88,6 +88,13 @@ export class GoldFollower {
     const at = f.leaf.glance?.continuance, place = f.question?.place;
     const waits = at && 'said' in at && at.said === AimContinuity.unfollowed;
     return waits && place ? this.flat(place.rows).find(r => r.id === place.lit && r.command) : undefined;
+  }
+  // No fight is gold (AimAnswer.grave). Where the page says that the one here stands in the aim's way or warns the
+  // company off, and the fight is one it is told it wins, it is the player's to take, and a walk (walk) takes it.
+  static fight(f: Frame): Choice | undefined {
+    const at = f.leaf.glance?.continuance;
+    return at?.kind !== 'frontier' ? undefined : this.rows(f).find(x => x.row.command?.startsWith('attack(')
+      && /^(easily won|should be won)/.test(x.row.note ?? ''))?.row;
   }
   private static drawn(f: Frame): string {
     return this.rows(f).map(x => `${x.row.label}${x.tone ? ` (${x.tone})` : ''}`).join(' | ');
