@@ -2312,7 +2312,7 @@ Feature: Adventures and their endings
   Scenario: A first town's story-shape heard on a gold-follower's way through the town
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep, past a first town's kit
-    Test: tells each kit at the house the gold leads to, and begins it there on four starts
+    Test: tells each kit at the town's house to whoever comes in, and begins it there on four starts
     Status: closed (19 Dec, vary8-1219): each kit's sign is told at the board of the house as well as on the green (the
       house's keeper staged as the beast's, the trial's and the debt's `house`, the toll's trader the same: Trader 2,
       whose house the first aim and the return lead to), a line seen there while the trouble stands, and asked of her
@@ -2321,7 +2321,9 @@ Feature: Adventures and their endings
       On heduduha, tafofuwe, susuvuze and getenujo the line is met at the first frame in the house, two acts in; each
       kit's fragment is test/features/world/the-house-hears-the-town.pin. Before it, nine blind bots over three starts
       (shapes2-1219, cold play): none of the six who followed the gold took a kit up, and four never heard its sign,
-      told only on the green as a journey crossed it among the town's other noises
+      told only on the green as a journey crossed it among the town's other noises. Since 28 December the kits are the
+      country's town's, and are heard there on coming in by the road; a life's gold leads no nearer than the village
+      (DR-510)
     When: M22-beta, World
 
   @OR-8755 @P2 @requirement
@@ -2553,10 +2555,10 @@ Feature: Adventures and their endings
     In: a toll on the crossing, staged
     Test: draws the crossing and its goods by the country, its people the same for the same staging
 
-  Scenario: tells each kit at the house the gold leads to, and begins it there on four starts
+  Scenario: tells each kit at the town's house to whoever comes in, and begins it there on four starts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts
     In: World › Gold to the deep, past a first town's kit
-    Test: tells each kit at the house the gold leads to, and begins it there on four starts
+    Test: tells each kit at the town's house to whoever comes in, and begins it there on four starts
 
   Scenario: none of the reference world's adventures absent as it starts
     Spec: test/aims-across-the-hex.test.ts

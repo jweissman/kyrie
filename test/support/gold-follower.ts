@@ -2,6 +2,7 @@ import { PlaceQuestion } from '../../src/frame/place-question';
 import { EngineHost } from '../../web/engine/engine-host';
 import { Fold } from '../../src/presentation/fold';
 import { Creation } from '../../web/engine/creation';
+import { AimContinuity } from '../../src/presentation/aim-continuity';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -12,7 +13,9 @@ import { Walked } from './walked';
 // on the page's own host, then at every frame the one row of the question drawn in the aim's gold (at the place, in a
 // talk, or inside a thing's opener drawn gold); where none is, the aim to take up (the page's "take it up as your aim"
 // row, the player's own choice: nothing is followed for them); and in a talk that has nothing gold, leaving it. No row
-// is ever chosen for its words. Each act is logged, and where nothing leads on, what the page drew there.
+// is ever chosen for its words. Where an aim held waits to be taken up till what is here is settled, or a step away
+// (DR-501: the robbers on the road, 28 December), the row the page lights (DR-502). Each act is logged, and where
+// nothing leads on, what the page drew there.
 export interface Followed { origin: string; reached: boolean; acts: number; log: string[]; stopped?: string }
 export class GoldFollower {
   static readonly most = 30;
@@ -79,7 +82,12 @@ export class GoldFollower {
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
     const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
     const leave = f.question?.talk ? rows.find(x => /^(take_leave\(|focus:place$)/.test(x.row.command ?? ''))?.row : undefined;
-    return act ?? within ?? page ?? follow ?? leave;
+    return act ?? within ?? page ?? follow ?? leave ?? this.lit(f);
+  }
+  private static lit(f: Frame): Choice | undefined {
+    const at = f.leaf.glance?.continuance, place = f.question?.place;
+    const waits = at && 'said' in at && at.said === AimContinuity.unfollowed;
+    return waits && place ? this.flat(place.rows).find(r => r.id === place.lit && r.command) : undefined;
   }
   private static drawn(f: Frame): string {
     return this.rows(f).map(x => `${x.row.label}${x.tone ? ` (${x.tone})` : ''}`).join(' | ');
