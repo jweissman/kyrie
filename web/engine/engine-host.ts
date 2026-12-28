@@ -543,7 +543,7 @@ export class EngineHost {
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
   protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen, acting: this.up.under
     || this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
-  private readonly rehearsal = new EngineRehearsal(this, this.aside);
+  protected readonly rehearsal: EngineRehearsal = new EngineRehearsal(this, this.aside);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private readonly keeping = (done: Commanded) => { this.commanded = done; this.saving(); };
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }
