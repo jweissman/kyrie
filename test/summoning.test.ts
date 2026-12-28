@@ -103,6 +103,25 @@ describe('summoning', () => {
       expect(called.maxHp).toBe(Math.max(1, g.base + Math.round((called.constitution - 10) / 2) + g.perLevel * 3));
     }
   });
+  it('calls a dretch and both cloud-bearing mephits from either book', () => {
+    for (const divine of [false, true]) {
+      for (const [tier, id, level] of [['_iii', 'fiend/dretch', 2], ['_iv', 'mephit/ooze_mephit', 6],
+        ['_iv', 'mephit/water_mephit', 6]] as const) {
+        const spell = 'summon_monster' + tier + (divine ? '_divine' : '');
+        const owner = Field.caster(spell, 7, 'human', divine ? 'cleric' : 'mage');
+        const effect = Content.ability(spell)!.effects[0]!;
+        if (effect.kind !== 'summon') { throw new Error(spell); }
+        const context: EffectContext = { actor: owner, fighters: [owner], turn: 1, events: [],
+          content: new Content(id), abilities: [], retreat: false, location: null, expressions: new Expressions(id) };
+        for (let i = 0; i < 50 && !context.fighters.some(f => f.raceId === id); i++) {
+          Summoning.call(effect, owner, context);
+        }
+        const called = context.fighters.find(f => f.raceId === id);
+        expect(called?.innateSpells?.stinking_cloud).toEqual({ castingLevel: level, uses: 1 });
+        expect(called?.summonedRounds).toBe(7);
+      }
+    }
+  });
   it('calls baboons, apes and monitor lizards with their own attacks from both books', () => {
     for (const divine of [false, true]) {
       for (const [tier, habitat, id, blows] of [

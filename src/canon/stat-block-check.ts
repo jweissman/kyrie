@@ -1,5 +1,16 @@
+import type { InnateSpells } from '../rules/daily-uses';
 // A record's fixed stat block as the canon's validation reads it (FixedStatBlock is how play reads it).
 export class StatBlockCheck {
+  static powers(powers: InnateSpells | undefined, spells: Record<string, { spell?: object }>): string[] {
+    return Object.entries(powers ?? {}).flatMap(([id, power]) => {
+      if (!spells[id]?.spell) { return [`unknown innate spell ${id}`]; }
+      if (!power || Object.keys(power).some(k => !['castingLevel', 'uses'].includes(k))
+        || [power.castingLevel, power.uses].some(n => !Number.isSafeInteger(n) || n < 1)) {
+        return [`${id} needs a positive whole caster level and daily allowance`];
+      }
+      return [];
+    });
+  }
   static readonly attributes = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'];
   // What is wrong with a record's fixed stat block, said as the validation says it: the three saves and a bonus, whole
   // numbers, and only where the record's Hit Dice make it fixed (an ordinary creature keeps the saves and blows its

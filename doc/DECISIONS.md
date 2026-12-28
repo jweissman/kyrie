@@ -3332,6 +3332,11 @@ Source: asks/2026-12-28-engine-path.md. Adds to: DR-503. Capability: I-play/spel
 As engine blockers fall, check the spell, item and creature catalogs for content that can use the new rule.
 Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-504. Capability: I-play/spellcasting.feature.
 
+### DR-506 · Continue the SRD critical path · 2026-12-28 · active
+
+Prove shared casting rules with creatures that can use their powers in play.
+Source: asks/2026-12-28-innate-spells.md. Adds to: DR-505. Capability: II-world/creatures.feature.
+
 ### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
 
 "It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the

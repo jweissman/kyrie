@@ -356,7 +356,8 @@ export class CombatModel {
     // A fixed pool names the recipients. A rolled pool shows eligible creatures before the roll.
     const pool = ability.effects.find(e => e.hitDice !== undefined || e.rolledHitDice);
     const group = ability.effects.find(e => e.group);
-    const picked = group ? SpellTargets.pick(group, actor, id, { fighters: state.combatants, area })
+    const picked = group ? SpellTargets.pick(group, actor, id, {
+      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
       : area ? Positions.caught(actor, id, area, state.combatants).filter(f => Targeting.reaches(actor, f)) : undefined;
     const where = area ? Positions.where(Positions.zone(target, state.combatants), actor) + ': ' : '';
     const focus = !!Volley.burst(effects, area) || !!(group?.group && 'hitPoints' in group.group);

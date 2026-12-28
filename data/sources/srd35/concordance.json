@@ -666,9 +666,10 @@
    "srd": "magma-mephit",
    "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
   },
+  "fiend/dretch": {"srd": "dretch", "notes": "Daily Scare and Stinking Cloud at caster level two. Scare reaches at least one target. Cold iron bypasses reduction. Good weapons, telepathy and demon summoning omitted."},
   "mephit/ooze_mephit": {
    "srd": "ooze-mephit",
-   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+   "notes": "Daily Stinking Cloud at caster level six. Conditional fast healing, breath, summoning and hourly Acid Arrow omitted."
   },
   "mephit/salt_mephit": {
    "srd": "salt-mephit",
@@ -680,7 +681,7 @@
   },
   "mephit/water_mephit": {
    "srd": "water-mephit",
-   "notes": "Conditional fast healing, breath, summoning and spell-like abilities omitted. Unmodelled specials: Breath weapon, spell-like abilities, summon mephit."
+   "notes": "Daily Stinking Cloud at caster level six. Conditional fast healing, breath, summoning and hourly Acid Arrow omitted."
   }
  },
  "spells": {

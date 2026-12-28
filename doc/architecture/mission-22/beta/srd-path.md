@@ -119,6 +119,12 @@ a temporary room.
   dart. Burning Hands, Dispel Magic, Disintegrate and Cure Critical Wounds scrolls cast at levels
   one, five, eleven and seven. These keep local prices and access rules. A ray still needs a hit.
 
-The next sweep should start with the ability to choose a power’s caster level and daily budget on a
-particular creature. Check the same power in two forms across a rest and against a resistant foe.
+* The dretch brings the total to 145 of 445 distinct source creatures. The 110 resolution passes
+  and 24 identity proofs hold steady. Summon Monster III can call a dretch and IV can call ooze
+  and water mephits from either book. Their daily Stinking Cloud lasts two and six rounds respectively.
+  The dretch can also cast Scare once each day. The tests in test/daily-uses.test.ts check resistance,
+  independent use, save and reload, and recovery at night. The saved encounter sample is unchanged.
+
+The next sweep should distinguish hourly powers from daily ones and check conditional fast healing
+on the mephits. The dretch still lacks a good weapon bypass, telepathy and demon summoning.
 Keep direct spell calls, observed encounters and player preference separate in the results.

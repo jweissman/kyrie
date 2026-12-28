@@ -1,3 +1,4 @@
+import { CreatureVariants } from './creature-variants';
 import type { ItemCatalog } from './item-catalog';
 import { PartyCapabilities } from './rules/party-capabilities';
 import { LevelDrain } from './rules/level-drain';
@@ -22,8 +23,10 @@ export class CombatProjection {
     return ground ? [...new Set([...abilities, ...this.placed])] : abilities;
   }
   static creature(fighter: Fighter, original?: Creature): Creature {
+    const variations = original?.variations ?? fighter.variations;
     const companion = fighter.companion ?? original?.state.companion;
-    return { ...(original?.generation ? { generation: structuredClone(original.generation) } : {}),
+    return { ...variations?.length ? { variations: [...variations] } : {},
+      ...(original?.generation ? { generation: structuredClone(original.generation) } : {}),
       ...(original?.professionId ? { professionId: original.professionId } : {}),
       // What it is goes on from the fight, and what a fight made it (the undead a raising makes) with it.
       ...(original?.traits ?? fighter.traits
@@ -73,6 +76,12 @@ export class CombatProjection {
   // One of the company carries into a fight what it can use up there (see ItemCatalog.stock), each kind an ability
   // whose source is the first of that kind it has not used.
   // One drained of levels fights at the level it stands at (see LevelDrain).
+  private static innate(c: Creature) {
+    const innate = [...c.base.abilities];
+    const powers = c.variations?.flatMap(id => Object.entries(CreatureVariants.variations[id]?.innateSpells ?? {}))
+      .filter(([id]) => innate.includes(id));
+    return powers?.length ? { innate, innateSpells: Object.fromEntries(powers) } : { innate };
+  }
   static fighter(catalog: ItemCatalog, creature: Creature, team: Team): Fighter {
     const fighter = CombatProjection.made(catalog, creature, team),
       drained = LevelDrain.levels(creature.state.conditions);
@@ -105,7 +114,7 @@ export class CombatProjection {
       ...(creature.traits ? { traits: [...creature.traits] } : {}),
       ...(creature.variations ? { variations: [...creature.variations] } : {}),
       // A creature of a kind with no calling: its kind's powers are its own, spells among them cast without slots.
-      ...(catalog.isBody(creature.raceId) && !creature.classId ? { innate: [...creature.base.abilities] } : {}),
+      ...(catalog.isBody(creature.raceId) && !creature.classId ? this.innate(creature) : {}),
       ...creature.state.daily ? { daily: structuredClone(creature.state.daily) } : {},
       ...creature.state.companion ? { companion: { ...creature.state.companion } } : {},
       team, cooldowns: {} };
