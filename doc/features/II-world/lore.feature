@@ -388,11 +388,11 @@ Feature: Lore, history and the codex
       its leaden sentences (1,195: 13 in a hundred of what is told, 2.5 in the books), its short sentences that jingle
       (102) and its words kept back and said past their allowance (data/editorial/reserved-words.json: the unlovely,
       once an adventure, and the worn). Its vowels and consonants were found to be English's own; its rhythm is not
-      (doc/reviews/2026-12-28-narratology.md §5). The lines the owner calls good and bad are OR-13001
+      (doc/reviews/2026-12-28-narratology.md §5). The lines the owner calls good and bad are OR-13311
     How: an experiment first (a scorer over stress patterns and phoneme clusters, checked against labelled lines); the denylist and the at-most-once words as prose ratchets
     When: M22-beta, World
 
-  @OR-13001 @P2 @requirement
+  @OR-13311 @P2 @requirement
   Scenario: The sound census is tuned to lines the owner has called good and bad
     Wanted: The census of the prose's sound (OR-8555) was set against twelve books, since no line of the game's has yet
       been called good, and one alone bad ("Then stand where the ladder lands."). Thirty lines of each, read aloud by
@@ -403,7 +403,7 @@ Feature: Lore, history and the codex
     How: `bun scripts/sound/sound-census.ts --show=leaden` and `--show=jingles` give the sixty to be read first
     When: M22-gamma, World
 
-  @OR-13002 @P2 @requirement
+  @OR-13312 @P2 @requirement
   Scenario: The first hour's telling is brought within the books' range for leaden sentences
     Wanted: Thirteen in a hundred of the sentences the first hour tells are all beats and shut syllables ("This pay loft
       has two drain boards: reeds poke through one marked with waves, and water runs under the other"), against 2.5 in
@@ -414,6 +414,9 @@ Feature: Lore, history and the codex
     How: an editor's pass down `bun scripts/sound/sound-census.ts --show=leaden --top=200`, the tables of
       data/generation first; a light syllable between two beats is the usual cure (an article, a preposition, a longer
       word in place of two short), and the ratchet sound.leaden lowered with each
+      First pass, 28 Dec (town/woods.kyrt and a few lines beside it, 30 sentences): 1,195 held to 1,172. The cut of a
+      second stressed modifier works; "something" for a beast is refused by the empty-words ratchet; and a pass must
+      cut words, never add them, for the corpus's count only falls (doc/reviews/2026-12-28-narratology.md §8.3)
     When: M22-gamma, World
 
   @OR-8584 @P2 @requirement
@@ -639,7 +642,7 @@ Feature: Lore, history and the codex
       no menu-driven navigation, the group view and top rail kept, a link to the front door), delivered by
       EncyclopediaOverlay and EncyclopediaHtml.within, met here since it had been only a note on OR-8504
 
-  @OR-13006 @P2 @requirement
+  @OR-13316 @P2 @requirement
   Scenario: In the first hour a trace is told and its history is asked of somebody
     Wanted: "Moving exposition into dialogue, let people carry the story and for the descriptive/environmental prose
       voice itself to be less directly expository." In the first hour the narrator carries 78 in a hundred of the words
@@ -648,7 +651,7 @@ Feature: Lore, history and the codex
       forecourt", stands in four tables (data/generation/deep/barrow.json:291, waterworks.json:294, deep.json:962,
       singing.json:257). Wanted: the narrator tells the trace (the bank, the post-holes) and never who made it; seeing
       it teaches the company a question; whoever would know has it to be asked, and so has something new to say
-      (DR-502, OR-7714). Acceptance: the four tables first, one seen and asked end to end in a spec; the narrator's
+      (DR-526, OR-7714). Acceptance: the four tables first, one seen and asked end to end in a spec; the narrator's
       share of the first hour's marked exposition held by a count that only falls, from 78 toward 50 | the cloud
       builder's review, 28 December (asks/2026-12-28-narratology.md; doc/reviews/2026-12-28-narratology.md §1)
     Status: open (28 Dec)

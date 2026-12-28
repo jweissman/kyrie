@@ -148,7 +148,7 @@ export class TalkStage {
   static aspects(leaves: readonly Leaf[] | undefined): string {
     return [...new Set((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].join(' ');
   }
-  // The page is the place's own (DR-503; the owner, 28 December: "ideally conversation reads as 'just' the scene page
+  // The page is the place's own (DR-527; the owner, 28 December: "ideally conversation reads as 'just' the scene page
   // with the individual interlocutor sitting presented against the normal scene background"): its painting over the
   // whole page, as the resting page has it, and whoever is spoken with set in it, left of what is said. One of the talk
   // page's own sitters, cut out of the black they were painted on, stands in it (OR-8557); a painting of someone who
@@ -180,7 +180,7 @@ export class TalkStage {
       </div>
     );
   }
-  // Who is spoken with heads the page where a place's name heads its own (DR-503, in place of OR-11373's card on the
+  // Who is spoken with heads the page where a place's name heads its own (DR-527, in place of OR-11373's card on the
   // line between likeness and words, which the owner would not have drawn: 28 December): on the same ground, at the
   // same corner, their name and what they are. It is out of the reading, whose first words are the first thing in it
   // (the owner, 25 December); where and when are the place's, a turn away, and the aside's. With no painting on a
