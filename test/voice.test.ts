@@ -83,8 +83,8 @@ describe('The voice tables', () => {
     // Whether they knew the company before, and its town theirs that it never left; whether anything they gave it is
     // still to do; and whether they come along out of some plight (OR-8043, OR-8011, OR-7995).
     'known', 'home', 'errand', 'plight',
-    // Whether they have nothing in hand (OR-12762).
-    'idle'];
+    // Whether they have nothing in hand (OR-12762); and whom of theirs they would leave behind (OR-13187).
+    'idle', 'leaves'];
   it('every line has its own id, names only circumstances the narrator knows, and says where it came from', () => {
     const ids = Voice.tables.flatMap(t => t.lines.map(l => l.id));
     expect(new Set(ids).size).toBe(ids.length);

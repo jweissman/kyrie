@@ -40,6 +40,9 @@ export interface Authored {
   // condition:<c>).
   lines?: ReadonlyMap<string, string>;
 }
+// Who has heard of a thing by being there as it was handed on (HandedOn, DR-509): said by them afterwards, in words.
+// Where an act or a rule has somebody told in its own words, those words are the witness, and are read first.
+const heard = ['heardOf'];
 const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark', 'untilMorning', 'untilLight', 'hour',
   'nightCount', 'day', 'dayDice', 'season', 'lastSlept', 'lingered', 'treatable', 'needsCare', 'carried', 'brings',
   'sorelyHurt', 'capable', 'stale', 'changedBy', 'patience', 'recovered', 'tried', 'unopened', 'nextMeal', 'swappable', 'canCast',
@@ -162,7 +165,7 @@ export class ConsequencePolicy {
     if (seen) { return { class: 'covered', witness: `observation:${seen}` }; }
     if (authored.kept.has(name)) { return { class: 'silent', witness: 'private' }; }
     if (away) { return { class: 'silent', witness: `elsewhere:${away}` }; }
-    return undefined;
+    return heard.includes(name) ? { class: 'silent', witness: 'kernel' } : undefined;
   }
   // Each class, each witness's kind (engine, kernel, act, rule, observation, private, elsewhere), and the changes
   // unclassified, of an event's record.
