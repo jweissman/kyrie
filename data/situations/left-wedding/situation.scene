@@ -6,7 +6,7 @@ stakes: belonging
 rules: core, bonds
 bound:
   home: the road, a place
-  asker: somebody who goes with you
+  asker: somebody who goes with you, never vowed
 flags: told, walked, over
 ---
 // Somebody went out for some air.

@@ -16,3 +16,16 @@ Feature: Orders, troupes and companies
       MT-22), rival parties exploring the same sites; two modules authored apart that meet only through shared places
       and vocabulary (P19)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-13152 @P1 @defect
+  Scenario: Nobody who goes along says of themselves what their own words deny
+    Wanted: Hilary, a mage, hired on with "I have read eleven books about whoever cut this", held out a letter the next
+      day: "I never learned to read" | impatient-presser-v3-10, P64 to P67 and P116, 28 December
+    Spec: test/small/claims-agree.test.ts
+    In: what is said by and of one who goes with the company
+    Test: is, in a favour, never what the rules say is not so of whoever asks it
+    Status: closed (28 Dec, cold15-1229): whoever a favour is asked by was found among the company by nothing it says of
+      them; a favour's front matter says what its words claim ("never lettered", "never vowed"), and one of whom the
+      rules say it is not found for it (FoundRoles, RoleRequirements.met). Every favour's words and every hire's line
+      are held to it
+    When: M22-beta, World

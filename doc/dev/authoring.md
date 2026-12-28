@@ -422,6 +422,9 @@ Stage call "a caller at the house" of caller at hall {
   `favourDue(asker)`, never on a clock read in the brick, whose days begin when it is staged. An answer that is theirs
   says `({asker} is obliged to you)`, and what comes of it is then no sooner than three hours on. Read
   `data/situations/dark-lamp`; the proving spec is test/favours.
+- **What a script claims of somebody** its socket says: `asker: somebody who goes with you, never lettered` ("I never
+  learned to read") keeps out whoever the rules call `lettered`, a query of data/rules/bonds.kyr, or `vowed`, in a
+  wedding. test/small/claims-agree holds every favour's words to it (OR-13152).
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
 - **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is

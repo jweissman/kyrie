@@ -19,7 +19,7 @@ export class BundleManifests {
     return { version: 1, source: path.split('/').at(-1)!, rules: front.rules ? SceneSockets.list(front.rules) : ['core'],
       globals: ['party'], imports: ['party', ...sockets.map(s => s.id)], ...optional.length ? { optional } : {},
       ...at ? { at } : {}, roles: { party: { type: 'group' }, ...Object.fromEntries(sockets.map(s =>
-        [s.id, { type: s.type }])) }, ...front.unclocked ? { unclocked: front.unclocked } : {},
+        [s.id, { type: s.type, ...s.never ? { conditions: [`not ${s.never}(${s.id})`] } : {} }])) }, ...front.unclocked ? { unclocked: front.unclocked } : {},
       ...SceneSockets.brick(front) ?? {} };
   }
 }

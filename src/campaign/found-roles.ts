@@ -4,18 +4,20 @@ import { ModuleWriter } from 'kyr-lang';
 import { Expressions } from '../rules/expressions';
 import { RandomStreams } from '../rules/random-streams';
 import { ModuleInstallations } from './module-installations';
+import { RoleRequirements } from './role-requirements';
 
 // Who or what fills the roles of a story that waits, where its author left them to be found (guest bound to ?who, of a
 // Stage … when at(?who, hall) and owes(?who, party); OR-10640): its Query asked of each (Stagings.asked), and of all
 // that answer, one chosen by the staging's identity and theirs, so that the choice is the same however the world came
-// to list them, and one more who might have been chosen changes it only by being chosen. Each is of its role's type;
-// and no one takes two parts: never the company, nor what another role of the staging is. Nor whoever has joined it,
-// but where the condition itself asks for one who has (travelsWith(?who, party)), and then only one of the people of
-// the module that stages it: a favour they ask (OR-11135), never put in the mouth of an adventure's own companion.
+// to list them, and one more who might have been chosen changes it only by being chosen. Each is of its role's type,
+// and meets what the story asks of whoever fills it (meets: OR-13152); and no one takes two parts: never the company,
+// nor what another role of the staging is. Nor whoever has joined it, but where the condition itself asks for one who
+// has (travelsWith(?who, party)), and then only one of the people of the module that stages it: a favour they ask
+// (OR-11135), never put in the mouth of an adventure's own companion.
 export class FoundRoles {
   // The request with each found role filled, once what it waits for is so; or nothing, while it is not, or no one fits.
   static begun(campaign: Campaign, request: BundleRequest): BundleRequest | undefined {
-    const { found, ...rest } = request, { world } = campaign;
+    const { found, meets = [], ...rest } = request, { world } = campaign;
     const roles = Object.keys(found ?? {}), named = this.named(campaign, request, roles);
     const asked = ModuleWriter.call(request.awaits!, ...named.map(r => `?${r}`));
     if (!found) { return world.test(asked) ? request : undefined; }
@@ -27,7 +29,8 @@ export class FoundRoles {
     for (const b of world.solve(asked, {})) {
       const ids = roles.map(role => b[`?${role}`]!);
       const fit = ids.every((id, i) => !this.barred(id, roles[i]!, who) && ids.indexOf(id) === i
-        && this.typed(campaign, id, found[roles[i]!]!));
+        && this.typed(campaign, id, found[roles[i]!]!)) && RoleRequirements.met(world, meets,
+        Object.fromEntries(roles.map((r, i) => [r, ids[i]!])));
       if (fit) { fits.set(ids.join(' '), ids); }
     }
     const chosen = [...fits.values()].map(ids => ({ ids, drawn: this.drawn(campaign, request, ids) }))
