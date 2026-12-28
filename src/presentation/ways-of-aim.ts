@@ -28,7 +28,8 @@ export class WaysOfAim {
     const { byId } = EntityIndex.of(campaign.module.entities);
     return { name: CompanySenses.label.bind(CompanySenses, campaign), been: been.has.bind(been),
       within: KnownWays.within.bind(KnownWays, byId),
-      from: this.from.bind(this, campaign, lead, new Map()), falls: Guarded.fallOn.bind(Guarded, campaign),
+      from: this.from.bind(this, campaign, lead, new Map()), further: this.further.bind(this, campaign, new Map()),
+      falls: Guarded.fallOn.bind(Guarded, campaign),
       over: this.over.bind(this, campaign, lead), called: this.called.bind(this, campaign, byId, here),
       stopped: this.stopped.bind(this, campaign), ends: this.ends.bind(this, campaign, lead),
       waits: this.waits.bind(this, campaign), wants: Shut.wants.bind(Shut, campaign),
@@ -42,6 +43,16 @@ export class WaysOfAim {
     const on = laid.get(place) ?? AimLeading.along(campaign, lead, place);
     laid.set(place, on);
     return on;
+  }
+  // From afar the aim leads to the outside of the site its step is in, and no further (AimLeading.along).
+  private static further(campaign: Campaign, laid: Map<string, readonly string[]>, place: string): readonly string[] {
+    const on = laid.get(place) ?? this.onward(campaign, place);
+    laid.set(place, on);
+    return on;
+  }
+  private static onward(campaign: Campaign, place: string): readonly string[] {
+    const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } }));
+    return lead?.next.length ? AimLeading.along(campaign, lead, place) : [];
   }
   private static waits(campaign: Campaign): string | undefined {
     const def = Undertakings.followed(campaign);
@@ -87,9 +98,7 @@ export class WaysOfAim {
   static reopened(campaign: Campaign, place: string): boolean {
     const met = LedAgain.of(campaign).halts;
     if (!met.size) { return false; }
-    const lead = AimLeading.of(campaign, AimLeading.stand(campaign, { place: { id: place } }));
-    const on = lead?.next.length ? AimLeading.along(campaign, lead, place) : [];
-    const there = [place, ...on].filter(p => met.has(p));
+    const there = [place, ...this.onward(campaign, place)].filter(p => met.has(p));
     return there.length > 0 && !there.some(p => this.stopped(campaign, p));
   }
   private static still(campaign: Campaign, stop: Stop, place: string): boolean {

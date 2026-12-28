@@ -1206,10 +1206,11 @@ Feature: Aims and the gold thread
       held lane, kite's warrior, 28 December
     Spec: test/small/shunned-way.test.ts
     In: the aim's way on, its row kept back for the fight in there
-    Test: is led at a risk, on the page, where the lead reads a fight they should win and the row asks of it
+    Test: is led at a risk, on the page, where the lead reads a fight they should win and the row's words doubt it
     Status: closed (28 Dec, goldstops2-1229): the row was kept back by the odds of all the fights reckoned, and the
-      lead read by as few as settle it, which said she should win; both go by the lead's now (GlanceReading.dreaded).
-      The row stands on the page with what it risks, and the page says that it is the aim's way
+      lead read by as few as settle it, which said she should win. The reckoning carries what those few say, and the
+      one rule of which fights are led into reads it (LedFight.kept): where they say she should win and the words doubt
+      it, the way is led to last, at a risk
     When: M22-beta, Game
 
   @OR-13145 @P3 @defect
@@ -1237,6 +1238,18 @@ Feature: Aims and the gold thread
       (AimGold.sought)
     When: M22-beta, Game
 
+  @OR-13147 @P1 @defect
+  Scenario: The way to more hands is gold past what lies here to be had
+    Wanted: Sent out of a barrow for a hand to hire, a cleric came into the long passage, an offering of coins beside
+      her, and was told that the barrow was still to be explored, nothing gold | the night's held lane, s0's cleric, 28
+      December
+    Spec: test/small/hands-from-afar.test.ts
+    In: more hands wanted before a fight that whoever plays may well fall in
+    Test: are led to past what lies on the way to be had
+    Status: closed (28 Dec, goldstops2-1229): a find is led first by a rule of its own since OR-13070 (FindsFirst), so
+      the way to the hands gives way to it no more (AimMeanwhile.hands), and stands gold beside it
+    When: M22-beta, Game
+
   @OR-13148 @P1 @defect
   Scenario: The level the company is on is seen before a quiet room of the next
     Wanted: In the old workings under s4's beeches a commoner of four hit points was led off the first level, a room of
@@ -1247,4 +1260,16 @@ Feature: Aims and the gold thread
     Test: are led to by those of the company's own level, before a quiet one of the next
     Status: closed (28 Dec, goldstops2-1229): the order of a site's rooms goes level by level (SiteRest.read); he lives
       his hundred and twenty moves, and is in Wrayford by the hundredth
+    When: M22-beta, Game
+
+  @OR-13149 @P1 @defect
+  Scenario: More hands are wanted still from along the road to them
+    Wanted: Sent out of the toll-house at Winebridge for a hand to hire in Glenwatch, a warrior was told an hour along
+      the road that Winebridge was an hour from there, nothing gold, and led back to it in the morning without one |
+      the night's held lane, kite's warrior, 28 December
+    Spec: test/small/hands-from-afar.test.ts
+    In: more hands wanted before a fight that whoever plays may well fall in
+    Test: are wanted still where the way back goes to the outside of the site alone
+    Status: closed (28 Dec, goldstops2-1229): from afar the aim leads to the outside of a site, and what stopped it
+      within is asked of the way on from there too (AimStops.further)
     When: M22-beta, Game
