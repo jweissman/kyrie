@@ -77,6 +77,12 @@ describe('what an aim in a script leads toward', () => {
     names.sets.push({ id: 'gap', name: 'the Weaver\'s Gap', also: [], roles: [] });
     expect([names.toward('gap'), names.toward('the Weaver\'s Gap')]).toEqual(['gap', 'gap']);
   });
+  it('is the place of that id, though a thing is called by the word', () => {
+    const names = new SceneNames();
+    names.things.push({ id: 'trees', name: 'the orchard', also: [], roles: [] });
+    names.sets.push({ id: 'orchard', name: 'the Wardens\' Orchard', also: [], roles: [] });
+    expect([names.toward('orchard'), names.toward('the orchard')]).toEqual(['orchard', 'trees']);
+  });
   // Kyr had `toward a by b`, for someone not yet found, and a script's aim had not: Mara Venn, whom nobody has named to
   // the company before it comes to her square, could not be led to from the script (OR-13208).
   it('is whoever it names, by where they are gone in after', () => {

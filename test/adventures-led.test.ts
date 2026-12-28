@@ -152,7 +152,7 @@ const misnamed = (dir: string): string[] => {
   const scenes = read('scene'), kyr = read('kyr'), names = SceneNames.of(scenes.map(t => SceneScript.read(t)), kyr);
   const declared = new Set([...kyr, ...scenes].flatMap(t => [...t.matchAll(/\bplace (\w+) "/gi)].map(m => m[1]!)));
   return scenes.flatMap(t => [...t.matchAll(/^(\w+):.*; toward (\w+)$/gm)]).filter(([, , to]) => declared.has(to!)
-    && ![undefined, to].includes(names.person(to!) ?? names.thing(to!))).map(([, aim, to]) => `${aim} toward ${to}`);
+    && names.toward(to!) !== to).map(([, aim, to]) => `${aim} toward ${to}`);
 };
 describe('an adventure\'s aims', () => {
   it('that name a place lead to it, and to nobody whose role has its word in it', () => {
