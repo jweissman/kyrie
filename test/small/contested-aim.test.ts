@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, spyOn } from 'bun:test';
+import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Outmatched } from '../../src/presentation/outmatched';
 import { Undertakings } from '../../src/presentation/undertakings';
@@ -22,12 +22,12 @@ const mill = (gear: string, minds = false) => `
   Company party "You" of 2 at cellar.
   Goal false.`;
 const people = ['Aud', 'Aled'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const }));
-const beyond = spyOn(DangerSense, 'beyond');
-afterEach(() => { beyond.mockReset(); });
+// Put back after each: the small lane runs many specs in one process.
+afterEach(() => { mock.restore(); });
 const leads = async (kyr: string, party = people, walk: string[] = []) => {
   const t = await Tiny.start(kyr, { horizon: ['inhabitants', 'conflict'], party });
   if (walk.length) { await t.play(...walk); }
-  beyond.mockReturnValue(true);
+  spyOn(DangerSense, 'beyond').mockReturnValue(true);
   return Outmatched.contested(t.campaign, Undertakings.held(t.campaign))?.id;
 };
 describe('the first of a contested opening\'s aims', () => {
