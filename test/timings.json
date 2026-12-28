@@ -3132,6 +3132,8 @@
     "test/small/village.test.ts": 6290,
     "test/small/place-rows-gathered.test.ts": 1700,
     "test/village-pages.test.ts": 18800,
-    "test/village-pages-pufopude.test.ts": 16200
+    "test/village-pages-pufopude.test.ts": 16200,
+    "test/small/village-hours.test.ts": 4200,
+    "test/village-folk.test.ts": 15000
   }
 }
