@@ -445,6 +445,9 @@ unchanged: would a player willingly make a fifth expedition?
   small worlds within their budget; the page booted. The whole suite and every measure are the nightly's, which is now
   last night's run and no other; what somebody asks for by hand, of any branch, has a workflow of its own, On demand
   (DR-521, OR-13305).
+- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark and The Pitch of
+  the Glass each give a company an aim, a step at a time as it is learned, and the gold follows it to an ending
+  (OR-13200 to OR-13203).
 
 ## Next to land
 

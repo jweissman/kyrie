@@ -197,7 +197,7 @@ CADELL (CONT'D). She's in the cage. I'd need a month and the Rì's leave.
 CADELL. I would have done it, if you had come before one.
 (learn cadell_too_late)
 ---
-SITUATION work-bearing
+SITUATION work-bearing at works
 > [id work_bearing] [if you know hartgate_known] [unless you know bearing_known] [when not riveted()] Work out, from the Hart's rising, where the lamp will foul the water
 *You set the Hart over the Gate's notch with a stick and walk round the lens. The lamp's north-west quarter falls on the water. A hood there costs the road nothing.*
 (check lore hard) (time 6) (learn bearing_known) (learn hood_known)

@@ -2510,3 +2510,50 @@ Feature: Adventures and their endings
     Spec: test/features/world/a-neighbour-on-trial.pin.test.ts
     In: a neighbour on trial, staged
     Test: his neighbour has her say, to whoever asks before anything is known, and the gold goes on from it
+
+  @OR-13200 @P2 @defect
+  Scenario: The Ringing at Bell Landing has an aim, from the bell heard to the bell-piece given
+    Wanted: it declared no aim, so the page led a company round Bell Landing and never to Mara Venn, and to no ending;
+      twenty-one installed adventures were so | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through borrowedbell from the bell road to Mara Venn, with a bell-piece to carry home
+    Status: closed (28 Dec, aims-1229): three aims, each handing on to the next (what rings there, a promise of its own
+      for the market, the bell-piece given); the bell is restored at the ninth press
+    When: M22-beta, World
+
+  @OR-13201 @P2 @defect
+  Scenario: Sennow has an aim, from the kitchen's talk of tonight to the lamp riveted with its hood on
+    Wanted: it declared no aim: a led company heard everybody out and walked between the inn and the shore past ten
+      o'clock, with nobody on the water; and the Hart's rising could be worked out in the kitchen, or anywhere | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through sennow from the tarn road to the lamp riveted at the works, with its hood on
+    Status: closed (28 Dec, aims-1229): eight aims, a step each; brother and sister both go out, and the hood is cut, at
+      the twenty-fifth press. The rising is worked out at the works, where the bearing is
+    When: M22-beta, World
+
+  @OR-13202 @P2 @defect
+  Scenario: The Seventh Dark has an aim, from the Warden's house to the gleaning at dawn
+    Wanted: it declared no aim: a led company slept through the one dark night of the year it had paid to see | the
+      lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through seventhdark from the fen road to the gleaning at dawn
+    Status: closed (28 Dec, aims-1229): one aim at a time through the evening, the walk, the lamps and the lilies, to
+      the lamps drowned and the lilies gleaned, at the fiftieth press. Who comes to the night not knowing what the oil is
+      for is led to Mattock Ibbotson instead, which no led life has yet played
+    When: M22-beta, World
+
+  @OR-13203 @P2 @defect
+  Scenario: The Pitch of the Glass has an aim, from Marta's yard to the tower's answer
+    Wanted: it declared no aim: a led company took Dunstan Lathe's forty crowns to lose the mirror it was hired to carry
+      | the lead's brief, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through pitchpass from the carriers' road to the tower, which answers the glass
+    Status: closed (28 Dec, aims-1229): nine aims, a step each: the work, the hum, the mule, the pipes, the Cut, the
+      Saddle and the sun; the tower answers at the eighteenth press. Whoever packs the crate or stops the pipes instead is
+      led straight on to the Cut
+    When: M22-beta, World

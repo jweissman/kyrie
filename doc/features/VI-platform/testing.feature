@@ -1063,4 +1063,13 @@ Feature: Testing instruments
       the dearest twenty files first, each made to pay only for what it tests, or put lower, or let go with the reason.
       Acceptance: the whole suite's kept time is a third less, and no spec but a world walk takes over a minute | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
     Status: open (28 Dec)
+
+  @OR-13209 @P3 @defect
+  Scenario: A led player who opens a look takes the row it was opened for
+    Wanted: sent to sink the Seventh Dark's lamps, the honest player opened the look at them and took its first row,
+      which sends them off on their wagon: the page had the other in gold | aims-1229, 28 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through seventhdark from the fen road to the gleaning at dawn
+    Status: closed (28 Dec, aims-1229): HonestPlayer.step plays Promoted.for where the lead is a look
     When: M22-beta, Instruments
