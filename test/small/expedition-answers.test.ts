@@ -62,6 +62,26 @@ describe('the expeditions\' answers', () => {
     expect(QuantityExpeditions.onward(ways, { ...all, seek: 'go(g,mourners)' })).toBe('go(g,mourners)');
     expect(QuantityExpeditions.onward(ways, { ...at, seek: 'go(g,mourners)' })).toBe('go(g,well)');
   });
+  it('try a lock below that the calling has a hand for, once, and pick no herbs for it (OR-13003)', () => {
+    const rows = ['listen(hall_casket)', 'wood_pick(me,wood)', 'hall_casket_pick(me)', 'stair_order_pick'];
+    expect(QuantityExpeditions.lock(rows, new Set())).toBe('hall_casket_pick(me)');
+    expect(QuantityExpeditions.lock(rows, new Set(['hall_casket_pick(me)']))).toBe('stair_order_pick');
+    expect(QuantityExpeditions.lock(rows.slice(0, 2), new Set())).toBeUndefined();
+    expect(QuantityExpeditions.answer('hall_casket_pick(me)')).toBe('work');
+  });
+  // Four thieves of the reading had sold their armour and their tools at the first homecoming, and gone down a second
+  // time without them (OR-13000).
+  it('sell at home what they found below, and nothing that the life set out with (OR-13000)', () => {
+    const kind = (act: string) => /__(\w+),/.exec(act)?.[1] ?? '', found = QuantityExpeditions.found;
+    const offered = ['sell_ware(region__party_1__studded,shop)', 'sell_ware(region__party_1__thieves_tools,shop)',
+      'sell_ware(cell__rope,shop)', 'sell_ware(cell__helm,shop)'];
+    try {
+      QuantityExpeditions.found = new Set(['cell__rope', 'cell__helm']);
+      expect(QuantityExpeditions.sale(offered, kind)).toBe('sell_ware(cell__helm,shop)');
+      expect(QuantityExpeditions.sale([...offered, 'sell_valuable(cell__bell,shop)'], kind)).toBe('sell_valuable(cell__bell,shop)');
+      expect(QuantityExpeditions.sale(offered.slice(0, 3), kind)).toBeUndefined();
+    } finally { QuantityExpeditions.found = found; }
+  });
   it('count each command as the answer it is', () => {
     expect(['attack(cap)', 'pass_off(cap)', 'try_art(rats)', 'office_at(dead)', 'face_down(cap)', 'cap_tells',
       'listen(door)', 'change_thing(seal)', 'go(a,b)'].map(id => QuantityExpeditions.answer(id)))
