@@ -302,7 +302,8 @@ jobs:
     if: ${{ (!inputs.only && github.ref == 'refs/heads/main') || contains(format(' {0} ', inputs.only), ' quantity ') }}
     name: "2 · quantity (the world gate)"
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Twenty-nine minutes on main, 28 December: a limit against a walk that never ends, as the purse's below.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
