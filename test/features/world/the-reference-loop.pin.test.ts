@@ -113,7 +113,7 @@ describe('World › The reference loop', () => {
     // question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up ("Resolve to
     // ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him), or that aim
     // folded into the talk that asks it ("Ask Finnan about the old woods", OR-8069).
-    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}( about .*)?$|Resolve to ask ${who}$)`);
+    const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}( (about|how things are) .*)?$|Resolve to ask ${who}$)`);
     // The settlement: three working places off its heart, and the woods.
     await to('green');
     expect(['shop', 'taproom', 'shrine', 'wood_edge'].every(p => rows(s).some(x => x.id === `exit:${P(p)}`))).toBe(true);
