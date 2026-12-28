@@ -215,7 +215,7 @@
   "PersonParts": "class { static field, static kyr, static said }",
   "PersonaBinding": "class { static unbound }",
   "PersonaBinds": "interface { host?, lowered, table, text, unit, written }",
-  "PersonaHost": "interface { calling?, functions?, likeness?, people? }",
+  "PersonaHost": "interface { calling?, functions?, likeness?, people?, skills? }",
   "PersonaParts": "interface { entries, lines, pages }",
   "PersonaScript": "class { static is, static keys, static read, static wanted }",
   "PersonaWritten": "interface { column, key, line, name }",

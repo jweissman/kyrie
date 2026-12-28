@@ -1,0 +1,18 @@
+---
+id: bearsrind
+title: What the Bear Left
+---
+EVENT word_old when toldOut(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_struck_old when reached(e_pink) and not stale(word_struck)
+(Assert stale(word_struck).)
+---
+EVENT word_shot_old when (reached(e_cub) or reached(e_rug)) and not stale(word_shot)
+(Assert stale(word_shot).)
+---
+EVENT word_driven_old when reached(e_smoke) and not stale(word_driven)
+(Assert stale(word_driven).)
+---
+EVENT word_thin_old when reached(e_thin) and not stale(word_thin)
+(Assert stale(word_thin).)

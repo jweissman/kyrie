@@ -4,6 +4,7 @@ import { DeclaredLines, ModuleParser, PersonaBinding, PersonaScript, SceneModule
   type LoweredScene, type PersonaHost, type SymbolSource, type VocabularyContext } from 'kyr-lang';
 import { RuntimeCapabilities } from '../campaign/runtime-capabilities';
 import type { Finding } from './kyr-lint';
+import { Checks } from '../rules/checks';
 import { StockOpenings } from '../world/stock-openings';
 
 // Every script (a .scene, and a person's own file, .persona: OR-7445, OR-7448) bound as `bin/kyrie lint` reads it:
@@ -110,7 +111,7 @@ export class PersonaLint {
   private static given(): PersonaHost {
     const paintings = JSON.parse(readFileSync(join(this.root, 'data/paintings/likeness.json'), 'utf8')) as { ids: string[] };
     return this.host ??= { functions: new Set(RuntimeCapabilities.signatures.map(s => s.name)),
-      likeness: new Set(paintings.ids) };
+      likeness: new Set(paintings.ids), skills: Object.keys(Checks.qualities).sort() };
   }
   private static shown(file: string): string {
     const full = resolve(file);
