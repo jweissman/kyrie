@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'bun:test';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { ModuleSource } from '../../src/world/kyr-values';
+import { Village } from '../../src/world/village';
+import { VillageFolk } from '../../src/world/village-folk';
+import { Tiny } from '../support/tiny';
+
+// The hours those for hire in a village keep (DR-510, OR-13291), as they are played: one comes to a place as another
+// goes from it, and is told of; nobody goes from under a talk, nor while they follow or wait where they were told to;
+// one who is hired keeps no hours; and whoever keeps a place says who is about now. The village's own rules, on a
+// green, a gate and two for hire who share a day.
+const { template } = Village, filled = (lines: string[], more: Record<string, string> = {}) =>
+  ModuleSource.text(KyrTemplates.declared(lines, { t: 'v', ...more }, 'spec'));
+const group = (name: string, more?: Record<string, string>) =>
+  filled(template.sections.filter(s => s.group === name && (name !== 'who' || s.option === 'merchant')).flatMap(s => s.lines), more);
+const hand = (id: string, name: string, hours: number, from: string) => {
+  const [comes, goes] = VillageFolk.hours[hours]!;
+  return [`Person ${id} "${name}" at ${from} { Role "a thatcher". Ancestry human. Calling thief. Level 1. Peaceable. Pronouns she. }`,
+    `Action ${id}_roof(actor: group, site: place) "Learn a roof of ${name}" at v_green with ${id} { Time 60 minutes.
+      Requires at(${id}, site) and able(actor). Result "She shows you every straw of it.". }`,
+    `Initially Assert willing(${id}, party). Initially Set hire(${id}) to 1.`,
+    `Entity ${id}_told: fact "'${name}, on the green.'".`,
+    ...group('for_hire', { id, at: 'v_green', comes: `${comes}`, goes: `${goes}` })];
+};
+const village = [`Place v_green "the green" is room outdoors. Place v_shop "the gate" is room outdoors.
+  Place elsewhere "somewhere else" is room. Passage v_way "the way to the gate" is path between v_green and v_shop.
+  Person v_merchant "Mabel" at v_shop { Role "the trader". Ancestry human. Peaceable. Pronouns she. }
+  Company party "You" of 1 at v_green. Initially Set quantity(party, rations) to 9. Initially Set quantity(party, gold) to 5.`,
+...hand('ann', 'Ann', 0, 'v_green'), ...hand('bet', 'Bet', 1, 'elsewhere'),
+...['hours', 'who', 'told'].flatMap(g => group(g)), 'Goal false.'].join('\n');
+class Day {
+  static async begun() {
+    return Tiny.start(village, { horizon: ['inhabitants', 'belongings', 'bonds', 'services', 'needs'] });
+  }
+  static hour(t: Tiny): number { return t.world.number({ kind: 'call', name: 'hour', args: ['clock'] }); }
+  static at(t: Tiny, ...who: string[]): string[] {
+    return who.map(w => t.world.one('at', `t__${w}`)?.replace('t__', '') ?? 'nowhere');
+  }
+  // What the world told with what was last done.
+  static told(t: Tiny): string[] {
+    return (t.campaign.history.at(-1)!.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text);
+  }
+  static async until(t: Tiny, hour: number): Promise<string[]> {
+    const told: string[] = [];
+    while (Day.hour(t) < hour) { await t.play('^Wait an hour'); told.push(...Day.told(t)); }
+    return told;
+  }
+}
+const goes = 'Ann goes off to the fields.', comes = 'Bet comes in from the fields.';
+describe('the hours those for hire keep', () => {
+  it('bring one in from the fields as another goes, both told of where the company stands', async () => {
+    const t = await Day.begun();
+    expect((await Day.until(t, 12)).sort()).toEqual([goes, comes]);
+    expect(Day.at(t, 'ann', 'bet')).toEqual(['elsewhere', 'v_green']);
+    const away = await Day.begun();
+    await away.play('>t__v_shop');
+    expect(await Day.until(away, 13)).toEqual([]);
+    expect(Day.at(away, 'ann', 'bet')).toEqual(['elsewhere', 'v_green']);
+  });
+  it('take nobody from under a talk: whoever is spoken with goes once it is over', async () => {
+    const t = await Day.begun();
+    await Day.until(t, 11);
+    await t.perform('talk_to(party,t__ann,t__v_green)');
+    await t.play('Learn a roof of Ann');
+    expect(Day.hour(t)).toBe(12);
+    expect(Day.at(t, 'ann', 'bet')).toEqual(['v_green', 'v_green']);
+    await t.play('^Take your leave');
+    await t.play('^Wait a while');
+    expect(Day.at(t, 'ann')).toEqual(['elsewhere']);
+  });
+  it('are kept no longer by one who is hired, who goes and stays with the company', async () => {
+    const t = await Day.begun();
+    await t.perform('recruit(party,t__ann,t__v_green)');
+    expect(await Day.until(t, 13)).toEqual([comes]);
+    expect(t.world.test({ kind: 'call', name: 'travelsWith', args: ['t__ann', 'party'] })).toBe(true);
+    expect(Day.at(t, 'ann')).toEqual(['nowhere']);
+  });
+  it('are known to whoever keeps a place, who says who is about now', async () => {
+    const t = await Day.begun(), asked = async () => {
+      await t.perform(t.campaign.offered().find(o => o.name === 'Ask Mabel who would come along')!.id);
+      return Day.told(t);
+    };
+    await t.play('>t__v_shop');
+    expect(await asked()).toEqual(["'Ann, on the green.'"]);
+    expect(await asked()).toEqual(["'Ann, on the green.'"]);
+    await Day.until(t, 13);
+    expect(await asked()).toEqual(["'Bet, on the green.'"]);
+  });
+});
