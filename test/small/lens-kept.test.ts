@@ -26,6 +26,8 @@ const adit = `
   Place adit "the old adit" is room underground.
   Place drift "the drift" is room underground.
   Passage upway "the way up" is passage between adit and drift.
+  Place stope "the stope" is room underground. Passage crosscut "a crosscut" is passage between adit and stope.
+  Place sump "the sump" is room underground. Passage winze "the winze" is passage between adit and sump.
   Company party "You" of 1 at adit.
   Person badger "an old boar badger" at adit { Role "a badger". Species badger. Level 1. }
   Person dai "Dai" at adit { Role "a boy". Ancestry human. Peaceable. Pronouns he. }
@@ -64,7 +66,8 @@ describe('a lens opened', () => {
       expect((lensed.kept ?? []).length + lensed.promoted.length).toBeLessThanOrEqual(4);
       if (lens !== 'people') { expect(lensed.aspects).not.toContain('danger'); }
     }
-    // Both of a lens's forms, its rows and by focus.
+    // Both of a lens's forms, its rows and by focus (its ways; the hours to wait had been, till none are offered beside
+    // a badger that has not let the company be: OR-13020).
     expect([...forms].sort()).toEqual([false, true]);
   });
   // What the lens draws in a thing's place is what its look opens onto, and the check of a lens knows the aim's step

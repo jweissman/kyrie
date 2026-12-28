@@ -261,6 +261,11 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // Someone who means the company no good where it is: a long wait or a rest is broken off when one arrives.
   Query threatened(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not peaceable(?o)
     and not allied(?o, a) and not tolerates(?o, a).
+  // And has not let it be: in front of them it sits out no hours, though it may wait some minutes (OR-13020: "Wait until
+  // dark" had stood beside grave-robbers nobody had talked round; a wait broken off when such a one arrives had asked
+  // nothing of one who was there as it began).
+  Query onGuard(a: group) means at(a, ?p) and at(?o, ?p) and able(?o) and distinct(?o, a) and not letsBe(?o, a)
+    and not allied(?o, a) and not tolerates(?o, a).
   // Waiting mends no one, and says so: only rest does (FH-14: a wait had healed nothing and said nothing of it).
   Action wait(actor: group) "Wait a while" {
     Description "A few minutes. Waiting mends no wound; rest does.".
@@ -273,7 +278,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   }
   Action wait_hour(actor: group) "Wait an hour" {
     Description "An hour, ready for whatever comes. Waiting mends no wound; rest does.".
-    Requires able(actor). Time 6. Interrupted when threatened(actor).
+    Requires able(actor) and not onGuard(actor). Time 6. Interrupted when threatened(actor).
     Result "An hour passes.".
   }
   Measure untilLight(clock). Measure untilMorning(clock).
@@ -293,13 +298,14 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // both burned dry over a night waited out in a cellar under the tower (the fresh playtest of 7 November).
   Relation sittingOut(group).
   Action wait_for_light(actor: group) "Wait until first light" {
-    Requires able(actor) and dark(). Time untilLight(clock). Interrupted when threatened(actor).
+    Requires able(actor) and dark() and not onGuard(actor). Time untilLight(clock). Interrupted when threatened(actor).
     Meanwhile sittingOut(actor).
     Result "The sky greys, then lightens. It is morning.".
   }
   Measure untilDark(clock). Measure untilTurn(clock).
   Action wait_for_dark(actor: group) "Wait until dark" {
-    Requires able(actor) and not dark() and untilDark(clock) > 0. Time untilDark(clock). Interrupted when threatened(actor).
+    Requires able(actor) and not dark() and untilDark(clock) > 0 and not onGuard(actor). Time untilDark(clock).
+    Interrupted when threatened(actor).
     Meanwhile sittingOut(actor).
     Result "The light goes. It is dark.".
   }
@@ -315,7 +321,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   }
   Action wait_watch(actor: group) "Wait and watch" {
     Description "Until someone comes or goes, something changes, or the day turns. It mends no wound.".
-    Requires able(actor). Time untilTurn(clock). Interrupted when threatened(actor). Watchful.
+    Requires able(actor) and not onGuard(actor). Time untilTurn(clock). Interrupted when threatened(actor). Watchful.
     Result "Nothing comes, and nothing changes. The hours go by.".
   }
 }
