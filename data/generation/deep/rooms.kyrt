@@ -56,6 +56,11 @@
   Relation {id}_counted().
   Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told." {
     Assert {id}_counted(). Retract looseCoin({id}). Increase quantity(party, gold) by {coin}. }
+  // "Gather up what lies here" takes it with the rest (take_pile; OR-13055).
+  Rule {id}_piled heard near {id} when pileGathered(?a, ?s) and at({id}, ?s) and state({id}, lying) and noticed({id}, ?a)
+    says "{count} coin, all told." { Retract state({id}, lying). Assert state({id}, gathered).
+    Assert {id}_counted(). Retract looseCoin({id}). Increase quantity(party, gold) by {coin}. }
+  Rule {id}_swept when pileGathered(?a, ?s) and at({id}, ?s) and not coinLying(?a, ?s) { Retract pileGathered(?a, ?s). }
 --- camp
   // An earlier party's camp, with what their notebook says of what is below ({scene}, {journal}: the site's purpose's).
   // What it says is told once, as it is read, and kept among what the company knows; the notebook lies open.

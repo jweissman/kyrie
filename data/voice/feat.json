@@ -17,7 +17,7 @@
     { "id": "feat.lockwork.companion.1", "when": { "capability": "lockwork", "by": "companion" }, "text": "{Actor} [kneel|kneels] at the lock with a bent pin. One by one the wards give." },
     { "id": "feat.lockwork.companion.2", "when": { "capability": "lockwork", "by": "companion" }, "text": "It is an old, stiff lock. {Actor} [work|works] it by feel. It turns at last with a crack like a knuckle." },
     { "id": "feat.brawn.companion.1", "when": { "capability": "brawn", "by": "companion" }, "text": "{Actor} [set|sets] {their} shoulder to it and [heave|heaves], and you hope nobody near heard it." },
-    { "id": "feat.lore.companion.1", "when": { "capability": "lore", "by": "companion" }, "text": "{Actor} [read|reads] the worn letters slowly, a finger on each line. They hold together." },
+    { "id": "feat.lore.companion.1", "when": { "capability": "lore", "by": "companion" }, "text": "{Actor} [read|reads] the worn letters slowly, a finger on each line, until they make sense." },
     { "id": "feat.climbing.companion.1", "when": { "capability": "climbing", "by": "companion" }, "text": "{Actor} [go|goes] up it by the cracks and the old fixings, testing each before trusting it with {their} weight." },
     { "id": "feat.rites.companion.1", "when": { "capability": "rites", "by": "companion" }, "text": "{Actor} [say|says] the words for the dead without hurrying, and the place is quieter when {they} [have|has] done." },
     { "id": "feat.mending.companion.1", "when": { "capability": "mending", "by": "companion" }, "text": "{Actor} [work|works] at it with what there is, patiently, until it holds." },

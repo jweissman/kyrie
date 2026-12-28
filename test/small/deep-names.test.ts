@@ -32,3 +32,19 @@ describe('a deep\'s way out by its shaft', () => {
     expect(named.filter(n => n.below.includes(n.top))).toEqual([]);
   });
 });
+
+// Nor is a room below called as the first town's own middle is: "The landing", three levels under the ground, had
+// beside it "To the landing at Streamvillage" (impatient-presser-v3-9, P74; OR-13060).
+describe('a deep\'s rooms', () => {
+  it('are none of them called as the heart of a town is, less the town\'s name', () => {
+    const { foundings } = JSON.parse(readFileSync('data/generation/scenes/foundings.json', 'utf8')) as {
+      foundings: Record<string, { heart?: string[] | Record<string, string> }> };
+    const hearts = new Set(Object.values(foundings).flatMap(f => Object.values(f.heart ?? {}))
+      .map(h => h.replace(/ (?:at|of) \{name\}$/, '')));
+    expect(hearts).toContain('the landing');
+    const rooms = Object.entries(DeepPurposes.all).flatMap(([art, p]) => Object.values(p.roles)
+      .flatMap(r => (r.names ?? []).map(name => ({ art, name }))));
+    expect(rooms.length).toBeGreaterThan(20);
+    expect(rooms.filter(r => hearts.has(r.name))).toEqual([]);
+  });
+});

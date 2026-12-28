@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { DeepPurposes } from '../../src/world/deep/deep-purposes';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { DeepMechanisms } from '../../src/world/deep/deep-mechanisms';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['probing'], ...options });
@@ -49,5 +52,33 @@ describe('a way under water', () => {
     }
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance).toMatchObject({ kind: 'frontier' });
+  });
+});
+
+// "The water has gone down … and it is still going", and three minutes later "Black water fills the cistern to the top
+// of the steps" (impatient-presser-v3-9, P73 to P76; OR-13061): the way in is shut in the words for how high the water
+// stands, as the place beside it is told.
+describe('a drowned level, going down', () => {
+  const drowned = Object.values(DeepPurposes.all).flatMap(p => p.mechanisms?.drowned ? [p.mechanisms.drowned] : []);
+  it('is told as one height by the place and by the way in', async () => {
+    expect(drowned.length).toBeGreaterThan(0);
+    for (const words of drowned) {
+      for (const [water, place, bar] of [[12, words.deep, words.flooded], [5, words.going, words.sinking]] as const) {
+        const group = (name: string, values: Record<string, string>) =>
+          KyrTemplates.group(DeepMechanisms.template, name, values, 'the spec');
+        const t = await start(`
+          Place cistern "the deep cistern" is site.
+          Place landing "the cistern landing" is room within cistern indoors.
+          Place hall "the drowned hall" is room within cistern indoors.
+          ${group('drownedway', { id: 'walkway', name: 'the walkway', kind: 'path', a: 'landing', b: 'hall',
+    minutes: '1', level: 'cistern', flooded: words.flooded, sinking: words.sinking }).join('\n')}
+          ${group('drownedarrival', { level: 'cistern', arrival: 'landing', deep: words.deep, going: words.going })
+    .join('\n')}
+          Measure deepWater(place). Initially Set deepWater(cistern) to ${water}.
+          Company party "You" of 1 at landing.
+          Goal false.`);
+        expect([t.screen.observed.map(o => o.text), t.screen.exits[0]!.blocked]).toEqual([[place, bar], bar]);
+      }
+    }
   });
 });

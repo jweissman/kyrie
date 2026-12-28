@@ -139,7 +139,10 @@ Module belongings "What the company carries" {
     Result "{recipient} gathers up what lies here.".
   }
   Rule gathered when pileGathered(?a, ?s) and loose(?f, ?a, ?s) { Retract at(?f, ?s). Assert recovered(?f). }
-  Rule gathered_all when pileGathered(?a, ?s) and not lying(?a, ?s) { Retract pileGathered(?a, ?s). }
+  // Not before the loose coin there is taken up too, by the coin's own rule, which then ends it (rooms.kyrt's coins:
+  // a rule is read once an act, in its order; OR-13055).
+  Query coinLying(actor: group, site: place) means looseCoin(?coin) and at(?coin, site) and noticed(?coin, actor).
+  Rule gathered_all when pileGathered(?a, ?s) and not lying(?a, ?s) and not coinLying(?a, ?s) { Retract pileGathered(?a, ?s). }
   Action take_out(actor: group, find: item, form: itemkind, box: thing, recipient: member, site: place) "Take {find} out of {box} for {recipient}" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and at(box, site) and inside(find, box) and not shut(box)

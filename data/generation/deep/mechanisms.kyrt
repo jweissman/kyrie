@@ -67,7 +67,10 @@
   Initially Set deepWater({level}) to 12.
   Relation {level}_dry().
 --- drownedway
-  Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes opening when deepWater({level}) == 0 "{flooded}".
+  // Shut in words for the height of the water, as its arrival tells it: to the roof, and then going down.
+  Passage {id} "{name}" is {!kind} between {a} and {b} taking {!minutes} minutes
+    opening when deepWater({level}) <= 6 "{flooded}"
+    opening when deepWater({level}) == 0 "{sinking}".
 --- drownedarrival
   Observe {level}_deep at {arrival} when deepWater({level}) > 6 "{deep}".
   Observe {level}_going at {arrival} when deepWater({level}) > 0 and deepWater({level}) <= 6 "{going}".

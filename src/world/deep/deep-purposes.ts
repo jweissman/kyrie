@@ -84,8 +84,9 @@ export interface MechanismWords {
     // found at its upper side (DeepLoosed).
     loosed?: { role: string; scene: string; sign?: string } };
   vent?: { found: string; sign: string; night?: string; crawl: string; rungs: string };
-  drowned?: { flooded: string; deep: string; going: string; gate: string; gateShut: string; gateOpen: string;
-    open: string;
+  // Its ways shut: flooded, to the roof; sinking, the water on its way down.
+  drowned?: { flooded: string; sinking: string; deep: string; going: string; gate: string; gateShut: string;
+    gateOpen: string; open: string;
     shut: string; chain: string; slack: string; engaged: string; engage: string; drained: string; running: string;
     idle: string; dry: string; heard: string;
     // The water running out of the site at its mouth and outside, and once it is turned down the race instead.
