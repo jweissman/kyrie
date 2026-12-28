@@ -375,6 +375,29 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       the store's goods stand on nine pages of four
     When: M22-beta, World
 
+  @OR-13188 @P1 @requirement
+  Scenario: All that was found is sold to whoever here buys, in one press that says how many things and the coin
+    Wanted: nine finds of 91 coin were nine presses of a warrior's homecoming (talirawe, led by the page), and a warrior
+      of pufopude went out again with twelve of 206 unsold. One row sells a buyer everything the company found that they
+      take, as far as their coin goes; never a thing worn or that could be, nor what an aim, a story or somebody else
+      still asks after; and each thing is still sold by itself | loop-home-1229, 28 December
+    Spec: test/small/finds-sold.test.ts
+    In: all that was found, sold at once
+    Test: brings that coin from the buyer, gives them every thing, and says so
+    Status: closed (28 Dec, loop-home-1229): the first row of the buyer's side of Trade; the things and what each brings
+      are said as they are sold
+    When: M22-beta, World
+
+  @OR-13189 @P1 @requirement
+  Scenario: A talk led for what was raised with the company opens on it
+    Wanted: a storekeeper led for the man her counter remembers opened on twelve other things of hers, one a press, and
+      he was on her second page (OR-13283's homecomings read press by press) | loop-home-1229, 28 December
+    Spec: test/small/raised-question.test.ts
+    In: a question raised as the company comes in
+    Test: is what their talk opens on, whatever else there is to ask of them
+    Status: closed (28 Dec, loop-home-1229): led for what was raised, unless somebody asks the company something first
+    When: M22-beta, World
+
   @OR-13284 @P1 @requirement
   Scenario: What the company is in the middle of stands first, and no fold stands within a fold
     Wanted: Of a town's four rows, first what has been begun in this place (the wax to be searched), then who is here,
