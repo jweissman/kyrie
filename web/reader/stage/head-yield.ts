@@ -15,6 +15,9 @@ import { HeadWatch } from './head-watch';
 // All that is told has the room too, as far as three tenths of the screen (--told, rest.css; OR-10892, the phone run
 // of 28 December: Morrow's surrender, eleven lines, in a box of a line and a half under a head of 140 px), and gives
 // it back before the head is cut, and wherever it would come up under the rail over it.
+// Each measure is written on the part that stands by it, never on the page while it is tried: written there, every one
+// had the whole page styled again before the next could be read, twelve times a fit and a fit twice an act, a quarter
+// of an act's settling at 390 (OR-12923). Those parts keep them to themselves (rest.css, @property).
 export class HeadYield {
   static readonly steps = ['compact', 'least', 'lifted'] as const;
   // Between the head's foot and the telling's top, and between the head and what stands beside it.
@@ -25,28 +28,45 @@ export class HeadYield {
     useLayoutEffect(() => {
       const el = page.current;
       if (!el) { return undefined; }
-      const watch = new HeadWatch(el, HeadYield.kept.bind(HeadYield, el));
+      const watch = new HeadWatch(el, HeadYield.kept.bind(HeadYield, el), () => HeadYield.stands(el));
       return watch.stop.bind(watch);
     }, [page, key]);
   }
   // The telling where it was scrolled to, whatever is tried of its height on the way: tried taller for a moment, it had
   // been let back to where the taller column ends, and its height at last being what it was, nothing brought it down
   // again (OR-11203: what came of an act that led to a new place, under the foot of the column).
-  private static kept(el: HTMLElement) {
+  private static kept(el: HTMLElement): string {
+    const bar = HeadYield.bar(el);
     const told = el.querySelector<HTMLElement>('.world-body > .focus > .glance > .told-col'), at = told?.scrollTop ?? 0;
     HeadYield.fit(el);
     if (told && told.scrollTop !== at) { told.scrollTop = at; }
+    return HeadYield.stands(el, bar);
+  }
+  private static bar(el: HTMLElement): string { return el.style.getPropertyValue('--bar-h'); }
+  // What a fit reads of the page, as it stands: the bar's height a fit begins from, and each part's box. A fit that
+  // would begin where the last one ended, over the same boxes, would only end there again.
+  private static stands(el: HTMLElement, bar = HeadYield.bar(el)): string {
+    const parts = el.querySelectorAll('.world-bar, .title-block, .focus, .focus > .glance > :is(.told-col, .do-col), '
+      + `.focus > .glance > .told-col > *, .surface .portraits, ${HeadYield.beside}`);
+    return [bar, ...Array.from([el, ...parts], e => {
+      const r = e.getBoundingClientRect();
+      return `${r.x} ${r.y} ${r.width} ${r.height}`;
+    })].join();
   }
   static fit(el: HTMLElement) {
+    HeadYield.tried(el);
+    HeadYield.settled(el);
+  }
+  private static tried(el: HTMLElement) {
     const card = el.querySelector<HTMLElement>('.world-bar > .title-block');
     const focus = el.querySelector<HTMLElement>('.world-body > .focus');
     const told = focus?.querySelector<HTMLElement>(':scope > .glance > .told-col');
     const rows = focus?.querySelector<HTMLElement>(':scope > .glance > .do-col');
-    HeadYield.set(el, undefined);
-    if (!card || !focus || !told || !rows) { el.style.removeProperty('--need'); delete el.dataset.over; return; }
+    HeadYield.set(el, card, undefined);
+    if (!card || !focus || !told || !rows) { focus?.style.removeProperty('--need'); delete el.dataset.over; return; }
     Scrolled.newest(told);
-    told.style.setProperty('--told', `${Scrolled.all(told)}px`);
-    HeadYield.need(el, { focus, told, rows });
+    Scrolled.write(told, '--told', Scrolled.all(told));
+    HeadYield.need({ focus, told, rows });
     HeadYield.underRail(el, { focus, told, rows });
     // Beside the panel, not over it (a wide screen): the head keeps its room, and the panel its own measure.
     if (focus.getBoundingClientRect().left >= card.getBoundingClientRect().right) { delete el.dataset.over; return; }
@@ -56,50 +76,64 @@ export class HeadYield {
     const rail = el.querySelector<HTMLElement>('.scene-rail')?.getBoundingClientRect();
     const strip = el.querySelector<HTMLElement>('.scene-rail.unfolded > .lenses-fold')?.getBoundingClientRect();
     const foot = Math.max(rail?.bottom ?? 0, strip?.height ? strip.bottom : 0);
-    if (rail?.height) { el.style.setProperty('--rail-foot', `${Math.ceil(foot - el.getBoundingClientRect().top)}px`); }
+    if (rail?.height) { Scrolled.write(el, '--rail-foot', Math.ceil(foot - el.getBoundingClientRect().top)); }
     else { el.style.removeProperty('--rail-foot'); }
     // With the lenses taken up under the rail, the head under them is set smaller at once, so that the lens's telling
     // and rows keep the room the strip takes (OR-9600).
     if (!(strip?.height && rail && strip.top >= rail.bottom) && HeadYield.fits(el, card, focus)) { return; }
     for (const step of HeadYield.steps) {
-      HeadYield.set(el, step);
+      HeadYield.set(el, card, step);
       HeadYield.widen(el, card);
       if (HeadYield.fits(el, card, focus)) { return; }
     }
     // With the head at its least and still no room, the telling gives back what it takes past its newest paragraph.
-    HeadYield.giveBack(el, { focus, told, rows }, HeadYield.foot(el, card) - HeadYield.room(focus));
+    HeadYield.giveBack({ focus, told, rows }, HeadYield.foot(el, card) - HeadYield.room(focus));
     if (HeadYield.fits(el, card, focus)) { return; }
     const room = HeadYield.room(focus) - card.getBoundingClientRect().top;
-    el.style.setProperty('--head-h', `${Math.max(0, Math.floor(room))}px`);
+    Scrolled.write(card, '--head-h', Math.max(0, Math.floor(room)));
+  }
+  // Who stands by the bar: who is here, under it, and the panel. While a fit tries its steps the bar's height is told
+  // to them alone (--bar-now); at its end the page is told it (--bar-h), for whoever comes to stand there after.
+  private static by(el: HTMLElement): NodeListOf<HTMLElement> {
+    return el.querySelectorAll('.world-body > .focus, .surface :is(.portraits, .lens-strip)');
+  }
+  private static settled(el: HTMLElement) {
+    let now = '';
+    for (const part of HeadYield.by(el)) {
+      now ||= part.style.getPropertyValue('--bar-now');
+      part.style.removeProperty('--bar-now');
+    }
+    if (now) { Scrolled.write(el, '--bar-h', parseFloat(now)); }
   }
   // Whether the head's foot, or who is here under it, stands clear of the telling, the head's bar measured as it now
-  // is (--bar-h, as Scrolled.useTall writes it once the frame is drawn).
+  // is (as Scrolled.useTall writes it once the frame is drawn).
   private static fits(el: HTMLElement, card: HTMLElement, focus: HTMLElement): boolean {
-    el.style.setProperty('--bar-h', `${Math.ceil(card.parentElement!.getBoundingClientRect().height)}px`);
+    const bar = Math.ceil(card.parentElement!.getBoundingClientRect().height);
+    for (const part of HeadYield.by(el)) { Scrolled.write(part, '--bar-now', bar); }
     return HeadYield.foot(el, card) <= HeadYield.room(focus);
   }
   private static foot(el: HTMLElement, card: HTMLElement): number {
     const faces = el.querySelector<HTMLElement>('.surface .portraits')?.getBoundingClientRect();
     return Math.max(card.getBoundingClientRect().bottom, faces?.height ? faces.bottom : 0);
   }
-  // What the panel must hold, written on the page (--need): the telling's least (rest.css) and the rows under it.
-  private static need(el: HTMLElement, { focus, told, rows }: Record<'focus' | 'told' | 'rows', HTMLElement>) {
+  // What the panel must hold, written on it (--need): the telling's least (rest.css) and the rows under it.
+  private static need({ focus, told, rows }: Record<'focus' | 'told' | 'rows', HTMLElement>) {
     const f = getComputedStyle(focus);
-    el.style.setProperty('--need', `${Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight
-      + parseFloat(f.paddingTop) + parseFloat(f.paddingBottom))}px`);
+    Scrolled.write(focus, '--need', Math.ceil(parseFloat(getComputedStyle(told).minHeight) + rows.offsetHeight
+      + parseFloat(f.paddingTop) + parseFloat(f.paddingBottom)));
   }
   // What the telling takes past its newest paragraph given back, as many pixels as it stands over what is above it.
-  private static giveBack(el: HTMLElement, at: Record<'focus' | 'told' | 'rows', HTMLElement>, over: number) {
+  private static giveBack(at: Record<'focus' | 'told' | 'rows', HTMLElement>, over: number) {
     const least = parseFloat(getComputedStyle(at.told).minHeight);
-    at.told.style.setProperty('--told', `${Math.max(0, Math.floor(least - over))}px`);
-    HeadYield.need(el, at);
+    Scrolled.write(at.told, '--told', Math.max(0, Math.floor(least - over)));
+    HeadYield.need(at);
   }
   // Never up under the rail where it stands over the panel (a phone): the first line had lain behind its marks.
   private static underRail(el: HTMLElement, at: Record<'focus' | 'told' | 'rows', HTMLElement>) {
     const rail = el.querySelector<HTMLElement>('.scene-rail')?.getBoundingClientRect();
     if (!rail?.height || rail.top > at.rows.getBoundingClientRect().top) { return; }
     const over = rail.bottom - HeadYield.room(at.focus);
-    if (over > 0) { HeadYield.giveBack(el, at, over); }
+    if (over > 0) { HeadYield.giveBack(at, over); }
   }
   private static room(focus: HTMLElement): number {
     return focus.getBoundingClientRect().top + parseFloat(getComputedStyle(focus).paddingTop) - HeadYield.clear;
@@ -109,10 +143,10 @@ export class HeadYield {
     const head = card.getBoundingClientRect();
     const by = [...el.ownerDocument.querySelectorAll<HTMLElement>(HeadYield.beside)].map(b => b.getBoundingClientRect())
       .filter(b => b.width && b.top < head.bottom && b.bottom > head.top && b.left > head.left).map(b => b.left);
-    if (by.length) { el.style.setProperty('--head-w', `${Math.floor(Math.min(...by) - HeadYield.clear - head.left)}px`); }
+    if (by.length) { Scrolled.write(card, '--head-w', Math.floor(Math.min(...by) - HeadYield.clear - head.left)); }
   }
-  private static set(el: HTMLElement, step: string | undefined) {
-    for (const p of ['--head-w', '--head-h']) { el.style.removeProperty(p); }
+  private static set(el: HTMLElement, card: HTMLElement | null, step: string | undefined) {
+    for (const p of ['--head-w', '--head-h']) { card?.style.removeProperty(p); }
     if (step) { el.dataset.head = step; } else { delete el.dataset.head; }
   }
 }

@@ -5,8 +5,10 @@ export class HeadWatch {
   private readonly seen: ResizeObserver;
   private readonly changed: MutationObserver;
   private at = 0;
-  constructor(readonly el: HTMLElement, readonly fit: () => void) {
-    this.seen = new ResizeObserver(fit);
+  private was = '';
+  // fit: the head fitted, and how the page then stands (as stands says it) that another fit would leave as it is.
+  constructor(readonly el: HTMLElement, readonly fit: () => string, readonly stands: () => string) {
+    this.seen = new ResizeObserver(this.sized.bind(this));
     this.changed = new MutationObserver(this.heard.bind(this));
     this.again();
     this.changed.observe(el, { childList: true, subtree: true, characterData: true, attributes: true,
@@ -18,8 +20,10 @@ export class HeadWatch {
     if (records.some(r => r.type !== 'attributes' || (r.target as Element).matches('.scene-rail'))) { this.soon(); }
   }
   private soon() { cancelAnimationFrame(this.at); this.at = requestAnimationFrame(this.again.bind(this)); }
+  // An observer says each size once as it is first asked for it, changed or not: every fit had been made twice over.
+  private sized() { if (this.stands() !== this.was) { this.was = this.fit(); } }
   private again() {
-    this.fit();
+    this.was = this.fit();
     this.seen.disconnect();
     this.seen.observe(this.el);
     for (const part of this.el.querySelectorAll('.focus > .glance > .do-col, .focus > .glance > .told-col > *')) {
