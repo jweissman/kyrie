@@ -109,7 +109,7 @@
   }
 --- saying
   // Where it has a bane, the innkeeper's grandmother's saying names it, asked after by one who has heard of it.
-  Topic {w}_saying with {keeper} {!ask} when (toldMatter({keeper}, actor) or companyFull(actor)) and knows(actor, {w}_named) and not knows(actor, {w}_bane) once {
+  Topic {w}_saying with {keeper} {!ask} when toldMatter({keeper}, actor) and knows(actor, {w}_named) and not knows(actor, {w}_bane) once {
     Says {!says}.
     On discuss { Assert knows(actor, {w}_bane). }
   }
