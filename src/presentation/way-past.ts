@@ -36,9 +36,17 @@ export class WayPast {
   }
   // The first place on the way to somewhere: the nearest, or, where that passes such a band, the nearest clear one.
   static first(campaign: CampaignView, here: string, to: (id: string) => boolean): string | undefined {
-    const legs = KnownWays.way(campaign, here, to, { able: true })?.legs;
-    const band = legs && this.enclosed(campaign, here) && legs.some(l => this.dreads(campaign, l.to));
-    return (band ? this.round(campaign, here, to) : undefined) ?? legs?.[0]?.to;
+    const near = this.lesser(campaign, here, to);
+    const band = this.enclosed(campaign, here) && near.some(id => this.dreads(campaign, id));
+    return (band ? this.round(campaign, here, to) : undefined) ?? near[0];
+  }
+  // The places on the nearest way, but past what one of the company could fall to before what is beyond them all,
+  // however much nearer: from the head of an ore pass, a grey render in the room behind, talirawe's cleric was led out
+  // feet first down the pass, among the mud elementals heard at its foot, and none of the four got up (OR-13053).
+  private static lesser(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
+    const near = KnownWays.way(campaign, here, to, { able: true })?.legs.map(l => l.to) ?? [];
+    return near.some(id => Guarded.dreaded(campaign, id)) && this.enclosed(campaign, here)
+      ? this.clear(campaign, here, to, { lesser: true }) ?? near : near;
   }
   // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
   // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
@@ -58,9 +66,10 @@ export class WayPast {
     over: { avoid?: ReadonlySet<string>; risky?: boolean } = {}): string | undefined {
     return this.clear(campaign, here, to, over)?.[0];
   }
-  // The places on that way, the first first, by no leg the one who asks shuns.
-  static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, { avoid, risky, shuns }:
-    { avoid?: ReadonlySet<string>; risky?: boolean;
+  // The places on that way, the first first, by no leg the one who asks shuns. lesser: past such bands too, but none
+  // beyond the company (Guarded.dreaded).
+  static clear(campaign: CampaignView, here: string, to: (id: string) => boolean, { avoid, risky, lesser, shuns }:
+    { avoid?: ReadonlySet<string>; risky?: boolean; lesser?: boolean;
       shuns?: (leg: { from: string; to: string; oneWay: boolean }) => boolean } = {}):
     string[] | undefined {
     const graph = KnownWays.graph(campaign), by = new Map<string, string[]>([[here, []]]);
@@ -69,7 +78,8 @@ export class WayPast {
       if (at !== here && to(at)) { return on; }
       for (const w of graph.get(at) ?? []) {
         if ((risky ? w.status === 'needs' : w.status !== 'open') || by.has(w.to) || (at === here && avoid?.has(w.to))
-          || Guarded.dreading(campaign, w.to) || shuns?.({ ...w, from: at })) { continue; }
+          || (lesser ? Guarded.dreaded(campaign, w.to) : Guarded.dreading(campaign, w.to))
+          || shuns?.({ ...w, from: at })) { continue; }
         by.set(w.to, [...on, w.to]);
         open.push(w.to);
       }
@@ -92,11 +102,11 @@ export class WayPast {
   }
   private static to(campaign: CampaignView, here: string, to: (id: string) => boolean,
     { whither, waits = false }: { whither: string; waits?: boolean }): Past | undefined {
-    const legs = KnownWays.way(campaign, here, to, { able: true })?.legs ?? [];
-    const place = legs.map(l => l.to).find(id => this.dreads(campaign, id, waits));
+    const legs = this.lesser(campaign, here, to);
+    const place = legs.find(id => this.dreads(campaign, id, waits));
     if (!place || this.round(campaign, here, to)) { return undefined; }
     const band = Guarded.dreading(campaign, place)!;
-    return { whither, first: legs[0]!.to, place, band, seen: CompanyRecall.where(campaign, band) === place };
+    return { whither, first: legs[0]!, place, band, seen: CompanyRecall.where(campaign, band) === place };
   }
   // Such a band where a way from here goes, for the mark its row bears wherever it is drawn, the only way or not: by
   // name where they were seen there ("The goblins are").
@@ -147,8 +157,10 @@ export class WayPast {
     const said = this.said(campaign, past), door = past.first === past.place, gold = acts.find(a => a.continues);
     // Said still, and led no more, where it has gone round (OR-12212): in the dark of the halls, hounds on one side and
     // ghouls on the other, thorn's thief was led out to the one, and back from it, for as long as she pressed.
-    if (idle && way.command && LedAgain.of(campaign).again(screen.place.id, way.command, way.whys)) {
-      return { ...at, said };
+    if (idle && this.again(campaign, screen, way)) { return { ...at, said }; }
+    const drop = screen.exits.find(e => e.id === way.exit && e.oneWay);
+    if (drop && Guarded.dreaded(campaign, past.first)) {
+      return { ...this.undropped(campaign, screen, at, drop.id), said };
     }
     const row = door || idle ? Promotion.ledFor(way, 'out') : acts[0]!;
     const better = this.better(campaign, screen, at), rest = idle ? [] : acts.slice(1);
@@ -156,6 +168,21 @@ export class WayPast {
       ...rest.filter(a => a.choice !== better?.choice)].slice(0, Promotion.all);
     return { acts: four, said, ...door && gold ? { continuance: { kind: 'led', witness: row.choice, said, need: true } }
       : continuance ? { continuance } : {} };
+  }
+  // The four but the way out down a drop there is no coming back by, in among what is beyond the company: that is the
+  // player's to take, never led (OR-13053). Where nothing else is, another way from here into nothing beyond them.
+  private static undropped(campaign: CampaignView, screen: Screen,
+    at: Led & { cands: readonly Candidate[]; dying?: unknown }, drop: string): Led {
+    const open = new Set(screen.exits.filter(e => !e.oneWay && !Guarded.dreaded(campaign, e.destination.id))
+      .map(e => e.id));
+    const better = this.better(campaign, screen, at), acts = at.acts.filter(a => a.exit !== drop);
+    const back = acts.length ? undefined : at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
+      && open.has(c.exit ?? '') && !this.again(campaign, screen, c));
+    return { ...at, acts: [...better ? [Promotion.ledFor(better, 'hurt')] : [],
+      ...back ? [Promotion.ledFor(back, 'out')] : [], ...acts.filter(a => a.choice !== better?.choice)].slice(0, Promotion.all) };
+  }
+  private static again(campaign: CampaignView, screen: Screen, { command, whys }: Candidate): boolean {
+    return !!command && LedAgain.of(campaign).again(screen.place.id, command, whys);
   }
   // A hurt tended, or a rest that rests where any is hurt: once, never the same again at once, for what it did not mend
   // it will not.
