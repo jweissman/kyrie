@@ -831,7 +831,10 @@ Feature: Testing instruments
     Test: is over as its own aim is met and the page goes on to its next part, and not where the page follows another
     Sources: OR-11282
     Status: closed (28 Dec, gate-1228). The way through the barrow's first level was met after twelve presses, and written as
-      let go of unfinished after sixty, for the page had gone on at once to the level below
+      let go of unfinished after sixty, for the page had gone on at once to the level below. Sixteen lives read 79 in a
+      hundred come to their end (52 of 66), where the same world had read 65 (35 of 54). Of the 14 others, 12 were still
+      held to at the sixtieth press, all but one in the barrow or the old workings under the first town, whose first
+      level alone took s4's warrior some 75 presses and three nights' beds; and 2 are mages who fell in a fight
 
   Scenario: What the specs' own play breaches of the telling is summed, one fault once
     Spec: test/small/watched.test.ts
