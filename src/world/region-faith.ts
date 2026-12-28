@@ -93,8 +93,8 @@ export class RegionFaith {
   // before it on the first day of the week" had stood in the first screen's telling).
   static lines(s: Settlement, cult: Cult, at = `${s.id}_shrine`, wayside?: string): string[] {
     const seat = cult.seat.charAt(0).toUpperCase() + cult.seat.slice(1);
-    const text = wayside ? `By the track stands ${wayside}, a small weathered ${cult.called}. Offerings of ${s.trade} lie before it.`
-      : `${seat}: the ${cult.called} of ${cult.name}, ${cult.title}. Offerings of ${s.trade} lie before it.`;
+    const text = wayside ? `By the track stands ${wayside}, a small weathered ${cult.called}. Offerings of ${s.trade} are left here.`
+      : `${seat}: the ${cult.called} of ${cult.name}, ${cult.title}. Offerings of ${s.trade} are left here.`;
     const whose = `The ${cult.called} of ${cult.name} at ${s.name}`;
     const story = wayside || !cult.history ? '' : /^It /.test(cult.history) ? cult.history.replace(/^It /, `${whose} `)
       : `${whose}: ${cult.history}`;
