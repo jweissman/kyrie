@@ -78,7 +78,10 @@ export class OnwardRows {
       ?? may[0];
   }
   private static more(on: Choice[], page: number): Choice {
-    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`,
-      note: on.map(c => Typography.plain(c.label).replace(/^To /, '').split(' — ')[0]!).join(', ') };
+    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`, note: this.named(on) };
+  }
+  // The ways such a row turns to, each named by where it goes.
+  static named(ways: readonly Choice[]): string {
+    return ways.map(c => Typography.plain(c.label).replace(/^To /, '').split(' — ')[0]!).join(', ');
   }
 }

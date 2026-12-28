@@ -96,7 +96,11 @@ describe('a row led and passed over', () => {
   // through the bridge, the green, the gardens and the inn of another town): as many passed over on the way through
   // several places, it rests for as many, and is offered again.
   it('takes the aim to take up from the four for a while where it was passed over from place to place', async () => {
-    const t = await start(town), aim = () => four(t).some(l => l.startsWith('Resolve to ask Mik')), had: boolean[] = [];
+    // A lane behind the houses, so that the chapel has more to go by than its one way out, which it is never left with
+    // alone (LedUnchosen; a village's house has no walk to the next by way of the green: OR-13284).
+    const lane = 'Passage lane "the back lane" is path between shop and chapel.\n  Company party';
+    const t = await start(town.replace('Company party', lane)), had: boolean[] = [];
+    const aim = () => four(t).some(l => l.startsWith('Resolve to ask Mik'));
     const round = ['go(t__chapel_door,t__chapel)', 'wait(party)', 'go(t__chapel_door,t__green)', 'wait(party)'];
     for (let n = 0; n < 3 * LedUnchosen.after; n++) { had.push(aim()); await t.perform(round[n % round.length]!); }
     const run = (yes: boolean) => Array.from({ length: LedUnchosen.after }, () => yes);

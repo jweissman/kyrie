@@ -15,6 +15,7 @@ import { PlaceMarks } from './place-marks';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { RestingPage, type Seen } from './resting-page';
 import { ThingAsked } from './thing-asked';
+import { TimeRow } from './time-row';
 
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
@@ -42,28 +43,40 @@ export class PlaceRest {
   // lens's, on pages of their own under their heading, last of the place's. Nor is the way the company came among them
   // again, put off the four: it is the fourth row already. chain: how many pages lead before the company's own.
   static pages(page: RestingPage, seats: Seats): { pages: Page[]; chain: number; counted: number[] } {
-    const { frame, menu, room, came } = page, { bumped, kept } = seats;
-    const late = bumped.filter(c => c.command !== came?.command);
-    const rest = [...late, ...kept.filter(c => !this.apart(c) && c.command !== came?.command)];
+    const { frame, menu, room, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
     const here = seats.four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
     const runs = [seats.danger, QuestionPages.counted(seats.ways, 'Ways from here')];
-    const whole = !runs.flat().length && seats.four.length + others.length <= room;
+    const waits = TimeRow.of(time!.rows), whole = !runs.flat().length && seats.four.length + others.length <= room;
+    // The time mark too, where a place is left when all the rest has one.
+    const waited = whole && seats.four.length + others.length + waits.length <= room;
     const all = whole ? [] : JustTold.of({ told: frame.told ?? [], subjects: menu.scene.subjects, four: seats.four,
       rest: others, marks: PlaceMarks.of(menu, others) });
     // Whoever the page has just told of has any place the four leave empty, and is behind no turn (OR-13014: the Master
     // of a college spoke, and the page of two rows had her on the next).
     const near = all.filter(t => !t.thing).slice(0, Math.max(0, room - seats.four.length)).map(t => t.row);
     const told = all.filter(t => !near.includes(t.row)), four = [...seats.four, ...near];
-    const base = whole ? [{ rows: [...four, ...others], label: '' }]
+    const base = whole ? [{ rows: [...four, ...others, ...waited ? waits : []], label: '' }]
       : this.turned(frame, menu, { four, told, rest: others.filter(c => !near.includes(c)),
         bumped: late.filter(c => !near.includes(c)) });
-    const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
+    const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), waited ? [] : waits, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
     return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted };
+  }
+  // The place's rows past the four but its waits; late: those of the four put off, which come first.
+  private static behind({ came }: RestingPage, { bumped, kept }: Pick<Seats, 'bumped' | 'kept'>):
+    { late: Choice[]; rest: Choice[] } {
+    const late = bumped.filter(c => c.command !== came?.command);
+    return { late, rest: [...late, ...kept.filter(c => !this.apart(c) && c.command !== came?.command)] };
+  }
+  // The same in the order the pages have them, the one row for time after them: what those pages would hold.
+  static past(page: RestingPage, seats: Pick<Seats, 'bumped' | 'kept'>): Choice[] {
+    const { late, rest } = this.behind(page, seats);
+    return [...this.flat(page.frame, page.menu, rest, { bumped: late, told: [] }).rows,
+      ...TimeRow.of(seats.kept.filter(c => this.kind(c) === 'time'))];
   }
   // What never stands on the pages past the four (OR-8098, the lead's call of 10 December: "sanely ordered and
   // hierarchized"): what is spent here (Glance.spent: done with nothing new, the owner's ruling of 1 December: never in
@@ -90,11 +103,12 @@ export class PlaceRest {
   // The walks to the town's places further than a step (MenuModel.around), which are not this place's ways: the whole
   // town had stood in every place's ways, the shrine and the taproom one press from the hilltop (OR-7989; the phone's
   // cold round, C9). Kept: a way down the company made sure (a descent), and one an aim names (Glance.aimed), the
-  // corn-store of the rats job held; the four may still lead with any (the engine's offer).
+  // corn-store of the rats job held; the four may still lead with any (the engine's offer). But not from a house of a
+  // village, whose green has it (round, TownRooms.walks): the wood's top, which an aim held names, was a row in each.
   static far(frame: Seen): Set<string> {
     const aimed = new Set(frame.leaf.glance?.aimed ?? []);
-    return new Set((frame.screen.around ?? []).filter(d => !d.descent).map(d => `travel:${d.id}`)
-      .filter(id => !aimed.has(id)));
+    return new Set((frame.screen.around ?? []).filter(d => !d.descent && (d.round || !aimed.has(`travel:${d.id}`)))
+      .map(d => `travel:${d.id}`));
   }
   // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
   // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the

@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { EntityIndex, Spatial } from 'kyr-lang';
+import { Acts } from '../process/acts';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { SiteRest } from './site-rest';
@@ -96,6 +97,16 @@ export class LeadsOn {
     const here = screen.place.id, site = [...at.inward].some(id => id[0] === '~')
       ? SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, here) : undefined;
     return site ? SiteRest.way({ campaign }, here, site) ?? [] : at.ways(campaign, here);
+  }
+  // What the company has begun here and not done with (Acts.begun): the question gives it the first row (FourSeats). A
+  // try at it that failed had put it off the page, behind the waits (OR-13284).
+  static begun(campaign: CampaignView, screen: Screen): Pick<Glance, 'begun'> {
+    if (Engaged.holds(screen)) { return {}; }
+    // By the command its row has: an act that asks for nobody and nothing but the company is said by its name alone.
+    const own = `(${campaign.playerActor ?? 'party'})`;
+    const begun = campaign.offered().filter(o => Acts.begun(campaign, o))
+      .flatMap(o => [o.id, ...o.schema && o.id === o.schema + own ? [o.schema] : []]);
+    return begun.length ? { begun } : {};
   }
   // The ways of a place in a site: the way the company came (CompanyRecall.back), and each open way on that it has not
   // taken (OR-10864). The first page's rows were chosen by weight, and a way nothing asked for was on no row until the
