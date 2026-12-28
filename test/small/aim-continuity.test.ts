@@ -51,7 +51,7 @@ describe('how the aim followed goes on', () => {
     const t = await Tiny.start(hold(debt, spiders('crack', 'hall')), { horizon: ['probing', 'inhabitants', 'canon'] });
     await t.follow('debt').play('To the hall');
     expect(t.glance.acts.filter(x => x.command?.includes('t__crack'))).toEqual([]);
-    expect(t.glance.continuance).toEqual({ kind: 'frontier', said: SiteRest.past('the hold'), need: true });
+    expect(t.glance.continuance).toEqual({ kind: 'frontier', said: SiteRest.past('the hold', { alone: true }), need: true });
   });
   // But the aim's own way in from outside is led, marked: withheld, it had led s4's seeker of a lost sister away from
   // the air shaft and back to it, round (OR-10952). And the fight waiting in it is said and asked of on the way in, as

@@ -9,7 +9,7 @@ import { ChoiceWords } from './choice-words'; import type { CastSaid } from './s
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
-import { RowPerson } from './row-person'; import { ToldApart } from './told-apart';
+import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked';
 
 type Move = CombatScreen['abilities'][number];
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
@@ -439,7 +439,7 @@ export class ChoiceList {
     const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
-    const apart = ToldApart.of(c, a.targets);
+    const apart = BlowAsked.of(c, a.targets);
     // With only one possible target, or several all the same (ToldApart), there is nothing to choose: the choice names
     // it and acts at once, in words (an arrow had stood between the two: OR-8547).
     if (apart.length === 1) {
