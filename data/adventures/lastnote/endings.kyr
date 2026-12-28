@@ -1,0 +1,11 @@
+Module lastnote "The Last Note" {
+  Ending whole_dale "The Whole Dale" when slid(party) and reeveMoved(party) and gathered(party) "The Scar is down across the Long Allotment, and nobody was on it, and a dog is asleep across a girl's feet.".
+  Ending come_bye "Come Bye" when slid(party) and gathered(party) and not reeveMoved(party) "A hill of peat has taken the Trial field, and the Reeve is sitting in a fold with his hat on his knees, counted.".
+  Ending higher_ground "Higher Ground" when slid(party) and reeveMoved(party) and not gathered(party) "Harrowgill is on the High Fold with its bunting, and the Long Allotment is under the Scar, and at the Whistling Stone a dog is still waiting.".
+  Ending scar_down "What the Scar Took" when slid(party) and not reeveMoved(party) and not gathered(party) "The Trial field is under the Scar, with the benches, and the tea-tent, and a great many people in their good clothes.".
+  Milestone ms_out "The Out, from Osmund Thirsk" worth 20 when knows(party, out_known).
+  Milestone ms_lift "The Stone sings the Lift" worth 20 when knows(party, lift_heard).
+  Milestone ms_home "The Home, five falling notes" worth 30 when knows(party, home_known).
+  Milestone ms_warned "The Reeve takes the Trial up the hill" worth 40 when reeveMoved(party).
+  Milestone ms_released "Fettle is let go" worth 50 when wickReleased(party).
+}

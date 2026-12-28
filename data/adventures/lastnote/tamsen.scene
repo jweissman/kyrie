@@ -1,0 +1,56 @@
+---
+id: lastnote
+title: The Last Note
+---
+PERSON tamsen: Tamsen Ellerby, at kitchen
+Role "Maud Ellerby's granddaughter". Ancestry human. Pronouns she. Manner stoic. Peaceable. Uses go.
+Plans 14 steps.
+*A girl of sixteen is packing a carpet-bag on the kitchen table, with the savage neatness of someone who has been at it all morning. She does not stop when the door opens.*
+TAMSEN (she says). If you're from the Reeve, I've said I'll do the funeral tea. If you're from the Trial, no. If you're here to look at her chair, there is a queue. You are not in it.
+AGAIN:
+TAMSEN. Still not the queue.
+FAREWELL:
+TAMSEN. Door's behind you. Mind the step.
+---
+SCENE tamsen-talk with tamsen
+> [id tam_who] [once] Ask Tamsen who she is
+TAMSEN. The granddaughter. The one who left the fold. Everyone has told me what she would have wanted. Not one of them was there when she wanted it.
+*She folds a shirt as though it had spoken.*
+> [id tam_gran] [once] Ask Tamsen about her grandmother
+TAMSEN. She woke me at five. Nine years. 'Out of bed, Tam, the dog's waiting.' I stood in the fold with a bone in my teeth until my lips cracked, and she said, 'Again.' Fourteen Trials. She never said well done. Not to him, not to me, not to the sheep.
+*A pause.*
+TAMSEN. He came in, though. Whatever I whistled, however I had it wrong. It's hard to hate a dog coming in.
+(learn tam_maud)
+> [id tam_letter] [once] [if you know tam_hessel] Ask Tamsen about the letter under the clock
+TAMSEN. A fiddler at the Hessel baths heard me at the Fair. Second flute, three months, board, a bed with sheets. I can play eleven tunes with no sheep in any of them.
+*She shuts the bag.*
+TAMSEN. The coach is the third morning, at nine. I wrote yes before she died. I haven't unwritten it.
+> [id tam_dog] [once] [if you know fettle_waits] Ask Tamsen about Fettle
+TAMSEN. They want me to fetch him. I won't. He'll not come for me. I haven't whistled to him in three years.
+*She looks at the bag.*
+TAMSEN. I am the one who stopped.
+> [id tam_phrase] [once] [if you know phrase_whole] Tell Tamsen that Fettle is waiting for the end of the phrase
+*She stops folding.*
+TAMSEN. The Home.
+*She says it as one says the name of a street one has moved out of.*
+TAMSEN. It isn't a command, you know. It never was. The Out sends him away, and the Lift turns him, and when the work is done you whistle the Home, and it means that's enough. It means come in. It means you did it.
+*A breath.*
+TAMSEN. She never whistled it to me. She hummed it, when she thought I was asleep.
+(tamsenTrust)
+> [id tam_hum] [once] [if you know home_heard] [if tamsenTrust] Tell Tamsen that you heard her humming in the yard
+*She goes red to the ears, and then white, and then she shrugs, as at a thing that has happened to someone else.*
+TAMSEN. It's five. Down, down, down, down, and a short one. It never comes right at the end because I have never heard her do the end. Only the five. Here.
+*She whistles it, very softly, through her teeth. You have it.*
+(time 1) (learn home_known)
+> [id tam_whistle] [once] [if you know home_known] [if tamsenTrust] Ask Tamsen if you might borrow her grandmother's whistle
+TAMSEN. You'll do it badly.
+*She takes the tin from the dresser. The bone whistle has two sets of marks on it: the deep ones, and under them, smaller, a child's.*
+TAMSEN. Bring it back. Or don't.
+(+1 maud_whistle)
+> [id tam_come] [once] [if you know home_known] [if tamsenTrust] [when not tamsenCame(party)] Ask Tamsen to come up to the Stone
+TAMSEN. No.
+*She picks up the carpet-bag and puts it down on the chair.*
+TAMSEN. I'm not whistling it. I'll stand there. If I stand there, it will be because she would have hated a stranger doing it on a borrowed bone.
+*She takes the whistle from the tin and puts it in her pocket, and goes out past you and up the yard. You see her on the fell path from the door, not looking back.*
+TAMSEN. The coach goes without me. There's another on Friday.
+(Assert at(tamsen, stone).) (tamsenCame) (tamsenStays)

@@ -1,0 +1,49 @@
+---
+id: lastnote
+title: The Last Note
+---
+CHAPTER c_first: The Dale when watch(clock) >= 0 and within(party, country)
+*Harrowgill is three days from its Trial and four from the funeral tea, and has decided to hold both at once.*
+---
+CHAPTER c_trial: The Trial when trialOpen() and within(party, country)
+*A fine rain has begun, and the horn blows for the first run. Four hundred people have sat down to watch a dog go round a field.*
+---
+CHAPTER c_run: The Lady's Run when runHour() and within(party, country)
+*At three the horn blows twice.*
+---
+EVENT ra1 heard within country once when trialOpen() and runA() == 1
+*The first dog out is a Wrayford bitch, who takes the wrong flock. It is, everybody agrees, an excellent flock. She is disqualified, and does not seem to mind.*
+---
+EVENT ra2 heard within country once when trialOpen() and runA() == 2
+*The first dog out is called Biscuit, and runs the whole course in a perfect circle, with the judges at its centre.*
+---
+EVENT ra3 heard within country once when trialOpen() and runA() == 3
+*A dog from the next dale takes three ewes through the gate in four minutes flat, and stops, and looks back at his handler for the praise, and is still looking when the sheep have wandered off.*
+---
+EVENT ra4 heard within country once when trialOpen() and runA() == 4
+*The first run is clean, and cold, and fast. A man in the third row says something under his breath about a boy from Thackdale who has never made a mistake and never will.*
+---
+EVENT ra5 heard within country once when trialOpen() and runA() == 5
+*The first dog goes out on the wrong side and brings the flock in the right way round, by a route the judges have no mark for. The Reeve's horn, which is tuned to disasters, blows twice by mistake.*
+---
+EVENT ra6 heard within country once when trialOpen() and runA() == 6
+*A very old dog works the course at a walk, and the judges give it full marks for patience, and the crowd stands.*
+---
+EVENT rb1 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 1
+*Osmund Thirsk's grey bitch, Quill, brings seven ewes through the pen like a man closing a gate behind him. Osmund is not at the rope. Somebody else walks her to the pen, and she looks round for him twice.*
+---
+EVENT rb2 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 2
+*A girl of nine takes her father's dog round and wins her class, and is told in the tea-tent by nine people, one at a time, that the course was easy.*
+---
+EVENT rb3 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 3
+*Two dogs run the pen at once, because of a misread draw, and finish together. The judges cannot separate them, and give it up and go and eat.*
+---
+EVENT rb4 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 4
+*A ewe gets out of the pen, goes across the field to the tea-tent, and is given a bun. The Reeve asks that the incident not be minuted.*
+---
+EVENT rb5 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 5
+*A short silence on the course is followed by a long, rising roar. The Dipper's lad has dropped a keg on the judge's table.*
+---
+EVENT rb6 heard within country once when trialOpen() and hour(clock) >= 13 and runB() == 6
+*The drover who has come to hire the winner is seen taking notes on a dog that is not on the card. He thinks nobody has noticed.*
+---
