@@ -409,7 +409,7 @@ export class AimAside {
         return this.unknown(campaign, bar, this.barring(campaign, here));
       }
       if (at[0] === bar && !byId.get(bar)?.space) {
-        return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unfound;
+        return due ?? (def && AimWaits.ahead(campaign, def)) ?? this.unplaced(campaign, bar) ?? this.unfound;
       }
     }
     // In it already, what it waits on is still to be found there, or whom it waits for is away.
@@ -419,6 +419,13 @@ export class AimAside {
     // What keeps the way shut, in its author's words, where it opens only while something is so and no act waits that
     // out (OR-10561): "The sea is over the causeway." Else how far it is, and by where (AimWayOn).
     return KnownWays.shut(campaign, here, new Set([bar])) ?? this.onward(campaign, bar);
+  }
+  // Toward somebody the company knows no place of: that is what the aim waits on, by name. Told of the bounty on Thane
+  // Mórrach, a company read for ten pages that nothing where it stood bore on it (OR-12844).
+  static unplaced(campaign: CampaignView, who: string): string | undefined {
+    if (!Object.hasOwn(campaign.readout.inhabitants, who)) { return undefined; }
+    const name = CompanySenses.label(campaign, who);
+    return `Nobody has told you where ${name} ${Counted.several(name) ? 'are' : 'is'}.`;
   }
   private static been(campaign: CampaignView, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId;

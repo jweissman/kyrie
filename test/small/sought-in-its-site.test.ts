@@ -77,3 +77,33 @@ describe('someone sought under a town', () => {
       ['To the ossuary'], ['To the charnel passage'], ['To the ossuary'], ['To the charnel passage']]);
   }, 30000);
 });
+
+// Somebody the company knows no place of (OR-12844): told of the bounty on Thane Mórrach, it had read for ten pages
+// that nothing where it stood bore on the aim, with other work in hand and none of it offered.
+describe('someone nobody has placed', () => {
+  const town = (other = '') => `
+  Place town "Holm" is settlement.
+  Place yard "the carters' yard" is room within town outdoors.
+  Place inn "the inn" is room within town indoors.
+  Place cave "the cave" is room.
+  Passage door "the inn's door" is door between yard and inn.
+  Person thane "Thane Morrach" at cave { Role "a thane". Ancestry human. Peaceable. }
+  Person joan "Joan" at inn { Role "the innkeeper". Ancestry human. Peaceable. }
+  Relation done(group). Relation asked(group).
+  Topic ales with joan "Ask about the ales" when not asked(actor) { Says "'Two,' says Joan.".
+    On discuss { Assert asked(actor). } }
+  Objective lay when not done(party) toward thane "A lordship for Thane Morrach's head.".
+  ${other}
+  Company party "You" of 1 at yard.
+  Goal done(party).`;
+  const read = async (kyr: string) => {
+    const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('lay');
+    return [gold(t), t.glance.continuance?.said];
+  };
+  it('is said to be so by name, and other work in hand is led to', async () => {
+    const said = 'Nobody has told you where Thane Morrach is.';
+    expect(await read(town())).toEqual([[], said]);
+    expect(await read(town('Objective ales when not asked(party) toward joan "Ask Joan what she has on tap.".')))
+      .toEqual([['Resolve to ask Joan what she has on tap'], `${said} There is other work in hand meanwhile.`]);
+  });
+});

@@ -43,6 +43,8 @@ export interface AimWays {
   wants(thing: string, bars: string): string | undefined;
   // Until when the aim waits, said, where time alone brings its end or an act for it (AimWaits.ahead).
   waits(): string | undefined;
+  // That the way known on from a place to the step is shut now, and by what, said (KnownWays.shut).
+  shut(place: string): string | undefined;
   // What bars the aim's way, where the aim's step is whoever sells what it wants (AimLead.bar).
   wanted?: Bar;
 }

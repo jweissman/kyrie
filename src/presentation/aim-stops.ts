@@ -30,7 +30,9 @@ export class AimStops {
       if (stop?.held && stop.risks !== this.screen.place.id) { return stop; }
       if (stop && !stop.held && this.ways.ends(place)) {
         const bar = stop.bar ?? this.ways.wanted;
-        return { said: bar ? this.still(bar) : this.ways.waits()
+        // A way shut there is said to be so from here too, and by what: a locked door at the Bridge End had been
+        // "nothing bears on your aim" one place on, for thirty pages (OR-12845).
+        return { said: bar ? this.still(bar) : this.ways.waits() ?? this.ways.shut(place)
           ?? `Nothing at ${this.ways.name(place)} bears on your aim now: what it waits on is still to be found.` };
       }
     }
