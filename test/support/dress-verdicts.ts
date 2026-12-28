@@ -100,6 +100,7 @@ export class DressVerdicts {
       'costs', 'decides', 'final', 'spends', 'looks', 'stakeBrief'],
     'spectrum only: a sheet\'s row says under it what the painted page sets out beside it': ['about'],
     'painted only: an emblem beside its words': ['emblem'],
+    'painted only: those a row says the same of, each struck by its own card; the Spectrum has no cards': ['alike'],
   });
   static readonly glance = new ToldFields<Glance>().all({
     both: ['came', 'sight', 'life', 'contents', 'changed', 'acts', 'back', 'spent', 'idle', 'aim', 'continuance', 'goal',
