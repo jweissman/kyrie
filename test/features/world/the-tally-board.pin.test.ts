@@ -101,7 +101,13 @@ describe('World › The tally-board', () => {
     const back = async () => {
       if (!await maybe('^Hide in the cleft|^Wait until first light')) { /* nothing hunts the way out */ }
       // Whoever stops the company on its way out is fought, and it goes on.
-      for (let i = 0; i < 6 && at() !== P('green'); i++) { if (!await maybe(`^Out to ${heart}`)) { await act('^Attack '); await lit(); } }
+      // Stopped among the trees, it goes on by the way it came.
+      const on: Record<string, string> = { wood_stones: 'wood_ride', wood_ride: 'wood_edge', wood_edge: 'green' };
+      for (let i = 0; i < 8 && at() !== P('green'); i++) {
+        const next = on[at()!.slice(P('').length)];
+        if (await maybe(`^Out to ${heart}`)) { continue; }
+        if (next) { await to(next); } else { await act('^Attack '); await lit(); }
+      }
       await to('taproom');
     };
     await to('green');
@@ -133,7 +139,10 @@ describe('World › The tally-board', () => {
         }
         if (/put down/i.test(said) || !foundBy(k)) { await maybe('^Attack the'); await lit(); }
         // (The search, as the aim's step, is called by the aim's words: "Search the back-stone".)
-        if (/tally-stick/.test(said)) { await act('^Search (here|the )'); await act('tally-stick'); }
+        // Begun again after whatever breaks it off (beetles come to the light), until the stick is found.
+        for (let i = 0; i < 4 && /tally-stick/.test(said) && !foundBy(k); i++) {
+          await maybe('^Attack the'); await lit(); await act('^Search (here|the )'); await maybe('tally-stick');
+        }
       }
       expect([k, foundBy(k)]).toEqual([k, true]);
       expect(next()).toBe(true);
