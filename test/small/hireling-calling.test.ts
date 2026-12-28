@@ -43,4 +43,11 @@ describe('a hireling\'s calling', () => {
     expect(can(['Shoot'], ['Track'])).toBe(`${said} Can shoot, track.`);
     expect(can()).toBe(said);
   });
+  // "Can defend, guard, cleave, second wind." had stood on both lines of everybody's asking for hire (OR-12973).
+  it('says what they can do once, over what they fight with and know', () => {
+    const wenna = { line: 'human warrior', level: 1, hire: 6, techniques: [{ name: 'Defend', text: '' }],
+      sheet: { skills: [{ name: 'Brawn' }], battle: { blow: '1d8 slashing', best: [], armour: 4, hp: 9, maxHp: 9 } } } as unknown as Recruit;
+    expect(RecruitSaid.line('Wenna', wenna, 9)).toContain('Can defend.');
+    expect(RecruitSaid.under(wenna)).toBe('1d8 slashing · armour class 4 (lower is better) · 9 hit points. Knows brawn.');
+  });
 });

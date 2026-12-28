@@ -119,11 +119,18 @@ export class RowDepth {
   static why(leaves: readonly Leaf[]): Why[] {
     const grounds = leaves.flatMap(l => l.witnesses.flatMap(w => w.grounds ?? []));
     const borne = new Set(leaves.flatMap(l => l.witnesses.flatMap(w => w.aspects)));
-    return [...Emphasis.ranked([...borne]), ...borne.has('companionship') ? ['companionship' as const] : []]
+    const why = [...Emphasis.ranked([...borne]), ...borne.has('companionship') ? ['companionship' as const] : []]
       .flatMap(a => {
         const g = grounds.find(x => x.aspect === a && !(a === 'payoff' && x.courtesy));
         return g ? [{ aspect: a, means: this.means(g), said: g.said, source: g.source, signal: g.signal }] : [];
       });
+    // An aim's words are said once, by the first colour that says them: the brothers' errand had been said whole three
+    // times over one row ("Your aim: …", "To gain: an errand for Clovis: …", "To learn: an aim you hold: …"; OR-12978).
+    return why.map((w, i) => {
+      const aim = /^(?:an errand for [^:]+|an aim you hold): (.+)$/.exec(w.said)?.[1];
+      return aim && why.slice(0, i).some(o => o.said.includes(aim))
+        ? { ...w, said: w.said.slice(0, -aim.length - 2) } : w;
+    });
   }
   // A colour's word, which its ground is said after: more of a thing where the ground is how it is known already ("To
   // learn more: Beatrix told you some of it"; "To learn: Beatrix told you" was a broken line, OR-11652).
@@ -163,7 +170,7 @@ export class RowDepth {
   // And a row led for what the company needs keeps the need, its place made shorter ("To the loft, for your own bed"),
   // or gone: "Go for a bed" (DailyNeeds, OR-11311).
   private static readonly steps = ['wanted', 'noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded',
-    'nameless', 'named', 'firsted', 'between', 'told', 'measured', 'quartered'] as const;
+    'nameless', 'named', 'firsted', 'between', 'told', 'measured', 'quartered', 'owned'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
   }
@@ -210,6 +217,10 @@ export class RowDepth {
   private static quartered(t: string): string | undefined {
     return t.replace(/ (?:north|south|east|west)(?:-(?:east|west))? of [A-Z].*$/, '');
   }
+  // "Back to the foot of the sounding-shaft" as "Back to the sounding-shaft's foot": a part of something by its owner.
+  private static owned(t: string): string | undefined {
+    return t.replace(new RegExp(`\\bthe (${[...this.parts].join('|')}) of (the [\\w-]+(?: [\\w-]+)?)$`), "$2's $1");
+  }
   // Of "X — Y": the act after a talk or a way that leads to it, else the act before what is said of it.
   private static dashed(t: string): string | undefined {
     const m = /^(.+?) — (.+)$/.exec(t);
@@ -245,6 +256,8 @@ export class RowDepth {
     if (!m) { return undefined; }
     const after = m[2]!, whose = this.meant(m[1]!, after);
     if (whose && !this.wide(`${whose}: ${after}`)) { return `${whose}: ${after}`; }
+    const would = this.would(whose, after);
+    if (would) { return would; }
     if (/^(what|whether|where|why|how|who|if|when)\b/.test(after)) { return `Ask ${after}`; }
     return /^(the|a|an|his|her|their|its|your|some)\b/.test(after) ? `Ask about ${after}` : this.upper(after);
   }
@@ -255,6 +268,12 @@ export class RowDepth {
     return first && !/^(The|An?|Some)$/.test(first) && /\b(?:he|she|they|him|her|them|his|their)\b/.test(after) ? first
       : undefined;
   }
+  // "Joyce Lamb: whether she would come along" as "Ask Joyce to come along": two such at one shrine had stood as one
+  // row twice, "Ask whether she would come along", neither saying of whom (OR-12982).
+  private static would(whose: string | null | undefined, after: string): string | undefined {
+    const what = /^whether (?:he|she|they) would (.+)$/.exec(after)?.[1], said = `Ask ${whose} to ${what}`;
+    return whose && what && !this.wide(said) ? said : undefined;
+  }
   // "Ask the reeve about the sea-gate" as "Ask about the sea-gate": whom it is asked of is the page's to show. One
   // asked by name keeps it where what is asked about can be said shorter and still be known ("Ask Ziven about the
   // clerk", of "… the clerk with the chain"; never "about the way", of "… the way to the old halls": OR-11881).
@@ -263,6 +282,8 @@ export class RowDepth {
     const m = /^(Ask|Tell) ((?:[A-Z][\w'’-]* )+)((?:about|how|why|what|whether|where|who|if|when) .+)$/.exec(t);
     const whose = m && this.meant(m[2]!.trim(), m[3]!), said = whose && `${m[1]} ${whose} ${m[3]}`;
     if (said && !this.wide(said)) { return said; }
+    const would = this.would(whose, m?.[3] ?? '');
+    if (would) { return would; }
     const kept = /^Ask [A-Z][\w'’-]* about /.test(t) ? this.shed(t) : undefined;
     if (kept && !this.wide(kept) && / about /.test(kept) && !/^ (?:to|of|for) /.test(t.slice(kept.length))) {
       return kept;
@@ -287,7 +308,8 @@ export class RowDepth {
   // The title less its last phrase of place or purpose that leaves it whole, the latest first.
   private static readonly phrase = new RegExp(` (?:${['to', 'down', 'for', 'at', 'in', 'on', 'from', 'over', 'behind',
     'under', 'past', 'above', 'below', 'by', 'round', 'through', 'along', 'across', 'toward', 'towards', 'into',
-    'before', 'beside', 'with', 'beyond', 'near', 'of'].join('|')})(?= )`, 'g');
+    'before', 'beside', 'with', 'beyond', 'near', 'of', 'that(?= (?:lies|stands|hangs|leads|waits|runs) )']
+    .join('|')})(?= )`, 'g');
   // A head left on a particle after the thing it is done to ("Hold the boy's kite up") only where no other head is.
   private static shed(t: string): string | undefined { return this.shedding(t, false) ?? this.shedding(t, true); }
   private static shedding(t: string, lenient: boolean): string | undefined {
@@ -314,7 +336,7 @@ export class RowDepth {
     const words = head.split(/\s+/), last = words.at(-1)!;
     if (this.asking(words)) { return true; }
     if (lenient && this.parted(words)) { return true; }
-    if (this.particles.has(last.toLowerCase()) || this.subject(words)) { return false; }
+    if (this.particles.has(last.toLowerCase()) || this.subject(words) || this.part(words)) { return false; }
     if (words.length > 1 && /^[A-Z]/.test(last)) { return !/^(Ask|Tell)$/.test(words[0]!) || words.length > 2; }
     return words.slice(1, -1).some((w, i) => this.articles.test(w) && words.length - (i + 1) <= 5);
   }
@@ -326,6 +348,13 @@ export class RowDepth {
     return k > 0 && rest.length >= 2 && this.articles.test(rest[0]!)
       && !rest.some(w => this.copulas.has(w.toLowerCase()));
   }
+  // A part of something names nothing with the thing shed of it: "Into the foot" (of the sounding-shaft), "Put an ear"
+  // (to the stone), "To the mouth" (OR-12977).
+  private static part(words: readonly string[]): boolean {
+    return /^(?:the|an?)$/.test(words.at(-2) ?? '') && this.parts.has(words.at(-1)!);
+  }
+  private static readonly parts = new Set(['foot', 'head', 'top', 'mouth', 'end', 'edge', 'side', 'back', 'bottom',
+    'way', 'rest', 'ear', 'eye', 'hand', 'piece', 'part', 'heart', 'middle']);
   // A thing named and the particle its act takes after it ("Hold the boy's kite up", "Take the old pump apart"): the
   // particle after the thing, never after another particle ("Sit down across").
   private static parted(words: readonly string[]): boolean {
