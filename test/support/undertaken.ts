@@ -156,6 +156,7 @@ export class Undertaken {
     /^Your aim wants \d+ coin/, /^You are (weary|hurt)/, /^You are ready for level/,
     /^What .+ of you will not wait/, /can be tried again\.$/];
   private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
+    / stands? in your aim's way/, /^The way toward .+ is shut now\. /,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ is held by/, /as it stands: /, /(beyond (it|them|you)|there), and (beyond|you could)/,
     / here (are|is) (beyond the company|no fight to begin)/,

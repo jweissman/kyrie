@@ -80,6 +80,8 @@ describe('an undertaking held to from the page', () => {
     expect(kept('Your aim waits for its day, tomorrow.')).toBe('wait');
     expect(kept('There are three of you now: the old workings can be tried again.')).toBe('wait');
     expect(kept('Your aim waits: The old stones: the wolves are there, and beyond the company as it is; more hands, or more seasoning, first.')).toBe('bar');
+    expect(kept('The keeper of the vault stands in your aim\'s way, and will not let you by.')).toBe('bar');
+    expect(kept('The way toward the leads is shut now. The gate-ward\'s door is shut and locked.')).toBe('bar');
     expect(kept('The way toward Coldfountain is known, but nothing here goes on along it now.')).toBe('nothing');
     expect(Undertaken.told('Words nobody has listed.').by).toMatch(/^said, and unlisted/);
   });
