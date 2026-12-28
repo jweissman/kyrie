@@ -35,7 +35,7 @@ describe('Character › The commoner lives in the engine', () => {
     // Every turn: the purse never below nothing, and no work taken weary.
     const act = async (words: string) => {
       const weary = holds('weary', 'party');
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label));
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i')));
       s = way.said;
       if (!way.o) { throw new Error(`${words}: ${labels().join(' | ')}`); }
       if (/^Hire on|^Split wood/.test(way.o.label)) { expect(weary).toBe(false); }
@@ -92,7 +92,7 @@ describe('Character › The commoner lives in the engine', () => {
     // Holgar gives no credit, and sells a commoner nothing until he has carried water for him (25 December, OR-11386).
     for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house", '^Holgar: the rats in the corn-store',
       '^Carry water for Holgar', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
-      const way = await TalkWay.find(r, s, x => new RegExp(step, 'i').test(x.label));
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(step, 'i')));
       s = way.said;
       const said = await AsMeant.ask(r, JSON.stringify({ act: way.o?.id ?? RunnerFight.through }));
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);

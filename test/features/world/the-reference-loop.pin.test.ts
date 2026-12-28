@@ -76,14 +76,14 @@ describe('World › The reference loop', () => {
     };
     const act = async (words: string) => {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       RunnerFind.unsold(found);
       if (!found) { throw new Error(`${words} at ${at()} not among ways ${rows(s).filter(x => /^(exit|travel)/.test(x.id)).map(x => x.id).join(' ')}; ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
-      const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
+      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i'))), found = way.o;
       s = way.said;
       RunnerFind.unsold(found);
       if (found) { await say(found.id); }

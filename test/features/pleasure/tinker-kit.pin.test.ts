@@ -4,6 +4,7 @@ import { Runner, type Said } from '../../../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
+import { TalkWay } from '../../support/talk-way';
 
 // Fun Friday's tinker kit (data/kits/tinker;
 // doc/history/design/fun-fridays-tinker-kit.md (archived: docs-archive-2026-12-28)): a practitioner of a craft
@@ -30,7 +31,7 @@ class Occasion {
   }
   static offered(r: Runner, label: RegExp): boolean {
     const s = r.said();
-    return [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).some(o => label.test(o.label));
+    return [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).some(TalkWay.called(label));
   }
   // Waited into the evening as a player waits: until dark, then an hour at a time, to six.
   static async evening(r: Runner): Promise<string> {

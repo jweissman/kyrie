@@ -96,12 +96,12 @@ class Walk {
   holds(name: string, ...args: string[]): boolean {
     return this.session.campaign.world.test(ModuleWriter.call(name, ...args));
   }
-  row(words: string): Row | undefined { return rows(this.s).find(x => new RegExp(words, 'i').test(x.label)); }
+  row(words: string): Row | undefined { return rows(this.s).find(TalkWay.called(new RegExp(words, 'i'))); }
   async play(steps: string[]): Promise<void> {
     for (const step of steps) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const way = step === 'through' ? undefined
-        : await TalkWay.find(this.r, this.s, x => new RegExp(step.slice(1), 'i').test(x.label));
+        : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step.slice(1), 'i')));
       if (way) { this.s = way.said; }
       const row = way?.o;
       if (step !== 'through' && !row) { throw new Error(`No ${step} after ${this.log.slice(-4).join(' / ')}: ${this.said()}`); }

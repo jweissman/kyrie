@@ -4,6 +4,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
 import { Digest } from '../src/session/digest';
 import { PlaySession } from '../src/session/play-session';
+import { TalkWay } from './support/talk-way';
 
 // A deed done stays done (Sprint 3, S3-5; CL-46, CL-09): the crown of the first king, brought up out of Holyking, is
 // sold to the Guldríce agent on Porthalen's landing, and the agent does not bid for it again. Asked about the
@@ -12,7 +13,7 @@ import { PlaySession } from '../src/session/play-session';
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const offered = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
 const take = async (r: Runner, label: RegExp) => {
-  const o = offered(r.said()).find(x => label.test(x.label));
+  const o = offered(r.said()).find(TalkWay.called(label));
   if (!o) { throw new Error(`not offered: ${label} (${offered(r.said()).map(x => x.label).join(' | ')})`); }
   return said(await r.ask(JSON.stringify({ act: o.id })));
 };

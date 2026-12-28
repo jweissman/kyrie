@@ -47,7 +47,8 @@ const rows = async (aim?: string, earned = true) => {
   // On the earned stage (OR-1245): the map is hidden until it is earned.
   const t = await Tiny.start(fen, { horizon: [], chart, earned }), c = t.campaign;
   await Played.leg(t.session, PlayerView.choices(c).find(r => r.choice.id.includes('green_out'))!.choice.id);
-  if (aim) { await Played.leg(t.session, `follow:${aim}`); }
+  // Taken up as the town was gone out of (HeldWay), and let go of again where none is to lead.
+  await Played.leg(t.session, `follow:${aim ?? ''}`);
   const s = ScreenModel.build(c);
   return Doable.of(Narrator.leaf(c, s).glance!, s);
 };
