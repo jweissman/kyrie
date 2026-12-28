@@ -1834,6 +1834,7 @@
     "test/small/mercy-commands.test.ts": 1072,
     "test/small/mercy-macros.test.ts": 1018,
     "test/small/mercy-ontology.test.ts": 417,
+    "test/small/messengers.test.ts": 2300,
     "test/small/met-by-answer.test.ts": 629,
     "test/small/milestone-earned.test.ts": 433,
     "test/small/milestones-seen.test.ts": 317,

@@ -214,6 +214,11 @@ import kept from '../ratchets.json';
 // batch-1227h: fifteen pastimes left half done are as they were first seen, a rule each solved once (OR-12905), and the
 // rule of the first place stood in, woken by every move and never held again, is asked once: rules 3,498 -> 3,477.
 // Over both, 3,490.
+// messenger-1229 (OR-12577, 28 December): somebody sent to find a company is seven shared rules more, their going
+// home one and the first messenger's own three, each asked once and never again on a walk where nobody is sent:
+// 3,490 -> 3,501. Paid for by the cards: whether a company holds one is asked from the card (arcana.kyr's
+// holdsCard), so that a thing taken up or put down asks no card's rules again where nobody holds any:
+// 3,501 -> 3,393, the same holding.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

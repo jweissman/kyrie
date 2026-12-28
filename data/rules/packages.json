@@ -39,10 +39,17 @@
     },
     "belief": {},
     "ambitions": {},
+    "messengers": {
+      "needs": "lastSlept: the end of a night in a bed",
+      "services": "keepsRoom: a room of the company's own to be found in",
+      "conflict": "felled: what a company has put down, for what it is known by",
+      "care": "levelOf: which of what it has put down was the greatest"
+    },
     "canon": {
       "needs": "hungry, nextMeal, sharedTable: the company eats a conjured feast",
       "care": "canCast, levelOf: spell availability and the travelling party’s size",
-      "belongings": "handed: Give puts conjured berries and venom in the pack"
+      "belongings": "handed: Give puts conjured berries and venom in the pack",
+      "messengers": "errandDone, speaksFor, messageBy: one who was sent, home again to where their sender is seated"
     },
     "fantasy": {
       "belongings": "learned: what Teach lowers to, a lesson learned",
