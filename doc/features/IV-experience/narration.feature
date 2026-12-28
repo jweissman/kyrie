@@ -809,8 +809,8 @@ Feature: Narration
     In: the fights the page leads into
     Test: give way to more hands, or to a room not yet seen, where the leader may well fall
     Status: closed (28 Dec, danger-1229): one rule (LedFight, DR-503), read of the reckoning the row's words are said
-      from. A fight a company may well lose, or one alone could fall in, is never led to: the page says what keeps the
-      aim, and what would change it is gold. One the company would likely win and the one who plays may well fall in
+      from. A fight a company may well lose, or one alone could fall in, is never led to while there is anything else to
+      do: the page says what keeps the aim, and what would change it is gold. One the company would likely win and the one who plays may well fall in
       (ReckonSample.apt) is led to last: hands, a bed for a level earned, a room not yet seen or other work are gold
       first, and with none of these the way is led plain, "at a risk"; and to one under half their hit points, never.
       Refused wholly, it kept a mage and her friend from two goblins at every door of a first level. The walks held to

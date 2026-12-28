@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceList } from '../../src/presentation/choice-list';
-import { Marks } from '../../src/presentation/marks';
 import { SiteRest } from '../../src/presentation/site-rest';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { Tiny } from '../support/tiny';
@@ -55,17 +53,16 @@ describe('how the aim followed goes on', () => {
     expect(t.glance.acts.filter(x => x.command?.includes('t__crack'))).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', said: SiteRest.past('the hold', { alone: true }), need: true });
   });
-  // Nor by the aim's own way in from outside, however little else there is to lead: it is said to be what keeps the aim
-  // (OR-13047). Withheld with no word said, it had led s4's seeker of a lost sister away from the air shaft and back to
-  // it, round (OR-10952). And the fight waiting in it is said and asked of on the way in, as one heard there is: it
-  // makes no sound, but its sign is seen (OR-11151, s4's thief and the spider in the ore bin).
-  it('leads by no way of the aim\'s own into a lair from outside, and says what holds it, its row marked', async () => {
-    const t = (await Tiny.start(hold('Objective in when not been(party, door) toward door "Look into the hold.".',
-      spiders('door', 'moor')).replace('of 1 at door', 'of 1 at moor'), { horizon: ['probing', 'inhabitants', 'canon'] })).follow('in');
-    expect([t.glance.acts, t.glance.continuance?.said]).toEqual([[], SiteRest.held('the door of the hold', { alone: true })]);
-    expect(Marks.on(t.screen, [ChoiceList.ways(t.screen.exits)])[0]!.choices[0]).toMatchObject({ command: 'go(t__track,t__door)',
-      marks: [{ kind: 'fight', ask: true, said: expect.stringMatching(/by the look of it, what is in there is more than you can take/i) },
-        { kind: 'lurks' }] });
+  // But the aim's own way in from outside is led, marked: withheld, it had led s4's seeker of a lost sister away from
+  // the air shaft and back to it, round (OR-10952). And the fight waiting in it is said and asked of on the way in, as
+  // one heard there is: it makes no sound, but its sign is seen (OR-11151, s4's thief and the spider in the ore bin).
+  it('leads by the aim\'s own way into a lair from outside, marked, never round it', async () => {
+    const into = 'Objective in when not been(party, door) toward door "Look into the hold.".';
+    const t = await Tiny.start(hold(into, spiders('door', 'moor')).replace('of 1 at door', 'of 1 at moor'),
+      { horizon: ['probing', 'inhabitants', 'canon'] });
+    t.follow('in');
+    expect(t.glance.acts[0]).toMatchObject({ command: 'go(t__track,t__door)', marks: [{ kind: 'fight', ask: true,
+      said: expect.stringMatching(/by the look of it, what is in there is more than you can take/i) }, { kind: 'lurks' }] });
   });
   // A drop with no coming back, what is beyond the company lying in wait below it, is never gold, looked down first or
   // not: the aim to find a deep's bottom had been gold down an ore pass, feet first (talirawe's warrior; OR-11099). One

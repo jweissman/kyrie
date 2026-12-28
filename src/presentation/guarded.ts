@@ -23,11 +23,12 @@ interface Held { many?: boolean; felling?: boolean; first?: string; past?: boole
 // (Threshold): in the vault itself, engaged, the answer to the keeper is what is offered, the attack among it.
 export class Guarded {
   // The aim's way on where it is a risk, by the row that goes there (goes) or does it, said as a sentence (OR-12514:
-  // "To a warden's cell: your aim's way, at a risk.").
+  // "To a warden's cell: your aim's way, at a risk."). A way gone by at a cost is worded as a way already ("is to to
+  // the last hall — risk the pressure plate").
   static readonly on = 'Your aim\'s way on is ';
   static risky(label: string, goes: boolean): string {
     const row = label.split(' · ')[0]!;
-    return `${this.on}${goes ? '' : 'to '}${row.charAt(0).toLowerCase()}${row.slice(1)}, at a risk.`;
+    return `${this.on}${goes || row.startsWith('To ') ? '' : 'to '}${row.charAt(0).toLowerCase()}${row.slice(1)}, at a risk.`;
   }
   // The keeper beyond a way, by name, where the company has been there, it warns, and it is beyond the company.
   static beyond(campaign: CampaignView, place: string): string | undefined {

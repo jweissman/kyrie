@@ -25,9 +25,11 @@ export class LedFight {
   static never(played: readonly { won: boolean; lead: boolean }[]): boolean | undefined {
     return ReckonSample.side(played, ReckonSample.likely) ?? (played.length < ReckonSample.most ? undefined : true);
   }
-  // A way into one never led into, with no reason to be led by but that what lies there is not yet seen.
-  static ventured(marks: readonly Mark[], whys: readonly Why[]): boolean {
-    return this.of({ marks }) === 'never' && whys.length > 0 && whys.every(w => this.unseen.has(w));
+  // A way into one never led into, with no reason to be led by but that what lies there is not yet seen: the aim's own
+  // way further into the site it is in is one (deeper), which it answers for (AimLed.inward).
+  static ventured(marks: readonly Mark[], whys: readonly Why[], aimed: boolean): boolean {
+    return this.of({ marks }) === 'never' && whys.length > 0 && whys.every(w => this.unseen.has(w))
+      && !(aimed && whys.includes('deeper'));
   }
   private static readonly unseen = new Set<Why>(['opened', 'unvisited', 'unlooked', 'leads', 'deeper', 'onward']);
   // The same of a row, by its marks (Marks.fight).
