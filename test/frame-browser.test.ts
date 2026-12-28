@@ -89,7 +89,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       // His answer goes on: asked to, and the leave is still in view.
       const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
       if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }
-      expect([(await MonoBrowser.metrics(page)).scroll, await Frame.inView(page, '.dialogue .leave .act')])
+      expect([(await MonoBrowser.metrics(page)).scroll, await Frame.inView(page, '.dialogue .leave .act >> nth=0')])
         .toEqual([false, true]);
       // A book is a page of its own under the head, scrolled within itself.
       await driver.back();
@@ -117,7 +117,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       return { foot: innerHeight - d.bottom < 40, said: l.scrollHeight - l.clientHeight <= 1,
         replies: shown > 0 && shown <= 3 && !!document.querySelector('.dialogue .more-talk') };
     });
-    expect([talk, await Frame.inView(page, '.dialogue .leave .act')])
+    expect([talk, await Frame.inView(page, '.dialogue .leave .act >> nth=0')])
       .toEqual([{ foot: true, said: true, replies: true }, true]);
     expect(errors).toEqual([]);
     await page.close();

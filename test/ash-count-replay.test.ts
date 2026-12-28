@@ -75,7 +75,7 @@ const cases: Case[] = [
       'Lift the wheelhouse hatch with Nesta’s maul',
       'Hold the cold-wheel road against Sergeant Crake']],
   ['wetdrusilla', 'wetdrusilla', 'wetdrusilla', 'bilge', 'road', 'holding(actor, ds_bucket)',
-    '13ee8cb409ca6431', [
+    'fa224876e1b62ca6', [
       'Lift the bright-nailed plank under the third rib',
       'Offer the old coin as the Mary’s passage mark',
       'Show the company’s place on the Ash board',
@@ -244,6 +244,8 @@ async function digest(c: Case): Promise<string> {
 // which stands after the words that may be taken ill, as every blow does.
 // Re-pinned 28 December (OR-13020), each compared row by row against the same commit without the rule: twelve moved by
 // three rows alone, the waits of an hour, until dark and until something changes, gone while the count bars the way.
+// Re-pinned 28 December (OR-13238, an owner of two names keeps them), compared line by line against main: wetdrusilla's
+// moved by one name alone, "Alfie Wenlow's bucket" where it had said "an alfie wenlow's bucket".
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
