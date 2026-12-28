@@ -225,6 +225,8 @@ import kept from '../ratchets.json';
 // Over both, 3,397.
 // cold15-1229 (OR-13157, 28 December): whoever calls the company over from their door has a rule of their own, asked
 // again with each day and each place come to: 3,397 -> 3,400.
+// danger-1229 (OR-13020, 28 December): the waits of hours ask who stands where the company does, so the three offered
+// are grounded again at each place come to: groundings 2,366 -> 2,447, whole 609 -> 680, nothing 1,889 -> 1,899.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

@@ -87,8 +87,10 @@ export class SceneTool {
   // The shared rules that have a word a scene uses and does not ask for (`rules:` in its head), said with the fault.
   private static wanting(fault: string): string {
     const word = /^Unknown function or arity: (\w+)\(/.exec(fault)?.[1], dir = join(NodeBundleSource.root, 'data/rules');
-    const has = word && readdirSync(dir).filter(f => f.endsWith('.kyr'))
-      .find(f => new RegExp(`\\b(?:Relation|Measure|Query) ${word}\\(`).test(readFileSync(join(dir, f), 'utf8')));
+    const named = word ?? /^Invalid argument (\w+) in /.exec(fault)?.[1];
+    const declared = new RegExp(word ? `\\b(?:Relation|Measure|Query) ${word}\\(` : `\\bEntity ${named}:`);
+    const has = named && readdirSync(dir).filter(f => f.endsWith('.kyr'))
+      .find(f => declared.test(readFileSync(join(dir, f), 'utf8')));
     return has ? ` (a word of data/rules/${has}: add ${basename(has, '.kyr')} to the scene's \`rules:\`)` : '';
   }
   // Each act whose words claim a change now (ConsequenceCensus) of a kind it writes nowhere: told, not done.

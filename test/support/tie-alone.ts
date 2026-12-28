@@ -12,7 +12,7 @@ import { Tiny } from './tiny';
 // a shape by its own key, and the site is its nearest) stays with the drawn world (test/ties).
 export type TieForm = 'kin' | 'debt' | 'custom';
 export class TieAlone {
-  static readonly values = { t: 's1', town: 'Thornbury', site: 'w1', sitename: 'the howe on the hill',
+  static readonly values = { t: 's1', town: 'Thornbury', house: 'the inn', host: 'the innkeeper', site: 'w1', sitename: 'the howe on the hill',
     where: 'the downs north of Thornbury' };
   static kyr(form: TieForm): string {
     const v = this.values;

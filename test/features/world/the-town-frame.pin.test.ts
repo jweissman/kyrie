@@ -95,7 +95,7 @@ describe('the first town\'s frame', () => {
   }, 300000);
   it('in the quarry, the she-bear\'s den and her wolves, a real fight, and the house pays', async () => {
     const walk = await Walk.begun('bench-2');
-    await walk.play(['^To the landing', '^Read the notice', '^Into the Fierce Dragon', ': the old quarry$', '^(To the landing|Out to the landing)',
+    await walk.play(['^To the landing', '^Read the notice', '^Into the Fierce Dragon', '(:|about) the old quarry$', '^(To the landing|Out to the landing)',
       'old quarry pit', '^Down to the quarry adit$', 'light a torch', 'cut gallery|old cutting', '^Attack the wol', 'through',
       '^To the den', '^Attack the she-bear', 'through']);
     expect(walk.holds('able', 'region__s1_u_bear')).toBe(false);
@@ -114,7 +114,7 @@ describe('the first town\'s frame', () => {
     expect(walk.holds('region__s1_u_done', 'region__s1_u_pickers')).toBe(true);
     expect(walk.holds('at', 'region__s1_u_pickers', 'region__s1_u_ossuary')).toBe(false);
   }, 300000);
-  const quarry = ['^To the landing', '^Read the notice', '^Into the Fierce Dragon', ': the old quarry$'];
+  const quarry = ['^To the landing', '^Read the notice', '^Into the Fierce Dragon', '(:|about) the old quarry$'];
   const down = ['old quarry pit', '^Down to the quarry adit$', 'light a (torch|candle)', 'cut gallery|old cutting',
     '^Attack the wol', 'through'];
   it('smokes the she-bear out with oil, a thief warned that she is beyond them', async () => {

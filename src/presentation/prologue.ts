@@ -4,6 +4,7 @@ import type { Act, Screen } from './screen-types';
 import { FictionalTime } from '../time';
 import { Typography } from './typography';
 import { InstalledBy } from '../installed-by';
+import { WhoYouAre } from './who-you-are';
 
 // What an opening told before the first place, by id: the place's telling then leaves it out (see Narrator.leaf).
 export interface Opening { apart: ReadonlySet<string> }
@@ -71,6 +72,11 @@ export class Prologue {
     return { told: { title: told.title, beats: told.beats.map(b => this.said(b)), ...aim ? { aim: this.said(aim) } : {},
       pages: this.pages(), on: this.onward, dark: true },
     opening: this.dark(screen, told.beats) ?? { apart: new Set() } };
+  }
+  // Of a life set out with at once, who it is told first (WhoYouAre).
+  static introduced<T extends { told: Told }>(opening: T | undefined, unmet: string | undefined): T | undefined {
+    if (!opening || !unmet) { return opening; }
+    return { ...opening, told: { ...opening.told, beats: WhoYouAre.beats(opening.told.beats, unmet) } };
   }
   private static plain(t: string): string { return Typography.curl(FictionalTime.prose(t)).trim(); }
   static of(campaign: CampaignView, screen: Screen, title: string): { told: Told; opening: Opening } | undefined {

@@ -1400,3 +1400,15 @@ Feature: Start-up and loading
     Status: closed (28 Dec, goldstops-1229): "… as it was on its first day, but for stones heaped where Leofric lies";
       and the stones are over the one who plays, no more over somebody of the country who is alive in it again
     When: M22-beta, Game
+
+  @OR-13013 @P2 @defect
+  Scenario: Whoever sets out at once is told first who they are
+    Wanted: "I took 'A new life, at once' and was not told who I was. I learned I was Mabel, a warrior, only by opening my
+      own page about fifty presses in" | impatient-presser-v3-10, P4 to P52, 28 December
+    Spec: test/set-out-now.test.ts
+    In: Set out now
+    Test: says first who you are, on the page shown while the world is made as on the opening's own; and not of a life made
+    Status: closed (28 Dec, join-1229): a life set out with at once is told first who it is, "You are Mabel, a warrior.",
+      with why the company came; so says the page shown while the world is made; a life made step by step, whose name was
+      just given, is not told it
+    When: M22-beta, Game
