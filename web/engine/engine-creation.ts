@@ -144,7 +144,7 @@ export class EngineCreation {
   // Whether the making has not come to a name: set out with now, the life's own is one the player has not been told.
   private nameless(flow: CreationFlow): boolean {
     const ids: string[] = flow.steps().map(x => x.id), at = ids.indexOf(flow.current());
-    return !flow.member.name && at >= 0 && at < ids.indexOf('name');
+    return !flow.named && at >= 0 && at < ids.indexOf('name');
   }
   // Who sets out where no name was come to, as their opening says it (WhoYouAre).
   unmet(): string {

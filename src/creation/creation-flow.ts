@@ -123,7 +123,7 @@ export interface CreationStep {
 export class CreationFlow {
   readonly member: Member;
   origin?: string;
-  private named = false;
+  named = false;
   // A name written that someone of the country has already (Setting.held), refused, and said at the name (OR-4544).
   private refused?: string;
   // Whether the reason for having come was named (a tester's address or a spec: no step asks it); else the world
