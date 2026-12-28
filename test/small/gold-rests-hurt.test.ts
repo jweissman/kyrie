@@ -6,7 +6,6 @@ import { SiteRest } from '../../src/presentation/site-rest';
 import { AimHurt } from '../../src/presentation/aim-hurt';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CreatureStore } from '../../src/creature-store';
-import type { Promoted } from '../../src/presentation/glance-types';
 import type { Screen } from '../../src/presentation/screen-types';
 
 // The gold into somewhere not yet been at low health (OR-10194; the impatient presser's first cold run, P138: at five
@@ -107,10 +106,9 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
   }, 30000);
   // Read after 25 December's rule of under a quarter, a mage at one of four was led down again to what had felled her.
   it('counts a friend at a quarter, or at their last hit point, as one blow from falling', () => {
-    const led = (hp: number, maxHp: number) => AimHurt.homeward('you', { party: [{ id: 'you', name: 'Ilse', hp: 9, maxHp: 9 },
-      { id: 'mage', name: 'Bex', hp, maxHp }] as unknown as Screen['party'] }, [{ choice: 'on', exit: 'on', why: 'unvisited' }] as unknown as Promoted[],
-    () => ({ choice: 'bed', label: 'To bed', exit: 'home', kind: 'way', whys: [], marks: [], order: 0 }))[0]!.choice;
-    expect([led(1, 4), led(1, 3), led(3, 12), led(2, 4), led(1, 1)]).toEqual(['bed', 'bed', 'bed', 'on', 'on']);
+    const low = (hp: number, maxHp: number) => !!AimHurt.low('you', { party: [{ id: 'you', name: 'Ilse', hp: 9, maxHp: 9 },
+      { id: 'mage', name: 'Bex', hp, maxHp }] as unknown as Screen['party'] });
+    expect([low(1, 4), low(1, 3), low(3, 12), low(2, 4), low(1, 1)]).toEqual([true, true, true, false, false]);
   });
 });
 
