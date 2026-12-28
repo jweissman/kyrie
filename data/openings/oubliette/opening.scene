@@ -704,7 +704,7 @@ WENNA (CONT'D). Kell wants the silver for himself. If I say I'll show him, he'll
 > [id wenna_father] [once] [when Aled is dead] Ask Wenna about her father
 WENNA (CONT'D). Not today.
 > [id wenna_morrow] [once] [when you know Morrow's threat and Morrow holds the mill and the bell is quiet] Ask Wenna about Morrow
-WENNA (CONT'D). A sellsword. {storekeeper} at the store paid his ride. His six are asleep in our barn, and the gate-bell would wake them.
+WENNA (CONT'D). A sellsword. {storekeeper} the trader paid his ride. His six are asleep in our barn, and the gate-bell would wake them.
 (you know of Morrow's band) (you know who paid Morrow's ride)
 ---
 SCENE morrow-talk with captain
