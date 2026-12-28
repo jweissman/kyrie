@@ -30,12 +30,12 @@ CORWEN. It has been walking, you know. I do not say it to the reeve. It comes a 
 *He puts his hand flat on the turf of the mound, as one would on the neck of an animal.*
 CORWEN. I took her out of the hill, and the hill came after her. I have been trying to be sorry in the right amount.
 (learn hill_follows)
-> [id corwen_lets] [once] [when knows(party, hill_follows) and atLarge()] [unless corwenLets] Tell Corwen the hill will sit on the village unless she goes home
+> [id corwen_lets] [once] [when knows(party, hill_follows) and atLarge()] [unless corwenLets] Ask Corwen to let Orla go home
 *Corwen is quiet a long time.*
 CORWEN. I read the office over her. I said, she is at rest. I did not know there was anyone to hear it who was not a person.
 CORWEN. Take her. After dark, if you please; I would not have it looked at. Carry her out to the Bed and the hill will follow, I think; she is the thing it wants. I will open the grave. I will not watch, if you do not mind. I have watched enough.
 (30 minutes) (corwenLets)
-> [id corwen_right] [once] [when over()] Tell Corwen he was right to bring her in out of the wet
+> [id corwen_right] [once] [when over()] Tell Corwen he was right to bring her in
 *He takes his hat off, and then there is nothing to do with it.*
 CORWEN. I have been wanting somebody to say that who was not me.
 (Assert grateful(corwen, party).)
@@ -60,7 +60,7 @@ HEPSIBAH. Four hundred yards of tent-rope and a block and tackle. I borrowed it 
 *She looks at the tower, at the rope, at the hill.*
 HEPSIBAH. It will not hold. I know it will not hold. But if I do nothing, then I have done nothing.
 (learn ropes_known)
-> [id reeve_cut] [once] [when knows(party, ropes_known) and not ropeOff(churchyard) and atLarge()] Say that the rope will take the tower with it
+> [id reeve_cut] [once] [when knows(party, ropes_known) and not ropeOff(churchyard) and atLarge()] Say the rope will take down the tower
 *She looks at the tower for as long as it takes to add up a tower.*
 HEPSIBAH. Yes.
 *She has a damson knife on her belt. She goes across the green with it and up the tower stair, and does not send anybody. Four hundred yards of tent-rope come down over the graves.*
@@ -78,7 +78,7 @@ HEPSIBAH. I will tell you what I have not told anyone. If it comes to the green,
 HEPSIBAH. Pity.
 HEPSIBAH. No, I am not angry. It was the right thing to ask and the right thing to refuse, and I shall still have the tents up on the day.
 (reeveRefused)
-> [id reeve_warn] [once] [when knows(party, pace_known) and state(hill, walking)] [unless reeveWarned] Tell Hepsibah the hour it will reach the green
+> [id reeve_warn] [once] [when knows(party, pace_known) and state(hill, walking)] [unless reeveWarned] Tell Hepsibah the hour it will come
 *The reeve stops walking.*
 HEPSIBAH. An hour after dark.
 HEPSIBAH. Then I will ring the church bell at dusk, and say it is for the Fair, and the lane will be empty by the time the lanterns burn down. I will lose the evening's trade. I would lose a great deal more than that.
@@ -174,7 +174,7 @@ POSY. It is a going-to-sleep one. Sleep now, shoulder, sleep now, brow. Who sing
 *She looks at you sidelong.*
 POSY. I sing it for the hill. It does not need it. I think I need it.
 (learn verse_tune)
-> [id posy_gentle] [once] [when knows(party, hill_waits) and atLarge()] [unless posyTold] [unless posyPushed] Tell Posy what the hill is waiting for, and that it is hers to decide
+> [id posy_gentle] [once] [when knows(party, hill_waits) and atLarge()] [unless posyTold] [unless posyPushed] Tell Posy what the hill waits for
 *Posy is silent for so long that a sheep walks past.*
 POSY. It does not know she is dead.
 *She says it as a question, and then not.*
@@ -190,7 +190,7 @@ POSY. I will play it. But only when it is still, and listening.
 POSY. It does not know about trees. It thinks they are grass.
 POSY. I will walk in front. It comes after me anyway, when nobody is looking. Tell me the night.
 (posyLeads)
-> [id posy_push] [once] [when knows(party, hill_waits) and state(hill, walking)] [unless posyTold] Tell Posy the hill will sit on the village unless she plays the pipe
+> [id posy_push] [once] [when knows(party, hill_waits) and state(hill, walking)] [unless posyTold] Tell Posy to play, or it sits on Soulby
 *Posy's face closes like a door being shut by someone who would rather not slam it.*
 POSY. You mean it is my fault if I do not.
 POSY. All right. I will do it. I will do it when you say. But I do not have to like you.
@@ -243,4 +243,3 @@ PERRIN. If it goes, I shall follow it with the rod as far as the county bound. I
 *He turns the book round. The pencil has been sharpened for it.*
 PERRIN. 'Ketterick Law: moved.' I had a page more, and I took it out. It is a survey. That is all there is to say about a hill.
 (Perrin Yeldham likes you)
----

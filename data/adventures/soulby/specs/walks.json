@@ -25,10 +25,10 @@
     "Ask Posy what she hums"
   ],
   "gentle": [
-    "Tell Posy what the hill is waiting"
+    "Tell Posy what the hill waits"
   ],
   "push": [
-    "Tell Posy the hill will sit"
+    "Tell Posy to play"
   ],
   "asked": [
     "=21:00",
@@ -51,7 +51,7 @@
   ],
   "leave": [
     ">churchyard",
-    "Tell Corwen the hill"
+    "Ask Corwen to let"
   ],
   "lift": [
     ">churchyard",
