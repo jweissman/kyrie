@@ -62,7 +62,9 @@ export class FourWords {
     // A look's acts are asked in place of the four (OR-1295: the frame's rows carry none), read from the scene.
     const kids = c.children ?? Attending.all(at.menu.scene?.subjects.flatMap(s => s.choices) ?? [])
       .find(k => k.id === c.id)?.children;
-    if (c.focus || !kids?.length || !g || !screen) { return c; }
+    // Nor is a talk turned to its one question: the engine's row for it turns to the talk (MenuTree.turning), and the
+    // page had drawn the question under it where the talk with somebody was left standing (OR-13285).
+    if (c.focus || !kids?.length || !g || !screen || c.command?.startsWith('focus:talk:')) { return c; }
     const does = Doable.one(g, screen, c.id, a.command).does;
     if (does && c.command === does) { return c; }
     const kid = does ? Attending.all(kids).find(k => k.command === does && !k.children?.length) : undefined;
