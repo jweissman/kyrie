@@ -30,6 +30,14 @@ export class LedFight {
   static never(played: readonly { won: boolean; lead: boolean }[]): boolean | undefined {
     return ReckonSample.side(played, ReckonSample.likely) ?? (played.length < ReckonSample.most ? undefined : true);
   }
+  // The same of a whole reckoning, by the first of its fights that settle it, so many of them played at a time (by).
+  static settled(played: readonly { won: boolean; lead: boolean }[], by: number): boolean | undefined {
+    for (let n = by; n <= played.length; n += by) {
+      const never = this.never(played.slice(0, n));
+      if (never !== undefined) { return never; }
+    }
+    return undefined;
+  }
   // A way into one never led into, with no reason to be led by but that what lies there is not yet seen: passed over,
   // and the aim's still where it is (AimLed.inward answers for it).
   static ventured(marks: readonly Mark[], whys: readonly Why[]): boolean {
