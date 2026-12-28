@@ -131,13 +131,13 @@ export class SheetMenu {
     return [`${kicker}: ${words}`, ...rest];
   }
   // Each thing carried, a page of its own: what it is, what is done with it, a card's whole picture (OR-8188), and its
-  // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's, with
-  // nothing done to it here.
+  // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's light, and
+  // a page of its own here where it can be put out.
   private static things(screen: Screen, carried: Choice[]): Door[] {
     const read = Surfaces.has(screen, 'the_encyclopedia');
     return carried.flatMap(c => {
       const item = screen.items.find(i => i.id === c.id);
-      if (!item) { return []; }
+      if (!item) { return c.children ? [{ ...c, inventory: { item: c.id } }] : []; }
       return [{ ...c, inventory: { item: item.id }, about: [c.about, item.packed].filter(Boolean).join(' '), children: [...c.children ?? [],
         ...item.plate?.card ? [{ id: `whole:${c.id}`, label: 'See the whole picture', tone: 'item' as const,
           command: `whole:${c.id}` }] : [],

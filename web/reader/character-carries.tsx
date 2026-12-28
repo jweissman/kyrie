@@ -19,9 +19,12 @@ import { PackAlight } from '../../src/presentation/pack-alight';
 export class CharacterCarries {
   // The stows the pack draws under the body plan: what is worn is in the body plan already.
   static View({ member: m, screen, carried, of, choose }: { member: MemberRow; screen: Screen; carried?: Section; of?: string; choose?: PackChoice }) {
-    // A flame borne is the body plan's light cell (lit, or put out and carried), not a row of the pack again (PackAlight).
+    // A flame borne is the body plan's light cell (lit, or put out and carried), not a row of the pack again (PackAlight):
+    // the cell is pressed as that row is, and what is done with the light is on its page.
     const sheet = m.sheet, placed = new Set(sheet?.worn.flatMap(w => w.item ? [w.item.id] : []) ?? []);
-    if (sheet) { for (const c of PackAlight.rows(screen, m.id)) { placed.add(c.id); } }
+    const light = sheet?.worn.find(w => w.flame && !w.item), borne = light && PackAlight.rows(screen, m.id)[0]?.id;
+    if (borne) { placed.add(borne); }
+    const held = (w: WornSlot) => w.item?.id ?? (w === light ? borne : undefined);
     const section = carried && { ...carried, choices: carried.choices.filter(c => !placed.has(c.id)) };
     return <section className="carries">
       <div className="pack-account">{sheet && <p className="burden">{Typography.curl(sheet.burden.said)}</p>}
@@ -29,8 +32,8 @@ export class CharacterCarries {
       {sheet && <section className="body-plan-of" aria-label="Worn and in hand"><h3>Worn and in hand</h3>
         <ul className="body-plan">{sheet.worn.map(w => <li key={w.cell} data-cell={w.cell} style={{ gridArea: w.cell }}
           className={`cell${w.item || w.flame ? '' : ' empty'}`}>
-          {PackGrid.wrap(w.item?.id ?? w.cell, <CharacterCarries.Cell slot={w} chosen={!!of && w.item?.id === of}
-            item={screen.items.find(i => i.id === w.item?.id)} />, w.item ? choose : undefined)}
+          {PackGrid.wrap(held(w) ?? w.cell, <CharacterCarries.Cell slot={w} chosen={!!of && held(w) === of}
+            item={screen.items.find(i => i.id === w.item?.id)} />, held(w) ? choose : undefined)}
         </li>)}</ul></section>}
       {section ? <PackGrid.Owner section={section} items={screen.items} of={of} choose={choose} />
         : <CharacterCarries.Named member={m} screen={screen} />}
