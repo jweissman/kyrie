@@ -2081,7 +2081,7 @@ Feature: Rows, lenses and the frame
       foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
     Status: open (28 Dec): acceptance: the colours written out (test/design-constraints.test.ts) under 150; a ladder
       of named steps for ivory and for black; the inks read by role names that the books' paper binds
-    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-514: ivory at ten named
+    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-514: ivory at nine named
       strengths, black at three) and 106 alphas name a step; gradients' stops and the grounds' near-blacks are next
     How: after OR-13288; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
     When: M22-beta, Instruments
