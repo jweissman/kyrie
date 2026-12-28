@@ -25,13 +25,14 @@ reader's. The lit row meeting it says only that the gold knows the way.
 |---|---|---|
 | The green, with its well | Whoever is about at that hour | The heart; every other place is one press from it |
 | The gate | The trader | Buys whatever was found, in one press; sells food, light, rope and plain arms |
-| The church | The priest | Mends and blesses; the crypt's door is in its floor |
-| The healer's house | The healer | A bed, remedies, and what has been heard |
+| The church | The priest | A pallet by the stove, a dressing, a blessing; the crypt's door is in its floor |
+| The healer's house | The healer | Remedies, and what has been heard |
 | The smithy | The smith | Arms and armour, and a mend |
 | The wood's edge | Whoever works there | The woods, and the second way down |
 
-- **Eight people at most live here,** two at most stand on a page, and each has at most three things to talk of: who
-  would come along, what is worth going to see, what is bought and sold.
+- **Nine people at most are about at any hour:** the four who keep a door, whoever is at the healer's fire, and four of
+  the twelve for hire. Two at most stand on a page, and each has at most three things to talk of: who would come along,
+  what is worth going to see, what is bought and sold.
 - **The basic callings,** warrior, cleric, thief and mage, are each there three times over, as different people with
   their own reasons. Three or four are about at any hour, each at their own place, and they keep hours: whoever is at
   the well in the morning is at the healer's fire by night.
