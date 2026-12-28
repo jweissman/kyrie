@@ -21,8 +21,10 @@ interface Drawn { text: string; where: string; rect: [number, number, number, nu
 export class SheetContrast {
   // Every text drawn transparent, so that what is behind it is seen; the page's own layout untouched. A drop cap too
   // (::first-letter, which * does not reach): left drawn, it stood behind its own line as a background, and the
-  // encyclopedia's chapter lede measured 1:1 against its own initial (OR-1830).
+  // encyclopedia's chapter lede measured 1:1 against its own initial (OR-1830). Nor the line through a word: a fallen
+  // fighter's name measured 1:1 against its own (OR-12672).
   static readonly hide = '*, *::first-letter, *::first-line { color: transparent !important; text-shadow: none !important; '
+    + 'text-decoration-color: transparent !important; '
     + '-webkit-text-stroke: 0 !important; caret-color: transparent !important } '
     + '::placeholder { color: transparent !important }';
   // What is not text drawn for the eye. A page's heading is kept from a screen reader alone, and is seen (OR-10665).
