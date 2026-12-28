@@ -35,7 +35,7 @@ export class AimOrder {
   ];
   // With none of them the step, what the lead makes of the rows; the last always answers.
   static readonly led: readonly AimRule[] = this.of(AimLed, 'deeper', 'unseeing', 'safe', 'grave', 'within', 'ended',
-    'retry', 'owed', 'stands');
+    'retry', 'owed', 'shunned', 'stands');
   // Hurt, a rest comes before what the lead has chosen too, a way on or none (AimHurt).
   static answer(c: AimCase): Answer { return AimShutNow.told(c, this.answered(c)); }
   private static answered(c: AimCase): Answer {

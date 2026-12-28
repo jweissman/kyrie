@@ -339,7 +339,7 @@ export class AimAside {
     return SiteRest.past(CompanySenses.label(campaign, site),
       { ...this.wanted(campaign), over: !SiteRest.felling({ campaign }, stand.here, site) });
   }
-  private static wanted(campaign: CampaignView): { first: string; alone: boolean } {
+  static wanted(campaign: CampaignView): { first: string; alone: boolean } {
     const { partyIds } = campaign.readout;
     return { first: AimGrown.first(CompanyLodging.earned(campaign)), alone: CompanySaid.alone(partyIds) };
   }
