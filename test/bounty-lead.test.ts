@@ -104,7 +104,6 @@ describe('the widow\'s price on iscoed', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] } as never) as Frame;
     f = await act(offered(f, 'pricePatron__widow#talk'));
     f = await act(row(f, /^Sit a while on the step/));
-    f = await act(row(f, /^Take your leave/));
     // Taken up by the session's own follow (the drove's aim is followed on this green, so its row is on the
     // company's page, not among the four).
     f = await act('follow:pricePatron__chief_price');
