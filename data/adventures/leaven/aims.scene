@@ -37,20 +37,20 @@ mild_fare: Ask Avert to lend you the fare to Corsey.; when avertHired(party) and
 mild_berth: Get a berth on the Mild Intention. Ysmay Dreel will carry whoever the baker vouches for.; when avertHired(party) and the stores are bought and the fare is in hand; until berthed(party); toward ysmay by deck
 mild_ear: Ask Rabin why his pilot sits sideways.; when berthed(party) and the hollows are ahead and not the pilot is answered; until the ear is known; toward rabin
 mild_offer: Offer to be Ysmay's left ear. She hears nothing to port, and will not say so.; when berthed(party) and the hollows are ahead and the ear is known and not ysmayCold(party) and not holinAboard(party); until ysmayYields(party); toward ysmay
-mild_listen: Listen to the Pan before the sloop sails.; when berthed(party) and the pilot is answered and the sloop is at Maing; until listened(party); toward the deck of the Mild Intention
+mild_listen: Listen to the Pan before the sloop sails.; when berthed(party) and the pilot is answered and the sloop is at Maing; until listened(party); toward deck
 mild_out: Take the sloop out over the Pan.; when berthed(party) and the pilot is answered and the sloop is at Maing and listened(party); until mile() >= 10; toward ysmay
-mild_domes: Listen again, among the blisters.; when the pilot is answered and the sloop is at the blisters; until listened(party); toward the deck of the Mild Intention
+mild_domes: Listen again, among the blisters.; when the pilot is answered and the sloop is at the blisters; until listened(party); toward deck
 mild_seams: Take the sloop between the blisters.; when the pilot is answered and the sloop is at the blisters and listened(party); until mile() >= 20; toward ysmay
 mild_feed: Feed the Mother before the night.; when the pilot is answered and the sloop is at the Eyes and the Pan is still and the Mother can be fed; until the Mother is fed; toward mother
 mild_stove: Bank the stove with peat. The Mother does badly in the cold of the Pan.; when the pilot is answered and the sloop is at the Eyes and the Pan is still and the stove can be banked and not the Mother can be fed; until state(stove, lit); toward stove
-mild_furl: Furl the sail, and wait for a wind.; when the pilot is answered and the sloop is at the Eyes and not the Mother can be fed and not the stove can be banked; until not the Pan is still; toward the deck of the Mild Intention
+mild_furl: Furl the sail, and wait for a wind.; when the pilot is answered and the sloop is at the Eyes and not the Mother can be fed and not the stove can be banked; until not the Pan is still; toward deck
 mild_woman: Ask what the woman in gull-skins wants. She came over the side without a sound, and is looking at the basket.; when the woman waits; until the hunger is known; toward holin
 mild_guild: Ask Avert how Corsey's Mother died.; when the woman waits and the hunger is known; until the guilt is known; toward avert
 mild_share: Ask Avert to cut a share of the Mother. The people of the south shore have had no leaven in six years.; when the woman waits and the hunger is known and the guilt is known; until avertYields(party); toward avert
 mild_words: Tell Holin whose bread the Mother is. She will not eat charity.; when the woman waits and avertYields(party); until holinWilling(party); toward holin
 mild_give: Give Holin a share of the Mother.; when the woman waits and avertYields(party) and holinWilling(party); until cutGiven(party); toward holin
 mild_left: Ask Holin to sit at Ysmay's left.; when cutGiven(party) and at(holin, deck) and the ear is known and the sloop is at the Eyes and not hoisted(party); until holinAboard(party); toward holin
-mild_hoist: Hoist the sail on the first wind.; when holinSettled(party) and the sloop is at the Eyes and Holin's place is settled; until hoisted(party); toward the deck of the Mild Intention
-mild_hollow: Listen for the hollow among the Eyes.; when hoisted(party) and the sloop is at the Eyes and not holinAboard(party); until listened(party); toward the deck of the Mild Intention
+mild_hoist: Hoist the sail on the first wind.; when holinSettled(party) and the sloop is at the Eyes and Holin's place is settled; until hoisted(party); toward deck
+mild_hollow: Listen for the hollow among the Eyes.; when hoisted(party) and the sloop is at the Eyes and not holinAboard(party); until listened(party); toward deck
 mild_eyes: Take the sloop through the Eyes.; when hoisted(party) and the sloop is at the Eyes and the way is heard; until mile() >= 30; toward ysmay
-mild_run: Run for the lights of Corsey.; when the sloop is on the run; until arrived(); toward the deck of the Mild Intention
+mild_run: Run for the lights of Corsey.; when the sloop is on the run; until arrived(); toward deck
