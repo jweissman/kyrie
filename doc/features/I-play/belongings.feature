@@ -631,3 +631,8 @@ Feature: Belongings with a history
     Test: are gathered with what else lies there, by the one row that takes it all
     Status: closed (28 Dec, goldstops-1229): loose coin in a deep is taken by the pile's one act, how much told by it
     When: M22-beta, Game
+
+  Scenario: the Fool: keeps a perilous place, and one the company was told of
+    Spec: test/features/character/the-major-arcana.pin.test.ts
+    In: Character › The Major Arcana
+    Test: the Fool: keeps a perilous place, and one the company was told of
