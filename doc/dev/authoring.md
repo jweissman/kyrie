@@ -555,6 +555,8 @@ off then; a line of theirs for it is a `Farewell`. Long answers are said three t
   instead: `Answer lift "Lift it" by check(actor, brawn, dc_fair) "It comes up." otherwise "It stays.".` Each is a
   row with its odds; the trial is met once, solved where the check is made and answered wrong where not; `Again`
   gives a second try on new grounds. Three ways at most, by three faculties (test/small/trial.test.ts).
+  One to read: Honoria's arm-wrestling (data/goings-on/circus/art.kyr). Keep a way's label short, so that its odds
+  fit beside it on a phone.
 - **Promises.** `Promise id "…" to person kept when … broken when …`, made by an act or topic asserting
   `promiseMade(id)`; it stands as an aim until kept or broken (manual, "A promise made").
 - **A person with much to say** goes in a `.persona` file: front matter (person, name, at, role, people, pronouns,

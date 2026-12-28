@@ -658,8 +658,9 @@ The owner, 28 December: "Let's try to zoom out a bit and try to deepen our appro
 - **Six laws,** each to be counted: an exchange changes something the world keeps; the company's make shows in a row or its odds; people want things, and ask, test and keep back; knowledge has a price; news is the company's coin; one line, three replies.
 - **An answer may be kept back** (services.kyr). One close-mouthed, asked after a thing they know, says "Who is asking?" and tells nothing. The need plainly told (persuasion) wins it, or misses and leaves only the purse; a coin wins it surely; a hard word (intimidation) wins it, or shuts them to that company for good. Each word is one try, and the row says so. Won, they answer that company from then on. Anybody else may still be asked. The trade-off: the plain word costs nothing to try before the coin, so the only gamble is the hard word; a stake on the plain word waits on regard being read here (OR-13309).
 - **A trial is written as a riddle** whose answers are tried by a check (DR-523): `Answer id "label" by check(actor, faculty, dc) "said" otherwise "said".` No new word in Kyr.
+- **One trial stands in play** (the owner the same evening: "make sure at least a simple example is actually integrated into the playable experience"; asks/2026-12-28-a-trial-in-play.md). Honoria Bulstrode's arm-wrestling at the circus every first country keeps is met by an arm, an eye or a joke, and had again with the Feint. It is outside the first hour, which takes mends alone (DR-506). The trade-off: it was a pull of the arm to be tried each day, and is now one try.
 
-Rows: OR-13320, OR-13324 (closed); OR-13325, OR-13326.
+Rows: OR-13320, OR-13324, OR-13325 (closed); OR-13326, OR-13321.
 
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
