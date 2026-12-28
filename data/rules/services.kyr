@@ -73,8 +73,10 @@ Module world_services "Lodging, goods and camping" {
   // takes the word of a stranger who has not the coin (OR-13170). That it is owed is a fact beside how much,
   // so that settling is asked of whoever owes and of nobody else.
   Relation owesBed(group, group). Measure owedBed(group, group).
-  // Asked of the company alone, before any host is: one with four coin has the price of a night in any inn.
-  Query bedOnWord(c: group) means companyHolds(c, good_for_it) or quantity(c, gold) < 4.
+  // Asked of the company before any bed is: one with four coin has the price of a night in any inn, and one with less is
+  // trusted only where somebody easy lets one.
+  Query bedOnWord(c: group) means companyHolds(c, good_for_it)
+    or (quantity(c, gold) < 4 and at(c, ?p) and at(?h, ?p) and offers(?h, ?bed) and leans(?h, lean_easy)).
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
     Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
