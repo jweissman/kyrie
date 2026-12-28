@@ -25,14 +25,16 @@ export class SteadyReckoning {
     }
     return total;
   }
+  // One run, in milliseconds: read between a walk's turns too (ReckonedBeside).
+  static timed(): number {
+    const t = performance.now();
+    this.worked();
+    return performance.now() - t;
+  }
   // The median run, warm, in milliseconds.
   static read(): number {
     for (let i = 0; i < this.runs; i++) { this.worked(); }
-    const times = Array.from({ length: this.runs }, () => {
-      const t = performance.now();
-      this.worked();
-      return performance.now() - t;
-    });
+    const times = Array.from({ length: this.runs }, this.timed.bind(this));
     return Math.round(times.sort((a, b) => a - b)[Math.floor(this.runs / 2)]! * 100) / 100;
   }
 }

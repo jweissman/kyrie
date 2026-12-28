@@ -25,27 +25,26 @@ interface Tonight { numbers: Record<string, number>; said: string; date: string 
 export class PerformanceSynthesis {
   static readonly kept = 'scripts/performance/readings.json';
   static readonly quality = 'scripts/quality/baseline.json';
-  // The gate's measures with BRIEF.md §4's targets (ms) where it states one; the owner's, for the start's.
+  // The gate's measures, each with what it is owed where it is owed anything (QualityBands.owed: BRIEF.md §4's targets,
+  // and the owner's for the start's).
   static readonly measures: { id: string; target?: number; unit: string }[] = [
-    { id: 'start', target: 1000, unit: 'ms' }, { id: 'first', target: 1500, unit: 'ms' },
-    { id: 'atOnce', target: 1500, unit: 'ms' },
-    { id: 'decision', target: 15, unit: 'ms' }, { id: 'decision95', unit: 'ms' },
-    { id: 'still', target: 30, unit: 'ms' }, { id: 'still95', unit: 'ms' }, { id: 'turn', unit: 'ms' },
-    { id: 'leg', target: 5, unit: 'ms' }, { id: 'leg95', unit: 'ms' },
-    { id: 'page', unit: 'ms' }, { id: 'page95', unit: 'ms' },
+    ...['start', 'first', 'atOnce', 'decision', 'decision95', 'still', 'still95', 'turn', 'leg', 'leg95', 'page',
+      'page95'].map(id => ({ id, unit: 'ms', ...QualityBands.owed[id] ? { target: QualityBands.owed[id] } : {} })),
     { id: 'heap', unit: 'KB' }, { id: 'ci', unit: 'min' },
   ];
   static json(path: string | undefined): unknown {
     return path && existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) as unknown : null;
   }
   // Where a reading stands against its target: met, or how many times it; with no target, held by its ratchet.
-  // tonight: a gate's reading tonight, read against its kept baseline (the baseline itself holds nothing).
-  static status(reading: number | null, target: number | null, gate?: { m: string; base?: number; tonight: boolean }):
+  // gate: the measure the gate holds it by, with that one's kept baseline and its reading tonight, none where there is
+  // none (the baseline itself holds nothing): itself, or, of a turn's milliseconds, the same over the reckoning beside
+  // it (QualityBands.steady).
+  static status(reading: number | null, target: number | null, gate?: { m: string; base?: number; tonight?: number }):
     string {
     if (reading === null) { return 'no reading'; }
     if (target === null) {
-      return !gate ? 'no target' : !gate.tonight || gate.base === undefined ? 'no target; its ratchet'
-        : QualityBands.holds(gate.m, reading, gate.base) ? 'no target; its ratchet holds' : 'no target; ratchet broken';
+      return !gate ? 'no target' : gate.tonight === undefined || gate.base === undefined ? 'no target; its ratchet'
+        : QualityBands.holds(gate.m, gate.tonight, gate.base) ? 'no target; its ratchet holds' : 'no target; ratchet broken';
     }
     return reading <= target ? 'met' : `${this.times(reading / target)}× the target`;
   }
@@ -74,7 +73,8 @@ export class PerformanceSynthesis {
       const now = tonight?.[m.id], reading = typeof now === 'number' ? now : base[m.id] ?? null;
       if (reading === null) { return []; }
       const label = (QualityBands.labels as Record<string, string>)[m.id] ?? m.id, target = m.target ?? null;
-      const gate = { m: m.id, base: base[m.id], tonight: typeof now === 'number' };
+      const held = (QualityBands.steady as Record<string, string>)[m.id] ?? m.id;
+      const gate = { m: held, base: base[held], tonight: tonight?.[held] ?? undefined };
       return [{ id: m.id, label, target, unit: m.unit, reading, status: this.status(reading, target, gate),
         source: typeof now !== 'number' ? `${this.quality}, ci.${m.id}` : night ? night.said
           : 'the experience gate tonight', ...typeof now !== 'number' ? { band: true as const }

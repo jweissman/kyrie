@@ -34,9 +34,11 @@ export class Acceptance {
     const read = scored.flatMap(i => i.value === null ? [] : [i.value]);
     return { value: read.length ? read.reduce((a, b) => a + b, 0) / read.length : null, instruments: scored };
   }
-  // The experience gate's readings tonight (QUALITY_READINGS) against its baseline for where it ran, by its own bands.
+  // The experience gate's readings tonight (QUALITY_READINGS) against its baseline for where it ran, by its own bands;
+  // a reading it only reports, and never holds, left out, as the world gate's reports are.
   static ofQuality(readings: Record<string, number | null>, base: Record<string, number>, source: string): Instrument {
-    const measures = Object.entries(readings).filter(([, v]) => typeof v === 'number').map(([m, v]) => {
+    const held = (m: string) => !QualityBands.reported.has(m) || QualityBands.capped[m] !== undefined;
+    const measures = Object.entries(readings).filter(([m, v]) => typeof v === 'number' && held(m)).map(([m, v]) => {
       const b = base[m], holds = QualityBands.holds(m, v, b);
       const label = (QualityBands.labels as Record<string, string>)[m] ?? m;
       return { id: m, label, holds, said: b === undefined ? `${v}, no baseline` : `${v} against ≤ `

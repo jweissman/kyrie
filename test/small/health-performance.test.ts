@@ -12,9 +12,12 @@ describe('the health meter\'s performance synthesis', () => {
     expect(PerformanceSynthesis.status(53, 5)).toBe('11× the target');
     expect(PerformanceSynthesis.status(12, 15)).toBe('met');
     expect(PerformanceSynthesis.status(null, 15)).toBe('no reading');
-    expect(PerformanceSynthesis.status(117, null, { m: 'leg95', base: 117, tonight: false })).toBe('no target; its ratchet');
-    expect(PerformanceSynthesis.status(300, null, { m: 'leg95', base: 117, tonight: true }))
+    expect(PerformanceSynthesis.status(117, null, { m: 'page95', base: 117 })).toBe('no target; its ratchet');
+    expect(PerformanceSynthesis.status(300, null, { m: 'page95', base: 117, tonight: 300 }))
       .toBe('no target; ratchet broken');
+    // A turn's milliseconds are held over the reckoning read beside them (OR-12855): by that, whatever they are.
+    expect([4.9, 5.1].map(x => PerformanceSynthesis.status(300, null, { m: 'turnSteady', base: 4, tonight: x })))
+      .toEqual(['no target; its ratchet holds', 'no target; ratchet broken']);
     expect(PerformanceSynthesis.amount(5361, 'ms')).toBe('5.36 s');
     expect(PerformanceSynthesis.amount(28, 'ms')).toBe('28 ms');
   });
