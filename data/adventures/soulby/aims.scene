@@ -18,7 +18,7 @@ she is with you: holding(party, soulby_bones)
 the hour is known: knows(party, pace_known)
 ---
 ## Aims
-hill_see: Ask the sexton what the hill is following. It is a mile off its seat.; when the hill is loose; until the grave is known; toward corwen
+hill_see: Ask the sexton what the hill is following. It is a mile off its seat.; when the hill is loose; until the grave is known; toward churchyard
 hill_wait: Ask Dorrit Sedgwick what the children skip to. The last line of it is not a joke.; when the hill is loose and the grave is known; until the waiting is known; toward dorrit
 hill_tune: Ask Dorrit how Orla hummed the last verse.; when the hill is loose and the grave is known and the waiting is known; until the tune is known; toward dorrit
 hill_tell: Tell Posy Ketterick what the hill waits for. It is hers to say, or not.; when the hill is loose and the grave is known and the tune is known and not posyPushed(party); until Posy is told; toward posy
@@ -37,5 +37,5 @@ bones_lay: Lay Orla's bones in the Bed, before it is light.; when she is with yo
 bones_wait: Wait at the Bed for the hill to come home.; when state(hill, trailing) and laidDown(party); until state(hill, bedded); toward party
 bones_told: Tell the sexton that she is home.; when state(hill, bedded); until done(corwen_right); toward corwen
 bones_trees: Go to the orchard by day, and stand the fallen damsons up again.; when state(hill, bedded) and done(corwen_right) and treesDown(orchard); until treesStaked(orchard); toward orchard
-hour_ask: Ask the Survey's man how fast the hill is coming.; when the hill is loose; until the hour is known; toward yeldham
+hour_ask: Ask the Survey's man how fast the hill is coming.; when the hill is loose and the grave is known; until the hour is known; toward yeldham
 hour_tell: Tell the reeve the hour the hill will come.; when the hill is walking and the hour is known; until reeveWarned(party); toward reeve

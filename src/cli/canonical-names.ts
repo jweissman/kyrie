@@ -38,7 +38,7 @@ export class CanonicalNames {
     const out: Own[] = [];
     for (const file of readdirSync(dir).filter(f => /\.(kyrt?|scene)$/.test(f)).sort()) {
       const text = readFileSync(join(dir, file), 'utf8');
-      if (file.endsWith('.scene')) { out.push(...this.scripted(text, file)); continue; }
+      if (file.endsWith('.scene')) { for (const n of this.scripted(text, file)) { out.push(n); } continue; }
       const declared = /(?:^|[.{])\s*(Relation|Measure|Query)\s+(\w+)\s*\(|^\s*(Rule|Ending)\s+(\w+)\b/gm;
       for (const m of text.matchAll(declared)) {
         out.push({ kind: m[1] ?? m[3]!, name: m[2] ?? m[4]!, file });
