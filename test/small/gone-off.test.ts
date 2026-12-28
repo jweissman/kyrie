@@ -63,4 +63,24 @@ describe('whoever goes off while the company stays', () => {
     expect(told(t)).toEqual([]);
     expect(t.campaign.history.at(-1)!.consequences?.map(c => [c.kind, c.handled])).toEqual([['gone-off', 'covered']]);
   }, 20000);
+  // "He is gone into the bracken before the whistle comes again", and under it "The boy, a boy of ten with a hare in a
+  // snare goes off": a silent rule moves him on what the act wrote (the careful reader's P42, OR-12951).
+  const seller = `Person boy "the boy" at yard { Role "a boy of ten with a hare in a snare" when not sold(party).
+      Role "a thin boy of ten". Ancestry human. Pronouns he. }
+    Relation sold(group).
+    Topic buy with boy "Buy the hare" when not sold(actor) once {
+      Says "He takes the coin, and is gone into the bracken.". On discuss { Assert sold(actor). } }`;
+  it('is told once, by the act whose own words tell it, where a rule sends them on what it wrote', async () => {
+    const t = await world(`Rule on when sold(party) and at(boy, yard) { ${off('boy')} }`, seller);
+    await t.play('Buy the hare');
+    expect(t.campaign.world.one('at', 't__boy')).toBe('t__barn');
+    expect(told(t)).toEqual([]);
+    expect(t.campaign.history.at(-1)!.consequences?.find(c => c.kind === 'gone-off'))
+      .toMatchObject({ handled: 'covered', witness: expect.stringMatching(/^act:/) });
+  }, 20000);
+  it('is told by their name alone, without what they were as they went', async () => {
+    const t = await world(`Rule on when watch(clock) >= 1 and at(boy, yard) { ${off('boy')} }`, seller);
+    await t.play('Wait a while');
+    expect(told(t)).toEqual(['The boy goes off.']);
+  }, 20000);
 });

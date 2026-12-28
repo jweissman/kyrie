@@ -1,5 +1,5 @@
-import { type World, type WorldDelta, Delta, EntityIndex, KyrObservations, ModuleWriter, ObservationText,
-  QueryIndex } from 'kyr-lang';
+import { type Call, type Module, type Operator, type Predicate, type World, type WorldDelta, Delta, EntityIndex,
+  KyrObservations, ModuleWriter, ObservationText, QueryIndex } from 'kyr-lang';
 import type { ActConsequence } from '../record/act-consequence';
 
 // Whoever goes off while the company stays where it is (OR-11382): the page had them, and the page after an hour's
@@ -27,6 +27,21 @@ export class GoneOff {
           ...this.place(after, who!, company), ...thing ? this.holding(before, after, who!, company) : {},
           handled: 'told' as const }] : [];
     });
+  }
+  // Whether whoever is gone was sent off by a rule that says nothing and waits on what the act itself wrote: the act's
+  // own words have told their going ("He is gone into the bracken before the whistle comes again"), and a second
+  // farewell stood under the first (OR-12951). A rule that waits on the hour is no part of the act.
+  static sent(module: Module, writes: Operator['success'], gone: ActConsequence): boolean {
+    const who = 'who' in gone ? gone.who : undefined;
+    return !!who && (module.rules ?? []).some(r => !r.say
+      && r.effects.some(e => e.call.name === 'at' && this.same(e.call.args[0]!, who))
+      && this.waits(r.when).some(w => writes.some(({ kind, call }) => w.held === (kind !== 'retract')
+        && w.call.name === call.name && w.call.args.every((x, i) => this.same(x, call.args[i])))));
+  }
+  private static same(said: string, id: string | undefined): boolean { return said.startsWith('?') || said === id; }
+  private static waits(p: Predicate, held = true): { call: Call; held: boolean }[] {
+    return p.kind === 'and' || p.kind === 'or' ? [...this.waits(p.left, held), ...this.waits(p.right, held)]
+      : p.kind === 'not' ? this.waits(p.value, !held) : p.kind === 'call' ? [{ call: p, held }] : [];
   }
   private static holding(before: World, after: World, box: string, company: string): { holding?: string[] } {
     if (!before.relates('inside') || this.holds(before, 'shut', box)) { return {}; }
