@@ -264,10 +264,11 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   the page says that it waits, and until when where the clock or the story's own count of days gives it. Condition
   aims on what the company *knows*, never on what happened out of its sight.
   What stands beside a `not` is taken for the aim's guard, and only the `not` for its end: `drained() and not
-  lifted(grate)` is for lifting the grate. Where that is the wrong way round, or there is more than one `not`, say the
-  end: `when knows(party, grant) and not tollDeaf(party) until not state(chain, up)` is held while the one holds and the
-  other does not, and the page leads to what brings the end about and to nothing else. A script says it the same way
-  (`; when …; until …; toward …`).
+  lifted(grate)` is for lifting the grate, and is said to be met as an act of the company's lifts it (never as the
+  hour does). Where that is the wrong way round, or there is no `not` or more than one, say the end; without it the
+  page can say only "Your aim is over", and test/small/aims-ended-told refuses it. `when knows(party, grant) and not
+  tollDeaf(party) until not state(chain, up)` is held while the one holds and the other does not, and the page leads
+  to what brings the end about and to nothing else. A script says it the same way (`; when …; until …; toward …`).
   Give the steps of one errand one end: as the first is done and the next comes to be held, the page follows on into it,
   and nothing is said to be lost. Steps with ends of their own are named alike but for the last word (`chain_ask`,
   `chain_tell`), and the page goes on from one to the next by that. An end that is someone's being in a place

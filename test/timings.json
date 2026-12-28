@@ -3113,6 +3113,8 @@
     "test/small/whose-wounds.test.ts": 2158,
     "test/small/standing-ahead.test.ts": 6200,
     "test/small/disposition.test.ts": 5200,
-    "test/small/handed-on.test.ts": 2400
+    "test/small/handed-on.test.ts": 2400,
+    "test/small/aims-ended-told.test.ts": 600,
+    "test/small/given-things-said.test.ts": 600
   }
 }
