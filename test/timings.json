@@ -1848,6 +1848,7 @@
     "test/small/mystic-levels-at-rest.test.ts": 1418,
     "test/small/name-chain-apart.test.ts": 703,
     "test/small/name-held.test.ts": 3420,
+    "test/small/named-in.test.ts": 500,
     "test/small/named-once.test.ts": 1150,
     "test/small/narration-typed.test.ts": 464,
     "test/small/near-dead.test.ts": 985,
