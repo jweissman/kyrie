@@ -55,13 +55,13 @@ class Met {
   static rows(s: Said) { return [...s.offer.primary, ...s.offer.rest]; }
   static told(s: Said): string { return s.scene.lines.join(' '); }
 }
-const lives = new Map<string, Promise<Met>>();
-const life = (seed: string) => lives.get(seed) ?? lives.set(seed, Met.life(seed)).get(seed)!;
+// One life for all of it: each case reads on from where the last left it.
+const met = Met.life('talirawe');
 const where: Record<string, string> = { green: 'on the green', smithy: 'at the smithy', shop: 'at the gate',
   shrine: 'in the church', wood_edge: 'at the wood’s edge' };
 describe('the people of the village a life begins in', () => {
   it('who keep a place are asked who would come along, for news and to trade, and say where one of each calling is', async () => {
-    const m = await life('talirawe'), about = m.about(), keepers = { shop: 'merchant', smithy: 'smith', taproom: 'innkeeper',
+    const m = await met, about = m.about(), keepers = { shop: 'merchant', smithy: 'smith', taproom: 'innkeeper',
       shrine: 'priest' };
     expect(new Set(about.map(x => x.at)).size).toBe(4);
     for (const [place, who] of Object.entries(keepers)) {
@@ -75,7 +75,7 @@ describe('the people of the village a life begins in', () => {
     }
   }, 60000);
   it('who would come today, two at least of the four about, say for how much, and come with the next press', async () => {
-    const m = await life('talirawe'), about = m.about(), today = about.filter(x => m.willing(x.id) && m.hire(x.id) <= m.coin());
+    const m = await met, about = m.about(), today = about.filter(x => m.willing(x.id) && m.hire(x.id) <= m.coin());
     expect(today.length).toBeGreaterThanOrEqual(2);
     for (const { id, at } of today) {
       m.to(at.slice(t.length + 1));
@@ -88,22 +88,25 @@ describe('the people of the village a life begins in', () => {
     expect([m.world.test(call('travelsWith', id, 'party')), coin - m.coin()]).toEqual([true, m.hire(id)]);
   }, 60000);
   it('who keep a place are asked what else they know by a company with no room, which has nobody to ask after', async () => {
-    const m = await life('s0'), about = m.about().filter(x => x.at), full = () => m.world.test(call('companyFull', 'party'));
-    m.commit([{ kind: 'assert', call: call('knows', 'party', `${t}_wood_seen`) }, ...about.flatMap(x => [
+    const m = await met, about = m.about().filter(x => x.at), full = () => m.world.test(call('companyFull', 'party'));
+    m.commit([{ kind: 'assert', call: call('knows', 'party', `${t}_wood_seen`) },
+      { kind: 'retract', call: call('toldMatter', `${t}_innkeeper`, 'party') }, ...about.flatMap(x => [
       { kind: 'assert' as const, call: call('willing', x.id, 'party') },
       { kind: 'set' as const, call: call('hire', x.id), value: { kind: 'number' as const, value: 0 } }])]);
     m.to('taproom');
-    const more = () => m.asks(`${t}_innkeeper`).filter(x => x !== 'news').map(x => /who would come along$/.test(x));
-    expect(more()).toEqual([true]);
+    // Who would come along, and the woods.
+    const asked = () => [/ who would come along$/, / about the old woods$/]
+      .map(q => m.asks(`${t}_innkeeper`).some(x => q.test(x)));
+    expect(asked()).toEqual([true, false]);
     for (const { id, at } of about) {
       m.to(at.slice(t.length + 1));
       if (!full()) { await m.s.command({ key: `recruit(party,${id},${at})` }); }
     }
     m.to('taproom');
-    expect([full(), more().includes(true), more().includes(false)]).toEqual([true, false, true]);
+    expect([full(), ...asked()]).toEqual([true, false, true]);
   }, 60000);
   it('who would come along have each a face of their own, of their own calling and sex', async () => {
-    const { campaign } = (await life('talirawe')).s, ids = campaign.module.entities.map(e => e.id)
+    const { campaign } = (await met).s, ids = campaign.module.entities.map(e => e.id)
       .filter(id => new RegExp(`^${t}_hire_(${VillageFolk.callings.join('|')})(_\\d)?$`).test(id));
     expect(ids).toHaveLength(12);
     const faces = ids.map(id => ({ id, face: Sittings.of(campaign, id)!, calling: /_hire_([a-z]+)/.exec(id)![1]! }));
