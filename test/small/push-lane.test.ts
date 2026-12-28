@@ -56,6 +56,19 @@ describe('the branch lane', () => {
     expect(readFileSync('.github/workflows/lanes.yml', 'utf8')).toContain("test-lane.ts ${{ inputs.only && 'branch' || 'all' }}");
   });
 });
+// "The nightly should just be last night's runs", and a push is checked in about a minute (the owner, 28 December;
+// DR-521, OR-13305).
+describe('what runs when', () => {
+  const workflow = (name: string) => readFileSync(`.github/workflows/${name}.yml`, 'utf8');
+  it('checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for', () => {
+    const jobs = [...workflow('ci').split('\njobs:\n')[1]!.matchAll(/^ {2}([a-z-]+):$/gm)].map(m => m[1]);
+    expect(jobs).toEqual(['check', 'small', 'boot']);
+    expect(workflow('nightly')).not.toContain('dispatch:');
+    for (const name of ['nightly', 'on-demand']) {
+      expect(workflow(name)).toContain('uses: ./.github/workflows/lanes.yml');
+    }
+  });
+});
 describe('the nightly contact sheets', () => {
   it('draws the key pages at a large desk\'s size too', () => {
     expect(readFileSync('.github/workflows/contact-sheets.yml', 'utf8'))

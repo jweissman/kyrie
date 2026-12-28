@@ -1048,7 +1048,13 @@ Feature: Testing instruments
       just be last night's runs"; "we end up DDOSing ourselves because every branch fires off tens of github jobs".
       Acceptance: a push to main takes three jobs and under two minutes from end to end, a landing waits for nothing
       else, and no lane but the schedule's runs under the nightly's name | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
-    Status: open (28 Dec): 15 jobs and eight minutes on main; 23 jobs and up to nine lanes for a branch
+    Spec: test/small/push-lane.test.ts
+    In: what runs when
+    Test: checks a push in three jobs, runs every lane at night and by no dispatch, and any lane when it is asked for
+    Status: closed (28 Dec, lanes-1228): a push to main takes three jobs, 52, 58 and 97 seconds long on the branch's
+      second run, 1:49 from end to end where main's had taken fifteen jobs and eight minutes. A landing waits for its
+      gate and nothing else; the slower checks have migrated to the nightly's lanes, no lane but the schedule's runs
+      under the nightly's name, and what a person asks for is On demand's
     When: M22-beta, Instruments
 
   @OR-13306 @P2 @requirement
