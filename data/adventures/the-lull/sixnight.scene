@@ -23,7 +23,7 @@ Pronouns it. Temperament seizing.
 WARNS:
 *Along the nearest row the Hands stop. All of them, at once, the shuttles hanging. They turn toward you the places where their faces are not, and the looms behind them go on by themselves. The nearest holds out a shuttle to you. There is no fighting a whole floor of this. Lie down, or take it, or go.*
 COMES:
-*The Hands come down the rows to you without hurry, and take you by the arms with fingers like wet wool, very gently, and put you at a loom, and put the shuttle in your hand.*
+*The Hands come down the rows to you without hurry, and take you by the arms with fingers like wet wool, gently, and put you at a loom, and put the shuttle in your hand.*
 ---
 EVENT hands_wake when folded() and not at(hands, loom_floor) and able(hands)
 (hands to loom_floor)

@@ -70,7 +70,7 @@ Module silent_lord "The silent lord" {
     On success { Decrease quantity(actor, gold) by 40. Increase quantity(herald, gold) by 40. Assert unmasked(house). Assert herald_goes(house). Assert herald_bought(house). }
     On failure { Assert hunted(house). Retract peaceable(bravos). Assert assails(bravos, actor). }
     Result "{herald} counts it with his eyes, and then with his fingers. 'I am a man of the court,' he says. 'I would not dream of it.' He turns away to the window. 'But I do not read well in a bad light. I shall be on the road at first light, and my master will hear the keep was most hospitable.'".
-    Otherwise "{herald} sets down his cup. 'Did you mean that for a bribe?' he says, very gently, and nods once to the men by the door.".
+    Otherwise "{herald} sets down his cup. 'Did you mean that for a bribe?' he says, gently, and nods once to the men by the door.".
   }
   Relation herald_goes(group). Relation herald_bought(group). Relation read_out(group). Relation poison_deed(group).
   Rule herald_leaves heard within hold when herald_goes(house) and at(herald, ?p) and at(bravos, ?q) and distinct(?p, outside) and not dead(herald)

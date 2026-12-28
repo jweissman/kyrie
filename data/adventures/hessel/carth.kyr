@@ -114,7 +114,7 @@ Module hessel "The Banns at Hessel" {
     Resolve check(actor, climbing, dc_fair).
     On success { Assert celiaHasPoem(celia). Assert climbedToWindow(actor). }
     On failure { Assert triedWindow(actor). }
-    Result "Up the area railings, a foot on the spikes, a hand on the sill, and there is the crack in the shutter and a candle behind it, and an eye. You push the folded paper through. A hand takes it. The candle goes away from the crack, and comes back, and you hear, very faintly, through the glass, a girl laughing.".
+    Result "Up the area railings, a foot on the spikes, a hand on the sill, and there is the crack in the shutter and a candle behind it, and an eye. You push the folded paper through. A hand takes it. The candle goes away from the crack, and comes back, and you hear, faintly, through the glass, a girl laughing.".
     Otherwise "Your foot slips on the railings' spikes and you come down into the area with a noise like a dropped coal-scuttle, and a dog starts barking in the next house, and the candle at the crack goes out. You get away before anyone comes.".
   }
   Relation triedWindow(group). Relation climbedToWindow(group).

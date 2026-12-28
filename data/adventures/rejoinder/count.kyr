@@ -1,4 +1,4 @@
 Module rejoinder "Rejoinder" {
   Rule board_refused at gate when state(board, refused) and at(edric, gate) and not ashTurned(party)
-    says "Edric Pole looks at the wool for some time. 'A refusal,' he says. 'By your custom.' He consults the book, and the book does not help. 'A refused board is not a board.' He closes it very gently, as if it might go off. 'I shall say that the Rim is not countable.' The clerks fold their stools, and the three of them go down the Rim road in the dusk, one behind the other, like a sentence being struck out." { Assert ashTurned(party). Retract at(edric, gate). }
+    says "Edric Pole looks at the wool for some time. 'A refusal,' he says. 'By your custom.' He consults the book, and the book does not help. 'A refused board is not a board.' He closes it gently, as if it might go off. 'I shall say that the Rim is not countable.' The clerks fold their stools, and the three of them go down the Rim road in the dusk, one behind the other, like a sentence being struck out." { Assert ashTurned(party). Retract at(edric, gate). }
 }

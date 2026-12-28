@@ -74,7 +74,7 @@ EVENT th_morning_found_seen once when th_took_any(party) and hour(clock) >= 9 an
 (th_found) (Increase heat(party) by 1.)
 ---
 EVENT th_late_found once when th_took_any(party) and th_blanks(party) and not th_cast_back(party) and not th_found(party) and day(clock) >= th_taken_day(party) + 3 and hour(clock) >= 9
-*On the third morning after, in Maskers' Lane, the Fitter takes a lamp down to the Wall, and stands before the Menders' shelf for an hour, and then, very gently, picks up one of the blanks, and holds it up to the light and breaks it in two. 'Dov,' she says, to the empty cellar. 'Dov.'*
+*On the third morning after, in Maskers' Lane, the Fitter takes a lamp down to the Wall, and stands before the Menders' shelf for an hour, and then, gently, picks up one of the blanks, and holds it up to the light and breaks it in two. 'Dov,' she says, to the empty cellar. 'Dov.'*
 (th_found) (Increase heat(party) by 2.)
 ---
 EVENT th_dov_blamed once when th_found(party) and th_crew_dov(party) and not th_dov_clear(party) and not mk_dov_dismissed(party)

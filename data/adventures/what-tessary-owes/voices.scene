@@ -23,5 +23,5 @@ EVENT seal_hidden when deckleWarned(deckle) and votePassed(ossel) and night(osse
 // In the Holding, a singer's voice in a jar: pledged against her sweetheart's coming home, and never collected.
 THING voice_jar: a stoppered jar with a tag, at folded_lake
 STOPPERED. On the white floor by the folded lake stands a plain stoppered jar of brown glaze with a tag on its neck: a voice, pledged by a woman of the Withies a hundred and ninety years ago against her sweetheart's return from the sea. He came home. The tag says she never came for it.
-UNSTOPPERED. The jar by the folded lake stands unstoppered, and very faintly, if you bend close, someone is still singing in it.
+UNSTOPPERED. The jar by the folded lake stands unstoppered, and faintly, if you bend close, someone is still singing in it.
 Change listen "Take the stopper out of the jar and listen" from stoppered to unstoppered.

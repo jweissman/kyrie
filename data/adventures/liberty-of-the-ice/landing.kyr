@@ -77,7 +77,7 @@ Module pellam "The Liberty of the Ice" {
     Assert flockCaseOpened(lisk). }
   // Exposed: no squire and no flock, and a hand shaken. The pillory, unless the price is paid back, twice over.
   Rule flock_exposed at freezeland when flockCase() and flockCaseOpened(lisk) and flockShook(party) and at(party, freezeland) and squireExposed(party) and not flockReal(party) and not pilloried(party) and not restitution(party) and not exposedCried(lisk)
-    says "'There is no Squire of Hawsfold,' says Master Harker to the Reeve, very gently, 'and no flock. There is a shepherd called Haws.' The Fair goes quiet. Justice Broom turns her trumpet on you. 'A lie's no crime on the ice,' she says. 'But you shook. Can you deliver two hundred ewes at the shearing?' You cannot. 'Then pay him back what he paid, and as much again for the trouble, before I rise; or the pillory, here, till the ice goes.'" {
+    says "'There is no Squire of Hawsfold,' says Master Harker to the Reeve, gently, 'and no flock. There is a shepherd called Haws.' The Fair goes quiet. Justice Broom turns her trumpet on you. 'A lie's no crime on the ice,' she says. 'But you shook. Can you deliver two hundred ewes at the shearing?' You cannot. 'Then pay him back what he paid, and as much again for the trouble, before I rise; or the pillory, here, till the ice goes.'" {
     Assert exposedCried(lisk). }
   Relation exposedCried(place).
   Rule pillory_falls at freezeland when hiredCase() and exposedCried(lisk) and not restitution(party) and not pilloried(party)

@@ -44,7 +44,7 @@ COMES:
 ---
 // The Weights do not fight. They take hold, the way the tide does, and nobody has ever made them let go.
 EVENT weights_seize when forswornParty(party) and at(party, ?p) and at(weights, ?p) and not barredBelow(party)
-*The Weights turn their heads, both together, with a grinding of bronze. The scales in their chests have tipped. They come down the gallery toward you, not fast, with their bronze hands open, and there is nothing to be done about it at all: you might as well fight the sea. The hands close on you very gently, the way a careful man picks up something that might break. You are carried, a long way, up the Long Stair in the dark, and set down on the floor of the Hall of Oaths, and when you turn round there is only the black wall, and it is cold.*
+*The Weights turn their heads, both together, with a grinding of bronze. The scales in their chests have tipped. They come down the gallery toward you, not fast, with their bronze hands open, and there is nothing to be done about it at all: you might as well fight the sea. The hands close on you gently, the way a careful man picks up something that might break. You are carried, a long way, up the Long Stair in the dark, and set down on the floor of the Hall of Oaths, and when you turn round there is only the black wall, and it is cold.*
 (Retract at(party, ?p).) (party to oath_court) (barredBelow)
 ---
 // ── The Comptroller ───────────────────────────────────────────────────────────────────────────────────────────────

@@ -132,7 +132,7 @@ SITUATION ness-stranded at ness_quay
 ---
 SCENE stannard-reckoning with thane
 > [id stannard_reckoning] [once] [if reckoned] [when houseHolds(lamp_ness)] Lay the House's reckoning before Ysolde Stannard
-*She reads your copy standing, and her mouth does not move. At the end of it she closes the red-bound book very softly, and gives it to Pym.*
+*She reads your copy standing, and her mouth does not move. At the end of it she closes the red-bound book softly, and gives it to Pym.*
 YSOLDE (she says). You are right. I have been in the House thirty years and never done the sum.
 *She looks at the point, where the little flame stands.*
 YSOLDE. I cannot undo the House. I am a Factor. I can undo a bond.

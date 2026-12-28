@@ -242,7 +242,7 @@ Module circus "Wapshott's Peregrine Circus" {
     On success { Set wrestledDay(actor) to day(clock). Assert beatHonoria(actor). Increase regard(honoria) by 1. }
     On failure { Set wrestledDay(actor) to day(clock). }
     Result "Honoria sets her elbow on the table, takes your hand, and smiles at you encouragingly. You heave. She lets you get her arm halfway down, out of politeness; then something happens to her face, a small surprised respect, and you put her hand flat on the boards. The backyard goes dead silent. Then Honoria laughs till she cries, and kisses you on the forehead, and tells everyone, and goes on telling them for a week.".
-    Otherwise "Honoria sets her elbow on the table, takes your hand, and smiles at you encouragingly while you heave. Then, very gently, as if putting a baby down, she lays the back of your hand on the table. 'There,' she says. 'Have a bun.'".
+    Otherwise "Honoria sets her elbow on the table, takes your hand, and smiles at you encouragingly while you heave. Then, gently, as if putting a baby down, she lays the back of your hand on the table. 'There,' she says. 'Have a bun.'".
   }
   Topic honoria_beaten with honoria "Ask Honoria whether she has forgiven you for the arm-wrestling" when beatHonoria(actor) once {
     Says "'Forgiven you?' says Honoria. 'My love, I've told every soul in the circus and two in the town. Nobody's put my hand down since the slate-cart.' She pats your arm, carefully, the way you would pat a cannon. 'Mind, I'd a bad shoulder that day. We'll have it again at the Fair, in front of people.'".

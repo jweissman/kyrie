@@ -36,7 +36,7 @@ Module hhg "The House That Grows" {
   }
   Thing bunk_leaf "a door with cold air under it" on bunk_door { State shut blocking "A glass door, shut, with a draught coming under it that smells of wind.". }
   Thing lamp_leaf "a door that glints" on lamp_door { State shut blocking "A glass door, shut. Something glints in rows beyond it.". }
-  Thing choir_leaf "a door with a hum behind it" on choir_door { State shut blocking "A glass door, shut. Through it, very faintly, a hum.". }
+  Thing choir_leaf "a door with a hum behind it" on choir_door { State shut blocking "A glass door, shut. Through it, faintly, a hum.". }
   Thing kezu_leaf "the green door in Kezu's wall" on kezu_wall { State shut blocking "A door of green glass the height of a child, shut, its seam warm.". }
   // Left long enough, the hall of coats seals its far door and opens another into the bunk room.
   Passage coats_bunks "a new door in the hall of coats" is door between coats_high and bunk_room hidden until coats_moved.

@@ -2,7 +2,7 @@ Module cleave "The Cradle Across the Cleave" {
   Measure hatchAt().
   Thing cerise "Cerise, the Mother" at hub {
     State hanging "Under the hub, on a line, a long cocoon of white silk the size of a coffin turns in the wind, and glows faintly through its weave, as an ember does under ash.".
-    State heard "You stand under the cocoon with your head back. Inside the silk, very faintly, something hums, one low note, and the nine daughters hum it with it.".
+    State heard "You stand under the cocoon with your head back. Inside the silk, faintly, something hums, one low note, and the nine daughters hum it with it.".
     Change listen "Stand under the Mother and listen" from hanging to heard.
     Wonder natural unique for aesthetic, spiritual "Sixty years of weaving lie in the silk she is wrapped in, every stitch her daughters' and none of it hers. The light in it is slow, soft, green-gold. It does not seem to be going out.".
   }

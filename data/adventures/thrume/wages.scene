@@ -33,4 +33,4 @@ SITUATION wage-empty at wage_hall
 // The Paid are not a trap; they are a debt. A company that has been round the whole delving can know where the wage
 // is, and what they are, before it opens the door.
 SITUATION tally-hint at cold_forge
-[when holding(party, smith_token)] *From a door in the wall of the forge, a draught that smells of tallow, and, very faintly, of a queue.*
+[when holding(party, smith_token)] *From a door in the wall of the forge, a draught that smells of tallow, and, faintly, of a queue.*

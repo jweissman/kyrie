@@ -893,7 +893,7 @@ Module ombra "The Book of Faces" {
     On success { Assert lcForged(actor). Assert lcCosWilling(actor). Increase lcCourage(actor) by 2. }
     On failure { Assert lcCosHurt(actor). Decrease lcCourage(actor) by 1 or to nothing. }
     Result "You have heard the sentences, and you write in the round hand: three lines, which do not say that she would be glad, but are glad. He reads it by the candle, three times, with his lips. Then he gets up and goes to the window, and stands, with his back to you, looking at the umbrellas of the Row going by under the lamps. 'She has never,' he says, 'written to me so plainly.' It is, you think, a cruel thing; and he is happier than you have ever seen anyone.".
-    Otherwise "He holds it to the candle. 'She has never in her life,' says {cosimo}, very gently, 'put a comma there.' He puts it in the stove. He does not say any more; he is a man who has been shown, with great precision, what he looks like to someone who is not a clerk.".
+    Otherwise "He holds it to the candle. 'She has never in her life,' says {cosimo}, gently, 'put a comma there.' He puts it in the stove. He does not say any more; he is a man who has been shown, with great precision, what he looks like to someone who is not a clerk.".
   }
   Action lc_cos_confess(actor: group) "Tell him the letter was yours" {
     Speaker cosimo.
