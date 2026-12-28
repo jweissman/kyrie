@@ -59,7 +59,7 @@ export class PersonaBinding {
     return !!who && b.table.resolve(b.unit, who, 'entity').status === 'bound';
   }
   // A name written as a check's skill (`<skill> against …`): the skills there are, which no author could find listed
-  // (What the Bear Left's friction: `survival` and `ranged` bound to nothing, and the rules were searched for what does).
+  // (What the Bear Left: `survival` and `ranged` bound to nothing, and the rules were searched).
   private static checked(b: PersonaBinds, u: Unbound): Unbound {
     const after = b.text.split('\n')[u.line - 1]?.slice(u.column - 1 + u.name.length) ?? '';
     return !b.host?.skills || !/^\s+against\s/.test(after) ? u : { ...u,
