@@ -44,6 +44,11 @@ export class RegionIds {
     const id = new RegExp(`^${this.region}__${this.room('(\\w+)')}_lead_(?:asking|aim)$`).exec(aim)?.[1];
     return id && this.install(id);
   }
+  // The adventure an aim has the company tell of at home, seen through, by its installation (RegionBorders.back).
+  static tellingOf(aim: string): string | undefined {
+    const id = new RegExp(`^${this.region}__${this.room('(\\w+?)')}_beyond_back_\\w+_aim$`).exec(aim)?.[1];
+    return id && this.install(id);
+  }
   // The adventure an aim leads on into from its door, by its installation: that of the road in (Frontier.roadOn).
   static onward(aim: string): string | undefined { return /^link(p\w+?)(?:way)?__onward$/.exec(aim)?.[1]; }
   // The module installed for a province.

@@ -227,7 +227,8 @@ Feature: Countries and regions
       going, news, rested, heart and deeds (32 to 40 a country) and the works' own (32) are words only. Of some 960
       topics in a country about 400 are words only; of its acts one or two are inert (survey_haze; a trouble's look at
       the hill) (the AU-56 census) | AU-56, 24 Nov
-    Status: open (24 Nov)
+    Status: open (28 Dec): a story told of is worth a bed that night, to whoever hears it (OR-13244); the waysides' and
+      the works' own topics are words only still
     When: M22-beta, world, generation
 
   @OR-2536 @P3 @direction

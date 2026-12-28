@@ -25,7 +25,8 @@ export class WhyAim {
     lone: 'is the one aim that arose with it',
     errand: 'is the one aim of its own story that arose with it',
     taught: 'is the one aim opened by what this story taught',
-    meanwhile: 'is the one other of its story still held, while its next part is out of reach' };
+    meanwhile: 'is the one other of its story still held, while its next part is out of reach',
+    telling: 'is the telling of its story at home, where nothing more of it is to be done' };
   // The aims a name asks for: its id, or its id as its module has it.
   static found(module: Module, name: string): Objective[] {
     return (module.objectives ?? []).filter(o => o.id === name || o.id.endsWith(`__${name}`));

@@ -128,18 +128,33 @@ export class Checks {
   }
   // How it looks before it is tried, to the one who would try it.
   static odds(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
-    { difficulty, rests, edge = 0 }: { difficulty: number; rests?: Attribute; edge?: number }): Odds {
+    at: { difficulty: number; rests?: Attribute; edge?: number }): Odds {
+    const chance = this.has(catalog, creatures, skill, at);
+    return chance >= 1 ? 'sure' : !chance ? 'beyond' : chance >= 0.65 ? 'likely' : chance >= 0.4 ? 'even' : 'unlikely';
+  }
+  // What whoever would make it must throw to come off: one or less, it cannot fail; past twenty, it cannot come off.
+  static needed(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
+    { difficulty, rests }: { difficulty: number; rests?: Attribute }): number {
     const c = this.maker(catalog, creatures, skill, { rests, difficulty });
-    if (!c) { return 'beyond'; }
-    if (this.automatic(c, skill)) { return 'sure'; }
-    const b = this.bonus(catalog, c, skill, rests), add = this.added(b);
-    difficulty = this.threshold(skill, difficulty, b.trained > 0);
-    if (1 + add >= difficulty) { return 'sure'; }
-    if (skill === 'mathematics' && 20 + add < difficulty) { return 'unlikely'; }
-    if (20 + add < difficulty) { return 'beyond'; }
-    const once = (21 + add - difficulty) / 20;
-    const chance = edge > 0 ? 1 - (1 - once) ** 2 : edge < 0 ? once ** 2 : once;
-    return chance >= 0.65 ? 'likely' : chance >= 0.4 ? 'even' : 'unlikely';
+    if (!c) { return Infinity; }
+    if (this.automatic(c, skill)) { return 1; }
+    const b = this.bonus(catalog, c, skill, rests);
+    return this.thrownFor(skill, this.threshold(skill, difficulty, b.trained > 0) - this.added(b));
+  }
+  // A twenty always comes off in mathematics.
+  private static thrownFor(skill: string, need: number): number { return skill === 'mathematics' ? Math.min(need, 20) : need; }
+  // Its chance, of what must be thrown and an edge (see edged): none past twenty.
+  private static chance(need: number, edge = 0): number {
+    const once = Math.min(1, Math.max(0, (21 - need) / 20));
+    return edge > 0 ? 1 - (1 - once) ** 2 : edge < 0 ? once ** 2 : once;
+  }
+  // The chance a check had as it was made, and the chance one has as things stand.
+  static had(c: Check): number {
+    return this.chance(this.thrownFor(c.skill, c.difficulty - (c.rolled - (c.die ?? 20))), c.edge);
+  }
+  static has(catalog: ItemCatalog, creatures: readonly Creature[], skill: string,
+    { edge, ...at }: { difficulty: number; rests?: Attribute; edge?: number }): number {
+    return this.chance(this.needed(catalog, creatures, skill, at), edge);
   }
   // The roll turns on who makes it and on what is tried (asking the goblins is not asking their chief). A test may
   // have it come out as it asks (forced: a natural twenty, or a one), whatever the odds: a test of a failed check had

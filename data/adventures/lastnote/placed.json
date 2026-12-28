@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "source": [
+    "facts.kyr",
+    "site.kyr",
+    "site.scene",
+    "fettle.kyr",
+    "folk.kyr",
+    "osmund.scene",
+    "tamsen.scene",
+    "hobbet.scene",
+    "aims.scene",
+    "trial.kyr",
+    "trial.scene",
+    "endings.kyr",
+    "endings.scene",
+    "placed.kyr",
+    "placed.scene"
+  ],
+  "rules": [
+    "world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  },
+  "imports": [
+    "party",
+    "word",
+    "word_run",
+    "word_waits",
+    "word_lost"
+  ],
+  "roles": {
+    "party": {
+      "type": "group"
+    }
+  },
+  "optional": [
+    "word",
+    "word_run",
+    "word_waits",
+    "word_lost"
+  ]
+}

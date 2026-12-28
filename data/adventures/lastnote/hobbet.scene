@@ -1,0 +1,64 @@
+---
+id: lastnote
+title: The Last Note
+---
+PERSON hobbet: Eben Hobbet, at allotment
+Role "the Reeve of Harrowgill". Ancestry human. Pronouns he. Manner cheerful. Peaceable. Uses go.
+Plans 14 steps.
+*A broad man in a good coat is driving a flag into the turf with the heel of his boot, and speaking to the flag.*
+HOBBET (he says). Left. A bit left. No, your left, you great.
+*He sees you, and drops the mallet into his other hand.*
+HOBBET. Stranger! Welcome to Harrowgill. You've come for the Trial. Everyone has. It will be the best we've had in thirty years, and I'll tell you why: I have sold the tea-tent three times over.
+AGAIN:
+HOBBET. Mind the flags.
+Greets again "'Mind the hurdles,' says Eben Hobbet. 'They have come up a hill.'" when reeveMoved(party) and not slid(party).
+Greets again "'The field is higher this year,' says Eben Hobbet." when slid(party) and reeveMoved(party).
+Greets again "Eben Hobbet has his hat on his knees. 'I walked up,' he says. 'Of my own accord.'" when slid(party) and gathered(party) and not reeveMoved(party).
+Greets again "Eben Hobbet is looking at the new ground. Somebody has put a cup of tea in his hand, and he is holding it." when slid(party) and not gathered(party) and not reeveMoved(party).
+FAREWELL:
+HOBBET. Bring a hat.
+---
+SCENE hobbet-talk with hobbet
+> [id hob_trial] [once] [when not trialOpen() and not slid(party)] Ask the Reeve about the Trial
+HOBBET. Four hundred through the gate last year, and five hundred this. Handlers from three dales. A drove-master from the Rì's drovers with a purse for the winner's pups. And the Lady's Run at three, to close: the champion's dog takes the whole flock alone, and the dale holds its breath. Maud Ellerby has closed my Trial for fourteen years.
+*He sniffs, hard, and looks at a flag.*
+HOBBET. It will close on her.
+(learn trial_known)
+> [id hob_fettle] [once] [if you know trial_known] [when not wickReleased(party) and not slid(party)] Ask who will run the Lady's Run
+HOBBET. The dog, if he'll work. He sits at her Stone, up there, and I've sent Cob up with a bite twice. If he won't, the Run is cancelled, and there will be a silence instead. I've put a man on the horn.
+*He looks up the hill, at nothing in particular.*
+HOBBET. It's the first year I haven't liked looking at the thing.
+(learn fettle_waits)
+> [id hob_warn] [once] [if you know scar_crack] [when not reeveMoved(party) and not reeveWaved(party) and not slid(party)] Tell the Reeve the Scar is moving
+YOU. The beck at the foot of the Scar is dry, and there is a crack along the top you could lose a cart in. This field is under it.
+*Hobbet stops, with the heel of his boot on the flag.*
+HOBBET. Who told you that?
+YOU. Nobody. I went and looked.
+*He looks at the Scar for a long time.*
+HOBBET. I said it to her. Michaelmas, in the lane. I said, Maud, it's creaked for a hundred years. I said it with my mouth full.
+*He takes his boot off the flag.*
+HOBBET. The High Fold. Four hundred on a field that may hold them, or three hundred on a hill that won't fall. I shall be called a fool by every stall in the dale. Fetch me Cob.
+(check persuasion fair) (time 6) (reeveMoved) (learn scar_told)
+OTHERWISE:
+HOBBET (kindly, and pats your arm). It has creaked a hundred years. I've the stalls paid and the ale in. Don't you start with me. You've only just got here.
+*He looks across the green, at the door of the Dipper.*
+HOBBET. If Osmund Thirsk said it, I'd have to listen. He'll not say it. He says nothing to anybody.
+(reeveWaved)
+> [id hob_lore] [once] [if you know scar_crack] [when capable(actor, lore) and not reeveMoved(party) and not slid(party)] Explain to the Reeve how a peat-face goes
+YOU. It doesn't creak. It weeps. The beck's stopped because the water is behind the face, not under it, and the face is drinking. In a day of rain it will go like a slice off a plate.
+*Hobbet has stopped hammering. He knows the word: it is what his grandfather called it.*
+HOBBET. After Michaelmas, it rained for a week.
+*He looks up the hill and he is not a man at a fair any longer.*
+HOBBET. High Fold. Not a word to the Dipper till I've found a way to say it.
+(time 6) (reeveMoved) (learn scar_told)
+> [id hob_osmund] [once] [if osmundVouches(party)] [when not reeveMoved(party) and not slid(party)] Tell the Reeve that Osmund Thirsk says the Scar is moving
+*He puts the mallet down.*
+HOBBET. Osmund said that. Osmund Thirsk, who has said eleven words to me in nine years, six of them 'it's your round.'
+*A long pause. Boys are carrying hurdles past, and are told to stand still, and do.*
+HOBBET. Then it has been said. High Fold. Somebody tell Mrs Dipper the second barrel is going up the hill.
+(time 6) (reeveMoved) (learn scar_told)
+> [id hob_purse] [once] [when slid(party) and wickReleased(party)] Ask the Reeve what becomes of the drove-master's purse
+HOBBET. It was for the winner's pups. He has had a good look at the dog, and he says that no pup off that one would do as it was told.
+*He puts the purse in your hand, and shuts your fingers on it.*
+HOBBET. So it's for whoever got him down off there. I've not asked who. I'm the Reeve. I'd have to write it down.
+(30 gold more)

@@ -1,0 +1,50 @@
+Module lastnote "The Last Note" {
+  // Harrowgill lies in the bowl of a dale under Slipe Scar.
+  Description "Harrowgill holds its sheepdog Trial on the third day, under a peat-face that has begun to move. The champion handler is dead, and her dog is waiting at her stone for the last note of a whistle.".
+  Place country "the Harrowgill dale" is region within imbar.
+  Place approach "the dale road" is wilderness within country.
+  Place town "Harrowgill" is settlement within country.
+  Place fell "Slipe Fell" is site within country.
+  Place inn "the Dipper" is building within town.
+  Place cottage "the Ellerby cottage" is building within town.
+  Place road "the dale road above Harrowgill" is room within approach.
+  Place green "the green" is room within town outdoors.
+  Place taproom "the taproom of the Dipper" is room within inn.
+  Place kitchen "the Ellerby kitchen" is room within cottage.
+  Place yard "the Ellerby yard" is room within cottage outdoors.
+  Place allotment "the Long Allotment" is room within town outdoors.
+  Place stone "the Whistling Stone" is room within fell outdoors.
+  Place scarfoot "the foot of Slipe Scar" is room within fell outdoors.
+  Place crack "the crack on Slipe Scar" is room within fell outdoors.
+  Place highfold "the High Fold" is room within fell outdoors.
+  Passage lane "the dale road" is road between road and green taking 10 minutes.
+  Passage inn_door "the door of the Dipper" is door between taproom and green.
+  Passage cottage_door "the Ellerby door" is door between kitchen and yard.
+  Passage yard_gate "the yard gate" is door between yard and green taking 2 minutes.
+  Passage trial_path "the course path" is path between green and allotment taking 5 minutes
+    opening when not slid(party).
+  Passage fell_path "the fell path" is path between green and stone taking 40 minutes.
+  Passage scar_track "the sheep track" is path between stone and scarfoot taking 30 minutes
+    opening when not slid(party).
+  Passage crack_climb "the peat steps" is path between scarfoot and crack taking 30 minutes.
+  Passage fold_road "the fold road" is path between allotment and highfold taking 30 minutes
+    opening when not slid(party).
+  Passage wall_path "the wall path" is path between stone and highfold taking 20 minutes.
+  // The story's days are the company's: the first is the one it comes on, however old the world is by then. The Trial
+  // opens on the third at noon, the Run is at three, and the Scar goes at four.
+  Relation came(group). Measure cameOn(group). Measure slidAt(group).
+  Rule days_begin when within(party, country) and not came(party) { Assert came(party). Set cameOn(party) to day(clock). }
+  Query thirdDay() means came(party) and day(clock) - cameOn(party) == 2.
+  Query pastThird() means came(party) and day(clock) - cameOn(party) >= 3.
+  Query coachGone() means pastThird() or (thirdDay() and hour(clock) >= 9).
+  Query trialOpen() means pastThird() or (thirdDay() and hour(clock) >= 12).
+  // When whoever means to see the Run sets out for the fold wall.
+  Query wallHour() means thirdDay() and hour(clock) >= 13.
+  Query runHour() means pastThird() or (thirdDay() and hour(clock) >= 15).
+  Query slideHour() means pastThird() or (thirdDay() and hour(clock) >= 16).
+  // The Run waits for nothing but the dog; the Scar, once he is running, for the Home.
+  Query runBegins() means runHour() and wickReleased(party) and not runs(party) and not slid(party).
+  Query homeDue() means gathered(party) and runs(party) and not homeSung(party) and watch(clock) > runAt(party) + 4.
+  Query scarGoes() means slideHour() and not slid(party) and (not runs(party) or homeSung(party)).
+  Query eveningWind() means hour(clock) >= 17 and hour(clock) < 23.
+}

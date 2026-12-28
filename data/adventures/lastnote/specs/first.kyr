@@ -1,0 +1,7 @@
+// The Last Note, played by the labels a player sees: what each spec's words say is so once its steps are played (doc/dev/authoring.md).
+Module lastnote_first "The Last Note, the way in" {
+  Spec arrives "the road comes onto the green" seed lastnote {
+    Play arrive.
+    Expect at(party, green).
+  }
+}

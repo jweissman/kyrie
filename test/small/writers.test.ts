@@ -25,7 +25,7 @@ const city = `
   Person sefton "the captain" at lane { Role "the lord's captain". Ancestry human. Peaceable. }
   Company party "You" of 1 at cross.
   Entity question: fact "She asks whether the city is in rebellion.".
-  Thing deed "the deed" at lane { }
+  Kind paper "a deed" is gear. Item deed "the deed" is paper at lane.
   Relation bell(place). Relation come(place).
   Action ring(actor: group, site: place) "Ring the bell" { Requires at(actor, site) and hour(clock) >= 19.
     On success { Assert bell(city). } }
