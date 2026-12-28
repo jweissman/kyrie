@@ -102,6 +102,11 @@ export class AimHurt {
     return screen.party.find(m => m !== me && m.hp > 0 && m.hp < m.maxHp
       && (m.hp === 1 || m.hp * 4 <= m.maxHp))?.name.split(', ')[0];
   }
+  // Whether the one who plays stands under half their hit points: into no fight they may well fall in is one so hurt led
+  // (AimKept).
+  static weak(actor: string | undefined, screen: Pick<Screen, 'party'>): boolean {
+    return this.low(actor, screen) === true;
+  }
   // With no aim followed, hurt so and a way on what leads: the way toward a healer or a bed first (bed: that of
   // AimContinuity, as for one of the company down), plain, since gold is an aim's alone (OR-10542: at four of
   // fourteen, come up out of the workings, the stair's two ways had led in the order they are listed, and a company

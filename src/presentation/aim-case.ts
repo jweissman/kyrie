@@ -3,6 +3,7 @@ import { AimActing } from './aim-acting';
 import { AimAnswer, type Aimed, type Led } from './aim-answer';
 import { AimAside } from './aim-aside';
 import { AimCare } from './aim-care';
+import { AimInstead } from './aim-instead';
 import type { AimLead } from './aim-lead';
 import type { AimStand } from './aim-stand';
 import { AimStops } from './aim-stops';
@@ -30,7 +31,9 @@ export class AimCase {
   get cands(): Candidate[] { return this.at.cands; }
   get open(): Candidate[] { return this.once('open', () => this.cands.filter(c => !c.held)); }
   get stand(): AimStand { return this.once('stand', () => AimAside.standing(this.campaign, this.screen, this.lead)); }
-  get stops(): AimStops { return this.once('stops', () => new AimStops(this.screen, this.stand.ways)); }
+  get stops(): AimStops {
+    return this.once('stops', () => new AimStops(this.screen, this.stand.ways, () => AimInstead.sooner(this)));
+  }
   // The rows that could be led with. A wait is only in the dark, except where the aim's step is to stand here until
   // the day (AimPlaced).
   get able(): Candidate[] {

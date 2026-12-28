@@ -6,6 +6,7 @@ import { AimGrown } from './aim-grown';
 import { AimMeanwhile } from './aim-meanwhile';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
+import { LedFight } from './led-fight';
 import { WayPast } from './way-past';
 
 // What leads in the aim's place while what stands in its way is said.
@@ -38,7 +39,8 @@ export class AimInstead {
     // foot of a barrow's stair it had kept the way up to a bed from being gold for six pages (OR-11781). Nor a look
     // down the drop into it: over a great pipe, "more hands first" was said for five pages, nobody named and nothing
     // gold, where a room off the page named the woodcutter and led back to her (OR-12831).
-    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !this.before.has(x.does ?? ''))) {
+    // Nor the fight itself (LedFight).
+    if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel' && !this.before.has(x.does ?? '') && !LedFight.of(x))) {
       return told;
     }
     if (told.stop) { told = { ...told, stop: { hands: 'more', ...told.stop } }; }
@@ -47,6 +49,16 @@ export class AimInstead {
     if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(c, told) }; }
     return { ...told, ...this.roofed(c, told, said) };
   }
+  // What is worth doing before a fight the page leads into last of all (LedFight), where there is anything: a level to
+  // sleep for, hands, a room of the site not yet seen, other work in hand. Never the way home for want of these.
+  static first(c: AimCase, told: Said): Said | undefined {
+    const led = CompanyLodging.earned(c.campaign) ? this.roofed(c, told, told.continuance.said ?? '')
+      : AimMeanwhile.before(c, told);
+    if (led?.continuance.kind !== 'gilded') { return undefined; }
+    return { ...told, ...led, stop: { said: led.continuance.said ?? '', ...told.stop, held: true, hands: 'more', last: true } };
+  }
+  // Whether there is any of it, here.
+  static sooner(c: AimCase): boolean { return !!this.first(c, AimAnswer.stands(c.acts, '')); }
   // The same from a room whose way on comes to such a stop (AimLed.ended): the hands it wants there or what is not yet
   // seen (AimMeanwhile.past), but with a level earned the way to its night from here too. The stair's foot had led a
   // monk up toward his bed, and the back-stone over it down again for more of the barrow, five times (OR-11676).

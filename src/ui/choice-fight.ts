@@ -2,6 +2,7 @@ import type { Operator } from 'kyr-lang';
 import { DangerSense, type Danger } from '../presentation/danger-sense';
 import { ForecastCause } from '../presentation/forecast-cause';
 import { ChoiceList } from '../presentation/choice-list';
+import { LedFight } from '../presentation/led-fight';
 import type { Act } from '../presentation/screen-types';
 import { Provocation } from '../process';
 import type { Odds } from '../rules/checks';
@@ -32,7 +33,7 @@ export class ChoiceFight {
     const met = arrival ? reckon(arrival, true) : undefined;
     if (arrival && met) {
       return { ...met, band: arrival, text: ChoiceFight.hear(met, at.signed),
-        ...ChoiceFight.asks(met) ? {} : { heard: true as const } };
+        ...ChoiceFight.asks(met) || LedFight.kept(met, false) ? {} : { heard: true as const } };
     }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).

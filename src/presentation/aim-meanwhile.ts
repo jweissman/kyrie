@@ -56,10 +56,8 @@ export class AimMeanwhile {
   static led(aim: AimCase, told: Aimed): Said | undefined {
     const { campaign, screen } = aim, said = told.continuance?.said;
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
-    const hands = this.hands(aim, told, { said });
-    if (hands) { return hands; }
-    const unseen = this.unseen(aim, told, said);
-    if (unseen) { return unseen; }
+    const sooner = this.sooner(aim, told, said);
+    if (sooner) { return sooner; }
     const other = HeldLead.instead(campaign, screen);
     if (this.lying(aim)) {
       const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
@@ -69,12 +67,23 @@ export class AimMeanwhile {
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(aim);
     if (untaken) {
-      const here = told.acts.filter(a => !this.back.has(a.why)), back = told.acts.filter(a => this.back.has(a.why));
+      // Never beside itself, where the way back is that very way.
+      const acts = told.acts.filter(a => a.choice !== untaken.choice);
+      const here = acts.filter(a => !this.back.has(a.why)), back = acts.filter(a => this.back.has(a.why));
       return { acts: [...here, untaken, ...back].slice(0, Promotion.all), continuance: told.continuance };
     }
     const home = this.home(aim);
     if (!home) { return undefined; }
     return this.sent(aim, told, home.step, this.look(said, home.name));
+  }
+  // The hands, or the rooms unseen.
+  private static sooner(aim: AimCase, told: Aimed, said: string): Said | undefined {
+    return this.hands(aim, told, { said }) ?? this.unseen(aim, told, said);
+  }
+  // What of these is worth doing before a fight led into last of all (AimInstead.first): with none, that is led.
+  static before(aim: AimCase, told: Said): Said | undefined {
+    const said = told.continuance.said ?? '', other = HeldLead.instead(aim.campaign, aim.screen);
+    return this.sooner(aim, told, said) ?? (other && this.taking(other, told, said));
   }
   // Barred by a thing nothing the company knows of would open: another aim held with a step to take now, as where it
   // waits on hands (OR-11549: at the gap in the Shift Bridge three lives had been led nowhere for forty moves).

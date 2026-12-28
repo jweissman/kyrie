@@ -55,10 +55,11 @@ interface Gold { from: string; to: string; bore: number; aim: string; held: bool
 // more of them would do, whom to ask said already in it (asked) or not (more). kept: that the world says so of the
 // place itself, from wherever it is asked, so that it is asked again (WaysOfAim.stopped). risks: the place its way goes
 // on to at a risk, where that alone stopped it: no stop to a company that stands there (OR-11778). to: the step the aim
-// had there then (AimLeading.to). till: the hour the aim waited for there, past which it stops there no more.
+// had there then (AimLeading.to). till: the hour the aim waited for there, past which it stops there no more. last:
+// that it goes on there after all, once nothing worth doing first is left (AimInstead.first).
 export interface Bar { thing: string; at: string; works?: true }
 export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more'; kept?: true;
-  risks?: string; to?: string; till?: number }
+  risks?: string; to?: string; till?: number; last?: true }
 // stops: each by the aim and the place, with how much had borne on the aim when the company was last shown it (bore),
 // and how many times running it has come to the same stop there.
 // toward: the aim as the last page shown had it; bore: how much has borne on each aim while it was followed; named: how

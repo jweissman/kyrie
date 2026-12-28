@@ -4,7 +4,8 @@ import { Words } from './words';
 import type { Mark } from './glance-types';
 import { ChoiceList, type Choice, type Section } from './choice-list';
 import { Patience } from './patience';
-import { ReckonSample } from './reckon-sample';
+import type { Reckoning } from './danger-sense';
+import { LedFight, type KeptFrom } from './led-fight';
 import type { Act, ExitRow, Screen, TargetRow } from './screen-types';
 
 // What a choice risks, said on it before it is chosen, wherever it is drawn (the glance, every way, More): a way with
@@ -109,8 +110,11 @@ export class Marks {
     const failed = 'failed' in reckoning && reckoning.failed;
     const said = [failed ? reckoning.text : [ChoiceList.chances[reckoning.danger], reckoning.text].filter(Boolean)
       .join(': '), ...help].join(' ');
+    // Words likely to come off are led at a risk: only their failure is the fight (ChoiceFight.risky).
+    const kept = !failed || c.risk ? this.kept(reckoning, here.screen.party) : undefined;
     return { kind: 'fight', said,
       danger: reckoning.danger, ...this.asks(reckoning) ? { ask: true } : {},
+      ...kept ? { kept } : {},
       ...failed ? {} : { brief: ChoiceList.chances[reckoning.danger] } };
   }
   // Whether a fight is asked before it is begun: one that could be lost, or one in which the one who plays fell in a
@@ -118,11 +122,10 @@ export class Marks {
   static asks(r: { danger: string; mortal?: boolean }): boolean {
     return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
   }
-  // Whether the page keeps from leading to it: one a company would not likely win, or one that someone alone could
-  // fall in (DangerSense.shuns).
-  private static shuns(r: Pick<NonNullable<Act['reckoned']>, 'danger' | 'mortal' | 'odds'>, party: Screen['party']): boolean {
-    return party.filter(m => m.hp > 0).length < 2 ? this.asks(r)
-      : r.danger === 'grave' || r.danger === 'deadly' || (r.danger === 'hard' && (r.odds?.[0] ?? 1) < ReckonSample.likely);
+  // How far the page keeps from leading to it (LedFight).
+  private static kept(r: Pick<Reckoning, 'danger' | 'mortal' | 'odds' | 'apt'>, party: Screen['party']):
+    KeptFrom | undefined {
+    return LedFight.kept(r, party.filter(m => m.hp > 0).length < 2);
   }
   // A way into a room whose dwellers, drawn out, it is kept from (by its acts: the draw-out's fight; shuns) is
   // never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
@@ -131,7 +134,7 @@ export class Marks {
   // A way into a band heard from here that falls on whoever comes in is marked so (heard) and reckoned on its going,
   // but still led: withheld, the aim led back to it from outside, round and round (OR-2761); a ward is led before it.
   static dreaded(acts: readonly Act[], party: Screen['party']): boolean {
-    return this.drawn(acts, r => this.shuns(r, party));
+    return this.drawn(acts, r => this.kept(r, party) === 'never');
   }
   // As dreaded, of a fight there that would be asked before it is begun, a hard one too: what a ward is raised before.
   static braced(acts: readonly Act[]): boolean { return this.drawn(acts, r => this.asks(r)); }

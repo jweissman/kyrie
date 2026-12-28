@@ -1,6 +1,6 @@
 import type { Ended } from './aim-answer';
 import type { AimWays } from './aim-stand';
-import type { Bar } from './led-again';
+import type { Bar, Stop } from './led-again';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimStride } from './aim-stride';
@@ -11,7 +11,9 @@ import { AimStride } from './aim-stride';
 // said that the stair's foot was beyond the company, the forecourt that the barrow was still to be explored, by the
 // back-stone; the road below Joygate led to Joygate, where the aim waited (the led lives taken apart, OR-11102).
 export class AimStops {
-  constructor(private readonly screen: Screen, private readonly ways: AimWays) {}
+  // sooner: whether anything is still to be done before a fight led into last of all.
+  constructor(private readonly screen: Screen, private readonly ways: AimWays,
+    private readonly sooner?: () => boolean) {}
   // What stands where a row's way comes to such a place, said from here; none where it comes to none. One held stands
   // on every way through it; one with nothing known to go on by, only while no way the company knows, and would be led
   // by, goes on from it to the aim's step.
@@ -27,7 +29,7 @@ export class AimStops {
       const stop = this.ways.stopped(place);
       // A risk run is none: past the wolf at the shaft head, the gold back by the old stope had stopped there still, at
       // "To the shaft head: your aim's way, at a risk" (OR-11778).
-      if (stop?.held && stop.risks !== this.screen.place.id) { return stop; }
+      if (stop && this.holds(stop)) { return stop; }
       if (stop && !stop.held && this.ways.ends(place)) {
         const bar = stop.bar ?? this.ways.wanted;
         // A way shut there is said to be so from here too, and by what: a locked door at the Bridge End had been
@@ -58,7 +60,10 @@ export class AimStops {
   behind(): Ended | undefined {
     const here = this.screen.place.id, on = new Set([...this.ways.over(here), ...this.ways.from(here)]);
     return [...on].flatMap(place => (place !== here && this.ways.stopped(place)) || [])
-      .find(stop => stop.held && stop.risks !== here);
+      .find(stop => this.holds(stop));
+  }
+  private holds({ held, risks, last }: Stop): boolean {
+    return held && risks !== this.screen.place.id && (!last || (this.sooner?.() ?? true));
   }
   // The same of the first of the rows that act on the lead's step.
   ended(acting: readonly Candidate[]): Ended | undefined { return acting.map(c => this.of(c)).find(Boolean); }

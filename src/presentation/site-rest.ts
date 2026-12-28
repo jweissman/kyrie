@@ -19,14 +19,15 @@ import { Words } from './words';
 
 type Read = Pick<PlayerRevision, 'campaign'>;
 interface Leg { from: string; to: string }
-interface Wanted { first?: string; alone?: boolean }
+interface Wanted { first?: string; alone?: boolean; over?: boolean }
 // What is left of a site to be gone to: the way to it; how many rooms of it are past what the company can take; and
 // whether the first is past a fight the one who plays could fall in. over: the nearest room passed by for such a fight.
 // stuck: with none, nor any past what it can take, what shuts the way to the rest of it, that it has stood before.
 // closed: with none, a room of it past a way shut by no thing that the company knows of.
 // drops: how many rooms of it are down a drop there is no coming back by. clear: nothing on the way is any of these, or
-// shut for want of anything.
+// shut for want of anything. past: the ways to those past what it can take.
 interface Rest { way?: string[]; clear?: true; shunned: number; drops: number; risk?: boolean; over?: string;
+  past?: string[][];
   stuck?: { thing: string; at: string }; closed?: string }
 // The rest of a site, as the company knows it: where it goes on to, what keeps it from it, and what is said of that.
 export class SiteRest {
@@ -69,6 +70,13 @@ export class SiteRest {
   static dreaded(at: Read, here: string, site: string): boolean {
     const rest = this.of(at, here, site);
     return !rest.way && rest.shunned > 0;
+  }
+  // Whether all of that is only past a fight the company would likely win, and might not come out of whole (LedFight):
+  // its row there says that it could beat them, so nothing says that they are more than it can take.
+  static felling(at: Read, here: string, site: string): boolean {
+    const { campaign } = at, past = this.of(at, here, site).past ?? [];
+    return past.length > 0 && past.every(way => way.some(id => Guarded.hostile(campaign, id))
+      && !way.some(id => Guarded.over(campaign, id)));
   }
   // What shuts the way on to all that is left of the site a lead is in, or goes to whole, and where it was stood
   // before: a stair behind a pivot-door was a bar at the stair's head alone, and the next room had nothing for the aim.
@@ -186,8 +194,8 @@ export class SiteRest {
     const [stuck] = left.flatMap(l => KnownWays.stand(campaign, l.from).ways
       .flatMap(w => w.to === l.to && w.bars ? [{ thing: w.bars, at: l.from }] : []));
     const way = open ?? (shunned.length || kept.length || drops.length || stuck ? undefined : out[0]);
-    return { way, shunned: shunned.length + kept.length, drops: drops.length, risk: risky.length > 0,
-      ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {},
+    return { way, shunned: shunned.length + kept.length, past: [...shunned, ...kept], drops: drops.length,
+      risk: risky.length > 0, ...this.feared({ campaign }, risky), ...stuck ? { stuck } : {},
       ...!stuck && left[0] ? { closed: left[0].to } : {} };
   }
   // The way to the first of them, with how many were passed over for it, and why.
@@ -284,12 +292,15 @@ export class SiteRest {
   static unopened(room: string): string { return `What would open the way to ${room} is still to be found.`; }
   // Said where all that is left of a site the aim goes to lies past more than the company can take, whether or not a
   // way on into it stands open here: said two ways, it had been told over again from one room to the next (OR-12834).
-  // first: what the company wants before that (AimGrown.first); alone: it is one, and told so (CompanySaid).
-  static past(name: string, { first = AimGrown.more, alone = false }: Wanted = {}): string {
-    return `What is left of ${name} lies past ${CompanySaid.moreNow(alone)}: ${first}`;
+  // first: what the company wants before that (AimGrown.first); alone: it is one, and told so (CompanySaid); over: it
+  // is beyond the company, and no fight it would likely win and might not come out of (LedFight), as its row says.
+  static past(name: string, { first = AimGrown.more, alone = false, over = true }: Wanted = {}): string {
+    return `What is left of ${name} lies past ${over ? CompanySaid.moreNow(alone) : this.fell}: ${first}`;
   }
+  private static readonly fell = 'a fight you may not come out of';
   // Said where the way on into what is left of it goes in among such dwellers.
-  static held(room: string, { first = AimGrown.more, alone = false }: Wanted = {}): string {
-    return `The way on, to ${room}, is held by ${CompanySaid.moreNow(alone)}: ${first}`;
+  static held(room: string, { first = AimGrown.more, alone = false, over = true }: Wanted = {}): string {
+    return `The way on, to ${room}, ${over ? `is held by ${CompanySaid.moreNow(alone)}`
+      : `goes into ${this.fell}`}: ${first}`;
   }
 }

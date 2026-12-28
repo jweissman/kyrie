@@ -11,7 +11,7 @@ import { CreatureStore } from '../creature-store';
 import { Environment } from '../campaign/environment';
 import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows'; import { Words } from './words';
-import { ReckonedWords } from './reckoned-words';
+import { ReckonedWords } from './reckoned-words'; import { LedFight } from './led-fight';
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
@@ -167,19 +167,17 @@ export class DangerSense {
     scope.under.delete(id);
     return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
   }
-  // Whether the page keeps from leading into a fight with a group (Guarded): for a company, one its words would not say
-  // it would likely beat (doubted); for someone alone, one they could fall in too (asks), for no one then stands over
-  // them. With a friend beside them a hard fight they should win is led to, its row saying what it may cost (DR-397,
-  // OR-11133): refused, near every room of a first level had been, and s4's warrior and her friend, goblins behind the
-  // first door they would beat three times in four or better, were offered only the way out. Led to alone, a ranger
-  // fell in two countries of four within forty moves; led on to every hard fight, "it could go against you" among them,
-  // s7's thief and her friend had fallen in the third of three one after another.
+  // Whether the page keeps from leading into a fight with a group (Guarded; the rule is LedFight's), by as few of the
+  // fights as settle that: for someone alone, one they could fall in at all (asks). With a friend beside them a hard
+  // fight they should win is led to, its row saying what it may cost (DR-397, OR-11133): refused, near every room of a
+  // first level had been, and s4's warrior and her friend, goblins behind the first door they would beat three times in
+  // four or better, were offered only the way out. Led to alone, a ranger fell in two countries of four within forty
+  // moves; led on to every hard fight, "it could go against you" among them, s7's thief and her friend had fallen in
+  // the third of three one after another.
   static shuns(campaign: CampaignView, group: string): boolean {
     const alone = this.standing(campaign, campaign.readout.partyIds).length < 2;
     return alone ? this.asks(campaign, group) : this.doubted(campaign, group);
   }
-  // Whether a fight would not be said to be likely won (judge's likely: three in four, and by the worse side of its
-  // doubt where the fights played to the most still sit across it), by as few of the same fights as settle that.
   private static doubted(campaign: CampaignView, group: string): boolean {
     const set = this.setup(campaign, group);
     if (!set) { return false; }
@@ -187,11 +185,11 @@ export class DangerSense {
     if (made !== undefined) { return made; }
     const played: Trial[] = [];
     let under: boolean | undefined;
-    while (under === undefined && played.length < ReckonSample.most) {
+    while (under === undefined) {
       for (let n = 0; n < this.trials; n++) { played.push(this.trial(set, played.length)); }
-      under = ReckonSample.side(played, this.likely);
+      under = LedFight.never(played);
     }
-    return kept.set(id, canon, under ?? true);
+    return kept.set(id, canon, under);
   }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
