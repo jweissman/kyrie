@@ -2603,3 +2603,39 @@ Feature: Adventures and their endings
       pulled; then the Warden's road read for her over the water. The far shore's choice, at the twenty-sixth press, is
       the player's
     When: M22-beta, World
+
+  @OR-13216 @P2 @defect
+  Scenario: The Mild Intention has an aim, from the man on the bollard to the lights of Corsey
+    Wanted: it declared no aim; a company short of the fifteen coin for a berth had one throw to stand in for it, which
+      the page leads to twice and no more; and ten coin could be laid on the crossing once it was made | the lead's brief,
+      28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): the baker's errand, the Mother's rye, water and peat, the pilot's deaf ear, the
+      stretches of the Pan, and the Weatherwife's share. The baker lends the fare out of his forty, and pays the rest at
+      Corsey; the slate is shut once the sloop has sailed. Two pots, one for each shore, at the twenty-ninth press
+    When: M22-beta, World
+
+  @OR-13217 @P2 @defect
+  Scenario: Act Three at Lowlight has an aim, from the lantern lane to the end of the play
+    Wanted: it declared no aim, on one night in thirty-one years; sixty presses alone came to no end of it, or to the
+      Bore | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): word sent down to the drummer, his apple-peel shown to his wife, and she brought
+      past her rope to the stage: the play is finished at the twenty-third press. Where the sea is two hours early there
+      is no time for that by any way, and the company is led back behind the rope to see the Bore in
+    When: M22-beta, World
+
+  @OR-13218 @P2 @defect
+  Scenario: The Weather Drove has an aim, from the open barrels of Wickering to the word that turns the Widow
+    Wanted: it declared no aim, with a gun to be fired on the third evening | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (28 Dec, aims-1229): Thea's letter taken to her sister, the salt covered so that the fires go out,
+      and the three of them brought together to call. It rains at the thirtieth press; which way the Widow goes is the
+      player's to say, and she has been seen close by then
+    When: M22-beta, World

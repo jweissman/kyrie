@@ -9,7 +9,7 @@ Module leaven "The Mild Intention" {
   Relation berthed(group). Relation avertHired(group). Relation listened(group). Relation ysmayYields(group). Relation ysmayCold(group).
   Relation holinAboard(group). Relation holinSettled(group). Relation cutGiven(group). Relation tolled(group). Relation holinFought(group).
   Relation avertYields(group). Relation wagered(group). Relation hoisted(group). Relation crackedNow(group). Relation fateTold(entity).
-  Relation holinWilling(group).
+  Relation holinWilling(group). Relation fareLent(group).
   Query wrongNow() means not holinAboard(party) and ((mile() == 0 and thin1() == 1) or (mile() == 10 and thin2() == 1) or (mile() == 20 and thin3() == 1)).
   Query yours() means listened(party) and ysmayYields(party).
   Query arrived() means mile() >= 40.

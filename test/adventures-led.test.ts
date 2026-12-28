@@ -13,7 +13,9 @@ import { AdventureLed } from './support/adventure-led';
 interface Led { adventure: string; from: string; to: string; until: string[]; answers?: string; first: string[];
   last?: string[]; did?: string[]; reached: string[]; offers?: string[]; takes?: string; waits?: string;
   // The pages on which no aim is followed, where which comes next is the player's to say (one, where it does not say).
-  pauses?: number }
+  pauses?: number;
+  // The world it is played in, where the draw of another would end it another way.
+  seed?: string }
 const led: Led[] = [
   { adventure: 'borrowedbell', from: 'the bell road', to: 'Mara Venn, with a bell-piece to carry home',
     until: ['bell_restored'], reached: ['bell_restored'], first: ['bell_what', 'bell_home', 'bell_give'] },
@@ -40,6 +42,21 @@ const led: Led[] = [
     first: ['season_chair', 'season_catch', 'season_hurt', 'season_legs', 'season_mopsa', 'season_jem', 'season_till',
       'season_dare', 'season_street'], last: ['season_sit', 'season_open', 'season_sunday', 'season_dress', 'season_dance',
       'season_morning', 'season_pole', 'season_coaches'] },
+  // Forty miles of salt in a day and a half: the rye, water and peat are bought, and the fare is lent.
+  { adventure: 'leaven', from: 'the Maing road', to: 'Corsey, with bread for both shores', until: ['two_pots'],
+    did: ['buy_item', 'berth_pay_1', 'feed_mother_1', 'ask_ears_1'], reached: ['two_pots'],
+    first: ['mild_ask', 'mild_guard', 'mild_keep', 'mild_stores', 'mild_fare', 'mild_berth', 'mild_ear', 'mild_offer',
+      'mild_listen', 'mild_out', 'mild_domes', 'mild_seams'], last: ['mild_feed', 'mild_stove', 'mild_furl', 'mild_woman',
+      'mild_guild', 'mild_share', 'mild_words', 'mild_give', 'mild_left', 'mild_hoist', 'mild_eyes', 'mild_run'] },
+  // The sea comes back within three hours of the lighting, or four, or five; here it is four, and the play is finished.
+  { adventure: 'lowlight', from: 'the Stair road', to: 'the drowned stage, and the third act finished', seed: 'kite',
+    until: ['thirty_one_years'], did: ['mg_message', 'marde_peel', 'scene_own'], reached: ['thirty_one_years'],
+    first: ['ebb_ask', 'ebb_line', 'ebb_light', 'ebb_out', 'ebb_edge', 'ebb_word', 'ebb_token', 'ebb_send', 'ebb_peel',
+      'ebb_past', 'ebb_with', 'ebb_stage', 'ebb_play'] },
+  // And here it is three: nobody is out on the sand when it comes.
+  { adventure: 'lowlight', from: 'the Stair road', to: 'the rope, where a sea two hours early is seen in',
+    until: ['quiet_night'], did: ['mg_message', 'marde_peel'], reached: ['quiet_night'], first: ['ebb_ask', 'ebb_line',
+      'ebb_light', 'ebb_out', 'ebb_edge', 'ebb_word', 'ebb_token', 'ebb_send', 'ebb_peel', 'ebb_watch'] },
   { adventure: 'raingourd', from: 'the headland', to: 'Oyelle Marre, who says who carries it next year',
     until: ['oyelle_hers'], did: ['fill_ledge', 'pour_with'], reached: ['her_rain'],
     first: ['gourd_ask', 'gourd_take', 'gourd_see', 'gourd_tobi', 'gourd_fill'],
@@ -100,6 +117,11 @@ const led: Led[] = [
     reached: ['door_in_the_wall'], first: ['wall_spring', 'wall_maud', 'wall_nesta', 'wall_duet', 'wall_song', 'wall_wheels',
       'wall_word', 'wall_why', 'wall_green', 'wall_pear', 'wall_step', 'wall_bar'],
     last: ['wall_osric', 'wall_tell', 'wall_bed', 'wall_maul', 'wall_arch', 'wall_told'] },
+  { adventure: 'weatherdrove', from: 'the salt road', to: 'a word to Dorcas Shale, and rain on Wickering',
+    until: ['the_whole_rain'], did: ['look_closely', 'dorcas_letter', 'cover_heaps', 'walk_up', 'keep_still'],
+    reached: ['the_whole_rain'], first: ['drove_ask', 'drove_where', 'drove_late', 'drove_glass', 'drove_grower',
+      'drove_desk', 'drove_letter'], last: ['drove_tell', 'drove_smoke', 'drove_salt', 'drove_walk', 'drove_still',
+      'drove_turn'] },
   // Both of what stops the orchard, and the fourth morning, when its ending is told.
   { adventure: 'windfall', from: 'the sea-bank road', to: 'Hythe on the fourth morning', until: ['both_banks'],
     did: ['ellery_scion', 'graft_scion', 'tamsin_bar'], reached: ['both_banks'], first: ['orchard_ask', 'orchard_why',
@@ -148,7 +170,8 @@ describe('an adventure\'s aims', () => {
 describe('a company led by the page alone', () => {
   for (const c of led) {
     it(`is carried through ${c.adventure} from ${c.from} to ${c.to}`, async () => {
-      const [act, then] = c.until, on = await (await AdventureLed.start(c.adventure)).until(act!);
+      const [act, then] = c.until, start = await AdventureLed.start(c.adventure, undefined, undefined, c.seed);
+      const on = await start.until(act!);
       if (then) { await (await on.choose(c.answers!)).until(then); }
       const last = c.last ?? c.first;
       expect([on.aims.slice(0, c.first.length), on.aims.slice(-last.length)]).toEqual([c.first, last]);

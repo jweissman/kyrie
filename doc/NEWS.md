@@ -445,8 +445,9 @@ unchanged: would a player willingly make a fifth expedition?
   the Glass each give a company an aim, a step at a time as it is learned, and the gold follows it to an ending
   (OR-13200 to OR-13203).
 - **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
-  Glass, Windfall, The Ridge Race, A Whale on Skelder Moor and The Candlewing Road each give a company an aim, a step at
-  a time as it is learned, and the gold follows it to an ending (OR-13200 to OR-13207).
+  Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
+  Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
+  to an ending (OR-13200 to OR-13207, OR-13216 to OR-13218).
 - **Told to buy a thing, you are led to whoever sells it,** and to the buying (OR-13210).
 
 ## Next to land

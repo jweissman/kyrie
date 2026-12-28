@@ -1567,3 +1567,13 @@ Feature: Authoring forms and their lint
     Status: closed (28 Dec, aims-1229): SceneAims.led; a name with the word "by" in it is still read whole; authoring.md
       says it
     When: M22-beta, Instruments
+
+  @OR-13219 @P3 @defect
+  Scenario: The script lint finds a place by the name the folder's own Kyr gives it
+    Wanted: `toward the Wardens' Orchard` led to the orchard in play, and the lint said that it bound to nothing: it
+      lowered a folder's scripts without the Kyr beside them | aims-1229, 28 December, CI's language job
+    Spec: test/small/script-binding.test.ts
+    In: the binding of every script
+    Test: binds an aim toward a place by the name the folder's Kyr declares it by
+    Status: closed (28 Dec, aims-1229): the folder's Kyr is given to the lowering, as the module's loading gives it
+    When: the language lane

@@ -44,10 +44,15 @@ EVENT fate_holin_none heard within ullamar when arrived() and not cutGiven(party
 *The Weatherwife's sled falls behind in the glare, and is a dot, and is the Pan. At Corsey they speak of her for a week, and then of the bread.*
 (Assert fateTold(holin).)
 ---
-EVENT fate_avert_paid heard within ullamar when arrived() and not state(mother, spoiled) and not fateTold(avert)
+EVENT fate_avert_paid heard within ullamar when arrived() and not state(mother, spoiled) and not fateTold(avert) and not fareLent(party)
 *Avert Maugh sets the basket down on the Corsey quay, with both hands, as one sets down a sleeping child on a bed that is not its own. Then he takes forty coin out of his good coat and counts them into your palm, twice, and does not look up.*
 AVERT. I said forty. I did not say what else.
 (Assert fateTold(avert).) (+40 gold) (+1 mi_heel)
+---
+EVENT fate_avert_lent heard within ullamar when arrived() and not state(mother, spoiled) and not fateTold(avert) and fareLent(party)
+*Avert Maugh sets the basket down on the Corsey quay, with both hands, as one sets down a sleeping child on a bed that is not its own. Then he takes twenty-five coin out of his good coat and counts them into your palm, twice, and does not look up.*
+AVERT. And fifteen at Maing. I did not say what else.
+(Assert fateTold(avert).) (+25 gold) (+1 mi_heel)
 ---
 EVENT fate_avert_dead heard within ullamar when arrived() and state(mother, spoiled) and not fateTold(avert)
 *Avert Maugh does not set the basket down. He stands on the Corsey quay with a crock full of grey paste, and the ring of people who have waited nineteen days for him look at it. Nobody asks him anything.*
