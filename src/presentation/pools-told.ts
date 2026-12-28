@@ -26,6 +26,13 @@ export class PoolsTold {
   private static pool(amount: (formula: string) => string, named: boolean, text: string): string {
     return Number.isFinite(Number(text)) ? text : (named ? undefined : this.grown(text)) ?? amount(text);
   }
+  // What becomes of a spell aimed at them alone (SpellTurning), and of one they resist (SpellSaves).
+  static turned(m: Modifiers): string[] {
+    return [m.turnOnSave ? 'throws twice and keeps the better to resist a spell aimed at them alone, and on a natural '
+      + '20 turns back one of the seventh level or lower' : '',
+    m.reflectSpellChance ? `turns back ${Math.round(100 * m.reflectSpellChance)} in a hundred spells aimed at them alone` : '',
+    m.spellSaveDamage ? `a foe’s spell they resist harms whoever cast it (${m.spellSaveDamage})` : ''];
+  }
   // Each pool by what its formula comes to for whoever is named, else by how it grows; and a reduction laid beside
   // them, by what passes it.
   static laid(m: Modifiers, amount: (formula: string) => string, named: boolean): string[] {

@@ -263,16 +263,9 @@ export class MechanicsText {
     const { rangedConcealment: shots, reflectDamagePercent: back } = m;
     return [shots ? `a shot that lands at them misses ${shots} times in a hundred` : '',
       m.force ? `armour of force, as good as armour of ${m.force}` : '', back ? `gives back ${back}% of the harm done them` : '',
-      m.darkvision ? 'fights in darkness' : '', ...this.turned(m),
+      m.darkvision ? 'fights in darkness' : '', ...PoolsTold.turned(m),
       m.seeInvisible ? 'sees the invisible' : '', m.ignoreConcealment ? 'strikes as surely at what is concealed' : '',
       m.invisible ? 'not picked out by a foe who cannot see the invisible' : ''].filter(Boolean);
-  }
-  // What becomes of a spell aimed at them alone (SpellTurning), and of one they resist (SpellSaves).
-  private static turned(m: Modifiers): string[] {
-    return [m.turnOnSave ? 'throws twice and keeps the better to resist a spell aimed at them alone, and on a natural '
-      + '20 turns back one of the seventh level or lower' : '',
-    m.reflectSpellChance ? `turns back ${Math.round(100 * m.reflectSpellChance)} in a hundred spells aimed at them alone` : '',
-    m.spellSaveDamage ? `a foe’s spell they resist harms whoever cast it (${m.spellSaveDamage})` : ''];
   }
   static modifiers(m: Modifiers, actor?: Record<string, number>): string[] {
     const signed = MechanicsText.signed, out: string[] = [];
