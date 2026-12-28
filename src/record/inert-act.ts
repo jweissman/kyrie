@@ -16,8 +16,8 @@ export class InertAct {
       return undefined;
     }
     // The talk that its last answer ended (TalkOver) is nothing done: to take leave of somebody is.
-    const left = event.action.startsWith('take_leave'), changes = EventDelta.of(event).changes
-      .filter(c => left || c.sign !== '-' || c.name !== 'addressed');
+    const changes = EventDelta.of(event).changes
+      .filter(c => c.sign !== '-' || c.name !== 'addressed' || !event.parted?.includes(c.args[0]!));
     if (changes.some(c => !this.clock.has(c.name))) { return undefined; }
     const said = event.response?.trim() || event.voiced?.some(v => v.text.trim())
       || event.perceptions?.some(p => p.kind !== 'observation' && p.text.trim());

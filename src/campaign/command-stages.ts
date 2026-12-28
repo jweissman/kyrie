@@ -125,10 +125,11 @@ export class CommandStages {
       elapsed: campaign.elapsed, result: success ? 'success' : 'failure', ...EventDelta.said(delta),
       combat: combat.filter(e => e.visibility !== 'private'), ...due.foes ? { foes: due.foes, foeGroup: action.resolve!.args[0]! } : {},
       ...ToldNames.response(outcome.response, told.places, outcome.interrupted, due.waits),
-      ...campaign.persistent ? { npc: passed.npc } : {}, ...HostTransitions.spoken(action) };
+      ...campaign.persistent ? { npc: passed.npc } : {}, ...HostTransitions.spoken(action),
+      ...parting.over.length ? { parted: parting.over } : {} };
     const resolution = this.receipt(campaign, begun, due, success);
     const seen = Perceptions.settle(campaign, { before, after, happenings: passed.happenings,
-      parting, first: !campaign.history.length });
+      parting: parting.said, first: !campaign.history.length });
     const answered = seen.answered ? campaign.resolutions(combat, false) : [];
     if (seen.answered) { campaign.updateOutcome(); }
     return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},

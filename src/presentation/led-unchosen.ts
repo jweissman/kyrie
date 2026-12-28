@@ -1,5 +1,4 @@
 import { JourneyLeg, type CampaignEvent } from '../record';
-import { EventDelta } from '../record/event-delta';
 import type { CampaignView } from '../campaign-view';
 import { Delta } from 'kyr-lang';
 import type { Candidate, Situation } from './promotion';
@@ -104,10 +103,9 @@ export class LedUnchosen {
     return left === this.lets;
   }
   private static readonly lets = 2;
-  // Whether an act ended the talk with somebody (TalkOver) by being no word to them.
-  private static parted(event: CampaignEvent, who?: string): boolean {
-    return event.speaker !== who && EventDelta.of(event).changes.some(c => c.sign === '-' && c.name === 'addressed'
-      && c.args[0] === who);
+  // Whether an act ended the talk with somebody by being no word to them: their leave, or anything else (TalkOver).
+  private static parted(event: CampaignEvent, who = ''): boolean {
+    return event.speaker !== who && !!event.parted?.includes(who) || CompanyRecall.same(`take_leave(${who})`, event.action);
   }
   // Whether an aim to take up (its row) has stood in the four here for as many decisions since the company came, and
   // is still not taken up: it gives its place till they go elsewhere, its words still in the Notes. "Take up this aim"

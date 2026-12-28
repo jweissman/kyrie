@@ -1,6 +1,6 @@
 // The acts had of somebody for coin or work, by name (TalkFocus sets them apart for trading; TalkOver holds a talk
 // open for them).
-export class TalkServices {
+export class Services {
   static readonly names: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word',
     'take_lodging_owed', 'settle_bed', 'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware',
     'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
