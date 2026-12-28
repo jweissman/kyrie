@@ -72,6 +72,13 @@ export class CreationSpells {
     const way = CreationSpells.way(m, calling);
     return way ? CreationSpells.mine(m, way).flatMap(id => way.first.open.find(s => s.id === id)?.name ?? []) : [];
   }
+  // And those every one of the calling can cast from the first, whatever is chosen: named with them, for the sheet
+  // offers them as it does the chosen (SheetFacts.waiting; OR-13159).
+  static heart(m: Member, calling?: Calling): string {
+    const own = (CreationSpells.way(m, calling)?.spells ?? []).filter(s => s.own && s.level === 1).map(s => s.name);
+    return `${Words.listed(CreationSpells.known(m, calling))} by heart${own.length
+      ? `, besides every ${calling!.name.toLowerCase()}'s ${Words.listed(own)}` : ''}.`;
+  }
   // One spell taken in place of another.
   static settle(m: Member, calling: Calling | undefined, instead: string, value: string) {
     const way = CreationSpells.way(m, calling);

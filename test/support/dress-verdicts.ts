@@ -54,6 +54,7 @@ export class DressVerdicts {
     'engine: said by the act\'s own rule (text), which the Spectrum reads out and the painted page sets as figures':
       ['does', 'hits', 'first'],
     'neither: an id, and where it comes from': ['id', 'from'],
+    'engine: why it is not offered now, said on the page of what can be done (SheetFacts.waiting)': ['afield'],
     'painted only: an emblem beside its name': ['emblem'],
   });
   static readonly development = new ToldFields<DevelopmentOption>().all({

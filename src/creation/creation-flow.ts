@@ -405,7 +405,7 @@ export class CreationFlow {
       ...origin ? [`${Words.upper(origin.title.replace(/\.$/, ''))}.`] : [],
       ...life && !this.traded ? [`Before this, ${life.name.toLowerCase()}.`] : was
         ? [`Once ${Words.article(BackgroundCatalog.called(was, m.pronouns).toLowerCase())}.`] : [],
-      ...this.learn() ? [`${Words.listed(CreationSpells.known(m, calling))} by heart.`] : [],
+      ...this.learn() ? [CreationSpells.heart(m, calling)] : [],
       CreationFlow.hand((weapon && catalog.perks?.find(p => p.id === m.perk)?.hand)
         ?? catalog.standings?.find(x => x.id === m.standing)?.carries ?? weapon?.name.toLowerCase())];
   }
