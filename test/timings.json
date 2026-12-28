@@ -3133,7 +3133,9 @@
     "test/small/read-when-idle.test.ts": 1200,
     "test/small/talk-not-its-leave.test.ts": 2040,
     "test/small/sound.test.ts": 1768,
-    "test/small/asked-after.test.ts": 2660,
-    "test/small/words-that-warm.test.ts": 2030
+    "test/small/asked-after.test.ts": 3680,
+    "test/small/words-that-warm.test.ts": 2030,
+    "test/small/talk-forms.test.ts": 610,
+    "test/small/trial.test.ts": 1580
   }
 }

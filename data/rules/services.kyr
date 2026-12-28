@@ -253,24 +253,63 @@ Module world_services "Lodging, goods and camping" {
     Assert toldWhere(?c, ?h, ?p).
   }
   Rule after_known_shortly heard near ?g when inquiring(?c, ?g, ?w) and provides(?h, ?w) and neighbourOf(?h, ?g) and at(?h, ?p)
-    and closeMouthed(?g) says "'{?h},' says {?g}, and nods toward {?p}." {
+    and closeMouthed(?g) and wonOver(?g, ?c) says "'{?h},' says {?g}, and nods toward {?p}." {
     Assert toldWhere(?c, ?h, ?p).
   }
-  Rule after_heard heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and hearsTalk(?g, ?town, ?talk)
+  Rule after_heard heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w) and hearsTalk(?g, ?town, ?talk)
     and wordGoes(?other, ?town) and provides(?h, ?w) and within(?h, ?other) and at(?h, ?p)
     says "'None here,' says {?g}. 'They speak of {?h}, over at {?other}.'" {
     Assert toldWhere(?c, ?h, ?p).
   }
-  Rule after_sent heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and hearsTalk(?k, ?town, ?talk)
+  Rule after_sent heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w) and hearsTalk(?k, ?town, ?talk)
     and neighbourOf(?k, ?g) and distinct(?k, ?g) and not inquiredOf(?c, ?k, ?w) and at(?k, ?p)
     says "'Not me,' says {?g}. 'Ask {?k}, at {?p}. All the talk of the road comes there.'" {
     Assert pointedTo(?c, ?k, ?w). Assert toldWhere(?c, ?k, ?p).
   }
-  Rule after_none heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not sentElsewhere(?c, ?g, ?w)
+  Rule after_none heard near ?g when inquiring(?c, ?g, ?w) and not knowsOne(?c, ?w) and not withholds(?g, ?c, ?w) and not sentElsewhere(?c, ?g, ?w)
     says "'No,' says {?g}. 'None here, and none near that I have heard of.'" {
     Set askedVainly(?c, ?w) to day(clock).
   }
+  // The close-mouthed keep a known answer back from a company that has not won them, and are won three ways, once:
+  // by a coin, by the need plainly told, or by a hard word (DR-524). Won, they answer that company from then on. A
+  // word that misses ends it with them; the answer is still anybody else's to give.
+  Relation keepsBack(group, group, want) private. Relation wonOver(group, group) private.
+  Query hasAnswer(g: group, w: want) means provides(?h, w) and neighbourOf(?h, g).
+  Query withholds(g: group, c: group, w: want) means hasAnswer(g, w) and closeMouthed(g) and not wonOver(g, c).
+  Rule after_kept heard near ?g when inquiring(?c, ?g, ?w) and withholds(?g, ?c, ?w)
+    says "'Who is asking?' says {?g}." {
+    Assert keepsBack(?g, ?c, ?w).
+  }
   Rule after_answered when inquiring(?c, ?g, ?w) { Retract inquiring(?c, ?g, ?w). }
+  Action coin_down(actor: group, informant: group, wanted: want, site: place) "Put a coin down for {informant}" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted)
+      and quantity(actor, gold) >= 1.
+    On success { Decrease quantity(actor, gold) by 1. Increase quantity(informant, gold) by 1.
+      Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+  }
+  Action plead_need(actor: group, informant: group, wanted: want, site: place) "Tell {informant} the need plainly" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted).
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+    On failure { Retract keepsBack(informant, actor, wanted). }
+    Otherwise "'Not my trouble,' says {informant}.".
+  }
+  Action press_for(actor: group, informant: group, wanted: want, site: place) "Press {informant} for it" {
+    Speaker informant.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(informant, site) and keepsBack(informant, actor, wanted).
+    Resolve check(actor, intimidation, dc_hard).
+    On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
+      Assert inquiring(actor, informant, wanted). }
+    On failure { Retract keepsBack(informant, actor, wanted). }
+    Otherwise "{informant} looks at you, and says nothing.".
+  }
   // Where a night in the open costs something (the cold on a pass, after dark), and what: the camp says so before it
   // is made (see Exposure).
   Relation unsheltered(place, entity).

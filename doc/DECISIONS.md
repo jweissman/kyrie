@@ -648,6 +648,19 @@ The owner, 28 December: "questions to the player, skill checks posable 'live' in
 
 Rows: OR-13320, OR-13322, OR-13323; the look of each on the page is OR-13314's.
 
+
+### DR-524 · A talk is exchanges between two who each want something; an answer may be kept back, and won · 2026-12-28 · active
+
+The owner, 28 December: "Let's try to zoom out a bit and try to deepen our approach to conversation overall if we can!" (asks/2026-12-28-conversation-overall.md). The model is doc/design/conversation.md; these are its standing lines, the builder's distillation, each a call that can be taken back.
+
+- **The unit is the exchange:** one line of theirs and at most three replies (DR-267). A topic is stock an exchange is drawn from.
+- **The systemic layer is the body of talk.** A move read from the world (a town's healer, a manner, a regard, the company's deeds) reaches every drawn person; a written topic is a peak on it. A systemic move enters a talk only where the talk has a use for it, and never as a row in every talk.
+- **Six laws,** each to be counted: an exchange changes something the world keeps; the company's make shows in a row or its odds; people want things, and ask, test and keep back; knowledge has a price; news is the company's coin; one line, three replies.
+- **An answer may be kept back** (services.kyr). One close-mouthed, asked after a thing they know, says "Who is asking?" and tells nothing. They are won by a coin, by the need plainly told (persuasion), or by a hard word (intimidation); one way is tried, and a word that misses ends it with them. Won, they answer that company from then on. Anybody else may still be asked.
+- **A trial is written as a riddle** whose answers are tried by a check (DR-523): `Answer id "label" by check(actor, faculty, dc) "said" otherwise "said".` No new word in Kyr.
+
+Rows: OR-13320, OR-13324 (closed); OR-13325, OR-13326.
+
 ### DR-334 · The encyclopedia as a design instrument: links everywhere, slim prose, each world's own books · 2026-12-17 · active
 
 "Almost anything that _can_ be a wikilink should be", with "a modal hover on wikilinks" as an interaction the play will share. Prose is "slim/honest [rather] than repetitious": creatures cross-link their common spells. Unused paintings serve the books. (The fourth theme a direction)

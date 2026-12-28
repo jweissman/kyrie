@@ -171,12 +171,17 @@ export class AutoplayRun {
       .map(o => o.command!);
     // The talk itself is what its row does (Doable), not a command made of its id: the one command, never its letters
     // (a row's does spread as a list had led "t", "a", "l", "k" … ahead of the walk out, OR-172).
+    // A talk already open, with more than one thing to say in it, is a row that opens: what it is led for is done.
     return [...acts.flatMap(a => a.choice.endsWith('#talk')
-      ? [...a.for ? [a.for] : [], ...a.command?.startsWith('ask(') ? [a.command] : [],
-        ...[Doable.one(glance!, screen, a.choice, a.command).does ?? []].flat()]
+      ? [...a.for ? [a.for] : [], ...a.command?.startsWith('ask(') ? [a.command] : [], ...this.talked(glance!, screen, a)]
       : a.command ? [this.charted(s, a.command)] : []), ...added]
       // A turning to someone with no greeting is the session's own (focus:talk), no act of the world to play.
       .filter(c => !Focusing.is(c));
+  }
+  private static talked(glance: Parameters<typeof Doable.one>[0], screen: Parameters<typeof Doable.one>[1],
+    a: { choice: string; command?: string }): string[] {
+    const row = Doable.one(glance, screen, a.choice, a.command);
+    return [row.does ?? row.for ?? []].flat();
   }
   // Whether a led act is what a walker prefers: the gold walker goes by the one the glance marks as carrying the aim
   // on (Promoted.continues); the silver by what is worth exploring.
