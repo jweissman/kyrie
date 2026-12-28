@@ -12,6 +12,7 @@
   "imports": [
     "party",
     "home",
+    "under",
     "deep",
     "storekeeper",
     "housekeeper",
@@ -22,6 +23,9 @@
       "type": "group"
     },
     "home": {
+      "type": "place"
+    },
+    "under": {
       "type": "place"
     },
     "deep": {

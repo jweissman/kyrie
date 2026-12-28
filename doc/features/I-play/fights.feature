@@ -1500,3 +1500,16 @@ Feature: Fights that cost
     Status: closed (27 Dec, cold14-1228): the foes are read from the words of the aims held and of what is known,
       never whoever would not fight the company, nor whoever a job turns on and does not name
     When: M22-beta, Game
+
+  @OR-13018 @P2 @defect
+  Scenario: Whoever took part in a fight that is won learns from it, standing at its end or not
+    Wanted: a warrior who had hit the walled-up cantor hardest and fallen to it learnt nothing, and those behind them had
+      1,980 each; nothing had told of the rule, "the thing most likely to make me stop" | impatient-presser-v3-10, P99 and
+      P163, 28 December
+    Spec: test/small/down-learns-too.test.ts
+    In: whoever is down as a fight is won
+    Test: learns from it as those who stand do
+    Status: closed (28 Dec, join-1229): the experience of a fight is shared among all who took part and live, down at its end
+      or standing, as the SRD has it, so the warrior who had fallen to the cantor has as much as those behind; the dead learn
+      nothing of it, nor whoever was down before it began, and there is no rule left to tell
+    When: M22-beta, Game

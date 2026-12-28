@@ -29,7 +29,7 @@ describe('World › The town leads out', () => {
       w.trip = 'lead';
       await w.to('green');
       // On the landing from the homecoming itself, on the way to the inn, met there or not (OR-8125).
-      expect(seen()).toMatch(/A pedlar[’']s handcart stands on the landing at Streamhold/);
+      expect(seen()).toMatch(/good cloth on a pedlar[’']s handcart here has half unravelled/);
       await w.to('taproom');
       await w.act('^Ask Finnan about the unravelled cloth');
       const told = w.steps.at(-1)!.told.join(' ');

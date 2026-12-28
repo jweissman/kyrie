@@ -65,7 +65,7 @@ Feature: First Aims, nested and optional
   Scenario: A prince's seat is won aloud (OR-13015)
     Spec: test/small/aim-kept.test.ts
     In: a prince's seat
-    Test: is said to be won as the company goes down under its town
+    Test: is not won by the first step onto the stair, and is by the way through
 
   @OR-13016 @P2 @defect
   Scenario: An aim nobody took up is never called the company's own
@@ -82,7 +82,13 @@ Feature: First Aims, nested and optional
 
   @OR-13017 @P2 @requirement
   Scenario: A prince's seat is won by a deed done in the deep, never by the first step onto its stair
-    Wanted: the deed that wins the seat is something done below (a foe put down, a thing brought up, a door opened), and the
-      town hears what it was; it is now the first step onto the stair under the stones, the greatest disappointment of a
-      blind life that had come eighty presses for it | careful-reader-v3-15, P124, 28 December
-    When: M22-gamma, World
+    Wanted: the deed that wins the seat is something done below; it was the first step onto the stair under the stones, the
+      greatest disappointment of a blind life that had come eighty presses for it | careful-reader-v3-15, P124,
+      28 December
+    Spec: test/small/aim-kept.test.ts
+    In: a prince's seat
+    Test: is not won by the first step onto the stair, and is by the way through
+    Status: closed (28 Dec, join-1229): the seat is won by something done below, a foe put down that lairs in the deep or the
+      way through its first level found, each said as the deed that wins it; the first step onto the stair under the stones
+      wins nothing, and creation says which deeds do, so no blind life comes eighty presses for a disappointment
+    When: M22-beta, World

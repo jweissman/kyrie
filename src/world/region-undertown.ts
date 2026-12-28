@@ -229,6 +229,14 @@ export class RegionUndertown {
     const laid = DeepSites.laid(region, site, { purpose, wooded: true });
     return DeepSites.beside(laid.purpose, laid.layout).vent;
   }
+  // The far room of its first level (depths), which the way on goes by.
+  static far(region: Region, s: Settlement): string | undefined {
+    const purpose = this.purpose(region);
+    if (!purpose || !region.history) { return undefined; }
+    const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
+    const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
+    return this.depths(layout).first;
+  }
   // The room its prize lies in, at the bottom.
   static heart(region: Region, s: Settlement): string | undefined {
     const purpose = this.purpose(region);

@@ -92,15 +92,33 @@ describe('an aim held and not followed', () => {
     expect(t.glance.grounds?.['exit:t__hall']?.map(g => g.said)).toEqual(['an aim you hold: Sweep the hall.']);
   });
 });
-// The seat itself, by its own module: the deed done is the aim met, on the act that does it.
+// The seat itself, by its own module: the deed done is the aim met, on the act that does it; and the deed is something
+// done below, never the first step onto the stair (OR-13017).
 describe('a prince\'s seat', () => {
-  it('is said to be won as the company goes down under its town', async () => {
-    const seat = readFileSync('data/standing/prince/prince.kyr', 'utf8').replace(/^Module standing "A prince" \{/, '')
-      .replace(/\}\s*$/, '').replace('Entity party: group "You".', 'Company party "You" of 1 at home.')
-      .replace(/^ *Rule name_known[^}]*\}$/m, '').replace('Goal false.', 'Passage stair "the stair" is path between home and deep. Goal false.');
-    const t = (await Tiny.start(seat, { horizon: ['services', 'needs', 'probing'] })).follow('succession');
-    await t.perform('go(t__stair,t__deep)');
-    expect(t.leaf.exchange?.lines.map(l => l.text)).toEqual(['You have gone down under the town, and that is your deed: '
-      + 'the claimant will hear of it before the tenth day.', 'Your aim is met.']);
+  const seat = readFileSync('data/standing/prince/prince.kyr', 'utf8').replace(/^Module standing "A prince" \{/, '')
+    .replace(/\}\s*$/, '').replace('Entity party: group "You".', 'Company party "You" of 1 at home.')
+    .replace(/^ *Rule name_known[^}]*\}$/m, '').replace('Place deep "the deep below" is room.',
+      'Place ledge "the ledge" is room within under. Place deep "the deep below" is room within under.')
+    .replace('Goal false.', `Passage stair "the stair" is path between home and ledge.
+      Passage hall "the hall" is path between ledge and deep. Goal false.`);
+  const rats = `Person rats "the dog" at ledge { Role "a dog". Species dog. Numbers 1. Level 1. Temperament territorial. }
+    Initially Assert lair(rats, ledge). Goal false.`;
+  const below = async (deed: string, kyr = seat) => {
+    const t = (await Tiny.start(kyr, { horizon: ['services', 'needs', 'probing', 'conflict', 'inhabitants', 'bonds'],
+      party: [{ name: 'Hild', raceId: 'human', classId: 'warrior', level: 12 } as never] })).follow('succession');
+    const said: string[][] = [];
+    for (const act of ['go(t__stair,t__ledge)', deed]) {
+      await t.perform(act);
+      said.push((t.leaf.exchange?.lines ?? []).map(l => l.text).filter(l => /deed|aim/.test(l)));
+    }
+    return said;
+  };
+  const met = (deed: string) => [`${deed} your deed: the claimant will hear of it before the tenth day.`, 'Your aim is met.'];
+  it('is not won by the first step onto the stair, and is by the way through', async () => {
+    expect(await below('go(t__hall,t__deep)')).toEqual([[], met('You have come through the deep under the town, and that is')]);
+  });
+  it('is won by what is put down there', async () => {
+    expect(await below('attack(t__rats)', seat.replace('Goal false.', rats)))
+      .toEqual([[], met('What you have put down under the town is')]);
   });
 });
