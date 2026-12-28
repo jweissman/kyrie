@@ -250,3 +250,15 @@ Feature: Towns and their frames
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: World › The Wizard of the Wicks
     Test: keeps the waxwork in the shop and lets the company reheat set wax after a failed scrape
+
+  @OR-13151 @P1 @defect
+  Scenario: What names an inn asks whether there is one, and names the house it means
+    Wanted: Brookland "has no inn", and on the next pages "At the inn at Brookland, Naivara …" and one who "puts people out
+      of the inn on feast days"; "Arannis's house" was "the inn at Grovewatch" on the same page | impatient-presser-v3-10,
+      P4, P20 and P122, and careful-reader-v3-15, P76, 28 December
+    Spec: test/small/no-inn-named.test.ts
+    In: the house where a town's travellers sleep
+    Test: is never called an inn in a town that has none, by anything its country says
+    Status: closed (28 Dec, cold15-1229): every text is given the house a town keeps and who keeps it (Foundings.house),
+      where it had been given the word "inn"
+    When: M22-beta, World

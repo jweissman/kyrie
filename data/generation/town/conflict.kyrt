@@ -55,7 +55,7 @@
   Observe {t}_receipt_b_learned at {b}_green of {t}_receipt_b as reading when state({t}_receipt_b, read) "A plain wheel in lead." teaches {t}_rec_b.
   Entity {t}_rec_b: fact "A dues-receipt at {bname} is sealed with a wheel and no wing.".
   Thing {t}_receipt_c "the dues-receipt in the window" at {c}_green {
-    State nailed "A sealed receipt curls in the inn window.".
+    State nailed "A sealed receipt curls in a window.".
     State read "RECEIVED OF THE FOLK OF {cnameup}, FOR THE KEEPING OF THE ROAD, THREE CROWNS A HEARTH (A HAMLET'S RATE), BY THE OFFICE OF THE ROAD. A wheel in lead, and no wing.".
     Change read "Read the dues-receipt in the window" from nailed to read.
   }

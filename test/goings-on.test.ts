@@ -199,7 +199,7 @@ describe('the boundary stones', () => {
     await Played.leg(s, 'wait');
     await Town.act(s, /how things are/);
     expect(Town.said(await Town.act(s, /about the stones$/))).toContain('A stride of my garden');
-    await Town.act(s, /back door of the inn/);
+    await Town.act(s, /back door/);
     expect(Town.said(await Town.act(s, /^Search/))).toContain('The stones were moved');
     GeneratedWorld.put(s, `${town}_shop`);
     await Played.leg(s, 'wait');

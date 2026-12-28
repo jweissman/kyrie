@@ -41,7 +41,7 @@ interface Entry { sight: string; heart: string[] | ByTrade; why: string[]; scene
 // one fort holds one pass and one house of brothers is enough.
 export class Foundings {
   static readonly table = tables as unknown as { foundings: Record<Kind, Entry>;
-    keeping: Record<Keeping, { role: string; room?: string; door?: string; house: string; dog: string;
+    keeping: Record<Keeping, { role: string; room?: string; door?: string; house: string; host: string; dog: string;
       background?: string; lodging?: [string, number]; scene?: string[]; night: string }>;
     holy: Record<Holy, { role: string; room?: string; door?: string; thing?: string;
       // A town's shrine has a tower to climb and look out from (see RegionSights).
@@ -49,6 +49,20 @@ export class Foundings {
     selling: { door: { role: string } } };
   private static readonly cached = new WeakMap<Region, Founding[]>();
   static of(region: Region, i: number): Founding { return this.all(region)[i]!; }
+  // The house of a settlement where travellers sleep, as it is said there, and who keeps it: an inn by its own name and
+  // its innkeeper; an alehouse, a guest-hall or a canteen and whoever keeps that; and in a place that keeps none, the
+  // house of the one who takes them in. Whatever says where somebody is to be found, or what a town's people do, asks
+  // this, so that no page tells of the inn of a town that has none (OR-13151: "It has no inn", and three pages on "At
+  // the inn at Brookland, Naivara …", who stood in Aiden's house).
+  static house(region: Region, s: Settlement): { house: string; host: string } {
+    return ReferenceSettlement.is(region, s) ? { house: ReferenceSettlement.house(s), host: s.innkeeper }
+      : this.housed(s, this.of(region, region.settlements.indexOf(s)).keeping);
+  }
+  static housed(s: Settlement, keeping: Keeping): { house: string; host: string } {
+    const { house, host } = this.table.keeping[keeping], words = { name: s.name, keeper: s.innkeeper,
+      inn: s.inn.replace(/^The /, 'the ') };
+    return { house: this.fill(house, words), host: this.fill(host, words) };
+  }
   // Where a settlement keeps its god: its shrine, or its heart when all it has is a cross by the way.
   static holyPlace(region: Region, s: Settlement): string {
     if (ReferenceSettlement.is(region, s)) { return `${s.id}_shrine`; }

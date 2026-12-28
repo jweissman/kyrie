@@ -8,7 +8,7 @@ import type { Campaign } from '../src/campaign/campaign';
 import type { PublicChoice } from '../src/presentation/action-presentation';
 
 // Several modules placed in one town keep to their own places (COR-05): in a1, Lowmouth holds the town's own places,
-// Wapshott's circus on its ground, the players at the lime-kiln, and a quarrel in the inn's back garden. Another
+// Wapshott's circus on its ground, the players at the lime-kiln, and a quarrel in the back garden. Another
 // module's choice is offered at a place only by what of it is there: someone of it stood there to be asked (Gosse on
 // the green), something of it there (Wapshott's bill), a way of it from there and where that way goes, or a word of it
 // put to someone there (the priest asked of the players). Nothing of a module is offered anywhere it is not.

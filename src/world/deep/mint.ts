@@ -25,7 +25,7 @@ export class MintSite {
     return this.section('sounding', book.discovery);
   }
   static lines(home: MintTown, other?: MintTown, seed = home.name) {
-    const town = { t: home.id, other: other?.name ?? 'the inn',
+    const town = { t: home.id, other: other?.name ?? `${home.innkeeper}'s house`,
       dealer: other ? `${other.id}_merchant` : `${home.id}_innkeeper`,
       target: other ? `${other.id}_green` : `${home.id}_taproom` };
     return this.write(MintPlans.draw(seed, home, false), town);

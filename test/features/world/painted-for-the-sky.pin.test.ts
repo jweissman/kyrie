@@ -24,7 +24,7 @@ const at = (name: string, sky: { weather: string; daylight?: string; terrain?: s
 const drawn = (s: Screen, painting = Scenery.seen(s)) => [painting !== undefined, PaintedSky.of(s, painting).fault];
 describe('a place painted for the sky it is under', () => {
   it('gives a kind whose paintings are all of a dry day to what it lies in, in rain, fog and storm', () => {
-    for (const name of ['the market-place of Greenley', 'the inn\'s back garden', 'the road into Greenley']) {
+    for (const name of ['the market-place of Greenley', 'the back garden', 'the road into Greenley']) {
       for (const weather of ['rainy', 'foggy', 'stormy']) {
         expect([name, weather, ...drawn(at(name, { weather }))]).toEqual([name, weather, true, undefined]);
       }
