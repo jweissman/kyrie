@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleParser } from 'kyr-lang';
-import { Tiny } from '../support/tiny';
-import { QuestionAsked } from '../../src/frame/question-asked';
-import type { Frame } from '../../src/creation/protocol';
+import { Tiny } from './support/tiny';
+import { QuestionAsked } from '../src/frame/question-asked';
+import type { Frame } from '../src/creation/protocol';
 
 // A trial put in a talk (the owner, 28 December: "skill checks posable 'live' in conversation"; DR-523, OR-13320). A
 // Riddle's answer may be tried `by` a check: the riddle is solved where the check is made and answered wrong where it

@@ -321,7 +321,7 @@ out" does not.
 
 | Row | What | State |
 |---|---|---|
-| OR-13310 | A talk is never only its leave | Closed, test/small/talk-not-its-leave |
+| OR-13310 | A talk is never only its leave | Closed, test/talk-not-its-leave |
 | OR-8555 | Prose linted for sound | Closed, test/small/sound |
 | OR-13313 | A talk drawn in the place, no card on the line | Closed, test/small/talk-settles and test/talk-composed-browser |
 | OR-13311 | The sound census tuned to lines the owner calls good and bad | Wanted |
@@ -347,7 +347,7 @@ An order, cheapest and most felt first:
 
 Run here, each read from its own exit status:
 
-- `bun test test/small/talk-not-its-leave.test.ts` (3 pass); a ring of 166 talk, row, runner and opening specs chosen
+- `bun test test/talk-not-its-leave.test.ts` (3 pass); a ring of 166 talk, row, runner and opening specs chosen
   from the timings (505 pass, 0 fail); `bun scripts/features.ts run talk-focus` (30 met pass).
 - `bun test test/small/sound.test.ts` (9 pass); `bun scripts/features.ts run lore` (25 met pass).
 - `KYRIE_BROWSER=1 bun test test/talk-composed-browser.test.ts test/reply-in-view-browser.test.ts` (6 pass);
