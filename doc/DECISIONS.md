@@ -3309,6 +3309,12 @@ The lead's calls, which can be taken back:
 Source: asks/2026-12-28-six-things-to-investigate.md. Adds to: DR-472, DR-479, DR-487. Rows: OR-12534, OR-13296 to
 OR-13301.
 
+### DR-502 · Trace shared SRD gaps through play · 2026-12-28 · active
+
+Compare monster, item, spell and ability coverage and identify shared engine work.
+Keep source mappings separate from measured resolution and focused play proofs.
+Source: asks/2026-12-28-srd-path.md. Adds to: DR-022, DR-491. Review: [critical path](architecture/mission-22/beta/srd-path.md).
+
 ## Done
 
 Met and closed; kept as one line each for the record.
