@@ -3067,6 +3067,7 @@
     "test/small/trade-in-reach.test.ts": 2000,
     "test/small/scene-says-once.test.ts": 500,
     "test/small/one-story.test.ts": 2600,
-    "test/small/peoples-who-sat.test.ts": 1800
+    "test/small/peoples-who-sat.test.ts": 1800,
+    "test/small/making-last-page.test.ts": 2600
   }
 }

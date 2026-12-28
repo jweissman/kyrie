@@ -39,7 +39,8 @@ export interface CreationState {
   portrait: Portrait; stages: Stage[]; change: typeof CreationPortrait.change;
   // The life made, as its own page will show it once it has set out (EngineHero, DR-377): at setting out, and at a
   // step that goes on to it, so that the page is whole at the press and never waits on an engine making a start ready.
-  hero?: HeroShown;
+  // named: the name the making has for it, which the hero's own may be longer than (a family's: Origins.called).
+  hero?: HeroShown; named?: string;
 }
 // The making of a life held by the engine (the owner, 14 November: Kyrie the source of truth for the structure and
 // progression of player workflows; the terminal and the page consume the same decisions rather than each making
@@ -77,7 +78,8 @@ export class EngineCreation {
       review: flow.review(),
       made: { press: CreationReview.made, how: CreationReview.hows.made, taken: CreationReview.setting },
       portrait: CreationPortrait.of(flow), stages: CreationPortrait.stages(flow), change: CreationPortrait.change,
-      ...[flow.current(), flow.next()].includes('go') ? { hero: this.hero(flow) } : {},
+      ...[flow.current(), flow.next()].includes('go')
+        ? { hero: this.hero(flow), named: CreationDefaults.named(flow.member, flow.setting) } : {},
       ...learn ? { learn } : {},
       ...CreationPortrait.faces(flow).length > 1 ? { another: CreationPortrait.another } : {},
       ...flow.beside(-1) ? { back: flow.beside(-1) } : {} };
