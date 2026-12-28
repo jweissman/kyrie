@@ -295,6 +295,11 @@ export class Knowing {
     const w = campaign.world;
     return w.relates('wearing') && !!w.one('wearing', item);
   }
+  // Whether things of a kind are worn, by whoever has them.
+  static wearable(campaign: CampaignView, form: string): boolean {
+    const w = campaign.world;
+    return w.relates('wearable') && w.related('wearable').some(r => r.args[0] === form);
+  }
   // Whether a thing lying here is spoils to the company: a find (Valuable.find) or loose coin, and no one else's.
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;

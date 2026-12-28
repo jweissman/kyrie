@@ -17,7 +17,7 @@ export class FindsRow {
   static readonly sales: Record<string, Rule> = {
     sell: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {sellfee} coin'] },
     sell_finds: { slot: 'target', param: 'buyer', path: ['Sell the {finds} things you found — {findsfee} coin'],
-      tells: 'buyer' },
+      alone: 'Sell {buyer} the {finds} things you found · {findsfee} coin', tells: 'buyer' },
     sell_valuable: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
     sell_ware: { slot: 'target', param: 'buyer', path: ['Sell {ware} — {worthfee} coin'] },
   };

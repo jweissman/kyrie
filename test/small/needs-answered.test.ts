@@ -135,7 +135,7 @@ describe('a need, answered on the page', () => {
     expect(rows(both)[0]).toBe('To the shrine of Lugh, for a bed and supper');
     expect(rows(both).filter(r => needs.test(r))).toHaveLength(1);
     await both.play('^To the shrine');
-    expect(rows(both)[0]).toBe('Talk to Samwise about a bed and supper');
+    expect(rows(both)[0]).toBe('Take a pallet · 1 coin');
     expect(had(both, /priest/).label).toBe('Take a pallet');
     await both.play('^Take a pallet');
     expect([both.screen.expedition.hungry, both.screen.expedition.weary]).toEqual([false, false]);
@@ -155,13 +155,14 @@ describe('a need, answered on the page', () => {
     expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep',
       'Something else… (1 of 4)']);
   });
-  it('is a talk on the page, which pays nothing, and the act itself in the runner, called so', async () => {
+  it('is the act itself on the page and in the runner, called so, with its price', async () => {
     const t = await start(weary);
     await t.play('^To the shrine');
-    expect(rows(t)[0]).toBe('Talk to Samwise about a bed');
-    // The runner's row, done at one press, had the talk's words and paid for the pallet (OR-9890).
-    const row = new Runner(t.session).said().offer.primary.find(o => o.id === 't__n_priest#talk')!;
-    expect(row.label).toMatch(/^Take a pallet/);
+    // One row alike in both (OR-13283). It had been a talk on the page, and the runner's, done at one press, had the
+    // talk's words and paid for the pallet (OR-9890): no row that says it is a talk pays.
+    expect(rows(t)[0]).toBe('Take a pallet · 1 coin');
+    const row = new Runner(t.session).said().offer.primary[0]!;
+    expect(row.label).toMatch(/^Take a pallet · 1 coin/);
     expect(row.does).toMatch(/^take_lodging\(/);
   });
   // OR-13384: "Talk to Clovis about a bed", for a level earned, had asked what the shrine was short of as it opened,

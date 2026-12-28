@@ -42,7 +42,7 @@ describe('an aim whose every act is refused now', () => {
     expect(t.glance.acts.map(a => a.label)).not.toContain('To the store');
     expect(t.glance.need).toContain(AimWaits.slept);
     await t.play('To the inn');
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Branwen about a bed']);
+    expect(t.gold.map(a => a.label)).toEqual(['Take a pallet by the fire · 1 coin']);
   }, 30000);
   // To a bed, the night slept through till the hire can be had again (OR-10378; before, the reason was said and
   // nothing led to what would meet it).
@@ -133,8 +133,7 @@ describe('an aim weariness does not bar', () => {
       }
       Goal false.`), { horizon: ['services', 'needs'] })).follow('delve'), 'weary', 'party');
     await t.play('To the inn');
-    const [talk] = t.gold;
-    expect([talk?.for, talk?.inside?.[0]?.command]).toEqual(Array(2).fill(expect.stringMatching(/^take_lodging\(/)));
+    expect(t.gold.map(a => a.command)).toEqual([expect.stringMatching(/^take_lodging\(/)]);
   }, 30000);
 });
 // The gold round the owner met (OR-8094; a commoner's life walked on a fresh seed): the day's hire, done once, had
