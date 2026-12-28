@@ -2557,3 +2557,49 @@ Feature: Adventures and their endings
       Saddle and the sun; the tower answers at the eighteenth press. Whoever packs the crate or stops the pipes instead is
       led straight on to the Cut
     When: M22-beta, World
+
+  @OR-13204 @P2 @defect
+  Scenario: Windfall has an aim, from the apples on the road to the fourth morning
+    Wanted: it declared no aim: a company at Hythe had nothing to lead it to the grafter, the pear or the wheel, and the
+      orchard was felled on the third night | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through windfall from the sea-bank road to Hythe on the fourth morning
+    Status: closed (28 Dec, aims-1229): one aim at a time through the writ, the salt, the pear, the graft and the wheel,
+      with a wait for the ebb on each side of the causeway; both banks, its best ending, comes at the thirtieth press
+    When: M22-beta, World
+
+  @OR-13205 @P2 @defect
+  Scenario: The Ridge Race has an aim, from the flag-keeper to one Wish asked of the town
+    Wanted: it declared no aim; and in a drawn country, where its ending does not close the game, a winner could ask one
+      Wish after another, the purse among them, though each says that the Wish is asked once | the lead's brief, 28
+      December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ridgerace from the Thackrow road to a Wish of the town, at the top of the spire
+    Status: closed (28 Dec, aims-1229): the day before the Race goes to the shuttered house and to Fenn Peverel, the
+      Race goes through the house, and the Wish is the player's, once (wished); a Wish is asked at the twenty-eighth press
+    When: M22-beta, World
+
+  @OR-13206 @P2 @defect
+  Scenario: A Whale on Skelder Moor has an aim, from the hill with a ribcage to her rising
+    Wanted: it declared no aim; and the iron in her side was one even throw, which the page leads to twice and no more, so
+      that a company that failed both was led nowhere | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through haywad from the end of the Skelder road to the Dowager's rising
+    Status: closed (28 Dec, aims-1229): an aim for each thing that would hold her or hurt her, and for the village
+      asleep on her; with the man who threw the iron there, it is drawn without a throw. She rises whole at the
+      forty-first press
+    When: M22-beta, World
+
+  @OR-13207 @P2 @defect
+  Scenario: The Candlewing Road has an aim, from the lanterns on the green to the far shore
+    Wanted: it declared no aim, on the one night of the year it is about | the lead's brief, 28 December (DR-480)
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through candlewing from the Wennock road to the far shore, with Ennor Tillet
+    Status: closed (28 Dec, aims-1229): amber glass before the bell or, too late for that, the lamps held or their wicks
+      pulled; then the Warden's road read for her over the water. The far shore's choice, at the twenty-sixth press, is
+      the player's
+    When: M22-beta, World
