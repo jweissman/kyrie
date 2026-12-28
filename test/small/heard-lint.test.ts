@@ -41,7 +41,7 @@ describe('what the ear cannot follow', () => {
   it('says who the merchant is that a debt or a letter is owed', () => {
     const debt = OriginOpenings.of(readFileSync('data/origins/debt/origin.kyr', 'utf8').replace(/^\{\w+\}/gm, '')
       .replaceAll('{merchant}', 'Tuck').replaceAll('{lost}', 'a cart of salt').replace(/\{\w+\}/g, 'Elmham'), 'debt', CanonVocabulary.context());
-    expect(debt?.beats[0]).toMatch(/^You owe Tuck, who keeps the store/);
+    expect(debt?.beats[0]).toMatch(/^You owe Tuck, who trades here/);
     expect(HeardLint.strangers(debt!.beats, ['Tuck'])).toEqual([]);
   });
   it('is in no more of what is told than it was', () => {
