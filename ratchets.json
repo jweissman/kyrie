@@ -580,7 +580,7 @@
   "srd-conditions.absent": {"direction":"min","value":14},
   "srd-conditions.divergent": {"direction":"min","value":12},
   "subtitle-census.repeats": {"direction":"min","value":0},
-  "told-of.behind": {"direction":"min","value":4},
+  "told-of.behind": {"direction":"min","value":1},
   "untimed-specs": {"direction":"min","value":1},
   "weakness.bare": {"direction":"min","value":0},
   "weakness.far": {"direction":"min","value":1},

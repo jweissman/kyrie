@@ -6,6 +6,7 @@ import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
+import { JustTold, type Told } from './just-told';
 import { FourSeats } from './four-seats';
 import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
@@ -70,9 +71,10 @@ export interface Elsewhere { id: string; label: string; command: string }
 // A question's pages, and how they are turned (PlaceQuestion.pager): the page shown, how many of the first page lead,
 // where Back goes from the first page (out of a focus; else the way the company came), how many pages next turns
 // through. lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages
-// each counted row of the first page turns to (DangerRows, OnwardRows).
+// each counted row of the first page turns to (DangerRows, OnwardRows). told: whom the page has just told of, whose
+// rows are past the four (JustTold).
 interface Paging { pages: Page[]; page: number; promoted: number; out?: string; came?: Choice | undefined;
-  chain?: number; lensed?: boolean; counted?: number[] }
+  chain?: number; lensed?: boolean; counted?: number[]; told?: readonly Told[] }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -192,7 +194,7 @@ export class PlaceQuestion {
     const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    const named = n ? pages[next]?.label : QuestionPages.ahead(pages.slice(next, last + 1));
+    const named = this.named(at, { n, next, last });
     const turn: Choice | undefined = next <= last ? { id: this.more, label: named ? `${named}\u00a0›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
@@ -211,6 +213,15 @@ export class PlaceQuestion {
         ...back && !to ? { [back.id]: PlaceMarks.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
       others: this.elsewhere(pages, n) };
+  }
+  // What the turn is called by (DR-500): whom the page has just told of, the first of whom it leads to, and how many
+  // rows more; where nobody told of is behind it, by the kinds of row behind the four (OR-11202), and past the four by
+  // the kind the next page begins.
+  private static named({ pages, told = [] }: Paging, { n, next, last }: { n: number; next: number; last: number }):
+    string | undefined {
+    const ahead = pages.slice(next, last + 1), rows = ahead.flatMap(p => p.rows);
+    return JustTold.turn(told.filter(t => rows.includes(t.row)), rows.length)
+      ?? (n ? pages[next]?.label : QuestionPages.ahead(ahead));
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {

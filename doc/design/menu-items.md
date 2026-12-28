@@ -79,10 +79,11 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   adventure only heard of is none of these ways: it comes after the place's own, a lens away (OR-10726, OR-11022).
 - **A list on the Spectrum** (rule 10; OR-9020): its entries turned within the list four at a time, the rows beside it
   (the turn to the trade's other side, Back) under every page of it, never paged away among its entries.
-- **What the turn past the four leads to first** (the lead, 27 December; DR-500): on a client that draws no lenses, and
-  wherever no lens is out, the rows past the four are turned to by one control, called by the kinds of row behind it
-  ("Ways, people, things and time ›"). The page it turns to begins with whom the page has just told of who have no row
-  among the four, and goes on by kind, the ways first.
+- **What the turn past the four is called, and what it leads to first** (the lead, 27 December; DR-500): on a client that
+  draws no lenses, and wherever no lens is out, the rows past the four are turned to by one control. It is called by whom
+  the page has just told of who have no row among the four, and by how many rows more ("Oswy Hart, Wat and 9 more ›"),
+  in one line of a phone, a name given up before the count; where nobody told of is behind it, by the kinds of row there
+  ("Ways, things and time ›"). The page it turns to begins with those told of, and goes on by kind, the ways first.
 
 ## Every More… there is today, and where it goes
 

@@ -43,10 +43,10 @@ describe('a wonder in a box here', () => {
     const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1)), last = rows.findLastIndex(r =>
       r.tone === 'thing' && r.does !== 'put_in'), put = rows.findIndex(r => r.does === 'put_in');
     expect(put).toBeGreaterThan(last);
-    const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
-    expect(kinds.length).toBeGreaterThan(1);
+    // By whom the page has just told of, and how many rows more, whatever their kinds (DR-500; where nobody told of is
+    // behind it, by every kind: test/small/told-of-first).
     const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!.label;
-    expect(kinds.filter(k => !turn.toLowerCase().includes(k))).toEqual([]);
+    expect(turn).toBe(`Laucian and ${rows.length - 1} more\u00a0›`);
     // Nor does the way the company came stand on them again: it is the fourth of the four.
     expect(rows.map(r => r.command)).not.toContain(first.back?.command);
   });

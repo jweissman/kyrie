@@ -241,6 +241,18 @@ Feature: Acts offered in a scene
     Status: open (27 Dec)
     When: M22-gamma, Game
 
+  @OR-12664
+  Scenario: The turn past the four is called by whom the page has just told of
+    Spec: test/small/told-of-first.test.ts
+    In: whom a page has just told of
+    Test: names the turn past the four, with how many rows more, in one line of a phone
+    Wanted: "Oswy Hart, Wat and 9 more ›" in the place of "Ways, people, things and time ›": those told of who have no
+      row among the four are named first, then the count; one line at 390, names giving way before the count | the lead,
+      27 December (DR-500)
+    Status: closed (27 Dec, find-1228): JustTold.turn, in the engine's question for every client; by kind as before
+      (OR-11202) where nobody told of is behind the turn, or no name fits its line
+    When: M22-beta, Game
+
   @OR-12668 @P3 @requirement
   Scenario: A wait or a way past the four is not reached by paging through everything before it
     Wanted: the waits stand last of a place's pages, and from Elara's taproom "Wait until first light" is seven presses

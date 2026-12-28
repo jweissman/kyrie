@@ -40,8 +40,9 @@ export class PlaceRest {
   // the person lens's (OR-8198), on pages after the rest and never turned to by next. The waits and rests are neither
   // its own nor the place's (OR-8658; the owner, 15 December: "'waiting' doesn't count as 'yourself'"): the time
   // lens's, on pages of their own under their heading, last of the place's. Nor is the way the company came among them
-  // again, put off the four: it is the fourth row already. chain: how many pages lead before the company's own.
-  static pages(page: RestingPage, seats: Seats): { pages: Page[]; chain: number; counted: number[] } {
+  // again, put off the four: it is the fourth row already. chain: how many pages lead before the company's own; told:
+  // whom the page has just told of, first of them all (JustTold).
+  static pages(page: RestingPage, seats: Seats): { pages: Page[]; chain: number; counted: number[]; told: Told[] } {
     const { frame, menu, room, came } = page, { four, bumped, kept } = seats;
     const late = bumped.filter(c => c.command !== came?.command);
     const rest = [...late, ...kept.filter(c => !this.apart(c) && c.command !== came?.command)];
@@ -58,7 +59,7 @@ export class PlaceRest {
       : this.turned(frame, menu, { four, rest: others, bumped: late, told });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
-    return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted };
+    return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted, told };
   }
   // What never stands on the pages past the four (OR-8098, the lead's call of 10 December: "sanely ordered and
   // hierarchized"): what is spent here (Glance.spent: done with nothing new, the owner's ruling of 1 December: never in
