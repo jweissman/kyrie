@@ -234,8 +234,7 @@ export class ReaderOpening {
     const armed = one ? [{ ...one, name: CreationDefaults.named(one, s.setting), ...weapon ? { weapon } : {} },
       ...s.party.slice(1)] : s.party;
     return { campaign: s.campaign, seed: s.seed, party: armed, ...terrain ? { terrain } : {},
-      ...s.setting?.generated && s.origin ? { origin: s.origin } : {}, ...s.memorial ? { memorial: s.memorial } : {},
-      ...this.stock() };
+      ...s.setting?.generated && s.origin ? { origin: s.origin } : {}, ...this.stock() };
   }
   // The reason for coming the life sets out with, as the engine will take it (OR-7269): the address's, where the
   // country holds it; else the life the engine holds, made through creation; else the page's. The page's own had been
@@ -268,9 +267,11 @@ export class ReaderOpening {
   // cold-play experiment's runner (OR-2311); unasked, the country's own.
   // And the reason for coming it names (?origin=kin), so that a life set out from Play comes as a walk was written
   // for, as a world named does (pick): the engine takes it where the country holds it (EngineCreation.named).
-  private stock(): { opening?: string; origin?: string } {
+  // And who died in the country begun again, whichever way the next life sets out into it (OR-12984).
+  private stock(): Pick<Extract<Request, { kind: 'set-out' }>, 'opening' | 'origin' | 'memorial'> {
     const asked = this.app.props.query.get('stock'), origin = this.app.props.query.get('origin');
-    return { ...asked ? { opening: asked } : {}, ...origin ? { origin } : {} };
+    const { memorial } = this.app.state;
+    return { ...asked ? { opening: asked } : {}, ...origin ? { origin } : {}, ...memorial ? { memorial } : {} };
   }
   // Whether the page tells a new game's opening apart, before the first place (see PrologueStage). The engine says
   // whether there is one (an origin's first moment; an authored campaign has none, and opens on its first place).
