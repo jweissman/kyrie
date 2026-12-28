@@ -4,7 +4,7 @@ import { FightEnd } from './fight-end'; import { FightLease } from './fight-leas
 import { FightOptions, type Standing } from './fight-options';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
-import { CombatProjection } from './combat-projection';
+import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
 import { Effects, type EffectContext } from './effects';
 import { Fighting } from './rules/fighting';
@@ -436,12 +436,12 @@ export class Battle {
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
       // And a barrier it put up is down (see Pools).
       for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
-      this.active?.clock.called(actor.id); Guarding.standDown(actor, this.context());
+      this.active?.clock.called(actor.id); const context = this.context();
+      KindDefenses.fastHeal(actor, context); Guarding.standDown(actor, context);
       this.finishIfEliminated();
       if (this.outcome) { return; }
       if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
-        this.actions = Battle.actionsOf(actor);
-        this.impulsive(actor);
+        this.actions = Battle.actionsOf(actor); this.impulsive(actor);
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.

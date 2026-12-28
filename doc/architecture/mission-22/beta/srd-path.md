@@ -125,6 +125,13 @@ a temporary room.
   The dretch can also cast Scare once each day. The tests in test/daily-uses.test.ts check resistance,
   independent use, save and reload, and recovery at night. The saved encounter sample is unchanged.
 
+* Eight hydras bring the distinct creature counts to 153 mapped, 118 passing resolution and 32
+  with identity proofs. Each heals before acting and bites once per head. The seven-headed form
+  uses the printed 77 hit points for listed encounters and rolls 7d10+38 for rolled encounters.
+  The five-headed form can guard the flooded halls (test/srd-defenses.test.ts, pool-13).
+  The other seven are catalog forms. Head loss and regrowth remain open. The saved opening
+  and den samples do not measure this warden.
+
 The next sweep should distinguish hourly powers from daily ones and check conditional fast healing
 on the mephits. The dretch still lacks a good weapon bypass, telepathy and demon summoning.
 Keep direct spell calls, observed encounters and player preference separate in the results.

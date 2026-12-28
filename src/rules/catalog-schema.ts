@@ -221,10 +221,9 @@ export interface Statistics {
   // Orsino's template growth for a creature made above first level: every fixed attribute rises by round(level / 8),
   // and a monster's hit points are base + Constitution modifier + perLevel × level (an animal's stay fixed).
   growth?: { hitPoints?: { base: number; perLevel: number } };
-  // Its Hit Dice as the source gives them, a number or dice ("2d12", "3d8+4"): its hit points are their listed
-  // average (or a throw of them, rolled), and they are not grown with the level it is met at (the SRD adaptation
-  // briefing, §1: a fixed stat block has procedural growth disabled).
-  hitDice?: string;
+  // Fixed Hit Dice disable growth. A printed total may differ from the rounded-down mean.
+  // Rolled encounters always throw the dice.
+  hitDice?: string; listedHp?: number;
   // What a blow of one of its natural weapons carries when it lands (the SRD adaptation briefing, §4: attack riders):
   // effects on what it struck, by the weapon's id, each resolved after that blow's harm and only if it hit (a ghoul's
   // bite and claws paralyse, against a save). A miss carries nothing.
@@ -251,7 +250,7 @@ export interface Overlay {
   // a material or a kind variation may carry Hit Dice and defenses): its Hit Dice, which make the kind made with it a
   // fixed stat block; the defenses it adds; its natural routine (the first its full blow) and its hide; and what of
   // its base's powers and nature it goes without (the generic undead package an SRD ghoul has not got).
-  hitDice?: string; defenses?: Defense[]; attacks?: string[]; armor?: string;
+  hitDice?: string; listedHp?: number; defenses?: Defense[]; attacks?: string[]; armor?: string;
   // What it goes without may be its base's fractions of some harm too (Orsino's mummy's half of every blow, where the
   // SRD's turns five: forgoes.resistances names the harm), and it may act fewer times a turn than its base (actions).
   forgoes?: { abilities?: string[]; traits?: string[]; resistances?: string[] }; riders?: Record<string, Effect[]>;

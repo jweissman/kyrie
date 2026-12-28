@@ -356,6 +356,7 @@ describe('SRD durations and resolution grades', () => {
     // the midden rat's (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40,
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
+      ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
       ...provedEnhancementsAndRestoration, ...venomousBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',

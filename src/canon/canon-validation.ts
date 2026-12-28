@@ -382,7 +382,7 @@ export class CanonValidation {
   // attack tags or a damage type. A defense nothing would read is refused, never kept inert.
   private defenses(where: string, defenses: Species['defenses']) {
     const fields: Record<string, string> = { immunity: 'to', resistance: 'to amount mode', reduction: 'amount unless to all',
-      regeneration: 'amount stoppedBy', spellResistance: 'amount' };
+      regeneration: 'amount stoppedBy', fastHealing: 'amount', spellResistance: 'amount' };
     const harms = ['all', ...Canon.rules.damageTypes], tags = [...Canon.rules.combat.defenses.attackTags, ...harms];
     for (const d of defenses ?? []) {
       const said = `${where}: defense ${JSON.stringify(d)}`;
@@ -393,7 +393,7 @@ export class CanonValidation {
       for (const h of named.filter(h => !harms.includes(h))) { this.problems.push(`${said}: unknown damage type ${h}`); }
       if ((d.kind === 'immunity' || d.kind === 'resistance') && !d.to?.length) { this.problems.push(`${said}: names no harm`); }
       if ('amount' in d && !Amounts.valid(d.amount)) { this.problems.push(`${said}: amount is not a number or dice`); }
-      if (d.kind === 'spellResistance' && !Number.isSafeInteger(d.amount)) { this.problems.push(`${said}: not whole`); }
+      if (!StatBlockCheck.validDefenseAmount(d)) { this.problems.push(`${said}: invalid defense amount`); }
       if (d.kind === 'resistance' && !['flat', 'fraction'].includes(d.mode)) { this.problems.push(`${said}: unknown mode`); }
       if (d.kind === 'resistance' && d.mode === 'fraction' && typeof d.amount !== 'number') {
         this.problems.push(`${said}: a fraction is a number`);

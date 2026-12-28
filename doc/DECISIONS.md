@@ -3337,6 +3337,11 @@ Source: asks/2026-12-28-horizontal-sweep.md. Adds to: DR-504. Capability: I-play
 Prove shared casting rules with creatures that can use their powers in play.
 Source: asks/2026-12-28-innate-spells.md. Adds to: DR-505. Capability: II-world/creatures.feature.
 
+### DR-507 · Sweep the catalog for shared rules · 2026-12-28 · active
+
+Look for small rules changes that bring several remaining creatures into play together.
+Source: asks/2026-12-28-fast-healing.md. Adds to: DR-506. Capability: II-world/creatures.feature.
+
 ### DR-521 · A push is checked in about a minute, the whole suite is the night's, and nothing waits on it to land · 2026-12-28 · active
 
 "It doesn't really help that we have a fast push lane if we still gate all batches on a full CI push and some of the

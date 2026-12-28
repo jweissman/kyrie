@@ -35,7 +35,7 @@ export interface Variation {
   weapon?: string; material?: string;
   // A stat block of its own (see the canon's Overlay): Hit Dice, defenses, a routine and hide, what it goes without,
   // and whether it is met only where an author names it.
-  hitDice?: string; defenses?: Defense[]; attacks?: string[]; armor?: string;
+  hitDice?: string; listedHp?: number; defenses?: Defense[]; attacks?: string[]; armor?: string;
   forgoes?: { abilities?: string[]; traits?: string[]; resistances?: string[] }; unplaced?: true; actions?: number;
   riders?: Record<string, Effect[]>; damage?: Record<string, string>; armorBonus?: string;
   saves?: { fortitude: number; reflex: number; will: number }; attackBonus?: number; scores?: Record<string, number>;
