@@ -57,6 +57,18 @@ describe('a level earned and not yet taken', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
     expect(t.glance.need ?? []).toEqual([]);
   }, 30000);
+  // From the woods to the shrine for the night, and at the shrine back to the woods, twice over: the stair the aim goes
+  // to is the town's own, and the one way to it goes out of the town (gold-rounds, s0's thief; OR-13096).
+  it('leads to a bed in the town before a place of the town that is come to only from outside it', async () => {
+    const t = await Grown.at('vault', town.replace('  Company party', `
+  Place vault "the vault" is room within town underground.
+  Passage lych "the lych way" is stair between mouth and vault.
+  Objective vault when not been(party, vault) toward vault "Go down to {vault}.".
+  Company party`));
+    await t.play('To the barrow\'s mouth', 'To the yard', 'To the inn');
+    Grown.earned(t);
+    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
+  }, 30000);
   it('names a friend whose level it is, and leads to no bed the company cannot pay for', async () => {
     const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
     expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
