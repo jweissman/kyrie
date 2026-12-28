@@ -103,7 +103,8 @@
 /* In one hand the occupied slots lead. Empty slots keep their names in a single wrapping line below them. */
 @container pack (max-width: 679px) {
   :root [data-sheet="pack"] .character ul.body-plan { display: flex; flex-wrap: wrap; gap: 5px; }
-  :root [data-sheet="pack"] .body-plan > li:not(.empty) { flex: 1 0 28%; min-width: min-content; max-width: 50%; }
+  :root [data-sheet="pack"] .character .body-plan > li:not(.empty) { flex: 1 0 28%; min-width: min-content; max-width: 50%; }
+  :root [data-sheet="pack"] .character .body-plan > li:not(.empty) .worn-thing { width: auto; min-width: min-content; }
   :root [data-sheet="pack"] .character ul.body-plan :is(.worn-name, .flame) { overflow-wrap: break-word; }
   :root [data-sheet="pack"] .body-plan .cell.empty { order: 1; border: 0; }
   :root [data-sheet="pack"] .body-plan .empty .worn-thing { min-height: 0; padding: 2px 5px; }

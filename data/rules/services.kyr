@@ -17,7 +17,7 @@ Module world_services "Lodging, goods and camping" {
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(host, gold) by fee(service).
       Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
-    Result "You eat what is put in front of you, and sleep long, under a roof.".
+    Result "You eat a hot supper and sleep long under a roof.".
   }
   Action take_lodging_guest(actor: group, host: group, service: service, site: place) "Take {service} from {host}, on the house" {
     Description "The company wakes rested, mended and fed, the fallen too.".
@@ -26,7 +26,7 @@ Module world_services "Lodging, goods and camping" {
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Retract onTheHouse(host, actor). Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
-    Result "You eat what is put in front of you, and sleep long, under a roof, and nobody will take your coin.".
+    Result "You eat a hot supper and sleep long under a roof, and nobody will take your coin.".
   }
   // A bed given by whoever lets none: a keeper is thanked with one (roles.kyr's show_wrong) in a house whose only beds are
   // the shrine's, and it was to be had nowhere (OR-12602).
