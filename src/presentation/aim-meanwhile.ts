@@ -298,8 +298,6 @@ export class AimMeanwhile {
       && !Guarded.over(aim.campaign, aim.to(c) ?? '')
       && !c.marks.some(m => !!m.ask || AimAnswer.grave.includes(m.kind)));
   }
-  // Whether a row led goes on from here to something not yet seen, and could be come back by: feet first down the ore
-  // pass, into what lay in wait at its foot, s4's mage and one hired hand were led first of the four, and died of it.
   // Whether anything is led in the aim's place, or to be done here (instead), over what stands (told): never the step
   // it is in place of, nor another act upon the same way (calling out what is in there).
   static elsewhere(instead: Said, told: Said, step: Candidate): boolean {
@@ -307,6 +305,8 @@ export class AimMeanwhile {
       || instead.acts.some(a => a.choice !== step.choice && (!step.exit || a.exit !== step.exit)
         && (a.why === 'spoils' || this.goes(a)));
   }
+  // Whether a row led goes on from here to something not yet seen, and could be come back by: feet first down the ore
+  // pass, into what lay in wait at its foot, s4's mage and one hired hand were led first of the four, and died of it.
   private static goes(a: Promoted): boolean {
     return this.on.has(a.why) && !a.marks.some(m => m.kind === 'one-way');
   }
