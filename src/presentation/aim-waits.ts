@@ -4,6 +4,7 @@ import { Acts, type ProcessStep, Processes } from '../process';
 import { FictionalTime } from '../time';
 import { AimLeads } from './aim-leads';
 import { AimPlaced } from './aim-placed';
+import { AimSaid } from './aim-said';
 import { CompanyRecall } from './company-recall';
 import { Undertakings } from './undertakings';
 import { KnownWays } from './known-ways';
@@ -212,10 +213,16 @@ export class AimWaits {
   static readonly meanwhile = 'Your aim waits: there is nothing to do for it yet.';
   static ahead(campaign: CampaignView, def: Objective): string | undefined {
     const comes = this.hour(campaign, def);
-    if (comes === undefined) { return this.only(campaign, def) ? this.meanwhile : undefined; }
+    if (comes === undefined) { return this.only(campaign, def) ? this.stands(def) : undefined; }
     if (Undertakings.later(campaign, comes)) { return `Your aim waits for its day, ${Undertakings.until(campaign, comes)}.`; }
     const [, hour] = FictionalTime.at(comes).split(', ');
     return `Your aim waits until ${hour}, ${FictionalTime.spoken(comes - campaign.elapsed)} from now.`;
+  }
+  // What it waits for, where its author says so in its last words: "Your aim waits: there is nothing to do for it yet"
+  // had stood beside an aim that says it wants four of the tenth level (OR-12954).
+  private static stands(def: Objective): string {
+    const last = AimSaid.sentences(def.text).slice(1).at(-1);
+    return last && !AimSaid.doing(last) && !last.includes('{') ? `Your aim waits. ${last}` : this.meanwhile;
   }
   private static purse(campaign: CampaignView): number {
     return Knowing.coin(campaign, campaign.playerActor ?? 'party') ?? 0;

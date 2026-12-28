@@ -209,10 +209,12 @@ export class GroundRules {
   }
   // A ground the company holds, in the words its row says it by: who told it, what it read, seen for itself, been.
   private static held(at: GroundsAt, g: Rest): Made | undefined {
+    // One who would come along has said what brings them, which opens the road behind them (travellers.kyrt), and
+    // nothing of how things are here.
     if (g.kind === 'told') {
-      const name = this.name(at, g.on);
-      return this.knowing(at).told(g.on)
-        ? { source: 'testimony', signal: 'inferred', said: `${name} told you how things are`, from: name } : undefined;
+      const name = this.name(at, g.on), said = this.knowing(at).willing(g.on) ? `you have talked with ${name}`
+        : `${name} told you how things are`;
+      return this.knowing(at).told(g.on) ? { source: 'testimony', signal: 'inferred', said, from: name } : undefined;
     }
     if (g.kind === 'been') {
       return this.knowing(at).visited.has(g.on) ? { source: 'memory', signal: 'inferred', fact: g.on,

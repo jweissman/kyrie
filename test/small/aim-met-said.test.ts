@@ -54,6 +54,16 @@ describe('an aim met', () => {
       { ...followed ? { followed } : {}, objectives: [map, lamp] } as never, () => []);
     expect([said('lamp'), said('map'), said()]).toEqual([{ turned: { on: 'Light the lamp.' } }, {}, {}]);
   });
+  // "Your aim is met: now lay the dead carter to rest", at the cart where he lies: the same undertaking, and its next
+  // part (the careful reader's P101, OR-12954).
+  it('is not said to be met where what is followed now is the same undertaking\'s next part', () => {
+    const cart = { id: 'cart', text: 'Lay the carter to rest. Senn has him at his cart.' };
+    const penny = { id: 'penny', text: 'Lay the carter to rest: his penny goes in the king\'s mouth.' };
+    const said = (next: { id: string; text: string }) => AimMet.of({ followed: 'cart', objectives: [cart] } as never,
+      { followed: next.id, objectives: [next] } as never, () => [{ consequences: [{ kind: 'aim', aim: 'cart',
+        ended: 'met', by: 'came', handled: 'covered', witness: 'cart' }] }] as never);
+    expect([said(penny), said({ ...penny, text: 'Ask the priest.' })]).toEqual([{}, { met: { on: 'Ask the priest.' } }]);
+  });
   // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
   // The Lull opens one day in seven.", and no word of the inn).
   it('says what the aim it opened bids, where its first clause only says how things stand', () => {

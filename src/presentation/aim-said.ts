@@ -39,7 +39,7 @@ export class AimSaid {
     return { text, ...same ? { linked } : {},
       ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
   }
-  private static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
+  static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
   // An aim by its first clause, as a title: what the aim is, before what it says of it. A comma or a point within a
   // number ends no clause ("Follow your aim to keep 9", of 9,000 coin: OR-12953).
   static title(aim: string): string {

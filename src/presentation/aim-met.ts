@@ -26,6 +26,10 @@ export class AimMet {
     // None after the story's own end: the Warm Wall's drove goes down in the morning, and there is no morning to play
     // (OR-12045).
     const next = after.running === false ? undefined : now.find(o => o.id === after.followed)?.text;
+    // Led on to the same undertaking's next part, nothing of it is met: "Your aim is met: now lay the dead carter to
+    // rest", of a company come to his cart to lay him to rest (OR-12954).
+    const mine = before.objectives?.find(o => o.id === was)?.text;
+    if (next && mine && AimSaid.title(mine) === AimSaid.title(next)) { return {}; }
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
     return ended === 'met' ? { met: on ? { on } : {} }
