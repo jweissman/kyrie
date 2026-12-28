@@ -5,14 +5,17 @@ import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Leaf } from '../../src/presentation/narrator';
 import type { Screen } from '../../src/presentation/screen-types';
+import { AskedRows } from './asked-rows';
 
 // The ways on of a place as its page has them (OR-10864), read from the page's own rows, for a fragment's spec and for
 // the lives the gold's specs walk.
 export class WaysShown {
   // The place's question as the page draws it, or none (a fight, a talk).
   static page(at: { screen: Screen; leaf: Leaf }, page = 0): PlaceAsked | undefined {
-    return MenuTree.question(MenuTree.framed({ screen: at.screen, leaf: at.leaf } as unknown as Frame),
-      { kind: 'place', page })?.place;
+    return MenuTree.question(this.framed(at), { kind: 'place', page })?.place;
+  }
+  private static framed({ screen, leaf }: { screen: Screen; leaf: Leaf }): Frame {
+    return MenuTree.framed({ screen, leaf } as unknown as Frame);
   }
   // The most ways on that four rows a page have places for in two presses: two beside More ways… and the way back, and
   // three beside Back on the page it turns to.
@@ -37,7 +40,11 @@ export class WaysShown {
   private static names(note: string, place: string, row: string): boolean {
     return note.includes(place.replace(/^the /, '')) || note.split(', ').includes(row.replace(/^To /, '').split(' — ')[0]!);
   }
+  // Asked in place of the four (WaysRow, OR-13284), or turned to.
   private static turned(at: { screen: Screen; leaf: Leaf }, by: Choice, further: boolean): Choice[] {
+    if (AskedRows.is(by)) {
+      return AskedRows.behind(this.framed(at), by).filter(b => further || b.presses === 1).map(b => b.row);
+    }
     const { rows } = this.page(at, Number(by.command!.replace('focus:page:', '')))!;
     const next = further ? rows.find(r => r.id === PlaceQuestion.more) : undefined;
     return [...rows, ...next ? this.turned(at, next, further) : []];

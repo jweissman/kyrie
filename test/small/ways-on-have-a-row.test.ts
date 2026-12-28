@@ -68,6 +68,16 @@ describe('the ways on from a room of a site', () => {
     expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
     expect(more.note!.split(', ')).toHaveLength(n - (page.rows.length - 2));
   });
+  // In a room of more rows than two pages hold, two of its ways taken already, More ways… asks which way in place of
+  // the four (WaysRow, OR-13284), and turns to no page.
+  it('are named by a row that asks which way, among those already taken', async () => {
+    const t = await Page.in(4, mine(4).replace(/^ *Thing rope.*$/m, ''));
+    for (const way of [0, 1]) { for (const to of [`way${way}`, 'hall']) { await t.perform(`go(t__to${way},t__${to})`); } }
+    const more = Page.of(t).rows.find(r => r.id === OnwardRows.id)!;
+    expect([t.glance.onward, more.command]).toEqual([['exit:t__way2', 'exit:t__way3'], `focus:ask:${OnwardRows.id}`]);
+    expect(more.note).toContain('ore bin');
+    expect(WaysShown.lost(t)).toEqual([]);
+  });
   // Down into a level, a way's row says the level, and so does More ways…: the ice cellar was "Into the glacier
   // cellars" from Thrume's long hall (a life the gold's specs walk, 26 December).
   it('are named as their rows name them, a way into a level by the level', async () => {

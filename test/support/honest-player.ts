@@ -116,13 +116,14 @@ export class HonestPlayer {
       const shown = TalkFocus.of(replies, { ...lead.for ? { led: lead.for } : {}, asked: [], marked, weighty, paying })
         .salient;
       const pick = gold[0] ?? this.taken(shown);
-      if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A keeper led for no more than being there, with nothing but goods to talk of, is left by the way out: one who
       // follows the page buys what they want, not the first of the shelf for ever (OR-10378: eight torches, six candles
-      // and six flasks of oil had each counted as something having happened, and hid the page's going round).
-      const out = lead.why === 'keeper' && !want && /^Buy /.test(pick.label)
+      // and six flasks of oil had each counted as something having happened, and hid the page's going round). As one is
+      // who has nothing more to say (the trader at the village gate, led for the rations she sells: DR-510).
+      const out = lead.why === 'keeper' && !want && (!pick || /^Buy /.test(pick.label))
         ? PlayerView.choices(this.s.campaign).find(r => r.choice.id.startsWith('go(')) : undefined;
       if (out) { this.log.push(`  leaves: ${out.choice.name}`); await this.perform(out.choice.id); return true; }
+      if (!pick?.command) { this.log.push('  nothing to say'); return false; }
       // A blow struck at a creature that stands in the way is no talk, though it is among what is done with them.
       this.log.push(`  ${pick.does === 'attack' ? 'strikes' : 'says'}: ${pick.label}`);
       await this.perform(pick.command);
