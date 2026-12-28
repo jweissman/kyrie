@@ -38,8 +38,13 @@ export class Attending {
       // a likeness clicked, a conversation opened, and only "Take your leave" in it). What is done about them stays,
       // and a blow is done, not said: goblins talked round and talked to had held "Attack the goblins" alone, in a
       // talk drawn as that blow (OR-698, cold plays 1 and 4). But one with words of their own for what has changed
-      // since is talked to for those (Anew).
-      if (rest.every(c => c.does === 'attack' && !c.children) && !(s.anew && talk)) { return { ...s, choices: [...deeds, ...rest] }; }
+      // since is talked to for those (Anew). Nor is one of whom everything has been asked already: "Talk to Wat"
+      // stood among the four still, and opened on "Wat turns to you." over the leave alone (the owner, 28 December: "No
+      // diving into conversations that have only 'take your leave'"; DR-502). Asking again is theirs while their talk
+      // is open; an order to one of the company stands on their sheet (TalkFocus.orders).
+      if (!rest.some(c => this.fresh(c)) && !(s.anew && talk)) {
+        return { ...s, choices: [...deeds, ...rest.filter(c => !this.asked(c))] };
+      }
       const waits = this.all(rest).some(c => c.awaited) ? { note: this.waits } : {};
       return { ...s, choices: [{ id: `${s.id}#talk`, label: `Talk to ${this.called(s)}`, tone: 'person', opens: 'talk', ...waits,
         ...talk?.command ? { command: talk.command, does: 'talk_to' } : {}, children: rest.length ? rest : [] }, ...deeds] };
@@ -85,6 +90,16 @@ export class Attending {
         ...leave?.command ? { command: leave.command, does: 'take_leave' } : {} } };
   }
   private static deed(c: Choice): boolean { return !!c.deed && !c.children; }
+  // Whether it is something to say to them that has not been said: no blow, no order, no question asked once more; a
+  // group of them, if any it holds is. What is shut says why, and is theirs to be told.
+  private static fresh(c: Choice): boolean {
+    if (c.children?.length) { return c.children.some(k => this.fresh(k)); }
+    return c.does !== 'attack' && c.does !== 'hold_here' && !c.again;
+  }
+  // A question asked once more, or a group of nothing else.
+  private static asked(c: Choice): boolean {
+    return c.children?.length ? c.children.every(k => this.asked(k)) : !!c.again;
+  }
   // A deed no one speaks: beside talking to them, never in their talk, nor in the mark of their likeness (OR-8659).
   static unspoken(c: Choice): boolean { return this.deed(c) && !c.spoken; }
   // What a page of its own, or a talk, has to offer: of somebody, all but such deeds.
