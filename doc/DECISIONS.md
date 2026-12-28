@@ -586,7 +586,7 @@ Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows
 "No diving into conversations that have only 'take your leave' (a longstanding bug)". A cloud builder's calls, each of which can be taken back:
 
 - **Whoever has been asked everything has no row at the place,** and is told of as having nothing to say for now, as one with nothing but goodbye is (DR-500); a question asked once more was no reason to talk to them, and had kept "Talk to Wat" among the four for nearly everyone in a town. Their row comes back with the first new thing that can be said to them. The trade-off: asking again is reached only from a talk that is open, so what somebody said is read again in the Notes or not at all once their talk is spent.
-- **One who only greets is heard at the place:** a talk begun with someone to whom nothing can be said stays where it was, their word told there.
+- **One who only greets is heard at the place:** a talk begun with someone to whom nothing can be said stays where it was, their word told there. One who has answered the company before is turned to all the same, for what they said to be asked again and for a counter they keep (met on the rebase onto OR-13285, whose page of such a talk has the way on beside its leave).
 - **Within a talk the leave still stands alone once the last thing is asked** (DR-332), with the turn to what can be asked again beside it.
 - **One who is still asked a deed in so many words keeps their talk** with what was asked of them before ("Offer the wagoner a hand", OR-8659): it holds more than its leave.
 

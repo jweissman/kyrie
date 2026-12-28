@@ -105,8 +105,11 @@ export class Focusing {
   private static readonly unsaid = new Set(['talk_to', 'take_leave', 'attack', 'hold_here']);
   // Whether anything can be said to someone now that has not been: an act of theirs that is none of those, and no
   // question asked once more (recalls). With none, their talk would hold its leave alone (DR-526).
+  // One who has answered the company before is turned to all the same: whoever comes back to them has a reason to
+  // (TalkOver.waits), what they said to be asked again, and a counter they keep (test/small/trade-drawn).
   static sayable(campaign: CampaignView, person: string): boolean {
-    return campaign.offered().some(op => this.theirs(op, person) && !this.unsaid.has(op.schema ?? '') && !op.recalls);
+    return campaign.offered().some(op => this.theirs(op, person) && !this.unsaid.has(op.schema ?? '') && !op.recalls)
+      || campaign.history.some(e => e.speaker === person && !this.unsaid.has(e.action.split('(')[0]!));
   }
   // Where the company stands, as the world has it.
   static where(campaign: CampaignView): string | undefined {
