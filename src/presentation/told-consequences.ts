@@ -213,8 +213,8 @@ export class ToldConsequences {
   // been told "You eat a ration (1 left)." (careful-reader-v3-11, P33).
   private static gone(campaign: CampaignView, event: CampaignEvent, c: Held): string {
     const food = ToldSearch.food(c.of), name = food ? 'ration' : Words.bare(c.name);
-    const [verb, up] = food && this.ate(campaign, event) ? ['eat', ''] : ['give', ' up'];
-    const by = Acting.did(campaign, event), does = by ? `${by} ${SecondPerson.third(verb)}` : `you ${verb}`;
+    const ate = food && this.ate(campaign, event), [verb, up] = ate ? ['eat', ''] : ['give', ' up'];
+    const by = ate ? Acting.now(campaign) : Acting.did(campaign, event), does = by ? `${by} ${SecondPerson.third(verb)}` : `you ${verb}`;
     return this.sentence([`${does}${up} ${c.quantity === 1 ? Words.article(name) : Words.many(c.quantity, name)} (${
       c.left ? `${c.left} left` : 'none left'})`]);
   }
