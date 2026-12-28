@@ -348,6 +348,13 @@ unchanged: would a player willingly make a fifth expedition?
   is not where you are sent next.
 - **A blow asks which foe only where it matters.** Foes with nothing to tell them apart are one row; and a press meant
   for a fight that has just ended does nothing (OR-12810, OR-12812).
+- **Whom a page tells of can be found.** The people a page has just told you of are the first rows past its four, and
+  nobody is said to be here whom no row reaches: whoever has nothing for you is told of as having nothing to say
+  (OR-12662, OR-12663, OR-12665 to OR-12667, DR-500).
+- **Fewer rows that stand on every page.** Putting out your light for good is in the pack, a favour's answers are under
+  the talk with whoever asked it, and the spells to prepare are on the caster's own page (OR-12932 to OR-12935, DR-501).
+- **A portrait ends where the words begin,** and whoever is down in a fight can be read as down on a phone (OR-12670,
+  OR-12671).
 
 ## Next to land
 
