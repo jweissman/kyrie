@@ -81,7 +81,7 @@ saves these records, ticks rules at empty places and rechecks action requirement
 execution. A stale Gate command therefore faces the same test as a new offer. Plane Shift,
 both Gates, both Greater Teleports and Word of Recall check the departure and arrival places.
 
-[The field tests](../../../../test/field-magic.test.ts) cover both books, walking away,
+[The field tests](../../../../test/high-field-magic.test.ts) cover both books, walking away,
 an unrelated destination, expiry and independent wards. A [targeted dispel](https://www.d20srd.org/srd/spells/dispelMagic.htm)
 by the original caster spends a spell and removes only that caster’s ward. A second cast of
 the same lesson by the same member here waits until the first ends. Independent copies by
@@ -233,7 +233,7 @@ labels and durations look right.
 The [combat test](../../../../test/high-magic.test.ts) exercises a 3.5 calling from both
 spellbooks. It checks command eligibility, the displayed cost, the slot and XP actually spent,
 and the allies who join the battle. A level 17 caster can call two archons. Level 18 permits
-a third. The [field test](../../../../test/field-magic.test.ts) follows the travel option.
+a third. The [field test](../../../../test/high-field-magic.test.ts) follows the travel option.
 Those are two distinct playable uses. [The 3.5 spell](https://www.d20srd.org/srd/spells/gate.htm)
 also raises questions about a specific creature's identity, its willingness to serve, bargains
 and the duration of a passage. The ordinary temporary ally and company travel rules cannot

@@ -27,7 +27,7 @@ spell through a wish adds a choice in battle and leaves the book count unchanged
   Remove Curse and Undeath to Death. The [casting tests](../../../../test/spell-studies.test.ts)
   check the new slot and Wisdom DC, targets and removal. These retain the existing
   adaptations, including the single disease and the rank used for a circle.
-- [Plane Shift](../../../../test/field-magic.test.ts) now has a fifth-level prayer
+- [Plane Shift](../../../../test/high-field-magic.test.ts) now has a fifth-level prayer
   alongside the seventh-level wizard spell. Both check Dimensional Lock at each end.
   The current journey carries the whole company to a plane’s threshold.
 - [Miracle](https://www.d20srd.org/srd/spells/miracle.htm) uses the local Magic domain.
@@ -83,7 +83,7 @@ reports 21 with at least one difference, and 39 more have no playable version.
 | Clr | 7–9 | 46 | 28 | 13 | 10 |
 
 - [Gate](https://www.d20srd.org/srd/spells/gate.htm) has one lesson per book. The
-  [travel test](../../../../test/field-magic.test.ts) covers the company crossing.
+  [travel test](../../../../test/high-field-magic.test.ts) covers the company crossing.
   The [combat test](../../../../test/high-magic.test.ts) covers choosing a kind and
   paying 1,000 XP for immediate service. One servant can have twice the caster's
   level in Hit Dice. A group shares one caster level. At level 17 two archons can

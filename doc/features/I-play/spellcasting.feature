@@ -13,7 +13,7 @@ Feature: Spellcasting
     Test: checks Shades against each witness once at the original caster level before disbelief
 
   Scenario: A privacy ward lasts a full day after casting
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: arcane passages and privacy
     Test: shuts the view when a friend enters a warded place
 
@@ -43,7 +43,7 @@ Feature: Spellcasting
     Test: passes all seven colours in order with separate saves and a single resistance check
 
   Scenario: A spell can store a voyage
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: arcane passages and privacy
     Test: pays on inscription and returns through a single-use token without draining the circle
 
@@ -63,7 +63,7 @@ Feature: Spellcasting
     Test: leaves the injury from an instant intact when magic is stripped
 
   Scenario: Wish, Limited Wish and Miracle restore a keeper's welcome
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: petitions in the world
     Test: opens a refused bed, paying for the petition without casting its battle effect
 
@@ -73,7 +73,7 @@ Feature: Spellcasting
     Test: requires a check to win the same welcome as a petition
 
   Scenario: A lesser petition opens a conversation
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: petitions in the world
     Test: opens a night conversation with Whim or Bless without granting a combat bonus
 
@@ -83,17 +83,17 @@ Feature: Spellcasting
     Test: answers an ordinary Miracle with a cure or a borrowed spell for one ninth-level slot
 
   Scenario: A fifth-level prayer carries the company across planes
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: travel by a prepared spell
     Test: takes the company to the Fire threshold on a fifth-level prayer
 
   Scenario: A ward closes both ends of a magical journey until its time runs out
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: travel by a prepared spell
     Test: keeps Dimensional Lock at the place through a save and expires it while the caster is away
 
   Scenario: Dispelling one ward leaves a second caster’s spell in place
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: travel by a prepared spell
     Test: dispels only the caster’s own lock and keeps the other caster’s ward in force
 
@@ -538,27 +538,27 @@ Feature: Spellcasting
     Test: blocks one spell per four levels and replaces the earlier ward
 
   Scenario: A miracle opens a blocked passage
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: petitions in the world
     Test: clears a real obstruction with the authored state change and keeps it open on reload
 
   Scenario: A conjured feast feeds the company
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: petitions in the world
     Test: resets an overdue meal for a day with the feast or a petition, without adding rations
 
   Scenario: A scrying window follows a willing friend
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: watching from afar
     Test: follows a consenting friend until the scrying clock expires without granting a visit
 
   Scenario: A location learned by magic opens a journey
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: travel by a prepared spell
     Test: learns an unvisited location only after casting and can use it for a later journey
 
   Scenario: A gate crosses planes
-    Spec: test/field-magic.test.ts
+    Spec: test/high-field-magic.test.ts
     In: travel by a prepared spell
     Test: opens a Gate only to a visited open place across planes and carries the whole company
 
