@@ -67,7 +67,7 @@ describe('Character › The commoner lives in the engine', () => {
       await act('^To Streamhold green'); await act('^To the church');
       // Weary, as at night, the shrine's keeper is led for the bed, the row doing it and saying so
       // ("Talk to Samwise — take a pallet…": TB-01, CL-45; OR-7534).
-      await act('^(Talk to Samwise — )?(Take .*pallet|Rest six hours)');
+      await act('^(Talk to Samwise — )?Take .*pallet');
       expect(holds('weary', 'party')).toBe(false);
       await act('^To Streamhold green');
     }
