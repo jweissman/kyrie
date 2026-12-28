@@ -18,13 +18,13 @@ export class ProcessSupplies {
     return w.relates('ownedItem') && w.related('ownedItem').some(r => kinds.has(w.one('itemKind', r.args[0]!) ?? '')
       && w.test(ModuleWriter.call('memberOf', r.args[1]!, playerActor ?? 'party')));
   }
-  // The kinds of thing whoever it waits on keeping something wants, and those the company itself is to have in hand: a
-  // rope for the shaft in the Dowager's back, Moult's to sell at a coin, had led nowhere in his own rope-walk
-  // (OR-13210).
+  // The kinds of thing whoever it waits on keeping something wants, and those the company itself is to have in hand and
+  // has not yet: a rope for the shaft in the Dowager's back, Moult's to sell at a coin, had led nowhere in his own
+  // rope-walk (OR-13210), and rye, water and peat for the Mother were led to as far as the rye.
   private static kinds({ world: w, playerActor }: ProcessSource, calls: readonly Wanted[]): ReadonlySet<string> {
     const keepers = new Set(calls.filter(c => c.name === 'keeps' && !c.args[0]!.startsWith('?')).map(c => c.args[0]!));
     const held = calls.filter(c => c.name === 'holding' && c.way === 'up' && c.args[0] === (playerActor ?? 'party')
-      && !c.args[1]!.startsWith('?')).map(c => c.args[1]!);
+      && !c.args[1]!.startsWith('?') && !w.test(ModuleWriter.call('holding', ...c.args))).map(c => c.args[1]!);
     return new Set([...held, ...keepers.size && w.relates('wants')
       ? w.related('wants').filter(r => keepers.has(r.args[0]!)).map(r => r.args[1]!) : []]);
   }
