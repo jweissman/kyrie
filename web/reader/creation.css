@@ -183,9 +183,14 @@
   width: var(--menu-rows); max-width: none; max-height: none; align-items: stretch; gap: 14px; }
 /* Its foot above the making's edge (Back, Set out now, the life's emblems: 40 px at the zone's foot), what is more
    scrolling within it, never under the edge (OR-8297's census: the sign's entry and a caster's last row of spells had
-   run under Set out now at 1280). */
-@media (min-width: 900px) and (orientation: landscape) {
+   run under Set out now at 1280). At every width over a phone's own: with a phone held sideways, 844 by 390, the rows had
+   lain over Set out now, and taken the press meant for it (OR-12926). */
+@media (min-width: 761px) {
   .composed .composed-col { bottom: calc(var(--safe-b) + 48px); overflow-y: auto; scrollbar-width: none; }
+}
+/* And under the question's foot, which stands over the same column there. */
+@media (min-width: 761px) and (max-width: 899px) and (max-height: 500px) {
+  .composed .composed-col { top: calc(var(--page-top) + 46px); }
 }
 /* Four lines whole at 1.5 (5.4em had cut the fourth in half: OR-45). */
 .composed .consider { order: -1; height: 6em; min-height: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4;
