@@ -617,7 +617,7 @@ export class MonoDriver {
       // its page).
       const has = async (s: string) => (await this.page.locator(s).count()) > 0;
       const talking = (await this.inspect()).mode === 'talk';
-      if (await Rail.read(this.page, talking)) { this.presses += 2; await this.settle(); }
+      if (await Rail.read(this.page, talking, key === 'i')) { this.presses += 2; await this.settle(); }
       else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }
       // Your character opens their display page (HeroPage, DR-377): the sheet, the pack and the tabs are a row on.
       await this.reconfigure();

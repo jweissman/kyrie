@@ -25,8 +25,9 @@ likely beat it', and it killed me. I missed one crocodile ten times out of ten a
    foe has and what it does (OR-13040 to OR-13043).
 4. **Ten misses in ten.** The odds were true and the dice were the same: a new life in the same world threw them again
    from the first. Each later life has its own (OR-12674).
-5. **The gold stopped without a word, and went round** (P41 to P75): goldstops-1229, with the lines that did not say
-   whether the glyph was unsaid, what stopped the walk at the doorway, and why Wilkin Pike could not get up.
+5. **The gold stopped without a word, and went round** (P41 to P75). Every page without gold now says why, the water is
+   waited for, and the quiet rooms of a site come before a lair (OR-13050 to OR-13053). The lines say whether the glyph
+   was unsaid, and what stopped the walk at the doorway (OR-13054, OR-13059).
 6. **Two like misses read as one** by the session that told the player the page (OR-13044), and the note squeezed under
    a companion who is down (OR-13045).
 

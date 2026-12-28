@@ -3036,8 +3036,9 @@ them, so what the page owes such a player is kept as rules:
   pressed (OR-12675, OR-12676).
 - **What the aim waits on, once it lies here, comes first,** before help is asked for and before the bed, and never
   behind the page's turn (OR-12677).
-- **The gold does not stop without a word.** Where nothing leads on, the page says what keeps the way, and never leads
-  round between places where nothing has changed.
+- **The gold does not stop without a word.** Where nothing leads on, every page says in short what keeps the way (not
+  once, as OR-12834 had it), and never leads round between places where nothing has changed. The quiet rooms of a site
+  come before a fight the company should win, and a wait is gold where it is all there is to do (OR-13050 to OR-13053).
 - **A forecast is of the fight that Engage begins,** for the company as it stands, hurt as it is, and what the foe has
   and does is said before Engage and not after (OR-13040 to OR-13043).
 - **Each life has its own dice** (OR-12674). The first a page begins in a world has the world's own, so a seed still
