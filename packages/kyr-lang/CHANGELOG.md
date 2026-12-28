@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.26.2: an aim may say which aim it is the next step of (`Objective child_carry after child_hear when …`; `Objective.after`), and a script's too (`; after <aim>; when …`): one of its own module, never by a circle; and `KyrObjectives.denied` is the one thing an aim's condition denies, its end where its author names none.
 - 0.26.1: a part a script asks to be filled may say what nobody who fills it may be (`Socket.never`: `never literate`, `never vowed`).
 - 0.26.0: `WorldSlots.entriesOf` gives all a world holds of a name by their keys, the same map until one is written, with `nameOf` and `entryAt` to say an entry's name and to keep one; `WorldSlots.entryOf`, which found an entry's name and key anew each time it was asked, is gone.
 - 0.25.1: a line the company perceives says whether it was written as a sign (`as sign`; `KyrSeen.sign`), and what a group is known as is said short of who they are, as its name is (`The boy`, of `the boy, a boy of ten with a hare in a snare`).

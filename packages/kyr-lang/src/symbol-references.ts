@@ -165,6 +165,7 @@ export class SymbolReferences {
       for (const name of [...(o.toward ?? []), ...(o.route ? [o.route] : [])]) {
         this.add({ name, sought: 'entity', role: 'mention', within, lexical: false });
       }
+      if (o.after) { this.add({ name: o.after, sought: 'objective', role: 'mention', within, lexical: false }); }
     }
     for (const p of m.pursuits ?? []) {
       const within = { namespace: 'pursuit' as const, name: p.id };
