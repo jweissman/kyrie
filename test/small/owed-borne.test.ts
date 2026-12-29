@@ -28,6 +28,14 @@ const ditch = `
   }
   Goal false.`;
 describe('a payoff inside a talk is borne outside it', () => {
+  it('and never by one with something to sell, for the coin it takes', async () => {
+    const sold = (coin: string) => Tiny.start(ditch.replace('Goal false.', `
+      Topic meal with carter "Have a meal of the wagoner" when quantity(party, gold) >= 2 once {
+        Says "'There,' says the wagoner.". On discuss { ${coin} Increase quantity(actor, rations) by 1. } }
+      Initially Set quantity(party, gold) to 20. Goal false.`), { horizon: ['inhabitants', 'probing'], earned: true });
+    expect((await sold('')).screen.paying).toEqual(['t__meal']);
+    expect((await sold('Decrease quantity(actor, gold) by 2.')).screen.paying ?? []).toEqual([]);
+  });
   it('by the wagoner, once his wheel is out of the ditch', async () => {
     const t = await Tiny.start(ditch, { horizon: ['inhabitants', 'probing'], earned: true });
     const heave = PlayerView.choices(t.campaign).find(c => /heave/.test(c.choice.id))!;
