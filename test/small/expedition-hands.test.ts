@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
+import { QuantityCaution } from '../../scripts/quantity/caution';
 import { QuantityCrypt, type Clearer } from '../../scripts/quantity/crypt';
 import { QuantityHands } from '../../scripts/quantity/hands';
 import { QuantityStaging, type Stager } from '../../scripts/quantity/staging';
@@ -138,5 +139,28 @@ describe('a hand for hire, taken by the careful player', () => {
     r.t.journey.coin(1000);
     await r.t.perform('wait');
     expect(await cleared()).toEqual(['region__s1_crypt_vault', true]);
+  });
+});
+// With two torches and not the shelf, s0's company had none left in the antechamber on its fourth trip, and a lantern
+// and its oil in the pack: it went on in the dark, where the page's gold was to light it, and fell in the pit of bones.
+describe('what the careful player sees by', () => {
+  it('is the lantern in the pack where no torch is left, and with nothing to light it goes home', async () => {
+    const r = await Ready.start(`Module region "The adit" {
+      Place adit "the old adit" is room underground. Initially Assert unlit(adit). Company party "You" of 1 at adit.
+      Person bask "Bask" at adit { Role "a corn-factor". Ancestry human. Peaceable. }
+      Topic pay with bask "Ask Bask for the lantern" when true once {
+        Says "'Here.'". On discuss { Give lantern to actor. Give lamp_oil to actor. }
+      }
+    }`, ['belongings']);
+    const s = r.t.session, light = () => QuantityCaution.light(s, r.player.ids(s));
+    const sees = () => [light()?.split('(')[0], QuantityCaution.blind(s, r.player.ids(s))];
+    expect(sees()).toEqual(['light_item', false]);
+    // What it set out with is lit and burnt out, one after another.
+    for (let n = 0; n < 60 && !QuantityCaution.blind(s, r.player.ids(s)); n++) { await r.t.perform(light() ?? 'wait'); }
+    expect(sees()).toEqual([undefined, true]);
+    await r.t.play('^Ask Bask for the lantern');
+    expect(sees()).toEqual(['light_lamp', false]);
+    await r.t.perform(light()!);
+    expect(sees()).toEqual([undefined, false]);
   });
 });

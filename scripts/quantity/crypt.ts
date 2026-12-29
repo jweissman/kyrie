@@ -38,11 +38,9 @@ export class QuantityCrypt {
   // Whoever is there fought, where the company's reckoning says it would not fall; a light lit in the dark; what lies
   // about taken up; else on toward the vault.
   private static next(s: PlaySession, d: Clearer, tried: Set<string>): string | undefined {
-    const ids = d.ids(s), w = s.campaign.world;
+    const ids = d.ids(s);
     const foe = ids.find(id => id.startsWith('attack(') && !QuantityCaution.mortal(s, QuantityCaution.band(id)));
-    const light = w.test({ kind: 'call', name: 'benighted', args: ['party'] })
-      ? ids.find(id => id.startsWith('light_item(')) : undefined;
-    return foe ?? light ?? d.gather(s, ids, tried) ?? this.on(s, d, ids);
+    return foe ?? QuantityCaution.light(s, ids) ?? d.gather(s, ids, tried) ?? this.on(s, d, ids);
   }
   private static on(s: PlaySession, d: Clearer, ids: readonly string[]): string | undefined {
     if (d.here(s) === this.vault) { return undefined; }

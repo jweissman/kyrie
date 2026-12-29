@@ -172,7 +172,7 @@ export class QuantityStaging {
   }
   // The next of it the page offers at the stair (ids, its rows; dark, whether the company has no light here).
   static staged(ids: readonly string[], dark: boolean, tried: ReadonlySet<string> = new Set()): string | undefined {
-    const verbs = [...dark ? ['light_item('] : [], `search(${this.stair})`, `${this.waiting}_ask`, 'recruit('];
+    const verbs = [...dark ? ['light_item(', 'light_lamp('] : [], `search(${this.stair})`, `${this.waiting}_ask`, 'recruit('];
     for (const verb of verbs) {
       const id = ids.find(x => x.startsWith(verb) && !tried.has(x) && (verb !== 'recruit(' || x.includes(this.waiting)));
       if (id) { return id; }

@@ -91,6 +91,17 @@ export class QuantityCaution {
     return !!to && w.related('at').some(r => r.args[1] === to && w.test({ kind: 'call', name: 'able', args: [r.args[0]!] })
       && !w.test({ kind: 'call', name: 'tolerates', args: [r.args[0]!, 'party'] }) && this.mortal(s, r.args[0]!));
   }
+  // What the page offers to see by where it is dark: a torch or a candle, or a lantern to be filled. On s0's fourth
+  // trip the last torch burnt out in the antechamber, and the page's gold was the lantern in the pack; a company that
+  // knew of torches alone went on down four rooms in the dark, and fell in the pit of bones (29 December).
+  static light(s: PlaySession, ids: readonly string[]): string | undefined {
+    return this.dark(s) ? ids.find(id => /^light_(item|lamp)\(/.test(id)) : undefined;
+  }
+  // Whether it has nothing left to see by: no careful company goes on down so. It goes home.
+  static blind(s: PlaySession, ids: readonly string[]): boolean { return this.dark(s) && !this.light(s, ids); }
+  private static dark(s: PlaySession): boolean {
+    return s.campaign.world.test({ kind: 'call', name: 'benighted', args: ['party'] });
+  }
   // Whether a fight is broken off: anyone of the company down to a third; or down to half, the foes still more than
   // half their strength.
   // And a fight the page says the company's blows barely bite (FightTurn, OR-1858), once it is costing the company
