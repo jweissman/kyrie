@@ -7,6 +7,7 @@ import { Supposed } from '../../src/campaign/supposed';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { FightBudget } from '../../src/presentation/fight-budget';
 import { KeptParts } from '../../src/presentation/kept-parts';
+import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
@@ -24,7 +25,7 @@ const kyr = `
   Person rats "the rats" at den { Role "rats". Species rat. Numbers 3. Level 1. Temperament territorial. Lair den. }
   Company party "You" of 1 at yard.
   Goal false.`;
-const begun = () => Tiny.start(kyr, { horizon: ['inhabitants', 'belongings', 'canon'],
+const begun = (world = kyr) => Tiny.start(world, { horizon: ['inhabitants', 'belongings', 'canon'],
   party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
 const way = (r: Runner, to: string) => { const { offer } = r.said();
   return JSON.stringify({ act: [...offer.primary, ...offer.rest].find(o => o.id.includes(to))!.id }); };
@@ -66,6 +67,21 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
     };
     const plain = await worked(false);
     expect(await worked(true)).toBeLessThan(plain);
+  });
+  // What is kept by where the company has been (the country's chart, the ways it knows, each search of them): it had
+  // been nowhere new as the place was read ahead, and all of it was worked out again behind the step (OR-13486). With
+  // nobody about, for a page that waits on a fight is read only as far as that.
+  it('has the ways known there already, and searched: the step searches none again', async () => {
+    const calm = kyr.replace(/Person [^\n]*/g, '');
+    const worked = async (read: boolean) => {
+      const { session } = await begun(calm), r = new Runner(session), act = way(r, 'barn'), by: string[] = [];
+      if (read) { EngineTakeUp.read(session); }
+      PresenterNode.told = name => { by.push(name); };
+      try { await r.ask(act); } finally { PresenterNode.told = undefined; }
+      return by.filter(name => ['chart part', 'known ways', 'ways searched'].includes(name));
+    };
+    expect((await worked(false)).length).toBeGreaterThan(3);
+    expect(await worked(true)).toEqual([]);
   });
   // The rats' room as if the company stood in it: what it says of them waits on fights not played.
   it('plays no fight and says no danger, and leaves the rest to the step', async () => {

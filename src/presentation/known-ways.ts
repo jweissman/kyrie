@@ -105,7 +105,7 @@ export class KnownWays {
   }
   // Every way the company knows, as the chart reads them (and across the country not yet seen, roaming).
   private static known(campaign: CampaignView, roam: boolean): WayInfo[] {
-    const actor = campaign.playerActor!, at = `${actor}:${campaign.history.length}:${roam}`;
+    const actor = campaign.playerActor!, at = `${actor}:${VisitedPlaces.upTo(campaign)}:${roam}`;
     const been = this.been.bind(this, campaign, actor);
     return this.read.of(campaign.world, at, () => roam ? [...this.chart(campaign).ways(been(), true),
       ...Overland.unseen(campaign)] : this.chart(campaign).ways(been()));

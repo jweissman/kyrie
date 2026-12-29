@@ -45,6 +45,8 @@ export interface CampaignView {
   readonly readWorld: (key: object, read: () => unknown, options?: { keep?: boolean; scope?: object }) => unknown;
   // What has been done: its record, and whether a command is open on it or a fight of one waits on the player.
   readonly history: readonly CampaignEvent[];
+  // The place it is read as having just come to, where its record ends short of that (Supposed); none as it stands.
+  readonly supposed?: string;
   // What a command of the record changed in the world, or one of its people's decisions, as values: the change it was
   // kept with, given with it. Its text (CampaignEvent.changes) is the record's, never read here.
   changed(by: Changing): WorldDelta;
