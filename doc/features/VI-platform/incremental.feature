@@ -1811,6 +1811,54 @@ Feature: Incremental computation
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 
+  @OR-13450 @P3 @requirement
+  Scenario: An act shut where the company stands is not asked of again until what shuts it is there
+    Wanted: The golden walk's fifty-two turns with no journey take 87 ms at the median (the night of 28 December,
+      against 30 aimed at). Listed by what is worked out again there though nothing it reads has changed since the
+      turn before, with what each took at the median and what would keep it: an act of somebody elsewhere, asked again
+      by every reader of what may be done, 1,082 schemas a turn, kept by who or where shuts it; what would further the
+      aim, 5.0 ms, by the frame's rows; the lines seen where the company stands, 2.9 ms, by what they read of the
+      world; who has put a question, 2.7 ms, by the module's rules; who goes about there, 2.1 ms, by the place and
+      what they read; and the rules and lines of the whole world gone through for the two or three a turn told of,
+      some ten times a turn, by an index of the list. Wanted of these, first: each schema asked again only once the
+      one it wants, or the place it is done at, is where the company is | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): KeptGroundings files a shut schema by what shuts it (PresenceGate.bars), and
+      goes through those due alone. Schemas asked in a still turn of the walk: 1,082 and now 86. With OR-13451 and
+      OR-13452 the fifty-two turns take nine tenths of what they took (0.90 line by line, 0.93 of the processor's
+      time; medians 186 and 163 ms), four times beside the branch they stand on at one moment, on a busy machine: 87
+      ms there would be about 80. The 60 ms hoped for of these three is not met. What is left is spread thin, no one
+      thing worked out again taking more than a few ms. The heap after the start and the first page is the same (231
+      MB). The sixty-one pages of the walk are the same
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: asks nothing of the acts of whoever is elsewhere, which are open again once they are come to
+    When: M22-beta, Instruments
+
+  @OR-13451 @P3 @requirement
+  Scenario: What a turn told of is looked up among the world's rules and lines, never searched for
+    Wanted: A world's rules, lines and acts are some thousands, and an act tells of two or three; each reader of what
+      was told went through them all, some ten times a turn. Wanted: each found by its id, by the fact it teaches, by
+      its place or by what an act comes to, of a list read once | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): kyr-lang's LineIndex, read once for a list and again where it has grown, in
+      place of eighteen searches; and PutQuestions.by, read of the rules once. Two indexes of a module's queries by
+      name are gone into the third (QueryIndex)
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: goes through neither the rules nor the lines of a place to find those it told of
+    When: M22-beta, Instruments
+
+  @OR-13452 @P3 @requirement
+  Scenario: What two readers of one page ask is worked out once
+    Wanted: The attention and the glance each worked out what would further the aim; the act's telling and the page,
+      each what is seen where the company stands; every act that takes its time, who goes about there. Wanted: each
+      once, and again only where something it read is written | the still turn's profile, 29 December
+    Status: closed (29 Dec, still-1229): AimLeads.advances is kept by the frame's rows, Nearby.seen and Goers.about by
+      what they read of the world (WorldMemo)
+    Spec: test/small/still-turn.test.ts
+    In: a turn in which nothing is changed but the hour
+    Test: reads what is seen there no more, and works out once what would further the aim
+    When: M22-beta, Instruments
+
   @OR-13446 @P2 @defect
   Scenario: The glance of a page drawn in a fight plays no other fight out
     Wanted: As a fight begins, the glance of its first page works out what the place it is in leads to, none of which that
@@ -1834,20 +1882,20 @@ Feature: Incremental computation
   @OR-13453 @P2 @defect
   Scenario: A page plays few fights out to say whether the rooms about it can be won
     Wanted: Whether a room can be won is reckoned by playing its fight out with the dice (DangerSense), and a page may
-      wait for hundreds of them. Bakoru's thief led for 120 presses, before OR-13446 and with it, once each, side by side on
-      a busy machine; the fight's first page, then the page after it, with the fights each played out:
-      the forecourt, first 6.3 s of 204 and now 5.8 s of 192, after 0.5 s of none and now 0.6 s of 12;
-      the water-stair, first 4.0 s of 138 and now 0.1 s of none, after 0.4 s of none and now 3.7 s of 114;
-      the sluice-niche, first 12.3 s of 330 and now 0.1 s of none, after 0.4 s of none, both;
-      the wheel-room, first 0.4 s of 30 and now 0.1 s of none, after 0.6 s and 0.5 s of 84, both.
-      Of 110 acts with no fight taken turn by turn, 12 had a page of over a second: into the halls at Whitewatch
-      6.9 s of 210; a flame changed at the water-stair 5.1 s of 156; a hand hired at the ford 3.4 s of 198; the wheel
-      wound 3.3 s of 78; the lintel read 3.2 s of 108; a wait 2.7 s of 180. The whole life played 1,770 on the pages
-      after its acts, 192 on fights' first pages. Who asked for those 1,770: what is left of a site (SiteRest) 816, the way in
-      to a site's rooms (SiteOutsides) 288, what an aim waits behind (AimAside) about 280, the ways a wait leads by
-      (WaysLed) 180, a row's own forecast 138. Wanted: a verdict is kept by what it turns on, the company as it would
-      fight and that room's foes, asked only of rooms the page draws or leads by, and played no further than it is
-      plain; the verdicts a page draws stay as they are | bakoru:thief led, 29 December
+      wait for hundreds of them. Bakoru's thief led for 120 presses, before OR-13446 and with it, once each, side by
+      side on a busy machine; the fight's first page, then the page after it, with the fights each played out: the
+      forecourt, first 6.3 s of 204 and now 5.8 s of 192, after 0.5 s of none and now 0.6 s of 12; the water-stair,
+      first 4.0 s of 138 and now 0.1 s of none, after 0.4 s of none and now 3.7 s of 114; the sluice-niche, first 12.3
+      s of 330 and now 0.1 s of none, after 0.4 s of none, both; the wheel-room, first 0.4 s of 30 and now 0.1 s of
+      none, after 0.6 s and 0.5 s of 84, both. Of 110 acts with no fight taken turn by turn, 12 had a page of over a
+      second: into the halls at Whitewatch 6.9 s of 210; a flame changed at the water-stair 5.1 s of 156; a hand hired
+      at the ford 3.4 s of 198; the wheel wound 3.3 s of 78; the lintel read 3.2 s of 108; a wait 2.7 s of 180. The
+      whole life played 1,770 on the pages after its acts, 192 on fights' first pages. Who asked for those 1,770: what
+      is left of a site (SiteRest) 816, the way in to a site's rooms (SiteOutsides) 288, what an aim waits behind
+      (AimAside) about 280, the ways a wait leads by (WaysLed) 180, a row's own forecast 138. Wanted: a verdict is
+      kept by what it turns on, the company as it would fight and that room's foes, asked only of rooms the page draws
+      or leads by, and played no further than it is plain; the verdicts a page draws stay as they are | bakoru:thief
+      led, 29 December
     Status: closed (29 Dec, reckon-1229): what turns on several fights (a site to go into, a way to go by, a room to
       be come to) is asked of them all at once, each played a little way before any is played further, and answered by
       the plainest (OpenQuestion); why an aim waits is worked out only where it is told (AimReason); and a condition
@@ -1859,10 +1907,13 @@ Feature: Incremental computation
       flame changed, 7.3, 3.7 and 2.5 s, now 0.9, 0.6 and 0.7; the hand hired, 2.0, 1.8 and 1.3 s, now 0.3, 0.3 and
       0.4; the wheel wound, 2.9, 2.3 and 1.5 s, now 0.8, 0.5 and 1.0; the forecourt, 5.9, 5.4 and 3.5 s, now 2.8, 1.7
       and 2.3. Acts with a page of over a second: 8, 8 and 7 of 109, now 5, 4 and 4. Two verdicts move, neither on
-      those pages. A site is warned of ("no business of yours") where each of its first three bands is beyond the
-      company by two dozen of its fights, no longer where one is only so by the last of 192; each room is still barred
-      by its own. And a fight is told the same with such a condition as without: one who had read old letters had been
-      told that, now lettered, a fight was no match for them. What still waits is OR-13455
+      those pages. A site is warned of ("the first fights in there are more than you can take") where each of its
+      first three bands is beyond the company by two dozen of its fights, those that leave it open taken by the side
+      of the line they lie on, no longer by the last of 192: of 103 ways in that were warned of, at forty starts, five
+      no longer are, and four more now are (still-1229; taken as not beyond the company wherever two dozen left it
+      open, as reckon-1229 first had it, twenty lost their warning). Each room is still barred by its own. And a fight
+      is told the same with such a condition as without: one who had read old letters had been told that, now
+      lettered, a fight was no match for them. What still waits is OR-13455
     Spec: test/small/least-weighed.test.ts
     In: a question of several fights
     Test: is answered by the plainest of them, wherever it stands
