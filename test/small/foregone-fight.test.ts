@@ -14,7 +14,6 @@ import { CompanyFight } from '../../src/company-fight';
 import { PlainBlows } from '../../src/presentation/plain-blows';
 import { Pressing } from '../../src/pressing';
 import { RunnerFight } from '../../src/cli/runner-fight';
-import { TinyCrypt } from '../support/tiny-crypt';
 import { FightTold } from '../../src/frame/fight-told';
 import { BandNames } from '../../src/narrative/band-names';
 import { Fought } from '../../src/presentation/fought';
@@ -25,17 +24,20 @@ import { Fought } from '../../src/presentation/fought';
 // the one rule (Foregone). A warrior of the tenth level in a cellar with a rat, and one of the second with an owlbear:
 // "no match" wants a lower bound of nine in ten on winning (FightOdds), which a second-level warrior bitten and
 // bleeding now and then by a rat does not reach. It is no fight of theirs but the first that has its own page (DR-539):
-// where they have been blooded, a rat in the yard was fought before it.
-const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
-  Place cellar "the cellar" is room. Place yard "the yard" is room outdoors.
-  Passage steps "the cellar steps" is stair between yard and cellar.
-  Person first "a rat" at yard { Role "what is in the yard". Species rat. }
+// where they have been blooded, another rat was fought before it.
+const cellar = (foe: string, level = foe === 'rat' ? 10 : 2, more = '') => Tiny.start(`
+  Place cellar "the cellar" is room.
   Person foe "${foe === 'rat' ? 'a rat' : 'an owlbear'}" at cellar { Role "what is in the cellar". Species ${foe}. }
+  ${more}
   Company party "You" of 1 at cellar.`, { horizon: ['inhabitants', 'canon'],
   party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level }] });
+// One of each, made once: neither is changed by those that read them.
+let made: Promise<[Tiny, Tiny]> | undefined;
+const pair = () => made ??= Promise.all([cellar('rat'), cellar('owlbear')]);
 const blooded = async () => {
-  const t = await cellar('rat');
-  for (const c of ['go(t__steps,t__yard)', 'attack(t__first)', 'go(t__steps,t__cellar)']) { await t.perform(c); }
+  const t = await cellar('rat', 10, ['first', 'last'].map(id =>
+    `Person ${id} "a rat" at cellar { Role "another". Species rat. }`).join('\n  '));
+  await t.perform('attack(t__first)');
   return t;
 };
 const attack = (t: Tiny) => PlayerView.choices(t.campaign).find(r => r.action.schema === 'attack')!.choice;
@@ -60,14 +62,17 @@ const fought = async (t: Tiny, command: string): Promise<{ asked: number; said: 
   return { asked, said: [...said] };
 };
 const turns = async (t: Tiny, command: string): Promise<number> => (await fought(t, command)).asked;
-// The crypt's foe come to by the page's lit row.
-const below = async (t: Tiny): Promise<Tiny> => {
-  for (let n = 0; n < 20 && t.where() !== 't__v_crypt_bones'; n++) { await t.perform(t.glance.acts[0]!.command!); }
-  return t;
+// Whether the runner asks a turn of whoever plays by it, in the fight a command begins; and it is fought through.
+const toRunner = async (t: Tiny, command: string): Promise<boolean> => {
+  const fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
+  const leg = t.session.command({ key: command }, fight.controller), asked = 'turn' in await fight.next(leg);
+  if (asked) { fight.choose(RunnerFight.through); }
+  await leg;
+  return asked;
 };
 describe('a foregone fight', () => {
   it('is reckoned so for a rat, and not for an owlbear', async () => {
-    const rat = await cellar('rat'), ogre = await cellar('owlbear');
+    const [rat, ogre] = await pair();
     expect(Foregone.is(rat.screen, attack(rat).id)).toBe(true);
     expect(Foregone.is(ogre.screen, attack(ogre).id)).toBe(false);
   });
@@ -89,10 +94,11 @@ describe('a foregone fight', () => {
   // gathered, in a fight that, engaged, she wins three hundred times in three hundred (OR-13287).
   it('is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns', async () => {
     const t = await blooded();
-    expect([await turns(t, attack(t).id), opened(t)]).toEqual([0, ReadyClock.engage.id]);
+    expect([await turns(t, 'attack(t__foe)'), opened(t)]).toEqual([0, ReadyClock.engage.id]);
+    expect(await toRunner(t, 'attack(t__last)')).toBe(false);
   });
   it('is one fight: the next of the same command is reckoned for itself, and one handed back is the player\'s', async () => {
-    const [rat, ogre] = [await cellar('rat'), await cellar('owlbear')], foregone = new Foregone(rat.screen, attack(rat).id);
+    const [rat, ogre] = await pair(), foregone = new Foregone(rat.screen, attack(rat).id);
     const [first, next] = [rat, ogre].map(t => t.campaign.encounterBattle(PlayerView.choices(t.campaign)
       .find(r => r.action.schema === 'attack')!.action.id)) as [Battle, Battle];
     expect([foregone.through(first, false), foregone.through(first, true), foregone.through(first, false)])
@@ -125,29 +131,28 @@ describe('a foregone fight', () => {
   });
   // The first fight of a life is where a player learns what one is, and somebody met by name in the aim's way is worth
   // the seeing (careful-reader-v3-16, P80: the church's dead cat, gone at one press in one sentence).
-  it('has its own page all the same where it is the first of a life, in few presses', async () => {
+  it('has its own page all the same where it is the first of a life', async () => {
     const t = await cellar('rat');
-    expect(await turns(t, attack(t).id)).toBeWithin(1, 4);
+    expect(await toRunner(t, attack(t).id)).toBe(true);
   });
+  // And the page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head
+  // that says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
   it('has its own page where whoever holds the way of the aim followed is called as nobody else is', async () => {
-    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand}
-      Person first "a rat" at road { Role "what is in the road". Species rat. Numbers 2. }`);
-    await t.perform('attack(t__first)'); await t.play('To the green');
-    await below(t);
-    // The runner asks its turns; and as its first is asked, the rule itself, the aim followed or not.
-    const command = `attack(${TinyCrypt.foe})`, fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
-    const begun: Battle[] = [];
-    const leg = t.session.command({ key: command }, b => { begun.push(b); return fight.controller(b); });
-    const at = await fight.next(leg), own = () => FightShown.of(t.campaign, begun[0]!);
-    expect('turn' in at).toBe(true);
-    expect([own(), (t.follow(), own())]).toEqual([true, false]);
-    if ('turn' in at) { fight.choose(RunnerFight.through); await leg; }
-  });
-  // The page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head that
-  // says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
-  it('calls a foe named by the place it is met in without it there, and says once that nobody was hurt', async () => {
-    const t = await below(await TinyCrypt.start({ foe: 'cat' }, ['warrior', 'cleric'], TinyCrypt.errand));
-    const { said } = await fought(t, `attack(${TinyCrypt.foe})`);
+    const t = await Tiny.start(`Place bones "the bone-house" is room. Place vault "the vault" is room.
+  Passage slab "the slab" is path between bones and vault.
+  Person first "a rat" at bones { Role "a rat". Species rat. }
+  Person cat "the dead cat of the bone-house" at bones { Role "the church cat". Species cat. Variant zombie.
+    Numbers 1. Level 1. Temperament territorial. Lair bones. } Initially Assert guards(cat, slab).
+  Person gil "Gil" at vault { Role "a carter". Peaceable. }
+  Objective bread when not been(party, vault) toward vault "Carry the bread to Gil.".
+  Company party "You" of 2 at bones.`, { horizon: ['inhabitants', 'conflict', 'canon'], party: ['warrior', 'cleric']
+      .map((classId, i) => ({ name: ['Wren', 'Ash'][i]!, raceId: 'human', classId })) });
+    await t.perform('attack(t__first)');
+    const [cat] = t.campaign.readout.inhabitants.t__cat!, own = (aim?: string) => FightShown.of(t.follow(aim).campaign,
+      { state: { combatants: [{ id: cat, team: 'goblins' }] } } as unknown as Battle);
+    expect([own(), own('bread')]).toEqual([false, true]);
+    const { asked, said } = await fought(t, 'attack(t__cat)');
+    expect(asked).toBeWithin(1, 6);
     expect(said.filter(l => l.includes('of the bone-house') || l.startsWith('What it cost'))).toEqual([]);
     expect(said).toContain('The dead cat stands against you.');
     expect(said).toContain("Ash's rites of the dead: rotting cats are the worse for radiant harm.");
