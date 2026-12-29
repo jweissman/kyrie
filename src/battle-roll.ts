@@ -68,7 +68,9 @@ export class BattleRoll {
     // are a dozen fights: OR-114); a fight's own (what the company carries to use up) are looked at every time.
     if (BattleRoll.sound.get(abilities) === abilities.length) { return; }
     BattleRoll.sounded(abilities, abilityIds, BattleRoll.built ? BattleRoll.ours() : undefined);
-    if (abilities === BattleAbilities.standard(Content.abilities)) { BattleRoll.sound.set(abilities, abilities.length); }
+    if (abilities === BattleAbilities.standard(Content.abilities)) {
+      BattleRoll.sound.set(abilities, abilities.length);
+    }
   }
   // Whether the catalog's abilities were found sound as this engine was built (whole, asked by SiteBuild.engine, which
   // builds none where one is not): said by the page's worker alone (WorkerAbilities). Each of some four hundred had
