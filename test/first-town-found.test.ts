@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleSource } from 'kyr-lang';
-import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { AdventureHearsay } from '../../src/world/adventure-hearsay';
-import { CountryPlaces } from '../../src/world/country-places';
-import { CountryWritten } from '../../src/world/country-written';
-import { Origins } from '../../src/world/origins';
-import { QuarterImports } from '../../src/world/quarter-imports';
-import { RegionWriter } from '../../src/world/region-writer';
-import { ScenarioWord } from '../../src/world/scenario-word';
-import { Village } from '../../src/world/village';
-import { WorldAssembler } from '../../src/world/world-assembler';
-import { WorldDrawings } from '../../src/world/world-drawings';
+import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { CanonVocabulary } from '../src/canon/canon-vocabulary';
+import { AdventureHearsay } from '../src/world/adventure-hearsay';
+import { CountryPlaces } from '../src/world/country-places';
+import { CountryWritten } from '../src/world/country-written';
+import { Origins } from '../src/world/origins';
+import { QuarterImports } from '../src/world/quarter-imports';
+import { RegionWriter } from '../src/world/region-writer';
+import { ScenarioWord } from '../src/world/scenario-word';
+import { Village } from '../src/world/village';
+import { WorldAssembler } from '../src/world/world-assembler';
+import { WorldDrawings } from '../src/world/world-drawings';
 
 // What the reasons for coming and the installed stories led to in the first town is found in the village or in the
 // town (DR-510, OR-13295): whoever they send a company to is somebody who stands somewhere, wherever they send it is

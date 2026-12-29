@@ -639,7 +639,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       Acceptance: each origin begun in five countries, and each story, walks to its first aim
     How: read of the country as written, and not played: every aim, every way told and every teller is there and is walked
       to from the green, in five countries. Six lives played to the crypt are the night's (every-origin-finds-the-deep)
-    Spec: test/small/first-town-found.test.ts
+    Spec: test/first-town-found.test.ts
     In: what led to the first town
     Test: is found by every reason for coming: whoever and wherever its aims send a company
     Status: closed (28 Dec, first-town-4): in five countries the six reasons a village offers, the stories told of there

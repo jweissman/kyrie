@@ -42,7 +42,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
     How: data/situations/founders-bushel, staged by the village (village.kyrt, silver tithe). Its keeper's word is a claim
       she holds; the trader's bushel and a farm's seed-chest each refute it; a farm woman told of the one carries both to
       her (passesTo, by a phrase of its own: "carries word to")
-    Spec: test/small/founders-bushel.test.ts
+    Spec: test/founders-bushel.test.ts
     In: the founder's bushel
     Test: told short to its keeper, is doubted, and borne out next day by one who had heard nothing of it
     Status: closed (28 Dec, testimony-1229): no relation, flag or rule for who has been told; what she believes goes from
