@@ -292,7 +292,7 @@
     Retract at(gatherer, {approach}). Assert at(gatherer, {inn}).
   }
   Topic gatherer_road with gatherer "Ask the gatherer where she is going" when at(gatherer, {approach}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) once {
-    Says "'To a chair in {home}, with my feet on the floor,' she says. 'Look for me there. I'm paying for your supper.'".
+    Says "'To a chair at {{inn}}, with my feet on the floor,' she says. 'Look for me there. I'm paying for your supper.'".
   }
   Topic gatherer_come with gatherer "Ask the gatherer whether she would come with you" when at(gatherer, {inn}) and (wayIn(dogs_faced) or wayIn(dogs_fed)) and not willing(gatherer, actor) and not travelsWith(gatherer, actor) once {
     Says "'I spent the morning up a tree,' says the gatherer. 'Whatever you are going to do, it will be better than that. I'll come.'".

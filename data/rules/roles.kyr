@@ -254,8 +254,8 @@ Module world_roles "What people are at heart" {
   Entity eye_bar: callingeye "the door-bar is rotten". Initially Assert eyeOf(calling_warrior, eye_bar, inn_talk).
   Entity eye_lock: callingeye "the lock has been picked at". Initially Assert eyeOf(calling_thief, eye_lock, inn_talk).
   Entity eye_jar: callingeye "a jar is marked wrong". Initially Assert eyeOf(calling_mage, eye_jar, shop_talk).
-  Entity eye_hides: callingeye "the hides have gone bad". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
-  Entity eye_lamp: callingeye "the lamp is smoking". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
+  Entity eye_hides: callingeye "the hides by the door have gone bad". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
+  Entity eye_lamp: callingeye "the lamp over the altar is smoking". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
   Entity eye_hip: callingeye "you can set that hip right". Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk).
   // Whether anybody who keeps such a house is by, asked first and from the keepers: a move to where there is none asks
   // nothing more.

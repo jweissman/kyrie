@@ -65,11 +65,11 @@
   Entity {t}_crypt_told: fact "Whoever clears the crypt under the church of {town} may keep all they can carry out of it.".
   Initially Assert leadsTo({t}_crypt_told, {t}_crypt). Initially Assert bringsUp({t}_priest, {t}_crypt_told).
   Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
-  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest} calls you over from the church door. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest}, who keeps the church, calls you over to its door. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
-  Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again, and {{t}_priest} has put its dead straight.".
+  Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
   Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} listens at the trapdoor and hears nothing. 'Then I can go down and put my dead back in their rows. Thank you.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
@@ -289,7 +289,7 @@
 >> called a thin man
   Person {id} "{he}" at {from} { Role "a thin man who sleeps with his boots on". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
   Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when mightCome({id}, actor) once {
-    Says "'Nobody looks for me in here,' he says. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
+    Says "'Nobody looks for me in here,' says {{id}}. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
     On discuss { Assert willing({id}, actor). }
   }
   Initially Set hire({id}) to 15.
@@ -320,7 +320,7 @@
   Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she.
     Greets {!underneath} when willing({id}, party). Greets again {!underneath} when willing({id}, party). }
   Topic {id}_ask with {id} {!along} when mightCome({id}, actor) once {
-    Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'I won't be the first down there. I would be the second.'".
+    Says "'The oldest of these are cut backwards, to be read from underneath,' says {{id}}. 'I won't be the first down there. I would be the second.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
   Initially Set hire({id}) to 0.

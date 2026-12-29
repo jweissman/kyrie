@@ -85,7 +85,7 @@ describe('what a calling notices', () => {
       }
     }
     expect(said).toEqual({ warrior: 'inn: Tell Finnan the door-bar is rotten', thief: 'inn: Tell Finnan the lock has been picked at',
-      mage: 'shop: Tell Wat a jar is marked wrong', ranger: 'shop: Tell Wat the hides have gone bad',
-      cleric: 'shrine: Tell Mel the lamp is smoking', monk: 'shrine: Tell Mel you can set that hip right' });
+      mage: 'shop: Tell Wat a jar is marked wrong', ranger: 'shop: Tell Wat the hides by the door have gone bad',
+      cleric: 'shrine: Tell Mel the lamp over the altar is smoking', monk: 'shrine: Tell Mel you can set that hip right' });
   }, 20000);
 });
