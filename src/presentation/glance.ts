@@ -67,7 +67,7 @@ export class Glance {
       // laid down, the window table had left "Nothing at Aiden's house bears on your aim now" to be said from the room
       // over it, of an aim that was to ask Aiden for work (OR-12607).
       () => { const stop = screen.engaged ? undefined : leads.stop;
-        LedAgain.led({ campaign, here: page.here, wants: this.wants(page) }, acts, cands,
+        LedAgain.led({ campaign, here: page.here, screen, wants: this.wants(page) }, acts, cands,
           WaysOfAim.met(campaign, page.here, stop));
         LedUnchosen.led(campaign, page.here, offer.primary, cands);
         HeldWay.led(page, leads.pull); });

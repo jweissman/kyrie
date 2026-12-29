@@ -6,7 +6,7 @@ import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
 import type { GlancePage } from './glance-page'; import type { Wants } from './need-stood';
-import { AimLeading } from './aim-lead'; import { AimWaits } from './aim-waits';
+import { AimLeading } from './aim-lead'; import { AimStride } from './aim-stride'; import { AimWaits } from './aim-waits';
 import { LeadBears, type Toward } from './lead-bears';
 import { PlayerFrame } from './player-frame'; import { TriedAgain } from './tried-again'; import type { Spent } from './tries';
 import { VisitedPlaces } from './visited-places';
@@ -78,7 +78,9 @@ interface Read { actor: string; read: number; last?: CampaignEvent; mark: number
 // page of the one taken up had stood for both, and s7's commoner was led back in to where the first had stopped).
 // till: the hour the aim followed waited for (AimWaits.till).
 // here, wants: where the page was, and what it said of the way on (NeedStood).
+// first: the place each journey led goes to first, by its command (AimStride.first).
 interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop>; toward: Toward;
+  first: Map<string, string>;
   till?: number; here: string; wants?: Wants }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
@@ -110,8 +112,8 @@ export class LedAgain {
   }
   // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
   // and every reason its candidate had; and where the aim goes no further from here, that it does not (stop).
-  static led({ campaign, here, wants }: Pick<GlancePage, 'campaign' | 'here'> & { wants?: Wants }, acts: readonly Promoted[],
-    cands: readonly Candidate[], stop?: Stop) {
+  static led({ campaign, here, wants, screen }: Pick<GlancePage, 'campaign' | 'here'> & { wants?: Wants }
+    & Partial<Pick<GlancePage, 'screen'>>, acts: readonly Promoted[], cands: readonly Candidate[], stop?: Stop) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
@@ -121,6 +123,7 @@ export class LedAgain {
     const toward = AimLeading.heading(campaign, here);
     if (stop) { ends.set(aim, { ...stop, to: toward.to }); } else { ends.delete(aim); }
     by.set(log.length, { here, ...wants ? { wants } : {}, aim, ends, toward, ...AimWaits.till(campaign),
+      first: AimStride.first(screen, acts),
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
   }
@@ -153,7 +156,7 @@ export class LedAgain {
       r.toward = leads?.get(r.read)?.toward ?? r.toward;
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
         whom: CompanyRecall.whom(campaign, event), eased: CompanyRecall.eased(campaign, event),
-        led: leads?.get(r.read)?.acts,
+        led: leads?.get(r.read)?.acts, first: leads?.get(r.read)?.first,
         aim: leads?.get(r.read)?.aim ?? '', ends: leads?.get(r.read)?.ends,
         till: leads?.get(r.read)?.till });
     }
@@ -334,7 +337,8 @@ export class LedAgain {
   }
   private static take(r: Read, event: CampaignEvent,
     at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string; eased: boolean;
-      led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop>; till?: number }) {
+      led?: Map<string, Set<Why>>; first?: Map<string, string>; aim: string; ends?: Map<string, Stop>;
+      till?: number }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
     const grown = this.stronger(delta, at.company) ? [...r.stops.values()].filter(stop => stop.held) : [];
@@ -356,10 +360,12 @@ export class LedAgain {
     const bears = this.bore(r, fresh.map(([, c]) => c), { ...at, eased: at.eased || due, action: event.action });
     // The act as it was led: by its command; a talk led for nothing in it, by whatever was said to them in it (b2's
     // Honoria asked how the larder stands again and again, the talk led each time); or a journey led about the town
-    // or across the country (travel:) whose first leg this is.
+    // or across the country (travel:) whose first leg this is: never a step aside from it. Off the green with the walk
+    // to the woods led, the company went into the store, and that was taken for the walk; so the way back out of the
+    // store was none of the aim's, and the store said that it knew no way there (OR-13484).
     const led = [...at.led ?? []], to = r.at.get(r.actor), who = at.whom;
-    const journey = moved ? led.find(([c]) => c === `travel:${to}`) ?? led.find(([c]) => c.startsWith('travel:'))
-      : undefined;
+    const journey = moved ? led.find(([c]) => c === `travel:${to}`)
+      ?? led.find(([c]) => c.startsWith('travel:') && (at.first?.get(c) ?? to) === to) : undefined;
     const as = led.find(([c]) => CompanyRecall.same(c, event.action))
       ?? (who ? led.find(([c]) => c === `talk_to(${who})`) : undefined) ?? journey;
     if (as && at.till !== undefined && this.idle.test(event.action)) { r.waited++; }
