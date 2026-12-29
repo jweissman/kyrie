@@ -177,7 +177,7 @@
     ["bears_endurance_mass", "summon_elemental", "vital_boost"],
     ["heart_of_the_wild", "tempest", "resurrect"],
     ["earthquake_divine", "scaleskin", "mass_rejuvenate"],
-    ["steelskin", "summon_monster_ix_divine", "true_resurrection"]
+    ["shapechange_divine", "steelskin", "true_resurrection"]
   ],
   "war": [
     ["luminous_blade", "ire", "resistance_divine"],
@@ -201,7 +201,7 @@
     ["thors_fury", "summon_monster_vi_divine", "flood"],
     ["tempest", "radiant_beam", "summon_monster_vii_divine"],
     ["stormsurge", "zephyrwild", "sunburst"],
-    ["maelstrom", "apocalypse", "oceans_wrath"]
+    ["storm_of_vengeance", "maelstrom", "oceans_wrath"]
   ],
   "ocean": [
     ["salt_spray", "gust", "cleanse"],
@@ -261,7 +261,7 @@
     ["greater_dispel_magic_divine", "major_deflection", "summon_elemental"],
     ["holy", "major_restoration", "madness"],
     ["summon_monster_viii_divine", "aegis", "enlightenment"],
-    ["implosion", "black_hole", "summon_monster_ix_divine"]
+    ["miracle", "implosion", "summon_monster_ix_divine"]
   ],
   "trickery": [
     ["shadow_mote", "touch_of_serenity", "gloom"],
@@ -285,7 +285,7 @@
     ["summon_elemental", "major_deflection", "word_of_recall"],
     ["summon_monster_vii_divine", "tempest", "greater_teleport_travel"],
     ["zephyrwild", "stormsurge", "scaleskin"],
-    ["maelstrom", "oceans_wrath", "steelskin"]
+    ["etherealness_divine", "maelstrom", "steelskin"]
   ],
   "hospitality": [
     ["sanctify", "cure_minor", "kindle"],

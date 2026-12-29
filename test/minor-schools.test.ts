@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { Battle } from '../src/arena';
+import { Effects } from '../src/effects';
+import { adept, foe, trial } from './support/spell-trial';
 import { Canon } from '../src/canon/canon';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Content } from '../src/content';
@@ -6,6 +9,7 @@ import { CreationFlow } from '../src/creation/creation-flow';
 import type { Setting } from '../src/creation/protocol';
 import { ItemCatalog } from '../src/item-catalog';
 import { CharacterSheets } from '../src/presentation/character-sheet';
+import { SpellSelection } from '../src/rules/spell-selection';
 import { Advancement } from '../src/rules/advancement';
 import { Creation } from '../web/engine/creation';
 
@@ -37,6 +41,21 @@ describe('minor schools', () => {
     for (const subject of ['calling', 'summoning', 'teleportation']) {
       expect(schools.get(subject)!.has('conjuration')).toBe(true);
     }
+  });
+  it('teaches Blink across schools and keeps Greater Wish distinct from Wish', () => {
+    const blink = Canon.traits.gatekeeper!.spellAccess!;
+    expect(blink.focus).toBe('Blink');
+    expect(blink.lessons![3]).toBe('blink');
+    expect(Canon.abilities.blink!.spell!.subschool).toBe('motion');
+    expect(SpellSelection.focused(blink, 5, ['second_watch', 'teleport', 'cone_of_cold']))
+      .toEqual(['teleport', 'second_watch']);
+    expect(SpellSelection.focused(blink, 7, ['plane_shift', 'greater_teleport']))
+      .toEqual(['greater_teleport', 'plane_shift']);
+    expect(blink.lessons![9]).toBe('teleportation_circle');
+    const dreams = Canon.traits.oneiromancer!.spellAccess!.lessons!;
+    expect([dreams[7], dreams[9]]).toEqual(['limited_wish', 'greater_wish']);
+    expect(SpellFidelity.map.wish).toBe('wish');
+    expect(SpellFidelity.map.greater_wish).toBeUndefined();
   });
   it('lets a mage browse without changing course and return from a minor to a major school', () => {
     const flow = schools();
@@ -84,5 +103,55 @@ describe('minor schools', () => {
         if (level >= 4) { expect(offered.find(s => Canon.abilities[s]!.spell!.level === level), way).toBe(id); }
       }
     }
+  });
+});
+
+describe('lessons shared across spellbooks', () => {
+  it('waives the Endurance save for allies and spends one slot even when a foe saves', () => {
+    for (const id of ['bears_endurance', 'bears_endurance_arcane']) {
+      for (const recipient of ['ally', 'resists', 'fails']) {
+        const caster = id === 'bears_endurance' ? { ...adept([id]), classId: 'cleric', wisdom: 22 } : adept([id]);
+        const friend = recipient === 'ally', resists = recipient === 'resists';
+        const subject = foe('subject', resists || friend ? 80 : 1);
+        if (friend) { subject.team = caster.team; }
+        const before = Effects.scores(subject).constitution;
+        const { cast, context } = trial(caster, [subject]);
+        cast(id, subject.id);
+        const saves = context.events.filter(e => e.type === 'save');
+        expect(saves).toEqual(friend ? [] : [expect.objectContaining({
+          target: subject.id, kind: 'will', difficulty: 18, success: resists })]);
+        expect(Effects.scores(subject).constitution).toBe(before + (resists ? 0 : 4));
+        expect(caster.slots).toEqual([2, 1, 2, 2, 2, 2, 2, 2, 2]);
+      }
+    }
+  });
+  it('settles the waking Nightmare injury and fatigue with one Will save', () => {
+    for (const saved of [true, false]) {
+      const mage = adept(['nightmare_arcane']), victim = foe('dreamer', saved ? 80 : 1);
+      const { cast, context } = trial(mage, [victim]);
+      cast('nightmare_arcane', victim.id);
+      expect(context.events.filter(e => e.type === 'save')).toEqual([
+        expect.objectContaining({ kind: 'will', difficulty: 21, success: saved })]);
+      expect(victim.hp < 300).toBe(!saved);
+      expect(victim.statuses.some(s => s.id === 'fatigue')).toBe(!saved);
+      expect(mage.slots![4]).toBe(1);
+    }
+  });
+  it('spends one ninth-level slot and spare experience on each Greater Wish outcome', () => {
+    const ready = (xp: number) => ({ ...adept(['greater_wish']), experience: 293500 + xp });
+    for (const id of ['greater_wish', 'greater_wish__mass_heal', 'greater_wish__time_stop']) {
+      const mage = ready(5000);
+      const ally = { ...foe('friend'), team: mage.team, hp: id === 'greater_wish' ? 0 : 10 };
+      const target = id.endsWith('time_stop') ? mage.id : ally.id;
+      trial(mage, [ally, foe()]).cast(id, target);
+      expect(mage.experience).toBe(293500);
+      expect(mage.slots![8]).toBe(1);
+      if (id.endsWith('time_stop')) { expect(mage.statuses.map(s => s.id)).toContain('timestopped'); }
+      else { expect(ally.hp).toBe(id === 'greater_wish' ? 300 : 180); }
+    }
+    const offered = (xp: number) => new Battle({ id: 'dream', combatants: [ready(xp), foe()],
+      abilities: Content.abilities }, 'oath').legalCommands().map(c => c.ability);
+    expect(offered(4999)).not.toContain('greater_wish__time_stop');
+    expect(offered(5000)).toContain('greater_wish__time_stop');
   });
 });

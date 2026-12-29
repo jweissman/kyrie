@@ -1,4 +1,5 @@
 import type { Skill } from '../rules/catalog-schema';
+import { Subschools } from '../canon/subschools';
 import { Canon } from '../canon/canon';
 import { PerkText } from '../presentation/perk-text';
 import { MechanicsText } from '../presentation/mechanics-text';
@@ -79,6 +80,7 @@ export class CompanyChapters {
   static trait(id: string, title: string, kind: string): Entry {
     const t = Canon.traits[id]!;
     const requires = t.requires ?? {};
+    const lessons = Subschools.lessons(t.spellAccess);
     const facts: [string, string][] = [
       ...requires.class ? [['Calling', Canon.classes[requires.class]?.name ?? requires.class] as [string, string]] : [],
       ...requires.ancestry ? [['Ancestry', Canon.ancestries[requires.ancestry]?.name ?? requires.ancestry] as [string, string]] : [],
@@ -87,12 +89,14 @@ export class CompanyChapters {
       ...t.spellAccess ? [['Opens', `${t.spellAccess.tradition} spells${t.spellAccess.school ? ` of ${t.spellAccess.school}` : ''}`
         + `${t.spellAccess.focus ? ` of ${t.spellAccess.focus.toLowerCase()}` : ''}`
         + `${t.spellAccess.domain ? ` of the ${t.spellAccess.domain} domain` : ''}`] as [string, string]] : [],
-      ...t.spellAccess?.lessons ? [['Lessons', t.spellAccess.lessons.map((a, level) =>
+      ...lessons ? [['Lessons', lessons.map((a, level) =>
         `${level} · ${HandbookText.ability(a)}`).join(', ')] as [string, string]] : [],
+      ...t.spellAccess?.electives ? [['Electives', t.spellAccess.electives.map(a => HandbookText.ability(a))
+        .join(', ')] as [string, string]] : [],
       ...t.grants?.abilities?.length ? [['Brings', t.grants.abilities.map(a => HandbookText.ability(a)).join(', ')] as [string, string]] : []];
     return { id: `trait:${id}`, title, status: HandbookStatus.of(t), kind, facts, rules: HandbookText.trait(id),
       ...t.description ? { seen: [t.description] } : {}, notes: HandbookStatus.notes(t),
-      refs: [...t.grants?.abilities ?? [], ...t.spellAccess?.lessons ?? []].map(a => `ability:${a}`) };
+      refs: [...t.grants?.abilities ?? [], ...lessons ?? [], ...t.spellAccess?.electives ?? []].map(a => `ability:${a}`) };
   }
   // A kind of life as the reference says it, beside its choice at creation as in its own section (OR-88): what it
   // brings and carries, who its people know, and its trades; the rules of what it brings.

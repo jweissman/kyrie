@@ -13,6 +13,7 @@ import { Advancement } from '../src/rules/advancement';
 import { Creation } from '../src/rules/creation';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import { Summoning } from '../src/summoning';
+import { CompanyChapters } from '../src/handbook/phb-company';
 import studies from '../data/catalog/spell-studies.json';
 
 describe('shared cleric lessons', () => {
@@ -211,6 +212,12 @@ describe('specialist studies', () => {
         if (access.subschool || key === 'all') { continue; }
         const tiers = studies[key as keyof typeof studies];
         expect(tiers, way).toHaveLength(10);
+        const entry = CompanyChapters.trait(way, way, 'specialization');
+        const lessons = entry.facts!.find(([label]) => label === 'Lessons')![1];
+        for (const [level, ids] of tiers.entries()) {
+          expect(lessons).toContain(level + ' · ' + Canon.abilities[ids[0]!]!.name);
+          expect(entry.refs).toContain('ability:' + ids[0]);
+        }
         seen.add(key);
         const student = content.createCreature(ItemCatalog.canon, way, {
           raceId: 'human', classId: calling, traits: [way], level: 17 });

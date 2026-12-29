@@ -275,6 +275,25 @@ describe('SRD fidelity rows', () => {
 });
 
 describe('multi-part SRD spell resolution', () => {
+  it('counts each source title once across lessons and versions', () => {
+    const entries = SrdManifest.entries(), schools = SrdManifest.schools(entries, 'school');
+    expect(schools.reduce((n, r) => n + r.total, 0)).toBe(entries.length);
+    for (const row of schools) {
+      expect(row.missing + row.repair + row.proof + row.proved).toBe(row.total);
+      expect(row.aligned).toBeLessThanOrEqual(row.proved);
+    }
+    const travel = SrdManifest.schools(entries, 'subschool').find(r => r.name === 'teleportation')!;
+    expect(travel.total).toBe(11);
+    expect(travel.proved).toBeGreaterThanOrEqual(4);
+  });
+  it('separates an instantaneous cast from the lasting condition it leaves', () => {
+    for (const id of ['insanity', 'feeblemind', 'waves_of_fatigue', 'holy', 'greater_shout']) {
+      const a = Canon.abilities[id]!, key = SpellFidelity.map[id]!;
+      expect(SpellFidelity.row(id, key).duration).toEqual({ verdict: 'exact', ours: 'instant', theirs: 'instant' });
+      const lasting = { ...a, spell: { ...a.spell!, instantaneous: undefined } };
+      expect(SpellFidelity.row(id, key, lasting).duration.verdict).toBe('differs');
+    }
+  });
   it('rejects a lost meteor, a weaker explosion and a gap in the power word table', () => {
     const swarm = structuredClone(Canon.abilities.meteor_swarm!);
     const read = () => SpellFidelity.row('meteor_swarm', 'meteor-swarm', swarm);
@@ -410,7 +429,7 @@ describe('SRD durations and resolution grades', () => {
       'summon_monster_vi', 'summon_monster_vi_divine', 'summon_monster_vii', 'summon_monster_vii_divine',
       'blasphemy', 'dictum', 'holy', 'word_of_chaos',
       'energy_drain_spell', 'energy_drain_divine', 'destruction', 'greater_dispel_magic',
-      'freezing_sphere', 'bears_endurance', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
+      'freezing_sphere', 'nightmare_arcane', 'bears_endurance', 'bears_endurance_arcane', 'bears_endurance_mass_arcane', 'iron_body',
       'irresistible_dance', 'freedom', 'waves_of_fatigue', 'waves_of_exhaustion',
       'regenerate',
       'earthquake', 'earthquake_divine', 'sunburst_arcane', 'fire_shield', 'interposing_hand', 'crushing_hand',

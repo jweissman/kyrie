@@ -1,7 +1,6 @@
 import { Venoms } from './venoms';
 import { SpellVersions } from './spell-versions';
 import { Subschools } from './subschools';
-import studies from '../../data/catalog/spell-studies.json';
 import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
 import type { BodyKind } from '../ports/bodies';
@@ -344,7 +343,7 @@ export class Canon {
   static conditionExact(id: string): Condition | undefined { return this.conditions[id]; }
   static conditionKey(id: string): string { return this.resolve('conditions', id); }
   // An ability by its id, and all of them: the rules' port (src/ports/abilities.ts).
-  static study(way: string, level: number) { return (studies as Record<string, string[][]>)[way]?.[level] ?? []; }
+  static study(way: string, level: number) { return Subschools.study(way, level); }
   static abilityOf(id: string): Ability | undefined { return this.abilities[id]; }
   static allAbilities(): [string, Ability][] { return Object.entries(this.abilities); }
   // A trait, a calling, by its id, and each table: the rules' ports (src/ports/traits.ts, src/ports/callings.ts).

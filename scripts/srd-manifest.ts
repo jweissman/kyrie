@@ -201,6 +201,30 @@ export class SrdManifest {
       ''];
   }
 
+  // Group source titles before counting. A second book or a borrowed lesson adds no title.
+  static schools(es: SrdManifestEntry[], axis: 'school' | 'subschool') {
+    const groups = new Map<string, SrdManifestEntry[]>();
+    for (const entry of es) {
+      const name = this.spells[entry.id]![axis];
+      if (!name) { continue; }
+      if (!groups.has(name)) { groups.set(name, []); }
+      groups.get(name)!.push(entry);
+    }
+    return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, group]) => {
+      const count = this.counter(group);
+      return { name, total: group.length, missing: count(e => e.grade === 'E0'), repair: count(e => e.grade === 'E1'),
+        proof: count(e => e.grade === 'E2'), proved: count(e => e.grade === 'E3'),
+        aligned: count(e => e.grade === 'E3' && e.differences?.length === 0) };
+    });
+  }
+  private static schoolReport(es: SrdManifestEntry[], axis: 'school' | 'subschool') {
+    return ['## By source ' + axis, '', 'Only named source groups count. The last column also requires level and school.',
+      'Conversions count as passes. Each proof covers its tested scenario.', '',
+      '| Name | Titles | Unmapped | Repair | Needs proof | Proved | Proved with structure |',
+      '|---|---:|---:|---:|---:|---:|---:|',
+      ...this.schools(es, axis).map(r => `| ${r.name} | ${r.total} | ${r.missing} | ${r.repair} | ${r.proof} | ${r.proved} | ${r.aligned} |`), ''];
+  }
+
   static report(es: SrdManifestEntry[]): string {
     const count = this.counter(es), grades = ['E0', 'E1', 'E2', 'E3'] as const;
     const families = [...new Set(es.map(e => e.family))].sort();
@@ -215,7 +239,8 @@ export class SrdManifest {
       'resolution passes, E1 mapped and castable, E0 unmapped. Do not edit by hand.', '',
       `**${es.length} records**, every one visible: ${grades.map(g => `${g} ${count(e => e.grade === g)}`).join(', ')}.`,
       `Unmapped titles with no gap flagged by the field scan (manual review still needed): ${count(e => e.grade === 'E0' && !e.missing.length)}.`,
-      '', ...this.differences(es), ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
+      '', ...this.differences(es), ...this.schoolReport(es, 'school'), ...this.schoolReport(es, 'subschool'),
+      ...this.bookReport('arcane'), ...this.bookReport('divine'), ...this.priorities(es), '## By family', '', '| Family | Records | Mapped (E1+) | E0 unflagged | E0 flagged |', '|---|---:|---:|---:|---:|',
       ...families.map(f => `| ${f} | ${count(e => e.family === f)} | ${count(e => e.family === f && e.grade !== 'E0')} | ${count(e => e.family === f && e.grade === 'E0' && !e.missing.length)} | ${count(e => e.family === f && e.grade === 'E0' && e.missing.length > 0)} |`),
       '', '## Field scan', '', 'Flags overlap. A sole flag may still conceal other dependencies in the spell text.',
       '', '| Capability | Flagged | Sole flag |', '|---|---:|---:|',

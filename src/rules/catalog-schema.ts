@@ -122,7 +122,7 @@ export interface Trait {
   // Traits a creature holding this one may not also take (Orsino's incompatibleWith: a knight is no barbarian).
   excludes?: string[];
   spellAccess?: { tradition: 'arcane' | 'divine'; school?: string; domain?: string;
-    subschool?: string; focus?: string; lessons?: string[] };
+    subschool?: string; focus?: string; lessons?: string[]; electives?: string[] };
   // The mind's art a psion's way is of (the seer's clairsentience, the telepath's telepathy), as a school is a mage's.
   discipline?: string;
   grants?: { abilities?: string[] }; omits?: Omissions; unsupported?: Omissions; source: Source;

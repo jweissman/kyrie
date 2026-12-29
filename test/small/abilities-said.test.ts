@@ -32,7 +32,8 @@ describe('every catalog ability as an effect sentence', () => {
     // Thirty-nine wizard titles and seven more shared with other lists.
     // 1000 with the high wards, the symbols, the images, the shadow castings, the confinements and the planar bargains.
     // 1002 with the SRD's Darkvision and the Wand of Wonder's draw (DR-512 to DR-520).
-    expect(census.total).toBe(1002);
+    // Greater Wish is a separate Kyr spell.
+    expect(census.total).toBe(1003);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

@@ -54,22 +54,23 @@
     },
     "oneiromancy": {
       "name": "Oneiromancy",
-      "summit": null,
+      "summit": "greater_wish",
       "law": "the night's sleep is its clock: a dream laid on one awake comes in their next night's sleep, and a power spent comes back with a night slept and with no shorter rest",
-      "holds": "Sleep and Deep Slumber lay a band asleep in a fight or outside one, and a blow wakes a sleeper. A rest is six hours asleep, and a power that recharges by the night comes back at an inn's bed or a camp and at no shorter rest. A whim, the smallest wish, casts a cantrip its caster never learned, drawn by chance, once a night. No spell yet lays a dream that waits for its bearer's sleep.",
+      "holds": "Sleep and Deep Slumber lay a band asleep in a fight or outside one, and a blow wakes a sleeper. A rest is six hours asleep, and a power that recharges by the night comes back at an inn's bed or a camp and at no shorter rest. A whim, the smallest wish, casts a cantrip its caster never learned, drawn by chance, once a night. Greater Wish can wake a fallen companion, heal the company or stop time. No spell yet lays a dream that waits for its bearer's sleep.",
       "rungs": [
         { "level": 0, "spell": "daze", "step": "attention" },
         { "level": 0, "spell": "whim", "step": "whims" },
         { "level": 0, "spell": null, "step": "dream-divination", "gap": "A dream that tells its sleeper something: not written." },
         { "level": 1, "spell": "sleep", "step": "sleep" },
-        { "level": 2, "spell": null, "step": "attention", "gap": "The SRD's Daze Monster: the cantrip on any living mind of six Hit Dice or fewer.", "srd35": "spell:daze-monster" },
+        {"level": 2, "spell": "daze_monster", "step": "attention", "srd35": "spell:daze-monster"},
         { "level": 3, "spell": "deep_slumber", "step": "sleep" },
-        { "level": 5, "spell": "nightmare", "step": "shared dreams" },
+        { "level": 5, "spell": "nightmare_arcane", "step": "shared dreams" },
         { "level": 5, "spell": null, "step": "shared dreams", "gap": "The SRD's Dream, a message carried to a sleeper anywhere: nothing carries a word to one who is not in the room.", "srd35": "spell:dream" },
         { "level": 6, "spell": null, "step": "dreamwalking", "gap": "Going bodily to a place the dreamer has slept in: a spell can carry the company (Plane Shift), but no rule keeps the places it has slept in." },
-        { "level": 7, "spell": null, "step": "whims", "gap": "The SRD's Limited Wish, any spell of the sixth level or lower unlearned: a drawn one runs today, a chosen one has no row to choose it on.", "srd35": "spell:limited-wish" },
+        {"level": 7, "spell": "limited_wish", "step": "whims", "srd35": "spell:limited-wish"},
         { "level": 8, "spell": null, "step": "dream voyages", "gap": "The company carried asleep to another plane and back by morning: the planes are places, and nothing moves a company in its sleep." },
-        { "level": 9, "spell": null, "step": "the navigation of possibility", "gap": "The SRD's Wish, any spell of the eighth level or lower, chosen: no row chooses among spells not known.", "srd35": "spell:wish" }
+        {"level": 9, "spell": "wish", "step": "the navigation of possibility", "srd35": "spell:wish"},
+        { "level": 9, "spell": "greater_wish", "step": "the navigation of possibility" }
       ],
       "also": [
         { "kind": "profession", "id": "oneiromancer" },
