@@ -42,7 +42,12 @@ export class Passages {
       ...depth ? { depth } : {}, ...dungeon ? { dungeon } : {} };
   }
   path(id: string): PlaceRef[] {
-    return Spatial.ancestry(this.entities, id).reverse().map(e => ({ id: e.id, name: e.name, kind: e.space!.kind }));
+    return Spatial.ancestry(this.entities, id).reverse().map(e => ({ id: e.id, name: e.name, kind: e.space!.kind,
+      ...this.village(e) ? { village: true } : {} }));
+  }
+  private village(e: Entity): boolean {
+    return e.space!.kind === 'settlement' && this.relations('townSize')
+      .some(r => r.args[0] === e.id && ['size_hamlet', 'size_village'].includes(r.args[1]!));
   }
   private within(id: string, kind: string): Entity | undefined {
     return Spatial.ancestry(this.entities, id).find(e => e.space?.kind === kind);
