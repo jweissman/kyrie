@@ -1,19 +1,20 @@
 import type { Choice } from '../presentation/choice-list';
 import { ApartRows } from './apart-rows';
 import { DangerRows } from './danger-rows';
+import { Gathering } from './gathering';
 import { OnwardRows, type Laid } from './onward-rows';
 import { PlaceRest } from './place-rest';
 import { Pulled } from './pulled';
 import type { Page } from './question-pages';
 import type { RestingPage } from './resting-page';
 import { WayBack } from './way-back';
-import { WaysRow } from './ways-row';
 
 // The page's rows as the passes leave them: the four, those put off them, the rest, how many of the four stand as the
 // offer has them (Laid); what is given to a danger here, which gives its place to nothing (held), and the pages its
-// counted row turns to (danger); the ways on that More ways… turns to (ways); and the ways it asks for one of, where
-// the place has more rows than two pages hold (gathered: WaysRow).
-export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; gathered: Choice[] }
+// counted row turns to (danger); the ways on that More ways… turns to (ways); and, where the place has more rows than
+// two pages hold, the ways it asks for one of (gathered: WaysRow) and what More to do here… does (things: ThingsRow).
+export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[]; gathered: Choice[];
+  things: Choice[] }
 // One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
 export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
 type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'begun' | 'next' | 'out' | 'danger' | 'onward'
@@ -27,13 +28,14 @@ export class FourSeats {
   // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
   // later claim over an earlier one's: the aim's step, an act begun here, what pulls next, the way out, then a danger
   // here, and each way on, which counts what is left; then, where after all of them no row leaves the place, one that
-  // does; and last, when what is past them is known, the ways of a place of more rows than two pages hold.
+  // does; and last, when what is past them is known, what a place of more rows than two pages hold gathers.
   static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'begun', 'next',
     'out', 'danger', 'onward', 'leaves', 'gathered');
   static of(page: RestingPage): Seats {
     const four = page.led.map(r => r[0]!);
     return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
-      { four, bumped: [], kept: [], promoted: four.length, held: [], danger: [], ways: [], gathered: [] });
+      { four, bumped: [], kept: [], promoted: four.length, held: [], danger: [], ways: [], gathered: [],
+        things: [] });
   }
   // The way back out of the offer, for it is the page's own last row.
   static came(at: Seats, page: RestingPage): Seats {
@@ -132,23 +134,8 @@ export class FourSeats {
       bumped: at.bumped.filter(c => c !== way),
       kept: [...four.slice(put, put + 1), ...at.kept.filter(c => c !== way)] };
   }
-  // The ways of a place that would else be three pages, behind one row of the first (WaysRow). None while a speaker's
-  // rest is asked for among the four, nor where a counted row turns to pages of its own.
-  static gathered(at: Seats, page: RestingPage): Seats {
-    if (page.reserved || at.danger.length || at.ways.length || at.four.some(c => c.command?.startsWith('focus:page:'))) {
-      return at;
-    }
-    const rest = PlaceRest.past(page, at), laid = WaysRow.laid({ four: at.four, room: page.room, rest,
-      ways: [...at.four, ...rest].filter(c => PlaceRest.kind(c) === 'ways' && !!c.command && !c.children?.length),
-      stays: at.four.filter(c => page.stays(c)) });
-    if (!laid) { return at; }
-    const { off, gathered } = laid, four = at.four.filter(c => !off.includes(c));
-    const first = at.four.findIndex(c => off.includes(c));
-    return { ...at, four: [...four, WaysRow.row(gathered)], gathered,
-      bumped: [...off, ...at.bumped].filter(c => !gathered.includes(c)),
-      kept: at.kept.filter(c => !gathered.includes(c)),
-      promoted: Math.min(at.promoted, first < 0 ? four.length : first, four.length) };
-  }
+  // The rows of a place that would else be three pages, behind as few that ask for them as make it two (Gathering).
+  static gathered(at: Seats, page: RestingPage): Seats { return Gathering.of(page, at); }
   private static named(...names: PassName[]): SeatPass[] {
     return names.map(name => ({ name, of: this[name].bind(this) }));
   }
