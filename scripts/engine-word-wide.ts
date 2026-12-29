@@ -154,7 +154,6 @@ export class EngineWordWide {
     ['src/session/checkpoint-store.ts', /\.prefix/, 'typed-in'],
     ['src/session/focus.ts', /this\.prefix|\\d\+/, 'requests'],
     ['src/session/journey.ts', /./, 'script-steps'],
-    ['src/session/session-focus.ts', /talk_to/, 'act-by-spelling'],
     ['src/process/process-acts.ts', /\^sell/, 'act-by-spelling'],
     ['src/presentation/chart-model.ts', /__/, 'kind-by-name'],
     ['src/presentation/company-senses.ts', /__/, 'kind-by-name'],
