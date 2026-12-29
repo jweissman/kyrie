@@ -133,9 +133,11 @@ export class FourSeats {
       kept: [...four.slice(put, put + 1), ...at.kept.filter(c => c !== way)] };
   }
   // The ways of a place that would else be three pages, behind one row of the first (WaysRow). None while a speaker's
-  // rest is asked for among the four, nor where a counted row turns to pages of its own.
+  // rest is asked for among the four, nor where a counted row turns to pages of its own; nor over the moves of what the
+  // company is engaged in (the third answer to a chalked riddle had been a page off, OR-6160).
   static gathered(at: Seats, page: RestingPage): Seats {
-    if (page.reserved || at.danger.length || at.ways.length || at.four.some(c => c.command?.startsWith('focus:page:'))) {
+    const { screen } = page.frame, turned = at.four.some(c => c.command?.startsWith('focus:page:'));
+    if (page.reserved || at.danger.length || at.ways.length || turned || (screen.engaged && !screen.warned)) {
       return at;
     }
     const rest = PlaceRest.past(page, at), laid = WaysRow.laid({ four: at.four, room: page.room, rest,
