@@ -746,6 +746,8 @@ Feature: Start-up and loading
     How: not begun. To be chosen between: left out where one room is taken up, if 3 to 4 MB in 130 is not worth it; or done
       for the room's own file alone, its country being shared by every room opened in it. Acceptance: a restart shorter by
       what it saves on the same seeds, the game the same byte for byte, and the memory of one room and of several said
+    Note: a start made ahead, its facts kept apart with each name once, is no longer gone through (OR-13480): 2.2 MB
+      in the 94 a first page of pufopude holds, for a third of its taking up. A room's own file still is
     When: M22-beta, Instruments
 
   @OR-12124 @P3 @requirement
@@ -1023,6 +1025,56 @@ Feature: Start-up and loading
     In: the start a kept first frame is of
     Test: is read by the worker from what it was handed, and fetched there only where that did not come
     Sources: OR-13225
+    When: M22-beta, Instruments
+
+  @OR-13480 @P1 @requirement
+  Scenario: The first press on a kept frame waits for no fight fought again
+    Spec: test/small/start-snapshots.test.ts
+    In: a start made ahead
+    Test: brings with it the fights already reckoned and who hangs in which painting
+    Sources: OR-13225, OR-11262; the coordinator, 29 December: the browser lane's `ahead` answered its first press in
+      1,733 ms, 1,617 as on a usual runner, against 1,500, and was red the night before as well
+    Status: closed (29 Dec, press-1229): the wait was read by its layers. Two of them had nothing to do with the
+      runner. A start kept its forecasts told whole and not the verdicts a page asks in their place since OR-13453, so
+      that the first page's fights, 84 of them on pufopude, were fought out again behind the press: every answer is
+      kept now, whatever was asked, and none is fought. And the engine's script, 33 MB, is read whole by the browser
+      before the worker answers anything, 0.48 s here, of which the last 0.2 to 0.3 fell after Play: its data is given
+      as JSON to parse, its files as plain strings, and no letter past ASCII stands in it, 0.30 s. Three smaller:
+      DEEM's grammar and the Atlas were read from their texts by every worker and page as it began; a start's strings
+      were gone through to be held once, for 2.2 MB in 94; and a start was held at two bytes a letter. What is left is
+      the world taken up, its first page told and the walk itself, no part of it a tenth of the whole. The press is a
+      walk out to the green since the village opens on it, where it had been the following of a mark: 360 ms in the
+      worker against 60. Main and this by turns in one browser, twelve of each, the machine busy: the worker's own
+      time to the press answered 2,936 ms then 2,214 (medians), the press answered 2,073 then 1,601, the quickest
+      1,784 and 1,413
+    When: M22-beta, Instruments
+
+  Scenario: A script of the site reads no text as it begins
+    Spec: test/small/engine-prebuilt.test.ts
+    In: the engine as the site builds it
+    Test: gives the browser's scripts DEEM's grammar made, and none makes it of its source
+    Sources: OR-13480
+    When: M22-beta, Instruments
+
+  Scenario: The engine's script holds the authored files as strings, in ASCII alone
+    Spec: test/small/engine-prebuilt.test.ts
+    In: the engine as the site builds it
+    Test: writes the authored files into the engine's script as strings, and every letter past ASCII by its number
+    Sources: OR-13480
+    When: M22-beta, Instruments
+
+  @OR-13481 @P2 @requirement
+  Scenario: The authored files' texts are no part of what a new life waits to have read
+    Wanted: The engine's script is 35 MB, and 20 of them are the texts of 2,382 authored files, which nothing asks for
+      between Play and the first press answered on a world made ahead (none read, counted on pufopude): they are
+      fetched, held and read past all the same, a tenth of a second of the script's 0.30 here, and most of what a
+      phone fetches before it can play | press-1229, 29 December
+    Status: open (29 Dec)
+    How: not begun. The texts a script of their own beside the engine's, under the same content hash, read in once the
+      engine has been asked nothing for a while (EngineLull) or a world is to be drawn; a page opened from its file
+      reads both in as it reads the engine now (EngineClient.read). Acceptance: a new life's first press answered with
+      that script never asked for, and a world drawn, a life made at creation and a page opened from its file the same
+      as now
     When: M22-beta, Instruments
 
   Scenario: A start's facts are written once and read back once

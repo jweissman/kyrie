@@ -570,6 +570,8 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **A won fight always comes to its page.** In the mill at the ford, a fight with Kell could be won and the page after
   it never come: the game asked by every way there is whether the end of an aim was your own doing (OR-13459).
+- **The first press of a new life is answered sooner,** by about a quarter: 1.6 seconds from Play where it was 2.1, on
+  one busy machine (OR-13480).
 
 - **Whoever has something to ask you asks it, whatever you said to them first.** Asked about the crypt, Finnan told of two
   carried in from there and never asked what brought you to the woods, nor about the herb you had brought him. He answers
