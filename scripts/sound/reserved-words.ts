@@ -15,16 +15,17 @@ export class ReservedWords {
   static readonly kept: { word: string; most: number }[] = [
     ...list.unlovely.words.map(word => ({ word, most: list.unlovely.most })),
     ...list.worn.map(w => ({ word: w.word, most: w.most }))];
+  private static readonly listed = new Set(this.kept.map(k => k.word));
   // An adventure by its folder; a shared table by its own (data/generation, data/voice).
   static part(file: string): string {
     return /^data\/adventures\/([^/]+)\//.exec(file)?.[1] ?? /^data\/([^/]+)\//.exec(file)?.[1] ?? 'data';
   }
   // A word as the list has it: its plural and its -ed and -ing are the same word (chalked, seals).
   static stem(word: string): string {
-    const w = word.toLowerCase().replace(/[’']s$/, ''), listed = new Set(this.kept.map(k => k.word));
+    const w = word.toLowerCase().replace(/[’']s$/, '');
     for (const cut of [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ed$/, ''), w.replace(/d$/, ''),
       w.replace(/ing$/, ''), w.replace(/ies$/, 'y'), w.replace(/ied$/, 'y')]) {
-      if (listed.has(cut)) { return cut; }
+      if (this.listed.has(cut)) { return cut; }
     }
     return w;
   }
