@@ -1225,3 +1225,12 @@ Feature: Narration
       it, where it was. No toast of any act begins with a sign, the golden walk's and the led lives' being the same
       one wording, and the log's count reads as a sentence too
     When: M22-beta, Game
+
+  @OR-13336 @P2 @defect
+  Scenario: What is named as several already is counted without another ending
+    Wanted: Four bandages in a pack are "four bandages", where the row had read "Four bandageses" (seen in a village's crypt, 28 December).
+    Spec: test/pack-stacked.test.ts
+    In: the pack
+    Test: says how many in words
+    Status: closed (28 December, village-4): the count keeps a name of several as it is: four bandages, two pairs of boots.
+    When: Four bandages are carried in one pack.
