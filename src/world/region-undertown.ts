@@ -198,12 +198,15 @@ export class RegionUndertown {
   }
   // What the town is built over, as told beside it: the purpose in its archetype's words where the town is the
   // reference game's (the headland's, not the woods', for the coast: SettlementArchetypes.dress).
-  static purpose(region: Region): DeepPurpose | undefined {
-    const purpose = DeepPurposes.of(this.art(region));
+  // under: the settlement it lies under. Only the reference game's own is wronged by it (DeepWrong): the country's town
+  // has the same makers' work with nothing taken out of it, and nobody there to ask for a thing back.
+  static purpose(region: Region, under?: Settlement): DeepPurpose | undefined {
+    const purpose = DeepPurposes.of(this.art(region)), village = ReferenceSettlement.of(region);
+    if (!purpose || !village) { return purpose; }
     // And under a country it was not written for, its first level holds the country's own (DeepCountries).
-    const village = ReferenceSettlement.of(region);
-    return purpose && village ? DeepWrong.dress(DeepCountries.dress(SettlementArchetypes.dress(purpose,
-      ReferenceSettlement.archetype(region)), region.terrain), village.name) : purpose;
+    const dressed = DeepCountries.dress(SettlementArchetypes.dress(purpose, ReferenceSettlement.archetype(region)),
+      region.terrain);
+    return under && !ReferenceSettlement.is(region, under) ? dressed : DeepWrong.dress(dressed, village.name);
   }
   // The makers of what the town is built over (or the woods beside it are), as the country's history has them.
   static makers(region: Region): NonNullable<Region['history']>['makers'][number] {
@@ -219,20 +222,20 @@ export class RegionUndertown {
   // dead", a barrow: SI-02), under the old woods where the town is the reference game's; and named as it is seen, a
   // barrow, never "the old dead" (a place that read as walking into corpses: OR-2760).
   static called(region: Region, s: Settlement): string {
-    const plan = this.purpose(region)?.plan;
+    const plan = this.purpose(region, s)?.plan;
     return (ReferenceSettlement.is(region, s) ? plan?.wooded ?? 'the barrow under the old woods'
       : plan?.buried ?? 'the barrow under {town}').replace('{town}', s.name);
   }
   // The way into the deep under the town: its first level's mouth, and the room the mouth opens on (DeepSites.entry).
   static entry(region: Region, s: Settlement): { mouth: string; in: string } | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     return purpose && region.history ? DeepSites.entry(region, `${s.id}_ud`, purpose, ReferenceSettlement.is(region, s))
       : undefined;
   }
   // The deep's vent under the woods, the room its second door comes down into (RegionWoods' `top`), where it has one:
   // its id, and the fact of finding it, which opens it from either side (OR-7353).
   static vent(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose?.woods || !ReferenceSettlement.is(region, s)) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const laid = DeepSites.laid(region, site, { purpose, wooded: true });
@@ -240,7 +243,7 @@ export class RegionUndertown {
   }
   // The far room of its first level (depths), which the way on goes by.
   static far(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose || !region.history) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
@@ -248,14 +251,14 @@ export class RegionUndertown {
   }
   // The room its prize lies in, at the bottom.
   static heart(region: Region, s: Settlement): string | undefined {
-    const purpose = this.purpose(region);
+    const purpose = this.purpose(region, s);
     if (!purpose) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
     const { layout } = DeepSites.laid(region, site, { purpose, wooded: ReferenceSettlement.is(region, s) });
     return DeepPlans.kept(layout).heart.id;
   }
   private static catacombs(region: Region, s: Settlement): string[] {
-    const purpose = this.purpose(region), taken = region.sites.find(x => x.work?.deep);
+    const purpose = this.purpose(region, s), taken = region.sites.find(x => x.work?.deep);
     const history = region.history;
     if (!purpose || !history) { return []; }
     const t = s.id, w = `${t}_ud`, makers = this.makers(region);
@@ -314,7 +317,7 @@ export class RegionUndertown {
   }
   // Where the town's tally-board hangs, and its Company meets: its keeper's own room; none where nothing lies under it.
   static board(region: Region, s: Settlement): string | undefined {
-    if (!this.purpose(region) || !region.history) { return undefined; }
+    if (!this.purpose(region, s) || !region.history) { return undefined; }
     return ReferenceSettlement.is(region, s) ? `${s.id}_taproom` : SettlementWriter.standing(region, s, 'innkeeper');
   }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).
