@@ -3,6 +3,7 @@ import type { Choice } from '../../src/presentation/choice-list';
 import type { SheetPage } from '../../src/frame/sheet-menu';
 import type { ReaderApp } from './reader-app';
 import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Notebook } from '../../src/frame/notebook';
 import { Typography } from '../../src/presentation/typography';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
@@ -39,6 +40,8 @@ export class SheetRows {
     return <div className="sheet-asked" aria-live="polite">
       {page.id !== '' && <h2 className="asked">{Typography.curl(page.ask)}</h2>}
       {page.says.map(s => <p key={s}>{Typography.curl(s)}</p>)}
+      {page.asked && <h3>{Notebook.titles.asked}</h3>}
+      {page.asked?.map(s => <p key={s}>{Typography.curl(s)}</p>)}
     </div>;
   }
   private static Row({ app, choice: c }: { app: ReaderApp; choice: Choice }) {

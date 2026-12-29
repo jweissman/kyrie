@@ -91,7 +91,8 @@ export class RegionBorders {
     const q = JSON.stringify, id = `${b.room}_beyond`, seat = region.settlements[b.seat]!;
     // Once the country marks what is said of it old news (seen through), it is not passed on as news.
     const fresh = this.remembers(beyond) ? 'fresh' : '';
-    const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room }), ...this.ways(id, beyond),
+    const lines = [...this.kyr('heard', { id, heard: q(beyond.heard), room: b.room, go: q(`Go to ${beyond.name}.`) }),
+      ...this.ways(id, beyond),
       ...beyond.notice ? this.notice(b, beyond, region) : []];
     // Not asked of in the town a life begins in, which hears of nothing out in the country but its old woods (the
     // owner, 26 November: no "incredibly specific questions about the world" before anything grounds them); it gives

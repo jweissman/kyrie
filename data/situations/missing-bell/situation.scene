@@ -31,6 +31,7 @@ you have heard of the tinker: knows(you, tinker_told)
 you know of the pans: knows(you, tinker_pans)
 you know of the pocket: knows(you, apron_pocket)
 {teller} knows of the pocket: heardOf(teller, apron_pocket)
+you mean to see about the tinker: seeks(you, tinker_told)
 you have looked it over: tried(bell, looking)
 you have the bell: carries(you, bell)
 the bell hangs: keeps(keeper, bell)
@@ -43,6 +44,9 @@ the bell is sold: keeps(trader, bell)
 {teller} has a pot for you: hasSleptOn(teller) and heardOf(teller, apron_pocket) and not thanked(you)
 {keeper} has a bed for you: onTheHouse(keeper, you)
 {keeper} has none for you: refusesService(keeper, you)
+---
+## Aims
+tinker_go: Ask {trader} about the tinker.; when you mean to see about the tinker and the tinker is blamed; until you know of the pans; toward {trader}
 ---
 SCENE AT THE FIRE with teller
 > [when not you have heard of the tinker and the tinker is blamed and not {teller} holds their tongue] Ask {teller} about the shrine's bell

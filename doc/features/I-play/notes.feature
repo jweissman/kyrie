@@ -13,6 +13,11 @@ Feature: Notes, journal and recap
     In: Interface › The first day's load
     Test: holds the Notes to what still holds, the aims few, and far news to one question a person
 
+  Scenario: What the company asked after stands under a heading of its own, and is an aim once it is chosen (DR-541)
+    Spec: test/small/asked-after.test.ts
+    In: what the company asked after
+    Test: is kept below its aims, the last first, four to a page, till it is chosen or been to; nothing told unasked
+
   @OA-10 @P2 @requirement
   Scenario: Review U2, evidence with identity and provenance
     Wanted: Review U2, evidence with identity and provenance: an undertaking records what is known, who or what taught

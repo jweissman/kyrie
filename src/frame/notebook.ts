@@ -12,7 +12,7 @@ import { Words } from '../presentation/words';
 // see to, each person and each place its knowledge names, and each word heard of nothing in particular; held up as the
 // encyclopedia's cards are (PageHints.present: the folio's cards), a page a card deep. Every row says what it acts on:
 // "Follow your aim to find the goat", never "Follow this"; each page's way back is its own row.
-export type NoteKind = 'matter' | 'person' | 'place' | 'word' | 'done';
+export type NoteKind = 'matter' | 'asked' | 'person' | 'place' | 'word' | 'done';
 // What a row of a note's page does: follow the matter (its command, as the act is taken), see its place on the map,
 // or go back to the notes' cards.
 export type NoteAct = { kind: 'follow'; command: string } | { kind: 'chart'; place: string } | { kind: 'back' };
@@ -32,7 +32,8 @@ export interface Notes { ask: string; line: string; groups: NoteGroup[]; hints: 
 export class Notebook {
   static readonly ask = 'Notes';
   static readonly back: NoteRow = { id: 'notes:back', label: 'Back to your notes', act: { kind: 'back' } };
-  static readonly titles: Record<NoteKind, string> = { matter: 'What you mean to do', person: 'People',
+  static readonly titles: Record<NoteKind, string> = { matter: 'What you mean to do',
+    asked: 'What you asked after', person: 'People',
     place: 'Places', word: 'What you have heard and seen', done: 'Seen through' };
   static of(screen: Screen): Notes {
     const named = new Map<string, Note>(), words: Note[] = [];
@@ -42,7 +43,7 @@ export class Notebook {
       if (!about.length) { words.push(this.word(k, fact, words.length)); continue; }
       for (const n of about) { (named.get(n.id) ?? this.named(named, n)).facts.push(fact); }
     }
-    const kinds: [NoteKind, Note[]][] = [['matter', this.matters(screen)],
+    const kinds: [NoteKind, Note[]][] = [['matter', this.matters(screen)], ['asked', this.asked(screen)],
       ['person', [...named.values()].filter(n => n.kind === 'person')],
       ['place', [...named.values()].filter(n => n.kind === 'place').map(n => this.charted(screen, n))],
       ['word', words], ['done', this.done(screen)]];
@@ -60,12 +61,21 @@ export class Notebook {
   }
   // Whether there is anything the company means to do, for the page of it to hold.
   static meaning(screen: Screen): boolean {
-    return !!(screen.deadlines.length || (screen.aims ?? screen.objectives).length);
+    return !!(screen.deadlines.length || (screen.aims ?? screen.objectives).length || screen.askedAfter?.length);
+  }
+  // What the company asked after and has not been to see (AskedKept; DR-541), the last asked first: who told it and
+  // what they said, and the row that makes it an aim.
+  private static asked(screen: Screen): Note[] {
+    return (screen.askedAfter ?? []).map(a => ({ id: a.id, kind: 'asked', title: AimSaid.title(a.text), kicker: 'Asked after',
+      facts: [{ text: a.told }], rows: [...a.follow ? [{ id: `notes:follow:${a.id}`,
+        label: `Make it ${HeldActs.aimNamed(screen, a)}`, act: { kind: 'follow' as const, command: a.follow } }] : [],
+      this.back] }));
   }
   // Each aim held, the followed first: its title its heading, its whole words its first fact, its parts, the story it
   // is part of its kicker; followed or to follow by name, and where it names a place the map shows, that place on it.
   private static matters(screen: Screen): Note[] {
-    const held = screen.aims ?? screen.objectives.map((text, i) => ({ id: `objective:${i}`, text }));
+    // Never one it was only told of unasked: a mill nobody had asked about stood first (returner-v3-3, P191).
+    const held = screen.aims?.filter(a => !a.unasked) ?? screen.objectives.map((text, i) => ({ id: `objective:${i}`, text }));
     const deadlines: Note[] = screen.deadlines.map((text, i) => ({ id: `deadline:${i}`, kind: 'matter', title:
       AimSaid.title(text), kicker: 'A deadline', facts: [{ text }], rows: [this.back] }));
     return [...deadlines, ...held.map(a => this.matter(screen, a))];

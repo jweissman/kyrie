@@ -9,13 +9,15 @@
   Passage {id}_road {!road} is road between {from} and {id} taking {!time}.
   Observe {id}_scene at {id} when true {!seen}.
 // What the folk say of an authored country beyond (src/world/region-borders.ts: rumour), and of a province at its way
-// in (RegionGates): `heard` what is known of it {id}, once told, putting the road's end {room} on the company's map;
+// in (RegionGates): `heard` what is known of it {id}, once told, putting the road's end {room} on the company's map, and
+// an aim once it is chosen of what was asked after, {!go} (seeks, DR-541);
 // `way` each way it may go there {id}_{way}, a fact for the country to mark ({!fact} its words). `told` whoever {who} has
 // the road's news in a town {sid} telling it, asked in {!title}, saying {!says}; not passed on as news once the country
 // marks it old ({fresh}: what the country says when it is seen through).
 --- heard
   Discovery {id} {!heard}.
   Initially Assert leadsTo({id}, {room}).
+  Objective {id}_go when seeks(party, {id}) until been(party, {room}) toward {room} {!go}.
 --- way
   Entity {id}_{way}: fact {!fact}.
 --- told unless fresh

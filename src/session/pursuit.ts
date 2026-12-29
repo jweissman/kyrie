@@ -6,7 +6,7 @@ import { AimAgain } from '../presentation/aim-again';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
-import { ContestedOpening } from '../process';
+import { ContestedOpening, Processes } from '../process';
 import { RegionIds } from '../region-ids';
 import { AimSuccession } from './aim-succession';
 
@@ -17,6 +17,9 @@ import { AimSuccession } from './aim-succession';
 export class Pursuit {
   // The player's choice in the notes; none, and nothing is followed.
   static follow(campaign: Campaign, id?: string) {
+    // One of what the company asked after is an aim from now (AskedKept).
+    const chosen = id ? Processes.choose(campaign, id) : undefined;
+    if (chosen) { campaign.commitWorld(chosen); }
     const current = campaign.tickState.current;
     if (id && !Undertakings.held(campaign).some(o => o.id === id)) { throw new Error(`No aim ${id} is held`); }
     // One chosen over another still held sets that one aside, to come back to (OR-179), with what it waits on where it

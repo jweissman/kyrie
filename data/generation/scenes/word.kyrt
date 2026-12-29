@@ -5,6 +5,7 @@
 // that says {!said} (`told`); a place a hook names is `place` ({local}). Heard from a carrier, `names` names the site
 // ({local} its name, {!first} none of the earlier tellers there, {!said} said in words of theirs); `leads` where the
 // fact leads, `by` and `via` the ways there. `searched` the way in found by looking about at {place}; `end` ends it.
+// Asked after, it may be chosen as an aim, {!go}, {!until} it has been seen (seeks, DR-541).
 // What a first town's people have heard of the adventures round it is written with the same (AdventureHearsay): a
 // `heard` fact is in the words it is told and kept in, and shows the track there, {local}; one still to come to town
 // ({late}) is not to be asked after until its day (`fresh`); one `volunteered` is told unasked to a company the teller
@@ -53,6 +54,7 @@ Module word_{instance} {!name} {
   Observe {fact}_names{i} near {carrier} as hearsay when knows(party, {fact}) and not knows(party, {local}){!first} {!said} teaches {local}.
 --- leads
   Initially Assert leadsTo({fact}, {place}).
+  Objective {fact}_go when seeks(party, {fact}) until {!until} toward {place} {!go}.
 --- by
   Entity {local}: passage "The way".
 --- via

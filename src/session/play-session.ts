@@ -406,15 +406,15 @@ export class PlaySession {
     this.campaign.fighting = true;
     try { return await controller(battle); } finally { this.campaign.fighting = false; }
   }
-  // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes and no world fact
-  // changes, so it is told as a command and kept in the steps, for the browser, the terminal and a replay alike.
+  // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes, and no world fact changes
+  // but that one of what the company asked after is now to be seen about (AskedKept), so it is told as a command and
+  // kept in the steps, for the browser, the terminal and a replay alike.
   private follow(aim: string): CampaignEvent {
-    // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is
-    // refused).
-    const aims = Undertakings.held(this.campaign), held = aim ? aims.find(o => o.id === aim) : undefined;
-    if (aim && !held) { throw new Error(`No aim ${aim} is held`); }
-    const was = aims.find(o => o.id !== aim && o.id === this.campaign.following?.id);
+    // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now, or one of what was
+    // asked after (a stale one is refused: Pursuit.follow).
+    const was = Undertakings.held(this.campaign).find(o => o.id !== aim && o.id === this.campaign.following?.id);
     Pursuit.follow(this.campaign, aim || undefined);
+    const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
     // Told as the act it is, a decision, by the aim it takes up (HeldActs.made), never as a deed ("You set your mind to
     // it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it (OR-91).

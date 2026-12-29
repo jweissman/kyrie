@@ -76,7 +76,7 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // way back (the compass's), its act the command back; and the person lens, its act the command self (OR-8198).
   offer: { primary: Offered[]; rest: Offered[]; lenses?: Partial<Record<Kept, Offered[]>>;
     more?: Partial<Record<Kept, number>>; page?: Turns };
-  aim?: string; aims?: Aim[]; need?: string[]; next?: Next;
+  aim?: string; aims?: Aim[]; askedAfter?: Omit<Aim, 'followed'>[]; need?: string[]; next?: Next;
   amid?: true; broken?: string[]; end?: true; ending?: { title: string; lines: string[] };
   // How the aim followed goes on from here (Glance.continuance): its step, or what stands, in words, never nothing.
   going?: { kind: string; act?: string; said?: string };
@@ -436,9 +436,9 @@ export class Runner {
   // there had thrown and ended the runner (the beat map replaying cold play 5, 19 November: CL-62).
   private async follow(by: string | number | null): Promise<Said | { error: string }> {
     if (this.fight.fighting) { return { error: 'not offered in the fight: an aim is followed once it is over' }; }
-    const aims = this.standing.screen.aims ?? [];
-    const id = typeof by === 'number' ? aims[by - 1]?.id ?? String(by) : by;
-    if (id !== null && !aims.some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
+    const { aims = [], askedAfter = [] } = this.standing.screen, said = aims.filter(a => !a.unasked);
+    const id = typeof by === 'number' ? said[by - 1]?.id ?? String(by) : by;
+    if (id !== null && ![...aims, ...askedAfter].some(a => a.id === id)) { return { error: `no aim: ${id}` }; }
     this.now = undefined;
     if (id !== null) { await this.own(`follow:${id}`); } else { Pursuit.follow(this.campaign); }
     return this.said('look');

@@ -3821,6 +3821,29 @@ IV-experience/rows.feature. Rows: OR-13460, OR-13461.
 A page turned to (More ways…, a page after the four, the company's own) and what is asked in place of the four (a thing looked at, how long to wait, a riddle) are left as a talk is: by the × in the corner, Escape, the Spectrum's cross, the terminal's back. The × stands there always, a row or none. Back is a row of them only where nothing else can be pressed, so such a page holds four things to do where it had held three. The way the company came is a way, and stays a row. The owner, 17 December: "it should always be available in the play environment ('back', 'take your leave') without needing a menu item", "with analogous affordances for all clients". It takes the place of DR-267's "just the fourth menu item" there. The trade-off: a player who reads only the rows is not told of the way out in words; the × stands beside the game's own mark on every such page. A page of a fight's hand turned to (a kind of move, what More… holds, whom) is left so as well, a page at a time (OR-13469); the way out of the fight itself is a row, Flee. A lens follows (OR-13423). The lead's call, and one that can be taken back.
 Source: asks/2026-12-17-playtest.md. Supersedes in part: DR-267. Capability: IV-experience/rows.feature. Rows: OR-13457, OR-13469, OR-13423.
 
+### DR-541 · What the company asked after stands under a heading of its own, and is an aim once it is chosen · 2026-12-29 · active
+
+The lead's ruling, on the returner's blind play of 29 December, and one that can be taken back. A ranger asked at the
+shrine for news and was told of a champion's dog in the next dale. "What you mean to do" never held it. First there was a
+mill she had never asked about, brought up as she came onto the green.
+
+- **What the company asked after is kept** until it has been to the place or met the person. What was only told it
+  unasked is not.
+- **It stands below what the company means to do,** on the same page, under "What you asked after". Each line says who
+  told it and where it is. The last asked is first, four on the page at most, the rest behind "More of what you asked
+  after…".
+- **It is no aim until the player chooses it.** So the old reason holds, that six things heard are not six errands, and
+  nothing asked is forgotten. Chosen, it is an aim like any other, and leaves the list.
+- **A place nobody asked about does not stand there at all,** first or last. An aim that rests on something of the
+  country brought up unasked is told as it is said and offered in the talk, and is left off the page until it is chosen.
+  A trouble of the town's own, told in its streets, is an offer made there and stays an aim: the crypt under the church.
+- **One rule for every client** (DR-005): the page, the terminal and the runner read it.
+
+Trade-off: a list that grows with every question asked could become a chore. Being there, meeting them, or their story
+ending takes a line off without a press.
+
+Source: returner-v3-3, P82 and P191. Capability: I-play/notes.feature. Rows: OR-12254.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

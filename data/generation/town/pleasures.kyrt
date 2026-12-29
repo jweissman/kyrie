@@ -358,6 +358,7 @@
   Observe {t}_ws_rowing at {t}_green as feature when not dark() and hour(clock) >= 14 and not knows(party, {t}_ws_seen) "A girl crosses the green with a basket of eels, her skirts soaked from rowing." teaches {t}_ws_seen.
   Entity {t}_ws_heard: fact "At {town}, {{r}} lends a boat to anyone who will bail it, and the children chalk riddles on the shed doors.".
   Initially Assert leadsTo({t}_ws_heard, {s}_waterside).
+  Objective {t}_ws_go when seeks(party, {t}_ws_heard) until been(party, {s}_waterside) toward {s}_waterside "Go to {{s}_waterside}.".
   Topic {t}_ws_asked with {dealer} "Ask {{dealer}} where the girl with the eels comes from" when knows(actor, {t}_ws_seen) once {
     Says "'{town},' says {{dealer}}. '{{r}} keeps the boats there, and lends one to anyone who'll bail. The children chalk riddles on the shed doors for strangers.'".
     On discuss { Assert knows(actor, {t}_ws_heard). }

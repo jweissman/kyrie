@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, Delta, EntityIndex, ModuleWriter, Spatial, ObservationText,
   Chapters } from 'kyr-lang';
+import { AskedKept } from './asked-kept';
 import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
@@ -114,6 +115,7 @@ export class Undertakings {
       .map(({ o, def, story, near }) => ({ id: o.id, text: FictionalTime.prose(o.text), ...story ? { story } : {},
         ...o.id === followed ? { followed: true as const } : { follow: `follow:${o.id}` },
         ...o.id === followed && chosen ? { chosen: true as const } : {},
+        ...def && o.id !== followed && AskedKept.unasked(campaign, def) ? { unasked: true as const } : {},
         ...def && Stakes.own(def) ? { own: true as const } : {}, ...near && near !== 'known' ? { near } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
           ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def, world),

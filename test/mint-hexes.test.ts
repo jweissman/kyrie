@@ -81,6 +81,8 @@ describe('buried Mints', () => {
     await move('minttc0__mint_secret');
     expect(t.world.test(ModuleWriter.call('carries', 'party', 'minttc0__mint_pledge'))).toBe(true);
     await move('minttc0__mint_boss');
+    // And whoever was asked after is kept, to be an aim once it is chosen (OR-12254).
+    expect(t.screen.askedAfter?.map(a => a.id)).toEqual(['minttc0__mint_seek']);
     await move('go(t__inroad');
     await move('go(minttc0__mint_road');
     await move('go(minttc0__mint_enter');
