@@ -96,6 +96,8 @@ describe('asking after a healer', () => {
     expect(t.glance.continuance?.said).toBe('Wenna is down, and no healer is known: somebody here may know of one.');
     expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Hob Ware', 'ask_after(t__hob,want_healer)']]);
     expect(await Village.ask(t, 'Hob Ware')).toBe('‘Ruth Coll,’ says Hob Ware. ‘At the shrine.’');
+    // It is what is told of the asking, as a topic's answer is, and no event by the way.
+    expect(t.leaf.exchange?.lines.map(l => l.kind)).toEqual(['telling']);
     expect(Village.told(t)).toEqual([['t__ruth', 't__shrine']]);
     expect(Village.asked(t)).toEqual([]);
     t.look();
