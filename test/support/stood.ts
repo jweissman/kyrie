@@ -17,7 +17,9 @@ export interface Begun { dark?: boolean; hp?: number; rats?: number; calling?: s
 // A hall with a band in each of the two rooms past it, and a company that stands in it as a spec says: what the bands
 // are asked after an act there, and the fights that plays, the host reading ahead meanwhile or not (OR-13131).
 export class Stood {
-  private static world({ dark, rats = 2 }: Begun): string {
+  // One rat, where a spec asks for no more: a fight of three is played in half the time of one of four, and each
+  // band is weighed by as many (OR-13306).
+  private static world({ dark, rats = 1 }: Begun): string {
     return `
   Place hall "the hall" is room underground. Place lair "the side chamber" is room underground.
   Place cave "the far cave" is room underground.
