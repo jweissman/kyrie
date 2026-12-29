@@ -102,8 +102,11 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
   is behind More to do here…, which names it (GatheredRow): what has no mark, then the search, then what was just told of
   or has a mark, and last of all letting time pass; never anybody else to talk to, the aim's gold or a danger. That row
   stands on the first page where the four leave a place, else on the page after, for a way or a prize on the first is
-  worth more than it is. An open way not yet taken is always on the first page or named by its More ways…. Where nothing
-  makes it two the fewest pages stand; what can be done about a danger is on pages of its own beside them.
+  worth more than it is. An open way not yet taken is always on the first page or named by its More ways…. What the
+  page leads with first is on its first page as itself; what the company is about or needs gives its place there only
+  where that makes the place two pages (29 December; OR-13445). Where nothing makes it two, all that is led for a reason
+  keeps its place, More ways… is on the page after, and the fewest pages stand; what can be done about a danger is on
+  pages of its own beside them.
 - **A box is one row** (28 December; OR-13261): its look, which asks what is taken out of it, what else is done to it, and
   by one row, Leave something here…, what is put in it. It is asked once for all of them: where one thing was taken up
   or put down and more could be, the page asks on, till the last or Back (SessionFocus.asks); so does More to do here….

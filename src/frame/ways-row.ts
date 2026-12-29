@@ -14,13 +14,19 @@ interface Standing { four: readonly Choice[]; room: number; rest: readonly Choic
 // village, seven ways from it, had been four pages, the last of them turned to for the smithy). So every row of the
 // place is one press from its first page, and no fold is inside another. When it is laid, and beside what, is
 // Gathering's.
+// Every one of them where they fit, never some behind it and the rest on the second page: with the gate and the smithy
+// behind More ways…, the road out had been under "Ways and time ›", the row below it (OR-13415).
 export class WaysRow {
   static readonly id = OnwardRows.id;
-  // Asked for on two pages at most: two and More…, then three.
+  // Asked for on two pages where that will do: two and More…, then three.
   static readonly most = 2 * QuestionPages.acts - 1;
+  // And on three where a third takes the last of them off the page after: a village's green has six past its first page
+  // (its smithy, church, gate and woods, and the two ways out of it).
+  static readonly all = 3 * QuestionPages.acts - 2;
   private static readonly fewest = 2;
-  // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it, so
-  // many as make the place two pages, or every one past the four (all), where the ways alone would not (Gathering).
+  // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it, every
+  // one past the four where they fit or where the ways alone would not make the place two pages (all: Gathering), else
+  // so many as do.
   static laid({ four, room, rest, ways, stays, onward }: Standing, all = false):
     { off: Choice[]; gathered: Choice[] } | undefined {
     if (rest.length <= QuestionPages.acts) { return undefined; }
@@ -32,7 +38,8 @@ export class WaysRow {
     const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
     if ((four.length >= room && !off) || past.length < this.fewest) { return undefined; }
     return all ? { off: off ? [off] : [], gathered: past } : wants > this.most || past.length < wants ? undefined
-      : { off: off ? [off] : [], gathered: past.filter((c, i) => i < wants || onward.includes(c)) };
+      : { off: off ? [off] : [],
+        gathered: past.length <= this.all ? past : past.filter((c, i) => i < wants || onward.includes(c)) };
   }
   // Each way once, by its first row: one gone by at a risk is a row for each who could go first, and the roof-garden
   // named three times over had put Mistress Hollin's attic a page further off (tazegoze's cleric, OR-13415).
