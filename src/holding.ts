@@ -4,7 +4,6 @@ import { Effects } from './effects';
 import type { Fighter } from './model';
 import { RuleConstants } from './ports/rule-constants';
 import type { Reckoned } from './reckoned';
-import { ModifierSet } from './rules/modifiers';
 import { StrikeMagic } from './rules/strike-magic';
 import { SavingThrows } from './rules/saving-throws';
 import { Fighting } from './rules/fighting';
@@ -37,21 +36,22 @@ export class Holding {
   static takes(ability: ArenaAbility, effect: Laid, known: Reckoned, target: Fighter): number {
     const lands = ability.effects.some(e => e.kind === 'attack') ? known.lands(target)
       : AbilityUse.touchChance(effect, known.actor, target);
-    const ward = StrikeMagic.saveBonus(target, { spell: !!ability.spell });
+    const spell = !!ability.spell;
     const resisted = ability.resist && (effect.save || effect.onResist)
-      ? this.fails(ability.resist, known, target, ward) : 1;
-    return lands * resisted * (effect.save ? this.fails(effect.save, known, target, ward) : 1);
+      ? this.fails(ability.resist, known, target, spell) : 1;
+    return lands * resisted * (effect.save ? this.fails(effect.save, known, target, spell) : 1);
   }
   // The chance of failing a save, before the die (AbilityUse.save, Effects.save).
-  private static fails(save: Saved, known: Reckoned, target: Fighter, ward: number): number {
+  private static fails(save: Saved, known: Reckoned, target: Fighter, spell: boolean): number {
     const { kind } = save;
     if (kind && Effects.immune(target, kind)) { return 0; }
-    if (kind && SavingThrows.limited(target, kind)) { return 1; }
+    if (kind && SavingThrows.limited(target, kind, spell)) { return 1; }
     const stat = (kind ? RuleConstants.saveKinds[kind] : save.stat) as Attribute;
-    const adds = Fighting.statMod(Effects.scores(target)[stat]) + (kind ? target.level : 0)
+    const ward = StrikeMagic.saveBonus(target, { spell });
+    const adds = Fighting.statMod(Effects.scores(target)[stat]) + (kind ? SavingThrows.base(target, stat) : 0)
       + Effects.saveModifier(target, kind) + ward;
     const need = known.mean(save.difficulty) - adds, modifiers = Effects.modifiers(target);
-    if (kind && ModifierSet.broadSaves.includes(kind)) { return Fighting.saveFailure(need, modifiers); }
+    if (kind && SavingThrows.independent(kind, spell)) { return Fighting.saveFailure(need, modifiers); }
     return Math.min(1, Math.max(0, (need - (modifiers.allRolls ?? 0) - 1) / 20));
   }
 }

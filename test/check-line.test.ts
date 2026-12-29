@@ -40,6 +40,7 @@ describe('a roll made outside a fight', () => {
   it('reads a save passed and one failed, and leaves one with no die as it was told', () => {
     const passedAt = { kind: 'reflex', die: 11, stat: 'dexterity', modifier: 2, level: 1, rolled: 14, success: true };
     expect(save(passedAt)).toBe('Hild passes the reflex save (d20 11 + dexterity 2 + level 1 = 14 against 14).');
+    expect(save({ ...passedAt, level: undefined, base: 1 })).toContain('dexterity 2 + base 1 = 14');
     expect(rolled(saved(passedAt))).toEqual({ who: 'Hild', what: 'reflex', kind: 'save', die: 11, need: 11, made: true });
     expect(rolled(saved({ kind: 'reflex', die: 3, stat: 'dexterity', modifier: 0, bonus: 1, rolled: 4, limit: true }))).toMatchObject({ kind: 'save', die: 3, need: 13, made: false });
     expect(rolled(saved({ kind: 'poison', rolled: 9 }))).toBeUndefined();

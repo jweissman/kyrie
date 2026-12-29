@@ -33,6 +33,19 @@ const sheet = (c: Creature) => {
       + Math.floor(f.level / 2), saves: saves(c) };
 };
 describe('the SRD rat, a fixed stat block', () => {
+  it('shows the effective base and save feat on the sheet, with a separate bonus for fear', () => {
+    const hero = content.createCreature(ItemCatalog.canon, 'hero', {
+      raceId: 'human', classId: 'warrior', level: 12 });
+    // Isolate the feat from the warrior's own bonuses against fear and charm.
+    hero.traits = ['iron_will'];
+    hero.base.wisdom = 10;
+    const will = () => CharacterSheets.saves(ItemCatalog.canon, hero).find(row => row.short === 'WIS')!;
+    expect(will().line).toBe('WIS save +6');
+    hero.state.conditions.push({ id: 'heartened', remaining: 3 });
+    expect(will().line).toBe('WIS save +6 · fear +10');
+    hero.state.conditions.push({ id: 'drained', remaining: 1, clock: 'until-removed' });
+    expect(will().line).toBe('WIS save +5 · fear +9');
+  });
   it('is the same rat at every rank it is met at, and saves and bites as the SRD has it', () => {
     const ranks = [1, 3, 6].map(level => sheet(content.createCreature(ItemCatalog.canon, `r${level}`, { raceId: 'rat/cellar', level })));
     expect(ranks[1]).toEqual(ranks[0]!);

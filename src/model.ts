@@ -136,7 +136,7 @@ export type CombatEvent = (
   | { type: 'initiative'; turn: number; order: { id: string; roll: number; name?: string }[] }
   | { type: 'flee'; turn: number; actor: string; success: boolean }
   | { type: 'save'; turn: number; actor: string; target: string; rolled: number; difficulty: number; success: boolean;
-    stat?: string; die?: number; modifier?: number; kind?: string; level?: number; bonus?: number;
+    stat?: string; die?: number; modifier?: number; kind?: string; level?: number; base?: number; bonus?: number;
     immune?: boolean; limit?: boolean;
     // The condition a blow would have left, when the save is against one (a slash's shred, a stab's bleeding).
     against?: string }

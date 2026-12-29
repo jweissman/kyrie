@@ -1,3 +1,4 @@
+import { SaveProgression } from './save-progression';
 import type { Attribute } from './catalog-schema';
 
 // Something a condition does at the end of its holder's turn: Orsino's onTurnEnd damage or heal.
@@ -85,7 +86,7 @@ export class ModifierSet {
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
     'reflectDamagePercent', 'spellPenetration', 'missChance', 'weaponPenalty'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing', 'spellSaveDamage'];
-  static readonly broadSaves = ['fortitude', 'reflex', 'will'];
+  static readonly broadSaves: readonly string[] = SaveProgression.kinds;
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
     'controlledActions', 'noMissiles', 'flee', 'invisible', 'seeInvisible', 'darkvision', 'blindsight', 'ignoreConcealment',
     'rerollNaturalOnes', 'untargetable',

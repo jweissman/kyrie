@@ -175,8 +175,7 @@ export class MechanicsText {
   // A save by the quality it rests on, as the character sheet says it: "a Wisdom save against 19 avoids it".
   // With null for the actor, the save its page's stat line names, which says which and against what.
   static save(save: Save, actor?: Record<string, number> | null): string {
-    const outcome = save.leaveOne ? 'halves damage and leaves at least one hit point' : save.success === 'half' ? 'halves it' : save.lesser
-      ? `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}` : 'avoids it';
+    const outcome = EffectSummary.outcome(save);
     const quality = this.quality(save.stat ?? save.kind ?? 'magic');
     const again = save.again ? ', and is made again on each turn it holds, a success ending it' : '';
     if (actor === null) { return `the save ${outcome}${again}`; }

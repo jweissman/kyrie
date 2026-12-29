@@ -94,7 +94,7 @@ describe('spells that stay in a battle zone', () => {
     expect(run()).toEqual(run());
   });
   it('halves only the successful defender’s fire damage on the cast and the following round', () => {
-    const b = fight('incendiary_cloud', [ally(), { ...foe(), level: 20, dexterity: 20 }]);
+    const b = fight('incendiary_cloud', [ally(), { ...foe(), level: 20, dexterity: 48 }]);
     advance(b);
     const fire = b.record.flatMap(e => e.type === 'damage' && e.damageType === 'fire' ? [e] : []);
     expect(fire.map(e => [e.target, !!e.modifiers?.halfSave])).toEqual([

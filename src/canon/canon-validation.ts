@@ -218,6 +218,8 @@ export class CanonValidation {
   private classes() {
     for (const [id, c] of Object.entries(Canon.classes)) {
       const where = `class ${id}`;
+      if (!Array.isArray(c.goodSaves) || new Set(c.goodSaves).size !== c.goodSaves.length
+        || c.goodSaves.some(k => !ModifierSet.broadSaves.includes(k))) { this.fail(where, 'invalid save progression'); }
       c.abilities.forEach(a => this.ability(where, a, ['technique', 'spell']));
       this.features(where, c.features ?? []);
       for (const s of (c.skills ?? []).filter(s => !Canon.skills[s])) { this.fail(where, `grants unknown skill ${s}`); }

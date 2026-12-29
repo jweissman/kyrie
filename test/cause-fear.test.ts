@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { adept, foe, trial } from './support/spell-trial';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';
@@ -7,8 +8,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Cause Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20),
 // and the partial save it runs by
-// (a save's lesser hold): one foe of five Hit Dice or fewer afraid 1d4 rounds, or one round if it saves. This spec is
-// its play-identity test.
+// (a save's lesser hold): one foe of five Hit Dice or fewer afraid 1d4 rounds, or shaken one round if it saves.
 const c = new Content('dread');
 const fear = Content.abilities.find(a => a.id === 'terror')!;
 const at = (f: Fighter, level: number): Fighter => ({ ...f, level, hp: 400, maxHp: 400 });
@@ -25,6 +25,22 @@ const battle = (seed: string) => {
 const save = (events: CombatEvent[]) => events.find(e => e.type === 'save' && e.target === 'g5');
 const afraid = (b: Battle) => b.state.combatants.find(f => f.id === 'g5')!.statuses.find(s => s.id === 'fear')?.remaining;
 describe('Cause Fear, by the SRD\'s numbers', () => {
+  it('keeps Will saves against fear spells independent and honours immunity', () => {
+    for (const id of ['cause_fear_arcane', 'fear_cone']) {
+      const brave = { ...foe('brave', 90), saved: { fear: 3 } }, immune = foe('immune');
+      immune.equipment = { ...immune.equipment, modifiers: { immune: ['fear'] } };
+      const { cast, context } = trial(adept([id]), [brave, immune]);
+      cast(id, brave.id);
+      if (id === 'cause_fear_arcane') { cast(id, immune.id); }
+      expect(brave.statuses, id).toMatchObject([{ id: 'srd_shaken', remaining: 1 }]);
+      expect(brave.saved.fear).toBe(3);
+      expect(immune.statuses).toHaveLength(0);
+      expect(context.events.filter(e => e.type === 'save')).toMatchObject([
+        { target: 'brave', success: true, difficulty: id === 'fear_cone' ? 20 : 17 }]);
+      expect(context.events.filter(e => e.type === 'intercept')).toMatchObject([
+        { actor: 'immune', ward: 'Fear immunity' }]);
+    }
+  });
   it('Doom affects living foes of any Hit Dice only when they fail their fear save', () => {
     expect(Creation.spellbook('divine', 1)).toContain('doom');
     const removal = Content.abilities.find(ability => ability.id === 'remove_fear')!.effects
@@ -67,14 +83,19 @@ describe('Cause Fear, by the SRD\'s numbers', () => {
       e.save?.lesser]).toEqual([1, 'necromancy', 'death', 'enemy', 5, 'fear', 1]);
     expect(battle('a').legalCommands().filter(x => x.ability === 'terror').map(x => x.target)).toEqual(['g5']);
   });
-  it('leaves whoever fails afraid three rounds and whoever saves afraid one, at the SRD\'s difficulty', () => {
+  it('frightens on failure and shakes for one round on a save, at the SRD\'s difficulty', () => {
     const seen = { failed: 0, saved: 0 };
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']) {
       const b = battle(seed), roll = save(b.step({ actor: 'cleric', ability: 'terror', target: 'g5' }));
       expect(roll?.type === 'save' && [roll.kind, roll.difficulty]).toEqual(['fear', 14]);
       const saved = roll?.type === 'save' && roll.success;
-      expect(afraid(b)).toBeGreaterThanOrEqual(1);
-      expect(afraid(b)).toBeLessThanOrEqual(saved ? 1 : 4);
+      const shaken = b.state.combatants.find(f => f.id === 'g5')!.statuses.find(s => s.id === 'srd_shaken');
+      expect(shaken?.remaining).toBe(saved ? 1 : undefined);
+      if (saved) { expect(afraid(b)).toBeUndefined(); }
+      else {
+        expect(afraid(b)).toBeGreaterThanOrEqual(1);
+        expect(afraid(b)).toBeLessThanOrEqual(4);
+      }
       seen[saved ? 'saved' : 'failed']++;
     }
     expect(seen.failed * seen.saved).toBeGreaterThan(0);

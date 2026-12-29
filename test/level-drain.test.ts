@@ -53,8 +53,8 @@ describe('level drain', () => {
     expect([drained.base.level, LevelDrain.level(drained), after.level]).toEqual([5, 4, 4]);
     expect(after.maxHp).toBe(before.maxHp - LevelDrain.perLevel(before));
     expect(Fighting.thac0(after.level)).toBeGreaterThanOrEqual(Fighting.thac0(before.level));
-    expect(CharacterSheets.saves(ItemCatalog.canon, drained).map(b => Number(b.value)))
-      .toEqual(saves.map(b => Number(b.value) - 1));
+    // At fourth and fifth level the warrior has the same base saves (+4, +1, +1).
+    expect(CharacterSheets.saves(ItemCatalog.canon, drained)).toEqual(saves);
     expect(CharacterSheets.fighting(ItemCatalog.canon, drained).find(b => b.label === 'Drained')?.value)
       .toBe('a level taken: fighting as level 4 of 5, with the hit points and spells of it, until a restoration at a temple or by a cleric');
   });

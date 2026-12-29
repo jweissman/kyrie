@@ -4278,6 +4278,12 @@ Test the lifetime of a spell separately from the conditions it causes. Use the s
 rules for healing and harm. Continue with saves, object custody and movement. Adds to DR-552.
 Source: asks/2026-12-29-srd-capabilities.md.
 
+### DR-554 · Continue the SRD migration through shared rules · 2026-12-29 · active
+
+Continue DR-553 independently. Check each calling’s saves against the same spell in combat,
+in tactical forecasts and on the sheet. Count each spell version on its own evidence.
+Source: asks/2026-12-29-srd-continuation.md.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

@@ -104,6 +104,16 @@ describe('SRD spell extraction', () => {
     expect(spells.get('drain')?.attack).toBe('ranged touch');
     expect(spells.get('mass')?.duration).toBe('1 min./level');
   });
+  it('distinguishes a resisted touch from a willing subject and a later attacker', () => {
+    const target = { range: 'Touch', targets: 'Creature touched', save: 'Will negates', sr: 'Yes' };
+    expect(SrdPages.aimed('The subject is cursed.', target)).toBe('melee touch');
+    expect(SrdPages.aimed('', { ...target, save: 'Fortitude negates', targets: 'Living creature touched' }))
+      .toBe('melee touch');
+    expect(SrdPages.aimed('Attackers must save.', { ...target, sr: 'No' })).toBe('none');
+    for (const targets of ['Willing living creature touched', 'Dead creature touched']) {
+      expect(SrdPages.aimed('Recover damage.', { ...target, targets, save: 'None' })).toBe('none');
+    }
+  });
   it('inherits harmful touch and energy while keeping an explicit save and fixed damage', () => {
     const target = { range: 'Touch', targets: 'Living creature touched', save: 'None' };
     const harm = 'A dancing creature suffers a penalty to Armor Class.';

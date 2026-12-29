@@ -84,7 +84,8 @@ describe('1-3: peoples, species, variants and aspects', () => {
       made.base.charisma]).toEqual([iron.scores.str, iron.scores.dex, iron.scores.con, iron.scores.int, iron.scores.wis,
       iron.scores.cha]);
     expect(made.variations).toEqual(['iron']);
-    expect([golem.type, golem.traits, golem.statistics!.armor]).toEqual(['construct', ['construct'], 'plate']);
+    expect([golem.type, golem.traits, golem.statistics!.armor])
+      .toEqual(['construct', ['darkvision', 'construct'], 'plate']);
     const body = CombatProjection.fighter(ItemCatalog.canon, Probe.creature('hulk', { raceId: 'iron_golem' }), 'goblins');
     expect(Effects.immune(body, 'poison') && Effects.immune(body, 'sleep')).toBe(true);
     expect(Effects.modifiers(body).resistances?.slashing).toBe(0.5);
@@ -103,7 +104,7 @@ describe('4-6: classes, specializations, backgrounds, feats, spells and traits',
       'sanctify', ...picks]);
     // The SRD's abjuration beside Life since srd-proving-cases.md case 38.
     expect(Canon.abilities.resist_fire!.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life',
-      school: 'abjuration' });
+      school: 'abjuration', resistance: true, willingAllies: true });
     expect(source('divineSpell:resist_fire').domain).toBe('life');
     const plan = SpellSelection.plan(Canon.traits.vitalist!);
     expect(plan.levels.map(l => l.count)).toEqual([3, 2, 1]);

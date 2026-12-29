@@ -105,7 +105,7 @@
    "duration": "10 min./level",
    "save": "None",
    "sr": "Yes (harmless)",
-   "attack": "melee touch",
+   "attack": "none",
    "damage": {
     "dice": "1d6",
     "type": "untyped"
@@ -611,7 +611,7 @@
    "duration": "Permanent",
    "save": "Will negates",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch"
   },
   "binding": {
    "name": "Binding",
@@ -1518,7 +1518,7 @@
    "duration": "Instantaneous",
    "save": "Fortitude negates",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch"
   },
   "contingency": {
    "name": "Contingency",
@@ -2090,7 +2090,7 @@
    "duration": "Instantaneous/10 minutes per HD of subject; see text",
    "save": "Will negates",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch"
   },
   "death-ward": {
    "name": "Death Ward",
@@ -3810,7 +3810,7 @@
    "duration": "2 min./level (D)",
    "save": "None",
    "sr": "No",
-   "attack": "melee touch"
+   "attack": "none"
   },
   "gate": {
    "name": "Gate",
@@ -4758,7 +4758,7 @@
    "duration": "Instantaneous",
    "save": "Will negates; see text",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch"
   },
   "incendiary-cloud": {
    "name": "Incendiary Cloud",
@@ -6613,7 +6613,7 @@
    "duration": "1 min./level (D)",
    "save": "None",
    "sr": "No",
-   "attack": "melee touch"
+   "attack": "none"
   },
   "polymorph-any-object": {
    "name": "Polymorph Any Object",
@@ -7059,7 +7059,7 @@
    "duration": "Instantaneous",
    "save": "None; see text",
    "sr": "Yes (harmless)",
-   "attack": "melee touch"
+   "attack": "none"
   },
   "ray-of-enfeeblement": {
    "name": "Ray of Enfeeblement",
