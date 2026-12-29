@@ -157,9 +157,17 @@ export class AimMeanwhile {
   // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
   // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
   // gold there, and went to and fro between the two).
+  // Come home to a town, other work in hand comes before the rooms unseen: they are a journey down again, and the aim
+  // waits as well by the other (S0's warrior had the way to the Lull told him at his eleventh move, and with the
+  // king's hall held against him had yet to take it at his hundred and seventieth: DR-510).
   static past(aim: AimCase, at: Ended, told: Said): Said {
-    return (at.hands ? this.hands(aim, told, at) ?? this.unseen(aim, told, at.said)
+    return (at.hands ? this.hands(aim, told, at) ?? this.homework(aim, told, at.said) ?? this.unseen(aim, told, at.said)
       : at.through && this.nowhere(aim, told, true)) || told;
+  }
+  private static homework({ campaign, screen }: AimCase, told: Said, said: string): Said | undefined {
+    const home = screen.path.some(p => p.kind === 'settlement') && !screen.path.some(p => p.kind === 'site');
+    const other = home ? HeldLead.instead(campaign, screen) : undefined;
+    return other && { ...told, ...this.taking(other, told, said) };
   }
   // Someone here, or the way to someone known of; asked: whom to ask is said already.
   private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
