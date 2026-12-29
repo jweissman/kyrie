@@ -597,14 +597,14 @@ Feature: Countries and regions
 
   @OR-13615 @P2 @requirement
   Scenario: A line that ends at the capital says so when it is heard
-    Wanted: Three lines begin in the first hex and end at Dun Rìerdan, one hex north, where nobody goes before the map of the land: the Empty Seat, the College and the dragon's price. Whoever hears of one is told then that it ends there, and how far that is (DR-590)
+    Wanted: Three lines begin in the first hex and end at Dun Rìerdan, in the next country north, where nobody goes before the map of the land: the Empty Seat, the College and the dragon's price. Whoever hears of one is told then that it ends there, and how far that is (DR-590)
     How: One rule over the three, read from where the line's last place lies (BeyondEdge.places), never a sentence kept in each; a spec that nothing which can be finished before the map has a needed step at the seat
     Status: open (29 Dec)
     When: M22-beta, Game
 
-  @OR-13616 @P2 @requirement
-  Scenario: Some adventure is within a short walk of the first town in every world
-    Wanted: In five worlds measured the nearest adventure's way in is 2.5 to 7.5 hours from the first town, and the middle one 17 to 30: full, but a day's walk apart. One or two of them within three hours in every world, so that the second outing is another place and not a march (DR-590)
-    How: Gates keeps the late ones four cells off and off the roads; let the land near the first town keep a place for one or two, and measure again by RegionGates.nearest
+  @OR-13616 @P3 @requirement
+  Scenario: A world whose first town is not the reference game's keeps its adventures' ways in by it too
+    Wanted: Every new game has all 72 adventures' ways in within the first town's own hex. A world asked for by name whose first town is another kind (wren, kite, thorn, porthalen) has none there, and nobody leaves the hex before the map, so that, as the code reads (no life there was walked), it meets no adventure till the fourth level (DR-590)
+    How: RegionGates.leads is written for the reference game's town alone; write the ways in for any first town, the people who tell of them drawn from whoever it has
     Status: open (29 Dec)
-    When: M22-beta, Game
+    When: gamma, Game

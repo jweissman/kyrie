@@ -4178,22 +4178,23 @@ mythological background."
 Source: asks/2026-12-29-no-dead-cat.md. Adds to: DR-017, DR-227, DR-525. Capability: I-play/fights.feature. Rows:
 OR-13612, OR-13613, OR-13614.
 
-### DR-590 · Every adventure in the first hex; the capital one hex north, and nothing before the map needs it · 2026-12-29 · active
+### DR-590 · Every adventure in the first hex; the capital outside it, and nothing before the map needs it · 2026-12-29 · active
 
 "Are all the adventures in the first hex? I feel like we've been waffling about this ... some quest lines need the
 metropolis (I guess under compactification that should be in the starting hex too?)" The lead's call, which can be taken
 back:
 
-- **A hex is the world map's hex,** the whole of a country, days across. The small squares its land is drawn in are cells,
-  and are never called hexes in a ruling or a guide: the one word for both is where the wavering came from.
-- **Compactification is done, and stands:** every authored adventure has its way in within the first hex (DR-166). What
-  DR-258 lifted was the bound on the world, not that: the hexes beyond are drawn as they are walked into.
-- **The capital stays out of it,** one hex north in every world. A great city beside the first village would take the
-  first hour from the village (DR-036, DR-510), and the way there is what the map of the land is first for.
-- **Nothing that can be finished before the map asks for the capital.** The map comes at level 4, and nobody crosses
-  before. A line may begin in the first hex and end at the capital, as the Empty Seat, the College and the dragon's price
-  do; it says so when it is heard. What the first levels need of the capital comes to them: a notice, a messenger, a
-  company of its folk on the road.
+- **A hex is one hex of the world map,** about an hour's walk across, with many places in it. It has never meant a
+  country (the owner, the same evening); a country is twenty hexes by fourteen.
+- **Compactification is done, and stands:** in every new game each authored adventure has a way in within the first
+  town's own hex, a track half an hour off its woods, found and not shown (DR-166, DR-281). What DR-258 lifted was the
+  bound on the world, not that. Each has a second way in, its gate out in the country, which is the map's.
+- **The capital stays out of it,** in the next country north. A great city beside the first village would take the first
+  hour from the village (DR-036, DR-510), and the way there is what the map of the land is first for.
+- **Nothing that can be finished before the map asks for the capital.** The map comes at level 4, and nobody leaves the
+  hex before. A line may begin in the first hex and end at the capital, as the Empty Seat, the College and the dragon's
+  price do; it says so when it is heard. What the first levels need of the capital comes to them: a notice, a messenger,
+  a company of its folk on the road.
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 

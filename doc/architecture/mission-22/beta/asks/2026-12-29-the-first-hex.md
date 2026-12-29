@@ -5,8 +5,11 @@
 > compactification that should be in the starting hex too?) -- I guess just curious how you've handled this and whether
 > you feel there's a contradiction we need an architectural ruling on around this
 
-Read from the tree the same evening: all 72 authored adventures are placed in the first hex, the world map's hex, which is
-the whole first country; Dun Rìerdan is the chief town of the next hex north in every world, and three lines end there
-(the Empty Seat, the College, the dragon's price). In five worlds measured (s0, s4, wren, kite, thorn) the nearest
-adventure is 2.5 to 7.5 hours' walk from the first town, the middle one 17 to 30, the farthest 32 to 48, and the road
-north to the march 3.5 to 24.5. Ruled in DR-590; what follows from it is OR-13615 and OR-13616.
+> "Hex" has _never_ meant the whole first country? Why would that even make sense
+
+The second was to the lead's first answer, which had called the whole first country a hex and measured the walk to each
+adventure's outer gate. Both were wrong. Read again: a hex is one of the map's, about an hour across, and a country is 280
+of them. In a new game all 72 adventures have a way in within the first town's own hex, half an hour off its woods, led to
+one at a time. A world asked for by name, whose first town is not the reference game's (wren, kite, thorn), has none
+there. Dun Rìerdan is the chief town of the next country north, and three lines end at it: the Empty Seat, the College and
+the dragon's price. Ruled in DR-590; what follows from it is OR-13615 and OR-13616.
