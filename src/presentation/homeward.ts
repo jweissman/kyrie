@@ -1,6 +1,6 @@
-import type { CampaignView } from '../campaign-view';
 import type { WayInfo } from '../process';
 import { CompanySenses } from './company-senses';
+import type { GlancePage } from './glance-page';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HomeTown } from './home-town';
@@ -13,6 +13,7 @@ import { WayPast } from './way-past';
 // The way to what mends the company: its row, or what stands in it (past).
 export interface Way { bed?: Candidate; past?: string }
 type Snare = Pick<WayInfo, 'snare'>;
+type Campaign = GlancePage['campaign'];
 // The one search for the row a company goes home by (OR-13282): to a healer, a bed, or toward the town, from wherever
 // it stands. It had been five, in as many files, and what one had learned of a death the others had not: the hurt were
 // kept from a rest beside a danger, and led to one by the way home (OR-13287).
@@ -24,7 +25,7 @@ export class Homeward {
   // yard to Captain Morrow, and back, and up again. Another way toward the town is, else what stands is said.
   // Nor by a way at a risk (a trap risked, a way with no coming back), which the gold never carries (impatient-
   // presser-v3-3, P73: Wenna down and Tam at four, it had been gold on "Risk the humming thing … it could kill").
-  static way(campaign: CampaignView, screen: Screen, cands: Candidate[], cures = true): Way {
+  static way(campaign: Campaign, screen: Screen, cands: Candidate[], cures = true): Way {
     const healer = this.step(campaign, screen, cands, cures), bed = healer ?? this.toward(campaign, cands);
     const town = HomeTown.rooms(campaign), risky = !!bed && this.risky(bed);
     const to = bed && screen.exits.find(e => e.id === bed.exit)?.destination;
@@ -42,7 +43,7 @@ export class Homeward {
   // Wenna, down at the shrine, had no bed known to her there); else a way or journey to where a healer is; else the
   // journey into the first town, the scene's own where it lays one (Itineraries.aimed lays it while one is down),
   // though no reason of the aim's makes it a candidate (Affordances.journeys: only to where the aim names).
-  private static step(campaign: CampaignView, screen: Screen, cands: Candidate[], cures: boolean):
+  private static step(campaign: Campaign, screen: Screen, cands: Candidate[], cures: boolean):
     Candidate | undefined {
     const open = cands.filter(c => !c.barred), home = HomeTown.of(campaign);
     const healers = cures ? CompanySenses.healers(campaign) : new Set<string>();
@@ -88,11 +89,11 @@ export class Homeward {
   // been the charnel passage next door. In the town already, no way of it is the way to it (OR-2430: the green and the
   // store had each led to the other). By a row that can be taken: at a portal half buried in scree, "Dig the portal
   // out", with no shovel to dig, was all the page led with, and the open way past it was not led by (OR-11720).
-  static toward(campaign: CampaignView, cands: readonly Candidate[]): Candidate | undefined {
+  static toward(campaign: Campaign, cands: readonly Candidate[]): Candidate | undefined {
     const first = this.first(campaign);
     return first ? cands.find(c => c.exit === `exit:${first}` && !c.barred) : undefined;
   }
-  private static first(campaign: CampaignView): string | undefined {
+  private static first(campaign: Campaign): string | undefined {
     const here = Knowing.here(campaign), town = HomeTown.rooms(campaign);
     return here && !town(here) ? WayPast.first(campaign, here, town) : undefined;
   }
@@ -100,7 +101,7 @@ export class Homeward {
   // nothing at all is led (Glance): the next true lead, not nothing (OR-417). As the way out (OR-411), said so by its
   // icon: plain, on thorn's walk the way back up had been one of the fifteen turns with nothing marked. But never a
   // retreat drawn as worth a look (test/small/frontier): the way out of what the aim is about is led plain.
-  static led(campaign: CampaignView,
+  static led(campaign: Campaign,
     at: { acts: Promoted[]; cands: readonly Candidate[]; out?: ReadonlySet<string> }): Promoted[] {
     const way = this.toward(campaign, at.cands);
     const back = !!way && (way.whys.includes('retreat') || !!at.out?.has(way.exit ?? ''));
@@ -110,7 +111,7 @@ export class Homeward {
   // before any way further in (DR-397): in the old workings of s4, the goblins seen in the drift, a mage and her
   // friends had been led from the crossing back to the stope three times over (OR-8125). Not for one alone.
   private static readonly further = new Set<Why>(['leads', 'onward', 'deeper', 'unvisited']);
-  static by(campaign: CampaignView, nearer: Promoted[], cands: Candidate[]): Promoted | undefined {
+  static by(campaign: Campaign, nearer: Promoted[], cands: Candidate[]): Promoted | undefined {
     const home = nearer.every(a => this.further.has(a.why)) ? this.toward(campaign, cands) : undefined;
     const to = home && this.first(campaign);
     return to && Guarded.beyond(campaign, to) && !Guarded.dreaded(campaign, to) ? Promotion.wayOut(home) : undefined;
@@ -119,24 +120,24 @@ export class Homeward {
   // the way round is taken from here too. A cleric's company, hurt, was led from a gallery with a clear way to the
   // stair back into the hall of the bones, whose way to that stair has a glyph on it, and by it straight back to the
   // gallery (test/gold-rounds-c; OR-12895).
-  private static snared(campaign: CampaignView, town: (id: string) => boolean): boolean {
+  private static snared(campaign: Campaign, town: (id: string) => boolean): boolean {
     const here = Knowing.here(campaign), way = here ? KnownWays.way(campaign, here, town, { able: true }) : undefined;
     const over = new Set(way?.legs.slice(1).map(l => `${l.passage}>${l.to}`));
     return over.size > 0 && KnownWays.every(campaign).some(w => this.snares(w) && over.has(`${w.passage}>${w.to}`));
   }
   private static snares(this: void, way: Snare): boolean { return !!way.snare; }
-  private static legs(campaign: CampaignView, from: string | undefined, town: (id: string) => boolean,
+  private static legs(campaign: Campaign, from: string | undefined, town: (id: string) => boolean,
     how: { able?: boolean; barred?: boolean }): string[] {
     return (from ? KnownWays.way(campaign, from, town, how)?.legs : undefined)?.map(l => l.to) ?? [];
   }
   // The first of these rooms where such a band is, and who ("the mill yard, past Captain Morrow").
-  private static band(campaign: CampaignView, rooms: string[]): string | undefined {
+  private static band(campaign: Campaign, rooms: string[]): string | undefined {
     const place = rooms.find(p => Guarded.dreading(campaign, p)), band = place && Guarded.dreading(campaign, place);
     return band && `${CompanySenses.label(campaign, place)}, past ${Guarded.named(campaign, band)}`;
   }
   // A way toward the town past no such band, its first room's way from here at no risk, by the fewest legs, or none.
   // shuns: the ways not taken further on either.
-  private static round(campaign: CampaignView, screen: Screen, cands: Candidate[], shuns?: (way: Snare) => boolean):
+  private static round(campaign: Campaign, screen: Screen, cands: Candidate[], shuns?: (way: Snare) => boolean):
     Candidate | undefined {
     const here = Knowing.here(campaign), ways = cands.filter(c => !!c.exit);
     const at = new Set(ways.filter(c => this.risky(c)).map(c => c.exit));
