@@ -397,6 +397,9 @@ export class ChoiceList {
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: c.onward ?? [this.onward] }]; }
     if (c.watched) { return [{ id: 'clock', title: '', tone: 'ability', glyph: '▶', choices: c.watched.rows }]; }
     if (!c.ours || c.time?.running) { return c.time?.running ? FightPace.held() : []; }
+    if (c.abilities.some(a => a.id === 'celerity')) {
+      return FightPace.interrupt(c.abilities.map(a => this.ability(a, c)));
+    }
     const risen = FightStakes.risen(c.abilities);
     const titles: Record<string, string> = { tempo: 'Engage', orders: 'Company orders', strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', hurt: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' };

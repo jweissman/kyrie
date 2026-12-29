@@ -1,3 +1,4 @@
+import { Interrupt } from './interrupt';
 import { Nonlethal } from './rules/nonlethal'; import { Targeting } from './rules/targeting';
 import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
@@ -116,7 +117,8 @@ export class Battle {
   // for every choice had been a fifth of a reckoning (OR-145 (b): a1's "Ask Eamon about the king-barrow", 1.2 s).
   get view(): Readonly<BattleState> { return this.seen(this.acting); }
   // Whose turn it is, by id; none once the fight has ended.
-  get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
+  private interrupt?: Interrupt;
+  get acting(): string { return this.outcome ? '' : this.interrupt?.caster.id ?? this.order[this.cursor]!; }
   // The same as it stands for one whose turn it is, or were it theirs.
   private seen(actor: string): BattleState {
     const { departed, barked } = this, intents = this.intents.record;
@@ -155,6 +157,7 @@ export class Battle {
   // The same uncopied, to be read only, as view is.
   get offered(): readonly Command[] {
     if (this.outcome) { return []; }
+    if (this.interrupt) { return this.interrupt.offered(this.standing()); }
     const actor = this.acting, own = this.personal(), hand = this.company?.hand(own) ?? own;
     return this.offerTime && this.playerControls(actor) ? [...hand, ReadyClock.engaging(actor)] : hand;
   }
@@ -165,20 +168,13 @@ export class Battle {
   // Orsino's control: the company commands its own unless they are turned (charmed); domination hands control to the
   // other side, so a dominated foe is the company's to command and a dominated companion is not.
   playerControls(id: string): boolean { return FightOptions.control(this.fighters.find(x => x.id === id)); }
-  // A creature acting at random (Orsino's randomActions) falls on one of the things it could do: never on getting away,
-  // which a mind gone astray does not happen into (a confused pike had fled the company that was killing it).
   private impulsive(actor: Fighter) {
-    delete this.impulse;
-    if (!Effects.modifiers(actor).randomActions) { return; }
-    const legal = this.commandsFor(actor).filter((c, _, all) => c.ability !== 'flee' || all.every(x => x.ability === 'flee'));
-    if (!legal.length) { return; }
-    const own = this.plain(legal);
-    this.impulse = own[this.expressions.number(`1d${own.length}`) - 1]!;
-    this.history.push({ type: 'random', turn: this.turn, actor: actor.id });
+    this.impulse = FightOptions.impulse(actor, () => this.commandsFor(actor), list => this.plain(list), this.context());
   }
   // The automatic choice for whoever acts now: a creature carries out the intent it declared when the round began
   // if it still can (its target may have fallen, or it may be compelled), and otherwise does the best it can.
   chosen(order?: CompanyOrder): Command {
+    if (this.interrupt) { return { ...this.offered[0]! }; }
     const actor = this.actor(), automatic = this.company?.automatic;
     if (automatic && !order) { return automatic; }
     const tactics = this.active?.tactics ?? this.company?.using(order);
@@ -209,25 +205,14 @@ export class Battle {
     const first = this.muster?.quiet && this.rounds === 1 && this.history.length === 1 ? this.muster : undefined;
     this.intents = new Intents(first?.meant);
     if (first?.meant) { return; }
-    const theirs = this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters');
-    // One of a band gathers a heavy blow at a time, each of those who could in turn; and none where the company, having
-    // seen them first, acts before anyone: it would land with no turn between.
-    const begins = this.opening === 'seen' ? undefined : HeavyBlow.next(theirs, this.kit, this.rounds);
-    for (const f of theirs) {
-      const legal = this.commandsFor(f);
-      const wound = f.windup && legal.find(c => c.ability === f.windup!.ability && c.target === f.windup!.target);
-      if (f.windup && !wound) { delete f.windup; }
-      const free = f === begins ? HeavyBlow.worthwhile(legal, f, this.fighters, this.catalog) : this.ungathered(legal);
-      if (legal.length) { this.intents.set(f.id, wound ?? Tactics.choose(this.seen(f.id), free)); }
-    }
-    const gathers = begins && this.heavy(begins.id) ? begins : undefined;
-    for (const c of HeavyBlow.screen(gathers, theirs, f => this.commandsFor(f))) { this.intents.set(c.actor, c); }
+    this.intents.declare(this.plans(), this.rounds, this.opening === 'seen');
     if (first) { first.meant = new Map(this.intents); }
   }
   // Whether one means a heavy blow this round, to gather or to land.
   private heavy(id: string): boolean { return !!this.kit.get(this.intents.get(id)?.ability ?? '')?.windup; }
   // A player response can be considered here, before done keys the dice or consumes a turn.
   get pendingBlow(): Command | undefined {
+    if (this.interrupt && !this.outcome) { return { ...this.interrupt.blow }; }
     if (this.outcome || !this.actor().windup || this.playerControls(this.acting)) { return undefined; }
     const command = this.chosen();
     return HeavyBlow.lands(this.actor(), command) ? command : undefined;
@@ -242,7 +227,7 @@ export class Battle {
   // Whether an act is one whoever acts now could do: read of it alone where that can say so (FightOptions.stands), else
   // of all they could do.
   private could(command: Command): boolean {
-    if (!this.outcome && command.actor === this.acting && this.impulse?.actor !== command.actor) {
+    if (!this.interrupt && !this.outcome && command.actor === this.acting && this.impulse?.actor !== command.actor) {
       const f = this.actor();
       if (this.kit.holds(command, this.as(f)) || this.options.stands(command, f, this.standing())) { return true; }
     }
@@ -255,7 +240,29 @@ export class Battle {
   }
   // Whoever acts now does what it would (chosen), found open to it as it was chosen.
   act(): CombatEvent[] { return this.done(this.chosen()); }
+  private answer(command: Command): CombatEvent[] {
+    const held = this.interrupt!, start = this.history.length, actor = this.actor();
+    if (held.passes(command)) { delete this.interrupt; return this.done(held.blow); }
+    this.expressions.keyed(this.rounds + ':' + this.draws.of(held.caster.id) + ':interrupt');
+    const next = held.answer(command, this.context(held.caster));
+    this.expressions.keyed(this.rounds + ':' + this.draws.of(actor.id));
+    this.finishIfEliminated();
+    if (next !== 'more' || this.outcome) {
+      delete this.interrupt;
+      if (!this.outcome && next === 'resume' && this.could(held.blow)) {
+        this.done(held.blow); return structuredClone(this.history.slice(start));
+      }
+      if (!this.outcome) {
+        if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
+        this.endTurn(actor); if (!this.outcome) { this.advance(); }
+        this.redeclare();
+      }
+    }
+    this.commit();
+    return structuredClone(this.history.slice(start));
+  }
   private done(command: Command): CombatEvent[] {
+    if (this.interrupt) { return this.answer(command); }
     const actor = this.actor();
     if (this.offerTime && this.playerControls(actor.id)) {
       this.offerTime = false;
@@ -287,7 +294,7 @@ export class Battle {
     // One foe of several getting away leaves the fight alone, and the rest fight on; the last, or the company, ends
     // it (one wolf of three fleeing ended the fight, and counted as a win over all three: the review's A15).
     if (context.retreat && !context.location && actor.team !== 'fighters' && this.others(actor)) {
-      this.depart(actor); this.finishIfEliminated();
+      Parley.depart(actor, this.context(), this.departed); this.finishIfEliminated();
     } else if (context.retreat || context.location) { this.finish('escaped', 'retreat', { actor: actor.id, team: actor.team }); }
     else { this.finishIfEliminated(); }
     // Draw a fresh impulse on each extra action. Private time leaves the actor's ordinary actions untouched.
@@ -325,14 +332,12 @@ export class Battle {
   // declared again, as its turn would choose, so that what the company sees coming is what comes (play 8: a revenant
   // taunted by a drover still "meant to use claws on Maren").
   private redeclare() {
-    for (const [id, intent] of this.intents) {
-      const f = this.fighters.find(x => x.id === id);
-      if (f && f.hp > 0 && this.options.stands(intent, f, this.standing())) { continue; }
-      const legal = f && f.hp > 0 ? this.commandsFor(f) : [];
-      if (legal.some(c => c.ability === intent.ability && c.target === intent.target)) { continue; }
-      if (!legal.length) { this.intents.delete(id); continue; }
-      this.intents.set(id, Tactics.choose(this.seen(id), this.ungathered(this.plain(legal))));
-    }
+    const at = this.plans();
+    this.intents.revise(at, (c, f) => !!this.options.stands(c, f, at), legal => this.plain(legal));
+  }
+  private plans() {
+    return { ...this.standing(), kit: this.kit, commands: this.commandsFor.bind(this),
+      seen: this.seen.bind(this), ungathered: this.ungathered.bind(this) };
   }
   // What can be done in this fight: the catalog's abilities, and the things the company carries to use up.
   get repertoire(): ArenaAbility[] { return this.abilities; }
@@ -384,24 +389,10 @@ export class Battle {
     this.order = active ? active.clock.round(living, rolls, this.opening)
       : rolls.sort((a, b) => Number(this.heavy(b.id)) - Number(this.heavy(a.id))).map(r => r.id);
   }
-  // Combat.round: a foe that has turned to flight leaves before anyone rolls, and what it summoned goes with it; and
-  // a band that breaks, broken (see Morale).
   private rout() {
-    const broken = this.terms.breaks ? Morale.broken(this.fighters, this.departed)
-      : Parley.shaken(this.fighters, this.departed, { terms: this.terms, tested: this.tested, catalog: this.catalog,
-        turn: this.turn, events: this.history, dice: this.expressions });
-    if (broken.length) { this.broke = true; }
-    for (const f of new Set([...this.fighters.filter(x => x.hp > 0 && x.team !== 'fighters' && Effects.modifiers(x).flee),
-      ...broken])) {
-      this.depart(f);
-      this.history.push({ type: 'flee', turn: this.turn, actor: f.id, success: true });
-    }
-  }
-  private depart(f: Fighter) {
-    for (const g of [f, ...this.fighters.filter(s => s.summoner === f.id)]) {
-      if (!ShakingOff.depart(g, this.context())) { continue; }
-      if (!g.summoner) { this.departed.push(g); }
-    }
+    const broke = Parley.rout(this.context(), this.departed, { terms: this.terms, tested: this.tested,
+      catalog: this.catalog, turn: this.turn, events: this.history, dice: this.expressions });
+    this.broke ||= broke;
   }
   // Whether others of its side are still in the fight and standing, not counting what it summoned.
   private others(f: Fighter): boolean {
@@ -443,6 +434,9 @@ export class Battle {
       if (this.outcome) { return; }
       if (actor.hp > 0 && !Nonlethal.out(actor) && !actor.statuses.some(s => Effects.skips(s.id))) {
         this.actions = Battle.actionsOf(actor); this.impulsive(actor);
+        if (actor.windup) {
+          this.interrupt = Interrupt.open(this.pendingBlow, this.standing(), this.options, this.kit);
+        }
         return;
       }
       // A creature that loses its turn loses the blow it was winding up.

@@ -169,7 +169,8 @@ export class AbilityUse {
     Object.assign(context, { spell, spellCastId, spellProfile });
     if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context, completed); }
     context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
-    return { outcome: applied || ability.id === Spellcasting.maintain ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
+    // These spells give control back to the battle after a successful casting check.
+    return { outcome: applied || ability.id === Spellcasting.maintain || ability.id === 'celerity' ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
   }
   private static resolve({ landed, first, whole, targetId, expressions, context, actor, split }: {

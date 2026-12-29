@@ -139,7 +139,7 @@ entries, or 839 after merging five alternate lesser orb names. The report checks
 school and level against the playable arcane list. It can miss unrecorded synonyms. It uses
 the SRD manifest for Core availability and proof, independently of the supplement matches.
 
-51 supplemental spells cover 69 rows. The 16 added in DR-595 cover 29 of those rows.
+52 supplemental spells cover 70 rows. The 16 added in DR-595 cover 29 of those rows.
 
 - [Repair Minor through Critical Damage](https://admin.dndtools.org/spells/spell-compendium--86/repair-critical-damage--4091/)
   mend a damaged construct on either side. Touch uses ordinary creature selection.
@@ -190,17 +190,18 @@ can still brace the target and leave the attacker open. The live fight stays unt
 An owner-turn condition now ticks at turn end even if it prevented the turn. A one-turn
 daze skips exactly one action window, including under active time.
 
-**Celerity remains open.** Reactions.provoke answers automatically inside an action.
-ApparentTime continues the current actor's turn. A voluntary interrupt needs a choice
-before a different actor's action resolves. Start with one telegraphed heavy blow.
+**Celerity (DR-603).** The fourth-level spell can interrupt a gathered heavy blow
+aimed at its caster. The player can pass for free or spend the slot and choose a single
+action. A second spell costs its own slot. A natural attack takes one swing. A windup,
+escape, call to yield, timed sequence or Time Stop cannot take this action. The caster
+is dazed through their next turn. A guard meets the blow. Enough damage breaks it.
+Ethereal Jaunt can put the target beyond reach. The attacker gets no replacement attack.
+The command transcript replays both choices under either clock (test/celerity.test.ts).
 
-1. Hold the declared command with its actor, target, initiative cursor, active clock
-   and draw key. Offer pass or interrupt before the blow rolls. Opening the choice costs nothing.
-2. On acceptance spend one slot, suppress nested prompts, take the permitted action
-   and record the caster's daze through the next turn. Distinguish a move, a standard
-   action and a full round before offering the three versions.
-3. Recheck the original actor and target, resume once if legal and advance once.
-   Test an invalidated blow and slot use across a save and replay in both initiative modes. ReadyClock must preserve turns owed during windup.
+Other threats and protecting a companion need a broader trigger and a policy for
+ordering multiple responders. Lesser and Greater Celerity need move and full-round
+action costs. A campaign save during the decision still needs a round-trip proof.
+These supplemental spells have no bearing on the core SRD score.
 
 Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
 with a measured difference, conversion or proof still open. The other 72 are absent at the

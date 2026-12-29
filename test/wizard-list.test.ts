@@ -9,10 +9,11 @@ describe('the supplied wizard list', () => {
     expect(levels.reduce((n, l) => n + l.coreTitles, 0)).toBe(377);
     expect(levels.reduce((n, l) => n + l.supplementRows, 0)).toBe(878);
     expect(levels.reduce((n, l) => n + l.supplementTitles, 0)).toBe(839);
-    expect(levels.reduce((n, l) => n + l.matchedRows, 0)).toBeGreaterThanOrEqual(69);
-    expect(levels.reduce((n, l) => n + l.offered, 0)).toBeGreaterThanOrEqual(51);
+    expect(levels.reduce((n, l) => n + l.matchedRows, 0)).toBeGreaterThanOrEqual(70);
+    expect(levels.reduce((n, l) => n + l.offered, 0)).toBeGreaterThanOrEqual(52);
     expect(levels[1]!.matches).toContain('whelm');
     expect(levels[2]!.matches).toContain('dimension_hop');
+    expect(levels[4]!.matches).toContain('celerity');
     expect(levels[8]!.matches).toContain('power_word_petrify');
     expect(levels[1]!.matches.filter(k => k.startsWith('orb_of_'))).toHaveLength(5);
     expect(levels[5]!.matches).toContain('greater_fireburst');

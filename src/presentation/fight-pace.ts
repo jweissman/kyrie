@@ -4,6 +4,14 @@ import { FightThreshold } from './fight-threshold';
 
 export class FightPace {
   static readonly hold = 'hold_time';
+  static interrupt(rows: Choice[]): Section[] {
+    const cast = rows.find(r => r.id === 'ability:celerity')!, pass = rows.find(r => r.id === 'ability:wait')!;
+    return [{ id: 'answer', title: 'Before the blow lands', tone: 'spell', glyph: '✦', choices: [
+      { ...cast, label: 'Cast Celerity', note: 'Act before the blow. Lose your next turn.',
+        about: 'Spend a spell slot to act once now. You will be dazed through your next turn.' },
+      { ...pass, label: 'Let the blow land', note: 'Keep the spell ready.', about: 'Face the attack as it stands.' }
+    ] }];
+  }
   static held(): Section[] {
     return [{ id: 'clock', title: '', tone: 'ability', glyph: 'Ⅱ',
       choices: [{ id: this.hold, command: this.hold, label: 'Pause combat', tone: 'ability' }] }];

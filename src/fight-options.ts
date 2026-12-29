@@ -5,7 +5,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
 import type { Command, Fighter } from './model';
 import type { BattleAbilities } from './battle-abilities';
-import { Effects } from './effects';
+import { Effects, type EffectContext } from './effects';
 import { Parley } from './parley';
 import { Summoning } from './summoning';
 import { HitDicePool } from './rules/hit-dice-pool';
@@ -21,6 +21,18 @@ export interface Standing { fighters: Fighter[]; catalog: ItemCatalog; departed:
 // second far more often than the first (whether each blow meant still can be struck, after every act), and had worked
 // out all a creature could do each time to answer it: a quarter of a forecast's fights (OR-10391).
 export class FightOptions {
+  // A creature acting at random (Orsino's randomActions) falls on one of the things it could do: never on getting away,
+  // which a mind gone astray does not happen into (a confused pike had fled the company that was killing it).
+  static impulse(actor: Fighter, commands: () => readonly Command[],
+    plain: (list: readonly Command[]) => readonly Command[], context: EffectContext) {
+    if (!Effects.modifiers(actor).randomActions) { return; }
+    const legal = commands().filter((c, _, all) => c.ability !== 'flee' || all.every(x => x.ability === 'flee'));
+    if (!legal.length) { return; }
+    const own = plain(legal);
+    const chosen = own[context.expressions!.number(`1d${own.length}`) - 1]!;
+    context.events.push({ type: 'random', turn: context.turn, actor: actor.id });
+    return chosen;
+  }
   constructor(private readonly kit: BattleAbilities, private readonly areas?: { contains(id: string): boolean }) {}
   static control(f?: Fighter): boolean {
     if (!f) { return false; }
@@ -53,10 +65,16 @@ export class FightOptions {
   }
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
-  private ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
+  immediate(actor: Fighter, fighters: Fighter[]): boolean {
+    const a = this.kit.get('celerity');
+    return !!a && actor.abilities.includes(a.id) && this.ready(actor, a, fighters, true);
+  }
+  private ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[], immediate = false): boolean {
+    const id = Metamagic.original(a.id);
+    if (!immediate && id === 'celerity') { return false; }
     if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)
       && !(actor.channel?.holding && this.areas?.contains(actor.channel.holding))) { return false; }
-    return !a.world && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0) && Spellcasting.affordable(actor, a)
+    return !a.world && !(actor.cooldowns[id] ?? 0) && Spellcasting.affordable(actor, a)
       && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))

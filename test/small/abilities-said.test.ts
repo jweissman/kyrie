@@ -41,7 +41,8 @@ describe('every catalog ability as an effect sentence', () => {
     // Fifteen more wizard spells for combat and exploration.
     // Eleven cleric list gaps, thirteen new prayers and the arcane Break Enchantment.
     // Twenty wizard spells, two shared prayers and a Travel lesson.
-    expect(census.total).toBe(1157);
+    // Celerity answers a heavy blow (DR-603).
+    expect(census.total).toBe(1158);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

@@ -4374,6 +4374,15 @@ the bolt it drew stays open.
 
 Source: asks/2026-12-29-metamorphosis.md. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
 
+### DR-603 · Celerity can answer a heavy blow · 2026-12-29 · active
+
+Before a gathered blow falls, its target can spend Celerity to take one combat action.
+Keep the attack and initiative in place. Passing preserves the original roll. After the
+borrowed action, daze the caster through their next turn and check the attack again.
+A broken blow or a target beyond reach costs the attacker the blow.
+
+Source: asks/2026-12-29-celerity.md. Adds to DR-601. Capability: I-play/fights.feature.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:
