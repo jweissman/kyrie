@@ -8,9 +8,9 @@ import { Tiny } from '../support/tiny';
 // unclaimed, a friend at five of eight and a bed kept for them for nothing.
 const four = (t: Tiny) => t.glance.acts.map(a => `${a.continues ? '*' : ''}${a.label}`);
 // The first row taken until the company is on the road: each, in its words.
-const walked = async (t: Tiny): Promise<string[]> => {
+const walked = async (t: Tiny, to = 't__mill'): Promise<string[]> => {
   const out: string[] = [];
-  while (t.where() !== 't__mill' && out.length < 12) {
+  while (t.where() !== to && out.length < 12) {
     const [first] = t.glance.acts;
     out.push(first!.label);
     await t.perform(first!.command!);
@@ -66,6 +66,41 @@ describe('a town come home to', () => {
       Goal false.`, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'] });
     await t.follow('deep').play('aquamarine: Take');
     expect(four(t)).toEqual(['To the green, to sell the aquamarine', '*Down to the crypt']);
+  });
+  // S0's warrior came up from seven of fifteen goings down with no new room seen, hungry within the hour each time
+  // (28 December).
+  describe('has food for the way below', () => {
+    const below = (gold: number) => Tiny.start(`Place ley "Ley" is settlement.
+      Place church "the church" is room within ley indoors. Place green "the green" is room within ley outdoors.
+      Place gate "the gate" is room within ley outdoors. Place crypt "the crypt" is room within ley underground.
+      Place barrow "the barrow" is room within ley underground.
+      Passage door "the church door" is door between church and green.
+      Passage lane "the lane" is path between green and gate taking 2 minutes.
+      Passage stair "the stair" is path between church and crypt taking 1 minutes.
+      Passage hole "the hole" is path between crypt and barrow taking 1 minutes.
+      Person osk "Osk" at gate { Role "a trader". Ancestry human. Peaceable. Pronouns he. Sells rations for 2 coin from 6. }
+      Company party "You" of 1 at gate. Initially Set quantity(party, gold) to ${gold}.
+      Objective deep when not been(party, barrow) toward barrow "Go down to {barrow}.".
+      Goal false.`, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'] });
+    const down = ['^To the green', '^To the church', '^Down to the crypt', '^Up to the church'];
+    it('for two goings down, and none before the first', async () => {
+      const t = (await below(20)).follow('deep');
+      expect(four(t)).toEqual(['*To the green']);
+      await t.play(...down);
+      expect(four(t)).toEqual(['To the gate, for food', '*Down to the crypt']);
+      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy a ration from Osk · 2 coin',
+        'Buy a ration from Osk · 2 coin', 'To the church', 'Down to the crypt']);
+      expect(t.screen.purse).toMatchObject({ coin: 16, rations: 2 });
+    });
+    it('as far as the coin goes', async () => {
+      const t = (await below(3)).follow('deep');
+      await t.play(...down);
+      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy a ration from Osk · 2 coin',
+        'To the church', 'Down to the crypt']);
+      const poor = (await below(1)).follow('deep');
+      await poor.play(...down);
+      expect(four(poor)).toEqual(['*Down to the crypt']);
+    });
   });
   it('waits on an aim that the day would take', async () => {
     const now = (await HomeTown.come(0.7)).journey.measure('watch', 'clock');
