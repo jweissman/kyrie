@@ -7,6 +7,7 @@ import type { Leaf } from '../presentation/fold';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import { ItemUses } from '../presentation/item-uses';
 import { Spent } from '../presentation/spent';
+import { TalkFocus } from '../presentation/talk-focus';
 import { DangerRows } from './danger-rows';
 import type { Seats } from './four-seats';
 import type { MenuNode } from './menu-tree';
@@ -243,7 +244,10 @@ export class PlaceRest {
     return !!c.kindles || c.tone === 'company' && !!c.binds?.site
       && !ChoiceKind.time.has(c.does ?? '') && !ChoiceKind.care.has(c.does ?? '');
   }
+  // An order to somebody who has come along stands on the company's sheet (TalkFocus.orders), nothing of the place's: a
+  // healer's page had given its two empty places to "Ask Avelina Read to stay here" and the pedlar's (OR-13424).
   private static rank(c: Choice): number {
+    if (TalkFocus.orders.has(c.does ?? '')) { return 4; }
     if (this.ofPlace(c)) { return 2; }
     return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2
       : ChoiceKind.time.has(c.does ?? '') ? 3 : 4;

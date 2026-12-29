@@ -1959,6 +1959,17 @@ Feature: Rows, lenses and the frame
     Status: closed (28 Dec, join-1229): whoever the page has just told of takes the places its first page leaves empty, and stands behind no turn (PlaceRest.pages); the Master of the college of Dun Ri had spoken, and the page of two rows had her on the next
     When: M22-beta, Game
 
+  @OR-13424 @P3 @defect
+  Scenario: An order to somebody who has come along is no row of the place
+    Wanted: The empty places of a first page hold no order to a companion, which stands among the company's own rows |
+      one-menu-census, the healer's house, 29 December
+    Spec: test/small/commander.test.ts
+    In: a commander
+    Test: has the order among the company's own rows, and on no page of the place's
+    Status: closed (29 Dec, talk-x-1228): an order to a companion stands among the company's own rows, on the pages of
+      Yourself (PlaceRest.rank, TalkFocus.orders); the healer's first page had two empty places, filled by "Ask Avelina Read to stay here" and the pedlar's
+    When: M22-beta, Game
+
   @OR-13161 @P2 @defect
   Scenario: A turn to further pages is called by every kind they hold, from a later page too
     Wanted: "Ways ›", pressed for a way, turned to a chest to break open and to a trap | impatient-presser-v3-10, P39,
