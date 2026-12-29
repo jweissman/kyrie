@@ -62,6 +62,8 @@ describe('World › Gold past the errand', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const followed = (x: Frame) => x.screen.aims?.find(a => a.followed)?.id;
     const breaches: string[] = [], walked: string[] = [];
+    // The first row takes it up, by the way that is its step (HeldWay).
+    expect(GoldFollower.pick(f)?.id).toBe(f.leaf.glance!.acts.find(a => a.aim === 'origin__gone')!.choice);
     for (let n = 0; n < 16 && (n === 0 || followed(f) === 'origin__gone'); n++) {
       const broke = GoldBreach.of(c(), f.leaf.glance!, f.screen);
       if (broke) { breaches.push(`${n} at ${f.screen.place.id}: ${broke}`); }
@@ -70,7 +72,6 @@ describe('World › Gold past the errand', () => {
       walked.push(pick.command);
       f = await Walked.fought(host, pick.command);
     }
-    expect(walked[0]).toBe('follow:origin__gone');
     expect(walked.some(w => w.startsWith('take_item(origin__pin'))).toBe(true);
     expect(breaches).toEqual([]);
     expect(f.screen.place.id).toMatch(/_crypt_vault$/);

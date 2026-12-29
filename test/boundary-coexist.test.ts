@@ -63,8 +63,9 @@ describe('a scenario of its own beside a Westernesse life, in one process', () =
 const campaign = 'data/campaigns/tethys.campaign.json';
 const rows = (f: Frame) => f.question?.place?.rows ?? [];
 const press = (host: EngineHost, f: Frame, label: string) => {
-  const row = rows(f).find(r => r.label === label);
-  expect(row?.command, `${label} among ${rows(f).map(r => r.label).join(' | ')}`).toBeDefined();
+  // The way back is led for the aim as well, and says so, where it goes beside it (HeldWay).
+  const row = rows(f).find(r => r.label === label || r.note === label.replace('Back to', 'To'));
+  expect(row?.command, `${label} among ${rows(f).map(r => `${r.label} (${r.note})`).join(' | ')}`).toBeDefined();
   return host.handle({ kind: 'perform', command: row!.command! }) as Promise<Frame>;
 };
 const session = (host: EngineHost) => (host as unknown as { session: PlaySession }).session;

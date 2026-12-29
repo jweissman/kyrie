@@ -30,9 +30,10 @@ class Pair {
   }
   static session(host: EngineHost): PlaySession { return (host as unknown as { session: PlaySession }).session; }
   // What each says now: the world's digest, where the company is, and what is led with and why.
+  // The terminal's page is shown, as its play shows it: a way led for an aim takes it up where the page was seen.
   static said(session: PlaySession, frame?: Frame, told?: Told) {
     const screen = frame?.screen ?? ScreenModel.build(session.campaign);
-    const glance = frame?.leaf.glance ?? Narrator.leaf(session.campaign, screen, told).glance;
+    const glance = frame?.leaf.glance ?? Narrator.shown(session.campaign, screen, told).glance;
     return { digest: Digest.of(session.campaign), at: screen.place.id,
       // The page's own offer to follow an aim is the host's (Glance.held), not an act of the world.
       led: (glance?.acts ?? []).filter(a => !a.choice.startsWith('follow:'))
@@ -43,7 +44,7 @@ class Pair {
 describe('the browser and the terminal', () => {
   it('go the same way from one checkpoint, by the same public commands, and save as each other', async () => {
     const { host, terminal } = await Pair.start();
-    expect(Pair.said(terminal).digest).toBe(Pair.said(Pair.session(host)).digest);
+    expect(Pair.said(terminal).digest).toBe(Digest.of(Pair.session(host).campaign));
     // A step about where the company is, a wait, a word with someone, and a journey across country.
     const pick = (s: PlaySession, test: (id: string) => boolean) => PlayerView.choices(s.campaign)
       .map(r => r.choice.id).find(id => test(id) && !s.crosses(id));
@@ -68,7 +69,7 @@ describe('the browser and the terminal', () => {
       const frame = await host.handle({ kind: 'travel', destination: away.id }) as Frame;
       await Played.leg(terminal, `travel:${away.id}`);
       expect(Pair.said(terminal).at).toBe(frame.screen.place.id);
-      expect(Pair.said(terminal).digest).toBe(Pair.said(Pair.session(host)).digest);
+      expect(Pair.said(terminal).digest).toBe(Digest.of(Pair.session(host).campaign));
     }
     // Saved by the browser, reloaded as the terminal: the same world.
     const kept = JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };

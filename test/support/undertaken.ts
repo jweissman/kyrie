@@ -58,7 +58,7 @@ export class Undertaken {
       return new Undertaken(g.s, { kind: 'favour', of: Undertaken.asker(g.s, story), promised: label, id: story });
     }
     // By a row of its own, or the way out of here that is its step (HeldWay).
-    const aim = act?.why === 'held' ? act.aim : undefined;
+    const aim = command.startsWith('follow:') ? command.slice('follow:'.length) : act?.takes ? act.aim : undefined;
     const topic = /^\w+\((\w+)/.exec(command)?.[1] ?? '';
     const own = Undertakings.held(c).find(o => aim ? o.id === aim : !held.has(o.id)
       && [command, topic, row?.action.schema ?? ''].some(asked => Undertaken.part(o.id, asked)));

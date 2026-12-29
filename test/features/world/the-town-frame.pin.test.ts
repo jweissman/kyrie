@@ -40,13 +40,14 @@ class Walk {
       if (found) { this.s = found.said; }
       const row = found?.o;
       if (step !== 'through') { expect([step, row?.label]).toEqual([step, expect.any(String)]); }
+      const before = this.r.session.campaign.following;
       let said = await AsMeant.ask(this.r, JSON.stringify({ act: row?.id ?? RunnerFight.through }));
       // Pressed on, the fight is handed back at each new danger (PressOn, OR-830), and pressed on again past it.
       for (let i = 0; i < 40 && step === 'through' && !('error' in said) && said.moment === 'fight'; i++) {
         said = await AsMeant.ask(this.r, JSON.stringify({ act: RunnerFight.through }));
       }
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
-      this.s = said as Said;
+      this.s = await TalkWay.gone(this.r, said as Said, row, before);
     }
   }
 }

@@ -49,6 +49,7 @@ describe('the way into the dark, with nothing to see by', () => {
     for (let n = 0; n < 2; n++) {
       await t.perform('go(t__shop_door,t__shop)');
       await t.perform('go(t__shop_door,t__store)');
+      t.follow();
     }
     Dark.out(t);
     t.follow('rats');

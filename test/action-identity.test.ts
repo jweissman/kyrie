@@ -6,6 +6,7 @@ import { PlaySession, type SessionCheckpoint } from '../src/session/play-session
 import { Narrator } from '../src/presentation/narrator';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Digest } from '../src/session/digest';
+import type { Expander } from '../src/session/taking-up';
 import type { Offer } from '../src/presentation/offer';
 import { Played } from './support/played';
 
@@ -21,12 +22,15 @@ class Identity {
     const frame = await host.handle({ kind: 'begin', campaign: Creation.generated, seed: 'wren', party,
       origin: 'wanderer' }) as Frame;
     const kept = JSON.parse(await host.handle({ kind: 'checkpoint' }) as string) as { checkpoint: SessionCheckpoint };
-    return { host, frame, terminal: PlaySession.resume(kept.checkpoint) };
+    // The country beyond drawn for the one as for the other, for the aim's row may be a way (HeldWay).
+    const { held } = (host as unknown as { session: { held: { expander: Expander } } }).session;
+    return { host, frame, terminal: PlaySession.resume(kept.checkpoint).extend(held.expander) };
   }
   static offer(offer: Offer | undefined): string[][] {
     return [...offer?.primary ?? [], ...offer?.rest ?? []].map(o => [o.choice, o.command ?? '', o.label, o.type]);
   }
-  static terminal(s: PlaySession) { return Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).glance; }
+  // As the terminal shows it, for a way that takes an aim up does so by the page it was seen on (HeldWay.led).
+  static terminal(s: PlaySession) { return Narrator.shown(s.campaign, ScreenModel.build(s.campaign)).glance; }
 }
 describe('one action identity across clients', () => {
   it('offers the same acts by the same ids, commands and words, follow among them, and does them alike', async () => {

@@ -29,6 +29,27 @@ describe('the row that takes an aim up', () => {
     await t.perform(take!.command!);
     expect([t.where(), t.screen.aims?.find(a => a.followed)?.id]).toEqual(['t__stones', 't__gone']);
   });
+  // Bought a torch of Holgar with the rats' job in hand, a life had gone to the shrine by the market street, the first
+  // way of the rats' as well, and followed the rats.
+  it('takes nothing up by a journey elsewhere, whose first way out of here is the aim\'s', async () => {
+    const town = `Place town "Holm" is settlement.
+      ${['yard', 'lane', 'chapel', 'store'].map(x => `Place ${x} "the ${x}" is room within town outdoors.`).join('\n')}
+      Passage gate "the gate" is path between yard and lane. Passage porch "the porch" is path between lane and chapel.
+      Passage hatch "the hatch" is path between lane and store. Company party "You" of 1 at yard.
+      Objective rats when not been(party, store) toward store "Go to {store}.". Goal false.`;
+    const go = async (command: string) => {
+      const t = await Tiny.start(town, { horizon: ['inhabitants'] });
+      for (const way of ['gate,t__lane', 'porch,t__chapel', 'porch,t__lane', 'gate,t__yard']) {
+        await t.perform(`go(t__${way})`); t.follow();
+      }
+      t.look();
+      expect(t.glance.acts[0]).toMatchObject({ aim: 't__rats', command: 'go(t__gate,t__lane)', takes: true });
+      await t.perform(command);
+      return [t.where(), t.screen.aims?.find(a => a.followed)?.id];
+    };
+    expect(await go('travel:t__chapel')).toEqual(['t__chapel', undefined]);
+    expect(await go('go(t__gate,t__lane)')).toEqual(['t__lane', 't__rats']);
+  });
   // "Take up this aim" had stood lit on five pages of a blind run at 390 wide, where the words beside it are dropped,
   // and had not said which (OR-12065).
   it('is said by whom or what the aim is about where it only says how things stand, its words beside it', async () => {
