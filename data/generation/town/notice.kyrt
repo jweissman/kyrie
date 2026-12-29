@@ -480,7 +480,7 @@
   Relation {t}_pd_settled(group, group). Relation {t}_pd_perk(member, perk). Measure {t}_pd_at(group, group). Relation {t}_pd_met(group) private.
   // His sister sits at the Company's fire, or came down for him, and had stood by without a word as he was brought in
   // (OR-12613).
-  Rule {t}_sw_home when {t}_saved(party) and at(party, {house}) and at({lost}, {house}) and together(party, {hand}) once says "{handfirst} takes {lostfirst}'s face in both hands." { Assert {t}_pd_met(party). }
+  Rule {t}_sw_home when {t}_saved(party) and at(party, {house}) and at({lost}, {house}) and together(party, {hand}) once says "{handfirst} takes {lostfirst}'s face in both hands. 'I never took his name off the board,' {handfirst} tells you." said by {hand} { Assert {t}_pd_met(party). }
   // The son: the camp his mother's old crew made at {farname}, by her mark; it teaches him to stand (Bearing).
   Entity {t}_sw_story2: fact "{vetname} cut three nicks over a cross at every camp she made below.".
   Entity {t}_sw_story3: fact "{lostname}'s leg mended crooked at the foot of {stair}.".

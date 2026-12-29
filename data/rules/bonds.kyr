@@ -138,12 +138,13 @@ Module world_bonds "Standing with people, and what each of them values" {
     says "{?g} calls you over from the door." {
     Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
   }
-  // A favour (OR-11135; DR-397): what somebody who goes with the company asks of it, once: a brick of the library staged
-  // where the company stands (data/generation/scenes/fellows.kyrt), wanted by a watch (favourBy), somebody the worse if
-  // it is not done by then. It is asked of a company that has stopped, ten minutes in one place or a night's rest, or
-  // been so long about a leg to it (a journey stops there: OR-13341), never of one going by, nor with danger there; by
-  // somebody awake who has gone along an hour; and not within six hours of the last one asked (favourNext, the clock's). Whoever lies senseless is not answered, and nothing comes of it till they
-  // wake (pastAnswering): Thamior had been taken over a wall, and had smiled at it, with his wounds unbound (OR-12501).
+  // A favour (OR-11135; DR-397): what somebody who goes with the company asks of it, once: a brick of the library
+  // staged where the company stands (data/generation/scenes/fellows.kyrt), wanted by a watch (favourBy), somebody the
+  // worse if it is not done by then. It is asked of a company that has stopped, ten minutes in one place or a night's
+  // rest, or been so long about a leg to it (a journey stops there: OR-13341), never of one going by, nor with danger
+  // there; by somebody awake who has gone along an hour; and not within six hours of the last one asked (favourNext,
+  // the clock's). Whoever lies senseless is not answered, and nothing comes of it till they wake (pastAnswering):
+  // Thamior had been taken over a wall, and had smiled at it, with his wounds unbound (OR-12501).
   Relation askedFavour(group). Measure favourBy(group). Measure favourNext(clock). Measure alongSince(group).
   Rule goes_along when travelsWith(?r, ?c) and alongSince(?r) == 0 { Set alongSince(?r) to watch(clock). }
   Query hasStopped(c: group) means lingered(c) >= 1.

@@ -41,6 +41,20 @@ describe('why there is no talk with somebody', () => {
     await t.play('Ask Payn about his leg');
     expect(told(t)).toBe('Payn, a delver, has nothing more to say to you now.');
   });
+  // Agnes Sallow took her brother's face in both hands as he was carried in, and "takes no notice of you" was on the
+  // same page (impatient-presser-v3-11, P147; OR-13345).
+  it('is never said beside a line of what they are doing, though they say nothing in it', async () => {
+    const t = await Tiny.start(hall(`Person agnes "Agnes Sallow" at hall { Role "a tally-hand". Ancestry human. Peaceable. }
+      Relation met(group).
+      Rule agnes_meets when at(party, hall) and not met(party) says "Agnes takes Payn's face in both hands." { Assert met(party). }`),
+    { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], horizon: ['probing', 'inhabitants'] });
+    const g = Glanced.of(t.session);
+    await g.perform('go(t__door,t__hall)');
+    expect(g.leaf.exchange?.lines.map(l => l.text)).toContain('Agnes takes Payn’s face in both hands.');
+    expect(g.leaf.roll).toBe('Payn, a delver, is here.');
+    await g.perform('wait');
+    expect(g.leaf.roll).toContain('Agnes Sallow, a tally-hand, takes no notice of you.');
+  });
   it('is never said beside their own words, and after them is that they have no more', async () => {
     const t = await Tiny.start(hall(`Person bask "Bask" at hall { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
       Relation called(group).

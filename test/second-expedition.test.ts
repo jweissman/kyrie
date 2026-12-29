@@ -150,7 +150,8 @@ describe('the second expedition', () => {
   });
   // His sister sat there as he was brought in, and the page said nothing of her (a blind player: OR-12613).
   it('shows the hurt man met by his sister, once', async () => {
-    const t = await T.pendles(), met = /Juliana takes Swein's face in both hands\./;
+    const t = await T.pendles();
+    const met = /Juliana takes Swein's face in both hands\. 'I never took his name off the board,' Juliana tells you\./;
     await down(t); await go(t, 'oak_ud_d');
     await t.play('^Ask (him|Swein Pendle) to come with you');
     await go(t, 'oak_ud_c', 'oak_ud_b', 'oak_ud_a', 'oak_ud', 'oak_green', 'oak_taproom');

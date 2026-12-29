@@ -349,7 +349,7 @@ export class Narrator {
   private static quiet(campaign: CampaignView, screen: Screen, told?: Told): QuietPeople {
     const mute = QuietPeople.of(screen, Spent.here(campaign, screen.elapsed));
     return new QuietPeople(mute, CompanySenses.spokenWith(campaign, mute),
-      CompanySenses.speakers(campaign, told?.event));
+      new Set([...CompanySenses.speakers(campaign, told?.event), ...QuietPeople.shown(screen, told?.event)]));
   }
   // The roll of who is here is said apart (roll), for a page that shows them by their likenesses instead: the page
   // had known it by its words ("… is here.", "Here are …": AR-05). quiet: whom no row of the place reaches, told of
