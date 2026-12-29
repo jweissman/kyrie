@@ -4,6 +4,7 @@ import { Repertoire } from './repertoire';
 import { Formations } from './formations';
 import { Targeting } from './targeting';
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { EffectContext } from '../effect-context';
 import type { Fighter, Team } from '../model';
 
 // Where each side's fighters stand: the press, where the two sides' fronts meet hand to hand, mixed together; or a
@@ -29,8 +30,24 @@ export class Positions {
   static readonly line: readonly Zone[] = ['fighters', 'press', 'goblins'];
   static zone(f: Fighter, fighters: readonly Fighter[]): Zone {
     if (f.statuses.some(s => Conditions.of(s.id)?.rear)) { return f.team; }
+    if (f.rank) { return f.rank === 'rear' ? f.team : 'press'; }
     if (!Formations.rear(f)) { return 'press'; }
-    return fighters.some(o => o.team === f.team && o.hp > 0 && !Formations.rear(o)) ? f.team : 'press';
+    return fighters.some(o => o.team === f.team && o.hp > 0 && (o.rank ? o.rank === 'press' : !Formations.rear(o)))
+      ? f.team : 'press';
+  }
+  static canShift(e: Extract<Effect, { kind: 'shift' }>, actor: Fighter, target: Fighter, fighters: readonly Fighter[]) {
+    const to = e.destination === 'caster' ? this.zone(actor, fighters)
+      : e.destination === 'rear' ? target.team : 'press';
+    return this.zone(target, fighters) !== to && !target.statuses.some(s => Conditions.of(s.id)?.rear);
+  }
+  static shift(e: Extract<Effect, { kind: 'shift' }>, target: Fighter, context: EffectContext) {
+    const actor = context.actor!;
+    // Calling away the last frontliner would otherwise collapse a natural rear onto the press.
+    if (e.destination === 'caster') {
+      actor.rank = this.zone(actor, context.fighters) === 'press' ? 'press' : 'rear';
+      target.rank = actor.rank;
+    } else { target.rank = e.destination; }
+    context.events.push({ type: 'shift', actor: actor.id, target: target.id, detail: target.rank, turn: context.turn });
   }
   // Its shape, if it is an area: its own (see CanonRuntime.ability), or that of the area it casts (a scroll of
   // fireball).

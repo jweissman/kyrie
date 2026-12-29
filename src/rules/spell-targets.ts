@@ -13,6 +13,9 @@ import { Targeting } from './targeting';
 // usual area, including friends. Filter before counting so a deaf witness costs no place in a wail.
 export class SpellTargets {
   static validate(e: Effect) {
+    if (e.kind === 'shift' && (!['press', 'rear', 'caster'].includes(e.destination)
+      || !['ally', 'creature'].includes(e.target) || !e.group
+      || (e.destination === 'caster' && e.target !== 'ally'))) { throw new Error('Invalid rank change'); }
     const g = e.group;
     if (!g) { return; }
     const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel
@@ -45,7 +48,8 @@ export class SpellTargets {
     const available = area && !ward && !anchored ? Positions.caught(actor, aim, area, fighters)
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
-    const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level));
+    const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level)
+      && (effect.kind !== 'shift' || Positions.canShift(effect, actor, f, fighters)));
     // Within a rank the chosen trigger is closest. Skip bodies too large for the remaining pool.
     if ('hitPoints' in g) {
       let left = g.hitPoints;

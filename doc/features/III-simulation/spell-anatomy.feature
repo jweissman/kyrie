@@ -370,3 +370,23 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/summoning.test.ts
     In: choosing a summoned kind
     Test: calls undead in fixed groups from their own lists and pays the selected slot
+
+  Scenario: A wizard uses current health to choose one power word clock and never offers an immune body
+    Spec: test/wizard-supplements.test.ts
+    In: wizard supplements in battle
+    Test: uses current health to choose one power word clock and never offers an immune body
+
+  Scenario: A wizard wards a travelling company at one cost even with a companion named first
+    Spec: test/wizard-supplements.test.ts
+    In: wizard supplements in battle
+    Test: wards a travelling company at one cost even with a companion named first
+
+  Scenario: A wizard changes the occupants of a burst without leaving the fight or spending a second slot
+    Spec: test/wizard-supplements.test.ts
+    In: tactical teleportation
+    Test: changes the occupants of a burst without leaving the fight or spending a second slot
+
+  Scenario: A wizard wins a fight with Whelm while leaving the fallen foe alive
+    Spec: test/wizard-supplements.test.ts
+    In: nonlethal damage
+    Test: wins a fight with Whelm while leaving the fallen foe alive

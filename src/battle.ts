@@ -1,4 +1,5 @@
-import { Targeting } from './rules/targeting'; import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
+import { Nonlethal } from './rules/nonlethal'; import { Targeting } from './rules/targeting';
+import { Guarding } from './guarding'; import { SpellAreas } from './spell-areas';
 import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { FightLease } from './fight-lease'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options';
@@ -6,8 +7,7 @@ import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './
 import type { CreatureStore, CreatureLease } from './creature-store'; import type { Creature } from './creature';
 import { CombatProjection } from './combat-projection'; import { KindDefenses } from './kind-defenses';
 import { Content } from './content'; import { Muster, type Mustered } from './muster'; import { Expressions } from './rules/expressions';
-import { Effects, type EffectContext } from './effects';
-import { Fighting } from './rules/fighting';
+import { Effects, type EffectContext } from './effects'; import { Fighting } from './rules/fighting';
 import { Morale } from './rules/morale'; import { ShakingOff } from './rules/shaking-off';
 import { Tactics } from './tactics'; import { Parley } from './parley'; import { BattleRoll } from './battle-roll';
 import { Quarry } from './quarry'; import { ReadyClock } from './ready-clock'; import { CompanyTactics } from './company-tactics';
@@ -291,8 +291,9 @@ export class Battle {
     } else if (context.retreat || context.location) { this.finish('escaped', 'retreat', { actor: actor.id, team: actor.team }); }
     else { this.finishIfEliminated(); }
     // Draw a fresh impulse on each extra action. Private time leaves the actor's ordinary actions untouched.
-    if (!this.outcome && (ApparentTime.continues(ability, actor, context) || (actor.hp > 0 && --this.actions > 0
-      && !actor.statuses.some(s => Effects.skips(s.id)) && this.commandsFor(actor).length))) {
+    if (!this.outcome && !Nonlethal.out(actor) && (ApparentTime.continues(ability, actor, context)
+      || (actor.hp > 0 && --this.actions > 0 && !actor.statuses.some(s => Effects.skips(s.id))
+        && this.commandsFor(actor).length))) {
       this.impulsive(actor);
       return this.settled(start);
     }
@@ -439,7 +440,7 @@ export class Battle {
       KindDefenses.fastHeal(actor, context); Guarding.standDown(actor, context);
       this.finishIfEliminated();
       if (this.outcome) { return; }
-      if (actor.hp > 0 && !actor.statuses.some(s => Effects.skips(s.id))) {
+      if (actor.hp > 0 && !Nonlethal.out(actor) && !actor.statuses.some(s => Effects.skips(s.id))) {
         this.actions = Battle.actionsOf(actor); this.impulsive(actor);
         return;
       }
@@ -454,8 +455,8 @@ export class Battle {
     const yielded = this.terms.yields
       && Morale.yielded(this.fighters, this.upright, { events: this.history, turn: this.turn });
     if (yielded) { this.finish(yielded, 'yielded'); return; }
-    const up = this.fighters.find(f => f.hp > 0 && !Targeting.confined(f));
-    if (up && this.fighters.some(f => f.hp > 0 && f.team !== up.team && !Targeting.confined(f))) { return; }
+    const up = this.fighters.find(f => Targeting.standing(f));
+    if (up && this.fighters.some(f => f.team !== up.team && Targeting.standing(f))) { return; }
     this.finish(up?.team ?? 'draw', this.broke ? 'routed' : 'elimination');
   }
   private finish(outcome: Outcome, reason: Extract<CombatEvent, { type: 'end' }>['reason'], fled?: { actor: string; team: Team }) {

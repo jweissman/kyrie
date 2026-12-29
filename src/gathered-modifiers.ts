@@ -71,6 +71,9 @@ export class GatheredModifiers {
     for (let i = 0; i < now.length; i++) { if (kept[i] !== GatheredModifiers.held(now[i]!)) { return false; } }
     return true;
   }
+  private static supplement(fighter: Fighter, id: string) {
+    return Math.max(0, 2 - fighter.statuses.filter(s => s.id === id).reduce((sum, s) => sum + (s.amount ?? 0), 0));
+  }
   private static gather(fighter: Fighter): Modifiers {
     // Wings end with the form. A separate flight spell keeps its own clock and contributes only once.
     const held = new Set<string>(), statuses = Content.statuses;
@@ -92,6 +95,13 @@ export class GatheredModifiers {
     // What a condition laid with an amount adds for it (see ConditionAmount).
     const counted = fighter.statuses.filter(s => s.amount)
       .map(s => ConditionAmount.added(Content.statuses[s.id]?.perAmount, s));
+    // Animalistic Power fills only the difference below a two-point enhancement on each score.
+    const animal = ids.indexOf('animal_power');
+    if (animal >= 0) {
+      conditions[animal] = { attributes: {
+        strength: this.supplement(fighter, 'strengthened'), dexterity: this.supplement(fighter, 'srd_agile'),
+        constitution: held.has('srd_enduring') ? 0 : 2 } };
+    }
     const at = { ...fighter.environment ? { environment: fighter.environment } : {},
       ...fighter.equipment?.weapon ? { weapon: fighter.equipment.weapon } : {},
       ...fighter.equipment?.armor ? { armor: fighter.equipment.armor } : {} };

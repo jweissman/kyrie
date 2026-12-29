@@ -3178,6 +3178,7 @@
     "test/mine-wronged.test.ts": 8500,
     "test/what-spreads.test.ts": 2608,
     "test/passage-spells.test.ts": 9120,
-    "test/wizard-list.test.ts": 2300
+    "test/wizard-list.test.ts": 2300,
+    "test/wizard-supplements.test.ts": 1990
   }
 }

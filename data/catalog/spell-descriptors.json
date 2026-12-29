@@ -18,6 +18,7 @@
     "cone_of_cold", "freezing_sphere", "ice_storm", "polar_ray", "ray_of_frost"
   ],
   "darkness": [
+    "veil_of_shadow",
     "create_darkness"
   ],
   "death": [
@@ -77,6 +78,8 @@
     "light_divine", "sunburst"
   ],
   "mind-affecting": [
+    "whelm", "whelming_blast", "whelm_mass",
+    "power_word_fatigue", "power_word_sicken", "power_word_deafen", "power_word_petrify", "charm_person_mass",
     "greater_command",
     "hypnotism",
     "antipathy", "sympathy",

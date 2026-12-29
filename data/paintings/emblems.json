@@ -599,7 +599,7 @@
           "srd_agile",
           "srd_splendid",
           "srd_cunning",
-          "srd_enduring",
+          "animal_power", "srd_enduring",
           "srd_wise",
           "high_ground"
         ],
@@ -855,7 +855,7 @@
           "warded_from_law",
           "entropic_ward",
           "protected_from_fire",
-          "fire_resistant",
+          "ward_acid", "ward_cold", "ward_electric", "ward_sonic", "fire_resistant",
           "inertial_armored",
           "forewarned",
           "fighting_warily"

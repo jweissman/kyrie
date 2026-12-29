@@ -116,7 +116,7 @@ entries, or 839 after merging five alternate lesser orb names. The report checks
 school and level against the playable arcane list. It can miss unrecorded synonyms. It uses
 the SRD manifest for Core availability and proof, independently of the supplement matches.
 
-32 supplemental spells cover 50 rows. The new 16 cover 29 of those rows.
+51 supplemental spells cover 69 rows. The 16 added in DR-595 cover 29 of those rows.
 
 - [Repair Minor through Critical Damage](https://admin.dndtools.org/spells/spell-compendium--86/repair-critical-damage--4091/)
   mend a damaged construct on either side. Touch uses ordinary creature selection.
@@ -134,19 +134,42 @@ the SRD manifest for Core availability and proof, independently of the supplemen
   creatures. The caster's usual summon limit applies. Other kinds and the separate
   caster-level limit on each creature's Hit Dice remain open.
 
-**Next candidates.** These twelve look feasible as adaptations. Check the full entries
-for saves, clocks and exceptions before counting any of them.
+**Twelve candidates and seven more (DR-597).** All nineteen are adaptations. Each
+matches one supplemental row. See test/wizard-supplements.test.ts for the combat and field proofs.
 
-| Existing rule | Candidates | Next check |
-|---|---|---|
-| Group selection | Mass Darkvision, Mass Fly, Mass Resist Energy, Mass Charm Person | Check distance, group size and consent. Resist Energy needs one energy choice per cast. |
-| Hit point bands | Power Word Fatigue, Sicken, Deafen, Petrify | Match each duration to current health. Verify removal and immunity for each condition. |
-| Timed conditions | Veil of Shadow, Shadow Binding, Blinding Color Surge, Animalistic Power | Test overlapping bonuses and separate the caster's benefit from the target's save. |
+- Mass Darkvision, Mass Fly and [Mass Resist Energy](https://new.dndtools.org/spells/resist-energy-mass-4096)
+  use battle ranks. Travellers share one rank for sight and energy wards. One choice of
+  energy covers the group. [Mass Charm Person](https://new.dndtools.org/spells/charm-person-mass-3039)
+  takes the named humanoid first, then the lightest others within twice the caster level in Hit Dice.
+- Power Word Fatigue, [Sicken](https://new.dndtools.org/spells/power-word-sicken-3092),
+  Deafen and Petrify use current hit points up to 100. Timed effects use the encounter
+  clock. Petrification needs a named victim in combat and lasts until removed.
+- Animalistic Power and its mass version use the strongest enhancement to each score.
+  [Blinding Color Surge](https://new.dndtools.org/spells/blinding-color-surge-2983)
+  hides the caster even on a successful save. Shadow Binding shares a save for dazing
+  and entangling. Its separate escape check and daylight cancelling Veil of Shadow remain open.
+- [Dimension Hop](https://new.dndtools.org/spells/dimension-hop-2921), Dimension Step
+  and Regroup change the occupants of later bursts. Group members share a destination.
+  Per-creature destinations would support Shuffle and Tactical Teleportation. Jumper
+  and Greater Jumper need repeated moves during the spell. Ranks omit distances in feet.
+- [Whelm](https://dndtools.net/spells/players-handbook-ii--80/whelm--2957/), Whelming
+  Blast and Mass Whelm use [nonlethal damage](https://www.d20srd.org/srd/combat/injuryandDeath.htm#nonlethalDamage).
+  Matching current HP limits actions. Exceeding HP knocks the creature out. Healing
+  reduces the tally even at full HP. The tally ends with the encounter. Carrying it
+  into the world needs hourly recovery and a ruling on custody of unconscious opponents.
 
-A second group needs shared rules. Whelm, Whelming Blast and Mass Whelm need
-nonlethal damage and recovery. Dimension Hop, Step, Jumper, Greater Jumper, Shuffle,
-Regroup and Tactical Teleportation need destination choices. The three Celerity spells
-need an interruption point and a cost on the next turn.
+**Celerity remains open.** Reactions.provoke answers automatically inside an action.
+ApparentTime continues the current actor's turn. A voluntary interrupt needs a choice
+before a different actor's action resolves. Start with one telegraphed heavy blow.
+
+1. Hold the declared command with its actor, target, initiative cursor, active clock
+   and draw key. Offer pass or interrupt before the blow rolls. Opening the choice costs nothing.
+2. On acceptance spend one slot, suppress nested prompts, take the permitted action
+   and record the caster's daze through the next turn. Distinguish a move, a standard
+   action and a full round before offering the three versions.
+3. Recheck the original actor and target, resume once if legal and advance once.
+   Test pass against uninterrupted replay, an invalidated blow, and the caster's next
+   turn in both initiative modes. ReadyClock must preserve turns owed during windup.
 
 Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
 with a measured difference, conversion or proof still open. The other 72 are absent at the

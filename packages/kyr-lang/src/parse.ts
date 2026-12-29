@@ -38,6 +38,7 @@ type EffectBody =
     escape?: { stat: string; difficulty: number } }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
   | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true | 'greater' | 'all' }
+  | { kind: 'shift'; target: Target; destination: 'press' | 'rear' | 'caster' }
   | { kind: 'dismiss'; target: Target }
   | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }

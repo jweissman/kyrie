@@ -4345,6 +4345,13 @@ Keep supplemental availability separate from Core fidelity. Count the spells the
 learn at the listed level and school, with alternate names counted once. Adds to DR-566.
 Source: asks/2026-12-29-wizard-supplements.md.
 
+### DR-597 · Give tactical magic a destination and track nonlethal damage · 2026-12-29 · active
+
+Use the existing ranks for short teleports. Track nonlethal damage beside hit points in a fight.
+Keep spells requiring a voluntary interruption open until the player can answer a pending act.
+Adds to DR-595.
+Source: asks/2026-12-29-wizard-investments.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

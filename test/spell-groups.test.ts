@@ -113,16 +113,20 @@ describe('accepting or resisting a spell', () => {
   const priest = (spell: string) => ({ ...adept([spell]), classId: 'cleric', wisdom: 22 });
   const ward = () => ({ id: 'resistant_to_spells', amount: 80, remaining: 20 });
   it('uses the source save once at the level of each book’s version', () => {
-    const gifts = Content.abilities.filter(a => a.spell?.willingAllies);
+    const willing = Content.abilities.filter(a => a.spell?.willingAllies);
+    const gifts = willing.filter(a => a.effects.some(e => e.target === 'creature'));
+    expect(willing.filter(a => !gifts.includes(a)).map(a => a.id).sort()).toEqual(['darkvision_mass', 'dimension_step']);
     expect(gifts.length).toBeGreaterThanOrEqual(60);
     for (const { id, spell, effects } of gifts) {
-      const source = id === 'superior_invisibility' ? { save: 'Will negates', sr: 'Yes' }
+      const source = id === 'resist_energy_mass' ? { save: 'Fortitude negates', sr: 'Yes' }
+        : ['superior_invisibility', 'dimension_hop', 'animalistic_power', 'animalistic_power_mass', 'fly_mass'].includes(id)
+          ? { save: 'Will negates', sr: 'Yes' }
         : SpellFidelity.spells[SpellFidelity.map[id]!]!;
       const caster = spell!.tradition === 'divine' ? priest(id) : adept([id]);
       const subject = effects[0]?.targetTrait === 'animal'
         ? { ...content.creature('wolf', 'subject', 'goblins', 1), constitution: 80 } : foe('subject', 80, 80);
       const { cast, context } = trial(caster, [subject]);
-      cast(id, subject.id);
+      cast(id === 'dimension_hop' ? 'dimension_hop__rear' : id, subject.id);
       expect(context.events.filter(e => e.type === 'save'), id).toMatchObject([{
         target: subject.id, kind: source.save.split(' ')[0]!.toLowerCase(), difficulty: 16 + spell!.level,
       }]);

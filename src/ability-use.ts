@@ -165,8 +165,9 @@ export class AbilityUse {
     context.spellSaves = prior;
     Spellcasting.channel(ability, context);
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
+    const completed = context.spellCastId;
     Object.assign(context, { spell, spellCastId, spellProfile });
-    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
+    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context, completed); }
     context.drawn = outer; context.aim = aimed; context.applies = laid; context.resisting = resisting;
     return { outcome: applied || ability.id === Spellcasting.maintain ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
       actor: actor?.id, source: context.source?.id ?? actor!.id, targets: [...touched], mana: ability.cost ?? 0 };
@@ -400,8 +401,8 @@ export class AbilityUse {
   }
   // A status or item hook: each effect touches the holder (target self) or the hook's subject (the creature hit, the
   // attacker who missed, or the holder itself for onAttack). Hooks do not trigger further hooks.
-  static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext) {
-    const effects = context.hooking ? [] : Effects.hooks(holder, key);
+  static hooks(holder: Fighter, key: HookKey, subject: Fighter, context: EffectContext & { exceptGroup?: string }) {
+    const effects = context.hooking ? [] : Effects.hooks(holder, key, context.exceptGroup);
     if (!effects.length) { return; }
     const inner: EffectContext = { ...context, actor: holder, hooking: true };
     for (const effect of effects) {

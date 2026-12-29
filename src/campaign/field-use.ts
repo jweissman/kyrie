@@ -432,7 +432,10 @@ export class FieldUse {
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
         retreat: false, location: null, late: !!options.late,
         ...options.recovery ? { recovery: options.recovery } : {} };
-      AbilityUse.perform(ability, options.target, new Expressions(options.seed), context);
+      // Companions travelling together share a rank until a fight arranges them.
+      if (OutsideFight.group(ability.id)) { for (const f of fighters) { f.rank = 'press'; } }
+      const aim = ability.spell?.centered ? options.caster : options.target;
+      AbilityUse.perform(ability, aim, new Expressions(options.seed), context);
       const committed = lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c));
       // Mended in the field by a healing cantrip, they are tended until the company rests (see Tended).
       if (!options.service && Tended.cantripHeal(ability)) {

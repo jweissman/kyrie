@@ -1,3 +1,4 @@
+import { Nonlethal } from './nonlethal';
 import { WeaponMagic } from './weapon-magic';
 import type { Fighter } from '../model';
 import type { ArenaAbility, Effect, Target } from 'kyr-lang';
@@ -22,6 +23,7 @@ export class Targeting {
   }
   static bound(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.bindsSoul); }
   // A sealed prisoner cannot keep the battle going alone. An ally can still lift the seal.
+  static standing(f: Fighter) { return f.hp > 0 && !Nonlethal.out(f) && !this.confined(f); }
   static confined(f: Fighter) { return f.statuses.some(s => Conditions.of(s.id)?.confined); }
   static reachable(effect: Effect, f: Fighter, actor?: Fighter) {
     if (this.confined(f) && effect.kind !== 'remove') { return false; }
@@ -174,7 +176,7 @@ export class Targeting {
     if (effect.kind === 'apply' && WeaponMagic.binds(effect)
       && !WeaponMagic.eligible(fighter.equipment?.weapon, effect.status, fighter.statuses)) { return false; }
     // Reserve limited places in mass cures and inflictions for creatures they can help or hurt.
-    if (effect.kind === 'heal' && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'construct'
+    if (effect.kind === 'heal' && !fighter.nonlethal && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'construct'
       || effect.targetTrait === 'undead'
       || (effect.targetTrait === 'living' && effect.target === 'allies'))) { return false; }
     if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }

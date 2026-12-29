@@ -8,7 +8,7 @@ import type { Fighter } from './model';
 // are told as strikes, not as actions of their own.
 export class AttackRoutine {
   static limited(actor: Fighter): boolean {
-    return actor.statuses.some(s => Conditions.of(s.id)?.singleAction);
+    return actor.nonlethal === actor.hp || actor.statuses.some(s => Conditions.of(s.id)?.singleAction);
   }
   private static weapons(actor: Fighter, ability: string) {
     const routine = ability === 'melee' ? actor.equipment?.routine ?? [] : [];

@@ -9,6 +9,7 @@
     "charisma"
   ],
   "damageTypes": [
+    "nonlethal",
     "physical",
     "poison",
     "fire",

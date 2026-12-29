@@ -1,3 +1,4 @@
+import { OutsideFight } from '../rules/outside-fight';
 import { RuleConstants } from '../ports/rule-constants';
 import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
@@ -127,8 +128,10 @@ export class FieldResolver {
       if (band) {
         return FieldUse.cast(creatures, { ability: call.args[0]!, caster: call.args[1]!, foes: band.members, seed });
       }
-      return FieldUse.perform(creatures, [call.args[1]!, call.args[2]!],
-        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed, late });
+      const ability = call.args[0]!, caster = call.args[1]!, target = call.args[2]!;
+      const company = OutsideFight.group(ability)
+        ? host.actors.find(a => a.members.includes(caster) && a.members.includes(target)) : undefined;
+      return FieldUse.perform(creatures, company?.members ?? [caster, target], { ability, caster, target, seed, late });
     }
     throw new Error('Unknown spell resolution');
   }

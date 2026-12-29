@@ -41,7 +41,7 @@ export class SpellKinds {
       case 'dismiss': return 'ward';
       case 'summon': return 'summon';
       case 'remove': return friendly ? 'heal' : 'sight';
-      case 'travel': case 'flee': return 'move';
+      case 'shift': case 'travel': case 'flee': return 'move';
       case 'defend': return 'ward';
       case 'try': return e.verb === 'tracing' ? 'sight' : 'craft';
       case 'random': case 'cycle': {

@@ -1,3 +1,4 @@
+import { Nonlethal } from './rules/nonlethal';
 import { AbilityUse } from './ability-use';
 import { Effects, type EffectContext } from './effects';
 import { Positions } from './rules/positions';
@@ -26,7 +27,7 @@ export class Reactions {
     for (const reactor of Targeting.candidates('enemies', actor, context.fighters)) {
       for (const key of keys) {
         const effects = Reactions.of(reactor, key);
-        if (!effects.length || reactor.hp === 0 || actor.hp === 0) { continue; }
+        if (!effects.length || reactor.hp === 0 || Nonlethal.out(reactor) || actor.hp === 0) { continue; }
         context.events.push({ type: 'react', turn: context.turn, actor: reactor.id, target: actor.id, detail: key });
         const inner: EffectContext = { ...context, actor: reactor, hooking: true, drawn: undefined };
         let missed = false;
@@ -46,12 +47,13 @@ export class Reactions {
     }
   }
   // After a spell: the caster's own onOffensiveCasting, then what the other side answers to casting.
-  static cast(ability: ArenaAbility, actor: Fighter | undefined, context: EffectContext) {
+  static cast(ability: ArenaAbility, actor: Fighter | undefined, context: EffectContext, completed?: string) {
     if (!actor || !ability.spell) { return; }
     const offensive = ability.effects.some(e => ['enemy', 'enemies', 'random enemy', 'random enemies'].includes(e.target)
       || e.target === 'all' && !!Positions.area(ability));
     if (offensive) {
-      AbilityUse.hooks(actor, 'onOffensiveCasting', actor, context);
+      // A spell cannot break the invisibility it just bestowed.
+      AbilityUse.hooks(actor, 'onOffensiveCasting', actor, { ...context, exceptGroup: completed });
       Reactions.provoke(actor, () => ['onEnemyOffensiveCasting'], context);
     }
     Reactions.provoke(actor, () => ['onEnemyCasting'], context);
