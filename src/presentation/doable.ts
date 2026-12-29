@@ -374,6 +374,8 @@ export class Doable {
     const offered = act?.command ?? at.command, journey = offered?.startsWith('travel:') ? offered : undefined;
     const does = journey ?? (c ? c.command ?? act?.command : offered ?? id);
     const short = [under?.label, does && at.packed?.get(does)].find(w => w && w !== full && full.length > w.length);
+    // Where a way that takes an aim up goes (HeldWay), before what is said beside the way itself.
+    const note = [act?.takes && at.led !== false ? act.note : undefined, c?.note].filter(Boolean).join(' · ');
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
@@ -381,7 +383,7 @@ export class Doable {
       ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
         : act?.takes && at.led !== false ? { called: act.label }
         : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
-      ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
+      ...c?.disabled ? { shut: c.disabled } : {}, ...note ? { note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
       ...under?.cast ? { cast: under.cast, ...under.note ? { note: under.note } : {} } : {},
       ...at.parents?.get(id) && !at.opening

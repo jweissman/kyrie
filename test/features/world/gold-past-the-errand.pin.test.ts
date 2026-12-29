@@ -29,7 +29,7 @@ describe('World › Gold past the errand', () => {
       // The row in the aim's gold, or inside a thing's opener drawn gold, the first of its acts (GoldFollower).
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command)?.row ?? gilt.flatMap(x => x.row.children ?? []).find(c => c.command);
-      const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
+      const follow = GoldFollower.taking(f);
       const leave = f.question?.talk ? rows.find(x => /^take_leave\(/.test(x.row.command ?? ''))?.row : undefined;
       // Once the jar is the aim followed, out of a talk, the gold is never gone.
       if (jar(f)?.followed && !f.question?.talk) { walked.push(`${f.screen.place.name}: ${gold?.label ?? 'nothing gold'}`); }

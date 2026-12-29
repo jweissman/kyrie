@@ -70,6 +70,11 @@ export class GoldFollower {
     const full = new Map(this.flat(all).filter(c => c.children?.length || c.command).map(c => [c.id, c]));
     return this.flat(rows).map(r => ({ row: full.get(r.id) ?? r, tone: Fold.mark(marks[r.id] ?? [], true)?.tone }));
   }
+  // The row that takes up the aim offered, by itself or as the way out of here that is its step (HeldWay).
+  static taking(f: Frame): Choice | undefined {
+    const { choice } = f.leaf.glance?.acts.find(a => a.why === 'held') ?? {};
+    return this.rows(f).find(x => !!choice && x.row.id === choice)?.row;
+  }
   static pick(f: Frame): Choice | undefined {
     const rows = this.rows(f), gold = rows.filter(x => x.tone === 'gold');
     const act = gold.find(x => x.row.command && !x.row.command.startsWith('focus:'))?.row;
@@ -77,7 +82,7 @@ export class GoldFollower {
     const inside = opener ? this.flat(opener.children!).filter(c => c.command) : [];
     const within = inside.find(c => Fold.mark(f.question?.marks?.within[c.id] ?? [], true)?.tone === 'gold') ?? inside[0];
     const page = gold.find(x => x.row.command?.startsWith('focus:'))?.row;
-    const follow = rows.find(x => x.row.command?.startsWith('follow:'))?.row;
+    const follow = this.taking(f);
     const leave = f.question?.talk ? rows.find(x => /^(take_leave\(|focus:place$)/.test(x.row.command ?? ''))?.row : undefined;
     return act ?? within ?? page ?? follow ?? leave;
   }

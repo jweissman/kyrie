@@ -52,7 +52,7 @@ export class SheetUndercroft {
         await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
         return d.settle();
       case 'light': return d.pick(c => /^light:.*torch/.test(c.id), 'a torch');
-      case 'aim': return d.pick(c => c.id.startsWith('follow:'), 'the aim to take up');
+      case 'aim': return d.pick(c => c.id.startsWith('follow:') || c.label.startsWith('Set out to '), 'the aim to take up');
       // Asked along at the row's press where it is titled so (OR-8017), else in his talk.
       case 'novice':
         await d.pick(c => c.id.endsWith('novice#talk'), 'the novice');

@@ -109,8 +109,8 @@ export class Held {
     const rows = PlayerFrame.of(c).rows.filter(r => !this.tried.has(Held.stem(r.choice.id)));
     const row = rows.find(r => ProcessAsks.answers(c, r.action))
       ?? rows.find(r => open.some(o => Undertaken.part(o, /^\w+\((\w+)/.exec(r.choice.id)?.[1] ?? '')));
-    return row?.choice.id ?? this.h.glanced.glance.acts.map(a => a.command ?? '')
-      .find(x => x.startsWith('follow:') && !this.tried.has(x));
+    return row?.choice.id ?? this.h.glanced.glance.acts.flatMap(a => a.why === 'held' && a.aim ? [`follow:${a.aim}`] : [])
+      .find(x => !this.tried.has(x));
   }
   // An undertaking by its act, whichever way it is put.
   private static stem(command: string): string { return command.replace(/^(\w+\()(\w+).*$/, '$1$2'); }
