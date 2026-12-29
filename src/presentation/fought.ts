@@ -2,6 +2,10 @@ import type { CampaignView } from '../campaign-view'; import type { CampaignEven
 import { CombatProjection } from '../combat-projection';
 import type { Creature } from '../creature';
 import type { BattleState, CombatEvent, Fighter } from '../model';
+import { BandNames } from '../narrative/band-names';
+import { CompanySenses } from './company-senses';
+import { Knowing } from './knowing';
+import { Words } from './words';
 
 // The creatures the fights of some events name, anywhere in what they tell (who struck whom, who fled, the order of
 // battle): only they need be drawn as fighters to tell those fights (CombatPresenter finds each by its id), not every
@@ -27,6 +31,17 @@ export class Fought {
       }
     }
     return { ...at, combatants: [...known.values()] };
+  }
+  // What each creature is called in its own fight: as BandNames has it, but one named by the place the company stands
+  // in without that place. The page is headed "the bone-house", and "the dead cat of the bone-house" had stood in each
+  // of six lines of its fight, and broken the row that aims at it (OR-13462). Told of somewhere else, as in an
+  // obituary, it is called by all of its name (BandNames).
+  static called(campaign: CampaignView): Map<string, string> {
+    return new Map([...BandNames.of(campaign)].map(([id, name]) => [id, this.there(campaign, name)]));
+  }
+  static there(campaign: CampaignView, name: string): string {
+    const here = / of /.test(name) && /^(the|a|an) /i.test(name) && Knowing.here(campaign);
+    return here ? name.replace(` of ${Words.definite(CompanySenses.label(campaign, here))}`, '') : name;
   }
   // Whom one thing told of a fight says was made for it.
   private static made(c: CombatEvent, known: ReadonlyMap<string, Fighter>): Pick<Fighter, 'id' | 'name' | 'team'>[] {

@@ -5,7 +5,7 @@ import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { Focusing, type Focus } from '../../src/session/focus';
 import type { Screen } from '../../src/presentation/screen-types';
-import { FoesCalled } from '../../src/presentation/foes-called';
+import { Fought } from '../../src/presentation/fought';
 import { Barks } from '../../src/narrative/barks';
 import { DreamBook } from '../../src/ui/dream-book';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -25,7 +25,7 @@ interface Under {
   place: Frame; screen: Screen; drawn: Pick<Drawn, 'called' | 'faces' | 'said'>; told?: Frame;
   armed?: string | undefined;
 }
-type Fought = Pick<Under, 'drawn'> & { battle: Battle };
+type Rehearsed = Pick<Under, 'drawn'> & { battle: Battle };
 
 // A fight rehearsed (the owner, 27 December: "identical to the combat experience, just without consequences for
 // losing"; DR-482): a foe the company has met or heard of, fought as a fight in the world is, by the host's one
@@ -61,13 +61,13 @@ export class EngineRehearsal {
     return { ...this.place, rehearsal: foes ? DreamBook.page(foes, c.dreamLessons) : 'ready' };
   }
   // The fight, to its end.
-  private async fought(s: PlaySession, foe: DreamOpponent): Promise<Fought> {
+  private async fought(s: PlaySession, foe: DreamOpponent): Promise<Rehearsed> {
     const c = s.campaign, place = this.place;
     // Drawn anew at each try, by its number, and never from the campaign's own draws.
     const seed = ['rehearsal', s.seed, s.revision, foe.id, ++this.tries].join(':');
     const battle = c.within(() => this.bill.battle(c, foe, seed));
     battle.heard(Barks.before(c.history.flatMap(e => e.voiced ?? [])));
-    const called = new Map([...FoesCalled.of(c), ...battle.view.combatants.flatMap(f =>
+    const called = new Map([...Fought.called(c), ...battle.view.combatants.flatMap(f =>
       foe.called && f.team !== 'fighters' ? [[f.id, foe.called] as const] : [])]);
     const drawn = { called, ...this.bill.drawn?.(battle, place.screen.party) };
     const under = this.under = { place, drawn, screen: EngineRehearsal.staged(place.screen, this.bill.place) };
@@ -85,7 +85,7 @@ export class EngineRehearsal {
   private held(under: Under): void { if (this.under !== under) { throw new Error(EngineRehearsal.left); } }
   // Its end, as a fight's is told, with the lesson it leaves and its ways on; the place told as it stands beneath it,
   // not the act done before it over again.
-  private over(s: PlaySession, foe: DreamOpponent, { battle, drawn }: Fought): Frame {
+  private over(s: PlaySession, foe: DreamOpponent, { battle, drawn }: Rehearsed): Frame {
     const c = s.campaign;
     const left = this.bill.leaves(s, foe, battle);
     const back = this.host.back(), screen = EngineRehearsal.staged(back.screen, this.bill.place);
