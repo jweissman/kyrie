@@ -70,7 +70,7 @@
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
-  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} hears nothing at the trapdoor. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).

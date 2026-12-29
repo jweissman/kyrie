@@ -1043,6 +1043,7 @@
     "test/small/place-shapes.test.ts": 1930,
     "test/small/place-told.test.ts": 270,
     "test/small/placed-lists.test.ts": 26,
+    "test/small/places-apart.test.ts": 26,
     "test/small/plain-copy.test.ts": 5,
     "test/small/plan-layout.test.ts": 86,
     "test/small/planar-laws.test.ts": 2212,
