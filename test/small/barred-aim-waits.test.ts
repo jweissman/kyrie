@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { DeepSounds } from '../../src/world/deep/deep-sounds';
+import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 
 // An aim whose way on is held by more than the company can take waits until something has changed that bears on it,
@@ -8,8 +9,9 @@ import { Tiny } from '../support/tiny';
 // the king's door that the hall was more than they could take, slept, bought a candle, was joined by one who made no
 // odds, and was led down to the door to be told so again, three times over (28 December, DR-510).
 class Barrow {
-  // band: what holds the hall. drawn: whether it can be called out of it, and no row leads in to it at all.
-  static world(band: string, drawn: boolean): string {
+  // band: what holds the hall. drawn: whether it can be called out of it, and no row leads in to it at all. other: a
+  // third aim held.
+  static world(band: string, drawn: boolean, other: boolean): string {
     return `Place town "Ley" is settlement. Place green "the green" is room within town outdoors.
   Place mill "the mill" is room within town indoors.
   Place barrow "the barrow" is site. Place mouth "the forecourt" is room within barrow outdoors.
@@ -26,20 +28,28 @@ class Barrow {
   ${DeepSounds.beside({ id: 'wights', room: 'heart', temperament: 'territorial' }, ['ante']).join('\n  ')}
   Item sheet "a sheet in her hand" is torch at heart.
   Person hob "Hob" at mill { Role "a ditcher". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
-  Person maud "Maud" at mill { Role "a miller". Peaceable. Pronouns she. }
-  Relation asked(group). Relation mended(group).
+  Person maud "Maud" at mill { Role "a miller". Profession priest. Peaceable. Pronouns she.
+    Offers lodging "a pallet by the stones" for 1 coin. }
+  Relation asked(group). Relation mended(group). Relation heard(group).
   Topic rain with maud "Ask {maud} about the rain" when true once { Says "'Wet,' says {maud}.". On discuss { Assert asked(actor). } }
+  Topic sacks_torn with maud "Ask {maud} what is torn" when true once { Says "'The sacks,' says {maud}, and it is soon mended.".
+    On discuss { Assert mended(actor). } }
   Topic along with hob "Ask {hob} along" when true once { Says "'Gladly,' says {hob}.".
     On discuss { Assert willing(hob, actor). } }
   Initially Set hire(hob) to 0.
   Objective after when not carries(party, sheet) toward heart "Find your sister in {heart}.".
   Objective sacks when not mended(party) toward mill "See what the mill wants.".
-  Company party "You" of 1 at green. Goal false.`;
+  ${other ? 'Objective ditch when not heard(party) toward hob "Ask Hob about the ditch.".' : ''}
+  Company party "You" of 1 at green. Initially Set quantity(party, gold) to 5.
+  Goal false.`;
   }
   // Down to the antechamber, where the page says what holds the way, and home again.
-  static async told(band: string, drawn = false): Promise<{ t: Tiny; said: string | undefined }> {
-    const t = await Tiny.start(this.world(band, drawn), { horizon: ['conflict', 'inhabitants', 'probing', 'belongings', 'bonds'],
+  static async told(band: string, { drawn = false, other = false, earned = false } = {}):
+    Promise<{ t: Tiny; said: string | undefined }> {
+    const t = await Tiny.start(this.world(band, drawn, other), {
+      horizon: ['conflict', 'inhabitants', 'probing', 'belongings', 'bonds', 'services', 'needs'],
       party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
+    if (earned) { LevelEarned.by(t.campaign); t.look(true); }
     t.follow('after');
     for (const way of ['lane,t__mouth', 'stair,t__foot', 'door,t__ante']) { await t.perform(`go(t__${way})`); }
     const said = t.glance.continuance?.said;
@@ -53,7 +63,7 @@ const many = 'bear. Numbers 3', held = 'The way on, to the king\'s hall, is held
 describe('an aim whose way on is more than the company can take', () => {
   for (const drawn of [false, true]) {
     it(`waits, whatever else is done, and other work leads${drawn ? ' (a band that could be called out)' : ''}`, async () => {
-      const { t, said } = await Barrow.told(many, drawn);
+      const { t, said } = await Barrow.told(many, { drawn });
       expect(said).toStartWith(held);
       const down = [Barrow.down(t)];
       for (const act of ['To the mill', 'Ask Maud about the rain', 'Wait until dark', 'Ask Hob along',
@@ -72,5 +82,24 @@ describe('an aim whose way on is more than the company can take', () => {
     await t.play('To the mill', 'Ask Hob along', 'Ask Hob to join', 'To the green');
     expect([Barrow.down(t), t.glance.continuance?.kind]).toEqual([true, 'step']);
     expect(t.glance.continuance?.said ?? '').not.toContain('is held by');
+  });
+  for (const other of [true, false]) {
+    it(`is ${other ? 'not ' : ''}offered to be taken up again, the other work done, ${other ? 'before what can be gone on with' : 'where nothing else is'}`, async () => {
+      const { t } = await Barrow.told(many, { other });
+      t.follow('sacks');
+      await t.play('To the mill', 'Ask Maud what is torn');
+      expect(t.glance.acts.filter(a => a.why === 'held').map(a => a.label))
+        .toEqual([other ? 'Resolve to ask Hob about the ditch' : 'Resolve to find your sister in the king\'s hall']);
+    });
+  }
+  it('is said to want what it wants now, and never a night that has been slept', async () => {
+    const { t, said } = await Barrow.told(many, { earned: true });
+    expect(said).toContain('a night under a roof first');
+    await t.play('To the mill', 'Ask Hob along', 'Ask Hob to join');
+    await t.perform(t.gold[0]!.command!);
+    expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
+    await t.play('To the green');
+    expect(t.glance.continuance?.said).toStartWith(held);
+    expect(t.glance.continuance?.said).not.toContain('a night under a roof');
   });
 });

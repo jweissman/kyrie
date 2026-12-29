@@ -16,6 +16,16 @@ Feature: Lodging and rest
     Sources: OR-11141 (24 December: kite's warrior, the second level earned by move 33, went by the inn twice and was told
       at Joygate that she wanted more seasoning, till the page led nowhere)
 
+  @OR-13408 @P1 @defect
+  Scenario: One the dead have drained of a level is led to no bed for it
+    Wanted: A level that the dead have taken is no level a night's sleep would give. S0's warrior, his friend Hankin
+      drained in the barrow, was told that he was ready for level 2, and slept some thirty nights for it, all of them whole.
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is none of a level that he holds, and the dead have taken from him
+    Status: closed (28 Dec, barred-waits): what one is ready for is reckoned from the level held, not the one left them
+    When: M22-beta, World
+
   Scenario: Before what is beyond it, a company with a level earned is told it wants a night under a roof
     Spec: test/small/gold-rests-grown.test.ts
     In: a level earned and not yet taken
