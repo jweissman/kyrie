@@ -591,6 +591,12 @@ unchanged: would a player willingly make a fifth expedition?
   (OR-12098).
 - **A name under a face is whole words,** "Theobald Reeve" and never "Theobal", "d Reeve", and the badger of the
   bone-house is "The badger" there (OR-12470); a fight said to be easily won is not called a risk as well (OR-12471).
+- **A phone's row says how a try looks,** and what a ware costs: "2h · unlikely" where it had said "2h" or nothing
+  (OR-12463), and the candle and the lantern have their price at the counter (OR-12466).
+- **What ended a fight is the first thing its report shows on a phone** (OR-12465).
+- **The Spectrum lights a row you can take,** and says once that somebody will not serve you (OR-12464).
+- **Gauntlets of ogre power stand at the village's gate for 400 coin,** beside the ring: one good trip does not buy both
+  (OR-13488).
 
 ## Next to land
 
