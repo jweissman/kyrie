@@ -3803,8 +3803,10 @@ is fought through and told in a line (DR-386). So a new player's first fight was
   painting of their own: a foe, not a pack of rats again. Every other fight easily won is told in a line as before.
 - **An attack says on its row how the fight would go,** lit or not, in the few words the page has for it: "easily won",
   "should be won", "a hard fight", "could be lost", "beyond you". So does "Stand your ground", which begins the same one.
-- **Such a fight is short.** A slight foe falls in a round or two. Of fifteen lives of the village, the first fight came
-  at the fifth press to whoever was led, and took two to four presses inside it.
+- **Such a fight is short.** A slight foe falls in a round or two. Of fifteen lives of the village, eleven had a first
+  fight reckoned easily won, told in a line until now; on its page a first fight takes two to four presses. It is begun
+  at the fifth press by ten of the eleven who are led (at the forty-eighth by the other), and at the fifteenth or
+  sixteenth by the four who look about first.
 - **One rule for every client** (DR-005): the page, the terminal and the runner read it. The runner had asked every turn
   of a fight the player began, even one easily won, and no longer does past the first.
 
