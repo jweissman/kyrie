@@ -174,12 +174,13 @@ export class Gathering {
   // one where it has room to ask for them (WaysRow.all).
   private ways(at: Seats | undefined, all = false): Seats | undefined {
     if (!at) { return undefined; }
-    const { page } = this, rest = PlaceRest.past(page, at), ways = this.goes(rest);
+    const { page } = this, rest = PlaceRest.past(page, at), had = [...at.ways, ...this.goes(at.four)];
+    const ways = WaysRow.once([...had, ...this.goes(rest)]).filter(c => !had.includes(c));
     const stays = at.four.filter(c => !this.gives(c, at));
     const every = all || at.ways.length + ways.length <= WaysRow.all;
     const laid = at.ways.length ? { off: [], gathered: [...at.ways,
       ...ways.slice(0, every ? ways.length : Math.max(0, rest.length - QuestionPages.acts))] }
-      : WaysRow.laid({ four: at.four, room: page.room, rest, ways: [...this.goes(at.four), ...ways], stays,
+      : WaysRow.laid({ four: at.four, room: page.room, rest, ways: [...had, ...ways], stays,
         onward: this.onward([...at.four, ...rest]) }, all);
     if (!laid) { return this.after(at, ways); }
     const gathered = WaysRow.near(laid.gathered, this.onward(laid.gathered),
