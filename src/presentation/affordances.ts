@@ -1,4 +1,4 @@
-import type { Mark, Why } from './glance-types';
+import type { Mark, Why } from './glance-types'; import { SceneModel, type Scene, type SceneSubject } from './scene';
 import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
 import type { Choice } from './choice-list'; import type { ExitRow, Screen } from './screen-types';
 import { Anew, type News } from './anew'; import { AimRoute } from './aim-route'; import { AimPlaces } from './aim-places';
@@ -6,7 +6,6 @@ import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { H
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { LedFight } from './led-fight'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations'; import type { Sale } from './laden'; import type { Debt } from './debts';
 import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows'; import { TalkFocus } from './talk-focus';
-import { SceneModel, type Scene, type SceneSubject } from './scene';
 
 // What the glance reads the page's choices with, besides the screen: each command's action as the rules declare it
 // (its kind, what it is done to, whether it is written to be asked of someone), what the company's aims name, the way
@@ -197,7 +196,7 @@ export class Affordances {
   // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack;
   // a fight the page asks of is never led with (ThreatBearing.asked).
   private static threat(s: SceneSubject, r: Reading, asked: boolean): Candidate[] {
-    const gentle = this.gentle(ThreatBearing.acts(s, r), r, true), attack = s.choices.find(c => this.kind(c, r) === 'attack');
+    const { gentle, after } = ThreatBearing.past(s, r, asked, open => this.gentle(open, r, true));
     // At the place the aim followed is about, the gentle way past what holds it (a parley with the hobs at the gate
     // of the old place the debt is to be paid from) is the aim's next step: the gold had gone, and a company led only
     // by it went off and was led back, again and again (the gold walk, 11 November).
@@ -205,7 +204,8 @@ export class Affordances {
     // and asked on their row (ChoiceFight.risky; OR-2091: the robbers' captain's parley at an even chance).
     // At a toss, where the fight they fail into is one the company should win, they stand after the blow, and are no
     // step of an aim that does not wait on them (s4's thief, three beside her, was led into them first).
-    const toss = !!gentle?.toss && !r.advances?.has(this.command(gentle) ?? '');
+    const toss = after || !!gentle?.toss && !r.advances?.has(this.command(gentle) ?? '');
+    const attack = s.choices.find(c => this.kind(c, r) === 'attack');
     const about = !!gentle && !toss && (this.about([gentle], r) || r.named.has(r.here));
     return [...gentle ? [{ ...this.candidate(gentle, { subject: s.id, kind: 'act', r,
       whys: about ? ['danger', 'about'] : ['danger'] }), ...toss ? { toss } : {}, ...this.risky(gentle) ? { held: true as const } : {} }] : [],

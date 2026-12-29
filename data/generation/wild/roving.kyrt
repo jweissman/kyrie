@@ -71,7 +71,7 @@
     Role "two lean grey wolves, keeping pace a long stone's throw off". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair {home}.
     Warns "The two wolves stop on a rise and watch you, heads low. The nearer lifts its lip. They will not come closer if you go on your way.".
   }
-  Initially Set encounterXp({r}) to 40. Initially Assert peril({r}).
+  Initially Set encounterXp({r}) to 40. Initially Assert peril({r}). Initially Assert bandSort({r}, sort_beast).
   Initially Set roamOdds({r}) to 10.
   Entity {r}_comes: fact "Two grey wolves keep pace with you a long stone's throw off, now in sight and now gone.". Initially Assert comesAs({r}, {r}_comes).
 >> danger
@@ -102,7 +102,7 @@
     Warns "Eyes in the dark, low down, two pairs and then three. The pack stands off at the edge of the light, heads low. They will let you go if you go on.".
   }
   Initially Set encounterXp({r}) to 60. Initially Assert peril({r}).
-  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}). Initially Assert bandSort({r}, sort_beast).
   Entity {r}_comes: fact "Out in the dark a wolf howls, close, and another answers it from across the way.". Initially Assert comesAs({r}, {r}_comes).
 --- night ghouls 1
   // Or the hungry dead, up out of an old burying-ground and going about the fields until light; they warn as the pack
@@ -112,7 +112,7 @@
     Warns "Two stooping shapes come up out of the dark ahead and stop when the light finds them. They hiss, and do not come on yet.".
   }
   Initially Set encounterXp({r}) to 60. Initially Assert peril({r}).
-  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}). Initially Assert bandSort({r}, sort_dead).
   Entity {r}_comes: fact "Ahead in the dark there is a sound of digging with bare hands, and then it stops.". Initially Assert comesAs({r}, {r}_comes).
 --- account
   // Whom the road's footpads answer to, and how those people settle it with a company that has put the two down, as the
