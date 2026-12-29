@@ -5,10 +5,10 @@ import type { PlaySession } from '../src/session/play-session';
 import type { CampaignEvent } from '../src/record/command-event';
 import type { CombatEvent } from '../src/model';
 import type { Danger } from '../src/presentation/danger-sense';
-import { Foregone } from '../src/ui/foregone';
 import { ScreenModel } from '../src/ui/screen-model';
 import { AsMeant } from '../test/support/as-meant';
 import { FirstHour } from '../test/support/first-hour';
+import { PagePut } from '../test/support/page-put';
 import { HonestPlayer } from '../test/support/honest-player';
 import type { CampaignView } from '../src/campaign-view';
 import { Keepers, Stakes, type Stake } from '../src/process';
@@ -78,18 +78,6 @@ export class FirstHourFights {
     const band = actors.find(a => a.members.some(m => foes.includes(m)))?.id;
     return [...cost ? ['cost' as const] : [], ...band ? Stakes.of(at, band, foes.length) : []];
   }
-  // Which of a command's fights the page puts to its player, in their order: the page's own rule (Foregone), asked at
-  // each one's first turn. The gold-follower fights as the page's "let them fight" does, whatever the page asks.
-  private static putting(honest: HonestPlayer, put: boolean[]): void {
-    const c = honest.s.campaign;
-    honest.glanced.watching = (how, command) => {
-      const page = new Foregone(ScreenModel.build(c), command, () => c), seen = new WeakSet<object>();
-      return battle => {
-        if (!seen.has(battle)) { seen.add(battle); put.push(!page.through(battle, false)); }
-        return how(battle);
-      };
-    };
-  }
   // What the company has drawn on: power, and what is had so many times a day.
   private static drawn(s: PlaySession): number {
     const { partyIds, creatures } = s.campaign.readout;
@@ -121,16 +109,17 @@ export class FirstHourFights {
     const s = await this.begun(w), r = new Runner(s), honest = new HonestPlayer(s), out: Fought[] = [];
     const lines = w.lines ? readFileSync(w.lines, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))
       : Array.from({ length: w.steps ?? 0 }, () => '');
-    const said = new Map<string, Danger>(), met = new Set<string>(), fought = new Set<string>(), put: boolean[] = [];
-    this.putting(honest, put);
+    const said = new Map<string, Danger>(), met = new Set<string>(), fought = new Set<string>();
+    const page = new PagePut(s.campaign);
+    honest.glanced.watching = page.watching;
     for (const [turn, line] of lines.entries()) {
       for (const [id, d] of this.said(s)) { said.set(id, d); }
       const c = s.campaign, from = c.history.length, before = this.before(s, { walk: w.name, turn, said });
       Keepers.bands(c, c.world.one('at', 'party') ?? '').forEach(b => met.add(b));
       if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
       // The lines as meant are the runner's, which puts a fight as the page does: one told in a line is engaged.
-      if (w.lines) { put.push(s.transcript.steps.at(-1)?.combat?.[0]?.ability !== ReadyClock.engage.id); }
-      const asked = put.splice(0);
+      const asked = w.lines ? [s.transcript.steps.at(-1)?.combat?.[0]?.ability !== ReadyClock.engage.id]
+        : page.taken();
       for (const e of c.history.slice(from).filter(h => h.combat.some(x => x.type === 'initiative'))) {
         out.push({ ...this.read(s, e, before), put: asked.length ? asked.shift()! : true });
         const foes = new Set(e.combat.flatMap(x => this.who(x)));

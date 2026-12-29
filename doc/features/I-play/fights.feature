@@ -1734,7 +1734,7 @@ Feature: Fights that cost
       them, and none ends with nothing spent | the owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
     How: doc/design/asperity.md; the crypt's tables of foes first (town/village.kyrt), then the roads and the deep's
       first level
-    Spec: test/small/worth-fighting.test.ts
+    Spec: test/worth-fighting.test.ts
     In: a fight worth having
     Test: is one with two of the four, and one that could be the end of the company
     Status: closed (29 Dec, asperity-1229): a fight reckoned slight or fair with fewer than two of the four is told in a

@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
-import { FightShown } from '../../src/ui/fight-shown';
-import { KyrTemplates } from '../../src/world/kyr-template';
-import { RegionMeetings } from '../../src/world/region-meetings';
-import { RegionRovers } from '../../src/world/region-rovers';
-import { TinyWrong } from '../support/tiny-wrong';
-import { TinyCrypt } from '../support/tiny-crypt';
-import { Tiny } from '../support/tiny';
-import type { Battle } from '../../src/battle';
-import { Content } from '../../src/content';
+import { FightShown } from '../src/ui/fight-shown';
+import { KyrTemplates } from '../src/world/kyr-template';
+import { RegionMeetings } from '../src/world/region-meetings';
+import { RegionRovers } from '../src/world/region-rovers';
+import { TinyWrong } from './support/tiny-wrong';
+import { TinyCrypt } from './support/tiny-crypt';
+import { Tiny } from './support/tiny';
+import type { Battle } from '../src/battle';
+import { Content } from '../src/content';
 
 // What makes a fight worth putting to a player (DR-547, OR-13520): it can cost something that matters here; something
 // wanted is behind it; it is not alone; it has a way of its own to be met. Two of the four, or it is told in a line.
