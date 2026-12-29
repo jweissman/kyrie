@@ -17,7 +17,9 @@ class Tub {
     const source = NodeBundleSource.shared;
     const base = edit && new OverlayBundleSource(source, { [script]: edit(await source.read(source.resolve(script))) });
     return TinyCrypt.start({ foe: 'rat', silver: 'tithe' }, ['warrior'], `${TinyCrypt.errand}
-      Rule carried_up when at(party, road) once { Give v_crypt_a to party. }`, base);
+      Rule carried_up when at(party, road) once { Give v_crypt_a to party. }
+      Place howe "the howe" is room outdoors. Passage howe_way "the way to the howe" is path between road and howe taking 1 minutes.
+      Initially Assert peril(howe).`, base);
   }
   static readonly poured = ['To the green', 'To the church', 'To the green', 'To the gate', 'To the green'];
   static readonly night = ['Wait until dark', 'Wait until first light'];
@@ -87,6 +89,14 @@ describe('the founder\'s bushel', () => {
     for (const step of [...Tub.night, ...Tub.night]) { await t.play(step); seen.push(there()); }
     expect(seen).toEqual([false, false, true, false, true]);
     expect([Tub.sure(t), Tub.holds(t, 'onTheHouse', priest, 'party')]).toEqual([2, false]);
+  });
+  // In the barrow, s0's warrior had been led out to say it, and again to ask the woman, with the barrow half seen.
+  it('is an aim of the village\'s, and leads nobody out of a place where something means them harm', async () => {
+    const t = await Tub.start(), aim = () => (t.screen.aims ?? []).some(a => a.text.includes('how much the founder'));
+    await t.play(...Tub.poured);
+    const held = [aim()];
+    for (const step of ['To the road', 'To the howe', 'To the road']) { await t.play(step); held.push(aim()); }
+    expect(held).toEqual([true, true, false, true]);
   });
   // Sold before she has seen it, what it was is still hers to say, and the rest follows.
   it('sold at the gate before the keeper has seen it, is asked about by what it was', async () => {

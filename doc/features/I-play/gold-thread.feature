@@ -1384,6 +1384,18 @@ Feature: Aims and the gold thread
       test/small/aims-ended-told counts
     When: M22-beta, Game
 
+  @OR-13259 @P1 @defect
+  Scenario: An aim held only while nothing threatens lapses at a barrow's door, and the game goes on
+    Wanted: The village's aim to tell the priest of her bushel, held while the company is in no peril, stopped the game as
+      they went in at a barrow: "within compares what is bound". What the aim stood on was asked a piece at a time, and
+      a piece that only compares what the rest has found is no question by itself | test/small/founders-bushel, 28 December
+    Spec: test/small/founders-bushel.test.ts
+    In: the founder's bushel
+    Test: is an aim of the village's, and leads nobody out of a place where something means them harm
+    Status: closed (28 Dec, testimony-1229): AimsConcluded asks no such piece by itself (compares). And s0's warrior is no
+      longer led up out of the barrow half seen to talk of a corn-measure
+    When: M22-beta, Game
+
   @OR-13333 @P1 @defect
   Scenario: A light is not led to where it would burn no longer than the one that burns
     Wanted: s0's thief, no torch left in the pack, was led at the back-stone to have the cleric cast Light over each of

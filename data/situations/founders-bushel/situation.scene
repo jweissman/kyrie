@@ -38,6 +38,8 @@ the farms have begun to pay: hasSleptOn(trader)
 {keeper} has been round the farms: hasSleptOn(keeper)
 the woman is there: at(farmer, home)
 {keeper} has a bed for you: onTheHouse(keeper, you)
+// Nobody leaves a barrow half seen to talk of a corn-measure: the two aims are the village's, and wait for it.
+nothing here means you harm: not inPeril(you)
 ---
 ## Cast
 THE FARMER: the woman with the sack, a farm woman (nowhere)
@@ -45,8 +47,8 @@ THE FARMER: the woman with the sack, a farm woman (nowhere)
     seen: A woman waits with one sack. Her mule looks in at the door.
 ---
 ## Aims
-tell_keeper: Tell {keeper} how much the founder's bushel holds.; when you know it is short and you have heard of the seed and the founder is praised; until {keeper} knows it is short; toward keeper by home
-ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised; until the woman knows it is short; toward farmer by home
+tell_keeper: Tell {keeper} how much the founder's bushel holds.; when you know it is short and you have heard of the seed and the founder is praised and nothing here means you harm; until {keeper} knows it is short; toward keeper by home
+ask_farmer: Ask the woman with the sack what the founder gave her farm.; when {keeper} knows it is short and the farms have begun to pay and the founder is praised and nothing here means you harm; until the woman knows it is short; toward farmer by home
 ---
 SCENE IN THE CHURCH at home when {keeper} is there
 * when you have the bushel and not you have heard of the seed: [id spotted; teaches seed told]
