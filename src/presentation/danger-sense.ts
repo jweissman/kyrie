@@ -15,7 +15,7 @@ import { ReckonedWords } from './reckoned-words'; import { LedFight } from './le
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
 import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
-import { ForecastCause } from './forecast-cause'; import { OpenQuestion } from './open-question';
+import { ForecastCause } from './forecast-cause'; import { Foreseen } from './foreseen'; import { OpenQuestion } from './open-question';
 import { Engagement } from '../campaign/engagement'; import { Muster } from '../muster';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view'; import type { Creature } from '../creature';
@@ -30,9 +30,10 @@ export type Danger = 'slight' | 'fair' | 'hard' | 'grave' | 'deadly';
 // calibration holds the fights to them (ForecastCalibration, OR-10211).
 // cause: why it differs from what was reckoned of the same band before, in the world's terms (ForecastCause).
 // apt: they may well fall in it, in one such fight in four or more (ReckonedWords, OR-13042).
+// long: said to be a long one (grind), so that a row which hears the band says it too (ChoiceFight.hear).
 // never: whether a company is never led into it, as the lead reads it (DangerSense.shuns), carried beside the words.
 export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bout?: true;
-  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean }
+  odds?: readonly [number, number]; falls?: string; apt?: true; cause?: string; never?: boolean; long?: true }
 
 // Where a fight is fought, and, for one already joined, how it opened.
 // Of its campaign's kinds of thing (catalog): what the company fights with is of them.
@@ -72,10 +73,7 @@ export class DangerSense {
     if (assault) { return this.assault(campaign, group); }
     const set = this.setup(campaign, group, 'there');
     if (!set) { return undefined; }
-    const reckoning = this.forecast(set), foreseen = this.scope.foreseen;
-    foreseen.set(this.lineup(set.ours, set.foes), reckoning);
-    if (foreseen.size > 200) { foreseen.delete(foreseen.keys().next().value!); }
-    return this.caused(campaign, `${group}:attack`, set, reckoning);
+    return this.caused(campaign, `${group}:attack`, set, Foreseen.keep(this.scope.foreseen, set, this.forecast(set)));
   }
   // With why it changed told, by band and question (ForecastCause), kept with the game's forecasts.
   private static caused(campaign: CampaignView, band: string, set: Sides, reckoning: Reckoning): Reckoning {
@@ -258,16 +256,6 @@ export class DangerSense {
   }
   // Every forecast let go, as a host starting over would (and a spec, to make one afresh beside the one kept).
   static forget(): void { this.scopes.forget(); }
-  // What the company reckoned of a fight before it began, by who would be in it and how each stands: a fight joined
-  // is reckoned as it was foreseen until something in it has changed (someone hurt, a spell spent). Each reckoning is
-  // a few fights played out, and two of them had said two things of one fight a breath apart: "Easily won: Sable
-  // reckons it is no match for you" over the attack on a great centipede, then, the fight begun and no blow struck,
-  // "Traubon reckons you would likely beat it, but Sable could fall" (the fresh playtest of 7 November).
-  private static lineup(ours: Creature[], foes: Creature[]): string {
-    return JSON.stringify([ours, foes].map(side => side.toSorted((a, b) => a.id.localeCompare(b.id))
-      .map(c => [c.id, c.state.hp, c.state.mana, LevelDrain.level(c), (c.state.ready ?? []).flat().length,
-        (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.definition).sort()])));
-  }
   // What a bout is, as it is fought (Morale.yielded, OR-8531): over once most of a side is down, one alone at its first
   // fall; "to the first fall" had been said of the yard, and Aled fell and the bout went on (OR-10021).
   static readonly bout = 'It is a bout, until most of one side is down: no one will be killed.';
@@ -279,7 +267,7 @@ export class DangerSense {
   // opens: seen as it began, the company strikes first.
   static of(battle: Battle): Reckoning {
     const set = this.joining(battle);
-    const seen = this.scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const seen = Foreseen.of(this.scope.foreseen, set, !!battle.opening);
     const reckoning = seen ?? this.forecast(set);
     this.lately.set(battle, { active: battle.activeTime, reckoning });
     return reckoning;
@@ -306,7 +294,7 @@ export class DangerSense {
   // after (OR-1351: some 85 ms of trials had stood between every blow and the frame answering it).
   static known(battle: Battle): { reckoning?: Reckoning; fresh: boolean } {
     const set = this.joining(battle), scope = this.scope;
-    const seen = scope.foreseen.get(this.lineup(set.ours, set.foes));
+    const seen = Foreseen.of(this.scope.foreseen, set, !!battle.opening);
     const last = this.lately.get(battle);
     const now = seen ?? scope.reckoned.get(set.id, set.canon);
     const reckoning = now ?? (last?.active === battle.activeTime ? last.reckoning : undefined);
@@ -457,7 +445,8 @@ export class DangerSense {
   // should win, and they fell on her and ended her (OR-8981).
   static assault(campaign: CampaignView, group: string): Reckoning | undefined {
     const set = this.setup(campaign, group, 'falling');
-    return set && this.caused(campaign, `${group}:assault`, set, this.falling(campaign, group, set)!);
+    return set && this.caused(campaign, `${group}:assault`, set,
+      Foreseen.keep(this.scope.foreseen, set, this.falling(campaign, group, set)!, true));
   }
   private static falling(campaign: CampaignView, group: string, set = this.setup(campaign, group)) {
     return set && (this.braced(campaign, group, set) ?? this.forecast(set));
@@ -576,6 +565,7 @@ export class DangerSense {
       + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),
+    ...fight.blunted > 0.5 ? { long: true } : {},
     ...danger === 'hard' || downed ? { falls: frail ?? 'someone' } : {}, ...danger === 'hard' && apt ? { apt } : {},
     ...!alone && fight.never !== undefined ? { never: fight.never } : {} };
   }
