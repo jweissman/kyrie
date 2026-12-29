@@ -17,6 +17,7 @@ import { Weighed } from './weighed';
 // (causes), the game's own: a band deadly before and slight after had been told with no word why (OR-10551).
 export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>;
   beyond: ForecastKept<boolean>; asks: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
+  outclassed: ForecastKept<boolean>;
   fells: ForecastKept<boolean>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>; weighed: Weighed;
   last?: { seen: string; ours: Creature[]; foes: Creature[]; place: Place; catalog: ItemCatalog; store: CreatureStore;
@@ -67,6 +68,7 @@ export class ForecastScopes {
   private static fresh(owner?: string): Scope {
     return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
       beyond: new ForecastKept(200), asks: new ForecastKept(200), doubted: new ForecastKept(200),
+      outclassed: new ForecastKept(200),
       fells: new ForecastKept(200), tried: new ForecastKept(10000), foreseen: new Map(),
       braced: new ForecastKept(200), causes: new Map(),
       weighed: new Weighed() };

@@ -42,6 +42,12 @@ export class ReckonSample {
     const n = played.length, won = played.filter(t => t.won).length;
     return this.bound(won, n, 1) < line ? true : this.bound(won, n, -1) >= line ? false : undefined;
   }
+  // The same by no more than the first two dozen (few): where they leave it open, the side the odds lie on so far.
+  static leaning(played: readonly { won: boolean }[], line: number): boolean | undefined {
+    const n = played.length;
+    return this.side(played, line) ?? (n < this.few ? undefined : played.filter(t => t.won).length < line * n);
+  }
+  static readonly few = 24;
   // Whether a fight asks before it is begun: it could be lost (the odds under the line) or end the one who plays (they
   // fall in one in ten or more), by as few fights as settle it: yes at the first of the two that is past doubt, no once
   // both are; undefined until then. Where a reckoning is settled (settled), this is settled too, at its count or

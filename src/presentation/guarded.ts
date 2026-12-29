@@ -109,10 +109,10 @@ export class Guarded {
   // warning at their twenty-third move, whose going in wakes an army that marches on the town. The way stands on the
   // page for whoever would go, and the aim's own is still led.
   static readonly first = 3;
-  // Each plainly so, by the first two dozen of its fights: a site is no business of theirs where they would lose there
-  // again and again, not where one band of it lies near the line. Played out to the last, the riders and the household
-  // of a howe had cost 192 fights a page, wherever the company was (OR-13453); what a room holds still bars that room.
-  private static readonly plain = 24;
+  // Each by the first two dozen of its fights at the most (outclassed): played out to the last, the riders and the
+  // household of a howe had cost 192 fights a page, wherever the company was (OR-13453). One near the line is taken by
+  // the side it lies on so far: held to no business of theirs only where that was past doubt, twenty of 103 such
+  // mouths, at forty starts, had lost their warning. What a room holds still bars that room, as far as it takes.
   // from: the place it is come to from, where the company stands or further on its way there (Stranded.shuns).
   static warded(campaign: CampaignView, door: string, from?: string): boolean {
     return this.ward(campaign, door, from).answer();
@@ -127,7 +127,7 @@ export class Guarded {
       for (const room of SiteOutsides.rooms({ world: Guarded.world(campaign), byId }, door)) {
         met = met.concat(this.falling(campaign, room));
         if (met.length >= Guarded.first) {
-          return OpenQuestion.every(met.map(g => DangerSense.open(campaign, 'beyond', g))).within(Guarded.plain);
+          return OpenQuestion.every(met.map(g => DangerSense.open(campaign, 'outclassed', g)));
         }
       }
       return OpenQuestion.no;
