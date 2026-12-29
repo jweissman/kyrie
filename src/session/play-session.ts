@@ -411,14 +411,16 @@ export class PlaySession {
   private follow(aim: string): CampaignEvent {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is
     // refused).
-    const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
+    const aims = Undertakings.held(this.campaign), held = aim ? aims.find(o => o.id === aim) : undefined;
     if (aim && !held) { throw new Error(`No aim ${aim} is held`); }
+    const was = aims.find(o => o.id !== aim && o.id === this.campaign.following?.id);
     Pursuit.follow(this.campaign, aim || undefined);
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
     // Told as the act it is, a decision, by the aim it takes up (HeldActs.made), never as a deed ("You set your mind to
     // it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it (OR-91).
     return { action: 'follow', elapsed: 0, changes: [], result: 'success', combat: [],
-      response: held ? HeldActs.made(PlayerView.aim(this.campaign, held)) : 'You set your mind to nothing in particular.' };
+      response: held ? HeldActs.made(PlayerView.aim(this.campaign, held), was && PlayerView.aim(this.campaign, was))
+        : 'You set your mind to nothing in particular.' };
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.

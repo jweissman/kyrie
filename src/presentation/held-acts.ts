@@ -213,11 +213,15 @@ export class HeldActs {
   // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.
   // Its "your aim" is a link of the page's own (Told.Link, OR-11131), which opens the aside at it; any other client
   // says the words alone, as it does of every link.
-  static made(aim: string): string {
-    const act = AimSaid.act(aim);
-    return act ? `You make it [[your aim|${AimSaid.link}]] to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
+  // before: the aim followed until then, where it is held still: that it is kept is said with it. "Resolve to ask
+  // Aiden" had taken the tuning-stone's place with no word of it, and was thought to have lost it (OR-13387).
+  static made(aim: string, before?: string): string {
+    const act = AimSaid.act(aim), was = before && AimSaid.act(before);
+    const told = act ? `You make it [[your aim|${AimSaid.link}]] to ${this.lower(act)}.`
       : `You take up [[an aim|${AimSaid.link}]]: ${AimSaid.told(aim)}`;
+    return before ? `${told} The one before it${was ? `, to ${this.lower(was)},` : ''} is kept among your aims.` : told;
   }
+  private static lower(act: string): string { return `${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
   // An aim as a row that follows it names it, among others held: by what it bids, else by whom or what its words
   // are about, else by them. "Follow Twelve coin says you will not go down…" and "Follow Go down the stair" had been
   // rows (careful-reader-v3-13, P76; OR-12764).
