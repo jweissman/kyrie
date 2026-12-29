@@ -37,8 +37,12 @@ describe('the dead man\'s map, its cross dug', () => {
     for (const c of ['travel:region__s1_green', 'travel:region__s1_crypt', 'light_item(region__party_1__torch)',
       'go(region__s1_crypt_arch,region__s1_crypt_bones)', 'attack(region__s1_crypt_foe)',
       'go(region__s1_crypt_slab,region__s1_crypt_vault)']) { await Walked.fought(host, c); }
-    const page = await host.handle({ kind: 'perform', command: 'search(region__s1_crypt_vault)' }) as Frame;
-    const place = page.question!.place!, row = place.rows.find(r => r.id === place.lit)!;
+    const lit = (page: Frame) => page.question!.place!.rows.find(r => r.id === page.question!.place!.lit)!;
+    const dug = await host.handle({ kind: 'perform', command: 'search(region__s1_crypt_vault)' }) as Frame;
+    // The torch burns low by then, and the next light is lit before the prize is taken up (OR-12255).
+    expect(lit(dug).command).toBe('light_item(region__party_1__candle)');
+    const page = await host.handle({ kind: 'perform', command: lit(dug).command! }) as Frame;
+    const place = page.question!.place!, row = lit(page);
     expect(row.command).toStartWith('take_item(origin__cache,');
     expect(RowLit.bears(place, row, 'undertaking')).toBe(true);
     expect(JSON.stringify(page.question!.told)).not.toContain('beyond you alone');

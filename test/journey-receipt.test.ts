@@ -104,9 +104,11 @@ describe('a journey told leg by leg from its receipts', () => {
     // Each kind of stop met (so that the equality is not of arrivals alone), and legs told without their frames. A bar
     // across the road is the pikes let down or a band standing in it (the cudgel-men out of the hedge). Harm on a leg
     // (OR-773's case) is not met on these journeys since a road's roll is the band's fortune for the day (OR-1345):
-    // kite's road bands stop the journey before they set upon it, which the danger and the bar here are.
-    expect([...stops]).toEqual(expect.arrayContaining(['arrived', 'There is danger here', 'Night has come on']));
-    expect([...stops].some(s => /^Pikes come down across the road|stand in the road$/.test(s))).toBe(true);
+    // kite's road bands stop the journey before they set upon it, which the danger and the bar here are. (Since the
+    // country's footpads stand on its roads, OR-12097, they are the bar, and a day's road ends weary before the night.)
+    expect([...stops]).toEqual(expect.arrayContaining(['arrived', 'There is danger here', 'You are weary']));
+    const bar = /^Pikes come down across the road|stand in the road$|^Ahead on the road /;
+    expect([...stops].some(s => bar.test(s))).toBe(true);
     expect(held).toBeGreaterThan(0);
     expect(legs).toBeGreaterThan(30);
     expect(screens.told).toBeLessThan(screens.whole - legs / 2);

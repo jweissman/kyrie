@@ -164,7 +164,7 @@ describe('the first town\'s encounters, drawn', () => {
     await act(t, 'go(party,t__town_wk_door');
     await t.play('Search here');
     const found = t.journey.latest;
-    expect(found).toMatch(/The wax covers the floor.*you search /s);
+    expect(found).toMatch(/The wax covers the floor.*You search /s);
     expect(found).not.toMatch(/nothing/i);
   }, 30000);
 });
