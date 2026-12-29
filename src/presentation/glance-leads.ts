@@ -24,6 +24,7 @@ import { PlayerFrame } from './player-frame';
 import { Promotion } from './promotion';
 import { Readied } from './readied';
 import { Served } from './served';
+import { SetAsideWaits } from './set-aside-waits';
 import { Stranded } from './stranded';
 import { TalkWeight } from './talk-weight';
 import { TownFirst } from './town-first';
@@ -139,7 +140,9 @@ export class GlanceLeads {
     return { ...leads, acts: PileLead.led(leads.acts, rows.led, campaign) };
   }
   static worded(leads: Leads, page: GlancePage): Leads {
-    return { ...leads, acts: LedWords.with(page, leads.acts) };
+    const { campaign, screen } = page, aside = SetAsideWaits.of(campaign, screen);
+    const acts = HeldActs.puttingOff(leads.acts, screen, aside);
+    return { ...leads, acts: LedWords.with(page, acts) };
   }
   // A row beyond the hex is the map's, led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
   static mapped(leads: Leads, { screen }: GlancePage): Leads {
