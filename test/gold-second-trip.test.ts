@@ -9,19 +9,22 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // for, and s0's is Streamhold's): the edge twice with an errand in the town between is no such round (25 December: a
 // journey home halted at the edge, the robbers' spoils sold at the store, and out by the edge again to the pinfold).
 // The two trips are what the walk must have made; whether a journey stops at the edge is the road's to say.
-// The town's end is the landing or the inn (25 December, OR-11544): the company's fight in the barrow beyond it, the
-// gold goes home to whoever there would come along, straight to Finnan's house, and no more by the landing for whatever
-// else is there.
+// The town's end is any of the village's own places since 28 December (DR-510; the landing or the inn until then,
+// OR-11544), and the way in is by the crypt under its church as well as by the woods: neither is gone back and forth
+// to. This life goes down twice, once by each: into the crypt, and home over the fight that holds its way; then by the
+// stones, to the barrow and home.
 // The cleric's life since 26 December. The warrior's takes along whoever waits on the stair and wins the barrow in one
 // trip, then goes on down, a way the page gives no gold and calls "at a risk", and dies below: no second trip to hold.
 describe('the gold on a second trip out', () => {
-  it('goes from the landing on into the old woods and down, never back and forth between the edge and the landing', async () => {
+  it('goes from the village on down, never back and forth between it and either way in', async () => {
     const q = await FirstQuarter.walk('s0', 'debt', 'cleric', 56);
     const places = q.steps.map(x => x.place), seq = places.filter((p, i) => i === 0 || p !== places[i - 1]);
-    const ends = [/^the edge of the old woods$/, /^(the landing at |Finnan's house$)/];
+    const ends = [/^(the edge of the old woods|the crypt)$/,
+      /^(Streamhold green|the gate of Streamhold|the church of Lugh|Finnan's house|the smithy)$/];
     const end = (p: string) => ends.findIndex(e => e.test(p));
     const bounce = seq.filter((p, i) => i >= 2 && p === seq[i - 2] && end(p) >= 0 && end(seq[i - 1]!) === 1 - end(p));
-    expect(seq.some(p => end(p) === 1)).toBe(true);
+    const downs = seq.filter((p, i) => i > 0 && end(seq[i - 1]!) === 1 && /crypt|woods|fallen stones/.test(p));
+    expect(downs.length, seq.join(' > ')).toBeGreaterThanOrEqual(2);
     expect(bounce, seq.join(' > ')).toEqual([]);
     expect(seq.filter(p => p === 'the stair under the fallen stones').length).toBeGreaterThanOrEqual(2);
   }, 600000);
