@@ -41,7 +41,7 @@ export class Fought {
   }
   static there(campaign: CampaignView, name: string): string {
     const here = Words.article(name) === name && Knowing.here(campaign);
-    return here ? name.replace(` of ${Words.definite(CompanySenses.label(campaign, here))}`, '') : name;
+    return here ? Words.there(name, CompanySenses.label(campaign, here)) : name;
   }
   // Whom one thing told of a fight says was made for it.
   private static made(c: CombatEvent, known: ReadonlyMap<string, Fighter>): Pick<Fighter, 'id' | 'name' | 'team'>[] {

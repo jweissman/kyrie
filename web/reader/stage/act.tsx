@@ -43,7 +43,8 @@ export class Act {
     // Chosen once and asking again, as the session holds it (Question.armed, OR-2802).
     const opens = !!c.children && !/#(talk|look)$/.test(c.id), armed = Grave.armed(c, s.frame?.question);
     const classes = ['act', variant === 'row' ? 'choice-row' : 'act-glyph', className ?? '', selected ? 'sel' : '',
-      c.risk ? 'risk' : '', c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
+      c.risk ? c.marks?.some(m => m.kind === 'fight' && m.brief) ? 'risk foretold' : 'risk' : '',
+      c.grave ? 'grave' : '', c.disabled ? 'shut' : '',
       opens ? draw.open.has(c.id) ? 'opened' : 'opens' : ''].filter(Boolean).join(' ');
     const tags = marked && !quiet ? Marks.tags(c) : [];
     // One aside to a row, never two half-said (M22's baseline: "the way yo… · The rats … wil…"): a risk or what cannot

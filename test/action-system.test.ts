@@ -36,6 +36,17 @@ describe('the act atom', () => {
     expect(html).toMatch(/class="[^"]*\bact-glyph\b/);
     expect(html).not.toMatch(/\bchoice-row\b/);
   });
+  // "Attack the badger · easily won · A RISK" (a new life's first hand, 29 December; OR-12471): the row's own word for
+  // how it would go is all of the risk that is said, by the style of the class (web/reader/reader.css).
+  it('says a risk beside a fight only where the row has not said how it would go', () => {
+    const fight = (brief?: string): Choice => ({ id: 'attack:badger', label: 'Attack the badger', command: 'attack(badger)',
+      risk: true, marks: [{ kind: 'fight', label: 'a fight', ...brief ? { brief } : {} }] }) as unknown as Choice;
+    const [said, unsaid] = [fight('easily won'), fight()].map(c =>
+      renderToStaticMarkup(createElement(Act.List, { choices: [c], draw: draw([c]) })));
+    expect(said).toMatch(/class="[^"]*\brisk foretold\b/);
+    expect(unsaid).toMatch(/class="[^"]*\brisk\b/);
+    expect(unsaid).not.toContain('foretold');
+  });
 });
 
 // Every element in the reader's pages: one that does an act in the world (it calls choose, goes by a way, or names a

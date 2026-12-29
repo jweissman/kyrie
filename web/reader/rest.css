@@ -89,9 +89,12 @@
 .world-page .surface .portraits .portrait .face img.whole { object-fit: contain; background: #e9cf9c; padding: 6%; box-sizing: border-box; }
 .world-page .surface .portraits .animal .portrait .face { width: min(44px, calc(100% - 14px)); }
 .world-page .surface .portraits .portrait .pn { max-width: 100%; }
-/* A name said whole, on two lines where it must, never cut to "Wenn…" (the oubliette's cellar at 390). */
+/* A name said whole, on two lines where it must, never cut to "Wenn…" (the oubliette's cellar at 390), and never in the
+   middle of a word: "Theobal", "d Reeve" (a new life's first hand at 390, 29 December; OR-12470). */
 .world-page .surface .portraits .portrait .pn { white-space: normal; overflow: visible; text-overflow: clip;
-  overflow-wrap: anywhere; }
+  overflow-wrap: break-word; }
+.world-page .surface .portraits:not(.crowd) > li { min-width: min-content; }
+.world-page .surface .portraits:not(.crowd) .portrait { min-width: 50px; }
 /* The fallen, drawn fallen: the likeness greyed and sunk, and said under the name (see WorldStage.Portrait). */
 .world-page .surface .portraits .portrait.fallen .face { filter: grayscale(1) brightness(.45); transform: rotate(-8deg); }
 .world-page .surface .portraits .portrait.fallen .pn { color: var(--dim); text-decoration: line-through; }

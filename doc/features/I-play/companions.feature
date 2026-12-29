@@ -484,6 +484,29 @@ Feature: Companions and hirelings
       a phrase as alone, and a row asking someone along no longer says they would join (RowDepth.unstaked)
     When: M22-beta, Game
 
+  @OR-12470 @P3 @defect
+  Scenario: A name under a likeness is said in whole words
+    Wanted: on a new life's first hand at 390, a companion's name stood under the likeness as "Theobal", "d Reeve", and
+      the badger was named by the place it stood in, "The badger of the bone-house", in five lines | the first eight
+      pages photographed at 390 and 1280, 29 December
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, phone-names-1229): a name under a likeness breaks between words alone, and whoever is named
+      by the place they stand in is called there without it, "The badger" (Words.there, SceneSubject.called)
+    When: M22-beta, Game
+
+  @OR-12471 @P3 @defect
+  Scenario: A fight foretold is not called a risk as well
+    Wanted: the page that asks how to attack said "Attack the badger", "easily won" and "A RISK" on one row | the first
+      eight pages photographed at 390, 29 December
+    Spec: test/action-system.test.ts
+    In: the act atom
+    Test: says a risk beside a fight only where the row has not said how it would go
+    Status: closed (29 Dec, phone-names-1229): a row that asks for a fight and says how it would go no longer says a
+      risk as well; one that has not said it still does (Act.View, the class foretold)
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

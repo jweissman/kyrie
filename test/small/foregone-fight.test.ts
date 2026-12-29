@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { SceneModel } from '../../src/presentation/scene';
 import { Tiny } from '../support/tiny';
 import { Foregone } from '../../src/ui/foregone'; import { FightShown } from '../../src/ui/fight-shown';
 import { Terminal } from '../../src/cli/terminal';
@@ -144,6 +145,9 @@ describe('a foregone fight', () => {
   Objective bread when not been(party, vault) toward vault "Carry the bread to Gil.".
   Company party "You" of 2 at bones.`, { horizon: ['inhabitants', 'conflict', 'canon'], party: ['warrior', 'cleric']
       .map((classId, i) => ({ name: ['Wren', 'Ash'][i]!, raceId: 'human', classId })) });
+    // Nor under its likeness there, which a phone had in five lines (OR-12470).
+    expect(SceneModel.build(t.screen).subjects.find(x => x.id === 't__cat'))
+      .toMatchObject({ name: 'the dead cat of the bone-house', called: 'the dead cat' });
     // One fought after another, so that it is not the first of the life.
     const [cat] = t.campaign.readout.inhabitants.t__cat!, own = (aim?: string) => FightShown.of(t.follow(aim).campaign,
       { previous: {}, state: { combatants: [{ id: cat, team: 'goblins' }] } } as unknown as Battle);

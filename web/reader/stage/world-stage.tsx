@@ -191,7 +191,7 @@ export class WorldStage {
         ? <img className="whole" src={x.portrait.src} alt="" decoding="async" />
         : <img src={x.portrait.src} alt="" decoding="async" style={{ objectPosition: `50% ${x.portrait.focus}%` }} />
       : <Glyphs.View id={Glyphs.met(x)} className="emblem" />;
-    const name = Typography.curl(Words.upper(x.name));
+    const name = Typography.curl(Words.upper(x.called ?? x.name));
     const body = <><span className="face" aria-hidden="true">{face}</span>
       <Pip.View mark={pip} />
       <span className="pn">{name}</span>

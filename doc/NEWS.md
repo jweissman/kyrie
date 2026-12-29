@@ -589,6 +589,8 @@ unchanged: would a player willingly make a fifth expedition?
   middle of a phrase (OR-13439).
 - **Paid is paid.** Finnan, having counted out your wager, no longer asks in the same breath what brought you there
   (OR-12098).
+- **A name under a face is whole words,** "Theobald Reeve" and never "Theobal", "d Reeve", and the badger of the
+  bone-house is "The badger" there (OR-12470); a fight said to be easily won is not called a risk as well (OR-12471).
 
 ## Next to land
 
