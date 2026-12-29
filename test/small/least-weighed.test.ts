@@ -6,6 +6,7 @@ import type { Creature } from '../../src/creature';
 import type { Trial } from '../../src/presentation/rehearsed';
 import { Keepers, type WayInfo } from '../../src/process';
 import { ChoiceFight } from '../../src/ui/choice-fight';
+import { AimAside } from '../../src/presentation/aim-aside';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Guarded } from '../../src/presentation/guarded';
 import { KnownWays } from '../../src/presentation/known-ways';
@@ -134,5 +135,12 @@ describe('a question of several fights', () => {
     expect(warded(await pit('bear', 'bear'))).toEqual({ said: false, fights: 0 });
     expect(warded(await pit('bear', 'bear', 'bear'))).toEqual({ said: true, fights: 18 });
     expect(warded(await pit('wolf', 'wolf', 'wolf'))).toEqual({ said: false, fights: 72 });
+  });
+  // Whether an aim waits is one thing, and in what words another: a page passes over each aim held by the first alone.
+  it('that only the words of an aim turn on is played where they are told', async () => {
+    const campaign = await pit('rat', 'wolf'), by = played(() => AimAside.keeper(campaign, { place: { id: 't__green' } })!);
+    expect(by.fights).toBeLessThanOrEqual(24);
+    const told = played(() => by.said.said);
+    expect([told.said, told.fights > 100]).toEqual([expect.stringMatching(/^Your aim waits: The hall/), true]);
   });
 });
