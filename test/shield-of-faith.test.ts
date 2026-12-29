@@ -26,11 +26,13 @@ const battle = (level = 3) => {
 const ac = (b: Battle, id: string) =>
   Fighting.armorClass(Effects.combatant(b.state.combatants.find(f => f.id === id)!));
 describe('Shield of Faith, by the SRD\'s numbers', () => {
-  it('is offered on the caster or a companion, never a foe, and is a first-level abjuration of Law', () => {
+  it('is offered on a creature who can resist, and is a first-level abjuration of Law', () => {
     const b = battle(), shield = Content.abilities.find(a => a.id === 'shield')!;
-    expect(b.legalCommands().filter(x => x.ability === 'shield').map(x => x.target).sort()).toEqual(['cleric', 'warrior']);
+    expect(b.legalCommands().filter(x => x.ability === 'shield').map(x => x.target).sort())
+      .toEqual(['cleric', 'g1', 'warrior']);
     expect([shield.spell, shield.effects.map(e => [e.kind, e.target])]).toEqual([
-      { subschool: 'warding', tradition: 'divine', level: 1, domain: 'law', school: 'abjuration' }, [['apply', 'ally']]]);
+      { willingAllies: true, resistance: true,
+      subschool: 'warding', tradition: 'divine', level: 1, domain: 'law', school: 'abjuration' }, [['apply', 'creature']]]);
   });
   it('makes the armoured companion two harder to hit, for thirty rounds at the third level, no hit points more, the slot spent once', () => {
     const b = battle(), before = ac(b, 'warrior'), hp = b.state.combatants.find(f => f.id === 'warrior')!.hp;

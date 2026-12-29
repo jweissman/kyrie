@@ -7,7 +7,7 @@ import type { Fighter } from '../src/model';
 
 // Mage Armor by the SRD's resolution
 // (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18
-// November: option 2): on the caster or one ally, an armour of force as good as a mail coat (+4), which never adds to
+// November: option 2): on a creature, an armour of force as good as a mail coat (+4), which never adds to
 // armour worn; no temporary hit points; conjuration, as the SRD has it. Before, Orsino's on the caster alone, four
 // harder to hit over worn armour, and twenty hit points more. Its play-identity test.
 const c = new Content('armour');
@@ -25,10 +25,12 @@ const battle = () => {
 const ac = (b: Battle, id: string) =>
   Fighting.armorClass(Effects.combatant(b.state.combatants.find(f => f.id === id)!));
 describe('Mage Armor, by the SRD\'s resolution', () => {
-  it('is cast on the caster or a companion, never a foe, a first-level conjuration', () => {
+  it('is cast on a creature who can resist, a first-level conjuration', () => {
     const b = battle(), armor = Content.abilities.find(a => a.id === 'armor')!;
-    expect(b.legalCommands().filter(x => x.ability === 'armor').map(x => x.target).sort()).toEqual(['mage', 'warrior']);
-    expect(armor.spell).toEqual({ subschool: 'creation', tradition: 'arcane', level: 1, school: 'conjuration',
+    expect(b.legalCommands().filter(x => x.ability === 'armor').map(x => x.target).sort())
+      .toEqual(['g1', 'mage', 'warrior']);
+    expect(armor.spell).toEqual({ willingAllies: true,
+      subschool: 'creation', tradition: 'arcane', level: 1, school: 'conjuration',
       descriptors: ['force'] });
   });
   it('armours the unarmoured mage as a mail coat would, and adds nothing to the warrior\'s own; no hit points more', () => {

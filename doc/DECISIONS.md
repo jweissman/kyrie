@@ -3993,14 +3993,15 @@ Trade-off: a line beside the row in the one case where a commitment changes, and
 Source: asks/2026-12-29-one-act-known-by-all.md. Adds to: DR-544. Capability: I-play/notes.feature. Rows: OR-12477,
 OR-13500, OR-13501, OR-13503.
 
-### DR-538 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
+
+### DR-542 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
 across schools, starting with Blink and teleportation. Keep a borrowed spell's own classification.
 The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
 Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-539 · Use Polymorph to test the shared rules · 2026-12-28 · active
+### DR-543 · Use Polymorph to test the shared rules · 2026-12-28 · active
 
 Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
 and borrows a breed's physical scores. A willing transformation and a hostile change use separate
@@ -4224,42 +4225,47 @@ back:
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 
-### DR-540 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+### DR-544 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
 
 Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
 rules in play. Begin with recipients, resistance and duration across both spellbooks.
 Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
 
-### DR-541 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+### DR-545 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
 
 Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
 The question leaves the single-class rule in place for now.
 Source: asks/2026-12-28-multiclassing.md.
 
-### DR-542 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
+### DR-546 · Explore the uses of a borrowed body on the road · 2026-12-28 · active
 
 Try transformation at an obstacle as well as in a fight. Explore Metamorphosis as a course ending in Shapechange.
 Source: asks/2026-12-28-metamorphosis.md.
 
-### DR-543 · Use the printed character sheet to check the rules · 2026-12-28 · active
+### DR-547 · Use the printed character sheet to check the rules · 2026-12-28 · active
 
 Keep the printed sheet faithful to play. Investigate omissions and disagreements in the engine as well as on paper.
 Source: asks/2026-12-28-character-pdf.md.
 
-### DR-544 · Continue the shared SRD work · 2026-12-28 · active
+### DR-548 · Continue the shared SRD work · 2026-12-28 · active
 
-Keep closing gaps across the rules and their uses in play. Adds to DR-540.
+Keep closing gaps across the rules and their uses in play. Adds to DR-544.
 Source: asks/2026-12-28-srd-forward.md.
 
-### DR-545 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
+### DR-549 · Find shared rules behind gaps in SRD adoption · 2026-12-28 · active
 
-Count overlapping needs across source records and prove a shared rule in play. Adds to DR-544.
+Count overlapping needs across source records and prove a shared rule in play. Adds to DR-548.
 Source: asks/2026-12-28-srd-adoption.md.
 
-### DR-546 · Extend SRD migration through to play · 2026-12-28 · active
+### DR-550 · Extend SRD migration through to play · 2026-12-28 · active
 
 Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
-Adds to DR-545. Source: asks/2026-12-28-srd-migration.md.
+Adds to DR-549. Source: asks/2026-12-28-srd-migration.md.
+
+### DR-551 · Review every SRD spell for closer alignment · 2026-12-28 · active
+
+Compare the whole inventory, including conversions and other versions of each title. Prove common
+rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 
 ## Done
 

@@ -53,7 +53,8 @@ export class SpellResolution {
     const t = s.targets.toLowerCase();
     if (/^one object of up to\b/.test(t)) { return 'one'; }
     if (/^you and .*creatures/.test(t)) { return 'several'; }
-    if (/^personal/i.test(s.range) || t === 'you') { return 'self'; }
+    if (/^personal or /i.test(s.range) && /^you or /.test(t)) { return 'one'; }
+    if (/^personal$/i.test(s.range) || t === 'you' || (/^personal/i.test(s.range) && t === 'see text')) { return 'self'; }
     if (/cone/.test(t)) { return 'cone'; }
     if (/line/.test(t)) { return 'line'; }
     if (/spread|burst|radius|emanation|cylinder|cloud/.test(t)) { return 'burst'; }

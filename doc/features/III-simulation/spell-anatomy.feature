@@ -231,3 +231,13 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: Polar Ray
     Test: strikes by ranged touch for one cold die per caster level up to twenty-five, without a save
     Sources: OR-9887, spell:polar-ray
+
+  Scenario: A protective circle needs a bearer
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: loses the entire emanation when the bearer saves or resists
+
+  Scenario: A priest steadies another companion every four levels
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: adds one subject per four full levels to both parts of Remove Fear

@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 217 pass resolution with a focused test, including 214 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 331 of 605 mapped. 227 pass resolution with a focused test, including 224 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -81,8 +81,27 @@ teach it. A passing comparison can include a documented conversion. Check the be
 before claiming full alignment. Nightmare, for example, has a test for a waking foe's save,
 damage and fatigue. A sleeping recipient at a distance and the next day's lost recovery remain open.
 
-* **Repair the common cases first.** Of 113 mapped failures, 7 differ only on save and
-  difficulty, 19 only on target, 8 only on duration and 18 only on target and duration.
+The manifest lists converted fields and every mapped version still needing a correction, conversion
+review or proof. Its strict count requires a matching school, list level, resolution without conversions
+and a named identity test on the same version. Of 605 titles, 184 meet that bar on a version,
+149 on every mapped version. Of the 224 proved structural and resolution passes, 40 still use
+a conversion. These counts leave material costs and rules outside the ten fields unassessed.
+
+* **Follow the bearer.** Four circles and Invisibility Sphere use the chosen creature’s rank.
+  A successful save or blocked cast prevents the entire ward. Recipients are selected at casting.
+  Movement, separation, objects, inward binding diagrams and perception inside a sphere remain open.
+  Mass Invisibility reaches both ranks. Remove Fear counts one extra ally per four levels and ends
+  fear outright. Rage keeps its duration until concentration ends. Animal Growth still lacks reach.
+* **Resolve the remaining conversions in batches.** Check the actual save DC at several scores and
+  levels on direct damage spells. The four Cure tiers and Heal need a shared living and undead
+  audience, including a single budget for the mass versions. Keep the willing and resisting paths
+  distinct when a successful save halves harm. Check the nine Summon Monster entries for legal
+  placements, creature choices and recovery on dismissal.
+* **Repair the common cases first.** Of 103 mapped failures, 7 differ only on save and
+  difficulty, 18 only on target, 8 only on duration and 18 only on target and duration.
+  Eight of those eighteen are Symbols. Give an inscription a durable identity, a trigger,
+  a spent state and a duration separate from each victim’s condition. Test leaving, returning
+  and dispelling the mark before a second entrant arrives.
   The four alignment auras now count their casters first and skip allies in another rank.
   Hypnotic Pattern and Rainbow Pattern keep the original cast on its subjects while the
   caster spends actions concentrating. A failed injury check releases the spell. Damage to

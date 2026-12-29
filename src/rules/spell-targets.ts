@@ -19,7 +19,7 @@ export class SpellTargets {
     if (['all', 'hitPoints', 'creaturesPerLevel', 'hitDicePerLevel', 'levelsPerCreature', 'limit'].filter(k => k in g).length !== 1
       || e.chain || e.count || e.hitDice !== undefined || !['ally', 'creature', 'enemy', 'enemies'].includes(e.target)
       || ('all' in g ? g.all !== true : !Number.isSafeInteger(scaled) || scaled < 1)
-      || ('levelsPerCreature' in g && g.plusCaster && e.target !== 'ally')
+      || ('levelsPerCreature' in g && g.plusCaster && (g.plusPrimary || e.target !== 'ally'))
       || ('hitPoints' in g && e.target !== 'enemies') || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
       throw new Error('Invalid spell group');
     }
@@ -30,7 +30,8 @@ export class SpellTargets {
     // An allied burst starts with its caster and fills from that rank, including the caster in the limit.
     const ward = area === 'burst' && effect.target === 'ally';
     if (ward && aim !== actor.id) { return []; }
-    const available = area && !ward ? Positions.caught(actor, aim, area, fighters)
+    const anchored = area === 'burst' && effect.target === 'creature' && 'all' in g;
+    const available = area && !ward && !anchored ? Positions.caught(actor, aim, area, fighters)
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
     const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level));
@@ -48,7 +49,7 @@ export class SpellTargets {
     // All in the same burst are equally close. Break ties in encounter order.
     const limit = 'creaturesPerLevel' in g ? caster * g.creaturesPerLevel
       // A low-level power still affects its primary target. Extra companions round down.
-      : 'levelsPerCreature' in g ? Math.max(g.plusCaster ? 0 : 1, Math.floor(caster / g.levelsPerCreature))
+      : 'levelsPerCreature' in g ? this.companions(caster, g)
       : 'limit' in g ? g.limit : undefined;
     if ('levelsPerCreature' in g && g.plusCaster) {
       const party = eligible.filter(f => f !== actor).sort((a, b) => Number(b.id === aim) - Number(a.id === aim));
@@ -59,7 +60,8 @@ export class SpellTargets {
     if (!first) { return []; }
     const zone = Positions.zone(first, fighters);
     // An unwilling primary still costs a place. Never automatically give the boon to another foe.
-    const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone
+    const wide = 'all' in g && g.acrossRanks;
+    const others = eligible.filter(f => f !== first && (wide || Positions.zone(f, fighters) === zone)
       && (effect.target !== 'creature' || f.team === actor.team));
     if ('all' in g) { return [first, ...others]; }
     if (!('hitDicePerLevel' in g)) { return [first, ...others].slice(0, limit); }
@@ -73,6 +75,11 @@ export class SpellTargets {
       selected.push(next);
     }
     return selected;
+  }
+  private static companions(level: number,
+    group: { levelsPerCreature: number; plusPrimary?: true; plusCaster?: true }) {
+    const n = Math.floor(level / group.levelsPerCreature);
+    return group.plusPrimary ? 1 + n : group.plusCaster ? n : Math.max(1, n);
   }
   // Orsino's randomEnemies: distinct living enemies, as many as the count (one for a random enemy), from the seed.
   static draw(effect: Effect, candidates: Fighter[], expressions: Expressions,

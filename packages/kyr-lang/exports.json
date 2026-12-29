@@ -1,5 +1,5 @@
 {
- "version": "0.26.7",
+ "version": "0.27.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -116,7 +116,7 @@
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
   "Earned": "class { static act, static every, static grant, static has, static lenses, static now, static of, static perks, static surfaces }",
   "Earning": "interface { learning, level?, own?, perks? }",
-  "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
+  "Effect": "type EffectBody & { during?: [ number, number ]; when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string; targetWithoutRace?: string; lowering?: Change; count?: Amount; hitDice?: number; rolledHitDice?: Amount; group?: { creaturesPerLevel: number; } | { levelsPerCreature: number; plusCaster?: true; plusPrimary?: true; } | { limit: number; } | { hitPoints: number; } | { hitDicePerLevel: number; atLeastOne?: true; } | { all: true; acrossRanks?: true; }; targetHitDice?: { min?: number; max?: number; casterMinus?: number; }; targetHp?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { also?, id, over?, text, title, when }",
   "Endings": "class { static actions, static also, static besides, static besidesOf, static concluded, static concludedAt, static lower, static over, static parse, static rank, static reached, static tail, static tellsBesides, static when, static words }",
