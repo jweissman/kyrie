@@ -206,7 +206,7 @@
   }
   // Paid, helped or walked past, they go on their way with what they have.
   Rule robbers_go when answered(party) and peaceable(robbers) and at(robbers, {approach}) { Retract at(robbers, {approach}). }
-  Topic pedlar_pay with pedlar "Pay the robbers what they ask" when not answered(actor) and quantity(actor, gold) >= 3 once {
+  Topic pedlar_pay with pedlar "Pay the robbers" when not answered(actor) and quantity(actor, gold) >= 3 once {
     Says "The one with the lantern weighs your coin, tosses the lantern into the ditch beside the pedlar, and they go. The pedlar thanks you, and gives you a flask of lamp oil out of the pack for what you paid.".
     On discuss { Assert answered(actor). Assert wayIn(pack_bought). Assert knows(actor, pack_bought). Assert witnessed(actor, pack_bought). Decrease quantity(actor, gold) by 3. Give lamp_oil to actor. }
   }

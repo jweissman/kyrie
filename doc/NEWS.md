@@ -640,6 +640,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **Whoever you talk with fills the height of the page,** standing on its foot before the place you met them in, and
   what is said stands beside them on plain black (OR-13523, DR-548). Your own likeness stands so too, cut out on the
   page's own dark, at setting out and on your character's page (OR-13511).
+- **A few odd words put right:** whoever is for hire goes off home, not to the fields at midnight; a guard bars the
+  way and says so, where you had been "watched impatiently".
 
 ## Next to land
 
