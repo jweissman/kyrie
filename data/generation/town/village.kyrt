@@ -237,7 +237,7 @@
 >> called an old soldier
   Person {id} "{she}" at {from} { Role "a soldier come home, mending a fence with a shield propped against it". Ancestry human. Calling warrior. Level 1. Peaceable. Manner stoic. Pronouns she.
     Greets "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). Greets again "'You came up again,' she says. 'Then the beans can manage until harvest. Eight coin.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
     Says "'I am home from the wars to grow beans,' she says. 'Go down under the church and come up again. Then ask me.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
@@ -268,7 +268,7 @@
 >> called a pilgrim
   Person {id} "{she}" at {from} { Role "a pilgrim resting her feet on the tail of {merchant}'s cart". Ancestry human. Calling cleric. Level 1. Peaceable. Manner stoic. Pronouns she.
     Greets "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). Greets again "'You have the dust of a grave on you,' she says. 'Is it dangerous? Then I'll walk there with you, for nothing.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
     Says "'I have walked to nine shrines, and not one was dangerous,' she says. 'Find me one that is, and I'll ask nothing for walking there.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }
@@ -284,7 +284,7 @@
 --- thief pew 1 if shrine
 >> called a thin man
   Person {id} "{he}" at {from} { Role "a thin man who sleeps with his boots on". Ancestry human. Calling thief. Level 1. Peaceable. Manner acerbic. Pronouns he. }
-  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+  Topic {id}_ask with {id} "Ask {{id}} whether he would come along" when mightCome({id}, actor) once {
     Says "'Nobody looks for me in here,' he says. 'I owe fifteen coin in the town. Whoever pays it can have me.'".
     On discuss { Assert willing({id}, actor). }
   }
@@ -315,7 +315,7 @@
 >> called a scholar
   Person {id} "{she}" at {from} { Role "a scholar on her knees, copying the names off the church floor". Ancestry human. Calling mage. Level 1. Peaceable. Manner stoic. Pronouns she.
     Greets "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). Greets again "'You have been underneath,' she says. 'Were the names the right way round? I'll come for nothing, to see them.'" when willing({id}, party). }
-  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when not willing({id}, actor) and not shuns({id}, actor) once {
+  Topic {id}_ask with {id} "Ask {{id}} whether she would come along" when mightCome({id}, actor) once {
     Says "'The oldest of these are cut backwards, to be read from underneath,' she says. 'I won't be the first down there. I would be the second.'".
   }
   Rule {id}_minded when been(party, {t}_crypt) and together({id}, party) once { Assert willing({id}, party). }

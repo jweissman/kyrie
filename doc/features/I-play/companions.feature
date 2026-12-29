@@ -448,6 +448,18 @@ Feature: Companions and hirelings
     In: one who comes alone
     Test: of the calling of the one at the inn is told of another in the town, who says why they would come, and joins
 
+  @OR-13386 @P2 @defect
+  Scenario: Nobody who has come along is asked whether they would
+    Wanted: Under "Emeny Godsell joins you" no row asks whether she would come along. Joining takes back that somebody
+      would come, and four of a village's twelve, and a town's hand below a blessed company, were asked it still | the
+      impatient presser's cold play of the live village, 28 December (v3-11, P47)
+    Spec: test/small/village-hours.test.ts
+    In: the hours those for hire keep
+    Test: are asked whether they would come along till they have said they would, and never once they have come
+    Status: closed (29 Dec, played-pages-1229): one rule says who is asked (people.kyr's mightCome): nobody who has said
+      they would, has come, waits where the company left them, or shuns it
+    When: M22-beta, World
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

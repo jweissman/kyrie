@@ -89,6 +89,27 @@ describe('the hours those for hire keep', () => {
     expect(t.world.test({ kind: 'call', name: 'travelsWith', args: ['t__ann', 'party'] })).toBe(true);
     expect(Day.at(t, 'ann')).toEqual(['nowhere']);
   });
+  // OR-13386: "Ask whether she would come along" had stood lit under "Emeny Godsell joins you", a page later too.
+  it('are asked whether they would come along till they have said they would, and never once they have come', async () => {
+    const twelve = template.sections.filter(s => VillageFolk.callings.includes(s.group as never)).map(s => ({ s, id: `${s.group}_${s.option}` }));
+    const t = await Tiny.start([`Place v_green "the green" is room outdoors. Place v_crypt "the crypt" is room.
+      Person v_merchant "Mabel" at v_green { Role "the trader". Ancestry human. Peaceable. Pronouns she. }
+      Person v_smith "Osric" at v_green { Role "the smith". Ancestry human. Peaceable. Pronouns he. }
+      Company party "You" of 1 at v_green.`,
+    ...twelve.flatMap(({ s, id }) => filled(s.lines, { id, from: 'v_green', he: `Him ${s.option}`, she: `Her ${s.option}` })),
+    'Goal false.'].join('\n'), { horizon: ['inhabitants', 'belongings', 'bonds', 'services', 'people'] });
+    const asked = () => t.campaign.offered().filter(o => / would come along$/.test(o.name)).map(o => o.speaker!);
+    const first = asked();
+    expect(first).toHaveLength(4);
+    const come = (name: string, sign: 'assert' | 'retract' = 'assert') => (t.campaign as unknown as { commit(w: unknown): void })
+      .commit(t.world.apply(first.map(id => ({ kind: sign, call: { kind: 'call', name, args: [id, 'party'] } }))));
+    for (const been of ['willing', 'travelsWith', 'waitsHere']) {
+      come(been);
+      expect([been, asked()]).toEqual([been, []]);
+      come(been, 'retract');
+    }
+    expect(asked()).toEqual(first);
+  });
   it('find one who comes by alone: somebody on the green calls to them, once in a life, and never to two', async () => {
     const calls = "'By yourself?' says Ann, and looks behind you.", t = await Day.called();
     await t.play('>t__v_shop', '>t__v_green');
