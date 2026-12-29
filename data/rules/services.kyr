@@ -343,6 +343,7 @@ Module world_services "Lodging, goods and camping" {
   // is made (see Exposure).
   Relation unsheltered(place, entity).
   // What keeps it off a company asleep there: a tent over them, or firewood carried there to burn, which is spent.
+  Query hasCover(g: group) means carriesFor(g, camp_shelter) or carriesFor(g, camp_fuel).
   Query underCanvas(g: group) means asleep(g) and carriesFor(g, camp_shelter).
   Query byFire(g: group) means asleep(g) and carriesFor(g, camp_fuel) and not carriesFor(g, camp_shelter).
   Action camp(actor: group, site: place) "Make camp at {site}" {
