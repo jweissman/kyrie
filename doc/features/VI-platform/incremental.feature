@@ -1827,6 +1827,8 @@ Feature: Incremental computation
     Spec: test/small/fight-page-alone.test.ts
     In: a fight's page
     Test: plays out no fight of another room, and leads on from its place once it is over
+
+    Status: open (29 Dec)
     When: M22-beta, Instruments
 
   @OR-13453 @P2 @defect
