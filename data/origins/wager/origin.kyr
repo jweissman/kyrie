@@ -25,7 +25,8 @@ Module origin "The wager" {
   Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".
   Topic wager_won with keeper "Give {keeper} the bell" when carries(actor, door_bell) and not wagerPaid(actor) once {
     Says "{keeper} rings {door_bell} once, and counts out your twelve coin.".
-    On discuss { Assert wagerPaid(actor). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
+    // They know what brought the company, and do not ask (toldReason).
+    On discuss { Assert wagerPaid(actor). Assert toldReason(actor, keeper). Increase quantity(actor, gold) by 12. Give door_bell to keeper. }
   }
 {then}  Milestone m_wager "won the wager at {home}" worth 100 when wagerPaid(party).
   Goal wagerPaid(party).

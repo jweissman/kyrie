@@ -161,7 +161,7 @@
   Relation {t}_wood_met(group). Relation {t}_wood_shown(group). Relation {t}_wood_bound(group).
   // Both of the dealer's questions are for a company not yet below: left open they stood before the draught, and the
   // gold talk opened on "Say you are going up to the old stones" to one come back from under them.
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) once {
+  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) and not toldReason(actor, {dealer}) once {
     Says "'What brings you {whither}?'".
     On discuss { Assert {t}_wood_met(actor). }
   }

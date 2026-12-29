@@ -587,6 +587,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **The page says and shows what the place is.** The old toll road under the trees is painted beneath their roots; a
   farmer's son has a young man's face; the priestess says nothing of a roof that leaks; and no row's note begins in the
   middle of a phrase (OR-13439).
+- **Paid is paid.** Finnan, having counted out your wager, no longer asks in the same breath what brought you there
+  (OR-12098).
 
 ## Next to land
 

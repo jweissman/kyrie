@@ -515,6 +515,18 @@ Feature: Conversation held to its focus
       first, and theirs told after it, at the one press (OR-10820)
     When: M22-beta, Game
 
+  @OR-12098 @P2 @defect
+  Scenario: Whoever pays a wager knows what brought the company, and does not ask
+    Wanted: Finnan, handed the bell, counted out the wager he had held the money for, said what lies at the bottom of the
+      stair, and asked in the same breath what brought the company up to the old woods | the experience gate on main, 29
+      December (run 52529070973: an answer of 2.8 sentences on the mean against 2.6, this the longest, at five)
+    Spec: test/road-meeting.test.ts
+    In: the wager, followed by the page
+    Test: goes down for the bell, is led home with it, and is paid at the counter
+    Status: closed (29 Dec, finnan-1229): what brought the company is told to whoever holds the money as the wager is
+      paid (toldReason), and the question is not asked of a company whose reason they know; an answer is 2.5 sentences
+    When: M22-beta, Game
+
   @OR-13435 @P1 @defect
   Scenario: What the aim leads to somebody for is on their page beside the answers they wait on
     Wanted: Finnan's row was gold for what the aim would have him asked, and turned to, he asked first: with three

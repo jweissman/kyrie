@@ -82,5 +82,7 @@ describe('the wager, followed by the page', () => {
     expect(homeward.length).toBeGreaterThan(3);
     expect(homeward).not.toContain('nothing led');
     expect(paid()).toBe(true);
+    // Nor is the company asked what brought it by whoever has just paid it for that (OR-12098).
+    expect(journey.session.campaign.world.related('asks')).toEqual([]);
   }, 60000);
 });
