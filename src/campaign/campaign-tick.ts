@@ -56,7 +56,10 @@ export interface TickHost extends RuleHost {
   commitWorld(world: World): void;
 }
 // What a pass over the rules adds to and is asked in: what is told, the world as its watch began, the command's page.
-interface Passed { happenings: Happening[]; began: World; page?: OneStory | undefined }
+// joined: what a placement is caught up in, of which the watch has asked what held before it (see caughtUp).
+interface Asked { began: World; since?: World; page?: OneStory | undefined;
+  joined?: { own: ReadonlySet<WorldRule>; stood: World } | undefined }
+interface Passed extends Asked { happenings: Happening[] }
 // seen: whether the company perceived it as it happened (it was where the company was, or came or went from there,
 // and the company noticed them in the light).
 export interface TickDecision {
@@ -95,14 +98,10 @@ export class CampaignTick {
       night.push({ kind: 'set', call: ModuleWriter.call('season', 'clock'),
         value: ModuleWriter.number(this.seasons.indexOf(Calendar.date(calendar, elapsed).season) + 1) });
     }
-    if (world.module.measures.some(m => m.name === 'dayDice')) {
-      const day = FictionalTime.day(elapsed);
-      night.push({ kind: 'set', call: ModuleWriter.call('dayDice', 'clock'),
-        value: ModuleWriter.number(new Expressions(RandomStreams.key(seed, 'dayDice', day)).number('1d100')) });
-    }
-    if (world.module.measures.some(m => m.name === 'dice')) {
-      night.push({ kind: 'set', call: ModuleWriter.call('dice', 'clock'),
-        value: ModuleWriter.number(new Expressions(RandomStreams.key(seed, 'dice', elapsed)).number('1d100')) });
+    for (const [die, at] of [['dayDice', FictionalTime.day(elapsed)], ['dice', elapsed]] as const) {
+      if (!world.module.measures.some(m => m.name === die)) { continue; }
+      night.push({ kind: 'set', call: ModuleWriter.call(die, 'clock'),
+        value: ModuleWriter.number(new Expressions(RandomStreams.key(seed, die, at)).number('1d100')) });
     }
     return [{ kind: 'set', call: ModuleWriter.call('watch', 'clock'), value: ModuleWriter.number(elapsed) }, ...night];
   }
@@ -183,9 +182,13 @@ export class CampaignTick {
   // What they did comes of it in the watch, as in the world's: the howe's levy, slain at the lee on the night of the
   // raid, is dead in the body too, as it is in the world installed whole after eight days.
   static caughtUp(host: TickHost, rules: readonly WorldRule[], now: Parameters<typeof CampaignTick.clock>[1],
-    also: { shared?: readonly WorldRule[]; actors?: ReadonlySet<string> } = {}): Happening[] {
+    also: { shared?: readonly WorldRule[]; actors?: ReadonlySet<string>; stood?: World } = {}): Happening[] {
     const before = rules.filter(r => !this.stands(r.when)), said: Happening[] = [], current = host.tickState.current;
     const end = now.elapsed, clock = { ...now }, acting = also.actors?.size ? also.actors : undefined;
+    // What of the shared rules held as the placement joined (stood) is not of its bringing: the watch has asked it, and
+    // the next will, as in the world installed whole (two footpads come to the road at the end of a leg had warned in
+    // the same watch where the tinkers far off were taken up in it, and in the next where they stood from the first).
+    const joined = also.stood && { own: new Set(rules), stood: also.stood };
     // Begun as the world installed whole began (CampaignAssembly.begin): the rules that say nothing fired once at the
     // start, before the first watch, the company's where it stands left out as in the watches before.
     current.elapsed = 0; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed: 0 })));
@@ -194,7 +197,8 @@ export class CampaignTick {
       current.elapsed = elapsed; host.commitWorld(host.world.apply(this.clock(host.world, { ...clock, elapsed })));
       const began = host.world, last = elapsed === end, these = last ? also.shared ?? [] : before;
       if (acting) { this.npcs(host, [], acting); }
-      for (const again of [false, true]) { this.pass(host, these, again, { happenings: last ? said : [], began }); }
+      this.pass(host, these, false, { happenings: last ? said : [], began, joined });
+      this.pass(host, these, true, { happenings: last ? said : [], began, joined });
       Consequences.strike(host, []); Consequences.hand(host, []); Consequences.restore(host); Consequences.slay(host);
     }
     current.elapsed = end; return said;
@@ -358,7 +362,7 @@ export class CampaignTick {
     return !world.agrees(reads, since.stamped(reads));
   }
   private static fire(host: RuleHost, rule: WorldRule, happenings: Happening[],
-    { began, since, page }: { began: World; since?: World; page?: OneStory | undefined }) {
+    { began, since, page, joined }: Asked) {
     // A rule said within an area waits for the company to be there: news of the city is told, and done, when the
     // company comes up from under the sea (What Tessary Owes' W1, the Road's F9). One only heard within it happens
     // regardless: the Sexton goes back up the tower whether or not anyone is under the water (the Grand Tour's 22).
@@ -372,7 +376,7 @@ export class CampaignTick {
       // the one stronghold left vacant).
       if (Object.keys(binding).length && !host.world.test(rule.when, binding)) { continue; }
       // Only what the learning makes hold answers it (see answer): what held before fires in a watch, as it did.
-      if (since?.test(rule.when, binding)) { continue; }
+      if ((joined && !joined.own.has(rule) ? joined.stood : since)?.test(rule.when, binding)) { continue; }
       // A second story on the page waits for the next (OneStory).
       const telling = OneStory.telling(rule, binding, effects), { instance } = telling;
       if (page?.waits(host, telling, happenings, (r, b) => this.heard(host, r, [host.world], b))) { continue; }

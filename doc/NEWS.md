@@ -630,6 +630,13 @@ unchanged: would a player willingly make a fifth expedition?
 - **A way toward a sale is judged by coming nearer the shop,** and the Atlas's honesty finds it kept (OR-13522).
 - **A page looks for hired hands only when there is a place to want them for** (OR-13525).
 - **A keeper sizes up a stranger, and never somebody whose errand they know** (OR-13526).
+- **A row that takes up another aim says which it puts off,** and the reply says it is kept. An aim put off that waits on
+  something, the light or an hour, is said to, and for what (OR-12477, OR-13500, OR-13501, DR-549).
+- **The gold no longer paces between three rooms of the deep:** a gate that would shut a company in below can be heaved up
+  from below by anybody, in time, and no room of any deep place shuts in a company with no gear (OR-13496).
+- **A light cast lasts its ten minutes,** where it had gone out as it was cast (OR-13495).
+- **A far place taken up as you near it changes nothing where you stand:** two footpads come to the end of your road had
+  spoken an hour early.
 
 ## Next to land
 

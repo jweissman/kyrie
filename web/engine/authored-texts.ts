@@ -20,17 +20,26 @@ export class AuthoredTexts extends MemoryBundleSource {
   // so that no press waits on a fetch it did not ask for (EngineTakeUp).
   held: boolean;
   private coming?: Promise<void>;
-  constructor(files: Record<string, string> | undefined, private readonly fetched = AuthoredTexts.beside) {
+  constructor(files: Record<string, string> | undefined,
+    private readonly fetched: () => Promise<string | Record<string, string>> = AuthoredTexts.beside) {
     super(files ?? {});
     this.held = !!files;
   }
   // The script of them, from the JSON they are kept in.
   static script(files: string): string { return `${AuthoredTexts.head}${files};\n`; }
-  private static parsed(script: string): Record<string, string> {
+  private static parsed(script: string | Record<string, string>): Record<string, string> {
+    if (typeof script !== 'string') { return script; }
     if (!script.startsWith(AuthoredTexts.head)) { throw new Error('These are not the authored texts'); }
     return JSON.parse(script.slice(AuthoredTexts.head.length, script.lastIndexOf(';'))) as Record<string, string>;
   }
-  private static async beside(this: void): Promise<string> {
+  // From file://, where nothing is fetched, a browser that lets a worker begin there lets it read in a script: the
+  // opening had waited for ever on a fetch made again and again (the whole suite of 29 December).
+  private static async beside(this: void): Promise<string | Record<string, string>> {
+    if (location.protocol === 'file:') {
+      const scope = globalThis as unknown as { importScripts(src: string): void; kyrieTexts: Record<string, string> };
+      scope.importScripts(new URL(KYRIE_TEXTS!, location.href).href);
+      return scope.kyrieTexts;
+    }
     const r = await fetch(new URL(KYRIE_TEXTS!, location.href));
     if (!r.ok) { throw new Error(`The authored texts: ${r.status}`); }
     return r.text();
