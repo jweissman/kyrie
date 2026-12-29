@@ -164,9 +164,10 @@ export class ToldConsequences {
     // Led up out of the deep, and come out with it (OR-11201).
     const out = left.flatMap(c => c.kind === 'led-out' ? [`${c.name} ${Counted.several(c.name)
       ? c.lame ? 'limp' : 'come' : c.lame ? 'limps' : 'comes'} out behind you, into the open air`] : []);
-    // Would come, for more than the purse holds: what they wait for, else said nowhere.
-    const agreed = left.flatMap(c => c.kind === 'agreed' ? [`${c.name} will come for ${c.hire} coin, and you have ${
-      c.have || 'none'}`] : []);
+    // Would come, for more than the purse holds or to a company with no room: what they wait for, else said nowhere.
+    const agreed = left.flatMap(c => c.kind === 'agreed' ? [`${c.name} will come${c.hire ? ` for ${c.hire} coin` : ''}${
+      c.full ? ' once one of your companions stays behind' : ''}${
+      c.hire > c.have ? `, and you have ${c.have || 'none'}` : ''}`] : []);
     return [...this.off(left), ...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [],
       ...behind, ...out, ...agreed];
