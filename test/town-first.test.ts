@@ -134,6 +134,7 @@ describe('a town come home to', () => {
       Company party "You" of 1 at gate. Initially Set quantity(party, gold) to ${gold}.
       Objective deep when not been(party, barrow) toward barrow "Go down to {barrow}.".
       Goal false.`, { horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants', 'people'] });
+    // Back at the gate the way is all known ground, and is walked whole (OR-13449).
     const down = ['^To the green', '^To the church', '^Down to the crypt', '^Up to the church'];
     it('for two goings down, and none before the first', async () => {
       const t = (await below(20)).follow('deep');
@@ -141,14 +142,14 @@ describe('a town come home to', () => {
       await t.play(...down);
       expect(four(t)).toEqual(['To the gate, for food', '*Down to the crypt']);
       expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy 2 rations from Osk · 4 coin',
-        'To the church', 'Down to the crypt']);
+        'To the crypt']);
       expect(t.screen.purse).toMatchObject({ coin: 16, rations: 2 });
     });
     it('as far as the coin goes', async () => {
       const t = (await below(3)).follow('deep');
       await t.play(...down);
       expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy one ration from Osk · 2 coin',
-        'To the church', 'Down to the crypt']);
+        'To the crypt']);
       const poor = (await below(1)).follow('deep');
       await poor.play(...down);
       expect(four(poor)).toEqual(['*Down to the crypt']);
@@ -163,7 +164,7 @@ describe('a town come home to', () => {
       await t.perform(t.glance.acts[0]!.command!);
       expect(t.screen.purse).toMatchObject({ coin: 14, rations: 2 });
       expect(t.screen.expedition.hungry).toBe(false);
-      expect(four(t)[0]).toBe('*To the church');
+      expect(four(t)[0]).toBe('*To the crypt');
     });
     it('sold on the counter as many at once as it lacks and can pay for, before one', async () => {
       const wares = async (gold: number) => {
