@@ -275,6 +275,7 @@ Feature: Character creation
       the suns in the background, and better handling of the constellations themselves (how they are drawn, picked and
       turned to) | The owner's playtest, 26 November, night
     Status: open (26 Nov)
+    Note: 29 December, the owner again: "still seem jagged/slow/laggy. The sky should be a bit more impressive. The constellations still feel sub-par" (asks/2026-12-29-playtest.md, DR-546)
     When: M22-beta, Game
 
   @OR-2443 @P3 @direction
@@ -539,6 +540,7 @@ Feature: Character creation
       on the next page or instrument | the owner, 6 December (asks/2026-12-06-studio-stab-embers.md (archived: docs-decisions-2026-12-28))
     Status: open (7 Dec, register-1207)
     How: after the sky's centring (5ff14316d)
+    Note: 29 December, the owner again: "One idea was for the stars to form _from_ the embers" (asks/2026-12-29-playtest.md, DR-546)
     When: M22-beta, Game
 
   @OR-7938 @P1 @requirement
@@ -761,6 +763,25 @@ Feature: Character creation
     Status: closed (13 Dec): the reference walk's presses counted (CreationPresses) and held by ratchets.json's
       creation.presses: nine, a tap, seven holds and the long hold that makes the life; the proposed character to
       begin from split to OR-8427
+    When: M22-beta, Game
+
+  @OR-13511 @P2 @requirement
+  Scenario: Setting out shows the whole likeness, cut out on the page's own dark, and explains itself
+    Wanted: The last page of the making has the portrait in a black field of its own, and a line of hints that
+      changes with what the hand is over. The likeness stands at the page's full height, cut out, on the cosmic
+      ground, there and on the character's page (one composition, HeroPage); the line of hints is gone, and each
+      figure says what it is in its own words. At 1280 and at 390, nothing on the page is told by hovering alone |
+      the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13513 @P2 @requirement
+  Scenario: What somebody is like is said in words worth reading, of a list long enough not to repeat
+    Wanted: The little descriptions of a new character read strangely. The list is read whole, what is odd or empty
+      in it goes, and it is widened by several kinds: what they do with their hands, keep, fear, will not do, and
+      are known for. Acceptance: of a hundred characters drawn, no line is met more than three times, and a reader
+      who is shown twenty finds none strange | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
     When: M22-beta, Game
 
   @OR-8424 @P1 @requirement

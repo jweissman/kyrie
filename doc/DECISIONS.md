@@ -3893,6 +3893,43 @@ Trade-off: one more thing to read of each play. It takes a teller some minutes a
 Source: asks/2026-12-29-the-tale-told-after.md. Adds to: DR-153, DR-396, DR-510. Capability:
 IV-experience/narration.feature. Rows: OR-13492, OR-13493, OR-13494.
 
+### DR-546 · A page explains itself, health is a meter, the party stands together, and a fight can always be rehearsed · 2026-12-29 · active
+
+The owner's playtesting notes, "nothing urgent". What is ruled of them:
+
+- **Nothing is shown only on hover, and nothing flickers.** What a player needs is on the page at rest. A hand may
+  bring a card of the books, in dark glass, over a word that is linked; it is never the only way to know a thing.
+- **Setting out has no line of hints that changes under the hand.** The likeness is whole, cut out, on the page's own
+  dark, there and on the character's page, which are one composition.
+- **Health is a meter in its own colour, drawn of whoever is hurt and of nobody else,** never "x of y", on every page
+  and in every client that can draw one.
+- **The party is one group wherever it is drawn:** in the aside's circle, in a fight, in a rehearsal, close together. On
+  the page of one, the others stand smaller, and are pressed to turn to them; no row says "Turn to …".
+- **A fight can always be rehearsed,** if only against straw. The village has a yard for it, early.
+- **The stars are formed from the embers.** The instruments are measured in frames before they are mended.
+
+Trade-off: a card on hover in play is a second exception to DR-124's "no hover text", after the books' own (DR-507).
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-124, DR-377, DR-507. Rows: OR-3193, OR-7766, OR-12534, OR-13511 to
+OR-13518.
+
+### DR-547 · Asperity is a price on every act, plainly marked, and no foe's strength; a fight is put as one where it is worth one · 2026-12-29 · active
+
+The owner: "why is there a fight versus a single beetle? Who is that challenging? I think we need to have a serious
+discussion about what asperity means in OSR games". The lead's opening of that discussion is
+[asperity.md](design/asperity.md).
+
+- **A foe is put to the player as a fight where two of four stand:** it can cost something that matters here; it stands
+  before something wanted or carries it; it is not alone, or not all there is; it changes how things are to be done.
+- **Any other is an obstacle, a sign, or one line told in passing,** its cost, if any, said in it.
+- **The full height of the page is a great enemy's alone.** Any other is a card, however few they are.
+- **The first lesson is the yard's,** so that the first real fight may be real.
+
+Trade-off: the village's count of presses to a first fight (DR-510's 30) must be met by a fight worth having, which may
+come some presses later than the beetle did.
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-397, DR-510. Rows: OR-13516, OR-13519, OR-13520.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

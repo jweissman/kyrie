@@ -439,6 +439,23 @@ Feature: Paintings and portraits
   Scenario: The side panel's company stands together
     Wanted: The panel beside play has each of the company in a row of their own, one large and the rest small, where a fight and the company's page have them standing together, cut out of their ground (DR-487). Acceptance: the panel shows the company as the one picture, each still pressed for their own page, hit points shown on the hurt alone, at 1280 and 390; and everywhere the company is drawn, its figures stand close, each a little over the next | the lead, on DR-487 (asks/2026-12-27-the-company-from-the-sitters.md)
     Status: open (27 Dec; asked for again 28 Dec, DR-511, and brought into beta)
+    Note: 29 December, the owner again: the grouped portraits "should go in the main circle there" (asks/2026-12-29-playtest.md, DR-546)
+    When: M22-beta, Game
+
+  @OR-13514 @P2 @requirement
+  Scenario: On a character's page the others stand smaller, and are pressed to turn to
+    Wanted: Whoever else is of the company is drawn on the page of one, smaller and cut out, and a press on them
+      turns the page to them; no row says "Turn to" anybody, and every client has the same by its own means | the
+      owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13515 @P2 @requirement
+  Scenario: In a fight and in a rehearsal the company stands close together
+    Wanted: The company is drawn too far apart in both. They stand as a party, shoulder to shoulder, each still told
+      from the next and still pressed by themselves, at 1280, 820 and 390 | the owner, 29 December
+      (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
     When: M22-beta, Game
 
   @OR-12750 @P3 @requirement

@@ -2158,3 +2158,19 @@ Feature: Rows, lenses and the frame
     Status: closed (29 Dec, beside-fight-1229): a ware's few words are its price and how many are left, then its price
       (TalkStage.traded); and a counter's other rows have the depths the engine gives them, as the talk's own rows do
     When: M22-beta, Game
+
+  @OR-13512 @P3 @requirement
+  Scenario: A linked word in play brings its card of the books, in dark glass
+    Wanted: Where a word of the telling or of a sheet is one the encyclopedia explains, the books' card comes beside
+      it, as in the books and in play's own glass, by a press or a hand at rest on it; nothing moves for it, and
+      nothing that must be known is there alone | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-gamma, Game
+
+  @OR-13518 @P2 @requirement
+  Scenario: Nothing on the page is shown only on hover, and nothing flickers
+    Wanted: A census of the page's sheets and parts finds every rule that shows, hides or moves something under a
+      hand alone, and every one that blinks or comes and goes by itself. Each is mended or is one of a few named
+      exceptions with why, and the number only falls | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    Status: open (29 Dec)
+    When: M22-beta, Game

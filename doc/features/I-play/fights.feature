@@ -1685,3 +1685,44 @@ Feature: Fights that cost
       OR-12537; and with three ways on under it or more, the fallen and the line of whose turn is next give it their room on
       a phone: six lines of it are in view under four rows, where there had been two and a half
     When: M22-beta, Game
+
+  @OR-13516 @P2 @requirement
+  Scenario: There is a yard to learn in, and always a fight to rehearse
+    Wanted: A company that has met nobody has nobody to rehearse against. The village has a yard by its green, with
+      straw men and butts: an exercise there on the first morning is a real act, which teaches something and earns a
+      little, and its straw man can be rehearsed against ever after, as every foe met can | the owner, 29 December
+      (asks/2026-12-29-playtest.md, DR-546)
+    How: beside Exercise (III-simulation/training-trade) and the rehearsal as it is; the yard within the village's
+      ten places, its rows no more than its page has now
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13517 @P2 @defect
+  Scenario: Health is a meter in its own colour, and never "x of y"
+    Wanted: A company's card, the roster, the sheet, the aside, a hireling's terms and the tending rows say "7 of
+      12" yet. A meter stands for it, drawn only of whoever is hurt, still, and in view without a hand on it; a
+      reader who hears the page is told "hurt", "badly hurt" or "near death". In the runner, which draws nothing,
+      the figures stay | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
+    How: fight-card.tsx points, sheet-rows.tsx, party-aside.ts, recruit-said.ts, blow-asked.ts, character-sheet.ts,
+      tending.ts, fight-change.ts
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13519 @P2 @requirement
+  Scenario: The page's full height is a great enemy's alone
+    Wanted: A lone beetle is drawn as tall as a dragon would be, because it is alone. A foe that could end the
+      company, or that the country tells of, has the full height; any other stands as a card, one or many | the
+      owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
+  @OR-13520 @P2 @requirement
+  Scenario: A foe is put as a fight only where there is something in it to lose or to win
+    Wanted: A single beetle, "easily won", is a page of a fight with nothing at stake. Of the four things a fight
+      may have (a cost that matters here, something wanted behind it, others with it, a way of its own to be met), a
+      foe with fewer than two is passed as an obstacle or told in a line; the first hour's fights are counted by
+      them, and none ends with nothing spent | the owner, 29 December (asks/2026-12-29-playtest.md, DR-547)
+    How: doc/design/asperity.md; the crypt's tables of foes first (town/village.kyrt), then the roads and the deep's
+      first level
+    Status: open (29 Dec)
+    When: M22-beta, Game
