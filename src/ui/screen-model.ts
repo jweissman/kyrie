@@ -370,9 +370,9 @@ export class ScreenModel {
   // only what each can be told to do (ScreenBeside.sheeted).
   private static party(view: PlayerSnapshot, campaign: CampaignView, grouped: Grouped,
     at: { unlit: boolean; bare: boolean }): MemberRow[] {
-    const entities = campaign.module.entities, taken = new Set<string>(), { unlit, bare } = at;
+    const entities = EntityIndex.of(campaign.module.entities), taken = new Set<string>(), { unlit, bare } = at;
     return view.party.map(m => {
-      const ref = entities.find(e => e.creatureId === m.id)?.id,
+      const ref = entities.bodied(m.id)?.id,
         race = Content.race(campaign.catalog, m.raceId)?.name ?? m.raceId;
       const klass = Content.classes[m.classId as keyof typeof Content.classes]?.name ?? m.classId;
       // Their likeness chosen at creation, else the painting they were met in (one of their own people's, for one not
@@ -407,7 +407,7 @@ export class ScreenModel {
   }
   // Whether a member of the company (by their member id) bears a lasting ward already (see Wards).
   private static warded(view: PlayerSnapshot, campaign: CampaignView, member: string): boolean {
-    const id = campaign.module.entities.find(e => e.id === member)?.creatureId, laid = Wards.laid();
+    const id = EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId, laid = Wards.laid();
     return !!view.party.find(p => p.id === id)?.conditions.some(c => laid.has(c));
   }
   // The member as the rules have them, and what a development would change, each with its command if offered.

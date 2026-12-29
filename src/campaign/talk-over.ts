@@ -1,4 +1,4 @@
-import { type Change, ModuleWriter, ObservationText, type Operator, type World } from 'kyr-lang';
+import { LineIndex, type Change, ModuleWriter, ObservationText, type Operator, type World } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { Services } from '../record/services';
 import type { Campaign } from './campaign';
@@ -51,7 +51,7 @@ export class TalkOver {
   // What they would have told it unasked, the talk over, before it went.
   private static news(before: World, who: string, player: string): Said {
     const free = before.apply([this.ended(who, player)]);
-    return (before.module.observations ?? []).filter(o => o.aspect === 'hearsay' && o.anchor === 'near' && o.place === who
+    return LineIndex.of(before.module.observations).placed(who).filter(o => o.aspect === 'hearsay' && o.anchor === 'near'
       && free.test(o.when)).map(o => ({ id: o.id, kind: 'observation', text: this.asWent(ObservationText.render(o.text,
       free, true)) }));
   }

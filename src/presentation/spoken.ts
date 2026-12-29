@@ -3,7 +3,7 @@ import type { Names } from './known-names';
 import { LineMoments, type Typed } from './line-moments';
 import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
-import { ObservationText, type Operator, Delta } from 'kyr-lang';
+import { EntityIndex, ObservationText, type Operator, Delta } from 'kyr-lang';
 import type { ActionFeedback } from './action-feedback';
 import type { ExchangeLine } from './narrator';
 import { Voice } from '../narrative/voice';
@@ -70,7 +70,7 @@ export class Spoken {
     if (!actor || !form || (form === 'prose' && !SpeechTurns.spans(Typography.curl(text)).some(s => s.quoted))) {
       return { kind: 'telling' as const };
     }
-    const name = campaign.module.entities.find(e => e.id === actor)?.name ?? actor;
+    const name = EntityIndex.of(campaign.module.entities).byId.get(actor)?.name ?? actor;
     return { kind: 'speech' as const, by: name.split(', ')[0]! };
   }
   static voiced(campaign: CampaignView, v: Voiced) {

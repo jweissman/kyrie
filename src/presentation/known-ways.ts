@@ -1,7 +1,7 @@
 import { PlayerFrame } from './player-frame';
 import type { CampaignView } from '../campaign-view';
-import { MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial, WorldMemo,
-  Earned, ModuleWriter } from 'kyr-lang';
+import { LineIndex, MercyCommands, type Entity, type Module, type World, ObservationText, EntityIndex, Spatial,
+  WorldMemo, Earned, ModuleWriter } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import { WaysInto } from './ways-into';
 import { AboutTown } from './about-town';
@@ -278,8 +278,8 @@ export class KnownWays {
     const w = campaign.world;
     if (w.test(ModuleWriter.call('visibleTo', way, campaign.playerActor ?? 'party'))) { return true; }
     const facts = w.relates('revealedBy') ? w.related('revealedBy', way).map(r => r.args[1]!) : [];
-    return (campaign.module.observations ?? []).some(o => o.place === from && !!o.teaches && facts.includes(o.teaches)
-      && !o.by && w.test(o.when));
+    return LineIndex.of(campaign.module.observations).teaching(facts)
+      .some(o => o.place === from && !o.by && w.test(o.when));
   }
   // The places on the way from one place to another, the first first (both ends), or none.
   static places(campaign: CampaignView, from: string, to: string, over: Over = {}): string[] {

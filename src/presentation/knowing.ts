@@ -188,7 +188,7 @@ export class Knowing {
   // since, one they could not have put before what has changed since.
   static puts(campaign: CampaignView, who: string, since?: Since): boolean {
     const { playerActor: actor, module, world } = campaign, here = this.here(campaign);
-    const theirs = PutQuestions.by(module.rules ?? []).get(who);
+    const theirs = PutQuestions.by(module.rules).get(who);
     if (!theirs || !actor || !here) { return false; }
     const spoken = world.apply(PutQuestions.greeting(who, actor)), is: Record<string, string> = { '?c': actor, '?s': here };
     return theirs.map(r => ModuleWriter.conditionCalls(r.when, c => ({ ...c, args: c.args.map(a => is[a] ?? a) })))

@@ -1,6 +1,7 @@
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record';
-import { ModuleWriter, ObservationText, EntityIndex, PutQuestions, type EventLine, type WorldRule } from 'kyr-lang';
+import { EntityIndex, LineIndex, ModuleWriter, ObservationText, PutQuestions, type EventLine, type WorldRule }
+  from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
 import type { Leg } from '../presentation/itinerary';
@@ -247,7 +248,7 @@ export class Travel {
   // taken up at the journey's end. Finnan's journey to the waterside had stopped on the green to be called to.
   private static aside(campaign: Campaign, said: { id: string; lines?: readonly EventLine[] }): boolean {
     // Words said by whoever the rule's condition found (?who) are kept by the rule and them: "mill_said@tulan".
-    const rule = (campaign.module.rules ?? []).find(r => r.id === said.id.split('@')[0]);
+    const rule = LineIndex.of(campaign.module.rules).get(said.id.split('@')[0]!);
     if (rule && this.bringsUp(rule)) { return true; }
     const by = this.speakers(rule, said.lines), world = campaign.world, company = campaign.playerActor!;
     return by.length > 0 && by.every(who => !!who && ['travelsWith', 'following']

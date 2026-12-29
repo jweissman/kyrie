@@ -1,5 +1,5 @@
 {
- "version": "0.26.4",
+ "version": "0.26.5",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "AimWords": "class { static doing, static meant, static title, static verbs }",
@@ -156,6 +156,7 @@
   "LawSpec": "type NonNullable<Entity['law']>",
   "Lens": "type 'lens_talk' | 'lens_go' | 'lens_look' | 'lens_wait' | 'lens_search'",
   "Lesson": "class { static change }",
+  "LineIndex": "class { get, picked, placed, resolving, static of, teaching }",
   "LineMark": "interface { depth, from?, of }",
   "LocalCallingSpec": "interface { description?, id, levels, like, name, playable?, qualities, teaches }",
   "LocalKindSpec": "interface { base, description?, grants?, id, mass?, name, slot?, teaches?, use?, worth? }",

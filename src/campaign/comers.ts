@@ -12,7 +12,7 @@ export interface Asking { here?: string; who: ReadonlySet<string> }
 // not their coming, and they are then spoken to as anyone is.
 export class Comers {
   static present(host: TickHost): Asking {
-    const { world, playerActor: player } = host, asking = PutQuestions.by(host.module.rules ?? []);
+    const { world, playerActor: player } = host, asking = PutQuestions.by(host.module.rules);
     const here = player && asking.size ? world.one('at', player) : undefined;
     return here ? { here, who: new Set([...asking.keys()].filter(who => world.one('at', who) === here)) }
       : { who: new Set() };
@@ -25,7 +25,7 @@ export class Comers {
     for (const who of now.who) {
       if (before.who.has(who) || !this.would(host.world, who, player)) { continue; }
       const spoken = host.world.apply(PutQuestions.greeting(who, player));
-      const theirs = PutQuestions.by(host.module.rules ?? []).get(who)!
+      const theirs = PutQuestions.by(host.module.rules).get(who)!
         .filter(r => spoken.test(r.when, { '?c': player, '?s': now.here! }));
       // One it has not answered is asked still (RuleWords.asked), and nothing put again.
       if (!theirs.length && !this.holds(spoken, PutQuestions.relation, who, player)) { continue; }

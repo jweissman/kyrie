@@ -14,6 +14,14 @@ const world = `Place green "the green" is room outdoors. Place barn "the barn" i
     Topic ${id}_word with ${id} "the road" when been(party, green) { Says "It is long.". }`).join('\n')}
   Relation found(group). Objective ring when not found(party) toward barn "Find the ring.".
   Company party "You" of 2 at green. Goal false.`;
+// A list, and how many of its lines have been read since it was counted from nothing.
+const counted = <T extends object>(list: readonly T[]) => {
+  const at = { reads: 0 };
+  return { at, list: new Proxy(list as T[], { get(of, key, on): unknown {
+    if (typeof key === 'string' && /^\d+$/.test(key)) { at.reads++; }
+    return Reflect.get(of, key, on);
+  } }) };
+};
 
 describe('a turn in which nothing is changed but the hour', () => {
   let t: Tiny;
@@ -36,5 +44,16 @@ describe('a turn in which nothing is changed but the hour', () => {
     expect(legal(there)).toEqual(legal(new Operators(campaign.module).applicable(campaign.world, 'party')));
     await t.perform('go(t__gate,t__green)');
     expect(legal(campaign.operators.applicable(campaign.world, 'party')).filter(id => id.includes('_word'))).toEqual([]);
+  });
+  it('goes through neither the rules nor the lines of a place to find those it told of', async () => {
+    const module = t.campaign.module as { rules: object[]; observations: object[] }, was = { ...module };
+    const rules = counted(was.rules), lines = counted(was.observations);
+    Object.assign(module, { rules: rules.list, observations: lines.list });
+    try {
+      await wait();
+      rules.at.reads = lines.at.reads = 0;
+      await wait();
+    } finally { Object.assign(module, { rules: was.rules, observations: was.observations }); }
+    expect([rules.at.reads < was.rules.length / 2, lines.at.reads]).toEqual([true, 0]);
   });
 });

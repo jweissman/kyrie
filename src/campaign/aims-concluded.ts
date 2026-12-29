@@ -1,4 +1,4 @@
-import { type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing,
+import { LineIndex, type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing,
   ComputedRelations, Delta, KyrObjectives, QueryIndex } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { ActBrought } from './act-brought';
@@ -136,7 +136,7 @@ export class AimsConcluded {
   // What a milestone's own rule asks, and the milestone itself.
   private static asks(world: World, id: string): Predicate {
     const achieved: Predicate = { kind: 'call', name: 'achieved', args: [id] };
-    const rule = world.module.rules?.find(r => r.id === `${id}_achieved`);
+    const rule = LineIndex.of(world.module.rules).get(`${id}_achieved`);
     return rule ? { kind: 'and', left: rule.when, right: achieved } : achieved;
   }
   // What of a condition the act turned, held or denied: an aim may wait on either (until a pin is carried; while the

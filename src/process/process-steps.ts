@@ -1,4 +1,4 @@
-import { type Module, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
+import { LineIndex, type Module, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessStep } from './process-view';
@@ -8,7 +8,7 @@ import type { ProcessSource, ProcessStep } from './process-view';
 // toward the store, and hiring on there wants the company not weary and the day not dark).
 export class ProcessSteps {
   static of(from: ProcessSource, schemas: ReadonlySet<string>): ProcessStep[] {
-    return from.module.actions.filter(a => schemas.has(a.id)).map(act => {
+    return LineIndex.of(from.module.actions).picked(schemas).map(act => {
       const { act: id, at, wants } = this.written(from.module, act);
       const by = at === undefined ? [] : this.bringing(from.module, at);
       return { act: id, wants, bars: this.bars(from, act), ...at === undefined ? {} : { at },

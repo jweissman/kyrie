@@ -1,4 +1,4 @@
-import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
+import { LineIndex, ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { Agreed } from './agreed';
 import { AimsConcluded, type Concluding } from './aims-concluded';
@@ -99,10 +99,10 @@ export class ActConsequences {
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
     // One left behind (place), by the words of the rule that put them where they are.
-    const ruled = (module.rules ?? []).filter(r => heard.has(r.id)).flatMap(r => r.effects
+    const ruled = LineIndex.of(module.rules).picked(heard.keys()).flatMap(r => r.effects
       .filter(c => ['travelsWith', 'at'].includes(c.call.name))
       .map(c => ({ who: c.call.args[0]!, at: c.call.name === 'at', id: heard.get(r.id)! })));
-    const about = new Map((module.observations ?? []).filter(o => heard.has(o.id) && o.about)
+    const about = new Map(LineIndex.of(module.observations).picked(heard.keys()).filter(o => o.about)
       .map(o => [o.about!, heard.get(o.id)!]));
     event.consequences = event.consequences.map(c => {
       if (c.kind === 'joined' || c.kind === 'parted' || c.kind === 'gone-off') {
@@ -116,7 +116,7 @@ export class ActConsequences {
         : c.kind === 'opened' ? this.happened(module, heard, [c.way, ...c.through ?? []]) : undefined;
       if (said) { return this.covered(c, `rule:${said}`); }
       if (c.kind === 'changed') {
-        const state = module.observations?.find(o => heard.has(o.id) && o.about === c.thing
+        const state = LineIndex.of(module.observations).picked(heard.keys()).find(o => o.about === c.thing
           && o.when?.kind === 'call' && o.when.name === 'state'
           && o.when.args[0] === c.thing && o.when.args[1] === c.to);
         return state ? this.covered(c, `observation:${heard.get(state.id)!}`) : c;
@@ -128,10 +128,10 @@ export class ActConsequences {
   // The Event heard that tells one of these come to its state, and nothing more (its own receipt apart): what it is
   // now, the only one it could have been heard of.
   private static happened(module: Module, heard: ReadonlyMap<string, string>, things: string[]): string | undefined {
-    const rule = (module.rules ?? []).find(({ id, say, when }) => {
+    const rule = LineIndex.of(module.rules).picked(heard.keys()).find(({ say, when }) => {
       const once = when.kind === 'and' && when.right.kind === 'not' && when.right.value.kind === 'call'
         && when.right.value.name === 'receipt', of = once ? when.left : when;
-      return !!say && heard.has(id) && of.kind === 'call' && of.name === 'state' && things.includes(of.args[0]!);
+      return !!say && of.kind === 'call' && of.name === 'state' && things.includes(of.args[0]!);
     });
     return rule && heard.get(rule.id);
   }
