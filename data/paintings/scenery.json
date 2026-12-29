@@ -343,6 +343,7 @@
     {"kind": "crossroads", "words": ["crossroads", "junction", "waymark", "signpost", "milestone"], "ground": ["scene-crossroads"]},
     {"kind": "fen-causeway", "words": ["causeway"], "with": "edge", "ground": ["scene-reed-landing"], "lands": {
       "marsh": ["scene-reed-landing", "scene-bog"]}},
+    {"kind": "buried-road", "words": ["road"], "with": "mint", "covered": true, "room": ["scene-burrow"]},
     {"kind": "road", "words": ["road", "way", "highway", "track", "causeway", "turnpike"], "ground": ["road", "arcadia", "scene-valley-road"]},
     {"kind": "alley", "words": ["alley", "alleys", "alleyway", "snicket", "wynd", "ginnel"], "ground": ["scene-alley", "scene-town-alley-day", "scene-town-alley-fog", "scene-town-alley-rain"]},
     {"kind": "fell-lane", "words": ["lane"], "with": "edge", "ground": ["scene-pass"], "lands": {

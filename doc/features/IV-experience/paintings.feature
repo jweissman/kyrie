@@ -672,3 +672,13 @@ Feature: Paintings and portraits
       paintings there are, and so wanted of the owner's next plates: a village's green in rain, in fog and under snow by
       day, and a thatched church from within
     When: M22-beta, Game
+
+  Scenario: A toll road that runs beneath tree roots is painted as a way under them, with no sky over it
+    Spec: test/small/site-own-painting.test.ts
+    In: a place said to be in the open
+    Test: is a way under tree roots, for the toll road that runs beneath them, with no sky over it at any hour
+
+  Scenario: Whoever may come along and is called somebody's child, or is still learning, has a young face
+    Spec: test/small/company-sitters.test.ts
+    In: whoever is called somebody's child, or is still learning
+    Test: has a young face, and whoever is only told by their work any

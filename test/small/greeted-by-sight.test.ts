@@ -50,6 +50,15 @@ describe('a line that supposes work', () => {
     expect([lines.length > 0, lines.filter(l => l.unless?.idle !== 'yes').map(l => l.id)]).toEqual([true, []]);
   });
 });
+// "This one has a roof", a priestess had said to a ranger under a thatch that lets the rain in (OR-13439): whether a
+// shrine's roof is whole is the world's to say (bond.kyrt's drip).
+describe('what a shrine\'s keeper says to a stranger', () => {
+  it('says nothing of its roof', () => {
+    const lines = Voice.table('address')!.lines.filter(l => l.when?.house === 'shrine');
+    const sure = lines.filter(l => /\broof|thatch|\bdry\b/.test(l.text)).map(l => l.id);
+    expect([lines.length > 5, sure]).toEqual([true, []]);
+  });
+});
 describe('a greeting', () => {
   it('is by the calling of whoever comes, as the keeper of that house takes it', async () => {
     for (const calling of ['warrior', 'mage', 'thief', 'cleric', 'monk', 'ranger']) {

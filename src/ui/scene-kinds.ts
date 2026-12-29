@@ -16,9 +16,10 @@ import { Commissioned } from './commissioned';
 // parts: how its own rooms of a kind are painted (a barrow's chamber, its passage, its stair), not as any hall's.
 // with: a word its id must hold besides (a gate that is a shop is a village's, where its trader's cart stands: a gap in
 // a paling had been a castle's broken arch, OR-13430). lands: its ground in some terrains, where that is its own.
+// covered: seen from within though it is said to be under the open sky (a road that runs under tree roots).
 export interface SceneKind {
   kind: string; words: string[]; ground?: string[]; room?: string[]; plain?: boolean; owner?: boolean;
-  parts?: Record<string, string[]>; with?: string; lands?: Record<string, string[]>;
+  parts?: Record<string, string[]>; with?: string; lands?: Record<string, string[]>; covered?: true;
   // Its ground was painted only by old masters (Commissioned): not painted from the open by its kind, but by what it
   // lies in (its site, its land).
   unpainted?: boolean;

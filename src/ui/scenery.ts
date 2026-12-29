@@ -149,7 +149,8 @@ export class Scenery {
   // "mint" of its id (returner-v3-1, P200: OR-12394). A part a site paints its own way (a barrow's forecourt) stays.
   private static named(screen: Screen, fits?: (kind: SceneKind) => boolean): Named | undefined {
     const named = SceneKinds.of(screen, fits), kind = named?.kind;
-    return kind && screen.place.open && !named.part && !kind.ground && !kind.unpainted ? undefined : named;
+    const room = !!kind && !kind.ground && !kind.unpainted && !kind.covered;
+    return room && screen.place.open && !named.part ? undefined : named;
   }
   // Under a roof or under the ground, a painting of a room of the kind, not of the country (the owner, 4 November:
   // the cellar's page had only words where a picture should be): a taproom by a tankard on its shelf, a crypt by a

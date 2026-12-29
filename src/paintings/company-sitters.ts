@@ -85,7 +85,8 @@ export class CompanySitters {
   // No child sat for a company: a lad who comes along is painted as the youngest who did; a child of under thirteen is
   // never asked of these (Sittings.joiner, CompanyPortraits.member).
   private static years(who: Said): Years | undefined {
-    const years = LikenessWords.years(who) ?? (LikenessWords.parent(who) ? 'adult' : undefined);
+    const years = LikenessWords.years(who) ?? (LikenessWords.parent(who) ? 'adult'
+      : LikenessWords.junior(who) ? 'young' : undefined);
     return years === 'child' ? 'young' : years;
   }
 }

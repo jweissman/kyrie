@@ -56,4 +56,11 @@ describe('a place said to be in the open', () => {
     expect(Scenery.seen(cart('fair', 'night'))).toBe('scene-country-lane-night');
     expect(Scenery.indoor(cart('stormy'))).toBe(false);
   });
+  // "A toll road runs under the tree roots" had been a sunlit road through a valley (OR-13439).
+  it('is a way under tree roots, for the toll road that runs beneath them, with no sky over it at any hour', () => {
+    const road = (weather: string, hour: string) => open('mintregionc107__mint_stone', 'the buried toll road', weather, hour);
+    for (const s of ['fair', 'stormy'].flatMap(w => ['day', 'night'].map(h => road(w, h)))) {
+      expect([Scenery.seen(s), Scenery.seen({ ...s, dark: true }), Scenery.indoor(s)]).toEqual(['scene-burrow', 'scene-burrow', true]);
+    }
+  });
 });

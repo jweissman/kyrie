@@ -134,7 +134,12 @@ describe('a row\'s intent', () => {
       ['Feel along the wall in the dark — Wenna goes first', 'Wenna goes first'],
       ['Collect an old miner\'s pinch-bar for Wenna', 'For Wenna'],
       ['Talk to Dai Probert — tell Dai you will get him out', undefined],
-      ['Ask Dai Probert to join the company', undefined]];
+      ['Ask Dai Probert to join the company', undefined],
+      // Never from the middle of a phrase: "Of Arawn after the work …" had stood under both (OR-13439).
+      ['Ask at the church of Arawn after the work in Grovewatch that others will not do',
+        'After the work in Grovewatch that others will not do'],
+      ['Resolve to ask at the church of Arawn after the work in Grovewatch that others will not do',
+        'The church of Arawn after the work in Grovewatch that others will not do']];
     for (const [title, says] of cases) {
       const d = RowDepth.of(title);
       expect([title, d.says]).toEqual([title, says]);

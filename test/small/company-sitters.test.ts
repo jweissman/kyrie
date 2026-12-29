@@ -37,6 +37,17 @@ describe('the sitters who stand for a company', () => {
   });
 });
 
+// "A farmer's son" splitting kindling had the white beard of an old soldier (OR-13439).
+describe('whoever is called somebody\'s child, or is still learning', () => {
+  const ages = (role: string, classId = 'warrior') => [...new Set(Array.from({ length: 40 }, (_, i) =>
+    Likeness.sitter(CompanySitters.of({ classId, sex: 'man', key: `n${i}`, role })!)!.age))].sort();
+  it('has a young face, and whoever is only told by their work any', () => {
+    expect(ages('a farmer\'s son, splitting kindling with a sword too good for it')).toEqual(['young']);
+    expect(ages('a student sorting candle-ends by length', 'mage')).toEqual(['young']);
+    expect(ages('a soldier mending a fence').length).toBe(3);
+  });
+});
+
 // Whoever is played is drawn as somebody who could be the hero of a life (DR-537, OR-13382: a woman who was a ranger
 // had been the old market woman one time in three, and a man who was a cleric a bald elder), and nobody else is asked;
 // every life creation could make is asked of in test/small/another-face.
