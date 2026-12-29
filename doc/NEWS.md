@@ -685,7 +685,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **Authors are told more where they are stopped:** a spec that fails by a throw of the die says how to settle it, and the
   checklist has what authors asked for that the language can already do (OR-13550, OR-13551).
 - **A village over the Delvers' mine has a crack across its green,** and it is wider every morning. Somebody took one dead
-  miner's token off its hook, so the rest are a man short, and they are digging up for another. The delver left behind
+  miner's tag off its hook, so the rest are a man short, and they are digging up for another. The delver left behind
   says how they rap for him; the same three and two on the wall has it taken down from below. The healer hears it from you
   at home, for you have been tapping on her sill (OR-13546).
 
