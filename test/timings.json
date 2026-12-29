@@ -3137,6 +3137,7 @@
     "test/village-folk.test.ts": 15000,
     "test/small/village-trade.test.ts": 4400,
     "test/small/village-crypt.test.ts": 8000,
-    "test/small/told-and-gone.test.ts": 3000
+    "test/small/told-and-gone.test.ts": 3000,
+    "test/small/who-hears.test.ts": 2800
   }
 }

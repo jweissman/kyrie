@@ -568,8 +568,13 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       settlement a teller of the village, or of either, is taken for a stranger. Acceptance: a buyer at the village's
       gate, an innkeeper of the town and a story whose contact has moved each hear their own report, by a way the page
       leads | the review of 28 December (asks/2026-12-28-first-expedition-and-the-second.md)
-    How: src/world/region-homecoming.ts (work, standing); the writer of the settlement knows its people by role already
-    Status: open (28 Dec): read in the source, not yet seen in play
+    How: src/world/region-homecoming.ts (hearers); the settlement's writer says who its people are (SettlementWriter.who)
+    Spec: test/small/who-hears.test.ts
+    In: whoever hears of a deed
+    Test: is whoever keeps the house a life set out from, where the teller is dead or has come along
+    Status: closed (28 Dec, hearer-1231): whoever told of a work is found among the settlements' own people, of the
+      village as of the town; a traveller hears of it where they sent the company, and the village's healer where the
+      teller is dead or has come along. What a story tells at home is found by role already (CountryWord)
     When: M22-beta, World
 
   @OR-13331 @P1 @requirement

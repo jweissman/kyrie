@@ -35,6 +35,9 @@ interface Tables {
   merchantType: { groups: Record<string, MerchantType> };
 }
 
+// Someone a settlement is known by: who, what they are there, whose settlement, and where they stand.
+export interface Known { id: string; role: (typeof SettlementWriter.known)[number]; of: Settlement; at: string }
+
 // A settlement as Kyr, as its founding made it: its heart (a green, a ford, a pit-head, a gate-yard), and about it only
 // what the place has: an inn where travellers are why it exists, an alehouse in someone's front room, a guest-hall or
 // a canteen, or no more than a hayloft; a shrine, a chapel or a stone by the track; a shop, or goods sold from a door.
@@ -73,8 +76,17 @@ export class SettlementWriter {
     return { taproom: f.keeping !== 'none', shrine: Foundings.holyPlace(region, s) === `${s.id}_shrine`,
       shop: f.selling === 'shop' };
   }
+  // Those of a settlement whom its country speaks of by what they are, and where one so known is from (OR-13330): asked
+  // of the settlements that write them, never read off how an id is spelled.
+  static readonly known = ['innkeeper', 'priest', 'merchant', 'traveller'] as const;
+  static who(region: Region, id: string | undefined): Known | undefined {
+    return region.settlements.flatMap(s => this.known.map(role => this.person(region, s, role))).find(k => k.id === id);
+  }
+  static person(region: Region, s: Settlement, role: Known['role']): Known {
+    return { id: `${s.id}_${role}`, role, of: s, at: this.standing(region, s, role) };
+  }
   // Where the one who keeps travellers, the god or the goods stands: in their own room, or on the heart.
-  static standing(region: Region, s: Settlement, role: 'innkeeper' | 'priest' | 'merchant' | 'traveller'): string {
+  static standing(region: Region, s: Settlement, role: Known['role']): string {
     const has = this.rooms(region, s);
     const room = { innkeeper: 'taproom', traveller: 'taproom', priest: 'shrine', merchant: 'shop' }[role] as keyof typeof has;
     return has[room] ? `${s.id}_${room}` : `${s.id}_green`;
