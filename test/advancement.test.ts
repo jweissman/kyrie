@@ -116,10 +116,11 @@ describe('a level gained', () => {
     ivo.state.experience = 1000;
     Advancement.train(ivo, 'seed');
     expect([ivo.base.level, ivo.state.advances]).toEqual([2, { qualities: 1, spells: 1, perks: 1 }]);
-    // At level 2 a mage casts first-level spells: those are what it may learn, less what it knows.
+    // An evoker knows the native cantrips. The universal mark remains available beside first-level spells.
     const offered = Advancement.learnable(ivo);
     expect(offered.length).toBeGreaterThan(0);
-    expect(offered.every(id => Content.abilities.find(a => a.id === id)?.spell?.level === 1)).toBe(true);
+    expect(offered.filter(id => Content.ability(id)?.spell?.level !== 1)).toEqual(['arcane_mark']);
+    expect(offered.some(id => Content.ability(id)?.spell?.level === 1)).toBeTrue();
     expect(offered.some(id => ivo.base.abilities.includes(id))).toBe(false);
     const before = ivo.base.intelligence;
     Advancement.improve(ivo, 'intelligence');

@@ -76,11 +76,16 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     const led = Object.values(t.glance.lenses).flatMap(l => [...l.promoted, ...l.rest])
       .find(l => /Read the letters|standing stone/i.test(l.label))!;
     expect(Doable.choice(t.glance, t.screen, led.choice, led)).toMatchObject({ cast: { brief: 'Comprehend Languages' } });
-    // The divine version of Detect Secret Doors can find the catch.
     expect(live(t, /^Heave the block/)).toEqual([]);
-    expect(live(t, /feel along the lid/i)).toEqual(['you cast Detect Secret Doors · 1st-level slot']);
+    expect(live(t, /feel along the lid/i)).toEqual([]);
     await t.perform(rows(t, /^Steal by/).find(r => r.does)!.does!);
     expect(t.world.related('t__gone')).toHaveLength(1);
+  });
+  it('a cleric of Knowledge finds the catch with a domain prayer', async () => {
+    const t = await as('cleric', 'temple_scribe');
+    expect(live(t, /feel along the lid/i)).toEqual(['you cast Detect Secret Doors · 1st-level slot']);
+    await t.perform(rows(t, /feel along the lid/i).find(r => r.does)!.does!);
+    expect(t.world.one('state', 't__casket')).toBe('t__open');
   });
   it('a cleric\'s slots are named for the prayers that are hers before the two that every cleric has', async () => {
     const t = await as('cleric', 'oceanist');

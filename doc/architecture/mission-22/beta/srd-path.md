@@ -130,8 +130,14 @@ All eleven ninth-level cleric spells are available. Five pass the strict check.
 The fourteen corresponding domains have 84 of 126 printed lessons available at the
 published rank. Keep the local lead lesson and offer a shared spell among the three.
 Wind Wall costs a second-level slot in Air and a third-level slot on the ordinary cleric
-list. The class comparison still flags the difference. Domain studies guide selection.
-Kyr does not reserve a separate daily domain slot or enforce exclusive domain access.
+list. The class comparison still flags the difference. Borrowed prayers are open to
+their own domain and any other domain with an explicit lesson at that rank. For example,
+Light and Hospitality both teach Prismatic Sphere. There is no separate daily domain slot.
+
+The play check in test/spell-lists.test.ts builds a level seventeen character in each
+specialization. Each counted title must be known or offered for a lesson at its printed
+level in at least one of those books. A wizard can learn universal cantrips after creation.
+Opponents draw battle spells without spending a pick on a field-only ritual.
 
 Flame Strike keeps the divine half through fire resistance. Guidance helps attacks,
 Greater Command orders a fall and Remove Paralysis frees one creature. Poison deals its

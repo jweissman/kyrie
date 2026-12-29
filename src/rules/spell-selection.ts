@@ -20,18 +20,39 @@ export class SpellSelection {
       ...open.filter(id => id !== lesson && (Abilities.of(id)?.spell?.subschool === access.subschool
         || access.electives?.includes(id)))];
   }
+  // Class spells stay open to the whole tradition. A borrowed domain version costs its own
+  // slot and belongs to its domain or another course that explicitly teaches that version.
+  static book(access: NonNullable<Trait['spellAccess']>, level: number): string[] {
+    const all = Creation.spellbook(access.tradition, level);
+    if (access.tradition !== 'divine') { return all; }
+    return all.filter(id => this.taught(id, access.domain));
+  }
+  static taught(id: string, domain?: string): boolean {
+    const spell = Abilities.of(id)!.spell!;
+    return !spell.domainOnly || spell.domain === domain || Abilities.study(domain, spell.level).includes(id);
+  }
+  // The school's cantrips come at creation. Later lessons can also teach universal marks
+  // and the cantrips named in a course, including a minor school's electives.
+  static lessons(access: NonNullable<Trait['spellAccess']>, level: number): string[] {
+    const list = this.book(access, level);
+    const named = access.subschool ? this.focused(access, level, list)
+      : Abilities.study(access.school ?? access.domain, level).filter(id => list.includes(id));
+    const rest = list.filter(id => !named.includes(id)
+      && (level > 0 || Abilities.of(id)?.spell?.school === 'universal'));
+    return [...named, ...rest];
+  }
   static plan(spec: Trait): SpellPlan {
     const access = spec.spellAccess!;
     // Orsino's generalist has the school "all": every spell of the tradition is within it.
     const restriction = access.school === 'all' ? undefined : access.school ?? access.domain;
     const native = Creation.spellbook(access.tradition, 0, restriction, true);
-    // A domain with only field rituals still teaches its first battle cantrip.
-    const first = restriction && (!native.length || access.domain && native.every(id => Abilities.of(id)?.world))
+    // Keep a domain's opening lesson even after it gains another native cantrip.
+    const first = restriction && (!native.length || access.domain)
       ? Abilities.study(restriction, 0)[0] : undefined;
     const cantrips = first && !native.includes(first) ? [...native, first] : native;
     return { cantrips: access.subschool ? this.focused(access, 0, cantrips) : cantrips,
       levels: Object.entries(Creation.picks).map(([level, count]) => {
-        const l = Number(level), open = Creation.spellbook(access.tradition, l);
+        const l = Number(level), open = this.book(access, l);
         // A school can teach a signature spell from another school (Mage Armor for abjurers).
         // Keep the other two for later study. A new life still starts with its own cantrips.
         const restricted = access.subschool ? this.focused(access, l, open)
@@ -87,13 +108,18 @@ export class SpellSelection {
     const out: string[] = [];
     for (let level = 2; level <= who.level; level++) {
       const reach = Math.min(Math.ceil(level / 2), Spellcasting.table(who.classId, level, {}).length);
-      const tradition = spec.spellAccess!.tradition;
-      const options = Array.from({ length: reach }, (_, i) => Creation.spellbook(tradition, i + 1)).flat()
+      const access = spec.spellAccess!;
+      const options = Array.from({ length: reach }, (_, i) => this.book(access, i + 1)).flat()
         .filter(id => !known.includes(id) && !out.includes(id));
       const lesson = spec.spellAccess!.lessons?.[reach];
       if (options.length) { out.push(lesson && options.includes(lesson) ? lesson : pick(options)); }
     }
     return out;
+  }
+  // Opponents cannot use a field ritual in a fight. Keep dual-use magic like Heroes’ Feast.
+  private static battle(id: string): boolean {
+    const a = Abilities.of(id)!;
+    return !a.world || !!a.effects?.length;
   }
   // Orsino's enemy casters (Combat.setUp): every cantrip of the tradition, then min(6, 2 + ⌈level / 2⌉) spells drawn
   // from those of the school or domain up to the highest castable level.
@@ -104,8 +130,8 @@ export class SpellSelection {
     const pool = Array.from({ length: top }, (_, i) => {
       const open = Creation.spellbook(access.tradition, i + 1, restriction);
       return access.subschool ? this.focused(access, i + 1, open) : open;
-    }).flat();
-    const out = Creation.spellbook(access.tradition, 0);
+    }).flat().filter(this.battle);
+    const out = Creation.spellbook(access.tradition, 0).filter(this.battle);
     for (let n = Math.min(6, 2 + top); n > 0; n--) {
       const options = pool.filter(id => !out.includes(id));
       if (!options.length) { break; }

@@ -299,9 +299,32 @@ describe('the broader cleric book', () => {
     f.statuses.push({ id: 'fire_resistant', amount: 30, remaining: 5 });
     const e = lookup('flame_strike').effects[0]!;
     if (e.kind !== 'damage') { throw new Error('strike'); }
+    expect(MechanicsText.effect(e)).toContain('half fire, half divine');
     const hit = { ...KindDefenses.blow(e, 20), bonus: 0 };
     expect(KindDefenses.through(f, hit, true).amount).toBe(10);
     expect(KindDefenses.through(f, { ...hit, divineHalf: undefined }, true).amount).toBe(0);
+  });
+  it('keeps divine damage out of fire absorption, including on an odd roll', () => {
+    const f = foe(), { context } = trial(priest('flame_strike'), [f]);
+    const ward = { id: 'protected_from_fire', remaining: 3, absorbs: { fire: 30 } };
+    f.statuses.push(ward);
+    const e = lookup('flame_strike').effects[0]!;
+    if (e.kind !== 'damage') { throw new Error('strike'); }
+    expect(Effects.damage(f, KindDefenses.blow(e, 21), context)).toBe(10);
+    expect(ward.absorbs.fire).toBe(19);
+    expect(context.events.filter(x => x.type === 'damage')).toHaveLength(1);
+    expect(Effects.damage(f, { type: 'fire', amount: 20 }, context)).toBe(1);
+    expect(holds(f)).not.toContain('protected_from_fire');
+  });
+  it('reflects the divine share back through a caster’s fire ward', () => {
+    const caster = priest('flame_strike'), target = foe(), { context } = trial(caster, [target]);
+    afflict(target, 'reflect');
+    const ward = { id: 'protected_from_fire', remaining: 3, absorbs: { fire: 30 } };
+    caster.statuses.push(ward);
+    const before = caster.hp;
+    expect(Effects.damage(target, { type: 'fire', amount: 20, divineHalf: true }, context)).toBe(10);
+    expect(caster.hp).toBe(before - 5);
+    expect(ward.absorbs.fire).toBe(25);
   });
   it('breaks hostile magic for both traditions without removing an unrelated wound', () => {
     for (const id of ['break_enchantment', 'break_enchantment_arcane']) {

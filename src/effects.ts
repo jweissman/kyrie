@@ -128,9 +128,11 @@ export class Effects {
   }
   // Harm that reaches a creature meets first what stands before its hit points, by its kind (Pools); a death dealt is
   // no harm, and nothing stands before it.
-  static hp(target: Fighter, amount: number, context: EffectContext, { healing = false, type, death, leaveOne = false }:
-    { healing?: boolean; type?: string; death?: true; leaveOne?: boolean } = {}): { applied: number; kept: Kept } {
-    const kept = healing || death ? {} : Pools.take(target.statuses, amount, type);
+  static hp(target: Fighter, amount: number, context: EffectContext,
+    { healing = false, type, death, untyped, leaveOne = false }:
+      { healing?: boolean; type?: string; death?: true; untyped?: number; leaveOne?: boolean } = {}
+  ): { applied: number; kept: Kept } {
+    const kept = healing || death ? {} : Pools.take(target.statuses, amount, type, untyped);
     const limit = healing ? target.maxHp - target.hp : Math.max(0, target.hp - Number(leaveOne));
     const applied = Math.min(amount - Pools.total(kept), limit);
     target.hp += healing ? applied : -applied;
@@ -164,13 +166,8 @@ export class Effects {
     if (rolled === undefined) { return 0; }
     if (actor?.shadow) { bonus = 0; }
     const mitigated = KindDefenses.mitigate(target, { ...hit, amount: rolled, bonus }, context);
-    // Orsino's reflect: a share of the blow goes back on whoever dealt it, through its own defences, and the holder
-    // takes the rest; never true damage, nor a blow itself reflected.
-    const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
-      ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
-    const back = Math.floor(mitigated.amount * share);
-    const through = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
-    const { applied, kept } = Effects.hp(target, through, context, { type, leaveOne: !!hit.leaveOne });
+    const { back, through, untyped } = KindDefenses.shares(target, type, mitigated, context);
+    const { applied, kept } = Effects.hp(target, through, context, { type, untyped, leaveOne: !!hit.leaveOne });
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {
       event.rolled = rolled; event.damageType = type;
@@ -182,10 +179,10 @@ export class Effects {
       Dispel.breakOnDamage(target, context);
       if (target.channel) { Effects.concentrate(target, applied, context); }
     }
-    if (type === 'fire' && rolled > 0) { context.areas?.ignite(target, context); }
+    if (type === 'fire' && rolled > (hit.divine ?? 0)) { context.areas?.ignite(target, context); }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
     if (!target.hp) { ShakingOff.release(target, context); }
-    if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }
+    if (back) { Effects.damage(actor!, back, { ...context, actor: target, reflected: true }); }
     return applied;
   }
   // A wound while sustaining a spell calls for a Concentration check. A skill check has

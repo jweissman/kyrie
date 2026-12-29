@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Advancement } from '../src/rules/advancement';
+import { ItemCatalog } from '../src/item-catalog';
 import { Effects } from '../src/effects';
 import { Battle } from '../src/arena';
 import { SpellModes } from '../src/rules/spell-modes';
@@ -40,6 +42,39 @@ const slots = (t: Tiny) => t.campaign.readout.creatures.find(c => c.id === t.cam
   .state.slots!.reduce((a, b) => a + b, 0);
 
 describe('the same spell on different lists', () => {
+  it('can teach every counted title at its printed level to a playable specialist', () => {
+    const content = new Content('book-audit');
+    for (const [classId, tradition] of [['mage', 'arcane'], ['cleric', 'divine']] as const) {
+      const reachable = new Set<string>();
+      for (const way of Canon.classes[classId]!.specializations!) {
+        const student = content.createCreature(ItemCatalog.canon, way, {
+          raceId: 'human', classId, traits: [way], level: 17 });
+        student.state.advances = { spells: 1, qualities: 0 };
+        const known = [...student.base.abilities, ...student.state.learnedAbilities];
+        for (const id of [...known, ...Advancement.learnable(student)]) {
+          const spell = Canon.abilities[id]?.spell;
+          if (spell?.tradition === tradition) { reachable.add(spell.level + '/' + SpellFidelity.map[id]); }
+        }
+      }
+      // Derive the promised titles independently of the manifest, using the actual class list and slot.
+      for (let level = 0; level <= 9; level++) {
+        const missing = Creation.spellbook(tradition, level).filter(id => {
+          const title = SpellFidelity.map[id];
+          return title && SpellFidelity.listed(SpellFidelity.spells[title]!, tradition) === level
+            && !reachable.has(level + '/' + title);
+        });
+        expect(missing, classId + ' ' + level).toEqual([]);
+      }
+    }
+  });
+  it('distinguishes class prayers from versions borrowed at another level or from another list', () => {
+    for (const [id, key] of Object.entries(SpellFidelity.map)) {
+      const spell = Canon.abilities[id]?.spell;
+      if (!spell) { continue; }
+      const borrowed = spell.tradition === 'divine' && SpellFidelity.spells[key]!.levels.Clr !== spell.level;
+      expect(!!spell.domainOnly, id).toBe(borrowed);
+    }
+  });
   it('uses each list’s level and keeps the spell’s effects and subschool', () => {
     for (const [id, v] of Object.entries(versions)) {
       const master = Content.ability(v.from)!, spell = Content.ability(id)!, line = spell.spell!;

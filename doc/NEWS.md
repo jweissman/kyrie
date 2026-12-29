@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **A prayer at its own level** (DR-592). Air teaches Wind Wall at level two. Every
+  cleric can learn it at three. The handbook names the domains for a borrowed prayer.
+  Wizards can study Arcane Mark. A fire ward absorbs only the fire in Flame Strike.
 - **Twenty-four more cleric titles** (DR-570). Ask for an omen at a crossroads, free a
   paralysed companion or call down Flame Strike on a fireproof foe. Both books teach Break
   Enchantment. Travel teaches Teleport and Trickery can hide the company from scrying.

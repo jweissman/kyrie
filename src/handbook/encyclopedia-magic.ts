@@ -35,7 +35,10 @@ export class EncyclopediaMagic {
       const way = Traits.of(id);
       return way?.spellAccess ? [way] : [];
     });
-    const cantrips = new Set(ways.flatMap(way => SpellSelection.plan(way).cantrips));
+    const cantrips = new Set(ways.flatMap(way => {
+      const access = way.spellAccess!;
+      return [...SpellSelection.plan(way).cantrips, ...SpellSelection.lessons(access, 0)];
+    }));
     const traditions = new Set(ways.map(way => way.spellAccess?.tradition));
     const own = new Set([...c.abilities, ...c.features?.flatMap(f => f.abilities ?? []) ?? []]);
     const slots = c.spellcasting?.slots ?? [];

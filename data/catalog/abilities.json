@@ -2915,7 +2915,7 @@
       "description": "Confuse a living foe for one round unless they make a Will save.",
       "effects": [{"kind": "apply", "status": "confused", "duration": 1, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "targetTrait": "living"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "chaos", "school": "enchantment"},
+      "spell": {"tradition": "divine", "level": 1, "domainOnly": true, "domain": "chaos", "school": "enchantment"},
       "source": {"orsino": "divineSpell:confuse", "fidelity": "adapted", "srd35": "spell:confusion-lesser", "conversion": "srd35-westernesse-v1", "notes": "Uses Brd 1 as a local divine adaptation. See the concordance for differences in resolution."}
     },
     "curse": {
@@ -2935,7 +2935,7 @@
       "description": "Kill a living foe with 100 hit points or fewer. Spell resistance applies. There is no save.",
       "effects": [{"kind": "kill", "target": "enemy", "targetHp": {"max": 100}, "targetTrait": "living"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 9, "domain": "death", "school": "enchantment", "resistance": true},
+      "spell": {"tradition": "divine", "level": 9, "domainOnly": true, "domain": "death", "school": "enchantment", "resistance": true},
       "source": {"orsino": "divineSpell:death", "fidelity": "adapted", "srd35": "spell:power-word-kill", "conversion": "srd35-westernesse-v1", "notes": "Use the War domain limit on current hit points, with spell resistance and no save."}
     },
     "goodberry": {
@@ -2944,7 +2944,7 @@
       "description": "Conjure a healing berry the company can carry and eat later.",
       "effects": [],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "nature", "school": "transmutation"},
+      "spell": {"tradition": "divine", "level": 1, "domainOnly": true, "domain": "nature", "school": "transmutation"},
       "source": {"orsino": "divineSpell:goodberry", "fidelity": "adapted", "srd35": "spell:goodberry", "conversion": "srd35-westernesse-v1", "notes": "One portion of Orsino berries heals 1d4+1 when used. A portion is an ordinary consumable and keeps indefinitely."},
       "world": true
     },
@@ -3177,7 +3177,7 @@
         {"kind": "apply", "status": "paralyzed", "target": "enemy", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "again": true}}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 6, "school": "enchantment", "domain": "law", "resistance": true},
+      "spell": {"tradition": "divine", "level": 6, "school": "enchantment", "domainOnly": true, "domain": "law", "resistance": true},
       "source": {"kyr": true, "srd35": "spell:hold-monster", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Law 6 as a local divine adaptation."}
     },
     "resistance_divine": {
@@ -4785,7 +4785,7 @@
       "description": "Toughen the skin of a living ally for ten minutes per level. Armour improves by two, plus one every three levels past third, up to five.",
       "effects": [{"kind": "apply", "status": "barkskin", "amount": {"kind": "deem", "expression": "min(3, floor(max(0, #castingLevel - 3) / 3))"}, "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally", "targetTrait": "living"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 2, "domain": "nature", "school": "transmutation"},
+      "spell": {"tradition": "divine", "level": 2, "domainOnly": true, "domain": "nature", "school": "transmutation"},
       "source": {"orsino": "divineSpell:barkskin", "srd35": "spell:barkskin", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Barkskin (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 50): second level (the SRD's druid's; Orsino's first), its school transmutation beside Nature, on the caster or one ally (the creature touched), Orsino's barkskin (two harder to hit, added to worn armour: the SRD's natural armour +2) for ten minutes a casting level, a hundred rounds (Lasting). And a point more each three casting levels past the third, to +5 at the twelfth (exact since case 59: an amount its caster throws, ConditionAmount); it lasts the fight. Before, Orsino's first level, on the caster alone, three rounds."}
     },
     "invisibility_greater": {
@@ -4907,7 +4907,7 @@
       "description": "Roots snare friend and foe alike for one minute per level. A quick leap clears the tangle.",
       "effects": [{"kind": "apply", "status": "entangled", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "nature", "school": "transmutation"},
+      "spell": {"tradition": "divine", "level": 1, "domainOnly": true, "domain": "nature", "school": "transmutation"},
       "source": {"orsino": "divineSpell:entangle", "srd35": "spell:entangle", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Entangle (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 31): first level, its school transmutation beside Nature, a burst on friend and foe (the rules' areas made Orsino's one), each a Reflex save against the SRD's difficulty for a first-level spell or entangled (two worse to hit, Dexterity four less, Concentration required to cast). A minute, ten rounds, a casting level (exact since case 46: Lasting). Omitted: the plants it needs (Kyr's field does not say what grows there), the vines trying again each round at whoever slipped them (a persistent area: proof-slices.md, do not cross yet), the half speed of whoever saved and the Strength or Escape Artist check to tear free (Kyr's fight has no movement). Before, Orsino's three rounds against 15 and the caster's whole level."}
     },
     "mirror_image": {
@@ -5105,7 +5105,7 @@
         }
       ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 2, "domain": "law", "school": "enchantment", "resistance": true },
+      "spell": { "tradition": "divine", "level": 2, "domainOnly": true, "domain": "law", "school": "enchantment", "resistance": true },
       "source": {
         "orsino": "divineSpell:hold_animal",
         "srd35": "spell:hold-animal",
@@ -5354,7 +5354,7 @@
       "description": "Touch a living foe and heal the damage you deal, 1d6 per two caster levels up to 10d6.",
       "effects": [{"kind": "drain", "amount": {"kind": "deem", "expression": "roll(min(floor(#castingLevel / 2), 10), 6)"}, "damageType": "necrotic", "target": "enemy", "touch": "melee", "triggers": false, "targetTrait": "living"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 3, "domain": "death", "school": "necromancy", "resistance": true},
+      "spell": {"tradition": "divine", "level": 3, "domainOnly": true, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {"orsino": "divineSpell:life_drain", "srd35": "spell:vampiric-touch", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Vampiric Touch (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 52), Orsino's Life Drain: third level (the SRD's wizard's; Orsino's second), necromancy beside Death (Kyr's casts it as a cleric of Death, and the dead as their own), one foe a melee touch lands on (Touch), 1d6 negative energy (Kyr's necrotic) every two casting levels to 10d6, no save, spell resistance answering it; its harm sets off none of Orsino's necrotic disease (triggers: false). Converted: what it draws mends its caster (Kyr's drain), where the SRD's gives as many temporary hit points for an hour. Before, Orsino's 1d6 necrotic at every level, no touch, negated by a magic save against 15."}
     },
     "shocking_grasp": {
@@ -6407,7 +6407,7 @@
         {"kind": "apply", "status": "poison", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "enemies", "onResist": "negate", "targetTrait": "living"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 5, "school": "conjuration", "domain": "poison"},
+      "spell": {"tradition": "divine", "level": 5, "school": "conjuration", "domainOnly": true, "domain": "poison"},
       "resist": {"kind": "fortitude", "difficulty": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "source": {"orsino": "divineSpell:cloudkill", "fidelity": "adapted", "srd35": "spell:cloudkill", "conversion": "srd35-westernesse-v1", "notes": "One Fortitude save against a single exposure. Orsino poison stands in for Constitution damage. No moving cloud or instant death by Hit Dice."}
     },
@@ -6448,7 +6448,7 @@
         {"kind": "apply", "status": "dominated", "duration": {"kind": "deem", "expression": "14400 * #castingLevel"}, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 9, "school": "enchantment", "domain": "love", "resistance": true},
+      "spell": {"tradition": "divine", "level": 9, "school": "enchantment", "domainOnly": true, "domain": "love", "resistance": true},
       "source": {"orsino": "divineSpell:domination", "srd35": "spell:dominate-monster", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Sor/Wiz 9 as a local divine adaptation. See the concordance for differences in resolution."}
     },
     "harm": {
@@ -6472,7 +6472,7 @@
         {"kind": "apply", "status": "blinded", "target": "enemies", "duration": 1, "targetTrait": "evil", "onResist": "negate"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 4, "school": "evocation", "domain": "war", "resistance": true},
+      "spell": {"tradition": "divine", "level": 4, "school": "evocation", "domainOnly": true, "domain": "war", "resistance": true},
       "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "source": {"orsino": "divineSpell:holy_wrath", "fidelity": "adapted", "srd35": "spell:holy-smite", "conversion": "srd35-westernesse-v1", "notes": "Holy Smite at Good 4. Evil outsiders take ordinary evil damage. Unaligned targets count as neutral."}
     },
@@ -6506,7 +6506,7 @@
         {"kind": "apply", "status": "fatigue", "target": "enemy", "duration": 14400, "targetTrait": "living", "targetWithoutRace": "elf", "onResist": "negate"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 5, "school": "illusion", "domain": "darkness", "resistance": true},
+      "spell": {"tradition": "divine", "level": 5, "school": "illusion", "domainOnly": true, "domain": "darkness", "resistance": true},
       "source": {"orsino": "divineSpell:nightmare", "fidelity": "adapted", "srd35": "spell:nightmare", "conversion": "srd35-westernesse-v1", "notes": "A waking combat adaptation. Fatigue ends with the encounter. Sleep, lost rest and spell recovery are omitted."},
       "resist": {"kind": "will", "difficulty": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}
     },
@@ -6542,7 +6542,7 @@
         {"kind": "apply", "status": "slow", "target": "enemies", "duration": 600, "targetWithoutStatus": "flight", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 3, "school": "transmutation", "domain": "nature", "resistance": true},
+      "spell": {"tradition": "divine", "level": 3, "school": "transmutation", "domainOnly": true, "domain": "nature", "resistance": true},
       "source": {"orsino": "divineSpell:spike_growth", "fidelity": "adapted", "srd35": "spell:spike-growth", "conversion": "srd35-westernesse-v1", "notes": "One five-foot crossing at cast time. Slow marks an injured foot for the encounter. Persistent terrain and movement through it are omitted."}
     },
     "stoneskin": {
@@ -6554,7 +6554,7 @@
       ],
       "cost": 1,
       "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
-      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "abjuration", "domain": "nature"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "abjuration", "domainOnly": true, "domain": "nature"},
       "source": {"orsino": "divineSpell:stoneskin", "srd35": "spell:stoneskin", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Sor/Wiz 4 as a local divine adaptation. See the concordance for differences in resolution."}
     },
     "sunburst": {
@@ -6566,7 +6566,7 @@
         {"kind": "apply", "status": "blinded", "target": "enemies", "duration": 1, "clock": "until-removed", "dispellable": false, "onResist": "negate"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 8, "school": "evocation", "domain": "light", "resistance": true},
+      "spell": {"tradition": "divine", "level": 8, "school": "evocation", "domainOnly": true, "domain": "light", "resistance": true},
       "resist": {"kind": "reflex", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "source": {"orsino": "divineSpell:sunburst", "fidelity": "adapted", "srd35": "spell:sunburst", "conversion": "srd35-westernesse-v1", "notes": "The flash leaves blindness until cured. Light sensitivity, destruction by sunlight and darkness dispelling are omitted."}
     },

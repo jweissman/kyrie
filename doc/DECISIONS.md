@@ -4324,6 +4324,11 @@ Source: asks/2026-12-29-wizard-closeout.md.
 Check the wizard and cleric books at class level and the corresponding domains at their own levels.
 Source: asks/2026-12-29-spellbooks.md.
 
+### DR-592 · Check the spellbooks through play · 2026-12-29 · active
+
+Check spell availability through creation and advancement, and compare spell previews to the rules in battle.
+Source: asks/2026-12-29-srd-review.md. Adds to DR-570.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

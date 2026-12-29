@@ -156,7 +156,7 @@ export interface Ability {
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
     concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
-    school?: string; domain?: string; subschool?: string;
+    school?: string; domain?: string; domainOnly?: true; subschool?: string;
     willingAllies?: true; resistance?: boolean;
     sustain?: number | Amount; ignition?: Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };

@@ -26,9 +26,11 @@ export class SpellVersions {
         throw new Error(`Invalid spell list entry: ${id}`);
       }
       const { domain: prior, ...spell } = base.spell;
+      delete spell.domainOnly;
       const area = base.area ?? (['burst', 'cone', 'line'] as const).find(s => rules.combat.areas[s].includes(v.from));
       const version: Ability = { ...base, ...area ? { area } : {},
-        spell: { ...spell, level: v.level, tradition: v.domain ? 'divine' : 'arcane', ...v.domain ? { domain: v.domain } : {} },
+        spell: { ...spell, level: v.level, tradition: v.domain ? 'divine' : 'arcane',
+          ...v.domain ? { domain: v.domain } : {}, ...v.domain && v.list !== 'Clr' ? { domainOnly: true } : {} },
         source: { kyr: true, srd35: base.source.srd35, conversion: base.source.conversion, fidelity: 'adapted',
           notes: `Uses ${v.list} ${v.level}. Shares the effects of ${base.name} (${prior ?? spell.school}).` } };
       if (spell.level !== v.level) { this.adjust(version, spell.level, v.level); }

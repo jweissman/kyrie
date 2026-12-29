@@ -94,7 +94,7 @@ export class SpellLines {
     const first = harms[0]!, to = this.who(first), plain = harms.filter(e => !e.targetTrait || e === first);
     named.add(first.target);
     if (first.kind === 'drain') { return `drains ${this.amount(first)} life from ${to}`; }
-    const amounts = plain.map(e => this.amount(e)), types = plain.map(e => (e as { damageType?: string }).damageType);
+    const amounts = plain.map(e => this.amount(e)), types = plain.map(e => EffectSummary.damageType(e));
     const same = amounts.every(a => a === amounts[0]);
     const what = same ? `${amounts[0]} ${this.list(types.filter(Boolean) as string[])}`
       : this.list(plain.map((_, i) => `${amounts[i]} ${types[i]}`));
