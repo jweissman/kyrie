@@ -259,7 +259,7 @@
       "shut": "A gate of bronze, green with age, stands down across the stair in its slots.",
       "climb": "the gap over the bronze gate",
       "lift": "Heave the bronze gate up from below, a hand at a time",
-      "lifted": "At each hand's breadth you wedge a stone under it. In the third hour something gives overhead, and the gate-wheel turns." },
+      "lifted": "At each hand's breadth you wedge a stone under it. In the third hour the rust gives overhead, and the gate-wheel turns." },
     "seal": { "kind": "door", "thing": "the seal across the gate of the deep cistern", "noun": "the sealed gate of the deep cistern", "opened": "the gate of the deep cistern",
       "standing": "Across the gate of the deep cistern a bronze plate is set in the stone and sealed with lead all round, the lead stamped with the Wardens' mark over and over.",
       "broken": "The bronze plate lies torn from the gate of the deep cistern, its lead seals scattered on the step, and the way down is open.",
