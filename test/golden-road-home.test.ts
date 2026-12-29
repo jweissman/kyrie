@@ -104,7 +104,11 @@ describe('the road home, on the warrior\'s route', () => {
     // walk over the town's ground they have been goes since OR-11102 (AimStride): to Gatesend's green. (While the
     // road's favour was a man with an adze to beat, what he was worth made the gate wound shut the warrior's second
     // level, and the brothers' guest-hall was led to first, OR-11141. The country draws the white horse now, no fight.)
-    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_green']]);
+    // Since 28 December (DR-510) the gold is first to the guest-hall, twelve minutes off, for a bed: Carlin is at
+    // five of eight, and nobody sets out half mended from a town with a bed (OR-13283). Led as it is gold, and why.
+    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_taproom']]);
+    expect(at[47]!.going).toMatchObject({ kind: 'gilded', act: 'travel:region__s4_taproom' });
+    expect(at[47]!.need?.join(' ')).toContain('Carlin is hurt');
     // Step 52, come to the landing (one later for the stop at Gatesend): the claim itself, said to the reeve.
     expect([at[52]!.at, at[52]!.led]).toEqual(['region__s1_green', ['gate__claim_whole']]);
     // And says no need of another aim's there: the corn-store's padlock is nothing to the claim (GR-11).
