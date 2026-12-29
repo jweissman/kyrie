@@ -9,6 +9,12 @@ Feature: Belongings with a history
     Spec: test/met-night.test.ts
     In: what led lives meet, read every night
     Test: fails a night on which lives meet fewer kinds or walk more, by more than a tenth, and names which
+    Status: closed (29 Dec, turned-back-1): the night of 29 December was red for its sites alone, 2 where 4.5 was kept,
+      and said so on its error stream only. A reading short is said under the table now, in the log and on the summary
+      (Shortfall). Its sites were counted by the first word of a place's id: a town was one with the crypt and the deep
+      under it, and each room of a story's own a site. By the map the middle life stood in 4 towns and sites on 25, 26
+      and 27 December, where the old count said 14.5, 16 and 17, and in 3 on 28 and 29, where it said 7.5 and 2: the
+      wood lay on the way down of twelve lives, and of six since the way is by the village's own church (DR-510)
 
   Scenario: Oil prepared in daylight lasts until the company needs its lantern
     Spec: test/small/given-named.test.ts

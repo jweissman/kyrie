@@ -1,4 +1,4 @@
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { Canon } from '../../src/canon/canon';
 import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
@@ -6,6 +6,7 @@ import type { Crossed } from '../../test/support/crossings';
 import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
 import type { Lack } from './page-lacks';
+import { Shortfall } from './shortfall';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
 // four callings), a country to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
@@ -15,7 +16,7 @@ import type { Lack } from './page-lacks';
 export class MetNight {
   static readonly seeds = ['s0', 's4', 'talirawe', 'kite'];
   static readonly slack = 0.1;
-  static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
+  static readonly rising = ['foes', 'foes all', 'things', 'things all', 'towns and sites', 'spells known', 'spells cast',
     'spells cast all'];
   static readonly falling = ['walked', 'ground lost', 'unled', 'aimless', 'ran out', 'fell'];
   // How the company came back to a place, in words.
@@ -39,10 +40,15 @@ export class MetNight {
   // the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107);
   // and of all their pages, those that lack a way never taken, or work for a company whose aim is beyond it
   // (PageLacks), said and holding nothing.
+  // towns and sites: by the map (Met.site), of the middle life, its floor 3 from the first night it was read so. The
+  // lives of 25 to 29 December had 4, 4, 4, 3 and 3 of them. The fall is the country's: the wood lay on the way down of
+  // twelve lives, and of six since the way is by the village's own church; and the owner asked for a first country
+  // with "the First Town and the Big Dungeon and not much else around at all" (DR-037, DR-510). The count it replaces
+  // said 14.5, 16, 17, 7.5 and 2 of the same lives, each room of a story's own a site, and was kept at 4.5.
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
       things: this.middling(lives, l => l.things.length), 'things all': this.all(lives, l => l.things).length,
-      sites: this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
+      'towns and sites': this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
       'spells cast': this.middling(lives, l => this.casts(l).length),
       'spells cast all': this.all(lives, l => this.casts(l)).length,
       walked: this.middling(lives, l => this.share(l.walked ?? 0, l)),
@@ -126,11 +132,8 @@ export class MetNight {
     if (!from) { writeFileSync('met.jsonl', text); }
     const lives = this.lives(text), now = this.read(lives), kept = Ratchets.group('met'), short = this.short(now, kept);
     const said = this.table(lives, now, kept);
-    console.log(said);
-    if (process.env.GITHUB_STEP_SUMMARY) { appendFileSync(process.env.GITHUB_STEP_SUMMARY, said); }
-    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return 0; }
-    if (short.length) { console.error(`Led lives meet less than they did:\n  ${short.join('\n  ')}`); }
-    return short.length ? 1 : 0;
+    if (args.includes('--update')) { Ratchets.update(this.ledger(now)); return Shortfall.told(said, '', []); }
+    return Shortfall.told(said, 'Led lives meet less than they did', short);
   }
 }
 if (import.meta.main) { process.exit(await MetNight.main(process.argv.slice(2))); }
