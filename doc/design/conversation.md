@@ -3,8 +3,8 @@
 The owner, 28 December 2026, in four asks of one day (doc/architecture/mission-22/beta/asks/2026-12-28-*.md): talk
 "as a query-mechanism for the world"; "some basic psychological models"; "questions to the player, skill checks
 posable 'live' in conversation (but also able to gate possible questions/interactions entirely)"; and "zoom out a bit
-and try to deepen our approach to conversation overall". This page is the zoomed-out answer. Its rulings are DR-528
-to DR-524; the review it grew from is doc/reviews/2026-12-28-narratology.md.
+and try to deepen our approach to conversation overall". This page is the zoomed-out answer. Its rulings are DR-522
+to DR-524 and DR-528; the review it grew from is doc/reviews/2026-12-28-narratology.md.
 
 The doctrine's question decides each point: does this help the player forget the interface and become interested in
 the next thing that happens?
