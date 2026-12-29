@@ -3,6 +3,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
 import { Twins } from '../support/twins';
 import { Runner } from '../../src/cli/runner';
+import { CommandCoordinator } from '../../src/session/command-coordinator';
 import { Supposed } from '../../src/campaign/supposed';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { FightBudget } from '../../src/presentation/fight-budget';
@@ -40,6 +41,8 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
   it('is, when the company comes, the page it would be with nothing read ahead', async () => {
     const kept = (await begun()).session, fresh = (await begun()).session;
     const k = new Runner(kept), f = await Twins.afresh(() => new Runner(fresh));
+    // Nor by the first step tried, and taken back (CommandCoordinator.tried).
+    CommandCoordinator.tried(kept.campaign, 'go(party,t__door,t__yard,t__barn)');
     for (const to of ['barn', 'yard', 'barn', 'den']) {
       const before = Twins.seen(kept);
       EngineTakeUp.read(kept);

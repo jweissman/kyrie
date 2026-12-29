@@ -84,6 +84,16 @@ export class CommandCoordinator {
     return { result, delta: campaign.changed(result), receipt, ...step ? { step } : {}, projection: once.of.bind(once),
       telling: once.told.bind(once), seal: once.seal.bind(once) };
   }
+  // An act carried out between commands and taken back whole, for nothing but that its code has then been run: the
+  // first step of a browser's first life took some 40 ms longer than the same step of its next, on what the browser
+  // had never run (OR-13486). It is as a command that fails (Campaign.undo): nothing of it is kept or told, and a
+  // fight that falls in it is not fought. No player's command: one of those is transacted (transact).
+  static tried(campaign: Campaign, act: string): void {
+    const mark = campaign.mark();
+    try { campaign.execute(act, CommandCoordinator.unfought); } catch { /* the act's own to say, when it is done */ }
+    finally { campaign.undo(mark); }
+  }
+  private static unfought(this: void): never { throw new Error('An act tried fights nobody'); }
   // Open from resolved to committed: no save, no frame meanwhile. The caller holds the command open (OpenCommand), for
   // whoever asks how far it went, and closes the campaign's command after.
   static async transact(campaign: Campaign, open: OpenCommand, resolved: Resolved, hands: Hands): Promise<Commanded> {

@@ -1,6 +1,7 @@
 import type { Module } from 'kyr-lang';
 import type { Expander, PlaySession } from '../../src/session/play-session';
 import { CommandCarrier } from '../../src/session/command-carrier';
+import { CommandCoordinator } from '../../src/session/command-coordinator';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import { OwedChecks } from '../../src/campaign/owed-checks';
@@ -161,10 +162,22 @@ export class EngineTakeUp {
   // made meanwhile had waited behind the whole of it (OR-7614: taproom returns 650 ms queued).
   private async readAhead(session: PlaySession): Promise<void> {
     if (this.yielding) { return; }
-    const c = session.campaign, steps = EngineTakeUp.reading(session, this.stoodAt(session));
+    const c = session.campaign, steps = this.led(session);
     try {
       while (!this.yielding && session.campaign === c && !steps.next().done) { await this.heard(); }
     } catch { /* the next frame says it */ }
+  }
+  // And last, the step that the page leads with, tried (CommandCoordinator.tried) once in the worker's life: in one
+  // piece, and so after all that a press need not wait behind.
+  private tried = false;
+  private *led(session: PlaySession): Generator<void> {
+    yield* EngineTakeUp.reading(session, this.stoodAt(session));
+    if (this.tried) { return; }
+    this.tried = true;
+    yield;
+    const row = session.told?.question.place?.rows.find(r => r.id.startsWith('exit:'));
+    const act = row?.command && CommandCoordinator.given(session.campaign, row.command)?.act;
+    if (act) { CommandCoordinator.tried(session.campaign, act); }
   }
   static *reading(session: PlaySession, stood = new Set<string>()): Generator<void> {
     const c = session.campaign;
