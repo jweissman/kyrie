@@ -519,6 +519,17 @@ Feature: Companions and hirelings
       the badger is and that it is no match for you
     When: M22-beta, Game
 
+  @OR-12473 @P3 @defect
+  Scenario: A hat is whole on whoever stands in the company's line
+    Wanted: In a fight and by the fire the tallest hats are cut by the head of the company's ground (the sentry's, the
+      gentleman's, the earl's, the swordswoman's, the homilist's): each figure is drawn with the first 42 of its 520
+      lines over the ground's edge, which is where a hat stands. The title's company, drawn from the ground's head, has
+      them whole | the company photographed at 1280 and 390, 28 December
+    How: web/reader/together.css (.together .fighter .face img); a figure whose hat is over that line lowered by as
+      much, by scripts/sitters-figures.py or its own top, looked at at both sizes in both places
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits
