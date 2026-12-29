@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { EngineHost } from '../../../web/engine/engine-host';
-import { MenuModel } from '../../../src/frame/menu-model';
 import type { Frame } from '../../../src/creation/protocol';
 import { GoldFollower } from '../../support/gold-follower';
 import { GoldBreach } from '../../support/gold-breach';
@@ -78,10 +77,9 @@ describe('World › Gold past the errand', () => {
     expect(f.screen.place.id).toMatch(/_crypt_vault$/);
     expect(followed(f)).toBe('origin__after_her');
     expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met: now ');
-    // Her torch burnt out over the search: another is the first step on, and by it one row is gold, the way on.
-    const light = GoldFollower.pick(f);
-    expect(light?.command).toMatch(/^light_item\(/);
-    f = await host.handle(MenuModel.request(light!.command!)) as Frame;
+    // Her next torch was lit before the prize was taken up (OR-12255), so that nothing but the way on is asked for: one
+    // row is gold. The search had ended in the dark, a light its first step, until 29 December.
+    expect(f.screen.light?.out ?? false).toBe(false);
     expect(GoldFollower.rows(f).filter(r => r.tone === 'gold')).toHaveLength(1);
   }, 60000);
 });

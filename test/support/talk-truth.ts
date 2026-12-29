@@ -52,8 +52,7 @@ export class TalkTruth {
       trade: () => undefined }) as never;
     const html = (at: number) => renderToStaticMarkup(createElement(TalkStage.View,
       { app: app(at), talk: menu.talk!, at }));
-    const first = html(0), of = Number(/more-talk[\s\S]*?\d+ of (\d+)/.exec(first)?.[1] ?? 1);
-    return Array.from({ length: of }, (_, at) => at ? html(at) : first)
+    return Array.from({ length: asked(0).talk?.page.of ?? 1 }, (_, at) => html(at))
       .map(h => [...h.matchAll(/data-act="([^"]*)"|data-control="page-away"[^>]*data-action="([^"]*)"/g)]
         .map(m => this.text(m[1] ?? m[2]!)));
   }

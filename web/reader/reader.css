@@ -84,7 +84,7 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .book-page { max-width: 42rem; margin: 0 auto; padding: 32px 24px 96px; }
 .book-page:has(.character) { max-width: 80rem; padding: 26px clamp(20px, 3.4vw, 48px) 72px; }
 .sheet h2 { font: 400 36px/1.1 var(--told); margin: 0 0 22px; }
-.sheet h3 { font: 500 11.5px/1.2 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin: 30px 0 10px; }
+.sheet h3 { font: var(--type-kicker); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin: 30px 0 10px; }
 .sheet ul { padding-left: 1.1em; margin: 0 0 1em; }
 .sheet li { margin: 0 0 .45em; }
 .sheet .how { color: var(--grey); font: 400 14px/1.45 var(--do); }

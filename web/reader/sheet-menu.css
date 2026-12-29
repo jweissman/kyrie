@@ -18,7 +18,7 @@
 .sheet-asked:has(p) { min-height: 3.2em; }
 .sheet-asked::after { content: ''; display: block; clear: both; }
 .sheet-asked .asked { margin: 0 0 4px; font: 400 var(--fs-subtitle)/1.2 var(--told); color: var(--ink); }
-.sheet-asked h3 { margin: 12px 0 4px; font: 500 var(--fs-caption)/1.2 var(--do); letter-spacing: .16em;
+.sheet-asked h3 { margin: 12px 0 4px; font: var(--type-kicker); letter-spacing: .16em;
   text-transform: uppercase; color: var(--dim); }
 .sheet-asked p { margin: 0 0 4px; max-width: 62ch; font: 400 var(--fs-body)/1.45 var(--told); color: var(--ink); }
 :root [data-sheet][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: var(--read-r, var(--safe-r)); }
