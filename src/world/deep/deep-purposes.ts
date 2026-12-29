@@ -76,7 +76,8 @@ export interface Valuable { id: string; name: string; worth: number; weight: num
 // The words a purpose gives its working parts (DeepMechanisms): a way between levels that its gear must be freed to
 // work, a seal with the makers' warning cut in it, a drowned level and the wheel that drains it, a hidden way out.
 export interface MechanismWords {
-  winch?: { kind: string; thing: string; seized: string; turning: string; free: string; shut: string; climb: string };
+  winch?: { kind: string; thing: string; seized: string; turning: string; free: string; shut: string; climb: string;
+    lift?: string; lifted?: string };
   // What opening and shutting it needs, if not main force (brawn or a crowbar): a door that opens to a note, lore.
   seal?: { kind: string; thing: string; noun: string; opened: string; standing: string; broken: string; break: string;
     rebuild: string; words: string; unread: string; read: string; readLabel: string; told: string; needs?: string;

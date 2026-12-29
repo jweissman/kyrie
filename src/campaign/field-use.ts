@@ -212,7 +212,7 @@ export class FieldUse {
   // (StandingAhead). burning: whether a flame of the company's is wanted meanwhile (held).
   static spent(s: Creature['state']['conditions'][number], watches: number, burning: boolean): boolean {
     return this.ticks(s) && (burning || !this.burns(s.id))
-      && (s.clock ? s.remaining : Math.ceil(s.remaining / 100)) <= watches;
+      && (s.clock ? s.remaining + Number(!!s.waits) : Math.ceil(s.remaining / 100)) <= watches;
   }
   // Those under a condition on the world's clock, each asked again only once it has been written (OR-12938: whose
   // condition runs on had been asked of everyone after any change to anyone).

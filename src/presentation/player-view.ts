@@ -258,10 +258,10 @@ export class PlayerView {
     if (PlayerRevision.of(campaign).offered.some(a => a.id === command)) { return command; }
     throw Crossing.withheld(campaign, command) ?? CommandRefused.of(campaign, command, 'command');
   }
-  private static lasting(statuses: { id: string; remaining: number; clock?: string }[]):
+  private static lasting(statuses: { id: string; remaining: number; waits?: boolean; clock?: string }[]):
     { lasting?: Record<string, number> } {
     const timed = statuses.filter(s => s.clock === 'world-time' && s.remaining > 0);
-    return timed.length ? { lasting: Object.fromEntries(timed.map(s => [s.id, s.remaining])) } : {};
+    return timed.length ? { lasting: Object.fromEntries(timed.map(s => [s.id, s.remaining + Number(!!s.waits)])) } : {};
   }
   // What the company perceives turns on the player's revision (PlayerRevision: the world and, beside it, the
   // campaign's clock, creatures, log and the aim followed). A page asks it of one revision several times (before a

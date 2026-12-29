@@ -998,7 +998,9 @@
       "turning": "The winding wheel turns, stiffly, and the chain runs over it; the cage can be wound up and let down.",
       "free": "Work the seized wheel free",
       "shut": "The cage is at the bottom of the shaft, and the wheel that would bring it up will not turn.",
-      "climb": "the chain, hand over hand"
+      "climb": "the chain, hand over hand",
+      "lift": "Haul on the slack chain until the wheel gives",
+      "lifted": "Rust comes down the shaft like rain. In the third hour the wheel turns overhead, and the cage stirs."
     },
     "seal": {
       "kind": "stair",
