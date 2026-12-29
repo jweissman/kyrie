@@ -72,9 +72,9 @@ describe('the map\'s chart, sent apart from its frame', () => {
     const { of: frame, planned } = await plans(() => go(out));
     expect(ChartLaid.wanted(frame)).toBe(true);
     expect(frame.screen.mapped).toBeUndefined();
-    // The gold's own (AimActing), and the lead its menu may offer to set out for: neither Hythe, which the road goes
-    // to, nor the fen about, nor the town's places, which are the map's.
-    expect([...new Set(planned)].sort()).toEqual(['t__barrow', 't__yard']);
+    // The gold's own (AimActing), the lead its menu may offer to set out for, and the way home (OR-12251): neither
+    // Hythe, which the road goes to, nor the fen about, nor the rest of the town's places, which are the map's.
+    expect([...new Set(planned)].sort()).toEqual(['t__barrow', 't__green', 't__yard']);
     // The mound, in the next hex, is known to be had, and its row opens the map before the chart has come.
     expect(frame.screen.destinations!.find(d => d.id === 't__barrow')).toMatchObject({ crosses: true, legs: [] });
     expect(Doable.flat(Doable.of(frame.leaf.glance!, frame.screen)).find(r => r.led)?.does).toBe('view:map:t__barrow');

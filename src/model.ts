@@ -89,6 +89,8 @@ export interface Scenario {
   muster?: { readonly abilities: ArenaAbility[]; readonly quiet: boolean; meant?: ReadonlyMap<string, Command> };
   // Played out only to be reckoned, never kept step by step (see Battle's rehearsed).
   rehearsed?: boolean;
+  // Its foes were made for it alone (a standing glass's, a dream's: CompanyMirror), and the world keeps none of them.
+  made?: boolean;
   // A rehearsal can test company orders on a readiness clock. Other encounters retain round initiative.
   activeTime?: boolean;
 }

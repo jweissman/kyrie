@@ -40,7 +40,7 @@ export class Battle {
   // A fight played out only to be reckoned (DangerSense's trials) keeps nothing of itself until it ends: the battle
   // never reads back what it keeps, and keeping every step had been a sixth of a forecast's time (OR-114).
   private readonly moment?: Moment; readonly rehearsed: boolean; private readonly muster?: Scenario['muster'];
-  private rounds = 0; private held = 0;
+  private rounds = 0; private held = 0; private readonly made: boolean;
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
   readonly terms: NonNullable<Scenario['terms']>;
@@ -52,7 +52,7 @@ export class Battle {
   constructor(scenario: Scenario, seed: string, private maxTurns = 500, private lease?: CreatureLease) {
     if (!Number.isSafeInteger(maxTurns) || maxTurns < 1) { throw new Error('Invalid turn limit'); }
     if (scenario.activeTime && !scenario.rehearsed) { throw new Error('Active time requires a rehearsal'); }
-    this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed;
+    this.moment = scenario.moment; this.rehearsed = !!scenario.rehearsed; this.made = !!scenario.made;
     // A rehearsal's are made for it alone (Battle.encounter), and need no copy.
     const own = scenario.rehearsed && (!scenario.activeTime || lease);
     this.fighters = own ? [...scenario.combatants] : structuredClone(scenario.combatants);
@@ -86,14 +86,14 @@ export class Battle {
   // muster: those who fight, made ready already (a reckoning's, for all its fights); made here for one fight.
   static encounter(store: CreatureStore, participants: Pick<EncounterParticipant, 'creatureId' | 'team'>[],
     options: Mustered & { seed: string; abilities?: ArenaAbility[]; maxTurns?: number; moment?: Moment;
-      terms?: Scenario['terms']; rehearsed?: boolean; muster?: Muster; activeTime?: boolean }): Battle {
+      terms?: Scenario['terms']; rehearsed?: boolean; made?: boolean; muster?: Muster; activeTime?: boolean }): Battle {
     const lease = store.acquire(participants.map(p => p.creatureId), !!options.rehearsed);
     try {
       const muster = options.muster ?? new Muster(store.catalog, lease.creatures, participants, options);
       return new Battle({ id: 'encounter', combatants: options.rehearsed ? muster.fresh() : [...muster.fighters],
         abilities: options.abilities ?? Content.abilities, muster,
         ...options.moment ? { moment: options.moment } : {}, ...options.terms ? { terms: options.terms } : {},
-        rehearsed: options.rehearsed, activeTime: options.activeTime },
+        rehearsed: options.rehearsed, made: options.made, activeTime: options.activeTime },
       options.seed, options.maxTurns ?? 500, lease);
     } catch (error) { lease.release(); throw error; }
   }
@@ -363,7 +363,7 @@ export class Battle {
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
     const rolls = BattleRoll.initiative(living, this.expressions, this.draws,
-      { round: this.rounds, opening: this.opening, made: !!this.doubles || !!this.active });
+      { round: this.rounds, opening: this.opening, made: this.made || !!this.active });
     this.order = rolls.map(r => r.id);
     this.cursor = 0;
     this.history.push({ type: 'initiative', turn: this.turn, order: rolls }); this.expressions.keyed(`${this.rounds}:round`);

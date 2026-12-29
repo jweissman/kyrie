@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.26.4: `AimWords` says an aim in its own words, wherever an aim is named: its first clause (`title`), whether a sentence bids something done (`doing`), and what whoever follows it means to do (`meant`).
 - 0.26.3: a host may say which skills a check can ask (`PersonaHost.skills`), and a script whose check names none of them is told which there are; a page that writes some of its choices with `>` and some with `*` is refused, where its `>` lines had been lost.
 - 0.26.2: an aim may say which aim it is the next step of (`Objective child_carry after child_hear when …`; `Objective.after`), and a script's too (`; after <aim>; when …`): one of its own module, never by a circle; and `KyrObjectives.denied` is the one thing an aim's condition denies, its end where its author names none; and an aim a generator wrote may end by an act's receipt (`until done(<act>)`), which had stopped the world at "Unknown predicate done".
 - 0.26.1: a part a script asks to be filled may say what nobody who fills it may be (`Socket.never`: `never literate`, `never vowed`).

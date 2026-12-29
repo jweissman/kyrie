@@ -1,7 +1,8 @@
 {
- "version": "0.26.3",
+ "version": "0.26.4",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
+  "AimWords": "class { static doing, static meant, static title, static verbs }",
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
   "AskedEntities": "class { [Symbol.iterator], asked, clear, delete, entries, forEach, get, has, keys, said, set, size, static byToken, static lending, static of, static same, static suspended, used, values }",

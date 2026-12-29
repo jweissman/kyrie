@@ -18,7 +18,7 @@ export class CompanyMirror {
   // word of the odds (returner-v3-3, P166; OR-12265).
   static rehearsed(campaign: Campaign, foe: DreamOpponent | undefined, seed: string): Battle {
     const { store, sides, doubles } = this.sides(campaign, foe);
-    const battle = Battle.encounter(store, sides, { seed, rehearsed: true });
+    const battle = Battle.encounter(store, sides, { seed, rehearsed: true, made: true });
     battle.you = campaign.partyIds[0]; battle.offerTime = true; battle.rights = CompanyCommand.of(campaign);
     battle.doubles = doubles;
     return battle;
@@ -32,7 +32,7 @@ export class CompanyMirror {
   }
   static watched(campaign: Campaign, foe: DreamOpponent, seed: string): Battle {
     const { store, sides } = this.sides(campaign, foe);
-    return Battle.encounter(store, sides, { seed, rehearsed: true, activeTime: true, maxTurns: 96 });
+    return Battle.encounter(store, sides, { seed, rehearsed: true, made: true, activeTime: true, maxTurns: 96 });
   }
   private static sides(campaign: Campaign, foe?: DreamOpponent) {
     const ours = campaign.partyIds.map(id => campaign.creatureStore.get(id));

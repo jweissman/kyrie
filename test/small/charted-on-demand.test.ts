@@ -87,11 +87,12 @@ describe('the map\'s journeys, planned on demand', () => {
     // The way out of town taken by the session itself, not by the page's harness, which charts its screen as the page's
     // frame is (Tiny): the turn after it is an ordinary one.
     const { c } = await out(fen);
-    // An ordinary turn: the screen and its leaf, the map not asked for. No aim followed, no itinerary is laid.
-    const turn = counted('plan', () => counted('mapped', () => {
+    // An ordinary turn: the screen and its leaf, the map not asked for. No aim followed, no itinerary is laid but the
+    // way home's, a row of its own (OR-12251).
+    const turn = plans(() => counted('mapped', () => {
       const s = ScreenModel.build(c); return { s, leaf: Narrator.leaf(c, s) };
     }));
-    expect(turn.n).toBe(0);
+    expect(turn.planned).toEqual(['t__green']);
     expect(turn.out.n).toBe(0);
     const s = turn.out.out.s;
     expect(s.mapped).toBeUndefined();
@@ -101,8 +102,8 @@ describe('the map\'s journeys, planned on demand', () => {
     const plain = Doable.of(turn.out.out.leaf.glance!, s);
     expect(plain.find(r => r.id === 'view:map')?.label).toBe('Open the world map');
     // The map asked for: its journeys, each by the way a fresh plan lays to it, planned only now.
-    const { out: charted, n: plans } = counted('plan', () => Itineraries.charted(c, s));
-    expect(plans).toBeGreaterThan(0);
+    const { out: charted, n: laid } = counted('plan', () => Itineraries.charted(c, s));
+    expect(laid).toBeGreaterThan(0);
     expect(charted.mapped!.length).toBeGreaterThan(0);
     expect([...charted.destinations!, ...charted.roads!].map(d => ({ id: d.id, minutes: d.minutes, stops: d.stops })))
       .toEqual(leads(c));
