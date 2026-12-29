@@ -60,7 +60,7 @@ export class TalkStage {
     // Asking them to go on, where their turn left more to say (SpeechOwed), is the first row, before any answer.
     const o = q.owed ? 1 : 0, opened = new Set(q.opened), a = o + q.answers.length, trade = row(TalkQuestion.trade);
     const more = row(q.trading ? TradeQuestion.more : TalkQuestion.more);
-    const back = row(TalkQuestion.back);
+    const back = row(TradeQuestion.back.id);
     const backMark = back && Fold.mark(drawn(back), gilded);
     const leave = row(talk.leave.id), leaveMark = Fold.mark(drawn(talk.leave), gilded);
     // The page turned (a talk's Something else…, a trade's other side), marked by the fold of what it turns to.
@@ -100,19 +100,19 @@ export class TalkStage {
               </>}
             </div>
             {/* Always in view at the foot (round 5: under the fade at a long counter, half there): the way on, the page
-                turned, Back from trading, or taking your leave where that is a row. */}
+                turned, and going back from the trade, or taking your leave, where that is a row. */}
             <ol className="leave replies">
               {/* Each marked by the engine's question as the Spectrum's are (TalkQuestion.marks: Back by what is to be said
                   beside the trade, the leave by the aim's step beyond the talk, OR-7363), never neutral by the page. */}
-              {/* While trading, the turn to the trade's other side before Back, which is the last (doc/design/menu-items.md
-                  rule 3: Back is the fourth); in a talk the leave, then the page turned below the acts, which run 1 to 4
+              {/* While trading, the turn to the trade's other side before going back, where that is a row (it is the × in
+                  the corner else: TalkAway, OR-13456); in a talk the leave, then the page turned below the acts, which run 1 to 4
                   without a gap (M22's review: 1, 2, 3, the pager, 4). Each marked by the fold of what it turns to
                   (AT-07 §5 step 3): the other side of the trade, and the topics not in view. */}
               {on && <li className={`way-on${onMark?.tone ? ' marked' : ''}`}><ChoiceRow.Act choice={on} draw={draw}
                 number={before + 1} {...ChoiceRow.mark(onMark)} label={on.label} /></li>}
               {q.trading && turned}
               {q.trading && back ? <li className={backMark?.tone ? 'marked' : undefined}><ChoiceRow.Button
-                data={{ action: 'trade-back' }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label="Back" />
+                data={{ action: back.id }} onClick={() => app.choose(back)} {...ChoiceRow.mark(backMark)} label={back.label} />
               </li>
                 : leave && <li className={leaveMark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={leave} draw={draw}
                   number={before + (on ? 2 : 1)} {...ChoiceRow.mark(leaveMark)} label={leave.label} /></li>}
@@ -270,7 +270,7 @@ export class TalkStage {
   // trader, and to Trade, ended at the thing it was for (the owner, 24 December).
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
     const coin = app.state.frame!.screen.purse.coin, { buys } = q;
-    const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
+    const rows = q.rows.filter(c => c.id !== TradeQuestion.back.id && c.id !== TradeQuestion.more);
     return <section className="trading" aria-label="Trade">
       <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
       {q.refused && <p className="buys">{Typography.curl(q.refused)}</p>}

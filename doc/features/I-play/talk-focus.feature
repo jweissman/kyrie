@@ -297,10 +297,23 @@ Feature: Conversation held to its focus
       four only where there is nothing else to say or do. The pages of play that go back by a row are OR-13423
     When: M22-beta, Game
 
+  @OR-13456 @P2 @requirement
+  Scenario: A trade is gone back from by the same cross as a talk
+    Wanted: Going back from a trade is the talk's dismiss while it is traded in, drawn by each client as leaving a talk
+      is, and Back is no row of the trade, but where the aim's gold is in what is to be said beside it | OR-13423's
+      first part, split from it
+    Spec: test/small/trade-question.test.ts
+    In: trade's question
+    Test: goes back by a row only where the aim's gold is in what is to be said, or nothing is open to trade
+    Status: closed (29 December, back-x-1229): the dismiss of a talk traded in goes back to what can be said in it, and
+      each client draws it as it draws leaving a talk; Back is a row of the trade only where the aim's gold is in what
+      is to be said beside it, or nothing is open to trade
+    When: M22-beta, Game
+
   @OR-13423 @P2 @requirement
   Scenario: A page that is gone back from is left by the same cross as a talk
-    Wanted: Every page of play that is left by dismissing it (a trade, a kind or a focus opened, aiming, the pages turned) is left by the engine's dismiss, drawn by each client as a talk's is, and Back is a row of none of them.
-    How: TalkAsked.dismiss made the question's own, for place, trade, lens and fight; each client draws it as it draws the talk's.
+    Wanted: Every page of play that is left by dismissing it (a kind or a focus opened, aiming, the pages turned; a trade is OR-13456) is left by the engine's dismiss, drawn by each client as a talk's is, and Back is a row of none of them.
+    How: TalkAsked.dismiss made the question's own, for place, lens and fight, as it is a trade's (OR-13456); each client draws it as it draws the talk's.
     Status: open (29 Dec)
     When: M22-beta, Game
 

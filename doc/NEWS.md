@@ -537,6 +537,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
 - **A fight's first page waits for that fight alone.** It had waited, up to four and a half seconds in one life, while the
   game worked out whether the rooms an aim waits in could be won, which that page does not show (OR-13446).
+- **A trade is gone back from by the ×,** as a talk is left; Back is a row only where nothing else can be pressed (OR-13456).
 
 ## Next to land
 

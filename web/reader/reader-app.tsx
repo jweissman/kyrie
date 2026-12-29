@@ -574,7 +574,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       else { SheetRows.turn(app, back); }
     }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
-      app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? TalkQuestion.away);
+      app.choose(s.frame.question.talk?.dismiss ?? TalkQuestion.away);
     }
     else if (s.open.length) { app.setState({ open: s.open.slice(0, -1), cursor: 0 }); }
     // The map raised over a town or a building: a hex chosen on it let go of, then the map put away (a cold player could

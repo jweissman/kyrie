@@ -87,7 +87,7 @@ describe('the one row', () => {
     const pages = await Pages.trade(), rows = pages.flatMap(Pages.chosen);
     expect(pages.flatMap(Pages.apart)).toEqual([]);
     expect(rows.map(r => r.id)).toEqual(['t__levan/0:Buy', '(trade)', 'company/0:Search here',
-      't__levan/0:Sell a torch — 1 coin', 't__levan/0:Sell a ten-foot pole — 1 coin', 't__levan/0:Sell a candle — 1 coin', '(trade-back)']);
+      't__levan/0:Sell a torch — 1 coin', 't__levan/0:Sell a ten-foot pole — 1 coin', 't__levan/0:Sell a candle — 1 coin']);
   }, 20000);
   it('is not a tile in a class of its own, though it carries the act\'s mark', () => {
     const tile = '<div><button type="button" class="fight-tile" data-act="ability:melee">Attack</button></div>';

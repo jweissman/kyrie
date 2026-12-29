@@ -98,7 +98,7 @@ export class SheetHour {
         await cam.step('talk-check', `A check in a conversation: ${asked.label}`, () => d.pick(c => c.id === asked.id, asked.label));
         if (!cam.broken && await page.locator('[data-action="trade"]').count()) {
           await cam.step('store', "A stall's goods", () => d.click('[data-action="trade"]'));
-          if (!cam.broken && await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
+          if (!cam.broken && await page.locator('[data-action="talk:back"]').count()) { await d.click('[data-action="talk:back"]'); }
         }
         if (!cam.broken) { await d.away().catch(SheetHour.none); }
         return true;

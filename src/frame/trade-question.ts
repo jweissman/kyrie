@@ -13,7 +13,11 @@ import type { Ware } from './wares';
 // it is bought for one of them, shut where nothing buys it) and the rest of their services (the one haggle over all
 // their wares among them, OR-1852); selling: what they would buy of the company's, and what they would buy and cannot
 // pay for today, shut. Then the row that turns to the other side, where there is one (Sell… or Buy…, an engine row:
-// focus:page:<n>, the talk's page while trading), and Back from trading last (rule 3: Back is the fourth).
+// focus:page:<n>, the talk's page while trading). Back from trading is the talk's own dismiss while it is traded in
+// (TalkAsked.dismiss: the page's × in the corner, Escape, the terminal's back; the owner, 17 December: "it should
+// always be available … ('back', 'take your leave') without needing a menu item", OR-13456), and a row, the last, only
+// where there is nothing open to trade (no row but a shut one), or the aim's gold is in what is to be said beside the
+// trade (OR-7352).
 // What bears a colour of the Atlas keeps it to the thing itself (the owner, 24 December: "if it's green to talk with
 // a trader because of a deal, it should be green to trade with them, and then you should be brought into trade on the
 // side appropriate to the deal"): Trade opens on the side whose thing bears the first colour (opens), that thing first
@@ -36,31 +40,33 @@ export class TradeQuestion {
   static readonly buy = 'trade:buy';
   static readonly sell = 'trade:sell';
   static readonly more = 'trade:more';
-  static readonly back = 'talk:back';
+  static readonly back: Choice = { id: 'talk:back', label: 'Back to talking', tone: 'person', command: 'focus:trade:off' };
   static readonly buying = 'trade:buying';
   static readonly selling = 'trade:selling';
-  // The side shown (page: buying first, then selling, round), its entries a list, the turn to the other side and
-  // Back; and what is on the other side (what the turning row is marked by).
+  // The side shown (page: buying first, then selling, round), its entries a list, and the turn to the other side; and
+  // what is on the other side (what the turning row is marked by).
   // who: the trader's name, for what they cannot pay for; purse: the company's coin, against which a ware is dear.
-  // drawn: how strongly each thing draws the eye; asks: which side is asked first, a row for each.
-  static rows(q: Trading, at: { page: number; who: string; purse: number; drawn?: Drawn; asks?: boolean }):
+  // drawn: how strongly each thing draws the eye; asks: which side is asked first, a row for each; aimed: the aim's
+  // gold is in what is to be said beside the trade, so that Back is a row.
+  static rows(q: Trading, at: { page: number; who: string; purse: number; drawn?: Drawn; asks?: boolean;
+    aimed?: boolean }):
     { rows: Choice[]; page: { at: number; of: number }; hidden: Choice[]; list?: Listed;
       sides?: Record<string, Choice[]> } {
     const sides = this.sides(q, at).filter(x => x.entries.length);
-    const back: Choice = { id: this.back, label: 'Back', tone: 'person', command: 'focus:trade:off' };
-    if (!sides.length) { return { rows: [back], page: { at: 0, of: 1 }, hidden: [] }; }
+    const open = sides.some(x => x.entries.some(c => !c.disabled)), back = at.aimed || !open ? [this.back] : [];
+    if (!sides.length) { return { rows: back, page: { at: 0, of: 1 }, hidden: [] }; }
     if (at.asks && sides.length > 1) { return { ...this.asked(sides, back), page: { at: 0, of: 1 }, hidden: [] }; }
     const n = ((at.page % sides.length) + sides.length) % sides.length, side = sides[n]!;
     const other = sides.length > 1 ? sides[(n + 1) % sides.length]! : undefined;
     const turn: Choice[] = other ? [{ id: this.more, tone: 'person', command: `focus:page:${(n + 1) % sides.length}`,
       label: other.turn }] : [];
-    return { rows: [...side.entries, ...turn, back], page: { at: n, of: sides.length },
+    return { rows: [...side.entries, ...turn, ...back], page: { at: n, of: sides.length },
       hidden: other?.entries ?? [], list: { id: side.id, label: side.label, rows: side.entries.map(c => c.id) } };
   }
-  // Buying or selling, a row for each, marked by what is on that side (sides), and Back.
-  private static asked(sides: Side[], back: Choice): { rows: Choice[]; sides: Record<string, Choice[]> } {
+  // Buying or selling, a row for each, marked by what is on that side (sides).
+  private static asked(sides: Side[], back: Choice[]): { rows: Choice[]; sides: Record<string, Choice[]> } {
     return { rows: [...sides.map((x, n): Choice => ({ id: x.ask, label: x.turn, tone: 'person',
-      command: `focus:page:${n}` })), back], sides: Object.fromEntries(sides.map(x => [x.ask, x.entries])) };
+      command: `focus:page:${n}` })), ...back], sides: Object.fromEntries(sides.map(x => [x.ask, x.entries])) };
   }
   // The two sides, buying first, each with what draws the eye before what does not, else as the counter has it.
   private static sides(q: Trading, at: { who: string; purse: number; drawn?: Drawn }): Side[] {

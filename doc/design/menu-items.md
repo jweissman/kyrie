@@ -23,10 +23,11 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
    order. A client draws exactly those rows in one menu, and nothing else: no controls beside them, no rows unfolded
    under a row, no row in the told column. Every client the same: the painted page, the Spectrum, the terminal.
 2. **Four.** A page shows at most four menu action items, everything counted: Back, More…, owed speech, Trade. The leave
-   of a talk is no item (DR-332): each client draws it apart, the page an × in the corner and Escape, the Spectrum a
-   cross in its console line, the terminal its back. It is a row only where there is nothing else to say or do.
-3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened, a trade
-   entered, aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
+   of a talk, and going back from its trade, are no items (DR-332): each client draws them apart, the page an × in the
+   corner and Escape, the Spectrum a cross in its console line, the terminal its back. Either is a row only where there
+   is nothing else to say or do, or where the aim's gold is where it goes.
+3. **Back is the fourth.** Where there is somewhere to go back to (a page turned, a focus or a kind opened,
+   aiming, a step of creation, the way into an enclosed site), the rows are at most three acts and Back,
    fourth. Where there is none, there is no Back. Back is never on the rail.
 4. **The four are the top-weighted.** In the default view the rows are the engine's offer: the urgent first, then the
    aim's next step, then the rest by weight. The default view has no More…: everything else is reached through a lens.
@@ -52,7 +53,7 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
    again only if the engine hints it. But shopkeepers are an obvious example"). A page may show a long list only when
    its question says so (a list hint), never by a client's choice. Today two kinds of page earn one: a shopkeeper's
    wares (buying and selling apart, OR-8628) and an instrument before play (the sky's twelve signs, a draw of cards).
-   The list is one item among the page's four, its entries chosen within it, Back beside it. Any new list hint is a
+   The list is one item among the page's four, its entries chosen within it, the turn to the trade's other side beside it. Any new list hint is a
    ruling's, not a builder's, and the census counts the pages that carry one, so that it stays sparing.
 11. **Every item has a label**, nonempty and intelligible; colour only on its indicator.
 
@@ -105,7 +106,7 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 - **What the company has begun here** (28 December; OR-13284) comes first of the rows that may give their places, after
   the aim's gold and what will not wait, until it is done or can be done no more (FourSeats.begun).
 - **A list on the Spectrum** (rule 10; OR-9020): its entries turned within the list four at a time, the rows beside it
-  (the turn to the trade's other side, Back) under every page of it, never paged away among its entries.
+  (the turn to the trade's other side) under every page of it, never paged away among its entries.
 - **What the turn past the four leads to first** (the lead, 27 December; DR-500): on a client that draws no lenses, and
   wherever no lens is out, the rows past the four are turned to by one control, called by the kinds of row behind it
   ("Ways, people, things and time ›"). The page it turns to begins with whom the page has just told of who have no row
@@ -116,7 +117,7 @@ world: a lens mark, the diamond, a likeness, a book, a row's second look, a key.
 | Where | Today | Under this specification |
 |---|---|---|
 | A place's pages (Something else…, Ways ›) | an uncounted control turning the place's pages | gone at rest: the best four, the rest a lens away (rule 4) |
-| A trade | three wares, More…, Back: five | the wares a list, one item (rule 10) |
+| A trade | three wares, More…, Back: five | the wares a list, one item (rule 10); Back the talk's own dismiss (rule 2) |
 | A lens focused | three rows, More…, Leave it for now: five, the page's own | a counted More… as the fourth only where the lens holds more (rule 6) |
 | A fight's kind of move | up to four moves, More…, Back, the page's own | at most four at every level, More… and Back counted, the engine's (rule 9) |
 | Creation's steps | three cards and a counted More… | kept; the sky's signs and a card draw a list (rule 10) |

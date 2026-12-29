@@ -8,8 +8,9 @@ import { Focusing, type Focus } from '../../src/session/focus';
 // (never read again from its words), what cannot be bought or sold today a shut row of it. Buying and selling apart,
 // buying first (OR-8628), each side a list the engine hints, one item among the page's four however long
 // (doc/design/menu-items.md rule 10: Levan's counter had run to thirteen pages of three), the turn to the other side
-// and Back its own rows, Back last (rule 3), so that every client draws the same rows and none pages a store or reads
-// a price for itself. Setting-independent: a counter of its own, no world.
+// its own row, and going back the talk's dismiss, never a row but where the aim's gold is there (OR-13456), so that
+// every client draws the same rows and none pages a store or reads a price for itself. Setting-independent: a counter
+// of its own, no world.
 class Counter {
   static buy(name: string, price: number, extra: Partial<Choice> = {}): Choice {
     return { id: `levan/0:Buy/0:${name} — ${price} coin`, label: name, tone: 'person', command: `buy_item(${name},p1)`,
@@ -40,23 +41,22 @@ class Counter {
 }
 
 describe('trade\'s question', () => {
-  it('lists a long counter as one item, buying first, the turn to selling and Back its own rows, Back last', () => {
+  it('lists a long counter as one item, buying first, the turn to selling its own row, and Back none', () => {
     const first = Counter.page(0), second = Counter.page(1);
-    // Buying: every ware and service at once, one list (rule 10), never three a page; Sell… and Back after it.
+    // Buying: every ware and service at once, one list (rule 10), never three a page; Sell… after it.
     expect(first.page).toEqual({ at: 0, of: 2 });
-    const entries = first.rows.slice(0, -2);
+    const entries = first.rows.slice(0, -1);
     expect(entries.length).toBe(1 + 1 + 2 + 10 + 1 + 1);
     expect(first.list).toEqual({ id: TradeQuestion.buying, label: 'Their wares', rows: entries.map(r => r.id) });
-    expect(first.rows.at(-2)).toMatchObject({ id: TradeQuestion.more, command: 'focus:page:1', label: 'Sell…' });
-    expect(first.rows.at(-1)).toMatchObject({ id: TradeQuestion.back, command: 'focus:trade:off' });
-    // Three items on the page: the list, the turn and Back.
-    expect(1 + first.rows.filter(r => !first.list!.rows.includes(r.id)).length).toBe(3);
+    expect(first.rows.at(-1)).toMatchObject({ id: TradeQuestion.more, command: 'focus:page:1', label: 'Sell…' });
+    // Two items on the page: the list and the turn.
+    expect(1 + first.rows.filter(r => !first.list!.rows.includes(r.id)).length).toBe(2);
     // Selling: what they would buy of the company's, and what they cannot pay for; Buy… back to the first side.
-    expect(second.list).toMatchObject({ id: TradeQuestion.selling, rows: second.rows.slice(0, -2).map(r => r.id) });
-    expect(second.rows.map(r => r.label)).toEqual(['Sell a battleaxe', 'Sell a string of rings', 'Buy…', 'Back']);
-    expect(second.rows.at(-2)).toMatchObject({ command: 'focus:page:0' });
+    expect(second.list).toMatchObject({ id: TradeQuestion.selling, rows: second.rows.slice(0, -1).map(r => r.id) });
+    expect(second.rows.map(r => r.label)).toEqual(['Sell a battleaxe', 'Sell a string of rings', 'Buy…']);
+    expect(second.rows.at(-1)).toMatchObject({ command: 'focus:page:0' });
     const ids = [...first.rows, ...second.rows].map(r => r.id)
-      .filter(id => id !== TradeQuestion.more && id !== TradeQuestion.back);
+      .filter(id => id !== TradeQuestion.more);
     expect(new Set(ids).size).toBe(ids.length);
     // Round to the first: no side is lost by turning past the last.
     expect(Counter.page(2).rows.map(r => r.id)).toEqual(first.rows.map(r => r.id));
@@ -65,9 +65,22 @@ describe('trade\'s question', () => {
     const t = Counter.trading(0);
     const one = TradeQuestion.rows({ ...t, wares: t.wares.slice(0, 1), sales: [], short: [] },
       { page: 0, who: 'Levan', purse: 12 });
-    expect(one.rows.map(r => r.label)).toEqual(['A torch', 'Haggle with Levan', 'Back']);
+    expect(one.rows.map(r => r.label)).toEqual(['A torch', 'Haggle with Levan']);
     expect(one.page).toEqual({ at: 0, of: 1 });
     expect(one.rows.some(r => r.id === TradeQuestion.more)).toBe(false);
+  });
+  // The debt's coin in hand at the creditor's counter, "Pay your debt" gold in the talk behind the trade (OR-7352).
+  it('goes back by a row only where the aim\'s gold is in what is to be said, or nothing is open to trade', () => {
+    const at = { page: 0, who: 'Levan', purse: 12 }, t = Counter.trading();
+    const none = { sales: [], services: [], wares: [], short: [] };
+    const last = (q: Trading, aimed: boolean, asks = false) =>
+      TradeQuestion.rows(q, { ...at, aimed, asks }).rows.at(-1);
+    // The elders of a village who will not serve a stranger: their one bed shut, and no other row to press.
+    const refused = { ...none, services: [{ id: 'bed', label: 'Take a bed', tone: 'person' as const,
+      disabled: 'You are not known here' }] };
+    const back = [last(t, true), last(t, true, true), last(none, false), last(refused, false)];
+    expect(back).toEqual(Array(4).fill(TradeQuestion.back));
+    expect([last(t, false)?.id, last(t, false, true)?.id]).toEqual([TradeQuestion.more, TradeQuestion.sell]);
   });
   it('orders the wares and the services, then the sales and what cannot be paid for, each price its row\'s own', () => {
     const rows = [0, 1].flatMap(n => Counter.page(n).rows);
@@ -87,7 +100,7 @@ describe('trade\'s question', () => {
     // What nothing buys is shut, its price and none left said as fields.
     expect(at('Lamp oil')).toMatchObject({ id: 'trade:ware:oil', disabled: 'Not to be bought today',
       priced: { coin: 1, left: 0 } });
-    expect(Counter.page(0).rows.slice(0, -2).at(-1)!.label).toBe('Haggle with Levan');
+    expect(Counter.page(0).rows.slice(0, -1).at(-1)!.label).toBe('Haggle with Levan');
   });
   it('keeps the trade\'s page through a thing bought, and goes back to the first on Back', () => {
     const focus: Focus = { kind: 'talk', with: 'levan', page: 2, trading: true };

@@ -579,7 +579,7 @@ Source: asks/2026-12-17-design-threads.md. Supersedes: DR-065, DR-042. Capabilit
 ### DR-332 · A talk is left by an engine-offered dismiss, in every client · 2026-12-17 · active
 
 "it makes sense for there to be an 'x' in the upper-right corner during conversation … it should always be available in the play environment ('back', 'take your leave') without needing a menu item", so "remove 'take your leave' from conversation options unless there's literally nothing else", with "analogous affordances for all clients".
-Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744.
+Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows: OR-9744, OR-13456 (a trade gone back from), OR-13423 (the rest of play).
 
 ### DR-526 · A talk is never only its leave · 2026-12-28 · active
 

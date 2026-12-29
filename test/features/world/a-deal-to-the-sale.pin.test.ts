@@ -85,7 +85,7 @@ describe('World › A deal, to the sale', () => {
     expect(trade).toMatchObject({ does: 'focus:trade:ask', mark: undefined });
     expect(row(t, /^Something else/)).toBeUndefined();
     await t.perform(trade.does!);
-    expect(asked(t).map(r => r.label)).toEqual(['Buy…', 'Sell…', 'Back']);
+    expect(asked(t).map(r => r.label)).toEqual(['Buy…', 'Sell…']);
     await t.perform(row(t, /^Sell/)!.does!);
     expect(asked(t)[0]!.label).toMatch(/^Sell /);
     await t.perform('focus:trade:off');

@@ -42,7 +42,7 @@ export class MonoHour {
       const turn = (e: Element) => /^(place:more|focus:page:)/.test(e.getAttribute('data-act') ?? '')
         || /^(more-talk|more-cards)$/.test(e.getAttribute('data-action') ?? '') || e.getAttribute('data-option') === 'more'
         || e.closest('[data-question="more"], .more-talk') !== null;
-      const store = !!document.querySelector('[data-action="trade-back"]');
+      const store = !!document.querySelector('[data-action="talk:back"]');
       const menus = [...document.querySelectorAll('[data-slot="menu"]')];
       const four = store ? [] : menus.flatMap(m => [...m.querySelectorAll('.choice-row')])
         .filter((e, i, all) => visible(e) && !turn(e) && all.indexOf(e) === i)
@@ -169,7 +169,7 @@ export class MonoHour {
       await ask.click(); await this.d.settle(); await this.page.waitForTimeout(600);
       return;
     }
-    if (await this.page.locator('[data-action="trade-back"]').count()) { await this.page.click('[data-action="trade-back"]'); }
+    if (await this.page.locator('[data-action="talk:back"]').count()) { await this.page.click('[data-action="talk:back"]'); }
     await this.d.key('Escape');
     await this.page.waitForTimeout(400);
   }

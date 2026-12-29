@@ -9,7 +9,7 @@ Module elders_patron "The elders' price" {
   Person elders "the elders" at town {
     Role "the settlement's elders". Ancestry human. Calling commoner. Level 2. Numbers 3. Peaceable.
     State conferring "Three old people stand together by the well with their heads close, and stop talking when you come near.".
-    Offers lodging "a bed and a hot supper in one of their houses" for 0 coin.
+    Offers lodging "a bed and a supper in their houses" for 0 coin.
   }
   // Their tables are for whoever breaks the band; until then, strangers pay at the inn like anyone.
   Initially Assert refusesService(elders, party).

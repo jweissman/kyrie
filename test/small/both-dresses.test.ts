@@ -126,7 +126,8 @@ class Dresses {
       { name: 'plate', kind: 'plate', price: 100, stock: 1, use: 'zarmour', buy: buy('plate') },
       { name: 'spear', kind: 'spear', price: 3, stock: 1, use: 'zweapon', buy: buy('spear', 'buy(spear)', 'zbetter') }];
     const asked = TradeQuestion.rows({ sales: [], services: [], wares, short: [] }, { page: 0, who: 'Zkeeper', purse: 12 });
-    const talk = { talk: { subject: { id: 'k', name: 'Zkeeper' } }, trading: true, ...asked, marks: {}, lines: [], buys: [] };
+    const talk = { talk: { subject: { id: 'k', name: 'Zkeeper' } }, trading: true, dismiss: TradeQuestion.back, ...asked,
+      marks: {}, lines: [], buys: [] };
     const app = Dresses.app({ frame: Dresses.frame({ question: { talk } }) });
     const q = talk as unknown as TalkAsked, parts = ZxTrade.parts(app), said = parts.rows.map(r => r.say).join('\n');
     return { painted: Dresses.drawn(createElement(TalkStage.Trading, { app, q, draw: Act.draw(app) })),

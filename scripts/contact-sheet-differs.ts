@@ -82,7 +82,7 @@ export class SheetDiffers {
   // A row pressed where the page has it; the trade opened from whichever page of the talk it is on, and put by; and
   // the compass, where a way was taken from it, put away, so that the place come into is pictured at rest.
   private static async press(page: Page, d: MonoDriver, row: RegExp, id: string): Promise<void> {
-    const back = '[data-action="trade-back"]', trade = '[data-action="trade"]', more = '[data-action="more-talk"]';
+    const back = '[data-action="talk:back"]', trade = '[data-action="trade"]', more = '[data-action="more-talk"]';
     // Put by before anything but its own Buy… and Sell….
     if (id !== 'shut') { while (await page.locator(back).count()) { await d.click(back); await d.settle(); } }
     if (id === 'trade') {

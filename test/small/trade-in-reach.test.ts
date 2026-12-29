@@ -27,7 +27,7 @@ const start = async (kyr: string, asked: { weighty?: string[]; paying?: string[]
     .question.talk!;
   const rows = () => talk().rows.map(r => r.label);
   const press = async (label: string) => {
-    const { command } = talk().rows.find(r => r.label.startsWith(label))!;
+    const { rows: asked, dismiss } = talk(), { command } = [...asked, dismiss].find(r => r.label.startsWith(label))!;
     if (command!.startsWith('focus:')) { await t.session.command({ key: command! }); } else { await t.perform(command!); }
     return rows();
   };
@@ -52,9 +52,10 @@ describe('a shopkeeper\'s talk', () => {
     const { rows, press } = await start(store());
     const first = rows();
     await press('Trade');
-    expect(rows()).toContain('Back');
+    // Left by the talk's dismiss, its × in the corner, and by no row of its own (OR-13456).
+    expect(rows()).toEqual(['A torch', 'A coil of rope']);
     await press('A torch');
-    expect(await press('Back')).toEqual(first);
+    expect(await press('Back to talking')).toEqual(first);
     for (const label of ['Ask about the halls', 'Ask Ziven to go on']) { await press(label); }
     expect(rows()).toContain('Trade');
   });

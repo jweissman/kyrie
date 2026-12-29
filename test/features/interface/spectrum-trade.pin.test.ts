@@ -47,8 +47,10 @@ class Store {
   }
   static app(page = 0): ReaderApp {
     const { rows } = Store.rows(page), t = Store.trading();
-    const talk = { talk: { subject: { id: 'levan', name: 'Levan', portrait: { large: 'paintings/large/levan.webp', focus: 30 } } },
-      trading: true, rows, sales: t.sales, marks: {}, page: { at: page, of: Store.rows(page).of },
+    const portrait = { large: 'paintings/large/levan.webp', focus: 30 };
+    const talk = { talk: { subject: { id: 'levan', name: 'Levan', portrait } },
+      trading: true, dismiss: TradeQuestion.back, rows, sales: t.sales, marks: {},
+      page: { at: page, of: Store.rows(page).of },
       lines: [{ kind: 'you', text: 'Buy a lantern' }, { kind: 'telling', text: 'Levan is paid.' }],
       wares: t.wares, buys: [{ name: 'Chapel plate', price: 12 }, { name: 'Grave rings', price: 8 }], short: t.short };
     return { state: { frame: { screen: { purse: { coin: 12, rations: 2, other: [] }, place: { id: 'store', name: 'Levan\'s store' },
@@ -72,29 +74,30 @@ describe('Interface › Trade in the Spectrum', () => {
     const html = Store.html();
     expect(html).toContain('data-template="trade"');
     const drawn = (h: string) => [...h.matchAll(/data-row="([^"]+)"/g)].map(m => m[1]!.replace(/&#x27;/g, '\''));
-    // A side: the engine's list, its turn and Back; nothing paged by the Spectrum's own count.
+    // A side: the engine's list and its turn; nothing paged by the Spectrum's own count.
     expect(drawn(html)).toEqual(engine);
-    expect(engine.slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
-    // Every row reached on the engine's two sides, Back last on each.
+    expect(engine.at(-1)).toBe(TradeQuestion.more);
+    // Every row reached on the engine's two sides, the turn last on each, and going back in the console line of both.
     const pages = Array.from({ length: Store.rows().of }, (_, page) => drawn(Store.html(page)));
     expect(pages.length).toBe(2);
-    for (const page of pages) { expect(page.at(-1)).toBe(TradeQuestion.back); }
-    expect(new Set(pages.flat()).size).toBe(Store.trading().sales.length + 1 + 6 + 2 + 1 + 2 + 2);
+    for (const page of pages) { expect(page.at(-1)).toBe(TradeQuestion.more); }
+    expect([0, 1].map(page => ZxTrade.parts(Store.app(page)).rail?.map(r => r.label))).toEqual([['Back to talking'], ['Back to talking']]);
+    expect(new Set(pages.flat()).size).toBe(Store.trading().sales.length + 1 + 6 + 2 + 1 + 2 + 1);
     // Where the engine hints the side a list (rule 10), longer than the screen holds, the frame turns it.
     const listed = Store.app();
     const t = (listed.state.frame!.question!.talk as unknown as Record<string, unknown>);
     t.list = TradeQuestion.rows(Store.trading(), { page: 0, who: 'Levan', purse: 12 }).list;
     expect(ZxTrade.parts(listed).paged).toBe(false);
-    // The list one item (rule 10; OR-9020): its entries turned within it four a page, the turn to the other side and
-    // Back under every page of it, never paged away among its entries. Until 21 December the frame turned the side's
-    // rows four at a time, wares, Sell… and Back alike, so Back stood only on the last of its pages.
+    // The list one item (rule 10; OR-9020): its entries turned within it four a page, the turn to the other side under
+    // every page of it, never paged away among its entries. Until 21 December the frame turned the side's rows four at
+    // a time, wares and Sell… alike, so that stood only on the last of its pages.
     const side = ZxTrade.parts(listed), entries = side.rows.length - side.fixed!;
-    expect(side.fixed).toBe(2);
+    expect(side.fixed).toBe(1);
     const turned = Array.from({ length: Math.ceil(entries / 4) }, (_, page) => ZxScreen.paged(side.rows,
       { per: 4, page, fixed: side.fixed! }).rows.map(r => r.id));
     expect(turned.length).toBeGreaterThan(1);
     // Turned both ways by the hand as by the keys, from its second page on (OR-12070).
-    const under = (n: number) => ['zx-more', ...n > 0 ? ['zx-earlier'] : [], TradeQuestion.more, TradeQuestion.back];
+    const under = (n: number) => ['zx-more', ...n > 0 ? ['zx-earlier'] : [], TradeQuestion.more];
     turned.forEach((page, n) => {
       expect(page.slice(-under(n).length)).toEqual(under(n));
       expect(page.length).toBeLessThanOrEqual(4 + under(n).length);
@@ -109,7 +112,7 @@ describe('Interface › Trade in the Spectrum', () => {
     expect(ZxScreen.opens({ ...side, keeps: 'trade:another:0' }, 4, held)).toBe(0);
     expect([side.keeps, ZxTrade.parts(Store.app(1)).keeps]).toEqual(['trade:levan:0', undefined]);
     const shown = renderToStaticMarkup(createElement(ZxScreen.View, { parts: side }));
-    expect(drawn(shown).slice(-2)).toEqual([TradeQuestion.more, TradeQuestion.back]);
+    expect(drawn(shown).at(-1)).toBe(TradeQuestion.more);
   });
   it('puts the purse in the status line, each ware\'s price at its right and a sale\'s takings, from the row\'s price', () => {
     const html = Store.html(0), rows = Store.every();

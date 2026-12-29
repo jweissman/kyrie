@@ -186,8 +186,9 @@ export class ZxPlay {
       lines, rows, paged: true, lit: ZxRows.first(rows), back: app.back, ...ZxPlay.away(app, t),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
-  // The way out of the talk, where no row is it (TalkAsked.dismiss, DR-332): a cross in the console line.
-  private static away(app: ReaderApp, t: TalkAsked): Pick<ZxParts, 'rail'> {
+  // The way out of the talk, or back from its trade, where no row is it (TalkAsked.dismiss, DR-332): a cross in the
+  // console line.
+  static away(app: ReaderApp, t: TalkAsked): Pick<ZxParts, 'rail'> {
     const away = TalkQuestion.apart(t);
     return away ? { rail: [{ id: away.id, label: ZxPages.plain(away.label), glyph: 'away', go: () => app.choose(away) }] } : {};
   }

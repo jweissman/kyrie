@@ -49,7 +49,7 @@ export class SheetCore {
   // The hour's stated fight.
   private static async fight(page: Page, d: MonoDriver, cam: SheetCamera, hour: SheetHour): Promise<void> {
     await cam.step('combat', 'A fight: the company to act', async () => {
-      if (await page.locator('[data-action="trade-back"]').count()) { await d.click('[data-action="trade-back"]'); }
+      if (await page.locator('[data-action="talk:back"]').count()) { await d.click('[data-action="talk:back"]'); }
       await d.away();
       await hour.toFight();
     });

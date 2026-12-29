@@ -23,8 +23,7 @@ export class Leaving {
   static is(row: Leavable, ways: Set<string> = new Set(), keptLead?: ReadonlySet<string>): boolean {
     const does = row.does ?? row.command ?? '';
     // Back and Take your leave by their ids (an attention's #leave and #back, a question's :back), never their words.
-    if (does === 'take_leave' || does.startsWith('take_leave(') || /[#:](leave|back)$/.test(row.id)
-      || row.id === 'trade-back') { return true; }
+    if (does === 'take_leave' || does.startsWith('take_leave(') || /[#:](leave|back)$/.test(row.id)) { return true; }
     if (keptLead?.has(row.id) || (!!does && keptLead?.has(does))) { return false; }
     // A site's way out added as a journey (Leavable.leaves), never known by its words, "Out to the sea-bank" (OR-5201):
     // the same route offered by the scene in its own words stays where it is.
