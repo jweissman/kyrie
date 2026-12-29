@@ -34,9 +34,15 @@ export class FourAsks {
     // ("Ask Aiden after Payn Sallow", his talk led for the bell: blind run v3-13). What it is called and what it does
     // are read of one row (Doable). Nor one whose question would not go into its room, and which says only "Talk to
     // Hadrian" (OR-12958: it had opened on "You ask Hadrian what lies under the fallen stones", unasked).
-    const called = a && g ? Doable.one(g, asked.screen, row.id, row.command) : undefined;
-    return called?.for !== undefined && called.called !== undefined && QuestionTitle.asks(called.called, row!.label)
-      ? this.word(Attending.place(SceneModel.build(asked.screen)), { for: called.for }, row!)?.command : undefined;
+    const scene = a && g && Attending.place(SceneModel.build(asked.screen));
+    return g && row && scene ? this.called(g, asked.screen, row, scene)?.command : undefined;
+  }
+  // The word a row says at its press, being called by it: none of one that says it is a talk (Row.needed: "Talk to
+  // Ziven, to sell a silver sanctus-bell").
+  static called(g: Glance, screen: Screen, row: Choice, scene: Scene | undefined): Choice | undefined {
+    const { for: led, called, needed } = Doable.one(g, screen, row.id, row.command);
+    return led !== undefined && called !== undefined && !needed && QuestionTitle.asks(called, row.label)
+      ? this.word(scene, { for: led }, row) : undefined;
   }
   // The word within someone's talk a row led for it asks, as their talk holds it; none for any other row.
   static word(scene: Scene | undefined, a: Pick<Promoted, 'for' | 'inside'>, c: Choice): Choice | undefined {
