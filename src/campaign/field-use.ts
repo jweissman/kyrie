@@ -399,7 +399,7 @@ export class FieldUse {
   }
   static perform(store: CreatureStore, ids: string[], options: {
     ability: string; caster: string; target: string; seed: string; service?: 'recover' | 'reward';
-    recovery?: Recovery; rite?: true;
+    recovery?: Recovery; rite?: true; late?: boolean;
   }): CombatEvent[] {
     const paid = Content.abilities.find(a => a.id === options.ability);
     const id = options.rite && this.rite(options.ability), rite = id && Content.abilities.find(a => a.id === id);
@@ -420,7 +420,8 @@ export class FieldUse {
         spellCastId: `${options.seed}:${options.caster}:${ability.id}`,
         ...(actor.abilitySources?.[ability.id] ? { source: actor.abilitySources[ability.id] } : {}),
         content: new Content(`${options.seed}:content`), abilities: Content.abilities.map(a => a.id),
-        retreat: false, location: null, ...options.recovery ? { recovery: options.recovery } : {} };
+        retreat: false, location: null, late: !!options.late,
+        ...options.recovery ? { recovery: options.recovery } : {} };
       AbilityUse.perform(ability, options.target, new Expressions(options.seed), context);
       const committed = lease.creatures.map(c => CombatProjection.creature(fighters.find(f => f.id === c.id)!, c));
       // Mended in the field by a healing cantrip, they are tended until the company rests (see Tended).

@@ -1,4 +1,5 @@
 import { RuleConstants } from '../ports/rule-constants';
+import { ActionTime } from '../time/action-time';
 import { FictionalTime } from '../time/fictional-time';
 import type { Recovery } from '../rules/daily-uses';
 import type { CampaignActor } from './definition';
@@ -16,6 +17,8 @@ interface FieldHost {
   module: Module; creatures: CreatureStore; actors: CampaignActor[]; world: World; seed: string;
   // A check made to come out so, for a test (see Checks.make).
   forced?: 'pass' | 'fail';
+  // The minutes gone of the watch it is done in.
+  minutes?: number;
 }
 // What a resolved command does to the company itself, outside a fight: rest and recovery, rewards and study, a
 // spell cast in the field, and what is bought, taken, blessed, used, risked, given or set down.
@@ -83,11 +86,12 @@ export class FieldResolver {
   }
   private static spell(action: Operator, call: Call, host: FieldHost): CombatEvent[] {
     const { creatures, seed } = host;
+    const late = (host.minutes ?? 0) + ActionTime.minutes(action, host.world) >= FictionalTime.minutesPerTick / 2;
     if (call.name === 'rite') {
       const [ability, caster, company] = call.args as [string, string, string];
       const band = host.actors.find(a => a.id === company && a.members.includes(caster));
       if (!band) { throw new Error('A rite needs its own company'); }
-      return FieldUse.perform(creatures, band.members, { ability, caster, target: caster, seed, rite: true });
+      return FieldUse.perform(creatures, band.members, { ability, caster, target: caster, seed, rite: true, late });
     }
     if (call.name === 'convey' || call.name === 'invoke' && FieldUse.carries(call.args[0]!)) {
       const [ability, caster, destination] = call.args as [string, string, string];
@@ -105,7 +109,7 @@ export class FieldResolver {
         return FieldUse.cast(creatures, { ability: call.args[0]!, caster: call.args[1]!, foes: band.members, seed });
       }
       return FieldUse.perform(creatures, [call.args[1]!, call.args[2]!],
-        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed });
+        { ability: call.args[0]!, caster: call.args[1]!, target: call.args[2]!, seed, late });
     }
     throw new Error('Unknown spell resolution');
   }
