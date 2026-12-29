@@ -1,4 +1,4 @@
-import type { Module, Operator } from 'kyr-lang';
+import type { Module, Objective, Operator } from 'kyr-lang';
 
 // What is looked up of a list of acts, read once for the list and not once for every row of a page (OR-7614): each
 // act by its id, and the names of what some act of it, or some rule of its world, asserts or retracts. Read again
@@ -16,6 +16,7 @@ export class ActIndex {
   // The first of each id, as a search through the list finds it.
   private readonly byId = new Map<string, Operator>();
   private topics?: ReadonlySet<string>;
+  private aims?: { of: readonly Objective[]; length: number; facts: ReadonlySet<string> };
   private names?: { rules: Module['rules']; length: number; assert: Set<string>; retract: Set<string> };
   private constructor(private readonly acts: readonly Operator[]) {
     this.length = acts.length;
@@ -25,6 +26,13 @@ export class ActIndex {
   // What the questions people can be asked rest on (a topic's `when knows(actor, boots)`), as `rests` reads each.
   asked(rests: (topic: Operator) => string[]): ReadonlySet<string> {
     return this.topics ??= new Set(this.acts.filter(a => a.topic).flatMap(rests));
+  }
+  // What the aims of its world come of being known, as `rests` reads each.
+  aimed(of: readonly Objective[], rests: (aim: Objective) => string[]): ReadonlySet<string> {
+    if (this.aims?.of !== of || this.aims.length !== of.length) {
+      this.aims = { of, length: of.length, facts: new Set(of.flatMap(rests)) };
+    }
+    return this.aims.facts;
   }
   // The names some rule, or some act that comes off, asserts, and those one retracts.
   written(rules: Module['rules']): Readonly<Record<'assert' | 'retract', ReadonlySet<string>>> {
