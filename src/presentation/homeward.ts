@@ -48,7 +48,8 @@ export class Homeward {
     return round ? { bed: round } : past ? { past } : bed ? { bed } : {};
   }
   // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
-  // healer, or a rest that rests; else the way to a bed or a healer. None but the bed or the healer here beside a
+  // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after
+  // one. None but the bed or the healer here beside a
   // danger, which will not wait for it, and no rest while somebody lies unbound, whom it might kill. Pufopude's
   // warrior, at five of twelve in the gate-hall, was led out of the workings and to the shrine's pallet, eight
   // pages, with "Let Tolman tend you: cast Cure Light Wounds" the third of her rows at each (OR-12445).
@@ -62,7 +63,7 @@ export class Homeward {
     const tend = calm ? open.find(c => c.kind === 'tend' && c.choice === `mend:${hurt.who}`) : undefined;
     const { bed } = tend ? {} : this.way(campaign, screen, open), goes = bed?.exit ?? bed?.kind === 'travel';
     return tend ?? (bed && !goes ? bed : (hurt.dying ? undefined : CompanyLodging.resting(open, screen))
-      ?? (bed && DailyNeeds.toward(bed)));
+      ?? (bed ? DailyNeeds.toward(bed) : this.asking(open)));
   }
   // The rooms with a bed, or those with a healer, whichever the company knows to be the fewer rooms off, and the bed
   // of two as near.
@@ -94,21 +95,19 @@ export class Homeward {
       ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
         label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);
   }
-  // The way toward a healer the company was told of when it asked after one (services.kyr's toldWhere; DR-528): its
-  // first step from here by the ways it knows, else toward the place one way on from the nearest it has been in
-  // (KnownWays.told), as an aim is led to a place only told of.
+  // The way toward a healer it knows of by no way it knows, as one told of when it asked after one (services.kyr's
+  // toldWhere; DR-528): toward the place one way on from the nearest it has been in (KnownWays.told), as an aim is led
+  // to a place only told of.
   private static told(campaign: Campaign, open: Candidate[], ways: Map<string, string>): Candidate | undefined {
-    const healers = new Set(CompanyLodging.healers(campaign)), here = Knowing.here(campaign);
-    const told = [...Knowing.toldPlaces(campaign)].filter(p => healers.has(p));
-    if (!here || !told.length || told.includes(here)) { return undefined; }
-    const first = KnownWays.first(campaign, here, id => told.includes(id), { able: true })
-      ?? told.flatMap(p => KnownWays.told(campaign, p)?.to ?? [])
-        .flatMap(next => KnownWays.first(campaign, here, id => id === next, { able: true }) ?? [])[0];
+    const here = Knowing.here(campaign), on = CompanyLodging.healers(campaign).filter(p => p !== here)
+      .flatMap(p => KnownWays.told(campaign, p)?.to ?? []);
+    const [first] = on.flatMap(to => this.legs(campaign, here, id => id === to, { able: true })[0] ?? []);
     return first ? open.find(c => (ways.get(c.exit ?? '') ?? this.journey(c)) === first) : undefined;
   }
   // Somebody here to ask where one is, in talk with them: nobody tends the company where it stands, and it knows of
   // nobody who would.
-  static asking(open: Candidate[]): Candidate | undefined { return this.had(open, /^ask_after\(/); }
+  static asking(open: Candidate[]): Candidate | undefined { return this.had(open, this.asks); }
+  static readonly asks = /^ask_after\(/;
   private static journey(c: Candidate): string | undefined { return /^travel:(.+)$/.exec(c.choice)?.[1]; }
   // A candidate that is, or within its talk leads to, such an act (what it is led for, or any reason it is led: a
   // talk with the priestess led for her pallet holds her dressing too), as the step for it. One reading of the care

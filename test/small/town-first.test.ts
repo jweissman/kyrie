@@ -27,8 +27,11 @@ describe('a town come home to', () => {
     expect(t.screen.purse.coin).toBe(169);
   });
   it('has the aim\'s gold after what is needed, among four rows at most', async () => {
-    const t = await HomeTown.come(0.7, HomeTown.owed);
-    expect(four(t)).toEqual(['To the gate, to sell the aquamarine', 'To the long house, for a bed', '*To the old mill']);
+    // Under three quarters, the bed is what the gold leads to (Outing); over, the aim's own step.
+    expect(four(await HomeTown.come(0.7, HomeTown.owed)))
+      .toEqual(['To the gate, to sell the aquamarine', '*To the long house, for a bed']);
+    const t = await HomeTown.come(0.8, HomeTown.owed);
+    expect(four(t)).toEqual(['To the gate, to sell the aquamarine', '*To the old mill']);
     await t.play('^To the gate');
     expect(four(t).length).toBeLessThanOrEqual(4);
     expect(four(t).at(-1)).toBe('*To the green');

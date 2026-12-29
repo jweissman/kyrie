@@ -7,6 +7,7 @@ import { Homeward } from './homeward';
 import { Laden } from './laden';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
+import { Served } from './served';
 
 type Member = Screen['party'][number];
 type Party = Pick<Screen, 'party' | 'path' | 'place'>;
@@ -20,8 +21,8 @@ export interface Turning extends Omit<Turn, 'choice'> { you?: boolean; act?: Can
 // - Hurt, below ground and out of doors, is under half their hit points, for the one who plays; a friend's is a reason
 //   to turn back at a quarter or at their last point (an heir led straight back from the healer with Hob at one of
 //   twelve went down with him into the hall of the bones, and neither came up: OR-11106). At home it is under three
-//   quarters, whoever's: nobody sets out again half mended. No less than that is one: what is known of
-//   a fight ahead is said by its own row.
+//   quarters, whoever's: nobody sets out again half mended, but for an aim that will not wait (Laden.presses). No less
+//   than that is one: what is known of a fight ahead is said by its own row.
 // - More than they can carry, of what somebody at home would buy, is the other (Laden.home).
 // It comes before any way of a site's, or of an aim that goes on into one, and before a journey. Never before what is
 // done where the company stands; and before a step into the next place of a town, or under it, only as what mends them
@@ -32,15 +33,16 @@ export class Outing {
   // Whoever needs mending, the one who plays first, for the rows that mend them. Never the dead, whom no bed and no
   // dressing mends: a thief of s22, whole, her friend dead beside her, was led to Nab Pollard's bed by day and by night
   // until the life was over (OR-11696).
-  static needing(actor: string | undefined, screen: Party): Member[] {
-    const me = this.me(actor, screen), home = this.home(screen);
+  static needing(actor: string | undefined, screen: Party, home = this.home(screen)): Member[] {
+    const me = this.me(actor, screen);
     return screen.party.filter(m => (home ? 4 * m.hp < 3 * m.maxHp : 2 * m.hp < m.maxHp)
       && !Conditions.dead(m.conditions)).toSorted((a, b) => Number(b === me) - Number(a === me));
   }
   // Whose hurt turns the company back.
-  static who(actor: string | undefined, screen: Party): Member | undefined {
-    const me = this.me(actor, screen), home = this.home(screen);
-    return this.needing(actor, screen).find(m => m.hp > 0 && (m === me || home || m.hp === 1 || 4 * m.hp <= m.maxHp));
+  static who(actor: string | undefined, screen: Party, home = this.home(screen)): Member | undefined {
+    const me = this.me(actor, screen);
+    return this.needing(actor, screen, home)
+      .find(m => m.hp > 0 && (m === me || home || m.hp === 1 || 4 * m.hp <= m.maxHp));
   }
   private static me(actor: string | undefined, { party }: Party): Member | undefined {
     return party.find(m => m.ref === actor) ?? party[0];
@@ -51,17 +53,20 @@ export class Outing {
   }
   static turning({ campaign, screen, rows, s }: Pick<GlancePage, 'campaign' | 'screen' | 'rows' | 's'>):
     Turning | undefined {
-    const cands = rows.led.filter(c => !c.held), who = this.who(campaign.playerActor, screen);
+    const cands = rows.led.filter(c => !c.held), home = this.home(screen) && !Laden.presses({ campaign });
+    const who = this.who(campaign.playerActor, screen, home);
     if (!who) { return Laden.home(campaign, cands); }
     const act = Homeward.mend(campaign, screen, cands, { who: who.id, dying: !!s.dying });
     const you = who === this.me(campaign.playerActor, screen);
     const said = you ? this.hurt : this.hurt.replace('You are', `${who.name.split(', ')[0]} is`);
     return { why: 'hurt', who: who.id, ...you ? { you } : {}, ...act ? { act } : {},
-      said: act?.kind === 'tend' ? said.replace('rest before', 'see to it before') : said };
+      said: act?.kind === 'tend' ? said.replace('rest before', 'see to it before')
+        : Homeward.asks.test(act?.for ?? '') ? said.replace(/:.*/, this.asked) : said };
   }
-  // The record as every client is given it.
-  static drawn({ why, who, said, act }: Turning): Turn {
-    return { why, ...who ? { who } : {}, said, ...act ? { choice: act.choice } : {} };
+  private static readonly asked = ', and no healer is known: somebody here may know of one.';
+  // The record as every client is given it, its row as the page draws it (Served: a bed is taken at its own row).
+  static drawn({ why, who, said, act }: Turning, page: GlancePage): Turn {
+    return { why, ...who ? { who } : {}, said, ...act ? { choice: Served.of(this.row(act), page).choice } : {} };
   }
   // Hurt, before the aim's step, gold, where that is to go on, or where it has none. sited: whether the aim goes on
   // into a site.
@@ -95,6 +100,7 @@ export class Outing {
     return [led, ...acts.filter(a => a.choice !== act.choice)].slice(0, Promotion.all);
   }
   static row(act: Candidate): Promoted {
-    return this.goes(act) ? Promotion.wayOut(act) : Promotion.ledFor(act, 'hurt');
+    return this.goes(act) ? Promotion.wayOut(act)
+      : Promotion.ledFor(act, act.whys.includes('spoils') ? 'spoils' : 'hurt');
   }
 }

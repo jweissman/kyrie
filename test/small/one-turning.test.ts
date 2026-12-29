@@ -81,7 +81,7 @@ describe('that the company should turn back', () => {
       expect(Below.followed(t)?.id).toBe('t__come');
     }
     expect(rows).toEqual(['Out to the stair under the stones, toward a bed', 'Up to the yard, toward a bed',
-      'To the inn, for a bed', 'Talk to Branwen about a bed']);
+      'To the inn, for a bed', 'Take a pallet by the fire · 1 coin']);
     // Mended, the aim is there still, and what stands in its way is said as it was.
     expect([t.glance.turn, t.screen.party[0]!.hp]).toEqual([undefined, me.maxHp]);
     expect(Below.followed(t)?.text).toBe('Come to the vault.');

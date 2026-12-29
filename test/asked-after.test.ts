@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
 import type { CreatureStore } from '../src/creature-store';
+import { Outing } from '../src/presentation/outing';
 import { QuestionAsked } from '../src/frame/question-asked';
 import type { Frame } from '../src/creation/protocol';
 
@@ -46,13 +47,16 @@ class Village {
     return hurt ? this.down(t) : t;
   }
   // Wenna down and Tam at three, her wounds' binding tried and failed: a healer, now.
-  static async down(t: Tiny): Promise<Tiny> {
+  static hurt(t: Tiny, hp: number[]): Tiny {
     const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([...t.campaign.readout.partyIds]);
-    try { lease.creatures[1]!.state.hp = 0; lease.creatures[0]!.state.hp = 3; lease.commit(lease.creatures); }
+    try { hp.forEach((n, i) => { lease.creatures[i]!.state.hp = n; }); lease.commit(lease.creatures); }
     finally { lease.release(); }
     t.campaign.refreshProjection();
-    t.follow('onward');
+    return t.follow('onward');
+  }
+  static async down(t: Tiny): Promise<Tiny> {
+    this.hurt(t, [3, 0]);
     t.campaign.forced = 'fail';
     await t.play(t.gold[0]!.label);
     t.campaign.forced = undefined;
@@ -104,6 +108,17 @@ describe('asking after a healer', () => {
     // And the page leads there, by a place it has never stood in.
     expect(t.gold.map(a => a.label)).toEqual(['To Tanner\'s Lane']);
     expect(t.glance.continuance?.said).toBe('Wenna is down, and nothing here mends them: carried to a healer, first.');
+  });
+  // Nobody down, and Tam at three: to turn back is the same promise (Outing), and with nobody known to mend him the
+  // page asks, says why, and once told leads there.
+  it('is asked by one only hurt, whom the page leads to ask and then to the healer told of', async () => {
+    const t = Village.hurt(await Village.start(ruth, false), [3]);
+    expect(t.glance.turn).toMatchObject({ why: 'hurt', choice: 't__hob#talk',
+      said: 'You are hurt, and no healer is known: somebody here may know of one.' });
+    expect(t.gold.map(a => [a.label, a.for])).toEqual([['Talk to Hob Ware', 'ask_after(t__hob,want_healer)']]);
+    await Village.ask(t, 'Hob Ware');
+    expect(t.look().gold.map(a => a.label)).toEqual(['To Tanner\'s Lane, toward a bed']);
+    expect(t.glance.turn?.said).toBe(Outing.hurt);
   });
   // A town keeps a priest and a leech, and an inn, a shop and a shrine all hear its talk: one of them is named.
   it('names one, where there are two to name', async () => {
