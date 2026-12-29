@@ -14,7 +14,7 @@ export interface FirstLevelGroup {
 }
 
 export class SrdFirstLevel {
-  static readonly classes = new Set(['Sor/Wiz', 'Clr', 'Brd', 'Drd', 'Pal', 'Rgr']);
+  static readonly classes = new Set(['Sor/Wiz', 'Wiz', 'Clr', 'Brd', 'Drd', 'Pal', 'Rgr']);
   static entries(): FirstLevelEntry[] {
     const manifest = new Map(SrdManifest.entries().map(row => [row.id, row]));
     return Object.entries(SpellFidelity.spells).filter(([, spell]) => Object.values(spell.levels).includes(1))

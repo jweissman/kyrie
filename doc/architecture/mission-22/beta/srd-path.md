@@ -13,7 +13,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
 | Spells | 331 of 605 mapped. 229 pass resolution with a focused test, including 228 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Spellbooks | 256 of 377 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
@@ -75,6 +75,12 @@ The same declaration covers armour and other fixed outfits.
    darkvision these address common combinations. Count a new arrival only after proving a route to it.
 
 ### Spell closeout by school and subschool
+
+The wizard denominator includes 375 shared Sor/Wiz entries and two Wiz entries, Mnemonic
+Enhancer and Mage’s Lucubration. The latter two need spell slot preparation or recall.
+The 371 Core rows in the supplied list cover all 377 after splitting Protection from and
+Magic Circle against into four alignments each. The other 878 rows come from supplements.
+Track their editions and repeated names separately from the 605-title Revised SRD inventory.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
 teach it. A passing comparison can include a documented conversion. Check the behavior itself

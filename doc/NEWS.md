@@ -63,6 +63,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-548).
 
+- **Wizard spell coverage** (DR-559). The wizard checklist counts Mnemonic Enhancer
+  and Mage’s Lucubration alongside the spells shared with sorcerers.
 - **Saving throws by calling** (DR-558). Warriors resist poison better than mages of the same
   Constitution. Mages have the edge against charms. A save against Cause Fear or Fear leaves
   the subject shaken for one round. A fourth spell can still be resisted.

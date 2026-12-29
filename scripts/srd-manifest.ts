@@ -158,8 +158,8 @@ export class SrdManifest {
     return paths.map(path => {
       const ids = gaps.filter(e => e.path === path.id).map(e => e.id);
       const ranks = ids.map(id => {
-        const levels = this.spells[id]!.levels;
-        return Math.max(levels['Sor/Wiz'] ?? -1, levels.Clr ?? -1);
+        const spell = this.spells[id]!;
+        return Math.max(SpellFidelity.listed(spell, 'arcane') ?? -1, SpellFidelity.listed(spell, 'divine') ?? -1);
       });
       return { ...path, spells: ids, core: ranks.filter(n => n >= 0).length, high: ranks.filter(n => n >= 7).length };
     }).filter(p => p.spells.length)
@@ -195,6 +195,7 @@ export class SrdManifest {
   private static bookReport(tradition: 'arcane' | 'divine'): string[] {
     const name = tradition === 'arcane' ? 'Wizard' : 'Cleric';
     return ['## ' + name + ' list', '',
+      ...tradition === 'arcane' ? ['Includes both shared Sor/Wiz and wizard-only Wiz titles.', ''] : [],
       'Count each title once at its source level. The last column flags gaps with an executable',
       'version elsewhere for review. A shared title can still need different rules.', '',
       '| Level | In book | Total | Remaining SRD titles | Executable elsewhere |', '|---|---:|---:|---|---|',

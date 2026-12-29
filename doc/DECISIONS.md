@@ -4285,6 +4285,12 @@ Continue DR-557 independently. Check each calling’s saves against the same spe
 in tactical forecasts and on the sheet. Count each spell version on its own evidence.
 Source: asks/2026-12-29-srd-continuation.md.
 
+### DR-559 · Check the supplied wizard list against the migration inventory · 2026-12-29 · active
+
+Include the wizard-only titles in the wizard book and task counts. Separate the Core rows
+from the supplements and compare availability at the printed level. Adds to DR-558.
+Source: asks/2026-12-29-wizard-inventory.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

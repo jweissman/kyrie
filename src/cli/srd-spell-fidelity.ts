@@ -115,10 +115,10 @@ export class SpellFidelity {
   // The comparison list for the current spell-selection callings: the sorcerer's and wizard's, or the cleric's.
   // No other class or domain supplies a level to a list on which the spell does not appear.
   static listed(s: SrdSpell, tradition: 'arcane' | 'divine'): number | undefined {
-    return tradition === 'arcane' ? s.levels['Sor/Wiz'] : s.levels.Clr;
+    return tradition === 'arcane' ? s.levels['Sor/Wiz'] ?? s.levels.Wiz : s.levels.Clr;
   }
   private static missingList(tradition: 'arcane' | 'divine'): string {
-    return tradition === 'arcane' ? 'not on Sor/Wiz list' : 'not on Clr list';
+    return tradition === 'arcane' ? 'not on wizard list' : 'not on Clr list';
   }
   private static level(a: Ability, s: SrdSpell): Field {
     const listed = this.listed(s, a.spell!.tradition);
