@@ -25,16 +25,18 @@ export class GearAudit {
   static readonly files = ['gear', 'consumables', 'arms', 'armour'];
   // The files read whole; of the others, only what does something beyond its numbers.
   static readonly whole = new Set(['gear', 'consumables']);
-  static read(): GearReading[] {
+  // placed: with where a life comes by each (the whole of data/ read for it), which a check of the entries leaves out.
+  static read(placed = true): GearReading[] {
     const items = CatalogContext.canon, told = this.told(), shops = this.shops();
-    return ItemPipeline.read().filter(r => this.files.includes(r.file)).flatMap(r => {
+    const readings = new Map((placed ? ItemPipeline.read() : []).map(r => [r.id, r]));
+    return ItemPipeline.records().filter(r => this.files.includes(r.file)).flatMap(r => {
       const i = items.definition(r.id);
       if (!i) { return []; }
       const uses = GearUses.of(r.id, i, items);
       const entry = told.get(`item-${r.id.replaceAll('_', '-')}`) ?? [];
       if (!this.whole.has(r.file) && !uses.length && !i.hooks) { return []; }
       return [{ id: r.id, file: r.file, name: i.name, uses, ...i.idle ? { idle: i.idle } : {},
-        from: this.from(r, shops), entry, ...this.said(uses, i, entry.join(' ')) }];
+        from: placed ? this.from(readings.get(r.id)!, shops) : [], entry, ...this.said(uses, i, entry.join(' ')) }];
     }).sort((a, b) => this.files.indexOf(a.file) - this.files.indexOf(b.file) || a.name.localeCompare(b.name));
   }
   // Whether the entry tells every use there is, and every limit of each; a kind kept for no use, its reason.

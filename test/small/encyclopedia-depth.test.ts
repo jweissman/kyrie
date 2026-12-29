@@ -1,10 +1,7 @@
+import { BookRepetition } from '../../scripts/book-repetition';
 import { CallingPage } from '../../src/handbook/calling-page';
 import { PeopleFacts } from '../../src/handbook/phb-peoples';
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
 import type { Entry, Section } from '../../src/handbook/model';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaEntry } from '../../src/handbook/encyclopedia-entry';
@@ -17,7 +14,7 @@ const heads = new Set<string>(PeopleFacts.heads);
 // OR-124, OR-7789 and OR-7812: breadth is not a pile of names. Every chapter has something worth reading,
 // and the major kinds expose the particular lore or consequence that lets a reader tell one entry from another.
 describe('the encyclopedia gives every part of Imbar a useful account', () => {
-  const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+  const book = BookRepetition.book();
   const sections = (roots: Section[]): Section[] => roots
     .flatMap(section => [section, ...sections(section.sections ?? [])]);
   const entries = (chapter: string): Entry[] => sections(book.chapters.find(c => c.id === chapter)!.sections)

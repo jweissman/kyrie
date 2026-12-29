@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import emblems from '../../data/paintings/emblems.json';
 import { DrawnEmblems } from '../../src/presentation/drawn-emblems';
 import { Emblems } from '../../src/presentation/emblems';
 import { EmblemCategories } from '../../src/presentation/emblem-categories';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaMarks } from '../../src/handbook/encyclopedia-marks';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaParts } from '../../src/handbook/encyclopedia-parts';
@@ -23,7 +20,7 @@ import type { Section } from '../../src/handbook/model';
 // the book read by nine parts, the ontology's; its contents every chapter and every heading and group; each section
 // and entry named its category; and its creatures' plates printed whole, never faded at an edge.
 const web = join(import.meta.dir, '../../web/reader');
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const html = new EncyclopediaHtml(book);
 class Walk {
   static all(sections: readonly Section[]): Section[] {

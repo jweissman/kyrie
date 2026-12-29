@@ -6,7 +6,7 @@ import { Canon } from '../../src/canon/canon';
 // each have some use in the game, and some rules or limitations that govern them (which should be spelled out and
 // readable in the encyclopedia)"; OR-13536). The words are read from the catalog and the rules (GearUses), so that an
 // entry says no more than the game does; a kind kept for no use says why (the catalog's `idle`).
-const readings = GearAudit.read().filter(r => GearAudit.whole.has(r.file));
+const readings = GearAudit.read(false).filter(r => GearAudit.whole.has(r.file));
 const of = (id: string) => readings.find(r => r.id === id)!.entry;
 // The kinds with neither: this list only gets shorter (OR-9862).
 const mute = ['alms_bowl', 'barrel', 'bedroll', 'blanket', 'boots', 'box', 'bracers', 'canvas', 'chain', 'cloak_pin',

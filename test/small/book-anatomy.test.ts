@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaEntry } from '../../src/handbook/encyclopedia-entry';
 
@@ -12,7 +9,7 @@ import { EncyclopediaEntry } from '../../src/handbook/encyclopedia-entry';
 // _dimension door_"): its kind, what is seen of it, its plate, its figures, its account, what it does and where to
 // read on, in that order whatever it is an entry of; italics for what is seen and a spell's name alone.
 describe('the books set every entry by one anatomy', () => {
-  const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+  const book = BookRepetition.book();
   const html = new EncyclopediaHtml(book);
   const pages = book.chapters.map(chapter => html.chapter(chapter));
   const article = /<article class="item entry[^"]*" id="([^"]+)">[^]*?<\/article>/g;

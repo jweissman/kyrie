@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
@@ -6,9 +7,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { DeclaredLines, Grammars, MercyPhrases, SceneLowering, SceneModules, Wikilinks } from 'kyr-lang';
 import { Typography } from '../../src/presentation/typography';
 import { Told } from '../../web/reader/stage/told';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
 import { HandbookPublisher } from '../../src/handbook/publish';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 
@@ -40,7 +38,7 @@ const lower = (line: string) => DeclaredLines.text(SceneLowering.texts([{ file: 
 // Lowered with no encyclopedia's names given.
 const bare = (line: string) => DeclaredLines.text(SceneLowering.texts([{ file: 'h.scene', text: script(line) }],
   phrases)[0]!.kyr);
-const book = HandbookPublisher.book(new Handbooks(root, CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 
 describe('wikilinks in told words', () => {
   it('lowers a scene\'s wikilink to a typed link into the entry it names, and the Kyr still reads', () => {

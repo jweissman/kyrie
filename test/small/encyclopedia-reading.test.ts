@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
-import { CatalogContext } from '../../src/item-catalog';
-import { Handbooks } from '../../src/handbook/handbooks';
-import { HandbookPublisher } from '../../src/handbook/publish';
+import { BookRepetition } from '../../scripts/book-repetition';
 import { EncyclopediaHtml } from '../../src/handbook/encyclopedia-html';
 import { EncyclopediaPeeks } from '../../src/handbook/encyclopedia-peeks';
 import { EncyclopediaReading } from '../../src/handbook/encyclopedia-reading';
@@ -10,7 +7,7 @@ import { EncyclopediaWords } from '../../src/handbook/encyclopedia-words';
 import { EncyclopediaBooks } from '../../src/handbook/encyclopedia-books';
 
 // Every printed index and cross-reference leads to one address, including a species named for a different order.
-const book = HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(), CatalogContext.canon));
+const book = BookRepetition.book();
 const html = new EncyclopediaHtml(book);
 const pages = new Map<string, string>([...book.chapters.map(c => [`${c.id}.html`, html.chapter(c)] as const),
   ...EncyclopediaBooks.books.map(b => [`${b.id}.html`, html.bookPage(b)] as const), ['index.html', html.landing()] as const]);

@@ -12,6 +12,7 @@ import { CanonVocabulary } from '../src/canon/canon-vocabulary';
 import { CatalogContext } from '../src/item-catalog';
 import { Handbooks } from '../src/handbook/handbooks';
 import { HandbookPublisher } from '../src/handbook/publish';
+import type { Encyclopedia } from '../src/handbook/encyclopedia';
 import { EncyclopediaData } from '../src/handbook/encyclopedia-data';
 import type { BookData, BookEntry, BookSection } from '../src/presentation/books';
 import { Ratchets } from './ratchet-ledger';
@@ -29,10 +30,15 @@ export class BookRepetition {
   // A clause this long or longer, told by this many entries or more, is told again.
   static readonly least = 5;
   static readonly often = 3;
-  static data(): BookData {
-    return new EncyclopediaData(HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(),
-      CatalogContext.canon))).data();
+  // The book, and its content as the page has it, made once a process: each spec that read it had made it again, half a
+  // second of each.
+  private static bound?: Encyclopedia;
+  private static made?: BookData;
+  static book(): Encyclopedia {
+    return this.bound ??= HandbookPublisher.book(new Handbooks(process.cwd(), CanonVocabulary.context(),
+      CatalogContext.canon));
   }
+  static data(): BookData { return this.made ??= new EncyclopediaData(this.book()).data(); }
   static read(data: BookData = this.data()): Reading {
     const pages: Reading['pages'] = {}, by = new Map<string, Set<string>>();
     for (const c of data.chapters) {
