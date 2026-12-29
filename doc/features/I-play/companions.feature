@@ -542,6 +542,19 @@ Feature: Companions and hirelings
       (SheetPage.ended), and each page draws them last, under what was asked after
     When: M22-beta, Game
 
+  @OR-12476 @P2 @defect
+  Scenario: On a phone the card that names the place stays where it stands
+    Wanted: Over a new life's first fifteen pages at 390 the card naming the place stood at three heights and in two
+      sizes, from one press to the next, and the faces of whoever is here moved with it | the pages photographed at 390,
+      29 December
+    Spec: test/mono-hour-browser.test.ts
+    In: the painted page's first minutes, in mono's dress
+    Test: holds the four, moves nothing at a hover, numbers no row and keeps the words on solid ground, at ${size.width} by ${size.height}
+    Status: closed (29 Dec, still-head-1229): once the card is lifted out of the telling's way on a screen it stays
+      lifted there, in one size, the aim told in it (HeadYield.lifted); the first page of a life keeps it whole. The
+      faces under it stand at one height
+    When: M22-beta, Game
+
   @HP-04 @P2 @requirement
   Scenario: One companion is written the whole way
     Wanted: Companion mechanics before companionship: Edda answered two misses with the same "Damn it". The repeat fixed (15 Nov): the terminal and the runner told each turn's events as a fight of their own, so the barks began afresh and the never-twice-in-a-fight rule was lost. A turn is now the whole fight told, from where the last turn ended (CombatTelling.since). test/small/fight-barked-once: six fights told turn by turn equal the fight told whole, no line twice; fails against the sliced telling. Open: author one companion longitudinally (an observation, a practice, a want, a disagreement that changes conduct, a response on return), and silence where no authored line fits

@@ -17,7 +17,7 @@ import { MonoDriver } from './mono-driver';
 //   at a laptop's window: "it shouldn't make content hidden due to overflowing the area"; an answer and three notes
 //   had put the four under the window's foot).
 export interface MonoPage { at: string; mode: string; four: string[]; moved: string[]; numbered: string[];
-  ground: string[]; marks: number; outside: string[] }
+  ground: string[]; marks: number; outside: string[]; card?: number }
 export class MonoHour {
   readonly pages: MonoPage[] = [];
   private readonly taken = new Map<string, number>();
@@ -82,7 +82,9 @@ export class MonoHour {
         .filter(e => { const r = e.getBoundingClientRect();
           return r.top < -1 || (r.bottom > innerHeight + 1 && !scrolled(e, r.bottom - innerHeight)); })
         .map(e => `${(e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 40)} at ${Math.round(e.getBoundingClientRect().top)}`);
-      return { four, numbered, ground, marks, outside };
+      // Where the place's card stands, on a screen that has it over the panel (HeadYield).
+      const card = document.querySelector('.world-page.scale-scene[data-over] .title-block')?.getBoundingClientRect().top;
+      return { four, numbered, ground, marks, outside, ...card === undefined ? {} : { card: Math.round(card) } };
     });
     const moved = await this.steady();
     await this.seen?.(at);

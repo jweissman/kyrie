@@ -8,6 +8,7 @@
 //   line under the rows, which never grows);
 // - no number drawn on a row (OR-2555: the indicator its one mark, the keys unseen shortcuts);
 // - at a place at rest, its words on solid ground, the painting whole behind them, no band or shade over it (OR-2556);
+// - on a phone, the place's card where it was on the page before, but for the one time it is lifted (OR-12476);
 // - the place-mark and its dash only where the company stands somewhere (the owner: a physical place's alone).
 // Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
@@ -44,6 +45,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the painted page\'s first minutes, 
       expect(pages.flatMap(p => p.ground.map(g => `${p.at}: ${g}`))).toEqual([]);
       expect(pages.flatMap(p => p.outside.map(o => `${p.at}: ${o}`))).toEqual([]);
       expect(pages.filter(p => p.marks > 0 && !MonoHour.placed.has(p.mode)).map(p => p.at)).toEqual([]);
+      // The place's card, once lifted out of the telling's way, stays there: it had stood at three heights over a new
+      // life's first pages at 390, and whoever is here moved with it (29 December, OR-12476).
+      const cards = pages.filter(p => p.mode === 'explore' && p.card !== undefined).map(p => p.card!);
+      expect(cards.filter((c, i) => i > 0 && c !== cards[i - 1]).length).toBeLessThanOrEqual(1);
+      expect(cards.length > 5).toBe(size.width < 600);
       // The walk reached play, and a place at rest among it.
       expect(pages.filter(p => p.mode === 'explore').length).toBeGreaterThan(5);
       expect(errors).toEqual([]);
