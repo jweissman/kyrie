@@ -387,11 +387,11 @@
 .rail-mark.lenses-mark .facets { position: relative; stroke-width: 1.2; }
 /* Unused, the diamond fades (the owner, 28 December, DR-382: "the diamond would be the only thing left and it can fade
    when not in use"): with its ground where it is the rail's one mark, and by itself beside a way's; one holding
-   something fades less. Whole again under the hand, the keys or unfolded; F and a finger find it where it stands. */
+   something fades less. Whole again reached by the keys or unfolded, and never by a hand going over it (OR-13518). */
 .scene-rail { transition: opacity var(--quick); }
-.scene-rail:has(> .lenses-mark):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
-.scene-rail:has(> .glinting):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
-.scene-rail:not(.unfolded, :hover, :focus-within) > .lenses-mark.dim { opacity: .35; }
+.scene-rail:has(> .lenses-mark):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
+.scene-rail:has(> .glinting):not(.unfolded, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
+.scene-rail:not(.unfolded, :focus-within) > .lenses-mark.dim { opacity: .35; }
 .rail-mark { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 40px;
   height: 40px; border-radius: 50%; cursor: pointer; color: var(--ivory);
   transition: color var(--quick), background var(--quick), opacity var(--quick); }
@@ -610,11 +610,9 @@
 .world-page.scale-scene .glance .openers { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .world-page.scale-scene .glance .openers > :not(.as-act) { align-self: flex-start; }
 
-/* A crowd (more than a row holds): only those with something for the company (their pip), and the company, are named
-   under their likenesses; anyone else's name comes up under them at a touch or the keys, in the same place (Mission 21's
-   scenes: fifteen names cut short, "Aldous F…", "Thessal…", had made the picture's foot a list). */
-.world-page .surface .portraits.crowd li:not(.toned, .stake, .companion, .danger) .portrait .pn { visibility: hidden; }
-.world-page .surface .portraits.crowd li:is(:hover, :focus-within) .portrait .pn { visibility: visible; }
+/* A crowd (more than a row holds): everyone is named under their likeness, whole, on two lines where it is long. Names had
+   come up only under a hand (OR-13518), since cut short they had made the picture's foot a list ("Aldous F…"). */
+.world-page .surface .portraits.crowd .portrait .pn { white-space: normal; }
 
 /* ---- The painting whole, the words on solid ground (the Spectrum's lesson for the painted page, OR-2556: "the
    painting fills the screen; the words sit on solid ground"). The place's painting fills the stage edge to edge at

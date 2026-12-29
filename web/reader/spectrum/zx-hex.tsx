@@ -32,7 +32,7 @@ export class ZxHex {
     const lit = placed.find(p => p.place.id === looked), path = ZxHex.path.bind(ZxHex);
     return <>
       <svg className="zx-hex" viewBox={`0 0 ${w} ${h}`} width={w * ZxHex.pixel} height={h * ZxHex.pixel} role="img"
-        aria-label={hex.said} shapeRendering="crispEdges" onMouseLeave={() => look(undefined)}>
+        aria-label={hex.said} shapeRendering="crispEdges">
         <path className="edge" d={path(ZxHex.edge())} />
         <path className="ways" d={path(ZxHex.ways(hex.drawn, placed))} />
         {placed.map(p => <ZxHex.Sign key={p.place.id} p={p} lit={p === lit} look={look} />)}
@@ -48,10 +48,10 @@ export class ZxHex {
     return [...here ? [`Here: ${here.name}`] : [], ...aim ? [`Your aim: ${aim.name}`] : []];
   }
   private static Sign({ p: { place, at: [x, y] }, lit, look }: { p: Placed; lit: boolean;
-    look: (id: string) => void }) {
-    const left = x - 3, top = y - 3, own = () => look(place.id);
+    look: (id?: string) => void }) {
+    const left = x - 3, top = y - 3, own = () => look(lit ? undefined : place.id);
     return <g className={`sign ${place.kind}`} data-place={place.id} data-here={place.here} data-been={place.been}
-      data-lit={lit || undefined} onMouseEnter={own} onPointerDown={own}>
+      data-lit={lit || undefined} onClick={own}>
       <rect className="ground" x={left - 1} y={top - 1} width={9} height={9} />
       <path d={ZxHex.path(ZxHex.dots(ZxHex.sign(place), [left, top]))} />
       <rect className="reach" x={x - 6} y={y - 6} width={13} height={13} />

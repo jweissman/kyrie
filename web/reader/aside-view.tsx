@@ -172,15 +172,16 @@ export class AsideView {
         ? <Told.Link key={i} id={s.link} label={AsideView.words(s.text)} /> : AsideView.words(s.text))}</p>
     </section>;
   }
-  // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one under the
-  // hand does is said in the line kept for it, so that nothing moves.
+  // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one the
+  // hand or the keys last came to does is said in the line kept for it, the first of them until then: the line is never
+  // empty, and nothing moves (OR-13518).
   static Foot({ app, rows, over }: { app: ReaderApp; rows: PageRow[]; over: boolean }) {
     const [lit, consider] = useState<string>(), drawn = BeginMenu.drawn(app, rows);
     const leaving = new Set(rows.filter(r => ['new', 'title'].includes(r.act.kind)).map(r => r.id));
-    return <div className="aside-foot" onMouseLeave={() => consider(undefined)}>
+    return <div className="aside-foot">
       <ul>{drawn.map(r => <li key={r.id}><BeginMenu.Row lit={lit === r.id} consider={consider}
         row={over && leaving.has(r.id) ? { ...r, go: () => { app.aside(); r.go(); } } : r} /></li>)}</ul>
-      <SaidLine.View className="aside-said" said={drawn.find(r => r.id === lit)?.say ?? ''} all={drawn.map(r => r.say)}
+      <SaidLine.View className="aside-said" said={(drawn.find(r => r.id === lit) ?? drawn[0])?.say ?? ''} all={drawn.map(r => r.say)}
         render={AsideView.words} />
     </div>;
   }

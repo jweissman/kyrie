@@ -17,8 +17,6 @@ class States {
     + '|order|float|text-indent)$');
   // Each one stands where nothing moves for it, and why.
   static readonly exempt: Record<string, string> = {
-    // The card's wash is its ::before, absolutely placed over it (frame.css .creation .card::before).
-    'frame.css | .creation .card:is(:hover, :focus-visible, :active)::before': 'an absolutely placed wash',
     // An SVG text's size in the observatory's own drawing: no box of the page.
     'creation.css | .observatory.zoomed .obs-sign.lit .obs-name': 'an SVG label inside a fixed canvas',
     // The board's keys, said while the board itself has the keys: placed absolutely over the board's foot.

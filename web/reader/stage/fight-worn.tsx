@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { ConditionMarks, type ConditionMark } from '../../../src/presentation/condition-marks';
 import type { CombatantRow } from '../../../src/presentation/screen-types';
 import { Typography } from '../../../src/presentation/typography';
@@ -9,8 +9,9 @@ import { HeroLooked } from '../hero-looked';
 // right there on your card as a glyph with a pip holding the number of turns"; DR-425, OR-11335): the engine's rows
 // (CombatantRow.statuses), a glyph each, how many of their turns it has left in the pip at its corner; one with no
 // count has no pip. One that hurts them stands filled in the page's ink, one that helps in outline: told apart by form,
-// no hue of their own. Its name and what it does are said where it is pointed at, held or come to with the keys, in
-// room kept for them (Said), and to a reader always.
+// no hue of their own. Its name and what it does are said at a press, or Enter with the keys on it, in room kept for
+// them (Said), and to a reader always; pressed again, the turn's own words are back. A hand going over it does nothing: the
+// turn's words had gone and come under it (OR-13518).
 export class FightWorn {
   static readonly looked = new HeroLooked();
   static View({ of, worn }: { of: string; worn: readonly ConditionMark[] }) {
@@ -33,11 +34,11 @@ export class FightWorn {
     return said ? <p className="worn-said" aria-hidden="true">{Typography.curl(said)}</p> : null;
   }
   private static listed(worn: readonly ConditionMark[]): string { return worn.map(w => ConditionMarks.brief(w)).join(', '); }
-  // Pointed at, held (a finger down is over it until it is lifted) or come to with the keys.
   private static points(key: string, said: string) {
-    const look = () => { FightWorn.looked.look(key); }, leave = () => { FightWorn.looked.look(); };
-    return { tabIndex: 0, role: 'img', 'aria-label': Typography.curl(said), onPointerEnter: look, onPointerLeave: leave,
-      onFocus: look, onBlur: leave };
+    const { looked } = FightWorn, press = () => { looked.look(looked.now() === key ? undefined : key); };
+    return { tabIndex: 0, role: 'img', 'aria-label': Typography.curl(said), onClick: press,
+      onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter') { e.stopPropagation(); press(); } },
+      onBlur: () => { looked.look(); } };
   }
   // How many stand in one line of the room the card gives them (fight-card.css: their list's own width, or the most it
   // may take where it stands beside the name); the rest are counted in the last one's place. All of them until measured.

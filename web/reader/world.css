@@ -242,7 +242,7 @@
 .portraits .portrait::before { display: none; }
 .portraits .portrait .face { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; display: grid;
   place-items: center; border: 2px solid var(--ivory-78); background: rgba(18, 19, 24, .85);
-  box-shadow: 0 4px 14px var(--black-55); transition: transform var(--quick) var(--ease), border-color var(--quick) var(--ease); }
+  box-shadow: 0 4px 14px var(--black-55); transition: border-color var(--quick) var(--ease); }
 .portraits .portrait .face img { width: 100%; height: 100%; object-fit: cover; }
 .portraits .portrait .emblem { width: 58%; height: 58%; fill: none; stroke: var(--ivory); stroke-width: 1.4; stroke-linecap: round;
   stroke-linejoin: round; opacity: .85; }
@@ -250,7 +250,7 @@
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: var(--halo-wide); }
 .portraits .animal .portrait .face { width: 44px; height: 44px; }
 .portraits .portrait:hover .face, .portraits .portrait.sel .face, .portraits .portrait:focus-visible .face {
-  transform: translateY(-2px); border-color: var(--accent); }
+  border-color: var(--accent); }
 .focus .explore-keys { display: flex; gap: 8px; margin: 14px 0 0; }
 .focus .explore-open { flex: 1; min-height: 40px; border: 1px solid var(--accent-line); background: var(--ivory-4);
   color: var(--ivory); font: 500 14px/1 var(--do); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }

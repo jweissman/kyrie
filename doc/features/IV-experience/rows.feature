@@ -2172,7 +2172,16 @@ Feature: Rows, lenses and the frame
     Wanted: A census of the page's sheets and parts finds every rule that shows, hides or moves something under a
       hand alone, and every one that blinks or comes and goes by itself. Each is mended or is one of a few named
       exceptions with why, and the number only falls | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
-    Status: open (29 Dec)
+    Spec: test/small/hand-alone.test.ts
+    In: nothing shows only under a hand, or comes and goes by itself
+    Test: shows, hides and moves nothing under a hand alone, and has nothing blink or go, but what is named here with why
+    Status: closed (29 Dec, hero-pages-1229): of 49 found, 19 are mended and 30 named, each with why, a number that only
+      falls. Nothing breathes while the engine works: the step under way is lit, and those done are ticked. In a fight
+      the words of a condition come at a press and never as a hand goes by, when the turn's own words had gone from
+      under it. The lenses' diamond keeps one strength, a face no longer lifts, everyone in a crowd is named, and the
+      panel's line and the Spectrum's hex and diamond wait for no hand. Named still: the making's choices, where the
+      hand is the cursor as the keys are; the places' names on the map; the help of a move in a fight; and what the
+      owner asked for (a mark of the rail named under the hand, a card's slight turn)
 
   @OR-12474 @P3 @requirement
   Scenario: A room seen and empty leaves its place among the four to the way out

@@ -3899,6 +3899,9 @@ The owner's playtesting notes, "nothing urgent". What is ruled of them:
 
 - **Nothing is shown only on hover, and nothing flickers.** What a player needs is on the page at rest. A hand may
   bring a card of the books, in dark glass, over a word that is linked; it is never the only way to know a thing.
+  A census of the page's sheets and parts holds it (test/small/hand-alone): a hand may light a thing, by its ink, its
+  ground or its edge; whatever else it does is named there with why, and the count only falls. (Trade-off: a wait is
+  told in words and ticks alone, with nothing moving to say that the page is alive.)
 - **Setting out has no line of hints that changes under the hand.** The likeness is whole, cut out, on the page's own
   dark, there and on the character's page, which are one composition.
   Each figure has its own words under it, a few of them; the histogram keeps its short names, and a sentence says
