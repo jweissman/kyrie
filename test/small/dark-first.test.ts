@@ -34,6 +34,31 @@ describe('in the dark, beside a danger', () => {
     await t.perform('go(t__cut,t__face)');
     expect(t.gold.map(a => a.why)).toEqual(['dark']);
   });
+  // Come a second time into a town's crypt in pitch dark, a lantern carried, the gold had been on the way through it to
+  // the old cisterns under the town, and the lantern's own row had no mark (careful-reader-v3-16, P113, 29 December):
+  // a crypt is a room of its town, and only within a site had an aim waited on a light.
+  it('gilds the light each time the aim goes on under a town in the dark, and then the way', async () => {
+    const t = await Tiny.start(`
+      Place ley "Ley" is settlement. Place church "the church" is room within ley indoors.
+      Place crypt "the crypt" is room within ley underground 1 down.
+      Place bones "the bone-house" is room within ley underground 1 down.
+      Place old "the old cisterns" is site. Place gate "the gate-hall" is room within old underground.
+      Passage stair "the crypt stair" is stair between church and crypt.
+      Passage arch "the arch" is passage between crypt and bones. Passage gap "the gap" is passage between bones and gate.
+      Initially Assert unlit(crypt). Initially Assert unlit(bones). Initially Assert unlit(gate).
+      Objective sister when not been(party, gate) toward gate "Find your sister in {old}.".
+      Company party "You" of 1 at church.
+      Goal false.`, { horizon: ['inhabitants', 'belongings', 'probing'],
+      party: [{ name: 'Isot', raceId: 'human', classId: 'ranger', gear: ['candle', 'torch'] }] as never });
+    t.follow('sister');
+    const gold = () => t.gold.map(a => a.label), led: string[][] = [];
+    await t.play('Down to the crypt'); led.push(gold());
+    await t.play('Light a torch', 'To the bone-house', 'To the crypt', 'Up to the church');
+    await t.perform(t.campaign.offered().find(o => o.schema === 'douse_light')!.id);
+    await t.play('Down to the crypt'); t.look(); led.push(gold());
+    await t.play('Light a candle'); t.look(); led.push(gold());
+    expect(led).toEqual([['Light a torch'], ['Light a candle'], ['To the bone-house']]);
+  });
   // A torch bought for the deep was on no page of the dark stair: the four had the candle, packed before it, and the
   // torch stood on the company's own page (careful-reader-v3-11, P90 to P94).
   it('leads with the brightest light carried, and keeps the others among the place\'s own rows', async () => {
