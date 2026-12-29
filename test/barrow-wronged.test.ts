@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import type { CreatureStore } from '../src/creature-store';
-import { DeepPurposes } from '../src/world/deep/deep-purposes';
 import type { Tiny } from './support/tiny';
 import { HomeTown } from './support/home-town';
 import { TinyWrong } from './support/tiny-wrong';
@@ -9,7 +8,6 @@ import { TinyWrong } from './support/tiny-wrong';
 // (test/village-wronged), and two beats the tales had lacked: what is met on the way down matters at the last gate, and
 // somebody at home sees what the deep did to one of the travellers. Each of its steps on a small world.
 class Barrow {
-  static readonly said = DeepPurposes.of('bone')!.wrong!;
   static readonly wall = 'deep_kings_door__deep_guard_room_wall';
   static start(callings?: string[]): Promise<Tiny> { return TinyWrong.start(TinyWrong.barrow, callings); }
   static names(t: Tiny): string[] { return t.campaign.offered().map(o => o.name); }
@@ -21,10 +19,7 @@ class Barrow {
   static broken(t: Tiny): Tiny {
     return TinyWrong.set(t, { off: [`state(${this.wall}, standing)`], on: [`state(${this.wall}, broken)`] });
   }
-  static async home(t: Tiny): Promise<string> {
-    await TinyWrong.put(t, 'v_shrine').play('To the green');
-    return t.journey.latest;
-  }
+  static home(t: Tiny): Promise<string> { return TinyWrong.home(t); }
   static slain(t: Tiny, who: number): void {
     const { creatures: store } = t.campaign as unknown as { creatures: CreatureStore };
     const lease = store.acquire([...t.campaign.readout.partyIds]);
@@ -32,13 +27,7 @@ class Barrow {
     try { lease.commit(lease.creatures); } finally { lease.release(); }
     t.campaign.refreshProjection();
   }
-  static line(said: string): string { return said.replaceAll('{town}', 'Ley').replaceAll('{wild}', 'the old woods'); }
-  // Which way the village is told to be: the headstones as they are seen, and the healer's word for it.
-  static told(page: string): { seen: string[]; said: string[] } {
-    const { signs, home } = this.said;
-    return { seen: Object.entries(signs).filter(([, x]) => page.includes(this.line(x))).map(([k]) => k),
-      said: Object.entries(home).filter(([, x]) => page.includes(x.split(' says')[0]!)).map(([k]) => k) };
-  }
+  static told(page: string) { return TinyWrong.told(TinyWrong.barrow, page); }
 }
 
 describe('the wrong under the village, by the barrow', () => {

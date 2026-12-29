@@ -1126,6 +1126,63 @@
     "shrine": "‘The makers kept noon in a jar,’ she says. ‘Against what they walled in below.’",
     "owed": "old workings: what the Delvers left below would pay it"
   },
+  "wrong": {
+    "over": {
+      "mechanisms": {
+        "seal": {
+          "answers": "Rap three and then two on the wall, and have it taken down from below"
+        }
+      }
+    },
+    "works": {
+      "role": "hall",
+      "thing": "rack",
+      "amiss": "empty",
+      "made": {
+        "name": "the miners' rack",
+        "empty": "A rack of star-iron tokens runs the length of the hall, one to every name on the wall. One hook is empty.",
+        "laid": "Every hook on the miners' rack has its token.",
+        "lay": "Hang the token on the empty hook",
+        "lift": "Take a token off the rack, and set the dead digging under {town}"
+      }
+    },
+    "thing": {
+      "role": "seal",
+      "name": "a dead miner's token",
+      "text": "A disc of pale star-iron with a hole to hang it by, and a name worn off it. It taps by itself: three, and then two.",
+      "seen": "A star-iron token lies at the foot of the wall, thrown down."
+    },
+    "warned": "There are letters in lamp-black over the old ones. 'Brann went down on a rope. The rope came up. We built this wall back. Leave it.'",
+    "told": "'It was we who took the token,' says {lost}. 'The dead went back to their digging that night. They rap on the rock, three and then two. Then they wait for the last man to answer. I nearly did. There is daylight in a jar under the wall, in their paymaster's room.'",
+    "signs": {
+      "amiss": "A crack wide enough to lose a boot in runs across the green at {town}. Down inside it, picks are going.",
+      "right": "A plank lies across the crack in the green. No one is digging under it.",
+      "ill": "A plank lies across the crack in the green. Whoever walks over it stops halfway, listening.",
+      "healed": "The crack in the green has been filled and sown. Grass is coming up all along it."
+    },
+    "since": "'By yourself?' says {?h}. 'Mind the crack. It was a hand wide yesterday.'",
+    "asked": "{priest} listens at the trapdoor to the quiet. 'Thank you. The digging is lower down. Somebody took a dead miner's token off its hook in the Delvers' hall. They are a man short, and they are coming up to {town} for one. Hang it back, and they will put down their picks.'",
+    "mended": "Nobody is digging under {town} now.",
+    "home": {
+      "still": "'They were under my bed last night,' says {healer} from {their} door. 'I have put every cup I own on the floor.'",
+      "amiss": "'I had every cup back on its shelf,' says {healer} from {their} door. 'They are at it again.'",
+      "right": "'I woke at midnight because it was quiet,' says {healer} from {their} door. 'I lay there and enjoyed it.'",
+      "ill": "'Somebody asked me my name in the night,' says {healer} from {their} door. 'There was nobody there. I had told it by then.'",
+      "healed": "'Every cup is back on its shelf,' says {healer} from {their} door. 'Not one has rattled since.'"
+    },
+    "changed": {
+      "touched": "{healer} looks hard at {?m}. 'You have been tapping on my sill since you came,' {healer} says. 'Three, and then two.'"
+    },
+    "aims": {
+      "tell": "Tell {priest} that the crypt is quiet.",
+      "cause": "Find out who is digging under {town}, in {site}.",
+      "thing": "Find the dead miner's token, that has set them digging under {town}.",
+      "mend": "Hang the token back on its hook in the Delvers' hall.",
+      "home": "See whether the crack at {town} has stopped growing.",
+      "under": "Go down past the wall on the Delvers' stair.",
+      "beyond": "Find the bottom of {site}."
+    }
+  },
   "coast": {"plan": {"wooded": "the old workings in the headland"}, "wooded": "The stair ends at a square timbered mouth, older than the headland's turf above it, with {oldup} cut into the beam.", "woods": {"mound": "On the headland old heaps of grey spoil lie under the thrift, from a mine {old} dug. Great dressed stones lie fallen all round.", "topscene": "A square shaft goes down through the cliff-top among the thrift, iron rungs set in its side. Air comes up it, cold and steady.", "topsign": "Out along the cliff, air moves where no wind is: a square mouth in the rock, rungs going down its side.", "topknown": "Out on the cliff-top, the old workings' air shaft goes down, with rungs in its side."}},
   "marsh": {"plan": {"wooded": "the drowned workings under the fen"}, "wooded": "The stair ends at a square timbered mouth, older than the peat over it, with {oldup} cut into the beam.", "woods": {"mound": "On the island old heaps of grey spoil lie among the reeds, from a mine {old} dug. Great dressed stones lie fallen all round.", "topscene": "A square shaft goes down through the island among the reeds, iron rungs set in its side. Air comes up it, cold and steady.", "topsign": "Out on the island, the reeds stir where no wind is: a square mouth in the rock, rungs going down its side.", "topknown": "Out on the island, the old workings' air shaft goes down, with rungs in its side."}},
   "mountain": {"plan": {"wooded": "the old workings under the fell"}, "wooded": "The stair ends at a square timbered mouth, older than the scree over it, with {oldup} cut into the beam.", "woods": {"mound": "On the shoulder of the fell old heaps of grey spoil lie under the grass, from a mine {old} dug. Great dressed stones lie fallen all round.", "topscene": "A square shaft goes down through the rock among the scree, iron rungs set in its side. Air comes up it, cold and steady.", "topsign": "Up on the scree, air moves where no wind is: a square mouth in the rock, rungs going down its side.", "topknown": "Up on the scree of the fell, the old workings' air shaft goes down, with rungs in its side."}}
