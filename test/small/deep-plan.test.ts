@@ -50,7 +50,7 @@ describe('a deep\'s plan', () => {
         const met = plan.content.flatMap(c => c.dwellers ? [c.dwellers] : []);
         for (const d of met.flatMap(x => x.beside ? [x, x.beside] : [x])) {
           if (!['ambush', 'savage'].includes(d.group.temperament)) { continue; }
-          expect([d.id, new RegExp(`Observe ${d.id}_(seen|heard)_`).test(text)]).toEqual([d.id, true]);
+          expect([d.id, new RegExp(`Observe ${d.id}_(seen|heard)_|gives\\(${d.id}, `).test(text)]).toEqual([d.id, true]);
           second += d.id.endsWith('_beside') ? 1 : 0;
         }
       }

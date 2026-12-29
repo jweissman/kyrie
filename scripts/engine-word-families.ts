@@ -111,7 +111,7 @@ export class EngineWordFamilies {
     ['src/presentation/held-acts.ts', /follow:|travel:/, 'requests'],
     ['src/presentation/held-acts.ts', /aim\.text\.indexOf\(name\)/, 'shaping'],
     ['src/presentation/information-view.ts', /ModuleWriter\.call/, 'world-query'],
-    ['src/presentation/introduced.ts', /startsWith\(label\)/, 'shaping'],
+    ['src/presentation/introduced.ts', /startsWith\((?:label|this\.label\((?:row|other)\))\)/, 'shaping'],
     ['src/presentation/itinerary.ts', /toward\.told\.includes/, 'id-lists'],
     ['src/presentation/known-country.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/leaving.ts', /startsWith\(`\$\{w\}\/`\)/, 'row-ids'],
