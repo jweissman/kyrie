@@ -293,7 +293,8 @@ export type Signal = 'immediate' | 'latent' | 'distant' | 'inferred' | 'uncertai
 // fact or the one it came from, where there is one. courtesy: said of whoever or whatever is there, whatever the
 // company knows (GroundRules.courtesy).
 export interface Ground { aspect: Aspect; source: Source; signal: Signal; said: string; fact?: string; from?: string;
-  // What a danger is read from, each whole: said when the player asks why (MarkAsked).
+  // What a danger is read from, or the room an aim's step goes to look into, each whole: said when the player asks why
+  // (MarkAsked).
   signs?: readonly string[]; courtesy?: true;
   // Of an aim held that is not the one followed: said as one held, never as the company's own (RowDepth.why).
   held?: true }

@@ -15,6 +15,7 @@ import { OpenQuestion } from './open-question';
 import { PlayerRevision } from './player-revision';
 import { RegionIds } from '../region-ids';
 import { Shut } from './shut';
+import { SiteLooked } from './site-looked';
 import { SiteOutsides } from './site-outsides';
 import { Stranded } from './stranded';
 import { VisitedPlaces } from './visited-places';
@@ -59,6 +60,14 @@ export class SiteRest {
   // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
   static first(at: Read, here: string, site: string): string | undefined {
     return this.way(at, here, site)?.[0];
+  }
+  // What the gold goes to by a way from here, where it is only a room not yet seen: the row's own reason, said when the
+  // player asks why it is gold (GroundRules.aim). "This is the next step of the aim you follow" had said no more of the
+  // way back to the master sluice than its colour did (returner rt-18, P193).
+  static unseen(at: Read, here: string, to: string): string | undefined {
+    const site = SiteOutsides.siteOf(EntityIndex.of(at.campaign.module.entities).byId, here);
+    const way = site ? this.way(at, here, site) : undefined;
+    return way?.[0] === to ? `You have not seen ${CompanySenses.label(at.campaign, way.at(-1)!)} yet.` : undefined;
   }
   // The places on that way, the room last: what the way on says it leads on to (LeadsOn, OR-2017).
   static way(at: Read, here: string, site: string): string[] | undefined {
@@ -167,8 +176,13 @@ export class SiteRest {
   static before(at: Read, here: string, into: string, beside: readonly string[]): boolean {
     const { byId } = EntityIndex.of(at.campaign.module.entities), site = SiteOutsides.siteOf(byId, here);
     const first = site && SiteOutsides.siteOf(byId, into) === site ? this.first(at, here, site) : undefined;
-    return !!first && first !== into && (!beside.includes(first)
+    return !!first && first !== into && (!beside.includes(first) || this.looked(at, site!, first, into)
       || (Guarded.fallOn(at.campaign, into) && !Guarded.fallOn(at.campaign, first)));
+  }
+  // Of two such, both quiet, the one the makers' signs show as the way deeper (SiteLooked).
+  private static looked({ campaign }: Read, site: string, first: string, into: string): boolean {
+    const marked = SiteLooked.marked({ campaign }, this.done(campaign), site);
+    return marked.has(first) && !marked.has(into);
   }
   // Read once for each world: every aim held is asked it, by every act a page weighs, and one led life of eighty moves
   // had asked it 3,742 times for 227 answers, a quarter of the life's time.
@@ -185,18 +199,27 @@ export class SiteRest {
   // anybody in it could end the company only once it is the next to go to. Every band on the way to eight rooms had
   // been weighed by each question, on every page of a site, before the quiet room that any page went by was come to
   // (OR-13133).
+  // Where the makers' signs show the way deeper, or a room that goes nowhere has been looked into, or the company is at
+  // the head of a stair down, the rest only after the way they show and the way to the next (late, and behind past a
+  // fight it should win: SiteLooked, OR-13521).
   private static open({ campaign }: Read, here: string, site: string): Open | undefined {
     return PlayerRevision.once({ campaign }, `site-open|${campaign.playerActor}|${here}|${site}`, () => {
-      const near: string[][] = [], next: string[][] = [], far: string[][] = [];
+      const near: string[][] = [], next: string[][] = [], far: string[][] = [], late: string[][] = [];
+      const behind: string[][] = [];
+      const been = this.done(campaign), marked = SiteLooked.marked({ campaign }, been, site);
+      const order = SiteLooked.at({ campaign }, been, here, site);
       for (const legs of this.rooms({ campaign }, here, site)) {
         const way = legs.map(l => l.to);
         if (legs.some(l => this.sealed({ campaign }, l)) || this.door({ campaign }, here, way.at(-1)!)) { continue; }
         const level = this.level({ campaign }, here, way), manned = way.some(id => Guarded.fallOn(campaign, id));
-        if (level && !manned && this.free(campaign, here, way)) { return { way, quiet: true }; }
-        (level ? near : manned ? far : next).push(way);
+        const left = SiteLooked.last(order, way, manned);
+        if (level && !manned && !left && this.free(campaign, here, way)) { return { way, quiet: true }; }
+        (left ? manned ? behind : late : level ? near : manned ? far : next).push(way);
       }
-      const way = [...near, ...next, ...far].find(w => this.free(campaign, here, w));
-      return way && { way };
+      // With no other level to go on to, a quiet room before a fight, but for one on the way they show.
+      const on = near.filter(w => next.length > 0 || marked.has(w.at(-1)!));
+      const way = [...on, ...next, ...late, ...near, ...behind, ...far].find(w => this.free(campaign, here, w));
+      return way && { way, ...late.includes(way) ? { quiet: true } : {} };
     });
   }
   // Whether nothing on a way could end the one who goes it, nor leaves no coming back.
