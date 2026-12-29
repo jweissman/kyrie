@@ -618,6 +618,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **A herb is picked by picking it:** a potion bought no longer counts, and the gold leads to the ride (OR-13497).
 - **Somebody you knew before the game is told as such:** "You know Alarion of old, who sold you a map" (OR-13499).
 
+- **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
+  of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn
+  about and they let you go (OR-12097).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

@@ -89,7 +89,10 @@ describe('the road home, on the warrior\'s route', () => {
   // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse'] },
+      // The footpads stand on the roads they go over since 29 December (OR-12097, DR-510): the leg to Gatesend stops
+      // before them at the Whitewater's bridge, and the company does as the page leads, and sets out again.
+      { asked: { 23: ['regionfavourroad__walk_in_front_of_asker_to_meet_the_white_horse'],
+        36: ['region__wr173r/0:Attack', 'fight:through', 'travel:region__s4'] },
         after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
