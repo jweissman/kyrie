@@ -137,7 +137,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // and their question taken home unanswered. They tell it themselves, as they come in and as they are met again.
   'messageBy', 'calledOn', 'errandDone', 'replied', 'asks'] as const;
 const covered = ['knows', 'learned', 'weary', 'hungry', 'fallen', 'dead', 'yielded', 'routed', 'willing', 'achieved', 'keyholder', 'hire'] as const;
-const merged = ['forSale', 'shelf', 'travelsWith'] as const;
+// What is worn (CreatureFacts, OR-13527): put on or taken off by an act that says so, or gone with its wearer, told
+// by what became of them (two footpads fallen on a road had left their cloth and clubs unclassed).
+const merged = ['forSale', 'shelf', 'travelsWith', 'wearing'] as const;
 const deferred = ['engaged_in', 'tricksHers'] as const;
 export interface Tally {
   // tabled: the relations of the changes covered by the kernel's table alone, no line of the telling witnessing them.

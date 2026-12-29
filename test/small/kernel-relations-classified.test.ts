@@ -57,8 +57,7 @@ const latent: readonly string[] = ['admits', 'assails', 'assumesFalse', 'believe
   'cardGiven', 'cardWithheld', 'companion', 'company', 'conviction', 'deceived', 'dismissed', 'doubts', 'earned',
   'following', 'granted', 'heeded', 'hermitSees', 'holds', 'honored', 'hostile',
   'hushed', 'levelDrained', 'levelOf', 'petted', 'reasoned', 'refusesService', 'renounced', 'scorns',
-  'seenThrough', 'setIn', 'slain', 'slotted', 'spares', 'swayedBy', 'tierGiven', 'travelling', 'unseen', 'vacant',
-  'wearing'];
+  'seenThrough', 'setIn', 'slain', 'slotted', 'spares', 'swayedBy', 'tierGiven', 'travelling', 'unseen', 'vacant'];
 describe('every relation the kernel changes in play is classified (OR-9518)', () => {
   const k = kernel();
   const open = [...k.writers.keys()].filter(n => k.declared.has(n) && !classified(n, k)).sort();

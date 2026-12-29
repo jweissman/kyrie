@@ -626,6 +626,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **A pressed link in the books opens at once:** the entry alone is sent, and its marks at the size drawn (OR-12419).
 - **A way toward a sale is judged by coming nearer the shop,** and the Atlas's honesty finds it kept (OR-13522).
 - **A page looks for hired hands only when there is a place to want them for** (OR-13525).
+- **A keeper sizes up a stranger, and never somebody whose errand they know** (OR-13526).
 
 ## Next to land
 

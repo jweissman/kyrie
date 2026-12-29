@@ -1,4 +1,5 @@
 import { Membership } from '../src/campaign/membership';
+import { Engaged } from '../src/presentation/engaged';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
@@ -323,7 +324,10 @@ export class ContinuityCensus {
     const rows = RunnerOffer.flat([...said.offer.primary, ...said.offer.rest]), threat = !!screen.warned;
     const acts = new Set(rows.map(o => RunnerOffer.act(o))), at = { ...where, invariant: 'focus' };
     const by = screen.warned?.id ?? screen.engaged?.id;
-    const stray = rows.filter(o => /^(travel:|view:map|follow:)/.test(RunnerOffer.act(o))
+    // The way back a company warned off in open country came by is a journey of one leg, and is offered (OR-12097).
+    const back = new Set(screen.exits.flatMap(e => Engaged.flight(screen, e.id)?.command ?? []));
+    const others = rows.filter(o => !back.has(RunnerOffer.act(o)));
+    const stray = others.filter(o => /^(travel:|view:map|follow:)/.test(RunnerOffer.act(o))
       || (/^wait/.test(RunnerOffer.act(o)) && !(threat && RunnerOffer.act(o) === 'wait')));
     const out: Breach[] = stray.map(o => ({ ...at, what: `offered beside ${by}: ${o.label}` }));
     const leaves = [...acts].some(a => /^go\(/.test(a) || (threat && a === 'wait'));

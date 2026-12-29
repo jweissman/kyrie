@@ -21,8 +21,8 @@ const fragment = [
   ...seen, ...asking,
   `Company party "You" of 1 at ${places[0]}.`, 'Goal false.'];
 // What a life is told in each of the six, and what the healer looks at as it is turned to.
-const life = async (classId: string, station = '') => {
-  const tiny = await Tiny.start([...fragment, ...station ? [`Initially Assert stationOf(party, ${station}).`] : []]
+const life = async (classId: string, station = '', ...known: string[]) => {
+  const tiny = await Tiny.start([...fragment, ...station ? [`Initially Assert stationOf(party, ${station}).`] : [], ...known]
     .join('\n'), { horizon: ['conflict', 'care', 'station', 'roles'], party: [{ name: 'Wenna', raceId: 'human', classId }] });
   const told: Record<string, string[]> = {}, lines = seen.flatMap(l => /"([^"]+)"\.$/.exec(l)?.[1] ?? [])
     .map(l => l.replace(`{${t}_priest}`, 'Samwise').replaceAll('\'', '’').slice(0, 24));
@@ -58,6 +58,8 @@ describe('the village\'s own places', () => {
       .map(([p]) => `${name} at ${p}`))).toEqual([]);
     expect(new Set(Object.values(lives).map(l => l.look)).size).toBe(6);
     expect(lives.warrior.look).toBe('your boots');
+    // The wager paid over the bell, she had looked at the boots of a life whose errand she knew (OR-13526).
+    expect((await life('warrior', '', `Initially Assert toldReason(party, ${t}_innkeeper).`)).look).toBe('');
   });
   it('tell one of no station, and one of a great house, of what their own sort has been there', async () => {
     const [none, low, high] = [await life('warrior'), await life('warrior', 'station_commoner'),

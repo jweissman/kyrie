@@ -29,10 +29,11 @@
   Observe {t}_seen_prices at {t}_shop as sign noticed by persuasion when true "The prices on the tailboard have been rubbed out and written lower.".
   Observe {t}_seen_flags at {t}_shrine as sign when lowly(party) "The paving by the door is worn hollow. Your sort have always stood there.".
   Observe {t}_seen_crest at {t}_taproom as sign when genteel(party) "The curtain by the cot is velvet, with a crest in one corner. You have danced with that family.".
-// The healer's look before she asks what brings a life there (woods.kyrt's `dealer`), at whoever plays, by whom they are
+// The healer's look before she asks what brings a life there (woods.kyrt's `dealer`), and never once she knows it (the
+// bell put in Finnan's hand, he paid the wager and then looked at her boots: OR-13526), at whoever plays, by whom they are
 // taken for (roles.kyr's firstLook, OR-13433).
 --- look
-  Rule {t}_wood_looks when addressed({t}_innkeeper, party) and not been(party, {w}) and memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and firstLook(?k, ?look) once says "{{t}_innkeeper} looks at {?look}." { }
+  Rule {t}_wood_looks when addressed({t}_innkeeper, party) and not toldReason(party, {t}_innkeeper) and not been(party, {w}) and memberOf(?m, party) and not companion(?m) and hasCalling(?m, ?k) and firstLook(?k, ?look) once says "{{t}_innkeeper} looks at {?look}." { }
 // Ground by its heart, which the smith has for sale and puts a house up on (OR-13294; the acts are data/rules/houses.kyr's):
 // {heart} is the village's open middle. Dearer than a life sets out with, and within a first trip's silver; and said at
 // the smith's own door, since the green is where a life is told of the way down and who would come along.
