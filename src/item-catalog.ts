@@ -378,6 +378,9 @@ export class CatalogContext {
     const species = this.isBody(creature.raceId) ? this.creature(creature.raceId) : undefined;
     const natural = species?.statistics;
     const wielded = equipped.find(i => this.get(i.definition).weapon);
+    const kit = species?.outfit;
+    const strike = kit && wielded?.definition === kit.weapon ? { attackBonus: kit.attackBonus,
+      damageBonus: kit.damageBonus, ...kit.damage ? { damage: kit.damage } : {} } : {};
     // Of two armours worn (a coat, and bracers that guard as one), the better: they do not add (the SRD's armor bonus).
     const worn = equipped.filter(i => this.get(i.definition).armor)
       .sort((a, b) => this.get(b.definition).armor!.ac - this.get(a.definition).armor!.ac)[0];
@@ -393,7 +396,8 @@ export class CatalogContext {
 
     // A body's own blows carry its kind's riders (see Statistics.riders); a weapon in hand carries none of them.
     return { modifiers: ModifierSet.sum(this.held(creature)), hooks,
-      weapon: wielded ? { ...this.weapon(wielded.definition, undefined, wielded.material), instance: wielded.id }
+      weapon: wielded ? { ...this.weapon(wielded.definition, undefined, wielded.material),
+        ...strike, instance: wielded.id }
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,

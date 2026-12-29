@@ -133,6 +133,8 @@ export class Targeting {
     if (trait === 'living') {
       return this.living(f.traits, body?.type);
     }
+    // A skeleton keeps its shape, but Hold Animal and Hold Person need a living subject.
+    if (['animal', 'beast', 'humanoid'].includes(trait) && !this.living(f.traits, body?.type)) { return false; }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
   }

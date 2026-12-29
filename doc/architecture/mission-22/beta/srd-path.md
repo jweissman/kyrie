@@ -9,7 +9,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 
 | Unit | Current evidence | Limit |
 | --- | --- | --- |
-| Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
+| Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
 | Spells | 331 of 605 mapped. 217 pass resolution with a focused test, including 214 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
@@ -24,15 +24,15 @@ whose block lists darkvision twice. The attack columns overlap and cover only un
 
 | Quality | Paired | Unpaired | No special attack listed | Improved grab | Spell-like abilities | Poison |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Darkvision 60 ft. | 83 | 198 | 36 | 33 | 40 | 29 |
-| Low-light vision | 77 | 103 | 15 | 14 | 12 | 5 |
+| Darkvision 60 ft. | 92 | 189 | 27 | 33 | 40 | 29 |
+| Low-light vision | 78 | 102 | 14 | 14 | 12 | 5 |
 | Scent | 57 | 72 | 12 | 9 | 5 | 2 |
 | Tremorsense | 7 | 20 | 4 | 10 | 1 | 11 |
 | Blindsight | 6 | 8 | 1 | 5 | 0 | 0 |
 | Alternate form | 0 | 26 | 7 | 2 | 4 | 2 |
 
-A single source can have several playable forms. Of the 101 listed forms paired to 60-foot darkvision,
-24 fought without a light before this pass and all 101 now do. All eight forms paired to blindsight can
+A single source can have several playable forms. Of the original 101 forms paired to 60-foot darkvision,
+24 fought without light. All 111 now do, including ten new forms. All eight forms paired to blindsight can
 target invisible foes on their own plane and ignore visual concealment. The audit builds rank-one
 fighters. The fight tests cover the difference between those senses, summons and both sides of a fight.
 The spell tests cover gaining and losing sight. These checks leave the grades above unchanged.
@@ -40,16 +40,32 @@ The spell tests cover gaining and losing sight. These checks leave the grades ab
 Seven ancestries also carry darkvision into a fight. The dwarf and kobold use the first-level
 warrior entries. The goblin, gnoll, minotaur, ogre and troll use their namesake entries. These
 characters can already enter play through a calling. They count separately from fixed monster
-blocks. A gnoll with a battleaxe or a goblin with a morningstar would test the remaining gap
-between a generated character and a specific printed opponent.
+blocks. A gnoll guard now has its own fixed record. A generated gnoll commoner still uses its calling.
 
 The company’s light determines illumination for the encounter. Each combatant supplies its own senses.
 This approximation omits distances, colour, the medium carrying a signal, sensory organ failure and
 lights carried by the opposing side. Exploration still uses the company’s light for reading and searching.
 
-1. Prove adoption with one of the 36 unpaired darkvision records without a listed special attack.
-   Check a habitat, a reachable fight and a change in the odds from bringing light. A blank attack
-   list still leaves defences, ability scores and equipment to check.
+### Fixed opponents in generated dungeons
+
+The adoption script counts starting groups across four dungeon purposes and 24 seeds each.
+The control used this same build with each habitat’s optional `encounters` list removed in memory.
+A different choice changes subsequent groups, so totals differ.
+
+| Habitat lists | Groups | Paired | Both grades | Distinct source monsters | Sources with a passing form |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base | 3,061 | 1,781 | 406 (13.3%) | 43 | 14 |
+| With named forms | 3,022 | 1,831 | 628 (20.8%) | 54 | 30 |
+
+These are grades for the species id on the plan. The audit excludes later waves and does not check
+the final fighter after other variations or count encounters reached by a player. Eight of the ten
+new forms appeared. The chimera skeleton and wyvern zombie still need sightings in a larger sample.
+
+The gnoll guard’s battleaxe passes from creation through combat equipment and into the world.
+In `test/deep-leaves.test.ts` two guards yield and the company picks up both distinct axes.
+The same declaration covers armour and other fixed outfits.
+
+1. Model absent ability scores. Undead still use Constitution 10 and mindless forms Intelligence 1.
 2. Separate detecting a presence, locating a foe and seeing a target. Scent can warn the company
    before an ambush. Tremorsense needs shared ground and should lose a flying target. Low-light
    vision needs dim light. None of these alone should let the player read a scroll in total darkness.

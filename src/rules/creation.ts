@@ -38,7 +38,9 @@ export class Creation {
       const s = catalog.creature(raceId), st = s.statistics!;
       // A kind with Hit Dice is a fixed stat block: met at any level, its qualities and hit points are its own.
       const grow = st.growth && !st.hitDice ? Math.round(level / 8) : 0;
-      return { hitDie: st.hitDie ?? 0, attributes: {}, abilities: s.abilities ?? [], traits: s.traits ?? [],
+      const size = s.outfit && catalog.ancestry(s.outfit.ancestry)?.size;
+      return { hitDie: st.hitDie ?? 0, attributes: {}, abilities: s.abilities ?? [],
+        traits: size ? [...s.traits ?? [], size] : s.traits ?? [],
         weapons: [st.weapon], armor: st.armor ? [st.armor] : [],
         ...typeof st.attributes === 'object' ? { fixed: Object.fromEntries(Object.entries(st.attributes)
           .map(([k, v]) => [k, v + grow])) as Record<Attribute, number> } : {},

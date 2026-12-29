@@ -18,7 +18,8 @@ describe('the gnolls', () => {
   });
   it('come in to the way into every deep purpose\'s first level', () => {
     for (const purpose of Object.values(DeepPurposes.all)) {
-      expect(purpose.incomers?.map(g => g.ancestry)).toEqual(['gnoll']);
+      expect(purpose.incomers?.map(g => g.species
+        ? Canon.creature(g.species).outfit?.ancestry : g.ancestry)).toEqual(['gnoll']);
     }
   });
   it('move in under the reference town once the first dwellers of its way in are dead', () => {

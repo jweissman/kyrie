@@ -1,3 +1,8 @@
+import { DeepPurposes } from '../src/world/deep/deep-purposes';
+import { DeepLayouts } from '../src/world/deep/deep-layout';
+import { DeepPlans } from '../src/world/deep/deep-plan';
+import { DeepTime } from '../src/world/deep/deep-time';
+import { DeepParley } from '../src/world/deep/deep-parley';
 import { Summoning } from '../src/summoning';
 import { ShakingOff } from '../src/rules/shaking-off';
 import { StrikeMagic } from '../src/rules/strike-magic';
@@ -200,6 +205,47 @@ describe('a departing grappler', () => {
       expect(ctx.fighters).toContain(victim);
       expect(victim.statuses).toEqual([{ id: 'held_fast', by: owner.id, remaining: 1, grapple: true },
         { id: 'held_fast', by: bear.id, remaining: 1 }]);
+    }
+  });
+});
+
+describe('armed opponents of a people', () => {
+  const catalog = ItemCatalog.canon, guards = ['gnoll_guard', 'kobold_guard', 'ogre_guard'];
+  it('keeps the printed strike on the carried weapon through a save and lets it go when disarmed', () => {
+    for (const raceId of guards) {
+      for (const level of [1, 9]) {
+        const made = new Content('guards').createCreature(catalog, 'guard', { raceId, level });
+        const guard: Creature = JSON.parse(JSON.stringify(made));
+        CreatureSchema.validate(guard, catalog);
+        const fight = () => CombatProjection.fighter(catalog, guard, 'goblins');
+        const armed = fight(), kit = Canon.creature(raceId).outfit!;
+        expect(CreatureFidelity.row(raceId, armed).grades).toMatchObject({ structural: 'pass', resolution: 'pass' });
+        const item = guard.state.inventory!.find(i => i.definition === kit.weapon)!;
+        expect(armed.equipment.weapon.instance).toBe(item.id);
+        expect(Effects.modifiers(armed).darkvision).toBeTrue();
+        item.equipped = false;
+        expect(fight().equipment.weapon.id).toBe('fist');
+        expect(fight().equipment.weapon.attackBonus).toBeUndefined();
+        expect(fight().equipment.weapon.damageBonus).toBeUndefined();
+        item.equipped = true;
+        expect(fight().equipment.weapon).toEqual(armed.equipment.weapon);
+        guard.state.inventory = [];
+        expect(fight().equipment.armorAc).toBe(0);
+      }
+    }
+  });
+  it('puts axe-bearing gnolls into emptied cisterns and singing halls with their offer to bargain', () => {
+    for (const art of ['water', 'stone']) {
+      const purpose = DeepPurposes.of(art)!, key = 'guards', layout = DeepLayouts.make(purpose, 'site', key);
+      const { content, bands } = DeepPlans.of({ purpose, layout, key }, { waves: 1, below: false });
+      const gnolls = bands.find(b => b.beyond && b.species === 'gnoll_guard')!;
+      expect(gnolls.count).toBe(2);
+      const lines = DeepTime.lines(purpose, layout, content, { key }).join('\n');
+      expect(lines).toContain('Species gnoll_guard. Variant heavy_handed.');
+      expect(lines).toContain(`bargains(${gnolls.id})`);
+      expect(lines).toContain('lays down a battleaxe');
+      expect(DeepParley.sort(purpose.incomers![0]!)).toBe('folk');
+      expect(DeepParley.speaks(purpose.incomers![0]!)).toBeTrue();
     }
   });
 });

@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Creatures with lore
 
+  Scenario: A guard loses its printed weapon attack when disarmed
+    Spec: test/fell-owlbear.test.ts
+    In: armed opponents of a people
+    Test: keeps the printed strike on the carried weapon through a save and lets it go when disarmed
+
+  Scenario: A gnoll can offer terms in the room its band occupied
+    Spec: test/fell-owlbear.test.ts
+    In: armed opponents of a people
+    Test: puts axe-bearing gnolls into emptied cisterns and singing halls with their offer to bargain
+
+  Scenario: The jaws of a chimera skeleton deal different damage
+    Spec: test/skeletal-defenses.test.ts
+    In: the dead keep their shapes
+    Test: keeps the two jaws of a chimera distinct in the forecast and on the blow
+
   Scenario: The terrain selects a new ally from either spellbook
     Spec: test/summoning.test.ts
     Test: calls baboons, apes and monitor lizards with their own attacks from both books
@@ -424,3 +439,8 @@ Feature: Creatures with lore
     Spec: test/fell-owlbear.test.ts
     In: a departing grappler
     Test: releases only its own physical holds on flight, expiry, dismissal or replacement
+
+  Scenario: Two yielding guards leave two axes the company can take
+    Spec: test/deep-leaves.test.ts
+    In: what a band of the deep leaves where it was
+    Test: leaves a recoverable battleaxe for each yielding gnoll guard

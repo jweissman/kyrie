@@ -37,7 +37,10 @@ describe('the menagerie', () => {
     const monsters = Canon.catalogued.filter(id => Canon.creature(id).kind === 'monster');
     for (const id of monsters) {
       const kind = Canon.creature(id);
-      expect(kind.portrait, id).toBe('monsters/' + (kind.variantOf ?? id));
+      if (kind.outfit && !kind.variantOf) {
+        expect(kind.portrait, id).toBeDefined();
+        expect(kind.portrait, id).toBe(Canon.ancestries[kind.outfit.ancestry]!.portrait);
+      } else { expect(kind.portrait, id).toBe('monsters/' + (kind.variantOf ?? id)); }
     }
     for (const p of monsterPaintings.portraits) {
       expect([p.kind, existsSync(`web/reader/${p.file}`), existsSync(`web/reader/${p.large}`)]).toEqual([p.kind, true, true]);

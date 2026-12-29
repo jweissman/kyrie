@@ -1,6 +1,16 @@
 {
  "about": "Which Revised 3.5 SRD entry each catalog creature and spell answers to (data/sources/srd35), for the fidelity census (scripts/srd-fidelity.ts). A creature entry may say which SRD special attacks its conversion carries, and as what. Identities name the focused test that proves an entry's play identity (proof-slices.md). Conversions name the rule a field departs from the SRD by, which the census then reads as converted.",
  "creatures": {
+  "ogre_zombie": {"srd": "ogre-zombie"},
+  "kobold_zombie": {"srd": "kobold-zombie"},
+  "wyvern/wyvern_zombie": {"srd": "wyvern-zombie"},
+  "grey_render/gray_render_zombie": {"srd": "gray-render-zombie"},
+  "chimera/chimera_skeleton": {"srd": "chimera-skeleton"},
+  "owlbear/owlbear_skeleton": {"srd": "owlbear-skeleton"},
+  "wolf/wolf_skeleton": {"srd": "wolf-skeleton"},
+  "ogre_guard": {"srd": "ogre"},
+  "kobold_guard": {"srd": "kobold-1st-level-warrior"},
+  "gnoll_guard": {"srd": "gnoll"},
   "centipede/tiny_centipede": {"srd": "monstrous-centipede-tiny", "carries": {"poison": "rider:numbed"}},
   "centipede/small_centipede": {"srd": "monstrous-centipede-small", "carries": {"poison": "rider:numbed"}},
   "centipede/large_centipede": {"srd": "monstrous-centipede-large", "carries": {"poison": "rider:numbed"}},
@@ -1122,6 +1132,14 @@
   "fog_cloud_ocean": "fog-cloud"
  },
  "identities": {
+  "wolf/wolf_skeleton": "test/skeletal-defenses.test.ts",
+  "owlbear/owlbear_skeleton": "test/skeletal-defenses.test.ts",
+  "chimera/chimera_skeleton": "test/skeletal-defenses.test.ts",
+  "kobold_zombie": "test/skeletal-defenses.test.ts",
+  "ogre_zombie": "test/skeletal-defenses.test.ts",
+  "wyvern/wyvern_zombie": "test/skeletal-defenses.test.ts",
+  "grey_render/gray_render_zombie": "test/skeletal-defenses.test.ts",
+  "gnoll_guard": "test/fell-owlbear.test.ts",
   "aid": "test/arcane-corrections.test.ts",
   "false_life": "test/arcane-corrections.test.ts",
   "charm": "test/arcane-corrections.test.ts",

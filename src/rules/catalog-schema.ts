@@ -220,7 +220,8 @@ export interface Statistics {
   // its plain blow is all of them, a roll each, as one action. Its weapon alone when unstated.
   attacks?: string[];
   // Fixed ascending attack and signed damage bonuses, one for each natural attack in order.
-  strikes?: { attackBonus: number; damageBonus: number }[];
+  // Two bites in the same routine may use different dice.
+  strikes?: { attackBonus: number; damageBonus: number; damage?: string }[];
   // Orsino's template growth for a creature made above first level: every fixed attribute rises by round(level / 8),
   // and a monster's hit points are base + Constitution modifier + perLevel × level (an animal's stay fixed).
   growth?: { hitPoints?: { base: number; perLevel: number } };
@@ -291,6 +292,9 @@ export interface Species {
   // not (a lich, a vampire).
   least?: number;
   statistics?: Statistics; abilities?: string[]; traits?: string[];
+  // A printed opponent of a people. The armament is real gear. Its bonuses belong to that weapon alone.
+  outfit?: { ancestry: string; weapon: string; armor?: string;
+    attackBonus: number; damageBonus: number; damage?: string };
   // Its typed defenses (see Defenses): immunity, resistance flat or fractional, reduction unless an attack's tag
   // passes it, regeneration unless harm of a kind stops it. The old resistance map (Orsino's fractions) is still
   // read, and becomes fraction defenses as the canon loads (Canon.defended), so nothing reads it after.
@@ -480,6 +484,8 @@ export interface Plant {
 // A kind of country (data/catalog/habitats.json): what it is on the land — the land covers, region terrains, kinds of
 // site and road forms that are it, and whether it is the ground beside water — and Orsino's terrain.
 export interface Habitat {
+  // Fixed forms named for this habitat alone, alongside the base kinds that live there.
+  encounters?: string[];
   name: string; orsino?: string; covers?: string[]; terrains?: string[]; sites?: string[]; forms?: string[];
   water?: boolean;
   // A habitat of the ground beside the sea (what lives in the sea is seen from its shore).

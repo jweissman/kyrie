@@ -4256,6 +4256,11 @@ Source: asks/2026-12-28-srd-forward.md.
 Count overlapping needs across source records and prove a shared rule in play. Adds to DR-544.
 Source: asks/2026-12-28-srd-adoption.md.
 
+### DR-546 · Extend SRD migration through to play · 2026-12-28 · active
+
+Carry the rules through fixed opponents, measured encounters and the engine's checks of their use.
+Adds to DR-545. Source: asks/2026-12-28-srd-migration.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

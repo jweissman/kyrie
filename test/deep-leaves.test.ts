@@ -42,7 +42,7 @@ const made = async (act: string) => {
 // Newcomers who would rather bargain, as the deep's are written (data/generation/deep/time.kyrt), come to yield.
 const yielding = async (also = '') => {
   const t = await start('l0', KyrTemplates.group(DeepTime.template, 'bargain',
-    { id: 'gang', label: 'the gang', beyond: 'beyond' }, 'deep leaves').join('\n') + also);
+    { id: 'gang', label: 'the gang', beyond: 'beyond', weapon: 'a spear' }, 'deep leaves').join('\n') + also);
   await t.perform('wait');
   expect(t.world.test({ kind: 'call', name: 'yielded', args: ['t__gang', 'party'] })).toBe(true);
   return t;
@@ -88,6 +88,20 @@ describe('what a band of the deep leaves where it was', () => {
     expect(at(t, 'den')).toContain(purse);
     expect(arms(t).length).toBeGreaterThan(0);
   }, 60000);
+  it('leaves a recoverable battleaxe for each yielding gnoll guard', async () => {
+    const bargain = KyrTemplates.group(DeepTime.template, 'bargain',
+      { id: 'gang', label: 'the gang', beyond: 'beyond', weapon: 'a battleaxe' }, 'deep leaves').join('\n');
+    const source = kyr('territorial', bargain).replace('Ancestry human. Calling warrior.', 'Species gnoll_guard.');
+    const t = await Tiny.start(source, { seed: 'l0', horizon: ['inhabitants', 'belongings', 'probing'],
+      party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 4 }] });
+    await t.perform('wait');
+    expect(JSON.stringify(t.leaf)).toContain('lays down a battleaxe');
+    const axes = arms(t).map(r => r.args[0]!).filter(id => t.world.one('itemKind', id) === 'battleaxe');
+    expect(new Set(axes).size).toBe(2);
+    const pile = t.session.campaign.available().find(c => c.id.startsWith('take_pile('))!;
+    await t.perform(pile.id);
+    for (const id of axes) { expect(t.world.one('ownedItem', id)).toBe('t__member_party_1'); }
+  });
   // P137 to P141: let by, and told on the next page that "they do not wait to warn" (OR-11591).
   it('and it says why it lets the company by, and is not told after as one that falls on whoever comes', async () => {
     const said = { seen: 'gang_seen', room: 'den', gone: 'gang', id: 'gang', routed: '-', picked: '-',
