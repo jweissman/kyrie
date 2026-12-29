@@ -2,14 +2,14 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, Delta, EntityIndex, ModuleWriter, Spatial, ObservationText,
   Chapters } from 'kyr-lang';
-import { AskedKept } from './asked-kept';
 import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types'; import { Outcome } from './outcome';
 import { Stories } from './stories';
-import { CompanyRecall } from './company-recall';
+import { CompanyRecall } from './company-recall'; import { CompanyKnowledge } from './company-knowledge';
+import { CompanySenses } from './company-senses'; import { Typography } from './typography';
 import { ContestedOpening, Processes, type ProcessWaits } from '../process';
 import { Outmatched } from './outmatched';
 import { InstalledBy } from '../installed-by';
@@ -115,7 +115,7 @@ export class Undertakings {
       .map(({ o, def, story, near }) => ({ id: o.id, text: FictionalTime.prose(o.text), ...story ? { story } : {},
         ...o.id === followed ? { followed: true as const } : { follow: `follow:${o.id}` },
         ...o.id === followed && chosen ? { chosen: true as const } : {},
-        ...def && o.id !== followed && AskedKept.unasked(campaign, def) ? { unasked: true as const } : {},
+        ...def && o.id !== followed && this.unasked(campaign, def) ? { unasked: true as const } : {},
         ...def && Stakes.own(def) ? { own: true as const } : {}, ...near && near !== 'known' ? { near } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
           ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def, world),
@@ -123,6 +123,36 @@ export class Undertakings {
     const folded = this.folded(campaign, ordered), leads = this.leads(campaign);
     return { objectives: folded.map(o => o.text), ...folded.length ? { aims: folded } : {},
       ...leads.length ? { leads } : {} };
+  }
+  // What the company asked after (DR-541): what somebody told it because it asked, and it has not been to see since. It
+  // is kept beside what it means to do and is no aim: one of them chosen (seeks: data/rules/discovery.kyr) is an aim
+  // like any other, and leaves the list; and so does one it has been to, or met whoever it was about, or whose story is
+  // over, with no press. What was only told it unasked is in neither list. The champion's dog asked after at the
+  // shrine was nowhere among a company's aims, and a mill never asked about stood first (returner-v3-3, P82 and P191).
+  // The last asked first, each with who told it, and the aim it is once chosen, as say has its words: none to follow
+  // yet where it lies past the edge of what the company has a map of; and none where an aim already leads.
+  static askedAfter(campaign: CampaignView, aims: Screen['aims'] = [], say: (o: Objective) => string)
+    : Pick<Screen, 'askedAfter'> {
+    const open = new Map(Processes.sought(campaign).map(s => [s.fact, s]));
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    const led = new Set(aims.filter(a => !a.unasked).flatMap(a => a.places ?? []));
+    const list = this.asked(campaign, [...open.keys()]).flatMap(({ fact, who, said }) => {
+      const { aim, near } = open.get(fact)!, to = aim.toward?.[0], text = Typography.curl(say(aim));
+      const told = `${CompanySenses.label(campaign, who).split(',')[0]!} told you: ${Typography.curl(said)}`;
+      // Of somebody and not of somewhere, whom to go to is said after it.
+      return to && led.has(to) ? [] : [{ id: aim.id, text,
+        told: to && byId.get(to)?.type === 'group' ? `${told} ${text}` : told,
+        ...near ? { follow: `follow:${aim.id}` } : {}, ...to ? { places: [to] } : {} }];
+    });
+    return list.length ? { askedAfter: list } : {};
+  }
+  // Whether an aim is of something of the country only told the company unasked, and not chosen since.
+  private static unasked(campaign: CampaignView, aim: Objective): boolean {
+    const facts = Processes.unsought(campaign, aim);
+    return facts.length > 0 && !this.asked(campaign, facts).length;
+  }
+  private static asked(campaign: CampaignView, facts: readonly string[]) {
+    return CompanyKnowledge.asked(campaign, campaign.playerActor ?? 'party', new Set(facts));
   }
   // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468).
   private static parts(campaign: CampaignView, def: Objective | undefined, world: CampaignView['world']) {

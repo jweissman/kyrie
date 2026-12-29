@@ -146,7 +146,7 @@
   "buried": {
     "warning": "A lead plate says, ‘KEEP OUT, if you are fewer than four or below the tenth level. Go in, and {boss}’s troops march on {town} in six hours.’",
     "aid": "{person} in {town} can open a private stair down to {room}: ask there about {boss}.",
-    "who": "Ask who {boss} is",
+    "ask": "Ask who {boss} is",
     "told": "‘She pays the dead,’ says {person}. ‘Whoever’s face is on her pennies gets up and marches.’",
     "lent": "Lent to you against {boss}.",
     "penny": "The disk is a penny with a boy in a cart stamped on it. Round the edge runs a name: {person}.",

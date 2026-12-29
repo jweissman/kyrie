@@ -407,7 +407,7 @@ export class PlaySession {
     try { return await controller(battle); } finally { this.campaign.fighting = false; }
   }
   // An aim chosen to follow (the glance offers it as an act: HeldLead.pull): no time passes, and no world fact changes
-  // but that one of what the company asked after is now to be seen about (AskedKept), so it is told as a command and
+  // but that one of what the company asked after is now to be seen about (Undertakings), so it is told as a command and
   // kept in the steps, for the browser, the terminal and a replay alike.
   private follow(aim: string): CampaignEvent {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now, or one of what was

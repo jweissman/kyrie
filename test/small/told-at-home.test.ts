@@ -72,7 +72,9 @@ describe('a story told of at home', () => {
     expect(inn).toContain('Topic gate_quarn_beyond_told_far with far_innkeeper ');
     expect(inn).toContain('Topic gate_quarn_beyond_back_far with far_innkeeper ');
     expect(inn).not.toContain('back_far_aim');
-    expect(inn.match(/Objective /g)).toHaveLength(1);
+    // And one the player may choose of what was asked after (DR-541).
+    expect(inn).toContain('Objective gate_quarn_beyond_go when seeks(party, gate_quarn_beyond) until ');
+    expect(inn.match(/Objective /g)).toHaveLength(2);
     expect(['region__gate_quarn_beyond_back_home_aim', 'region__gate_quarn_lead_aim', 'pquarn__bear']
       .map(a => RegionIds.tellingOf(a))).toEqual(['pquarn', undefined, undefined]);
   });

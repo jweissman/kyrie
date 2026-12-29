@@ -63,7 +63,7 @@ export class Notebook {
   static meaning(screen: Screen): boolean {
     return !!(screen.deadlines.length || (screen.aims ?? screen.objectives).length || screen.askedAfter?.length);
   }
-  // What the company asked after and has not been to see (AskedKept; DR-541), the last asked first: who told it and
+  // What the company asked after and has not been to see (Undertakings; DR-541), the last asked first: who told it and
   // what they said, and the row that makes it an aim.
   private static asked(screen: Screen): Note[] {
     return (screen.askedAfter ?? []).map(a => ({ id: a.id, kind: 'asked', title: AimSaid.title(a.text), kicker: 'Asked after',

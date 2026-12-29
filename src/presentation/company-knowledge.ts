@@ -113,7 +113,7 @@ export class CompanyKnowledge {
   }
   // Of these facts, those that came as the answer to a question the company put to somebody, with who gave it and what
   // was said, the last first: never what was told with an answer to something else, nor unasked, nor what is over
-  // (AskedKept).
+  // (Undertakings).
   static asked(campaign: CampaignView, actor: string, facts: ReadonlySet<string>)
     : { fact: string; who: string; said: string }[] {
     if (!facts.size) { return []; }

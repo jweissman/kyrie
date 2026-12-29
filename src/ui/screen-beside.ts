@@ -1,14 +1,13 @@
 import type { Entity, World } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { MemberRow, Screen } from '../presentation/screen-types';
-import type { PlayerSnapshot } from '../presentation/player-view';
 import type { PlayerFrame } from '../presentation/player-frame';
 import type { KnownNames } from '../presentation/known-names';
 import { ChartModel } from '../presentation/chart-model';
 import { Itineraries } from '../presentation/itinerary';
 import { Quarters } from '../presentation/quarters';
 import { Undertakings } from '../presentation/undertakings';
-import { AskedKept } from '../presentation/asked-kept';
+import { PlayerView, type PlayerSnapshot } from '../presentation/player-view';
 import { Owed } from '../narrative/owed';
 import { TalkWeight } from '../presentation/talk-weight';
 import { Deeds } from '../presentation/deeds';
@@ -37,8 +36,8 @@ export class ScreenBeside {
     const charted = ChartModel.kept(world, view.actor, entities, { visited, here });
     return [{ purse: ScreenPurse.of(campaign, view.resources), knowledge: at.knowledge(view, world, names),
       ...Deeds.seen(campaign, view), ...BondsShown.shown(campaign) }, { formations: at.formations(campaign),
-      ...aims, ...AskedKept.shown(campaign, aims.aims), ...Owed.shown(campaign),
-      ...TalkWeight.shown(campaign, frame) }, charted,
+      ...aims, ...Undertakings.askedAfter(campaign, aims.aims, o => PlayerView.aim(campaign, o)),
+      ...Owed.shown(campaign), ...TalkWeight.shown(campaign, frame) }, charted,
     { ...Itineraries.shown(campaign, entities, charted.region), ...Quarters.shown(world, entities, here) }];
   }
   // The town's plan, of the screen as it is laid (TownPlan reads its place, its ways and what is around it).
