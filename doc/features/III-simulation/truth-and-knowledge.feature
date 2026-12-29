@@ -20,5 +20,12 @@ Feature: What is true apart from what anyone knows of it
       or thing, by whether its condition holds a fact behind it; told things framed as told apart (DR-045). A ratchet
       that only falls | the owner, 29 December (asks/2026-12-29-what-beta-was-for.md; DR-580)
     How: read from the templates' own conditions and effects, beside the consequence census, which counts acts alone
-    Status: open (29 Dec)
+    Spec: test/said-held.test.ts
+    In: what is said and not held
+    Test: gains nothing, of the company, of anybody there, or of whoever says it
+    Status: closed (29 Dec, held-words-1229): scripts/census/said-held.ts reads 6,182 sentences. 803 say something the
+      world could hold: 455 are held, 198 are in the Book alone, and nothing holds 150 (156 before the five a player
+      meets first were mended): 42 said of the company, 65 of others there, 43 of the speaker's own life. Each of the
+      three is a ratchet (said-held.you, .here, .self); the village's own are held in the small lane
+      (test/small/said-held). It is a floor, and what it can be believed for is in its header (DR-584)
     When: M22-beta, Instruments

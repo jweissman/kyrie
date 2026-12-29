@@ -4072,6 +4072,20 @@ Trade-off: no aim leads there, so a player who never looks in on the smith never
 
 Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
 
+### DR-584 · What is said and not held is counted by the words' own conditions, as a floor · 2026-12-29 · active
+
+- **A claim** is that somebody did a thing, is somewhere, has or owes something, always does it, or that a thing is
+  gone or shut. A room's look and a gesture made now are none: they are the fact.
+- **Held** is a condition or a write in the world. Who is present, awake or willing, the hour, and whether it was said
+  before only say when it can be heard. **The Book alone** is counted apart: a fact taught is the same words again.
+- **Told as told** is left out (DR-045): hearsay, a letter or an inscription, the doings of those long dead, a question.
+- **By whom it is said of,** three ratchets: the company, others there, and the speaker's own life. The first is what a
+  player can catch out at once; the last costs least, and comes last.
+- **The trade-off:** it is read from the source with no compiler, in a second and a half, so it counts too few and not
+  too many: a condition on something else passes for a ground. A count that needed a world drawn would be truer and dearer.
+
+Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-045, DR-580. Rows: OR-13583. Capability: III-simulation/truth-and-knowledge.feature.
+
 ### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
 
 The owner: "many intelligent monster races (all fey, dragons, celestials, demons etc) at least _some_ beasts (familiars,
