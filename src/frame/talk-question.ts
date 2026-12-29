@@ -18,6 +18,7 @@ import type { CampaignView } from '../campaign-view';
 import { PlayerFrame } from '../presentation/player-frame';
 import { RefusalReading } from '../presentation/refusal-reading';
 import { SpeechOwed } from '../presentation/speech-owed';
+import { Knowing } from '../presentation/knowing';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
 import type { Books, SheetNode } from './sheet-tree';
@@ -158,13 +159,13 @@ export class TalkQuestion {
     const heard = conversation?.heard?.flatMap(put => this.ids(all, [put]));
     // What the page leads to them for: within their talk, or the act itself, a row of the page (Served).
     const act = g?.acts.find(a => a.subject === who), led = act?.for ?? act?.command;
-    const marked = this.turnedBy(g, who, conversation);
+    const marked = this.turnedBy(g, who, conversation), cheaper = Knowing.cheaper(campaign, who, all);
     // What bears a colour of the Atlas, by its one fold (Threads, the owner, 30 November: "the heuristic should promote
     // those actions"): among the few before what bears none.
     const replies = this.replies(g, talk, screen.paying ?? [], asked);
     const coloured = Object.keys(replies).filter(id => Emphasis.ranked(replies[id]!.flatMap(l => l.witnesses
       .flatMap(w => w.aspects)), true).length);
-    const focused = TalkFocus.of(rest, { ...led ? { led } : {}, marked, ...heard ? { heard } : {}, asked,
+    const focused = TalkFocus.of(rest, { ...led ? { led } : {}, cheaper, marked, ...heard ? { heard } : {}, asked,
       weighty: screen.weighty ?? [], paying: screen.paying ?? [], coloured });
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back.
@@ -190,11 +191,11 @@ export class TalkQuestion {
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
-    const salient = [...new Set([...sought, ...TalkFocus.told([...first, ...care, ...own, ...wanted, ...news])])];
+    const salient = TalkPages.salient([...first, ...care, ...own, ...wanted, ...news], { sought, care, cheaper });
     // Their care first of all: the bed kept for a company at night had stood on the second page, behind a blue question
     // and a green Trade (OR-12602).
     const order = TalkFocus.unforced(TalkPages.after(past, asked, leads && bears
-      ? [...TalkPages.fronted(salient, care, bearing), ...focused.more]
+      ? [...TalkPages.fronted(salient, { care, cheaper }, bearing), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more]), room - Number(trades && !leads), asked);
     // Everything asked and nothing new to say (OR-5445): the page leads with the leave, and what can be asked again is
     // a page on (Ask again…). A gold-follower on Iscoed had asked Carlin each thing again twice over, the leave beside
@@ -205,7 +206,7 @@ export class TalkQuestion {
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
     const said = TalkPages.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
-      kept: TalkPages.kept.bind(TalkPages, care, screen.paying), weighty: screen.weighty });
+      kept: TalkPages.kept.bind(TalkPages, [...care, ...cheaper], screen.paying), weighty: screen.weighty });
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
     const waits = owed.length > 0 && room === 1 && later.length > 1;
