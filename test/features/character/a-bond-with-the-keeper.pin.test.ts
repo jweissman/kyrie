@@ -53,7 +53,7 @@ describe('Character › A bond with the keeper', () => {
     expect(labels().some(l => /missing bell|come with you|join the company/.test(l))).toBe(false);
     expect(s.bonds).toBeUndefined();
     await act('who would come along');
-    await act('about the shrine.s missing bell');
+    await act('the shrine.s missing bell');
     expect(told()).toMatch(/The bell went the night the last keeper did\. Ask Finnan who had it/);
     expect(standing('priest')).toBe(1);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: acquainted$/)]);

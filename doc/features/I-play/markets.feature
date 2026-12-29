@@ -20,9 +20,9 @@ Feature: Markets and prices
     Test: orders the haggle over them, the wares, then the sales and what cannot be paid for, each price its row's own
 
   Scenario: A lamp's row says that the company has no oil for it before it is bought
-    Spec: test/small/said-before-pressed.test.ts
-    In: what follows from an act
-    Test: is beside a lamp on a counter where the company has no oil, and not where it has
+    Spec: test/small/lantern-lit.test.ts
+    In: a lantern bought
+    Test: without oil, says so at the sale, in the pack and in the provisions
     Sources: impatient-presser-v3-11, P30, 28 December
 
   Scenario: The trade's page kept through a thing bought
