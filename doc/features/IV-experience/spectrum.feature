@@ -971,3 +971,17 @@ Feature: The Spectrum: the player descaled, a rendering option
       whole where there is no room for it, and never ends in the middle of a companion's name (SaidRoom.useWhole),
       looked at on the walk to the stair at 390 (test/spectrum-browser.test.ts, ZxWalk.cut), where two had
     When: M22-beta, Game
+
+  @OR-13393 @P2 @defect
+  Scenario: What a page asks stands over its rows in the Spectrum, however long the telling before it
+    Wanted: "You have a perk to choose, one of these. Being radiant, you could take Spoken To First: …" whole, over "Take
+      Spoken To First" and "Take Blade focus". After a night's sleep, a parting, a letter and a level it had stood below
+      the box's foot, and the two rows over nothing that said what they were | the impatient presser's cold play of the
+      live village, 28 December (v3-11, P119)
+    Spec: test/small/spectrum-answer.test.ts
+    In: the answer to a press, in the Spectrum
+    Test: is what the page asks, where it asks something, and never the telling before it
+    Status: closed (29 Dec, played-pages-1229): what a page asks is the answer the box holds whole, whichever question it
+      is (ZxTold.asking), as the painted page has held it; it had been so for a grave act alone. The telling before it
+      is above, under the sign that there is more
+    When: M22-beta, Game
