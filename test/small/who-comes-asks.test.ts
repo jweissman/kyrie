@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
 // Whoever comes to where the company stands, by no act of its own, with something to ask it, asks it, and the page is
@@ -48,5 +49,28 @@ describe('whoever comes with a question', () => {
     await t.play('To the yard');
     expect(t.session.focus.kind).toBe('place');
     expect(t.journey.holds('asks', 't__hob', 'party')).toBe(false);
+  });
+});
+
+// Giles had asked for an hour at a wall; two hours on, his talk opened on two answers and what he looks like, and said
+// nowhere what was asked (impatient-presser-v3-11, P81; OR-13342).
+const wall = `
+  Place bones "the bone-house" is room indoors.
+  Place porch "the porch" is room indoors.
+  Passage stair "the stair" is path between bones and porch taking 10 minutes.
+  Company party "You" of 1 at porch.
+  Person hob "Hob Ware" at porch { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
+  Initially Assert travelsWith(hob, party).
+  Stage favour "a favour" of hares-in-the-wall at ?here when at(party, ?here) and at(party, bones)
+    and travelsWith(?who, party) { asker bound to ?who. }
+  Goal false.`;
+describe('one of the company who waits for an answer', () => {
+  it('says again what they asked, as they are turned to', async () => {
+    const t = await Tiny.start(wall, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+    await t.play('To the bone-house', 'To the porch', 'Wait an hour');
+    await Played.perform(t.session, 'focus:talk:t__hob');
+    asked(t);
+    expect(talked(t)).toEqual(['Hob Ware asked you at the bone-house, an hour ago: ‘My father cut hares on everything. '
+      + 'He told us he was two days in here. Give me an hour with it.’']);
   });
 });

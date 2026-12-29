@@ -96,6 +96,10 @@ export class Processes {
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
   // Who of those who go with the company have asked something of it so far.
   static askers(campaign: ProcessSource): readonly string[] { return ProcessAsks.askers(campaign); }
+  // The story by which somebody still waits on an answer of the company's, and where they asked it.
+  static unanswered(campaign: ProcessSource, who: string, offered: readonly Operator[]) {
+    return ProcessAsks.unanswered(campaign, who, offered);
+  }
   // Who waits on that answer, away from where they asked: it is said to them.
   static awaits(campaign: ProcessSource, action: Operator): string | undefined {
     const at = this.asked(campaign, action);
