@@ -46,9 +46,11 @@ class GoldOnThePage {
     if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
-  // An aim the page offers to be taken up, by its row.
-  static async offered(d: MonoDriver): Promise<string | undefined> {
-    const row = d.page.locator('.intentions [data-choice^="follow:"] >> visible=true').first();
+  // An aim the page offers to be taken up, by its row: a decision of its own, or the way out that takes it up as it is
+  // gone by (HeldWay: "Set out to look for your sister", the first row of a life since DR-510).
+  static async offered(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
+    const taken = s.glance?.acts.find(a => a.takes)?.choice;
+    const row = d.page.locator(`.intentions [data-choice${taken ? `="${taken}"` : '^="follow:"'}] >> visible=true`).first();
     return await row.count() ? await row.getAttribute('data-choice') ?? undefined : undefined;
   }
   // A stop said with what the engine led and what the page drew in its place.
@@ -91,7 +93,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       }
       if (!gold && (s.mode === 'talk' || s.asking)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       // No aim followed yet, and one offered to take up (a new life's first row): taken up, the gold is that aim's.
-      if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d); }
+      if (!gold && !(s.aims ?? []).some(a => a.followed)) { gold = await GoldOnThePage.offered(d, s); }
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
       places.push(s.place?.id ?? s.mode); marks.push(seen.get(mark)!);
