@@ -71,7 +71,8 @@ export class RestingPage {
     });
     return !!c.command?.startsWith('focus:page:') || ways.has(c.id) || ways.has(c.command ?? '');
   }
-  golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
+  golden(c: Choice): boolean { return this.tone(c) === 'gold'; }
+  private tone(c: Choice): string | undefined { return this.of('tone', c, () => PlaceMarks.tone(this.menu, c)); }
   // Whether it is the aim's: its gold, or the way that the page's own need says is its way, at a risk (HeldActs.risk).
   // The last of what the engine leads with, that one lay under More… wherever the way back had the fourth row, and the
   // page that named it had no row to go by (thorn's mage at the head of the stair, twice; OR-12531).
@@ -87,7 +88,7 @@ export class RestingPage {
   // What gives its place among the four to nothing: the aim's gold or its way at a risk, what it waits on done here,
   // a danger, what will not wait, whoever has something new to say, and an act begun here.
   stays(c: Choice): boolean {
-    return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
+    return ['gold', 'red'].includes(this.tone(c) ?? '') || c === this.pressing || c === this.word
       || c === this.advance || this.risked(c) || this.begun(c);
   }
   // Whether the company stands in a room of a site.
@@ -148,8 +149,14 @@ export class RestingPage {
     if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
-  private once<T>(key: string, read: () => T): T {
+  once<T>(key: string, read: () => T): T {
     if (!this.kept.has(key)) { this.kept.set(key, read()); }
     return this.kept.get(key) as T;
+  }
+  // The same of one row, which is asked of it for each way that the place could be laid (Gathering).
+  of<T>(key: string, c: Choice, read: () => T): T {
+    const rows = this.once(`row:${key}`, () => new Map<Choice, T>());
+    if (!rows.has(c)) { rows.set(c, read()); }
+    return rows.get(c) as T;
   }
 }

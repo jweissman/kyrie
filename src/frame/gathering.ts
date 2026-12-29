@@ -43,20 +43,29 @@ export class Gathering {
     const us = new Gathering(page, at).talked(at);
     let to = at;
     for (const led of ['kept', 'off', 'after'] as const) {
-      to = new Gathering(page, us, led).least(at);
+      const by = new Gathering(page, us, led);
+      if (led === 'off' && !by.gains) { continue; }
+      to = by.least(at);
       if (this.pages(page, to) <= 2) { break; }
     }
     return to;
   }
+  // Whether any row that the page leads with for a reason may give its place, where all of them are put off: where none
+  // may, the place would be tried over again as it was with them kept (OR-13486: the green of a village, of thirty-five
+  // rows, was laid fifty times over on the way to it, a fifth of what its page cost).
+  private get gains(): boolean {
+    return this.page.ledFor(2).some(c => !this.stays(c) && !this.at.held.includes(c));
+  }
   // The first try that makes it two pages, else the one of fewest.
   private least(at: Seats): Seats {
-    const { page } = this;
-    let least = at;
-    for (const from of [this.company(this.filled), this.company(this.filled, at.four)]) {
+    const { page, filled } = this, us = this.company(filled), all = this.company(filled, at.four);
+    let least = at, fewest = Gathering.pages(page, at);
+    // Where none of the company is among the four, it is one place to try and not two.
+    for (const from of us === all ? [us] : [us, all]) {
       for (const by of this.tried(from)) {
-        const to = by && this.talked(by);
-        if (to && Gathering.pages(page, to) < Gathering.pages(page, least)) { least = to; }
-        if (Gathering.pages(page, least) <= 2) { return least; }
+        const to = by && this.talked(by), pages = to ? Gathering.pages(page, to) : fewest;
+        if (to && pages < fewest) { [least, fewest] = [to, pages]; }
+        if (fewest <= 2) { return least; }
       }
     }
     return least;
@@ -70,21 +79,24 @@ export class Gathering {
     return !this.stays(c) && !held.includes(c)
       && (this.led === 'off' || !this.page.ledFor(this.led === 'kept' ? 2 : 3).includes(c));
   }
-  // Each try, worked out only as it is come to.
+  // Each try, worked out only as it is come to, and none that is one of the others again: what nothing folds in is the
+  // same with all of it folded, and what none of the four's ways may be put off is no try of its own.
   private *tried(us: Seats): Generator<Seats | undefined> {
     yield this.filled;
     yield us;
     const folds = this.folds(us), all = this.folded(us, folds, true);
-    yield this.folded(us, folds);
+    if (folds.length) { yield this.folded(us, folds); }
     yield this.ways(us);
-    yield this.ways(all);
-    yield this.ways(this.given(us));
-    yield this.ways(this.given(all));
+    if (folds.length) { yield this.ways(all); }
+    const given = this.given(all);
+    if (folds.length) { yield this.ways(this.given(us)); }
+    yield this.ways(given);
     yield this.things(all, folds);
-    yield this.things(this.ways(all, true), folds);
-    yield this.things(this.ways(this.given(all), true), folds);
+    const ways = this.ways(all, true);
+    yield this.things(ways, folds);
+    yield this.things(this.ways(given, true), folds);
     yield this.things(this.spared(all), folds);
-    yield this.things(this.spared(this.ways(all, true)), folds);
+    yield this.things(this.spared(ways), folds);
   }
   // How many pages the place's own rows are: the four, and four to a page after them. What can be done about a danger
   // here is on pages of its own beside them (DangerRows).
@@ -110,7 +122,9 @@ export class Gathering {
     return { ...at, bumped: at.bumped.filter(c => !there.has(c)), kept: at.kept.filter(c => !there.has(c)) };
   }
   // Whoever the page has just told of, then the first of the rest, where the four leave a place.
-  private get filled(): Seats {
+  private get filled(): Seats { return this.filling ??= this.fill(); }
+  private filling?: Seats;
+  private fill(): Seats {
     const { page, at } = this, free = page.room - at.four.length;
     if (free < 1) { return at; }
     return this.off(at, this.near(at, free), near => ({ four: [...at.four, ...near] }));
@@ -129,8 +143,8 @@ export class Gathering {
   private company(at: Seats, four: readonly Choice[] = []): Seats {
     const { page } = this, us = page.menu.scene.subjects.filter(x => x.kind === 'companion');
     const of = [...four.filter(c => !this.stays(c) && !at.held.includes(c)), ...at.bumped,
-      ...at.kept.filter(c => !PlaceRest.apart(c))].filter(c => !page.golden(c) && us.some(x => c.id === `${x.id}#talk`
-        || !!c.command && Attending.all(x.choices).some(o => o.command === c.command)));
+      ...at.kept.filter(c => !PlaceRest.apart(c))].filter(c => us.some(x => c.id === `${x.id}#talk`
+        || !!c.command && Attending.all(x.choices).some(o => o.command === c.command)) && !page.golden(c));
     return of.length < 2 ? at : this.behind(at, { row: GatheredRow.row(GatheredRow.company, of), of });
   }
   // The rows given their one row's place, the first of theirs.

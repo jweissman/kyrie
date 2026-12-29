@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import type { Choice } from '../../src/presentation/choice-list';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceMarks } from '../../src/frame/place-marks';
 import type { PlaceAsked } from '../../src/frame/place-question';
+import { PlaceRest } from '../../src/frame/place-rest';
 import { TimeRow } from '../../src/frame/time-row';
 import { GatheredRow } from '../../src/frame/gathered-row';
 import { WaysRow } from '../../src/frame/ways-row';
@@ -17,8 +19,9 @@ class Pages {
     const { own, of } = this.asked({}).page;
     this.all = Array.from({ length: own ?? of }, (_, page) => this.asked({ page }));
   }
-  asked(at: Asked): PlaceAsked {
-    const framed = MenuTree.framed({ entries: [], screen: this.t.screen, leaf: this.t.leaf } as never);
+  asked(at: Asked): PlaceAsked { return Pages.asked(this.t, at); }
+  static asked(t: Tiny, at: Asked): PlaceAsked {
+    const framed = MenuTree.framed({ entries: [], screen: t.screen, leaf: t.leaf } as never);
     return MenuTree.question(framed, { kind: 'place', ...at }).place!;
   }
   get rows(): string[][] { return this.all.map(p => p.rows.map(r => r.label)); }
@@ -310,5 +313,22 @@ describe('whoever goes with the company, at a place of more rows than two pages 
       .toEqual(['Who do you talk to?', talks]);
     const few = await joined(1, 0);
     expect(few.rows.flat().filter(l => l.startsWith('Talk '))).toEqual(['Talk to Cyril']);
+  });
+});
+// The green of a village, thirty-five rows, was laid fifty-two times over before its page was drawn, and each row's
+// standing and marks were worked out again for each: a fifth of what the page cost, and the dearest part of a life's
+// first way (OR-13486).
+describe('a place that nothing makes two pages', () => {
+  it('is not laid the same way twice, and the mark of each of its rows is read once for all the ways', async () => {
+    const others = ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit'];
+    const t = await start(green(8, 5).replace('Company party',
+      `${folk('green', friends, true)} ${folk('green', others, false)} Company party`));
+    const laid = spyOn(PlaceRest, 'count'), marked = spyOn(PlaceMarks, 'tone');
+    try {
+      const asked = Pages.asked(t, {}), rows = asked.others!.length + asked.rows.length;
+      expect(asked.page.of).toBeGreaterThan(2);
+      expect(laid.mock.calls.length).toBeLessThan(40);
+      expect(marked.mock.calls.length).toBeLessThan(3 * rows);
+    } finally { laid.mockRestore(); marked.mockRestore(); }
   });
 });

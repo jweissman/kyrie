@@ -3,7 +3,6 @@ import type { Frame } from '../creation/protocol';
 import { Attending } from '../presentation/attending';
 import { ChoiceKind } from '../presentation/choice-kind';
 import { DoableJourneys } from '../presentation/doable-journeys';
-import type { Leaf } from '../presentation/fold';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import { ItemUses } from '../presentation/item-uses';
 import { Spent } from '../presentation/spent';
@@ -23,7 +22,7 @@ import { TimeRow } from './time-row';
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceRest.standing).
-interface Worth { marked: Record<string, Leaf[]>; aimed: Set<string>; unseen: Set<string>; ranked: Map<string, number> }
+interface Worth { aimed: Set<string>; unseen: Set<string>; ranked: Map<string, number> }
 // The rows of the resting page past its four: which there are (kept), what never stands there, in what order, and the
 // pages they are laid out on, by kind under plain headings (pages). Which rows have the four is FourSeats'.
 export class PlaceRest {
@@ -51,11 +50,11 @@ export class PlaceRest {
   static pages(page: RestingPage, seats: Seats):
     { pages: Page[]; chain: number; counted: number[]; apart: Choice[] } {
     const { frame, menu, room, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
-    const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
+    const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(page, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
     const here = seats.four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
-    const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
+    const others = rest.filter(c => !here.includes(c)), acts = this.flat(page, here).rows;
     const runs = [seats.danger, QuestionPages.counted(seats.ways, 'Ways from here')];
     const waits = TimeRow.of(time!.rows), whole = !runs.flat().length && seats.four.length + others.length <= room;
     // The time mark too, where a place is left when all the rest has one.
@@ -67,7 +66,7 @@ export class PlaceRest {
     const near = all.filter(t => !t.thing).slice(0, Math.max(0, room - seats.four.length)).map(t => t.row);
     const told = all.filter(t => !near.includes(t.row)), four = [...seats.four, ...near];
     const base = whole ? [{ rows: [...four, ...others, ...waited ? waits : []], label: '' }]
-      : this.turned(frame, menu, { four, told, rest: others.filter(c => !near.includes(c)),
+      : this.turned(page, { four, told, rest: others.filter(c => !near.includes(c)),
         bumped: late.filter(c => !near.includes(c)) });
     const done = QuestionPages.onward(base, acts, 'Things here'), left = waited ? [] : waits;
     // Only where it asks for how long: a lone way to wait asks nothing, and stays a row (Stand your ground, by a foe).
@@ -86,7 +85,7 @@ export class PlaceRest {
   // The same in the order the pages have them, the one row for time after them: what those pages would hold.
   static past(page: RestingPage, seats: Pick<Seats, 'bumped' | 'kept'>): Choice[] {
     const { late, rest } = this.behind(page, seats);
-    return [...this.flat(page.frame, page.menu, rest, { bumped: late, told: [] }).rows,
+    return [...this.flat(page, rest, { bumped: late, told: [] }).rows,
       ...TimeRow.of(seats.kept.filter(c => this.kind(c) === 'time'))];
   }
   // How many they are, asked of each way the place could be laid (Gathering): in no order, which is dear to work out.
@@ -143,9 +142,9 @@ export class PlaceRest {
   // first: a way an aim names, then each row whose mark bears an opportunity, then a way to somewhere not yet been,
   // each in the order the glance's offer ranks its rest, then the rest as the scene has them; yourself the person
   // lens's. Before them all, whom the page has just told of (DR-500).
-  private static turned(frame: Seen, menu: MenuNode,
+  private static turned(page: RestingPage,
     at: { four: Choice[]; rest: Choice[]; bumped: Choice[]; told: Told[] }): Page[] {
-    const { rows, groups } = this.flat(frame, menu, at.rest, at);
+    const { rows, groups } = this.flat(page, at.rest, at);
     // The four, then ways, people and things, each under its heading and beginning where the last page has room (the
     // lead's call, 28 December: a page for each kind had left a third of the places' pages part empty, OR-8658).
     const before = rows.slice(0, groups[0]?.at ?? rows.length);
@@ -157,18 +156,18 @@ export class PlaceRest {
   // The page after the four: whom the page has just told of (told), then bumped (one of the four put off by a speaker's
   // rest asked for), each under its kind's heading where somebody is told of; then each kind in its order under its
   // heading, what is worth doing first within it (see turned).
-  private static flat(frame: Seen, menu: MenuNode, all: Choice[],
+  private static flat(page: RestingPage, all: Choice[],
     { bumped, told }: { bumped: Choice[]; told: Told[] } = { bumped: [], told: [] }):
     { rows: Choice[]; groups: Group[] } {
     const lead = [...told.map(t => t.row), ...bumped.filter(c => !told.some(t => t.row === c))];
-    const rest = all.filter(c => !lead.includes(c)), worth = this.worth(frame, menu, rest);
+    const rest = Map.groupBy(all.filter(c => !lead.includes(c)), c => this.kind(c));
     // Somebody told of is under who is here, whatever their row does (a hand of cards at a woman's table).
     const who = told.filter(t => !t.thing).length;
     const heads = lead.map((c, at) => ({ label: this.kinds[at < who ? 1 : this.rank(c)]!.label, at }));
     const rows = [...lead], groups: Group[] = !told.length ? []
       : heads.filter((h, i) => h.label !== heads[i - 1]?.label);
     for (const k of this.kinds) {
-      const of = rest.map((c, i) => ({ c, i, w: this.standing(worth, c) })).filter(x => this.kind(x.c) === k.id)
+      const of = (rest.get(k.id) ?? []).map((c, i) => ({ c, i, w: this.standing(page, c) }))
         .sort((a, b) => a.w[0] - b.w[0] || a.w[1] - b.w[1] || this.waits(a.c) - this.waits(b.c) || a.i - b.i)
         .map(x => x.c);
       if (!of.length) { continue; }
@@ -182,18 +181,22 @@ export class PlaceRest {
   // an opportunity, or one led for a look or as the place's own act; a way to somewhere not yet been; the rest; and
   // last, a row for each thing carried that could be put into a box here, OR-11202), and within a tier above the rest
   // the order the glance's offer ranks it in.
-  private static worth(frame: Seen, menu: MenuNode, rest: Choice[]): Worth {
+  // Worked out of each row once, however many ways the place is laid before it is two pages (Gathering, OR-13486).
+  private static standing(page: RestingPage, c: Choice): readonly [number, number] {
+    return page.of('standing', c, () => {
+      const w = page.once('worth', () => this.worth(page.frame)), marks = PlaceMarks.of(page.menu, [c])[c.id] ?? [];
+      // A way's own acts (a padlock on the corn-store's door) by the way the aim names (exit:<place>/0:…).
+      const tier = w.aimed.has(c.id.split('/')[0]!) || (!!c.command && w.aimed.has(c.command)) ? 0
+        : marks.some(l => l.witnesses.some(x => x.aspects.length > 0 || x.weighs)) ? 1
+          : w.unseen.has(c.id) ? 2 : c.does === 'put_in' ? 4 : 3;
+      return [tier, tier < 3 ? this.at(w.ranked, c) : Number.MAX_SAFE_INTEGER] as const;
+    });
+  }
+  private static worth(frame: Seen): Worth {
     const g = frame.leaf.glance;
-    return { marked: PlaceMarks.of(menu, rest), aimed: new Set([...g?.aimed ?? [], ...g?.pointed ?? []]),
+    return { aimed: new Set([...g?.aimed ?? [], ...g?.pointed ?? []]),
       unseen: new Set(frame.screen.exits.filter(e => !e.visited && !e.crosses).map(e => e.id)),
       ranked: new Map((g?.offer?.rest ?? []).flatMap((o, i) => [[o.choice, i], [o.command ?? '', i]])) };
-  }
-  private static standing(w: Worth, c: Choice): [number, number] {
-    // A way's own acts (a padlock on the corn-store's door) by the way the aim names (exit:<place>/0:…).
-    const tier = w.aimed.has(c.id.split('/')[0]!) || (!!c.command && w.aimed.has(c.command)) ? 0
-      : (w.marked[c.id] ?? []).some(l => l.witnesses.some(x => x.aspects.length > 0 || x.weighs)) ? 1
-        : w.unseen.has(c.id) ? 2 : c.does === 'put_in' ? 4 : 3;
-    return [tier, tier < 3 ? this.at(w.ranked, c) : Number.MAX_SAFE_INTEGER];
   }
   private static at(ranked: Map<string, number>, c: Choice): number {
     return ranked.get(c.id) ?? ranked.get(c.command ?? '') ?? Number.MAX_SAFE_INTEGER;
