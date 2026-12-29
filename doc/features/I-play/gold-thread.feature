@@ -1594,3 +1594,16 @@ Feature: Aims and the gold thread
     Status: closed (29 Dec, whole-walk-1): the page's rows of walks take their word from the engine's
       (WalkRows.towards)
     When: M22-beta, Game
+
+  @OR-13489 @P1 @defect
+  Scenario: The gold back toward a site she has only been told the way to goes whole over ground she has walked
+    Wanted: Finnan paid with his bell, the aim is a crown in the barrow, whose stair she has not yet seen: from his house
+      the gold went to the green, then the church, then the crypt, a press each, all of it walked that morning. Four
+      led lives took nine presses from home to down again where others took four | the loop's gate, On demand
+      52525200340
+    Spec: test/small/gold-strides.test.ts
+    In: the gold over walked ground
+    Test: goes whole toward a site by the ground it knows, the way into the site only told
+    Status: closed (29 Dec, walk-home-1): the way toward such a site is read whole (AimLeading.mouths,
+      AimActing.along), where only its first step had been
+    When: M22-beta, Game

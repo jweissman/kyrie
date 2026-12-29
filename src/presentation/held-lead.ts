@@ -198,7 +198,7 @@ export class HeldLead {
   // offered in its place (OR-11927). Never the life's own errand, offered whatever stands in its way.
   private static lost(campaign: CampaignView, here: string, { id, own }: { id: string; own?: true }): boolean {
     const to = own ? undefined : AimAside.whither(Undertakings.as(campaign, id));
-    return !!to && AimLeading.unknown(campaign, here, to) && !AimLeading.told(campaign, here, [to]);
+    return !!to && AimLeading.unknown(campaign, here, to) && !AimLeading.told(campaign, here, [to]).length;
   }
   // alone: past what it could fall in, and not what is beyond it, which leads to the hands it wants.
   private static atRisk(campaign: CampaignView, here: string, id: string, alone = false): boolean {

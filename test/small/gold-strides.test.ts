@@ -52,6 +52,14 @@ describe('the gold over walked ground', () => {
     const t = await led([...there.slice(0, 2), ...back.slice(3)]);
     expect(t.gold.map(a => a.command)).not.toContain('travel:t__stones');
   });
+  // Sent down for a crown in a barrow whose stair she had only been told of, s0's warrior went back to the vault beside
+  // it by the green, the church and the crypt, a press each, over ground she had walked that morning (OR-13489).
+  it('goes whole toward a site by the ground it knows, the way into the site only told', async () => {
+    const t = await led([...there.slice(0, 3), ...back.slice(2)]);
+    expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__edge', 'To the edge of the woods']]);
+    await t.perform(t.gold[0]!.command!);
+    expect([t.where(), t.gold.map(a => a.exit)]).toEqual(['t__edge', ['exit:t__stones']]);
+  });
   it('goes a step at a time where a band has come on to the way since, that the company knows nothing of', async () => {
     const t = await led([...there, ...back]);
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__dogs', 't__lane') }]));
