@@ -14,6 +14,12 @@ export class RegionIds {
   }
   // The room a province is entered by, in its country.
   static room(id: string): string { return `gate_${id}`; }
+  // A march-stone, where a road goes on into the country beyond, or the way into one of the country's provinces. No
+  // fact says so of a place: the ids RegionBorders and Provinces give their rooms (x1y0__edge_east, region__gate_…)
+  // are the only handle on them today, as Frontier reads them.
+  static outward(id: string): boolean { return this.ends.some(r => r.test(id)); }
+  private static readonly ends = [/__edge_(north|east|south|west)$/,
+    new RegExp(`^${RegionIds.region}__${RegionIds.room('')}\\w+$`)];
   // A province's way in within the first town's own hex (OR-8125), apart from its gate out on the country's land.
   static way(id: string): string { return `way_${id}`; }
   // Whether a place of the world is one, by its id; and the fact the town's lead to it, or finding it, tells

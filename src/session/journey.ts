@@ -15,6 +15,7 @@ import type { TickHost } from '../campaign/campaign-tick';
 import { RegionIds } from '../region-ids';
 import { FictionalTime } from '../time';
 import { Itineraries } from '../presentation/itinerary';
+import { KnownWays } from '../presentation/known-ways';
 import { StepPage, type Moment } from './step-page';
 import type { Commanded, Given } from './command-coordinator';
 import { JourneyScreens } from './journey-screens';
@@ -196,8 +197,17 @@ export class Journey {
     if (step.startsWith('>')) { return this.go(step.slice(1)); }
     if (step.startsWith('map:')) { return this.setOut(step.slice(4)); }
     if (LeaveWalked.step.test(step) && !this.find(step) && this.left.passes(this.campaign, step)) { return ''; }
-    const c = this.find(step) ? this.chosen(step) : await Itineraries.byQuarter(this, step) ?? this.chosen(step);
+    const c = this.find(step) ? this.chosen(step) : await this.byQuarter(step) ?? this.chosen(step);
     return this.offer(c);
+  }
+  // A step written to a place of the town in another quarter (a script's "To Mik's salt-house" from the landing), where
+  // the way to that quarter is offered and the place opens off its heart: the quarter's way first, as a player would
+  // (ways follow topology, OR-8098: a town's walks further than a step are no place's ways); then the step's own row.
+  private async byQuarter(step: string): Promise<Offered | undefined> {
+    const via = KnownWays.quarterWay(this.campaign, step, this.choices());
+    if (!via) { return undefined; }
+    await this.perform(via.command, via.label);
+    return this.find(step);
   }
   private readonly left = new LeaveWalked();
   private async optional(step: string): Promise<string> {
