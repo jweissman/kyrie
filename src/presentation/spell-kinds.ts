@@ -25,21 +25,22 @@ export class SpellKinds {
   private static readonly friends: Target[] = ['self', 'ally', 'allies', 'party', 'dead ally'];
   static of(spell: ArenaAbility): SpellKind {
     const first = spell.effects[0];
-    return this.chosen[spell.id] ?? (first ? this.effect(first) : 'craft');
+    return this.chosen[spell.id] ?? (first ? this.effect(first, spell.spell?.willingAllies) : 'craft');
   }
   static emblem(spell: ArenaAbility): SpellEmblem {
     const kind = this.of(spell), hurt = spell.effects.find(e => e.kind === 'damage' || e.kind === 'drain');
     if (kind !== 'harm' || !hurt) { return kind; }
     return hurt.kind === 'drain' ? 'drain' : this.elements[hurt.damageType] ?? 'harm';
   }
-  private static effect(e: Effect): SpellKind {
+  private static effect(e: Effect, willing = false): SpellKind {
+    const friendly = this.friends.includes(e.target) || willing && e.target === 'creature';
     switch (e.kind) {
       case 'damage': case 'drain': case 'attack': case 'kill': return 'harm';
       case 'heal': case 'gain': return 'heal';
       case 'revive': return e.traits?.includes('undead') ? 'summon' : 'heal';
       case 'dismiss': return 'ward';
       case 'summon': return 'summon';
-      case 'remove': return this.friends.includes(e.target) ? 'heal' : 'sight';
+      case 'remove': return friendly ? 'heal' : 'sight';
       case 'travel': case 'flee': return 'move';
       case 'defend': return 'ward';
       case 'try': return e.verb === 'tracing' ? 'sight' : 'craft';
@@ -47,7 +48,7 @@ export class SpellKinds {
         const hurts = e.effects.find(x => x.kind === 'damage');
         return hurts ? 'harm' : e.effects[0] ? this.effect(e.effects[0]) : 'craft';
       }
-      case 'apply': return this.laid[e.status] ?? (this.friends.includes(e.target) ? 'ward' : 'curse');
+      case 'apply': return this.laid[e.status] ?? (friendly ? 'ward' : 'curse');
       default: return 'craft';
     }
   }

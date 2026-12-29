@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 183 pass resolution with a focused test, including 180 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 331 of 605 mapped. 215 pass resolution with a focused test, including 212 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -24,12 +24,12 @@ teach it. A passing comparison can include a documented conversion. Check the be
 before claiming full alignment. Nightmare, for example, has a test for a waking foe's save,
 damage and fatigue. A sleeping recipient at a distance and the next day's lost recovery remain open.
 
-* **Repair the common cases first.** Of the 147 mapped failures, 35 differ only on save and
-  difficulty, 23 only on target, 10 only on duration and 18 only on target and duration.
-  Start with group selection and individual saves. Test the four alignment wards together
-  (Holy Aura, Cloak of Chaos, Shield of Law and Unholy Aura). Keep an excluded creature in the
-  scene and check the last round. An instantaneous cast can leave an injury. Reading the same
-  flag as Extend and Dispel corrected 11 resolution grades without changing a cast.
+* **Repair the common cases first.** Of 115 mapped failures, 7 differ only on save and
+  difficulty, 19 only on target, 10 only on duration and 18 only on target and duration.
+  The four alignment auras now count their casters first and skip allies in another rank.
+  For the next duration slice, try the three patterns together. Hold the original recipients
+  during concentration and time the remaining effect from release. Check interruption,
+  a second caster and the last tick. Preserve the original saves and slot expenditure.
 * **Review the 84 unmapped titles with no flagged dependency.** Read the source text for each.
   Start with transmutation (29), evocation (17) and enchantment (13). Reject a close name when
   the effect is wrong. For the rest of the 274, use the manifest's primary tasks. Object custody
@@ -100,22 +100,20 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 147 titles failing resolution,
-   122 already have a named test. 140 differ on at least one of save, difficulty, target or duration.
-   These counts overlap. Of 79 with save or difficulty differences, 38 are marked harmless in the
-   source. For 29 of those the only differences are save and difficulty.
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 115 titles failing
+   resolution, 108 differ on save, difficulty, target or duration. Of 51 differing on a save
+   or its difficulty, 13 are marked harmless in the source.
 
-   Bear’s Endurance now uses the existing shared Will save in both books. In
-   `test/minor-schools.test.ts` allies waive it, foes can pass or fail and all three outcomes spend
-   one slot. Team stands in for willingness. Maximum HP stays fixed and there is no separate
-   hostile touch roll. The manifest measures the extracted fields, so those limits remain.
-   Next prove Mass Bear’s Endurance. The group selector in `src/rules/spell-targets.ts` allows
-   allies or enemies separately. Support a mixed selection before extending the save. Keep one
-   place per selected creature even on a successful save, one slot for the group and one roll
-   per resisting recipient. Keep object spells on the custody path below.
+   Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
+   A chosen foe checks spell resistance first where applicable and gets one save for the whole
+   cast. In a group the primary costs a place even on success. Spare places go to allies in
+   the same rank in encounter order. See `test/spell-groups.test.ts` for both Mass Endurance
+   versions, Regenerate, the restorations and the four alignment auras. Enlarge Person still
+   lends brawn in the field. Wish copies use the paying slot for their save difficulty.
 
-   Another 23 titles differ only on targeting and 10 only on duration. Test the excluded target
-   or the last tick as well as success. The spell manifest records each selected form’s differences.
+   Open limits include declining an ally’s spell, choosing several unwilling targets, hostile
+   touch attacks, recalculating hit points with Constitution and targeting objects separately.
+   Keep object spells on the custody path below.
 3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
    of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another

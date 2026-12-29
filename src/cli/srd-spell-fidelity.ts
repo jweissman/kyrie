@@ -197,10 +197,10 @@ export class SpellFidelity {
       ? { verdict: 'converted', ours: `${kind} ${outcome}`, theirs } : field;
   }
   static readonly plain = ['fortitude', 'reflex', 'will', 'magic'];
-  // Whether it allows spell resistance (see SpellResistance): the SRD's "Yes" where the first thing it says is not
-  // harmless nor of objects only (Kyr's fight holds no objects), against the spell's own `resistance`.
+  // A harmless spell can encounter spell resistance when aimed at an unwilling creature.
   private static resist(a: Ability, s: SrdSpell): Field {
-    const theirs = /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
+    const optional = /^yes\s*\(harmless\)/i.test(s.sr.trim()) && a.effects?.some(e => e.target === 'creature');
+    const theirs = optional || /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
     return this.same(a.spell?.resistance ? 'yes' : '', theirs);
   }
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration

@@ -147,7 +147,7 @@ export interface Ability {
   cost?: number; recharge?: number;
   // A big blow a creature must wind up for a turn first ("rears up on its hind legs"); stun it and it is lost.
   windup?: string;
-  // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
+  // willingAllies lets companions accept the spell without a save or a spell resistance check.
   // like: the spell this one is but another naming of (Protection from Law, of Protection from Evil): a first hand is
   // offered the one (FirstSpells.plan).
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
@@ -155,7 +155,8 @@ export interface Ability {
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
     shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
+    willingAllies?: true; resistance?: boolean;
+    sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;

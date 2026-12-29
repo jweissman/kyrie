@@ -86,7 +86,7 @@ export class SpellModes {
           duration: Amounts.of('#castingLevel') }] };
     }
     const copy = AbilityIndex.find(all, mode.option);
-    if (!copy?.spell || copy.world || copy.resist) { return; }
+    if (!copy?.spell || copy.world || copy.resist && !copy.spell.willingAllies) { return; }
     const level = base.spell.level;
     if (base.spell.shadow) { return this.shadow(base, copy, id); }
     // Miracle reaches cleric 8 and other lists 7. The wishes reach their own list one
@@ -94,10 +94,12 @@ export class SpellModes {
     const same = copy.spell.tradition === base.spell.tradition;
     const gap = mode.id === 'greater_wish' ? 0 : same ? 1 : mode.id === 'miracle' ? 2 : 3;
     if (copy.spell.level > level - gap) { return; }
-    return { ...copy, id, name: base.name + ' · ' + copy.name, spell: { ...base.spell,
+    const difficulty = Amounts.of((10 + level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC');
+    return { ...copy, id, name: base.name + ' · ' + copy.name,
+      ...copy.resist ? { resist: { ...copy.resist, difficulty } } : {},
+      spell: { ...base.spell, willingAllies: copy.spell.willingAllies,
         descriptors: copy.spell.descriptors, instantaneous: copy.spell.instantaneous,
         resistance: !!copy.spell.resistance },
-      effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save,
-        difficulty: Amounts.of((10 + level) + ' + floor((#castingScore - 10) / 2) + #bonusSpellDC') } } : e) };
+      effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save, difficulty } } : e) };
   }
 }

@@ -604,16 +604,22 @@ Feature: Spellcasting
     In: lessons shared across spellbooks
     Test: waives the Endurance save for allies and spends one slot even when a foe saves
 
+  Scenario: A resisting creature still takes a place in a group spell
+    Spec: test/spell-groups.test.ts
+    In: accepting or resisting a spell
+    Test: counts a resisting primary against Mass Endurance and fills spare places with willing allies only
+
+  Scenario: An alignment aura reaches the caster’s rank until its last tick
+    Spec: test/spell-groups.test.ts
+    In: caster-centred protections
+    Test: wards the caster’s rank for exactly one round per level, counting the caster first
+
   @OR-13227 @P2 @requirement
-  Scenario: A willing friend takes a kind spell without a save
-    Wanted: Of 159 spells that do not pass beside their SRD record, 154 differ in save, difficulty, target or duration
-      (scripts/srd-manifest.ts, "Differences on mapped titles"). Of 80 that differ on a save, the record marks 39
-      harmless, and 30 differ in nothing else. First Bear's Endurance: a willing friend waives the save, one who is not
-      willing may resist, and each casting spends one slot. After it the 23 that differ on their target alone and the 20
-      on their duration alone, by the target left out and the last tick | the SRD branch's closeout, as it was brought in
-      (28 December)
-    Note: Both spellbooks now use team membership for the single target's willingness. A friend declining a spell
-      remains open. Next test a mixed group for Mass Bear’s Endurance, then target exclusions and expiry.
+  Scenario: A friend can decline a spell
+    Wanted: Let a companion resist a spell from a friend. Check resistance before one save for
+      the whole spell and spend one slot even if every recipient resists.
+    Note: Team currently stands for willingness. Mass Endurance can include a resisting foe
+      and willing allies. Selecting several unwilling subjects remains open.
     Status: open (28 Dec)
     When: M22-beta, World
 

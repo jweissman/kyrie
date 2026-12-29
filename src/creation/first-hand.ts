@@ -27,7 +27,7 @@ export class FirstHand {
   static serves(id: string): SpellUse[] {
     const a = Content.ability(id);
     if (!a) { return []; }
-    const guards = a.effects.some(e => FirstHand.guards(e));
+    const guards = a.effects.some(e => FirstHand.guards(e, a.spell?.willingAllies));
     return [...FirstHand.harm(a) > 0 ? ['attack' as const] : [], ...guards ? ['defence' as const] : [],
       ...!guards && (FirstHand.kept(id) || OutsideFight.hostile(id)) ? ['abroad' as const] : []];
   }
@@ -92,8 +92,9 @@ export class FirstHand {
       ? Amounts.mean(e.amount, FirstHand.first) : 0), 0);
   }
   private static readonly first = { level: 1, castingLevel: 1, castingScore: 12, bonusSpellDC: 0 };
-  private static guards(e: Effect): boolean {
-    if (e.kind !== 'apply' || !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
+  private static guards(e: Effect, willing = false): boolean {
+    if (e.kind !== 'apply' || !(willing && e.target === 'creature')
+      && !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
     const m = Content.statuses[e.status]?.modifiers;
     return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp
       || !!m.concealment || !!m.barrier || !!m.absorbs || !!m.reduces);

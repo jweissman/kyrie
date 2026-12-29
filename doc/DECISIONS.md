@@ -4223,6 +4223,12 @@ Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capab
 Source: asks/2026-12-29-your-answer.md. Adds to: DR-332, DR-008. Capability: I-play/talk-focus.feature. Rows: OR-13617,
 OR-13618, OR-13620.
 
+### DR-524 · Close shared SRD gaps across spellbooks · 2026-12-28 · active
+
+Take on a sustained tranche of SRD alignment. Measure distinct titles and prove the shared
+rules in play. Begin with recipients, resistance and duration across both spellbooks.
+Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

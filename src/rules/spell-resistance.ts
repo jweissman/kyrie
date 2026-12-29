@@ -42,6 +42,8 @@ export class SpellResistance {
   static check(target: Fighter, context: EffectContext): boolean | undefined {
     const actor = context.actor;
     if (!actor || !context.expressions) { return; }
+    // Allies accept a beneficial cast and lower their resistance for that cast alone.
+    if (context.spellProfile?.willingAllies && actor.team === target.team) { return; }
     const difficulty = SpellResistance.of(target, actor, context.spellProfile?.descriptors);
     if (difficulty <= 0) { return; }
     const die = context.expressions.number('1d20'),

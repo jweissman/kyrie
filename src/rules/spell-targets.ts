@@ -17,7 +17,7 @@ export class SpellTargets {
     const scaled = 'hitDicePerLevel' in g ? g.hitDicePerLevel : 'creaturesPerLevel' in g ? g.creaturesPerLevel
       : 'levelsPerCreature' in g ? g.levelsPerCreature : 'limit' in g ? g.limit : 'hitPoints' in g ? g.hitPoints : 0;
     if (['all', 'hitPoints', 'creaturesPerLevel', 'hitDicePerLevel', 'levelsPerCreature', 'limit'].filter(k => k in g).length !== 1
-      || e.chain || e.count || e.hitDice !== undefined || !['ally', 'enemy', 'enemies'].includes(e.target)
+      || e.chain || e.count || e.hitDice !== undefined || !['ally', 'creature', 'enemy', 'enemies'].includes(e.target)
       || ('all' in g ? g.all !== true : !Number.isSafeInteger(scaled) || scaled < 1)
       || ('levelsPerCreature' in g && g.plusCaster && e.target !== 'ally')
       || ('hitPoints' in g && e.target !== 'enemies') || ('hitDicePerLevel' in g && e.target !== 'enemy')) {
@@ -27,7 +27,10 @@ export class SpellTargets {
   static pick(effect: Effect, actor: Fighter, aim: string,
     { fighters, area, level }: { fighters: Fighter[]; area?: Area | undefined; level?: number | undefined }) {
     const g = effect.group!;
-    const available = area ? Positions.caught(actor, aim, area, fighters)
+    // An allied burst starts with its caster and fills from that rank, including the caster in the limit.
+    const ward = area === 'burst' && effect.target === 'ally';
+    if (ward && aim !== actor.id) { return []; }
+    const available = area && !ward ? Positions.caught(actor, aim, area, fighters)
       .filter(f => !Effecting.given.modifiers(f).untargetable)
       : Targeting.candidates(effect.target, actor, fighters);
     const eligible = available.filter(f => Targeting.eligible(effect, f, actor, level));
@@ -51,11 +54,13 @@ export class SpellTargets {
       const party = eligible.filter(f => f !== actor).sort((a, b) => Number(b.id === aim) - Number(a.id === aim));
       return [...party.slice(0, limit), actor];
     }
-    if (area && limit !== undefined) { return eligible.slice(0, limit); }
+    if (area && !ward && limit !== undefined) { return eligible.slice(0, limit); }
     const first = eligible.find(f => f.id === aim);
     if (!first) { return []; }
     const zone = Positions.zone(first, fighters);
-    const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone);
+    // An unwilling primary still costs a place. Never automatically give the boon to another foe.
+    const others = eligible.filter(f => f !== first && Positions.zone(f, fighters) === zone
+      && (effect.target !== 'creature' || f.team === actor.team));
     if ('all' in g) { return [first, ...others]; }
     if (!('hitDicePerLevel' in g)) { return [first, ...others].slice(0, limit); }
     // After the chosen creature take the lightest first. Resistances and saves never refund a place.

@@ -108,3 +108,120 @@ describe('spells cast on a group', () => {
     expect(() => SpellTargets.validate({ ...slow, group: { creaturesPerLevel: 0 } })).toThrow('Invalid spell group');
   });
 });
+
+describe('accepting or resisting a spell', () => {
+  const priest = (spell: string) => ({ ...adept([spell]), classId: 'cleric', wisdom: 22 });
+  const ward = () => ({ id: 'resistant_to_spells', amount: 80, remaining: 20 });
+  it('uses the source save once at the level of each book’s version', () => {
+    const gifts = Content.abilities.filter(a => a.spell?.willingAllies);
+    expect(gifts.length).toBeGreaterThanOrEqual(60);
+    for (const { id, spell, effects } of gifts) {
+      const source = SpellFidelity.spells[SpellFidelity.map[id]!]!;
+      const caster = spell!.tradition === 'divine' ? priest(id) : adept([id]);
+      const subject = foe('subject', 80, 80);
+      const { cast, context } = trial(caster, [subject]);
+      cast(id, subject.id);
+      expect(context.events.filter(e => e.type === 'save'), id).toMatchObject([{
+        target: subject.id, kind: source.save.split(' ')[0]!.toLowerCase(), difficulty: 16 + spell!.level,
+      }]);
+      expect(!!spell!.resistance, id).toBe(source.sr.startsWith('Yes'));
+      expect(effects.every(e => e.onResist === 'negate'), id).toBeTrue();
+    }
+  });
+  it('counts a resisting primary against Mass Endurance and fills spare places with willing allies only', () => {
+    for (const id of ['bears_endurance_mass', 'bears_endurance_mass_arcane']) {
+      const caster = id.endsWith('arcane') ? adept([id]) : priest(id);
+      const first = foe('first', 80), other = foe('other'), ally = { ...foe('ally'), team: caster.team };
+      const last = { ...foe('last'), team: caster.team };
+      ally.statuses.push(ward());
+      const { cast, context } = trial(caster, [other, ally, last, first]);
+      context.castingLevel = 2;
+      context.fighters = [other, ally, last, first, caster];
+      cast(id, first.id);
+      expect(context.events.flatMap(e => e.type === 'save' ? [[e.target, e.difficulty]] : [])).toEqual([['first', 22]]);
+      expect(context.events.some(e => e.type === 'resist')).toBeFalse();
+      expect([caster, first, other, ally, last].map(f => f.statuses.find(s => s.id === 'srd_enduring')?.remaining ?? 0))
+        .toEqual([0, 0, 0, 20, 0]);
+      expect(caster.slots![5]).toBe(1);
+    }
+  });
+  it('checks resistance before one Fortitude save for both parts of Regenerate', () => {
+    const caster = priest('regenerate'), blocked = foe('blocked'), saved = foe('saved', 80, 80);
+    blocked.statuses.push(ward());
+    for (const f of [blocked, saved]) {
+      f.hp = 10;
+      f.statuses.push({ id: 'exhausted', remaining: 10 });
+    }
+    const { cast, context } = trial(caster, [blocked, saved]);
+    cast('regenerate', blocked.id);
+    cast('regenerate', saved.id);
+    expect(context.events.flatMap(e => e.type === 'resist' || e.type === 'save' ? [[e.type, e.target]] : []))
+      .toEqual([['resist', 'blocked'], ['save', 'saved']]);
+    for (const f of [blocked, saved]) {
+      expect(f.hp).toBe(10);
+      expect(f.statuses.some(s => s.id === 'exhausted')).toBeTrue();
+    }
+  });
+  it('gives willing recipients the right defences through their own spell resistance', () => {
+    for (const [id, status, rounds] of [
+      ['death_ward', 'death_ward', 170], ['heroism', 'heroic', 1700], ['greater_heroism', 'great_heroism', 170],
+      ['protection_from_fire', 'protected_from_fire', 1700], ['resistance', 'resistant', 10],
+      ['resistance_divine', 'resistant', 10], ['stoneskin_arcane', 'stoneskin', 17], ['true_sight', 'truesight', 170],
+    ] as const) {
+      const caster = lookup(id).spell?.tradition === 'divine' ? priest(id) : adept([id]);
+      const friend = { ...foe('friend'), team: caster.team };
+      friend.statuses.push(ward());
+      const { cast, context } = trial(caster, [friend]);
+      const before = Effects.saveModifier(friend, 'will');
+      cast(id, friend.id);
+      const held = friend.statuses.find(s => s.id === status);
+      expect(held?.remaining, id).toBe(rounds);
+      expect(context.events.some(e => e.type === 'resist' || e.type === 'save')).toBeFalse();
+      const mods = Effects.modifiers(friend);
+      if (id === 'death_ward') { expect(mods.immune).toContain('drain'); }
+      else if (id === 'true_sight') { expect(mods.seeInvisible).toBeTrue(); }
+      else if (id === 'stoneskin_arcane') { expect(held?.amount).toBe(150); }
+      else if (id === 'protection_from_fire') { expect(held?.absorbs).toEqual({ fire: 120 }); }
+      else {
+        const bonus = id === 'heroism' ? 2 : id === 'greater_heroism' ? 4 : 1;
+        expect(Effects.saveModifier(friend, 'will') - before).toBe(bonus);
+      }
+    }
+  });
+  it('distinguishes the three restorations by the injuries they lift', () => {
+    for (const [id, left] of [['minor_restoration', ['drained', 'confused']], ['restoration', ['confused']],
+      ['major_restoration', []]] as const) {
+      const caster = priest(id), friend = { ...foe('friend'), team: caster.team };
+      for (const injury of ['fatigue', 'drained', 'confused']) { friend.statuses.push({ id: injury, remaining: 3 }); }
+      trial(caster, [friend]).cast(id, friend.id);
+      expect(friend.statuses.map(s => s.id)).toEqual([...left]);
+    }
+  });
+});
+
+describe('caster-centred protections', () => {
+  it('wards the caster’s rank for exactly one round per level, counting the caster first', () => {
+    for (const id of ['holy_aura', 'unholy_aura', 'cloak_of_chaos', 'shield_of_law']) {
+      const caster = { ...adept([id]), classId: 'cleric', wisdom: 22, innate: [id],
+        innateSpells: { [id]: { castingLevel: 2, uses: 1 } } };
+      const near = { ...foe('near'), team: caster.team };
+      const far = { ...content.character('mage', 'far', caster.team), dexterity: 1 };
+      const spare = { ...foe('spare'), team: caster.team }, enemy = foe();
+      const others = [far, enemy, near, spare];
+      const battle = new Battle({ id, combatants: [caster, ...others], abilities: Content.abilities }, id, 100);
+      expect(battle.legalCommands().filter(c => c.ability === id).map(c => c.target)).toEqual([caster.id]);
+      battle.step({ actor: caster.id, target: caster.id, ability: id });
+      const statuses = (who: string) => battle.state.combatants.find(f => f.id === who)!.statuses;
+      expect([caster, ...others].map(f => statuses(f.id).map(s => s.id)))
+        .toEqual([['divine_guard', id], [], [], ['divine_guard', id], []]);
+      for (const remaining of [1, 0]) {
+        for (let n = 0; n < 8; n++) {
+          const wait = battle.legalCommands().find(c => c.ability === 'wait')!;
+          if (battle.step(wait).some(e => e.type === 'initiative')) { break; }
+        }
+        expect(statuses(near.id).map(s => s.remaining)).toEqual(remaining ? [1, 1] : []);
+      }
+      expect(SpellFidelity.row(id, SpellFidelity.map[id]!).target.verdict).toBe('exact');
+    }
+  });
+});

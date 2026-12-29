@@ -44,10 +44,14 @@ export class OutsideFight {
     return AbilityIndex.find(Repertoire.given.abilities(), id);
   }
   private static mends(ability: ArenaAbility): boolean {
-    return ability.effects.every(e => ((['heal', 'remove'].includes(e.kind) && e.target === 'ally'
-      || (e.kind === 'remove' && e.dispel && e.target === 'creature')
-      || (e.kind === 'apply' && Repertoire.given.statuses()[e.status]?.lifetime === 'persistent' && e.target === 'ally')) && !e.save
-      || (e.kind === 'revive' && e.target === 'dead ally' && !e.traits?.length)));
+    return ability.effects.every(e => {
+      if (e.kind === 'revive') { return e.target === 'dead ally' && !e.traits?.length; }
+      if (e.save) { return false; }
+      if (e.kind === 'remove' && e.dispel && e.target === 'creature') { return true; }
+      if (e.target !== 'ally' && !(e.target === 'creature' && ability.spell?.willingAllies)) { return false; }
+      return e.kind === 'heal' || e.kind === 'remove'
+        || e.kind === 'apply' && Repertoire.given.statuses()[e.status]?.lifetime === 'persistent';
+    });
   }
   // A spell that takes those it is cast at out of what they were doing (asleep, held), and nothing else: castable at a
   // band outside a fight (CF-03), where a blow-by-blow effect would end with the moment (see Items.use).

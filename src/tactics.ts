@@ -43,7 +43,7 @@ export class Tactics {
   // radiance loose in the press at three glass men and burned the warrior beside them to death. But a burst that
   // holds three glass men still while it scorches two hale warriors is a trade a company makes.
   private static friendly(ability: ArenaAbility, known: Reckoned, ours: Fighter[]): number {
-    if (!ours.length) { return 0; }
+    if (!ours.length || ability.spell?.willingAllies || ability.effects.every(e => e.target === 'ally')) { return 0; }
     const worst = Tactics.worst(ability, known.actor, known);
     return ours.reduce((n, f) => n - (f.hp <= worst ? 100 : 15), 0);
   }
@@ -74,10 +74,8 @@ export class Tactics {
     // Words (Parley) are no blow, and score nothing.
     const ability = known.ability(command.ability) ?? ItemCatalog.fought(actor, command.ability);
     if (!ability) { return 0; }
-    const area = Positions.area(ability), group = ability.effects.find(e => e.group);
-    const caught = group ? SpellTargets.pick(group, actor, command.target, {
-      fighters: state.combatants, area, level: actor.innateSpells?.[ability.id]?.castingLevel })
-      : area ? Positions.caught(actor, command.target, area, state.combatants) : undefined;
+    if (ability.spell?.willingAllies && aimed.team !== actor.team) { return -1000; }
+    const { group, caught } = Tactics.caught(ability, actor, command.target, state.combatants);
     const target = group ? caught?.find(f => f.team !== actor.team) ?? aimed : aimed;
     const ours = caught?.filter(f => f.team === actor.team) ?? [], friends = ours.length;
     let score = Tactics.friendly(ability, known, ours), kept = false;
@@ -131,6 +129,13 @@ export class Tactics {
     }
     return score + Tactics.surer(ability, known, target) + HeavyBlow.answers(state, command, ability, known)
       - (ability.cost ?? 0);
+  }
+  private static caught(ability: ArenaAbility, actor: Fighter, target: string, fighters: Fighter[]) {
+    const area = Positions.area(ability), group = ability.effects.find(e => e.group);
+    const caught = group ? SpellTargets.pick(group, actor, target, { fighters, area,
+      level: actor.innateSpells?.[ability.id]?.castingLevel })
+      : area ? Positions.caught(actor, target, area, fighters) : undefined;
+    return { group, caught };
   }
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
   // from hiding in none of its fights, since hiding alone does no harm (OR-10499). So is one laid on the enemy that

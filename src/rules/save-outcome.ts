@@ -38,7 +38,7 @@ export class SaveOutcome {
       throw new Error('Invalid lesser condition');
     }
     if (effect.onResist && !harms
-      && effect.kind !== 'apply' && !((effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
+      && effect.kind !== 'apply' && !(['remove', 'heal', 'kill'].includes(effect.kind) && effect.onResist === 'negate')) {
       throw new Error('Only damage or duration halves on a resisted spell');
     }
     const save = effect.save;

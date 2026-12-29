@@ -366,6 +366,9 @@ describe('calling and wishes', () => {
   it('duplicates a spell without learning it and pays the wish price and save DC', () => {
     for (const [id, level, price] of [['limited_wish', 7, 300], ['wish', 9, 5000]] as const) {
       const copy = id + '__cone_of_cold', mage = ready(id, price);
+      const gift = battle(ready(id, price));
+      const command = gift.legalCommands().find(c => c.ability === id + '__greater_heroism' && c.target === 'foe');
+      expect(gift.step(command!)).toContainEqual(expect.objectContaining({ type: 'save', difficulty: level + 16 }));
       expect(Creation.spellbook('arcane', level, 'illusion')).toContain(id);
       expect(battle(ready(id, price - 1)).legalCommands().some(c => c.ability.startsWith(id))).toBe(false);
       const b = battle(mage);

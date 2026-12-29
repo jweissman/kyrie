@@ -15,7 +15,8 @@ export class ApparentTime {
   static allows(a: ArenaAbility, actor: Fighter, target: Fighter): boolean {
     return actor === target && !a.windup && !Positions.area(a) && !this.gives(a)
       && (a.id === 'wait' || (a.effects.length > 0 && a.effects.every(e =>
-        (e.target === 'self' || e.target === 'ally') && ['apply', 'heal', 'remove', 'defend', 'flee'].includes(e.kind))));
+        !e.group && (e.target === 'self' || e.target === 'ally' || e.target === 'creature' && a.spell?.willingAllies)
+        && ['apply', 'heal', 'remove', 'defend', 'flee'].includes(e.kind))));
   }
   static continues(a: ArenaAbility, actor: Fighter, context: EffectContext): boolean {
     const held = this.held(actor);

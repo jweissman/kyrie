@@ -81,11 +81,11 @@ export interface ArenaAbility {
   id: string; name: string; effects: Effect[]; cost?: number; cooldown?: number;
   description?: string;
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
-  // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
+  // Allies willingly accept a beneficial spell. Other creatures can still save and use spell resistance.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
     shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
-    resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
+    willingAllies?: true; resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

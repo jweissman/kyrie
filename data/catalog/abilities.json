@@ -28,7 +28,8 @@
     "astral_projection": {"name": "Astral Projection", "kind": "spell", "description": "Lead the company to a known place on another plane. Follow the silver cord home without another spell. One companion per two levels.", "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "necromancy"}, "world": true, "source": {"kyr": true, "srd35": "spell:astral-projection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The company travels together. No duplicate bodies, safe death, cord cutting or material cost."}, "effect": "Travel to destination."},
     "soul_bind": {"name": "Soul Bind", "kind": "spell", "description": "Bind a fallen foe’s soul so it cannot be raised this battle. Will negates.", "effects": [{"kind": "apply", "status": "soul_bound", "duration": 1000, "target": "dead enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "necromancy"}, "source": {"kyr": true, "srd35": "spell:soul-bind", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Foes felled in battle qualify until the encounter ends. No persistent gem, sale or material cost."}},
     "trap_the_soul": {"name": "Trap the Soul", "kind": "spell", "description": "Draw a living foe into a gem for the fight. Will negates. Freedom opens the gem.", "effects": [{"kind": "apply", "status": "gem_prison", "duration": 1000, "target": "enemy", "targetTrait": "living", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "dispellable": false}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "conjuration", "resistance": true}, "source": {"kyr": true, "srd35": "spell:trap-the-soul", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Spell completion mode. No true name, trigger object, gem price or persistence beyond combat."}},
-    "statue": {"name": "Statue", "kind": "spell", "description": "Give an ally the hardness of stone for an hour per level. Reduce damage by eight.", "effects": [{"kind": "apply", "status": "stone_hide", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "target": "ally"}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "transmutation"}, "source": {"kyr": true, "srd35": "spell:statue", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The subject changes back to act automatically. Hardness is flat reduction. No disguise, shattering or ongoing effect after the encounter."}},
+    "statue": {"name": "Statue", "kind": "spell", "description": "Give a creature the hardness of stone for an hour per level. Reduce damage by eight.", "effects": [{"kind": "apply", "status": "stone_hide", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "target": "creature", "onResist": "negate"}], "cost": 1, "resist": {"kind": "will", "difficulty": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 7, "school": "transmutation"}, "source": {"kyr": true, "srd35": "spell:statue", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The subject changes back to act automatically. Hardness is flat reduction. No disguise, shattering or ongoing effect after the encounter."}},
     "reverse_gravity": {"name": "Reverse Gravity", "kind": "spell", "description": "Lift a rank into the air for one round per level. A Reflex save finds a handhold. Flying creatures stay free.", "effects": [{"kind": "apply", "status": "inverted", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "targetWithoutStatus": "flight", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "transmutation"}, "area": "burst", "source": {"kyr": true, "srd35": "spell:reverse-gravity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Every rank has handholds. The rear represents elevation. No ceiling collision, fall damage or object movement."}},
     "repulsion": {"name": "Repulsion", "kind": "spell", "description": "Drive foes into their rear rank for one round per level. Will negates.", "effects": [{"kind": "apply", "status": "rearward", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "abjuration", "resistance": true}, "source": {"kyr": true, "srd35": "spell:repulsion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Rank separation substitutes for blocked approach. Affects current foes once."}},
     "antipathy": {"name": "Antipathy", "kind": "spell", "description": "Enchant a rank for two hours per level. Evil creatures entering it must make a Will save or flee.", "effects": [{"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "target": "enemies", "targetTrait": "evil", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment", "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "1200 * #castingLevel"}, "resistance": true}, "area": "burst", "source": {"kyr": true, "srd35": "spell:antipathy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The chosen alignment is evil. Fear or fascination stands for avoidance or attraction. No partial penalty or later compulsion."}},
@@ -69,13 +70,15 @@
     "teleport": {"name": "Teleport", "kind": "spell", "description": "Carry the company to a previously visited open square on this plane.", "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "conjuration"}, "world": true, "source": {"kyr": true, "srd35": "spell:teleport", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Same plane and open settlements. The journey abstracts distance, light and mishaps. No unwilling travellers."}, "effect": "Travel to destination."},
     "shadow_walk": {"name": "Shadow Walk", "kind": "spell", "description": "Travel by shadow to a known open square, with one companion per level.", "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "illusion"}, "world": true, "source": {"kyr": true, "srd35": "spell:shadow-walk", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Same plane and open settlements. The journey abstracts distance, light and mishaps. No unwilling travellers."}, "effect": "Travel to destination."},
     "greater_scrying": {"name": "Greater Scrying", "kind": "spell", "description": "Watch a willing acquaintance for one hour per level. See where they go and use their current location for magical journeys.", "effects": [], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "divination", "domain": "magic", "petition": true}, "source": {"kyr": true, "srd35": "spell:scrying-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Trust or willingness to join stands for consent. No hostile sensor, audiovisual scene, cross-sensor spells or Will contest."}, "world": true},
-    "spell_immunity": {"name": "Spell Immunity", "kind": "spell", "description": "Block one spell per four caster levels in order from Fireball, Lightning Bolt, Magic Missile, Scorching Ray and Slow. Ten minutes a level. Replaces the other immunity ward.", "effects": [{"kind": "apply", "target": "ally", "status": "spell_immunity", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "amount": {"kind": "deem", "expression": "floor(#castingLevel / 4)"}}], "cost": 1, "spell": {"tradition": "divine", "level": 4, "school": "abjuration", "domain": "magic"}, "source": {"kyr": true, "srd35": "spell:spell-immunity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The list is fixed. Only spells subject to spell resistance qualify. Another caster must deliver the spell."}},
-    "greater_spell_immunity": {"name": "Greater Spell Immunity", "kind": "spell", "description": "Block one spell per four caster levels in order from Disintegrate, Finger of Death, Horrid Wilting, Polar Ray and Chain Lightning. Ten minutes a level. Replaces the other immunity ward.", "effects": [{"kind": "apply", "target": "ally", "status": "greater_spell_immunity", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "amount": {"kind": "deem", "expression": "floor(#castingLevel / 4)"}}], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "abjuration", "domain": "magic"}, "source": {"kyr": true, "srd35": "spell:spell-immunity-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The list is fixed. Only spells subject to spell resistance qualify. Another caster must deliver the spell."}},
+    "spell_immunity": {"name": "Spell Immunity", "kind": "spell", "description": "Block one spell per four caster levels in order from Fireball, Lightning Bolt, Magic Missile, Scorching Ray and Slow. Ten minutes a level. Replaces the other immunity ward.", "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "spell_immunity", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "amount": {"kind": "deem", "expression": "floor(#castingLevel / 4)"}}], "cost": 1, "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "abjuration", "domain": "magic"}, "source": {"kyr": true, "srd35": "spell:spell-immunity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The list is fixed. Only spells subject to spell resistance qualify. Another caster must deliver the spell."}},
+    "greater_spell_immunity": {"name": "Greater Spell Immunity", "kind": "spell", "description": "Block one spell per four caster levels in order from Disintegrate, Finger of Death, Horrid Wilting, Polar Ray and Chain Lightning. Ten minutes a level. Replaces the other immunity ward.", "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "greater_spell_immunity", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "amount": {"kind": "deem", "expression": "floor(#castingLevel / 4)"}}], "cost": 1, "resist": {"kind": "will", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 8, "school": "abjuration", "domain": "magic"}, "source": {"kyr": true, "srd35": "spell:spell-immunity-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The list is fixed. Only spells subject to spell resistance qualify. Another caster must deliver the spell."}},
     "discern_location": {"name": "Discern Location", "kind": "spell", "description": "Locate an acquaintance and learn the place for later journeys.", "effects": [], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "divination", "domain": "travel", "petition": true}, "source": {"kyr": true, "srd35": "spell:discern-location", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Known people only. The company retains the place at casting, without tracking later movements. No objects or protection by Mind Blank."}, "world": true},
-    "holy_aura": {"name": "Holy Aura", "kind": "spell", "description": "One ally a level in a rank gains +4 armour and saves, charm immunity and spell resistance 25 against evil spells and casters, for one round a level. On melee hits, blind evil attackers for this fight unless they save (Fortitude).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "holy_aura", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "abjuration", "domain": "light"}, "source": {"kyr": true, "srd35": "spell:holy-aura", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
-    "unholy_aura": {"name": "Unholy Aura", "kind": "spell", "description": "One ally a level in a rank gains +4 armour and saves, charm immunity and spell resistance 25 against good spells and casters, for one round a level. On melee hits, drain 1d6 Strength from good attackers until restored unless they save (Fortitude).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "unholy_aura", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "abjuration", "domain": "darkness"}, "source": {"kyr": true, "srd35": "spell:unholy-aura", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
-    "shield_of_law": {"name": "Shield of Law", "kind": "spell", "description": "One ally a level in a rank gains +4 armour and saves, charm immunity and spell resistance 25 against chaotic spells and casters, for one round a level. On melee hits, slow chaotic attackers for one round per level unless they save (Will).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "shield_of_law", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "abjuration", "domain": "law"}, "source": {"kyr": true, "srd35": "spell:shield-of-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
-    "cloak_of_chaos": {"name": "Cloak of Chaos", "kind": "spell", "description": "One ally a level in a rank gains +4 armour and saves, charm immunity and spell resistance 25 against lawful spells and casters, for one round a level. On melee hits, confuse lawful attackers for one round unless they save (Will).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "cloak_of_chaos", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "spell": {"tradition": "divine", "level": 8, "school": "abjuration", "domain": "chaos"}, "source": {"kyr": true, "srd35": "spell:cloak-of-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
+    "holy_aura": {"name": "Holy Aura", "kind": "spell", "description": "You and allies in your rank, up to one creature per level, gain +4 armour and saves, charm immunity and spell resistance 25 against evil spells and casters, for one round a level. On melee hits, blind evil attackers for this fight unless they save (Fortitude).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "holy_aura", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "area": "burst", "spell": {"centered": true, "tradition": "divine", "level": 8, "school": "abjuration", "domain": "light"}, "source": {"kyr": true, "srd35": "spell:holy-aura", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
+    "unholy_aura": {"name": "Unholy Aura", "kind": "spell", "description": "You and allies in your rank, up to one creature per level, gain +4 armour and saves, charm immunity and spell resistance 25 against good spells and casters, for one round a level. On melee hits, drain 1d6 Strength from good attackers until restored unless they save (Fortitude).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "unholy_aura", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "area": "burst", "spell": {"centered": true, "tradition": "divine", "level": 8, "school": "abjuration", "domain": "darkness"}, "source": {"kyr": true, "srd35": "spell:unholy-aura", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
+    "shield_of_law": {"name": "Shield of Law", "kind": "spell", "description": "You and allies in your rank, up to one creature per level, gain +4 armour and saves, charm immunity and spell resistance 25 against chaotic spells and casters, for one round a level. On melee hits, slow chaotic attackers for one round per level unless they save (Will).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "shield_of_law", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "area": "burst", "spell": {"centered": true, "tradition": "divine", "level": 8, "school": "abjuration", "domain": "law"}, "source": {"kyr": true, "srd35": "spell:shield-of-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
+    "cloak_of_chaos": {"name": "Cloak of Chaos", "kind": "spell", "description": "You and allies in your rank, up to one creature per level, gain +4 armour and saves, charm immunity and spell resistance 25 against lawful spells and casters, for one round a level. On melee hits, confuse lawful attackers for one round unless they save (Will).", "effects": [{"kind": "apply", "target": "ally", "status": "divine_guard", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}}, {"kind": "apply", "target": "ally", "status": "cloak_of_chaos", "duration": {"kind": "deem", "expression": "#castingLevel"}, "group": {"creaturesPerLevel": 1}, "amount": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}], "cost": 1, "area": "burst", "spell": {"centered": true, "tradition": "divine", "level": 8, "school": "abjuration", "domain": "chaos"}, "source": {"kyr": true, "srd35": "spell:cloak-of-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Shared armour and save bonus. Opposition checks spell descriptors and caster alignment. Possession and focus costs are omitted. Blindness lasts through combat. Strength loss uses restoration."}},
     "symbol_of_fear": {"name": "Symbol of Fear", "kind": "spell", "description": "Mark a rank to frighten the living there for one round a level, friend or foe, now or on entry. Will negates.", "effects": [{"kind": "apply", "target": "enemies", "status": "fear", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "divine", "level": 6, "school": "necromancy", "domain": "death", "resistance": true, "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}}, "source": {"kyr": true, "srd35": "spell:symbol-of-fear", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses encounter fear or allegiance and the corresponding Will category. No inscription cost, delay, attunement or effects beyond battle."}, "area": "burst"},
     "symbol_of_persuasion": {"name": "Symbol of Persuasion", "kind": "spell", "description": "Mark a rank to charm the living there for one hour a level, friend or foe, now or on entry. Will negates.", "effects": [{"kind": "apply", "target": "enemies", "status": "charmed", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "targetTrait": "living", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "divine", "level": 6, "school": "enchantment", "domain": "love", "resistance": true, "onEntry": true, "zoneDuration": {"kind": "deem", "expression": "100 * #castingLevel"}}, "source": {"kyr": true, "srd35": "spell:symbol-of-persuasion", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses encounter fear or allegiance and the corresponding Will category. No inscription cost, delay, attunement or effects beyond battle."}, "area": "burst"},
     "storm_of_vengeance": {"name": "Storm of Vengeance", "kind": "spell", "description": "Concentrate for up to ten rounds. Thunder deafens foes, then acid falls for 1d6, six bolts strike for 10d6 each and hail hits for 5d6. Keep casting to shroud foes in driving rain.", "effects": [{"kind": "apply", "target": "enemies", "status": "deafened", "duration": {"kind": "deem", "expression": "1d4 * 100"}, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "during": [1, 1]}, {"kind": "damage", "target": "enemies", "amount": {"kind": "deem", "expression": "1d6"}, "damageType": "acid", "during": [2, 2], "triggers": false}, {"kind": "damage", "target": "random enemies", "amount": {"kind": "deem", "expression": "10d6"}, "damageType": "lightning", "during": [3, 3], "triggers": false, "count": {"kind": "deem", "expression": "6"}, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "target": "enemies", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "bludgeoning", "during": [4, 4], "triggers": false}, {"kind": "apply", "target": "enemies", "status": "driving_rain", "duration": 1, "amount": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "during": [5, 10]}], "cost": 1, "spell": {"tradition": "divine", "level": 9, "school": "conjuration", "domain": "storm", "sustain": 10, "resistance": true}, "source": {"kyr": true, "srd35": "spell:storm-of-vengeance", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The cloud follows the opposing side. Six distinct foes are drawn by seed. Rank concealment replaces distance. No terrain, speed change or casting delay."}},
@@ -307,11 +310,12 @@
     "reduce_person": {
       "name": "Reduce Person",
       "kind": "spell",
-      "description": "Halve the height of a willing humanoid for one minute per level. This counters Enlarge Person.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "humanoid"}],
+      "description": "Halve the height of a humanoid for one minute per level. This counters Enlarge Person.",
+      "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "targetTrait": "humanoid"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:reduce-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. Weapon size and carrying capacity stay fixed."}
+      "resist": {"kind": "fortitude", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:reduce-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Weapon size and carrying capacity stay fixed."}
     },
     "darkvision": {
       "name": "Darkvision",
@@ -384,9 +388,10 @@
       "name": "Protection From Arrows",
       "kind": "spell",
       "description": "Ignore ten damage from each ordinary missile for one hour per level. The ward stops ten damage per level in all, up to 100.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "arrow_ward", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "amount": {"kind": "deem", "expression": "10 * cappedLevel(10)"}}],
+      "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "arrow_ward", "duration": {"kind": "deem", "expression": "600 * #castingLevel"}, "amount": {"kind": "deem", "expression": "10 * cappedLevel(10)"}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 2, "school": "abjuration"},
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 2, "school": "abjuration"},
       "source": {"kyr": true, "srd35": "spell:protection-from-arrows", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. A missile is a weapon fired or thrown. Piercing spells are not weapons."}
     },
     "blink": {
@@ -465,20 +470,22 @@
     "enlarge_person_mass": {
       "name": "Mass Enlarge Person",
       "kind": "spell",
-      "description": "Enlarge up to one willing humanoid per level in a single rank for one minute per level.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
+      "description": "Enlarge up to one humanoid per level in a single rank for one minute per level.",
+      "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:enlarge-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
+      "resist": {"kind": "fortitude", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:enlarge-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
     },
     "reduce_person_mass": {
       "name": "Mass Reduce Person",
       "kind": "spell",
-      "description": "Reduce up to one willing humanoid per level in a single rank for one minute per level.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
+      "description": "Reduce up to one humanoid per level in a single rank for one minute per level.",
+      "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "diminished", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}, "targetTrait": "humanoid"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:reduce-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Willing subjects only. One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
+      "resist": {"kind": "fortitude", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 4, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:reduce-person-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One rank stands for a group within thirty feet. Equipment keeps its ordinary profile."}
     },
     "globe_of_invulnerability_lesser": {
       "name": "Lesser Globe of Invulnerability",
@@ -492,10 +499,11 @@
     "remove_curse": {
       "name": "Remove Curse",
       "kind": "spell",
-      "description": "Lift curses from a companion by touch.",
-      "effects": [{"kind": "remove", "target": "ally", "pattern": "cursed", "status": ""}],
+      "description": "Lift curses from a creature by touch.",
+      "effects": [{"kind": "remove", "target": "creature", "onResist": "negate", "pattern": "cursed", "status": ""}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 4, "school": "abjuration"},
+      "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 4, "school": "abjuration"},
       "source": {"kyr": true, "srd35": "spell:remove-curse", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Removes conditions named as curses. No cursed equipment or opposed caster level."}
     },
     "feeblemind": {
@@ -584,10 +592,11 @@
     "protection_from_spells": {
       "name": "Protection From Spells",
       "kind": "spell",
-      "description": "Give up to one ally per four levels +8 on saves against spells for ten minutes per level.",
-      "effects": [{"kind": "apply", "target": "ally", "status": "spell_shelter", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"levelsPerCreature": 4}}],
+      "description": "Give up to one creature per four levels +8 on saves against spells for ten minutes per level.",
+      "effects": [{"kind": "apply", "target": "creature", "onResist": "negate", "status": "spell_shelter", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "group": {"levelsPerCreature": 4}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 8, "school": "abjuration"},
+      "resist": {"kind": "will", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 8, "school": "abjuration"},
       "source": {"kyr": true, "srd35": "spell:protection-from-spells", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The battle clock ends with the encounter. A group in one rank. No material diamonds. Applies to spells and spell-like effects cast as spells."}
     },
     "mages_disjunction": {
@@ -797,13 +806,14 @@
     "regenerate": {
       "name": "Regenerate",
       "kind": "spell",
-      "description": "Heal a living companion for 4d8 plus one per level up to +35. Lift fatigue and exhaustion.",
+      "description": "Heal a living creature for 4d8 plus one per level up to +35. Lift fatigue and exhaustion.",
       "effects": [
-        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(35)"}, "target": "ally", "targetTrait": "living"},
-        {"kind": "remove", "target": "ally", "status": "", "pattern": "fatigue|srd_fatigued|exhausted", "targetTrait": "living"}
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(35)"}, "target": "creature", "onResist": "negate", "targetTrait": "living"},
+        {"kind": "remove", "target": "creature", "onResist": "negate", "status": "", "pattern": "fatigue|srd_fatigued|exhausted", "targetTrait": "living"}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"},
+      "resist": {"kind": "fortitude", "difficulty": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:regenerate", "conversion": "srd35-westernesse-v1", "notes": "Kyr has no severed limbs or nonlethal damage track. The three-round casting time is omitted."}
     },
     "energy_drain_spell": {
@@ -841,11 +851,12 @@
     "freedom": {
       "name": "Freedom",
       "kind": "spell",
-      "description": "Free a companion from paralysis, petrification, sleep, entanglement, stunning, slowness or a magical dance.",
-      "effects": [{"kind": "remove", "target": "ally", "status": "", "pattern": "paralyzed|petrified|asleep|entangled|stun|slow|srd_slowed|srd_dancing|frozen|prone|dazed|buried_alive|in_stasis|bound_asleep|sealed_cage|force_sphere|floating_sphere|gem_prison"}],
+      "description": "Free a creature from paralysis, petrification, sleep, entanglement, stunning, slowness or a magical dance.",
+      "effects": [{"kind": "remove", "target": "creature", "onResist": "negate", "status": "", "pattern": "paralyzed|petrified|asleep|entangled|stun|slow|srd_slowed|srd_dancing|frozen|prone|dazed|buried_alive|in_stasis|bound_asleep|sealed_cage|force_sphere|floating_sphere|gem_prison"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 9, "school": "abjuration", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:freedom", "conversion": "srd35-westernesse-v1", "notes": "Frees a present ally. Remote rescue from Maze or Imprisonment needs a way to name absent targets."}
+      "resist": {"kind": "will", "difficulty": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 9, "school": "abjuration", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:freedom", "conversion": "srd35-westernesse-v1", "notes": "Frees a present creature. Remote rescue from Maze or Imprisonment needs a way to name absent targets."}
     },
     "waves_of_fatigue": {
       "name": "Waves of Fatigue",
@@ -893,16 +904,17 @@
       "effects": [{"kind": "apply", "status": "srd_enduring", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
       "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 2, "school": "transmutation", "domain": "nature", "resistance": true},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 2, "school": "transmutation", "domain": "nature", "resistance": true},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:bears-endurance", "conversion": "srd35-westernesse-v1", "notes": "The Constitution bonus affects checks and saves. Maximum hit points are fixed when a fighter enters battle."}
     },
     "bears_endurance_mass": {
       "name": "Bear’s Endurance, Mass",
       "kind": "spell",
-      "description": "Choose one ally per level in a single rank. Each gains four Constitution for a minute per level.",
-      "effects": [{"kind": "apply", "status": "srd_enduring", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}}],
+      "description": "Choose one creature per level in a single rank. Each gains four Constitution for a minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_enduring", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "group": {"creaturesPerLevel": 1}}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 6, "school": "transmutation", "domain": "nature", "resistance": true},
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 6, "school": "transmutation", "domain": "nature", "resistance": true},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:bears-endurance-mass", "conversion": "srd35-westernesse-v1", "notes": "The Constitution bonus affects checks and saves. Maximum hit points are fixed when a fighter enters battle."}
     },
     "agony": {
@@ -2105,10 +2117,11 @@
     "spell_resistance": {
       "name": "Spell Resistance",
       "kind": "spell",
-      "description": "Grant an ally spell resistance of 12 plus your caster level for one minute per level. Only the strongest resistance counts.",
-      "effects": [{"kind": "apply", "status": "resistant_to_spells", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "amount": {"kind": "deem", "expression": "12 + #castingLevel"}}],
+      "description": "Grant a creature spell resistance of 12 plus your caster level for one minute per level. Only the strongest resistance counts.",
+      "effects": [{"kind": "apply", "status": "resistant_to_spells", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "amount": {"kind": "deem", "expression": "12 + #castingLevel"}}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 5, "school": "abjuration", "domain": "magic"},
+      "resist": {"kind": "will", "difficulty": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 5, "school": "abjuration", "domain": "magic"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:spell-resistance", "conversion": "srd35-westernesse-v1", "notes": "A willing creature accepts the ward. Resolve the better of innate and granted resistance once per creature and casting."}
     },
     "aid": {
@@ -2123,19 +2136,21 @@
     "heroism": {
       "name": "Heroism",
       "kind": "spell",
-      "description": "An ally gains +2 to attacks and saves for ten minutes per level.",
-      "effects": [{"kind": "apply", "status": "heroic", "target": "ally", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}}],
+      "description": "A creature gains +2 to attacks and saves for ten minutes per level.",
+      "effects": [{"kind": "apply", "status": "heroic", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 3, "school": "enchantment"},
+      "resist": {"kind": "will", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 3, "school": "enchantment"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:heroism", "conversion": "srd35-westernesse-v1", "notes": "The combat bonuses apply. General skill checks have no morale modifier."}
     },
     "greater_heroism": {
       "name": "Greater Heroism",
       "kind": "spell",
-      "description": "An ally gains +4 to attacks and saves, immunity to fear and one temporary hit point per level, up to twenty. One minute a level.",
-      "effects": [{"kind": "apply", "status": "great_heroism", "target": "ally", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
+      "description": "A creature gains +4 to attacks and saves, immunity to fear and one temporary hit point per level, up to twenty. One minute a level.",
+      "effects": [{"kind": "apply", "status": "great_heroism", "target": "creature", "onResist": "negate", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 6, "school": "enchantment"},
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 6, "school": "enchantment"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:heroism-greater", "conversion": "srd35-westernesse-v1", "notes": "The combat bonuses apply. General skill checks have no morale modifier."}
     },
     "daze_monster": {
@@ -2339,10 +2354,11 @@
     "enlarge": {
       "name": "Enlarge",
       "kind": "spell",
-      "description": "Enlarge one humanoid ally for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
-      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "targetTrait": "humanoid"}],
+      "description": "Enlarge one humanoid for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
+      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "targetTrait": "humanoid"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true, "like": "enlarge_person"},
+      "resist": {"kind": "fortitude", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "transmutation", "resistance": true, "like": "enlarge_person"},
       "source": {"orsino": "arcaneSpell:enlarge", "fidelity": "adapted", "srd35": "spell:enlarge-person", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
     },
     "false_life": {
@@ -2408,9 +2424,10 @@
       "name": "Mind Blank",
       "kind": "spell",
       "description": "For a day, block mind-affecting spells from others in combat, including blessings. Grant +2 Will and halve psychic damage.",
-      "effects": [{"kind": "apply", "status": "mind_blank", "duration": 144, "target": "ally", "clock": "world-time"}],
+      "effects": [{"kind": "apply", "status": "mind_blank", "duration": 144, "target": "creature", "onResist": "negate", "clock": "world-time"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 8, "school": "abjuration"},
+      "resist": {"kind": "will", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 8, "school": "abjuration"},
       "source": {"orsino": "arcaneSpell:mind_blank", "fidelity": "adapted", "srd35": "spell:mind-blank", "conversion": "srd35-westernesse-v1", "notes": "Uses the Sor/Wiz slot and the SRD school. See the concordance for differences in resolution."}
     },
     "mind_reading": {
@@ -2849,10 +2866,11 @@
     "resistance_divine": {
       "name": "Resistance",
       "kind": "spell",
-      "description": "Give one companion +1 on all saves for a minute.",
-      "effects": [{"kind": "apply", "status": "resistant", "duration": 10, "target": "ally"}],
+      "description": "Give one creature +1 on all saves for a minute.",
+      "effects": [{"kind": "apply", "status": "resistant", "duration": 10, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 0, "school": "abjuration", "domain": "magic"},
+      "resist": {"kind": "will", "difficulty": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 0, "school": "abjuration", "domain": "magic"},
       "source": {"kyr": true, "srd35": "spell:resistance", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school."}
     },
     "light_divine": {
@@ -3529,86 +3547,96 @@
     "bulls_strength": {
       "name": "Bull's Strength",
       "kind": "spell",
-      "description": "Strengthen one ally: their Strength rises by four for a minute per caster level.",
-      "effects": [{"kind": "apply", "status": "strengthened", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
-      "spell": {"tradition": "divine", "level": 2, "school": "transmutation"},
-      "source": {"kyr": true, "srd35": "spell:bulls-strength", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's second-level transmutation: +4 enhancement Strength for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Converted: only allies in the encounter can be selected; harmless saves and a willing target's spell-resistance waiver are omitted. Typed enhancement stacking and ability-damage interactions are not modelled."}
+      "description": "Strengthen one creature: their Strength rises by four for a minute per caster level.",
+      "effects": [{"kind": "apply", "status": "strengthened", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 2, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:bulls-strength", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One creature touched. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "bulls_strength_mass": {
       "name": "Bull's Strength, Mass",
       "kind": "spell",
-      "description": "Raise Strength by four in one rank. Each caster level adds a minute and room for one ally.",
-      "effects": [{"kind": "apply", "status": "strengthened", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
-      "spell": {"tradition": "divine", "level": 6, "school": "transmutation"},
-      "source": {"kyr": true, "srd35": "spell:bulls-strength-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One willing ally per caster level in the chosen rank. The rank models the thirty-foot grouping limit."}
+      "description": "Raise Strength by four in one rank. Each caster level adds a minute and room for one creature.",
+      "effects": [{"kind": "apply", "status": "strengthened", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "group": {"creaturesPerLevel": 1}}],
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 6, "school": "transmutation"},
+      "source": {"kyr": true, "srd35": "spell:bulls-strength-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One creature per caster level in a single rank. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "cats_grace": {
       "name": "Cat's Grace",
       "kind": "spell",
-      "description": "Give one ally a cat's grace: Dexterity rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
+      "description": "Give one creature a cat's grace: Dexterity rises by four for a minute per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_agile", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "creature", "onResist": "negate" }],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true,  "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:cats-grace", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's second-level transmutation: +4 enhancement Dexterity for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. The Bard, Druid and Ranger lists are not distinct from Kyr's arcane tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+        "notes": "One creature touched. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell." }
     },
     "cats_grace_mass": {
       "name": "Cat's Grace, Mass",
       "kind": "spell",
-      "description": "Lend the grace of a cat to one ally per level in a single rank. Each gains 4 Dexterity for one minute per level.",
-      "effects": [{"kind": "apply", "status": "srd_agile", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
-      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The chosen ally takes priority."}
+      "description": "Lend the grace of a cat to one creature per level in a single rank. Each gains 4 Dexterity for one minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_agile", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "group": {"creaturesPerLevel": 1}}],
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:cats-grace-mass", "conversion": "srd35-westernesse-v1", "notes": "One creature per caster level in a single rank. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "eagles_splendor": {
       "name": "Eagle's Splendor",
       "kind": "spell",
-      "description": "Give one ally an eagle's splendour: Charisma rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
+      "description": "Give one creature an eagle's splendour: Charisma rises by four for a minute per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_splendid", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "creature", "onResist": "negate" }],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true,  "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:eagles-splendor", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's second-level transmutation: +4 enhancement Charisma for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Bard, Paladin and Sorcerer/Wizard lists are not distinct from Kyr's divine tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+        "notes": "One creature touched. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell." }
     },
     "eagles_splendor_mass": {
       "name": "Eagle's Splendor, Mass",
       "kind": "spell",
-      "description": "Inspire a rank with the splendour of an eagle. Each level grants one more ally +4 Charisma and adds one minute.",
-      "effects": [{"kind": "apply", "status": "srd_splendid", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
-      "spell": {"tradition": "divine", "level": 6, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:eagles-splendor-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One willing ally per caster level in the chosen rank. The rank models the thirty-foot grouping limit."}
+      "description": "Inspire a rank with the splendour of an eagle. Each level grants one more creature +4 Charisma and adds one minute.",
+      "effects": [{"kind": "apply", "status": "srd_splendid", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "group": {"creaturesPerLevel": 1}}],
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:eagles-splendor-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One creature per caster level in a single rank. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "foxs_cunning": {
       "name": "Fox's Cunning",
       "kind": "spell",
-      "description": "Give one ally a fox's cunning: Intelligence rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "spell": { "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
+      "description": "Give one creature a fox's cunning: Intelligence rises by four for a minute per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_cunning", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "creature", "onResist": "negate" }],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true,  "tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:foxs-cunning", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's second-level transmutation: +4 enhancement Intelligence for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. The Bard list is not distinct from Kyr's arcane tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+        "notes": "One creature touched. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell." }
     },
     "foxs_cunning_mass": {
       "name": "Fox's Cunning, Mass",
       "kind": "spell",
-      "description": "Sharpen the wits of one ally per level in the chosen rank. Each gains 4 Intelligence for one minute per level.",
-      "effects": [{"kind": "apply", "status": "srd_cunning", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
-      "spell": {"tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "notes": "One battle zone stands for thirty feet. The chosen ally takes priority."}
+      "description": "Sharpen the wits of one creature per level in the chosen rank. Each gains 4 Intelligence for one minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_cunning", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "group": {"creaturesPerLevel": 1}}],
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:foxs-cunning-mass", "conversion": "srd35-westernesse-v1", "notes": "One creature per caster level in a single rank. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "owls_wisdom": {
       "name": "Owl's Wisdom",
       "kind": "spell",
-      "description": "Give one ally an owl's wisdom: Wisdom rises by four for a minute per caster level.",
-      "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "ally" }],
-      "spell": { "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
+      "description": "Give one creature an owl's wisdom: Wisdom rises by four for a minute per caster level.",
+      "effects": [{ "kind": "apply", "status": "srd_wise", "amount": { "kind": "literal", "value": 4 }, "duration": { "kind": "deem", "expression": "10 * #castingLevel" }, "target": "creature", "onResist": "negate" }],
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true,  "tradition": "divine", "level": 2, "school": "transmutation", "resistance": true },
       "source": { "kyr": true, "srd35": "spell:owls-wisdom", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
-        "notes": "The SRD's second-level transmutation: +4 enhancement Wisdom for a minute per caster level. Kyr applies it to one ally for ten combat rounds per caster level. Druid, Paladin, Ranger and Sorcerer/Wizard lists are not distinct from Kyr's divine tradition. Harmless saves, a willing target's spell-resistance waiver, and typed enhancement stacking are not modelled." }
+        "notes": "One creature touched. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell." }
     },
     "owls_wisdom_mass": {
       "name": "Owl's Wisdom, Mass",
       "kind": "spell",
-      "description": "Lend the wisdom of the owl to one ally per level in the chosen rank. Wisdom rises by four for a minute per level.",
-      "effects": [{"kind": "apply", "status": "srd_wise", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "group": {"creaturesPerLevel": 1}}],
-      "spell": {"tradition": "divine", "level": 6, "school": "transmutation", "resistance": true},
-      "source": {"kyr": true, "srd35": "spell:owls-wisdom-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One willing ally per caster level in the chosen rank. The rank models the thirty-foot grouping limit."}
+      "description": "Lend the wisdom of the owl to one creature per level in the chosen rank. Wisdom rises by four for a minute per level.",
+      "effects": [{"kind": "apply", "status": "srd_wise", "amount": {"kind": "literal", "value": 4}, "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "group": {"creaturesPerLevel": 1}}],
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 6, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "srd35": "spell:owls-wisdom-mass", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "One creature per caster level in a single rank. Allies waive the Will save. Typed enhancement stacking and ability damage remain outside this spell."}
     },
     "weakness": {
       "name": "Ray of Enfeeblement",
@@ -4105,13 +4133,14 @@
     "remove_blindness_deafness": {
       "name": "Remove Blindness/Deafness",
       "kind": "spell",
-      "description": "Restore an ally's sight and hearing.",
+      "description": "Restore a creature's sight and hearing.",
       "effects": [
-        { "kind": "remove", "status": "blinded", "target": "ally" },
-        { "kind": "remove", "status": "deafened", "target": "ally" }
+        { "kind": "remove", "status": "blinded", "target": "creature", "onResist": "negate" },
+        { "kind": "remove", "status": "deafened", "target": "creature", "onResist": "negate" }
       ],
       "cost": 1,
-      "spell": { "tradition": "divine", "level": 3, "school": "conjuration" },
+      "resist": {"kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true,  "tradition": "divine", "level": 3, "school": "conjuration" },
       "source": {
         "kyr": true,
         "srd35": "spell:remove-blindness-deafness",
@@ -4468,10 +4497,11 @@
     "resistance": {
       "name": "Resistance",
       "kind": "spell",
-      "description": "Lay a faint ward on an ally: their saving throws improve by one for a minute.",
-      "effects": [{ "kind": "apply", "status": "resistant", "duration": 10, "target": "ally" }],
+      "description": "Lay a faint ward on a creature: their saving throws improve by one for a minute.",
+      "effects": [{ "kind": "apply", "status": "resistant", "duration": 10, "target": "creature", "onResist": "negate" }],
       "cost": 1,
-      "spell": { "tradition": "arcane", "level": 0, "school": "abjuration" },
+      "resist": {"kind": "will", "difficulty": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true,  "tradition": "arcane", "level": 0, "school": "abjuration" },
       "source": { "kyr": true, "srd35": "spell:resistance", "conversion": "srd35-westernesse-v1", "fidelity": "adapted",
         "notes": "The SRD's Resistance: an abjuration cantrip granting +1 on saves for one minute. Kyr represents the arcane list, one willing ally, and ten encounter rounds. Omitted: its cleric, druid, bard and paladin access, a Will save and Spell Resistance against unwilling targets, and nonstacking of same-type resistance bonuses; Kyr adds save modifiers." }
     },
@@ -4573,11 +4603,12 @@
     "protection_from_evil": {
       "name": "Protection from Evil",
       "kind": "spell",
-      "description": "Ward a companion against charm for a minute per caster level. Their armour and saves improve by two.",
-      "effects": [{"kind": "apply", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "Ward a creature against charm for a minute per caster level. Their armour and saves improve by two.",
+      "effects": [{"kind": "apply", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "law", "school": "abjuration"},
-      "source": {"orsino": "divineSpell:protection_from_evil", "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 32): first level, its school abjuration beside Law, on the caster or one ally (the creature touched), warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration"},
+      "source": {"orsino": "divineSpell:protection_from_evil", "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Evil (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 32): first level, its school abjuration beside Law, on the creature touched, warded (the warded_from_evil condition): two harder to hit by a deflection that adds to worn armour, +2 to every save, and proof against charm (the SRD's mental control). A minute, ten rounds, a casting level (exact since case 46: Lasting). Adapted: against every foe, where the SRD's is against the evil (Kyr's fight does not ask a foe's alignment). Omitted: the summoned creatures' touch it keeps off. Its save is the SRD's harmless one, made by none who takes it willingly. Before, Orsino's protected and courage for three rounds: proof against charm and fear, half of necrotic harm, +2 to saves, and no ward against blows."}
     },
     "color_spray": {
       "name": "Color Spray", "kind": "spell",
@@ -4613,65 +4644,72 @@
     "protection_from_chaos": {
       "name": "Protection from Chaos",
       "kind": "spell",
-      "description": "Grant an ally two points of armour, +2 on saves and immunity to charm. The ward lasts a minute per level.",
-      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "Grant a creature two points of armour, +2 on saves and immunity to charm. The ward lasts a minute per level.",
+      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "law", "school": "abjuration", "like": "protection_from_evil"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Chaos on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 1, "domain": "law", "school": "abjuration", "like": "protection_from_evil"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Chaos on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_law": {
       "name": "Protection from Law",
       "kind": "spell",
-      "description": "Turn aside blows and charms for one minute per level. An ally gains two points of armour, +2 on saves and immunity to charm.",
-      "effects": [{"kind": "apply", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "Turn aside blows and charms for one minute per level. A creature gains two points of armour, +2 on saves and immunity to charm.",
+      "effects": [{"kind": "apply", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration", "like": "protection_from_evil"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Law on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 1, "domain": "chaos", "school": "abjuration", "like": "protection_from_evil"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Law on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_good": {
       "name": "Protection from Good",
       "kind": "spell",
-      "description": "For one minute per level a companion resists charm entirely and gains two points of armour and +2 on saves.",
-      "effects": [{"kind": "apply", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "For one minute per level a creature resists charm entirely and gains two points of armour and +2 on saves.",
+      "effects": [{"kind": "apply", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 1, "school": "abjuration", "like": "protection_from_evil"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Good on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "divine", "level": 1, "school": "abjuration", "like": "protection_from_evil"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection from Good on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_evil_arcane": {
       "name": "Protection from Evil",
       "kind": "spell",
-      "description": "For one minute per level a ward against evil grants an ally +2 AC, +2 on saves and immunity to charm.",
-      "effects": [{"kind": "apply", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "For one minute per level a ward against evil grants a creature +2 AC, +2 on saves and immunity to charm.",
+      "effects": [{"kind": "apply", "status": "warded_from_evil", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Evil, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only evil ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "abjuration"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-evil", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Evil, on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only evil ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_chaos_arcane": {
       "name": "Protection from Chaos",
       "kind": "spell",
-      "description": "Steady an ally against chaos for one minute per level. Gain +2 AC, +2 on saves and immunity to charm.",
-      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "Steady a creature against chaos for one minute per level. Gain +2 AC, +2 on saves and immunity to charm.",
+      "effects": [{"kind": "apply", "status": "warded_from_chaos", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Chaos, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-chaos", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Chaos, on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only chaotic ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_good_arcane": {
       "name": "Protection from Good",
       "kind": "spell",
-      "description": "A ward against good blocks charm and grants one ally +2 on saves and AC for one minute per level.",
-      "effects": [{"kind": "apply", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "A ward against good blocks charm and grants one creature +2 on saves and AC for one minute per level.",
+      "effects": [{"kind": "apply", "status": "warded_from_good", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Good, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-good", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Good, on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only good ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "protection_from_law_arcane": {
       "name": "Protection from Law",
       "kind": "spell",
-      "description": "Shield an ally from law and charm for one minute per level, adding 2 to AC and saves.",
-      "effects": [{"kind": "apply", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "Shield a creature from law and charm for one minute per level, adding 2 to AC and saves.",
+      "effects": [{"kind": "apply", "status": "warded_from_law", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
-      "source": {"kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Law, on one ally for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
+      "resist": {"kind": "will", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "tradition": "arcane", "level": 1, "school": "abjuration", "like": "protection_from_evil_arcane"},
+      "source": {"kyr": true, "srd35": "spell:protection-from-law", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The arcane SRD Protection from Law, on one creature for a minute per caster level. Kyr's AC and save bonuses apply against all foes, not only lawful ones; the summoned-creature barrier, harmless saves, touch range and typed nonstacking are omitted."}
     },
     "magic_circle_chaos": {
       "name": "Magic Circle Against Chaos",
@@ -5159,9 +5197,10 @@
     "enlarge_person": {
       "name": "Enlarge Person",
       "kind": "spell",
-      "description": "Enlarge one humanoid ally for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
-      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "targetTrait": "humanoid"}],
-      "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
+      "description": "Enlarge one humanoid for one minute per level. Gain 2 Strength and lose 2 Dexterity, 1 AC and 1 on attacks.",
+      "effects": [{"kind": "apply", "status": "grown_tall", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "targetTrait": "humanoid"}],
+      "resist": {"kind": "fortitude", "difficulty": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 1, "school": "transmutation"},
       "source": {"kyr": true, "notes": "Uses the Sor/Wiz slot and the SRD school. In the field, a fraction of a ten-minute watch lasts until the next tick.", "srd35": "spell:enlarge-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted"}
     },
     "detect_secret_doors": {
@@ -5675,11 +5714,12 @@
     "restoration": {
       "name": "Restoration",
       "kind": "spell",
-      "description": "Give an ally back every drained level and lift fatigue.",
+      "description": "Give a creature back every drained level and lift fatigue.",
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 4, "school": "conjuration", "domain": "life"},
+      "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "conjuration", "domain": "life"},
       "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:restoration", "conversion": "srd35-westernesse-v1", "notes": "Restores all lost levels together. Fatigue stands for exhaustion where both use the same condition."},
-      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|symbol_weakness", "target": "ally"}]
+      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|symbol_weakness", "target": "creature", "onResist": "negate"}]
     },
     "hornet_swarm": {
       "name": "Hornet Swarm",
@@ -5856,10 +5896,11 @@
     "major_restoration": {
       "name": "Major Restoration",
       "kind": "spell",
-      "description": "Restore lost levels and clear fatigue, weakness, confusion and insanity from one ally.",
-      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|weakened|major_weakened|enfeebled|symbol_weakness|confused|insane|feebleminded", "target": "ally"}],
+      "description": "Restore lost levels and clear fatigue, weakness, confusion and insanity from one creature.",
+      "effects": [{"kind": "remove", "status": "", "pattern": "drained|fatigue|srd_fatigued|exhausted|weakened|major_weakened|enfeebled|symbol_weakness|confused|insane|feebleminded", "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"},
+      "resist": {"kind": "will", "difficulty": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"},
       "source": {"orsino": "divineSpell:major_restoration", "fidelity": "adapted", "srd35": "spell:restoration-greater", "conversion": "srd35-westernesse-v1", "notes": "Named conditions represent mental afflictions and ability loss. The spell restores levels and grants no hit points."}
     },
     "mass_charm": {
@@ -5994,10 +6035,11 @@
     "true_sight": {
       "name": "True Seeing",
       "kind": "spell",
-      "description": "For one minute per level, one ally sees invisible foes and can pick out the original among mirror images.",
-      "effects": [{"kind": "apply", "status": "truesight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally"}],
+      "description": "For one minute per level, one creature sees invisible foes and can pick out the original among mirror images.",
+      "effects": [{"kind": "apply", "status": "truesight", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "arcane", "level": 6, "school": "divination"},
+      "resist": {"kind": "will", "difficulty": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "arcane", "level": 6, "school": "divination"},
       "source": {"orsino": "arcaneSpell:true_sight", "fidelity": "adapted", "srd35": "spell:true-seeing", "conversion": "srd35-westernesse-v1", "notes": "Sight defeats invisibility and Mirror Image. Other illusions, darkness and transformation remain separate."}
     },
     "cloudkill": {
@@ -6035,10 +6077,11 @@
     "death_ward": {
       "name": "Death Ward",
       "kind": "spell",
-      "description": "Guard one living ally against death magic for a minute per level.",
-      "effects": [{"kind": "apply", "status": "death_ward", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "ally", "targetTrait": "living"}],
+      "description": "Guard one living creature against death magic for a minute per level.",
+      "effects": [{"kind": "apply", "status": "death_ward", "duration": {"kind": "deem", "expression": "10 * #castingLevel"}, "target": "creature", "onResist": "negate", "targetTrait": "living"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 4, "school": "necromancy", "domain": "life"},
+      "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "necromancy", "domain": "life"},
       "source": {"orsino": "divineSpell:death_ward", "srd35": "spell:death-ward", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. See the concordance for differences in resolution."}
     },
     "domination": {
@@ -6091,10 +6134,11 @@
     "minor_restoration": {
       "name": "Minor Restoration",
       "kind": "spell",
-      "description": "Lift fatigue, poison, blindness or a curse from one companion.",
-      "effects": [{"kind": "remove", "status": "", "pattern": "poison|cursed|blinded|color_blinded|fatigue", "target": "ally"}],
+      "description": "Lift fatigue, poison, blindness or a curse from one creature.",
+      "effects": [{"kind": "remove", "status": "", "pattern": "poison|cursed|blinded|color_blinded|fatigue", "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 2, "school": "conjuration", "domain": "life"},
+      "resist": {"kind": "will", "difficulty": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 2, "school": "conjuration", "domain": "life"},
       "source": {"orsino": "divineSpell:minor_restoration", "fidelity": "adapted", "srd35": "spell:restoration-lesser", "conversion": "srd35-westernesse-v1", "notes": "Adds relief from fatigue. The other Orsino remedies remain in place of ability repair."}
     },
     "nightmare": {
@@ -6125,10 +6169,11 @@
     "protection_from_fire": {
       "name": "Protection from Fire",
       "kind": "spell",
-      "description": "Shield one ally from 12 points of fire damage per level, up to 120, for ten minutes per level.",
-      "effects": [{"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally"}],
+      "description": "Shield one creature from 12 points of fire damage per level, up to 120, for ten minutes per level.",
+      "effects": [{"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "creature", "onResist": "negate"}],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
+      "resist": {"kind": "fortitude", "difficulty": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 3, "school": "abjuration", "domain": "ocean"},
       "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Protection from Energy with fire fixed at preparation. The other four energy choices are omitted."}
     },
     "resurrect": {"name": "Resurrection", "kind": "spell", "description": "Return a fallen companion to life at full health.", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
@@ -6147,12 +6192,13 @@
     "stoneskin": {
       "name": "Stoneskin",
       "kind": "spell",
-      "description": "Guard an ally for ten minutes per level. Stop ten points from each weapon blow except adamantine, up to ten per caster level in all, at most 150.",
+      "description": "Guard a creature for ten minutes per level. Stop ten points from each weapon blow except adamantine, up to ten per caster level in all, at most 150.",
       "effects": [
-        {"kind": "apply", "status": "stoneskin", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "ally", "clock": "world-time", "amount": {"kind": "deem", "expression": "min(10 * #castingLevel, 150)"}}
+        {"kind": "apply", "status": "stoneskin", "duration": {"kind": "deem", "expression": "#castingLevel"}, "target": "creature", "onResist": "negate", "clock": "world-time", "amount": {"kind": "deem", "expression": "min(10 * #castingLevel, 150)"}}
       ],
       "cost": 1,
-      "spell": {"tradition": "divine", "level": 4, "school": "abjuration", "domain": "nature"},
+      "resist": {"kind": "will", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"},
+      "spell": {"willingAllies": true, "resistance": true, "tradition": "divine", "level": 4, "school": "abjuration", "domain": "nature"},
       "source": {"orsino": "divineSpell:stoneskin", "srd35": "spell:stoneskin", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses Sor/Wiz 4 as a local divine adaptation. See the concordance for differences in resolution."}
     },
     "sunburst": {

@@ -49,6 +49,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Smoke, thunder and a trapdoor shut on them** (OR-13590 to OR-13592).
 - **Companions who say only what is so** (OR-13601).
 
+- **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
+  per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
+  protect the caster’s rank (DR-524).
+
 ## After that
 
 1. A life that meets more of what the world holds: fewer errands, more fights, more adventures entered.
