@@ -36,8 +36,8 @@ describe('the resting page\'s four rows', () => {
     const names = FourSeats.passes.map(p => p.name);
     expect(new Set(names).size).toBe(names.length);
     expect(names.indexOf('cut')).toBeLessThan(Math.min(...['gilt', 'next', 'out', 'danger'].map(n => names.indexOf(n))));
-    // The ways gathered behind one row, once all that has a place has it (WaysRow).
-    expect(names.slice(-4)).toEqual(['danger', 'onward', 'leaves', 'gathered']);
+    // What is gathered behind a row or two, once all that has a place has it (Gathering).
+    expect(names.slice(-5)).toEqual(['danger', 'prized', 'onward', 'leaves', 'gathered']);
   });
   it('are never more than the page has room for, the aim\'s step among them, and none of them again after', async () => {
     const at = await page(), seats = FourSeats.of(at), four = seats.four.map(c => c.id);
