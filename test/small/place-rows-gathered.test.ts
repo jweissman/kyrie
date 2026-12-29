@@ -215,6 +215,27 @@ describe('what there is to do at a place of more rows than two pages hold', () =
     expect(more.rows.flat()).not.toContain('Wait…');
   });
 });
+// The buyer of what a company had come home with was behind More ways… at its own church, and the notice it was led to
+// read behind More to do here… (OR-13445).
+describe('what a page leads with first', () => {
+  it('is on the first page of the place as itself, whatever its other rows are gathered behind', async () => {
+    const out: unknown[] = [], gathered = new Set<string>();
+    const errand = 'Objective errand when not been(party, lane0) toward lane0 "Take the word to {lane0}.".';
+    for (const said of ['', errand]) {
+      for (const [ways, things, n] of [[1, 5, 1], [2, 5, 2], [3, 3, 3], [4, 6, 0], [6, 3, 1], [8, 6, 3]] as const) {
+        const t = await Tiny.start(green(ways, things).replace('Company party',
+          `${folk('green', friends.slice(0, n), true)} ${said} Company party`), { horizon: ['probing', 'inhabitants'] });
+        const led = t.glance.offer!.primary[0]!, first = new Pages(t).all[0]!.rows;
+        first.filter(r => r.id === WaysRow.id || GatheredRow.is(r.id)).forEach(r => gathered.add(r.id));
+        if (!first.some(r => r.id === led.choice || r.command === (led.command ?? led.choice))) {
+          out.push([ways, things, n, led.label, first.map(r => r.label)]);
+        }
+      }
+    }
+    expect(out).toEqual([]);
+    expect([WaysRow.id, GatheredRow.things].filter(id => !gathered.has(id))).toEqual([]);
+  });
+});
 // An offering at a village's altar had been a row for each of the company to ask a favour for (OR-13261).
 describe('an act done for one of several, at a place of more rows than two pages hold', () => {
   const toast = `Relation toasted(group).
