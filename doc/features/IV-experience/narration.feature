@@ -455,6 +455,11 @@ Feature: Narration
     Wanted: The tales of four lives read for the eight beats, what each lacks counted, and the beat most often lacking given
       by an event of the world, its proof the next four tales; and no two of the four the same tale | the owner,
       29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    How: the first tale has two beats of the eight (cold/tales/2026-12-29-cleric.md). The waterworks first: its springs,
+      its sluice and the Wardens' warning are simulated already, and nobody above ground is told to care. The valley's
+      water seen to be wrong in the first minutes, asked for by somebody once the crypt is quiet, named by the aim, its
+      price said at the last gate, and known at the well; then the other kinds of deep place, each by lines of its own
+      file
     Status: open (29 Dec)
     When: M22-beta, Game
 
