@@ -16,7 +16,7 @@ export interface Overlay {
   role: 'background' | 'profession'; name: string;
   attributes: Partial<Record<Attribute, number>>; gold: number; requiredClass?: string;
   skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[]; routine?: string;
-  contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string };
+  contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string; alone?: true };
   // The kind of life a background is one of (data/catalog/backgrounds.json).
   kind: string;
 }

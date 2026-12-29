@@ -71,9 +71,9 @@
         "skills": ["woodcraft"],
         "channel": "road",
         "contacts": [
-          "{contact} and {member} hunted the same hills for a season.",
-          "{contact} and {member} once sat out three days of snow in the same bothy.",
-          "{contact} buys skins from {member} and pays fair for them."
+          { "alone": "{contact} hunted the same hills as {member} for a season" },
+          { "alone": "{contact} sat out three days of snow in a bothy with {member}" },
+          "{contact} bought skins from {member} all one winter, at a fair price"
         ]
       },
       "roads": {
@@ -83,9 +83,9 @@
         "skills": ["wayfinding"],
         "channel": "road",
         "contacts": [
-          "{contact} walked a surveyor's road with {member} years ago.",
-          "{contact} drove the same caravan road as {member}.",
-          "{contact} and {member} shared a waystation fire through a whole wet autumn."
+          { "alone": "{contact} walked a surveyor's road with {member}" },
+          "{contact} drove in the same caravan as {member}",
+          "{contact} shared a waystation fire with {member} through a whole wet autumn"
         ]
       },
       "mechanisms": {
@@ -95,8 +95,8 @@
         "skills": ["lockwork"],
         "channel": "market",
         "contacts": [
-          "{contact} once bought {member}'s work and asked no questions about it.",
-          "{contact} still has a lock {member} made, and shows it to people."
+          { "alone": "{contact} bought {member}'s work, and asked no questions about it" },
+          "{contact} bought a lock of {member}'s making, and showed it to everybody"
         ]
       },
       "shadows": {
@@ -106,8 +106,8 @@
         "skills": ["stealth", "deception"],
         "channel": "market",
         "contacts": [
-          "{contact} has bought things from {member} before and never asked where they came from.",
-          "{contact} owes {member} a favour from a night neither of them talks about."
+          { "alone": "{contact} bought things from {member}, and never asked where they came from" },
+          { "alone": "{contact} had a favour of {member} on a night neither of them talks about" }
         ]
       },
       "healing": {
@@ -117,8 +117,8 @@
         "skills": ["mending"],
         "channel": "temple",
         "contacts": [
-          "{contact} and {member} nursed the sick together through a hard winter.",
-          "{contact} learned to set a bone from watching {member} do it."
+          "{contact} nursed the sick beside {member} through a hard winter",
+          "{contact} learned to set a bone by watching {member} do it"
         ]
       },
       "faith": {
@@ -128,8 +128,8 @@
         "skills": ["rites", "insight"],
         "channel": "temple",
         "contacts": [
-          "{contact} and {member} kept the same altar as novices.",
-          "{contact} fed {member} at a shrine door through a hard winter."
+          "{contact} kept the same altar as {member}, both of them novices",
+          "{contact} fed {member} at a shrine door through a hard winter"
         ]
       },
       "learning": {
@@ -139,8 +139,8 @@
         "skills": ["lore"],
         "channel": "temple",
         "contacts": [
-          "{contact} once lent {member} a book they never asked to have back.",
-          "{contact} keeps a library {member} was once allowed to use."
+          "{contact} lent {member} a book, and never asked to have it back",
+          "{contact} let {member} use a library that few were let into"
         ]
       },
       "earth": {
@@ -151,8 +151,8 @@
         "gear": ["shovel"],
         "channel": "tavern",
         "contacts": [
-          "{contact} worked the same seam as {member} before taking the inn.",
-          "{contact} sold {member} a map of a barrow that turned out to be real."
+          "{contact} worked the same seam as {member}",
+          "{contact} sold {member} a map of a barrow that turned out to be real"
         ]
       },
       "arms": {
@@ -162,8 +162,8 @@
         "skills": ["brawn", "intimidation"],
         "channel": "tavern",
         "contacts": [
-          "{contact} served in the same company as {member}.",
-          "{contact} once carried {member} off a field, and has never let them forget it."
+          "{contact} served in the same company as {member}",
+          "{contact} carried {member} off a field, and never let them forget it"
         ]
       },
       "water": {
@@ -174,8 +174,8 @@
         "gear": ["rope"],
         "channel": "road",
         "contacts": [
-          "{contact} and {member} worked the same barges, years back.",
-          "{contact} once pulled {member} out of a river in spate."
+          "{contact} worked the same barges as {member}",
+          "{contact} pulled {member} out of a river in spate"
         ]
       },
       "stage": {
@@ -185,8 +185,8 @@
         "skills": ["lore", "deception"],
         "channel": "tavern",
         "contacts": [
-          "{contact} has heard {member} sing and still pours them a cup for it.",
-          "{contact} once hired {member} for a week and paid for two."
+          "{contact} heard {member} sing, and poured them a cup for it",
+          "{contact} hired {member} for a week, and paid for two"
         ]
       },
       "trade": {
@@ -196,8 +196,8 @@
         "skills": ["persuasion"],
         "channel": "market",
         "contacts": [
-          "{contact} buys {member}'s work and pays on the nail.",
-          "{contact} and {member} kept stalls side by side for a season."
+          "{contact} bought {member}'s work, and paid on the nail",
+          "{contact} kept a stall beside {member} for a season"
         ]
       },
       "court": {
@@ -207,8 +207,8 @@
         "skills": ["persuasion", "insight"],
         "channel": "market",
         "contacts": [
-          "{contact} once supplied {member}'s household and remembers the name.",
-          "{contact} stood in a long queue behind {member} at the assizes and heard everything."
+          "{contact} supplied {member}'s household for a year",
+          "{contact} stood behind {member} in a long queue at the assizes, and heard everything"
         ]
       },
       "margins": {
@@ -219,8 +219,8 @@
         "skills": ["stealth"],
         "channel": "tavern",
         "contacts": [
-          "{contact} hid {member} once, when it mattered, and never said a word.",
-          "{contact} knew {member} when neither of them had a name worth giving."
+          { "alone": "{contact} hid {member} when it mattered, and never said a word" },
+          { "alone": "{contact} shared a barn with {member} one winter, when neither of them had a name worth giving" }
         ]
       }
     }
@@ -233,14 +233,14 @@
       },
       "tracker": {
         "skills": ["woodcraft", "stealth"],
-        "contact": "{contact} and {member} once trailed a stolen flock across three valleys."
+        "contact": { "alone": "{contact} trailed a stolen flock with {member} across three valleys" }
       },
       "forester": {
         "gear": ["handaxe"],
-        "contact": "{contact} and {member} cut timber in the same holt one summer."
+        "contact": "{contact} cut timber in the same holt as {member} one summer"
       },
       "caravaner": {
-        "contact": "{contact} drove the same caravan road as {member}."
+        "contact": "{contact} drove in the same caravan as {member}"
       },
       "locksmith": {
         "gear": ["thieves_tools"]
@@ -250,12 +250,12 @@
       },
       "outlaw": {
         "channel": "road",
-        "contact": "{contact} hid {member} from the reeve one winter and never said a word."
+        "contact": { "alone": "{contact} hid {member} from the reeve one winter, and never said a word" }
       },
       "apothecary": {
         "gear": ["antidote", "herbs"],
         "channel": "market",
-        "contact": "{contact} trades in the same simples {member} does."
+        "contact": "{contact} bought simples of {member} through a bad spring"
       },
       "herbalist": {
         "use": "profession",
@@ -293,24 +293,24 @@
       "smith": {
         "gear": ["crowbar"],
         "channel": "market",
-        "contact": "{contact} buys {member}'s ironwork and pays on the nail."
+        "contact": "{contact} bought {member}'s ironwork, and paid on the nail"
       },
       "archaeologist": {
         "skills": ["lore", "digging"],
         "gear": ["shovel"],
         "channel": "tavern",
-        "contact": "{contact} sold {member} a map of a barrow that turned out to be real."
+        "contact": "{contact} sold {member} a map of a barrow that turned out to be real"
       },
       "mendicant": {
         "skills": ["climbing"],
-        "contact": "{contact} fed {member} at a shrine door through a hard winter."
+        "contact": "{contact} fed {member} at a shrine door through a hard winter"
       },
       "ascetic": {
         "skills": ["climbing"]
       },
       "arcanist": {
         "mystical": true,
-        "contact": "{contact} keeps a library {member} was once allowed to use."
+        "contact": "{contact} let {member} use a library that few were let into"
       },
       "mystic": {
         "mystical": true

@@ -4081,10 +4081,24 @@ Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play
 - **Told as told** is left out (DR-045): hearsay, a letter or an inscription, the doings of those long dead, a question.
 - **By whom it is said of,** three ratchets: the company, others there, and the speaker's own life. The first is what a
   player can catch out at once; the last costs least, and comes last.
-- **The trade-off:** it is read from the source with no compiler, in a second and a half, so it counts too few and not
-  too many: a condition on something else passes for a ground. A count that needed a world drawn would be truer and dearer.
+- **The trade-off:** it is read from the source with no compiler, in a second and a half, so a condition on something else
+  passes for a ground, and of what it does count about one in five is held after all. A count that needed a world drawn would be truer and dearer.
 
 Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-045, DR-580. Rows: OR-13583. Capability: III-simulation/truth-and-knowledge.feature.
+
+### DR-585 · An act of the past that is kept is a fact, and a season is played by a table as the town is drawn · 2026-12-29 · active
+
+- **Kept as a fact,** whose words are what was done, with `doneBy`, `doneTo` and `doneAgo` (days before the life began);
+  whoever saw it has `witnessed` it. So all that can be done with a fact can be done with an act: told, asked after,
+  noised abroad. Its words are written once, and those who say it say the fact.
+- **An act nobody saw** is told by nobody but the two it lies between.
+- **A season is played by one table of the kinds of act,** as the town is drawn, and the same rows are written as the
+  rules the village goes on by. The engine does not play it: that is thirteen seconds, and the table some two
+  milliseconds. At most twenty-four acts are kept in a village; the rest is in the standings and debts they left.
+- **The trade-off:** a season drawn so has days and no hours, and nobody walks anywhere in it. And the first slice's act,
+  the old acquaintance's, is asserted and not yet played.
+
+Source: asks/2026-12-29-what-beta-was-for.md; doc/design/2026-12-29-a-played-past.md. Adds to: DR-013, DR-045, DR-580, DR-584. Rows: OR-13581, OR-13600, OR-13601. Capability: III-simulation/lives-elsewhere.feature.
 
 ### DR-587 · Whoever would have a name has one: the kinds that think, and a beast that is somebody's · 2026-12-29
 

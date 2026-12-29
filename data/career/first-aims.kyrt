@@ -15,7 +15,10 @@
 // first talked to). They deal with the company, whatever it is, as with somebody they know, and they want one thing of
 // it, the kind of thing it used to do (data/career/old-ties.json: `want`, the act, its skill, and what comes of it), for
 // a day, and are warm to it once it is done: not before, since whoever is warm asks the company a question of their own,
-// which had stood before everything else at the shrine. {!met} what is said as they meet, {!act} the act, {skill} its skill, {!well} and {!ill} what comes of it.
+// which had stood before everything else at the shrine. How they knew each other is an act that the record keeps
+// (bonds.kyr's doneBy; OR-13581), {!deed} its words and {ago} the days since: both of them say it from there, and so
+// does somebody else of the town who saw it (`saw`), once, in a talk of their own; an act nobody saw has no such person.
+// {!met} what is said as they meet, {!act} the act, {skill} its skill, {!well} and {!ill} what comes of it.
 --- head
 Module first_aims "First aims" {
   Entity party: group "You".
@@ -54,8 +57,14 @@ Module acquaintance "Somebody who knew you" {
   Entity party: group "You".
   Entity keeper: group "Someone".
   Place room "Where they are found" is room.
+--- acquaintance if saw
+  Entity saw: group "Somebody who saw it".
+--- acquaintance
+  Entity old_act: fact {!deed}.
+  Initially Assert doneBy(old_act, keeper). Initially Assert doneTo(old_act, party). Initially Set doneAgo(old_act) to {ago}.
   Relation tie_met(group). Relation tie_over(group). Measure tie_at(group). Measure tie_wait(group).
   Relation tie_before(group) private.
+  // What it leaves: they are acquainted, no more.
   Initially Assert acquainted(keeper, party).
   // Whoever has questions for a stranger, or waits for a letter, has those first and knows the company {turns} turns later:
   // an innkeeper had said that they were not from here, and that he had served beside them, in one breath.
@@ -68,7 +77,7 @@ Module acquaintance "Somebody who knew you" {
   Rule tie_turns when addressed(?p, party) and distinct(?p, keeper) and not addressed(keeper, party)
     and not tie_before(?p) { Assert tie_before(?p). }
   Rule tie_parts when tie_before(?p) and not addressed(?p, party) { Retract tie_before(?p). }
-  Rule tie_meets when tie_alone(party) and tie_wait(party) <= 0 once says {!met} said by keeper {
+  Rule tie_meets when tie_alone(party) and tie_wait(party) <= 0 and remembers(keeper, old_act) once says {!met} said by keeper {
     Assert tie_met(party). Set tie_at(party) to watch(clock).
   }
   Rule tie_yields when tie_else(party) and tie_wait(party) <= 0 { Set tie_wait(party) to 1. }
@@ -87,5 +96,11 @@ Module acquaintance "Somebody who knew you" {
   Rule tie_late heard at room when tie_met(party) and not tie_over(party) and watch(clock) >= tie_at(party) + 144 says "{keeper} has seen to it without you." {
     Assert tie_over(party).
   }
+--- acquaintance if saw
+  Initially Assert witnessed(saw, old_act). Measure saw_wait(group). Initially Set saw_wait(party) to 2.
+  Query saw_alone(c: group) means addressed(saw, c) and not expects(saw, c) and not (addressed(?p, c) and distinct(?p, saw)).
+  Rule saw_waits when saw_alone(party) and saw_wait(party) > 0 { Decrease saw_wait(party) by 1. }
+  Rule saw_tells when saw_alone(party) and saw_wait(party) <= 0 and remembers(saw, old_act) once says {!seen} said by saw { }
+--- acquaintance
   Goal false.
 }

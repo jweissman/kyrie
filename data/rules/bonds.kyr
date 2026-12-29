@@ -194,6 +194,11 @@ Module world_bonds "Standing with people, and what each of them values" {
   Initially Assert esteems(role_healer, deed_care). Initially Assert esteems(role_healer, deed_provision).
   Initially Assert esteems(role_teacher, deed_question). Initially Assert esteems(role_teacher, deed_cause).
   Initially Assert esteems(role_counselor, deed_honesty). Initially Assert esteems(role_counselor, deed_question).
+  // An act of the past that is kept (DR-585; doc/design/2026-12-29-a-played-past.md): a fact, whose words are what was
+  // done, with who did it, whom it was done to and how many days before the life began. Whoever saw it has witnessed it
+  // (discovery.kyr). It is said from here, by those it lies between and whoever saw it, and by nobody else.
+  Relation doneBy(fact, group). Relation doneTo(fact, group). Measure doneAgo(fact).
+  Query remembers(g: group, f: fact) means doneBy(f, g) or doneTo(f, g) or witnessed(g, f).
   // Home from somewhere that might have kept the company (OR-12377). A site where something lives that means it harm is
   // written so (peril), and is its outing from the time it goes in, until another is. Whoever keeps the inn it next
   // comes to reads it off the company, once for each such place, and asks: unasked, nobody at home had said a word of a

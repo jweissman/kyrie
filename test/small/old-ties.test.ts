@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Overlays } from '../../src/overlays';
 import { OldTies } from '../../src/world/old-ties';
+import { BondsShown } from '../../src/presentation/bonds-shown';
 import { Words } from '../../src/presentation/words';
 import { VoiceContext } from '../../src/narrative/voice-context';
 import { Tiny } from '../support/tiny';
@@ -10,9 +11,10 @@ import { Tiny } from '../support/tiny';
 class Tie {
   static readonly backgrounds = Object.entries(Overlays.catalog).filter(([, o]) => o.contact);
   // A room with its keeper, and the tie of a background: the module's own lines, in the world they are written for.
-  static async of(id: string, seed = 's0', { more = '', turns = 0 } = {}): Promise<Tiny> {
-    const past = Overlays.catalog[id]!, lines = OldTies.lines(past.contact!.text, OldTies.wants[past.kind]!, turns);
-    const own = lines.filter(l => !/^(Module|\}| {2}(Entity|Place|Goal) )/.test(l)).join('\n').replaceAll('keeper', 'finnan');
+  static async of(id: string, seed = 's0', { more = '', turns = 0, seen = false } = {}): Promise<Tiny> {
+    const past = Overlays.catalog[id]!;
+    const lines = OldTies.lines(past.contact!.text, OldTies.wants[past.kind]!, { turns, ago: 1500, seen });
+    const own = lines.filter(l => !/^(Module|\}| {2}(Entity (party|keeper|saw):|Place |Goal ))/.test(l)).join('\n').replaceAll('keeper', 'finnan').replace(/\bsaw\b/g, 'oswy');
     const t = await Tiny.start(`
       Place lane "the lane" is room outdoors.
       Place room "the house" is room indoors.
@@ -35,13 +37,9 @@ describe('somebody who knew you', () => {
     expect(Tie.backgrounds.length).toBeGreaterThan(100);
     const said = Tie.backgrounds.map(([, o]) => OldTies.toYou(o.contact!.text));
     expect(said.filter(l => /\{member|\bthem\b|\{contact|you (was|does|is|has)\b|and you\b/.test(l))).toEqual([]);
-    expect(OldTies.toYou('{contact} keeps a library {member} was once allowed to use.'))
-      .toBe('{keeper} keeps a library you were once allowed to use.');
-    expect(OldTies.toYou('{contact} and {member} kept the same altar as novices.'))
-      .toBe('You and {keeper} kept the same altar as novices.');
-    // As something known already, never as what has just been done (OR-13497).
-    const known = Tie.backgrounds.map(([, o]) => OldTies.known(o.contact!.text));
-    expect(known.filter(l => !/^You (and|know) \{keeper\} /.test(l))).toEqual([]);
+    expect(OldTies.toYou('{contact} bought a lock of {member}\'s making.')).toBe('{keeper} bought a lock of your making.');
+    // Each is an act they did, once (OR-13581), whose words are a fact's: said with when, or by whoever saw it.
+    expect(said.filter(l => !/^\{keeper\} \w+(?:ed|t|de|d|ve|ld|re|g) .*[^.]$/.test(l))).toEqual([]);
     expect([...new Set(Tie.backgrounds.map(([, o]) => o.kind))].sort()).toEqual(Object.keys(OldTies.wants).sort());
     // And each act is told back as done ("You mend Finnan's clock."), never as its row again.
     const acts = Object.values(OldTies.wants).map(w => w.act);
@@ -51,10 +49,29 @@ describe('somebody who knew you', () => {
   });
   it('says how they knew whoever has come, and wants one thing, by what was done before', async () => {
     const soldier = await Tie.of('soldier'), scribe = await Tie.of('scribe');
-    expect(Tie.told(soldier)).toBe('You know Finnan of old, who served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
+    expect(Tie.told(soldier)).toBe('Four years ago, Finnan served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
     expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
     expect(JSON.stringify(soldier.leaf)).toMatch(/Stand in the door · [\w ]+ · one try/);
+  });
+  // OR-13581: the act is the record's, and three read it: whoever did it (above), somebody who saw it, once in a talk
+  // of their own, and the hero's own page. One that nobody saw is told by nobody else.
+  it('is an act the record keeps, which whoever saw it tells and the hero\'s page has', async () => {
+    const oswy = 'Person oswy "Oswy" at room { Role "a carter". Peaceable. Pronouns he. }';
+    const t = await Tie.of('soldier', 's0', { more: oswy, seen: true }), told: boolean[] = [];
+    expect(BondsShown.of(t.campaign).map(b => b.line)).toEqual([expect.stringMatching(
+      /^Finnan.*: acquainted\. Four years ago, Finnan served in the same company as you$/)]);
+    for (const row of ['take_leave(party,t__finnan', 'talk_to(party,t__oswy', 'wait(', 'wait(', 'wait(', 'wait(']) {
+      await t.perform(Tie.row(t, row));
+      told.push(Tie.told(t).includes('‘I know you,’ says Oswy. ‘Finnan served in the same company as you. I remember it.’'));
+    }
+    expect(told.filter(Boolean).length).toBe(1);
+    expect(Overlays.catalog.outlaw!.contact!.alone).toBe(true);
+    const home = { id: 'low', traveller: 'x' } as never, of = (alone?: boolean) => Array.from({ length: 40 },
+      (_, i) => OldTies.drawn(`k${i}`, home, 'innkeeper', alone));
+    expect([...new Set(of().map(d => d.saw))].sort()).toEqual(['merchant', 'priest', 'traveller']);
+    expect([...new Set(of(true).map(d => d.saw))]).toEqual([undefined]);
+    expect(of().filter(d => d.ago < 730 || d.ago >= 2555)).toEqual([]);
   });
   // Naivara had said "A stranger!" as a road walked with her years ago was about to be told (OR-12610).
   it('is greeted as no stranger, whoever knew them', async () => {

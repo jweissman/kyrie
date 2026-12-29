@@ -56,7 +56,7 @@ export class WorldStart {
       : [];
     at.modules.push(...opened ? [opened.request] : [], ...told?.request ? [told.request] : [], ...career,
       ...aims ? [aims] : [], ...standing, ...told && at.party.length === 1 ? OldTies.modules(at.region, home,
-        { member: at.party[0], root: at.root, files: at.files }) : []);
+        { member: at.party[0], root: at.root, files: at.files, seed: at.seed }) : []);
     if (!written || at.party.length === 1) { this.arrival(at.region, { size: at.party.length, contacts: at.contacts,
       start: told?.start.place, calling: at.party[0]?.classId,
       another: home && at.party.length === 1 ? TownHires.other(at.region, home, told?.start.place) : undefined }, at); }

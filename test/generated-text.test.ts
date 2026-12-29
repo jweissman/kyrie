@@ -17,7 +17,7 @@ class Handed {
     ModuleSource.asText = asText;
     const dragon = Career.dragon('a1', region.terrain)!, home = FirstAims.home(region);
     FirstAims.write(region, home, { ...at, career: true });
-    OldTies.modules(region, home, { ...at, member: { backgroundId: 'soldier' } as never });
+    OldTies.modules(region, home, { ...at, seed: 'a1', member: { backgroundId: 'soldier' } as never });
     Career.posting(region, dragon, { ...at, home: home!.id });
     Career.lair(WorldAssembler.region('a1', dragon.at), dragon, { ...at, rid: 'far' });
     const town = { ...home!, seat: this.city };
@@ -34,6 +34,13 @@ class Handed {
   }
 }
 describe('what a world\'s generators hand the bundle', () => {
+  // The old acquaintance's had asked for whoever saw it and not said so, and no world with one could begin (OR-13600).
+  it('names every role a module has among what it asks for', () => {
+    const files = Handed.files(false), asked = Object.entries(files).filter(([f]) => f.endsWith('acquaintance/module.json'))
+      .map(([, m]) => JSON.parse(m) as { roles: object; imports: string[] });
+    expect(asked.map(m => Object.keys(m.roles).sort())).toEqual(asked.map(m => [...m.imports].sort()));
+    expect(asked.map(m => m.imports.includes('saw'))).toEqual([true]);
+  });
   const { drawing } = AdventureHeads;
   afterEach(() => { AdventureHeads.drawing = drawing; ModuleSource.asText = false; });
   it('is values, but a riddle or a situation, in a country with the reference town and in one without', async () => {

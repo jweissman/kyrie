@@ -24,6 +24,10 @@ export class PersonWords {
   static wealth(coin: number): string { return this.wealthWords[this.wealthFrom.filter(n => coin >= n).length]!; }
   // Wealth as a grade of five (impoverished one, comfortable two … opulent and decadent five), weighed beside the rest.
   static wealthGrade(coin: number): number { return Math.min(5, this.wealthFrom.filter(n => coin >= n).length + 1); }
+  // How long ago something was done, in the words a sentence of it opens with ("Four years ago").
+  private static readonly years = ['Within the year', 'A year ago', 'Two years ago', 'Three years ago', 'Four years ago',
+    'Five years ago', 'Six years ago'];
+  static ago(days: number): string { return this.years[Math.floor(days / 365)] ?? 'Years ago'; }
   static standing(n: number): string { return this.steps.find(([at]) => n >= at)![1]; }
   // The grades a person's manner gives the lie to (Orsino's seven, src/manners.ts): the feature, and its low end or its
   // high. They are drawn apart from the manner, and it is the manner that anyone who meets them hears.
