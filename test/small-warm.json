@@ -1255,6 +1255,7 @@
     "test/small/sheet-word-or-number.test.ts": 75,
     "test/small/shrine-named.test.ts": 2,
     "test/small/shunned-way.test.ts": 310,
+    "test/small/shut-in-below.test.ts": 250,
     "test/small/shut-site-means.test.ts": 219,
     "test/small/shut-told.test.ts": 17,
     "test/small/sight-in-the-dark.test.ts": 56,
@@ -1543,7 +1544,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/shut-in-below.test.ts": 208
+    "test/small/zx-light.test.ts": 105
   }
 }
