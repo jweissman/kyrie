@@ -197,8 +197,10 @@ export interface Glance {
   // The place's own distinctive line, at most two sentences; none while staying.
   sight?: { id: string; text: string };
   // A sign of life now: a danger, whoever warns, a person's words or doings, the place's passing life. bare: that they
-  // are here, and nothing else of them.
-  life?: { id?: string; text: string; subject?: string; danger?: boolean; sounds?: true; bare?: true };
+  // are here, and nothing else of them; besides: whatever else here could be fought, each as the text says it
+  // after that.
+  life?: { id?: string; text: string; subject?: string; danger?: boolean; sounds?: true; bare?: true;
+    besides?: { subject: string; text: string }[] };
   // What lies here to be taken, read or opened, said once on coming here (see GlanceLines.contents).
   contents?: { text: string; subjects: string[] };
   // On a return, what has changed since the company was last here: at most two lines.

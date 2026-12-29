@@ -7,6 +7,7 @@ import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing'; import { KnownWays } from './known-ways';
 import { Presence } from './presence';
 import type { Screen } from './screen-types';
+import { FictionalTime } from '../time';
 import { Tries, type Try } from './tries';
 
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
@@ -56,6 +57,9 @@ interface Read {
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
+  // The day it last came somewhere, and how many times that day it saw each line so, by its id and by its words
+  // (OR-11250).
+  today: { day: number; lines: Map<string, number> };
   // How many commands there had been when it last spoke with each, that one among them; and what each has said of their
   // own (Greets …), by its words and whose they are (Anew).
   lately: Map<string, number>; heard: Set<string>;
@@ -115,7 +119,8 @@ export class CompanyRecall {
       talked: new Set(), asked: new Set(), done: new Map(), spoke: new Map(), saw: new Map(), left: new Map(),
       absent: new Set(), sighted: new Set(), lit: false, seenIn: new Set(), behind: [], acts: 0, stay: 0,
       idle: new Map(), failed: new Map(), grown: 0, tries: new Map(), rested: 0, till: 0, cameOff: new Map(),
-      arrived: new Set(), recalled: new Map(), lately: new Map(), heard: new Set(), met: [] };
+      arrived: new Set(), recalled: new Map(), today: { day: 0, lines: new Map() },
+      lately: new Map(), heard: new Set(), met: [] };
     Beginnings.into(r.at, campaign.module);
     if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); this.sight(campaign, r); }
     return r;
@@ -177,7 +182,10 @@ export class CompanyRecall {
     if (there && there !== here) {
       r.met = this.learned(delta);
       this.met(r, there);
+      const day = FictionalTime.day(event.elapsed);
+      if (r.today.day !== day) { r.today = { day, lines: new Map() }; }
       for (const p of event.perceptions ?? []) {
+        for (const key of [p.id, p.text]) { r.today.lines.set(key, (r.today.lines.get(key) ?? 0) + 1); }
         r.arrived.add(CompanyRecall.come(there, p.text));
         r.recalled.set(p.id, (r.recalled.get(p.id) ?? 0) + 1);
       }
@@ -335,6 +343,18 @@ export class CompanyRecall {
   saw(id: string): boolean { return this.r.seen.has(id); }
   // How many times a line was seen as the company came somewhere (which of its sentences a return recalls).
   seenOnArrival(id: string): number { return this.r.recalled.get(id) ?? 0; }
+  // And how many times it has recalled it since the day began (elapsed: now): every coming of the day before this one,
+  // but the first there ever was.
+  recalledToday(id: string, elapsed: number): number {
+    const today = this.today(id, elapsed);
+    return today && today === this.seenOnArrival(id) ? today - 1 : today;
+  }
+  // Whether it was told these words that day before it came where it is, there or elsewhere.
+  toldToday(text: string, elapsed: number): boolean { return this.today(text, elapsed) > 0; }
+  private today(key: string, elapsed: number): number {
+    const { day, lines } = this.r.today;
+    return day === FictionalTime.day(elapsed) ? lines.get(key) ?? 0 : 0;
+  }
   // Whether words were seen as the company came to this place (said on a return, they are not said again on the next:
   // OR-5444). By the place: a way's own line, told at its one end, is news at its other (OR-10864: the wall broken from
   // the stair's foot, the room above it had said nothing of the way now open).

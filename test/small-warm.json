@@ -797,7 +797,7 @@
     "test/small/knowledge-door.test.ts": 86,
     "test/small/knowledge-noninterference.test.ts": 520,
     "test/small/knowledge.test.ts": 155,
-    "test/small/known-on-return.test.ts": 338,
+    "test/small/known-on-return.test.ts": 435,
     "test/small/kyr-corpus-census.test.ts": 30,
     "test/small/kyr-coverage.test.ts": 293,
     "test/small/kyr-lint-help.test.ts": 10,
@@ -1220,6 +1220,7 @@
     "test/small/runner.test.ts": 458,
     "test/small/said-before-pressed.test.ts": 223,
     "test/small/said-by.test.ts": 40,
+    "test/small/said-held.test.ts": 19,
     "test/small/save-schemas-once.test.ts": 2158,
     "test/small/scene-belief.test.ts": 141,
     "test/small/scene-diagnostics.test.ts": 914,
@@ -1556,7 +1557,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 105,
-    "test/small/said-held.test.ts": 19
+    "test/small/zx-light.test.ts": 105
   }
 }
