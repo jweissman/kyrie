@@ -51,8 +51,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(184);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(149);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(191);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(155);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'

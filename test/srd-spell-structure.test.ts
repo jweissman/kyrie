@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { CanonRuntime } from '../src/canon/canon-runtime';
+import { Amounts } from '../src/rules/amounts';
+import { SpellResolution } from '../src/cli/srd-spell-resolution';
 import { Canon } from '../src/canon/canon';
 import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
 import generated from '../data/catalog/orsino/abilities.json';
@@ -55,5 +58,34 @@ describe('the spells\' structure, as the SRD has it', () => {
       if (!['divine_power', 'protection_from_fire'].includes(id)) { expect([id, a.effects]).toEqual([id, orsino[id]!.effects]); }
       if (a.spell!.level !== orsino[id]!.spell!.level) { expect([id, cast.has(id)]).toEqual([id, false]); }
     }
+  });
+});
+
+describe('spell save difficulty', () => {
+  it('uses the spell tier and casting score at every caster level, including explicit bonuses', () => {
+    for (const id of ['sleep', 'deep_slumber', 'color_spray', 'doom', 'mass_curse', 'command', 'entangle',
+      'hold_animal', 'hold_person', 'calm_emotions', 'sound_burst', 'chain_lightning', 'flesh_to_stone',
+      'cone_of_cold', 'lightning_bolt', 'burning_hands', 'fireball', 'delayed_blast_fireball']) {
+      const ability = CanonRuntime.ability(id, Canon.abilities[id]!);
+      const saves = ability.effects.flatMap(e => e.save ? [e.save] : []);
+      if (ability.resist) { saves.push(ability.resist); }
+      expect(saves.length, id).toBeGreaterThan(0);
+      const tier = ability.spell!.level;
+      for (const save of saves) {
+        for (const [score, bonus] of [[10, 0], [15, -1], [22, 2]] as const) {
+          const expected = 10 + tier + Math.floor((score - 10) / 2) + bonus;
+          for (const level of [tier * 2 - 1, 20]) {
+            expect(Amounts.mean(save.difficulty, { castingScore: score, castingLevel: level, bonusSpellDC: bonus }),
+              id).toBe(expected);
+          }
+        }
+      }
+    }
+  });
+  it('catches a level bonus even when it vanishes at first level', () => {
+    const a = structuredClone(Canon.abilities.sleep!);
+    const save = a.effects!.find(e => e.save)!.save!;
+    save.difficulty = { kind: 'deem', expression: '14 + floor(#castingLevel / 2)' };
+    expect(SpellResolution.dc(a, SpellFidelity.spells.sleep!, 1)).toEqual({ ours: '14/24', theirs: '14/14' });
   });
 });

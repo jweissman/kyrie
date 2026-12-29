@@ -4267,6 +4267,11 @@ Adds to DR-549. Source: asks/2026-12-28-srd-migration.md.
 Compare the whole inventory, including conversions and other versions of each title. Prove common
 rules on the spells that use them. Source: asks/2026-12-28-srd-spell-review.md.
 
+### DR-552 · Continue spell alignment on current main · 2026-12-29 · active
+
+Rebase the ongoing work on main and repeat the comparisons. Adds to DR-551.
+Source: asks/2026-12-29-srd-main.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

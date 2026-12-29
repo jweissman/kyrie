@@ -11,8 +11,8 @@ import type { CombatEvent, Fighter } from '../src/model';
 // Burning Hands and Fireball, the SRD's
 // (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 12), at the SRD's
 // levels by the spell draw by rank (case 11): Burning Hands first level, 1d4 fire a casting level to five, a cone;
-// Fireball third, 1d6 a casting level to ten, a burst; each a Reflex save for half at the SRD's difficulty and half the
-// casting level. Lightning Bolt goes to the third level with them. This spec is their play-identity test.
+// Fireball third, 1d6 a casting level to ten, a burst; each a Reflex save for half at the SRD's difficulty.
+// Lightning Bolt goes to the third level with them. This spec is their play-identity test.
 const c = new Content('elementals');
 const spell = (id: string) => Content.abilities.find(a => a.id === id)!;
 const amount = (id: string) => { const e = spell(id).effects[0]!; return e.kind === 'damage' && e.amount.kind === 'deem' ? e.amount.expression : ''; };
@@ -70,13 +70,13 @@ describe('Burning Hands and Fireball, by the SRD\'s numbers', () => {
     expect(Creation.spellbook('arcane', 1, 'evocation')).toContain('burning_hands');
     expect(Creation.spellbook('arcane', 3, 'evocation')).toEqual(expect.arrayContaining(['fireball', 'lightning_bolt']));
   });
-  it('throw a die a casting level to their caps, saved against at the SRD\'s difficulty and half the casting level', () => {
+  it('throw a die a casting level to their caps, saved against at the SRD\'s difficulty', () => {
     const mean = (id: string, levels: number[]) =>
       levels.map(level => Amounts.mean(amount(id), { castingLevel: level }));
     expect(mean('burning_hands', [1, 4, 5, 6, 10, 20])).toEqual([2.5, 10, 12.5, 12.5, 12.5, 12.5]);
     expect(mean('fireball', [1, 5, 9, 10, 11, 20])).toEqual([3.5, 17.5, 31.5, 35, 35, 35]);
     expect([dc('burning_hands', { castingLevel: 1, castingScore: 16, bonusSpellDC: 0 }),
-      dc('fireball', { castingLevel: 5, castingScore: 16, bonusSpellDC: 0 })]).toEqual([14, 18]);
+      dc('fireball', { castingLevel: 5, castingScore: 16, bonusSpellDC: 0 })]).toEqual([14, 16]);
   });
   it('Burning Hands is a cone and Fireball a burst: aimed into the press, both catch the company\'s own warrior', () => {
     expect([Positions.area(spell('burning_hands')), Positions.area(spell('fireball'))]).toEqual(['cone', 'burst']);
@@ -88,7 +88,7 @@ describe('Burning Hands and Fireball, by the SRD\'s numbers', () => {
     }
   });
   it('halve for whoever saves and not for whoever fails, the save made at the caster\'s difficulty, alike on a replay', () => {
-    for (const [id, tier, difficulty] of [['burning_hands', 1, 17], ['fireball', 3, 19]] as const) {
+    for (const [id, tier, difficulty] of [['burning_hands', 1, 14], ['fireball', 3, 16]] as const) {
       const seen = new Set<boolean>();
       for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
         const { events } = cast(id, tier, seed), by = saved(events);
@@ -129,12 +129,12 @@ describe('Delayed Blast Fireball, by the SRD\'s numbers', () => {
     expect(amount('delayed_blast_fireball')).toBe('roll(cappedLevel(20), 6)');
     expect([7, 10, 20, 25].map(castingLevel => Amounts.mean(amount('delayed_blast_fireball'), { castingLevel })))
       .toEqual([24.5, 35, 70, 70]);
-    expect(dc('delayed_blast_fireball', { castingLevel: 13, castingScore: 16, bonusSpellDC: 0 })).toBe(26);
+    expect(dc('delayed_blast_fireball', { castingLevel: 13, castingScore: 16, bonusSpellDC: 0 })).toBe(20);
   });
   it('bursts at once, catches the area, halves on Reflex, and spends a seventh-level slot', () => {
     const { events, slots } = cast('delayed_blast_fireball', 7, 'delayed');
     expect(fire(events).sort()).toEqual(['g1', 'g2', 'warrior']);
-    expect(saves(events).every(([kind, difficulty]) => kind === 'reflex' && difficulty === 26)).toBe(true);
+    expect(saves(events).every(([kind, difficulty]) => kind === 'reflex' && difficulty === 20)).toBe(true);
     expect(slots!.at(-1)).toBe(0);
   });
 });

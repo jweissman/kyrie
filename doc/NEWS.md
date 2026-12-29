@@ -63,6 +63,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-544).
 
+- **Save difficulty** (DR-552). For eighteen spells, gaining caster levels no longer raises
+  the difficulty of a save. A higher casting score or an explicit bonus still helps.
 - **Spells on a chosen bearer** (DR-551). A creature can resist a ward. A circle depends on its bearer,
   Mass Invisibility reaches both ranks and a priest steadies more companions with Remove Fear as they grow.
   The spell manifest now tracks conversions and outstanding versions in each book.

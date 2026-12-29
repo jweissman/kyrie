@@ -43,10 +43,10 @@ const struck = (events: CombatEvent[]) => events.flatMap(e => e.type === 'damage
 const saves = (events: CombatEvent[]) => events.flatMap(e => e.type === 'save' && !e.against
   ? [[e.target, e.kind, e.difficulty, e.success] as [string, string, number, boolean]] : []);
 describe('Lightning Bolt', () => {
-  it('throws 1d6 a casting level, to ten, saved against at the SRD\'s difficulty and half the casting level', () => {
+  it('throws 1d6 a casting level, to ten, saved against at the SRD\'s difficulty', () => {
     expect([1, 5, 9, 10, 11, 20].map(mean)).toEqual([3.5, 17.5, 31.5, 35, 35, 35]);
     expect([5, 7].map(level => Amounts.mean(said(effect.save), { castingLevel: level, castingScore: 16,
-      bonusSpellDC: 0 }))).toEqual([18, 19]);
+      bonusSpellDC: 0 }))).toEqual([16, 16]);
   });
   it('is aimed at any foe, not at a place: where the line runs is whom it is aimed at', () => {
     expect(ready('bolt').legalCommands().filter(x => x.ability === 'lightning_bolt').map(x => x.target))
@@ -55,7 +55,7 @@ describe('Lightning Bolt', () => {
   it('aimed into the press strikes that foe and the first beyond it, sparing the company\'s own front and the rest', () => {
     const { events, slots } = cast('g1');
     expect(struck(events)).toEqual(['g1', 'archer']);
-    expect(saves(events).map(s => s.slice(0, 3))).toEqual([['g1', 'reflex', 19], ['archer', 'reflex', 19]]);
+    expect(saves(events).map(s => s.slice(0, 3))).toEqual([['g1', 'reflex', 16], ['archer', 'reflex', 16]]);
     expect(slots).toEqual([0, 0, 0, 0]);
   });
   it('aimed over the press strikes the first who stands in it, though it is the company\'s own', () => {
