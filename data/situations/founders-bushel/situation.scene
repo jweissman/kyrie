@@ -75,7 +75,7 @@ KEEPER. What did {trader} say of our bushel?
 KEEPER. Then {trader}'s is a hand long. Ask the farms. They pay in this week, one a day.
 (you tell keeper of short)
 > [answers weighed] Say it is good silver
-KEEPER. It would be. He never stinted.
+KEEPER. It would be. The founder never stinted.
 > [once] [when you know it is short and not you have heard of the seed] Ask {keeper} what the silver tub was for
 KEEPER. The founder's own bushel. One full of seed for every farm, the year he came. Each pays us one back at harvest.
 (you have heard of the seed)

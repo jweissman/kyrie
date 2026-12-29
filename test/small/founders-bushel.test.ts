@@ -63,7 +63,7 @@ describe('the founder\'s bushel', () => {
     await t.play(...Tub.poured);
     expect(await Tub.said(t, 'To the church')).toMatch(/'They tell me Osgar filled the founder's bushel/);
     expect(await Tub.said(t, '^Talk to Aiden')).toMatch(/'What did Osgar say of our bushel\?'/);
-    expect(await Tub.said(t, '^Say it is good silver')).toMatch(/'It would be,' says Aiden\. 'He never stinted\.'/);
+    expect(await Tub.said(t, '^Say it is good silver')).toMatch(/'It would be,' says Aiden\. 'The founder never stinted\.'/);
     expect([Tub.sure(t), Tub.holds(t, 'heardOf', priest, 'tvbushel__short')]).toEqual([2, false]);
     await t.play('?^Take your leave', 'To the green', 'To the church', '^Tell Aiden the founder');
     expect([Tub.sure(t), Tub.holds(t, 'heardOf', priest, 'tvbushel__short')]).toEqual([1, true]);
