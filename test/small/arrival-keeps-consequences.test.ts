@@ -12,11 +12,11 @@ it('tells the ration eaten on arriving, and holds the rest of the arrival as bef
     of: 'party__rations', quantity: 1, left: 0, name: 'ration', handled: 'told' } as never] };
   const lines: ExchangeLine[] = [{ text: 'The swift hound will not let you come any nearer. It bares its teeth.', kind: 'event' },
     { text: 'Wenna Hale says nothing. She is watching the hound.', kind: 'speech' }, eaten,
-    { text: 'In a few minutes the swift hound will be on you.', kind: 'event' }];
+    { text: 'Stay, and in a few minutes the swift hound will be on you.', kind: 'event' }];
   const arrival = SceneBudget.arriving({}, lines);
   const told = SceneBudget.typed([{ parts: [{ text: 'A long hall, cut square.' }] }], [], [], arrival);
   expect(told.unsaid ?? []).not.toContain(eaten.text);
-  expect(told.unsaid ?? []).toContain('In a few minutes the swift hound will be on you.');
+  expect(told.unsaid ?? []).toContain('Stay, and in a few minutes the swift hound will be on you.');
   // An update of the log's (the purse's count) is no line of the flow's to keep.
   const update = { ...eaten, text: 'You gain 4 coin.', update: true as const };
   expect(SceneBudget.arriving({}, [update])[0]!.kind).toBe('event');
@@ -53,8 +53,8 @@ describe('a warning on arriving', () => {
     await t.perform('go(t__gate,t__hall)');
     const lines = t.leaf.exchange!.lines, warning = lines.filter(l => l.halts).map(l => l.text);
     // Its wait with it, as one thing said (WarningWait).
-    expect(warning).toEqual([expect.stringMatching(
-      /^The grey dog gets up off the stones\. Its hackles rise\. It waits\. In \d+ minutes it will be on you\.$/)]);
+    expect(warning).toEqual([expect.stringMatching(new RegExp('^The grey dog gets up off the stones\\. Its hackles rise\\. '
+      + 'It waits\\. Stay, and in \\d+ minutes it will be on you\\.$'))]);
     const first: ExchangeLine = { text: 'The old kings lie here. Their shields hang in two rows. No one has swept.', kind: 'telling' };
     const told = SceneBudget.typed([{ parts: [{ text: 'It is pitch dark.' }] }], [], [], SceneBudget.arriving({}, [first, ...lines]));
     expect(told.unsaid ?? []).toEqual(lines.filter(l => !l.halts).map(l => l.text));

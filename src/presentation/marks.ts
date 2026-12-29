@@ -182,7 +182,7 @@ export class Marks {
     const toward = !!here.toward && new RegExp(`[(,]${here.toward}[,)]`).test(c.command ?? '');
     // Anything done takes its minute at least: with a minute left, taking a moonstone off the vault's floor had brought
     // its keeper on, unmarked, and killed the company (cold play 3, CL-12). One reading with every client (Patience).
-    if (warned && !toward && Patience.spends(here.screen, c)) { return this.rouses(here.screen); }
+    if (warned && !toward && Patience.spends(here.screen, c)) { return this.rouses(here.screen, c.command); }
     if (here.threat && s.tone === 'company' && c.command && (c.minutes ?? 0) >= 10) {
       const who = ChoiceList.inline(here.threat.name.split(', ')[0]!).replace(/^an? /, 'the ');
       return { kind: 'warned', said: `Mind ${who}.` };
@@ -194,8 +194,8 @@ export class Marks {
   // foot of a walled stair the gold had been "break the wall down" under the eyes of the dead set to keep it, and they
   // felled the one who followed it). And kept from as any fight is (LedFight): "Cross the plate in one long stride",
   // under the eyes of spiders three of the second level would lose to, had been the first of the four, and they fell.
-  static rouses(screen: Pick<Screen, 'warned' | 'people' | 'party'>): Mark {
-    const { by, id, also = [] } = screen.warned!, said = Patience.note(by);
+  static rouses(screen: Pick<Screen, 'warned' | 'people' | 'party'>, command?: string): Mark {
+    const { id, also = [] } = screen.warned!, said = Patience.note(screen, command);
     const fights = screen.people.flatMap(p => [id, ...also].includes(p.id) && p.reckoning
       ? [{ ...p.reckoning, kept: this.kept(p.reckoning, screen.party) }] : []);
     const fight = fights.find(r => r.kept === 'never') ?? fights.find(r => r.kept) ?? fights.find(r => this.asks(r));

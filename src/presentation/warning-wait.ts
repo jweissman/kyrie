@@ -8,7 +8,7 @@ type Warned = { by: string; left: number; id?: string };
 // not wait long." over "The robbers' captain will give you a few minutes, no more.").
 export class WarningWait {
   // The lines with the wait told: in the line of the warning just given, as one thing said ("They watch you
-  // impatiently. In 7 minutes they will be on you."); where none was given now, in a line of its own.
+  // impatiently. Stay, and in 7 minutes they will be on you."); where none was given now, in a line of its own.
   static told(screen: Pick<Screen, 'people' | 'warned'>, lines: readonly ExchangeLine[]): ExchangeLine[] {
     const wait = this.said(screen.warned!, screen, lines), warning = lines.findLast(l => l.halts);
     return warning ? lines.map(l => l === warning ? { ...l, text: `${l.text} ${wait}` } : l)
@@ -26,7 +26,9 @@ export class WarningWait {
     if (who?.device) { return `Stay, and in ${time} ${by} will go off.`; }
     if (who?.kind === 'creature' || who?.kind === 'animal') {
       // One left of several is still told of by the name of them all, which this stands for (OR-12526).
-      return `In ${time} ${!named ? by : who.many || Counted.several(by) ? 'they' : 'it'} will be on you.`;
+      // It is how long it bears them there, not how far off it is ("In 7 minutes the dead cat of the bone-house will be
+      // on you", across one room: careful-reader-v3-16, P78; OR-13464).
+      return `Stay, and in ${time} ${!named ? by : who.many || Counted.several(by) ? 'they' : 'it'} will be on you.`;
     }
     return named ? `You have ${time}, no more.`
       : `${w.by.charAt(0).toUpperCase()}${w.by.slice(1)} will give you ${time}, no more.`;

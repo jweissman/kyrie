@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
+import { Words } from './words';
 import { ModuleWriter, ObservationText, type Operator } from 'kyr-lang';
 import { Engagement } from './engagement';
 
@@ -80,5 +81,11 @@ export class Patience {
   // The acts that take the company away from where it was warned, by what they do (Choice.does).
   static readonly leaving: ReadonlySet<string> = new Set(['go', 'travel', 'journey']);
   // What a choice that takes them past their patience says beside it.
-  static note(by: string): string { return `${by.charAt(0).toUpperCase()}${by.slice(1)} will not wait for it`; }
+  // Of the wait itself, "Stand your ground", what it does: what that did which an attack did not, neither the row nor
+  // its why had said (careful-reader-v3-16, P78, P79; OR-13464).
+  static note({ warned, people }: Pick<Screen, 'warned' | 'people'>, command?: string): string {
+    const { by, id } = warned!;
+    return command !== 'wait' ? `${Words.upper(by)} will not wait for it`
+      : `You wait for ${Words.definite(by)} to ${people.find(p => p.id === id)?.device ? 'go off' : 'come at you'}`;
+  }
 }

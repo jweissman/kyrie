@@ -1586,3 +1586,14 @@ Feature: Fights that cost
     Status: closed (29 Dec, first-fight-1229): "rotting cats are the worse for radiant harm", by the word the variation is told
       by (FoeLore, KindTold.varied)
     When: M22-beta, Game
+
+  @OR-13464 @P3 @defect
+  Scenario: A warning says how long it bears the company there, and "Stand your ground" what it does
+    Wanted: "In 7 minutes the dead cat of the bone-house will be on you", of a cat across one room; and nothing on the page
+      said what standing did that an attack did not | careful-reader-v3-16, P78, P79, 29 December
+    Spec: test/small/stand-witness.test.ts
+    In: a warned threat answered by standing
+    Test: is reckoned on "Stand your ground" as on an attack on it, and asked before it is pressed
+    Status: closed (29 Dec, first-fight-1229): "Stay, and in 7 minutes it will be on you", as a device's is said; and under
+      "Stand your ground", "You wait for the grey shapes to come at you" (Patience.note)
+    When: M22-beta, Game

@@ -24,7 +24,7 @@ describe('a warning', () => {
   });
   it('by a beast says once that it watches, and when it comes on', async () => {
     const said = await told('Person boar "the boar" at yard { Role "a boar". Species boar. Level 1. Temperament territorial. Lair yard. }');
-    expect(said).toMatch(/In 10 minutes it will be on you\./);
+    expect(said).toMatch(/Stay, and in 10 minutes it will be on you\./);
     expect(said.match(/watch/g)).toHaveLength(1);
   });
 });
