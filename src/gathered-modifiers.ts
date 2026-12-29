@@ -1,3 +1,4 @@
+import { Defenses } from './rules/defenses';
 import type { Fighter } from './model';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import { CatalogPort } from './ports/catalog';
@@ -111,7 +112,8 @@ export class GatheredModifiers {
     if (fighter.statuses.some(s => s.absorbs)) {
       for (const [i, ward] of wards.entries()) {
         if (!ward.resist) { continue; }
-        const free = Object.entries(ward.resist).filter(([type]) => !fighter.statuses.some(s => s.absorbs?.[type]));
+        const free = Object.entries(ward.resist).filter(([type]) =>
+          !fighter.statuses.some(s => s.absorbs?.[Defenses.key(s.absorbs, type)]));
         wards[i] = { ...ward, resist: Object.fromEntries(free) };
       }
     }

@@ -266,7 +266,8 @@ describe('personal and stored spell power', () => {
     expect(actor.innate).toContain('fireball');
     cast('fireball', pixie.id);
     expect(context.events.filter(e => e.type === 'resist')).toMatchObject([{ level: 17, success: true }]);
-    const dc = 13 + Math.floor((actor.charisma - 10) / 2) + 8;
+    // Caster level governs penetration. The saving throw uses spell level and Charisma.
+    const dc = 13 + Math.floor((actor.charisma - 10) / 2);
     expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ difficulty: dc }]);
     expect(actor.daily?.cast).toBe(1);
     expect(actor.slots?.length ?? 0).toBe(0);
@@ -279,7 +280,7 @@ describe('personal and stored spell power', () => {
     cast('foxs_cunning', mage.id);
     AbilityUse.perform(scroll, 'foe', new Expressions('stored'), { ...context, source: { kind: 'item', id: 'page' } });
     cast('fireball', 'foe');
-    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([22, 14, 24]);
+    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([19, 14, 21]);
     expect(mage.intelligence).toBe(22);
     cast('dispel_magic', mage.id);
     expect(Effects.context(mage).castingScore).toBe(22);
@@ -313,7 +314,7 @@ describe('personal and stored spell power', () => {
     }
     const { context, cast } = trial(adept(['fireball']), [foe()]);
     cast('fireball', 'foe');
-    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([27]);
+    expect(context.events.filter(e => e.type === 'save').map(e => e.difficulty)).toEqual([19]);
   });
 });
 

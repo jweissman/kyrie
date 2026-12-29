@@ -390,3 +390,8 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/wizard-supplements.test.ts
     In: nonlethal damage
     Test: wins a fight with Whelm while leaving the fallen foe alive
+
+  Scenario: Absorption precedes resistance for all five energies
+    Spec: test/resist-energy.test.ts
+    In: Resist Energy against fire, by the SRD's resolution
+    Test: spends the matching reserve before resistance on every energy in both books

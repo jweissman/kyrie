@@ -854,7 +854,7 @@
           "warded_from_good",
           "warded_from_law",
           "entropic_ward",
-          "protected_from_fire",
+          "protected_from_acid", "protected_from_cold", "protected_from_electric", "protected_from_sonic", "protected_from_fire",
           "ward_acid", "ward_cold", "ward_electric", "ward_sonic", "fire_resistant",
           "inertial_armored",
           "forewarned",

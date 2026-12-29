@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Elemental wards** (DR-598). Choose the energy to resist or absorb in either spellbook.
+  The innkeeper stocks six protective scrolls. A fire elemental's slam can set a foe alight.
+  The Negative Plane drains living creatures alone and the Positive restores two HP per turn.
 - **Nineteen more wizard spells** (DR-597). Pull friends out of a burst with Regroup,
   knock a foe unconscious with Whelm, or ward the travelling company against one energy.
   Four Power Words read the victim's current health. The wizard list now has 51 supplemental titles.

@@ -82,6 +82,36 @@ describe('the SRD golems and elementals', () => {
         .amount).toBe(tags.length ? 16 : 6);
     }
   });
+  it('checks the size of a fire elemental for each slam that can set a foe alight', () => {
+    const content = new Content('ignite');
+    const dcs = { small: 11, medium: 14, large: 17, huge: 22, greater: 24, elder: 26 };
+    for (const [size, difficulty] of Object.entries(dcs)) {
+      const actor = content.creature('elemental/' + size + '_fire_elemental', 'fire', 'goblins', 4);
+      const target = content.character('warrior', 'hero', 'fighters');
+      target.hp = target.maxHp = 2000;
+      target.dexterity = 1;
+      const dice = new Expressions(size);
+      const ctx: EffectContext = { actor, fighters: [actor, target], turn: 1, events: [], content,
+        abilities: [], retreat: false, location: null, expressions: dice };
+      const melee = Content.abilities.find(a => a.id === 'melee')!;
+      for (let i = 0; i < 30 && !target.statuses.some(s => s.id === 'burning'); i++) {
+        AbilityUse.perform(melee, target.id, dice, ctx);
+      }
+      const saves = ctx.events.filter(e => e.type === 'save' && e.kind === 'reflex');
+      expect(saves.length).toBeGreaterThan(0);
+      for (const e of saves) { expect(e).toMatchObject({ kind: 'reflex', difficulty }); }
+      expect([1, 2, 3, 4]).toContain(target.statuses.find(s => s.id === 'burning')!.remaining);
+      expect(ctx.events.some(e => e.type === 'damage' && e.damageType === 'fire')).toBeTrue();
+      const hp = actor.hp;
+      Effects.damage(actor, { type: 'fire', amount: 4 }, { ...ctx, actor: target });
+      expect(actor.hp).toBe(hp);
+      Effects.damage(actor, { type: 'cold', amount: 4 }, { ...ctx, actor: target });
+      expect(actor.hp).toBe(hp - 6);
+      const before = target.hp;
+      Effects.turnEnd(target, ctx);
+      expect(target.hp).toBeLessThan(before);
+    }
+  });
   it('deals fire separately on a landed slam and takes extra cold', () => {
     const content = new Content('elemental');
     const actor = content.creature('elemental/medium_fire_elemental', 'fire', 'goblins', 4);

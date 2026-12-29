@@ -1367,32 +1367,35 @@
         "onTurnEnd": [
           {
             "kind": "heal",
-            "amount": "1"
+            "amount": "2",
+            "watchAmount": "1"
           }
         ]
       },
       "source": {
         "kyr": true,
-        "notes": "An inner plane's law (law(inner_positive, plane_positive)): it mends (1 health) at the end of each turn in a fight and each watch out of one (GT-01). Not done: the SRD's overload (hit points past the most, then bursting)."
+        "notes": "Minor positive dominance restores two HP per combat turn. Travel uses one HP per watch. Major dominance and overload remain open."
       },
       "law": true
     },
     "plane_negative": {
       "name": "the Negative",
-      "description": "The law of the Negative Energy Plane: a cold dark that draws the life out of whoever stands in it.",
+      "description": "The law of the Negative Energy Plane: a cold dark that drains living creatures.",
       "lifetime": "persistent",
       "modifiers": {
         "onTurnEnd": [
           {
             "kind": "damage",
-            "amount": "1",
+            "amount": "1d6",
+            "watchAmount": "1",
+            "targetTrait": "living",
             "damageType": "necrotic"
           }
         ]
       },
       "source": {
         "kyr": true,
-        "notes": "An inner plane's law (law(inner_negative, plane_negative)): it drains (1 necrotic) at the end of each turn in a fight and each watch out of one (GT-01), stopped by a ward against the dark (darkproof, protected). Adapted: the SRD's Negative takes levels, stopped by death ward; here it takes health."
+        "notes": "Minor negative dominance drains 1d6 HP from living creatures each combat turn. Travel uses one point per watch. Major dominance and level drain remain open."
       },
       "law": true
     },
@@ -1782,6 +1785,10 @@
         "notes": "Greater Invisibility remains after attacks. Kyr's invisibility prevents individual enemy targeting unless the enemy sees invisible; it does not model locating an unseen creature or the SRD's attack bonuses."
       }
     },
+    "protected_from_acid": {"name": "Protected from Acid", "description": "Absorb up to twelve points of acid damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"acid": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against acid surrounds {target}.", "ends": "The ward against acid around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_cold": {"name": "Protected from Cold", "description": "Absorb up to twelve points of cold damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"cold": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against cold surrounds {target}.", "ends": "The ward against cold around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_electric": {"name": "Protected from Electricity", "description": "Absorb up to twelve points of electric damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"electric": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against electricity surrounds {target}.", "ends": "The ward against electricity around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
+    "protected_from_sonic": {"name": "Protected from Sonic", "description": "Absorb up to twelve points of sonic damage per caster level, to a maximum of 120.", "lifetime": "persistent", "modifiers": {"absorbs": {"sonic": "min(120, 12 * #castingLevel)"}}, "stacking": "source-refresh", "begins": "A ward against sonic surrounds {target}.", "ends": "The ward against sonic around {target} fades.", "source": {"kyr": true, "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "notes": "One energy per casting. Matching resistance waits until this reserve runs out."}},
     "protected_from_fire": {
       "name": "Protected from Fire",
       "description": "Fire is kept off until the ward has taken all it can hold.",

@@ -1,3 +1,4 @@
+import { Defenses } from './defenses';
 import type { ConditionInstance } from '../creature';
 import type { Values } from './draws';
 import type { Expressions } from './expressions';
@@ -63,13 +64,13 @@ export class Pools {
     return !!s.absorbs && Object.values(s.absorbs).every(n => n <= 0);
   }
   private static of(s: ConditionInstance, kind: PoolKind, type?: string): number {
-    return (kind === 'barrier' ? s.barrier : kind === 'temporary' ? s.tempHp : type ? s.absorbs?.[type] : 0) ?? 0;
+    return (kind === 'barrier' ? s.barrier : kind === 'temporary' ? s.tempHp : type ? s.absorbs?.[Defenses.key(s.absorbs, type)] : 0) ?? 0;
   }
   private static spend(s: ConditionInstance, kind: PoolKind, took: number, type?: string): void {
     const left = this.of(s, kind, type) - took;
     if (left + took <= 0) { return; }
     if (kind === 'barrier') { s.barrier = Math.max(0, left); }
     else if (kind === 'temporary') { s.tempHp = Math.max(0, left); }
-    else { s.absorbs![type!] = Math.max(0, left); }
+    else { s.absorbs![Defenses.key(s.absorbs, type!)] = Math.max(0, left); }
   }
 }

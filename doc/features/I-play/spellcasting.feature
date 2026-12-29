@@ -1467,3 +1467,8 @@ Feature: Spellcasting
     Spec: test/fight-carried.test.ts
     In: a thing that casts a spell
     Test: draws the wand’s nine wonders across seeds, up to five per charge
+
+  Scenario: Six protective scrolls carry their own power
+    Spec: test/srd-scroll-protection-from-evil.test.ts
+    In: the SRD scroll of Protection from Evil
+    Test: reads six protective scrolls at their own level and spends each once

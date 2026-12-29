@@ -19,7 +19,7 @@ describe('Conflict › Fights that cost', () => {
     // feast and driving rain complete the nine new conditions. Eight confinements and ten other arcane conditions.
     // Viper venom adds Constitution loss beside the centipede and spider injuries. An edge fresh whetted (OR-13536).
     // The weapon carries a keen edge, disruption or one of four alignments.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(233);
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(237);
     for (const id of ['spider_form', 'wolf_form', 'eagle_form']) {
       expect(locals.find(entry => entry.catalog === 'hand' && entry.id === id))
         .toMatchObject({ source: 'arcaneSpell:polymorph' });

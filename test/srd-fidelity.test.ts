@@ -1,4 +1,4 @@
-import { armedAndRisen, summonedBreeds, provedEnhancementsAndRestoration, provedVersions,
+import { armedAndRisen, fireElementals, summonedBreeds, provedEnhancementsAndRestoration, provedVersions,
   venomousBreeds } from './support/srd-proofs';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
@@ -421,7 +421,7 @@ describe('SRD durations and resolution grades', () => {
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
       ...provedVersions, 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
-      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, ...summonedBreeds, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
+      ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, ...summonedBreeds, ...fireElementals, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',
       'soul_bind', 'trap_the_soul', 'statue', 'reverse_gravity',

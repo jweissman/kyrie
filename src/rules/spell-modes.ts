@@ -16,11 +16,14 @@ const evocations = ['magic_missile', 'lightning_bolt', 'scorching_ray', 'ice_sto
 const bodies: Readonly<Record<string, [string, number, string]>> = {
   spider: ['Spider', 2, 'climbing'], wolf: ['Wolf', 2, 'woodcraft'], eagle: ['Eagle', 1, 'flight and wayfinding'],
 };
+const energies = ['acid', 'cold', 'electric', 'sonic'];
+const protection = ['protection_from_fire', 'protection_from_energy_arcane'];
+const energySpells = ['resist_fire', 'resist_fire_arcane', 'resist_energy_mass', ...protection];
 const variants: Readonly<Record<string, string[]>> = {
   magic_missile: ['split'], scorching_ray: ['split'],
   dispel_magic: ['area'], dispel_magic_divine: ['area'],
   greater_dispel_magic: ['area'], greater_dispel_magic_divine: ['area'],
-  resist_energy_mass: ['acid', 'cold', 'electric', 'sonic'],
+  ...Object.fromEntries(energySpells.map(id => [id, energies])),
   dimension_hop: ['rear'], dimension_step: ['rear'],
   align_weapon: ['evil', 'lawful', 'chaotic'],
   polymorph: Object.keys(bodies),
@@ -38,7 +41,7 @@ const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]
   [id + '__' + option, { id, option }] as const)));
 
 export class SpellModes {
-  private static readonly fieldModes = ['polymorph', 'align_weapon', 'resist_energy_mass'];
+  private static readonly fieldModes = ['polymorph', 'align_weapon', ...energySpells];
   static field(all: readonly ArenaAbility[]): readonly ArenaAbility[] {
     const index = AbilityIndex.of(all);
     if (index.field) { return index.field; }
@@ -55,7 +58,7 @@ export class SpellModes {
       + 'The form cannot exceed your caster level or the subject’s Hit Dice. ' + options.join(' · ') + '.';
   }
   static label(a: Pick<ArenaAbility, 'id' | 'name'>) {
-    if (a.id === 'resist_energy_mass') { return a.name + ' · Fire'; }
+    if (energySpells.includes(a.id)) { return a.name + ' · Fire'; }
     if (a.id === 'dimension_hop' || a.id === 'dimension_step') { return a.name + ' · Press'; }
     if (a.id === 'align_weapon') { return a.name + ' · Good'; }
     return a.id === 'polymorph' ? a.name + ' · Bear' : a.name;
@@ -82,7 +85,7 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && !['align_weapon', 'resist_energy_mass', 'dimension_hop', 'dimension_step'].includes(form.id)
+    return form && !['align_weapon', ...energySpells, 'dimension_hop', 'dimension_step'].includes(form.id)
       && form.option !== 'area' && form.option !== 'split'
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
@@ -128,11 +131,12 @@ export class SpellModes {
       return { ...base, id, name: base.name + ' · Rear',
         effects: base.effects.map(e => e.kind === 'shift' ? { ...e, destination: 'rear' } : e) };
     }
-    if (mode.id === 'resist_energy_mass') {
+    if (energySpells.includes(mode.id)) {
       const kind = mode.option === 'electric' ? 'electricity' : mode.option;
+      const status = (protection.includes(mode.id) ? 'protected_from_' : 'ward_') + mode.option;
       return { ...base, id, name: base.name + ' · ' + kind[0]!.toUpperCase() + kind.slice(1),
         description: base.description?.replace('fire damage', kind + ' damage'),
-        effects: base.effects.map(e => e.kind === 'apply' ? { ...e, status: 'ward_' + mode.option } : e) };
+        effects: base.effects.map(e => e.kind === 'apply' ? { ...e, status } : e) };
     }
     if (mode.id === 'align_weapon') {
       const name = mode.option.charAt(0).toUpperCase() + mode.option.slice(1);
