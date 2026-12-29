@@ -74,8 +74,8 @@ export interface Reading {
     open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
     // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
     // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
-    // bare: its pack wants food (TownFirst.stores). cold: who lets a bed here, but not to them. sale: who buys (Laden).
-    bed?: string; home?: true; food?: string; bare?: true; cold?: string; sale?: Sale;
+    // bare, lots: its pack wants food (TownFirst). cold: who lets a bed here, but not to them. sale: who buys (Laden).
+    bed?: string; home?: true; food?: string; bare?: true; lots?: true; cold?: string; sale?: Sale;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: ReadonlySet<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -378,7 +378,7 @@ export class Affordances {
     // Or what comes to one (CompanyLodging.had); and it feeds, where no food is sold here.
     const host = !r.needs.bed && CompanyLodging.had(leaves, r);
     const { needs: n } = r, bed = n.abed && host, meal = (n.bare || (n.hungry && !(n.weary && (bed || n.bed))))
-      && (leaves.find(c => CompanyLodging.meal(c.command, r)) ?? (!n.bare && !n.food && !bed && host));
+      && (CompanyLodging.meal(leaves, r) ?? (!n.bare && !n.food && !bed && host));
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).

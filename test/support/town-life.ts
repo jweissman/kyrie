@@ -27,12 +27,13 @@ export class TownLife {
     return this.play('To the green', `To the ${r} road`, `Have the ${r} bar ${how}`, 'To the green', 'To the Bell');
   }
   async play(...steps: string[]): Promise<this> { await this.journey.play(...steps); return this; }
-  // What the page says of dear food as the company comes in, and the ration it offers.
+  // What the page says of dear food as the company comes in, and the ration it offers by the one, beside as many as the
+  // company lacks (OR-13425).
   get said(): string[] {
     return (this.journey.latest.match(/[^.\]]*\btoll on the road[^.]*\./g) ?? []).map(s => s.trim());
   }
   get offered(): string | undefined {
-    return PlayerFrame.of(this.campaign).rows.map(r => r.choice.name).find(n => /ration/.test(n));
+    return PlayerFrame.of(this.campaign).rows.map(r => r.choice.name).find(n => /\bone ration\b/.test(n));
   }
   // Kept as the page keeps a game, and opened again.
   reopened(): TownLife {

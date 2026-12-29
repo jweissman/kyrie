@@ -131,7 +131,7 @@ Module world_services "Lodging, goods and camping" {
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
     Time untilMorning(clock). Resolve raise(lost).
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
-    Result "{healer} keeps the vigil through the long hours, and at the end of them {lost} draws a breath.".
+    Result "{healer} keeps the vigil, and at the end of it {lost} draws a breath.".
   }
   // One the dead have drained of levels (a wraith's touch, a vampire's) has them back by a priest's restoration at the
   // shrine: an hour's prayer, for a price; nothing else gives them back.
@@ -145,13 +145,30 @@ Module world_services "Lodging, goods and camping" {
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
     Result "{healer} prays over {lost} for an hour. The cold goes, and {lost} breathes again.".
   }
+  // As much as a company with none in its pack lacks, at once: food for two goings below, and the meal it goes without.
+  // One at a time, it was three presses of a homecoming's nine (OR-13425). As many of them as the coin and the sacks
+  // allow; one alone is the act below.
+  Kind lot. Measure many(lot). Entity lot_2: lot "2". Entity lot_3: lot "3".
+  Initially Set many(lot_2) to 2. Initially Set many(lot_3) to 3.
+  Query lacked(s: group, c: group, lot: lot, n: number) means
+    many(lot) == min(n, min(quantity(s, rations), quantity(c, gold) / goodsPrice(s, rations))).
+  Action buy_lot(actor: group, seller: group, lot: lot, site: place) "Buy {lot} rations from {seller}" {
+    Time 3 minutes.
+    Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)
+      and not refusesService(seller, actor) and sells(seller, rations) and quantity(actor, rations) < 1
+      and ((hungry(actor) and lacked(seller, actor, lot, 3)) or (not hungry(actor) and lacked(seller, actor, lot, 2))).
+    On success { Decrease quantity(actor, gold) by goodsPrice(seller, rations) * many(lot).
+      Increase quantity(seller, gold) by goodsPrice(seller, rations) * many(lot).
+      Decrease quantity(seller, rations) by many(lot). Increase quantity(actor, rations) by many(lot). }
+    Result "{seller} hands over {lot} rations.".
+  }
   Action buy_goods(actor: group, seller: group, goods: good, site: place) "Buy one {goods} from {seller}" {
     Time 3 minutes.
     Requires able(actor) and able(seller) and distinct(actor, seller) and at(actor, site) and at(seller, site)
       and not refusesService(seller, actor) and sells(seller, goods) and quantity(seller, goods) >= 1 and quantity(actor, gold) >= goodsPrice(seller, goods).
     On success { Decrease quantity(actor, gold) by goodsPrice(seller, goods). Increase quantity(seller, gold) by goodsPrice(seller, goods).
       Decrease quantity(seller, goods) by 1. Increase quantity(actor, goods) by 1. }
-    Result "{seller} counts the coins and hands over a {goods}.".
+    Result "{seller} hands over a {goods}.".
   }
   // Haggling (the owner, 15 November: a skill check for a better price): one argument with a trader over everything
   // they sell, once, things on a shelf (an item for sale, which is how most of what is sold is sold) and goods by the
@@ -176,7 +193,7 @@ Module world_services "Lodging, goods and camping" {
     Result "{merchant} thinks it over, and asks a coin less for each thing on the shelf.".
     Otherwise "{merchant} will not hear of it. You have not done asking."
       when askedAgain(merchant, actor) and not haggledWith(merchant, actor).
-    Otherwise "{merchant} will not be argued with, and everything on the shelf is a coin dearer for the asking.".
+    Otherwise "{merchant} will not be argued with, and everything on the shelf is a coin dearer.".
   }
   Rule haggled_down when haggledDown(?m) and soldBy(?w, ?m) and forSale(?w) and price(?w) > 1 and not haggledItem(?w) {
     Decrease price(?w) by 1. Assert haggledItem(?w).

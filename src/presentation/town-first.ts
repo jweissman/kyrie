@@ -42,10 +42,12 @@ export class TownFirst {
   // ration, ate it over the counter and went down again with none, and of fifteen goings down in five days s0's warrior
   // came up from seven with no room seen that he had not seen before (28 December). Gone for with none in the pack,
   // and bought for two trips while whoever sells it is by. Never before the first going down, which waits on no shop.
+  // lots: a hungry one buys for those trips with its meal, at one press (OR-13425).
   private static readonly trips = 2;
-  static stores(town: Town): { food?: string; bare?: true } {
+  static stores(town: Town): { food?: string; bare?: true; lots?: true } {
     const { campaign, screen } = town, { expedition, purse, place } = screen;
-    if (expedition.hungry || purse.uncounted || purse.rations >= this.trips || !this.stands(town)) { return {}; }
+    if (purse.uncounted || purse.rations >= this.trips || !this.stands(town)) { return {}; }
+    if (expedition.hungry) { return this.below(town) ? { lots: true } : {}; }
     const sold = Knowing.provisions(campaign), here = sold.has(place.id);
     const food = here || purse.rations ? undefined : CompanyLodging.near(screen).find(d => sold.has(d.id))?.id;
     return !(here || food) || !this.below(town) ? {} : { bare: true, ...food ? { food } : {} };

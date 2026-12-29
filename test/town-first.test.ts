@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import type { Frame } from '../src/creation/protocol';
+import { MenuTree } from '../src/frame/menu-tree';
+import { ScreenViews } from '../src/presentation/screen-views';
 import { GoldBreach } from './support/gold-breach';
 import { HomeTown } from './support/home-town';
 import { LevelEarned } from './support/level-earned';
@@ -105,7 +108,7 @@ describe('a town come home to', () => {
   // S0's warrior came up from seven of fifteen goings down with no new room seen, hungry within the hour each time
   // (28 December).
   describe('has food for the way below', () => {
-    const below = (gold: number) => Tiny.start(`Place ley "Ley" is settlement.
+    const below = (gold: number, more = '') => Tiny.start(`${more} Place ley "Ley" is settlement.
       Place church "the church" is room within ley indoors. Place green "the green" is room within ley outdoors.
       Place gate "the gate" is room within ley outdoors. Place crypt "the crypt" is room within ley underground.
       Place barrow "the barrow" is room within ley underground.
@@ -123,8 +126,8 @@ describe('a town come home to', () => {
       expect(four(t)).toEqual(['*To the green']);
       await t.play(...down);
       expect(four(t)).toEqual(['To the gate, for food', '*Down to the crypt']);
-      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy one ration from Osk · 2 coin',
-        'Buy one ration from Osk · 2 coin', 'To the church', 'Down to the crypt']);
+      expect(await walked(t, 't__crypt')).toEqual(['To the gate, for food', 'Buy 2 rations from Osk · 4 coin',
+        'To the church', 'Down to the crypt']);
       expect(t.screen.purse).toMatchObject({ coin: 16, rations: 2 });
     });
     it('as far as the coin goes', async () => {
@@ -135,6 +138,28 @@ describe('a town come home to', () => {
       const poor = (await below(1)).follow('deep');
       await poor.play(...down);
       expect(four(poor)).toEqual(['*Down to the crypt']);
+    });
+    // Three presses of a homecoming's nine had been one ration, then another, then another (29 December).
+    it('with the meal it goes without, at one press, one gone hungry', async () => {
+      const t = (await below(20, 'Rule due when nextMeal(party) == 72 once { Set nextMeal(party) to 0. }')).follow('deep');
+      await t.play('^Wait a while');
+      expect(four(t)[0]).toBe('*Buy one ration from Osk · 2 coin');
+      await t.play(...down, '^To the green', '^To the gate');
+      expect(four(t)[0]).toBe('*Buy 3 rations from Osk · 6 coin');
+      await t.perform(t.glance.acts[0]!.command!);
+      expect(t.screen.purse).toMatchObject({ coin: 14, rations: 2 });
+      expect(t.screen.expedition.hungry).toBe(false);
+      expect(four(t)[0]).toBe('*To the church');
+    });
+    it('sold on the counter as many at once as it lacks and can pay for, before one', async () => {
+      const wares = async (gold: number) => {
+        const t = await below(gold), screen = ScreenViews.drawn(t.campaign, t.screen, ['trade']);
+        const frame = MenuTree.framed({ screen, leaf: t.leaf } as Frame) as Frame;
+        const { talk } = MenuTree.question(frame, { kind: 'talk', with: 't__osk', page: 0, trading: true });
+        return talk!.rows.filter(r => /ration/.test(r.label)).map(r => [r.label, r.priced?.coin]);
+      };
+      expect(await wares(4)).toEqual([['2 rations', 4], ['A ration', 2]]);
+      expect(await wares(3)).toEqual([['Buy a ration', 2]]);
     });
   });
   it('waits on an aim that the day would take', async () => {

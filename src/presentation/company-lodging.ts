@@ -117,13 +117,20 @@ export class CompanyLodging {
   static feeds(command: string | undefined, at: Offered): boolean {
     return this.eaten.has(at.schema.get(command ?? '') ?? '') || this.packs(command, at);
   }
-  // What a company in want of food is led to: one whose pack is bare, and that is not hungry, to rations alone.
-  static meal(command: string | undefined, at: Offered & { needs: { bare?: true } }): boolean {
-    return at.needs.bare ? this.packs(command, at) : this.feeds(command, at);
+  // What a company in want of food is led to: one whose pack is bare, and that is not hungry, to rations alone. For the
+  // way below (lots) as many at once as it lacks, where it can have them; else one, for the meal (OR-13425).
+  static meal(leaves: Choice[], at: Offered & { needs: { bare?: true; lots?: true } }): Choice | undefined {
+    const { bare, lots } = at.needs, lot = bare ?? lots ? leaves.find(c => this.lot(c.command, at)) : undefined;
+    return lot ?? leaves.find(c => !this.lot(c.command, at)
+      && (bare ? this.packs(c.command, at) : this.feeds(c.command, at)));
+  }
+  private static lot(command: string | undefined, { schema }: Offered): boolean {
+    return schema.get(command ?? '') === 'buy_lot';
   }
   // Food for the pack: rations sold to it.
-  static packs(command: string | undefined, { schema, args }: Offered): boolean {
-    return schema.get(command ?? '') === 'buy_goods' && !!args.get(command!)?.includes('rations');
+  private static packs(command: string | undefined, at: Offered): boolean {
+    return this.lot(command, at)
+      || (at.schema.get(command ?? '') === 'buy_goods' && !!at.args.get(command!)?.includes('rations'));
   }
   private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by',
     'heroes_feast_meal', 'wish_meal', 'miracle_meal', 'limited_wish_meal']);

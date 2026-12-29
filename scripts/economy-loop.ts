@@ -29,7 +29,7 @@ export class EconomyLoop {
     if (/^sell_/.test(act)) { return 'sale'; }
     if (/_paid\b|_reward|bounty|claim/.test(act)) { return 'reward'; }
     if (/^(take_item|take_pile|take_out|search)/.test(act) && coin > 0) { return 'found'; }
-    if (/^(buy_item|buy_goods|haggle)/.test(act)) { return 'gear'; }
+    if (/^(buy_item|buy_goods|buy_lot|haggle)/.test(act)) { return 'gear'; }
     if (/^(take_lodging|work_keep|bed|rest)/.test(act)) { return 'lodging'; }
     if (/^(recruit|hire|pay_)/.test(act) || /(join|fee)/.test(act)) { return 'hand'; }
     return rations < 0 && coin === 0 ? 'eaten' : 'other';

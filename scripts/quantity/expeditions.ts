@@ -81,7 +81,7 @@ export class QuantityExpeditions {
   static kind(id: string): Kind {
     if (/^(go\(|travel:)/.test(id)) { return 'traversal'; }
     if (/^(wait|take_lodging|work_keep|camp\(|rest|bed|.*_heal)/.test(id)) { return 'recovery'; }
-    if (/^(light_item|douse|put_item|take_item|take_out|take_pile|equip_item|give_item|buy_item|buy_goods|haggle)/
+    if (/^(light_item|douse|put_item|take_item|take_out|take_pile|equip_item|give_item|buy_(item|goods|lot)|haggle)/
       .test(id)) {
       return 'administration';
     }

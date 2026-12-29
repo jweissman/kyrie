@@ -1,3 +1,4 @@
+import { Services } from '../record';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import type { Reading } from './affordances';
@@ -15,7 +16,7 @@ import { TalkFocus } from './talk-focus';
 // who keeps the house (a bed, care, rites), else none: no one is chosen by a guess. Pure.
 export class Keeper {
   // What is had of someone for coin or work: TalkFocus.services, and a ware bought, an offering made, a rite.
-  static readonly serving: ReadonlySet<string> = new Set([...TalkFocus.services, 'buy_item', 'buy_goods',
+  static readonly serving: ReadonlySet<string> = new Set([...TalkFocus.services, ...Services.wares,
     'make_offering', 'take_raising', 'take_restoration']);
   // What only the house's own gives: a bed, care, rites.
   static readonly house: ReadonlySet<string> = new Set([...TalkFocus.lodging, 'take_healing', 'make_offering',
