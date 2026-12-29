@@ -59,6 +59,22 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('To the wardens\' hall');
     expect(golds(t)).toEqual(['Into the lower cistern']);
   });
+  // At the shaft head and the head of the winze, somebody at the foot of each, s4's thief was led from the one to the
+  // other on three trips, and down neither (OR-13540).
+  it('are led to down either of two stairs, from the head of it, with a fight at the foot of both', async () => {
+    const rat = (at: string) => `Person rat_${at} "the rat of the ${at}" at ${at} { Role "a rat". Species rat. Numbers 1.
+      Level 1. Temperament territorial. Lair ${at}. }`;
+    const t = await start(site(`Place deep "the lower cistern" is level within works.
+      Place floor "the cistern floor" is room within deep indoors.
+      Place sump "the sump" is room within deep indoors.
+      Passage winze "the winze" is path between hall and floor taking 1 minutes.
+      Passage shaft "the shaft" is path between gallery and sump taking 1 minutes.
+      ${rat('floor')} ${rat('sump')}`));
+    await t.play('To the pipe gallery', 'To the colonnade', 'To the wardens\' hall');
+    expect(golds(t)).toEqual(['Into the lower cistern by the winze']);
+    await t.play('To the colonnade', 'To the pipe gallery');
+    expect(golds(t)).toEqual(['Into the lower cistern by the shaft']);
+  });
   // The gold went to a dead end, a room's row beside it saying "the way deeper" (impatient-presser-v3-12, P30).
   it('are led to by the way the makers\' signs show, before a nearer one', async () => {
     const t = await start(site('Initially Assert leadsDeeper(colonnade, hall).'));
