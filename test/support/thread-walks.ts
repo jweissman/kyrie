@@ -6,6 +6,7 @@ import { AsMeant } from './as-meant';
 import { GoldFollower } from './gold-follower';
 import { GoldenWalk } from './golden-walk';
 import { Glanced } from './glanced';
+import { Kept } from './kept';
 import { RunnerFind } from './runner-find';
 import { TalkWay } from './talk-way';
 
@@ -26,11 +27,13 @@ export class ThreadWalks {
   static read$ = 0;
   // Another census's reading at each turn read, where one walks these walks too (scripts/subtitle-census.ts).
   static visit: ((r: Runner, walk: string, turn: number) => void) | undefined;
-  // A new life on a seed, by origin or none, a warrior alone, every surface earned (the frame whole).
+  // A new life on a seed, by origin or none, a warrior alone, every surface earned (the frame whole): begun once, and
+  // resumed for each player after the first (Kept.of).
   static async life(seed: string, origin?: string): Promise<Runner> {
-    const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
-      ...origin ? ['--origin', origin] : ['--opening', 'none']]));
-    return new Runner(journey.session);
+    const begun = await Kept.of(JSON.stringify(['thread-walks', seed, origin ?? null]), async () =>
+      (await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
+        ...origin ? ['--origin', origin] : ['--opening', 'none']]))).journey);
+    return new Runner(begun.session);
   }
   // The breaches where the company now stands, as the page's frame at the place draws them.
   static read(r: Runner, walk: string, turn: number): Found[] {
