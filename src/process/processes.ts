@@ -96,6 +96,8 @@ export class Processes {
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
   // Who of those who go with the company have asked something of it so far.
   static askers(campaign: ProcessSource): readonly string[] { return ProcessAsks.askers(campaign); }
+  // And who has asked it again, and will not wait much longer.
+  static insisting(campaign: ProcessSource): readonly string[] { return ProcessAsks.insisting(campaign); }
   // The story by which somebody still waits on an answer of the company's, and where they asked it.
   static unanswered(campaign: ProcessSource, who: string, offered: readonly Operator[]) {
     return ProcessAsks.unanswered(campaign, who, offered);

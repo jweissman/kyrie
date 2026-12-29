@@ -13,6 +13,7 @@ flags: looked, refused, over
 ## Glossary
 it is new: not askedFavour(asker)
 nobody has answered: not looked(asker) and not refused(asker) and not over(asker) and not pastAnswering(asker)
+it is nearly past: favourPresses(asker, you) and not looked(asker) and not refused(asker) and not over(asker)
 you are at the wall: at(you, home)
 you are gone on: not at(you, home) and not threatened(you)
 you have looked: looked(asker)
@@ -50,6 +51,10 @@ ASKER. He went for salt, and came home without any. My mother never asked him ab
 ---
 EVENT heard when it is new
 ({asker} wants it within 5 hours)
+---
+EVENT again when it is nearly past
+*'I am going to that wall within the hour,' says {asker}, 'with you or without you. If it is without you, do not wait for me.'*
+({asker} asks you again)
 ---
 EVENT counted when it is thought over
 *'Two days,' says {asker}, out of nothing. 'He never could count.' {They asker} is smiling.*

@@ -34,6 +34,7 @@ Phrase liked(who: group, person: person) reads "{person} liked that", "{person} 
 Phrase wantsBy(person: person, n: integer) reads "{person} wants it within {n} hours", "{person} wants it within {n} hour" {
   Assert askedFavour(person). Set favourBy(person) to watch(clock) + n * 6. Set favourNext(clock) to watch(clock) + 36.
 }
+Phrase asksYouAgain(who: group, person: person) reads "{person} asks you again" { Assert insists(person, who). }
 // What comes of a favour comes three hours after it is done at the soonest: a wall gone back to at the last of its
 // hours, its thanks had come in the same breath, "out of nothing" (OR-12501).
 Phrase obliged(who: group, person: person) reads "{person} is obliged to you" {

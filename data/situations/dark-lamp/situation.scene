@@ -18,6 +18,7 @@ facts:
 ## Glossary
 it is new: not askedFavour(asker)
 nobody has answered: not lit(asker) and not refused(asker) and not come(uncle) and not pastAnswering(asker)
+it is nearly past: favourPresses(asker, you) and not lit(asker) and not refused(asker) and not come(uncle)
 you are by the green: at(you, home) or at(you, green) or (at(you, ?p) and connects(?way, ?p, green))
 you are gone on: not at(you, home) and not at(you, green) and not (at(you, ?p) and connects(?way, ?p, green))
 the lamp is lit: lit(asker)
@@ -65,6 +66,10 @@ ASKER. He lit every lamp in this town once. He still looks up at each one as he 
 ---
 EVENT heard when it is new
 ({asker} wants it within 8 hours)
+---
+EVENT again when it is nearly past
+*{asker} looks up at the sky, and then at you. 'He will be on the quarry path within the hour,' {they asker} says, 'and that lamp is dark. If he falls, I go home to bury him.'*
+({asker} asks you again)
 ---
 EVENT in when he is in
 (it is over) (the old man with the pack is brought to home)

@@ -186,12 +186,13 @@ export class Affordances {
   }
   // Who lies dead or down: only what the aim followed waits on done about them (Marsh Howe's den cleared, the search
   // among the zombies' bones for the coin they dragged in, had been only under `all`: PL-25). And what one of the
-  // company waits to be answered, with no reason of its own to lead (AimAsked leads it before its hour is slept away).
+  // company waits to be answered, with no reason of its own to lead (AimAsked leads it before its hour is slept away);
+  // but once they have asked it again, their talk is led to (Leaves.pressed).
   private static remains(s: SceneSubject, r: Reading): Candidate[] {
     const open = Attending.all(s.choices).filter(c => c.command && !c.disabled);
     const step = open.find(c => r.advances?.has(c.command!) && !r.done.has(c.command!));
-    return open.filter(c => c === step || c.awaited)
-      .map(c => this.candidate(c, { subject: s.id, kind: 'act', whys: c === step ? ['advance'] : [], r }));
+    return [...Leaves.pressed(s, open, r), ...open.filter(c => c === step || c.awaited)].map(c => this.candidate(c, {
+      subject: s.id, kind: c.opens ? 'talk' : 'act', whys: c === step ? ['advance'] : c.opens ? ['favour'] : [], r }));
   }
   // A danger: its gentlest act (one of its own first, then any that is neither a risk nor a blow), and the attack;
   // a fight the page asks of is never led with (ThreatBearing.asked).

@@ -55,3 +55,28 @@ it('a remark made in the night waits for the morning, and what must be answered 
   expect([warned.cut, warned.watches]).toEqual([true, 12]);
   expect(warned.told).toMatch(/^Your rest is broken\. .Off my grass by sunrise/);
 });
+
+// Giles asked for an hour at a wall, and five hours later had put down everything and gone, while the company slept: he
+// had said nowhere that he would (impatient-presser-v3-11, P117 to P119; OR-13343). An hour before, he asks again and
+// says it, and a rest is broken by it; his talk is then led to, wherever the company is.
+it('one who will wait no longer says so an hour before, breaks a rest with it, and is led to', async () => {
+  const t = await Tiny.start(`
+  Place bones "the bone-house" is room indoors.
+  Place green "the green" is room outdoors. Initially Assert restful(green).
+  Passage door "the door" is path between bones and green taking 10 minutes.
+  Company party "You" of 1 at green. Initially Set quantity(party, rations) to 4.
+  Person hob "Hob Ware" at green { Role "a drover". Ancestry human. Peaceable. Pronouns he. }
+  Initially Assert travelsWith(hob, party).
+  Stage favour "a favour" of hares-in-the-wall at ?here when at(party, ?here) and at(party, bones)
+    and travelsWith(?who, party) { asker bound to ?who. }
+  Goal false.`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'] });
+  await t.play('To the bone-house', 'To the green');
+  const led = () => t.glance.acts.map(a => a.label);
+  expect(led()).not.toContain('Talk to Hob Ware');
+  await t.perform('rest(party,t__green)');
+  const event = t.campaign.history.at(-1)!;
+  expect(event.response).toStartWith(`${Interruption.unrested} 'I am going to that wall within the hour,' says Hob Ware`);
+  expect([led().includes('Talk to Hob Ware'), t.journey.holds('travelsWith', 'hob', 'party')]).toEqual([true, true]);
+  await t.play('Wait an hour');
+  expect(t.journey.holds('travelsWith', 'hob', 'party')).toBe(false);
+});

@@ -27,7 +27,7 @@ export class AskedAloud {
     return (event.perceptions ?? []).filter(p => p.id.startsWith(`${story}__`))
       .map(p => this.spoken(p.text)).find(t => t);
   }
-  // The speech of a telling as one: "'From my brother,' she says. 'Two years ago.'" is "From my brother. Two years ago."
+  // The speech of a telling: "'From my brother,' she says. 'Two years ago.'" as "From my brother. Two years ago."
   private static spoken(text: string): string {
     const parts = [...Typography.curl(text).matchAll(this.speech)].map(m => m[1]!);
     return parts.map((p, i) => p.endsWith(',') && !/^[a-z]/.test(parts[i + 1] ?? '') ? `${p.slice(0, -1)}.` : p)
