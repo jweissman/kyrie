@@ -1,12 +1,13 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, Delta, EntityIndex, ModuleWriter, Spatial, ObservationText,
-  Chapters, type World } from 'kyr-lang';
+  Chapters } from 'kyr-lang';
 import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
 import type { Promoted } from './glance-types'; import { Outcome } from './outcome';
+import { PlayerRevision } from './player-revision';
 import { Stories } from './stories';
 import { CompanyRecall } from './company-recall'; import { CompanyKnowledge } from './company-knowledge';
 import { CompanySenses } from './company-senses'; import { Typography } from './typography';
@@ -52,28 +53,24 @@ export class Undertakings {
   // The campaign read as if an aim it holds were the one followed: a view of it, by which nothing is written, with
   // readings of its own (each is kept by its view). What stands in the way of an aim not followed is asked so
   // (AimAside.open), by the one reading that says it of the aim that is.
-  // One view an aim for as long as the world stands: made anew for each asking, every reading of it was worked out
-  // again, some half dozen times a page (OR-13587). A world written lets them all go, and the world they held.
+  // One view an aim for as long as the company's revision stands: made anew for each asking, every reading of it was
+  // worked out again, some half dozen times a page (OR-13587).
   static as(campaign: CampaignView, id: string): CampaignView {
-    const { world } = campaign, kept = this.views.get(campaign), at = kept?.world === world ? kept
-      : { world, by: new Map<string, CampaignView>() };
-    if (at !== kept) { this.views.set(campaign, at); }
-    const view = at.by.get(id)
-      ?? Object.create(campaign, { following: { value: { id, chosen: true } } }) as CampaignView;
-    at.by.set(id, view);
-    this.seenAs.set(view, campaign);
-    return view;
+    return PlayerRevision.of(campaign).reading(`as if|${id}`, () =>
+      Object.create(campaign, { following: { value: { id, chosen: true } },
+        seenAs: { value: campaign } }) as CampaignView);
   }
   // The campaign such a view is of; none, for one that is itself.
-  static under(view: CampaignView): CampaignView | undefined { return this.seenAs.get(view); }
-  private static readonly seenAs = new WeakMap<CampaignView, CampaignView>();
-  private static readonly views = new WeakMap<CampaignView, { world: World; by: Map<string, CampaignView> }>();
+  static under(view: CampaignView): CampaignView | undefined { return view.seenAs; }
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
-  static listed(campaign: CampaignView, perceiving: boolean): { id: string; text: string }[] {
-    if (!this.aiming(campaign, perceiving)) { return []; }
-    return this.held(campaign).toSorted((a, b) => this.heard(a) - this.heard(b))
-      .map(o => ({ id: o.id, text: AimWords.render(campaign.world, o) }));
+  // Each in its words (say); none where they are not told, and nothing in an adventure that has none.
+  static listed(campaign: CampaignView, perceiving: boolean, say: (o: Objective) => string):
+    { objectives?: { id: string; text: string }[] } {
+    if (!campaign.module.objectives?.length) { return {}; }
+    const held = this.aiming(campaign, perceiving) ? this.held(campaign) : [];
+    return { objectives: held.toSorted((a, b) => this.heard(a) - this.heard(b))
+      .map(o => ({ id: o.id, text: say(o) })) };
   }
   private static heard(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
   // Whether its aims are told where it stands: seen by, or a contested opening's, held in its dark too, whose first

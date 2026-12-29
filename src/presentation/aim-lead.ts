@@ -6,7 +6,7 @@ import { AimAdvances } from './aim-advances';
 import { AimChain } from './aim-chain'; import { AimClears, type Cleared } from './aim-clears'; import { SupplySought } from './supply-sought';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall'; import { KeptOff } from './kept-off';
-import { KnownWays } from './known-ways'; import { WaysInto } from './ways-into'; import { Knowing } from './knowing';
+import { KnownWays } from './known-ways'; import { WaysInto } from './ways-into'; import { Itineraries } from './itinerary'; import { Knowing } from './knowing';
 import { AimMeans } from './aim-means';
 import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
@@ -489,7 +489,7 @@ export class AimLeading {
   }
   // Where each place's ways go, kept while no way is written (WaysInto.onward).
   private static joins(campaign: CampaignView): ReadonlyMap<string, readonly string[]> {
-    return WaysInto.onward(campaign.world.related('connects'));
+    return WaysInto.onward(Itineraries.connects(campaign.world));
   }
   static between(campaign: CampaignView, from: string, to: string): Set<string> {
     return new Set(this.way(campaign, from, to));

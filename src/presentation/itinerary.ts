@@ -147,7 +147,7 @@ export class Itineraries {
     return { id: destination, to: at, name: this.label(campaign, destination), legs: so.legs, minutes: so.minutes };
   }
   // Every way of the world, known or not, by its passage and its two ends.
-  private static connects(world: World): readonly Call[] { return world.related('connects'); }
+  static connects(world: World): readonly Call[] { return world.related('connects'); }
   // The first place settled that is the destination or within it: as near as the search came to it (connects given:
   // of a search over the known ways, only where the open country could not alter it).
   private static settled(on: { entities: Map<string, Entity>; connects?: readonly Call[] }, tree: Tree,

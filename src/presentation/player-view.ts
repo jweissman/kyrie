@@ -348,7 +348,7 @@ export class PlayerView {
         situation: m.name, pressure: labels.get(id) ?? id, at: m.deadline!, passed: elapsed >= m.deadline! }))),
       choices: publicChoices.map(c => c.choice), followed: Undertakings.told(campaign, perceiving),
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
-      ...(campaign.module.objectives?.length ? { objectives: Undertakings.listed(campaign, perceiving) } : {}),
+      ...Undertakings.listed(campaign, perceiving, o => this.aim(campaign, o)),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
   }
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not

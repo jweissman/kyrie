@@ -40,6 +40,8 @@ export interface CampaignView {
   readonly live: readonly CampaignActor[];
   readonly creatureStore: Pick<CreatureStore, 'version' | 'versionOf' | 'ids' | 'has' | 'peek' | 'live'>;
   readonly following: Readonly<NonNullable<CampaignState['following']>> | undefined;
+  // The campaign this is a view of, read as if another aim were followed (Undertakings.as).
+  readonly seenAs?: CampaignView;
   readonly waits: CampaignState['waits'];
   // The aims set aside for one ended since, none followed until one of them has a step (Pursuit.resume), latest last.
   readonly setAside: readonly string[];

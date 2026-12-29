@@ -136,6 +136,7 @@
     "test/small/arrival-attention.test.ts": 1307,
     "test/small/arrival-in-three.test.ts": 672,
     "test/small/arrival-keeps-consequences.test.ts": 83,
+    "test/small/as-if-followed.test.ts": 336,
     "test/small/asked-after.test.ts": 282,
     "test/small/asked-answered.test.ts": 29,
     "test/small/asked-kept.test.ts": 168,
