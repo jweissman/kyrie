@@ -497,7 +497,7 @@
     "test/small/fight-field.test.ts": 130,
     "test/small/fight-foe-plates.test.ts": 3,
     "test/small/fight-fresh-once.test.ts": 153,
-    "test/small/fight-fresh-scrolls.test.ts": 102,
+    "test/small/fight-fresh-scrolls.test.ts": 139,
     "test/small/fight-fresh.test.ts": 405,
     "test/small/fight-head-one-line.test.ts": 118,
     "test/small/fight-last-blow-told.test.ts": 2,
@@ -1177,7 +1177,7 @@
     "test/small/round-beats.test.ts": 2,
     "test/small/routed-ambush.test.ts": 117,
     "test/small/row-contract.test.ts": 197,
-    "test/small/row-depths.test.ts": 682,
+    "test/small/row-depths.test.ts": 728,
     "test/small/row-line.test.ts": 32,
     "test/small/row-lit.test.ts": 26,
     "test/small/row-made.test.ts": 93,
@@ -1539,6 +1539,6 @@
     "test/small/writers.test.ts": 101,
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
-    "test/small/zx-light.test.ts": 5
+    "test/small/zx-light.test.ts": 105
   }
 }

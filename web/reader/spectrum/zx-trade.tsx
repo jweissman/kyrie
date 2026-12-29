@@ -37,7 +37,7 @@ export class ZxTrade {
       ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
         : ZxPlay.picture(frame),
-      lines: [...heard, ...ZxTrade.said(t.buys, t.refused)], rows, lit: 0, back: app.back, ...ZxPlay.away(app),
+      lines: [...t.refused ? heard.map(ZxTrade.before) : heard, ...ZxTrade.said(t.buys, t.refused)], rows, lit: 0, back: app.back, ...ZxPlay.away(app),
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // A row of the trade: a ware's words, how few are left, its price; a sale's words and what it fetches; quiet and
@@ -61,9 +61,16 @@ export class ZxTrade {
     if (out.say !== ZxPlay.again) { delete out.say; }
     return out;
   }
-  // What the trader buys, or why they will not deal: said, as the question carries it, not drawn as rows.
+  // A line told before the answer, no part of it.
+  private static before(this: void, line: ZxLine): ZxLine {
+    const out = { ...line };
+    delete out.now;
+    return out;
+  }
+  // What the trader buys, or why they will not deal: said, as the question carries it, not drawn as rows. Why not is the
+  // answer the box holds whole (ZxTold), since it is said nowhere else: at 1280 it had stood under the box's foot.
   static said(buys: { name: string; price: number }[], refused?: string): ZxLine[] {
-    if (refused) { return [{ text: ZxPages.plain(refused), kind: 'buys' }]; }
+    if (refused) { return [{ text: ZxPages.plain(refused), kind: 'buys', now: true }]; }
     return buys.length ? [{ text: `Buys ${buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`).join(', ')}${buys.length > 4
       ? ', and more' : ''}.`, kind: 'buys' }] : [];
   }
