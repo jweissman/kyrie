@@ -2,10 +2,12 @@ import type { Background, Omissions } from './catalog-schema';
 
 type Channel = NonNullable<Background['contact']>['channel'];
 interface Table<T> { discriminator: string; groups: Record<string, T> }
+// An act an old acquaintance did once (OldTies), told of the two it lies between: `alone`, one that nobody else saw.
+export type Acted = string | { alone: string };
 // What a kind of background means in a Kyr world: its skills, its gear, and the channel an old acquaintance from it
 // hears news through, with the lines that introduce them.
 export interface KindMeaning {
-  name: string; skills?: string[]; gear?: string[]; channel?: Channel; contacts?: string[];
+  name: string; skills?: string[]; gear?: string[]; channel?: Channel; contacts?: Acted[];
   // The question a trade of the kind is asked by, in its own words ("What did you do on the water?"), and what a life
   // of the kind is, in a sentence: creation and the handbook say the same (OR-88, OR-90).
   asks?: string; life?: string;
@@ -16,7 +18,7 @@ export interface KindMeaning {
 }
 // Where one background differs from its kind. A list given here replaces the kind's.
 export interface BackgroundChange {
-  name?: string; use?: Background['use']; skills?: string[]; gear?: string[]; channel?: Channel; contact?: string;
+  name?: string; use?: Background['use']; skills?: string[]; gear?: string[]; channel?: Channel; contact?: Acted;
   offers?: Background['offers']; routine?: string;
   // A magical trade, whose life may draw a card of the Major Arcana at its making (CardDraw).
   mystical?: true;
@@ -110,8 +112,9 @@ export class BackgroundCatalog {
     const own = change.skills ?? meaning.skills ?? [], toned = this.toned(row.attributes);
     const skills = [...new Set([...own, ...toned.skilled])];
     const channel = change.channel ?? meaning.channel, lines = meaning.contacts ?? [];
-    const text = change.contact ?? lines[index % Math.max(1, lines.length)];
-    const contact = use === 'background' && channel && text ? { channel, text } : undefined;
+    const act = change.contact ?? lines[index % Math.max(1, lines.length)];
+    const contact = use !== 'background' || !channel || !act ? undefined
+      : { channel, ...typeof act === 'string' ? { text: act } : { text: act.alone, alone: true as const } };
     const added = [own.length ? own.join(' and ') : '', gear.filter(g => !carried.includes(g)).join(', '),
       contact ? `an old acquaintance ${this.where[channel!]}` : '',
       change.offers ? 'what the profession offers' : ''].filter(Boolean);

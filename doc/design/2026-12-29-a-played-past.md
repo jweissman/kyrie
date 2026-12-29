@@ -68,16 +68,16 @@ The old acquaintance (src/world/old-ties.ts), one act for each life:
 - Each background's line becomes an act that was done once and is over. "Buys skins from you" is a habit nobody keeps
   up, and becomes a winter's trade.
 - It is written as a fact with who, whom and when, two to six years back, drawn by the life's key. It leaves its doer
-  acquainted with the hero, a standing of one.
+  acquainted with the hero.
 - Somebody else of the town saw it, drawn too, unless it was done where nobody was. A night neither of them talks about has
   no witness.
 - The acquaintance, the witness and the hero's page all read the one fact.
 
-`said-held.you` stands at 42, some 32 of them these lines. They should go.
+`said-held.you` was 42, and 32 of them were these lines. It is 10.
 
 ## What it gives up
 
 The first slice asserts its act; it does not play it. It proves the record and its three readers, on which the season
-stands (OR-13600), and then the village's own talk (OR-13601). A season drawn by a table is also coarser than the engine's
+stands (OR-13581), and then what a companion says of themselves (OR-13601). A season drawn by a table is also coarser than the engine's
 own turns: nobody walks anywhere in it, and an act has a day and no hour. I would take that back only if a turn became a
 hundred times cheaper.
