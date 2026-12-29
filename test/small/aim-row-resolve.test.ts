@@ -40,6 +40,25 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(Typography.plain(told)).toContain('You make it your aim to ask Owain how many head came down.');
     expect(told).not.toMatch(/set your mind/);
   });
+  // OR-13387: "You make it your aim to ask Aiden." of a company that had been after a tuning-stone, and nothing said
+  // that it was after it still.
+  it('says that the aim followed until then is kept, by its own words, and says it of none let go or never taken', async () => {
+    const t = await Tiny.start(world('Ask Owain how many head came down.').replace('  Goal false.', `
+  Objective stone when true toward house "Find the tuning-stone in the choir.".
+  Objective owed when true toward landing "Fifty coin by market day, owed to Owain.".
+  Goal false.`), { horizon: ['probing', 'inhabitants'] });
+    const taken = async (aim: string) => {
+      await t.perform(`follow:${aim}`);
+      return Typography.plain((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '));
+    };
+    await taken('');
+    expect(await taken('t__stone')).toBe('You make it your aim to find the tuning-stone in the choir.');
+    expect(await taken('t__head')).toBe('You make it your aim to ask Owain how many head came down.'
+      + ' The one before it, to find the tuning-stone in the choir, is kept among your aims.');
+    expect(await taken('t__owed')).toBe('You take up an aim: Fifty coin by market day.'
+      + ' The one before it, to ask Owain how many head came down, is kept among your aims.');
+    expect(await taken('t__stone')).toEndWith(' The one before it is kept among your aims.');
+  });
   // The words the page answers by the aside, the aim lit in it (EncyclopediaOverlay.caught; the owner, 28 December:
   // "it could deep-link the text 'your aim' into the aside"); a plain client says the words alone.
   it('links "your aim" in the telling to the aside, at the aim', async () => {

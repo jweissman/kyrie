@@ -1440,6 +1440,18 @@ Feature: Aims and the gold thread
     Status: open (28 Dec): seen on s0's thief and in test/small/light-lit-from-the-last
     When: M22-beta, Game
 
+  @OR-13387 @P2 @defect
+  Scenario: An aim taken up says that the one before it is kept
+    Wanted: "You make it your aim to ask Aiden. The one before it, to bring the tuning-stone up out of the old halls
+      under the beeches, is kept among your aims." The first aim had gone with no word of it, and was thought lost for
+      sixty presses | the impatient presser's cold play of the live village, 28 December (v3-11, P83)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: says that the aim followed until then is kept, by its own words, and says it of none let go or never taken
+    Status: closed (29 Dec, played-pages-1229): told with the taking up, where the aim before it is held still
+      (HeldActs.made)
+    When: M22-beta, Game
+
   @OR-13338 @P2 @defect
   Scenario: A spell of light is one row, whoever of the company it may be cast on
     Wanted: A caster's light is offered once in the dark, where a page had held a row for each of the company.
