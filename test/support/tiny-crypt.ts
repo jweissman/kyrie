@@ -17,9 +17,9 @@ export class TinyCrypt {
   static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '',
     base?: BundleSource): Promise<Tiny> {
     const of = { crypt: 'crypt', prize: this.options('prize')[0]!, silver: this.options('silver')[0]!, ...drawn };
-    const sections = Object.entries(of).map(([group, option]) => this.sections(group).find(x => x.option === option)!);
-    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings',
-      heard: KyrTemplates.said(sections, 'heard')[0]! };
+    const sections = Village.whole(Object.entries(of)
+      .map(([group, option]) => this.sections(group).find(x => x.option === option)!));
+    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings', ...Village.said(sections) };
     return Tiny.start(`Place v "Ley" is settlement. Place v_green "the green" is room within v outdoors.
   Place v_shrine "the church" is room within v.
   Place road "the road" is room outdoors.

@@ -67,7 +67,7 @@
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
   Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. Some have been pulled down and lie about the floor.".
-  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side. The skulls off the floor have been put back in their rows.".
+  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls rise to the roof on either side, all back in their rows.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
   // In the dark each is told by what is felt there, as the deep's rooms are (sites.kyrt's dark): that it is pitch dark had
   // been told in the same words in all three, ten times in one life (OR-13487). Whoever first comes down is told that it is
@@ -108,6 +108,15 @@
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
   Objective {t}_crypt_sell when been(party, {t}_crypt_vault) and {t}_crypt_silver() until {t}_crypt_sold() toward {t}_merchant by {t}_shop "Take the founder's things up to {{t}_merchant} at the gate, who buys such things.".
   Objective {t}_crypt_on after {t}_crypt_sell when knows(party, {t}_crypt_through) and ({t}_crypt_sold() or not {t}_crypt_silver()) and not been(party, {w}) until been(party, {w}) toward {w} "Go through the broken wall of the founder's vault into {site}.".
+// What the beast had of the church's, where it had any (its section's "lost"): seen once it is dead, there to be taken up,
+// and given back to whoever keeps the church. The page had told of a candle in the owl's nest, and a company in want of
+// a light had no way to take it (OR-12257).
+--- lost
+  Rule {t}_crypt_left when dead({t}_crypt_foe) once { Assert at({t}_crypt_lost, {t}_crypt_bones). }
+  Topic {t}_crypt_returned with {t}_priest "Give {{t}_priest} back {lost}" when carries(actor, {t}_crypt_lost) once {
+    Says "'I had given that up,' says {{t}_priest}.".
+    On discuss { Spend {t}_crypt_lost from actor. Increase standingWith({t}_priest, actor) by 1. }
+  }
 --- foe rat
 >> heard Something gnaws down in my crypt all night, and by day it has stopped hiding.
   Person {t}_crypt_foe "the great rat of the bone-house" at {t}_crypt_bones {
@@ -119,22 +128,30 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
 --- foe cat
 >> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
+>> lost the cat's bell
   Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
     Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The cat sits on the founder's slab.".
     Warns "The cat gets up, one end at a time, and arches its back at you.".
     Comes "The cat comes for you. Its tail stays behind.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat wears a ribbon, and a bell with no tongue in it.".
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat lies still.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "There is a bell on its ribbon, with no tongue in it.".
+  Kind {t}_crypt_lost_kind "the church cat's bell" is gear worth 1 weighing 0 described "A cat's bell on a ribbon.".
+  Item {t}_crypt_lost "the church cat's bell" is {t}_crypt_lost_kind nowhere.
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
+>> lost the choirboy's hat
   Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
     Role "a pit spider as big as a cat, with a web strung from skull to skull". Species spider. Variant pit. Variant young. Variant stiff. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The web is strung across the founder's slab.".
     Warns "The web shakes. The spider has come to the middle of it.".
     Comes "The spider drops off its web at you.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "What is left of the web hangs over the slab, with a choirboy's hat in it.".
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "What is left of the web hangs over the slab.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "A choirboy's hat is stuck in the web.".
+  Kind {t}_crypt_lost_kind "a choirboy's hat" is gear worth 1 weighing 0 described "A black felt hat, very small.".
+  Item {t}_crypt_lost "a choirboy's hat" is {t}_crypt_lost_kind nowhere.
 --- foe centipede
 >> heard There are feet under my floor at prayers. A great many, and all in step.
   Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
@@ -173,13 +190,16 @@
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
 --- foe owl
 >> heard Something flew up my crypt steps at me without a sound, and took the candle.
+>> lost the candle
   Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
     Role "an owl the size of a child, with a nest among the skulls". Species owl. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
     State {t}_crypt_held blocking "The owl sits over the founder's slab.".
     Warns "The owl turns its head all the way round to look at you.".
     Comes "Without a sound, the owl is at you.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Grey feathers lie about the floor. The priest's candle is in the owl's nest.".
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There are grey feathers everywhere.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "The priest's candle is in the owl's nest.".
+  Item {t}_crypt_lost "the priest's candle" is candle nowhere.
 --- prize cloak
   Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
 --- prize bracers

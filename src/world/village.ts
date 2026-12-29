@@ -53,8 +53,7 @@ export class Village {
   // silver, each drawn from its table (crypted), and the foe's own sign in the priest's words ({heard}); and how the
   // healer looks at whoever has not been there, before she asks what brings them (`look`).
   static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
-    const drawn = this.crypted(region), heard = KyrTemplates.said(drawn, 'heard')[0]!;
-    const values = { t: s.id, town: s.name, ...at, heard };
+    const drawn = this.crypted(region), values = { t: s.id, town: s.name, ...at, ...this.said(drawn) };
     return [...drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt')),
       ...KyrTemplates.group(this.template, 'look', values, 'village look')];
   }
@@ -71,6 +70,15 @@ export class Village {
   static readonly salt = 'crypt:1467';
   static crypted(region: Region): KyrSection[] {
     const groups = ['crypt', 'foe', 'prize', 'silver'], own = this.template.sections.filter(x => groups.includes(x.group));
-    return KyrTemplates.choose({ ...this.template, sections: own }, `${region.world ?? RegionKey.of(region)}:${this.salt}`);
+    return this.whole(KyrTemplates.choose({ ...this.template, sections: own },
+      `${region.world ?? RegionKey.of(region)}:${this.salt}`));
+  }
+  // Those drawn, with what the beast had of the church's where it had any; and what they say for the lines to say:
+  // the foe's own sign, and what of the church's it had.
+  static whole(drawn: KyrSection[]): KyrSection[] {
+    return this.said(drawn).lost ? [...drawn, ...this.template.sections.filter(x => x.group === 'lost')] : drawn;
+  }
+  static said(drawn: KyrSection[]): Record<string, string> {
+    return Object.fromEntries(['heard', 'lost'].flatMap(w => KyrTemplates.said(drawn, w).map(l => [w, l])));
   }
 }
