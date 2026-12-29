@@ -115,9 +115,12 @@ export class CompanyLodging {
   }
   // Whether something done here feeds the company: rations sold to it, food in its pack, found, or put by for it.
   private static fed(at: Offered): boolean { return [...at.schema.keys()].some(c => this.feeds(c, at)); }
-  static feeds(command: string | undefined, { schema, args }: Offered): boolean {
-    const kind = schema.get(command ?? '') ?? '';
-    return this.eaten.has(kind) || (kind === 'buy_goods' && !!args.get(command!)?.includes('rations'));
+  static feeds(command: string | undefined, at: Offered): boolean {
+    return this.eaten.has(at.schema.get(command ?? '') ?? '') || this.packs(command, at);
+  }
+  // Food for the pack: rations sold to it.
+  static packs(command: string | undefined, { schema, args }: Offered): boolean {
+    return schema.get(command ?? '') === 'buy_goods' && !!args.get(command!)?.includes('rations');
   }
   private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by',
     'heroes_feast_meal', 'wish_meal', 'miracle_meal', 'limited_wish_meal']);
