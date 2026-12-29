@@ -148,7 +148,10 @@ export class EngineWordFamilies {
     ['src/presentation/toasts.ts', /test\(name!\)/, 'shaping'],
     ['src/presentation/toasts.ts', /test\(what\)/, 'articles'],
     ['src/presentation/words.ts', /\.(exec|test)\((label|said|l)\)/, 'shaping'],
-    ['src/narrative/band-names.ts', /\(the\|a\|an\)/, 'articles'],
+    ['src/narrative/band-names.ts', /\(the\|a\|an\)|\(the\|an\?\)/, 'articles'],
+    // Whether what somebody is called is a name yet, or a description with its article ("an owl").
+    ['src/campaign/cast.ts', /\(the\|an\?\)/, 'articles'],
+    ['src/presentation/fight-begun.ts', /\(the\|an\?\)/, 'articles'],
     ['src/narrative/telling.ts', /said\.includes\(name\)/, 'name-in-words'],
     ['src/narrative/voice-context.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/narrative/voice-context.ts', /\[A-Z\]\[a-z\]\+\$/, 'shaping'],
