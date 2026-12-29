@@ -82,8 +82,8 @@ export class Scenery {
     if (screen.dark) { return this.pick(this.seasonal(night, season), screen.place.id, screen); }
     if (own) { return own; }
     const where = this.where(screen), named = this.named(screen);
-    const lands = named?.kind.lands, terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';
-    const known = lands?.[terrain] ?? (named && SceneKinds.views(named, { roofed: false, underground: false }));
+    const lands = named?.kind.lands, land = SceneKinds.ownId(screen.region?.terrain ?? '').find(w => lands?.[w]);
+    const known = land ? lands![land] : named && SceneKinds.views(named, { roofed: false, underground: false });
     // A kind seen from within (a taproom, a cellar) is not painted as the country, nor is one with nothing to show.
     if (known && (!named!.kind.ground || !known.length)) { return undefined; }
     // A kind none of whose paintings fits the sky now (a sunlit market-place in rain, a garden at night) gives way to

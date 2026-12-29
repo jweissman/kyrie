@@ -38,8 +38,8 @@ export class QuietPeople {
   // face in both hands had been, on the same page, one who takes no notice (OR-13345).
   static shown({ people }: Pick<Screen, 'people'>, event?: { perceptions?: { kind: string; text: string }[] }): string[] {
     const told = (event?.perceptions ?? []).filter(p => p.kind === 'event').map(p => new NamedIn(Typography.curl(p.text)));
-    return !told.length ? [] : people.filter(({ name }) => told.some(t => t.at(name) === 0
-      || (/^\p{Lu}/u.test(name) && t.at(name.split(' ')[0]!) === 0))).map(p => p.id);
+    return !told.length ? [] : people.filter(({ name }) =>
+      told.some(t => t.at(name) === 0 || t.at(Words.bare(name).split(' ')[0]!) === 0)).map(p => p.id);
   }
   private static left(c: Choice, spent: ReadonlySet<string>): boolean {
     return !spent.has(c.id) && !(c.command && spent.has(c.command));

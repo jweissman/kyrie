@@ -420,22 +420,22 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Result "{thing} gives way.".
   }
   Action wish_meal(actor: group, caster: member) "Wish for a feast ({caster}, 5000 XP)" {
-    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Description "An hour's meal gives temporary hit points, and twelve hours' guard against fear and poison.".
     Time 70 minutes.
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, wish) and hungry(actor) and not threatened(actor)
       and levelOf(caster) >= count(memberOf(?guest, actor)).
     Resolve rite(wish, caster, actor). Interrupted when threatened(actor).
     On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
-    Result "The last loaf is broken and the plates are clean.".
+    Result "The last loaf is broken, and the plates clean.".
   }
   Action miracle_meal(actor: group, caster: member) "Pray for a feast by Miracle ({caster})" {
-    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Description "An hour's meal gives temporary hit points, and twelve hours' guard against fear and poison.".
     Time 70 minutes.
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, miracle) and hungry(actor) and not threatened(actor)
       and levelOf(caster) >= count(memberOf(?guest, actor)).
     Resolve rite(miracle, caster, actor). Interrupted when threatened(actor).
     On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
-    Result "The last loaf is broken and the plates are clean.".
+    Result "The last loaf is broken, and the plates clean.".
   }
   Action limited_wish_meal(actor: group, caster: member) "Wish for food and water ({caster}, 300 XP)" {
     Description "Feed the company for a day.".
@@ -443,16 +443,16 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, limited_wish) and hungry(actor).
     Resolve petition(limited_wish, caster).
     On success { Assert sharedTable(actor). }
-    Result "The last loaf is broken and the plates are clean.".
+    Result "The last loaf is broken, and the plates clean.".
   }
   Action heroes_feast_meal(actor: group, caster: member) "Have {caster} serve a Heroes’ Feast" {
-    Description "Eat for an hour to gain temporary hit points and twelve hours of protection from fear and poison.".
+    Description "An hour's meal gives temporary hit points, and twelve hours' guard against fear and poison.".
     Time 70 minutes.
     Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, heroes_feast) and not threatened(actor)
       and levelOf(caster) >= count(memberOf(?guest, actor)).
     Resolve rite(heroes_feast, caster, actor). Interrupted when threatened(actor).
     On success { Retract hungry(actor). Set nextMeal(actor) to watch(clock) + 144. }
-    Result "The last loaf is broken and the plates are clean.".
+    Result "The last loaf is broken, and the plates clean.".
   }
   Goal false.
 }

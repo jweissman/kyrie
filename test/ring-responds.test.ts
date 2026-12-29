@@ -125,7 +125,7 @@ describe('the ring answers', () => {
     await GeneratedWorld.travel(w.s, T('shop'));
     await j.play('^Into the bonded store');
     const secret = j.measure(F('secret'), F('lieutenant'));
-    await j.play('Put the margin of the leaf to');
+    await j.play('Put the margin to');
     expect(j.holds(F('turned'), F('lieutenant'))).toBe(true);
     expect([1, 2, 3]).toContain(secret);
     await j.play('^Wait an hour');

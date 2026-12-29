@@ -25,7 +25,7 @@ Module quittance_bakery_specs "The Bakery Inspection" {
     Expect not keeper(brick).
     Play "Share a ration with Old Mother Tolliver".
     Expect knows(party, d_oven_coal).
-    Play "Tell Gwen Tolliver what the line over her oven says".
+    Play "Tell Gwen Tolliver what her oven's line says".
     Expect bk_coal_dead(bk_bakery).
     Play "=330".
     Play "Ask Gwen Tolliver how the oven is".
@@ -96,7 +96,7 @@ Module quittance_bakery_specs "The Bakery Inspection" {
     Play "Ask Gwen Tolliver where she learned to bank a fire".
     Expect knows(party, d_lent_coal).
     Play "Share a ration with Old Mother Tolliver".
-    Play "Tell Gwen Tolliver what the line over her oven says".
+    Play "Tell Gwen Tolliver what her oven's line says".
     Expect bk_trusted(party).
     Expect coalSource(bakehouse).
     Expect keeper(brick).
@@ -105,7 +105,7 @@ Module quittance_bakery_specs "The Bakery Inspection" {
   }
 
   Spec told_without_having_helped "told without having helped, Gwen asks what the company wants for it, and nothing is lit for the Night" seed quittance with mage, mage, mage {
-    Play bakehouse, "Wipe the soot from the line", "Tell Gwen Tolliver what the line over her oven says".
+    Play bakehouse, "Wipe the soot from the line", "Tell Gwen Tolliver what her oven's line says".
     Expect told "what is it you".
     Expect not bk_trusted(party).
     Expect not coalSource(bakehouse).

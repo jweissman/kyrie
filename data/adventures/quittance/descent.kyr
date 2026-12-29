@@ -411,7 +411,7 @@ Module quittance "Quittance" {
     Result "'A general average,' says the Fire, who has been reading the Offices' books since before there were Offices. 'The loss shared among all who are saved by it. It is the one thing they invented that I admire.' It considers. 'Empty. In the light. And paid for, by those who were saved. Yes.'".
   }
   Action ds_term_keeper_prewitt(actor: group, site: place) "Let Sedley Prewitt stay, as Hearthkeeper" with ds_fire {
-    Grave "Whoever stays at the Hearth Below does not come up again.".
+    Grave "Whoever stays at the Hearth Below stays for good.".
     Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and following(prewitt, actor) and ds_apologised(prewitt) and not fireTermKeeper(actor).
     Time 10 minutes.
@@ -419,7 +419,7 @@ Module quittance "Quittance" {
     Result "'I would like to stay,' says Prewitt, as a man who has found, at the bottom of a long column, the one entry that balances. He does not look back at you. The Fire does not thank him. It makes room.".
   }
   Action ds_term_keeper_tobias(actor: group, site: place) "Let Tobias Pargeter stay, as Hearthkeeper" with ds_fire {
-    Grave "Whoever stays at the Hearth Below does not come up again.".
+    Grave "Whoever stays at the Hearth Below stays for good.".
     Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and tobiasWilling(actor) and (following(tobias, actor) or travelsWith(tobias, actor)) and not fireTermKeeper(actor).
     Time 10 minutes.
@@ -427,7 +427,7 @@ Module quittance "Quittance" {
     Result "'Somebody has to hold the poker,' says Tobias, and tries to grin. The Fire looks at him, and its heat drops away from him in a ring. 'Brave,' it says. 'Foolish. I will keep him warm.'".
   }
   Action ds_term_keeper_auberon(actor: group, site: place) "Let old Auberon Hearn stay, as Hearthkeeper, as he has always meant to" with ds_fire {
-    Grave "Whoever stays at the Hearth Below does not come up again.".
+    Grave "Whoever stays at the Hearth Below stays for good.".
     Requires fireHeard(actor) and not fireWrathful(actor)
       and ds_termsAsked(actor) and ds_accord(actor) >= 5 and following(auberon, actor) and not fireTermKeeper(actor).
     Time 10 minutes.

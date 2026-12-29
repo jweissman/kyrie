@@ -74,7 +74,7 @@ class Act {
     this.rations(14);
     await this.j.play('=+520');
     this.put('wapshott', 'landing'); this.put('party', 'landing');
-    await this.j.play('Ask the Colonel what he means to do now');
+    await this.j.play('Ask the Colonel what comes next');
   }
   // The Duchess is put down only where the Colonel named her: a clutch he was asked not to name has none (?).
   async returnYoung() {
@@ -114,7 +114,7 @@ describe('Sarn, played end to end', () => {
     await go(a, '=06:00', 'To the edge of the delta', 'To the egg-beds', 'a grey loaf-big egg, warm as bread: Take', 'To the edge of the delta', "To the Progress's landing", '=+520');
     a.water(12); a.rations(14);
     expect(a.j.holds('holding', 'party', 'dragons_egg')).toBe(true);
-    await go(a, 'Ask the Colonel what he means to do now');
+    await go(a, 'Ask the Colonel what comes next');
     expect(a.holds('takeEgg', 'wapshotts')).toBe(true);
     await go(a, "To the Sundial's deck");
     a.j.roll('pass');
@@ -136,7 +136,7 @@ describe('Sarn, played end to end', () => {
     a.j.roll(undefined);
     a.water(12); a.rations(14);
     expect(a.holds('specimensCaught', 'wapshotts')).toBe(true);
-    await go(a, 'Ask the Colonel what he means to do now');
+    await go(a, 'Ask the Colonel what comes next');
     expect(a.holds('takeSpecimens', 'wapshotts')).toBe(true);
     await go(a, "To the Sundial's deck");
     a.j.roll('pass');
@@ -152,7 +152,7 @@ describe('Sarn, played end to end', () => {
     a.water(12); a.rations(14);
     await go(a, '=+520');
     a.water(12); a.rations(14);
-    await go(a, 'Ask the Colonel what he means to do now', "To the Sundial's deck");
+    await go(a, 'Ask the Colonel what comes next', "To the Sundial's deck");
     a.j.roll('pass');
     await go(a, ...SAIL);
     a.j.roll(undefined);
@@ -170,7 +170,7 @@ describe('Sarn, played end to end', () => {
     expect(a.holds('namedLetGo', 'wapshotts')).toBe(true);
     await go(a, '=+520');
     a.water(12); a.rations(14);
-    await go(a, 'Ask the Colonel what he means to do now', "To the Sundial's deck");
+    await go(a, 'Ask the Colonel what comes next', "To the Sundial's deck");
     a.j.roll('pass');
     await go(a, ...SAIL);
     a.j.roll(undefined);
@@ -190,7 +190,7 @@ describe('Sarn, played end to end', () => {
     expect(a.holds('crewHurt', 'wapshotts')).toBe(true);
     expect(a.holds('colonelHurt', 'wapshotts')).toBe(true);
     a.water(12); a.rations(14);
-    await go(a, 'Ask the Colonel what he means to do now', "To the Sundial's deck");
+    await go(a, 'Ask the Colonel what comes next', "To the Sundial's deck");
     a.j.roll('pass');
     await go(a, ...SAIL);
     a.j.roll(undefined);

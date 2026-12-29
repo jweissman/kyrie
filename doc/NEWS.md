@@ -528,6 +528,13 @@ unchanged: would a player willingly make a fifth expedition?
 - **A talk is left by the × in the corner,** and by Escape: on the Spectrum a cross in the line at the foot, in the
   terminal its back. "Leave it there…" had been one of every page's four rows; a talk now has four things to say, and
   what the aim does next stands among them (OR-9744, DR-332).
+- **A row says what its press does.** One that asks somebody to join names them and their price; one that names a need
+  opens on it; whoever has come along is not asked whether they would; two that read alike each say what sets them apart
+  (OR-13384 to OR-13388, OR-13392).
+- **The gold goes on after a fight,** where a page drawn in the fight had been taken for the end of the way (OR-13441).
+- **One of the company who means to go says so first,** an hour before, and a journey stops for what they ask; the town
+  speaks of them afterwards as having been with you (OR-13341 to OR-13345).
+- **Every way out of a place stands behind one row,** More ways…, but those the page leads with (OR-13415).
 
 ## Next to land
 

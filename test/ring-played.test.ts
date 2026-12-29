@@ -136,7 +136,7 @@ describe('the Principal, met at the loft with the warning running', () => {
     const { j } = w;
     await book(w);
     await store(w);
-    await j.play('Put the margin of the leaf to');
+    await j.play('Put the margin to');
     expect(j.holds(F('turned'), F('lieutenant'))).toBe(true);
     // The turned lieutenant gives up the Principal as an ordinary one does, and is not taken out of his store.
     expect(j.holds('knows', 'party', F('principal_traced'))).toBe(true);
