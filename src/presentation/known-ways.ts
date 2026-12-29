@@ -122,7 +122,7 @@ export class KnownWays {
     const towns = new Set(hearts.map(([t]) => t).filter(t => [...visited].some(v => v.startsWith(`${t}_`))));
     return towns.size ? new Set([...visited, ...hearts.filter(([t]) => towns.has(t)).map(([, h]) => h)]) : visited;
   }
-  // The way to take first for a step written to a place of the town in another quarter (Itineraries.byQuarter): one of
+  // The way to take first for a step written to a place of the town in another quarter (Journey.byQuarter): one of
   // the choices that goes to a quarter's heart from which a way of that name, or to a place of that name, goes.
   static quarterWay<O extends { command: string }>(campaign: CampaignView, step: string, choices: O[]): O | undefined {
     const way = /^\^?(?:To|Into|Take) (.+)$/.exec(step)?.[1], world = campaign.world;

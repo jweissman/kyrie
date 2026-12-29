@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Itineraries } from '../../src/presentation/itinerary';
+import { ChartPlans } from '../../src/frame/chart-plans';
+import { KeptParts } from '../../src/presentation/kept-parts';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { Doable } from '../../src/presentation/doable';
 import { ChartLaid, type ChartSent } from '../../src/frame/chart-laid';
@@ -53,13 +55,13 @@ const hosted = async (earned = true) => {
   if (earned) { await go('follow:t__mound'); }
   await Bun.sleep(60);
   sent.length = 0;
-  return { c: t.campaign, sent, host, ask, go };
+  return { c: t.campaign, session: t.session, sent, host, ask, go };
 };
 // The places a journey is planned to while a run goes.
-const plans = async <T>(run: () => Promise<T>): Promise<{ of: T; planned: string[] }> => {
+const plans = async <T>(run: (planned: string[]) => Promise<T>): Promise<{ of: T; planned: string[] }> => {
   const o = Itineraries as unknown as Record<string, (...a: unknown[]) => unknown>, f = o.plan!, planned: string[] = [];
   o.plan = function (this: unknown, ...a: unknown[]) { planned.push(a[1] as string); return f.apply(this, a); };
-  try { return { of: await run(), planned }; } finally { o.plan = f; }
+  try { return { of: await run(planned), planned }; } finally { o.plan = f; }
 };
 // A frame as it came whole, its chart within it: the oracle.
 const whole = (c: Awaited<ReturnType<typeof hosted>>['c'], frame: Frame): Frame => {
@@ -95,6 +97,46 @@ describe('the map\'s chart, sent apart from its frame', () => {
     // Gone on from there, it is the chart of a page left behind, and is laid on no other.
     const on = await go(back);
     expect(ChartLaid.on(on, sent[0]!)).toBeUndefined();
+    await host.letGo();
+  });
+  it('is planned a few places at a time, a press heard between them, and once each', async () => {
+    const { c, session, go, sent, host } = await hosted();
+    const few = ChartPlans as unknown as { piece: number }, was = few.piece;
+    few.piece = 2;
+    // How many places are planned to in each turn of the worker's that something is laid in.
+    const turns: number[] = [], spend = session.spend.bind(session);
+    try {
+      const { of: frame, planned } = await plans(async planned => {
+        const told = await go(out);
+        planned.length = 0;
+        session.spend = (spent, run) => {
+          const n = planned.length;
+          try { return spend(spent, run); } finally { turns.push(planned.length - n); }
+        };
+        while (!sent.length) { await Bun.sleep(1); }
+        return told;
+      });
+      expect(planned.length).toBeGreaterThan(4);
+      expect(new Set(planned).size).toBe(planned.length);
+      expect(Math.max(...turns)).toBe(2);
+      expect(turns.at(-1)).toBe(0);
+      // And the chart is the one laid at once, nothing kept.
+      KeptParts.keeping = false;
+      expect(ChartLaid.on(frame, sent[0]!)!.screen).toEqual(whole(c, frame).screen);
+    } finally { few.piece = was; KeptParts.keeping = true; session.spend = spend; }
+    await host.letGo();
+  });
+  it('is kept while nothing it read is written, and nothing is then planned for it', async () => {
+    const { go, sent, host } = await hosted();
+    await go(out);
+    while (!sent.length) { await Bun.sleep(1); }
+    const { planned } = await plans(async planned => {
+      await go('wait');
+      planned.length = 0;
+      while (sent.length < 2) { await Bun.sleep(1); }
+    });
+    expect(planned).toEqual([]);
+    expect({ ...sent[1], at: 0 }).toEqual({ ...sent[0]!, at: 0 });
     await host.letGo();
   });
   it('comes at once where the map is opened before it has come, the same, and is not sent again', async () => {
