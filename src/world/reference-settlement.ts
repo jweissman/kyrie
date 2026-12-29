@@ -132,10 +132,12 @@ export class ReferenceSettlement {
   // What the trader has that is worth saving for (DR-510, OR-12260): the village's plate is had from a first trip's
   // coin, and nothing in it had cost more, so that a second trip's bought nothing the first's could not. A wand that
   // blesses a whole company for a fight, in anybody's hand; boots for whoever is quick; a ring for whoever stands in
-  // front, which opens the ladder's second rung; and a belt for the long haul, which nobody in the village has ever had
-  // the coin for. Each at the catalog's worth; the rest of such things are the town's (chest).
+  // front, which opens the ladder's second rung; gauntlets for whoever hits hardest, for one good trip had bought that
+  // rung out while the ring was all of it (465 coin to its 300: the world gate, 29 December); and a belt for the long
+  // haul, which nobody in the village has ever had the coin for. Each at the catalog's worth; the rest of such things
+  // are the town's (chest).
   static readonly dear: [string, number, number][] = [['wand_of_bless', 150, 1], ['boots_of_swiftness', 200, 1],
-    ['ring_of_protection', 300, 1], ['belt_of_giant_strength', 2500, 1]];
+    ['ring_of_protection', 300, 1], ['gauntlets_of_ogre_power', 400, 1], ['belt_of_giant_strength', 2500, 1]];
   // The three working places off the heart, and where each of its three stands (SettlementWriter.standing reads these).
   static rooms(): { taproom: boolean; shrine: boolean; shop: boolean } {
     return { taproom: true, shrine: true, shop: true };

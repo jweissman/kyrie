@@ -57,7 +57,7 @@ describe('the trade of the village a life begins in', () => {
   });
   // A first trip's coin had bought the dearest thing in the village, and a second's nothing more (the purse's reading,
   // 29 December: nineteen lives in a hundred; DR-510).
-  it('has four things at its gate worth saving for, told of once there is coin to think of them, each saying what it does', async () => {
+  it('has five things at its gate worth saving for, told of once there is coin to think of them, each saying what it does', async () => {
     const w = gate, shown = "sees you look at the wand, the boots, the ring and the belt. 'From Saltby, and not for looking at.'";
     const again = async (purse: number) => {
       w.journey.coin(purse);
@@ -71,7 +71,8 @@ describe('the trade of the village a life begins in', () => {
     const dear = rows.filter(r => (r.priced?.coin ?? 0) >= 100);
     expect(dear.map(r => [r.label, r.priced!.coin, ChoicePrice.beside(r)])).toEqual([
       ['A wand of bless', 150, 'casts Bless, up to 5 times'], ['Boots of swiftness', 200, 'worn: Dexterity +2'],
-      ['A ring of protection', 300, 'worn: 2 harder to hit'], ['A belt of giant strength', 2500, 'worn: Strength +6']]);
+      ['A ring of protection', 300, 'worn: 2 harder to hit'], ['Gauntlets of ogre power', 400, 'worn: Strength +2'],
+      ['A belt of giant strength', 2500, 'worn: Strength +6']]);
   });
   it('sells the trader at the gate whatever lies under the church, all that is no use at once and the rest a thing at a time', async () => {
     const w = gate;

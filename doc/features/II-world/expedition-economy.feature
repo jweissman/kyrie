@@ -788,8 +788,20 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       second trip, which is the careful reader's to mend and no longer the shelf's
     Spec: test/small/village-trade.test.ts
     In: the trade of the village a life begins in
-    Test: has four things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
+    Test: has five things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
     Sources: DR-510
+    When: M22-beta, World
+
+  @OR-13488 @P2 @defect
+  Scenario: One good trip does not buy the whole of the village's second rung
+    Wanted: The village's second rung, 251 to 1,500 coin, was one ring at 300, and the middling life's best trip of
+      eleven brought home 465, which is 155% of it against a ceiling of 100 (the world gate, On demand 52520257956,
+      29 December)
+    Spec: test/small/village-trade.test.ts
+    In: the trade of the village a life begins in
+    Test: has five things at its gate worth saving for, told of once there is coin to think of them, each saying what it does
+    Status: closed (29 Dec, worth-saving-1229): gauntlets of ogre power stand at the village's gate beside the ring, at
+      their worth of 400 coin, so that the rung is 700 (ReferenceSettlement.dear), and 465 is 66% of it
     When: M22-beta, World
 
   @OR-13294 @P2 @requirement
