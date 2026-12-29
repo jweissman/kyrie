@@ -5,7 +5,7 @@ import { Terminal } from '../../src/cli/terminal';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
 import { EngineHost } from '../../web/engine/engine-host';
-import type { Frame, Message } from '../../src/creation/protocol';
+import type { Message } from '../../src/creation/protocol';
 import { Battle } from '../../src/battle';
 import { ReadyClock } from '../../src/ready-clock';
 import { CompanyCommand } from '../../src/campaign/company-command';
@@ -13,21 +13,44 @@ import { CreatureStore } from '../../src/creature-store';
 import { CompanyFight } from '../../src/company-fight';
 import { PlainBlows } from '../../src/presentation/plain-blows';
 import { Pressing } from '../../src/pressing';
+import { RunnerFight } from '../../src/cli/runner-fight';
+import { TinyCrypt } from '../support/tiny-crypt';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
 // nothing, unless it turns; a fight of any danger is the player's, turn by turn. The terminal and the page's host read
 // the one rule (Foregone). A warrior of the tenth level in a cellar with a rat, and one of the second with an owlbear:
 // "no match" wants a lower bound of nine in ten on winning (FightOdds), which a second-level warrior bitten and
-// bleeding now and then by a rat does not reach.
+// bleeding now and then by a rat does not reach. It is no fight of theirs but the first that has its own page (DR-539):
+// where they have been blooded, a rat in the yard was fought before it.
 const cellar = (foe: string, level = foe === 'rat' ? 10 : 2) => Tiny.start(`
-  Place cellar "the cellar" is room.
+  Place cellar "the cellar" is room. Place yard "the yard" is room outdoors.
+  Passage steps "the cellar steps" is stair between yard and cellar.
+  Person first "a rat" at yard { Role "what is in the yard". Species rat. }
   Person foe "${foe === 'rat' ? 'a rat' : 'an owlbear'}" at cellar { Role "what is in the cellar". Species ${foe}. }
   Company party "You" of 1 at cellar.`, { horizon: ['inhabitants', 'canon'],
   party: [{ name: 'Wat', raceId: 'human', classId: 'warrior', level }] });
+const blooded = async () => {
+  const t = await cellar('rat');
+  for (const c of ['go(t__steps,t__yard)', 'attack(t__first)', 'go(t__steps,t__cellar)']) { await t.perform(c); }
+  return t;
+};
 const attack = (t: Tiny) => PlayerView.choices(t.campaign).find(r => r.action.schema === 'attack')!.choice;
 // What the last command's fight was opened with, as the session keeps it.
 const opened = (t: Tiny) => t.session.transcript.steps.at(-1)?.combat?.[0]?.ability;
+// How many turns the page asks of the player in the fight a command begins, its first row taken at each.
+const turns = async (t: Tiny, command: string): Promise<number> => {
+  let asked = 0;
+  const host: EngineHost = new EngineHost((m: Message) => {
+    const hand = m.kind === 'frame' && !m.refresh && !m.frame.combat?.outcome && m.frame.question?.hand;
+    if (!hand) { return; }
+    const [row] = hand.levels[hand.opens ?? 'hand']![0]!.rows, choice = row!.command ?? row!.children![0]!.command!;
+    asked++; void Promise.resolve().then(() => host.handle({ kind: 'fight', choice }));
+  });
+  host.adopt(t.session);
+  await host.handle({ kind: 'perform', command });
+  return asked;
+};
 describe('a foregone fight', () => {
   it('is reckoned so for a rat, and not for an owlbear', async () => {
     const rat = await cellar('rat'), ogre = await cellar('owlbear');
@@ -35,7 +58,7 @@ describe('a foregone fight', () => {
     expect(Foregone.is(ogre.screen, attack(ogre).id)).toBe(false);
   });
   it('is fought through in the terminal without a turn asked of the player', async () => {
-    const t = await cellar('rat'), asked: string[] = [], label = attack(t).name;
+    const t = await blooded(), asked: string[] = [], label = attack(t).name;
     const answers = [label], input = { close: () => undefined, ask: async (q: string) => {
       asked.push(q); return answers.shift() ?? 'q';
     } } as Asking;
@@ -51,11 +74,8 @@ describe('a foregone fight', () => {
   // through by rounds. A cleric of the adit under talirawe, told so of an old wolf, was struck dead by the blow it had
   // gathered, in a fight that, engaged, she wins three hundred times in three hundred (OR-13287).
   it('is engaged on the page as it was reckoned, and still one act: no page is drawn of its turns', async () => {
-    const t = await cellar('rat'), fights: Frame[] = [];
-    const host = new EngineHost((m: Message) => { if (m.kind === 'frame' && m.frame.combat) { fights.push(m.frame); } });
-    host.adopt(t.session);
-    await host.handle({ kind: 'perform', command: attack(t).id });
-    expect([opened(t), fights.length]).toEqual([ReadyClock.engage.id, 0]);
+    const t = await blooded();
+    expect([await turns(t, attack(t).id), opened(t)]).toEqual([0, ReadyClock.engage.id]);
   });
   it('is one fight: the next of the same command is reckoned for itself, and one handed back is the player\'s', async () => {
     const [rat, ogre] = [await cellar('rat'), await cellar('owlbear')], foregone = new Foregone(rat.screen, attack(rat).id);
@@ -88,5 +108,25 @@ describe('a foregone fight', () => {
       PlainBlows.fight(reckoned, ours, false);
       expect([seed, acts(pressed)]).toEqual([seed, acts(reckoned)]);
     }
+  });
+  // The first fight of a life is where a player learns what one is, and somebody met by name in the aim's way is worth
+  // the seeing (careful-reader-v3-16, P80: the church's dead cat, gone at one press in one sentence).
+  it('has its own page all the same where it is the first of a life, in few presses', async () => {
+    const t = await cellar('rat');
+    expect(await turns(t, attack(t).id)).toBeWithin(1, 4);
+  });
+  it('has its own page where whoever holds the way of the aim followed is called as nobody else is', async () => {
+    const shown = async (followed: boolean) => {
+      const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand}
+        Person first "a rat" at road { Role "what is in the road". Species rat. Numbers 2. }`);
+      await t.perform('attack(t__first)'); await t.play('To the green');
+      for (let n = 0; n < 20 && t.where() !== 't__v_crypt_bones'; n++) { await t.perform(t.glance.acts[0]!.command!); }
+      if (!followed) { t.follow(); }
+      const command = `attack(${TinyCrypt.foe})`, fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
+      const leg = t.session.command({ key: command }, fight.controller), at = await fight.next(leg);
+      if ('turn' in at) { fight.choose(RunnerFight.through); await leg; }
+      return 'turn' in at;
+    };
+    expect([await shown(true), await shown(false)]).toEqual([true, false]);
   });
 });

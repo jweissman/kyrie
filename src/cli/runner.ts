@@ -118,7 +118,7 @@ export class Runner {
   private told?: Told;
   private payoff = new RunnerPayoff();
   private scene = new TerminalScene();
-  private fight = new RunnerFight();
+  private fight = new RunnerFight(() => this.campaign);
   private again = new RunnerAgain();
   // since: how long the story was as it began (see FightBegun), and its words.
   // The act's own result, as the session's one lifecycle returns it (Commanded, OR-9503): told from its telling.
@@ -389,16 +389,17 @@ export class Runner {
     if (!('act' in asked) || asked.act !== RunnerEnding.again.id) { return this.said('look'); }
     if (!RunnerEnding.can(this.session)) { return { error: `not offered: ${asked.act}` }; }
     this.current = await RunnerEnding.begin(this.session);
-    this.payoff = new RunnerPayoff(); this.scene = new TerminalScene(); this.fight = new RunnerFight();
-    this.told = undefined; this.now = undefined; this.doing = undefined;
-    this.n++;
+    this.payoff = new RunnerPayoff(); this.scene = new TerminalScene();
+    this.fight = new RunnerFight(() => this.campaign);
+    this.told = undefined; this.now = undefined; this.doing = undefined; this.n++;
     return this.said('arrive');
   }
   // An act set going: what stood before it is let go.
   // What was perceived before it is read by the session as it begins (Commanded.telling).
   private lead(act: string, grounded?: string): Promise<Commanded> {
     this.now = undefined;
-    return this.session.command({ key: act, ...grounded ? { act: grounded } : {} }, this.fight.controller);
+    return this.session.command({ key: act, ...grounded ? { act: grounded } : {} },
+      this.fight.sets(this.standing.screen, act).controller);
   }
   // A command of the session's own (an aim followed, the focus), held as the last.
   private async own(command: string): Promise<Commanded> {

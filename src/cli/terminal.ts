@@ -430,7 +430,7 @@ export class Terminal {
       // fights it (see Foregone; BP-01).
       // Pressed on to its end (TerminalFight's end) is the same, from the turn it was asked for (HP-05).
       // Either stops where the engine's one rule says (PressOn), and says why.
-      const foregone = new Foregone(turn.current?.screen, choice.id), pressed = new Pressing();
+      const foregone = new Foregone(turn.current?.screen, choice.id, () => session.campaign), pressed = new Pressing();
       let pressing = false;
       // What came of each exchange since the company's last turn, told before it chooses again, as the page's fight
       // tells it (CombatTelling): only the hurts had shown between turns, the blows told after the fight.

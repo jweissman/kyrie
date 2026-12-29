@@ -1550,3 +1550,15 @@ Feature: Fights that cost
     Status: closed (28 Dec, cold15-1229): its note is "everyone by their own tactics, until something changes"
       (FightPace.on); its name and what it does are as they were
     When: M22-beta, Game
+
+  @OR-13460 @P1 @defect
+  Scenario: The first fight of a life is seen, and so is one with whoever bars the aim's way
+    Wanted: The church's dead cat, the first foe of a life and the best introduced, had fallen to one press and one sentence,
+      since a fight easily won is told in a line | careful-reader-v3-16, P80, 29 December (DR-539)
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page all the same where it is the first of a life, in few presses
+    Status: closed (29 Dec, first-fight-1229): the first fight of a life has its page whatever its reckoning, and so has one
+      with a lone foe of a name or a painting of their own who stands in the way of the aim followed (FightShown), as the
+      page, the terminal and the runner alike have it; in fifteen lives of the village it took two to four presses
+    When: M22-beta, Game

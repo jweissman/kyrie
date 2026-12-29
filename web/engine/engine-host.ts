@@ -235,7 +235,7 @@ export class EngineHost {
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
     this.aside.first.acted(); this.fought = undefined; this.began = campaign.history.length;
-    this.pressing = false; this.foregone = new Foregone(this.screen, command);
+    this.pressing = false; this.foregone = new Foregone(this.screen, command, () => campaign);
     const row = context.way ? undefined : PlayerFrame.of(campaign).row(command);
     this.doing = context.way ? context.said : row?.choice.name;
     try {
