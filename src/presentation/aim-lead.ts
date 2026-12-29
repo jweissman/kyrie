@@ -327,7 +327,15 @@ export class AimLeading {
     const recall = CompanyRecall.of(campaign), about = new Set([...named].map(id => CompanyRecall.where(campaign, id)));
     const open = !recall.been(legs!.at(-1)!.to) || !!KnownWays.first(campaign, here,
       id => levels.has(AimSought.level(byId, id) ?? '') && (!recall.been(id) || about.has(id)), { able: true });
-    return open ? { aim, source: 'beyond', next: [first] } : undefined;
+    return open && !this.returned(campaign, legs!, site!) ? { aim, source: 'beyond', next: [first] } : undefined;
+  }
+  // Whether, come by a way to a room it has been in, the rest of the site would be led straight back along it: all that
+  // is left of that level past a fight the company could fall in, a quiet room of this one still unseen. Between the
+  // two ends of a shaft a warrior had been led down for the aim's level and up for the ore pass, twice (OR-13610).
+  private static returned(campaign: CampaignView, legs: readonly { from: string; to: string }[],
+    site: string): boolean {
+    const { from, to } = legs.at(-1)!;
+    return CompanyRecall.of(campaign).been(to) && SiteRest.way({ campaign }, to, site)?.[0] === from;
   }
   // In the place it is gone to by, at what it is toward (where the company knows it to be: OR-881), or on the way
   // from the one to the other; or gone in by it (AimSought.comeTo).
