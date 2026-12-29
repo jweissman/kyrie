@@ -1976,12 +1976,13 @@ Feature: Incremental computation
 
   @OR-13486 @P1 @defect
   Scenario: Each of a new life's first ways settles in under 300 ms
-    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and is red on
-      CI. Main at caff0e6444, twelve lives on six runners (On demand 52550055178): 356, 325 and 303 ms steadied on the
-      mean, the worst 460. The first reading (52520257956), 279, 300 and 282, was a quick draw. With the three
-      scenarios below, twelve lives (52550024541): 314, 279 and 302, the worst 468, and two runners of six under it at
-      both widths. Left are the act of some first presses, 45 ms more than the others', whose cause is not known, and
-      a way pressed within 400 ms of the last, which nothing reads ahead | the coordinator, 29 December
+    Wanted: test/input-answered-browser holds each of the first three ways of a new life under 300 ms, and was red on
+      CI. Twelve lives on six runners each, steadied, on the mean: main at caff0e6444 (On demand 52550055178) 356, 325
+      and 303 ms, the worst 460; with the first three scenarios below (52550024541) 314, 279 and 302, the worst 468;
+      with all five and the texts apart (OR-13481; 52558596167) 266, 256 and 247, the worst 300, and eleven lives of
+      twelve pass. The twelfth's first way was at 300. Left is room for the first way: some first presses' act is 45 ms
+      longer than the others', and in two of thirty-six traced a major garbage collection fell inside the press, 27
+      and 28 ms of it; that it is the cause of the rest is not shown | the coordinator, 29 December
     Status: open (29 Dec)
     When: M22-beta, Instruments
 
@@ -2003,3 +2004,15 @@ Feature: Incremental computation
     Test: is planned a few places at a time, a press heard between them, and once each
     Test: is kept while nothing it read is written, and nothing is then planned for it
     Sources: OR-13486; firstway-1229, 29 Dec
+
+  Scenario: The way on that a page leads with is read ahead as soon as its frame has gone
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: is read at once where the page leads with the way
+    Sources: OR-13486; firstway2-1229, 29 Dec
+
+  Scenario: What is on offer in a place ahead is asked a few schemas at a time, a press heard between them
+    Spec: test/small/page-ahead.test.ts
+    In: the page of a way on, read ahead of the step that comes to it
+    Test: is asked what is on offer there a few schemas at a time, and none of them again for the whole
+    Sources: OR-13486; firstway2-1229, 29 Dec

@@ -108,11 +108,20 @@ export class EngineTakeUp {
     for (const { destination: { id }, visited, blocked } of screen.exits) {
       const row = `exit:${id}`, whole = rows.has(row);
       if (visited || blocked || stood.has(row) || (!whole && stood.has(id))) { continue; }
-      stood.add(whole ? row : id);
       yield;
       const there = new Supposed(session.campaign, id);
+      yield* there.opening();
       if (whole) { yield* EngineTakeUp.supposed(there); } else { there.offered(); }
+      stood.add(whole ? row : id);
     }
+  }
+  // The first of them the page has a row for, read as soon as the frame has gone (EngineNear): whoever presses on at
+  // once presses that, and the rest of what is read ahead waits until the player has been reading a while (grace).
+  *near(session: PlaySession, screen: Screen): Generator<void> {
+    const stood = this.stoodAt(session), rows = session.told?.question.place?.rows.map(r => r.id) ?? [];
+    const first = rows.flatMap(row => screen.exits.filter(e => `exit:${e.destination.id}` === row))
+      .find(e => !e.visited && !e.blocked && !stood.has(`exit:${e.destination.id}`));
+    if (first) { yield* EngineTakeUp.beside(session, { ...screen, exits: [first] }, stood); }
   }
   // The page of a place the company does not stand at, but for its dangers, which are reckoned a fight at a time
   // (DangerAhead): a page that waits on one is read as far as that, and the rest left to the step.

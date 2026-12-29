@@ -4,6 +4,8 @@ import type { Commanded } from '../../src/session/command-coordinator';
 import type { Hosted } from './engine-between';
 import { EngineChart } from './engine-chart';
 import { EngineHex } from './engine-hex';
+import { EngineNear } from './engine-near';
+import type { EngineTakeUp } from './engine-take-up';
 import { FirstPlace } from './first-place';
 import { Focusing } from '../../src/session/focus';
 import { QuestionAsked } from '../../src/frame/question-asked';
@@ -22,21 +24,29 @@ export class EngineAside {
   private shown?: Frame;
   readonly first = new FirstPlace();
   // What the page is sent beside its frames, laid once each has gone: the hex, while the party's aside is open, and the
-  // map's chart, where the map is had.
-  private readonly hex: EngineHex; private readonly chart: EngineChart;
+  // map's chart, where the map is had; and before the chart, the way on that the page leads with, read.
+  private readonly hex: EngineHex; private readonly chart: EngineChart; private readonly near: EngineNear;
   constructor(host: () => Omit<Hosted, 'frame'>, post: ConstructorParameters<typeof EngineHex>[1],
-    heard: () => Promise<void>) {
+    up: Pick<EngineTakeUp, 'heard' | 'near'>) {
+    const heard = up.heard.bind(up);
     this.hex = new EngineHex(host, post, heard);
     this.chart = new EngineChart(() => ({ ...host(), ...this.shown ? { frame: this.shown } : {} }), post, heard);
+    this.near = new EngineNear(host, { post, heard, near: up.near.bind(up), then: this.charted.bind(this) });
   }
   // What is asked of those, answered whatever else is under way; undefined where it is anything else.
   hears(request: Request): Promise<unknown> | null | undefined {
     if (request.kind === 'hex') { return this.hex.opened(request.open); }
-    return request.kind === 'chart' ? this.chart.now() : undefined;
+    if (request.kind !== 'chart') { return undefined; }
+    this.asking = this.shown;
+    return this.chart.now();
   }
-  stop(): void { this.hex.stop(); this.chart.stop(); }
+  // The chart laid once the way on is read, but where the page has asked for it by then.
+  private asking?: Frame;
+  private charted(): void { if (this.asking !== this.shown) { this.chart.follow(); } }
+  stop(): void { this.hex.stop(); this.chart.stop(); this.near.stop(); }
   private tell(frame: Frame): Frame {
-    this.shown = frame; this.chart.follow();
+    this.shown = frame; this.chart.stop(); this.near.stop();
+    if (frame.question?.place) { this.near.follow(); } else { this.chart.follow(); }
     return frame;
   }
   static next(log: { id: number }[]): number { return log.reduce((n, e) => Math.max(n, e.id + 1), 0); }
