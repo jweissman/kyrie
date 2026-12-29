@@ -63,17 +63,16 @@ export class CompanyLodging {
     return !w.relates('onTheHouse') ? [] : w.related('onTheHouse')
       .filter(r => r.args[1] === company && w.test(ModuleWriter.call('able', r.args[0]!))).map(r => r.args[0]!);
   }
-  // Every room the company knows of with a bed it can have, its own, one given it or one it has the fee of; and with a
-  // healer whose fee it has (services.kyr's offers). As it knows them (CompanyRecall.shop): where it saw whoever it is,
-  // or by their sign, never where they have gone since with nobody to tell it.
+  // Every room the company knows of with a bed it can have, its own, one given it or one it has the fee of: where it
+  // saw whoever lets it, or by their sign, never where they have gone since with nobody to tell it.
   static beds(campaign: CampaignView): string[] {
-    return [...this.own(campaign), ...this.known(campaign, [...this.giving(campaign), ...this.hosts(campaign)])];
+    return [...this.own(campaign), ...[...this.giving(campaign), ...this.hosts(campaign)]
+      .flatMap(id => CompanyRecall.shop(campaign, id) ?? [])];
   }
+  // And with a healer whose fee it has: one it has met or was told of, as the world has it (services.kyr's knowsOne).
+  // One it knows nothing of is asked after (Homeward.asking).
   static healers(campaign: CampaignView): string[] {
-    return this.known(campaign, this.hosts(campaign, true, 'healing'));
-  }
-  private static known(campaign: CampaignView, who: string[]): string[] {
-    return who.flatMap(id => CompanyRecall.shop(campaign, id) ?? []);
+    return this.hosts(campaign, true, 'healing').flatMap(id => CompanyRecall.where(campaign, id) ?? []);
   }
   private static rooms(campaign: CampaignView, paid: boolean): Set<string | undefined> {
     return this.stand(campaign, this.hosts(campaign, paid));
