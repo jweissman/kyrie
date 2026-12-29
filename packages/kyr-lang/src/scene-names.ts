@@ -38,10 +38,12 @@ export class SceneNames {
   }
   private read(f: SceneFile): void {
     for (const entry of SceneNames.list(f.front.cast ?? '')) {
-      const m = /^([\w-]+)\s*(?:\(([^)]*)\))?$/.exec(entry);
+      // `brazier (the Brazier, she)`: how whoever has no page of their own is said, their pronoun after their name.
+      const m = /^([\w-]+)\s*(?:\(([^)]*?)(?:,\s*(he|she|they|it))?\))?$/.exec(entry);
+      if (m?.[3]) { this.pronouns.set(m[1]!, m[3]); }
       // `assessor (Hanne Orrow)`: a name, each word capitalised, is who they are called, and a part of it finds them as
       // their own does (HANNE); a role (`the fixer`) is found only whole.
-      const named = m?.[2] && /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/.test(m[2].trim());
+      const named = m?.[2] && (m[3] ? /^(?:the )?[A-Z]/ : /^[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*$/).test(m[2].trim());
       if (m) {
         this.add(this.cast, m[1]!, named ? m[2]!.trim() : SceneNames.titled(m[1]!),
           { roles: m[2] && !named ? [m[2]] : [], titled: !named });

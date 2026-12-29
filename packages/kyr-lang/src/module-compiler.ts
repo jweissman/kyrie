@@ -330,7 +330,8 @@ export class ModuleCompiler {
   private call(module: Module, call: Call, signatures: Signature[], bindings: Record<string, string> = {}) {
     const signature = this.index(signatures).get(call.name);
     if (!signature || signature.types.length !== call.args.length) {
-      const shape = signature ? `; it is ${ModuleDiagnosticText.shape(signature)}` : '';
+      const shape = signature ? `; it is ${ModuleDiagnosticText.shape(signature)}${
+        signature.types.length ? '' : ', and takes nothing between its brackets'}` : '';
       throw new Error(ModulePositions.message(this.positions?.call(call), `Unknown function or arity: ${World.format(call)}${shape}`));
     }
     if (this.noted) {

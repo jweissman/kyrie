@@ -1,0 +1,23 @@
+// What Kettlewarm keeps, in a world that goes on past the wake.
+Module kettlewarm_after "The Wake at Kettlewarm, the days after" {
+  Spec kept "She stays, and the wake is kept an hour at a time" seed kettlewarm in "after.campaign.json" from stays {
+    Expect state(body, kept) and at(body, ribs) and kilned().
+    Play "Take an hour at her side", ">square", "Ask Hettie who keeps the wake now".
+    Expect told "I go up on Thursdays".
+  }
+  Spec crew "The crew sent home, and Quail gone after them the next day" seed kettlewarm in "after.campaign.json" from stays {
+    Expect not at(gaul, field).
+    Play "==+144".
+    Expect not at(quail, field).
+  }
+  Spec flown "She goes up out of the dale with the baker, and Dill has the oven" seed kettlewarm in "after.campaign.json" from rises {
+    Expect at(wystan, offstage) and not at(body, ribs).
+    Play ">bakery", "Talk to Dill Hartle".
+    Expect told "That one's not for sale".
+  }
+  Spec emptied "Nine days on, a dale with no fire of its own has gone down the road" seed kettlewarm in "after.campaign.json" from rises {
+    Play ">square", "==day 14 09:00".
+    Expect emptied(party) and at(hettie, offstage) and at(dill, offstage).
+    Expect told "Nobody lives in the square".
+  }
+}

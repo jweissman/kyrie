@@ -37,5 +37,8 @@ describe('a relation whose arguments are named', () => {
   it('says its names when a call to it is refused', async () => {
     expect(await Roles.refusal('Relation owes(debtor: group, creditor: group). Rule r when owes(party) { }'))
       .toMatch(/^Unknown function or arity: .*owes\(party\); it is .*owes\(debtor: group, creditor: group\)/);
+    // A measure of nobody's, asked of the company (The Wake at Kettlewarm's friction).
+    expect(await Roles.refusal('Measure heard(). Query enough() means heard(party) >= 2. Rule r when enough() { }'))
+      .toMatch(/heard\(party\); it is .*heard\(\), and takes nothing between its brackets/);
   }, 60000);
 });

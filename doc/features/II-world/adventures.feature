@@ -2092,6 +2092,59 @@ Feature: Adventures and their endings
       vent as a talk of three, with Tuck's part heard and Mr. Whistler's to be turned
     When: M22-beta, World
 
+  @OR-13552 @P1 @requirement
+  Scenario: Smoor and Kettlewarm stand in the world, on the days the company comes to them
+    Wanted: two new adventures, The Common Fire (adventure/smoor) and The Wake at Kettlewarm (adventure/kettlewarm),
+      played as campaigns of their own alone. Each counted its hours from the world's first morning, so that a company
+      come on the eighth day would have found the ember out and the dragon cut. Smoor's Warden, handed a cold pot, never
+      said what she would take; the page led nobody past the Craw, nor past the first three things true of the
+      Brazier | their friction.md, 29 December
+    Spec: test/adventures-led.test.ts
+    In: a company led by the page alone
+    Test: is carried through ${c.adventure} from ${c.from} to ${c.to}
+    Status: closed (29 Dec, adventures-1229): rumour, sign and way in as every late story has them, and each told of at
+      home by the way it went. Kettlewarm's days begin when the company comes down the road. Smoor's is the day it
+      comes into the square, let in from six to eleven of a morning; at any other hour a rope is across the street and
+      the fires are in. A led company plays each to an ending and to whoever answers for it
+    When: M22-beta, World
+
+  @OR-13553 @P2 @requirement
+  Scenario: What came of Smoor and of Kettlewarm is kept there
+    Wanted: each ended in its prose. Wystan had ridden off on a dragon and stood at his table; the dale was as green
+      where she was flown or cut; Smoor's hearths were cold at every ending, and its children sent out in their coats;
+      Cressy sat in the taproom he had been turned out of | their friction.md, 29 December
+    Spec: test/adventures-led.test.ts
+    In: Kettlewarm, with nobody there to stop it
+    Test: is cut at the third dusk, says so to whoever comes back, and is empty nine days after
+    Status: closed (29 Dec, adventures-1229): every room and every person of both says how it stands. Gone, she leaves a
+      hollow; the crew goes home; a dale that swore to a kiln keeps it, and one that did not is empty nine days after.
+      In Smoor every hearth is lit and is no way down, and who was sent off, found or lost is where he was left. What
+      had been written and read by nothing is read: the knives missed, the eye seen, the cold pot shown. The Craw is
+      dark, and Mossop's lantern has oil
+    When: M22-beta, World
+
+  @OR-13554 @P3 @requirement
+  Scenario: The Common Fire's thin parts: nothing in a hearth is of the seed's drawing, and Pim is carried up in one act
+    Wanted: the author wished for a find in each house's flue, another in each world (a ring, a nest, a boot), and built
+      none. Pim goes up the Long Drop in one act of an hour, from the Hob to the bakehouse. Nobody in the square can be
+      told, before the bell, that a girl is below. No person has played it | its friction.md, integrated 29 December
+    Status: open (29 Dec)
+    How: a table of finds with who lost each, drawn a hearth, and a word to whoever misses it; Pim `following` the
+      company from the Hob, with a line of hers in the Craw, on the Drop and in the Stack; one talk on the square that
+      costs the Warden her quiet
+    When: M22-beta, World
+
+  @OR-13555 @P3 @requirement
+  Scenario: The Wake at Kettlewarm's thin parts: every world has the same five true things said of her
+    Wanted: nothing of it is drawn by the seed. The five truths, the crew and the assessors who will come now are one
+      telling, and the assessors never come. The talk runs long in places, by the prose lint's advice. No person has
+      played it | its friction.md, integrated 29 December
+    Status: open (29 Dec)
+    How: a table of truths by household, five drawn of a dozen, each with whom it is had of and what she answers to it
+      at dusk; the Rì's assessor up the road ten days after, to be told by the company that she is dead, or that she is
+      not
+    When: M22-beta, World
+
   @OR-13245 @P1 @requirement
   Scenario: Every written story can be told of at home, by the way it went
     Wanted: once a story is seen through, somebody in the company's own town hears of it (OR-13244). Twenty-five of the

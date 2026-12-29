@@ -2,6 +2,19 @@
 
 What it is for, who comes to it, and what is open.
 
+What a village owes a neighbour it has been using as a stove. The Brazier is not dead. She wants to know whether she is
+loved or only her warmth, and a wake is where people say true things to somebody who cannot answer. An hour at her side
+tells it, where the village sits twenty minutes. (The author's report is kept on the branch adventure/kettlewarm, 1547b20f7d.)
+
+- **Its days** are the company's: the first is the day it comes into the dale. The crew comes on the evening of the
+  second, and the cut is at dusk on the third, whether the company is there or not.
+- **Three ways to stop the cut:** Quail brought to sit an hour, Gaul told that the Slaying has begun, the knives put in the
+  dyke. Then she asks to be told what to do.
+- **She is in the cast and is nobody to talk to** until she talks: a line in the front matter and a THING, no PERSON.
+- **What stands after it.** Kept, she lies where she lay, and the wake is an hour. Flown, the dale is white and has a hollow
+  in it; Wystan went with her, and Dill has the oven. Cut, the ribs stand. Where the houses swore to a kiln the Rows are
+  warm by it. Where they did not, and she is gone, the dale goes down the road nine days after: it is empty.
+
 ## Before you hand it in
 
 ```

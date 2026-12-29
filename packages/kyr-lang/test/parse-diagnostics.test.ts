@@ -31,6 +31,13 @@ describe('a parse error', () => {
       .toContain('Hint: gold is a measure of whoever has it: Decrease quantity(actor, gold) by 15.');
     expect(Parsed.error('Observe o at a when at(b, a) also "It is coming.".')).not.toContain('Hint');
   });
+  // The Common Fire's friction: `Expected "when", "within", "beside"…` of a `once` written first (OR-13551).
+  it('says that a Rule\'s condition comes before how often it is told', () => {
+    const order = 'Hint: a Rule says when it holds before it is told, once or each time: Rule <id> when <condition> once says';
+    expect(Parsed.error('Rule r once when at(a, b) says "hi" { }')).toContain(order);
+    expect(Parsed.error('Rule r says "hi" when at(a, b) { }')).toContain(order);
+    expect(Parsed.error('Rule r bogus { }')).not.toContain('Hint');
+  });
   // Tethys's papercut 1: `with` before `at` was answered `Expected "{" or "for"`.
   it('says the order of an Action\'s head where its parts are said in another', () => {
     const order = 'an Action says its parts in one order: its words, `once`, `at` its place, `with` or `before` whom';

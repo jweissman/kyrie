@@ -31,14 +31,42 @@ Module kettlewarm_first "The Wake at Kettlewarm, the journeys" {
     Expect reached(e_leftToHer).
   }
 
-  Spec knives "the knives in the dyke: no cut at dusk, and she is asked" seed c {
-    Play arrive, nightfield, ">field", "Take the flensing knives", dusk, ">ribs".
-    Expect knivesGone(party).
-    Expect not cutBegun(party).
+  Spec knives "the knives in the dyke: no cut at dusk, and she is asked" seed kettlewarm {
+    Play arrive, nightfield, ">field".
+    Roll pass.
+    Play "Take the flensing knives", dusk, ">ribs".
+    Expect knivesGone(party) and not cutBegun(party).
+    Expect choice "Say nothing, and let her choose".
+  }
+  Spec knives_heard "a handle rings on a wheel-iron, and Gaul sleeps with his hand on the roll" seed kettlewarm {
+    Play arrive, nightfield, ">field".
+    Roll fail.
+    Play "Take the flensing knives", "Talk to Tolly Gaul".
+    Expect told "Sleep well?".
+    Expect not knivesGone(party).
   }
 
-  Spec bluff "the baker, told she lives, arms himself and goes to the field (the bluff itself is a die, not walked)" seed kettlewarm {
-    Play arrive, reeve, heard, wystan, "=until crewComes()", bluff.
+  Spec bluff "the Slaying has begun, and Gaul's men lay their knives down till it is done" seed kettlewarm {
+    Play arrive, reeve, heard, wystan, "=until crewComes()".
     Expect wystanArmed(party).
+    Roll pass.
+    Play bluff, dusk, ">ribs".
+    Expect gaulBluffed(party) and not cutBegun(party).
+  }
+  Spec bluff_laughed_at "Gaul laughs until he coughs, and the cut goes on" seed kettlewarm {
+    Play arrive, reeve, heard, wystan, "=until crewComes()".
+    Roll fail.
+    Play bluff, dusk.
+    Expect reached(e_cut).
+  }
+  Spec quail_asked_cold "asked with nothing said of the bells, Quail comes for an hour" seed kettlewarm {
+    Play arrive, heard, ">field".
+    Roll pass.
+    Play "Ask Quail to come and sit an hour at the Ribs".
+    Expect quailOut(party).
+  }
+  Spec eye "Dill is told that an eye was open" seed kettlewarm {
+    Play arrive, reeve, heard, rows, said, "Look at her eye", "Ask Dill whether the Brazier is really dead", "Tell Dill that you saw an eye".
+    Expect told "She's not supposed to".
   }
 }

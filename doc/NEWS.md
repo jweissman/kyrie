@@ -678,6 +678,13 @@ unchanged: would a player willingly make a fifth expedition?
 - **What beta was for, read again:** of its seven things one holds, two mostly, four do not yet; what is left of it goes
   to what the world can hold and do by itself (DR-580).
 
+- **Two new adventures stand in the world.** In **Smoor**, to the west, every fire is put out for a day, and the child who
+  carries the town's one ember down the Flue has not come up. In **Kettlewarm**, to the north, a village sits up with the
+  dragon that kept it warm, and a buyer from Gaunt sits up with them. Each begins on the day you come, is told of at home
+  by how it went, and stays as you left it: a dale with no fire of its own is empty nine days after (OR-13552, OR-13553).
+- **Authors are told more where they are stopped:** a spec that fails by a throw of the die says how to settle it, and the
+  checklist has what authors asked for that the language can already do (OR-13550, OR-13551).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a

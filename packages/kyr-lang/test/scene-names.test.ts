@@ -109,3 +109,14 @@ describe('an aim a script offers', () => {
     expect(next).toStartWith('Objective yard_get after yard_ask when ');
   });
 });
+describe('somebody the cast alone names', () => {
+  // Somebody there who is nobody to talk to has no page to say what they are called by (The Wake at Kettlewarm's
+  // dragon had been written a person, and offered as one: OR-13552).
+  it('has the pronoun the cast gives them', () => {
+    const file = SceneScript.read(['---', 'id: x', 'title: X', 'cast: brazier (the Brazier, she), heron (a grey heron)', '---',
+      'SITUATION s at ribs', '[id a] *It is warm.*', ''].join('\n'));
+    const names = SceneNames.of([file]);
+    expect(names.speaker('BRAZIER')).toEqual({ id: 'brazier', tag: 'the Brazier' });
+    expect([...names.pronouns]).toEqual([['brazier', 'she']]);
+  });
+});

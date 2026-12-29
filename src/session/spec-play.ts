@@ -18,6 +18,10 @@ export class SpecPlay {
   private readonly marks = new Map<string, number>();
   // Where the page stood when it was marked (Mark page.), for the words told since.
   private since = 0;
+  // Whether the spec has said how its checks come out (Roll pass., Roll fail.); and, where it has not, each step the
+  // die decided, said where a claim after it fails: two authors hunted for a seed with Roll in the language (OR-13550).
+  private die: 'pass' | 'fail' | 'free' = 'free';
+  private readonly diced: string[] = [];
   private constructor(readonly spec: AdventureSpec, readonly ground: SpecGround, readonly journey: Journey) {}
   static async run(spec: AdventureSpec, ground: SpecGround): Promise<Journey> {
     // A company of its own, where it says one: each member named by calling and place (warrior0, cleric1).
@@ -56,9 +60,9 @@ export class SpecPlay {
   private async step(step: SpecStep): Promise<void> {
     const j = this.journey;
     switch (step.kind) {
-      case 'play': await j.play(...step.moves.flatMap(m => 'walk' in m ? this.walk(m.walk) : [m.step])); return;
+      case 'play': await this.rolled(step.moves.flatMap(m => 'walk' in m ? this.walk(m.walk) : [m.step])); return;
       case 'fight': await j.fight(step.step); return;
-      case 'roll': j.roll(step.die === 'free' ? undefined : step.die); return;
+      case 'roll': this.die = step.die; j.roll(step.die === 'free' ? undefined : step.die); return;
       case 'coin': j.coin(step.amount); return;
       case 'mark': this.marks.set(SpecPlay.key(step), this.measure(step)); return;
       case 'given':
@@ -72,6 +76,27 @@ export class SpecPlay {
     }
     // A statement this player does not know is a failure, never a pass.
     throw this.failure(`no statement ${(step as { kind: string }).kind}`);
+  }
+  // Steps played, and whichever of them the die decided kept to be told of; a step that cannot be taken says so too.
+  private async rolled(steps: string[]): Promise<void> {
+    const from = this.journey.taken.length;
+    try { await this.journey.play(...steps); } catch (e) {
+      this.dice(from);
+      throw this.diced.length ? this.failure((e as Error).message) : e;
+    }
+    this.dice(from);
+  }
+  private dice(from: number): void {
+    if (this.die !== 'free') { return; }
+    for (const t of this.journey.taken.slice(from)) {
+      const c = t.event?.combat.find(e => e.type === 'check');
+      if (c && !c.unrolled) { this.diced.push(`"${t.label}" (${c.skill}: it ${c.success ? 'passed' : 'failed'})`); }
+    }
+  }
+  // What is to be written where the die had the say of how it went.
+  private byDie(): string {
+    return this.diced.length ? `\n  the die decided ${this.diced.join(', ')}; write "Roll pass." or "Roll fail." before it to`
+      + ' say how it comes out, whatever the seed' : '';
   }
   private claim(claim: SpecClaim): void {
     const j = this.journey;
@@ -153,7 +178,7 @@ export class SpecPlay {
   private static key(m: { name: string; args: string[] }): string { return `${m.name}(${m.args.join(', ')})`; }
   private static times(text: string, words: string): number { return words ? text.split(words).length - 1 : 0; }
   private failure(message: string): Error {
-    return new Error(`${this.ground.file}:${this.spec.line}: ${this.spec.id}: ${message}`);
+    return new Error(`${this.ground.file}:${this.spec.line}: ${this.spec.id}: ${message}${this.byDie()}`);
   }
   // Curled quotes read as straight ones, as a journey's steps read them.
   private static straight(text: string): string { return text.replace(/[‘’]/g, '\'').replace(/[“”]/g, '"'); }

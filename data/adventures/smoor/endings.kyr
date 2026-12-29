@@ -3,7 +3,7 @@ Module smoor "The Common Fire" {
   Query fatesDone() means fatedCressy(party) and fatedMossop(party) and fatedTegan(party) and fatedPim(party).
   Relation fatedCressy(group). Relation fatedMossop(group). Relation fatedTegan(group). Relation fatedPim(group).
 
-  Rule bell_tolls when bellOn() and not lit() once says "The bell in the Hall tower strikes six over a town with nothing to light. The square goes quiet, and then someone laughs, badly, and somebody else tells him to stop." {
+  Rule bell_tolls within smoor when bellOn() and not alight() once says "The bell in the Hall tower strikes six over a town with nothing to light. The square goes quiet, and then someone laughs, badly, and somebody else tells him to stop." {
   }
   Observe hob_glowing at seam as sign when state(ember, glowing) and not emberFed(party) "Pim holds the pot in her lap with her coat round it. The scuttle is empty. The lace of her left boot is missing, and she has not mentioned it.".
   Observe hob_fed at seam as sign when state(ember, glowing) and emberFed(party) "The ember is steady now. Pim sits with her hands in her lap, which is the first time she has let go of the pot.".
@@ -32,7 +32,7 @@ Module smoor "The Common Fire" {
   Action give_pot_dead "Open the ember-pot before the Hearthwarden" once at hall with ysolde {
     Requires holding(actor, sm_pot) and state(ember, cold).
     Time 10 minutes.
-    On success { Assert pimTold(actor). }
+    On success { Assert pimTold(actor). Assert knows(actor, fire_wanted). }
     Result "She looks at the grey ash for a good while. 'Then it is out,' she says, evenly. 'I had thought it might be.' She puts the lid back. 'I will not light a town from nothing. Bring me something that is a fire.'".
   }
   Action give_brazier "Set the old men's brazier before the Hearthwarden" at hall with ysolde {
@@ -95,8 +95,21 @@ Module smoor "The Common Fire" {
     "Smoor was lit from the old men's pan, carried up the Crag Street by thirty people in coats, with Jonty Bodkin at the head of it calling the cards. The Warden lit the first taper and gave it to Dorcas Grice. The brazier is in the Hall now, under the stool, and nobody has fined it. The Common Hearth is kept from it, and the ember, when the sweeps next carry it down, is carried in the old men's pan, to be banked in the Hob. It is not a thing that is written down.".
   Ending e_defied "Smoor Lights Itself" when litBrazier(party) and defied(party) and fatesDone()
     "Ysolde Venables did not stop you. At the Hearth she stood aside, and the taper caught, and the town went through the Hall with its tapers in a long quiet line and not one of them looked at her. She lit the last house of the street herself, at dusk, in silence. She has not forgiven you. She has not turned the brazier out of the Almshouse. She is a Warden who now knows what the cold will do to a rule, and that is not nothing.".
-  Ending e_cold "A Cold Night" when coldOn() and pimUp(party) and not lit()
+  Ending e_cold "A Cold Night" when coldOn() and pimUp(party) and not lit() and within(party, country)
     "The bell at six went unrung. At eight the Warden still stood at the Hearth, and nobody had a fire to give her, and Dorcas Grice carried her old people out of the Almshouse into the bakehouse, which was cold, and then into the Hall, which was colder. Tegan Pottinger baked nothing. Smoor was lit at midnight by a boy with a tinderbox, in the wrong order, and there were three dead of the cold by morning, and one was Jonty Bodkin. Pim Skerry has not carried a pot since.".
-  Ending e_late "The Hall Goes Down" when lateOn() and not pimUp(party)
+  Ending e_late "The Hall Goes Down" when lateOn() and not pimUp(party) and within(party, country)
     "At seven the Warden sent the Hall down the Long Drop with picks, and the Craw came in as Mossop had said it would. They dug until midnight. Pim Skerry was found at one in the morning with the pot cold in her lap and one boot-lace left, alive and furious, saying nothing about the Master. Smoor was lit from the Almshouse's pan, by a Dorcas Grice who walked up the Crag Street with it, and the Warden let her. The soot at the Craw will not be dug again, and nobody feels clean.".
+
+  // What Smoor keeps of it. By the morning it is lit, by the company or without it, and everybody is where it left them.
+  Rule morning when dayOver() and not morningAfter(party) {
+    Assert morningAfter(party).
+    If not lit() { Assert litAnyhow(party). Assert state(fall, open). }
+    Assert at(pim, cottage).
+    // Whoever went that night by the Gaunt road, or on the morning carrier.
+    If cressyShamed(party) or cressyHushed(party) { Assert at(cressy, offstage). }
+    // The cold night's three, and he was one.
+    If not lit() and pimUp(party) { Assert at(jonty, offstage). }
+  }
+
+  Rule cressy_sent when fatedCressy(party) and cressyShamed(party) and at(cressy, inn) { Assert at(cressy, offstage). }
 }

@@ -16,7 +16,8 @@ export class StandardRules {
     const world = canonless ? this.world.filter(r => r !== ModuleCanon.id) : this.world;
     const shared = rules.filter(r => this.names.includes(r) || r === 'world');
     if (!shared.length) { throw new Error(`${path} names none of the rules a module is played by (world, ...)`); }
-    const named = shared.flatMap(r => r === 'world' ? world : [r]);
+    // A package named beside a set that holds it already is installed once (OR-13551).
+    const named = [...new Set(shared.flatMap(r => r === 'world' ? world : [r]))];
     const installed = await RulePackages.installed(named, shared.includes('world'), source);
     return { situations: [...typeof manifest.source === 'string' ? [manifest.source] : manifest.source,
       ...rules.filter(r => !shared.includes(r))].map(p => source.resolve(p, path)),

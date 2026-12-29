@@ -1,22 +1,23 @@
 ---
 id: kettlewarm
 title: The Wake at Kettlewarm
+cast: brazier (the Brazier, she)
 ---
 // ── The Brazier ────────────────────────────────────────────────────────────────────────────────────────────────
-PERSON brazier: the Brazier, at ribs
-Role "a dragon, nine hundred years old". Ancestry human. Level 9. Peaceable. Manner stoic. Pronouns she.
-*The wall of her rises and falls so slowly that you have to look at a lantern to be sure.*
-AGAIN:
-*She does not answer. The warm of her flank comes through your sleeve.*
+// She is spoken to only as the wake speaks to her: she is in the cast, and is nobody's to talk to until she talks.
+SITUATION brazier-here at ribs
+[id brazier_breath] [when not decided()] [as ambience] *The wall of her rises and falls so slowly that you have to look at a lantern to be sure.*
+[id brazier_warm] [when not lost()] [as ambience] *The warm of her flank comes through your sleeve.*
 ---
 THING body: her body, at ribs
 Wonder natural unique for aesthetic, scientific "She lies across the head of the dale from the Ribs to the tail, a hill of scale the colour of old copper, with a village built into the folds of her. Her flank is warm to the hand all the way up. Her breath does not stir the loaves laid at her foot.".
 LYING. The ribs rise round you like the roof of a barn. Loaves lie along the stone, and lanterns, and a heap of small things people have left: a thimble, a horseshoe, a child's boot. The warmth comes off the wall of her in waves.
 STIRRING. The ribs rise round you. The air is warmer than it was, and a smell of hot iron comes and goes. One lantern at the foot has gone out, and nobody has relit it.
 CUT. The ribs stand open to the night.
+KEPT. The ribs rise round you like the roof of a barn. A bench has been set under them, with a cushion on it, and a list of names is nailed to the end. The warmth comes off the wall of her in waves.
 Tries listening.
 ---
-SCENE the-ribs at ribs
+SCENE the-ribs at ribs when not decided()
 * Take a shift at her side, as the village does [id sit_shift; once; 20 minutes]
     *You sit on the warm stone with your back to a rib. Nothing happens. You are not sure what you expected. After twenty minutes a woman with a pie-dish comes to relieve you, and you give up the place to her, and feel a little foolish at how much you did not want to.*
 * Stay at her side for a full hour [id sit_hour; once; 1 hour; when knows(party, rota) or knows(party, dill_hint) or done(sit_shift)]
@@ -39,9 +40,14 @@ SCENE the-ribs at ribs
     *You tell her about the Minster steps. You tell her the bells rang without a rope. You say a verger's daughter looked up, and has been looking up since.*
     (saidQuail) (heardTruths +1)
 ---
-SCENE the-ribs-stir at ribs when heardTruths() >= 2
+SCENE the-ribs-stir at ribs when heardTruths() >= 2 and not decided()
 * Look at her eye [id look_eye; once; 1 minute]
     *The nearest lid, which is the size of a barn door, has come open the width of a finger. There is a slow gold line in it, and it moves a little, the way a lantern moves when someone has put a hand near.*
+    (learn eye_open)
+---
+SCENE the-ribs-kept at ribs when kept()
+* Take an hour at her side [id sit_after; once; 1 hour]
+    *You put your name on the list, and sit, and tell her about the road. Nobody relieves you until the hour is done. Under the ribs, under the floor of your own breath, there is a sound, slow as a barn door in a wind. It comes twice, which it is not supposed to do.*
 ---
 // ── The third dusk ──────────────────────────────────────────────────────────────────────────────────────────────
 SCENE the-third-dusk at ribs when dusk3() and cutStopped() and not decided()

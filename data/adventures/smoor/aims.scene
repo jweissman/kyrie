@@ -10,18 +10,34 @@ the roof is understood: knows(party, props_known)
 the fuel is wanted: knows(party, fuel_known) and not holding(party, sm_charcoal) and not emberFed(party)
 the poles are wanted: knows(party, props_known) and not holding(party, sm_poles) and state(fall, choked)
 the fall is open: state(fall, open)
+the fall is held: state(fall, propped)
+you have a spade: holding(party, shovel)
 the Hob is reached: been(party, seam)
 Pim is up: pimUp(party)
-the town is lit: litPot(party) or litStruck(party) or litBrazier(party)
+the town is lit: alight()
+the pot is cold: pimTold(party)
+something warm is found: knows(party, brazier_known) or state(ember, struck)
+the old men lend it: holding(party, sm_brazier)
 ---
 ## Aims
-ember_ask: Every fire in Smoor is out, and the bell is at six. Ask the Master Sweep how the day goes.; when not the girl is below; until the girl is below; toward mossop
-ember_pipe: The Master Sweep's apprentice has been below since four. Have him whistle down the pipe.; when the girl is below and not the pipe has answered; until the pipe has answered; toward mossop
-ember_way: Pim is alive in the Hob, and the Craw has come down. Ask Mossop how to get below.; when the pipe has answered and not the way is known; until the way is known; toward mossop
-ember_roof: A fall wants holding before it is dug. Somebody dug here before it came down: find out who.; when the pipe has answered and not the roof is understood; until the roof is understood; toward cressy
-ember_fuel: The ember has fuel until two. Find something that burns slow.; when the fuel is wanted; until not the fuel is wanted; toward almshouse
-ember_poles: Three poles, slanting from the right wall, will hold the fall.; when the poles are wanted; until not the poles are wanted; toward bakehouse
-ember_dig: Take rope, poles and a spade to the Craw and open the fall.; when the roof is understood and the way is known and not the fall is open; until the fall is open; toward gullet
-ember_seam: The fall is open. Crawl through to the Hob.; when the fall is open and not the Hob is reached; until the Hob is reached; toward seam
-ember_up: Bring Pim and the pot up the Long Drop.; when the Hob is reached and not Pim is up; until Pim is up; toward pim
-ember_hall: Carry the pot to the Hearthwarden.; when Pim is up and not the town is lit; until the town is lit; toward ysolde
+ember_in: Smoor puts out every fire in the town today, and lights them again from one. See how it is done, in the square.; when not been(party, square) and (gateOpen() or not been(party, road)); until been(party, square); toward square
+ember_rope: Smoor lets in no strangers until its fires are out. Sit by the rope until six.; when been(party, road) and not gateOpen(); until gateOpen() or satAtRope(party); toward road
+ember_ask: Every fire in Smoor is out, and the bell is at six. Ask the Master Sweep how the day goes.; after ember_in; when been(party, square) and not the girl is below; until the girl is below; toward mossop by cottage
+ember_pipe: The Master Sweep's apprentice has been below since four. Have him whistle down the pipe.; after ember_ask; when the girl is below and not the pipe has answered; until the pipe has answered; toward mossop by cottage
+ember_fed: Have the Master Sweep ask whether the ember lives.; after ember_pipe; when the pipe has answered and not knows(party, fuel_known) and not Pim is up and not emberFading(); until knows(party, fuel_known); toward mossop by cottage
+ember_way: Pim is alive in the Hob, and the Craw has come down. Ask Mossop how to get below.; after ember_fuel; when the pipe has answered and not the way is known; until the way is known; toward mossop by cottage
+ember_roof: A fall wants holding before it is dug. Somebody dug here before it came down: find out who.; after ember_way; when the pipe has answered and not the roof is understood; until the roof is understood; toward cressy by inn
+ember_fuel: The ember has fuel until two. Find something that burns slow.; after ember_fed; when the fuel is wanted; until not the fuel is wanted; toward almshouse
+ember_poles: Three poles, slanting from the right wall, will hold the fall.; after ember_roof; when the poles are wanted; until not the poles are wanted; toward bakehouse
+ember_prop: Take the poles down the Long Drop to the Craw, and hold the roof.; after ember_poles; when the roof is understood and the way is known and holding(party, sm_poles) and state(fall, choked); until not state(fall, choked); toward gullet
+ember_spade: Whoever dug in the Craw ran, and left a spade. Take it up.; after ember_prop; when the fall is held and not you have a spade; until you have a spade; toward cressy_spade
+ember_dig: Dig out the left side of the fall.; after ember_spade; when the fall is held and you have a spade; until the fall is open; toward gullet
+ember_seam: The fall is open. Crawl through to the Hob.; after ember_dig; when the fall is open and not the Hob is reached; until the Hob is reached; toward seam
+ember_feed: Feed the ember the willow charcoal, before it goes.; after ember_seam; when the Hob is reached and state(ember, glowing) and holding(party, sm_charcoal) and not emberFed(party) and not Pim is up; until emberFed(party) or not state(ember, glowing); toward seam
+ember_up: Bring Pim and the pot up the Long Drop.; after ember_feed; when the Hob is reached and not Pim is up; until Pim is up; toward pim
+ember_hall: Carry the pot to the Hearthwarden.; after ember_up; when Pim is up and not the town is lit and not the pot is cold; until the town is lit or the pot is cold; toward ysolde by hall
+ember_warm: She wants a thing that is a fire already. The Almshouse is warmer than the square, and nobody there will say why.; after ember_hall; when the pot is cold and not something warm is found and not the town is lit; until something warm is found; toward dorcas by almshouse
+ember_why: Ask Dorcas Grice why they keep a fire.; after ember_warm; when the pot is cold and something warm is found and not knows(party, cold09_known) and not the town is lit; until knows(party, cold09_known); toward dorcas by almshouse
+ember_lend: Ask Jonty Bodkin for the loan of it.; after ember_why; when the pot is cold and knows(party, cold09_known) and not the old men lend it and not the town is lit; until the old men lend it; toward jonty by almshouse
+ember_set: Set the old men's fire before the Hearthwarden. She may want to be told about it first.; after ember_lend; when the pot is cold and the old men lend it and not the town is lit; until the town is lit; toward ysolde by hall
+ember_after: Smoor has a fire. Tell the Master Sweep how it went.; after ember_hall; when the town is lit; until mossopTold(party); toward mossop by cottage

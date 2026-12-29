@@ -1,9 +1,30 @@
 Module smoor "The Common Fire" {
-  // The clock: a story begins at eight in the morning, and a watch is ten minutes. The ember in the Hob has fuel to three.
-  Query emberFading() means watch(clock) >= 42.
-  Query bellOn() means watch(clock) >= 60.
-  Query lateOn() means watch(clock) >= 66.
-  Query coldOn() means watch(clock) >= 78.
+  // Sweeping Day is the company's: the day it first comes into the square, which it may from six in the morning until
+  // eleven. Come at any other hour, it finds a rope across the street, and the fires still in. The ember in the Hob has
+  // fuel to three in the afternoon.
+  Relation came(group). Measure sweepDay(group).
+  Rule sweeping when at(party, square) and not came(party) { Assert came(party). Set sweepDay(party) to day(clock). }
+  Query gateOpen() means came(party) or (hour(clock) >= 6 and hour(clock) < 11).
+  Query dayOver() means came(party) and day(clock) > sweepDay(party).
+  // The night at the rope, for whoever has come at the wrong hour.
+  Measure untilSix(clock). Relation satAtRope(group).
+  Rule six_counts when not gateOpen() and hour(clock) >= 11 and untilSix(clock) != (30 - hour(clock)) * 6 { Set untilSix(clock) to (30 - hour(clock)) * 6. }
+  Rule six_nears when not gateOpen() and hour(clock) < 6 and untilSix(clock) != (6 - hour(clock)) * 6 { Set untilSix(clock) to (6 - hour(clock)) * 6. }
+  Action sit_rope "Sit by the rope until it is lifted at six" at road {
+    Requires not gateOpen().
+    Time untilSix(clock).
+    On success { Assert satAtRope(actor). }
+    Result "After midnight the plume over the crag begins to thin. By five there is none. At six a man in a black apron comes down the street, unties the rope and says good morning to you.".
+  }
+  Query emberFading() means dayOver() or (came(party) and hour(clock) >= 15).
+  Query bellOn() means dayOver() or (came(party) and hour(clock) >= 18).
+  Query lateOn() means dayOver() or (came(party) and hour(clock) >= 19).
+  Query coldOn() means dayOver() or (came(party) and hour(clock) >= 21).
+  // Fires in the hearths of Smoor: lit by the company's fire, or, where it brought none, in some manner by the morning.
+  Relation litAnyhow(group).
+  Query alight() means litPot(party) or litStruck(party) or litBrazier(party) or litAnyhow(party).
+  // Nobody goes down a chimney with a fire in it; but whoever is down there already is let up.
+  Query flueOpen() means not alight() or within(party, flue).
 
   Kind sm_poles "a bundle of ash poles" is gear worth 1 weighing 4 described "Six ash poles from the bakehouse's wood-stack, each as long as a man and as thick as a wrist, cut slantwise at one end.".
   Kind sm_charcoal "a sack of charcoal" is gear worth 1 weighing 2 described "Willow charcoal in a flour sack, the old men's, with a hand-print of ash on the outside.".
@@ -14,6 +35,7 @@ Module smoor "The Common Fire" {
   Relation hearthLeave(group). Relation bakeFirst(group). Relation emberFed(group). Relation pimUp(group).
   Relation jontyTrusts(group). Relation wardenYields(group). Relation pimHushed(group). Relation pimTold(group).
   Relation litPot(group). Relation litStruck(group). Relation litBrazier(group). Relation defied(group).
+  Relation mossopTold(group). Relation morningAfter(group).
   Relation cressyShamed(group). Relation cressyHushed(group). Relation cressyPaid(group). Relation mossopShamed(group).
  
 
@@ -31,6 +53,7 @@ Module smoor "The Common Fire" {
   Discovery diggers_known "Men were digging in the Craw when it fell, and they ran.".
   Discovery deadline_known "The Hearthwarden will send the Hall down the Long Drop with picks at seven if the girl is not up.".
   Discovery pim_hurt "Pim says she is not hurt, and her knock for it was slow.".
+  Discovery fire_wanted "The Hearthwarden will not light Smoor from nothing. She will light it from any thing that is a fire already, and somewhere in this town something is warm.".
   Discovery pim_burning "Pim has been burning her own clothes to keep the ember alive.".
 
   Milestone m_pipe "spoke to Pim down the call-pipe" worth 30 when knows(party, pim_alive).
@@ -40,11 +63,14 @@ Module smoor "The Common Fire" {
   Milestone m_up "brought Pim up with the pot" worth 200 when pimUp(party).
   Milestone m_lit "lit Smoor" worth 300 when litPot(party) or litStruck(party) or litBrazier(party).
 
+  // It is dark below the Drop, where no hearth's light comes down: a sweep's lantern is for this.
+  Initially Assert unlit(gullet).
+
   Thing fall "the fall" at gullet {
     State choked "The Craw is stopped with a slope of black soot and broken stone that reaches the roof. A cold thread of air comes through it, and, now and then, a knock.".
     State propped "Three ash poles stand slantwise against the right wall, holding the roof over the fall. The left side is soft with soot and ready to be dug.".
     State open "A crawl runs through the fall on the left side, wide enough for a person pushing a pot ahead of them, with three poles holding the roof over it.".
-    Change prop "Set the ash poles against the right wall" from choked to propped needing sm_poles when knows(party, props_known) "The roof is soot over stone, and you cannot tell where it wants holding. Whoever dug here knew.".
+    Change prop "Set the ash poles against the right wall" from choked to propped consuming sm_poles when knows(party, props_known) "The roof is soot over stone, and you cannot tell where it wants holding. Whoever dug here knew.".
     Change dig "Dig out the left side of the fall" from propped to open needing shovel when true "The roof is held, but the left side has to be dug by somebody with a shovel.".
   }
 
@@ -54,7 +80,7 @@ Module smoor "The Common Fire" {
     State struck "In the pot a new coal is taking, small and orange. It has been fed on willow charcoal and a lot of careful breath.".
   }
 
-  Rule ember_goes when watch(clock) >= 42 and state(ember, glowing) and not emberFed(party) {
+  Rule ember_goes when emberFading() and state(ember, glowing) and not emberFed(party) {
     Retract state(ember, glowing). Assert state(ember, cold).
   }
 

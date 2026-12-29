@@ -2,6 +2,11 @@
   "version": 1,
   "source": [
     "site.kyr",
+    "site.scene",
+    "facts.kyr",
+    "folk.scene",
+    "aims.scene",
+    "endings.kyr",
     "placed.kyr"
   ],
   "rules": [

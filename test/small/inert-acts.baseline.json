@@ -292,6 +292,17 @@
    "topic words hollins__sorrel_survey",
    "topic words hollins__tobit_told"
   ],
+  "kettlewarm": [
+   "act words kettlewarm__sit_after",
+   "topic words kettlewarm__d_count",
+   "topic words kettlewarm__d_eye",
+   "topic words kettlewarm__d_how",
+   "topic words kettlewarm__g_crew",
+   "topic words kettlewarm__g_dead",
+   "topic words kettlewarm__q_what",
+   "topic words kettlewarm__w_bread",
+   "topic words kettlewarm__w_slay"
+  ],
   "let-one-remember": [
    "topic unread corrow__pell_registry",
    "topic words corrow__agnes_hightown",
@@ -740,6 +751,22 @@
    "topic words skerrow__orrin_pharos_dark",
    "topic words skerrow__orrin_pharos_fed",
    "topic words skerrow__orrin_pharos_lit"
+  ],
+  "smoor": [
+   "topic words smoor__dorcas_cold",
+   "topic words smoor__jonty_cards",
+   "topic words smoor__mossop_cant",
+   "topic words smoor__mossop_name",
+   "topic words smoor__mossop_why",
+   "topic words smoor__pim_come",
+   "topic words smoor__pim_master",
+   "topic words smoor__pim_men",
+   "topic words smoor__pim_who",
+   "topic words smoor__tegan_dough",
+   "topic words smoor__tegan_pim",
+   "topic words smoor__ysolde_09",
+   "topic words smoor__ysolde_hearth",
+   "topic words smoor__ysolde_mossop"
   ],
   "tallow": [
    "topic words tallow__ask_portal",

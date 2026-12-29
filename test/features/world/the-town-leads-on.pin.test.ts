@@ -60,6 +60,10 @@ const reached: Record<string, [RegExp, RegExp, string]> = {
     'Take the east track from the edge of the old woods toward the Harrowgill dale.'],
   lotforty: [/IS IT THE CAT\?/, /[‘']Pelle, down the south lanes,[’'] says/,
     'Take the south track from the edge of the old woods toward the Pelle lanes.'],
+  smoor: [/SMOOR, says the barrow/, /[‘']Under the crag, west of here,[’'] says/,
+    'Take the west track from the edge of the old woods toward the Smoor country.'],
+  kettlewarm: [/FOR THE BRAZIER/, /[‘']She was a dragon, over the fell at Kettlewarm,[’'] says/,
+    'Take the north track from the edge of the old woods toward the Kettlewarm dale.'],
 };
 describe('World › The town leads on', () => {
   let home: TwoExpeditions;
@@ -92,6 +96,7 @@ describe('World › The town leads on', () => {
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
     ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],
     ["skirl"], ["leftoff"], ["longline"], ["gaddow"], ["drumble"],
-    ["crowle"], ["bounds"], ["strawking"], ["soulby"], ["bearsrind"], ["lastnote"], ["lotforty"]] as const)(
+    ["crowle"], ["bounds"], ["strawking"], ["soulby"], ["bearsrind"], ["lastnote"], ["lotforty"], ["smoor"],
+    ["kettlewarm"]] as const)(
     'leads a life from the first town into %s by its sign on the green', country => leads(country), 600000);
 });
