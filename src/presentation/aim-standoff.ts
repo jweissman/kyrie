@@ -24,7 +24,7 @@ export class AimStandoff {
     const threat = Engaged.threat(screen);
     if (!threat || !screen.warned) { return undefined; }
     const gold = at.acts.find(a => a.continues), own = gold && at.cands.find(c => c.choice === gold.choice);
-    if (own ? this.answers(own) : at.acting.some(c => this.answers(c))) { return undefined; }
+    if (own ? this.answers(own) && !this.journey(own) : at.acting.some(c => this.answers(c))) { return undefined; }
     const by = screen.warned.by, who = `${by.charAt(0).toUpperCase()}${by.slice(1)}`, many = Counted.several(by);
     const subjects = new Set(Engaged.subjects(screen));
     // (Words at a toss that fail into a fight meet nothing safely: OR-13194.)
@@ -38,9 +38,12 @@ export class AimStandoff {
     // alone before the keeper of the vault, was led to its rings and its moonstone, and it fell on her at the second.
     const back = at.cands.find(c => c.kind === 'way' && c.whys.includes('retreat') && this.answers(c)
       && !c.marks.some(m => at.grave.includes(m.kind)));
+    // Out of doors the way back is a journey, and none is gold while somebody warns the company off: a monk stopped on
+    // her road by two footpads had it gold on to the bridge she came by (OR-13418). It leads plain, the same said.
     if (back && at.beyond?.()) {
-      return { step: back, said: `${who} ${many ? 'warn' : 'warns'} you off, and ${many ? 'are' : 'is'} beyond you as `
-        + 'you are: go back while you can.' };
+      const said = `${who} ${many ? 'warn' : 'warns'} you off, and ${many ? 'are' : 'is'} beyond you as you are: `
+        + 'go back while you can.';
+      return this.journey(back) ? { said } : { step: back, said };
     }
     // Nor is one said to let nobody by where a way out of the place is open past it, which it does not hold
     // (impatient-presser-v3-4, P94: the swift beetles "will not let you by", and the next press walked past them).
@@ -56,8 +59,10 @@ export class AimStandoff {
   // A way within the hex round toward the aim, which the threat allows. Never the way back from one that is not beyond
   // the company, plain where it is led: in gold it would turn round at the threat and come back to it, turn after turn.
   private static round(c: Candidate): boolean {
-    return c.kind === 'way' && c.whys.includes('toward') && !c.whys.includes('retreat');
+    return c.kind === 'way' && c.whys.includes('toward') && !c.whys.includes('retreat') && !this.journey(c);
   }
+  // A way into the next hex, set out on from the map (Affordances.way).
+  private static journey(c: Candidate): boolean { return !!c.command?.startsWith('travel:'); }
   // Done to the threat itself.
   private static at(c: Candidate, subjects: ReadonlySet<string>): boolean {
     return [c.subject, c.for, c.choice.split('/')[0], c.choice.split('#')[0]].some(x => !!x && subjects.has(x));

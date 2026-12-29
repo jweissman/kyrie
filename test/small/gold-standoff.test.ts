@@ -44,6 +44,19 @@ describe('the gold while a threat stands the company off', () => {
       .toEqual({ step: back, said: 'A boar warns you off, and is beyond you as you are: go back while you can.' });
     expect(beyond({ ...back, marks: attack.marks })?.step).toBeUndefined();
   });
+  // Out of doors every way on is into the next hex, a journey: kite's monk, stopped by two footpads on her road, had
+  // the gold on the one back to the bridge (OR-13418; test/gold-rounds-d).
+  it('is on no journey, back or round, and says to go back all the same', () => {
+    const way = (id: string, why: Candidate['whys'][number]) =>
+      cand(`exit:${id}`, 'way', { whys: [why], exit: `exit:${id}`, command: `travel:${id}` });
+    const at = (c: Candidate, acts = [gilt(on)]) => AimStandoff.of(screen, { acts, cands: [on, attack, c, stand],
+      acting: [], grave: AimContinuity.grave, beyond: () => true });
+    expect(at(way('bridge', 'retreat')))
+      .toEqual({ said: 'A boar warns you off, and is beyond you as you are: go back while you can.' });
+    const round = way('fells', 'toward');
+    expect([at(round)?.step, at(round, [gilt(round)])?.step, at(round, [gilt(round)])?.said])
+      .toEqual([undefined, undefined, 'A boar warns you off here, but does not bar the way out.']);
+  });
   // Nor is it said to let nobody by where a way out of the place is open past it (OR-10867; impatient-presser-v3-4, P94
   // and P95: "will not let you by", and the next press, on a row beside it, walked past them).
   it('never says that a threat lets nobody by beside a way out that it does not hold', () => {
