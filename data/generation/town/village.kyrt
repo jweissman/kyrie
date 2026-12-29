@@ -125,7 +125,7 @@
     Warns "The adder lifts its head out of the skull and hisses.".
     Comes "The adder strikes at you.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder lived in has rolled up against the wall.".
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder had for a house is empty.".
 --- foe beetle
 >> heard A red light goes round my crypt after dark, and nobody is carrying it.
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
