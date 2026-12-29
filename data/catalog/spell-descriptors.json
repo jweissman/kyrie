@@ -1,5 +1,6 @@
 {
-  "air": ["wind_wall"],
+  "air": [
+    "air_walk","wind_wall"],
   "acid": [
     "orb_of_acid_lesser", "orb_of_acid",
     "acid_arrow", "acid_fog", "acid_splash"
@@ -17,6 +18,7 @@
     "create_darkness"
   ],
   "death": [
+    "slay_living",
     "circle_of_death", "death", "destruction", "finger_of_death", "symbol_of_death",
     "wail_of_the_banshee"
   ],
@@ -38,6 +40,7 @@
     "symbol_of_fear", "terror", "weird"
   ],
   "fire": [
+    "flame_strike",
     "orb_of_fire_lesser", "orb_of_fire",
     "burning_hands", "delayed_blast_fireball", "fire_storm", "fireball", "incendiary_cloud",
     "meteor_swarm", "scorching_ray"
@@ -53,6 +56,7 @@
     "protection_from_evil_arcane"
   ],
   "language-dependent": [
+    "greater_command",
     "suggestion", "mass_suggestion",
     "command"
   ],
@@ -64,6 +68,7 @@
     "light_divine", "sunburst"
   ],
   "mind-affecting": [
+    "greater_command",
     "hypnotism",
     "antipathy", "sympathy",
     "binding", "symbol_of_sleep", "mind_fog", "suggestion", "mass_suggestion",

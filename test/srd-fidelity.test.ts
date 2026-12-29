@@ -44,8 +44,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(237);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(213);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(247);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(218);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -146,20 +146,20 @@ describe('the SRD fidelity census', () => {
   });
   it('distinguishes a missing cleric lesson from a missing spell', () => {
     const prayers = SrdManifest.book('divine');
-    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(87);
-    expect(prayers[3]!.mapped).toContain('contagion');
+    expect(prayers.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(99);
+    expect(prayers[3]!.mapped).toEqual(expect.arrayContaining(['contagion', 'glyph-of-warding']));
     expect(prayers[5]!.mapped).toContain('plane-shift');
-    expect(prayers[9]!.mapped).toContain('miracle');
-    expect(prayers[3]!.elsewhere).toContain('glyph-of-warding');
-    expect(prayers.flatMap(r => r.elsewhere).every(id => prayers.some(r => r.gaps.includes(id)))).toBe(true);
+    expect(prayers.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(159);
+    expect(prayers[9]).toMatchObject({ mapped: expect.arrayContaining(['miracle']), gaps: [] });
+    expect(prayers.flatMap(r => r.elsewhere)).toEqual([]);
     expect(SrdManifest.wizard()[9]!.mapped).not.toContain('miracle');
   });
   it('gives each unmapped SRD title one primary task and counts each list overlap once', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(284);
-    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(196);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(285);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(197);
     for (const row of byLevel) {
       expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
     }

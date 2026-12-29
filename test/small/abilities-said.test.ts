@@ -39,7 +39,8 @@ describe('every catalog ability as an effect sentence', () => {
     // Eleven orbs and five ninth-level supplement spells.
     // Eight powers beyond the first discipline.
     // Fifteen more wizard spells for combat and exploration.
-    expect(census.total).toBe(1061);
+    // Eleven cleric list gaps, thirteen new prayers and the arcane Break Enchantment.
+    expect(census.total).toBe(1099);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

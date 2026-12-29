@@ -1,3 +1,6 @@
+import { AbilityUse } from '../src/ability-use';
+import { KindDefenses } from '../src/kind-defenses';
+import { SpellTargets } from '../src/rules/spell-targets';
 import { Effects } from '../src/effects';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
@@ -224,5 +227,88 @@ describe('positive energy', () => {
     expect(holds(patient)).toEqual([]);
     expect(holds(target)).toEqual(['blinded']);
     expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ success: true, difficulty: 25 }]);
+  });
+});
+
+describe('the broader cleric book', () => {
+  it('spends guidance on the first attack and virtue on the first wound', () => {
+    const actor = { ...priest('virtue'), abilities: ['guidance', 'virtue'] }, ally = friend();
+    const { cast, context } = trial(actor, [ally, foe()]);
+    const before = Effects.modifiers(ally).toHit ?? 0;
+    cast('guidance', ally.id);
+    cast('virtue', ally.id);
+    expect(Effects.modifiers(ally).toHit).toBe(before + 1);
+    AbilityUse.hooks(ally, 'onAttackResolved', actor, context);
+    expect(holds(ally)).not.toContain('guided_hand');
+    Effects.damage(ally, { type: 'untyped', amount: 3 }, context);
+    expect(ally.hp).toBe(298);
+  });
+  it('frees a subject now and wards against a second hold only under Freedom of Movement', () => {
+    for (const id of ['remove_paralysis', 'freedom_of_movement']) {
+      const ally = friend();
+      afflict(ally, 'paralyzed', 'srd_slowed');
+      const { cast, context } = trial(priest(id), [ally]);
+      cast(id, ally.id);
+      expect(holds(ally)).not.toContain('srd_slowed');
+      expect(holds(ally)).not.toContain('paralyzed');
+      Effects.condition({ kind: 'apply', status: 'paralyzed', target: 'enemy', duration: 2 }, ally, context);
+      expect(holds(ally).includes('paralyzed')).toBe(id === 'remove_paralysis');
+    }
+  });
+  it('neutralizes the active venom without restoring Constitution already lost', () => {
+    const victim = foe();
+    trial(priest('poison_divine'), [victim]).cast('poison_divine', victim.id);
+    expect(holds(victim)).toContain('venom_sick');
+    afflict(victim, 'centipede_venom', 'poisoned');
+    victim.team = 'fighters';
+    trial(priest('neutralize_poison'), [victim]).cast('neutralize_poison', victim.id);
+    expect(holds(victim).sort()).toEqual(['venom_sick', 'venom_ward']);
+    expect(Effects.immune(victim, 'poison')).toBeTrue();
+  });
+  it('drives a rank prone, lifts a companion into the air and strengthens the priest', () => {
+    const foes = [foe('first'), foe('second')], ally = friend();
+    const actor = { ...priest('air_walk'), abilities: ['air_walk', 'greater_command', 'righteous_might'] };
+    const { cast } = trial(actor, [ally, ...foes]);
+    cast('greater_command', 'first');
+    for (const f of foes) { expect(f.statuses.find(s => s.id === 'prone')?.again?.difficulty).toBe(21); }
+    expect(holds(ally)).not.toContain('prone');
+    cast('air_walk', ally.id);
+    expect(ally.statuses.find(s => s.id === 'flight')?.remaining).toBe(1700);
+    const before = Effects.scores(actor);
+    cast('righteous_might');
+    expect(Effects.scores(actor).strength).toBe(before.strength + 4);
+  });
+  it('uses a separate ray die against undead and saves against death only after a touch', () => {
+    const undead = { ...foe(), traits: ['undead'] };
+    const ray = lookup('searing_light').effects[0]!;
+    if (ray.kind !== 'damage') { throw new Error('ray'); }
+    expect(SpellTargets.damage(ray, undead)).toMatchObject({ expression: 'roll(cappedLevel(10), 6)' });
+    const light = trial(priest('searing_light'), [undead]);
+    light.cast('searing_light', undead.id);
+    expect(light.context.events.some(e => e.type === 'attack' && e.touch === 'ranged')).toBeTrue();
+    const target = foe(), death = trial(priest('slay_living'), [target]);
+    death.cast('slay_living', target.id);
+    expect(target.hp).toBe(0);
+    expect(death.context.events.some(e => e.type === 'attack' && e.touch === 'melee')).toBeTrue();
+  });
+  it('keeps the divine share of one Flame Strike through fire resistance', () => {
+    const f = foe(), { cast, context } = trial(priest('flame_strike'), [f]);
+    cast('flame_strike', f.id);
+    expect(context.events.filter(e => e.type === 'save')).toHaveLength(1);
+    expect(context.events.filter(e => e.type === 'damage')).toHaveLength(1);
+    f.statuses.push({ id: 'fire_resistant', amount: 30, remaining: 5 });
+    const e = lookup('flame_strike').effects[0]!;
+    if (e.kind !== 'damage') { throw new Error('strike'); }
+    const hit = { ...KindDefenses.blow(e, 20), bonus: 0 };
+    expect(KindDefenses.through(f, hit, true).amount).toBe(10);
+    expect(KindDefenses.through(f, { ...hit, divineHalf: undefined }, true).amount).toBe(0);
+  });
+  it('breaks hostile magic for both traditions without removing an unrelated wound', () => {
+    for (const id of ['break_enchantment', 'break_enchantment_arcane']) {
+      const ally = friend();
+      afflict(ally, 'cursed', 'small_animal', 'poisoned');
+      trial(id.endsWith('arcane') ? adept([id]) : priest(id), [ally]).cast(id, ally.id);
+      expect(holds(ally)).toEqual(['poisoned']);
+    }
   });
 });

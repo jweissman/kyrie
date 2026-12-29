@@ -404,6 +404,7 @@ export class Effects {
     if (target.hp === 0 && effect.target !== 'dead enemy') { return; }
     // A hold already on is not lengthened: a creature that loses its turns to it is not held a whole fight by the
     // same spell cast again each round (a red dragon frozen throughout by a first-level mage's frostbite).
+    if (target.statuses.some(s => Conditions.of(s.id)?.prevents?.includes(effect.status))) { return; }
     if (Effects.skips(effect.status) && target.statuses.some(s => s.id === effect.status)) { return; }
     // How long it lasts, by its caster's values as it is laid (see Lasting): one that comes to no turns lays nothing.
     const by = context.actor ?? target, { castingLevel, expressions } = context;

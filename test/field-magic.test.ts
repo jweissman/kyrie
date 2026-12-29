@@ -81,7 +81,7 @@ describe('a borrowed body on the road', () => {
 
 describe('travel by a prepared spell', () => {
   it('lands both lists at a visited open square on this plane for one slot', async () => {
-    for (const id of ['greater_teleport', 'greater_teleport_travel', 'teleport', 'shadow_walk']) {
+    for (const id of ['greater_teleport', 'greater_teleport_travel', 'teleport', 'teleport_travel', 'shadow_walk']) {
       const t = await road(id.endsWith('travel'));
       await prepare(t, id);
       const choices = t.journey.choices().map(c => c.command).filter(c => c?.startsWith(id + '('));

@@ -4319,6 +4319,11 @@ and evidence visible in the census. Source: asks/2026-12-29-broad-alignment.md.
 Track every wizard title through availability, measured resolution and proof in play.
 Source: asks/2026-12-29-wizard-closeout.md.
 
+### DR-570 · Arcane and divine spellbooks · 2026-12-29 · active
+
+Check the wizard and cleric books at class level and the corresponding domains at their own levels.
+Source: asks/2026-12-29-spellbooks.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

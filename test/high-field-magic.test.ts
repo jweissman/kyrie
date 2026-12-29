@@ -106,9 +106,9 @@ describe('arcane passages and privacy', () => {
     expect(t.where()).toBe('t__green');
   });
   it('shuts the view when a friend enters a warded place', async () => {
-    for (const id of ['screen', 'mages_private_sanctum']) {
-      const t = await road(false, 1, 17);
-      await prepare(t, id, 'scrying');
+    for (const id of ['screen', 'screen_divine', 'mages_private_sanctum']) {
+      const t = await road(id === 'screen_divine', 1, 17);
+      await prepare(t, id, id === 'screen_divine' ? 'scrying_divine' : 'scrying');
       await press(t, 'hide_from_scrying(');
       expect(watchesLeft(t, id)).toBe(144);
       await press(t, 'scry_briefly(');
@@ -412,8 +412,8 @@ describe('scouting and magical writing', () => {
     expect(storeOf(t).get('t__party_2').state.ready![0]).toEqual([]);
   });
   it('scouts without a visit and moves only a mobile eye, alerting a watcher on its return', async () => {
-    for (const id of ['arcane_eye', 'clairaudience_clairvoyance']) {
-      const t = await road(false, 2, 13, true);
+    for (const id of ['arcane_eye', 'clairaudience_clairvoyance', 'clairaudience_clairvoyance_divine']) {
+      const t = await road(id.endsWith('_divine'), 2, 13, true);
       await prepareFor(t, 't__party_2', 'detect_scrying');
       await prepare(t, id);
       await press(t, 'detect_sensors(');
@@ -432,14 +432,41 @@ describe('scouting and magical writing', () => {
       expect(t.world.related('noticedSensor')).toHaveLength(0);
     }
   });
-  it('hides the people in a false vision without hiding a remote friend', async () => {
-    const t = await road(false, 1, 17);
-    await prepare(t, 'false_vision', 'scrying');
+  it.each(['false_vision', 'false_vision_divine'])('hides the people in %s from a remote friend', async id => {
+    const divine = id.endsWith('_divine'), t = await road(divine, 1, 17);
+    await prepare(t, id, divine ? 'scrying_divine' : 'scrying');
     await press(t, 'mask_site(');
-    expect(watchesLeft(t, 'false_vision')).toBe(102);
+    expect(watchesLeft(t, id)).toBe(102);
     await press(t, 'scry_briefly(');
     expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeTrue();
     t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 't__nell', 't__green') }]));
     expect(t.world.test(ModuleWriter.call('seesThrough', 'party', 't__nell'))).toBeFalse();
+  });
+});
+
+describe('cleric field versions', () => {
+  it('pays the cleric slots for a vision, a token and a silver cord', async () => {
+    const t = await road(true, 1, 17);
+    await prepare(t, 'scrying_divine', 'refuge_token_divine', 'astral_projection_divine');
+    await press(t, 'scry_briefly(');
+    expect(t.world.related('glimpse')).toHaveLength(1);
+    await press(t, 'bind_refuge(');
+    expect(t.world.related('returnToken')).toHaveLength(1);
+    await press(t, 'project_astral(');
+    expect(t.where()).toBe('t__hillside');
+    expect(restoredWorld(t).related('silverCord')).toHaveLength(1);
+    for (const level of [5, 7, 9]) { expect(storeOf(t).get(owner).state.ready![level - 1]).toEqual([]); }
+    await press(t, 'end_projection(');
+    expect(t.where()).toBe('t__green');
+  });
+  it('keeps the omen for half an hour without visiting the next place', async () => {
+    const t = await road(true, 1, 7);
+    await prepare(t, 'augury_divine');
+    await press(t, 'seek_omen(');
+    expect(restoredWorld(t).related('quietOmen')).toHaveLength(1);
+    expect(t.where()).toBe('t__green');
+    expect(storeOf(t).get(owner).state.ready![1]).toEqual([]);
+    for (let i = 0; i < 3; i++) { await t.perform('wait'); }
+    expect(t.world.related('quietOmen')).toHaveLength(0);
   });
 });

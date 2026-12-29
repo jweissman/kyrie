@@ -21,10 +21,11 @@ describe('the spells\' structure, as the SRD has it', () => {
     const rows = SpellFidelity.rows();
     expect(rows.length).toBeGreaterThanOrEqual(199);
     expect(rows.filter(row => row.school.verdict !== 'exact').map(row => row.id)).toEqual([]);
+    // A second printing can differ from the regular cleric slot even on the same tradition.
     expect(rows.filter(row => row.level.verdict !== 'exact' && !row.level.theirs.startsWith('not on '))
-      .map(row => row.id)).toEqual([]);
+      .map(row => [row.id, row.level.ours, row.level.theirs])).toEqual([['wind_wall_air', '2', '3']]);
     const borrowed = SpellFidelity.lists;
-    const adaptations = rows.filter(row => row.level.theirs.startsWith('not on '));
+    const adaptations = rows.filter(row => row.level.verdict !== 'exact');
     expect(adaptations.map(r => r.id).sort()).toEqual(Object.keys(borrowed).sort());
     for (const row of adaptations) {
       const reference = SpellFidelity.spells[row.srd]!.levels[borrowed[row.id]!];

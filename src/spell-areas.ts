@@ -71,7 +71,7 @@ export class SpellAreas {
     const ended = this.active.filter(a => {
       if (a.zone !== zone || a.ethereal !== plane) { return false; }
       if (cap === 'all') { return true; }
-      if (['prismatic_wall', 'prismatic_sphere'].includes(a.ability.id)) { return false; }
+      if (['prismatic_wall', 'prismatic_sphere', 'prismatic_sphere_divine'].includes(a.ability.id)) { return false; }
       return Dispel.check({ identity: a.identity, caster: a.caster, level: a.values.castingLevel! }, context, cap);
     });
     this.active = this.active.filter(a => !ended.includes(a));

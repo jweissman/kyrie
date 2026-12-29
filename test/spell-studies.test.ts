@@ -204,6 +204,23 @@ describe('the remaining Orsino spells and SRD words', () => {
 });
 
 describe('specialist studies', () => {
+  it('includes the printed domain spell in the three studies at every playable tier', () => {
+    const domains = { life: 'Healing', death: 'Death', chaos: 'Chaos', law: 'Law', light: 'Sun', nature: 'Animal',
+      war: 'War', storm: 'Air', ocean: 'Water', knowledge: 'Knowledge', magic: 'Magic', trickery: 'Trickery',
+      travel: 'Travel', hospitality: 'Protection' };
+    const mapped = new Set(Object.values(SpellFidelity.map));
+    let covered = 0;
+    for (const [key, domain] of Object.entries(domains)) {
+      for (const [title, source] of Object.entries(SpellFidelity.spells)) {
+        const level = source.levels[domain];
+        if (!level || !mapped.has(title)) { continue; }
+        const tier = studies[key as keyof typeof studies][level]!;
+        expect(tier.map(id => SpellFidelity.map[id]), domain + ' ' + level).toContain(title);
+        covered++;
+      }
+    }
+    expect(covered).toBeGreaterThanOrEqual(84);
+  });
   it('teaches three playable source spells per rank in every school and domain', () => {
     const seen = new Set<string>();
     for (const calling of ['mage', 'cleric']) {
@@ -232,7 +249,12 @@ describe('specialist studies', () => {
             const a = Canon.abilities[id]!;
             expect(book, key).toContain(id);
             expect(available.has(id), way + ' ' + id).toBe(true);
-            expect(!!(a.source?.orsino || SpellFidelity.map[id]) && lookup(id).effects.length > 0, id).toBe(true);
+            expect(!!(a.source?.orsino || SpellFidelity.map[id]), id).toBe(true);
+            if (!lookup(id).effects.length) {
+              expect(a.world, id).toBeTrue();
+              expect(ids[0]).not.toBe(id);
+              expect(SpellFidelity.identities[id], id).toBeDefined();
+            }
           }
         }
       }

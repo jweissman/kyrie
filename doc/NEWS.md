@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Twenty-four more cleric titles** (DR-570). Ask for an omen at a crossroads, free a
+  paralysed companion or call down Flame Strike on a fireproof foe. Both books teach Break
+  Enchantment. Travel teaches Teleport and Trickery can hide the company from scrying.
 - **Fifteen more wizard spells** (DR-569). Guide an Arcane Eye along open passages,
   erase a rune after reading its signature, or set fire to a Web to free the creatures
   caught in it at a cost. Magic Missile and Scorching Ray can divide fire between two foes.

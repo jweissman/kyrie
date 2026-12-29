@@ -377,3 +377,42 @@ it('lets an unwilling subject resist a glamer before rolling Will', () => {
   expect(target.statuses.some(s => s.id === 'veiled_face')).toBeFalse();
   expect(context.events.some(e => e.type === 'save' && e.target === target.id)).toBeFalse();
 });
+
+describe('prayers from shared lists', () => {
+  it('uses Wisdom and the cleric tier for the two repulsions and the marks', () => {
+    for (const [id, dc, status] of [['dismissal_divine', 20, ''], ['repulsion_divine', 23, 'rearward'],
+      ['symbol_of_pain_divine', 21, 'symbol_pain'], ['symbol_of_sleep_divine', 21, 'enchanted_slumber'],
+      ['soul_bind_divine', 25, 'soul_bound']] as const) {
+      const priest = { ...adept([id]), classId: 'cleric', wisdom: 22, intelligence: 10 };
+      const target = { ...foe(), ...!status && { summonedRounds: 8, summoner: 'other' } };
+      if (status === 'soul_bound') { target.hp = 0; }
+      const { cast, context } = trial(priest, [target]);
+      cast(id, target.id);
+      expect(context.events.find(e => e.type === 'save'), id).toMatchObject({ difficulty: dc });
+      if (status) { expect(target.statuses.map(s => s.id), id).toContain(status); }
+      else { expect(context.events.some(e => e.type === 'dismiss')).toBeTrue(); }
+      expect(priest.slots![dc - 17]).toBe(1);
+    }
+  });
+  it('spends the printed domain slot for each borrowed battle spell', () => {
+    for (const id of ['disguise_self_divine', 'wind_wall_air', 'gaseous_form_divine', 'fire_shield_divine',
+      'mislead_divine', 'protection_from_spells_divine', 'polymorph_any_object_divine', 'mages_disjunction_divine',
+      'prismatic_sphere_divine']) {
+      const priest = { ...adept([id]), classId: 'cleric', wisdom: 22 }, enemy = foe();
+      const slot = Canon.abilities[id]!.spell!.level - 1;
+      const before = priest.slots![slot]!;
+      trial(priest, [enemy]).cast(id, id === 'polymorph_any_object_divine' ? enemy.id : priest.id);
+      if (id === 'gaseous_form_divine') { expect(priest.statuses.map(s => s.id)).toContain('mist_body'); }
+      expect(priest.slots![slot], id).toBe(before - 1);
+    }
+  });
+  it('carries the cleric glyph and shelters a rank from arrows', () => {
+    const priest = { ...adept(['glyph_of_warding_divine', 'wind_wall_divine']), classId: 'cleric', wisdom: 22 };
+    const target = foe(), { cast } = trial(priest, [target]);
+    cast('glyph_of_warding_divine');
+    expect(priest.statuses.map(s => s.id)).toContain('warding_glyph');
+    cast('wind_wall_divine', target.id);
+    expect(Effects.modifiers(target).noMissiles).toBeTrue();
+    expect(priest.slots![2]).toBe(0);
+  });
+});

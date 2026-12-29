@@ -51,6 +51,7 @@ export interface Condition {
   interposes?: true;
   // Against a particular spell, or spells through a given level. Other saves are unchanged.
   confined?: true; bindsSoul?: true;
+  prevents?: string[];
   blocksDescriptor?: string; namedLimit?: true; stopsSpell?: string | string[] | number; spellSave?: number;
   // Base difficulty of concentrating to cast while held. The spell level adds to it.
   castingDC?: number | 'amount';
