@@ -1,3 +1,4 @@
+import { Holding } from '../src/holding';
 import { Fighting } from '../src/rules/fighting';
 import { Targeting } from '../src/rules/targeting';
 import { Creation } from '../src/rules/creation';
@@ -98,6 +99,7 @@ describe('arcane spells in the field and the press', () => {
     const dead = { ...foe('dead'), team: mage.team, traits: ['undead'] };
     const { cast } = trial(mage, [dead]);
     cast('enlarge');
+    expect(mage.statuses).toMatchObject([{ id: 'grown_tall', remaining: 170 }]);
     cast('enlarge_person');
     expect(mage.statuses.map(s => s.id)).toEqual(['grown_tall']);
     expect(() => cast('polymorph', 'dead')).toThrow('No eligible');
@@ -146,6 +148,49 @@ describe('arcane spells in the field and the press', () => {
     expect(() => trial(mage, [bull]).cast('maze', 'bull')).toThrow('No eligible');
   });
 
+});
+
+describe('class saves against spells', () => {
+  it('rolls all three base saves for every calling through level twenty', () => {
+    const good = [2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12];
+    const poor = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6];
+    const tables = { warrior: [good, poor, poor], thief: [poor, good, poor], mage: [poor, poor, good],
+      cleric: [good, poor, good], bard: [poor, good, good], ranger: [good, good, poor], monk: [good, good, good],
+      mystic: [poor, poor, good], commoner: [poor, poor, poor], noble: [poor, poor, good] };
+    const target = { ...foe(), constitution: 10, wisdom: 10, dexterity: 10 };
+    target.equipment = { ...target.equipment, modifiers: {} };
+    const { context } = trial(adept([]), [target]);
+    context.expressions = new Expressions('progression');
+    context.expressions.number = () => 10;
+    for (const [classId, rows] of Object.entries(tables)) {
+      const f = { ...target, classId };
+      for (const [i, kind] of ['fortitude', 'reflex', 'will'].entries()) {
+        for (const [index, base] of rows[i]!.entries()) {
+          f.level = index + 1;
+          Effects.save(f, kind, 15, context);
+          expect(context.events.at(-1), `${classId} ${f.level} ${kind}`).toMatchObject({
+            kind, base, rolled: 10 + base, success: base >= 5 });
+        }
+      }
+    }
+  });
+  it('forecasts the same chance of blindness as the twenty Fortitude rolls', () => {
+    const spell = lookup('cause_blindness'), effect = spell.effects[0]!, caster = adept([spell.id]);
+    if (effect.kind !== 'apply' || !effect.save) { throw new Error('Blindness requires a save'); }
+    for (const classId of ['warrior', 'mage']) {
+      const f = { ...foe(), classId, constitution: 10, level: 20 };
+      f.equipment = { ...f.equipment, modifiers: {} };
+      const { context } = trial(caster, [f]), dice = new Expressions('odds');
+      context.spell = true;
+      let failures = 0;
+      for (let face = 1; face <= 20; face++) {
+        dice.number = () => face;
+        if (!AbilityUse.save({ save: effect.save, target: f, difficulty: 18 }, dice, context)) { failures++; }
+      }
+      expect(failures).toBe(classId === 'warrior' ? 5 : 11);
+      expect(Holding.takes(spell, effect, new Reckoned(caster), f)).toBeCloseTo(failures / 20);
+    }
+  });
 });
 
 describe('high arcane spells', () => {

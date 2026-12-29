@@ -34,6 +34,14 @@ describe('creation, by the rules', () => {
       + ' land.', 'A shot with a bow, a sling or a dart: −1 to hit, +0 to the harm it does.',
     'Going unseen, locks and traps: −1 to the roll.']);
   });
+  it('uses the first save row of the chosen calling', () => {
+    const line = (id: string, q: string) =>
+      CreationRules.quality(q, 10, catalog.callings.find(c => c.id === id)).join(' ');
+    expect(line('warrior', 'constitution')).toContain('+2 and the die');
+    expect(line('warrior', 'wisdom')).toContain('+0 and the die');
+    expect(line('mage', 'wisdom')).toContain('+2 and the die');
+    expect(line('thief', 'dexterity')).toContain('+2 and the die');
+  });
   it('offers a calling every ordinary weapon it is trained to, and no treasure', () => {
     const arms = (calling: string) => catalog.callings.find(c => c.id === calling)!.weapons.map(w => w.id);
     expect(arms('warrior').length).toBeGreaterThan(40);

@@ -1,3 +1,5 @@
+import { Callings } from '../ports/callings';
+import { SaveProgression } from './save-progression';
 import type { Save } from 'kyr-lang';
 import type { Expressions } from './expressions';
 import { RuleConstants } from '../ports/rule-constants';
@@ -11,9 +13,12 @@ import { ModifierSet } from './modifiers';
 import { StrikeMagic } from './strike-magic';
 
 export class SavingThrows {
-  // Category saves follow Orsino's handleSave: d20 (with allRolls) + the category's attribute modifier + level +
-  // saveVersus<Category> + saveVersusAll ≥ DC; immunity succeeds; only local categories exhaust their saves. Attribute
-  // saves (a Kyr hazard's "dexterity save") add the attribute modifier and saveVersusAll.
+  // Named saves use the effective level. A printed monster save cancels its level in FixedStatBlock.
+  // A Kyr hazard using an attribute alone has no base save.
+  static base(target: Fighter, quality: string): number {
+    return SaveProgression.base(target.classId ? Callings.of(target.classId)?.goodSaves : undefined,
+      target.level, quality);
+  }
   private static face(target: Fighter, context: EffectContext) {
     const modifiers = Effecting.given.modifiers(target);
     const first = Fighting.natural(() => context.expressions!.number('1d20'), modifiers);
@@ -25,7 +30,7 @@ export class SavingThrows {
   static resolve(roll: { save: Save; target: Fighter; difficulty: number }, expressions: Expressions,
     context: EffectContext) {
     const { save, target, difficulty } = roll;
-    if (save.kind) { return Effecting.given.save(target, save.kind, difficulty, { ...context, expressions }); }
+    if (save.kind) { return this.direct(target, save.kind, difficulty, { ...context, expressions }); }
     const actor = context.actor?.id ?? context.source?.id, turn = context.turn;
     if (!actor) { throw new Error('Effects require a source identity'); }
     const stat = Effecting.given.scores(target)[save.stat as Attribute];
@@ -46,11 +51,23 @@ export class SavingThrows {
     const broad = base && base !== kind ? (m.saves?.[base] ?? 0) - (m.savesTwice?.[`${base}:${kind}`] ?? 0) : 0;
     return (m.saveVersusAll ?? 0) + (kind ? m.saves?.[kind] ?? 0 : 0) + broad + block;
   }
-  // Fortitude, Reflex and Will are independent saves. Orsino's other categories retain their encounter limit.
-  static limited(target: Fighter, kind: string): boolean {
-    return !ModifierSet.broadSaves.includes(kind) && (target.saved?.[kind] ?? 0) >= RuleConstants.saveLimit;
+  // Direct spell saves can name a harm for bonuses and immunity. A later save against death
+  // or a wound still follows its local limit even when the damage came from a spell.
+  static independent(kind: string, spell = false): boolean {
+    return spell || ModifierSet.broadSaves.includes(kind);
+  }
+  static limited(target: Fighter, kind: string, spell = false): boolean {
+    return !this.independent(kind, spell) && (target.saved?.[kind] ?? 0) >= RuleConstants.saveLimit;
+  }
+  static direct(target: Fighter, kind: string, difficulty: number, context: EffectContext): boolean {
+    return this.roll(target, { kind, difficulty, spell: !!context.spell }, context);
   }
   static save(target: Fighter, kind: string, difficulty: number, context: EffectContext): boolean {
+    return this.roll(target, { kind, difficulty, spell: false }, context);
+  }
+  private static roll(target: Fighter, check: { kind: string; difficulty: number; spell: boolean },
+    context: EffectContext): boolean {
+    const { kind, difficulty, spell } = check;
     const actor = context.actor?.id ?? context.source?.id, turn = context.turn;
     if (!actor) { throw new Error('Effects require a source identity'); }
     if (Effecting.given.immune(target, kind)) {
@@ -59,18 +76,19 @@ export class SavingThrows {
       return true;
     }
     const attribute = RuleConstants.saveKinds[kind] as Attribute;
-    const broad = ModifierSet.broadSaves.includes(kind), modifiers = Effecting.given.modifiers(target);
+    const broad = this.independent(kind, spell), modifiers = Effecting.given.modifiers(target);
     const face = this.face(target, context);
     const die = broad ? face : Math.max(1, face + (modifiers.allRolls ?? 0));
     const modifier = Fighting.statMod(Effecting.given.scores(target)[attribute]);
     const bonus = this.saveModifier(target, kind) + StrikeMagic.saveBonus(target, context)
       + (broad ? modifiers.allRolls ?? 0 : 0);
-    const total = die + modifier + target.level + bonus;
-    const limit = this.limited(target, kind);
+    const base = this.base(target, attribute), total = die + modifier + base + bonus;
+    const limit = this.limited(target, kind, spell);
     const success = broad ? Fighting.passes(face, total, difficulty) : !limit && total >= difficulty;
     if (!broad && success) { (target.saved ??= {})[kind] = (target.saved[kind] ?? 0) + 1; }
     context.events.push({ type: 'save', turn, actor, target: target.id, rolled: total, die, modifier, stat: attribute,
-      level: target.level, bonus, difficulty, success, kind, ...limit ? { limit: true } : {} });
+      ...target.classId ? { base } : { level: target.level }, bonus, difficulty, success, kind,
+      ...limit ? { limit: true } : {} });
     return success;
   }
 }

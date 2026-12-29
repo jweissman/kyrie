@@ -1,13 +1,22 @@
 import { Volley } from '../rules/volley';
 import { Conditions } from '../ports/conditions';
 import { WeaponMagic } from '../rules/weapon-magic';
-import type { Area, ArenaAbility, Effect } from 'kyr-lang';
+import type { Area, ArenaAbility, Effect, Save } from 'kyr-lang';
 import { Positions } from '../rules/positions';
 import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
-  // Told whole on its row too: its targets are not the template's one word.
+  static outcome(save: Save): string {
+    if (save.lesserStatus && save.lesser === 1) {
+      const name = Conditions.exact(save.lesserStatus)?.name ?? save.lesserStatus;
+      return `leaves the target ${name.toLowerCase()} for one round`;
+    }
+    if (save.leaveOne) { return 'halves damage and leaves at least one hit point'; }
+    if (save.success === 'half') { return 'halves it'; }
+    if (save.lesser) { return `shortens it to ${save.lesser === 1 ? 'a round' : `${save.lesser} rounds`}`; }
+    return 'avoids it';
+  }
   static detailed(ability: ArenaAbility) {
     return Targeting.wounds(ability.effects) || !!Volley.burst(ability.effects, ability.area)
       || ability.effects.some(e => e.kind === 'dismiss' || e.rolledHitDice || e.targetHp);

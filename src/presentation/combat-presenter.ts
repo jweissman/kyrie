@@ -146,6 +146,7 @@ export class CombatPresenter {
       return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save.`;
     }
     const terms = event.die === undefined ? `${event.rolled}` : [`d20 ${event.die}`, `${event.stat} ${event.modifier}`,
+      ...event.base !== undefined ? [`base ${event.base}`] : [],
       ...event.level !== undefined ? [`level ${event.level}`] : [], ...event.bonus ? [`bonus ${event.bonus}`] : []]
       .join(' + ') + ` = ${event.rolled}`;
     return `${target} ${event.success ? 'passes' : 'fails'} the ${event.kind ?? event.stat ?? ''} save (${terms} `

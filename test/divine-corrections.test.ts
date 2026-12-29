@@ -1,3 +1,4 @@
+import { Effects } from '../src/effects';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
@@ -13,6 +14,20 @@ const holds = (f: Fighter) => f.statuses.map(s => s.id);
 const afflict = (f: Fighter, ...ids: string[]) => f.statuses.push(...ids.map(id => ({ id, remaining: 3 })));
 
 describe('clerical prayers in the press', () => {
+  it('checks the cleric’s curse by touch and the mage’s blindness at range before a lasting affliction', () => {
+    for (const [id, status, kind, dc] of [['curse', 'cursed', 'will', 19],
+      ['cause_blindness', 'blinded', 'fortitude', 18]] as const) {
+      const actor = id === 'curse' ? priest(id) : adept([id]), target = foe(), saved = foe('saved', 90, 90);
+      const { cast, context } = trial(actor, [target, saved]);
+      cast(id, target.id);
+      cast(id, saved.id);
+      expect(context.events.filter(e => e.type === 'attack' && e.touch)).toHaveLength(id === 'curse' ? 2 : 0);
+      expect(context.events.filter(e => e.type === 'save')).toMatchObject([
+        { kind, difficulty: dc, success: false }, { kind, difficulty: dc, success: true }]);
+      expect(target.statuses).toMatchObject([{ id: status, clock: 'until-removed' }]);
+      expect(saved.statuses).toHaveLength(0);
+    }
+  });
   it('measures the hit point limits of Harm, Heal and Mass Heal against the SRD', () => {
     for (const id of ['harm', 'heal', 'mass_heal']) {
       const row = SpellFidelity.row(id, SpellFidelity.map[id]!);
@@ -126,15 +141,27 @@ describe('clerical prayers in the press', () => {
       expect(holds(hardy), id).toEqual([]);
     }
   });
-  it('the three mass blessings each reach one ally per caster level within a rank', () => {
-    for (const id of ['bulls_strength_mass', 'owls_wisdom_mass', 'eagles_splendor_mass']) {
-      const first = friend(), last = { ...friend(), id: 'last' };
-      const { cast, context } = trial(priest(id), [first, last, foe()]);
-      context.castingLevel = 1;
-      cast(id, last.id);
-      expect(last.statuses, id).toMatchObject([{ remaining: 10 }]);
-      expect(first.statuses, id).toEqual([]);
+  it('the three mass blessings use the same allowance and score increase in both books', () => {
+    for (const [name, score] of [['bulls_strength_mass', 'strength'], ['owls_wisdom_mass', 'wisdom'],
+      ['eagles_splendor_mass', 'charisma']] as const) {
+      for (const id of [name, name + '_arcane']) {
+        const first = friend(), last = { ...friend(), id: 'last' }, before = Effects.scores(last)[score];
+        const caster = id === name ? priest(id) : adept([id]);
+        const { cast, context } = trial(caster, [first, last, foe()]);
+        context.castingLevel = 1;
+        cast(id, last.id);
+        expect(Effects.scores(last)[score], id).toBe(before + 4);
+        expect(last.statuses, id).toMatchObject([{ remaining: 10 }]);
+        expect(first.statuses, id).toEqual([]);
+        expect(caster.slots![5]).toBe(1);
+      }
     }
+  });
+  it('sets the chosen ally alight for one watch per cleric level', () => {
+    const ally = friend(), caster = priest('light_divine');
+    trial(caster, [ally]).cast('light_divine', ally.id);
+    expect(ally.statuses).toMatchObject([{ id: 'lit', remaining: 17, clock: 'world-time' }]);
+    expect(caster.statuses).toEqual([]);
   });
 });
 

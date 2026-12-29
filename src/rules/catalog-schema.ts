@@ -324,6 +324,7 @@ export interface CharacterClass {
   // Its page in the encyclopedia (OR-2513): what it is, defined; who becomes one; how folk see them, what they are
   // trusted and feared for; where they gather; and what they are paid. Each a short paragraph in the setting's voice.
   defined?: string; becomes?: string; regard?: string; gather?: string; paid?: string;
+  goodSaves?: ('fortitude' | 'reflex' | 'will')[];
   name: string; description: string; hitDie: number; attributes: Partial<Record<Attribute, number>>; gold: number;
   abilities: string[]; playable?: boolean; adventuring?: false; skills?: string[];
   // The standing a calling is born to, and taken by alone (the aristocrat's noble): never a heroic calling.

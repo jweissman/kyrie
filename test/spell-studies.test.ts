@@ -109,7 +109,7 @@ describe('the remaining Orsino spells and SRD words', () => {
     const victim = foe(), beam = trial(adept(['disintegrate'], 12), [victim]);
     beam.cast('disintegrate', victim.id);
     expect(beam.context.events.find(e => e.type === 'save')).toMatchObject({
-      kind: 'fortitude', die: 20, rolled: 16, success: true, difficulty: 22 });
+      kind: 'fortitude', die: 20, base: 2, rolled: 17, success: true, difficulty: 22 });
     expect(300 - victim.hp).toBeGreaterThanOrEqual(5);
     expect(300 - victim.hp).toBeLessThanOrEqual(30);
   });

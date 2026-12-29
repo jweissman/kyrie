@@ -1,3 +1,4 @@
+import { SaveProgression } from './save-progression';
 import { RuleConstants } from '../ports/rule-constants';
 import { Fighting } from './fighting';
 import type { Attribute } from './catalog-schema';
@@ -17,8 +18,6 @@ import type { Fighter } from '../model';
 type Saves = { fortitude: number; reflex: number; will: number };
 interface Block { saves?: Saves; attackBonus?: number }
 export class FixedStatBlock {
-  static readonly families: Record<string, keyof Saves> = { constitution: 'fortitude', strength: 'fortitude',
-    dexterity: 'reflex', wisdom: 'will', intelligence: 'will', charisma: 'will' };
   private static readonly blocks = new WeakMap<object, Block | undefined>();
   static of(fighter: Pick<Fighter, 'equipment'>): Block | undefined {
     const body = fighter.equipment?.body;
@@ -40,7 +39,7 @@ export class FixedStatBlock {
     const block = this.fixed(f)?.saves, attribute = RuleConstants.saveKinds[kind] as Attribute;
     if (!block || !attribute) { return 0; }
     // Cancel the printed score's contribution only. A wound or enhancement changes the live roll.
-    return block[this.families[attribute]!] - Fighting.statMod(f[attribute]) - f.level;
+    return block[SaveProgression.families[attribute]!] - Fighting.statMod(f[attribute]) - f.level;
   }
   // A blow's to-hit from the block's bonus, in place of its score's modifier; for a beast or monster without one, its
   // natural blows at the SRD's rate (natural); undefined for any other creature.

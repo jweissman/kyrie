@@ -1,3 +1,4 @@
+import { armedAndRisen, provedEnhancementsAndRestoration, provedVersions, venomousBreeds } from './support/srd-proofs';
 import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { Canon } from '../src/canon/canon';
@@ -17,24 +18,6 @@ import { SrdSchool } from '../scripts/srd-school';
 // The SRD fidelity census (doc/architecture/mission-21/rules/srd-fidelity.md) read from the catalog alone: the page is
 // what scripts/srd-fidelity.ts writes from it (regenerate it after a catalog edit), its verdicts are the catalog's,
 // and the concordance names only what there is. The encounters are kept (scripts/srd-fidelity.ts --encounters).
-const provedEnhancementsAndRestoration = [
-  'bulls_strength', 'cats_grace', 'cats_grace_mass', 'eagles_splendor',
-  'foxs_cunning', 'foxs_cunning_mass', 'owls_wisdom', 'cure_light_mass',
-  'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass', 'dispel_magic',
-  'divine_power', 'resurrect', 'restoration', 'major_restoration', 'minor_restoration', 'stoneskin_arcane', 'true_sight',
-];
-const armedAndRisen = [
-  'gnoll_guard', 'wolf/wolf_skeleton', 'owlbear/owlbear_skeleton', 'chimera/chimera_skeleton',
-  'kobold_zombie', 'ogre_zombie', 'wyvern/wyvern_zombie', 'grey_render/gray_render_zombie',
-];
-const venomousBreeds = [
-  'centipede/tiny_centipede', 'centipede/small_centipede', 'centipede/large_centipede',
-  'centipede/huge_centipede', 'centipede/gargantuan_centipede', 'centipede/colossal_centipede',
-  'spider/tiny_spider', 'spider/medium_spider', 'spider/large_spider',
-  'spider/huge_spider', 'spider/gargantuan_spider', 'spider/colossal_spider',
-  'snake/tiny_viper', 'snake/small_viper', 'snake/medium_viper',
-  'snake/large_viper', 'snake/huge_viper',
-];
 const kept = JSON.parse(readFileSync('data/sources/srd35/encounters.json', 'utf8')) as Encounters;
 it('distinguishes held patterns from independent recovery rolls in the manifest', () => {
   const records = SrdManifest.entries();
@@ -51,8 +34,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(191);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(155);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(195);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(172);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -417,7 +400,7 @@ describe('SRD durations and resolution grades', () => {
     // 42, 44, 45, 48 to 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       ...['five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map(n => 'chimera/' + n + '_headed_hydra'),
-      'aid', 'false_life', 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
+      ...provedVersions, 'charm', 'charm_monster', 'dominate_person', 'daze_monster', 'fear_cone', 'silence_divine',
       ...provedEnhancementsAndRestoration, ...venomousBreeds, ...armedAndRisen, 'monkey/ape', 'monkey/baboon', 'lizard/monitor',
       'lesser_planar_binding', 'planar_binding', 'greater_planar_binding', 'prying_eyes',
       'greater_prying_eyes', 'arcane_sight', 'greater_arcane_sight', 'astral_projection',

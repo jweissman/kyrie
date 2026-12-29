@@ -2185,11 +2185,11 @@
     "fear_cone": {
       "name": "Fear",
       "kind": "spell",
-      "description": "Panic grips living creatures in the cone, friend or foe, for one round per level. A successful Will save limits fear to one round.",
-      "effects": [{"kind": "apply", "status": "fear", "target": "enemies", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}],
+      "description": "Panic grips living creatures in the cone, friend or foe, for one round per level. A Will save leaves the creature shaken for one round.",
+      "effects": [{"kind": "apply", "status": "fear", "target": "enemies", "duration": {"kind": "deem", "expression": "#castingLevel"}, "targetTrait": "living", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1, "lesserStatus": "srd_shaken"}}],
       "cost": 1,
       "spell": {"tradition": "arcane", "level": 4, "school": "necromancy", "resistance": true},
-      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:fear", "conversion": "srd35-westernesse-v1", "notes": "A successful save leaves Kyr’s one round of fear. The rule does not distinguish shaken from panicked."},
+      "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:fear", "conversion": "srd35-westernesse-v1", "notes": "A failed save applies fear without compelled flight."},
       "area": "cone"
     },
     "finger_of_death": {
@@ -4554,13 +4554,13 @@
     "terror": {
       "name": "Cause Fear",
       "kind": "spell",
-      "description": "Frighten a living foe of at most five Hit Dice for 1d4 rounds. A save cuts the fear to one round.",
+      "description": "Frighten a living foe of at most five Hit Dice for 1d4 rounds. A Will save leaves the foe shaken for one round.",
       "effects": [
-        {"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1d4"}, "target": "enemy", "hitDice": 5, "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}, "targetTrait": "living"}
+        {"kind": "apply", "status": "fear", "duration": {"kind": "deem", "expression": "1d4"}, "target": "enemy", "hitDice": 5, "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1, "lesserStatus": "srd_shaken"}, "targetTrait": "living"}
       ],
       "cost": 1,
       "spell": {"tradition": "divine", "level": 1, "domain": "death", "school": "necromancy", "resistance": true},
-      "source": {"orsino": "divineSpell:terror", "srd35": "spell:cause-fear", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. The save shortens fear to one round. Kyr uses the same penalties for both outcomes."}
+      "source": {"orsino": "divineSpell:terror", "srd35": "spell:cause-fear", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "Uses the Clr slot and the SRD school. A failed save applies fear without compelled flight."}
     },
     "doom": {
       "name": "Doom",

@@ -82,11 +82,13 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
         AbilityUse.perform(melee, target.id, expressions, ctx);
         return false;
       });
-      // The first claw wins a hold (-4 Dexterity). At rank one the second also shreds the armour.
+      // The first claw wins a hold (-4 Dexterity). Armour shreds on the first claw at rank one and the second at five.
       expect(ctx.events.filter(e => e.type === 'check' && e.skill === 'grapple')).toHaveLength(1);
       expect(ctx.fighters[1]!.statuses.map(s => s.id)).toContain('held_fast');
-      expect(ctx.fighters[1]!.statuses.some(s => s.id === 'shred')).toBe(level === 1);
-      expect(ctx.events.flatMap(e => e.type === 'attack' ? [e.need] : [])).toEqual([6, 4, level === 1 ? 7 : 9]);
+      expect(ctx.fighters[1]!.statuses.map(s => s.id)).toContain('shred');
+      expect(ctx.events.flatMap(e => e.type === 'save' && e.kind === 'reflex' ? [e.rolled] : []))
+        .toEqual(level === 1 ? [14, 1] : [16, 14]);
+      expect(ctx.events.flatMap(e => e.type === 'attack' ? [e.need] : [])).toEqual([6, level === 1 ? 2 : 4, 7]);
       expect(ctx.events.filter(e => e.type === 'action')).toHaveLength(1);
       expect(actor.equipment.weapon).toEqual(original);
     }

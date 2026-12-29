@@ -216,6 +216,7 @@ describe('accepting or resisting a spell', () => {
   });
   it('gives willing recipients the right defences through their own spell resistance', () => {
     for (const [id, status, rounds] of [
+      ['true_seeing_divine', 'truesight', 170], ['protection_from_energy_arcane', 'protected_from_fire', 1700],
       ['death_ward', 'death_ward', 170], ['heroism', 'heroic', 1700], ['greater_heroism', 'great_heroism', 170],
       ['protection_from_fire', 'protected_from_fire', 1700], ['resistance', 'resistant', 10],
       ['resistance_divine', 'resistant', 10], ['stoneskin_arcane', 'stoneskin', 17], ['true_sight', 'truesight', 170],
@@ -231,9 +232,9 @@ describe('accepting or resisting a spell', () => {
       expect(context.events.some(e => e.type === 'resist' || e.type === 'save')).toBeFalse();
       const mods = Effects.modifiers(friend);
       if (id === 'death_ward') { expect(mods.immune).toContain('drain'); }
-      else if (id === 'true_sight') { expect(mods.seeInvisible).toBeTrue(); }
+      else if (status === 'truesight') { expect(mods.seeInvisible).toBeTrue(); }
       else if (id === 'stoneskin_arcane') { expect(held?.amount).toBe(150); }
-      else if (id === 'protection_from_fire') { expect(held?.absorbs).toEqual({ fire: 120 }); }
+      else if (status === 'protected_from_fire') { expect(held?.absorbs).toEqual({ fire: 120 }); }
       else {
         const bonus = id === 'heroism' ? 2 : id === 'greater_heroism' ? 4 : 1;
         expect(Effects.saveModifier(friend, 'will') - before).toBe(bonus);

@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 225 pass resolution with a focused test, including 222 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 331 of 605 mapped. 229 pass resolution with a focused test, including 228 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -83,8 +83,8 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 191 meet that bar on a version,
-155 on every mapped version. Of the 222 proved structural and resolution passes, 31 still use
+and a named identity test on the same version. Of 605 titles, 195 meet that bar on a version,
+172 on every mapped version. Of the 228 proved structural and resolution passes, 33 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
 * **Follow the bearer.** Four circles and Invisibility Sphere use the chosen creature’s rank.
@@ -95,14 +95,20 @@ a conversion. These counts leave material costs and rules outside the ten fields
 * **Resolve the remaining conversions in batches.** Eighteen spells now use spell level and the casting
   score modifier plus any explicit bonus. The audit retests a match at caster level twenty.
   Entangle and Hold Animal use local cleric lists, so their source DC comparison stays open.
-  Kyrie still adds the defending creature’s level to saves. Check class save progressions next.
+  The ten callings now use base save tables at the current effective level. A direct spell save
+  against a named harm such as fear or disease keeps its immunity and can succeed every time.
+  The catalog uses fighter for warrior, wizard for mage, rogue for thief, psion for mystic and
+  aristocrat for noble. Classless bodies without printed saves still add level. Check racial
+  Hit Dice next. Multiclass base saves will need the levels of each calling separately.
+  The touch check now distinguishes willing and dead recipients from a resisted curse. Raise
+  Dead still restores half health and lacks the source costs. Keep its identity grade open.
   Cure and Heal mend living allies or harm undead foes. The four mass cures share a count
   between both sides. Mass Heal can cleanse every living ally and harm every undead foe.
   Encounter order and allegiance decide recipients. Choice and spacing remain open. Keep the
   two branches visible in the audit because the source headers describe a harmless touch.
   Check the nine Summon Monster entries for legal
   placements, creature choices and recovery on dismissal.
-* **Repair the common cases first.** Of 105 mapped failures, 7 differ only on save and
+* **Repair the common cases first.** Of 100 mapped failures, 7 differ only on save and
   difficulty, 18 only on target, 8 only on duration and 18 only on target and duration.
   Eight of those eighteen are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
@@ -212,9 +218,9 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 105 titles failing
-   resolution, 98 differ on save, difficulty, target or duration. Of 45 differing on a save
-   or its difficulty, 6 are marked harmless in the source.
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 100 titles failing
+   resolution, 97 differ on save, difficulty, target or duration. Of 44 differing on a save
+   or its difficulty, 5 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
    A chosen foe checks spell resistance first where applicable and gets one save for the whole

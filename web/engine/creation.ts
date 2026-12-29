@@ -130,7 +130,7 @@ export class Creation {
       ...CardLines.trades[id] ? { trade: CardLines.trades[id] } : {},
       specializations: (c?.specializations ?? []).map(t => this.specialization(id, t)),
       qualities: { ...c?.attributes ?? {} } as Record<string, number>,
-      hitDie: c?.hitDie ?? 4, armour: this.armour(id),
+      goodSaves: c?.goodSaves, hitDie: c?.hitDie ?? 4, armour: this.armour(id),
       skills: (c?.skills ?? []).map(k => Creation.skill(k)?.name ?? k),
       ...c?.spellcasting ? { casts: c.spellcasting.attribute } : {},
       ...braces ? { braces } : {},

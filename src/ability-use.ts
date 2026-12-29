@@ -211,7 +211,7 @@ export class AbilityUse {
       const touched = new Set(effects.flatMap(e => AbilityUse.targets(e, targetId, expressions, context)));
       for (const target of [...touched].filter(t => t.team !== actor.team || (area && !ability.spell?.willingAllies))) {
         if (SpellTurning.ward(ability, actor, target) || !SpellResistance.overcomes(target, context)) { continue; }
-        if (context.spellSaves?.get(ability.resist) ?? Effects.save(target, ability.resist.kind, dc, context)) {
+        if (context.spellSaves?.get(ability.resist) ?? SavingThrows.direct(target, ability.resist.kind, dc, context)) {
           resisted.add(target.id);
           if (!Effects.immune(target, ability.resist.kind)) { SpellSaves.saved(target, context); }
         }

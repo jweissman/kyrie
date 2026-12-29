@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-544).
 
+- **Saving throws by calling** (DR-554). Warriors resist poison better than mages of the same
+  Constitution. Mages have the edge against charms. A save against Cause Fear or Fear leaves
+  the subject shaken for one round. A fourth spell can still be resisted.
 - **Clearing the mark** (DR-553). Dispel Magic can clear a rank or lift spells from one creature.
   A spent Symbol cannot catch another entrant. Cure and Heal also harm undead foes, and a mass cure
   shares one limit between the living and the dead.

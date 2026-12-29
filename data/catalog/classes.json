@@ -10,6 +10,7 @@
       "regard": "Folk are glad of a warrior at the gate and uneasy with one at the table. A sworn warrior is trusted to stand where the danger comes; a hired one is trusted as far as the next purse. In a village the old soldier is sent for before the reeve when a brawl wants settling.",
       "gather": "Warriors gather where wages are paid: a garrison's yard, or the inn at the head of a caravan road. Between seasons they drink together and compare scars. An old sergeant's word on a stranger counts for more there than any letter.",
       "paid": "A warrior is paid by the day on the road and by the season in a garrison, a few coin a week and board. A company that clears a barrow takes a share of what it carries out, and argues over the shares.",
+      "goodSaves": ["fortitude"],
       "hitDie": 10,
       "attributes": {
         "strength": 2,
@@ -152,6 +153,7 @@
       "regard": "Folk ask a mage for small things, a lost ring found or a fever named, and pay gladly. The large things they fear. A mage is trusted with what is written and never with what is owed; in most towns a mage may not hold land.",
       "gather": "Mages keep to the cities, near the libraries and near each other's quarrels. A school is often one house and its apprentices. They meet over a manuscript worth arguing about, and between meetings they write each other long letters.",
       "paid": "A mage is paid by the task, and paid well when the task is dangerous. A village will save for a year to have its well warded against fever. Most of what a mage earns goes on books and on the candles to read them by.",
+      "goodSaves": ["will"],
       "hitDie": 4,
       "rank": "rear",
       "attributes": {
@@ -402,6 +404,7 @@
       "regard": "Nobody admits to trusting a thief. Merchants hire them all the same, to test a strongroom or open a dead debtor's chest, and a reeve will pay one to read a forged seal. They are feared in the market and welcome in a barrow, where a trap found is a life kept.",
       "gather": "Thieves meet in the back rooms of inns that ask no names, and in the guilds the cities pretend are not there. A guild keeps its streets and its rates. A thief who works outside them is soon found, and not by the watch.",
       "paid": "A thief is paid by the job, half before and half after, or by a share of what is carried out. An honest picklock takes a fee; a dishonest one takes a tenth of what the fee was for.",
+      "goodSaves": ["reflex"],
       "hitDie": 6,
       "attributes": {
         "strength": -1,
@@ -552,6 +555,7 @@
       "regard": "A known cleric is welcome at a deathbed and watched at a council. Folk trust the office before the person, and judge both by whether the shrine answers when help is costly.",
       "gather": "Clerics gather at shrines on feast days and at larger temples to settle disputed rites. Pilgrims carry news between them, so even a lonely roadside altar belongs to a wider conversation.",
       "paid": "A shrine lives on gifts, burial dues and a portion of festival offerings. A travelling cleric may ask food and shelter, but taking coin for a blessing marks the god as surely as the priest.",
+      "goodSaves": ["fortitude", "will"],
       "hitDie": 8,
       "attributes": {
         "strength": 1,
@@ -829,6 +833,7 @@
       "regard": "Every inn wants a good bard and every ruler mistrusts one. Ordinary folk expect news with the music; powerful folk listen for whose version of the story will travel onward.",
       "gather": "Bards meet at fairs, funerals and the winter courts where patrons can afford a season of songs. They trade verses and news, while carefully keeping the endings that make a reputation.",
       "paid": "Supper and a bed are the common wage. A named performance earns coin or patronage; a dangerous truth earns a quick departure and, sometimes, a company willing to guard the road.",
+      "goodSaves": ["reflex", "will"],
       "hitDie": 6,
       "attributes": {
         "dexterity": 1,
@@ -1090,6 +1095,7 @@
       "regard": "Townsfolk find rangers rough, and are glad of them when the wolves come down. A ranger is trusted to know the way and not to say where it goes. Lords hire them to keep the marches, and suspect them of keeping the deer as well.",
       "gather": "Rangers do not gather much. They meet at the last inn before the wild country, or at the lodges the marches keep for them. A ranger knows a few others by name and leaves word for them where only a ranger would look.",
       "paid": "A ranger is paid by the day to guide and by the carcass to hunt. A march-warden's ranger has a lord's wage and a cottage. The rest sell meat and furs in the autumn and guide whoever pays in the spring.",
+      "goodSaves": ["fortitude", "reflex"],
       "hitDie": 8,
       "attributes": {
         "strength": 1,
@@ -1226,6 +1232,7 @@
       "regard": "Folk give a monk bread and a place by the fire, and expect a prayer for it. A monk is trusted with a sick child and with a message, for a monk is not thought to lie. Lords are warier, since an order answers to its abbot and not to the castle.",
       "gather": "Monks keep to the houses of their orders, high up or far out, and to the roads between them. A wandering monk sleeps in barns and wayside shrines, and knows which villages will feed a stranger.",
       "paid": "A monk owns what they can carry and is paid in alms. What is given beyond a meal goes back to the order. Hired to guard a road, a monk takes their board and lets the master name the gift.",
+      "goodSaves": ["fortitude", "reflex", "will"],
       "hitDie": 8,
       "attributes": {
         "strength": 1,
@@ -1358,6 +1365,7 @@
       "regard": "Folk are not sure what a mystic is, and dislike not knowing. They will pay one to say whether a man is lying, and afterwards avoid the one who said it. A priest calls the art a gift misused; a mage calls it no art at all.",
       "gather": "Mystics gather hardly anywhere. There are too few to make a house of, and they do not seek each other out. Two mystics in one town notice each other on the first day, and say nothing.",
       "paid": "A mystic is paid for the truth of things: whether a buyer means to pay, or a witness saw what he swears to. It is uncertain work and poorly paid. Most live by a plainer trade and keep the other to themselves.",
+      "goodSaves": ["will"],
       "hitDie": 6,
       "rank": "rear",
       "attributes": {
@@ -1493,6 +1501,7 @@
       "regard": "A commoner is judged by craft, household and whether promises are kept. Beyond home those ties may matter more than arms or formal rank.",
       "gather": "Work gathers commoners at fields, workshops, markets and seasonal musters. News travels through those routines long before it reaches a hall.",
       "paid": "Most live from produce, piecework or customary shares rather than a wage. Coin comes at market and leaves again for rent, tools and winter stores.",
+      "goodSaves": [],
       "hitDie": 4,
       "attributes": {},
       "gold": 0,
@@ -1601,6 +1610,7 @@
       "regard": "Tenants see obligations before personality; rivals see a marriage, hostage or threat. Away from the house, a name may command a gate or begin a quarrel generations old.",
       "gather": "Nobles gather at courts, hunts, weddings and funerals, where land and loyalty change hands beneath ceremony. Their servants often know the real bargain first.",
       "paid": "A noble draws rents, dues and household credit rather than wages. Ready coin can still be scarce when land is rich, debts are old and appearances must be kept.",
+      "goodSaves": ["will"],
       "hitDie": 6,
       "attributes": {},
       "gold": 0,

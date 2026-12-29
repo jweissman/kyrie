@@ -1,3 +1,4 @@
+import { SaveProgression } from '../rules/save-progression';
 import type { CharacterClass } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
 import { Advancement } from '../rules/advancement';
@@ -32,9 +33,6 @@ export class CallingPage {
   // To the twentieth (the owner, 24 December: "Classes need feats/xp details going up to lvl 20"; OR-9720).
   static readonly top = Progression.top;
   static readonly six = ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] as const;
-  // The save each quality is read by, as the rules group them (FixedStatBlock.families).
-  static readonly saves: Readonly<Record<string, string>> = { strength: 'Fortitude', constitution: 'Fortitude',
-    dexterity: 'Reflex', intelligence: 'Will', wisdom: 'Will', charisma: 'Will' };
   // How far its levels are built: twenty, or as many as its power points are given for (the mystic's three, OR-2440).
   static levelled(c: CharacterClass): number {
     return Math.min(CallingPage.top, c.powers?.points.length ?? CallingPage.top);
@@ -46,17 +44,11 @@ export class CallingPage {
     const most = Math.max(...Object.values(c.attributes).map(v => v ?? 0));
     return CallingPage.six.filter(k => (c.attributes[k] ?? 0) === most);
   }
-  // Its saves as its qualities make them: the best and the worst of the three, by the mean of what it adds to the
-  // qualities each is read by.
   static save(c: CharacterClass): string {
-    const by = new Map<string, number[]>();
-    for (const k of CallingPage.six) {
-      const save = CallingPage.saves[k]!;
-      by.set(save, [...by.get(save) ?? [], c.attributes[k] ?? 0]);
-    }
-    const ranked = [...by].map(([s, xs]) => [s, xs.reduce((a, b) => a + b, 0) / xs.length] as const)
-      .sort((a, b) => b[1] - a[1]);
-    return `${ranked[0]![0]} best, ${ranked.at(-1)![0]} worst`;
+    return ['constitution', 'dexterity', 'wisdom'].map(q => {
+      const first = SaveProgression.base(c.goodSaves, 1, q), last = SaveProgression.base(c.goodSaves, 20, q);
+      return `${HandbookText.capital(SaveProgression.families[q]!)} +${first} to +${last}`;
+    }).join(', ') + ' (base at levels 1 and 20)';
   }
   // c: the calling as the catalog has it (one read of it, by the book that sets the page).
   static statbox(c: CharacterClass, items: CanonItemReader): [string, string][] {

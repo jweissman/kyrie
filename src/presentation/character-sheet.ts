@@ -10,6 +10,8 @@ import { Content } from '../content';
 import { CombatProjection } from '../combat-projection';
 import { Effects } from '../effects';
 import { Burden } from '../rules/burden';
+import { SaveProgression } from '../rules/save-progression';
+import { SavingThrows } from '../rules/saving-throws';
 import { Fighting } from '../rules/fighting';
 import { Checks } from '../rules/checks';
 import { Searching } from '../rules/searching';
@@ -348,7 +350,7 @@ export class CharacterSheets {
     return `${this.harm(kind)} (${Math.round(Math.abs(by) * 100)}%)`;
   }
   private static harm(kind: string): string { return kind === 'all' ? 'every kind of harm' : kind; }
-  // The saves, by the quality each rests on: the die, and the quality's modifier and the member's level added; and
+  // The saves, by the quality each rests on: the die, and the quality's modifier and the base save added; and
   // where a kind of save among them has more (a perk's +2 against charms), that kind's said beside it.
   static saves(catalog: ItemCatalog, c: Creature): Bearing[] {
     const f = CombatProjection.fighter(catalog, c, 'fighters'), scores = Effects.scores(f);
@@ -357,10 +359,11 @@ export class CharacterSheets {
       const word = this.harms[kind];
       if (word) { by.set(quality, [...by.get(quality) ?? [], word]); }
     }
-    const all = Effects.saveModifier(f);
     // In the SRD's order (CharacterSheets.srd), each quality a save rests on.
     return this.srd.filter(q => by.has(q)).map(quality => {
-      const list = by.get(quality)!, n = Fighting.statMod(scores[quality]) + f.level + all;
+      const broad = SaveProgression.kinds.find(k => kinds[k] === quality);
+      const all = Effects.saveModifier(f, broad);
+      const list = by.get(quality)!, n = Fighting.statMod(scores[quality]) + SavingThrows.base(f, quality) + all;
       const more = Object.entries(kinds).filter(([k, q]) => q === quality && this.harms[k])
         .map(([k]) => ({ word: this.harms[k]!, more: Effects.saveModifier(f, k) - all })).filter(x => x.more)
         .map(x => ` · ${x.word} ${this.signed(n + x.more)}`).join('');

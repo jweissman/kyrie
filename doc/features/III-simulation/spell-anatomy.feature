@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: Each calling defends against spells at its own rate
+    Spec: test/arcane-corrections.test.ts
+    In: class saves against spells
+    Test: rolls all three base saves for every calling through level twenty
+
+  Scenario: Tactics forecast the chance of a failed save
+    Spec: test/arcane-corrections.test.ts
+    In: class saves against spells
+    Test: forecasts the same chance of blindness as the twenty Fortitude rolls
+
   Scenario: Sleep as the SRD has it: a burst, a save, a difficulty
     Spec: test/sleep.test.ts
     In: Sleep, by the SRD's numbers
