@@ -621,6 +621,11 @@ unchanged: would a player willingly make a fifth expedition?
 - **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
   of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn
   about and they let you go. Warned off in open country by anyone, the way you came is a row of the page (OR-12097).
+- **A phone answers its first press sooner:** the authored texts come after the page, 7.4 MB before it, not 12.7
+  (OR-13481).
+- **A pressed link in the books opens at once:** the entry alone is sent, and its marks at the size drawn (OR-12419).
+- **A way toward a sale is judged by coming nearer the shop,** and the Atlas's honesty finds it kept (OR-13522).
+- **A page looks for hired hands only when there is a place to want them for** (OR-13525).
 
 ## Next to land
 
