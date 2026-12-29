@@ -1,7 +1,6 @@
 import type { Glanced } from './glanced';
-import { AimAdvances } from '../../src/presentation/aim-advances';
 import { CompanyLodging } from '../../src/presentation/company-lodging';
-import { Knowing } from '../../src/presentation/knowing';
+import { Laden } from '../../src/presentation/laden';
 import type { CampaignView } from '../../src/campaign-view';
 import { Owed } from '../../src/narrative/owed';
 
@@ -11,7 +10,9 @@ export type Need = 'mending' | 'rest' | 'level' | 'sale' | 'owed';
 // weary, or with a level to take, for all of which it sleeps; something carried that somebody would buy; and what
 // somebody met there owes it for a thing done. Read at every press between coming home and going down again, and after
 // every act of looking about: met, what it wanted and wants no more; unmet, what it went down again with.
-// Owed is by the page's own rule (Owed.due), so what pays and is left out of the count is named beside it: a job on
+// A sale is by the page's own rule (Laden.worth): a small pouch that a mother had sewn, given in thanks and asked after
+// by others, had been counted as goods unsold in two led lives (29 December).
+// Owed is by the page's own rule too (Owed.due), so what pays and is left out of the count is named beside it: a job on
 // offer, its first coin in hand, is no debt (two led lives had been red for a digger's four), and a debt that the rule
 // took for an offer is seen there.
 export class TownNeeds {
@@ -23,7 +24,7 @@ export class TownNeeds {
     const { party, expedition, place, paying = [] } = screen, able = party.filter(m => m.hp > 0);
     const due = (topic: string) => Owed.due(campaign.module, topic);
     this.paying.set(place.id, { owed: paying.filter(due), offers: paying.filter(t => !due(t)) });
-    const sale = Knowing.sales(campaign).some(s => 2 * s.coin >= AimAdvances.worthy);
+    const sale = Laden.worth(campaign).length > 0;
     this.now = new Set([...able.some(m => m.hp * 4 < m.maxHp * 3) ? ['mending' as const] : [],
       ...expedition.weary ? ['rest' as const] : [], ...party.some(CompanyLodging.grown) ? ['level' as const] : [],
       ...sale ? ['sale' as const] : [], ...this.all('owed').length ? ['owed' as const] : []]);

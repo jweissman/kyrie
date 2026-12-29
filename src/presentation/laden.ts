@@ -91,7 +91,7 @@ export class Laden {
     return this.worth(town.campaign).map(s => ({ item: s.item, coin: s.coin, at: this.reached(town, order, s.at) }))
       .filter(s => s.at >= 0);
   }
-  private static worth(campaign: Town['campaign']): Selling[] {
+  static worth(campaign: Town['campaign']): Selling[] {
     const worth = Knowing.sales(campaign).filter(s => 2 * s.coin >= AimAdvances.worthy);
     if (!worth.length) { return []; }
     const asked = new Set<string>();
