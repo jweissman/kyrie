@@ -94,6 +94,8 @@ export class Processes {
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }
   // Where that end stands as the answer to what one who goes with the company has asked of it; none, where it is none.
   static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
+  // Who of those who go with the company have asked something of it so far.
+  static askers(campaign: ProcessSource): readonly string[] { return ProcessAsks.askers(campaign); }
   // Who waits on that answer, away from where they asked: it is said to them.
   static awaits(campaign: ProcessSource, action: Operator): string | undefined {
     const at = this.asked(campaign, action);
