@@ -355,3 +355,55 @@ describe('spellbook effects in combat', () => {
     }
   });
 });
+
+describe('the body under a spell', () => {
+  it('borrows a black bear’s physical scores for self or ally and keeps wounds on return', () => {
+    for (const self of [true, false]) {
+      const mage = adept(['polymorph', 'bears_endurance_arcane']);
+      const ally = { ...adept([]), id: 'friend', strength: 30 };
+      const subject = self ? mage : ally, before = Effects.scores(subject);
+      const { cast, context } = trial(mage, [ally, foe()]);
+      const gear = structuredClone(subject.equipment);
+      cast('polymorph', subject.id);
+      expect(mage.slots![3]).toBe(1);
+      expect(Effects.scores(subject)).toEqual({ ...before, strength: 19, dexterity: 13, constitution: 15 });
+      expect(Effects.combatant(subject).strength).toBe(19);
+      expect(Effects.context(subject)).toMatchObject({ strength: 19, dexterity: 13, constitution: 15 });
+      cast('bears_endurance_arcane', subject.id);
+      expect(Effects.scores(subject).constitution).toBe(19);
+      subject.hp -= 11;
+      subject.statuses.find(s => s.id === 'polymorphed')!.remaining = 0;
+      Effects.expire(subject, () => true, context);
+      expect(Effects.scores(subject)).toEqual({ ...before, constitution: before.constitution + 4 });
+      expect([subject.hp, subject.maxHp]).toEqual([189, 200]);
+      expect(subject.equipment).toEqual(gear);
+    }
+  });
+  it('loses dragon wings with the form while a separate flight keeps its own clock', () => {
+    for (const flying of [true, false]) {
+      const mage = adept(['flight', 'shapechange', 'polymorph']);
+      const { cast } = trial(mage, [foe()]);
+      if (flying) { cast('flight'); }
+      cast('shapechange');
+      expect(Effects.modifiers(mage).evasion).toBe(20);
+      cast('polymorph');
+      expect(mage.statuses.some(s => s.id === 'shapechanged')).toBe(false);
+      expect(Effects.modifiers(mage).hide).toBe(4);
+      expect(Effects.modifiers(mage).evasion ?? 0).toBe(flying ? 20 : 0);
+      expect(mage.statuses.find(s => s.id === 'flight')?.remaining).toBe(flying ? 170 : undefined);
+    }
+  });
+  it('keeps the prior form on a save and sheds it on a failed hostile change', () => {
+    for (const saves of [false, true]) {
+      const target = { ...foe('victim', 1, 90), level: saves ? 21 : 1 };
+      const caster = { ...adept(['polymorph']), team: target.team };
+      trial(caster, [target]).cast('polymorph', target.id);
+      const { cast, context } = trial(adept(['baleful_polymorph', 'demorph']), [target]);
+      cast('baleful_polymorph', target.id);
+      expect(context.events.find(e => e.type === 'save')).toMatchObject({ modifier: 2, success: saves });
+      expect(target.statuses.map(s => s.id)).toEqual([saves ? 'polymorphed' : 'small_animal']);
+      cast('demorph', target.id);
+      expect(target.statuses).toEqual([]);
+    }
+  });
+});

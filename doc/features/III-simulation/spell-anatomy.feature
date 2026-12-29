@@ -94,12 +94,20 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Status: open (24 Dec)
     When: M22-beta, Game
 
+  Scenario: A borrowed body leaves the same wounded person
+    Spec: test/arcane-corrections.test.ts
+    In: the body under a spell
+    Test: borrows a black bear’s physical scores for self or ally and keeps wounds on return
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
       creature's statistics, blows and hit points with a form's (Orsino's effectiveStats, effectiveWeapon,
       recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
+    Note: The fourth-level arcane lesson now borrows a black bear's physical scores for the caster or a living
+      ally. A failed hostile save replaces the form. Dragon flight ends with the form. Still open are the choice
+      of eligible bodies, natural attacks, gear use, form-specific health rules and persistence outside combat.
     Status: open (24 Dec)
     When: M22-gamma, Game
 

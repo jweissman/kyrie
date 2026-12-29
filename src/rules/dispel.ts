@@ -1,5 +1,6 @@
 import { ActorValues } from './actor-values';
 import { CastingLevel } from './casting-level';
+import type { Condition } from './catalog-schema';
 import { Conditions } from '../ports/conditions';
 import type { Fighter } from '../model';
 import { Effecting } from './effecting';
@@ -10,6 +11,14 @@ export class Dispel {
   static breakOnDamage(target: Fighter, context: EffectContext) {
     for (const s of target.statuses) {
       if (Conditions.of(s.id)?.breakOnDamage) { this.counter(s.id, target, context); }
+    }
+  }
+  // Replace the current form only after the new one lands. A failed attempt leaves the body intact.
+  static supersede(id: string, status: Condition, target: Fighter, context: EffectContext) {
+    this.counter(status.supersedes, target, context);
+    if (!status.form) { return; }
+    for (const s of target.statuses) {
+      if (s.id !== id && Conditions.of(s.id)?.form) { this.counter(s.id, target, context); }
     }
   }
   // Slow and Haste each spend the cast lifting the other.

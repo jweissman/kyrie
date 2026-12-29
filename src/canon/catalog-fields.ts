@@ -19,7 +19,7 @@ const fields = {
   condition: ['name', 'description', 'lifetime', 'modifiers', 'hooks', 'trigger', 'turnedBy', 'duration', 'saveKind', 'law',
     'compel', 'forceTarget', 'guard', 'braces', 'privateTime', 'turnSpells', 'weaponEnhancement', 'strike', 'interposes', 'fixes', 'missileWard', 'supersedes', 'breakOnDamage',
     'bindsSoul', 'confined', 'blocksDescriptor', 'namedLimit', 'stopsSpell', 'spellSave', 'rear', 'pursuit', 'singleAction', 'seesImages', 'counters', 'spellResistance', 'drains', 'stacking', 'omits', 'unsupported', 'source', 'grants',
-    'begins', 'ends', 'unheld', 'perAmount', 'castingDC', 'aura'],
+    'begins', 'ends', 'unheld', 'perAmount', 'castingDC', 'aura', 'form'],
   trait: ['name', 'category', 'description', 'modifiers', 'requires', 'perks', 'excludes', 'spellAccess', 'grants',
     'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'carries', 'discipline', 'checks', 'reach',
     'tongue', 'perk'],

@@ -46,6 +46,25 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
   Sound, test the same cast in a quiet room, through a door and under Silence. For Dreams, connect
   the sleeper to the next rest. Greater Wish is a local ninth-level summit outside the 605.
 
+### One transformation through the five shared rules (OR-9878)
+
+1. **Choose the recipient.** Fourth-level Polymorph accepts the caster or a living ally.
+   Heteraeos turns a humanoid foe into a sheep on a failed Will save. Baleful Polymorph
+   uses Fortitude. A successful save preserves the current form. Explicit consent remains open.
+2. **Borrow a body.** The bear reads Strength, Dexterity and Constitution from the black bear
+   in the installed bestiary. Next expose legal forms at casting, bounded by caster and subject
+   Hit Dice. Use the bear's claws and bite with the subject's training. Check the forecast,
+   available actions and resolved attacks together. Keep the subject's mind, allegiance and wounds.
+3. **Keep custody.** Suspend unusable equipment benefits while retaining each item's identity,
+   charges and enchantment clock. Prove that the same weapon returns after an intervening dispel.
+4. **Resolve the new body's actions.** A bear should be able to maintain or escape a hold.
+   A mouse should have a way to flee. Check limbs, speech and movement before offering an action.
+   Today hostile sheep and mouse forms lose their actions. Dragon and bear bonuses cannot stack.
+5. **Cross the encounter boundary.** Save mid-change, cross a physical obstacle, then let the
+   form expire. Restore valid footing and the same inventory. Check death and revival separately.
+   Today these forms last at most one encounter. Dragon flight ends with the form while an
+   independent flight spell keeps its own duration.
+
 ### From a catalog to play
 
 Run `bun scripts/census/srd-content.ts` for the room and item samples and

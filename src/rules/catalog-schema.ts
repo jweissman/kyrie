@@ -55,6 +55,8 @@ export interface Condition {
   // Base difficulty of concentrating to cast while held. The spell level adds to it.
   castingDC?: number | 'amount';
   aura?: { against: string; resistance: number; save: string; effect: Extract<Effect, { kind: 'apply' }> };
+  // One assumed body at a time. Its breed lends physical scores, its movement lends modifiers.
+  form?: { breed?: string; movement?: string };
   fixes?: Partial<Record<Attribute, number>>; missileWard?: number; supersedes?: string; breakOnDamage?: boolean;
   // An ongoing force attacks the marked creature once each round.
   rear?: true;

@@ -152,7 +152,7 @@ describe('the remaining Orsino spells and SRD words', () => {
     const { cast } = trial(adept(['polymorph', 'heteraeos']), [friend, victim]);
     cast('polymorph', 'friend');
     expect(friend.statuses.find(s => s.id === 'polymorphed')?.remaining).toBe(170);
-    expect(Effects.modifiers(friend).attributes?.strength).toBe(8);
+    expect(Effects.scores(friend)).toMatchObject({ strength: 19, dexterity: 13, constitution: 15 });
     cast('heteraeos', 'foe');
     expect(victim.statuses.some(s => s.id === 'sheep_form')).toBe(true);
     for (const f of [friend, victim]) {
@@ -424,7 +424,8 @@ describe('high magic and its lesser forms', () => {
     expect(Effects.scores(mage).strength).toBe(strength + 12);
     expect(Effects.modifiers(mage).hide).toBe(8);
     expect(Effects.modifiers(mage).resistances?.fire).toBe(1);
-    expect(mage.statuses.find(s => s.id === 'flight')!.remaining).toBe(1700);
+    expect(mage.statuses.find(s => s.id === 'shapechanged')!.remaining).toBe(1700);
+    expect(Effects.modifiers(mage).evasion).toBe(20);
   });
   it('calls one bounded ally on both lists and dismisses it after the last full round', () => {
     const spells = Object.entries(SpellFidelity.map).filter(([, k]) => k.startsWith('summon-monster-'));
