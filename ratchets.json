@@ -581,7 +581,7 @@
   "sheet-census.dead": {"direction":"min","value":1},
   "sheet-census.hidden": {"direction":"min","value":54},
   "sheet-census.unread": {"direction":"min","value":13},
-  "small.whole": {"direction":"min","value":548},
+  "small.whole": {"direction":"min","value":542},
   "sound.jingles": {"direction":"min","value":101},
   "sound.leaden": {"direction":"min","value":1170},
   "sound.reserved": {"direction":"min","value":448},
