@@ -20,7 +20,8 @@
 // tables below (Village.crypt), so that no two of the countries the site hands out are alike under their church. A foe is
 // one that somebody of any of the four basic callings can beat alone with some care, and two can beat without much: held
 // by the fights' own odds in test/small/village-crypt, which a new one has to pass. ">> heard" is what the priest says of
-// it ({heard}), so that whoever goes down has been told what sort of thing to ready for.
+// it ({heard}), so that whoever goes down has been told what sort of thing to ready for. Each also leaves the bone-house
+// changed once it is beaten, until whoever keeps the church has put it straight.
 --- crypt
   Place {t}_crypt "the crypt" is room within {t} underground 1 down.
   Place {t}_crypt_bones "the bone-house" is room within {t} underground 1 down.
@@ -35,7 +36,8 @@
   Initially Assert unlit({t}_crypt). Initially Assert unlit({t}_crypt_bones). Initially Assert unlit({t}_crypt_vault).
   Observe {t}_crypt_trap at {t}_shrine as fixture when true "A trapdoor stands open in the floor, and steps go down." teaches {t}_crypt_way.
   Observe {t}_crypt_scene at {t}_crypt as fixture when true "Low vaults on thick pillars. The names of {town}'s dead are cut in the floor, the oldest worn to nothing.".
-  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when true "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
+  Observe {t}_crypt_bones_scene at {t}_crypt_bones as fixture when not knows(party, {t}_crypt_quiet) "Skulls are stacked to the roof along both walls. Some have been pulled down and lie about the floor.".
+  Observe {t}_crypt_bones_straight at {t}_crypt_bones as fixture when knows(party, {t}_crypt_quiet) "Skulls are stacked to the roof along both walls. Those that lay about the floor have been put back in their rows.".
   Observe {t}_crypt_vault_scene at {t}_crypt_vault as fixture when true "A stone man lies on a stone bed with his hands crossed. The wall at his head has been broken in from the other side.".
   Observe {t}_crypt_draught at {t}_crypt_vault as sign when not been(party, {w}) "Cold air comes through the hole in the wall." teaches {t}_crypt_through.
   Entity {t}_crypt_through: fact "The vault under the church of {town} is broken through into {site}.".
@@ -61,6 +63,10 @@
   Query {t}_crypt_untold() means alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_told) and not been(party, {t}_crypt).
   Rule {t}_crypt_called when at(party, {t}_green) and {t}_crypt_untold() says "{{t}_priest} calls you over from the church door. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
   Rule {t}_crypt_asked when at(party, {t}_shrine) and {t}_crypt_untold() says "{{t}_priest} points you to the trapdoor. '{heard} Clear it out, and all you can carry is yours. The founder was buried with his silver.'" teaches {t}_crypt_told { Assert toldBy(party, {t}_priest, {t}_crypt_told). }
+  // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
+  // did is seen by somebody, and the room it comes back through is another than it left.
+  Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again, and {{t}_priest} has put its dead straight.".
+  Rule {t}_crypt_thanked when at(party, {t}_shrine) and dead({t}_crypt_foe) and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet) says "{{t}_priest} listens at the trapdoor and hears nothing. 'Then I can go down and put my dead back in their rows. Thank you.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
@@ -74,6 +80,7 @@
     Warns "The rat sits up on a heap of skulls and shows you its teeth.".
     Comes "The rat comes down off the skulls at you.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
 --- foe cat
 >> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
   Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
@@ -82,6 +89,7 @@
     Warns "The cat gets up, one end at a time, and arches its back at you.".
     Comes "The cat comes for you. Its tail stays behind.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat wears a ribbon, and a bell with no tongue in it.".
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
   Person {t}_crypt_foe "the spider of the bone-house" at {t}_crypt_bones {
@@ -90,6 +98,7 @@
     Warns "The web shakes. The spider has come to the middle of it.".
     Comes "The spider drops off its web at you.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "What is left of the web hangs over the slab, with a choirboy's hat in it.".
 --- foe centipede
 >> heard There are feet under my floor at prayers. A great many, and all in step.
   Person {t}_crypt_foe "the centipede of the bone-house" at {t}_crypt_bones {
@@ -98,6 +107,7 @@
     Warns "Skulls rattle, one after another, as the centipede comes up through them.".
     Comes "The centipede runs at you, every foot in step.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skulls have stopped rattling.".
 --- foe badger
 >> heard Something has dug its way into my crypt, and it snores all through the sermon.
   Person {t}_crypt_foe "the badger of the bone-house" at {t}_crypt_bones {
@@ -106,6 +116,7 @@
     Warns "The snoring stops.".
     Comes "The badger comes out of its bed at you, low and quick.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The badger's bed of ribs is kicked all over the floor.".
 --- foe adder
 >> heard I found a cast skin on the crypt steps, as long as my leg. Whoever left it is still down there.
   Person {t}_crypt_foe "the adder of the bone-house" at {t}_crypt_bones {
@@ -114,6 +125,7 @@
     Warns "The adder lifts its head out of the skull and hisses.".
     Comes "The adder strikes at you.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The skull the adder lived in has rolled up against the wall.".
 --- foe beetle
 >> heard A red light goes round my crypt after dark, and nobody is carrying it.
   Person {t}_crypt_foe "the lamp-beetle of the bone-house" at {t}_crypt_bones {
@@ -122,6 +134,7 @@
     Warns "Two red lamps turn round and look at you. There is a beetle behind them.".
     Comes "The red lamps come at you across the floor.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The beetle's lamps have gone out.".
 --- foe owl
 >> heard Something flew up my crypt steps at me without a sound, and took the candle.
   Person {t}_crypt_foe "the owl of the bone-house" at {t}_crypt_bones {
@@ -130,6 +143,7 @@
     Warns "The owl turns its head all the way round to look at you.".
     Comes "The owl comes off its nest at you without a sound.".
   }
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Grey feathers lie about the floor. The priest's candle is in the owl's nest.".
 --- prize cloak
   Item {t}_crypt_prize "the founder's grey cloak" is cloak_of_protection at {t}_crypt_vault.
 --- prize bracers

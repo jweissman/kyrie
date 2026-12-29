@@ -80,6 +80,23 @@ describe('the crypt under the village\'s church', () => {
     await t.perform(`attack(${TinyCrypt.foe})`);
     expect(to()).toEqual(['go(party,t__v_crypt_slab,t__v_crypt_bones,t__v_crypt_vault)']);
   });
+  // What was done down there is seen: the room reads otherwise once its beast is beaten, and otherwise again once
+  // whoever keeps the church has heard (OR-13400: a second time down, the bone-house read as before the badger there
+  // was killed).
+  it('is another room once its beast is beaten, and another once the priest has heard and put it straight', async () => {
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], TinyCrypt.errand);
+    const down = 'go(t__v_crypt_stair,t__v_crypt)', bones = 'go(t__v_crypt_arch,t__v_crypt_bones)';
+    const seen = () => (t.campaign.history.at(-1)!.perceptions ?? []).map(p => p.id)
+      .filter(id => id.startsWith('t__v_crypt_bones_'));
+    await t.play('To the green'); await walk(t, x => x.where() === 't__v_crypt_bones');
+    expect(seen()).toEqual(['t__v_crypt_bones_scene']);
+    await t.perform(`attack(${TinyCrypt.foe})`);
+    expect(seen()).toEqual(['t__v_crypt_bones_scene', 't__v_crypt_bones_after']);
+    await t.perform('go(t__v_crypt_arch,t__v_crypt)'); await t.perform('go(t__v_crypt_stair,t__v_shrine)');
+    expect(t.journey.holds('knows', 'party', 't__v_crypt_quiet')).toBe(true);
+    await t.perform(down); await t.perform(bones);
+    expect(seen()).toEqual(['t__v_crypt_bones_straight']);
+  });
   it('is not gone down into alone past somebody at hand who would come', async () => {
     const t = await TinyCrypt.start({ foe: 'rat' }, ['mage'], `${TinyCrypt.errand} ${TinyCrypt.hob}`);
     await t.play('To the green');
