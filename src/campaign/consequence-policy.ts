@@ -70,6 +70,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'keeps', 'able', 'awake',
   // Who else stood by as the company struck a band (Witnesses, OR-11928): what they make of it is told as they act.
   'witnessedAttack',
+  // An element let loose where it was (elements.kyr, Exposure): the blow or the spell that did it is told, and whatever
+  // the place makes of it by its own rule. A fight won by a spell of dread told the rest of itself and not this.
+  'exposedTo',
   // How a thing kept came to whoever has it, and what for (dominion.kyr, OR-11005): the act or the rule that handed it
   // on tells it in its own words.
   'handedOn', 'handedFor', 'handingNumber',
