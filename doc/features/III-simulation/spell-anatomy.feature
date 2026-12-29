@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: A caster can actually learn each spell counted in the migration
+    Spec: test/spell-lists.test.ts
+    In: the same spell on different lists
+    Test: can teach every counted title at its printed level to a playable specialist
+
+  Scenario: A ward cannot absorb the divine share of Flame Strike
+    Spec: test/divine-corrections.test.ts
+    In: the broader cleric book
+    Test: keeps divine damage out of fire absorption, including on an odd roll
+
   Scenario: Fire resistance spares the divine part of Flame Strike
     Spec: test/divine-corrections.test.ts
     In: the broader cleric book

@@ -3,6 +3,9 @@ import { Canon } from '../canon/canon';
 import { CanonRuntime } from '../canon/canon-runtime';
 import { Content } from '../content';
 import { Fighting } from '../rules/fighting';
+import { Callings } from '../ports/callings';
+import { Traits } from '../ports/traits';
+import { SpellSelection } from '../rules/spell-selection';
 import { Advancement } from '../rules/advancement';
 import { MechanicsText } from '../presentation/mechanics-text';
 import { Lasting, type Duration } from '../rules/lasting';
@@ -76,6 +79,12 @@ export class PlayChapters {
   private static casts(effects: Effect[]): string[] {
     return effects.flatMap(PlayChapters.branches).flatMap(e => e.kind === 'cast' ? [`ability:${e.ability}`] : []);
   }
+  private static teachers(id: string): string {
+    return (Callings.of('cleric')?.specializations ?? []).flatMap(way => {
+      const domain = Traits.of(way)?.spellAccess?.domain;
+      return domain && SpellSelection.taught(id, domain) ? [HandbookText.capital(domain)] : [];
+    }).join(', ');
+  }
   static spell(id: string, reach: number): Entry {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
@@ -95,6 +104,7 @@ export class PlayChapters {
     const durations = zone ? [MechanicsText.duration(zone)] : [...new Set(effects.flatMap(effect => effect.kind === 'apply'
       ? [this.lasting(effect.status, effect.duration, effect.clock)] : []))];
     const facts: [string, string][] = [
+      ...a.spell!.domainOnly ? [['Taught by', this.teachers(id)] as [string, string]] : [],
       ['Saving throw', saves.size ? [...saves].join('; ') : 'None'],
       ['Spell resistance', (runtime?.spell?.resistance ?? a.spell!.resistance)
         ? runtime?.spell?.willingAllies ? 'Foes only' : 'Yes' : 'No'],

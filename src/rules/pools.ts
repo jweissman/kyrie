@@ -39,11 +39,13 @@ export class Pools {
   }
   // A harm of a kind meets them in order, and what each took of it. All of a kind run down together, so that the
   // lesser, where it lasts longer, is what is left of it when the better has gone.
-  static take(statuses: Held, amount: number, type?: string): Kept {
+  static take(statuses: Held, amount: number, type?: string, untyped = 0): Kept {
     const kept: Kept = {};
     let left = amount;
     for (const kind of this.order) {
-      const took = Math.min(left, this.standing(statuses, kind, type));
+      // A barrier meets the whole strike. An elemental ward can take only its matching share.
+      const available = kind === 'absorption' ? Math.min(left, amount - untyped) : left;
+      const took = Math.min(available, this.standing(statuses, kind, type));
       if (took <= 0) { continue; }
       for (const s of statuses) { this.spend(s, kind, took, type); }
       kept[kind] = took; left -= took;

@@ -7,6 +7,10 @@ import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
+  static damageType(e: Effect) {
+    if (e.kind === 'damage' && e.divineHalf) { return `half ${e.damageType}, half divine`; }
+    return e.kind === 'damage' || e.kind === 'drain' ? e.damageType : undefined;
+  }
   static outcome(save: Save): string {
     if (save.lesserStatus && save.lesser === 1) {
       const name = Conditions.exact(save.lesserStatus)?.name ?? save.lesserStatus;

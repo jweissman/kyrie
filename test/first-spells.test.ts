@@ -1,3 +1,4 @@
+import { Advancement } from '../src/rules/advancement';
 import { ItemCatalog } from '../src/item-catalog';
 import { describe, expect, it } from 'bun:test';
 import { Creation } from '../web/engine/creation';
@@ -17,10 +18,45 @@ import { Glyphs } from '../web/reader/creation/glyphs';
 // said 1d3 of a spell that rolls 1d4).
 describe('the spells shown at creation', () => {
   const catalog = Creation.catalog();
+  it('reserves the cheaper Wind Wall for Air at creation and during training', () => {
+    for (const way of ['stormcaller', 'vitalist']) {
+      const spec = Canon.traits[way]!, air = way === 'stormcaller';
+      const plan = SpellSelection.plan(spec);
+      expect(plan.levels[1]!.open.includes('wind_wall_air')).toBe(air);
+      expect(plan.levels[2]!.open).toContain('wind_wall_divine');
+      const student = new Content('domain').createCreature(ItemCatalog.canon, way, {
+        raceId: 'human', classId: 'cleric', traits: [way], level: 17 });
+      student.state.advances = { spells: 1, qualities: 0 };
+      const all = [...student.base.abilities, ...student.state.learnedAbilities, ...Advancement.learnable(student)];
+      expect(all.includes('wind_wall_air')).toBe(air);
+      expect(all).toContain('wind_wall_divine');
+      expect(all).toContain('dispel_magic_divine');
+      expect(all).not.toContain('teleport_travel');
+      const drawn = SpellSelection.grown(spec, { level: 17, classId: 'cleric' }, [],
+        ids => ids.includes('wind_wall_air') ? 'wind_wall_air' : ids[0]!);
+      expect(drawn.includes('wind_wall_air')).toBe(air);
+    }
+  });
+  it('lets a wizard spend a lesson on a universal signature without changing the first hand', () => {
+    const wizard = new Content('mark').createCreature(ItemCatalog.canon, 'writer', {
+      raceId: 'human', classId: 'mage', traits: ['evoker'], level: 2 });
+    expect(wizard.base.abilities).not.toContain('arcane_mark');
+    wizard.state.advances = { spells: 1, qualities: 0 };
+    Advancement.learn(wizard, 'arcane_mark');
+    expect(wizard.state.learnedAbilities).toContain('arcane_mark');
+    expect(wizard.state.advances.spells).toBe(0);
+  });
+  it('keeps field-only rituals out of enemy spell draws', () => {
+    for (const way of [...Canon.classes.mage!.specializations!, ...Canon.classes.cleric!.specializations!]) {
+      const field = (id: string) => Canon.abilities[id]!.world && !Content.ability(id)!.effects.length;
+      const spells = SpellSelection.prepare(Canon.traits[way]!, 17, ids => ids.find(field) ?? ids[0]!);
+      expect(spells.filter(field), way).toEqual([]);
+    }
+  });
   const ways = catalog.callings.flatMap(c => c.specializations.filter(t => t.spells)
     .map(t => [c.id, t.id, t] as const));
   it('are shown for every school and every god, and nothing for a warrior\'s or a monk\'s way', () => {
-    expect(ways.map(([c]) => c).sort()).toEqual([...Array<string>(18).fill('cleric'), ...Array<string>(14).fill('mage')]);
+    expect(ways.map(([c]) => c).sort()).toEqual([...Array<string>(18).fill('cleric'), ...Array<string>(15).fill('mage')]);
     for (const c of catalog.callings.filter(k => k.id === 'warrior' || k.id === 'monk')) {
       expect(c.specializations.every(t => !t.spells && !t.picks)).toBe(true);
     }
@@ -40,13 +76,19 @@ describe('the spells shown at creation', () => {
       // A cycle's dice are read as a random's (Prismatic Spray, on the evoker's card since SRD case 35).
       const effects = Content.abilities.find(a => a.id === s.id)!.effects
         .flatMap(e => e.kind === 'random' || e.kind === 'cycle' ? e.effects : [e]);
-      const rolled = effects.flatMap(e => [
+      const ignition = Content.ability(s.id)!.spell?.ignition;
+      const rolled = [...ignition ? [MechanicsText.amount(ignition, SpellLines.actor)] : [], ...effects.flatMap(e => [
         ...e.rolledHitDice ? [MechanicsText.amount(e.rolledHitDice, SpellLines.actor)] : [],
         ...'amount' in e && e.amount ? [MechanicsText.amount(e.amount, SpellLines.actor)] : [],
-        ...e.kind === 'apply' ? [MechanicsText.duration(e.duration, e.clock)] : []]).join(' ').replace(/\s+/g, '');
+        ...e.kind === 'apply' ? [MechanicsText.duration(e.duration, e.clock)] : []])].join(' ').replace(/\s+/g, '');
       for (const die of `${s.line} ${s.does}`.match(/\d+d\d+/g) ?? []) {
         expect([s.id, rolled]).toEqual([s.id, expect.stringContaining(die)]);
       }
+    }
+  });
+  it('shows every spell without leaking a dice expression into the preview', () => {
+    for (const a of Content.abilities.filter(a => a.spell)) {
+      expect(SpellLines.of(a), a.id).not.toMatch(/floor\(|roll\(|cappedLevel|bonusSpellDC|#|undefined|^$/i);
     }
   });
   it('names a god\'s domain by the domain, and its clerics\' title only behind Details', () => {

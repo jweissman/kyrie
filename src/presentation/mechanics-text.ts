@@ -112,7 +112,7 @@ export class MechanicsText {
       switch (e.kind) {
         case 'attack': return `weapon attack${e.toHit ? ` at ${e.toHit < 0 ? '−' : '+'}${Math.abs(e.toHit)}` : ''} against ${to}${
           e.unguarded ? ', who has no Dexterity to turn it' : ''}${e.spillover ? ', carrying a killing blow on to another' : ''}`;
-        case 'damage': return `${amount} ${e.damageType} damage to ${to}`;
+        case 'damage': return `${amount} ${EffectSummary.damageType(e)} damage to ${to}`;
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`
           + `${e.traits?.length ? `, ${e.traits.map(t => Traits.table()[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
