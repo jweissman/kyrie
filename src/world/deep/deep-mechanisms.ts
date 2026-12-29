@@ -64,7 +64,7 @@ export class DeepMechanisms {
   // A drowned level: every way on it but the one into it is under water until the water is down; it goes down only
   // while the water above is turned onto the wheel and the wheel's chain draws it, a watch at a time.
   private static drowned(layout: DeepLayout, level: DeepLevel, w: NonNullable<MechanismWords['drowned']>): string[] {
-    const spring = this.room(layout, 'race_head'), pump = this.room(layout, 'pump'), id = level.id;
+    const spring = this.room(layout, 'race_head'), pump = this.room(layout, 'pump'), id = level.id, q = this.q;
     const arrival = layout.links.find(l => l.between && level.rooms.some(r => r.id === l.b))?.b;
     const ways = layout.links.filter(l => !l.between && level.rooms.some(r => r.id === l.a));
     const lines = [...this.kyr('drowned', { level: id }),
@@ -75,9 +75,10 @@ export class DeepMechanisms {
     const gate = `${spring.id}_gate`;
     const outflow = w.flowing && w.diverted ? [layout.levels[0]!.rooms[0]!.id, layout.site].flatMap(at =>
       this.kyr('outflow', { gate, at, flowing: w.flowing!, diverted: w.diverted! })) : [];
-    return [...lines, ...outflow, ...this.kyr('pumping', { level: id, gate, chain: `${pump.id}_chain`,
-      spring: spring.id, pump: pump.id, gatething: w.gate, gateshut: w.gateShut, gateopen: w.gateOpen, open: w.open,
-      shut: w.shut,
+    return [...lines, ...outflow, ...this.kyr(w.begun ? 'sluicewrong' : 'sluice', { gate, spring: spring.id,
+      gatething: q(w.gate), gateshut: q(w.gateShut), gateopen: q(w.gateOpen), open: q(w.open), shut: q(w.shut),
+      key: `${layout.site}_wanted_kind` }), ...this.kyr('pumping', { level: id, gate, chain: `${pump.id}_chain`,
+      spring: spring.id, pump: pump.id,
       chainthing: w.chain, slack: w.slack, engaged: w.engaged, engage: w.engage, drained: w.drained,
       running: w.running, idle: w.idle, dry: w.dry, heard: w.heard })];
   }

@@ -123,7 +123,7 @@ export class SettlementArchetypes {
     const over = (purpose as DeepPurpose & Record<string, unknown>)[archetype.id];
     return over && typeof over === 'object' ? this.merge(purpose, over as Record<string, unknown>) as DeepPurpose : purpose;
   }
-  private static merge(base: unknown, over: Record<string, unknown>): unknown {
+  static merge(base: unknown, over: Record<string, unknown>): unknown {
     const out: Record<string, unknown> = { ...base as Record<string, unknown> };
     for (const [k, v] of Object.entries(over)) {
       const was = out[k];

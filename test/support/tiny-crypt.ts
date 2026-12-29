@@ -15,11 +15,12 @@ export class TinyCrypt {
   static sections(group: string): KyrSection[] { return Village.template.sections.filter(x => x.group === group); }
   static options(group: string): string[] { return this.sections(group).map(x => x.option); }
   static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '',
-    base?: BundleSource): Promise<Tiny> {
+    { base, unwronged = '', beyond = [] }: { base?: BundleSource; unwronged?: string; beyond?: string[] } = {}):
+    Promise<Tiny> {
     const of = { crypt: 'crypt', prize: this.options('prize')[0]!, silver: this.options('silver')[0]!, ...drawn };
     const sections = Village.whole(Object.entries(of)
       .map(([group, option]) => this.sections(group).find(x => x.option === option)!));
-    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings', ...Village.said(sections) };
+    const values = { t: 'v', town: 'Ley', w: 'deep', site: 'the old workings', unwronged, ...Village.said(sections) };
     return Tiny.start(`Place v "Ley" is settlement. Place v_green "the green" is room within v outdoors.
   Place v_shrine "the church" is room within v.
   Place road "the road" is room outdoors.
@@ -34,7 +35,7 @@ export class TinyCrypt {
   Initially Assert holdsTongue(v_priest).
   ${KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  ')}
   ${more}
-  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing'], seed: 'crypt', ...base ? { base } : {},
+  Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing', ...beyond], seed: 'crypt', ...base ? { base } : {},
       party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });
   }
   static readonly foe = 't__v_crypt_foe';

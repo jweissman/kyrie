@@ -19,7 +19,7 @@ class Tub {
     return TinyCrypt.start({ foe: 'rat', silver: 'tithe' }, ['warrior'], `${TinyCrypt.errand}
       Rule carried_up when at(party, road) once { Give v_crypt_a to party. }
       Place howe "the howe" is room outdoors. Passage howe_way "the way to the howe" is path between road and howe taking 1 minutes.
-      Initially Assert peril(howe).`, base);
+      Initially Assert peril(howe).`, base && { base });
   }
   static readonly poured = ['To the green', 'To the church', 'To the green', 'To the gate', 'To the green'];
   static readonly night = ['Wait until dark', 'Wait until first light'];

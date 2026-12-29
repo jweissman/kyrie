@@ -5,6 +5,7 @@ import { RegionKey } from './region-key';
 import type { Region, Settlement } from './region-writer';
 import { StoryPeople } from './story-people';
 import { Village } from './village';
+import { DeepWrong } from './deep/deep-wrong';
 
 // One who would come along: who they are, where they stand by their hours, and which part of the day is theirs.
 export interface VillageHand { id: string; calling: string; name: string; place: string; at: string; hours: number;
@@ -21,9 +22,10 @@ export class VillageFolk {
   // The coin a life of the plainest standing sets out with, less a torch's.
   static readonly purse = 6;
   static lines(region: Region, s: Settlement): string[] {
-    const values = { t: s.id }, hands = this.of(region, s);
+    const values = { t: s.id, unwronged: DeepWrong.unless(region, s.id) }, hands = this.of(region, s);
     return [...this.group('hours', values), ...this.group('who', values), ...hands.flatMap(x => this.hand(x)),
-      ...['keepers', 'told', 'calls', 'full'].flatMap(g => this.group(g, values))];
+      ...['keepers', 'told', 'calls', 'full'].flatMap(g => this.group(g, values)),
+      ...DeepWrong.calls(region, s)];
   }
   private static hand({ section, values }: VillageHand): string[] {
     return [...KyrTemplates.declared(section.lines, values, 'village folk'), ...this.group('for_hire', values)];

@@ -617,6 +617,9 @@ unchanged: would a player willingly make a fifth expedition?
   question it asks (DR-544, OR-8079).
 - **A herb is picked by picking it:** a potion bought no longer counts, and the gold leads to the ride (OR-13497).
 - **Somebody you knew before the game is told as such:** "You know Alarion of old, who sold you a map" (OR-13499).
+- **A village over the old cisterns has a dry well,** and you are told since when. Whoever keeps the church asks you, once
+  the crypt is quiet, to find the Wardens' master key and turn the springs home. The well is afterwards as you left the
+  two gates below, and the healer says so (OR-13507).
 
 - **The country's footpads are on its roads.** They had kept to the fields beside them, and a company could walk a day
   of road and meet nobody. They stand in the way now, one day in four, by daylight, and say so before they strike: turn

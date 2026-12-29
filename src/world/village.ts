@@ -9,6 +9,7 @@ import { Foundings } from './founding';
 import { FamilyNames } from '../canon/family-names';
 import { StoryPeople } from './story-people';
 import type { Region, Settlement } from './region-writer';
+import { DeepWrong } from './deep/deep-wrong';
 
 // The farming village a life begins in (DR-510, the owner, 28 December: "the first place you land is much simpler -- a
 // tiny farming village"): the reference game's settlement (ReferenceSettlement), with a smith beside its three keepers
@@ -53,7 +54,8 @@ export class Village {
   // silver, each drawn from its table (crypted), and the foe's own sign in the priest's words ({heard}); and how the
   // healer looks at whoever has not been there, before she asks what brings them (`look`).
   static crypt(region: Region, s: Settlement, at: { w: string; site: string }): string[] {
-    const drawn = this.crypted(region), values = { t: s.id, town: s.name, ...at, ...this.said(drawn) };
+    const drawn = this.crypted(region), unwronged = DeepWrong.unless(region, s.id);
+    const values = { t: s.id, town: s.name, unwronged, ...at, ...this.said(drawn) };
     return [...drawn.flatMap(x => KyrTemplates.declared(x.lines, values, 'village crypt')),
       ...KyrTemplates.group(this.template, 'look', values, 'village look')];
   }
