@@ -102,7 +102,7 @@ describe('a caster\'s first spells', () => {
     expect(flow.member.spells![0]).toBe('firebolt');
   });
 
-  it('are shown on the character\'s page, the three first, each said by what it does', () => {
+  it('are named on the character\'s page, the greatest first, and how many more there are', () => {
     const page = (classId: string, way: string) => {
       const c = new Content('spells').createCreature(ItemCatalog.canon, 'pc', { name: 'Ada', raceId: 'human', classId,
         traits: [way], spells: FirstSpells.picks(way, FirstSpells.own(classId)) });
@@ -112,7 +112,6 @@ describe('a caster\'s first spells', () => {
     // Reduce Person wins the open pick in this hand. The specialist pick stays Magic Missile.
     expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Reduce Person',
       'Detect Secret Doors', 'Dancing Lights']);
-    expect(mage.spells[2]!.said).toBe('Detect Secret Doors. Finds a hidden catch and lets it go.');
     expect(mage.more).toBe('seven more');
     expect(page('cleric', 'vitalist').head).toBe('Prayers');
   });

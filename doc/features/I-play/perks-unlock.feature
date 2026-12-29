@@ -261,7 +261,7 @@ Feature: Perks that make possible what was impossible
   Scenario: What they are at heart, what it lets them do and where, is told on the page of the life made
     Spec: test/small/hero-page.test.ts
     In: the hero page
-    Test: says what they are at heart among what made them, and looked at, what that lets them do and where
+    Test: says what they are at heart among what made them, and what that lets them do and where
 
   Scenario: a supervisor sends a companion back for food
     Spec: test/roles-read.test.ts

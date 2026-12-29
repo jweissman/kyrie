@@ -72,7 +72,8 @@ class Dresses {
       dc: 15, from: 'book', text: 'zrule' }, { id: 'sand', name: 'zsand', kind: 'spell', level: 3, yet: true, from: 'book', text: '' }],
     spellcasting: { dc: 14, levels: [{ level: 1, ready: 1, spent: 1, slots: [{ id: 'a', name: 'zslot', ready: true }] }] },
     perks: [{ name: 'Zperk', lets: 'zlets' }], specialty: { name: 'Zspecialty', about: 'zabout', of: 'zof', prayers: false },
-    born: { sign: 'Zsign', gifts: ['zgift'] }, heart: { name: 'zheart', line: 'zmend' },
+    born: { sign: 'Zsign', gifts: ['zgift'] }, apart: { name: 'Zapart', line: 'zknack' },
+    heart: { name: 'zheart', line: 'zmend' },
     persona: { told: 'zpersona', like: '', words: [] } } } as unknown as MemberRow;
   static app(state: object, page?: SheetPage): ReaderApp {
     return { state: { phase: 'play', view: 'company', member: 'averil', options: {}, open: [], ...state },
@@ -200,7 +201,8 @@ describe('what the engine tells, in both dresses', () => {
     const likenesses = ['portrait', 'face'];
     expect(Dresses.untold(DressVerdicts.member.both.filter(f => !likenesses.includes(f)), words, sheet)).toEqual([]);
     const facts: Words = { qualities: 'zspry', fighting: 'zfighting', saves: 'zsave', skills: 'zlore', battle: 'zclothing',
-      does: 'zburn', spellcasting: 'zslot', burden: 'zburden', specialty: 'zabout', born: 'zgift', heart: 'zmend', perks: 'zlets',
+      does: 'zburn', spellcasting: 'zslot', burden: 'zburden', specialty: 'zabout', born: 'zgift',
+      apart: 'zknack', heart: 'zmend', perks: 'zlets',
       persona: 'zpersona' };
     expect(Dresses.untold(DressVerdicts.sheet.both, facts, sheet)).toEqual([]);
   });

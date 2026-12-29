@@ -206,7 +206,7 @@ Feature: Companions and hirelings
   Scenario: The character's six attributes stand small in the head of their page, beside the name
     Spec: test/small/hero-page.test.ts
     In: the hero page
-    Test: has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)
+    Test: has the six bars in its head beside the name (DR-389)
 
   @OR-7341 @P1 @requirement
   Scenario: A companion lost on the way, alive: left injured, captured, held

@@ -650,6 +650,8 @@ unchanged: would a player willingly make a fifth expedition?
   word of its aim; its first row is "Set out for the founder's vault" now (OR-13528).
 - **A lamp's row at a trader's says when you have no oil for it,** and a trader buys "chapel plate for 12 coin", where
   it had been "chapel plate (12)" (OR-13529).
+- **Your character's page, and setting out, explain themselves:** no line of hints changes under the hand. Each figure
+  has a few words of its own, and the perk a life began with is told on its sheet (OR-13511).
 
 - **Health is a meter in its own colour, and never "7 of 12".** It is drawn only of whoever is hurt: under their figure,
   on their card, on their sheet; where nothing can be drawn a word says it, hurt, badly hurt or near death (OR-13517).
