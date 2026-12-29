@@ -25,5 +25,8 @@ describe('the pack', () => {
     // "what thiefs carry by custom" (play 11).
     expect(['thief', 'hunting knife', 'staff', 'ruby'].map(n => Counted.plural(n)))
       .toEqual(['thieves', 'hunting knives', 'staffs', 'rubies']);
+    // What is named as several already ("Four bandageses", in a village's crypt: OR-13336).
+    expect([Counted.many(4, 'bandages'), Counted.many(2, 'pair of boots'), Counted.many(2, 'lens')])
+      .toEqual(['four bandages', 'two pairs of boots', 'two lenses']);
   });
 });
