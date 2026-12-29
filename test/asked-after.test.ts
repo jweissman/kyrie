@@ -71,7 +71,8 @@ class Village {
     return (QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label.split(' · ')[0]!);
   }
   static async kept(): Promise<Tiny> {
-    const t = await Village.start(`${ruth} Initially Assert manner(hob, manner_grim).`);
+    const t = await Village.start(`${ruth} Initially Assert manner(hob, manner_grim).
+      Topic hob_cattle with hob "Ask Hob Ware about the cattle" when true once { Says "'Thin,' says Hob Ware.". }`);
     expect(await Village.ask(t, 'Hob Ware')).toBe('‘Who is asking?’ says Hob Ware.');
     return t;
   }
@@ -148,12 +149,13 @@ describe('an answer kept back', () => {
     const t = await Village.kept();
     expect([Village.told(t), Village.won(t)]).toEqual([[],
       ['Tell Hob Ware the need plainly', 'Put a coin down for Hob Ware', 'Press Hob Ware for it']]);
-    // Each a row of the talk with him: the two words say how they look, and that each is tried once.
+    // They are the company's answers to his question, and the page till one is given, his cattle after them: the two
+    // words say how they look, and that each is tried once.
     await t.play('Talk to Hob Ware');
     const frame = { screen: t.screen, leaf: t.leaf } as Frame;
     expect((QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label)).toEqual([
       'Tell Hob Ware the need plainly · an even chance · one try', 'Put a coin down for Hob Ware',
-      'Press for it · an even chance · one try', 'Leave it there…']);
+      'Press for it · an even chance · one try', 'Take your leave']);
   });
   it('is bought for a coin, which he keeps, and he answers that company from then on', async () => {
     const t = await Village.kept(), had = Village.coin(t);

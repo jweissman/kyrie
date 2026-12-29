@@ -9,4 +9,7 @@ export class Services {
   // The words by the way (bonds.kyr's words that warm: DR-522). Said in a talk while it goes on, they are never what
   // it goes on for: with only one of them left to say, the talk is over (TalkOver), and no page is made for it.
   static readonly asides: ReadonlySet<string> = new Set(['praise', 'jest', 'hearten']);
+  // The ways with an answer kept back (services.kyr's plead_need, coin_down and press_for: DR-524). "Who is asking?"
+  // is a question put to the company, and these are its answers to it: they are the page till one is given.
+  static readonly answers: ReadonlySet<string> = new Set(['plead_need', 'coin_down', 'press_for']);
 }

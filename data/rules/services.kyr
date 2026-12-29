@@ -279,7 +279,7 @@ Module world_services "Lodging, goods and camping" {
   Query hasAnswer(g: group, w: want) means provides(?h, w) and neighbourOf(?h, g).
   Query withholds(g: group, c: group, w: want) means hasAnswer(g, w) and closeMouthed(g) and not wonOver(g, c).
   // While the company has the want and knows of nobody: answered elsewhere, the three ways go with the need.
-  Query heldBack(g: group, c: group, w: want) means keepsBack(g, c, w) and wanting(c, w) and not knowsOne(c, w).
+  Query keptFrom(g: group, c: group, w: want) means keepsBack(g, c, w) and wanting(c, w) and not knowsOne(c, w).
   Rule after_kept heard near ?g when inquiring(?c, ?g, ?w) and withholds(?g, ?c, ?w)
     says "'Who is asking?' says {?g}." {
     Assert keepsBack(?g, ?c, ?w).
@@ -288,7 +288,7 @@ Module world_services "Lodging, goods and camping" {
   Action plead_need(actor: group, informant: group, wanted: want, site: place) "Tell {informant} the need plainly" {
     Speaker informant.
     Time 1 minute.
-    Requires able(actor) and at(actor, site) and at(informant, site) and heldBack(informant, actor, wanted)
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
       and not deafTo(informant, actor).
     Resolve check(actor, persuasion, dc_fair).
     On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
@@ -299,7 +299,7 @@ Module world_services "Lodging, goods and camping" {
   Action coin_down(actor: group, informant: group, wanted: want, site: place) "Put a coin down for {informant}" {
     Speaker informant.
     Time 1 minute.
-    Requires able(actor) and at(actor, site) and at(informant, site) and heldBack(informant, actor, wanted)
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
       and quantity(actor, gold) >= 1.
     On success { Decrease quantity(actor, gold) by 1. Increase quantity(informant, gold) by 1.
       Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
@@ -308,7 +308,7 @@ Module world_services "Lodging, goods and camping" {
   Action press_for(actor: group, informant: group, wanted: want, site: place) "Press {informant} for it" {
     Speaker informant.
     Time 1 minute.
-    Requires able(actor) and at(actor, site) and at(informant, site) and heldBack(informant, actor, wanted)
+    Requires able(actor) and at(actor, site) and at(informant, site) and keptFrom(informant, actor, wanted)
       and not deafTo(informant, actor).
     Resolve check(actor, intimidation, dc_hard).
     On success { Retract keepsBack(informant, actor, wanted). Assert wonOver(informant, actor).
