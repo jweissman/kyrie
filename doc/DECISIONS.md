@@ -4383,6 +4383,14 @@ A broken blow or a target beyond reach costs the attacker the blow.
 
 Source: asks/2026-12-29-celerity.md. Adds to DR-601. Capability: I-play/fights.feature.
 
+### DR-604 · Keep the casting as the body changes · 2026-12-29 · active
+
+Shapechange lets its caster choose another body once on each later turn, keeping the
+original expiry and dispel group. An animal melds the wearer’s gear until the form ends.
+A winged scout can chart a neighbouring place for the company without marking a visit.
+
+Source: asks/2026-12-29-more-bodies.md. Adds to DR-602. Capability: III-simulation/spell-anatomy.feature. Rows: OR-9878.
+
 ### DR-592 · A virtue is what it inclines its bearer to, what it does as a fight begins, and an act of its own; two borne together are written as one is · 2026-12-29 · active
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:

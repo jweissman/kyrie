@@ -410,16 +410,23 @@ special attacks. Kyr also gives each animal a field use (DR-602).
 1. **Choose a body.** Fourth-level Polymorph offers a living subject a mouse or eagle at
    1 HD, wolf or spider at 2, bear, constrictor or reef shark at 3. The mouse uses rat scores
    and a one-die floor. Shapechange offers all seven plus the dragon to the caster.
-   Changing again during the same casting remains open.
+   On each later combat turn the caster can switch once for free. Field changes use the
+   ordinary two-minute field action. Both keep the original duration, caster level and
+   dispel group. The condition carries the choice across saves (DR-604). The animal
+   variants read their minimum Hit Dice from the same breeds that supply their attacks.
+   Eligible breeds are still selected by hand.
 2. **Borrow attacks.** The subject keeps its attack progression. Bear and eagle strike
    three times. A wolf can trip, a spider can poison and a constrictor can seize its prey.
    Damage from squeezing a held creature remains open.
 3. **Keep custody.** An animal's weapon returns with any remaining enchantment.
-   Armour, shields, worn effects and actions requiring hands still need anatomy checks.
+   Animal forms suspend worn armour, shields, hooks and item skills. The dragon
+   keeps equipment. Speech, tools and actions requiring hands still need anatomy checks.
 4. **Use the body.** Bear strength, wolf woodcraft, spider and snake climbing and eagle
    wayfinding use company skills. At the Quittance rent office a mouse can slip under
-   the door and pull the bolt. A reef shark grants underwater breathing. Separate scout
-   locations, shark movement on land and footing at expiry remain open.
+   the door and pull the bolt. A reef shark grants underwater breathing. Eagles and
+   dragons can chart a visible, unbarred route to a neighbouring outdoor place on the
+   same plane. The scout returns within the action. Separate scout locations, shark
+   movement on land and footing at expiry remain open.
 5. **Keep the consequences.** Polymorph lasts a minute per caster level and Shapechange ten.
    Both persist on the road. A rope fixed by a spider and a bolt drawn by a mouse stay put
    after expiry (test/field-magic.test.ts and test/metamorphosis.test.ts). Death and revival

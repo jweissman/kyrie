@@ -213,6 +213,26 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: Metamorphosis
     Test: offers seven animal shapes and the dragon at the summit of both books
 
+  Scenario: A free change on each later turn
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: switches once on later turns in both books without losing the ordinary action
+
+  Scenario: The saved spell can still change bodies
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: changes on the road with an empty slot and keeps the original expiry across a reload
+
+  Scenario: A scout charts a route without a visit
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: charts a path by air while the company stays behind
+
+  Scenario: Worn gear returns intact
+    Spec: test/metamorphosis.test.ts
+    In: One casting in many bodies
+    Test: melds armour, shield and weapon hooks until the animal returns to its own body
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
@@ -220,8 +240,8 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
     Note: Seven animals lend their bodies in combat and on the road. Shapechange also offers a dragon.
-      A bite can trip, hold or poison. Armour, worn effects, health rules and changing forms during
-      Shapechange remain open.
+      A bite can trip, hold or poison. Animal forms meld worn equipment. Shapechange permits
+      repeated changes. Health rules, speech and actions requiring hands remain open.
     Status: open (29 Dec)
     When: M22-gamma, Game
 

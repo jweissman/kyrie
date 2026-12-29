@@ -36,7 +36,7 @@ export class WornSlots {
       if (i) { taken.add(i.id); }
       return { slot, cell: n > 1 ? `${slot}-${n}` : slot,
         ...i ? { item: { id: i.id, name: catalog.get(i.definition).name, kind: i.definition,
-          ...changed && catalog.get(i.definition).weapon ? { stowed: true as const } : {} } } : {} };
+          ...changed ? { stowed: true as const } : {} } } : {} };
     });
   }
   // The light cell with the flame they bear, where they bear one: lit where the place is unlit, else put out and

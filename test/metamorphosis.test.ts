@@ -1,3 +1,7 @@
+import { ModuleWriter } from 'kyr-lang';
+import { CombatChecks } from '../src/rules/combat-checks';
+import { ItemCatalog } from '../src/item-catalog';
+import { WornSlots } from '../src/presentation/worn-slots';
 import { describe, expect, it } from 'bun:test';
 import { Battle } from '../src/arena';
 import { Content } from '../src/content';
@@ -101,5 +105,92 @@ describe('Metamorphosis', () => {
       expect(changed.slots![8]).toBe(1);
       expect(changed.equipment.routine?.map(w => w.id)).toEqual(['claws', 'claws', 'bite']);
     }
+  });
+});
+
+describe('One casting in many bodies', () => {
+  it('switches once on later turns in both books without losing the ordinary action', () => {
+    for (const id of ['shapechange', 'shapechange_divine']) {
+      const mage = adept([id]);
+      if (id.endsWith('divine')) { mage.classId = 'cleric'; mage.wisdom = 22; }
+      mage.slots![8] = 1;
+      mage.ready![8] = [id]; mage.prepared![8] = [id];
+      const b = new Battle({ id, combatants: [mage, foe()], abilities: Content.abilities }, 'switch');
+      const pick = (ability: string) => b.legalCommands().find(c => c.ability === ability);
+      const self = () => b.state.combatants.find(f => f.id === mage.id)!;
+      const body = () => self().statuses.find(s => s.shapechange === id)!;
+      const next = () => { while (b.acting !== mage.id && !b.view.outcome) { b.act(); } };
+      expect(pick(id + '__become_bear')).toBeUndefined();
+      b.step(pick(id + '__eagle')!);
+      next();
+      for (const [form, status] of [['bear', 'polymorphed'], ['dragon', 'shapechanged'], ['shark', 'shark_form']] as const) {
+        const before = body(), turn = b.view.turn;
+        expect(before.dispelGroup).toBeDefined();
+        b.step(pick(id + '__become_' + form)!);
+        expect(body()).toEqual({ ...before, id: status });
+        expect(self().slots![8]).toBe(0);
+        expect(b.view.turn).toBe(turn);
+        expect(b.offered.some(c => c.ability.includes('__become_'))).toBeFalse();
+        expect(pick('melee')).toBeDefined();
+        b.step(pick('wait')!);
+        next();
+      }
+    }
+  });
+  it('changes on the road with an empty slot and keeps the original expiry across a reload', async () => {
+    const t = await road(false, 1, 17);
+    await prepare(t, 'shapechange');
+    await press(t, 'field_spell(t__member_party_1,shapechange__mouse,t__member_party_1)');
+    const store = storeOf(t), mouse = store.get(owner).state.conditions.find(s => s.id === 'mouse_form')!;
+    expect(store.get(owner).state.ready![8]).toEqual([]);
+    await press(t, 'field_spell(t__member_party_1,shapechange__become_shark,t__member_party_1)');
+    FieldUse.advance(store, 1, []);
+    const saved = new CreatureStore(store.catalog, JSON.parse(JSON.stringify(store.snapshot)));
+    const shark = saved.get(owner).state.conditions.find(s => s.id === 'shark_form')!;
+    expect(shark.dispelGroup).toBe(mouse.dispelGroup);
+    expect(shark.remaining).toBeLessThan(mouse.remaining);
+    expect(PartyCapabilities.brings(saved.catalog, 'through_cracks', saved.get(owner))).toBeFalse();
+    expect(PartyCapabilities.brings(saved.catalog, 'breathe_underwater', saved.get(owner))).toBeTrue();
+    FieldUse.perform(saved, [owner], { ability: 'shapechange__become_spider', caster: owner, target: owner, seed: 'web' });
+    expect(saved.get(owner).state.conditions.find(s => s.id === 'spider_form')).toEqual({ ...shark, id: 'spider_form' });
+    for (let i = 1; i <= 17; i++) { FieldUse.advance(saved, i, []); }
+    expect(() => FieldUse.perform(saved, [owner],
+      { ability: 'shapechange__become_mouse', caster: owner, target: owner, seed: 'late' })).toThrow();
+  });
+  it('charts a path by air while the company stays behind', async () => {
+    const t = await road(false, 2, 17);
+    await prepare(t, 'polymorph');
+    expect(offered(t, 'fly_ahead(')).toBeUndefined();
+    await press(t, 'field_spell(t__member_party_1,polymorph__eagle,t__member_party_2)');
+    await press(t, 'fly_ahead(t__cave,t__member_party_2)');
+    expect(t.world.test(ModuleWriter.call('at', 'party', 't__green'))).toBeTrue();
+    expect(t.world.test(ModuleWriter.call('charted', 'party', 't__cave'))).toBeTrue();
+    expect(t.world.test(ModuleWriter.call('been', 'party', 't__cave'))).toBeFalse();
+    expect(offered(t, 'fly_ahead(')).toBeUndefined();
+  });
+  it('melds armour, shield and weapon hooks until the animal returns to its own body', () => {
+    const book = ItemCatalog.canon, c = CombatProjection.creature(adept(['polymorph', 'shapechange']));
+    c.state.inventory = ['chainmail', 'round_shield', 'longsword_of_flames', 'boots_of_elvenkind'].map(definition =>
+      ({ id: 'owned_' + definition, definition, equipped: true }));
+    const f = CombatProjection.fighter(book, c, 'fighters'), gear = structuredClone(f.equipment);
+    expect(gear).toMatchObject({ armorAc: 5, shield: 1 });
+    expect(gear.hooks.onAttackHit).toHaveLength(1);
+    expect(CombatChecks.bonus(f, 'stealth', 'dexterity').trained).toBeGreaterThan(0);
+    const { cast } = trial(f, [foe()]);
+    cast('polymorph__wolf');
+    expect(f.equipment).toMatchObject({ armorAc: 0, hooks: {}, modifiers: {} });
+    expect(f.equipment.shield).toBeUndefined();
+    expect(CombatChecks.bonus(f, 'stealth', 'dexterity').trained).toBe(0);
+    const held = CombatProjection.creature(f, c);
+    expect(held.state.inventory).toEqual(c.state.inventory);
+    expect(WornSlots.of(book, held).filter(s => s.item?.stowed)).toHaveLength(4);
+    expect(PartyCapabilities.brings(book, 'stealth', held)).toBeFalse();
+    const restored = CombatProjection.fighter(book, held, 'fighters');
+    const { context, cast: again } = trial(restored, [foe()]);
+    expect(() => again('shapechange__become_eagle')).toThrow();
+    restored.statuses.find(s => s.id === 'wolf_form')!.remaining = 0;
+    Effects.expire(restored, () => true, context);
+    expect(restored.equipment).toEqual(gear);
+    expect(CombatChecks.bonus(restored, 'stealth', 'dexterity').trained).toBeGreaterThan(0);
   });
 });

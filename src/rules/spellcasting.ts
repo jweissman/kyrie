@@ -117,7 +117,13 @@ export class Spellcasting {
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
-  static affordable(caster: Caster, ability: Spell): boolean {
+  static affordable(caster: Caster, ability: Spell & { effects?: ArenaAbility['effects'] }): boolean {
+    const change = SpellModes.change(ability.id);
+    if (change) {
+      const effect = ability.effects?.[0];
+      return effect?.kind === 'apply' && !!(caster.conditions ?? caster.statuses)
+        ?.some(s => s.shapechange === change && s.remaining > 0 && s.id !== effect.status);
+    }
     if ((caster.conditions ?? caster.statuses)?.some(s => s.id === 'mist_body')
       && !['wait', 'flee'].includes(ability.id ?? '')) { return false; }
     if (caster.channel && !caster.channel.holding && caster.channel.spell === ability.id) { return true; }

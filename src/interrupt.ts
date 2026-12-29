@@ -8,6 +8,7 @@ import { HeavyBlow } from './heavy-blow';
 import type { Command, Fighter } from './model';
 import { Parley } from './parley';
 import { Quarry } from './quarry';
+import { SpellModes } from './rules/spell-modes';
 import { Targeting } from './rules/targeting';
 
 // The initiative cursor stays on the striker. Only the next choice belongs to the defender.
@@ -29,7 +30,7 @@ export class Interrupt {
     if (!this.paid) { return [wait, { ...wait, ability: 'celerity' }]; }
     const acts = this.options.commands(this.caster, at).filter(c => {
       const a = this.kit.get(c.ability)!;
-      return !a.windup && !ApparentTime.gives(a) && a.id !== Parley.id && a.id !== 'wait'
+      return !a.windup && !SpellModes.change(a.id) && !ApparentTime.gives(a) && a.id !== Parley.id && a.id !== 'wait'
         && !a.effects.some(e => e.kind === 'travel' || e.kind === 'flee' || e.during);
     });
     return [wait, ...acts];

@@ -293,7 +293,8 @@ export class CreatureFacts {
     for (const item of c.state.inventory ?? []) { scope.catalog.get(item.definition); }
     changes.push(...this.burden(scope, reference, c));
     changes.push(...this.calling(c, reference, scope, learned));
-    const known = new Set([...learned, ...Object.keys(scope.catalog.abilities(c))]);
+    const worn = ConditionSense.breed(c.state.conditions) ? [] : Object.keys(scope.catalog.abilities(c));
+    const known = new Set([...learned, ...worn]);
     for (const id of SpellModes.fieldChoices(learned)) { known.add(id); }
     const useful = scope.field.filter(a => CreatureFacts.helps(a, c, scope.catalog) && !Tended.blocks(a, c));
     if (has.has('relieves')) {

@@ -97,7 +97,9 @@ export class CombatProjection {
         name: catalog.get(id.slice(5)).name, use: catalog.get(id.slice(5)).use!,
         ...catalog.get(id.slice(5)).casterLevel !== undefined
           ? { casterLevel: catalog.get(id.slice(5)).casterLevel } : {} }])) };
-    const skills = PartyCapabilities.training(catalog, creature);
+    // Worn skill grants travel on the equipment so they can vanish and return during a fight.
+    const inventory = creature.state.inventory?.filter(i => !i.equipped);
+    const skills = PartyCapabilities.training(catalog, { ...creature, state: { ...creature.state, inventory } });
     const alignment = creature.alignment ?? catalog.bodyOf(creature.raceId)?.alignment;
     return { id: creature.id, name: creature.name, raceId: creature.raceId,
       ...alignment ? { alignment } : {},

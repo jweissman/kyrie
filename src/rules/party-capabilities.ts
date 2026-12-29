@@ -34,7 +34,7 @@ export class PartyCapabilities {
   static skilled(catalog: ItemCatalog, id: string, c: Creature, at: PerkContext = {}): boolean {
     if (!this.up(c)) { return this.unheld(id, c); }
     return this.knows(id, c)
-      || (c.state.inventory ?? []).some(i => this.lends(catalog, i, id))
+      || this.available(c).some(i => this.lends(catalog, i, id))
       || c.state.conditions.some(s => Conditions.of(s.id)?.grants?.includes(id))
       || (id === this.keen && Searching.finds(c, at));
   }
@@ -57,7 +57,7 @@ export class PartyCapabilities {
     const alive = creatures.filter(c => c.state.hp > 0 && !c.state.conditions.some(s => Conditions.skips(s.id)));
     const trained = alive.find(c => this.trained(id, c));
     if (trained) { return [trained]; }
-    const specialist = alive.find(c => (c.state.inventory ?? []).some(i => this.lends(catalog, i, id))
+    const specialist = alive.find(c => this.available(c).some(i => this.lends(catalog, i, id))
       || (Callings.of(c.classId ?? '')?.skills ?? []).includes(id)) ?? alive.find(c => this.aid(catalog, id, c));
     if (specialist) { return [specialist]; }
     // A condition can bring a capability while it lasts: whoever holds the lit torch brings light.
@@ -90,7 +90,7 @@ export class PartyCapabilities {
     }
     for (const id of this.gifts(c)) { skills.add(id); }
     // What a charm gives, carried or worn (Charm.gives: the Bonfire burns in the dark, OR-7987).
-    for (const i of c.state.inventory ?? []) {
+    for (const i of this.available(c)) {
       for (const id of catalog.get(i.definition).charm?.gives ?? []) { skills.add(id); }
     }
     for (const i of this.carried(catalog, c)) {
@@ -124,7 +124,11 @@ export class PartyCapabilities {
   }
   // What is to hand: worn, or carried if it is not a thing to wear.
   private static carried(catalog: ItemCatalog, c: Creature): { definition: string; equipped?: boolean }[] {
-    return (c.state.inventory ?? []).filter(i => this.ready(catalog, i));
+    return this.available(c).filter(i => this.ready(catalog, i));
+  }
+  private static available(c: Creature) {
+    const items = c.state.inventory ?? [];
+    return Conditions.breed(c.state.conditions) ? items.filter(i => !i.equipped) : items;
   }
   private static ready(catalog: ItemCatalog, i: { definition: string; equipped?: boolean }): boolean {
     return !!i.equipped || !catalog.get(i.definition).slot;

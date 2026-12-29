@@ -346,6 +346,16 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, greater_arcane_sight)) {
     Retract identifiedAura(?c, ?s, ?m, ?a).
   }
+  // A winged scout makes one circuit and returns. The company has a chart but has not visited.
+  Action fly_ahead(actor: group, flier: member, site: place, destination: place) "Scout the way to {destination} from the air ({flier})" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and memberOf(flier, actor) and awake(flier)
+      and brings(flier, aerial_scouting) and not indoors(site) and connects(?way, site, destination)
+      and visibleTo(?way, actor) and not barredFor(?way, actor) and not closed(destination)
+      and not indoors(destination) and samePlane(site, destination) and not chart(actor, destination).
+    On success { Assert charted(actor, destination). }
+    Result "{flier} circles back. You can trace the way to {destination}.".
+  }
   // A sensor charts a place without bringing the company there. Only the eye can go on.
   Relation sensor(member, ability, place).
   Measure sensorUntil(member, ability) private.

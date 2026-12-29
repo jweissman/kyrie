@@ -2,6 +2,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import { Conditions } from './ports/conditions';
 import { Effects, type EffectContext } from './effects';
 import type { Fighter } from './model';
+import { SpellModes } from './rules/spell-modes';
 import { Positions } from './rules/positions';
 
 // Apparent time grants personal actions. The rest of the initiative order and its clocks stand still.
@@ -19,6 +20,7 @@ export class ApparentTime {
         && ['apply', 'heal', 'remove', 'defend', 'flee'].includes(e.kind))));
   }
   static continues(a: ArenaAbility, actor: Fighter, context: EffectContext): boolean {
+    if (SpellModes.change(a.id)) { return true; }
     const held = this.held(actor);
     if (!held || actor.hp <= 0) { return false; }
     if (!this.gives(a) && --held.remaining <= 0) {
