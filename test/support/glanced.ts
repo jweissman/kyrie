@@ -118,6 +118,13 @@ export class Glanced {
     const m = QuestionMenu.drawn(this.frame(), 'here', []);
     return [...m.choices.map(c => c.id), ...m.overland ?? []];
   }
+  // Whether the page draws an act to choose: a row of its menu; or, of what somebody here is led for at one press
+  // (Served), a word of theirs, whose talk is a row of it.
+  draws(id: string): boolean {
+    const menu = new Set(this.menu()), who = SceneModel.build(this.screen).subjects
+      .find(s => Attending.all(s.choices).some(c => c.id === id));
+    return menu.has(id) || (!!who && menu.has(`${who.id}#talk`));
+  }
   // Every command a player can reach from here: the place and everything opened under it, the pack, each member.
   reachable(): Set<string> { return new Set(this.choices().flatMap(c => c.command ? [c.command] : [])); }
   private choices() {

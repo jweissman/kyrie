@@ -22,11 +22,13 @@ export class ImpatientWalk {
       '--opening', 'oubliette']))).journey;
   }
   static glance(j: Journey): Glance { return Narrator.leaf(j.campaign, ScreenModel.build(j.campaign)).glance!; }
-  // The page's gold taken, as the run took it.
+  // The page's gold taken, as the run took it: a talk led to for a word of the aim's opens on that word, which is put
+  // (whoever is likeliest to know of the sister is asked after her, since 29 December: OR-13470).
   static async gold(j: Journey, n: number): Promise<void> {
     for (let i = 0; i < n; i++) {
-      const a = this.glance(j).acts[0]!;
-      await j.perform(a.command ?? a.choice, a.label);
+      const a = this.glance(j).acts[0]!, word = a.continues && a.choice.endsWith('#talk') ? a.for : undefined;
+      if (!word || a.unmet) { await j.perform(a.command ?? a.choice, a.label); }
+      if (word) { await j.perform(word, word); }
     }
   }
   // Out of the pit, Morrow at its grate refused, Kell asked what is owed, Aled cut loose, Wenna levered out, and Morrow
@@ -43,9 +45,10 @@ export class ImpatientWalk {
   }
   // Back at the shrine with all she can carry, led first on from the mill until she is where it is sold, in twenty-five
   // rows at most (the workings, the light and what lay in the rooms on the way, and home with it: OR-13070, OR-13340;
-  // twenty of them, and sixteen since a bed and a pile are one press each, OR-12946): where the banner sends her with
-  // it (sale) and, sold, the way back in; then Wenna down, Tam at four, her binding tried and failed: what the banner
-  // said each time, or where it led with nothing said, and its breaches.
+  // twenty of them, sixteen since a bed and a pile are one press each, OR-12946, and eighteen with the two at the
+  // shrine who are asked after the sister, OR-13470): where the banner sends her with it (sale) and, sold, the way back
+  // in; then Wenna down, Tam at four, her binding tried and failed: what the banner said each time, or where it led
+  // with nothing said, and its breaches.
   static async shrine(): Promise<{ at: string | undefined; sale: string | undefined;
     back: [string | undefined, string[]]; down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;

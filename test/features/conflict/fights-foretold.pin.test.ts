@@ -129,7 +129,10 @@ describe('Conflict › One fact, one reckoning', async () => {
     // the crossing reads "a hard fight … you could fall" by torchlight and by candlelight alike, so the candle changes
     // nothing to tell; where it changes the forecast, it says so (the clause itself: test/small/forecast-cause).
     // And from the dark, the light had is part of why (28 December: set down at the mouth, she carries no torch lit).
-    expect(after?.cause).toEqual(after?.danger === before?.danger ? undefined
+    // Nothing more to tell, that is: why it had changed already, the two mended since they last heard of it, is said by
+    // either light (29 December, the walk here led by who is asked after the sister: OR-13470).
+    expect(before?.danger).toBeDefined();
+    expect(after?.cause).toEqual(after?.danger === before?.danger ? before?.cause
       : expect.stringMatching(/^(you have a light and )?you go by candlelight$/));
     expect(contract.changed(c, ScreenModel.build(c))).toEqual([]);
   });

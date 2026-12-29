@@ -70,7 +70,8 @@ export class Owed {
     return c.kind === 'assert' && name === 'handed' && to === actor && Owed.worth(world, catalog, what!);
   }
   // Whether a topic that pays is for something done (a cart righted, a band put down, a thing brought back), and not
-  // on offer to whoever has heard of it, has the coin or comes on the day: an advance on a job, a digger's first pay.
+  // on offer to whoever has heard of it, has the coin, comes on the day or is of a trade: an advance on a job, a
+  // digger's first pay, the bread that one of a craft gives another for talking shop.
   static due(module: Module, topic: string): boolean {
     return this.done(module.actions.find(a => a.id === topic)?.requires);
   }
@@ -83,7 +84,7 @@ export class Owed {
       default: return false;
     }
   }
-  private static readonly open: ReadonlySet<string> = new Set(['able', 'distinct', 'knows', 'capable', 'lowly']);
+  private static readonly open: ReadonlySet<string> = new Set(['able', 'distinct', 'knows', 'capable', 'craft', 'lowly']);
   // A thing given that is worth something: a treasure, or of a kind the catalog prices.
   private static worth(world: World, catalog: ItemCatalog, thing: string): boolean {
     const kind = world.module.relations.some(r => r.name === 'itemKind') ? world.one('itemKind', thing) : undefined;

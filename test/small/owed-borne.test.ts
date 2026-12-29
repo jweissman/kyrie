@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Owed } from '../../src/narrative/owed';
 import { PlayerView } from '../../src/presentation/player-view';
 import { Voice } from '../../src/narrative/voice';
 import { VoiceContext } from '../../src/narrative/voice-context';
@@ -32,9 +33,15 @@ describe('a payoff inside a talk is borne outside it', () => {
     const sold = (coin: string) => Tiny.start(ditch.replace('Goal false.', `
       Topic meal with carter "Have a meal of the wagoner" when quantity(party, gold) >= 2 once {
         Says "'There,' says the wagoner.". On discuss { ${coin} Increase quantity(actor, rations) by 1. } }
+      Topic shop with carter "Talk shop with the wagoner" when craft(actor, craft_mechanisms) once {
+        Says "'You know wheels,' says the wagoner.". On discuss { Increase quantity(actor, rations) by 1. } }
       Initially Set quantity(party, gold) to 20. Goal false.`), { horizon: ['inhabitants', 'probing'], earned: true });
     expect((await sold('')).screen.paying).toEqual(['t__meal']);
-    expect((await sold('Decrease quantity(actor, gold) by 2.')).screen.paying ?? []).toEqual([]);
+    const bought = await sold('Decrease quantity(actor, gold) by 2.');
+    expect(bought.screen.paying ?? []).toEqual([]);
+    // Nor is what anyone of a trade is given owed for something done, as his thanks are for the wheel: thorn's first
+    // act on coming in had been to talk shop, before the way that its aim goes (29 December).
+    expect(['carter_thanks', 'shop', 'meal'].map(id => Owed.due(bought.campaign.module, `t__${id}`))).toEqual([true, false, false]);
   });
   it('by the wagoner, once his wheel is out of the ditch', async () => {
     const t = await Tiny.start(ditch, { horizon: ['inhabitants', 'probing'], earned: true });
