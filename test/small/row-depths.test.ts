@@ -152,6 +152,11 @@ describe('a row\'s intent', () => {
     expect(RowDepth.intent('Ask the gatekeeper to let us through · one try'))
       .toBe('Ask the gatekeeper to let us through');
   });
+  // The golden walk had met no band that talks until the footpads stood on its road (OR-12097).
+  it('calls a pretence a lie on one line, and says beyond it which', () => {
+    const { intent, says } = RowDepth.of('Pretend to two footpads you are after the same thing · one try');
+    expect([intent, says]).toEqual(['Lie to two footpads', 'You are after the same thing · one try']);
+  });
   it('says under its intent what its title says beyond it, never its words again', () => {
     const cases: [string, string | undefined][] = [
       ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Down the cut to Porthalen · likely · one try'],

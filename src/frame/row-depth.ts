@@ -134,6 +134,8 @@ export class RowDepth {
     // Of a thing named before its act, what the act says beyond the act drawn ("And let her deal you a hand").
     const thing = this.titled.exec(full), act = this.titled.exec(drawn);
     const [title, intent] = thing ? [this.upper(thing[2]!), this.upper(act?.[2] ?? drawn)] : [full, drawn];
+    const lie = intent.startsWith('Lie to ') && this.lie.exec(title)?.[2];
+    if (lie) { return this.upper(lie); }
     if (intent === title || !title.startsWith(intent)) { return undefined; }
     const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
     if (!rest || this.repeats(intent, rest)) { return undefined; }
@@ -204,7 +206,7 @@ export class RowDepth {
   // And a row led for what the company needs keeps the need, its place made shorter ("To the loft, for your own bed"),
   // or gone: "Go for a bed" (DailyNeeds, OR-11311).
   private static readonly steps = ['wanted', 'noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded',
-    'nameless', 'named', 'firsted', 'between', 'told', 'measured', 'quartered', 'owned'] as const;
+    'nameless', 'named', 'firsted', 'between', 'told', 'pretended', 'measured', 'quartered', 'owned'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
   }
@@ -242,6 +244,9 @@ export class RowDepth {
     const m = /^(To|Into|Onto|Along) the ([\w-]+) between ([A-Z][\w'’-]*) and ([A-Z][\w'’-]*)$/.exec(t);
     return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : /^To the way into [A-Z][\w'’-]*(?= and )/.exec(t)?.[0];
   }
+  // "Pretend to two footpads you are after the same thing" as "Lie to two footpads": what the lie is, said beyond it.
+  private static pretended(t: string): string { return t.replace(this.lie, 'Lie to $1'); }
+  private static readonly lie = /^Pretend to (.+?) (you are .+)$/;
   // "Gather a handful of bergamot leaves" as "Gather bergamot leaves": how much of it is for the title to say.
   private static measured(t: string): string | undefined {
     const some = '(?:bunch|bundle|cluster|handful|sprig|strand|twist)';
