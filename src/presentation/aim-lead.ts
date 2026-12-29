@@ -398,7 +398,7 @@ export class AimLeading {
   private static within(campaign: CampaignView, stand: Stand, def: Objective): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, here = stand.here;
     const sites = new Set([here, ...stand.ways.map(e => e.to)].flatMap(id => AimSought.site(byId, id) ?? []));
-    const at = CompanyRecall.toward(campaign, Processes.of(campaign, def).target);
+    const { target, words } = Processes.of(campaign, def), at = CompanyRecall.toward(campaign, target, words.places);
     const apart = AimSought.elsewhere(byId, { here, at, sites });
     const found = [...Undertakings.waits(campaign).searched.map(p => ['hidden', p] as const),
       ...(apart ? [] : AimAdvances.taughtAt(campaign)).map(p => ['taught', p] as const),
