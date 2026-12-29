@@ -4009,6 +4009,27 @@ which there are two other ways; what it costs her is open (OR-13506).
 Source: asks/2026-12-29-playtest.md. Adds to: DR-547. Supersedes in part: DR-539, DR-386. Capability:
 I-play/fights.feature. Rows: OR-13505, OR-13506, OR-13520.
 
+### DR-565 · The yard is behind the smithy, and its straw man is fought in the world by a rehearsal's terms · 2026-12-29 · active
+
+DR-546 asks for a yard early in a life, so that there is always a fight to rehearse. The builder's calls, each of which
+can be taken back.
+
+- **It is behind the smithy, and no place of its own.** The village stays at its six places and the green gains no row;
+  the smith is somebody to say what was seen.
+- **The bout is a real act and a real fight,** each turn on the page, fought by copies of the company as a standing
+  glass's doubles are: nobody is hurt by it, and nothing says that anybody was (`Resolve exercise(band)`). It is never
+  told in a line, however easily it is won.
+- **It teaches the one rule a new life is hurt by not knowing:** a great blow is drawn back before it lands, and is
+  guarded against, or spoilt by a hard enough hit. The straw man draws back its arm so.
+- **It earns some twenty experience, once.** Beaten, its row goes, and the bout is had from the company's page, for
+  nothing more than a rehearsal gives. So it is no way to gather experience without going anywhere (OR-11603).
+- **It is the first fight of the life that fights it,** so that an easily won one after it is told in a line unless it
+  bars the way of the aim (DR-539).
+
+Trade-off: no aim leads there, so a player who never looks in on the smith never sees it.
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play/fights.feature. Rows: OR-13516.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
