@@ -592,7 +592,7 @@ Source: asks/2026-12-17-playtest.md. Capability: I-play/talk-focus.feature. Rows
 
 Source: asks/2026-12-28-narratology.md. Adds to: DR-332, DR-500. Capability: I-play/talk-focus.feature. Rows: OR-13310.
 
-### DR-527 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active
+### DR-527 · A talk is drawn in the place: its painting over the whole page, whoever is spoken with in it, no card on the line · 2026-12-28 · active, in part (DR-548)
 
 "the interlocutors' name now shows up in a box on the border between the portrait and the conversation area. I don't think we should emphasize that borderline; ideally conversation reads as 'just' the scene page with the individual interlocutor sitting presented against the normal scene background." A cloud builder's calls, looked at in photographs at 1280, 1366 by 650, 820 and 390, each of which can be taken back:
 
@@ -3954,6 +3954,17 @@ empty should leave the four (OR-12474): sixteen lives had seemed to say so, and 
 
 Source: the lead, 29 December; On demand 52526196318, 52543524711. Capability: IV-experience/narration.feature. Rows:
 OR-13487, OR-12474.
+
+### DR-548 · In a talk the words stand on plain black, and whoever is spoken with fills the height beside them · 2026-12-29 · active
+
+"I think maybe we need to explore going back to the black rhs design, if only because some of the seated figures have sharp discontinuities which produces awkard lines and negative spaces. If the rhs was simple black, we could make sure they're flush with the bottom and right (and always as full-height as we can represent)." The lead's calls, each of which can be taken back:
+
+- **At a desk's size the right side is black again,** from the page's head to its foot: what is said and what may be said stand on it, with no card's edge about them. The place is seen on the left, behind whoever is spoken with.
+- **A figure is set by the figure, never by the picture's frame.** Where the paint begins and ends is measured once from the cut-out. The figure stands on the page's foot and against the black, as tall as the page can hold with the head whole.
+- **A side the painter cut straight is hidden:** it lies along the page's foot or against the black, where a cut reads as the page's own edge. One cut on the other side is looked at by itself.
+- **It is chosen by looking:** two or three compositions of the same dozen sitters, the seated and the cut among them, side by side at 1280, 1600 and 1920. The upright page keeps its band, held to the same measure.
+
+Source: asks/2026-12-29-the-likeness-in-a-talk.md. Supersedes in part: DR-527 (the place over the whole page, and no column). Adds to: DR-018, DR-379. Capability: I-play/talk-focus.feature. Rows: OR-13523.
 
 ## Done
 

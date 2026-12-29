@@ -278,6 +278,19 @@ Feature: Conversation held to its focus
       heads while speaking); dark-field portraits from OR-1095; the frame census of OR-2540
     When: M22-gamma, Game
 
+  @OR-13523 @P1 @requirement
+  Scenario: Whoever is spoken with fills the height of a desk's page, beside words on plain black
+    Wanted: The likeness in a talk at a desk's size drawn by the figure in it, never by the picture's frame: standing
+      on the page's foot and against the black the words stand on, as tall as the page can hold with the head whole, no
+      side the painter cut straight left showing in the open. The owner: "lots of negative space beneath the
+      character ... some of the seated figures have sharp discontinuities ... flush with the bottom and right (and
+      always as full-height as we can represent)" | the owner, 29 December (asks/2026-12-29-the-likeness-in-a-talk.md)
+    How: DR-548; the paint's bounds and cut sides measured from the cut-outs (scripts/sitters-cut.py); two or three
+      compositions of a dozen sitters on one sheet at 1280, 1600 and 1920, one chosen; the setting-out page and the
+      character's page (OR-13511) draw their figure by the same measure
+    Status: open (29 Dec)
+    When: M22-beta, Game
+
   @OR-9744 @P1 @requirement
   Scenario: A talk is left by a dismiss every client draws, not by a row
     Wanted: A talk is left by a dismiss every client draws, not by a row: the engine offers leaving (and going back)
