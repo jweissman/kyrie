@@ -1,5 +1,6 @@
 import { Goers, type World } from 'kyr-lang';
-import type { Act } from '../presentation/screen-types';
+import type { Act, Screen } from '../presentation/screen-types';
+import { LightLeft } from './light-left';
 
 // What may find the company while an act takes its time, said beside it before it is chosen (OR-1857: "Lever the small
 // stones out of the wall, one by one" took the best part of an hour in the barrow's hall of the bones, and the banshees
@@ -13,6 +14,18 @@ export class Wandering {
   // A night's rest, or as long: what goes about only after dark is said of it, whatever the odds (OR-8543: a camp in
   // the wolves' country had said the cold of a pass and the hobs' ambush, and of the wolves nothing).
   static readonly long = 6 * 60;
+  // Said beside each act that takes its time, with what the company's light will not last through (LightLeft), whether
+  // it is the place's own or somebody's: two hours given to a friend in the deep had said neither (OR-13413).
+  static over({ camp, people, things, expedition: { flame } }: Pick<Screen, 'camp' | 'people' | 'things' | 'expedition'>,
+    world: World, place: string | undefined): Pick<Screen, 'camp' | 'people' | 'things'> {
+    const at = { flame, world, place };
+    return { camp: this.timed(at, camp), people: people.map(p => ({ ...p, acts: this.timed(at, p.acts) })),
+      things: things.map(p => ({ ...p, acts: this.timed(at, p.acts) })) };
+  }
+  private static timed(at: { flame: Screen['expedition']['flame']; world: World; place: string | undefined },
+    acts: Act[]): Act[] {
+    return this.warned(LightLeft.warned(acts, at.flame), at.world, at.place);
+  }
   static warned(acts: Act[], world: World, place: string | undefined): Act[] {
     if (!place) { return acts; }
     return acts.map(a => {

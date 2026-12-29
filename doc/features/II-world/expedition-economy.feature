@@ -709,6 +709,20 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       into one, the way home does as before
     When: M22-beta, Game
 
+  @OR-13413 @P1 @defect
+  Scenario: What a companion asks is no reason to be led to stand where something goes about
+    Wanted: In the stores of s4's deep workings the page had a night under a roof for its next step, and put before it, in
+      gold, two hours there while Diggory Underhill went back to a wall. The mud elementals of the level came at the end
+      of them, and the warrior and Diggory both fell. The row had said nothing of what goes about, nor that their one
+      candle had an hour left
+    Spec: test/favours.test.ts
+    In: what is asked, below, where something goes about
+    Test: leads no answer that would keep the company where something may find it before a step that would not
+    Status: closed (28 Dec, hurt-reds): what may find the company, and that its light will give out, are said of every
+      act that takes the time, what is done with somebody as well as the place's own (test/small/wandering). Such an
+      answer leads before no step that is free of it: the step stays gold, the answers next to it, the asking said
+    When: M22-beta, Game
+
   @OR-13414 @P1 @defect
   Scenario: Warned off by what is beyond it, a company is led back while it is let go
     Wanted: Alone in the sealed vault, warned by a keeper reckoned deadly, Porthalen's warrior was led to its two finds
