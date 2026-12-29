@@ -37,7 +37,8 @@ type Taught = { id: string; text: string; credit?: true };
 // used: of each event a thing's use brought about (an act whose source is a thing: a torch lit), the thing.
 type At = { names: Parameters<typeof CombatPresenter.format>[1]; fight: boolean;
   bouts: ReadonlyMap<CampaignEvent['combat'][number], number>;
-  used?: ReadonlyMap<CampaignEvent['combat'][number], string>; passed?: ReturnType<typeof LineMoments.passed> };
+  used?: ReadonlyMap<CampaignEvent['combat'][number], string>; passed?: ReturnType<typeof LineMoments.passed>;
+  rehearsed?: true };
 // A count the act moved (coin, rations): what it is called, what there was and what there is (OR-5201: kept by its
 // fields where it is made, never written as words and read back).
 export interface Tally { name: string; from: number; to: number }
@@ -304,7 +305,7 @@ export class ActionFeedbackView {
     // of it is told before the fight, not lost (two cold players learned the brood was burned only from the reward).
     const split = event.prelude?.fought ?? 0, onset = event.prelude?.response;
     const at = { names, fight: event.combat.some(e => e.type === 'initiative'), bouts: LineMoments.bouts(event.combat),
-      passed: LineMoments.passed(event) };
+      passed: LineMoments.passed(event), ...event.rehearsed ? { rehearsed: event.rehearsed } : {} };
     if (!event.prelude) { return this.blows(event.combat, before, at); }
     // And the roll of what was done, before what came of it: a warning-off failed into a fight told no roll (CL-10).
     const rolled = event.combat.slice(0, split).filter(e => e.type === 'check').map(e => this.line(e, at));
@@ -317,9 +318,10 @@ export class ActionFeedbackView {
   // A line of what happened made from its event (dice: whether a blow's are said), with what it is and gained; a roll
   // made outside a fight (a check; a save where the act was no fight) is marked as one.
   private static line(e: CampaignEvent['combat'][number], at: At, dice = true): FeedbackLine {
-    const text = CombatPresenter.format(e, at.names, dice);
-    return { text, ...ToldWitness.line(e), ...LineMoments.moment(e, at.names), ...Narration.gain(e, at.names),
-      ...e.type === 'gain' && e.item ? { item: e.item } : {},
+    const text = CombatPresenter.format(e, at.names, dice), { left, ...moment } = LineMoments.moment(e, at.names);
+    // What a bout with straw or a glass's doubles did is nobody's loss: "It cost you 5 HP (5 left)", of one unhurt.
+    return { text, ...ToldWitness.line(e), ...moment, ...left && !at.rehearsed ? { left } : {},
+      ...Narration.gain(e, at.names), ...e.type === 'gain' && e.item ? { item: e.item } : {},
       ...at.bouts.has(e) ? { bout: at.bouts.get(e)! } : {},
       ...e.type === 'status' && at.used?.get(e) ? { used: at.used.get(e)! } : {},
       ...e.type === 'check' || (e.type === 'save' && !at.fight) ? { rolled: true as const } : {} };

@@ -3170,6 +3170,7 @@
     "test/barrow-wronged.test.ts": 8500,
     "test/silver-bell.test.ts": 5300,
     "test/calling-hailed.test.ts": 4200,
-    "test/worth-fighting.test.ts": 2700
+    "test/worth-fighting.test.ts": 2700,
+    "test/village-yard.test.ts": 4000
   }
 }

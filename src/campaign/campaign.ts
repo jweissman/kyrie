@@ -302,8 +302,8 @@ export class Campaign implements WatchHost {
     const action = this.action(id, via), checkpoint = this.begun = this.checkpoint();
     this.executing = true; let battle: Battle | undefined;
     try {
-      if (action.resolve?.name === 'reflection') {
-        battle = CompanyMirror.rehearsed(this, undefined, this.randomSeed(action, 'reflection'));
+      if (CompanyMirror.bouts.has(action.resolve?.name ?? '')) {
+        battle = CompanyMirror.bout(this, action.resolve!, this.randomSeed(action, action.resolve!.name));
       } else if (action.resolve?.name === 'combat') { battle = this.encounterBattle(id); }
       if (battle) { yield battle; }
       const result = new CommandResult(this.record, CommandStages.carried(this, action, checkpoint, battle));
@@ -357,7 +357,7 @@ export class Campaign implements WatchHost {
   // command resolves (other than a fight or a rest) happens now.
   // A spell cast for the act (SpellActs) is cast before any of it is done, and what it lends is the company's by then.
   settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
-    if (action.resolve?.name === 'reflection') {
+    if (CompanyMirror.bouts.has(action.resolve?.name ?? '')) {
       if (battle?.state.outcome === 'fighters') {
         FieldUse.doubled(this.creatures, this.current.partyIds, this.world, { battle, events: combat });
         this.refresh();
