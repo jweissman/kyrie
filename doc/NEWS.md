@@ -538,6 +538,10 @@ unchanged: would a player willingly make a fifth expedition?
 - **A fight's first page waits for that fight alone.** It had waited, up to four and a half seconds in one life, while the
   game worked out whether the rooms an aim waits in could be won, which that page does not show (OR-13446).
 - **A trade is gone back from by the ×,** as a talk is left; Back is a row only where nothing else can be pressed (OR-13456).
+  fit one question (OR-13419).
+- **A room under the ground is two pages at most.** Near half of them had been three to six. A chest or a pack is one row,
+  which asks what you take out of it or leave in it; a prize you can see is on the first page; and where there is more to
+  do than two pages hold, "More to do here…" names the rest (OR-13261).
 
 ## Next to land
 

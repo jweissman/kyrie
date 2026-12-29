@@ -80,6 +80,13 @@ export class RestingPage {
     return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? '') || c === this.pressing || c === this.word
       || c === this.advance || this.risked(c) || this.begun(c);
   }
+  // Whether the company stands in a room of a site.
+  get within(): boolean { return this.frame.screen.path.some(p => p.kind === 'site'); }
+  // Whether it is something here for the company to have: a wonder to take up, coins to gather.
+  prize(c: Choice): boolean {
+    return c.tone === 'thing' && (PlaceMarks.of(this.menu, [c])[c.id] ?? [])
+      .some(l => l.witnesses.some(w => w.aspects.includes('payoff')));
+  }
   // Whether it goes on with an act the company has begun here (LeadsOn.begun).
   begun(c: Choice): boolean { return !!c.command && !!this.frame.leaf.glance?.begun?.includes(c.command); }
   // The first that does here what the aim waits on. The box the map had marked, dug up a moment before, had given its
