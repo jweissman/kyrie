@@ -77,6 +77,16 @@
       "effect": "Heal (1d6 + 2) health to party. Grant (1) slots to party. Grant (2) mana to party. Grant (1) uses to party. Remove bleeding from party. Remove tended from party.",
       "description": "A cold night on hard ground: some rest, no more."
     },
+    "bedded_rest": {
+      "name": "A camp with bedding",
+      "effect": "Heal (1d6) health to party. Grant (1) slots to party. Grant (2) mana to party. Grant (1) uses to party.",
+      "description": "What a bedroll, a blanket or a tent adds to a night in the open: a better sleep, and still no bed."
+    },
+    "whetted_blades": {
+      "name": "Blades whetted",
+      "effect": "Apply whetted to party for 4 hours.",
+      "description": "An edge put on the company's blades while it rests."
+    },
     "hour_of_care": {
       "name": "An hour's care",
       "effect": "Heal (1d8 + 1) health to party. Remove bleeding from party.",
@@ -172,6 +182,8 @@
       "slain": "slain",
       "raising": "raise_dead",
       "roughRest": "rough_rest",
+      "beddedRest": "bedded_rest",
+      "whetted": "whetted_blades",
       "shelteredRest": "camp_recovery",
       "care": "hour_of_care",
       "drained": "drained"

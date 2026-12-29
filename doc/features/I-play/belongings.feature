@@ -549,15 +549,13 @@ Feature: Belongings with a history
       that changes a place's topology; a hand mirror to see one's own face; a musical instrument played; manacles to
       walk a prisoner to gaol. Each as a capability or need (OR-9741), never one flag; held by item-pipeline.usable
       and useful rising | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec); 25 Dec, content-1225: 43 of gear's 75 kinds are useful, 37 before. Proved: a rope or a
-      ladder makes a way of a shaft and a rope tied off leaves one (test/small/rope-way); flint and steel strikes the
-      flame a change or a try asks for, a climber's harness has its rope (the catalog's `serves`:
-      test/small/gear-serves); a cloak is worn against cold (test/small/gear-worn); a backpack and a pouch carry
-      (test/small/gear-carries); caltrops and a fishing net are used on a foe (test/small/gear-thrown). 32 kinds
-      remain, each wanting something the rules do not have: a camp kept by a tent or a bedroll (a rest between the
-      rough night and the roof's, and firewood for it); thirst, for the waterskin and the flask; a prisoner taken and
-      a gaol that receives one, for manacles; the garments of OR-9861; fish to catch, a blade to whet, a lock to
-      fit, a whistle heard; and the story's own things (the cell key, the dead man's map, the sandbag, the alms bowl)
+    Status: open (24 Dec); 29 Dec, gear-1229: 53 of the 77 kinds have a use, 38 before (scripts/census/gear-audit.ts,
+      which counts a kind as asked for only where a rule asks for it: OR-13560). New: a camp in bedding, under a tent or
+      by a fire (test/small/gear-camp); water, a barred door, a whistle and fishing (test/small/gear-below); a blade
+      whetted at a rest; boots and gloves against the cold; a skillet to cook in; a needle and thread for whoever tends
+      wounds. 24 remain, each shelved with its reason (the catalog's `idle`), which its entry says. Of those, wanted
+      still: a prisoner taken and a gaol that receives one, for manacles; fine clothes noticed by whoever cares for
+      them (doublet, gown, robe); a mirror to see one's own face; a tent sewn of canvas
     When: M22-beta, World
 
   @OR-9864 @P2 @requirement
@@ -665,6 +663,48 @@ Feature: Belongings with a history
     Test: names a use and its limits for every kind, but those on a list that only gets shorter
     Sources: OR-13536 (the owner, 29 December: "spelled out and readable in the encyclopedia")
 
+  Scenario: A camp slept in bedding or under a tent mends more than bare ground, and less than a bed
+    Spec: test/small/gear-camp.test.ts
+    In: a night in the open
+    Test: mends more of all the company under a tent, once, and less than a bed does
+    Sources: OR-9862, OR-13536 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: Firewood carried up to a pass is burned at the camp, and keeps the cold off
+    Spec: test/small/gear-camp.test.ts
+    In: a camp on a cold pass
+    Test: burns the firewood carried up, once, and the cold does not come
+    Sources: OR-9862 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: A whetstone puts an edge on the company's blades at a rest
+    Spec: test/small/gear-camp.test.ts
+    In: a night in the open
+    Test: is time to whet what cuts or stabs, and no club, nor anything without a stone
+    Sources: OR-9862 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: Water carried below puts off the meal of a descent
+    Spec: test/small/gear-below.test.ts
+    In: water carried below
+    Test: puts the meal of a descent three hours in, and not one
+    Sources: OR-9862; OR-5442 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: A lock or a chain keeps out what wanders while the company sleeps below
+    Spec: test/small/gear-below.test.ts
+    In: a door made fast
+    Test: keeps out what wanders, for as long as the company sleeps behind it
+    Sources: OR-9862 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: A whistle draws a creature out of a room come away from
+    Spec: test/small/gear-below.test.ts
+    In: a whistle
+    Test: draws a savage creature out of a room the company has come away from, and tells of none it has not been in
+    Sources: OR-9862 (the owner, 29 December: "they should each have some use in the game")
+
+  Scenario: A net, or a hook and a line, has a day's food out of a ford
+    Spec: test/small/gear-below.test.ts
+    In: a net, or a hook and a line
+    Test: has a day's food out of a ford by day, once a day
+    Sources: OR-9862 (the owner, 29 December: "they should each have some use in the game")
+
   @OR-13536 @P1 @requirement
   Scenario: Every piece of gear says in the encyclopedia what it is for, and what limits it
     Wanted: "take a pass through the gear as well -- they should each have some use in the game, and some rules or
@@ -674,6 +714,9 @@ Feature: Belongings with a history
       entry cannot say more than the game does. A kind with no use is given one or shelved with its reason (OR-9862)
       | the owner, 29 December (asks/2026-12-29-who-you-are-opens-words.md)
     How: an audit first, a table of every kind by use, rule, limit and what its entry says today
-    Status: open (29 Dec); the audit is doc/design/2026-12-29-gear-audit.md, written by scripts/census/gear-audit.ts;
-      every kind with a use says it and its limits; the kinds with none are the spec's list, which only gets shorter
+    Spec: test/small/gear-entries.test.ts
+    In: what the encyclopedia says a piece of gear is for
+    Test: names a use and its limits for every kind, but those on a list that only gets shorter
+    Status: closed (29 Dec, gear-1229). Every kind's entry says its use and its limits, or why it has none; the audit is
+      doc/design/2026-12-29-gear-audit.md, written by scripts/census/gear-audit.ts. The uses still wanted are OR-9862's.
     When: M22-gamma, Game

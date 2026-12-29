@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Canon } from '../../src/canon/canon';
+import { GearWork } from '../../src/rules/gear-work';
 import { ItemKnown } from '../../src/presentation/item-known';
 
 // A kind of thing that does the work of what is asked (the catalog's `serves`; OR-9741: "an obstacle asks for what is
@@ -93,8 +94,11 @@ describe('a thing that does the work of what is asked', () => {
     expect(ItemKnown.use(t.campaign.catalog, 'flint_and_steel')).toBe('serves for flame');
   });
   it('names only what something can ask for', () => {
-    const serving = Object.entries(Canon.items).filter(([, i]) => i.serves?.length).map(([id, i]) => [id, i.serves]);
-    expect(serving).toEqual([['climbing_harness', ['rope']], ['flint_and_steel', ['flame']], ['piton', ['iron_spikes']],
-      ['pot', ['cooking']], ['rope_of_climbing', ['rope']]]);
+    const serving = Object.entries(Canon.items).filter(([, i]) => i.serves?.some(s => !GearWork.known(s)));
+    expect(serving.map(([id, i]) => [id, i.serves])).toEqual([['climbing_harness', ['rope']], ['flint_and_steel', ['flame']],
+      ['piton', ['iron_spikes']], ['rope_of_climbing', ['rope']]]);
+    // And every work a shared rule asks a thing in hand for has a thing that does it.
+    const done = new Set(Object.values(Canon.items).flatMap(i => i.serves ?? []));
+    expect(GearWork.all.filter(work => !done.has(work))).toEqual([]);
   });
 });

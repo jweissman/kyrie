@@ -10,9 +10,12 @@ import { FieldUse } from './field-use';
 import { Items } from './items';
 import { Environment } from './environment';
 import { Checks } from '../rules/checks';
+import { GearWork } from '../rules/gear-work';
 import { PersonaFacts } from './persona-facts';
 import type { CompanyWords } from '../rules/trait-perks';
 
+// Whom a rest is the better for, by the procedure that betters it.
+type Helped = [ability: string, ids: string[]][];
 interface FieldHost {
   module: Module; creatures: CreatureStore; actors: CampaignActor[]; world: World; seed: string;
   // A check made to come out so, for a test (see Checks.make).
@@ -40,6 +43,20 @@ export class FieldResolver {
     return members.find(id => creatures.get(id).state.hp > 0
       && !creatures.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain));
   }
+  // Whom a rest is the better for by what the company carries (GearWork), as they lie down to it: a night in the
+  // open, for whoever has something to sleep in, never as much as a bed; and any rest, for whoever's blade it can whet.
+  private static helped(rough: boolean, members: string[], { creatures }: FieldHost): Helped {
+    const company = members.map(id => creatures.peek(id)), { beddedRest, whetted } = RuleConstants.combat.ids;
+    return [[beddedRest, rough ? GearWork.bedded(creatures.catalog, company).map(c => c.id) : []],
+      [whetted, GearWork.bladed(creatures.catalog, company).map(c => c.id)]];
+  }
+  private static further(helped: Helped, { creatures, seed }: FieldHost): CombatEvent[] {
+    return helped.flatMap(([ability, ids]) => {
+      const caster = this.tender(ids, creatures);
+      return caster ? FieldUse.perform(creatures, ids, { ability, caster, target: caster, seed: `${seed}:${ability}`,
+        service: 'recover' }) : [];
+    });
+  }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
     call.args = call.args.map(id => EntityIndex.of(host.module.entities).byId.get(id)?.creatureId ?? id);
@@ -48,8 +65,10 @@ export class FieldResolver {
       // Whoever can still tend the others: up, and not dead.
       const caster = this.tender(actor.members, creatures)!;
       const { roughRest, shelteredRest } = RuleConstants.combat.ids;
+      const helped = this.helped(call.name === 'rough', actor.members, host);
       const rested = FieldUse.perform(creatures, actor.members, { ability: call.name === 'rough' ? roughRest
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
+      rested.push(...this.further(helped, host));
       // Whoever has fallen comes round, or does not; a night under a roof is also when a companion takes in what
       // they have learned.
       // Where somebody gives it as their service, a healer's dressing or a host's bed (services.kyr), whoever lies

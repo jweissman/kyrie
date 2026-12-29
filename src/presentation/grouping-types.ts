@@ -45,7 +45,7 @@ export interface GroupingContext {
   names: Names; prices: Map<string, number>; present: Set<string>; passageOf: Map<string, string>;
   fees?: Map<string, number>; several?: Set<string>;
   // Where a night in the open costs something, and what, and whether it is night now (see Exposure).
-  exposed?: Map<string, string>; night?: boolean;
+  exposed?: Map<string, string>; covered?: boolean; night?: boolean;
   // Where a band lies in wait after dark, and who (see Waylaid).
   waylaid?: Map<string, string>;
   // What an act's rule says it tells of (Rule.tells), and whom it is done by or to, where a member (a perk's taker).

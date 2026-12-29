@@ -74,6 +74,13 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Relation servesAs(itemkind, entity).
   Query meets(a: group, n: entity) means capable(a, n) or holding(a, n) or carries(a, n)
     or (following(a, ?l) and holding(?l, n)) or (servesAs(?k, n) and holding(a, ?k)).
+  // Whether something a company carries does this work (a bedroll to sleep in, a skin of water): said once, however many
+  // of its things do (OR-13536).
+  Query carriesFor(a: group, n: entity) means servesAs(?k, n) and holding(a, ?k).
+  // Where there is fish to be had, by a net or a line (roles.kyr's cast_line).
+  Relation fishable(place). Query byFish(a: group) means fishable(?s) and at(a, ?s).
+  // Asleep below behind a door it has locked or chained.
+  Query barredIn(g: group) means asleep(g) and carriesFor(g, door_fastening).
   // A way that asks for climbing, once climbed, is climbed again by the same company, either way, with nobody left who
   // climbs: a climber down below a chain had fallen, and nothing in those rooms could be rested by, nor the chain gone
   // up (OR-13010).

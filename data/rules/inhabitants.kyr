@@ -668,12 +668,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // What lives in the water never comes out of it (an eel, a pike), whatever noise is made at its door (OR-11660).
   Relation keepsWater(group).
   Relation comesOut(temperament). Initially Assert comesOut(temper_savage). Initially Assert comesOut(temper_territorial).
+  // Anybody with a whistle can draw it out of a room they have been in; a born field marshal needs neither (OR-13536).
   Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Draw them out of {whence}" {
-    Requires able(actor) and company(actor) and at(actor, site) and companyHolds(actor, born_fieldmarshal)
+    Requires able(actor) and company(actor) and at(actor, site) and (companyHolds(actor, born_fieldmarshal) or carriesFor(actor, loud_call))
       and temperament(lurker, ?t) and comesOut(?t) and able(lurker) and not routed(lurker) and not tolerates(lurker, actor)
       and not keepsWater(lurker)
       and at(lurker, whence) and not anotherThere(lurker, whence) and connects(way, whence, site)
-      and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker).
+      and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker)
+      and (companyHolds(actor, born_fieldmarshal) or been(actor, whence)).
     Time 5 minutes.
     On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
     Result "You make a noise, and wait. Something comes.".
