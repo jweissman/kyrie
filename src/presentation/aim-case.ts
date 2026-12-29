@@ -66,11 +66,11 @@ export class AimCase {
   get unlit(): Set<string> | undefined { return this.once('unlit', () => CompanyLight.of(this.campaign, this.screen).dark); }
   dark(c: Pick<Candidate, 'exit'>): boolean { return !!this.unlit?.has(this.to(c) ?? ''); }
   // The way toward a healer or a bed, or a bed alone.
-  care(cures = true): Way {
-    return this.once(`care ${cures}`, () => Homeward.way(this.campaign, this.screen, this.open, cures));
+  care(to: 'care' | 'bed' = 'care'): Way {
+    return this.once(`care ${to}`, () => Homeward.way(this.campaign, this.screen, this.open, to));
   }
   get abed(): Candidate | undefined {
-    const { bed } = this.care(false);
+    const { bed } = this.care('bed');
     return bed && DailyNeeds.toward(bed);
   }
   // The act that makes the way on past a threat here safe, where there is one.

@@ -684,6 +684,18 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       what comes out of the deep, who is the trader at the gate now. The six other origins begin in no village
     When: M22-beta, World
 
+  @OR-13411 @P1 @defect
+  Scenario: The way home to the first town is the way to it, whatever bed is nearer
+    Wanted: Whole, and told that Wulfstan Gosling at Brookwatch might come along, the debtor of kahitude was led for him
+      into Silverford's inn, took on the weakest hand there is, and went round between the two towns until the walk
+      ended. A way home for work, for word or for somebody there goes to the first town
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the way home, a bed on the road nearer than the town
+    Test: goes to the bed for a bed, and to the town for the town
+    Status: closed (28 Dec, hurt-reds): the search for the way home had come to go to the nearest bed for whoever asked
+      it (OR-13282). It is told now which is wanted: care, a bed, or the town (the life itself: test/honest-start)
+    When: M22-beta, Game
+
   @OR-13412 @P1 @defect
   Scenario: Hurt under a town, a company is not led back over three rooms with the next one before it
     Wanted: The one advice to turn back put a walk home before any step into a place not yet seen. Porthalen's warrior was
