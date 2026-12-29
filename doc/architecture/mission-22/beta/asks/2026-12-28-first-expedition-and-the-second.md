@@ -80,13 +80,13 @@ I’d make the next maturity milestone **one revision with an intelligible verdi
 
 ## Reading
 
-What is taken, and in what order (DR-522). It was read against main at `e80f671610`; the village's branch, which it asks
+What is taken, and in what order (DR-529). It was read against main at `e80f671610`; the village's branch, which it asks
 to go first, was being joined that evening.
 
 | The review asks for | What is done | Row |
 |---|---|---|
 | 1, the opening's budgets enforceable | Done the same evening: the five milestones of whoever looks about are held by the nightly's loop lane, and it says how many lives never came to each. It had drawn them and compared them with nothing, as the review says | OR-13289 |
-| 2, the village and the town as one change | Under way, and first. The homecoming's hearer found by their town's prefix is confirmed, and is a row of its own with the review's three cases | OR-13288, OR-13293, OR-13295, OR-13307 |
+| 2, the village and the town as one change | Under way, and first. The homecoming's hearer found by their town's prefix is confirmed, and is a row of its own with the review's three cases | OR-13288, OR-13293, OR-13295, OR-13330 |
 | 3, one outing worth compressing | The crypt is joined to the village: a foe that can be judged, a prize and silver to carry | OR-13290 |
 | 4, one answer about what the company needs | Next on the gold's path, once the crypt is in. Its smallest case is the review's: hurt below, a band ahead, two places to mend | OR-13282 |
 | 5, the return closed on a choice | The count of a homecoming exists (loop.homecoming); whether a player can say why they went out again is asked of the blind plays, by their milestones | OR-13283, OR-12647 |
@@ -94,8 +94,8 @@ to go first, was being joined that evening.
 | 7, the author's line found | By the builder who found the two failures, after the gold's reds | OR-12942, OR-12943 |
 | 8, one revision judged | On the village's landing: the led walk, the reader and three blind plays, each saying apart whether they went down, came home, used the town and chose again | OR-13289, OR-12647 |
 | Performance: bounties as data; the forecast the next row needs | Both given out the same evening, after the first press on a kept frame | OR-11180, OR-13133 |
-| Trust: a promise followed through the press | The proof of OR-13282's first case, written with it | OR-13308 |
+| Trust: a promise followed through the press | The proof of OR-13282's first case, written with it | OR-13331 |
 | Expressiveness: a story told, doubted and answered later | After the stories now in hand, by their builder | OR-8158 |
-| Maturity: a red night's first failure | A row: each red lane said with its first failure and the cheapest spec that shows it | OR-13309 |
+| Maturity: a red night's first failure | A row: each red lane said with its first failure and the cheapest spec that shows it | OR-13332 |
 
 The supper and the names two modules share go down the queue, as it says. The reeve's book is off the path.

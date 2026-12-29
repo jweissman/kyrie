@@ -1364,3 +1364,36 @@ Feature: Aims and the gold thread
       several name their end, but for six of the world's and seventeen of the adventures', which
       test/small/aims-ended-told counts
     When: M22-beta, Game
+
+  @OR-13333 @P1 @defect
+  Scenario: A light is not led to where it would burn no longer than the one that burns
+    Wanted: s0's thief, no torch left in the pack, was led at the back-stone to have the cleric cast Light over each of
+      the four, twice each, and again at the stair's foot: a Light of the first level lasts ten minutes, and is in its last minutes
+      as soon as it is cast | the village's walks, 28 December
+    Spec: test/small/light-lit-from-the-last.test.ts
+    In: a light in its last minutes
+    Test: is no reason to cast a light no longer than the one that burns
+    Status: closed (28 Dec, village-3): a light is led to before the one that burns goes out only where it would burn
+      longer than that has left (AimRelit.longer, by the caster's level: Lights.burns). s0's thief is led to Light cast once
+      at the back-stone, and on down
+    When: M22-beta, Game
+
+  @OR-13334 @P1 @defect
+  Scenario: The way to a place above the ground is never led by a stair under it
+    Wanted: with the aim at the old ride in the woods, s0's gold set out from the healer's house for the stair under the
+      fallen stones, went back by the vault and the crypt to the church, and set out for the stair again, round and round |
+      the repetition census on the village, 28 December
+    Spec: test/small/ways-in-above.test.ts
+    In: the ways into a site, for an aim at one of its places
+    Test: to a place above the ground are those above it
+    Status: closed (28 Dec, village-3): the places outside a site that it is entered from had held the stair that comes
+      up in it. To a place above the ground, none of them is under it (AimPlaces.fronts)
+    When: M22-beta, Game
+
+  @OR-13335 @P2 @requirement
+  Scenario: A Light of the first level lasts more than a room or two
+    Wanted: Ten minutes a level is one watch of the world's time, and an act in the deep takes one: a company that sees by
+      a first-level caster's Light has it cast again at every other room, a press each time. The spell's length in the
+      deep's own time, or cast again without a press while the caster has it ready
+    Status: open (28 Dec): seen on s0's thief and in test/small/light-lit-from-the-last
+    When: M22-beta, Game

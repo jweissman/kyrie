@@ -450,9 +450,6 @@ unchanged: would a player willingly make a fifth expedition?
   small worlds within their budget; the page booted. The whole suite and every measure are the nightly's, which is now
   last night's run and no other; what somebody asks for by hand, of any branch, has a workflow of its own, On demand
   (DR-521, OR-13305).
-- **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark and The Pitch of
-  the Glass each give a company an aim, a step at a time as it is learned, and the gold follows it to an ending
-  (OR-13200 to OR-13203).
 - **More adventures say what you are there for.** The Ringing at Bell Landing, Sennow, The Seventh Dark, The Pitch of the
   Glass, Windfall, The Ridge Race, A Whale on Skelder Moor, The Candlewing Road, The Mild Intention, Act Three at
   Lowlight and The Weather Drove each give a company an aim, a step at a time as it is learned, and the gold follows it
@@ -501,7 +498,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **The way down is under the church** (OR-13290). Every reason for coming leads there first: a foe one can beat, a prize,
   and more silver than can be carried. For somebody who turns every page and speaks to everybody, the middle life now
   hires by the 13th press, is under ground by the 14th, fights by the 19th, has the prize by the 33rd and a full pack by
-  the 37th. The night fails if any of them comes later (DR-522).
+  the 37th. The night fails if any of them comes later (DR-529).
 - **Two walks of the night that proved what others prove are gone,** some fourteen minutes of a runner, and specs can be
   run by name in one job of their own (OR-13306).
 

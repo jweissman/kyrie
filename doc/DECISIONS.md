@@ -3486,7 +3486,7 @@ sky behind every painted page.
 
 Source: asks/2026-12-28-the-push-in-a-minute.md. Adds to: DR-412, DR-320, DR-047. Rows: OR-13302 to OR-13306.
 
-### DR-522 · The first expedition and the choice to make a second go before all else · 2026-12-28 · active
+### DR-529 · The first expedition and the choice to make a second go before all else · 2026-12-28 · active
 
 A review the owner passed on "if it helps sequencing". It puts the village, its crypt and the return to its gate ahead of
 all other work, as DR-508 and DR-510 do, and gives each stream an outcome of its own.
@@ -3494,14 +3494,14 @@ all other work, as DR-508 and DR-510 do, and gives each stream an outcome of its
 What was checked in the code the same evening, and holds:
 
 - **The loop's gate read nothing of the opening.** The nightly drew the five milestones in a table and compared others.
-- **Who hears of a deed is found by how an id is spelled** (OR-13307), which the town's move would break.
+- **Who hears of a deed is found by how an id is spelled** (OR-13330), which the town's move would break.
 
 What is ruled:
 
 - **The five milestones fail a night.** For whoever looks about, each may come no later than was kept, but for a tenth;
   and the lives that never came to one are counted beside it.
 - **The order:** the village, crypt and town, landed as one; then the one answer about turning back, on its smallest
-  case (OR-13282) with its promise followed through the press (OR-13308); then the return and the second outing.
+  case (OR-13282) with its promise followed through the press (OR-13331); then the return and the second outing.
 - **Beside it, each with evidence of its own:** the first press, the fights foreseen and the bounties as data; the
   author's own line found by the inspector; one story told, doubted and answered (OR-8158).
 - **A successful play hides nothing.** A slow turn, a misleading row and an author sent into the engine are each
@@ -3510,8 +3510,8 @@ What is ruled:
 Trade-off: the supper and the names two modules share wait. A dear interior put off till it is neared waits for the
 village's landing, and is judged by the time it saves, not by the bytes.
 
-Source: asks/2026-12-28-first-expedition-and-the-second.md. Adds to: DR-505, DR-508, DR-510. Rows: OR-13307, OR-13308,
-OR-13309.
+Source: asks/2026-12-28-first-expedition-and-the-second.md. Adds to: DR-505, DR-508, DR-510. Rows: OR-13330, OR-13331,
+OR-13332.
 
 ### DR-530 · The lookbook holds the instruments alone and live, tried with other sets · 2026-12-28 · active
 
