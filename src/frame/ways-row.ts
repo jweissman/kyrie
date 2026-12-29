@@ -11,21 +11,24 @@ interface Standing { four: readonly Choice[]; room: number; rest: readonly Choic
 // A place of more rows than two pages hold has the ways its first page does not lead with behind one row of that page,
 // More ways…, which names them and asks for one of them in place of the four (DR-510, OR-13284: the green of a
 // village, seven ways from it, had been four pages, the last of them turned to for the smithy). So every row of the
-// place is one press from its first page, and no fold is inside another. Only where that does make it two: a place of
-// more yet keeps its flat pages (OR-7989).
+// place is one press from its first page, and no fold is inside another. When it is laid, and beside what, is
+// Gathering's.
 export class WaysRow {
   static readonly id = OnwardRows.id;
   // Asked for on two pages at most: two and More…, then three.
   static readonly most = 2 * QuestionPages.acts - 1;
   private static readonly fewest = 2;
-  // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it.
-  static laid({ four, room, rest, ways, stays }: Standing): { off: Choice[]; gathered: Choice[] } | undefined {
+  // off: the row of the four that gives its place to this one, where none is free; gathered: the ways behind it, so
+  // many as make the place two pages, or every one past the four (all), where the ways alone would not (Gathering).
+  static laid({ four, room, rest, ways, stays }: Standing, all = false):
+    { off: Choice[]; gathered: Choice[] } | undefined {
     if (rest.length <= QuestionPages.acts) { return undefined; }
     const may = four.length < room ? [] : four.filter(c => !stays.includes(c));
     const off = may.findLast(c => ways.includes(c)) ?? may.at(-1);
     const wants = Math.max(this.fewest, rest.length + (off ? 1 : 0) - QuestionPages.acts);
     const past = [...off ? [off] : [], ...rest].filter(c => ways.includes(c));
-    return (four.length >= room && !off) || wants > this.most || past.length < wants ? undefined
+    if ((four.length >= room && !off) || past.length < this.fewest) { return undefined; }
+    return all ? { off: off ? [off] : [], gathered: past } : wants > this.most || past.length < wants ? undefined
       : { off: off ? [off] : [], gathered: past.slice(0, wants) };
   }
   static row(gathered: readonly Choice[]): Choice {
