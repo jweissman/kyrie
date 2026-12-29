@@ -55,7 +55,7 @@ export class Grounds {
   private static claim<T extends Claim & { inside?: Inside[] }>(k: Kept, c: T): T {
     const inside = c.inside?.map(i => ({ ...i, aspects: this.put(k, { choice: i.command, command: i.command,
       label: c.label, aspects: i.aspects, marks: i.command === c.command ? c.marks : [],
-      ...c.subject ? { subject: c.subject } : {},
+      ...c.subject ? { subject: c.subject } : {}, ...c.exit ? { exit: c.exit } : {},
       ...i.whys ?? c.whys ? { whys: i.whys ?? c.whys } : {} }) }));
     // What an opener is drawn as for an act within it stands on that act's ground alone (AT-07 I2).
     const within = inside?.flatMap(i => k.grounds[i.command] ?? []) ?? [];
@@ -78,10 +78,11 @@ export class Grounds {
     return kept;
   }
   // A way drawn as leading to someone who might join (the owner, 17 November: the Go mark's companion on its row) is
-  // grounded as what is perceived along it is (GroundRules.sensed).
+  // grounded as what is perceived along it is (GroundRules.sensed): a promoted row's by its exit, an offered row's by
+  // its own choice, which is that exit's id.
   private static ground(k: Kept, c: Claim, a: Aspect): Ground | undefined {
-    const to = a === 'companionship' && !c.subject && c.exit
-      ? k.at.screen.exits.find(e => e.id === c.exit)?.destination.id : undefined;
+    const to = a === 'companionship' && !c.subject
+      ? k.at.screen.exits.find(e => e.id === (c.exit ?? c.choice))?.destination.id : undefined;
     const along = to ? k.sensed?.find(s => s.to === to) : undefined;
     return along ? { aspect: a, ...GroundRules.sensed(k.at, along.who, along.far) } : GroundRules.of(k.at, c, a);
   }
