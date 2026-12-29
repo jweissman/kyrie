@@ -646,6 +646,9 @@ Feature: Paintings and portraits
       painted as the broken arch of a ruined keep: any place called a gate draws from the forts' paintings. Acceptance:
       over the site's four countries the gate shows a painting of a town's or a village's gate, or of its country |
       the pictures taken for OR-13419
-    How: data/paintings/scenery.json, whose fort kind holds the word "gate"; the gate-yard kind beside it is nearer
-    Status: open (29 Dec)
+    Spec: test/scenery-kinds.test.ts
+    In: the painting of a place
+    Test: is of a village's gate by the country it opens on, at every hour and season, and of no castle or keep
+    Status: closed (29 Dec, ways-row-1228): a kind of its own, told by the gate being its village's shop besides, painted
+      by the land: a field gate on a lane, a hamlet's track, a shore, a fen's landing; by night the lane under the moon
     When: M22-beta, Game

@@ -31,7 +31,8 @@ describe('a place\'s background', () => {
   it('is drawn from lists that hold only commissioned paintings', () => {
     const lists = [...Object.values(Scenery.views), ...Object.values(Scenery.within),
       ...Object.values(Scenery.approaches), Scenery.winterOpen, ...Object.values(Scenery.places).flat().map(p => [p]),
-      ...SceneKinds.kinds.flatMap(k => [k.ground ?? [], k.room ?? [], ...Object.values(k.parts ?? {})])];
+      ...SceneKinds.kinds.flatMap(k => [k.ground ?? [], k.room ?? [], ...Object.values(k.parts ?? {}),
+        ...Object.values(k.lands ?? {})])];
     expect(lists.flat().filter(p => !Commissioned.is(p))).toEqual([]);
   });
   it('is never an old master, for any kind of place, in any land, season or light', () => {

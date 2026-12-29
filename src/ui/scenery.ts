@@ -82,14 +82,18 @@ export class Scenery {
     if (screen.dark) { return this.pick(this.seasonal(night, season), screen.place.id, screen); }
     if (own) { return own; }
     const where = this.where(screen), named = this.named(screen);
-    const known = named && SceneKinds.views(named, { roofed: false, underground: false });
+    const lands = named?.kind.lands, terrain = screen.region?.terrain?.replace(/^.*__/, '') ?? '';
+    const known = lands?.[terrain] ?? (named && SceneKinds.views(named, { roofed: false, underground: false }));
     // A kind seen from within (a taproom, a cellar) is not painted as the country, nor is one with nothing to show.
     if (known && (!named!.kind.ground || !known.length)) { return undefined; }
     // A kind none of whose paintings fits the sky now (a sunlit market-place in rain, a garden at night) gives way to
     // what it lies in, painted for that sky (the town's own rain, its lit windows): never one against it, and never
     // none while one fits (the painting misses of a new life's first steps, 27 November, OR-1760).
     const kind = known && this.pick(this.seasonal(known, season), screen.place.id, screen);
-    if (kind) { return kind; }
+    // One painted by its own country has nothing nearer to give way to, and is kept with the weather drawn over it.
+    const kept = kind ?? (lands && (this.fair(this.seasonal(known!, season), screen)
+      ?? this.fair(this.seasonal(known!), screen)));
+    if (kept) { return kept; }
     // A site's ground, named by a name and no kind (Seolforfyrd), by the kind the map knows it for (a ruin): the
     // toll-house of dressed stone on the water had been a sunny glade with stags in it (Mission 20's first cold round).
     const mark = screen.region?.land?.marks.find(m => m.id === screen.place.id);
