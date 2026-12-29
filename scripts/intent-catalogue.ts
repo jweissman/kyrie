@@ -39,7 +39,7 @@ export class IntentCatalogue {
       'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
       'ward_travel', 'dispel_own', 'slot_card', 'unslot_card', 'find_food', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],
-    conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'dare', 'lie_still', 'risk'],
+    conflict: ['attack', 'assail', 'face_down', 'try_art', 'office_at', 'throw_food', 'dare', 'lie_still', 'risk'],
     reflection: ['wait', 'watch_sky', 'wait_hour', 'wait_watch', 'wait_for_dark', 'wait_for_light', 'rest', 'rest_unfed', 'camp',
       'take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'take_lodging_owed', 'sleep_own_room', 'take_healing', 'take_raising', 'take_restoration',
       'take_feat_rest',

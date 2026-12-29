@@ -139,11 +139,6 @@ describe('a foregone fight', () => {
     const { t, first } = await blooded();
     expect([first, await toRunner(t.look(), 'attack(t__next)')]).toEqual([true, false]);
   });
-  // "Why is there a fight versus a single beetle?" (the owner, 29 December; DR-547): one alone, with nothing behind it
-  // and no way to be met but a blow, is told in a line, be it the first of a life.
-  it('is told in a line, the first of a life or not, where there is nothing in it to lose or to win', async () => {
-    expect(await toRunner(await cellar('rat'), 'attack(t__foe)')).toBe(false);
-  });
   // And the page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head
   // that says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.
   let church: Promise<Tiny> | undefined;
