@@ -3,6 +3,7 @@ import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 
+const many = 'bear. Numbers 3', held = 'The way on, to the king\'s hall, is held by more than';
 // An aim whose way on is held by more than the company can take waits until something has changed that bears on it,
 // and is led to no more meanwhile (AimAside.held, WaysOfAim.stopped). It was so of a room not yet seen, or where no
 // more of the site was left; not of a room the aim names, with more of its site still to be seen. S0's warrior, told at
@@ -56,26 +57,32 @@ class Barrow {
     for (const way of ['door,t__foot', 'stair,t__mouth', 'lane,t__green']) { await t.perform(`go(t__${way})`); }
     return { t, said };
   }
+  static async waits(drawn: boolean): Promise<void> {
+    const { t, said } = await this.told(many, { drawn });
+    expect(said).toStartWith(held);
+    const down = [this.down(t)];
+    for (const act of ['To the mill', 'Ask Maud about the rain', 'Wait until dark', 'Ask Hob along',
+      'Ask Hob to join', 'To the green']) {
+      await t.play(act);
+      down.push(this.down(t));
+    }
+    expect(down).toEqual(Array(7).fill(false));
+    expect(t.glance.continuance?.said).toStartWith(held);
+    expect(t.glance.acts.map(a => a.label)).toContain('Resolve to see what the mill wants');
+  }
+  // The aims offered to be taken up, the mill's done and none followed; other: whether there is a third.
+  static async offered(other: boolean): Promise<string[]> {
+    const { t } = await this.told(many, { other });
+    t.follow('sacks');
+    await t.play('To the mill', 'Ask Maud what is torn');
+    return t.glance.acts.filter(a => a.why === 'held').map(a => a.label);
+  }
   // Whether the page leads down to it from here, by gold or by a plain way.
   static down(t: Tiny): boolean { return t.glance.acts.some(a => a.exit === 'exit:t__mouth' || /barrow|forecourt/.test(a.label)); }
 }
-const many = 'bear. Numbers 3', held = 'The way on, to the king\'s hall, is held by more than';
 describe('an aim whose way on is more than the company can take', () => {
-  for (const drawn of [false, true]) {
-    it(`waits, whatever else is done, and other work leads${drawn ? ' (a band that could be called out)' : ''}`, async () => {
-      const { t, said } = await Barrow.told(many, { drawn });
-      expect(said).toStartWith(held);
-      const down = [Barrow.down(t)];
-      for (const act of ['To the mill', 'Ask Maud about the rain', 'Wait until dark', 'Ask Hob along',
-        'Ask Hob to join', 'To the green']) {
-        await t.play(act);
-        down.push(Barrow.down(t));
-      }
-      expect(down).toEqual(Array(7).fill(false));
-      expect(t.glance.continuance?.said).toStartWith(held);
-      expect(t.glance.acts.map(a => a.label)).toContain('Resolve to see what the mill wants');
-    });
-  }
+  it('waits, whatever else is done, and other work leads', async () => { await Barrow.waits(false); });
+  it('waits so where what holds it could be called out, and no row leads in', async () => { await Barrow.waits(true); });
   it('is led to again once somebody has come along who makes the odds', async () => {
     const { t } = await Barrow.told('goblin. Level 1. Numbers 2');
     expect(Barrow.down(t)).toBe(false);
@@ -83,15 +90,12 @@ describe('an aim whose way on is more than the company can take', () => {
     expect([Barrow.down(t), t.glance.continuance?.kind]).toEqual([true, 'step']);
     expect(t.glance.continuance?.said ?? '').not.toContain('is held by');
   });
-  for (const other of [true, false]) {
-    it(`is ${other ? 'not ' : ''}offered to be taken up again, the other work done, ${other ? 'before what can be gone on with' : 'where nothing else is'}`, async () => {
-      const { t } = await Barrow.told(many, { other });
-      t.follow('sacks');
-      await t.play('To the mill', 'Ask Maud what is torn');
-      expect(t.glance.acts.filter(a => a.why === 'held').map(a => a.label))
-        .toEqual([other ? 'Resolve to ask Hob about the ditch' : 'Resolve to find your sister in the king\'s hall']);
-    });
-  }
+  it('is offered again, the other work done, after what can be gone on with', async () => {
+    expect(await Barrow.offered(true)).toEqual(['Resolve to ask Hob about the ditch']);
+  });
+  it('is offered again, the other work done, where nothing else is', async () => {
+    expect(await Barrow.offered(false)).toEqual(['Resolve to find your sister in the king\'s hall']);
+  });
   it('is said to want what it wants now, and never a night that has been slept', async () => {
     const { t, said } = await Barrow.told(many, { earned: true });
     expect(said).toContain('a night under a roof first');
