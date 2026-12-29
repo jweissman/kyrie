@@ -72,8 +72,8 @@ describe('a check tried once', () => {
     const drawn = rows.map(c => ZxPlay.row(app, c, { depths })).filter(r => /^(?:Sit|Plead)/.test(r.label));
     // Not said again in the line under the rows, which says the rest of what a lit one weighs.
     expect(drawn.map(r => [r.label, r.price, r.say]).sort()).toEqual([
-      ['Plead with Hild to open the gate', 'one try · unlikely', undefined],
-      ['Plead with Wat to open the gate', 'one try · unlikely', undefined],
+      ['Plead with Hild to open the gate', 'unlikely · one try', undefined],
+      ['Plead with Wat to open the gate', 'unlikely · one try', undefined],
       ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
   // "Work out the missing wheel's teeth" took two hours, and only the lit row's line under the rows said so (OR-11654:
@@ -141,7 +141,7 @@ describe('a check tried once', () => {
     expect(forced.length).toBeGreaterThan(0);
     for (const d of forced) {
       const [, odds, once] = d.title.split(' · ');
-      expect([once, d.stake]).toEqual(['one try', `one try · ${odds}`]);
+      expect([once, d.stake]).toEqual(['one try', `${odds} · one try`]);
       // Each once: a title drawn whole says both itself.
       expect([RowDepths.beside(d, d.title), RowDepths.beside(d, d.intent)]).toEqual([undefined, d.stake]);
     }
