@@ -549,6 +549,19 @@ Feature: Narration
       text)
     When: M22-beta, Game
 
+  @OR-12269 @P2 @defect
+  Scenario: What calls for the player is told before what the Book noted by the way
+    Wanted: At 1280 by 800 the first job's call stopped at "calls you over from the", above PGDN, while three lines of
+      "In the Book: Grovewatch grew up where the land was good" stood whole under it | returner-v3-3, P25 and photograph
+      005, 29 December
+    Spec: test/small/toasts.test.ts
+    In: every client
+    Test: tells what the Book noted by the way after all else, where a client has one column for both
+    Status: closed (29 Dec, doubles-1229): in the Spectrum the Book's note is the telling's last line, in the dim ink, and
+      over the rows stands only what the act came to (Toasts.parted); on the painted page it is in the painting's corner,
+      over nothing, as it was
+    When: M22-beta, Game
+
   @OR-10066 @P1 @requirement
   Scenario: What an act's telling says is held to what the act did, at every turn of the cheap walkers
     Spec: test/small/told-contract.test.ts

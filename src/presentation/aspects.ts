@@ -54,9 +54,8 @@ export class Aspects {
     return a !== 'exploration' || w === 'explore' || (this.goes(c) && (w === 'leads' || !c.visited)) ? a : undefined;
   }
   private static whys(c: Drawing): readonly Why[] { return c.chore ? c.whys.filter(w => w !== 'own') : c.whys; }
-  private static danger(c: Drawing): boolean {
-    return c.marks.some(m => ['fight', 'trap', 'heard', 'lurks'].includes(m.kind));
-  }
+  static readonly dangers: ReadonlySet<Mark['kind']> = new Set(['fight', 'trap', 'heard', 'lurks']);
+  private static danger(c: Drawing): boolean { return c.marks.some(m => this.dangers.has(m.kind)); }
   // Whether a reason it is led for promises nothing of it, and it ranks among the marked all the same: why a row is
   // led is apart from what it says (DR-369), and the order of a page is the reasons' (Promotion, PlaceQuestion).
   static weighs(c: Drawing): boolean {

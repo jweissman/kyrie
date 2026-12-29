@@ -98,7 +98,7 @@
 .zx-box:has(.zx-toast) > .zx-inner { flex: none; }
 .zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation, .zx-line.zx-k-asked { color: var(--zx-bright); }
 .zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
-.zx-line.zx-k-short { color: var(--zx-dim); }
+.zx-line:is(.zx-k-short, .zx-k-noted) { color: var(--zx-dim); }
 .zx-line.zx-k-error::before { content: '! '; }
 /* Beside a line the company knows for sure (OR-4915): the Atlas's fourth mark, knowledge's blue deep (the machine's
    own bright blue, its cyan being knowledge's), a still half-cell before the words, never their ink. */

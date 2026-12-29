@@ -1547,8 +1547,8 @@ Feature: Fights that cost
     Spec: test/small/fight-pace.test.ts
     In: the fight's pace
     Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
-    Status: closed (28 Dec, cold15-1229): its note is "everyone by their own tactics, until something changes"
-      (FightPace.on); its name and what it does are as they were
+    Status: closed (28 Dec, cold15-1229): its note said "everyone by their own tactics, until something
+      changes" (FightPace.on); how far it goes is on the row itself since OR-12267
     When: M22-beta, Game
 
   @OR-13460 @P1 @defect
@@ -1596,4 +1596,43 @@ Feature: Fights that cost
     Test: is reckoned on "Stand your ground" as on an attack on it, and asked before it is pressed
     Status: closed (29 Dec, first-fight-1229): "Stay, and in 7 minutes it will be on you", as a device's is said; and under
       "Stand your ground", "You wait for the grey shapes to come at you" (Patience.note)
+    When: M22-beta, Game
+
+  @OR-12265 @P1 @defect
+  Scenario: A fight with the company's own doubles is red on its row, asked first, by their own faces, and worth something
+    Wanted: "Stand before the glass and face your doubles" stood blue and violet, and went straight to round one of four on
+      four; the doubles' faces were four empty black boxes, how hurt they were cut off under their names; and the win named
+      no gain, where the owl and the render had each done | returner-v3-3, P165 to P176, 29 December
+    Spec: test/small/rehearsal-fight.test.ts
+    In: a rehearsal
+    Test: is what a glass of the world shows: red on its row, asked at its threshold, by its own faces, and worth something
+    Status: closed (29 Dec, doubles-1229): the row says "could be lost", since a company against itself always could be
+      (ChoiceFight.doubles), and a thing whose one act is a risk bears that act's danger (Leaves.sole); Engage, Flee and
+      Fight by rounds as before any fight; each double wears the likeness of whom it doubles, turned about; half of what
+      foes as strong would be worth, once (FieldUse.doubled); and a foe's name that takes two lines is the figures' to make
+      room for, never the numbers' (ZxStand)
+    When: M22-beta, Game
+
+  @OR-12266 @P1 @defect
+  Scenario: A fight fought on stops only for what needs an answer, and says over the rows what stopped it
+    Wanted: "Press on to the end" took one shot and stopped, the same row lit and nothing said | returner-v3-3, P154,
+      29 December
+    Spec: test/small/foe-intents.test.ts
+    In: a killing blow said only where it is a chance worth weighing
+    Test: is not said of five rats at a five-HP warrior
+    Status: closed (29 Dec, doubles-1229): it had stopped for a blow that would have felled somebody at its hardest, fewer
+      times than one in ten, and had then nothing left to stop for a real one; it stops now at one time in ten or more
+      (Peril.material), and "Stopped: Perkin Reeve could fall to the grey render's next blow." stands over the rows in both
+      dresses, where it had been a line of the log
+    When: M22-beta, Game
+
+  @OR-12267 @P2 @defect
+  Scenario: "Fight on" says on its row how far it goes
+    Wanted: "Fight on" ran the whole fight by itself; nothing on the row said so, "nor how it differs from 'Press on to the
+      end'" | returner-v3-3, P174, 29 December
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: says before it is pressed that everyone fights by their own tactics, the player's own turn too
+    Status: closed (29 Dec, doubles-1229): "Fight on until something changes", its note "everyone by their own tactics, you
+      too"; "Press on to the end" is for a fight as good as won, and goes to it
     When: M22-beta, Game

@@ -63,10 +63,11 @@
 /* Whose turn, and who follows. */
 .fight > .slot > .turn { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
   padding: 12px var(--safe-r) 0 var(--safe-l); }
-.fight .turn .now { margin: 0; font: 500 12px var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.fight .turn .now { order: 1; margin: 0; font: 500 12px var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 .fight .turn .working { color: var(--dim); letter-spacing: .04em; text-transform: none; }
-/* The fight's turn, over the rows that answer it (OR-1971): the telling's face, a line of its own under whose turn. */
-.fight .turn .grind { order: 3; flex: 1 1 100%; box-sizing: border-box; margin: 0; padding: 8px 12px;
+/* The fight's turn, over the rows that answer it (OR-1971), and what stopped a fight fought on (OR-12266): the telling's
+   face, a line of its own over whose turn, whose line ends in the way to the whole fight (fight-time.css). */
+.fight .turn .grind { order: 0; flex: 1 1 100%; box-sizing: border-box; margin: 0; padding: 8px 12px;
   font: italic 400 16px/1.45 var(--told); color: var(--ivory); background: var(--deep); border: 1px solid var(--edge); }
 /* Who acts, in turn: a quiet line of names, a chevron between, the next in the page's ink; no chips, nothing filled
    (Mission 21's scenes: the order had read as a row of a web page's tabs). */
@@ -220,7 +221,6 @@
   .fight .hand-note { text-align: left; margin: 0; padding-top: 4px; }
   .fight .hand > .hand-detail:not(:has(.aiming)) { overflow-y: auto; }
   .fight .turn .now, .fight .turn .grind { flex: 1 1 100%; }
-  .fight .turn .now { order: 1; }
 }
 /* ---- The fight in the app's own value (the owner, 2 December: "Why are we parchment if there are no portraits?"; the
    fight had been one light leaf of parchment in a dark app since be4157ec0, the jump in value between it and every page

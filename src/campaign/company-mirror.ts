@@ -52,9 +52,10 @@ export class CompanyMirror {
       doubles: whose };
   }
   // By the first of their names, where no one else of the company has it: "Pernel Pike's double" had taken three lines
-  // of a card, and the number under it was cut (returner-v3-3, photo 023; OR-12265).
+  // of a card, and the number under it was cut (returner-v3-3, photo 023; OR-12265). One called as a thing is ("the
+  // grey dog") has no first name.
   private static called(name: string, ours: readonly { name: string }[]): string {
-    const first = name.split(' ')[0]!;
-    return ours.filter(o => o.name.split(' ')[0] === first).length > 1 || /^(the|an?)$/i.test(first) ? name : first;
+    const first = name.split(' ')[0]!, own = first !== first.toLowerCase();
+    return own && ours.filter(o => o.name.split(' ')[0] === first).length === 1 ? first : name;
   }
 }

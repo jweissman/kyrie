@@ -41,7 +41,8 @@ export interface ZxFieldParts {
 export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
   static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string; children: ReactNode }) {
-    const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length), stand = ZxStand.of(field.foes.length, at.foes);
+    const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length);
+    const stand = ZxStand.of(field.foes.length, at.foes, field.foes);
     const foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => [f.id, f.at, f.harm, ...f.marks].join(' ')).join());
     const size = { '--abreast': String(stand.abreast), '--figure-w': String(stand.width),

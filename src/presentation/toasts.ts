@@ -246,4 +246,12 @@ export class Toasts {
   static line(leaf: Pick<Leaf, 'toasts'>): string {
     return (leaf.toasts ?? []).map(t => t.text).join(Toasts.between);
   }
+  // The same in two, for a client that says them where the telling's own lines go: what the act came to, and what the
+  // Book noted by the way, which waits for nobody and is told last. Three lines of Grovewatch's founding had stood
+  // whole over the rows, the first job's caller cut short above them: "Dayereth calls you over from the"
+  // (returner-v3-3, P25; OR-12269).
+  static parted(leaf: Pick<Leaf, 'toasts'>): { came: string; noted: string } {
+    const [noted, came] = [true, false].map(is => (leaf.toasts ?? []).filter(t => (t.id === 'noted') === is));
+    return { came: Toasts.line({ toasts: came! }), noted: Toasts.line({ toasts: noted! }) };
+  }
 }

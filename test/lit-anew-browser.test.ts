@@ -20,6 +20,18 @@ class Light {
     return page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): Now } })
       .kyrieMono.inspect().pending, null, { timeout: 60000 });
   }
+  // The first way out of the place gone by.
+  static async gone(page: Page) {
+    await page.evaluate(() => {
+      interface Row { command?: string; children?: Row[] }
+      const game = (window as unknown as { kyrieMono: { inspect(): { choices: Row[] };
+        act(command: string, said: string): unknown } }).kyrieMono;
+      const all = (rows: Row[]): string[] => rows.flatMap(r => [r.command ?? '', ...all(r.children ?? [])]);
+      const way = all(game.inspect().choices).find(c => c.startsWith('go('))!;
+      return game.act(way, 'Go');
+    });
+    await Light.idle(page);
+  }
   // The rows drawn, and the one the light is on.
   static rows(page: Page) {
     return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.zx-row')].map(r => ({ id: r.dataset.row!,
@@ -70,6 +82,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the light on a page that stands whi
     await page.keyboard.press('ArrowUp'); await page.keyboard.press('Enter');
     await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): Now } }).kyrieMono.inspect()
       .mode === 'explore', null, { timeout: 2000 });
+    // Left scrolled, the aside is read from its head at the next place, whoever leads the company first (OR-12268).
+    const down = () => page.evaluate(() => document.querySelector('.aside-in')!.scrollTop);
+    await page.evaluate(() => { document.querySelector('.aside-in')!.scrollTop = 90; });
+    const was = await down();
+    await Light.gone(page); await page.waitForTimeout(400);
+    expect([was > 40, await down()]).toEqual([true, 0]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

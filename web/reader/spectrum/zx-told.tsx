@@ -17,6 +17,8 @@ type Drawn = Omit<ZxLine, 'now'> & { now?: boolean | undefined };
 export class ZxTold {
   // The templates that tell what came of a press; any other page is read from its head.
   static readonly kinds: ReadonlySet<string> = new Set(['scene', 'talk', 'trade']);
+  // The kind of a line that waits for nobody (the Book's note: Toasts.parted): last, and no part of the answer held whole.
+  static readonly idle = 'noted';
   static use(at: RefObject<HTMLElement | null>, parts: ZxParts, busy: boolean) {
     HeldPlace.use(at, busy);
     const key = `${busy}:${parts.lines.map(l => l.text).join('\n')}:${parts.asked ?? ''}`;
@@ -37,7 +39,8 @@ export class ZxTold {
     const lines = ZxTold.asking(parts.asked ? [...parts.lines, { text: parts.asked, kind: 'asked' }] : parts.lines);
     const marked = lines.some(l => l.now);
     if (!marked && !ZxTold.kinds.has(parts.kind)) { return <>{lines.map(ZxTold.line)}</>; }
-    const from = marked ? lines.findIndex(l => l.now) : 0, to = marked ? lines.findLastIndex(l => l.now) + 1 : lines.length;
+    const from = marked ? lines.findIndex(l => l.now) : 0, to = (marked ? lines.findLastIndex(l => l.now)
+      : lines.findLastIndex(l => l.kind !== ZxTold.idle)) + 1;
     return <>{lines.slice(0, from).map(ZxTold.line)}
       <div className="zx-now">{lines.slice(from, to).map(ZxTold.line)}</div>
       {lines.slice(to).map(ZxTold.line)}</>;

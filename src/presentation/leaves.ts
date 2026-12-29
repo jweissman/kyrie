@@ -28,6 +28,14 @@ export class Leaves {
     const word = r.named.has(id) && r.greeted?.has(id) && fresh.some(c => !r.done.has(c.command!));
     return this.stowing(leaves) || (r.talked.has(id) && !word);
   }
+  // Of an opener that does nothing of itself, since the one act in it is a risk, that act and the danger it bears: the
+  // standing glass, whose row is "Stand before the glass and face your doubles", was led blue and violet, and was a
+  // fight of four on four (returner-v3-3, P165; OR-12265).
+  static sole(c: Choice): Pick<Candidate, 'sole' | 'marks'> | undefined {
+    const [only, ...more] = c.children ?? [], marks = only?.marks?.filter(m => Aspects.dangers.has(m.kind));
+    return !c.focus && !more.length && only?.command && marks?.length
+      ? { sole: only.command, marks: [...c.marks ?? [], ...marks] } : undefined;
+  }
   // What is said to somebody that no talk is led for as new: a ware, a word by the way (TalkFocus.asides: a captain
   // who had hailed the company was led to in gold for "Praise Captain Morrow's work"), a healer asked after (asked).
   static aside(schema = ''): boolean {

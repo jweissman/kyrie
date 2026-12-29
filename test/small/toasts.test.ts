@@ -19,6 +19,7 @@ import type { ActConsequence } from '../../src/record/act-consequence';
 import type { Frame } from '../../src/creation/protocol';
 import { ToastLine } from '../../web/reader/stage/toast-line';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+import { ZxTold } from '../../web/reader/spectrum/zx-told';
 
 // What an act came to, reported apart from the story (OR-9681, OR-10396; DR-320): derived once, from the command's
 // closed result, for every client; merged by kind; never what a line drawn told already; and drawn in a line kept for
@@ -235,6 +236,7 @@ describe('what an act came to', () => {
   });
 });
 
+const toast = (text: string): Toast => ({ id: 'coin', kind: 'coin', text, of: [] });
 describe('every client', () => {
   it('draws the same toasts from the same result, in a line of their own', async () => {
     const t = await ask(await start(), 'wage'), leaf = t.leaf, line = 'You are given 14 coin (24 now) · You gain 2 rations (5 now)';
@@ -247,6 +249,14 @@ describe('every client', () => {
     expect(page).toContain(`data-id="toasts" role="status"><span style="--stays:6.7s">${line}</span></p>`);
     expect(page.split(line)).toHaveLength(2);
     expect(ZxPlay.toast(frame).toast).toBe(line);
+  });
+  it('tells what the Book noted by the way after all else, where a client has one column for both', () => {
+    const noted = { ...toast('In the Book: Grovewatch grew up here'), id: 'noted' }, paid = toast('You pay 6 coin');
+    expect(Toasts.parted({ toasts: [paid, noted] })).toEqual({ came: paid.text, noted: noted.text });
+    const lines = [{ text: 'Dayereth calls you over.', kind: 'goal' }, { text: noted.text, kind: ZxTold.idle }];
+    const [now, after] = renderToStaticMarkup(createElement(ZxTold.Lines, { parts: { kind: 'scene', lines } })).split('</div>');
+    expect(now).toMatch(/^<div class="zx-now"><p[^>]*>Dayereth calls you over\.<\/p>$/);
+    expect(after).toBe(`<p class="zx-line zx-k-noted">${noted.text}</p>`);
   });
   it('and the runner, as the terminal does', async () => {
     const r = new Runner((await start()).session);
@@ -263,7 +273,6 @@ describe('every client', () => {
 });
 
 describe('a toast', () => {
-  const toast = (text: string): Toast => ({ id: 'coin', kind: 'coin', text, of: [] });
   const frame = (toasts?: Toast[]) => ({ title: 'T', entries: [], leaf: toasts ? { toasts } : {} }) as unknown as Frame;
   const html = (toasts?: Toast[]) => renderToStaticMarkup(createElement(ToastLine.View, { frame: frame(toasts) }));
   // The owner, 25 December (OR-11370): above the likenesses, "plain text that faded away, no scrim".

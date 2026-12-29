@@ -1937,6 +1937,17 @@ Feature: Rows, lenses and the frame
       lit row of the aims' page; it had pressed the panel's own row again, and nothing came of it
     When: M22-beta, Game
 
+  @OR-12268 @P3 @defect
+  Scenario: The party's aside is read from its head at the next place, whoever leads the company first
+    Wanted: Her own portrait cut to a sliver under the hour, through a day of play | returner-v3-3, photograph 012,
+      29 December
+    Spec: test/lit-anew-browser.test.ts
+    In: the light on a page that stands while acts are done
+    Test: is what Enter takes on a page the aside opened
+    Status: closed (29 Dec, doubles-1229): it had stayed scrolled where a row of its foot had been pressed; come to another
+      place, or to a fight, it is at its head again, and left where it was read while the company stays
+    When: M22-beta, Game
+
   @OR-12677 @P1 @defect
   Scenario: What the aim waits on, once it lies at the company's feet, leads the page before any help is asked for
     Wanted: The box that the dead man's map had marked was dug up, and lay only under "Time" beside a wait of an hour;

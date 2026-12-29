@@ -197,6 +197,11 @@
   .fight .fighter .cost { font-size: 44px; }
   .fight .fighter .cost.hard { font-size: 46px; }
 }
+/* A phone's, of one foe: with what it is under on its card, what it strikes with gives up its line, which the disc of its
+   bleeding had stood on. */
+@container fighter (min-height: 138px) and (max-height: 219.9px) and (min-aspect-ratio: 5 / 4) {
+  .fight .fighter:has(.worn > li) .intent .what:not(:first-child) { display: none; }
+}
 /* An upright card, one foe alone or a band's two abreast: the picture its whole width and the words under it. */
 @container fighter (min-height: 138px) and (max-aspect-ratio: 5 / 4) {
   .fight .fighter > * { --plate: 100cqw; --foot: clamp(78px, 27cqh, 190px); }

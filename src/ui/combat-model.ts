@@ -63,7 +63,7 @@ export class CombatModel {
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
     const told = CombatModel.told(battle, state), yielded = CombatModel.yielded(battle);
     const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told,
-      face: this.face(battle, f, faces), yielded: yielded.has(f.id) })] as const);
+      face: this.face(battle, f, faces), yielded: yielded.has(f.id), double: battle.doubles?.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
     const known = actor && new Reckoned(actor);
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
@@ -282,12 +282,12 @@ export class CombatModel {
     return new Set(battle.record.flatMap(e => e.type === 'revive' && e.detail === 'yields' ? [e.target] : []));
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
-    { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
-    CombatantRow {
+    { face, told, yielded, double }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean;
+      double?: boolean | undefined }): CombatantRow {
     const apart = told.get(f.id), meter = state.clock?.fighters.find(m => m.id === f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
       ...meter ? { readiness: { points: meter.points, full: state.clock!.full, role: meter.role } } : {},
-      line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
+      line: double ? '' : this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // Nothing of the fallen: what they were under is over.
       statuses: f.hp > 0 ? ConditionMarks.of(f.statuses, Effects.context(f)) : [],
@@ -296,7 +296,7 @@ export class CombatModel {
       ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
   }
   // What they are, in a line: their people and their calling ("human warrior"), and of the company's their level, which
-  // is not known of a foe; nothing where their name has said it ("the banshee").
+  // is not known of a foe; nothing where their name has said it ("the banshee", "Pernel's double").
   private static what(catalog: ItemCatalog, f: Fighter): string {
     const race = (Content.race(catalog, f.raceId)?.name ?? f.raceId).toLowerCase();
     const kit = f.classId && Content.classes[f.classId as keyof typeof Content.classes];

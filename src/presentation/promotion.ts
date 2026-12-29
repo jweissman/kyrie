@@ -29,7 +29,8 @@ export interface Candidate {
   // news: all there is to ask of them is what they have heard (NewsFold), of which there is always more.
   leaves?: Partial<Record<Why, string>>; sale?: string; news?: true;
   // Where it is drawn among the rest (the authored order: people in the module's order, ways in the headings').
-  order: number; marks: Mark[];
+  // sole: of an opener that does nothing of itself, the one act in it, whose danger is among them (Leaves.sole).
+  order: number; marks: Mark[]; sole?: string;
   minutes?: number; risk?: boolean; own?: boolean;
   // Never led, not even bare: a way into a keeper beyond the company, met there, its aim set aside (AimAside); an act
   // done here with nothing happened since (LedAgain, OR-417). taken: a way led and taken from here once with nothing
@@ -556,8 +557,7 @@ export class Promotion {
       aspects: Aspects.of(drawn), ...Aspects.weighs(drawn) ? { weighs: true as const } : {},
       ...c.to ? { to: c.to } : {}, whys: all, ...note ? { note } : {},
       ...note && Promotion.aimWords.has(note) ? { aimSaid: true as const } : {},
-      marks: c.marks,
-      ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
+      marks: c.marks, ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
       ...whys.includes('advance') && why !== 'advance' ? { advances: true as const } : {} };
   }
   // Of an opener, each act within it a reason is for, with the aspects those reasons give it, best first: so that what
@@ -573,9 +573,10 @@ export class Promotion {
       // What is next to ask whoever is spoken to, what they have just raised, and a room they let, are found inside
       // their talk, drawn by nothing of their own.
       if (!command || (!Aspects.draws(w) && !['talking', 'anew', 'opened', 'home'].includes(w))) { continue; }
-      const had = out.get(command), drawn = { whys: [w], marks: command === c.command ? c.marks : [] };
+      const had = out.get(command), drawn = { whys: [w], marks: command === (c.command ?? c.sole) ? c.marks : [] };
       out.set(command, { command, aspects: [...new Set([...had?.aspects ?? [], ...Aspects.of(drawn)])],
         whys: [...new Set([...had?.whys ?? [], w])], ...borne && (!had || had.borne) ? { borne: true as const } : {},
+        ...command === c.sole ? { marks: c.marks } : {},
         ...had?.weighs || Aspects.weighs(drawn) ? { weighs: true as const } : {} });
     }
     return [...out.values()];
