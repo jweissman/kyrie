@@ -7,6 +7,8 @@ import { Emphasis } from '../presentation/emphasis';
 import { HeldActs } from '../presentation/held-acts';
 import { Obligations } from '../presentation/obligations';
 import { PerkAsked } from '../presentation/perk-asked';
+import { Promotion } from '../presentation/promotion';
+import type { Tier } from '../presentation/glance-types';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { MenuNode } from './menu-tree';
 import { PlaceMarks } from './place-marks';
@@ -51,6 +53,14 @@ export class RestingPage {
   get reasoned(): Choice[] {
     return (this.frame.leaf.glance?.offer?.rest ?? []).filter(o => o.whys?.length)
       .map(o => RestingPage.chosen(this.frame, this.all, o)).filter(c => c.command !== this.came?.command);
+  }
+  // What of it is led for a reason of this tier or one before it (Promotion.tiers: what presses, what the company is
+  // about, what it needs, what the place has), and not as a way on alone, whose place is worked out by itself
+  // (OnwardRows).
+  ledFor(tier: Tier): Choice[] {
+    return this.once(`for:${tier}`, () => (this.frame.leaf.glance?.offer?.primary ?? []).flatMap((o, i) =>
+      (o.whys?.some(w => Promotion.tiers[w][0] <= tier && w !== 'deeper' && !HeldActs.idle.has(w))
+        ? this.led[i]!.slice(0, 1) : [])));
   }
   // Whether a row leaves the place: a way or a journey, as the engine offers it, or one that turns to the rows that do.
   leaves(c: Choice): boolean {

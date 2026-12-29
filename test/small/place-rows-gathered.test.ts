@@ -225,8 +225,8 @@ describe('what a page leads with first', () => {
       for (const [ways, things, n] of [[1, 5, 1], [2, 5, 2], [3, 3, 3], [4, 6, 0], [6, 3, 1], [8, 6, 3]] as const) {
         const t = await Tiny.start(green(ways, things).replace('Company party',
           `${folk('green', friends.slice(0, n), true)} ${said} Company party`), { horizon: ['probing', 'inhabitants'] });
-        const led = t.glance.offer!.primary[0]!, first = new Pages(t).all[0]!.rows;
-        first.filter(r => r.id === WaysRow.id || GatheredRow.is(r.id)).forEach(r => gathered.add(r.id));
+        const led = t.glance.offer!.primary[0]!, { all } = new Pages(t), first = all[0]!.rows;
+        all.flatMap(p => p.rows).filter(r => GatheredRow.is(r.id)).forEach(r => gathered.add(r.id));
         if (!first.some(r => r.id === led.choice || r.command === (led.command ?? led.choice))) {
           out.push([ways, things, n, led.label, first.map(r => r.label)]);
         }
@@ -234,6 +234,25 @@ describe('what a page leads with first', () => {
     }
     expect(out).toEqual([]);
     expect([WaysRow.id, GatheredRow.things].filter(id => !gathered.has(id))).toEqual([]);
+  });
+  // At the landing of a port of twelve ways the way to an aim held was behind More ways…, and the place was five pages
+  // still (test/bounty-lead's iscoed).
+  it('has the way to an aim held beside it, and all that is led for a reason where nothing makes the place two pages', async () => {
+    const aims = [['errand', 0, 'Take the word to {lane0}'], ['boat', 2, 'Ask after the boat at {lane2}']]
+      .map(([id, n, said]) => `Objective ${id} when not been(party, lane${n}) toward lane${n} "${said}.".`).join('\n');
+    const pages = async (ways: number, things: number, others: string[]) => {
+      const t = await Tiny.start(green(ways, things).replace('Company party',
+        `${folk('green', friends, true)} ${folk('green', others, false)} ${aims} Company party`), { horizon: ['probing', 'inhabitants'] });
+      return new Pages(await t.follow('errand')).rows;
+    };
+    const small = await pages(6, 1, []), large = await pages(8, 5, ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit']);
+    expect([small.length, small[0]]).toEqual([2, ['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'More ways…']]);
+    expect(large.length).toBeGreaterThan(2);
+    expect(large[0]).toEqual(['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'Talk to Dara']);
+    // Behind whoever the page has just told of (OR-13014), and before anything else.
+    const after = large.slice(1).flat().filter(l => l !== 'Back');
+    expect(after.slice(0, after.indexOf('More ways…')).filter(l => !l.startsWith('Talk to '))).toEqual([]);
+    expect(after).toContain('More ways…');
   });
 });
 // An offering at a village's altar had been a row for each of the company to ask a favour for (OR-13261).
