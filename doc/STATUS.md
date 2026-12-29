@@ -8,7 +8,7 @@ pages are made when asked for and are not in the repository: the exit conditions
 (`bun scripts/planning-instruments.ts exit --write`) and what the documentation holds (`bun scripts/doc-inventory.ts
 --write`).
 
-**Last reconciled: 29 December 2026,** at the close of r5. Its dates stood at the 28th until the calendar was read against the clock; a date
+**Last reconciled: 29 December 2026.** That was the close of r5. Its dates stood at the 28th until the calendar was read against the clock; a date
 from 4 December on, here and under this page, is read with [architecture/calendar.md](architecture/calendar.md).
 The news of the work: [NEWS.md](NEWS.md).
 

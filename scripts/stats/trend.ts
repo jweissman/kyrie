@@ -91,13 +91,16 @@ export class Trend {
       return { said: this.word(row, m), was, now,
         label: whole ? `${whole.label}, ${m.label.trim().replace(/^of it, /, '')}` : m.label };
     });
-    const by = (said: string) => Number(/by (\d+)%/.exec(said)![1]);
-    const of = (word: string) => all.filter(x => x.said.startsWith(word)).sort((x, y) => by(y.said) - by(x.said))
-      .map(x => `  ${x.label}: ${this.cell(x.was).trim()} to ${this.cell(x.now).trim()} (${x.said.replace(/^\S+ /, '')})`);
     return [`What moved over the last ${nights.length} nights, ${nights[0]!.day} to ${nights.at(-1)!.day}`,
-      ' Better', ...of('better'), ' Worse', ...of('WORSE'),
+      ' Better', ...this.first(all, 'better'), ' Worse', ...this.first(all, 'WORSE'),
       `  (${all.filter(x => x.said.startsWith('no move')).length} more did not move: scripts/support trend)`].join('\n');
   }
+  // Those that moved one way, the most first.
+  private static first(all: { label: string; said: string; was: number; now: number }[], word: string): string[] {
+    return all.filter(x => x.said.startsWith(word)).sort((x, y) => this.share(y.said) - this.share(x.said))
+      .map(x => `  ${x.label}: ${this.cell(x.was).trim()} to ${this.cell(x.now).trim()} (${x.said.replace(/^\S+ /, '')})`);
+  }
+  private static share(said: string): number { return Number(/by (\d+)%/.exec(said)![1]); }
   private static cell(v?: number): string {
     return (v === undefined ? '·' : v >= 100 ? String(Math.round(v)) : String(+v.toFixed(1))).padStart(6);
   }
