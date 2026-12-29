@@ -43,7 +43,7 @@ describe('an errand to somebody in the country round', () => {
       const files = [...new Bun.Glob('situation.{kyr,scene}').scanSync(`data/situations/${situation}`)];
       const text = await Bun.file(`data/situations/${situation}/${files[0]}`).text();
       const theirs = /Topic \w+ with keeper [^\n]*\n[^\n]*\n\s*On discuss \{ Assert knows\(actor/.test(text)
-        || /^> .*Ask \{keeper\} /m.test(text);
+        || /^> .*Ask \{keeper\} [^\n]*\n(?:[^>-][^\n]*\n)*?\(you (?:know|have heard) /m.test(text);
       expect(`${situation}: ${when}`).toBe(`${situation}: knows(party, {e}_told) and not ${
         theirs ? 'heardFrom(party, {e})' : 'acquainted({e}, party)'}`);
     }

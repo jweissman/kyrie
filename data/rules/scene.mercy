@@ -70,6 +70,9 @@ Phrase tells(who: group, person: person, told: belief) reads "you tell {person} 
   "{person} hears that {told}", "{person} hears {told}" {
   Assert heardOf(person, told).
 }
+// Whoever is told something and takes it to somebody (belief.kyr's passesTo): all they have heard, once the two are
+// together.
+Phrase carriesWord(person: person, to: person) reads "{person} carries word to {to}" { Assert passesTo(person, to). }
 Phrase hears(who: group, told: belief) reads "you hear that {told}", "you hear {told}", "you hear of {told}" {
   Assert heardOf(who, told).
 }
@@ -112,6 +115,8 @@ Phrase time(n: integer) reads "time {n}" { Time n. }
 Phrase hour() reads "an hour", "1 hour", "time an hour", "time 1 hour" { Time 1 hour. }
 Phrase hours(n: integer) reads "{n} hours", "time {n} hours" { Time n hours. }
 Phrase minutes(n: integer) reads "{n} minutes", "time {n} minutes" { Time n minutes. }
+// Waited until the day is over, broken off where the company is set upon.
+Phrase waitsNight(who: group) reads "wait until nine at night" { Time until hour 21. Interrupted when threatened(who). }
 Phrase fight(who: group, person: person) reads "fight {person}", "{person} attacks" {
   Assert assails(person, who). Bring person to who.
 }
