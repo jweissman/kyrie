@@ -3166,6 +3166,7 @@
     "test/deep-makers.test.ts": 1704,
     "test/village-sees.test.ts": 6424,
     "test/expedition-below.test.ts": 2500,
-    "test/village-wronged.test.ts": 7500
+    "test/village-wronged.test.ts": 7500,
+    "test/first-scene-led.test.ts": 14000
   }
 }

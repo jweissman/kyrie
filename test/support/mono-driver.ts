@@ -8,7 +8,8 @@ import { LensPages } from './lens-pages';
 export interface ChoiceShape { id: string; drawnAs?: string; label: string; command?: string;
   children?: number; disabled?: string }
 export interface MonoInspection {
-  mode: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
+  // seed: the world's, by which a life drawn at random is played again.
+  mode: string; seed?: string; place?: { id: string; name: string }; path?: { kind: string; name: string }[];
   sections: { id: string; title: string; choices: ChoiceShape[] }[];
   choices: ChoiceShape[]; selected?: string; trail: string[];
   // The engine's question at a place: the rows it asks (PlaceQuestion), a row the four draw from inside an opener too.
