@@ -776,7 +776,8 @@ jobs:
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
-  # The first hour in Playwright's WebKit (OR-9664): set out, played to the first act, the gold walked on the page. A
+  # The first hour in Playwright's WebKit (OR-9664): set out, a life begun and its first press answered as the site is
+  # served (OR-13485: opened from its file, no world made ahead is taken), the gold walked on the page. A
   # rehearsal of Safari's engine for the owner's iPad hang (OR-9660), never the iPad itself: WebKit's APIs and its
   # JavaScriptCore, on Linux's threads and memory. Gated since the first green rehearsal (OR-9664, run 50760728042).
   webkit:
@@ -803,7 +804,7 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps webkit
-      - run: bun test test/set-out-now-browser.test.ts test/play-first-act-browser.test.ts test/gold-on-the-page-browser.test.ts --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test test/set-out-now-browser.test.ts test/world-in-the-page-browser.test.ts test/gold-on-the-page-browser.test.ts --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1", KYRIE_ENGINE: webkit }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "The first hour in WebKit" --none-skipped

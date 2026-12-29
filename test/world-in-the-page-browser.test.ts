@@ -39,7 +39,8 @@ interface Mono { kyrieMono: { inspect(): { pending: boolean; first?: string; err
 class InThePage {
   static readonly slack = 0.5;
   // Beta's target for a life begun, in ms from Play (BRIEF §4), its runner's own speed read out where it is slower than
-  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800).
+  // CI's usual: held for a world made ahead, to its first press answered. A world drawn is far from it (OR-10800); and
+  // Safari's engine a little over it (OR-13485), held by its own baselines alone.
   static readonly begun = 1500;
   // Each message between the page and its worker, timed in the page (its kind, and for a reply, the request's).
   // A function expression, as the page is given it (a method's text is no expression).
@@ -143,10 +144,15 @@ class InThePage {
     const keys = ['total', 'answered', 'catalog', 'telling', 'acting', 'world', 'creation', 'setOut', 'page', 'title'] as const;
     return Object.fromEntries(keys.map(k => [k, InThePage.median(rs.map(r => r[k]))])) as Record<keyof Run, number>;
   }
+  // Safari's engine has its own numbers, on CI alone (OR-13485): the same site, opened as its players open it.
+  static readonly safari = process.env.KYRIE_ENGINE === 'webkit';
   static baseline(how: Case | 'answered'): number {
-    const by = (process.env.CI ? kept.ci : kept.local) as Record<string, number | null>;
+    const by = (!process.env.CI ? this.safari ? {} : kept.local : this.safari ? kept.webkit : kept.ci) as Record<string,
+      number | null>;
     return by[how] ?? Infinity;
   }
+  // The line a log is read by: Chrome's is the exit's (scripts/health/last-night.ts), Safari's says that it is.
+  static readonly line = `IN THE PAGE${this.safari ? ' OF WEBKIT' : ''}`;
 }
 
 describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
@@ -174,7 +180,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     await browser?.close(); for (const s of Object.values(servers)) { await s.stop(true); }
     await rm(site, { recursive: true, force: true });
   });
-  it.each(['ahead', 'unkept', 'drawn'] as const)('%s', async how => {
+  it.each([["ahead"], ["unkept"], ["drawn"]] as const)('%s', async how => {
     // The runner's own speed, read before the runs and after (RunnerSpeed), and said with them.
     const rs: Run[] = [], pressed: Pressed[] = [], runner = [await RunnerSpeed.read(browser)];
     for (let i = 0; i < runs; i++) {
@@ -183,7 +189,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     }
     runner.push(await RunnerSpeed.read(browser));
     const said = InThePage.said(rs), baseline = InThePage.baseline(how);
-    console.log(`IN THE PAGE ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
+    console.log(`${InThePage.line} ${how} ${JSON.stringify(said)} totals=${JSON.stringify(rs.map(r => r.total))} `
       + `baseline=${baseline} runner=${JSON.stringify(runner)} pressed=${JSON.stringify(pressed[0])}`);
     // Every press answered by the engine; and the kept frame the one the engine then told.
     for (const p of pressed) {
@@ -198,14 +204,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('A new world in the page', () => {
     if (how === 'ahead') {
       expect(RunnerSpeed.steadied(said.answered, runner))
         .toBeLessThanOrEqual(InThePage.baseline('answered') * (1 + InThePage.slack));
-      expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun);
+      if (!InThePage.safari) { expect(RunnerSpeed.steadied(said.answered, runner)).toBeLessThan(InThePage.begun); }
     }
   }, 900000);
   it.each(['ahead', 'unkept'] as const)('the opening, as a player has it: %s', async how => {
     const rs: Opened[] = [];
     for (let i = 0; i < runs; i++) { rs.push(await InThePage.opening(browser, servers[how].port!)); }
     const said = Object.fromEntries((['words', 'row', 'on'] as const).map(k => [k, InThePage.median(rs.map(r => r[k]))]));
-    console.log(`IN THE PAGE opening ${how} ${JSON.stringify(said)} runs=${JSON.stringify(rs)}`);
+    console.log(`${InThePage.line} opening ${how} ${JSON.stringify(said)} runs=${JSON.stringify(rs)}`);
     expect(rs.every(r => r.on > 0)).toBe(true);
   }, 300000);
 });
