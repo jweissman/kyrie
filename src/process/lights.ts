@@ -44,11 +44,13 @@ export class Lights {
   // How many watches a spell of light burns for its caster, the longest of what it lays that grants light: rounds cast
   // out of a fight come to the watch they end in, a hundred to each (Effects.condition).
   static burns(spell: string, castingLevel: number): number {
-    return Math.max(0, ...(AbilityIndex.find(Content.abilities, spell)?.effects ?? []).map(e => {
-      if (e.kind !== 'apply' || !Conditions.of(e.status)?.grants?.includes('light')) { return 0; }
+    let most = 0;
+    for (const e of AbilityIndex.find(Content.abilities, spell)?.effects ?? []) {
+      if (e.kind !== 'apply' || !Conditions.of(e.status)?.grants?.includes('light')) { continue; }
       const lasts = Lasting.at(e.duration, castingLevel);
-      return e.clock === 'world-time' ? lasts : Math.ceil(lasts / 100);
-    }));
+      most = Math.max(most, e.clock === 'world-time' ? lasts : Math.ceil(lasts / 100));
+    }
+    return most;
   }
   private static conjures(w: World, member: string): boolean {
     return w.relates('canCast') && w.relates('awake') && w.test(ModuleWriter.call('awake', member))

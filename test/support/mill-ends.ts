@@ -1,7 +1,7 @@
 import type { Tiny } from './tiny';
 import { MillAlone } from './mill-alone';
 
-// The ends of the mill at the ford (test/small/mill-endings, mill-after): a walk to the act that ends it, and what it
+// The ends of the mill at the ford (test/mill-endings, mill-after): a walk to the act that ends it, and what it
 // leaves: what the company knows by it, where Morrow is, whether his paymaster deals with it, and whether it paid.
 export interface MillKept { knows: string; morrow: string; backer: boolean; pays: boolean }
 export class MillEnds {

@@ -575,7 +575,7 @@
   "sheet-census.dead": {"direction":"min","value":1},
   "sheet-census.hidden": {"direction":"min","value":54},
   "sheet-census.unread": {"direction":"min","value":13},
-  "small.whole": {"direction":"min","value":549},
+  "small.whole": {"direction":"min","value":548},
   "spec-horizons.horizon": {"direction":"max","value":781},
   "spec-horizons.rules": {"direction":"min","value":24},
   "spell-pipeline.aligned": {"direction":"max","value":189},
