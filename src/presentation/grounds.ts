@@ -54,7 +54,7 @@ export class Grounds {
   // A claim with only its grounded aspects, each opener's acts within it grounded as their own claims first.
   private static claim<T extends Claim & { inside?: Inside[] }>(k: Kept, c: T): T {
     const inside = c.inside?.map(i => ({ ...i, aspects: this.put(k, { choice: i.command, command: i.command,
-      label: c.label, aspects: i.aspects, marks: i.command === c.command ? c.marks : [],
+      label: c.label, aspects: i.aspects, marks: i.command === c.command ? c.marks : i.marks ?? [],
       ...c.subject ? { subject: c.subject } : {}, ...c.exit ? { exit: c.exit } : {},
       ...i.whys ?? c.whys ? { whys: i.whys ?? c.whys } : {} }) }));
     // What an opener is drawn as for an act within it stands on that act's ground alone (AT-07 I2).

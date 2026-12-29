@@ -26,7 +26,9 @@ const yard = `
   Person hound "the grey hound" at yard { Species wolf. Level 2. }
   Person wyvern "the wyvern of the ford" at yard { Species wyvern. Level 9. }
   Initially Assert forewarned(party, hound). Initially Assert forewarned(party, wyvern).
-  Action glass "Face the standing glass" at yard { Requires not metReflection(actor). Resolve reflection(actor).
+  Thing pane "the standing glass" at yard is scenery { State clear "A handprint shines on it.". }
+  Action glass "Face your doubles" at yard {
+    Requires state(pane, clear) and not metReflection(actor). Resolve reflection(actor).
     On success { Assert metReflection(actor). } Result "Your faces are yours again.". }
   Action look "Look about the yard" at yard { Requires able(actor). Result "Nothing stirs.". }`;
 const [hound, wyvern] = ['band:t__hound', 'band:t__wyvern'];
@@ -133,14 +135,16 @@ describe('a rehearsal', () => {
   // The company's doubles in a glass of the world (returner-v3-3, P165 to P176; OR-12265): the one row of its evening
   // that began a fight with no red on it, four on four with no Engage or Flee, and nothing said to be won by it.
   it('is what a glass of the world shows: red on its row, asked at its threshold, by its own faces, and worth something', async () => {
-    const r = await started(), c = r.session.campaign, act = c.offered().find(o => o.name.startsWith('Face'))!.id;
-    const [row] = r.first.leaf.glance!.offer!.primary.filter(p => p.command === act);
+    const r = await started(), c = r.session.campaign;
+    const act = c.offered().find(o => o.name.startsWith('Face'))!.id;
+    // The glass a thing with one act in it, which is a risk: led for the marvel it is, and for the danger too.
+    const row = r.first.leaf.glance!.offer!.primary.find(p => p.choice.includes('pane'));
     expect(row!.aspects).toEqual(['danger']);
     expect(row!.marks[0]).toMatchObject({ kind: 'fight', brief: 'could be lost', ask: true });
     expect(row!.marks[0]!.said).toContain('nobody is hurt by it');
     const faces = new Map(c.partyIds.map(id => [id, { id, src: `${id}.webp`, medium: `${id}.webp` }]));
-    const seen = CombatModel.build(c.within(() => CompanyMirror.rehearsed(c, undefined, 'glass')), undefined, faces);
-    expect(seen.foes.map(f => f.face)).toEqual(c.partyIds.map(id => ({ ...faces.get(id)!, mirrored: true })));
+    const shown = CombatModel.build(c.within(() => CompanyMirror.rehearsed(c, undefined, 'glass')), undefined, faces);
+    expect(shown.foes.map(f => f.face)).toEqual(c.partyIds.map(id => ({ ...faces.get(id)!, mirrored: true })));
     const asked = await r.perform(act), was = c.partyIds.map(id => c.creatureStore.peek(id).state.experience);
     expect(rows(asked).map(x => x.label)).toEqual(['Engage', 'Flee', 'Fight by rounds']);
     expect(asked.combat!.foes.map(f => f.name)).toEqual(['Wenna’s double', 'Odo’s double']);

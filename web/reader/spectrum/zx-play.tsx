@@ -98,6 +98,8 @@ export class ZxPlay {
     // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn);
     // the person lens a mark of the console line, as it is one of the painted page's rail.
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
+    // What calls for the player before what waits for nobody: the Book's note after all that is told (OR-12269).
+    const { came, noted } = Toasts.parted(frame.leaf);
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const focus = frame.question?.focus, asking = focus?.kind === 'place' && focus.asking || '';
     const lit = ZxPlay.lit(listed, frame.question);
@@ -105,9 +107,9 @@ export class ZxPlay {
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {}, ...frame.revision !== undefined ? { offer: frame.revision } : {},
-      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
-      ...ZxPlay.asked(frame),
-      lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],
+      ...ZxPlay.head(app, frame), toast: ZxPages.plain(came), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
+      ...ZxPlay.asked(frame), lines: [...ZxPlay.told(app, frame),
+        ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : [])), ...ZxPlay.lines(ZxTold.idle, noted ? [noted] : [])],
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // The row the light is on as the page comes: the row asked again, else the engine's own (PlaceAsked.lit), else the

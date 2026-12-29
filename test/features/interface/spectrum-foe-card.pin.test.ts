@@ -16,12 +16,17 @@ describe('Interface › The Spectrum\'s foes', () => {
   it.each([[1280, 800, 1], [1366, 650, 1], [1536, 730, 1], [1024, 768, 1], [1920, 960, 1], [820, 1180, 2],
     [390, 844, 3]] as const)('at %i by %i stand whole in their region, one of them or six', (width, height, dpr) => {
     const grid = ZxGrids.of(width, height, dpr), region = ZxGrids.field(grid).foes, faults: string[] = [];
-    for (let foes = 1; foes <= 6; foes++) {
-      const s = ZxStand.of(foes, region), ranks = Math.ceil(foes / s.abreast), char = ZxStand.char;
+    // Called by a word, and up to four by names that take two lines of a card and three, and leave how hurt they are
+    // under them all the same (the company's doubles: returner-v3-3, P167; OR-12265).
+    const long = ['Gytha\'s double', 'Pernel Pike\'s double', 'the dead cat of the bone-house'];
+    const bands = [1, 2, 3, 4, 5, 6].flatMap(n => ['Rat', ...n > 4 ? [] : long].map(name => [n, name] as const));
+    for (const [foes, name] of bands) {
+      const s = ZxStand.of(foes, region, [{ name }]), ranks = Math.ceil(foes / s.abreast), char = ZxStand.char;
       const each = (region.width - 2 * char - (s.abreast - 1) * ZxStand.apart) / s.abreast;
       if (ranks * s.card + (ranks - 1) * ZxStand.apart > region.height - 1 + 1e-9) { faults.push(`${foes}: taller than the region`); }
       // Its words under its figure or beside it: at 1366 by 650 six had run each foe's last line into the next.
-      const words = ZxStand.words(s.brief) * ZxStand.line;
+      const wide = Math.floor((s.under ? each : each - s.width - char) / char);
+      const words = ZxStand.words(s.brief, ZxStand.lines(name, wide)) * ZxStand.line;
       if (s.under ? s.height + words > s.card + 1e-9 : Math.max(s.height, words) > s.card + 1e-9) { faults.push(`${foes}: past its card`); }
       if ((s.under ? each : each - s.width - char) < ZxStand.name * char - 1e-9) { faults.push(`${foes}: no room for a name`); }
       // Whole pixels, and cells the filter can draw.
