@@ -310,8 +310,10 @@ export class Promotion {
     const opened = this.opened([...four, ...others], at.scene);
     // What the scene led with that this lens does not draw and that the way on needs, kept above it (LensKept): its
     // places are the four's, and what of the lens's own it puts out of them goes first among the rest, drawn still.
-    const kept = LensKept.of(at.led, [...four, ...others, ...Object.values(opened.leaves ?? {}).flat()],
-      at.byChoice);
+    // What a thing's look opens onto stands in the thing's place; what somebody can be asked waits in their talk, so
+    // the bed the scene leads to at one press had gone from under Talk with its gold (OR-13458).
+    const open = lens === 'people' ? [] : Object.values(opened.leaves ?? {}).flat();
+    const kept = LensKept.of(at.led, [...four, ...others, ...open], at.byChoice);
     const out = four.slice(0, this.all - kept.length), rest = [...four.slice(out.length), ...others];
     const aspects = Emphasis.order.filter(a => out.some(p => p.aspects.includes(a)));
     return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {} };
