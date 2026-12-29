@@ -46,7 +46,8 @@ describe('the crypt under the village\'s church', () => {
     await t.play('To the green');
     await walk(t, x => x.where() === 't__v_shop');
     const has = ['prize', 'a', 'b', 'c', 'd'].filter(x => t.journey.holds('carries', 'party', `t__v_crypt_${x}`));
-    expect([t.where(), has]).toEqual(['t__v_shop', ['prize', 'a', 'b', 'c', 'd']]);
+    // Alone, all but the last of it: with more than can be carried, the way home is led before any find (Laden.full).
+    expect([t.where(), has]).toEqual(['t__v_shop', ['prize', 'a', 'b', 'c']]);
     expect(come.reached()).toEqual(['prize', 'full']);
     await t.perform(t.campaign.offered().find(o => o.schema === 'sell_finds')!.id);
     const ended = (t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim' ? [[c.aim, c.ended]] : []);
