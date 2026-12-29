@@ -654,6 +654,7 @@
         "notes": "Composed by OrsinoMonsters (demon class, Balor type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 15, "unless": ["cold_iron", "good"], "all": true},
         {
           "kind": "spellResistance",
           "amount": 28
@@ -987,6 +988,7 @@
         "notes": "Composed by OrsinoMonsters (celestial class, Deva type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 10, "unless": ["evil"]},
         {
           "kind": "spellResistance",
           "amount": 30
@@ -1573,6 +1575,7 @@
         "notes": "Composed by OrsinoMonsters (demon class, Marilith type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 10, "unless": ["cold_iron", "good"], "all": true},
         {
           "kind": "spellResistance",
           "amount": 25
@@ -2403,6 +2406,7 @@
         "notes": "Composed by OrsinoMonsters (giant class, Titan type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       },
       "defenses": [
+        {"kind": "reduction", "amount": 15, "unless": ["lawful"]},
         {
           "kind": "spellResistance",
           "amount": 32

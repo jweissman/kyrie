@@ -318,7 +318,7 @@ export class CharacterSheets {
   // What harms them less, or not at all, and what harms them more: their kind's, their traits', what they wear and
   // what they are under (the sheet census: a cold-proof ring had been nowhere on the sheet).
   private static proof(f: ReturnType<typeof CombatProjection.fighter>): Bearing[] {
-    const m = Effects.modifiers(f), r = Object.entries(m.resistances ?? {});
+    const m = Effects.combatant(f).modifiers, r = Object.entries(m.resistances ?? {});
     const less = r.filter(([, v]) => v > 0).map(([k, v]) => this.share(k, v));
     const more = r.filter(([, v]) => v < 0).map(([k, v]) => this.share(k, v));
     return [...less.length ? [{ label: 'Hurt less by', value: this.list(less.sort()) }] : [],

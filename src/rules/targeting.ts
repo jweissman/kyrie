@@ -164,7 +164,8 @@ export class Targeting {
   private static matches(effect: Effect, fighter: Fighter): boolean {
     if (this.confined(fighter) && effect.kind !== 'remove') { return false; }
     if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
-    if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
+    if (effect.kind === 'apply' && WeaponMagic.binds(effect)
+      && !WeaponMagic.eligible(fighter.equipment?.weapon, effect.status, fighter.statuses)) { return false; }
     // Reserve limited places in mass cures and inflictions for creatures they can help or hurt.
     if (effect.kind === 'heal' && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'undead'
       || (effect.targetTrait === 'living' && effect.target === 'allies'))) { return false; }

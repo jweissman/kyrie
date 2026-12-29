@@ -194,7 +194,7 @@
     },
     "defenses": {
       "about": "What a creature's typed defenses read and say (the SRD adaptation briefing, section 3). The tags an attack can carry, beside its damage type, which a reduction's unless names: what it is made of (silver, cold iron, adamantine), whether it is magic, a natural body's or a made weapon, a spell. And how the telling says what a defense did: kept a blow off, turned part of it, or was passed by a tag, and a regeneration stopped by harm of the kind it cannot mend.",
-      "attackTags": ["silver", "cold_iron", "adamantine", "magic", "natural", "manufactured", "spell"],
+      "attackTags": ["good", "evil", "lawful", "chaotic", "silver", "cold_iron", "adamantine", "magic", "natural", "manufactured", "spell"],
       "told": {
         "immune": "no {type} harms {target}",
         "resisted": "{target} turns {amount} of the {type}",

@@ -1,6 +1,6 @@
 # Closing the Revised 3.5 gaps
 
-## Closeout review · 28 December 2026
+## Closeout review · 29 December 2026
 
 The branch is strongest at individual combat rules. The largest measured gap for players is the
 choice of creatures in the world. The largest shared gap for spells already in the catalog is the
@@ -12,8 +12,8 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 162 of 445 paired. 128 pass both structure and resolution. 40 of those have a focused identity proof. | 283 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 229 pass resolution with a focused test, including 228 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 256 of 377 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Spells | 334 of 605 mapped. 234 pass resolution with a focused test, including 233 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 257 of 377 wizard titles and 131 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
@@ -89,10 +89,16 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 195 meet that bar on a version,
-172 on every mapped version. Of the 228 proved structural and resolution passes, 33 still use
+and a named identity test on the same version. Of 605 titles, 200 meet that bar on a version,
+177 on every mapped version. Of the 233 proved structural and resolution passes, 33 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
+* **Enchant one weapon.** Keen Edge, Align Weapon and Disrupting Weapon share the custody
+  rules of Magic Weapon and Greater Magic Weapon. Each cast targets one wielded manufactured
+  weapon. Its bearer supplies Will and spell resistance. Separate item saves, loose targets
+  and groups of projectiles remain open. Keen Edge uses the game’s base threat of 20.
+  A second blade gets no benefit. A handoff preserves the priest’s original save difficulty
+  and caster level. Against a balor or marilith, good alone still leaves the cold iron requirement.
 * **Follow the bearer.** Four circles and Invisibility Sphere use the chosen creature’s rank.
   A successful save or blocked cast prevents the entire ward. Recipients are selected at casting.
   Movement, separation, objects, inward binding diagrams and perception inside a sphere remain open.
@@ -114,7 +120,7 @@ a conversion. These counts leave material costs and rules outside the ten fields
   two branches visible in the audit because the source headers describe a harmless touch.
   Check the nine Summon Monster entries for legal
   placements, creature choices and recovery on dismissal.
-* **Repair the common cases first.** Of 100 mapped failures, 7 differ only on save and
+* **Repair the common cases first.** Of 98 mapped failures, 5 differ only on save and
   difficulty, 18 only on target, 8 only on duration and 18 only on target and duration.
   Eight of those eighteen are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
@@ -129,7 +135,7 @@ a conversion. These counts leave material costs and rules outside the ten fields
   Freezing unconsciousness, stunning or confusion would extend the wrong effect.
 * **Review the 84 unmapped titles with no flagged dependency.** Read the source text for each.
   Start with transmutation (29), evocation (17) and enchantment (13). Reject a close name when
-  the effect is wrong. For the rest of the 274, use the manifest's primary tasks. Object custody
+  the effect is wrong. For the rest of the 271, use the manifest's primary tasks. Object custody
   and equipment come first, followed by area delivery and summons.
 * **Prove one subschool end to end.** Blink is the Gatekeeper's course. Of eleven source
   teleportations, four pass with proofs. Check Dimension Door's destination, Plane Shift's
@@ -224,9 +230,9 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 100 titles failing
-   resolution, 97 differ on save, difficulty, target or duration. Of 44 differing on a save
-   or its difficulty, 5 are marked harmless in the source.
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 98 titles failing
+   resolution, 95 differ on save, difficulty, target or duration. Of 42 differing on a save
+   or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
    A chosen foe checks spell resistance first where applicable and gets one save for the whole
@@ -239,7 +245,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    touch attacks, recalculating hit points with Constitution and targeting objects separately.
    Keep object spells on the custody path below.
 3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
-   of a weapon spell across a reload. The first dependency of 23 object and 15 equipment spells
+   of a weapon spell across a reload. The first dependency of 23 object and 12 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another
    creature holds the item, then a successful one from a container. Verify a unique owner and
    the disappearance of the old location. Use the same custody rule to empty an expiring room.

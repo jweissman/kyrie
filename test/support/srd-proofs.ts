@@ -18,6 +18,7 @@ export const venomousBreeds = [
   'snake/large_viper', 'snake/huge_viper',
 ];
 export const provedVersions = [
+  'keen_edge', 'align_weapon', 'disrupting_weapon',
   'cause_fear_arcane', 'curse', 'cause_blindness', 'light_divine', 'bulls_strength_mass_arcane',
   'owls_wisdom_mass_arcane', 'eagles_splendor_mass_arcane', 'bears_endurance_mass', 'resistance_divine',
   'true_seeing_divine', 'protection_from_energy_arcane', 'dispel_magic_divine', 'greater_dispel_magic_divine',

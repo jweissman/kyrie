@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'bun:test';
 import { CharacterSheets } from '../src/presentation/character-sheet';
 import { Content } from '../src/content';
+import { CombatModel } from '../src/ui/combat-model';
 import { Battle } from '../src/arena';
 import { FieldUse } from '../src/campaign/field-use';
 import { Items } from '../src/campaign/items';
 import { CreatureFacts } from '../src/campaign/creature-facts';
 import { CombatProjection } from '../src/combat-projection';
 import { CreatureStore } from '../src/creature-store';
+import { AbilityUse } from '../src/ability-use';
+import { Expressions } from '../src/rules/expressions';
+import { WeaponMagic } from '../src/rules/weapon-magic';
 import { Effects } from '../src/effects';
 import { ItemCatalog } from '../src/item-catalog';
 import { KindDefenses } from '../src/kind-defenses';
@@ -14,7 +18,7 @@ import { owner, storeOf, prepare, press, road } from './support/field-magic';
 import { Fighting } from '../src/rules/fighting';
 import { Tiny } from './support/tiny';
 import { body, offered, play, start } from './support/mint';
-import { adept, content, foe, lookup } from './support/spell-trial';
+import { adept, content, foe, lookup, trial } from './support/spell-trial';
 
 describe('a borrowed body on the road', () => {
   it('descends a shaft with one casting at the obstacle and keeps the route open after expiry', async () => {
@@ -147,7 +151,9 @@ describe('repairs in the field', () => {
 
 const armed = (id: string, level = 17) => {
   const mage = adept([id], level);
-  if (id.endsWith('_divine')) { mage.classId = 'cleric'; }
+  if (id.endsWith('_divine') || ['align_weapon', 'disrupting_weapon'].includes(id)) {
+    mage.classId = 'cleric'; mage.wisdom = 22;
+  }
   const hero = CombatProjection.creature(foe('hero')), other = CombatProjection.creature(foe('other'));
   hero.state.inventory = [{ id: 'a', definition: 'longsword', equipped: true }, { id: 'b', definition: 'longsword' }];
   return new CreatureStore(ItemCatalog.canon, [CombatProjection.creature(mage), hero, other]);
@@ -168,6 +174,81 @@ it('keeps Darkvision through a reload and removes it after six watches per level
   expect(sees()).toBeTrue();
   FieldUse.advance(again, 18, []);
   expect(sees()).toBeFalse();
+});
+
+describe('the effects of magic on a particular weapon', () => {
+  it('widens the threat of the chosen blade without increasing its attack bonus', () => {
+    const s = armed('keen_edge'), plain = wield(s);
+    enchant(s, 'keen_edge');
+    const blade = wield(s);
+    expect(Fighting.toHit(blade)).toBe(Fighting.toHit(plain));
+    expect(Fighting.attack(plain, plain, () => 19).critical).toBeFalse();
+    expect(Fighting.attack(blade, plain, () => 19).critical).toBeTrue();
+    expect(Fighting.attack(blade, plain, () => 18).critical).toBeFalse();
+    expect(WeaponMagic.eligible({ ...plain.weapon, type: 'bludgeoning' }, 'keen_blade', [])).toBeFalse();
+    expect(WeaponMagic.eligible({ ...plain.weapon, natural: true }, 'keen_blade', [])).toBeFalse();
+    Items.equip(s, 'hero', 'b');
+    expect(wield(s).modifiers.criticalRangeIncrease ?? 0).toBe(0);
+  });
+  it('chooses an alignment in combat and spends one prepared prayer', () => {
+    const mage = { ...adept(['align_weapon']), classId: 'cleric', wisdom: 22 };
+    mage.ready![1] = ['align_weapon', 'align_weapon'];
+    mage.prepared![1] = [...mage.ready![1]];
+    const fight = new Battle({ id: 'oath', combatants: [mage, foe()], abilities: Content.abilities }, 'oath');
+    const choices = CombatModel.build(fight).abilities.filter(a => a.id.startsWith('align_weapon'));
+    expect(choices.map(a => a.name).sort()).toEqual(['Align Weapon · Chaotic', 'Align Weapon · Evil',
+      'Align Weapon · Good', 'Align Weapon · Lawful']);
+    fight.step(fight.legalCommands().find(c => c.ability === 'align_weapon__lawful' && c.target === 'mage')!);
+    const priest = fight.state.combatants.find(f => f.id === 'mage')!;
+    expect(priest.ready![1]).toEqual(['align_weapon']);
+    expect(Effects.combatant(priest).weapon.tags).toContain('lawful');
+  });
+  it('offers four alignments and passes only the corresponding defenses', () => {
+    for (const option of ['good', 'evil', 'lawful', 'chaotic']) {
+      const s = armed('align_weapon');
+      enchant(s, option === 'good' ? 'align_weapon' : 'align_weapon__' + option);
+      const { weapon } = wield(s), tags = Fighting.tags(weapon);
+      expect(tags).toContain(option);
+      expect(tags).not.toContain('magic');
+      expect(s.get('mage').state.ready![1]).toHaveLength(1);
+      expect(CreatureFacts.helps(lookup('align_weapon'), s.get('hero'), s.catalog)).toBeFalse();
+      const damage = (id: string, extra: string[] = []) => KindDefenses.through(content.creature(id, id, 'goblins'),
+        { amount: 20, bonus: 0, type: 'slashing', tags: [...tags, ...extra] }, false).amount;
+      // Devas and titans also resist two points of slashing damage.
+      expect(damage('deva')).toBe(option === 'evil' ? 18 : 8);
+      expect(damage('titan')).toBe(option === 'lawful' ? 18 : 3);
+      for (const demon of ['marilith', 'balor']) {
+        const reduced = demon === 'balor' ? 5 : 10;
+        expect(damage(demon)).toBe(reduced);
+        expect(damage(demon, ['cold_iron'])).toBe(option === 'good' ? 20 : reduced);
+      }
+    }
+  });
+  it('retains the priest’s disruption save and Hit Dice limit after a handoff and reload', () => {
+    const s = armed('disrupting_weapon');
+    enchant(s, 'disrupting_weapon');
+    Items.transfer(s, { id: 'a', worn: true }, 'hero', 'other');
+    const back = new CreatureStore(s.catalog, JSON.parse(JSON.stringify(s.snapshot)));
+    const wielder = CombatProjection.fighter(back.catalog, back.get('other'), 'fighters');
+    const { weapon } = Effects.combatant(wielder);
+    expect(weapon.disruption).toEqual({ level: 17, difficulty: 21 });
+    expect(weapon.enhancement).toBeUndefined();
+    expect(WeaponMagic.eligible({ ...weapon, missile: true }, 'disrupting_blade', [])).toBeFalse();
+    const hit = (level: number, face: number, living = false) => {
+      const target = living ? foe() : content.creature('zombie', 'z', 'goblins');
+      Object.assign(target, { level, hp: 300, maxHp: 300, wisdom: 1 });
+      const { context } = trial(wielder, [target]);
+      context.expressions = new Expressions('blade');
+      context.expressions.number = () => face;
+      AbilityUse.attack(wielder, target, context);
+      return target.hp;
+    };
+    expect(hit(1, 1)).toBe(300);
+    expect(hit(1, 20)).toBeGreaterThan(0);
+    expect(hit(1, 15, true)).toBeGreaterThan(0);
+    expect(hit(18, 15)).toBeGreaterThan(0);
+    expect(hit(1, 15)).toBe(0);
+  });
 });
 
 describe('magic on a particular weapon', () => {
@@ -297,7 +378,7 @@ describe('magic on a particular weapon', () => {
     magic.equipment.weapon = { ...s.catalog.weapon('bolt_blade'), instance: 'bolt' };
     const b = new Battle({ id: 'hand', combatants: [adept(['magic_weapon']), ...targets, magic, foe()],
       abilities: Content.abilities }, 'hand');
-    expect(b.legalCommands().filter(c => c.ability === 'magic_weapon').map(c => c.target)).toEqual(['mage', 'hero']);
+    expect(b.legalCommands().filter(c => c.ability === 'magic_weapon').map(c => c.target)).toEqual(['mage', 'hero', 'foe']);
     b.step(b.legalCommands().find(c => c.ability === 'magic_weapon' && c.target === 'hero')!);
     const hero = b.state.combatants.find(f => f.id === 'hero')!;
     expect(Effects.combatant(hero).weapon.enhancement).toBe(1);

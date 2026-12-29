@@ -100,7 +100,7 @@ export class Peril {
   private static blow(armed: Fighter, target: Fighter): Spread {
     const dice = Effects.combatant(armed).weapon.damage, hits = AbilityUse.odds(armed, target, 0).lands;
     const least = Peril.roll(armed, dice, n => n), most = Peril.roll(armed, dice, (n, d) => n * d);
-    const crits = Math.min(hits, (1 + (Effects.modifiers(armed).criticalRangeIncrease ?? 0)) / 20);
+    const crits = Math.min(hits, (1 + (Effects.combatant(armed).modifiers.criticalRangeIncrease ?? 0)) / 20);
     const spread: Spread = [1 - hits], plain = (hits - crits) / Math.max(1, most - least + 1);
     for (let r = least; r <= most; r++) { Spreads.put(spread, AbilityUse.odds(armed, target, r).harm, plain); }
     Spreads.put(spread, AbilityUse.heaviest(armed, most), crits);

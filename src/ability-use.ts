@@ -285,7 +285,7 @@ export class AbilityUse {
       amount = Math.floor(amount / 2); took = 'partial';
     }
     const sourceBound = effect.kind === 'apply' && Effects.status(effect.status).stacking === 'source-refresh';
-    const effectContext = WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target)
+    const effectContext = sourceBound && WeaponMagic.binds(effect) ? WeaponMagic.bound(context, target, effect.status)
       : sourceBound && actor && !context.source ? { ...context,
         source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
     const start = context.events.length, protect = took === 'partial' && effect.save?.leaveOne;
@@ -335,7 +335,7 @@ export class AbilityUse {
       ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},
       ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });
-    if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context); }
+    if (!attacker.weapon.missile) { StrikeMagic.answer(target, actor, context, attacker.weapon.disruption); }
     AbilityUse.hooks(actor, 'onAttackHit', target, context);
     AbilityUse.ride(actor, target, attacker.weapon.onHit, context);
     AbilityUse.hooks(actor, 'onAttackResolved', target, context);

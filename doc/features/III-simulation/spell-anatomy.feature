@@ -129,6 +129,11 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: magic on a particular weapon
     Test: keeps the same enchanted blade through eagle form, a reload and expiry
 
+  Scenario: A weapon carries the priest’s spell to another hand
+    Spec: test/field-magic.test.ts
+    In: the effects of magic on a particular weapon
+    Test: retains the priest’s disruption save and Hit Dice limit after a handoff and reload
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
