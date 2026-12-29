@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DreamOpponents } from '../src/campaign/dream-opponents';
 import { CompanyMirror } from '../src/campaign/company-mirror';
+import { Canon } from '../src/canon/canon';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { Village } from '../src/world/village';
 import { WorldAssembler } from '../src/world/world-assembler';
@@ -38,6 +39,8 @@ describe('the yard behind the smithy', () => {
     expect(told).toContain('Some of the straw man is on the roof');
     // What a bout did is nobody's loss: "It cost you 5 HP (5 left)", it had said, of one unhurt.
     expect(told).not.toContain('It cost');
+    // Straw is no golem's stone: "It will be long: your weapons barely bite it", its first page had said to an axe.
+    expect(Canon.creature('golem/straw').traits).not.toContain('construct');
     expect(t.journey.holds('knows', 'party', 't__v_straw_known')).toBe(true);
     expect(StrawYard.row(t)).toBeUndefined();
     // And the straw man, by himself, can be rehearsed against ever after.

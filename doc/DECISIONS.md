@@ -4054,6 +4054,8 @@ can be taken back.
   told in a line, however easily it is won.
 - **It teaches the one rule a new life is hurt by not knowing:** a great blow is drawn back before it lands, and is
   guarded against, or spoilt by a hard enough hit. The straw man draws back its arm so.
+- **It has none of a golem's hard hide,** or its first page said that weapons barely bite it. It has no painting: its
+  card in the fight is its name on black until one is made, and a stone golem's would be worse.
 - **It earns some twenty experience, once.** Beaten, its row goes, and the bout is had from the company's page, for
   nothing more than a rehearsal gives. So it is no way to gather experience without going anywhere (OR-11603).
 - **It is the first fight of the life that fights it,** so that an easily won one after it is told in a line unless it
