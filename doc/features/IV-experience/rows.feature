@@ -2184,4 +2184,15 @@ Feature: Rows, lenses and the frame
       demand 52543524711). Sixteen lives read before had seemed to show two places more
     How: another mend than leaving them to the rest (the branch emptied-rooms-1), read on lives and by a test fixed
       beforehand (DR-543)
+
+  @OR-12467 @P2 @defect
+  Scenario: A ware's words are whole or not there, to a part of a pixel
+    Wanted: On the counter at 390 a torch read "1 coin · 8 left · a light, burned in the usi…": its words were 220 pixels wide
+      in a row that left them 219, and the row forgave one pixel, so the browser cut them | the counter photographed for
+      OR-12463, 29 December
+    Spec: test/small/row-depths.test.ts
+    In: the engine's question
+    Test: says a ware's use whole or not at all, were it a part of a pixel too wide (OR-12467)
+    Status: closed (29 Dec, book-weight-1229): the words' own width is read beside their box's (RowAside.runs), and one
+      too wide by anything says its price and how many are left
     When: M22-beta, Game
