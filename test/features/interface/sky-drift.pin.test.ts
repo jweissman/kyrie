@@ -66,7 +66,7 @@ describe('Interface › The sky floats', () => {
   });
   it('draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow', () => {
     // The sky is the sky (OR-2517): its stars crisp marks by magnitude and colour, no halo and no glow; and drawn as
-    // stars (DR-513): a white-hot point, with fine crisp points about the brighter, the faintest a point alone, their
+    // stars (DR-534): a white-hot point, with fine crisp points about the brighter, the faintest a point alone, their
     // colour a pale cast (no channel under half way to white).
     const signs = Creation.catalog().signs;
     const html = renderToStaticMarkup(createElement(Observatory.View, { signs, focus: signs[0]!.id, whole: true,

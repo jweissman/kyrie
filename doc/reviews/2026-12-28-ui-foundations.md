@@ -143,9 +143,9 @@ conversation's are bare text beside one ringed box.
 | Layer (`z-index`) | 113 | 17, to 2147483000 | 0 |
 | Duration | about 165 | 46 | 54 |
 
-Since, the same day (DR-514): corners are six steps and every sheet snapped to them; text shadows are three halos;
+Since, the same day (DR-535): corners are six steps and every sheet snapped to them; text shadows are three halos;
 the focus ring is one; ivory and black have named steps (colours written out: 346). Box shadows and layers stand as
-counted here (OR-13310).
+counted here (OR-13372).
 
 Twenty text shadows each say the same thing, "legible over a painting", in different numbers. On one resting page the
 eye meets a square panel, a 10 px row, a 3 px mark, a pill-shaped rail and round marks: five corners.
@@ -197,27 +197,27 @@ hand (608), the colours written out (478), the widths turned at (26), the founda
 that no sheet reads a token nothing defines. The gold list is cut to the five debts that stand, and fails when one is
 paid and left listed. doc/design/foundations.md says the system as it is.
 
-**1. One home, one scale** (OR-13288). The tokens of menu.css's `:root` and folio.css's four sizes move to
+**1. One home, one scale** (OR-13350). The tokens of menu.css's `:root` and folio.css's four sizes move to
 foundations.css. The two scales become one list of roles under one prefix, each old name an alias for a week and then
 gone. The lookbook's type section reads the list from the sheet, as its colours are read. Proof: the contact sheets
 before and after are equal pixel for pixel; the idle list falls to zero.
 
-**2. Words by role, a sheet at a time** (OR-13289). In this order: the small label (twelve styles to one, at 12 px or
+**2. Words by role, a sheet at a time** (OR-13351). In this order: the small label (twelve styles to one, at 12 px or
 more); a name (a place's in the doing face, a person's or a creature's in the telling face, each at one size by
 frame); a row's aside; a note. Each sheet's move lowers the count in its own commit. Proof: the count under 150, and
 the lookbook's page of names shows one of each.
 
-**3. A row's ground from its surface** (OR-13290). Three surfaces, each a class or attribute the frame sets and each
+**3. A row's ground from its surface** (OR-13352). Three surfaces, each a class or attribute the frame sets and each
 binding the same few tokens: over a painting, on glass, on paper. A row, a panel and a line of told prose read
 `--row-ground`, `--panel-ground` and `--halo` and name no page. Proof: the page-named rules of finding 4 gone; a lookbook
 specimen of the row on each surface; a fight's rows as legible as a place's.
 
-**4. Ladders for ink and shade** (OR-13291). Ivory and black each get a short ladder of named steps (a hairline, an
+**4. Ladders for ink and shade** (OR-13353). Ivory and black each get a short ladder of named steps (a hairline, an
 edge, a strong edge, a wash; a soft, a middling and a deep scrim), and the hue-named tokens get role names beside
 them (`--ink`, `--ink-meta`, `--ink-faint`), so that the books' paper binds roles. Proof: the colours written out
 under 150; the sheet of colours shorter by its hand-written half.
 
-**5. Order by layers, widths by name** (OR-13292). `@layer foundations, components, pages, themes, scale`, a sheet
+**5. Order by layers, widths by name** (OR-13354). `@layer foundations, components, pages, themes, scale`, a sheet
 moved whole into its layer at a time, its `:root` lifts and doubled classes dropped in the same commit. Five widths
 named in the foundations' head (a phone under 600, a tablet from 600, a desk from 900, each written one way) and a
 spec that refuses any other. Proof: the lifts under 50; the widths at five and the pairs gone.

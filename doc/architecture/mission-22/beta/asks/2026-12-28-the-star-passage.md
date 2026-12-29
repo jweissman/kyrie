@@ -1,6 +1,6 @@
 # The star passage, and stars that look like stars (28 December)
 
-Verbatim, the owner's. The first answers the lead's question at the end of the embers' trials (DR-511: "splitting the
+Verbatim, the owner's. The first answers the lead's question at the end of the embers' trials (DR-532: "splitting the
 scene's telling from its rows so the resting scene can go through the frame, or building the star passage into the
 game?"); the second came while it was being built, the sign's page on the bench.
 
@@ -21,4 +21,4 @@ game?"); the second came while it was being built, the sign's page on the bench.
 
 ## What it became
 
-DR-512 (the passage) and DR-513 (the marks). OR-535 closed on its spec; OR-13301 and OR-13302 are what is left.
+DR-533 (the passage) and DR-534 (the marks). OR-535 closed on its spec; OR-13363 and OR-13364 are what is left.

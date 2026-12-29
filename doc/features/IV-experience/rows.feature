@@ -358,31 +358,31 @@ Feature: Rows, lenses and the frame
     Test: calls the nearest sparks to places of the page's own, gently, and lets them back to the sky
     Sources: OR-535 (the owner's playtest, 25 Nov, OR-530's remainder: "the cooled sparks drift and settle into the
       observatory's own stars ... and creation's backdrop given as an engine hint"; the owner, 28 December: "Build
-      star passage"; DR-512, asks/2026-12-28-the-star-passage.md)
+      star passage"; DR-533, asks/2026-12-28-the-star-passage.md)
     Status: closed (28 Dec): the passage is one image. The engine hints how the embers move (PageHints.sparks: stars
       on New Game's page and the making's curtain); the title's sparks are thrown out and come to rest as a sky that
       stays through the making; the sky's instrument stands on the curtain's ground, and the sparks nearest the sign
       it rests on are called to that figure's stars (SkySparks), going on to another sign as it is read. The Spectrum
-      draws the same hint in cells. What is left: OR-13301 (the phone's window), OR-13302 (a browser's proof)
+      draws the same hint in cells. What is left: OR-13363 (the phone's window), OR-13364 (a browser's proof)
 
-  @OR-13301 @P3 @requirement
+  @OR-13363 @P3 @requirement
   Scenario: On a phone no spark is called to the sign
     Wanted: On a phone the sky of the making is a window at the head of the page with a ground of its own (the rows
       pass under it), so the sparks, stars by then, are covered there and none is called to the sign it shows
       (SkySparks is given nothing where the instrument is inset). The passage on a phone is the sky alone | the lead,
-      building the star passage, 28 December (DR-512)
+      building the star passage, 28 December (DR-533)
     Status: open (28 Dec): acceptance: at 390 by 844 a spark stands at each star of the sign the window shows once it
       rests, and no spark is seen over the rows passing under the window
     How: the window's ground left to the curtain while nothing is scrolled under it, or the window given the
       sparks called to it on a canvas of its own from the one field
     When: M22-beta, Game
 
-  @OR-13302 @P3 @requirement
+  @OR-13364 @P3 @requirement
   Scenario: The sparks called to a sign are proved in no browser
     Wanted: Which sparks are called, how gently and that they go home are held headlessly (test/small/ember-trials).
       Where the sign's stars stand is read from the page as drawn (SkySparks.read: the lens and the turning move a
       figure after it is laid out), and that reading was checked by hand in Chromium on 28 December, at 1280 by 800,
-      for two signs; no spec opens a browser on it | the lead, building the star passage, 28 December (DR-512)
+      for two signs; no spec opens a browser on it | the lead, building the star passage, 28 December (DR-533)
     Status: open (28 Dec): acceptance: a browser spec of CI's opens the sign's page, waits for the sky to rest and
       finds light on the embers' canvas at each star of the lit sign, then at another sign's after it is read
     How: beside test/sky-focus-browser.test.ts, which already measures the lit sign's marks
@@ -615,7 +615,7 @@ Feature: Rows, lenses and the frame
     Status: open (29 Nov): the census's count only falls (test/lookbook); each page moved through the frame is
       one divergence fewer, written by `bin/kyrie lookbook`. Fourteen at first; the thing looked at went on 28
       December, its page deleted (OR-9300); held at fourteen again the same day, the three instruments the Spectrum
-      does not draw counted (DR-509). The lookbook's template sheet (lookbook/template.html, DR-510) says of each
+      does not draw counted (DR-530). The lookbook's template sheet (lookbook/template.html, DR-531) says of each
       page whether the one frame made it: the resting scene, the held page and the character's are the three that
       are their own. Thirteen the same day: the fight told by its end is drawn by the one frame (FightStage.Told:
       its telling the narrative, its way on and the blows' word the menu), every box and every pixel as it was at
@@ -627,11 +627,11 @@ Feature: Rows, lenses and the frame
       regions), not a frame of its own
     When: M22-beta, Instruments
 
-  @OR-13300 @P3 @requirement
+  @OR-13362 @P3 @requirement
   Scenario: The deleted glance page's rules are still in the sheets
     Wanted: The place's glance page (PlaceStage.View) was drawn by nothing and was deleted on 28 December (OR-2540).
       Its rules stay in two sheets, matching nothing: thirty-one lines of glance.css and stage.css name .scene-page,
-      .glance-page or .place-head, classes no component writes now | found deleting the view, 28 December (DR-510)
+      .glance-page or .place-head, classes no component writes now | found deleting the view, 28 December (DR-531)
     Status: open (28 Dec): acceptance: no rule of web/reader's sheets names .scene-page, .glance-page or .place-head;
       the three browser specs that list .scene-page or .on-pane beside the live page's classes
       (darkness-and-light, glance, opening) name the live ones alone; the core contact sheet pixel-equal before
@@ -639,7 +639,7 @@ Feature: Rows, lenses and the frame
     How: by hand, a rule at a time (several stand in media blocks beside live rules)
     When: M22-beta, Game
 
-  @OR-13296 @P2 @requirement
+  @OR-13358 @P2 @requirement
   Scenario: The frame places the menu, and no page a formula of its own
     Wanted: The frame owns the menu column by its tokens (OR-305: --menu-x, --menu-rows, --menu-edge), and each page
       places its rows by them in a rule of its own: eight sheets read them on twenty-three lines (a padding in the
@@ -648,7 +648,7 @@ Feature: Rows, lenses and the frame
       conversation, the making and the held page; Options stands 1 px off it, a fight 515 px to its left, the
       character's page 189 px to its right and 161 narrower; on a phone every page but the title has one column
       | the owner, 28 December: "the outer frames should be owned, and everything passed inside should be uniform"
-      (asks/2026-12-28-one-template-and-the-embers.md, DR-510)
+      (asks/2026-12-28-one-template-and-the-embers.md, DR-531)
     Status: open (28 Dec): acceptance: one rule of the frame's places the menu slot, and the header and the
       narrative with it, in an arrangement the page names (the column at the right; at the left, a fight's; under
       the page's own body, a phone's); the template sheet reads "the same column" or a named arrangement on every
@@ -658,23 +658,23 @@ Feature: Rows, lenses and the frame
       the others are held to), then the resting scene with OR-2540, then the fight
     When: M22-beta, Game
 
-  @OR-13297 @P2
+  @OR-13359 @P2
   Scenario: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
     Spec: test/small/buttons-written.test.ts
     In: the buttons of the page
     Test: writes a button in four places and no other: the choice, the row, the Spectrum's row and the one atom
-    Sources: OR-13297 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
-      and button" (asks/2026-12-28-one-template-and-the-embers.md, DR-510); and "Finish the buttons"
-      (asks/2026-12-28-design-system-polish.md, DR-515))
+    Sources: OR-13359 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button" (asks/2026-12-28-one-template-and-the-embers.md, DR-531); and "Finish the buttons"
+      (asks/2026-12-28-design-system-polish.md, DR-536))
     Status: closed (28 Dec): 46 buttons had been written out in 29 files; a button is now written by the engine's
       choice (Act.View), the row (ChoiceRow), the Spectrum's row (ZxRows) and the atom (Pressable), and nowhere else on
-      the page; the atom a specimen of the lookbook's atoms in its states. What is left is OR-13311: the looks
+      the page; the atom a specimen of the lookbook's atoms in its states. What is left is OR-13373: the looks
 
-  @OR-13311 @P3 @requirement
+  @OR-13373 @P3 @requirement
   Scenario: A pressed thing's look is one of the atom's forms
     Wanted: 33 pressed things in 23 files are drawn by the atom's second door (Pressable.Own), each with a class
       and a look of its own: the game's mark, a way back, a card five ways, a tile, a likeness, a map's three controls,
-      a stage's dot, the oracle's two | left by DR-515, which gave every one the atom's element and none its look
+      a stage's dot, the oracle's two | left by DR-536, which gave every one the atom's element and none its look
     Status: open (28 Dec): acceptance: the forms named (a mark, a word, a way on, a face that is a picture), each a
       specimen of the lookbook's atoms in every state; the count of looks of their own
       (test/small/buttons-written.test.ts, 33) under ten, and each of those said why
@@ -682,34 +682,34 @@ Feature: Rows, lenses and the frame
       rail's are); a look at a time, on a contact sheet at 1280 and 390, the count lowered with each
     When: M22-beta, Game
 
-  @OR-13308 @P2
+  @OR-13370 @P2
   Scenario: draws the foundations' scales from the page's own tokens, each defined in the foundations
     Spec: test/lookbook.test.ts
     In: the lookbook
     Test: draws the foundations' scales from the page's own tokens, each defined in the foundations
-    Sources: OR-13308 (the owner, 28 December: "if you identify things that _aren't_ in the design system, you could
-      try to migrate them in"; DR-514, asks/2026-12-28-design-system-polish.md)
+    Sources: OR-13370 (the owner, 28 December: "if you identify things that _aren't_ in the design system, you could
+      try to migrate them in"; DR-535, asks/2026-12-28-design-system-polish.md)
     Status: closed (28 Dec): the lookbook's first rung shows the corners, the ink's ladder and the shade's, the three
       halos, the ring and the two times, each swatch reading its token and none a value of the lookbook's
 
-  @OR-13309 @P2
+  @OR-13371 @P2
   Scenario: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
     Spec: test/small/buttons-written.test.ts
     In: the buttons of the page
     Test: draws a rail's mark and a quiet word by the one atom, and writes neither class on a button by hand
-    Sources: OR-13309 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
-      and button"; DR-514; the first of OR-13297's forms)
+    Sources: OR-13371 (the owner, 28 December: "exactly one page-level template, as well as menu-action item component
+      and button"; DR-535; the first of OR-13359's forms)
     Status: closed (28 Dec): Pressable draws the title's marks, the making's edge marks, the scene rail's four, the
       folded lenses' diamond and the Spectrum's, and the two quiet words that are pressed; a specimen of the lookbook's
       atoms in three states; neither class is written on a button or handed to the atom's other door
 
-  @OR-13298 @P2
+  @OR-13360 @P2
   Scenario: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
     Spec: test/lookbook.test.ts
     In: the lookbook
     Test: is read as a ladder from the foundations to the templates, the one template measured on a page of its own
-    Sources: OR-13298 (the owner, 28 December: "Ideally our design system itself builds up this way, from foundations
-      to atoms all the way to fully built-out templates"; DR-510, asks/2026-12-28-one-template-and-the-embers.md)
+    Sources: OR-13360 (the owner, 28 December: "Ideally our design system itself builds up this way, from foundations
+      to atoms all the way to fully built-out templates"; DR-531, asks/2026-12-28-one-template-and-the-embers.md)
     Status: closed (28 Dec): the lookbook's page in four rungs (foundations, atoms, organisms with the instruments,
       templates), every element on one; the three main flows outlined side by side; lookbook/template.html draws
       every frame out of sight at 1280 and 390 and reads where it puts the frame's slots, each page's menu one over
@@ -1981,22 +1981,12 @@ Feature: Rows, lenses and the frame
       search of the place stays as it was, at twenty minutes
     When: M22-beta, Game
 
-  @OR-13288 @P2 @requirement
-  Scenario: The page's tokens have one home and its words one scale
-    Wanted: two sheets define the tokens (foundations.css read first, menu.css eighteenth, the first reading three of
-      the second's) and three define a type scale (--type-*, --t-*, --fs-*); the lookbook shows the one the rows are
-      not set by | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
-    Status: open (28 Dec): acceptance: every token of the page is defined in foundations.css, the type roles one list
-      under one prefix, the lookbook's type section read from the sheet; the core contact sheets at 1280 and 390 equal
-      before and after, pixel for pixel; the foundations' idle tokens (test/design-constraints.test.ts) at none
-    How: move menu.css's :root and folio.css's four sizes; an old name an alias for a week, then gone
-    When: M22-beta, Instruments
-  @OR-13288 @P2
+  @OR-13350 @P2
   Scenario: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
     Spec: test/design-constraints.test.ts
     In: the design system, held by the stylesheets
     Test: sets the page’s tokens in the foundations alone, the type’s roles under one prefix
-    Sources: OR-13288 (the review of the foundations, 28 December, doc/reviews/2026-12-28-ui-foundations.md: two
+    Sources: OR-13350 (the review of the foundations, 28 December, doc/reviews/2026-12-28-ui-foundations.md: two
       sheets had defined the tokens, foundations.css read first and menu.css eighteenth, and three a type scale,
       --type-*, --t-* and --fs-*; the lookbook had shown the one the rows are not set by)
     Status: closed (28 Dec): every token set on the root is foundations.css's (160 declarations, from seven sheets'
@@ -2009,59 +1999,59 @@ Feature: Rows, lenses and the frame
       differ in the embers alone, which drift (0.14% to 0.42% of their pixels). No name kept as an alias: nothing
       outside the sheets read one
 
-  @OR-13305 @P2
+  @OR-13367 @P2
   Scenario: writes no corner of its own: every radius is square, round or a step of the scale
     Spec: test/design-constraints.test.ts
     In: the design system, held by the stylesheets
     Test: writes no corner of its own: every radius is square, round or a step of the scale
-    Sources: OR-13305 (the owner, 28 December: "go through the design system as a whole and find ways to add polish
-      broadly"; DR-514, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: 87 corners in 20
+    Sources: OR-13367 (the owner, 28 December: "go through the design system as a whole and find ways to add polish
+      broadly"; DR-535, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: 87 corners in 20
       values)
     Status: closed (28 Dec): six steps in the foundations (--radius, -mark, -control, -row, -panel, -pill); every
       corner of the page's sheets is one of them, square or round, and a leaf set inside a face a step less a hairline
 
-  @OR-13306 @P2
+  @OR-13368 @P2
   Scenario: sets the dark about a word by a halo, and writes out no more than the shadows kept
     Spec: test/design-constraints.test.ts
     In: the design system, held by the stylesheets
     Test: sets the dark about a word by a halo, and writes out no more than the shadows kept
-    Sources: OR-13306 (DR-514, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: twenty text
+    Sources: OR-13368 (DR-535, asks/2026-12-28-design-system-polish.md; the review of the foundations, §5: twenty text
       shadows each saying "legible over a painting" in different numbers)
     Status: closed (28 Dec): three halos in the foundations (--halo, --halo-wide, --halo-soft); every text shadow is
       one of them or none, but two outlines of four shadows, counted
 
-  @OR-13307 @P2
+  @OR-13369 @P2
   Scenario: rings where the keys stand with the one ring
     Spec: test/design-constraints.test.ts
     In: the design system, held by the stylesheets
     Test: rings where the keys stand with the one ring
-    Sources: OR-13307 (DR-514, asks/2026-12-28-design-system-polish.md)
+    Sources: OR-13369 (DR-535, asks/2026-12-28-design-system-polish.md)
     Status: closed (28 Dec): an outline drawn at :focus-visible is the foundations' (--focus, at --focus-gap or the
       place's own inset), on the page, the aside, the book's board, a fight's card and the resting rail
 
-  @OR-13310 @P3 @requirement
+  @OR-13372 @P3 @requirement
   Scenario: A lifted thing's shadow and a thing's layer are steps of a scale
     Wanted: box shadows are written 106 times in 65 values with five by a token, and z-index 113 times in 17 values
       to 2147483000 with none | the review of the foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md,
-      §5); left by DR-514, which gave corners, halos, the ring and ink their scales
+      §5); left by DR-535, which gave corners, halos, the ring and ink their scales
     Status: open (28 Dec): acceptance: a short scale of lifts and one of layers in the foundations, the sheets snapped
       to them, and a spec that refuses a value outside each (test/design-constraints.test.ts)
-    How: as the corners were (DR-514): count, name the steps from what is drawn most, snap, look at the contact sheet;
+    How: as the corners were (DR-535): count, name the steps from what is drawn most, snap, look at the contact sheet;
       the two drawers' cast shadows are pinned by test/small/no-flash and move with that spec
     When: M22-beta, Instruments
 
-  @OR-13289 @P3 @requirement
+  @OR-13351 @P3 @requirement
   Scenario: A word is set by its role, never by hand
     Wanted: 57 declarations set a word by a role token and 608 by hand; the ten core pages draw 59 text styles in 26
       sizes, the one small label in twelve, a name in five | the review of the foundations, 28 December
       (doc/reviews/2026-12-28-ui-foundations.md)
     Status: open (28 Dec): acceptance: the words set by hand (test/design-constraints.test.ts) under 150; the small
       label one style at 12 px or more; a place's name and a person's each one style by frame, shown in the lookbook
-    How: a sheet at a time after OR-13288, the label first, then names, a row's aside, a note; each lowers the count in
+    How: a sheet at a time after OR-13350, the label first, then names, a row's aside, a note; each lowers the count in
       its own commit and is looked at on a contact sheet
     When: M22-beta, Instruments
 
-  @OR-13290 @P2 @requirement
+  @OR-13352 @P2 @requirement
   Scenario: A row's ground is its surface's, the same on every page of that surface
     Wanted: the one row has one face, height and corner on every page, and six grounds: an opaque slab over a place's
       painting (rest.css), a faint one in a fight, none in a conversation, a ring on the sheet, each set by a rule that
@@ -2074,19 +2064,19 @@ Feature: Rows, lenses and the frame
       146 and stage.css:165 go
     When: M22-beta, Game
 
-  @OR-13291 @P3 @requirement
+  @OR-13353 @P3 @requirement
   Scenario: Ink and shade come in named steps, and a token is named for its role
     Wanted: 478 colours are written out in the sheets, 263 of them distinct: the page's ivory at 37 alphas, black at
       14; a token named for its hue serves a role (--ivory is a dark brown on the books' paper) | the review of the
       foundations, 28 December (doc/reviews/2026-12-28-ui-foundations.md)
     Status: open (28 Dec): acceptance: the colours written out (test/design-constraints.test.ts) under 150; a ladder
       of named steps for ivory and for black; the inks read by role names that the books' paper binds
-    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-514: ivory at nine named
+    Note: 346 written out on 28 December, from 478: the ladder is in the foundations (DR-535: ivory at nine named
       strengths, black at three) and 106 alphas name a step; gradients' stops and the grounds' near-blacks are next
-    How: after OR-13288; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
+    How: after OR-13350; the sheet of colours (OR-11375) lists the written ones by sheet, the order to take them in
     When: M22-beta, Instruments
 
-  @OR-13292 @P3 @requirement
+  @OR-13354 @P3 @requirement
   Scenario: A sheet wins by its layer, and the page turns at five named widths
     Wanted: 385 rules begin with a bare :root to outweigh an earlier sheet, 129 double a class and 18 declarations
       are !important; the media queries turn at 26 widths, five pairs of them a pixel apart (at 600 px wide some

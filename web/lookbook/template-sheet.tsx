@@ -11,7 +11,7 @@ interface Measured extends Asked { made: string; framed: boolean; row?: Box; row
 type Found = Record<string, Measured[]>;
 
 // The one template, measured (the owner, 28 December: "exactly one page-level template ... the main flows
-// (combat/conversation/resting scene) should definitively be variations of an identical template"; DR-510): every
+// (combat/conversation/resting scene) should definitively be variations of an identical template"; DR-531): every
 // frame of the lookbook drawn by the game's own page at a desk's size and a phone's, out of sight, and where it puts
 // the frame's slots read from the page itself (PageFrame's marks). Drawn one over another, the menus that stand in
 // one place are one bright box and a page that strays is seen apart; the table says each page's column of rows

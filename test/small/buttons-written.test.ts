@@ -3,15 +3,15 @@ import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// One row and one button (OR-13297; the owner, 28 December: "exactly one page-level template, as well as menu-action
-// item component and button"; DR-514, DR-515). Every act of a menu is ChoiceRow's, drawn at some sixty places and
+// One row and one button (OR-13359; the owner, 28 December: "exactly one page-level template, as well as menu-action
+// item component and button"; DR-535, DR-536). Every act of a menu is ChoiceRow's, drawn at some sixty places and
 // written once; an engine's choice, in the row's look or a glyph's, is Act.View's, which the row draws by; the
 // Spectrum's row is ZxRows'. What is pressed and is no row is Pressable's (web/reader/pressable.tsx): a button is
 // written in those four places and nowhere else on the page. 46 were written out in 29 files on the morning of
 // 28 December.
 // The atom has two doors. View draws the forms whose look is its own, a rail's mark and a quiet word. Own draws a
 // pressed thing whose look is still its component's (a card, a tile, a likeness, the game's mark); those are counted
-// here and the count only falls, as a look becomes a form (OR-13311).
+// here and the count only falls, as a look becomes a form (OR-13373).
 const root = join(import.meta.dir, '../..');
 const files = [...new Glob('web/reader/**/*.tsx').scanSync(root)].sort();
 const source = (f: string) => readFileSync(join(root, f), 'utf8');
@@ -36,7 +36,7 @@ describe('the buttons of the page', () => {
   });
   it('draws no more pressed things by a look of their own than it did', () => {
     const own = count(/<Pressable\.Own\b/g);
-    expect(own, 'a pressed thing with a look of its own: draw it in a form of the atom\'s (OR-13311)')
+    expect(own, 'a pressed thing with a look of its own: draw it in a form of the atom\'s (OR-13373)')
       .toBeLessThanOrEqual(OWN_LOOKS);
     expect(own, 'fewer have a look of their own: lower OWN_LOOKS').toBe(OWN_LOOKS);
   });

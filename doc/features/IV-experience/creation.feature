@@ -164,13 +164,13 @@ Feature: Character creation
     In: Interface › The sky floats
     Test: drifts for two seconds and more, eased in and out, never overshooting
 
-  @OR-13304 @P2
+  @OR-13366 @P2
   Scenario: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
     Spec: test/features/interface/sky-drift.pin.test.ts
     In: Interface › The sky floats
     Test: draws a star as a star: a white-hot point and crisp fine points by its magnitude, no halo and no glow
-    Sources: OR-13304 (the owner, 28 December: "maybe you could improve the stars -- they're just orange circles,
-      they could look much more like stars"; DR-513, asks/2026-12-28-the-star-passage.md)
+    Sources: OR-13366 (the owner, 28 December: "maybe you could improve the stars -- they're just orange circles,
+      they could look much more like stars"; DR-534, asks/2026-12-28-the-star-passage.md)
     Status: closed (28 Dec): a star of the sky's instrument is a white-hot point with crisp fine points by its
       magnitude (none, four, or four and four shorter), its colour taken half way to white; no gradient, filter or
       halo in the instrument, as before
@@ -907,6 +907,9 @@ Feature: Character creation
       page of it at 1280 and 390 has the one sky, its words' contrast held, and nothing of it is a light behind words
       (DR-047) | the owner, 28 December (asks/2026-12-28-the-push-in-a-minute.md, DR-521)
     Status: open (28 Dec)
+    Note: the star passage (DR-533, the same day) lets the title's sparks go into stars that stand behind every page
+      of the making with a curtain, a folio's step excepted; the sign's own sky (the instrument's texture) is still
+      its page's alone, so this row's one sky is not yet met
     When: M22-beta, Game
 
   @OR-13304 @P2 @requirement

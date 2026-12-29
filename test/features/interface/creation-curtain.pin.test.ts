@@ -35,7 +35,7 @@ describe('Interface › Creation behind its curtain', () => {
     }
     const engine = new EngineCreation();
     engine.begun(setting, { campaign: 'world', seed: 'curtain' });
-    // Its embers the stars the fire was let go into at New Game (DR-512).
+    // Its embers the stars the fire was let go into at New Game (DR-533).
     expect(engine.state().hints).toEqual({ backdrop: 'curtain', sparks: 'stars' });
   });
   it('is drawn by the frame, the embers before it, and no painting behind it', () => {

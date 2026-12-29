@@ -91,7 +91,7 @@ export class Observatory {
       Observatory.field, 2 * Observatory.r * .66) : undefined;
     SkyLens.use(lensed, drawn && aim ? { id: drawn.id, camera: aim.camera, at: aim.at } : undefined, still,
       id => onArrived?.(id));
-    // The sign the sky rests on, made of the embers' sparks where the page has them (SkySparks, DR-512).
+    // The sign the sky rests on, made of the embers' sparks where the page has them (SkySparks, DR-533).
     // Not in the phone's window, whose ground covers them.
     SkySparks.use(svg, inset ? undefined
       : [focus, whole, near, Math.round(hand.turn), Math.round(turned.current), view.box].join(' '));
@@ -179,7 +179,7 @@ export class Observatory {
     );
   }
   // A star drawn as a star (the owner, 28 December: "they're just orange circles, they could look much more like
-  // stars"; DR-513): a white-hot point, and about it, by its magnitude, crisp fine points of its own colour, pale (a
+  // stars"; DR-534): a white-hot point, and about it, by its magnitude, crisp fine points of its own colour, pale (a
   // star to the eye is nearly white, its colour a cast): none for the faintest, four for the brighter, and the
   // shorter four between them for a sign's brightest. Its size said by its points, never by a larger disc. Still no
   // halo, no gradient, no blur and no twinkle (OR-2510, OR-2516): a crisp mark, as the figure's lines are.

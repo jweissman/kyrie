@@ -41,7 +41,7 @@
      off-white against halation, not white): the body; the meta text (a purse, an hour, a row's aside, a label), one
      token; the faintest, still a text's. */
   --ivory: #E8E0D5; --dim: #B3ADA2; --faint: #8F897E; --text-meta: var(--dim); --edge: rgba(236, 230, 217, .10); --edge-strong: rgba(236, 230, 217, .24);
-  /* Ink and shade, each a short ladder (DR-514, OR-13291): the page's ivory at a few strengths, a wash, an edge
+  /* Ink and shade, each a short ladder (DR-535, OR-13353): the page's ivory at a few strengths, a wash, an edge
      (--edge), a firmer edge, a strong edge (--edge-strong), then the strengths words and marks are set at; and black
      at three, under a lifted thing and over a painting. A sheet names a step, never an alpha. (What stands under the
      hand or the keys reads --touch, a role and no step of the ladder.) */
@@ -92,7 +92,7 @@
   /* Surfaces drawn over a painting: their corner; the shadow a lifted thing casts and the stage's; the glow of what
      is chosen. */
   --radius: 2px;
-  /* The corners, a short scale by what is drawn (DR-514): a hair (a key, a bar, a leaf), a mark, a control (a card, a
+  /* The corners, a short scale by what is drawn (DR-535): a hair (a key, a bar, a leaf), a mark, a control (a card, a
      tile, a field), a row, a panel, and a pill; round is 50%. No sheet writes a corner of its own. */
   --radius-mark: 3px; --radius-control: 6px; --radius-row: 10px; --radius-panel: 14px; --radius-pill: 999px;
   /* Words over a painting, legible by a dark about them: close under a small word, wide about a line of prose, soft
@@ -119,7 +119,7 @@
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --settle: 0ms; } }
-/* ---- The rest of the page's tokens, each once here (OR-13288): they had been set at the head of the sheet that first
+/* ---- The rest of the page's tokens, each once here (OR-13350): they had been set at the head of the sheet that first
    read them (menu.css, row.css, glance.css, frame.css, aside.css, reader.css, folio.css). What a size asks of them is
    scale.css's, and a theme's own inks its theme's (books.css). ---- */
 :root {

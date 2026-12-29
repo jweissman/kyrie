@@ -83,7 +83,7 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(SidesPage.View, { commit: SiteBuild.commit() })),
       { title: 'The sides exchanged', base: '../', script: LookbookSite.sizing });
   }
-  // The one template, measured (DR-510): drawn in the browser by the specimens' own script, from the pages as they are.
+  // The one template, measured (DR-531): drawn in the browser by the specimens' own script, from the pages as they are.
   static template(): string {
     return LookbookSite.document('<div id="template" class="lookbook colours template"></div>',
       { title: 'The one template, measured', base: '../', script: '<script src="lookbook/lookbook.js"></script>' });

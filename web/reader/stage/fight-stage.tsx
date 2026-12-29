@@ -184,7 +184,7 @@ export class FightStage {
     // Several of one kind once, in the plural ("The rats are down."), as the telling has them (AlikeLines).
     const fell = Counted.together(down).map(({ item: { name }, count }) => count > 1 ? Counted.plural(name) : name);
     const draw = Act.draw(app);
-    // The one frame's page (OR-2540, DR-510): the telling its narrative, the way on and the blows' quiet word its
+    // The one frame's page (OR-2540, DR-531): the telling its narrative, the way on and the blows' quiet word its
     // menu, in the column the sheet places.
     return <PageFrame.View kind="fight-told" className="fight-told" attrs={{ 'data-region': 'fight-told' }}
       column="fight-told-col"

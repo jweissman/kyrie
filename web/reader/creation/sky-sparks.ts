@@ -3,7 +3,7 @@ import { EmberLoop } from '../ember-loop';
 import type { Station } from '../ember-way';
 
 // The sign the sky has come to, made of the title's sparks (the owner, 25 November, OR-535: "the cooled sparks drift
-// and settle into the observatory's own stars"; DR-512). The instrument draws its figures as it always has; once the
+// and settle into the observatory's own stars"; DR-533). The instrument draws its figures as it always has; once the
 // sky is at rest on a sign, the sparks nearest that figure are called to its stars, one each, and stand under them.
 // The sky turned to another sign, they go to that one; the instrument gone, back to their own places in the sky.
 // Read from the page as drawn (the sky's lens and its turning move a figure after it is laid out), and only once two

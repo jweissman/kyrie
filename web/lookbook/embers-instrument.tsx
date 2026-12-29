@@ -11,11 +11,11 @@ import type { Specimen, Variant } from './specimen';
 interface EmberSet extends Variant { trial?: WayId }
 
 // The embers alone and live (the owner, 28 December: "It would be interesting to explore some motion design with the
-// particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-511): creation's own backdrop
+// particles ... they could scatter and become stars, or fall to become rain/meteors"; DR-532): creation's own backdrop
 // (Backdrop's curtain, the game's one field and loop), and nothing of a page over it. Each set is a motion the field
 // may be given (EmberWay): the fire's is seen first, for a beat, so that the passage into the motion is seen; a
 // press on the dark gives the sparks back to the fire, and another takes them again. The stars are the game's since
-// DR-512 (New Game's page and the making's, by the engine's hint); the others are tried here alone.
+// DR-533 (New Game's page and the making's, by the engine's hint); the others are tried here alone.
 export class EmbersInstrument {
   // The classes its own markup may carry (test/lookbook): containers of the lookbook's, nothing of a page's.
   static readonly context = ['lookbook-instrument', 'lookbook-stage', 'lookbook-embers', 'zx-app', 'zx'];

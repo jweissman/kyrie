@@ -8,7 +8,7 @@ import { EmberLoop } from './ember-loop';
 // evening, "a much more convincing particle sim of the embers already there"). One field for the page's life, carried
 // on wherever it is drawn (TO-03), drawn on a canvas (EmberLoop), stopped while the page is not seen; gone for one who
 // asks for less motion.
-// How they move is the engine's too (PageHints.sparks, DR-512): the fire's, or the stars the fire lets go into. A
+// How they move is the engine's too (PageHints.sparks, DR-533): the fire's, or the stars the fire lets go into. A
 // page of the engine's says one or the other; where the embers are drawn with neither said (while a country is
 // drawn), the field goes on as it was.
 export class Embers {
