@@ -25,4 +25,15 @@ export class AskedRows {
   static whole(frame: Frame, rows: readonly Choice[]): Choice[] {
     return rows.flatMap(r => (this.is(r) ? this.behind(frame, r).map(b => b.row) : [r]));
   }
+  // These rows and every one that can be come to from them by what they ask, a thing's look among them (ThingAsked).
+  static all(frame: Frame, rows: readonly Choice[], been = new Set<string>()): Choice[] {
+    return rows.flatMap(r => {
+      const asking = /^focus:ask:(.+)$/.exec(r.command ?? '')?.[1];
+      if (!asking || been.has(asking)) { return [r]; }
+      been.add(asking);
+      const at = (page: number) => MenuTree.question(frame, { kind: 'place', asking, page }).place;
+      const pages = Array.from({ length: (at(0)?.page.of ?? 1) - 1 }, (_, n) => at(n)!.rows);
+      return [r, ...this.all(frame, pages.flat(), been)];
+    });
+  }
 }

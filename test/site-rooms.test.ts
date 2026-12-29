@@ -9,8 +9,9 @@ describe('the pages of a site\'s rooms, nobody left there to fight', () => {
   const read = async (seed: string, calling: string) => {
     const site = await SiteRooms.of(seed, calling);
     expect(new Set(site.rooms.map(r => r.at)).size).toBeGreaterThan(20);
-    expect({ long: site.long(), puts: site.puts(), lost: site.lost() }).toEqual({ long: [], puts: [], lost: [] });
+    expect({ long: site.long(), puts: site.puts(), prizes: site.prizes(), lost: site.lost() })
+      .toEqual({ long: [], puts: [], prizes: [], lost: [] });
   };
-  it('are two at most to a room, a box one row, nothing lost', () => read('talirawe', 'warrior'), 120000);
+  it('are two at most to a room, a prize there on the first, a box one row, and nothing lost', () => read('talirawe', 'warrior'), 120000);
   it('are so in another country, for another calling', () => read('pufopude', 'mage'), 120000);
 });

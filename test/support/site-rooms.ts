@@ -6,6 +6,7 @@ import { Keepers } from '../../src/process';
 import { Attending } from '../../src/presentation/attending';
 import type { Choice } from '../../src/presentation/choice-list';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
+import { AskedRows } from './asked-rows';
 import { FirstHour } from './first-hour';
 import { Presser } from './presser';
 import { WaysShown } from './ways-shown';
@@ -40,18 +41,8 @@ export class SiteRooms {
     const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
     const page = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!, { own, of } = page(0).page;
     const all = Array.from({ length: of }, (_, n) => page(n));
-    return { at: screen.place.id, frame, leaves: all.slice(0, own ?? of), reached: this.from(frame, all) };
-  }
-  // The rows of these pages and of whatever they ask for, page by page.
-  private static from(frame: Frame, pages: PlaceAsked[], been = new Set<string>()): Choice[] {
-    return pages.flatMap(p => p.rows).flatMap(r => {
-      const asks = /^focus:ask:(.+)$/.exec(r.command ?? '')?.[1];
-      if (!asks || been.has(asks)) { return [r]; }
-      been.add(asks);
-      const at = (page: number) => MenuTree.question(frame, { kind: 'place', asking: asks, page }).place;
-      const asked = Array.from({ length: (at(0)?.page.of ?? 1) - 1 }, (_, n) => at(n)!);
-      return [r, ...this.from(frame, asked, been)];
-    });
+    return { at: screen.place.id, frame, leaves: all.slice(0, own ?? of), 
+      reached: AskedRows.all(frame, all.flatMap(p => p.rows)) };
   }
   private wrong(of: (r: Room) => string[]): string[] {
     return this.rooms.flatMap(r => of(r).map(x => `${r.at}: ${x}`));
@@ -64,6 +55,14 @@ export class SiteRooms {
   // A row of the room that puts something carried in a box.
   puts(): string[] {
     return this.wrong(r => r.leaves.flatMap(p => p.rows).filter(c => c.does === 'put_in').map(c => c.label));
+  }
+  // A prize past the first page, where that page has none.
+  prizes(): string[] {
+    return this.wrong(({ leaves: [first, ...rest] }) => {
+      const prized = (p: PlaceAsked) => p.rows.filter(c => c.tone !== 'way' && (p.marks[c.id] ?? [])
+        .some(l => l.witnesses.some(w => w.aspects.includes('payoff'))));
+      return prized(first!).length ? [] : rest.flatMap(prized).map(c => c.label);
+    });
   }
   // A way on that the first page neither has nor names, or an act done to a thing here that no page comes to.
   lost(): string[] {

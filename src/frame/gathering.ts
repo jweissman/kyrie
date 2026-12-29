@@ -65,7 +65,7 @@ export class Gathering {
     const laid = at.ways.length ? { off: [], gathered: [...at.ways,
       ...ways.slice(0, all ? ways.length : Math.max(0, rest.length - QuestionPages.acts))] }
       : WaysRow.laid({ four: at.four, room: page.room, rest, ways: [...this.goes(at.four), ...ways],
-        stays: at.four.filter(c => page.stays(c)) }, all);
+        stays: at.four.filter(c => page.stays(c) || at.held.includes(c)) }, all);
     if (!laid) { return undefined; }
     const { off, gathered } = laid, row = WaysRow.row(gathered), first = at.four.findIndex(c => off.includes(c));
     const four = at.ways.length ? at.four.map(c => (c.id === WaysRow.id ? row : c))
