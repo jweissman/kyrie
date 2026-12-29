@@ -99,7 +99,7 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'small.whole': { direction: 'min' as const, value: SmallLane.whole() },
-      ...Ratchets.falling('sound', SoundHeld.count()),
+      ...Ratchets.falling('sound', await SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },
       'pages-unread': { direction: 'min' as const, value: PagesUnread.list().length },
       'creation.presses': { direction: 'min' as const, value: CreationPresses.total() },

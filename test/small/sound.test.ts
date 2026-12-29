@@ -60,8 +60,8 @@ describe('the sound of the prose', () => {
       + 'chalk, and a moist seal.'));
     expect(over).toEqual([{ word: 'chalk', part: 'data', said: 4, most: 3, over: 1 }]);
   });
-  it('is no worse in what every first hour meets than it was', () => {
-    const held = SoundHeld.count();
+  it('is no worse in what every first hour meets than it was', async () => {
+    const held = await SoundHeld.count();
     expect(held.leaden).toBeLessThanOrEqual(kept['sound.leaden'].value);
     expect(held.jingles).toBeLessThanOrEqual(kept['sound.jingles'].value);
     expect(held.reserved).toBeLessThanOrEqual(kept['sound.reserved'].value);
