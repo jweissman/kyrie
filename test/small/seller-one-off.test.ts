@@ -32,6 +32,6 @@ it('leads to a seller it knows from every place of the town, been to before and 
   const ways = [['shop_door', 'shop'], ['shop_door', 'green'], ['barracks_door', 'barracks'], ['steps', 'cellar'],
     ['steps', 'barracks'], ['barracks_door', 'green']];
   for (const [w, to] of ways) { await t.perform(`go(t__${w},t__${to})`); gold[to!] = t.gold.map(a => a.label); }
-  expect(gold).toEqual({ shop: ['Talk to Falkor'], green: ['To the herb-shop'], barracks: ['To the green at Hythe'],
-    cellar: ['To the green at Hythe'] });
+  expect(gold).toEqual({ shop: ['Buy healing herbs from Falkor · 1 coin'], green: ['To the herb-shop'],
+    barracks: ['To the green at Hythe'], cellar: ['To the green at Hythe'] });
 });
