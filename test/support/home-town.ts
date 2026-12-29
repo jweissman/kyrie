@@ -36,9 +36,9 @@ export class HomeTown {
     await t.play('aquamarine: Take', 'garnet: Take', '^To the green|^To Ley|^Enter Ley');
     return this.hurt(t, share).follow('far');
   }
-  static hurt(t: Tiny, share: number): Tiny {
+  static hurt(t: Tiny, share: number, who = 1): Tiny {
     const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
-    const lease = store.acquire([...t.campaign.readout.partyIds]), { state } = lease.creatures[1]!;
+    const lease = store.acquire([...t.campaign.readout.partyIds]), { state } = lease.creatures[who]!;
     try { state.hp = Math.floor(state.hp * share); lease.commit(lease.creatures); } finally { lease.release(); }
     t.campaign.refreshProjection();
     return t.look();
