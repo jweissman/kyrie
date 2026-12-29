@@ -64,17 +64,20 @@ describe('a question led to someone not yet met', () => {
       Company party "You" of 1 at shop. Goal false.`, { horizon: ['belongings', 'services'] });
     t.journey.coin(20);
     await t.play('a torch: Set down here', 'a candle: Set down here');
-    const row = Doable.of(t.glance, t.screen).find(r => r.id === 't__mabel#talk')!;
-    expect(row.for).toMatch(/^buy_item\(/);
-    expect([row.called, row.label]).toEqual([undefined, 'Talk to Mabel']);
-    const offered = new Runner(t.session).said().offer.primary.find(o => o.id === row.id)!;
-    expect([offered.label, offered.does]).toEqual([expect.stringMatching(/^Buy a torch/), row.for!]);
-    // Met, it had said "Buy a torch for Ama · 1 coin", and its press opened her talk and bought nothing (OR-10590).
+    // What is needed is bought at a press, a row of its own; and her row is her talk alone, met or not (OR-13283). Met,
+    // it had said "Buy a torch for Ama · 1 coin", and its press opened her talk and bought nothing (OR-10590).
+    const rows = () => {
+      const talk = Doable.of(t.glance, t.screen).find(r => r.id === 't__mabel#talk')!;
+      const led = t.glance.acts.find(a => a.why === 'dark')!;
+      const offered = new Runner(t.session).said().offer.primary.find(o => o.id === led.choice)!;
+      return [talk.for, talk.called, talk.label, led.command, offered.label, offered.does, led.unmet];
+    };
+    const buys = 'buy_item(t__mabel_torch_1,t__member_party_1)';
+    const each = [undefined, undefined, 'Talk to Mabel', buys, expect.stringMatching(/^Buy a torch/), buys, undefined];
+    expect(rows()).toEqual(each);
     await t.perform('talk_to(t__mabel)');
     await t.perform('take_leave(t__mabel)');
-    const met = Doable.of(t.glance, t.screen).find(r => r.id === row.id)!;
-    expect(t.glance.acts.find(a => a.choice === row.id)?.unmet).toBeUndefined();
-    expect([met.for, met.called, met.label]).toEqual([row.for, undefined, 'Talk to Mabel']);
+    expect(rows()).toEqual(each);
   });
   it('drops whom the question names where the talk names them already, and keeps other words whole', () => {
     expect(Doable.called('Talk to Bran ap Ifor', 'Ask Bran what happened')).toBe('Talk to Bran ap Ifor — ask what happened');
