@@ -30,7 +30,8 @@ export class Owed {
     return paying;
   }
   private static paid(campaign: CampaignView, offered: readonly Operator[], actor: string, world: World): Operator[] {
-    return offered.filter(o => o.topic && o.speaker && Owed.pays(o, actor, world, campaign.catalog));
+    const said = Owed.spoken(campaign.module);
+    return offered.filter(o => said.has(o.id.replace(/\(.*$/, '')) && Owed.pays(o, actor, world, campaign.catalog));
   }
   // The oracle (a spec's): what pays, of the topics alone, held to what pays of every act on offer, as the spec gives
   // them (PlayerRevision's offered: the presentation it is of stands above this reading).
@@ -41,16 +42,20 @@ export class Owed {
     const a = some.map(o => o.id).join(), b = whole.map(o => o.id).join();
     if (a !== b) { this.checked.differ.push(`${a} != ${b}`); }
   }
-  // The schemas that could pay: Topics, with someone to speak them. Only those grounded (OR-5412: the telling had
+  // The schemas that could pay: Topics, with someone to speak them, and an act said to someone of its own that names
+  // the thing it is paid for (a bounty, by the band; OR-13479). Only those grounded (OR-5412: the telling had
   // grounded every act the company could take, to read a few), through the line the whole is (Campaign.offeredOf).
   private static readonly speaking = new WeakMap<Module, ReadonlySet<string>>();
   private static spoken(module: Module): ReadonlySet<string> {
     let kept = this.speaking.get(module);
     if (!kept) {
-      kept = new Set(module.actions.filter(a => a.topic && a.speaker).map(a => a.id));
+      kept = new Set(module.actions.filter(a => a.speaker && (a.topic || this.names(a))).map(a => a.id));
       this.speaking.set(module, kept);
     }
     return kept;
+  }
+  private static names({ parameters = [], speaker }: Module['actions'][number]): boolean {
+    return !parameters.some(p => p.name === speaker) && parameters.some(p => !['actor', 'site'].includes(p.name));
   }
   // Whether doing it pays the company: more of what it counts (coin, rations), so many of a kind given, or a thing
   // of worth given. Not where it takes coin for it, which is a purchase: "Buy the measure from the surveyor's son" had
