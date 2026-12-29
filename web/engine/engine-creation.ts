@@ -119,9 +119,9 @@ export class EngineCreation {
     const origin = flow.circumstance();
     const calling = catalog.callings.find(c => c.id === member.classId);
     const weapon = !member.weapon && calling ? CreationRules.best(calling.weapons, member, catalog)?.id : undefined;
-    // Called by a family's name (Origins.called), a life keeps the face the page showed, which is drawn by its name.
-    const home = flow.setting.origins?.some(o => o.id === origin && o.family);
-    const likeness = home ? member.likeness ?? CreationPortrait.faces(flow)[0] : undefined;
+    // A life keeps the face the page showed, which is drawn by its name and the standing it was born to: the world says
+    // neither of it afterwards as the making had it (Origins.called names it by its family).
+    const likeness = member.likeness ?? CreationPortrait.faces(flow)[0];
     return { campaign: at.campaign, seed: at.seed,
       // The country it begins in is the life's (Creature.terrain), for a perk offered there.
       party: [{ ...member, name: CreationDefaults.named(member, flow.setting), ...weapon ? { weapon } : {},

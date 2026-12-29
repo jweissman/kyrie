@@ -718,7 +718,8 @@ owner's sitters (`assets/sittings`) are chosen before the old masters for whoeve
 3. Cut it out with `python3 scripts/sitters-cut.py` and look at the copy whole, over light and dark. One on a lit ground
    wants a matte in `assets/mattes`: the script's header says how those were made.
 4. Where it could be of a company, write its callings in `data/paintings/company.json` and make its figure with
-   `python3 scripts/sitters-figures.py`, which sets every head level and of one size.
+   `python3 scripts/sitters-figures.py`, which sets every head level and of one size. Name it there under `heroes` if it
+   could be the hero of a life, and under `standing` as low, middling or high: whoever is played is painted by these.
 5. Count what goes against people's words with `bun scripts/likeness-census.ts`.
 
 `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.

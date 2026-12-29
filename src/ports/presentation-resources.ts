@@ -29,10 +29,12 @@ export interface LikenessResources {
 }
 export interface CompanyPortraitResources {
   said(world: World, ref: string): string | undefined;
-  member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  // standing: what a life being made is born to; one in play has the likeness its making gave it.
+  member(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string;
+    standing?: string },
     said: { pronoun?: string; likeness?: string }, taken?: Set<string>): Face | undefined;
   // The likenesses a member could have instead of the one they are given, theirs first; none where there is no choice.
-  faces(member: { id: string; name: string; raceId: string; classId?: string; backgroundId?: string },
+  faces(member: Parameters<CompanyPortraitResources['member']>[0],
     said: { pronoun?: string }): string[];
   // The face of one who is of no company and nobody the world holds (one who came at a foe's call).
   stranger(member: { id: string; raceId: string; classId?: string }, taken: ReadonlySet<string>): Face | undefined;

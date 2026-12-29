@@ -621,6 +621,9 @@ Feature: Paintings and portraits
 
   @OR-13382 @P2 @requirement
   Scenario: A player character is painted only as somebody who could be a hero, of their standing
+    Spec: test/small/another-face.test.ts
+    In: another face for a life
+    Test: is a hero's, of the calling it follows, and of the standing it was born to where one is left
     Wanted: "Specially marking certain ones to serve as different social statuses/standings (we picked one for a
       protagonist that wasn't really appropriate for a hero ...) ideally we'd start picking appropriate portraits for
       each of the classes". Acceptance: each sitter says whether they could be the hero of a life and what standing they
@@ -629,5 +632,10 @@ Feature: Paintings and portraits
       the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
     How: two marks in data/paintings/company.json, read by CompanySitters for whoever is played and nobody else; the
       choice of another face at creation (OR-12619) offers heroes first
-    Status: open (28 Dec)
+    Status: closed (28 Dec, heroes-1228): 151 of the 212 sitters in a company are marked as heroes, each of low, middling
+      or high standing; whoever is played is one of these, of their calling, then of their birth's standing, then not
+      old. Before, a man who began as a cleric was the Elder a third of the time, and a woman who began as a ranger the
+      Woman in her shawl as often. Every calling has a man and a woman, and every calling creation offers at least four
+      of each for a hero's birth. Short of a standing, and so wanted of the owner's next plates: a thief who is a woman
+      of high birth, a monk of high birth of either sex, and men whose first calling is the commoner's
     When: M22-beta, Game

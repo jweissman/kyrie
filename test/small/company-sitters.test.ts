@@ -35,3 +35,22 @@ describe('the sitters who stand for a company', () => {
     }
   });
 });
+
+// Whoever is played is drawn as somebody who could be the hero of a life (DR-537, OR-13382: a woman who was a ranger
+// had been the old market woman one time in three, and a man who was a cleric a bald elder), and nobody else is asked;
+// every life creation could make is asked of in test/small/another-face.
+describe('the hero of a life', () => {
+  const { heroes, standing, stands } = CompanySitters, of = (id: string) => (['low', 'middling', 'high'] as const)
+    .filter(s => standing[s].has(id));
+  it('is marked on every sitter, with one standing each, a man and a woman at the least of every calling', () => {
+    expect(Object.keys(stands).filter(id => of(id).length !== 1)).toEqual([]);
+    expect([...heroes, ...standing.low, ...standing.middling, ...standing.high].filter(id => !stands[id])).toEqual([]);
+    const short = [...new Set(Object.values(stands).flat())].flatMap(c => (['man', 'woman'] as const).filter(sex =>
+      ![...heroes].some(id => stands[id]!.includes(c) && Likeness.sitter(id)!.sex === sex)).map(sex => `${c} ${sex}`));
+    expect(short).toEqual([]);
+  });
+  it('is asked of nobody hired or met: they are drawn from everyone of their calling, as before', () => {
+    const hired = Array.from({ length: 80 }, (_, i) => CompanySitters.of({ classId: 'cleric', sex: 'woman', key: `n${i}` })!);
+    expect(new Set(hired.filter(id => !heroes.has(id))).size).toBeGreaterThan(1);
+  });
+});
