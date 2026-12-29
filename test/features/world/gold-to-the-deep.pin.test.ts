@@ -37,6 +37,11 @@ describe('World › Gold to the deep', () => {
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
       .toEqual([]);
     expect(breaches).toEqual([]);
+    // A debt's aim says to ask Finnan at his house about the old woods, and he is asked before they are gone into: it
+    // had been led off the green to their edge, and straight back to him (CompanyRecall.toward).
+    const debt = walked.find(w => w.origin === 'debt')!.log, first = (words: RegExp) => debt.findIndex(l => words.test(l));
+    expect(first(/: Talk to Finnan$/), debt.join('\n')).toBeGreaterThan(0);
+    expect(first(/: (Into the old woods|To the fallen stones)/)).toBeGreaterThan(first(/: Talk to Finnan$/));
   }, 300000);
   // The Spectrum's walk to the stair and down to the first fight (ZxWalk.pick, ZxWalk.below), taken headless over the
   // engine's own rows in the life the first hour walks the town in (ZxHour.life): the lower rung of
