@@ -711,7 +711,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt, Confuse, Flesh to Stone, Paralyzing Touch and Scream.",
-      "looks": "A floating mass of flesh crowded with eyes of every size, each looking somewhere else.",
+      "looks": "A great pale globe adrift in the air, crowded with eyes of every size, each looking somewhere else.",
       "portrait": "monsters/discerner",
       "statistics": {
         "attributes": {
@@ -1177,7 +1177,7 @@
       "type": "undead",
       "kind": "monster",
       "description": "An undead of Orsino's bestiary. It fights with claws, armoured in clothing, and knows Curse, Scream, Life Drain, Animate Dead and Death.",
-      "looks": "A dead sorcerer in rotting robes of state, skin dried to the skull, a crown on its brow and light in its eye-pits.",
+      "looks": "A dead sorcerer in the last threads of robes of state, a crown on its brow, and light where its eyes were.",
       "portrait": "monsters/lich",
       "statistics": {
         "attributes": {
@@ -1398,7 +1398,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt and Acid Spray.",
-      "looks": "A heap of flesh covered in mouths and eyes, gibbering, flowing over the floor.",
+      "looks": "A pale thing without a shape, all eyes and mouths, that flows over the floor and whispers in a hundred voices.",
       "portrait": "monsters/mouther",
       "statistics": {
         "attributes": {
@@ -1623,7 +1623,7 @@
       "type": "aberration",
       "kind": "monster",
       "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt and Engulf.",
-      "looks": "A glistening mass of grey-green slime, shapeless, carrying half-dissolved bones in it.",
+      "looks": "A grey-green pool that has got up and walks, clear enough to show the old sword hanging in it.",
       "portrait": "monsters/ooze",
       "statistics": {
         "attributes": {
@@ -2175,7 +2175,7 @@
       "type": "beast",
       "kind": "monster",
       "description": "A beast of Orsino's bestiary. It fights with claws, armoured in hide armor, and knows Maul, Charge, Rage, Poison Bite and Life Drain.",
-      "looks": "A gaunt, antlered thing of the winter woods, emaciated and grey, its lips eaten away.",
+      "looks": "A gaunt, antlered thing of the winter woods, starved and grey, with frost on its breath.",
       "portrait": "monsters/wendigo",
       "statistics": {
         "attributes": {
@@ -2406,8 +2406,8 @@
       "name": "Zombie",
       "type": "undead",
       "kind": "monster",
-      "description": "A reanimated corpse, mindless and driven by hunger for the living.",
-      "looks": "A decaying body with vacant eyes and stiff movements, often covered in dirt and blood.",
+      "description": "One of the dead that has been called up out of the ground, and has forgotten why.",
+      "looks": "A grey, stiff figure in its grave-clothes, earth on its shoulders, its eyes open on nothing.",
       "portrait": "monsters/zombie",
       "statistics": {
         "attributes": "rolled",

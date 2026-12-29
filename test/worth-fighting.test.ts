@@ -72,8 +72,8 @@ describe('a fight worth having', () => {
 });
 describe('the beast in the crypt', () => {
   let down: Promise<Tiny> | undefined;
-  // Down among the bones, before the church's dead cat, with a day's food and no light.
-  const bones = () => down ??= TinyCrypt.start({ foe: 'cat' }, ['warrior'], `${TinyCrypt.errand}
+  // Down among the bones, before the kite, with a day's food and no light.
+  const bones = () => down ??= TinyCrypt.start({ foe: 'kite' }, ['warrior'], `${TinyCrypt.errand}
   Initially Set quantity(party, rations) to 1.`)
     .then(t => TinyWrong.put(t, 'v_crypt').perform('go(t__v_crypt_arch,t__v_crypt_bones)'));
   const up = async (t: Tiny) => {

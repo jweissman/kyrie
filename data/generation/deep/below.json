@@ -118,7 +118,7 @@
       "species": "mouther",
       "count": 1,
       "label": "the mouther",
-      "role": "a heap of flesh and mouths that lives at the edge of the water",
+      "role": "a pale thing, all mouths, that whispers at the edge of the water",
       "temperament": "savage"
     },
     {
@@ -132,7 +132,7 @@
       "species": "ooze",
       "count": 1,
       "label": "the grey ooze",
-      "role": "a grey slime that lies on the stone and eats it",
+      "role": "a grey film that lies on the stone like dew, and eats it",
       "temperament": "ambush"
     }
   ],
@@ -398,7 +398,7 @@
           "count": 1,
           "level": 9,
           "label": "the mould-mother",
-          "role": "a grey ooze grown through the heart of the mould, that eats the dead where they lie",
+          "role": "a grey film grown through the heart of the mould, that leaves nothing of what lies down there",
           "temperament": "ambush"
         },
         {
@@ -834,7 +834,7 @@
           "species": "mouther",
           "count": 1,
           "label": "the mouther",
-          "role": "a heap of flesh and mouths at the water's edge",
+          "role": "a pale thing, all mouths, whispering at the water's edge",
           "temperament": "savage"
         },
         {

@@ -78,7 +78,7 @@ Module unquiet_tower "The unquiet tower" {
   Thing flood "the black water in the drift" on drift {
     State deep dangerous "Black water fills the drift to within a hand of its roof. Whoever goes through goes under.".
     State lined "A line runs through the black water from end to end. Anyone can haul through on it now, holding their breath.".
-    State drained "The drift is drained to a mud floor, slick and stinking.".
+    State drained "The drift is drained to a mud floor, slick and black.".
     Change drain "Open the old sluice and let the drift drain" from deep to drained after learning sluice_known.
     Hurts with black_water when deep then lined.
   }

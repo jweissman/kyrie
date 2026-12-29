@@ -4159,6 +4159,44 @@ and of the close, "it would be nice to see if any perf numbers moved in particul
 Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
 OR-13586, OR-13587, OR-13588, OR-13589.
 
+### DR-589 · High, purged of the gross · 2026-12-29 · active
+
+"This is deep fantasy in the vein of the legendarium: 'high, purged of the gross' ... there can be melancholic elements,
+even tragic ones ... there can be genre horror and violence ... but there should be some majesty in the sweeping vision,
+maybe especially in small moments of connection between characters, since it is granted an illusion of depth by
+mythological background."
+
+- **Horror is dread, never disgust.** What is terrible is told by what it was, what it wants, or what is silent where it
+  passes; not by rot, slime, spilled insides or stink. A wound is a wound, said once.
+- **The dead are people first.** They keep a duty, a seat or a name. A dead pet is no foe, and decay is no joke. Barrow
+  hounds of clean bone stay.
+- **The homely is not the gross.** Dung on a drove road, a rotten rung, fish on a slab and a filthy temper are the world's
+  own, and stay.
+- **Majesty is mostly small:** one person kind to another, with something old behind it that is not explained.
+- The words are kept back in data/editorial/reserved-words.json; the tone stands in the bible and the author's guide.
+
+Source: asks/2026-12-29-no-dead-cat.md. Adds to: DR-017, DR-227, DR-525. Capability: I-play/fights.feature. Rows:
+OR-13612, OR-13613, OR-13614.
+
+### DR-590 · Every adventure in the first hex; the capital one hex north, and nothing before the map needs it · 2026-12-29 · active
+
+"Are all the adventures in the first hex? I feel like we've been waffling about this ... some quest lines need the
+metropolis (I guess under compactification that should be in the starting hex too?)" The lead's call, which can be taken
+back:
+
+- **A hex is the world map's hex,** the whole of a country, days across. The small squares its land is drawn in are cells,
+  and are never called hexes in a ruling or a guide: the one word for both is where the wavering came from.
+- **Compactification is done, and stands:** every authored adventure has its way in within the first hex (DR-166). What
+  DR-258 lifted was the bound on the world, not that: the hexes beyond are drawn as they are walked into.
+- **The capital stays out of it,** one hex north in every world. A great city beside the first village would take the
+  first hour from the village (DR-036, DR-510), and the way there is what the map of the land is first for.
+- **Nothing that can be finished before the map asks for the capital.** The map comes at level 4, and nobody crosses
+  before. A line may begin in the first hex and end at the capital, as the Empty Seat, the College and the dragon's price
+  do; it says so when it is heard. What the first levels need of the capital comes to them: a notice, a messenger, a
+  company of its folk on the road.
+
+Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

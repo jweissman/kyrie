@@ -617,7 +617,7 @@
         "role": "cultist"
       },
       "speech": true,
-      "text": "{Actor} growls: ‘Your flesh will feed the shadows!’",
+      "text": "{Actor} growls: ‘The dark was here before your fires!’",
       "source": {
         "orsino": "barks:npc.Cultist.onCrit"
       }
@@ -803,7 +803,7 @@
         "role": "necromancer"
       },
       "speech": true,
-      "text": "{Actor} declares: ‘Your flesh will nourish my dark arts!’",
+      "text": "{Actor} declares: ‘No star you steer by will shine here!’",
       "source": {
         "orsino": "barks:npc.Necromancer.onEngage"
       }

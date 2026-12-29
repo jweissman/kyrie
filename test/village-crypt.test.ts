@@ -24,7 +24,7 @@ describe('the crypt under the village\'s church', () => {
   // A thief and a mage, the weakest alone of the four basic callings.
   for (const foe of TinyCrypt.options('foe')) {
     it(`has a foe that anyone can beat alone more often than not, and two can nearly always: the ${foe}`, async () => {
-      const t = await TinyCrypt.start({ foe }, ['thief', 'mage']), { alone, together } = TinyCrypt.odds(t, 20);
+      const t = await TinyCrypt.start({ foe }, ['thief', 'mage']), { alone, together } = TinyCrypt.odds(t, 60);
       expect([Math.min(...alone) > 0.6, together > 0.9]).toEqual([true, true]);
       // And one with something in it to lose or to win: two of the four, before any reckoning (DR-547, OR-13520).
       expect(Stakes.of(t.campaign, TinyCrypt.foe, 1).length).toBeGreaterThanOrEqual(Stakes.least);

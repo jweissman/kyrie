@@ -8,6 +8,7 @@ Module catsbell "The cat's bell" {
   Relation bellFound(entity). Relation bellGiven(entity). Relation bellLeft(entity).
   Entity cat_seen: fact "The cat at {home} has a band of worn fur where a collar was.".
   Entity brother_lost: fact "{keeper}'s brother went into the reeds off {water} after the cat. It came back without its collar. He did not.".
+  Person old_cat "the old cat" at home { Role "a very old cat, asleep on the nets". Species cat. Peaceable. Pronouns she. }
   Observe cat at home as feature when not bellGiven(keeper) "A very old cat lies on the nets. Its neck has a band of worn fur where a collar was." teaches cat_seen.
   Observe cat_belled at home as feature when bellGiven(keeper) "The old cat on the nets wears a brass bell, with the air of a creature wronged.".
   Topic ask_cat with keeper "Ask {keeper} about the cat's bare neck" when knows(actor, cat_seen) and not bellGiven(keeper) once {

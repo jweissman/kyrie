@@ -29,6 +29,6 @@ describe('a species written like another', () => {
     const t = await Tiny.start(gallery('').replace('Species engine_kind. Numbers', 'Species cat. Variant zombie. Numbers'),
       { horizon: ['inhabitants'] });
     const { looks } = t.screen.people.find(p => p.id === 't__tender')!.entry!;
-    expect(looks).toStartWith('Dead flesh walking');
+    expect(looks).toStartWith('One of the dead, up and walking');
   });
 });

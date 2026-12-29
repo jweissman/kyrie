@@ -68,10 +68,10 @@ describe('a door shut', () => {
 describe('a still turn', () => {
   it('looks out from nowhere where nothing is loose, and from few places where something is', async () => {
     const waited = async (t: Tiny) => { const was = Spreading.looked; await t.perform('wait'); return Spreading.looked - was; };
-    const road = await TinyCrypt.start({ foe: 'cat' });
+    const road = await TinyCrypt.start({ foe: 'kite' });
     expect(await waited(road)).toBe(0);
-    // The cat's own mew, asked of its next rooms.
-    const crypt = await waited(await Under.crypt('cat'));
+    // What the kite is heard at, asked of its next rooms.
+    const crypt = await waited(await Under.crypt('kite'));
     expect(crypt).toBeGreaterThan(0);
     expect(crypt).toBeLessThanOrEqual(4);
   });

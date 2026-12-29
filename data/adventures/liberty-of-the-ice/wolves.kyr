@@ -27,14 +27,14 @@ Module pellam "The Liberty of the Ice" {
   }
   Observe brand_burning near party when brandLit(party) and dark() "The brand hisses and spits in your fist, and the dark goes back from it a little way on every side.".
   // Meat. The ox's lights and offal, a bucket of it, thrown out on the ice upwind, and they are busy until morning.
-  Kind offal_kind "a bucket of offal" is gear worth 0 weighing 2 described "A wooden bucket of the ox's lights and liver and guts, steaming in the cold, and then not steaming, and then frozen into one red stone.".
+  Kind offal_kind "a bucket of offal" is gear worth 0 weighing 2 described "A wooden bucket of the ox's lights and liver, steaming in the cold, and then not steaming, and then frozen into one red stone.".
   Item offal is offal_kind at limbo.
   Relation offalBought(group).
   Action buy_offal "Buy a bucket of the ox's offal from the Butchers at the spit" at ox_roast {
     Requires not iceGone() and not offalBought(actor) and at(offal, limbo) and quantity(actor, gold) >= 1.
     Time 2 minutes.
     On success { Decrease quantity(actor, gold) by 1. Assert offalBought(actor). Assert at(offal, ox_roast). }
-    Result "The Butcher fills a pail from the barrel at the back of the hearth: lights, liver, the long grey ropes of the guts. 'For your dogs?' he says. 'Big dogs.' He takes your penny.".
+    Result "The Butcher fills a pail from the barrel at the back of the hearth: lights, liver, whatever the spit has no use for. 'For your dogs?' he says. 'Big dogs.' He takes your penny.".
   }
   // Downwind. Someone who knows wolves takes the company wide round them along the bank, with the wind in their faces.
   Relation wolvesRounded(group).

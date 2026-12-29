@@ -146,7 +146,7 @@
   // The beast killed, or sent off by a calling's own way with it (quit). One only fed is there still: whoever keeps the
   // church says so, once, to a company come up from the vault past it.
   Query {t}_crypt_empty() means dead({t}_crypt_foe) or quit({t}_crypt_foe).
-  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed scraped out among the bones, and nothing in it.".
+  Observe {t}_crypt_bones_gone at {t}_crypt_bones as fixture when quit({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is a bed among the bones, and nobody in it.".
   Rule {t}_crypt_heard_still when at(party, {t}_shrine) and been(party, {t}_crypt_vault) and tolerates({t}_crypt_foe, party) and not {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) once says "{{t}_priest} listens at the trapdoor. 'You have your silver, and I still have my lodger.'" { }
   // Whoever keeps the church hears that the beast is dead, and puts the bone-house straight behind the company: what it
   // did is seen by somebody, and the room it comes back through is another than it left.
@@ -176,21 +176,20 @@
     Comes "The rat comes over the skulls at you.".
   }
   Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "Nothing gnaws in here now. The rat had made its nest of hymn pages.".
---- foe cat
->> heard We buried the church cat at harvest. Something is down in my crypt, and it mews.
->> sound a mew with no breath in it
->> lost the cat's bell
-  Initially Assert bandSort({t}_crypt_foe, sort_dead).
-  Person {t}_crypt_foe "the dead cat of the bone-house" at {t}_crypt_bones {
-    Role "the church cat, some months buried, still at its rounds". Species cat. Variant zombie. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
-    State {t}_crypt_held blocking "The cat sits on the founder's slab.".
-    Warns "The cat gets up, one end at a time, and arches its back at you.".
-    Comes "The cat comes for you. Its tail stays behind.".
+--- foe kite
+>> heard Something takes my altar-cloths off the line, and carries them down into the crypt.
+>> sound wings, and linen tearing
+>> lost the altar-cloth
+  Person {t}_crypt_foe "the kite of the bone-house" at {t}_crypt_bones {
+    Role "a great white-headed bird, nesting in stolen linen". Species bone_kite. Numbers 1. Level 1. Temperament territorial. Lair {t}_crypt_bones. Guards {t}_crypt_slab.
+    State {t}_crypt_held blocking "The kite has built its nest on the founder's slab.".
+    Warns "The kite rises in its nest and opens its wings.".
+    Comes "The kite comes at you, claws first.".
   }
-  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "The dead cat lies still.".
-  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "There is a bell on its ribbon, with no tongue in it.".
-  Kind {t}_crypt_lost_kind "the church cat's bell" is gear worth 1 weighing 0 described "A cat's bell on a ribbon.".
-  Item {t}_crypt_lost "the church cat's bell" is {t}_crypt_lost_kind nowhere.
+  Observe {t}_crypt_bones_after at {t}_crypt_bones as fixture when dead({t}_crypt_foe) and not knows(party, {t}_crypt_quiet) "There is nothing in the kite's nest but linen.".
+  Observe {t}_crypt_bones_lost at {t}_crypt_bones as fixture when at({t}_crypt_lost, {t}_crypt_bones) "One altar-cloth in the nest is still whole.".
+  Kind {t}_crypt_lost_kind "the church's altar-cloth" is gear worth 1 weighing 0 described "White linen, with a claw-hole in one corner.".
+  Item {t}_crypt_lost "the church's altar-cloth" is {t}_crypt_lost_kind nowhere.
 --- foe spider
 >> heard There is a web across my crypt steps, and I cannot find the choirboy's hat.
 >> sound a dry scratching

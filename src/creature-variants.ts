@@ -53,7 +53,7 @@ export class CreatureVariants {
   static get table(): Variants { return Creatures.variants; }
   static readonly weights: Record<string, number> = { common: 50, uncommon: 25, rare: 15, epic: 7, legendary: 3 };
   static aspect(id: string): Variant | undefined { return this.table.aspects[id]; }
-  // Orsino's undead templates are variations of their own axis (undeath: skeletal, spectral, vampiric, rotting).
+  // Orsino's undead templates are variations of their own axis (undeath: skeletal, spectral, vampiric, risen).
   static template(id: string): Variation | undefined {
     const v = this.variations[id];
     return v?.axis === 'undeath' ? v : undefined;

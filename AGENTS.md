@@ -47,9 +47,12 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
 - **Dark glass throughout** (DR-096); the books alone are parchment (DR-221); themes are engine hints, set globally.
 - **Nothing floats over text** (DR-027); **no lights behind the title or creation** (DR-047); the resting scene's
   painting dominates and is never replaced by text (DR-018).
-- **The reference game is the flagship** (DR-032), under unity of place (DR-039, lifted in part by DR-258).
+- **The reference game is the flagship** (DR-032), under unity of place (DR-039): every adventure's way in is in the first
+  hex, the capital one hex north, and nothing that can be finished before the map needs it (DR-590).
 - **Prose:** empty words are an obstacle (DR-017); the first-hour ratchets in test/small hold it. No question word
   stands as an object ("generates what no one wrote"), in play, documents or comments (DR-373).
+- **Tone: high, purged of the gross** (the owner, 29 December; DR-589): dread, sorrow and violence, never disgust; majesty,
+  most of all in small moments between people.
 - **Rules by proof slices,** SRD-accurate changes landing without a ruling (DR-022); **Kyr: fewer, stronger
   concepts,** canonical vocabulary only, `bin/kyrie lint` the gate (DR-023).
 - **Performance** is measured by layer and fixed by incremental computation, not a port (DR-015); beta's targets are a

@@ -690,6 +690,9 @@ The rules, in short ([plain-prose.md](../authoring/plain-prose.md)):
   who acts, on whom or on which thing, and the result. No simile or wry aside on an ordinary event; no invented detail
   to sound particular; a plain line met twice is not a fault.
 - Remarkable moments keep remarkable sentences: a wonder, a climax, a named character's own speech.
+- High, purged of the gross (DR-589). Make a horror dreadful by what it was, wants or has silenced, never by rot, slime,
+  insides or stink. A wound is said once. Dung on a drove road is the world's own, and stays. Let small kindnesses have
+  something old behind them, and do not explain it.
 - Empty words are an obstacle. Avoid "X, and Y, and Z" chains, "someone/something", and the "as if" tic.
 - A turn says at most three things: an act, a speech, one sensed event.
 - Read it aloud. `bun scripts/teleplay.ts` and `bun scripts/radio.ts` turn a play into a script and audio.

@@ -1733,6 +1733,32 @@ Feature: Fights that cost
       challenge twelve on; it has what height the others leave it, and one other alone is a card as each of three is
     When: M22-beta, Game
 
+  @OR-13612 @P2 @requirement
+  Scenario: The first foe of a life is nobody's dead pet
+    Wanted: the church's cat, some months buried, was one of the eight foes a life first meets, and came at the company
+      with its tail left behind | the owner, 29 December: "Why are we fighting a dead cat? This is kind of gross"
+    Spec: test/small/crypt-lost.test.ts
+    In: what the beast of the crypt had of the church's
+    Test: is a thing that lies there, wherever the page says that one does
+    Status: closed (29 Dec, no-dead-cat-1229): the church's cat is no foe of a life any more. A kite nests in the crypt in
+      altar-cloths it has stolen, one of them whole and to be given back; it is beaten alone more often than not, as the
+      other seven are, by sixty fights and no longer twenty (test/village-crypt.test.ts)
+    When: M22-beta, Game
+
+  @OR-13613 @P2 @requirement
+  Scenario: What is terrible is told by dread and not by disgust
+    Wanted: the risen dead were "dead flesh walking, slow and stinking, falling apart as it comes", a mouther was "a heap of
+      flesh and mouths", a hand hung severed from a latch in the Mint | the owner, 29 December: "high, purged of the
+      gross"
+    Spec: test/small/foregone-fight.test.ts
+    In: a foregone fight
+    Test: has its own page where whoever holds the way of the aim followed is called as nobody else is
+    Status: closed (29 Dec, no-dead-cat-1229): every line the game says was read for rot, slime, insides and stench, and how
+      every foe is introduced; thirty were written again. The risen dead are up and walking with nobody left behind the
+      eyes, a mouther whispers at the edge of the water, an empty gauntlet hangs from the latch in the Mint. Nine more words
+      are kept back (data/editorial/reserved-words.json)
+    When: M22-beta, World
+
   @OR-13520 @P2 @requirement
   Scenario: A foe is put as a fight only where there is something in it to lose or to win
     Wanted: A single beetle, "easily won", is a page of a fight with nothing at stake. Of the four things a fight

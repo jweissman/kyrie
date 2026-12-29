@@ -51,7 +51,7 @@ SITUATION airs-scene at airs
 [id airs_hang] [as ambience] *Cobwebs of old kite-string hang in the air without a wall to hang from.*
 ---
 SITUATION wound-scene at wound
-[id wound_scene]  *A low warm cave, walled in flesh that is wet and sad. In one wall stands a barb of black iron as long as a man's forearm, and the flesh swells round it like a wrist round a cord.*
+[id wound_scene]  *A low warm cave, walled in living red, that shivers. In one wall stands a barb of black iron as long as a man's forearm, and the wall swells round it like a wrist round a cord.*
 [id wound_blue] [as ambience] *Blue light weeps from the seam round the iron and shivers up the wall.*
 ---
 // ── Things with states ─────────────────────────────────────────────────────────────────────────────────────────

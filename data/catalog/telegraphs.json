@@ -100,7 +100,7 @@
     "life_drain": "{Who} turns its hollow gaze on {whom}, to draw the life out.",
     "paralyzing_touch": "{Who} reaches for {whom} with a numbing touch.",
     "engulf": "{Who} heaves itself up to engulf {whom}.",
-    "infect": "{Who} lurches at {whom}, its mouth open on rot.",
+    "infect": "{Who} comes on at {whom}, both hands out, and does not blink.",
     "ensnare": { "creature": "{Who} spins a strand of web at {whom}.", "person": "{Who} readies a snare for {whom}." },
     "howl": "{Who} throws back its head to howl.",
     "fear": "{Who} fixes the company with a dreadful stare.",

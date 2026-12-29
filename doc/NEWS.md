@@ -34,7 +34,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## On main since r5 closed
 
-- Nothing yet.
+- **High, purged of the gross** (DR-589): the church's buried cat is no first foe any more, and a kite nests in the crypt
+  in stolen altar-cloths; some thirty lines of rot, slime and spilled insides are written again as dread.
+- **Smoor and Kettlewarm each send a witness** to the Empty Seat, as every other province does (OR-13611).
 
 ## Next to land
 

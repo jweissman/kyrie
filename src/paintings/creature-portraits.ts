@@ -13,7 +13,7 @@ export class CreaturePortraits {
     return id && this.canonicalSpecies(id) ? this.paint(raceId, name => this.canonicalSpecies(name)) : undefined;
   }
   // varied: what the one shown is varied by besides (a creature's own variations: the dead cat of a crypt is a cat, and
-  // rotting), which the kind it is of does not say.
+  // risen), which the kind it is of does not say.
   static painting(catalog: ItemCatalog, raceId: string, varied: readonly string[] = []): string | undefined {
     return this.paint(raceId, id => catalog.localSpecies(id) ?? this.canonicalSpecies(id), varied);
   }

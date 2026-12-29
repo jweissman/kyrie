@@ -40,6 +40,9 @@ write them down (DR-359). Only the lead lands.
 5. **Blind plays**, one after each batch, the worst cause mended first, until three in a row pass (OR-9867). How to run one
    is in [the briefs](cold/briefs).
 
+Whatever is written on the way is held to DR-589, "high, purged of the gross", and ten small moments between people, with
+something old behind each, are wanted beside the season (OR-13614).
+
 Then the dancer alone, the owner's Friday slice of 1 January (OR-13402), and a lens's page for conversation (OR-13423).
 
 ## What will bite

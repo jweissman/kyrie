@@ -9,7 +9,7 @@ import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
 // What a kind is, as one who knows it would tell it (FoeLore, OR-1432): its type as it is met (one a variation makes of
-// the dead is of the dead), and the word that variation is told by ("rotting"); the harm it takes none of, takes half
+// the dead is of the dead), and the word that variation is told by ("risen"); the harm it takes none of, takes half
 // of, or is the worse for; whether every blow is halved on it, or some of each turned (and by what not); and its
 // mending, with what stops it.
 export interface KindTold {

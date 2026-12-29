@@ -77,7 +77,7 @@
       "lifetime": "encounter",
       "modifiers": {"noActions": true},
       "source": {"kyr": true},
-      "begins": "{target} doubles over, retching.",
+      "begins": "{target} doubles over, sick and shaking.",
       "ends": "{target} can breathe again."
     },
     "thick_fog": {
