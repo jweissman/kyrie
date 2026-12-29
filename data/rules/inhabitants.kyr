@@ -562,7 +562,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // Any beast would sooner have a dinner than a fight (asperity.md: "by a crust of bread and a sack"): whoever has the
   // food throws it past them, and is let be. No die is thrown: the price is the way by, and it is a rest the company
   // will not have. It lives, and whoever wanted it gone still does (OR-13520).
-  Action throw_food(actor: group, hearers: group, site: place) "Throw {hearers} a day's food" before hearers {
+  Action throw_food(actor: group, hearers: group, site: place) "Feed {hearers} a day's food" before hearers {
     Time 2 minutes.
     Description "It goes after the food, and you are let be. It costs you a ration.".
     Requires bandSort(hearers, sort_beast) and able(hearers) and not tolerates(hearers, actor)
