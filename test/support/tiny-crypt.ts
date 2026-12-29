@@ -15,7 +15,8 @@ export class TinyCrypt {
   static sections(group: string): KyrSection[] { return Village.template.sections.filter(x => x.group === group); }
   static options(group: string): string[] { return this.sections(group).map(x => x.option); }
   static start(drawn: { foe: string; prize?: string; silver?: string }, callings = ['warrior'], more = '',
-    { base, unwronged = '', beyond = [] }: { base?: BundleSource; unwronged?: string; beyond?: string[] } = {}):
+    { base, unwronged = '', beyond = [], rolled }: { base?: BundleSource; unwronged?: string; beyond?: string[];
+      rolled?: Record<string, number> } = {}):
     Promise<Tiny> {
     const of = { crypt: 'crypt', prize: this.options('prize')[0]!, silver: this.options('silver')[0]!, ...drawn };
     const sections = Village.whole(Object.entries(of)
@@ -36,7 +37,8 @@ export class TinyCrypt {
   ${KyrTemplates.fill(sections.flatMap(x => x.lines), values).join('\n  ')}
   ${more}
   Company party "You" of ${callings.length} at road.`, { horizon: ['bonds', 'inhabitants', 'belongings', 'conflict', 'probing', ...beyond], seed: 'crypt', ...base ? { base } : {},
-      party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId })) });
+      party: callings.map((classId, i) => ({ name: ['Wren', 'Ash', 'Bryn', 'Cole'][i]!, raceId: 'human', classId,
+        ...rolled ? { rolled } : {} })) as never });
   }
   static readonly foe = 't__v_crypt_foe';
   // How often each of the company would beat the crypt's foe alone, and all of them together, by the fights the page's

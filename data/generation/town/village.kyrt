@@ -149,6 +149,36 @@
   // did is seen by somebody, and the room it comes back through is another than it left.
   Entity {t}_crypt_quiet: fact "The bone-house under the church of {town} is quiet again.".
   Rule {t}_crypt_thanked when at(party, {t}_shrine) and {t}_crypt_empty() and alert({t}_priest) and at({t}_priest, {t}_shrine) and not hostile({t}_priest, party) and not knows(party, {t}_crypt_quiet){!unwronged} says "{{t}_priest} listens at the trapdoor to the quiet. 'Thank you. I can put my dead back in their rows.'" teaches {t}_crypt_quiet { Assert toldBy(party, {t}_priest, {t}_crypt_quiet). }
+  // What a good turn is worth, asked by whoever has had it: a plain answer to be made by anybody, and four by who the
+  // hero is (DR-550), of which one stands, each coming to something of its own: the dead have their words and the priest a
+  // friend; a plain asker is paid; whoever can laugh at it is given supper; and whoever lifts the skulls
+  // back sees how the last of them came there.
+  Topic {t}_crypt_owed with {t}_priest "{{t}_priest} asks what you are owed" when addressed({t}_priest, actor) and knows(actor, {t}_crypt_quiet) once {
+    Says "'I keep a poor church,' says {{t}_priest}. 'What do I owe you for my dead?'".
+  }
+  Topic {t}_crypt_owed_light with {t}_priest "Ask for a light to go down with" answering {t}_crypt_owed when true {
+    Says "'That I have,' says {{t}_priest}, and takes one down from the altar.".
+    On discuss { Give candle to actor. }
+  }
+  Topic {t}_crypt_owed_nothing with {t}_priest "Say you are paid already" answering {t}_crypt_owed when true {
+    Says "'By my founder,' says {{t}_priest}. 'He never gave so freely alive.'".
+  }
+  Topic {t}_crypt_owed_faith with {t}_priest "Say the words over the dead" answering {t}_crypt_owed when isHigh(actor, persona_faith) {
+    Says "{{t}_priest} says them with you, down to the last line. 'I had been saying it wrong,' says {{t}_priest}. 'Come to me when you are hurt.'".
+    On discuss { Increase standingWith({t}_priest, actor) by 2. }
+  }
+  Topic {t}_crypt_owed_guile with {t}_priest "Say that you would like paying" answering {t}_crypt_owed when isLow(actor, persona_guile) {
+    Says "'Nobody has ever said so to my face,' says {{t}_priest}, and turns out the poor-box into your hands.".
+    On discuss { Increase quantity(actor, gold) by 9. }
+  }
+  Topic {t}_crypt_owed_gravity with {t}_priest "Say the choir was better below" answering {t}_crypt_owed when isLow(actor, persona_gravity) {
+    Says "{{t}_priest} has to sit down on the step. 'I have not laughed since it came,' says {{t}_priest}. 'Take my supper with you.'".
+    On discuss { Give rations to actor. Increase standingWith({t}_priest, actor) by 1. }
+  }
+  Topic {t}_crypt_owed_brawn with {t}_priest "Offer to carry the skulls back up" answering {t}_crypt_owed when isHigh(actor, persona_brawn) {
+    Says "You fill the rows, armful by armful. The last are not old, and they lie where the wall was broken in. 'Those are none of mine,' says {{t}_priest}.".
+    On discuss { Assert knows(actor, {t}_crypt_through). Increase standingWith({t}_priest, actor) by 1. }
+  }
   Objective {t}_crypt_go when knows(party, {t}_crypt_told) and not been(party, {t}_crypt_vault) toward {t}_crypt_vault by {t}_crypt "Clear the crypt under the church of {town}.".
   Query {t}_crypt_silver() means carries(party, {t}_crypt_a) or carries(party, {t}_crypt_b) or carries(party, {t}_crypt_c) or carries(party, {t}_crypt_d).
   Query {t}_crypt_sold() means realized({t}_crypt_a) or realized({t}_crypt_b) or realized({t}_crypt_c) or realized({t}_crypt_d).
