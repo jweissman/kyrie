@@ -76,9 +76,9 @@ export interface Elsewhere { id: string; label: string; command: string }
 // where Back goes from the first page (out of a focus; else the way the company came), how many pages next turns
 // through. lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages
 // each counted row of the first page turns to (DangerRows, OnwardRows). asks: by its row's id, what each that asks
-// for one of several does (Seats.asks).
+// for one of several does (Seats.asks). apart: the wait, on no page of the place (PlaceRest.pages).
 interface Paging { pages: Page[]; page: number; promoted: number; out?: string; came?: Choice | undefined;
-  chain?: number; lensed?: boolean; counted?: number[]; asks?: Record<string, Choice[]> }
+  chain?: number; lensed?: boolean; counted?: number[]; asks?: Record<string, Choice[]>; apart?: Choice[] }
 // A heading as a client that lists rows by their commands draws it: its words, before the row that does before.
 export interface Heading { label: string; before: string }
 // The page, and the commands of see more and Back, and its headings, as a client given commands takes them.
@@ -201,7 +201,7 @@ export class PlaceQuestion {
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
   private static pager(menu: MenuNode, at: Paging): PlaceAsked {
-    const { pages, promoted, out, came, counted = [], asks = {} } = at, chain = at.chain ?? pages.length;
+    const { pages, promoted, out, came, counted = [], asks = {}, apart = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
     const { from, last, own } = QuestionPages.run(n, { counted, chain, of: pages.length }), next = n ? n + 1 : from;
     const marks = PlaceMarks.of(menu, shown.rows), end = at.lensed && !n && !mine ? 0 : last;
@@ -233,7 +233,7 @@ export class PlaceQuestion {
         ...turn ? { [this.more]: this.held(menu, marks, whole.slice(next, last + 1)) } : {},
         ...back && !to ? { [back.id]: PlaceMarks.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
-      others: this.elsewhere(menu, [...pages, { rows: Object.values(asks).flat(), label: '' }], n) };
+      others: this.elsewhere(menu, [...pages, { rows: [...Object.values(asks).flat(), ...apart], label: '' }], n) };
   }
   // The fold of what these pages hold.
   private static held(menu: MenuNode, marks: Record<string, Leaf[]>, pages: Page[]): Leaf[] {

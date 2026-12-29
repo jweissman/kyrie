@@ -580,6 +580,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **The gold keeps to the way you were told.** In the old woods, sent to a track the charcoal-burners had spoken of, it
   went out to the green and back to the edge, over and over. It goes on along the ride now, a stretch at a time, to the
   place as it was told (OR-13418).
+- **No page for "Wait…" alone.** A room of four rows had turned to a second page that held nothing but the wait, in
+  almost every new place. The time mark on the rail asks for how long, as it did (OR-12096).
 
 ## Next to land
 

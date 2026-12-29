@@ -323,6 +323,19 @@ Feature: Conversation held to its focus
       nothing else can be pressed, and such a page has four things to do
     When: M22-beta, Game
 
+  @OR-12096 @P2 @defect
+  Scenario: The wait alone is no page of a place
+    Wanted: A place whose four rows leave only the wait over has no page for it: the time mark, which every client has,
+      asks for how long | a life that read every page had turned to one row, Wait…, at almost every new place, sixteen
+      turned pages in its first 44 presses (the loop's census, 29 December)
+    Spec: test/small/place-rows-gathered.test.ts
+    In: the ways to let time pass
+    Test: are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are
+    Status: closed (29 December, land-1229-j78): the wait that would have been a page alone is left to the time mark,
+      which asks for how long; in the dark, where no mark is drawn, it keeps its page; the same life turns twelve
+      pages in 40 presses
+    When: M22-beta, Game
+
   @OR-13469 @P2 @requirement
   Scenario: A page of a fight's hand turned to is left by the same cross as a talk
     Wanted: A kind of move opened, what More… holds and whom a move is aimed at are left by the engine's own way out, drawn by

@@ -79,9 +79,14 @@ export class QuestionPages {
       return { rows: cut, label: '', ...groups.length ? { groups } : {} };
     });
   }
+  // Whether a kind that goes on after these begins a page of its own: the first page takes none on.
+  static full(pages: readonly Page[]): boolean { return !this.room(pages); }
+  private static room(pages: readonly Page[]): number {
+    return pages.length > 1 ? Math.max(0, this.acts - pages.at(-1)!.rows.length) : 0;
+  }
   // A kind that begins where the last page has room, and goes on over pages of its own.
   static onward(pages: Page[], late: Choice[], label: string): Page[] {
-    const last = pages.at(-1)!, room = pages.length > 1 ? Math.max(0, this.acts - last.rows.length) : 0;
+    const last = pages.at(-1)!, room = this.room(pages);
     return !room || !late.length ? [...pages, ...this.of(late, label)]
       : [...pages.slice(0, -1), this.under(last, late.slice(0, room), label), ...this.of(late.slice(room), label)];
   }

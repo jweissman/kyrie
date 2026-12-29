@@ -50,6 +50,17 @@ describe('the ways to let time pass', () => {
     expect([asked.says, asked.rows.map(r => r.label)])
       .toEqual(['For how long?', ['Wait an hour', 'Wait and watch, until something changes', 'Wait until dark']]);
   });
+  // Of the pages a life that read them all had turned in its first places, every other had held this one row
+  // (nuvabefu's mage, 29 December: OR-12096).
+  it('are no page by themselves beside four rows, the time mark having them; in the dark, with no mark, they are', async () => {
+    const four = green(4, 0), lit = new Pages(await start(four));
+    expect(lit.rows.map(p => p.length)).toEqual([4]);
+    expect(lit.all[0]!.controls).toEqual([]);
+    expect(lit.all[0]!.others!.map(c => c.label)).toContain('Wait an hour');
+    expect(lit.asked({ asking: TimeRow.id }).rows.map(r => r.label)).toContain('Wait an hour');
+    const dark = new Pages(await start(four.replaceAll('is room outdoors', 'is room underground')));
+    expect(dark.rows.at(-1)).toContain('Wait…');
+  });
   // The night sky is one of them, once a night, and no row of its own.
   it('are an hour, the night sky and until first light after dark', async () => {
     const t = await start(green(2, 0)), asked = () => new Pages(t).asked({ asking: TimeRow.id }).rows.map(r => r.label);
@@ -152,10 +163,10 @@ describe('the ways of a place of more rows than two pages hold', () => {
     expect(await first(4, 1)).toEqual([...led, 'More ways…']);
   });
   it('stay rows of their own where two pages hold them, and where gathering them would not make it two', async () => {
-    for (const [ways, things] of [[4, 0], [2, 6]] as const) {
+    for (const [ways, things, held] of [[4, 0, 1], [2, 6, 2]] as const) {
       const pages = new Pages(await start(green(ways, things)));
       expect(pages.rows.flat()).not.toContain('More ways…');
-      expect(pages.all.length).toBe(2);
+      expect(pages.all.length).toBe(held);
     }
   });
 });

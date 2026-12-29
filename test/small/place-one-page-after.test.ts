@@ -87,11 +87,11 @@ describe('the rest past the four', () => {
     expect(all.flatMap(p => p.rows).filter(r => r.id.startsWith('place:kind:')
       || /^focus:page:/.test(r.command ?? ''))).toEqual([]);
     // The ways first, every one the four do not lead with behind the row More ways… (28 December, DR-510, OR-13415),
-    // the other kinds on the page after.
+    // and the wait, which would have been a page by itself, the time lens's (OR-12096): the company's own come next.
     const behind = AskedRows.whole(framed(t), first.rows.filter(r => r.id === WaysRow.id));
     expect(behind.length).toBeGreaterThan(0);
     expect(waysPast(t).map(r => r.id)).toEqual(behind.filter(r => r.tone === 'way').map(r => r.id));
-    expect(after.groups?.[0]).toEqual({ label: 'Time', at: 0 });
+    expect(after.groups?.[0]).toEqual({ label: 'Yourself', at: 0 });
     // Every way of the square's own is on a page, or named by More ways… on the first; the back yard, two steps off by
     // the lane, is on none.
     const drawn = new Set(AskedRows.whole(framed(t), [...first.rows, ...all.flatMap(p => p.rows)])
@@ -99,10 +99,6 @@ describe('the rest past the four', () => {
     expect(t.screen.exits.map(e => e.id).filter(id => !drawn.has(id))).toEqual([]);
     expect((t.screen.around ?? []).map(d => d.id)).toContain('t__yard');
     expect(drawn.has('travel:t__yard')).toBe(false);
-    // The arrow of a page turned on to never falls to a line of its own (OR-12480; a phone's sheets, 27 December).
-    const turns = [first, ...all].flatMap(p => [...p.controls, ...p.rows, ...p.lens ? [p.lens] : []]).map(r => r.label).filter(l => l.endsWith('›'));
-    expect(turns.length).toBeGreaterThan(0);
-    expect(turns.filter(l => !l.endsWith('\u00a0›'))).toEqual([]);
   });
   // "Ways ›" had turned to a chest to break open, a way's trap over it (impatient-presser-v3-10, P39; OR-13161).
   it('turns on from a later page by every kind the pages after it hold', async () => {
@@ -119,6 +115,11 @@ describe('the rest past the four', () => {
     expect(later.length).toBeGreaterThan(0);
     expect(later.filter(({ said, left }) => said !== 'next page' && !left.every(k => said.includes(k)))).toEqual([]);
     expect(later.some(({ left }) => left.length > 1)).toBe(true);
+    // The arrow of a page turned on to never falls to a line of its own (OR-12480; a phone's sheets, 27 December).
+    const turns = all.flatMap(p => [...p.controls, ...p.rows, ...p.lens ? [p.lens] : []]).map(r => r.label)
+      .filter(l => l.endsWith('›'));
+    expect(turns.length).toBeGreaterThan(0);
+    expect(turns.filter(l => !l.endsWith('\u00a0›'))).toEqual([]);
   });
   it('leads its ways with those not yet taken, a way been along after them', async () => {
     const t = await Tiny.start(town, { pages: true, horizon: ['probing'] });

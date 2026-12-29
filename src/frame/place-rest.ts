@@ -7,6 +7,7 @@ import type { Leaf } from '../presentation/fold';
 import type { LensAct, Lensed } from '../presentation/glance-types';
 import { ItemUses } from '../presentation/item-uses';
 import { Spent } from '../presentation/spent';
+import { Surfaces } from '../presentation/surfaces';
 import { TalkFocus } from '../presentation/talk-focus';
 import { BoxRow } from './box-row';
 import { DangerRows } from './danger-rows';
@@ -45,7 +46,10 @@ export class PlaceRest {
   // its own nor the place's (OR-8658; the owner, 15 December: "'waiting' doesn't count as 'yourself'"): the time
   // lens's, on pages of their own under their heading, last of the place's. Nor is the way the company came among them
   // again, put off the four: it is the fourth row already. chain: how many pages lead before the company's own.
-  static pages(page: RestingPage, seats: Seats): { pages: Page[]; chain: number; counted: number[] } {
+  // apart: the wait, where it would have been a page by itself: the time lens has it on every client, and a room of
+  // four rows had turned to "Time ›" for one row more, in each new place of a life that read them (OR-12096).
+  static pages(page: RestingPage, seats: Seats):
+    { pages: Page[]; chain: number; counted: number[]; apart: Choice[] } {
     const { frame, menu, room, came } = page, { kept } = seats, { late, rest } = this.behind(page, seats);
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
@@ -65,9 +69,11 @@ export class PlaceRest {
     const base = whole ? [{ rows: [...four, ...others, ...waited ? waits : []], label: '' }]
       : this.turned(frame, menu, { four, told, rest: others.filter(c => !near.includes(c)),
         bumped: late.filter(c => !near.includes(c)) });
-    const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), waited ? [] : waits, 'Time');
+    const done = QuestionPages.onward(base, acts, 'Things here'), left = waited ? [] : waits;
+    const apart = QuestionPages.full(done) && Surfaces.lens(frame.leaf.glance?.rail, 'wait') ? left : [];
+    const rested = apart.length ? done : QuestionPages.onward(done, left, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
-    return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted };
+    return { pages: [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], chain: pages.length, counted, apart };
   }
   // The place's rows past the four but its waits; late: those of the four put off, which come first.
   private static behind({ came }: RestingPage, { bumped, kept }: Pick<Seats, 'bumped' | 'kept'>):

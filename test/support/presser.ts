@@ -8,6 +8,7 @@ import { TalkFocus } from '../../src/presentation/talk-focus';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Question } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { TimeRow } from '../../src/frame/time-row';
 import type { Choice } from '../../src/presentation/choice-list';
 import { AskedRows } from './asked-rows';
 import { HonestPlayer } from './honest-player';
@@ -118,6 +119,9 @@ export class Presser extends HonestPlayer {
     }
     const holds = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!.rows.find(leads);
     const to = Array.from({ length: of }, (_, n) => n).find(holds);
+    // The wait on no page of the place: the time lens's (PlaceRest.pages), which asks for how long.
+    const wait = { id: TimeRow.id, label: '', command: `focus:ask:${TimeRow.id}` };
+    if (to === undefined && leads(wait)) { return wait.command; }
     if (to === undefined) { return at ? 'focus:page:0' : undefined; }
     if (to === at) { return holds(at)!.command; }
     const next = to < at ? at >= own ? 0 : at - 1 : to >= own && at < own ? own : at + 1;
