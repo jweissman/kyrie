@@ -34,6 +34,7 @@ export class FightOptions {
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
     const forms = Metamagic.choices(actor);
+    if (actor.channel?.holding) { forms.push(Spellcasting.maintain); }
     if (Targeting.ethereal(actor)) { forms.push('return_to_matter'); }
     if (ApparentTime.held(actor)) {
       return this.kit.listed(actor.id, [...actor.abilities, ...forms, 'wait']).filter(a =>
@@ -52,6 +53,7 @@ export class FightOptions {
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
   private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
+    if (a.id === Spellcasting.maintain && !Spellcasting.holding(actor, fighters)) { return false; }
     return !a.world && !(actor.cooldowns[Metamagic.original(a.id)] ?? 0) && Spellcasting.affordable(actor, a)
       && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
@@ -101,7 +103,9 @@ export class FightOptions {
       && !fighters.some(f => f !== actor && f.team === actor.team && f.hp > 0 && !Targeting.confined(f))) { return []; }
     if (ApparentTime.held(actor)) { return aimed.filter(t => ApparentTime.allows(ability, actor, t)); }
     const { channel } = actor;
-    if (channel?.spell === ability.id) { return aimed.filter(t => !channel.targets.includes(t.id)); }
+    if (channel?.spell === ability.id && !channel.holding) {
+      return aimed.filter(t => !channel.targets.includes(t.id));
+    }
     return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? aimed
       : aimed.filter(t => FightOptions.open(t, ability)), fighters);
   }

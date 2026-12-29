@@ -100,7 +100,7 @@ export class PlayChapters {
         ? runtime?.spell?.willingAllies ? 'Foes only' : 'Yes' : 'No'],
       ...touches.length ? [['Touch attack', touches.join(' or ')] as [string, string]] : [],
       ...runtime?.area ? [['Area', HandbookText.capital(runtime.area)] as [string, string]] : [],
-      ...durations.length ? [['Duration', durations.join('; ')] as [string, string]] : [],
+      ...durations.length ? [['Duration', (runtime?.spell?.concentrate ? 'Concentration + ' : '') + durations.join('; ')] as [string, string]] : [],
     ];
     return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`

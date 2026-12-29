@@ -153,7 +153,7 @@ export interface Ability {
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string;
     willingAllies?: true; resistance?: boolean;
     sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;

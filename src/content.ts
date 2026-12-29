@@ -102,6 +102,7 @@ export class Content {
   // One of them by id, the first of it, as find would give it: indexed once (a fight's tactics had searched the four
   // hundred for every command they weighed).
   static ability(id: string): ArenaAbility | undefined {
+    if (id === Spellcasting.maintain) { return Spellcasting.maintenance; }
     return AbilityIndex.find(Content.abilities, id) ?? Metamagic.find(Content.abilities, id);
   }
   // The generation setting the installation gives (its tables and templates), built again only when its tables differ

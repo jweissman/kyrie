@@ -83,7 +83,7 @@ export interface ArenaAbility {
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // Allies willingly accept a beneficial spell. Other creatures can still save and use spell resistance.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
-    shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
+    concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
     willingAllies?: true; resistance?: boolean; onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;

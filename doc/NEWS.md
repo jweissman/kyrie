@@ -45,6 +45,19 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## Next to land
 
+- **Hold the lights.** Maintain Concentration keeps Hypnotic Pattern and Rainbow Pattern on their original
+  subjects for another action. When concentration breaks, Hypnotic Pattern lasts two more rounds and
+  Rainbow Pattern lasts one more round per caster level.
+
+- **A spell a companion accepts can be resisted by a foe.** Wards, restorations and changes of size share one save
+  per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
+  protect the caster’s rank (DR-524).
+
+- **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
+  talk that costs nothing to leave (DR-508).
+- **A first screen sooner still,** by making less of the country before it is met (OR-7850, OR-11295).
+- **Fewer words in the first hour:** what is said twice, and the longest screens.
+
 - **A season lived by the village before you come,** by the same rules it goes on by (OR-13581).
 - **Smoke, thunder and a trapdoor shut on them** (OR-13590 to OR-13592).
 - **Companions who say only what is so** (OR-13601).

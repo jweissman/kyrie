@@ -12,7 +12,7 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | Creatures | 153 of 445 paired. 118 pass both structure and resolution. 32 of those have a focused identity proof. | 292 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
 | Summons | 40 source records have a form in a direct spell pool. 15 pass resolution on a callable form, including 12 with a proof. | Pools overlap sightings. Habitat and the draw decide the actual ally. The flooded hall warden is a separate seeded route. |
-| Spells | 331 of 605 mapped. 215 pass resolution with a focused test, including 212 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spells | 331 of 605 mapped. 217 pass resolution with a focused test, including 214 that also match list level and school. | Augury passes resolution without a focused test. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
 | Spellbooks | 256 of 375 wizard titles and 129 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
@@ -24,12 +24,14 @@ teach it. A passing comparison can include a documented conversion. Check the be
 before claiming full alignment. Nightmare, for example, has a test for a waking foe's save,
 damage and fatigue. A sleeping recipient at a distance and the next day's lost recovery remain open.
 
-* **Repair the common cases first.** Of 115 mapped failures, 7 differ only on save and
-  difficulty, 19 only on target, 10 only on duration and 18 only on target and duration.
+* **Repair the common cases first.** Of 113 mapped failures, 7 differ only on save and
+  difficulty, 19 only on target, 8 only on duration and 18 only on target and duration.
   The four alignment auras now count their casters first and skip allies in another rank.
-  For the next duration slice, try the three patterns together. Hold the original recipients
-  during concentration and time the remaining effect from release. Check interruption,
-  a second caster and the last tick. Preserve the original saves and slot expenditure.
+  Hypnotic Pattern and Rainbow Pattern keep the original cast on its subjects while the
+  caster spends actions concentrating. A failed injury check releases the spell. Damage to
+  a fascinated creature frees only that creature. Rainbow Pattern still stays in one rank.
+  For Scintillating Pattern, time the display independently of each victim’s rolled recovery.
+  Freezing unconsciousness, stunning or confusion would extend the wrong effect.
 * **Review the 84 unmapped titles with no flagged dependency.** Read the source text for each.
   Start with transmutation (29), evocation (17) and enchantment (13). Reject a close name when
   the effect is wrong. For the rest of the 274, use the manifest's primary tasks. Object custody
@@ -100,8 +102,8 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    recovery after a loss. Keep the old body where the replacement would make a required fight unfair.
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
-2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 115 titles failing
-   resolution, 108 differ on save, difficulty, target or duration. Of 51 differing on a save
+2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 113 titles failing
+   resolution, 106 differ on save, difficulty, target or duration. Of 51 differing on a save
    or its difficulty, 13 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
@@ -278,3 +280,17 @@ a temporary room.
 The next sweep should distinguish hourly powers from daily ones and check conditional fast healing
 on the mephits. The dretch still lacks a good weapon bypass, telepathy and demon summoning.
 Keep direct spell calls, observed encounters and player preference separate in the results.
+
+
+### Multiclassing and the spell path
+
+Keep total character level for experience and track the class taken at each advance. Advancement
+currently reads one class for hit dice, features and slots. Level drain needs the same history
+to remove and restore the right benefits. The first useful test is a fighter 2 / wizard 1 who
+casts a one-round-per-level spell for one round. Repeat after rest, reload and level loss.
+
+For two casting classes, identify the book on each preparation and cast. A wizard / cleric
+must spend the selected book’s slot and use its attribute and caster level even if both books
+teach the spell. Verify the forecast, actual save, duration and dispel level together.
+Offer the class at advancement and distinguish books only where the command is ambiguous.
+This is a design direction. Existing characters still have one class.

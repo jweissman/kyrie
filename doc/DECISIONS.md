@@ -4229,6 +4229,12 @@ Take on a sustained tranche of SRD alignment. Measure distinct titles and prove 
 rules in play. Begin with recipients, resistance and duration across both spellbooks.
 Source: asks/2026-12-28-srd-tranche.md. Row: OR-13227.
 
+### DR-525 · Assess multiclassing while continuing SRD closeout · 2026-12-28 · active
+
+Keep the SRD work moving. Record the multiclass dependencies in the closeout review.
+The question leaves the single-class rule in place for now.
+Source: asks/2026-12-28-multiclassing.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

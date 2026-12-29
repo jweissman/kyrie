@@ -6,6 +6,8 @@ import { Content } from './content';
 import { Effects } from './effects';
 import type { Battle } from './battle';
 import type { Fighter } from './model';
+import { Spellcasting } from './rules/spellcasting';
+import { BattleAbilities } from './battle-abilities';
 import { Parley } from './parley';
 
 type ArenaAbility = Battle['repertoire'][number];
@@ -66,7 +68,7 @@ export class BattleRoll {
     // are a dozen fights: OR-114); a fight's own (what the company carries to use up) are looked at every time.
     if (BattleRoll.sound.get(abilities) === abilities.length) { return; }
     BattleRoll.sounded(abilities, abilityIds, BattleRoll.built ? BattleRoll.ours() : undefined);
-    if (abilities === Parley.worded(Content.abilities)) { BattleRoll.sound.set(abilities, abilities.length); }
+    if (abilities === BattleAbilities.standard(Content.abilities)) { BattleRoll.sound.set(abilities, abilities.length); }
   }
   // Whether the catalog's abilities were found sound as this engine was built (whole, asked by SiteBuild.engine, which
   // builds none where one is not): said by the page's worker alone (WorkerAbilities). Each of some four hundred had
@@ -74,12 +76,12 @@ export class BattleRoll {
   static built = false;
   // Every ability of the catalog looked at, as the first fight of a process looks at them.
   static whole(): void {
-    const ours = Parley.worded(Content.abilities);
+    const ours = BattleAbilities.standard(Content.abilities);
     BattleRoll.sounded(ours, BattleRoll.ided(ours).abilityIds);
   }
   private static mine?: { of: ArenaAbility[]; set: ReadonlySet<ArenaAbility> };
   private static ours(): ReadonlySet<ArenaAbility> {
-    const of = Parley.worded(Content.abilities);
+    const of = BattleAbilities.standard(Content.abilities);
     if (BattleRoll.mine?.of !== of) { BattleRoll.mine = { of, set: new Set(of) }; }
     return BattleRoll.mine.set;
   }
@@ -88,7 +90,7 @@ export class BattleRoll {
     for (const ability of abilities) {
       if (BattleRoll.found.has(ability) || but?.has(ability)) { continue; }
       // A power whose doing is the world's has none of its own, and is never a move here (Battle.usable).
-      if (!ability.effects.length && ability.id !== 'wait' && ability.id !== Parley.id && !ability.world) {
+      if (!ability.effects.length && !ability.world && !['wait', Parley.id, Spellcasting.maintain].includes(ability.id)) {
         throw new Error(`Empty ability ${ability.id}`);
       }
       for (const n of [ability.cost ?? 0, ability.cooldown ?? 0]) {

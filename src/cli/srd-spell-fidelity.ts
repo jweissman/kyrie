@@ -231,10 +231,15 @@ export class SpellFidelity {
     // Acid Arrow deals its first round on impact. Only the following rounds live on the target.
     const impact = laid.kind === 'apply' && laid.status === 'acid_clinging'
       && a.effects?.some(e => e.kind === 'damage' && e.damageType === 'acid') ? 1 : 0;
-    return this.duration(this.levels.map(level => impact + each * Lasting.at(duration, level)));
+    const rounds = this.duration(this.levels.map(level => impact + each * Lasting.at(duration, level)));
+    return a.spell?.concentrate ? 'concentration + ' + rounds : rounds;
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase().replace(/^until expended or /, '');
+    const tail = /^concentration\s*\+\s*(\d+) rounds?(\/\s*level)?(?: \(d\))?$/.exec(d);
+    if (tail) {
+      return 'concentration + ' + this.duration(this.levels.map(level => Number(tail[1]) * (tail[2] ? level : 1)));
+    }
     // The duration table defers to the body of Maze (SRD 3.5, spells-m-o, Maze).
     if (s.name === 'Maze' && d === 'see text') { return 'up to 100 rounds, intelligence DC 20 each turn'; }
     const rolled = /^(\d+d\d+(?:\+\d+)?) rounds/.exec(d);
