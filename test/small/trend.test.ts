@@ -21,4 +21,13 @@ describe('what moved, night by night', () => {
     expect(Trend.word([60, 60, 60, 60, 60, 90], routine)).toBe('WORSE by 25%; last night 90 for 60');
     expect(Trend.paced([night(18, { start: 0, commitment: 3 })], start)).toEqual([undefined]);
   });
+  it('opens the health page with what moved, the most first, and leaves out what did not', () => {
+    const nights = [18, 19, 20].map((d, i) => night(d, { commitment: 3, start: 3000 - i * 500, country: 1000,
+      routine: 60 + i * 10, unsensed: 200 - i * 90 }));
+    const said = Trend.moved(nights).split('\n');
+    expect(said.slice(1, 4)).toEqual([' Better', '  sentences of no sense: 200 to 20 (by 90%; last night 20 for 110)',
+      '  a new life to its first frame: 3000 to 2000 (by 33%, 2.0 times its target)']);
+    expect(said.slice(4, 6)).toEqual([' Worse', '  moves that are errands and walking (%): 60 to 80 (by 33%)']);
+    expect(Trend.moved(nights)).not.toContain('drawing the country');
+  });
 });
