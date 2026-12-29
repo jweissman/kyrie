@@ -11,7 +11,7 @@ export class EngineWrites {
   // architecture review's M1: exposedTo and witnessedAttack were missing, and defeated and ended, which nothing
   // writes, were listed); and who spoke to the company first, come to it with something to ask (Comers).
   static readonly names: ReadonlySet<string> = new Set([...CreatureFacts.written, 'at', 'knows', 'established',
-    'keeps', 'owns', 'state', 'cleared', 'travelsWith', 'joinedAs', 'following', 'cameHome',
+    'keeps', 'owns', 'state', 'cleared', 'travelsWith', 'joinedAs', 'following', 'cameHome', 'intends',
     'grateful', 'willing', 'been', 'tried', 'distinct', 'within', 'sees', 'dark', 'recorded', 'witnessed', 'exposedTo', 'witnessedAttack',
     'handedOn', 'heardOf',
     'routed', 'felled', 'sentBack', 'captured', 'toldBy', 'readIn', 'itemKind', 'asleep', 'yielded',

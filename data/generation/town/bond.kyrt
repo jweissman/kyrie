@@ -159,15 +159,15 @@
   Topic {t}_answer_not with {t}_priest "Say you would rather not say" answering {t}_ask when true {
     Says {!unheard}.
   }
-// Asked what it means to do, the company tells what it has come to do, by the words of its own reason (undertakes: an
-// origin's); with no reason of its own, that it is bound under the stones, where it has said so, been or heard of them;
-// else that nothing is settled. Every life had said it was bound there (OR-11560). Where the keeper has a word of their
+// Asked what it means to do, the company tells what it is bent on: its own reason (undertakes: an origin's), or else the
+// aim it follows (OR-13477); with neither, that it is bound under the stones, where it has said so, been or heard of
+// them; else that nothing is settled. Every life had said it was bound there (OR-11560). Where the keeper has a word of their
 // own to say of it (hasWord), that is their answer, and the reason's module says it (OR-13470).
 --- asks if mean
-  Rule {t}_told_known when {t}_told_plainly(party) and undertakes(party, ?why) and hasWord({t}_priest, ?why) says {!known} { Retract {t}_told_plainly(party). Assert toldReason(party, {t}_priest). }
-  Rule {t}_told_why when {t}_told_plainly(party) and undertakes(party, ?why) and not hasWord({t}_priest, ?why) says {!mean} said by {t}_priest { Retract {t}_told_plainly(party). }
-  Rule {t}_told_stones when {t}_told_plainly(party) and not undertakes(party, ?why) and ({t}_wood_bound(party) or been(party, {t}_ud) or knows(party, {t}_ud_named)) says {!stones} said by {t}_priest { Retract {t}_told_plainly(party). }
-  Rule {t}_told_unsettled when {t}_told_plainly(party) and not undertakes(party, ?why) and not {t}_wood_bound(party) and not been(party, {t}_ud) and not knows(party, {t}_ud_named) says {!unsettled} said by {t}_priest { Retract {t}_told_plainly(party). }
+  Rule {t}_told_known when {t}_told_plainly(party) and bentOn(party, ?why) and hasWord({t}_priest, ?why) says {!known} { Retract {t}_told_plainly(party). Assert toldReason(party, {t}_priest). }
+  Rule {t}_told_why when {t}_told_plainly(party) and bentOn(party, ?why) and not hasWord({t}_priest, ?why) says {!mean} said by {t}_priest { Retract {t}_told_plainly(party). }
+  Rule {t}_told_stones when {t}_told_plainly(party) and not bentOn(party, ?why) and ({t}_wood_bound(party) or been(party, {t}_ud) or knows(party, {t}_ud_named)) says {!stones} said by {t}_priest { Retract {t}_told_plainly(party). }
+  Rule {t}_told_unsettled when {t}_told_plainly(party) and not bentOn(party, ?why) and not {t}_wood_bound(party) and not been(party, {t}_ud) and not knows(party, {t}_ud_named) says {!unsettled} said by {t}_priest { Retract {t}_told_plainly(party). }
 // Trader 2's own trouble (OR-10824): the keeper before this one was their mother, who went to the fallen stones alone
 // with the bell. Told once the company says it is bound there, and asked who goes with it; whoever sits at the fire
 // and hears that it knows no one may put in a word (`overheard`). Come back from under the stones, it is asked after
