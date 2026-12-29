@@ -181,6 +181,15 @@ matches one supplemental row. See test/wizard-supplements.test.ts for the combat
   reduces the tally even at full HP. The tally ends with the encounter. Carrying it
   into the world needs hourly recovery and a ruling on custody of unconscious opponents.
 
+**Interrupt rehearsal (DR-601).** Battle.pendingBlow identifies the foe's selected
+command before Battle.done keys its draws. HeavyBlow.lands requires the same striker,
+attack and target. The test in test/small/heavy-blow.test.ts reads the command repeatedly,
+changes a returned copy and lets the original proceed. The ordinary and active clocks
+each reproduce their own uninterrupted events and states. On a detached copy, Defend
+can still brace the target and leave the attacker open. The live fight stays untouched.
+An owner-turn condition now ticks at turn end even if it prevented the turn. A one-turn
+daze skips exactly one action window, including under active time.
+
 **Celerity remains open.** Reactions.provoke answers automatically inside an action.
 ApparentTime continues the current actor's turn. A voluntary interrupt needs a choice
 before a different actor's action resolves. Start with one telegraphed heavy blow.
@@ -191,8 +200,7 @@ before a different actor's action resolves. Start with one telegraphed heavy blo
    and record the caster's daze through the next turn. Distinguish a move, a standard
    action and a full round before offering the three versions.
 3. Recheck the original actor and target, resume once if legal and advance once.
-   Test pass against uninterrupted replay, an invalidated blow, and the caster's next
-   turn in both initiative modes. ReadyClock must preserve turns owed during windup.
+   Test an invalidated blow and slot use across a save and replay in both initiative modes. ReadyClock must preserve turns owed during windup.
 
 Of 377 wizard titles, 219 have a strict match on the wizard list. A further 86 are available
 with a measured difference, conversion or proof still open. The other 72 are absent at the

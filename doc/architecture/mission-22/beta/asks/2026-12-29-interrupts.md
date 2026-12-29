@@ -1,0 +1,1 @@
+Feel free to explore interrupts if you like ("I'd prioritize **interrupts next**. They would unlock the Celerity family while laying groundwork for counterspells, immediate defensive magic and more interesting monster reactions.")

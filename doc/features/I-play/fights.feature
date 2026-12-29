@@ -1799,3 +1799,18 @@ Feature: Fights that cost
     Status: closed (29 Dec, first-foe-1229): the kite wore hide and had its scores rolled; it has a bird's stat block as the
       owl and the raven do, and a lone warrior is told the fight should be won, so the gold goes on past it
     When: M22-beta, Game
+
+  Scenario: Reading a pending strike preserves replay
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: can pause at a declared blow and pass without changing either clock or the draws
+
+  Scenario: A turn lost to daze still counts
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: charges exactly one lost turn for an owner-turn daze under either clock
+
+  Scenario: A guard can meet the strike in rehearsal
+    Spec: test/small/heavy-blow.test.ts
+    In: before a heavy blow lands
+    Test: rehearses a last instant guard against the declared target on a detached state

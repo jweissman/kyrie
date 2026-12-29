@@ -4141,6 +4141,24 @@ is read, each call to be taken back if it plays badly:
 Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
 OR-13584.
 
+### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
+
+The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
+and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
+`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
+
+- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
+- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
+  start, and the hand-overs before it say at their head that it takes their place.
+- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
+  (`scripts/support health`; every night beside the others, `scripts/support trend`).
+- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
+  as the world does, and had hidden an act grown slower.
+- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
+
+Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
+OR-13586, OR-13587, OR-13588, OR-13589.
+
 ### DR-589 · High, purged of the gross · 2026-12-29 · active
 
 "This is deep fantasy in the vein of the legendarium: 'high, purged of the gross' ... there can be melancholic elements,
@@ -4192,24 +4210,6 @@ back:
 
 Source: asks/2026-12-29-the-first-hex.md. Settles: DR-039, DR-166, DR-258. Capability: II-world/country.feature. Rows: OR-13615, OR-13616.
 
-### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
-
-The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
-and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
-`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
-
-- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
-- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
-  start, and the hand-overs before it say at their head that it takes their place.
-- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
-  (`scripts/support health`; every night beside the others, `scripts/support trend`).
-- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
-  as the world does, and had hidden an act grown slower.
-- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
-
-Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
-OR-13586, OR-13587, OR-13588, OR-13589.
-
 ### DR-596 · Lessons lead to a summit and can cross schools · 2026-12-28 · active
 
 Give every school and domain a course. Oneiromancy culminates in Greater Wish. Follow subjects
@@ -4217,7 +4217,7 @@ across schools, starting with Blink and teleportation. Keep a borrowed spell's o
 The first implementation uses the ninth-level ceiling and keeps the SRD's Wish separate.
 Source: asks/2026-12-28-spell-lessons.md. Amends: DR-325, DR-460. See [spell closeout](architecture/mission-22/beta/srd-path.md).
 
-### DR-589 · Use Polymorph to test the shared rules · 2026-12-28 · active
+### DR-599 · Use Polymorph to test the shared rules · 2026-12-28 · active
 
 Explore changes of self and of another. The first combat slice keeps identity, wounds and gear,
 and borrows a breed's physical scores. A willing transformation and a hostile change use separate
@@ -4289,7 +4289,7 @@ Include the wizard-only titles in the wizard book and task counts. Separate the 
 from the supplements and compare availability at the printed level. Adds to DR-562.
 Source: asks/2026-12-29-wizard-inventory.md.
 
-### DR-590 · Keep closing the SRD gaps · 2026-12-29 · active
+### DR-600 · Keep closing the SRD gaps · 2026-12-29 · active
 
 Continue DR-562. Carry an enchantment on the weapon through a change of hands and check the
 result against a creature’s defenses. Source: asks/2026-12-29-srd-weapon-spells.md.
@@ -4358,6 +4358,13 @@ Both spellbooks choose the energy of a ward at casting. Electric and lightning s
 defenses. Apply the minor energy plane rules in combat and retain the travel rate per watch.
 Give each fire elemental a size-dependent ignition save and prove the six forms separately.
 Source: asks/2026-12-29-srd-content.md.
+
+### DR-601 · Rehearse one voluntary interrupt before a heavy blow · 2026-12-29 · active
+
+Identify the exact declared command before the blow lands. Passing preserves the ordinary
+fight under both initiative clocks. Charge a lost turn on the holder's clock, including a turn
+spent dazed. Leave Celerity open until a choice can spend its slot and resume the pending act.
+Source: asks/2026-12-29-interrupts.md. Adds to DR-597.
 
 ## Done
 
