@@ -5,7 +5,7 @@ import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import { Focusing, type Focus } from '../../src/session/focus';
 import type { Screen } from '../../src/presentation/screen-types';
-import { BandNames } from '../../src/narrative/band-names';
+import { FoesCalled } from '../../src/presentation/foes-called';
 import { Barks } from '../../src/narrative/barks';
 import { DreamBook } from '../../src/ui/dream-book';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -67,7 +67,7 @@ export class EngineRehearsal {
     const seed = ['rehearsal', s.seed, s.revision, foe.id, ++this.tries].join(':');
     const battle = c.within(() => this.bill.battle(c, foe, seed));
     battle.heard(Barks.before(c.history.flatMap(e => e.voiced ?? [])));
-    const called = new Map([...BandNames.of(c), ...battle.view.combatants.flatMap(f =>
+    const called = new Map([...FoesCalled.of(c), ...battle.view.combatants.flatMap(f =>
       foe.called && f.team !== 'fighters' ? [[f.id, foe.called] as const] : [])]);
     const drawn = { called, ...this.bill.drawn?.(battle, place.screen.party) };
     const under = this.under = { place, drawn, screen: EngineRehearsal.staged(place.screen, this.bill.place) };

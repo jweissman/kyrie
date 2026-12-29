@@ -3,7 +3,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { CombatEvent } from '../../src/model';
 import type { Pressing } from '../../src/pressing';
 import type { CombatScreen, MemberRow } from '../../src/presentation/screen-types';
-import { BandNames } from '../../src/narrative/band-names';
+import { FoesCalled } from '../../src/presentation/foes-called';
 import { CompanyPortraits } from '../../src/paintings/company-portraits';
 import { CombatModel } from '../../src/ui/combat-model';
 import { FightStopped } from '../../src/ui/fight-stopped';
@@ -30,7 +30,7 @@ export class FightFrame {
   static ended(battle: Battle, told: CombatEvent[], drawn: Drawn): CombatScreen {
     return CombatModel.ended(battle, told, this.cast(drawn));
   }
-  private static cast({ campaign, party, called = BandNames.of(campaign), faces: others, said: spoken }: Drawn) {
+  private static cast({ campaign, party, called = FoesCalled.of(campaign), faces: others, said: spoken }: Drawn) {
     // The company's own by their one face, as on their pages and on the scene (Portraits.member, OR-1070). A foe who is
     // someone by their own likeness, as the company is (M19-78).
     const faces = new Map([...Portraits.foes(campaign), ...others ?? [], ...Portraits.company(party)]);

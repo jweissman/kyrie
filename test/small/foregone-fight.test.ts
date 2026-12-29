@@ -17,6 +17,7 @@ import { RunnerFight } from '../../src/cli/runner-fight';
 import { TinyCrypt } from '../support/tiny-crypt';
 import { FightTold } from '../../src/frame/fight-told';
 import { BandNames } from '../../src/narrative/band-names';
+import { FoesCalled } from '../../src/presentation/foes-called';
 
 // A foregone fight is one act (the first blind playtest, 14 November: six rounds of a fight the game had called
 // easily won; BP-01). An attack the reckoning calls easily won is fought through by the company's own tactics, asking
@@ -152,7 +153,7 @@ describe('a foregone fight', () => {
     expect(said).toContain("Ash's rites of the dead: rotting cats are the worse for radiant harm.");
     expect(said).toContain('The fight is won over the dead cat without a wound.');
     // Told of somewhere else, by all of its name.
-    expect([false, true].map(whole => [...BandNames.of(t.campaign, whole).values()].find(n => n.includes('cat'))))
+    expect([FoesCalled, BandNames].map(names => [...names.of(t.campaign).values()].find(n => n.includes('cat'))))
       .toEqual(['the dead cat', 'the dead cat of the bone-house']);
   });
 });
