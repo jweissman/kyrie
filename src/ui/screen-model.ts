@@ -18,7 +18,7 @@ import { ItemCatalog } from '../item-catalog';
 import { FictionalTime, Calendar } from '../time';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { CampaignView } from '../campaign-view';
-import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
+import { Withheld } from './withheld'; import { Wandering } from './wandering';
 import { DangerSense } from '../presentation/danger-sense'; import { WayPast } from '../presentation/way-past';
 import { FightHelp } from '../presentation/fight-help'; import { Givers } from '../presentation/givers';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
@@ -134,15 +134,10 @@ export class ScreenModel {
         acts.map(a => ({ ...a, label: `${entities.get(id)?.name ?? id}: ${a.label}` })))],
     } as Screen;
     // Engaged, only what answers the threat (OR-163).
-    const camp = this.camp(screen, world, here), at = { campaign, entities, world, visited };
-    const laid = Engaged.screen(Engaged.tabled(campaign, { ...screen, people: FightHelp.on(campaign, screen), camp,
-      ...bare ? {} : ScreenBeside.plan(screen, at) }), campaign.schemaList);
+    const timed = Wandering.over({ ...screen, people: FightHelp.on(campaign, screen) }, world, here);
+    const laid = Engaged.screen(Engaged.tabled(campaign, { ...screen, ...timed,
+      ...bare ? {} : ScreenBeside.plan(screen, { campaign, entities, world, visited }) }), campaign.schemaList);
     return bare ? ScreenBeside.unbuilt(laid) : laid;
-  }
-  // What the company's light will not last through, and what may find it meanwhile, said beside each act that takes
-  // its time (LightLeft, Wandering).
-  private static camp(screen: Screen, world: World, here?: string): Act[] {
-    return Wandering.warned(LightLeft.warned(screen.camp, screen.expedition.flame), world, here);
   }
   // How someone here stands to the company: with it, one it has a stake in, one with something to be asked now (not
   // only written: the hobs' Gaffer, whose terms wait on a parley, had been led "Talk to the Gaffer" onto nothing to

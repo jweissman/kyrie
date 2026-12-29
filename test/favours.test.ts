@@ -362,3 +362,26 @@ describe('where and by whom a favour is answered', () => {
     expect(t.journey.latest).not.toContain('going back to look at that wall');
   }, 20_000);
 });
+
+// Told that a night under a roof came first, s4's warrior was led to two hours in the deep workings while Diggory went
+// back to a wall, and what goes about there killed them both (OR-13413).
+describe('what is asked, below, where something goes about', () => {
+  it('leads no answer that would keep the company where something may find it before a step that would not', () => {
+    const cand = (choice: string, minutes: number, ...marks: Candidate['marks'][number]['kind'][]) => ({ choice,
+      command: choice, label: choice, kind: 'act', whys: [], order: 0, minutes,
+      marks: marks.map(kind => ({ kind, said: kind })) }) as unknown as Candidate;
+    const asks = new Map(['stay', 'leave'].map(c => [c, { here: false, left: 10, by: 'Diggory' }]));
+    const led = (...cands: Candidate[]) => AimAsked.before(asks, cands, {
+      acts: [{ ...Promotion.gild(cands[0]!), continues: true as const }],
+      continuance: { kind: 'gilded', witness: cands[0]!.choice, need: true, said: 'A night under a roof first.' } });
+    const rows = (l: ReturnType<typeof led>) => l.acts.map(a => [a.choice, !!a.continues]);
+    const home = led(cand('home', 49), cand('stay', 120, 'roused'), cand('leave', 0));
+    expect(rows(home)).toEqual([['home', true], ['stay', false], ['leave', false]]);
+    expect(home.continuance).toMatchObject({ witness: 'home',
+      said: 'A night under a roof first. What Diggory asks of you will not wait that long.' });
+    // Where nothing goes about, or the step itself stays longer among it, the answers lead as they did.
+    expect(rows(led(cand('home', 49), cand('stay', 120), cand('leave', 0)))[0]).toEqual(['stay', true]);
+    expect(rows(led(cand('rest', 360, 'roused'), cand('stay', 120, 'roused'), cand('leave', 0)))[0])
+      .toEqual(['stay', true]);
+  });
+});
