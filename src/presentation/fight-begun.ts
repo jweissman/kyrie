@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view'; import type { CampaignEven
 import type { BattleState, CombatEvent } from '../model';
 import { Conditions } from '../ports/conditions';
 import { Fought } from './fought';
+import { ProperNames } from '../rules/proper-names'; import { Words } from './words';
 import { CombatPresenter } from './combat-presenter';
 
 // What a fight opens on, one rule for the page and the runner: what was seen and said in the moment the company was
@@ -26,12 +27,25 @@ export class FightBegun {
     const seen = [...last ? [...this.rolls(campaign, last), ...this.lapsed(campaign, last)] : [],
       ...(last?.perceptions ?? []).filter(p => p.kind === 'event').map(p => p.text),
       ...(last?.response ? [last.response] : [])];
-    if (seen.length) { return this.once(seen); }
+    const set = last?.perceptions?.flatMap(p => p.assailants ?? []) ?? [];
+    if (seen.length) { return [...this.once(seen), ...this.introduced(campaign, id => set.includes(id))]; }
     // A fight the company began by its own Attack opens on that ("You fall on the footpads."), where it had opened on
     // a line of hit points (OR-749: the footpads at the fen of Addermoss, the ossuary's adders).
     const fell = doing && /^(?:Attack|Fight) (.+)$/.exec(doing)?.[1];
-    if (fell) { return [`You fall on ${Fought.there(campaign, fell.replace(/^(?:a|an) /, 'the '))}.`]; }
+    if (fell) {
+      return [`You fall on ${Fought.there(campaign, fell.replace(/^(?:a|an) /, 'the '))}.`,
+        ...this.introduced(campaign, id => this.named(campaign, id) === fell)];
+    }
     return doing && !/^(Attack|Fight)\b/.test(doing) ? [`You ${doing.charAt(0).toLowerCase()}${doing.slice(1)}.`] : [];
+  }
+  // Foes of a kind that has names (ProperNames) are told by them from the first blow, so the fight opens on who they
+  // are: "Two pixies" of the place's page are Pimpernel and Rushlight in every line after it (DR-587).
+  private static introduced(campaign: CampaignView, foe: (id: string) => boolean): string[] {
+    const members = (campaign.live ?? []).filter(a => foe(a.id)).flatMap(a => a.members);
+    const names = campaign.readout?.creatures.filter(c => members.includes(c.id) && !/^(the|an?) /i.test(c.name ?? '')
+      && ProperNames.borne(campaign.catalog, c.raceId)).map(c => c.name!) ?? [];
+    return names.length > 1 ? [`They call to each other: ${Words.listed(names)}.`]
+      : names.length ? [`It gives you its name: ${names[0]!}.`] : [];
   }
   // A line said within another is said once, in the other: a band drawn out came "at you without a sound" as the
   // world's event, and again as the last words of the draw-out's result under it (OR-2965: cold rounds D1 and D2); and

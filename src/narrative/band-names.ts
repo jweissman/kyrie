@@ -2,13 +2,15 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { Content } from '../content';
 import { BandNoun } from '../rules/band-noun';
+import { ProperNames } from '../rules/proper-names';
 
 // What a creature is called in its fight and when it is told after it, as the company knew it: one of a band by its
 // kind ("the beetle"), a band of one by the band ("the curious ooze"), anyone else by their own name. Never by its
 // place in the band nor its number in the fight (the owner's play, 4 December: "weird to call things 'The First
 // Beetle'… for most player-facing things we should avoid naming them"): only where the player must tell two of a kind
 // apart, on a card, as a target, as whom a foe means to guard or strike, and in the round's order, is one "Beetle 2"
-// (CombatModel.told; the presser of 24 December, P100: "Which beetle?").
+// (CombatModel.told; the presser of 24 December, P100: "Which beetle?"). Of a kind that thinks, each of a band by the
+// name that is theirs (the owner, 29 December, DR-587: "not just 'Pseudodragon 1'").
 export class BandNames {
   static of(campaign: CampaignView): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);
@@ -26,6 +28,9 @@ export class BandNames {
       const label = band && entities.byId.get(band.id)?.name.split(', ')[0];
       if (!band || !label || !(BandNoun.counted(label) ? band.called : /^(the|a|an) /i.test(label))) {
         return [c.id, c.name ?? c.id];
+      }
+      if (c.name && !/^(the|an?) /i.test(c.name) && ProperNames.borne(campaign.catalog, c.raceId)) {
+        return [c.id, c.name];
       }
       if (band.members.length === 1) { return [c.id, label]; }
       // A band all of one kind by the kind: "the great rat", not "one of the rats under the corn-store" (Mission 19's

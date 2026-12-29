@@ -51,13 +51,25 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
 
   @OR-13584 @P2 @requirement
   Scenario: Whoever would have a name has one
-    Wanted: "Pseudodragon 1": the kinds that think (fey, dragons, celestials, fiends, whoever speaks) and the beasts that
-      are somebody's (familiars, summoned, tamed or kept) have proper names, said with their kind where first met and
-      alone after; two of a kind are told apart by name | the owner, 29 December (DR-587)
-    How: names by kind from Orsino's companionName and in the sound of each people's tongue; drawn by who they are where
-      the cast is made (Cast.numbered) and where one is summoned; an author's own name stands
-    Status: open (29 Dec)
+    Wanted: "Pseudodragon 1": the kinds that think (fey, dragons, celestials, demons, whoever speaks) have proper names,
+      introduced as their fight opens and told by them after, two of a kind told apart by name; and a beast that comes
+      when it is called has a name for its kind | the owner, 29 December (DR-587)
+    Spec: test/small/proper-names.test.ts
+    In: whoever would have a name
+    Test: has one of their own where their kind thinks, each of a band another, and is told by it
+    Status: closed (29 Dec, names-1229): the kinds that think (ProperNames.bears) have proper names from names.json's lists,
+      introduced as a fight opens (FightBegun) and told by them after it (BandNames), so that two of a kind are told apart
+      by name; a beast that comes when it is called is named from its own kind's list, Orsino's companionName. Beasts
+      kept or tamed are OR-13585's
     When: M22-beta, Game
+
+  @OR-13585 @P3 @requirement
+  Scenario: A beast somebody keeps has a name its keeper calls it by
+    Wanted: the country's kept beasts (a farm's dog and horse, a stable's, one that was tamed or fed and follows) said by
+      their names by whoever keeps them, and by the page after that | the owner, 29 December (DR-587)
+    How: the name from the same lists, by the beast's own id; said first by its keeper, and known from then
+    Status: open (29 Dec)
+    When: M22-beta, World
 
   @OR-7331 @P2 @requirement
   Scenario: The SRD's six derived from the persona core

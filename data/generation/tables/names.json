@@ -54,6 +54,650 @@
         "Lantern",
         "Sconce",
         "Gutter"
+      ],
+      "badger": [
+        "Badges",
+        "Bramble",
+        "Bracken",
+        "Bumble",
+        "Burrow",
+        "Brock"
+      ],
+      "bat": [
+        "Echo",
+        "Flitter",
+        "Midnight",
+        "Shadow",
+        "Sanguine",
+        "Pipistrel"
+      ],
+      "bear": [
+        "Arsen",
+        "Armand",
+        "Bruno",
+        "Clant",
+        "Doran",
+        "Gruzz",
+        "Lurch",
+        "Maximus",
+        "Ursus",
+        "Zeke",
+        "Bodkin"
+      ],
+      "beetle": [
+        "Scarab",
+        "Staggy",
+        "Titan",
+        "Hercules",
+        "Clock"
+      ],
+      "boar": [
+        "Tusker",
+        "Gore",
+        "Snout",
+        "Bristle",
+        "Rooter"
+      ],
+      "butterfly": [
+        "Azure",
+        "Blossom",
+        "Carnadine",
+        "Flutter",
+        "Gaspard",
+        "Iris",
+        "Papillon",
+        "Comma"
+      ],
+      "centipede": [
+        "Digger",
+        "Legs",
+        "Mandible",
+        "Segment",
+        "Treader"
+      ],
+      "crocodile": [
+        "Snappy",
+        "Chomper",
+        "Jaws",
+        "Logger",
+        "Old Patience"
+      ],
+      "crow": [
+        "Maddie",
+        "Corvus",
+        "Feather",
+        "Blackie",
+        "Corvin",
+        "Mortlock"
+      ],
+      "deer": [
+        "Dancer",
+        "Russet",
+        "Fleet",
+        "Dapple",
+        "Bracken"
+      ],
+      "dragonfly": [
+        "Dart",
+        "Glide",
+        "Skimmer",
+        "Dewdrop",
+        "Needle"
+      ],
+      "eagle": [
+        "Aquila",
+        "Abelard",
+        "Brazen",
+        "Baron",
+        "Cyrus",
+        "Dominic",
+        "Soren",
+        "Talos"
+      ],
+      "falcon": [
+        "Falco",
+        "Sparrow",
+        "Stoop",
+        "Lady Grey",
+        "Tiercel"
+      ],
+      "ferret": [
+        "Ace",
+        "Nibbler",
+        "Slink",
+        "Slinky",
+        "Whiskers",
+        "Pocket"
+      ],
+      "fox": [
+        "Alfon",
+        "Brighttail",
+        "Burrow",
+        "Carrot",
+        "Clever",
+        "Dash",
+        "Deerfoot",
+        "Echo",
+        "Ginger",
+        "Greyfur",
+        "Jasper",
+        "Luster",
+        "Marigold",
+        "Marble",
+        "Parchment",
+        "Quickfoot",
+        "Reed",
+        "Reynard",
+        "Rusty",
+        "Sly",
+        "Titus",
+        "Zed"
+      ],
+      "frog": [
+        "Hopper",
+        "Toady",
+        "Puddle",
+        "Croaker",
+        "Duckweed"
+      ],
+      "goat": [
+        "Billy",
+        "Bleat",
+        "Dreamer",
+        "Goliath",
+        "Horns",
+        "Nanny",
+        "Tucker",
+        "Willy",
+        "Gruff"
+      ],
+      "hawk": [
+        "Talons",
+        "Sky",
+        "Haggard",
+        "Jess",
+        "Kestrel"
+      ],
+      "hedgehog": [
+        "Spike",
+        "Prickles",
+        "Quill",
+        "Hedgy",
+        "Pincushion"
+      ],
+      "hound": [
+        "Rex",
+        "Max",
+        "Buddy",
+        "Fly",
+        "Moss",
+        "Nell",
+        "Glen",
+        "Gyp",
+        "Patch",
+        "Rough",
+        "Floss"
+      ],
+      "hummingbird": [
+        "Airwing",
+        "Buzz",
+        "Chirp",
+        "Flit",
+        "Hum",
+        "Iridesce",
+        "Jewel",
+        "Nectar",
+        "Zippy"
+      ],
+      "hyena": [
+        "Ajax",
+        "Baku",
+        "Chaka",
+        "Duma",
+        "Djala",
+        "Jabari",
+        "Kazi",
+        "Kano",
+        "Razi",
+        "Tano"
+      ],
+      "lion": [
+        "Leo",
+        "Sabra",
+        "Tawny",
+        "Regent",
+        "Dandelion"
+      ],
+      "lizard": [
+        "Lizzy",
+        "Spike",
+        "Basker",
+        "Flint",
+        "Quickstone"
+      ],
+      "mole": [
+        "Abram",
+        "Bore",
+        "Burrower",
+        "Chester",
+        "Digby",
+        "Diggs",
+        "Echofinder",
+        "Felt",
+        "Tunnel",
+        "Underfoot"
+      ],
+      "moth": [
+        "Flutter",
+        "Nocturne",
+        "Luna",
+        "Silk",
+        "Candle"
+      ],
+      "otter": [
+        "Bubbles",
+        "Daisy",
+        "Finn",
+        "Luna",
+        "Moss",
+        "Ripple",
+        "Splash",
+        "Whiskers"
+      ],
+      "owl": [
+        "Athena",
+        "Nocturne",
+        "Barnaby",
+        "Hush",
+        "Wisdom"
+      ],
+      "panther": [
+        "Azure",
+        "Cinder",
+        "Ebony",
+        "Luna",
+        "Midnight",
+        "Nyx",
+        "Onyx",
+        "Shadow"
+      ],
+      "pony": [
+        "Dobbin",
+        "Dapple",
+        "Bess",
+        "Captain",
+        "Hob",
+        "Nutmeg"
+      ],
+      "pseudodragon": [
+        "Fafnir",
+        "Copperkin",
+        "Thimble",
+        "Scorch",
+        "Pepper",
+        "Barb",
+        "Verdigris",
+        "Cinnabar"
+      ],
+      "rabbit": [
+        "Bun",
+        "Daisy",
+        "Hopper",
+        "Nibbles",
+        "Snowball",
+        "Clover",
+        "Burdock"
+      ],
+      "ram": [
+        "Bighorn",
+        "Bunctious",
+        "Goliath",
+        "Horns",
+        "Rambler",
+        "Rammer",
+        "Tornado",
+        "Wooly"
+      ],
+      "rat": [
+        "Basil",
+        "Bean",
+        "Chester",
+        "Colby",
+        "Dewey",
+        "Fidget",
+        "Gus",
+        "Harvey",
+        "Henry",
+        "Igor",
+        "Jasper",
+        "Jingles",
+        "Kaiser",
+        "Lenny",
+        "Milo",
+        "Monty",
+        "Nero",
+        "Nibbles",
+        "Scurry",
+        "Squeak",
+        "Whiskers"
+      ],
+      "cat": [
+        "Whiskers",
+        "Salem",
+        "Tib",
+        "Grimalkin",
+        "Smut",
+        "Pudding",
+        "Mouser",
+        "Soot",
+        "Tansy",
+        "Ginger"
+      ],
+      "raven": [
+        "Blackwing",
+        "Corvus",
+        "Edgar",
+        "Feather",
+        "Shadowgale",
+        "Storm"
+      ],
+      "snake": [
+        "Seraphina",
+        "Viper",
+        "Ribbon",
+        "Hiss",
+        "Slowworm"
+      ],
+      "spider": [
+        "Arachne",
+        "Betsy",
+        "Bitty",
+        "Creepy",
+        "Curly",
+        "Eightlegs",
+        "Filcher",
+        "Gossamer",
+        "Hildebrand",
+        "Ink",
+        "Jumpy",
+        "Legs",
+        "Longlegs",
+        "Loomis",
+        "Missy",
+        "Nina",
+        "Orbweaver",
+        "Ophelia",
+        "Penny",
+        "Quincy",
+        "Recluse",
+        "Silk",
+        "Skitter",
+        "Spindle",
+        "Spinner",
+        "Thorn",
+        "Thread",
+        "Trapper",
+        "Umbra",
+        "Webster",
+        "Widow",
+        "Xerxes",
+        "Yvette"
+      ],
+      "squirrel": [
+        "Nutty",
+        "Acorn",
+        "Chipper",
+        "Whiskers",
+        "Chippy"
+      ],
+      "stoat": [
+        "Slink",
+        "Sneaky",
+        "Furball",
+        "Ermine"
+      ],
+      "tiger": [
+        "Abalone",
+        "Rajah",
+        "Saber",
+        "Stripes",
+        "Tigris",
+        "Tora"
+      ],
+      "turtle": [
+        "Shelly",
+        "Speedy",
+        "Tank",
+        "Squirt",
+        "Old Slow"
+      ],
+      "wolf": [
+        "Alphonse",
+        "Artemis",
+        "Blaze",
+        "Blizzard",
+        "Bolt",
+        "Bran",
+        "Fang",
+        "Fenrir",
+        "Freki",
+        "Geri",
+        "Hati",
+        "Luna",
+        "Shadow",
+        "Skoll",
+        "Storm",
+        "Wolfgang"
+      ],
+      "wyrmling": [
+        "Cinderling",
+        "Spark",
+        "Smoulder",
+        "Emberkin",
+        "Singe",
+        "Glede"
+      ],
+      "horse": [
+        "Bayard",
+        "Dobbin",
+        "Dapple",
+        "Blackie",
+        "Bess",
+        "Captain",
+        "Hob"
+      ],
+      "dog": [
+        "Fly",
+        "Moss",
+        "Nell",
+        "Tess",
+        "Bess",
+        "Glen",
+        "Cap",
+        "Gyp",
+        "Patch",
+        "Bran",
+        "Rough",
+        "Floss",
+        "Tib"
+      ],
+      "cow": [
+        "Daisy",
+        "Clover",
+        "Buttercup",
+        "Bluebell",
+        "Old Red"
+      ],
+      "pig": [
+        "Hob",
+        "Squealer",
+        "Duchess",
+        "Truffle"
+      ],
+      "hen": [
+        "Speckle",
+        "Mrs Bunting",
+        "Henny",
+        "Marigold"
+      ],
+      "beast": [
+        "Bramble",
+        "Patch",
+        "Storm",
+        "Ember",
+        "Shadow",
+        "Thorn",
+        "Bracken",
+        "Russet",
+        "Flint",
+        "Tansy",
+        "Burdock",
+        "Smoke",
+        "Bristle",
+        "Fleet",
+        "Nettle",
+        "Cobble"
+      ],
+      "fey": [
+        "Thistledown",
+        "Melisande",
+        "Cobweb",
+        "Harebell",
+        "Foxglove",
+        "Larkspur",
+        "Quillon",
+        "Sorrel",
+        "Meadowsweet",
+        "Bryony",
+        "Tansel",
+        "Woodruff",
+        "Eyebright",
+        "Celandine",
+        "Pimpernel",
+        "Rushlight",
+        "Vervain",
+        "Orris",
+        "Loosestrife",
+        "Campion",
+        "Betony",
+        "Silverweed",
+        "Teasel",
+        "Damson"
+      ],
+      "celestial": [
+        "Zadriel",
+        "Hesperiel",
+        "Aurelan",
+        "Cassiel",
+        "Ithuriel",
+        "Orisel",
+        "Sarathiel",
+        "Lucanor",
+        "Verity",
+        "Remiel",
+        "Anselath",
+        "Tabris",
+        "Jophiel",
+        "Evensong",
+        "Oriphel",
+        "Matins",
+        "Seraphiel",
+        "Candlemas"
+      ],
+      "demon": [
+        "Vashkerrak",
+        "Molgoth",
+        "Azhrakhul",
+        "Zebbuth",
+        "Skarnathoz",
+        "Ulgrim",
+        "Baalzeth",
+        "Haurvox",
+        "Nexxarot",
+        "Grazzuk",
+        "Ormagoth",
+        "Thulzadok",
+        "Belphrane",
+        "Ashkorrel",
+        "Malacard",
+        "Dregovane",
+        "Sithrakos",
+        "Quellemar"
+      ],
+      "dragon": [
+        "Svartvængr",
+        "Eldrvarg",
+        "Gullnirax",
+        "Hrímskor",
+        "Vermithrane",
+        "Askeldrim",
+        "Morghuldir",
+        "Thrakkvængr",
+        "Kolbrandr",
+        "Sindrivax",
+        "Járnhildr",
+        "Glódrun",
+        "Isvarth",
+        "Ormskára",
+        "Brandvæl",
+        "Skeldrathe"
+      ],
+      "giant": [
+        "Hrungnar",
+        "Bergelmar",
+        "Thrymund",
+        "Ogmund",
+        "Skrymarr",
+        "Gerdruna",
+        "Angrboth",
+        "Mokkurn",
+        "Vafthrud",
+        "Hyndlar"
+      ],
+      "aberration": [
+        "Ylloth",
+        "Quiss",
+        "Umm-Vhar",
+        "Xiloquen",
+        "Ooloi",
+        "Shathk",
+        "Iridzul",
+        "Nnem"
+      ],
+      "elemental": [
+        "Ashwhisper",
+        "Gust",
+        "Cinderjack",
+        "Ripplemark",
+        "Brackenflame",
+        "Steam",
+        "Siroc",
+        "Grindle"
+      ],
+      "humanoid": [
+        "Ssarith",
+        "Vesska",
+        "Issilar",
+        "Shazzren",
+        "Hassiveth",
+        "Nesserai"
+      ],
+      "unicorn": [
+        "Argent",
+        "Moonmane",
+        "Whitethorn",
+        "Silverhoof",
+        "Candela",
+        "Snowdrop"
+      ],
+      "locatah": [
+        "Gillam",
+        "Ruddock",
+        "Bream",
+        "Tench",
+        "Silt",
+        "Barbel",
+        "Dace"
       ]
     }
   },
@@ -611,8 +1255,29 @@
   "townsfolkSex": {
     "discriminator": "sex",
     "groups": {
-      "she": ["a", "ah", "elle", "ette", "ine", "ia", "lyn", "wen"],
-      "he": ["ic", "ik", "ard", "ald", "bert", "ric", "mund", "ulf", "us", "rod", "ram"]
+      "she": [
+        "a",
+        "ah",
+        "elle",
+        "ette",
+        "ine",
+        "ia",
+        "lyn",
+        "wen"
+      ],
+      "he": [
+        "ic",
+        "ik",
+        "ard",
+        "ald",
+        "bert",
+        "ric",
+        "mund",
+        "ulf",
+        "us",
+        "rod",
+        "ram"
+      ]
     }
   }
 }

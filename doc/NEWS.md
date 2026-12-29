@@ -684,6 +684,9 @@ unchanged: would a player willingly make a fifth expedition?
   by how it went, and stays as you left it: a dale with no fire of its own is empty nine days after (OR-13552, OR-13553).
 - **Authors are told more where they are stopped:** a spec that fails by a throw of the die says how to settle it, and the
   checklist has what authors asked for that the language can already do (OR-13550, OR-13551).
+- **Whoever would have a name has one.** The fey, the dragons, the celestials, the demons and whatever else speaks are
+  Pimpernel and Rushlight, not "Pixie 1" and "Pixie 2", and are introduced as the fight opens; a wolf or a raven that
+  comes at your call has a name for its kind (OR-13584, DR-587).
 
 ## Next to land
 
