@@ -92,7 +92,8 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
     t.journey.coin(2); t.look();
     expect(page(t)).toEqual([['To the herb-shop'], undefined]);
     await t.play('To the herb-shop');
-    expect(t.gold[0]?.for).toMatch(/^buy_item\(/);
+    // The herbs themselves, at one press, and not a talk with whoever sells them (OR-12946).
+    expect(t.gold[0]?.command).toMatch(/^buy_item\(/);
   });
   it('says so of the shop itself, where there is no coin at all, and leads to neither', async () => {
     const t = (await start(town(0), { horizon })).follow('fever');
