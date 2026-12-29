@@ -31,6 +31,11 @@ Module world_people "Company and intention" {
   // force somebody's thing, until that is put right with whose it was (OR-13170).
   Query shuns(g: group, c: group) means refusesService(g, c) or (knowsForced(g, c, ?t) and keyholder(?o, ?t) and soured(?o, c)
     and (leans(g, lean_stern) or leans(g, lean_timid))).
+  // Who is asked whether they would come along: nobody who has said they would, nor who has come, nor who waits where
+  // the company left them. Joining takes back that they would (recruit), and one who had joined was asked it still
+  // (OR-13386).
+  Query mightCome(g: group, c: group) means not willing(g, c) and not travelsWith(g, c) and not waitsHere(g, c)
+    and not shuns(g, c).
   // Who someone is to the one who plays: family (kin), or someone expecting them with a letter or an errand (expects);
   // what they owe someone is dominion's owes. An origin says so at the outset; what people say and do follows it.
   Relation kin(group, group). Relation expects(group, group).
