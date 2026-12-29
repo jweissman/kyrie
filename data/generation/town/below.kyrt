@@ -94,7 +94,7 @@
     On discuss { Assert knows(actor, {w}_wt_story2). }
   }
   Topic {w}_wt_tell3 with {w}_waiting "Ask {name} where {his} brother meant to go" when travelsWith({w}_waiting, actor) once {
-    Says "'The bottom,' says {name}. 'He told the whole taproom so. That is why the rest came up without him.'".
+    Says "'The bottom,' says {name}. 'He told everyone in {town} so. That is why the rest came up without him.'".
     On discuss { Assert knows(actor, {w}_wt_story3). }
   }
   Objective {w}_wt_sought when travelsWith({w}_waiting, party) until {w}_wt_saved(party) toward {last} "Find {name}'s brother below, and bring him up.".

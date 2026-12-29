@@ -208,7 +208,7 @@
   },
   "hook": {
     "topic": "the king-barrow",
-    "trade": { "topic": "what is buried in the king-barrow", "says": "weighs a bead of amber on a fingertip. 'Bring me what the old folk buried and I will pay what it is worth.'", "shown": "What you sold {merchant} out of {name} is in the glass case by the door now, on black cloth. Its price is one nobody in the town will pay." },
+    "trade": { "topic": "what is buried in the king-barrow", "says": "weighs a bead of amber on a fingertip. 'Bring me what the old folk buried and I will pay what it is worth.'", "shown": "What you sold {merchant} out of {name} is set out on black cloth now. Its price is one nobody here will pay." },
     "below": "'Into the halls of the old dead?' says {keeper}. The cloth goes down on the counter. 'You eat on the house tonight, and I'll not ask what you saw.'", "home": "'Out from under {name}?' {keeper} looks a long while at the crown, and does not touch it. 'Tonight you eat and sleep on the house.'"
   },
   "camp": {
