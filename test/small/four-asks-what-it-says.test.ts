@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { RowDepths } from '../../src/frame/row-depths';
 import { FourAsks } from '../../src/presentation/four-asks';
 import { Doable } from '../../src/presentation/doable';
 import { QuestionTitle } from '../../src/presentation/question-title';
@@ -30,11 +31,11 @@ describe('one of the four, pressed', () => {
     const q = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const four = q.rows.slice(0, q.promoted).filter(r => r.opens === 'talk');
     expect(four.length).toBeGreaterThan(1);
-    const asks = four.map(r => [q.depths?.[r.id]?.title ?? r.label,
-      FourAsks.after({ glance: t.glance, screen: t.screen, place: q }, r.command!)] as const);
+    const asked = four.map(r => [q.depths?.[r.id]?.title ?? r.label,
+      FourAsks.after(q.rows, r.command!)] as const);
     // Each that asks says so; each called only "Talk to …" asks nothing.
-    for (const [title, word] of asks) { expect([title, !!word]).toEqual([title, !/^Talk to [\w ]+$/.test(title)]); }
-    expect(asks.some(([, w]) => !w)).toBe(true);
+    for (const [title, word] of asked) { expect([title, !!word]).toEqual([title, !/^Talk to [\w ]+$/.test(title)]); }
+    expect(asked.some(([, w]) => !w)).toBe(true);
     // Led for one word and holding another that came first, it is called by the one the aim waits on, and asks that
     // (blind run v3-13: "Ask Aiden after Payn Sallow", gold for the bell he was to be given, had said nothing).
     const talk = q.rows.find(r => r.label === 'Talk to Ada Ross')!, led = { choice: talk.id, command: talk.command!, for: 't__tada',
@@ -43,14 +44,19 @@ describe('one of the four, pressed', () => {
       inside: [{ command: 't__old', aspects: [], whys: ['opened'] }, { command: 't__tada', aspects: ['undertaking'], whys: ['named'] }] };
     const acts = [led, ...t.glance.acts.filter(x => x.choice !== talk.id)];
     const glance = { ...t.glance, acts } as unknown as typeof t.glance;
-    const place = { rows: [talk], promoted: 1 };
-    expect(FourAsks.after({ glance, screen: t.screen, place }, talk.command!)).toBe('t__tada');
-    expect(Doable.one(glance, t.screen, talk.id, talk.command)?.called).toBe('Ask Ada Ross about the road');
-    // Put after a row of the page's own (More ways… in place of one before it), it is called by its word still, and
-    // asks it (test/bounty-lead: Piers Tolley's question, unasked); drawn as his talk alone, it asks nothing.
-    const past = (title: string) => FourAsks.after({ glance, screen: t.screen,
-      place: { rows: [q.rows.at(-1)!, talk], promoted: 0, depths: { [talk.id]: { title } } } }, talk.command!);
-    expect(['Ask Ada Ross about the road', talk.label].map(past)).toEqual(['t__tada', undefined]);
+    const asks = (offered: { rows: typeof q.rows }) => FourAsks.after(offered.rows, talk.command!);
+    const led4 = MenuTree.question({ ...framed, leaf: { ...framed.leaf, glance } }, { kind: 'place', page: 0 })!.place!;
+    const bound = { act: 't__tada(party,t__house)', command: 't__tada', of: 't__pada' };
+    expect(asks(led4)).toEqual(bound);
+    expect(Doable.one(glance, t.screen, talk.id, talk.command)).toMatchObject({ called: 'Ask Ada Ross about the road', asks: true });
+    // Bound as it is offered, it is asked by whatever name the row goes by and wherever it is put (OR-8079): after a
+    // row of the page's own (More ways…; test/bounty-lead: Piers Tolley's question, unasked), alone, on a later page.
+    // An offer that never asked does not begin to for being titled by a question.
+    const row = led4.rows.find(r => r.id === talk.id)!, other = led4.rows.find(r => r.id !== talk.id)!;
+    for (const label of [row.label, 'Ask Ada Ross for news', 'Go up to Ada Ross']) {
+      expect(asks({ rows: [other, { ...row, label, alone: label }] })).toEqual(bound);
+    }
+    expect(asks({ rows: [{ ...talk, asks: undefined, label: 'Ask Ada Ross about the road' }] as never })).toBeUndefined();
     // And the runner's rows say what they do.
     const r = new Runner(t.session), said = r.said();
     for (const o of said.offer.primary.filter(x => /#talk$/.test(x.id))) {
@@ -63,11 +69,14 @@ describe('one of the four, pressed', () => {
     const t = await Tiny.start(house, { horizon: ['probing', 'inhabitants'] });
     await t.perform('wait');
     const q = MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame), { kind: 'place', page: 0 })!.place!;
-    const asked = (place: Omit<typeof q, 'page'>) => q.rows.filter(r => r.opens === 'talk')
-      .map(r => FourAsks.after({ glance: t.glance, screen: t.screen, place }, r.command!));
     // The page of a site stands none of its rows where the offer had them (promoted), and titles them as the four.
-    expect(asked({ ...q, promoted: 0 })).toEqual(asked(q));
-    expect(asked(q).some(w => w)).toBe(true);
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const menu = MenuTree.opened(MenuTree.of(framed), []);
+    const again = (promoted: number) => RowDepths.placed(framed, { ...q, promoted,
+      rows: q.rows.map(({ asks: _asks, ...r }) => r) }, menu).rows.map(r => r.asks?.act);
+    expect(again(0)).toEqual(again(q.promoted));
+    expect(again(0)).toEqual(q.rows.map(r => r.asks?.act));
+    expect(again(0).some(w => w)).toBe(true);
   });
   it('says that it is a talk, and what for, where what it is led for is done and not said', async () => {
     const t = await Tiny.start(`Place gate "the gate" is room.
@@ -86,7 +95,7 @@ describe('one of the four, pressed', () => {
     const row = q.rows.find(r => r.command === 'talk_to(t__trader)')!;
     expect(q.depths![row.id]).toMatchObject({ title: 'Talk to Ziven, to sell a silver sanctus-bell', intent: 'Talk to Ziven',
       says: 'To sell a silver sanctus-bell' });
-    expect(FourAsks.after({ glance, screen: t.screen, place: q }, row.command!)).toBeUndefined();
+    expect(FourAsks.after(q.rows, row.command!)).toBeUndefined();
     // Whoever does the sale by the row says the sale (Row.needed: the runner).
     expect(Doable.one(glance, t.screen, row.id, row.command)).toMatchObject({ for: 'sell(t__crown,t__trader)', needed: true });
     expect(QuestionTitle.toward('Talk to Ziven', 'Sell a silver sanctus-bell to Ziven')).toBe('Talk to Ziven, to sell a silver sanctus-bell');

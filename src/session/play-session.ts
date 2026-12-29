@@ -32,6 +32,7 @@ import type { TalkLine } from '../frame/talk-lines';
 import { Pursuit } from './pursuit'; import { DangerSense } from '../presentation/danger-sense';
 import { CommandCoordinator, type Given, type Commanded, type Hands, type TranscriptStep } from './command-coordinator';
 import { StaleOffer } from './stale-offer';
+import type { Asked } from '../presentation/choice-list';
 import { CommandCarrier, type Carrying, type CombatController, type Known } from './command-carrier';
 
 export type { TranscriptStep } from './command-coordinator';
@@ -322,19 +323,20 @@ export class PlaySession {
   private async enacting(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     const then = typeof id !== 'string' && !this.replaying ? this.attending.then(command) : undefined;
     const done = await this.performing(command, controller, id);
-    if (!then || this.attending.focus.kind !== 'talk' || !this.says(then)) { return done; }
+    if (!then || !this.says(then)) { return done; }
     // Told with what the talk's opening told (CampaignEvent.greeted): a copy, not the campaign's record.
-    const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then, controller);
+    const { voiced, perceptions, unsaid } = done.result, after = await this.performing(then.command, controller, then);
+    if (after.receipt) { after.receipt.asked = { act: then.act, of: then.of }; }
     return { ...after, result: { ...after.result, greeted: { voiced, perceptions, unsaid } } };
   }
   // A word said to them, offered now: a question (Topic), something spoken (Speaker) or asking them to join the company
   // (recruit: the row titled "to join the company" had only opened the talk, OR-8017), never a trade or any other act
   // done within the talk (Levan's talk, led for buying the bell the shrine-keeper was owed, had sold it as it opened).
-  private says(command: string): boolean {
-    try {
-      const id = CommandCoordinator.act(this.campaign, command), op = this.campaign.offered().find(o => o.id === id);
-      return !!op && (!!op.topic || !!op.speaker || op.schema === 'recruit');
-    } catch { return false; }
+  // The act bound to the row as it was offered, and no other of its name: standing still, and asked of whoever the
+  // press turned to.
+  private says({ act, of }: Asked): boolean {
+    const { focus } = this.attending, op = this.campaign.offered().find(o => o.id === act);
+    return !!op && focus.kind === 'talk' && focus.with === of && (!!op.topic || !!op.speaker || op.schema === 'recruit');
   }
   private async performing(command: string, controller: CombatController, id?: Known): Promise<Commanded> {
     this.seal();

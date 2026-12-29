@@ -27,17 +27,20 @@ export class RowDepths {
       : new Map<string, string>();
     const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
     const party = frame.screen.party, by = Acting.of(party), rows = Hand.rows(place.rows, party);
-    rows.forEach((r, i) => {
+    const bound = rows.map((r, i) => {
       // One of the four put after a row of its own (a perk asked between: DR-346) is that one still, in its words.
-      const led = (i < place.promoted ? primary[i] : primary.find(p => p.choice === r.id))?.choice;
+      const lead = primary.find(p => p.choice === r.id);
+      const led = (lead ?? (i < place.promoted ? primary[i] : undefined))?.choice;
       const title = led && titles.get(led);
       const words = title ? Hand.led(r, title, by) : r.alone ?? r.label;
-      const said = title && g ? FourAsks.called(g, frame.screen, r, menu.scene) : undefined;
-      const depth = this.told(RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said)), r);
+      // What it asks at its press is bound here, with its title, and is the row's from then on (FourAsks).
+      const said = lead && g ? FourAsks.bound(g, frame.screen, r, menu.scene) : undefined;
+      const depth = this.told(RowDepth.of(words, place.marks[r.id], r.press, stakes.of(r, said?.word)), r);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
+      return said ? { ...r, asks: said.asks } : r;
     });
-    return { ...place, rows, depths: RowsApart.told(depths, rows) };
+    return { ...place, rows: bound, depths: RowsApart.told(depths, bound) };
   }
   // Each row's depths a question holds, by the row's id and by the command it does (a client that lists acts by their
   // commands finds them so: the terminal); a lens's acts' after the place's and a talk's (OR-8558), never over them.
