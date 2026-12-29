@@ -186,9 +186,11 @@ export class FieldUse {
         const start = events.length;
         // With a fight's dice and what lapses (a countdown's blast) as in a fight, outside one: a tick of dice had
         // thrown, and a death save had been skipped (the architecture review's A23).
-        // Keep exact rounds between fights until a watch actually passes. A watch spends a hundred rounds.
+        // Keep exact rounds between fights until a watch actually passes. A watch spends a hundred rounds. What had
+        // waited for its holder's turn in a fight waits for no watch: a sword's magic lasted a watch over (OR-13495).
         for (const s of target.statuses) {
-          if (!s.clock && this.ticks(s)) { s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); }
+          if (s.clock || !this.ticks(s)) { continue; }
+          s.clock = 'world-time'; s.remaining = Math.ceil(s.remaining / 100); delete s.waits;
         }
         Effects.advance(target, 'world-time', { fighters, turn: elapsed, events, field: true,
           expressions: new Expressions(RandomStreams.key(scene?.seed ?? 'field', 'field', elapsed, target.id)),
