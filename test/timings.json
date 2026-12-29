@@ -3173,6 +3173,7 @@
     "test/worth-fighting.test.ts": 2700,
     "test/village-yard.test.ts": 4000,
     "data/adventures/smoor/specs": 32530,
-    "data/adventures/kettlewarm/specs": 85850
+    "data/adventures/kettlewarm/specs": 85850,
+    "test/mine-wronged.test.ts": 8500
   }
 }
