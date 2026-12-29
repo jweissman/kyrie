@@ -95,15 +95,20 @@ a conversion. These counts leave material costs and rules outside the ten fields
 * **Resolve the remaining conversions in batches.** Eighteen spells now use spell level and the casting
   score modifier plus any explicit bonus. The audit retests a match at caster level twenty.
   Entangle and Hold Animal use local cleric lists, so their source DC comparison stays open.
-  Kyrie still adds the defending creature’s level to saves. Check class save progressions next. The four Cure tiers and Heal need a shared living and undead
-  audience, including a single budget for the mass versions. Keep the willing and resisting paths
-  distinct when a successful save halves harm. Check the nine Summon Monster entries for legal
+  Kyrie still adds the defending creature’s level to saves. Check class save progressions next.
+  Cure and Heal mend living allies or harm undead foes. The four mass cures share a count
+  between both sides. Mass Heal can cleanse every living ally and harm every undead foe.
+  Encounter order and allegiance decide recipients. Choice and spacing remain open. Keep the
+  two branches visible in the audit because the source headers describe a harmless touch.
+  Check the nine Summon Monster entries for legal
   placements, creature choices and recovery on dismissal.
 * **Repair the common cases first.** Of 105 mapped failures, 7 differ only on save and
   difficulty, 18 only on target, 8 only on duration and 18 only on target and duration.
-  Eight of those eighteen are Symbols. Give an inscription a durable identity, a trigger,
-  a spent state and a duration separate from each victim’s condition. Test leaving, returning
-  and dispelling the mark before a second entrant arrives.
+  Eight of those eighteen are Symbols. Each battle mark has a trigger and its own clock.
+  Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
+  the mark outright. A lasting injury can survive either. The next proof is a world inscription
+  with a dormant state, a chosen trigger and a clock that survives leaving the site and reloading.
+  The current rank and battle clock do not meet that requirement.
   The four alignment auras now count their casters first and skip allies in another rank.
   Hypnotic Pattern and Rainbow Pattern keep the original cast on its subjects while the
   caster spends actions concentrating. A failed injury check releases the spell. Damage to

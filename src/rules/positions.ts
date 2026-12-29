@@ -85,7 +85,8 @@ export class Positions {
     const foes = Targeting.candidates('enemy', actor, [...fighters]).filter(f => Targeting.reaches(actor, f));
     const seen = new Set<Zone>();
     if (ability.effects.some(e => e.group && 'hitPoints' in e.group) || this.area(ability) === 'line') { return foes; }
-    if (ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all')) {
+    if ((ability.spell?.zoneDuration && ability.effects.every(e => e.target === 'all'))
+      || ability.effects.some(e => e.kind === 'remove' && e.dispel)) {
       for (const ally of Targeting.candidates('ally', actor, [...fighters])) {
         if (ally.id !== actor.id && Targeting.reaches(actor, ally)) { foes.push(ally); }
       }

@@ -1,3 +1,4 @@
+import { SpellModes } from '../src/rules/spell-modes';
 import { describe, expect, it } from 'bun:test';
 import { Battle, type Fighter } from '../src/arena';
 import { Content } from '../src/content';
@@ -186,4 +187,106 @@ it('renews a lingering effect only once in overlapping fogs from the same caster
   const remaining = exposure.remaining;
   areas.renew([victim]);
   expect(exposure.remaining).toBe(remaining + 1);
+});
+
+describe('ending a magical area', () => {
+  it('disjoins every kind of Symbol before another arrival without erasing another rank', () => {
+    for (const name of ['death', 'fear', 'insanity', 'pain', 'persuasion', 'sleep', 'stunning', 'weakness']) {
+      const id = 'symbol_of_' + name, mage = adept([id, 'mages_disjunction', 'fog_cloud']);
+      mage.wisdom = 22;
+      const first = { ...foe('foe', 90, 90), hp: 100 }, later = bow(), back = { ...bow(), id: 'back' };
+      const { context, cast } = trial(mage, [first, later, back]);
+      const areas = context.areas = new SpellAreas();
+      const draws = new BattleDraws(context.fighters.map(f => f.id));
+      cast('fog_cloud', back.id);
+      cast(id, first.id);
+      expect(areas.read().map(a => a.spell), name).toEqual(['fog_cloud', id]);
+      cast('mages_disjunction', first.id);
+      expect(areas.read().map(a => a.spell), name).toEqual(['fog_cloud']);
+      later.equipment.weapon = ItemCatalog.canon.weapon('longsword');
+      areas.advance(context, 2, draws, AbilityUse.effectOn);
+      expect(context.events.some(e => e.type === 'save' && e.target === later.id)).toBeFalse();
+    }
+  });
+  it('keeps an injury after disjunction and stops a fresh exposure on return', () => {
+    const mage = adept(['symbol_of_weakness', 'mages_disjunction']), victim = foe();
+    const { context, cast } = trial(mage, [victim]);
+    const areas = context.areas = new SpellAreas(), draws = new BattleDraws([mage.id, victim.id]);
+    cast('symbol_of_weakness', victim.id);
+    const injury = victim.statuses.find(s => s.id === 'symbol_weakness');
+    expect(injury).toBeDefined();
+    cast('mages_disjunction', victim.id);
+    expect(areas.any).toBeFalse();
+    expect(victim.statuses).toContain(injury!);
+    victim.statuses.push({ id: 'rearward', remaining: 2 });
+    areas.advance(context, 2, draws, AbilityUse.effectOn);
+    victim.statuses.pop();
+    areas.advance(context, 3, draws, AbilityUse.effectOn);
+    expect(context.events.filter(e => e.type === 'save')).toHaveLength(1);
+  });
+  it('holds one recovery clock in overlapping stinking clouds', () => {
+    const mage = adept(['stinking_cloud', 'mages_disjunction']), victim = foe();
+    const { context, cast } = trial(mage, [victim]);
+    const areas = context.areas = new SpellAreas();
+    cast('stinking_cloud', victim.id);
+    cast('stinking_cloud', victim.id);
+    const illness = victim.statuses.find(s => s.id === 'sick_from_cloud')!;
+    const remaining = illness.remaining;
+    areas.renew([victim]);
+    expect(illness.remaining).toBe(remaining + 1);
+    cast('mages_disjunction', victim.id);
+    expect(areas.any).toBeFalse();
+    expect(victim.statuses.map(s => s.id)).toEqual(['sick_from_cloud']);
+  });
+});
+
+describe('area dispelling', () => {
+  it('uses the prepared spell in both books and ends only the strongest successful casting per creature', () => {
+    for (const id of ['dispel_magic', 'dispel_magic_divine', 'greater_dispel_magic', 'greater_dispel_magic_divine']) {
+      const mage = adept([id]), victim = foe(), tier = lookup(id).spell!.level - 1;
+      if (id.endsWith('_divine')) { mage.classId = 'cleric'; mage.wisdom = 22; }
+      for (const [status, level] of [['blessed', 1], ['shielded', 8], ['concealed', 8]] as const) {
+        victim.statuses.push({ id: status, by: mage.id, dispelGroup: 'cast' + level, casterLevel: level,
+          dispellable: true, remaining: 9 });
+      }
+      const b = new Battle({ id, combatants: [mage, victim], abilities: Content.abilities }, 'swamp', 80);
+      const commands = b.legalCommands().filter(c => c.target === victim.id);
+      expect(commands.some(c => c.ability === id), id).toBeTrue();
+      b.step(commands.find(c => c.ability === id + '__area')!);
+      expect(b.state.combatants.find(f => f.id === victim.id)!.statuses.map(s => s.id)).toEqual(['blessed']);
+      expect(b.state.combatants.find(f => f.id === mage.id)!.slots![tier]).toBe(1);
+    }
+  });
+  it('checks an enemy area against the original caster level even after the caster falls', () => {
+    const mage = adept(['fog_cloud']);
+    const enemy = { ...adept(['dispel_magic', 'fog_cloud']), id: 'enemy', team: 'goblins' as const };
+    const friend = ally(), { context, cast } = trial(mage, [enemy, friend]);
+    const areas = context.areas = new SpellAreas();
+    context.castingLevel = 30;
+    cast('fog_cloud', friend.id);
+    mage.hp = 0;
+    context.actor = enemy;
+    context.castingLevel = 25;
+    cast('fog_cloud', friend.id);
+    expect(areas.read()).toHaveLength(2);
+    const area = SpellModes.find(Content.abilities, 'dispel_magic__area')!;
+    context.abilities.push(area.id);
+    AbilityUse.perform(area, friend.id, context.expressions!, context);
+    expect(areas.read()).toHaveLength(1);
+    expect(Effects.modifiers(friend).concealment).toBeTruthy();
+  });
+  it('leaves a trigger after targeted removal and checks the mark separately on an area cast', () => {
+    const mage = adept(['symbol_of_pain', 'dispel_magic']), victim = foe();
+    const { context, cast } = trial(mage, [victim]);
+    const areas = context.areas = new SpellAreas();
+    cast('symbol_of_pain', victim.id);
+    expect(victim.statuses.map(s => s.id)).toContain('symbol_pain');
+    cast('dispel_magic', victim.id);
+    expect(victim.statuses).toHaveLength(0);
+    expect(areas.any).toBeTrue();
+    const area = SpellModes.find(Content.abilities, 'dispel_magic__area')!;
+    context.abilities.push(area.id);
+    AbilityUse.perform(area, victim.id, context.expressions!, context);
+    expect(areas.any).toBeFalse();
+  });
 });

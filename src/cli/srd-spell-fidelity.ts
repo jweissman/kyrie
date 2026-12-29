@@ -1,6 +1,7 @@
 import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
 import { Conditions } from '../ports/conditions';
+import { Targeting } from '../rules/targeting';
 import { Volley } from '../rules/volley';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
@@ -199,7 +200,8 @@ export class SpellFidelity {
   static readonly plain = ['fortitude', 'reflex', 'will', 'magic'];
   // A harmless spell can encounter spell resistance when aimed at an unwilling creature.
   private static resist(a: Ability, s: SrdSpell): Field {
-    const optional = /^yes\s*\(harmless\)/i.test(s.sr.trim()) && a.effects?.some(e => e.target === 'creature');
+    const optional = /^yes\s*\(harmless\)/i.test(s.sr.trim()) && (a.effects?.some(e => e.target === 'creature')
+      || Targeting.positive(a.effects ?? []));
     const theirs = optional || /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';
     return this.same(a.spell?.resistance ? 'yes' : '', theirs);
   }

@@ -58,8 +58,19 @@ export class Targeting {
       && !(own.blindsight && this.ethereal(actor) === this.ethereal(f)));
   }
   private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
-  // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
+  // Positive energy mends living allies and harms undead foes. Heal also cleanses its living recipients.
+  static positive(effects: readonly Effect[]): boolean {
+    const heal = effects[0], harm = effects.at(-1);
+    if (heal?.kind !== 'heal' || heal.targetTrait !== 'living' || harm?.kind !== 'damage'
+      || harm.damageType !== 'radiant' || harm.targetTrait !== 'undead') { return false; }
+    const clean = effects[1];
+    return (effects.length === 2 || (effects.length === 3 && clean?.kind === 'remove'
+      && clean.target === heal.target && clean.targetTrait === 'living'))
+      && ((heal.target === 'ally' && harm.target === 'enemy')
+        || (heal.target === 'allies' && harm.target === 'enemies'));
+  }
   static wounds(effects: readonly Effect[]): boolean {
+    if (this.positive(effects)) { return true; }
     const [harm, cure] = effects;
     if (effects.length !== 2 || harm?.targetTrait !== 'living' || cure?.targetTrait !== 'undead') { return false; }
     if (harm.kind === 'enervate' && cure.kind === 'apply') {
@@ -123,7 +134,7 @@ export class Targeting {
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
   // had fallen on none, srd-proving-cases.md case 48).
   static living(traits?: readonly string[], type?: string) {
-    return !traits?.includes('undead') && !['undead', 'construct'].includes(type ?? '');
+    return !traits?.includes('undead') && !traits?.includes('construct') && !['undead', 'construct'].includes(type ?? '');
   }
   static bears(f: Fighter, trait: string): boolean {
     if (trait.includes('|')) { return trait.split('|').some(t => Targeting.bears(f, t)); }
@@ -154,8 +165,9 @@ export class Targeting {
     if (this.confined(fighter) && effect.kind !== 'remove') { return false; }
     if (effect.kind === 'dismiss' && (!fighter.summoner || fighter.summonedRounds === undefined)) { return false; }
     if (WeaponMagic.binds(effect) && !WeaponMagic.eligible(fighter.equipment?.weapon)) { return false; }
-    // A mass infliction reserves its limited places for creatures it can help or hurt.
-    if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
+    // Reserve limited places in mass cures and inflictions for creatures they can help or hurt.
+    if (effect.kind === 'heal' && fighter.hp >= fighter.maxHp && (effect.targetTrait === 'undead'
+      || (effect.targetTrait === 'living' && effect.target === 'allies'))) { return false; }
     if (effect.targetWithoutRace && effect.targetWithoutRace === fighter.raceId) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));

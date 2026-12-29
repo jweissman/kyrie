@@ -137,3 +137,65 @@ describe('clerical prayers in the press', () => {
     }
   });
 });
+
+describe('positive energy', () => {
+  const wound = (id: string) => ({ ...friend(), id, hp: 1 });
+  const dead = (id: string) => ({ ...foe(id), traits: ['undead'] });
+  it('touches only undead foes and heals living allies without a resistance check', () => {
+    for (const id of ['cure_minor', 'cure', 'cure_moderate', 'cure_serious', 'cure_critical', 'heal']) {
+      const caster = priest(id), patient = wound('patient'), target = dead('enemy');
+      patient.statuses.push({ id: 'resistant_to_spells', amount: 80, remaining: 5 });
+      const { cast, context } = trial(caster, [patient, target]);
+      cast(id, patient.id);
+      expect(patient.hp, id).toBeGreaterThan(1);
+      expect(context.events.some(e => ['resist', 'attack', 'save'].includes(e.type)), id).toBeFalse();
+      cast(id, target.id);
+      expect(context.events.filter(e => e.type === 'attack' && e.touch), id).toHaveLength(1);
+      expect(context.events.filter(e => e.type === 'save'), id).toMatchObject([
+        { target: target.id, kind: 'will', difficulty: 16 + lookup(id).spell!.level },
+      ]);
+      expect(target.hp, id).toBeLessThan(300);
+    }
+  });
+  it('offers a mass cure only with a wounded living ally or undead foe', () => {
+    const id = 'cure_light_mass';
+    const offered = (ally: Fighter, enemy: Fighter) => {
+      const caster = priest(id);
+      const b = new Battle({ id, combatants: [caster, ally, enemy], abilities: Content.abilities }, 'swamp', 80);
+      expect(b.state.actor).toBe(caster.id);
+      return b.legalCommands().some(c => c.ability === id);
+    };
+    expect(offered(friend(), foe())).toBeFalse();
+    expect(offered(wound('friend'), foe())).toBeTrue();
+    expect(offered(friend(), dead('enemy'))).toBeTrue();
+  });
+  it('shares one allowance across both sides before resistance and ignores constructs', () => {
+    for (const id of ['cure_light_mass', 'cure_moderate_mass', 'cure_serious_mass', 'cure_critical_mass']) {
+      const caster = priest(id), patient = wound('patient'), spare = wound('spare');
+      const golem = { ...wound('golem'), traits: ['construct'] }, warded = dead('warded'), target = dead('target');
+      warded.statuses.push({ id: 'resistant_to_spells', amount: 80, remaining: 5 });
+      const { cast, context } = trial(caster, [golem, patient, warded, target, spare]);
+      context.castingLevel = 3;
+      context.fighters = [caster, golem, patient, warded, target, spare];
+      cast(id);
+      expect([golem.hp, spare.hp, warded.hp]).toEqual([1, 1, 300]);
+      expect(patient.hp, id).toBeGreaterThan(1);
+      expect(target.hp, id).toBeLessThan(300);
+      expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ target: target.id }]);
+      expect(context.events.filter(e => e.type === 'resist')).toMatchObject([{ target: warded.id }]);
+      expect(context.events.some(e => e.type === 'attack')).toBeFalse();
+      expect(caster.slots![lookup(id).spell!.level - 1]).toBe(1);
+    }
+  });
+  it('separates cleansing from harm and protects the last hit point on a successful save', () => {
+    const patient = wound('patient'), target = { ...dead('target'), hp: 15, wisdom: 90 };
+    for (const f of [patient, target]) { afflict(f, 'blinded'); }
+    const { cast, context } = trial(priest('mass_heal'), [patient, target]);
+    context.castingLevel = 3;
+    cast('mass_heal');
+    expect([patient.hp, target.hp]).toEqual([31, 1]);
+    expect(holds(patient)).toEqual([]);
+    expect(holds(target)).toEqual(['blinded']);
+    expect(context.events.filter(e => e.type === 'save')).toMatchObject([{ success: true, difficulty: 25 }]);
+  });
+});

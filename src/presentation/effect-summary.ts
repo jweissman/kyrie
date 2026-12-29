@@ -48,6 +48,7 @@ export class EffectSummary {
   static of(ability: ArenaAbility, render: (effect: Effect, target: boolean | string) => string): string {
     // Enemies drawn at random are drawn once: a later effect falls on the same ones; one enemy or ally, named once, is
     // "it" after.
+    if (Targeting.positive(ability.effects)) { return ability.description ?? ability.name; }
     if (Targeting.wounds(ability.effects)) {
       const [harm, cure] = ability.effects, mass = harm!.target === 'enemies';
       if (harm?.kind === 'enervate') { return ability.description ?? 'Drain levels or fortify an undead ally'; }

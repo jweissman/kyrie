@@ -20,6 +20,7 @@ export class OutsideFight {
   // What would do them good: for the dead, only a raising (a healing does not mend the dead); for the living, a
   // healing where they are hurt, a cleansing of what they carry, a ward they have not got.
   static helps(a: ArenaAbility, c: Creature, catalog?: ItemCatalog): boolean {
+    if (Targeting.positive(a.effects) && !Targeting.living(c.traits, catalog?.bodyOf(c.raceId)?.type)) { return false; }
     const body = a.effects.find(e => e.target === 'ally' && e.targetTrait === 'living' && e.targetHitDice?.min);
     if (body && (!Targeting.living(c.traits, catalog?.bodyOf(c.raceId)?.type)
       || CharacterFacts.given.hitDice({ raceId: c.raceId, level: LevelDrain.level(c) }) < body.targetHitDice!.min!)) {
@@ -53,6 +54,7 @@ export class OutsideFight {
     return AbilityIndex.find(SpellModes.field(Repertoire.given.abilities()), id);
   }
   private static mends(ability: ArenaAbility): boolean {
+    if (Targeting.positive(ability.effects)) { return ability.effects[0]!.target === 'ally'; }
     return ability.effects.every(e => {
       if (e.kind === 'revive') { return e.target === 'dead ally' && !e.traits?.length; }
       if (e.save) { return false; }
