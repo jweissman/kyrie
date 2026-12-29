@@ -2173,4 +2173,15 @@ Feature: Rows, lenses and the frame
       hand alone, and every one that blinks or comes and goes by itself. Each is mended or is one of a few named
       exceptions with why, and the number only falls | the owner, 29 December (asks/2026-12-29-playtest.md, DR-546)
     Status: open (29 Dec)
+
+  @OR-12474 @P3 @requirement
+  Scenario: A room seen and empty leaves its place among the four to the way out
+    Wanted: A room seen and empty stands among the four before the way out | the repetition census's wanderer under the
+      village's church, 29 December
+    Status: open (29 Dec): tried, and not shown to help. With such rooms left to the rest wherever the way out is one
+      walk, thirty-two lives of the wanderer stood in 16.8 places each against 16.3, a difference that chance alone
+      gives about one time in two; trips repeated 10 against 8, lines told again 37 against 39 in a hundred turns (On
+      demand 52543524711). Sixteen lives read before had seemed to show two places more
+    How: another mend than leaving them to the rest (the branch emptied-rooms-1), read on lives and by a test fixed
+      beforehand (DR-543)
     When: M22-beta, Game

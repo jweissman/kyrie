@@ -26,7 +26,8 @@ import { Ratchets } from './ratchet-ledger';
 //             the woods' errand from everywhere in town, had run 13 turns while it did other things); nor the
 //             way to a bed or a meal, for as long as the company needs one (aimed). The longest run is read from the
 //             same runs, so it leaves these out too.
-//   told      a line of narration told again, word for word, in the same walk
+//   told      a line of narration told again, word for word, in the same walk. Held here over the four walks no dice
+//             steer, as the trips are: the wanderer's are held over several of its lives (scripts/wanderers.ts, DR-543)
 //   trips     an expedition (a stretch below ground, from the town and back) whose rooms, foes and finds repeat the
 //             last one's, and what the world showed in them: the share of its rooms, foes, finds and, in each room,
 //             what the world presented there (the bands standing in it, what the company perceived: an observation, a
@@ -305,9 +306,11 @@ export class RepetitionCensus {
   // The ratchet (test/repetition-census): each count no higher than the baseline; --update writes a count that fell.
   // Lines told again and turns with nothing new are held per hundred turns: a walk ended early (the wanderer fallen
   // to the gnolls) is not fewer of them.
-  static held(counts: Counts): Record<Ratchet, number> {
-    return { unchosen: counts.unchosen, longest: counts.worst[0]?.run ?? 0, told: this.per(counts.told, counts.turns),
-      empty: this.per(counts.empty, counts.turns), same: counts.same };
+  // Told and same leave the wanderer out: where the dice take it moves them more than what is mended does (DR-543).
+  static held(walked: Walked[]): Record<Ratchet, number> {
+    const all = this.count(walked), led = this.count(walked.filter(w => w.player !== 'wander'));
+    return { unchosen: all.unchosen, longest: all.worst[0]?.run ?? 0, told: this.per(led.told, led.turns),
+      empty: this.per(all.empty, all.turns), same: led.same };
   }
   static per(n: number, turns: number): number { return Math.round(100 * n / Math.max(1, turns)); }
   static read(): Record<Ratchet, number> {
@@ -317,8 +320,8 @@ export class RepetitionCensus {
     }
     return kept as Record<Ratchet, number>;
   }
-  static update(counts: Counts) {
-    const was = this.read(), now = this.held(counts);
+  static update(walked: Walked[]) {
+    const was = this.read(), now = this.held(walked);
     const kept = Object.fromEntries(Object.entries(was).map(([k, v]) => [k, Math.min(v, now[k as Ratchet])]));
     Ratchets.update(Ratchets.falling('repetition-census', kept));
   }
@@ -342,7 +345,7 @@ export class RepetitionCensus {
     for (const o of counts.worst) { console.log(`  ${o.run}× ${o.walk}: ${o.label}`); }
     for (const l of counts.lines) { console.log(`  told ${l.times}× ${l.line.slice(0, 140)}`); }
     console.log(`(${Math.round(performance.now() - t0)} ms)`);
-    if (argv.includes('--update')) { this.update(counts); }
+    if (argv.includes('--update')) { this.update(walked); }
     const json = this.flag(argv, '--json');
     if (json) { writeFileSync(json, JSON.stringify({ counts, walked }, null, 1)); }
     return 0;
