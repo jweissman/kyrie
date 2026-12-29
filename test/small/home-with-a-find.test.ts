@@ -154,11 +154,12 @@ describe('a sale is not led', () => {
     expect(four(t)[0]).toBe("To Mabel's shop, to sell the aquamarine");
   });
   it('of what a story asks for by name, but to whoever has named a price for it', async () => {
-    // Of the story's own making, taken up on the green: a stone of the catalogue is to be had again.
+    // Of the story's own making, taken up on the green: a stone of the catalogue is to be had again, that very one
+    // named or not.
     const star = async (...facts: string[]) => {
       const t = await home('far', `Kind blue "a blue star" is treasure worth 180. Item star is blue at green.
         Topic hook with hob "Give Hob the star for his altar" when holding(party, blue) and holding(party, aquamarine)
-          and not paid(party) once { Says "'So blue,' says Hob.". On discuss { Assert paid(party). } }`, ...facts);
+          and carries(party, gem) and not paid(party) once { Says "'So blue,' says Hob.". On discuss { Assert paid(party). } }`, ...facts);
       await t.play('^Take|^Pick up|^Collect');
       return t;
     };

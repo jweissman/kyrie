@@ -60,11 +60,26 @@ export class Homeward {
     // one's own is the same.
     const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
     if (host) { return CompanyLodging.letting(host); }
+    const abed = hurt.dying ? undefined : this.due(campaign, screen, open);
+    if (abed) { return DailyNeeds.toward(abed); }
     const tend = calm ? open.find(c => c.kind === 'tend' && c.choice === `mend:${hurt.who}`) : undefined;
     const { bed } = tend ? {} : this.way(campaign, screen, open), goes = bed?.exit ?? bed?.kind === 'travel';
     return tend ?? (bed && !goes ? bed : (hurt.dying ? undefined : CompanyLodging.resting(open, screen))
       ?? (bed ? DailyNeeds.toward(bed) : this.asking(open)));
   }
+  // The way to a bed of the town it stands in, where a night in one is due besides, weary or with a level to take: it
+  // mends every one of them. Four come home at five of nine and five of twelve with a level had been led to tend three
+  // of them, a press for each, and then to the bed (s0's cleric, 28 December).
+  private static due(campaign: Campaign, screen: Screen, open: Candidate[]): Candidate | undefined {
+    const { path, place, expedition, party } = screen;
+    if (place.underground || path.some(p => p.kind === 'site') || !path.some(p => p.kind === 'settlement')
+      || !(expedition.weary || party.some(CompanyLodging.grown))) { return undefined; }
+    const by = open.find(c => this.goes(c) && c.whys.includes('night'));
+    if (by) { return by; }
+    const { bed } = CompanyLodging.beds(campaign).some(HomeTown.rooms(campaign)) ? this.way(campaign, screen, open, 'bed') : {};
+    return bed && this.goes(bed) ? bed : undefined;
+  }
+  private static goes(c: Candidate): boolean { return !!c.exit || c.kind === 'travel'; }
   // The rooms with a bed, or those with a healer, whichever the company knows to be the fewer rooms off, and the bed
   // of two as near.
   private static nearest(campaign: Campaign, cures: boolean): ((id: string) => boolean) | undefined {
