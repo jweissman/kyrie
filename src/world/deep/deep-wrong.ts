@@ -19,7 +19,8 @@ import { FirstDeep } from './first-deep';
 // to the seal, and those behind it kept from coming up (the seal's own loosed.held). A deep place without a bane has
 // none.
 // changed: what it did to whoever had the thing wanted, as somebody at home sees it (touched), or did not,
-// by what the keeper cannot bear carried beside it (spared).
+// by what the keeper cannot bear carried beside it (spared);
+// and what is seen of it as the thing is taken (begun).
 // signs: how the village shows it, amiss, and mended with the seal standing (right), broken (ill) or what it kept dead
 // (healed); home: the same said by whoever was the worse for it, and still, to a company home with nothing done.
 export interface Wrong {
@@ -29,7 +30,7 @@ export interface Wrong {
   thing: { role: string; name: string; text: string; seen: string };
   warned: string; back?: string; told?: string; held?: string; since: string; asked: string; mended: string;
   signs: Record<Left, string>; home: Record<Left | 'still', string>;
-  changed: { touched: string; spared?: string };
+  changed: { touched: string; spared?: string; begun?: string };
   aims: Record<'tell' | 'cause' | 'thing' | 'mend' | 'home' | 'under' | 'beyond', string>;
 }
 // A deep place as it lies under a village: its id and name, and the country beside the village, as it is named.
@@ -66,7 +67,8 @@ export class DeepWrong {
       seal: `${seal.id}_wall`, sealed: seal.a, bane: bane?.item ?? '',
       but: bane && wrong.changed.spared ? ` and not holding(party, ${bane.item})` : '', ...this.words(wrong, s, at) };
     const more: [string, unknown, Record<string, string>?][] = [['wrongworks', wrong.works.made],
-      ['wrongchanged', wrong.changed], ['wrongspared', bane && wrong.changed.spared], ['wrongtold', bane && wrong.told],
+      ['wrongchanged', wrong.changed], ['wrongbegun', wrong.changed.begun],
+      ['wrongspared', bane && wrong.changed.spared], ['wrongtold', bane && wrong.told],
       ['wrongheld', bane && wrong.held],
       ['wrongback', gear && wrong.back, { upper: gear?.a ?? '', lower: gear?.b ?? '', back: q(wrong.back) }]];
     return [this.kyr('wrong', values), ...more.map(([group, has, own]) => has ? this.kyr(group, { ...values, ...own }) : [])]

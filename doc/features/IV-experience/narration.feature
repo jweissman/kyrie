@@ -464,7 +464,8 @@ Feature: Narration
       coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
       by the greatest sight of its place, as the key's goes by the ledge over the hall
     Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md), and the
-      barrow's (cold/tales/2026-12-29-headstones-s0.md): four beats of eight, and six once two speeches were reworded
+      barrow's (cold/tales/2026-12-29-headstones-s0.md): four beats of eight, and six once two speeches were reworded; the
+      mine's (cold/tales/2026-12-29-dead-mans-tag-s6.md) have six and five
     When: M22-beta, Game
 
   @OR-13507 @P2 @requirement
@@ -548,10 +549,34 @@ Feature: Narration
     Test: comes home without the tag to the digging still going on, and is told so once
     Test: says beforehand what taking a tag off again would cost, and it costs that
     Test: has the one left behind say how the dead rap, and what to look for under the wall
+    Test: has a hand rap back as the tag is taken, and says so there, once
     Test: has the wall taken down from below by that rapping, for whoever has the tag and for nobody else
     Test: has somebody at home hear it from whoever had the tag, once
     Status: closed (29 Dec, mine-wrong-1229): a party took one dead miner's tag off its hook, and the rest are a man
-      short, digging up under the green for another. It wanted no code: a wrong's fields, as the barrow left them, held it
+      short, digging up under the green for another. It wanted one field that the barrow's
+      had not: what is seen as the thing is taken (changed.begun)
+    When: M22-beta, Game
+
+  @OR-13548 @P1 @requirement
+  Scenario: A company that sends the crypt's beast off, or steals past it, is still told of the village's wrong
+    Wanted: whoever keeps the church asked it only of a company that had killed the beast; one that drove it off was thanked
+      by nobody, and one that stole past it had no aim left. Led by the page, a thief bought and sold at the gate for a
+      hundred presses | a life played for its tale, 29 December
+    Spec: test/village-wronged.test.ts
+    In: the wrong under the village
+    Test: is asked for as well of a company that sent the beast off and did not kill it
+    Test: is the aim of a company that stole past the beast to the vault, who has nobody to thank it
+    Status: closed (29 Dec, mine-wrong-1229): in every village with a wrong, the barrow's and the cisterns' among them
+    When: M22-beta, Game
+
+  @OR-13549 @P2 @requirement
+  Scenario: The knock at the wall is answered by choice
+    Wanted: as the dead miner's tag is taken, a hand raps back, and nobody chose it. A reader of the tale missed "somebody
+      at that wall with a choice: to answer or keep still, knowing what answering meant" | cold/tales/2026-12-29-dead-mans-tag-s6.md
+    Status: open (29 Dec)
+    How: the knock is heard as the tag is taken, and two acts stand there: answer it, by which the wall is taken down from
+      below and the hand goes on tapping at home; or keep still, by which neither is so. The delver's warning is met before
+      the wall by whoever goes by the shaft bottom, and by whoever goes by the winze only after
     When: M22-beta, Game
 
   @OR-13494 @P3 @requirement
