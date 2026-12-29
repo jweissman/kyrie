@@ -58,7 +58,7 @@ export class Glanced {
   // way: no measure had drawn one, and what a fight's page put into the page's memory was seen by a blind player alone,
   // the gold stopped for good wherever a fight had been (OR-13441, OR-13444). Its later turns are drawn over the same
   // moment of the record, and are not drawn here.
-  watching?: (how: CombatController) => CombatController;
+  watching?: (how: CombatController, command: string) => CombatController;
   fighting(command: string): CombatController {
     const foregone = new Foregone(this.screen, command), drawn = new WeakSet<Battle>();
     let pressing = false;
@@ -68,7 +68,7 @@ export class Glanced {
       if (!drawn.has(battle)) { drawn.add(battle); this.fought(); }
       return PlaySession.auto(battle);
     };
-    return this.watching?.(how) ?? how;
+    return this.watching?.(how, command) ?? how;
   }
   private fought(): void { Narrator.shown(this.campaign, ScreenModel.build(this.campaign), this.told); }
   get campaign() { return this.s.campaign; }
