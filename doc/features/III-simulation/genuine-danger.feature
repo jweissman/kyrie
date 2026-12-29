@@ -22,8 +22,13 @@ Feature: Danger that stays real: not every challenge scaled to the company
     Test: stands on ${seed}'s own roads, each it goes over and no other, and never on a new life's first
     Note: also test/small/road-footpads.test.ts › warn a traveller alone at her first level, and let her turn back unhurt,
       and › and where the road is in a hex of its own, the way she came is a row of the page, its last
-    Status: open (29 Dec, roads-fight-1229): on the roads one day in four, as at the marches, by day (RegionRovers.road).
+    Status: closed (29 Dec, roads-fight-1229): on the roads one day in four, as at the marches, by day (RegionRovers.road).
       The golden walk meets them on its second day, on the bridge over the Whitewater, and fights as its page leads.
       Told to turn about on a road, one alone had no row to do it by, each way out being the map's, which is put away
-      before a threat: the way they came is one now, in all open country (Engaged.flight)
+      before a threat: the way they came is one now, in all open country (Engaged.flight). Three readings of the row:
+      main's, 0.97 (run 52520257956); the roads alone, the measure untouched, 1.15 (run 52534800298: 6 fights in 5.2
+      days), which holds the floor by itself; the roads with the measure, 1.81 (run 52541448554: 6 in 3.3 days). The
+      last step changed the instrument and not the world: the same six fights, less the 45.5 hours a1's and thorn's
+      gold-followers slept in the town for the fights below it. Those two still meet no fight off the first dungeon,
+      for in their eighty presses they leave it for the town alone, and take no road
     When: M22-beta, World
