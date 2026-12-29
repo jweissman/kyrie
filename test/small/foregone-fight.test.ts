@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Foregone } from '../../src/ui/foregone';
+import { Foregone } from '../../src/ui/foregone'; import { FightShown } from '../../src/ui/fight-shown';
 import { Terminal } from '../../src/cli/terminal';
 import { PlayerView } from '../../src/presentation/player-view';
 import type { Asking } from '../../src/cli/terminal-input';
@@ -130,18 +130,18 @@ describe('a foregone fight', () => {
     expect(await turns(t, attack(t).id)).toBeWithin(1, 4);
   });
   it('has its own page where whoever holds the way of the aim followed is called as nobody else is', async () => {
-    const shown = async (followed: boolean) => {
-      const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand}
-        Person first "a rat" at road { Role "what is in the road". Species rat. Numbers 2. }`);
-      await t.perform('attack(t__first)'); await t.play('To the green');
-      await below(t);
-      if (!followed) { t.follow(); }
-      const command = `attack(${TinyCrypt.foe})`, fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
-      const leg = t.session.command({ key: command }, fight.controller), at = await fight.next(leg);
-      if ('turn' in at) { fight.choose(RunnerFight.through); await leg; }
-      return 'turn' in at;
-    };
-    expect([await shown(true), await shown(false)]).toEqual([true, false]);
+    const t = await TinyCrypt.start({ foe: 'rat' }, ['warrior'], `${TinyCrypt.errand}
+      Person first "a rat" at road { Role "what is in the road". Species rat. Numbers 2. }`);
+    await t.perform('attack(t__first)'); await t.play('To the green');
+    await below(t);
+    // The runner asks its turns; and as its first is asked, the rule itself, the aim followed or not.
+    const command = `attack(${TinyCrypt.foe})`, fight = new RunnerFight(() => t.campaign).sets(t.screen, command);
+    const begun: Battle[] = [];
+    const leg = t.session.command({ key: command }, b => { begun.push(b); return fight.controller(b); });
+    const at = await fight.next(leg), own = () => FightShown.of(t.campaign, begun[0]!);
+    expect('turn' in at).toBe(true);
+    expect([own(), (t.follow(), own())]).toEqual([true, false]);
+    if ('turn' in at) { fight.choose(RunnerFight.through); await leg; }
   });
   // The page of the cat's fight, 29 December: "the dead cat of the bone-house" in each of its lines, under a head that
   // says the bone-house; "cats are the worse for radiant"; and "You unhurt" after a fight won without a wound.

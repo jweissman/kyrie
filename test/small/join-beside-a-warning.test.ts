@@ -59,7 +59,8 @@ describe('a row titled for asking someone to join', () => {
     expect(t.world.one('at', 't__rat')).toBe('t__cellar');
     expect(joined(t)).toBe(true);
     // With how long it will wait, said in the same line (WarningWait).
-    expect(lines[0]).toMatch(/^By the far wall a rat sits up in the light and does not run\. In .* the rat will/);
+    expect(lines[0])
+      .toMatch(/^By the far wall a rat sits up in the light and does not run\. Stay, and in .* the rat will/);
     expect(lines).toContain('‘Stay close,’ you say, and Thurstan lets out a breath.');
     expect(t.journey.choices().map(c => c.label)).toContain('Attack');
   });
