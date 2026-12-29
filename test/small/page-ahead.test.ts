@@ -10,6 +10,9 @@ import { KeptParts } from '../../src/presentation/kept-parts';
 import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { Operators } from '../../src/campaign/operators';
+import type { Frame } from '../../src/creation/protocol';
+import { EngineAside } from '../../web/engine/engine-aside';
 import { EngineTakeUp } from '../../web/engine/engine-take-up';
 
 // The page of a way on nobody has walked, read while the player reads as if the company stood there (OR-13110;
@@ -27,6 +30,10 @@ const kyr = `
   Goal false.`;
 const begun = (world = kyr) => Tiny.start(world, { horizon: ['inhabitants', 'belongings', 'canon'],
   party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
+const calm = kyr.replace(/Person [^\n]*/g, '');
+// One start of it for the claims that take no step in it.
+let started: ReturnType<typeof begun> | undefined;
+const quiet = () => started ??= begun(calm);
 const way = (r: Runner, to: string) => { const { offer } = r.said();
   return JSON.stringify({ act: [...offer.primary, ...offer.rest].find(o => o.id.includes(to))!.id }); };
 describe('the page of a way on, read ahead of the step that comes to it', () => {
@@ -72,7 +79,6 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
   // been nowhere new as the place was read ahead, and all of it was worked out again behind the step (OR-13486). With
   // nobody about, for a page that waits on a fight is read only as far as that.
   it('has the ways known there already, and searched: the step searches none again', async () => {
-    const calm = kyr.replace(/Person [^\n]*/g, '');
     const worked = async (read: boolean) => {
       const { session } = await begun(calm), r = new Runner(session), act = way(r, 'barn'), by: string[] = [];
       if (read) { EngineTakeUp.read(session); }
@@ -94,6 +100,34 @@ describe('the page of a way on, read ahead of the step that comes to it', () => 
     expect(FightBudget.unreckoned(() => ScreenModel.build(there))).toBeUndefined();
     EngineTakeUp.read(session);
     expect(DangerSense.played).toBe(played);
+  });
+  it('is asked what is on offer there a few schemas at a time, and none of them again for the whole', async () => {
+    const { session: { campaign } } = await quiet(), there = new Supposed(campaign, 't__barn');
+    const ground = spyOn(Operators.prototype as unknown as { schemaOps(): unknown[] }, 'schemaOps');
+    const few = Supposed as unknown as { piece: number }, was = few.piece, turns: number[] = [];
+    few.piece = 3;
+    try {
+      const steps = there.opening();
+      while (!steps.next().done) { turns.push(ground.mock.calls.length); ground.mockClear(); }
+      expect(turns.reduce((n, x) => n + x, 0)).toBeGreaterThan(3);
+      expect(Math.max(...turns)).toBeLessThanOrEqual(3);
+      const offered = there.offered();
+      expect(ground.mock.calls.length).toBe(0);
+      expect(offered.map(a => a.id)).toEqual(new Supposed(campaign, 't__barn').offered().map(a => a.id));
+    } finally { ground.mockRestore(); few.piece = was; }
+  });
+  // Once the frame has gone, not after the while the rest waits: whoever presses on at once finds it read (OR-13486).
+  it('is read at once where the page leads with the way', async () => {
+    const t = await quiet(), { session, screen, leaf } = t, observe = spyOn(PlayerView, 'observe');
+    const aside = new EngineAside(() => ({ session, screen, acting: false }), () => undefined,
+      new EngineTakeUp(() => ({ toward: [], screen }), () => undefined));
+    const read = () => observe.mock.calls.some(([at]) => at instanceof Supposed && at.supposed === 't__barn');
+    try {
+      aside.asked(session, { screen, leaf } as unknown as Frame);
+      expect(read()).toBe(false);
+      for (let i = 0; i < 400 && !read(); i++) { await Bun.sleep(1); }
+      expect(read()).toBe(true);
+    } finally { aside.stop(); observe.mockRestore(); }
   });
   // A green has more ways on than its page has rows, and a page read is kept.
   it('is read whole only where the page has a row for the way, and what is on offer asked of the rest', async () => {

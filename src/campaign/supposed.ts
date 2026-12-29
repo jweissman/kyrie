@@ -30,6 +30,16 @@ export class Supposed implements CampaignView {
   offered(): readonly Operator[] {
     return this.open ??= this.fitted(() => this.grounding.offered(this.world, this.player, this.of.operators)) ?? [];
   }
+  // That worked out a few schemas at a time, so that a press is heard between them: a room no one has walked asks some
+  // hundred of them anew, 60 ms of the first step into it on CI (OR-13486).
+  static readonly piece = 64;
+  *opening(): Generator<void> {
+    const { schemaList } = this.of;
+    for (let i = 0; i < schemaList.length; i += Supposed.piece) {
+      void this.offeredOf(new Set(schemaList.slice(i, i + Supposed.piece).map(s => s.id)));
+      yield;
+    }
+  }
   offeredOf(schemas: ReadonlySet<string>): readonly Operator[] | undefined {
     return this.fitted(() => this.grounding.some(this.world, this.player, this.of.operators, schemas));
   }

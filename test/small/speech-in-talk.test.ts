@@ -28,7 +28,7 @@ const start = (more = '') => Tiny.start(inn.replace('  Goal false.', `${more}  G
 // Something still to be said to Cyril once she has come along, and her talk goes on.
 const road = `Topic road with cyril "Ask Cyril about the road" when true once { Says "'Long,' says Cyril.". }`;
 const beside = (t: Tiny) => new EngineAside(() => ({ session: t.session, screen: t.screen, acting: false }),
-  () => undefined, () => Promise.resolve());
+  () => undefined, { heard: () => Promise.resolve(), *near() { /* none read */ } });
 const asked = (t: Tiny, aside = beside(t)) => aside.asked(t.session,
   { screen: t.screen, leaf: t.leaf } as unknown as Frame).question!;
 
