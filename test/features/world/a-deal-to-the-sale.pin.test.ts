@@ -70,7 +70,8 @@ describe('World › A deal, to the sale', () => {
     const led = () => (t.leaf.glance?.acts ?? []).find(a => a.subject === 't__levan');
     expect(led()?.aspects ?? []).toEqual([]);
     await t.perform('take_item(t__ring,t__member_party_1)');
-    expect(led()).toMatchObject({ aspects: ['payoff'], note: 'sell a gold ring, 8 coin' });
+    // Led as the sale itself since 28 December (OR-13283), and in the talk, opened all the same, marked no less.
+    expect(led()).toMatchObject({ aspects: ['payoff'], label: 'Sell a gold ring to Levan', note: '8 coin' });
     await t.perform('talk_to(t__levan)');
     const trade = row(t, /^Trade/)!;
     expect(trade).toMatchObject({ does: 'focus:trade:sell', mark: 'green' });
