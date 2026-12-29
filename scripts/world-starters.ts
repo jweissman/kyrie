@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 export class WorldStarters {
   static readonly starters = new RegExp([/DrawnWorld\.start\(|WorldAssembler\.assemble\(|Kept\.drawn\(/,
     /handle\(\{ kind: '(?:begin|set-out|resume)'|'--world'|'data\/[^']*campaign\.json'/,
-    /\.start\(\s*\w+\.path\b|QuantityStaging\.|MarkedLeft\.measure\(|import \{ campaign \} from/,
+    /\.start\(\s*\w+\.path\b|QuantityStaging\.(?!buy\(|enlist\()|MarkedLeft\.measure\(|import \{ campaign \} from/,
+    // (What the careful player buys and whom it takes on, asked of a world already begun, begins none: OR-12264.)
     // A world begun by the automated player or by an adventure's reach walk (OR-9565: five files had gone uncounted).
     /AutoplayRun\.run\(|ReachTool\.run\(/]
     .map(r => r.source).join('|'));

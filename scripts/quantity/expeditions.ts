@@ -9,7 +9,7 @@ import { Tactics } from '../../src/tactics';
 import { QuantityLadder, type Ladder } from './ladder';
 import { QuantityDungeon } from './dungeon';
 import { QuantityCaution } from './caution';
-import { QuantityDescents, type Delver } from './descending';
+import { QuantityDescents, type Delver } from './descending'; import { QuantityCrypt, type Clearer } from './crypt';
 import { QuantityStaging, type Stager } from './staging';
 import { QuantityProvinces } from './provinces';
 import { QuantityDays } from './days';
@@ -161,6 +161,8 @@ export class QuantityExpeditions {
       options += this.offered(s, seen, 'region__s1_green');
       await this.prepare(s);
       options += this.offered(s, seen, 'region__s1_shop');
+      // The crypt under the church cleared first, by a company told of it that has never been in its vault (OR-12263).
+      await QuantityCrypt.clear(s, this as unknown as Clearer);
       // The stair below the woods made ready to go on from, where there is something there still to do (OR-1920).
       await QuantityStaging.stage(s, this as unknown as Stager);
       trip.descended = await QuantityDescents.descend(s, n - 1, this as unknown as Delver);
@@ -258,15 +260,11 @@ export class QuantityExpeditions {
     // way out (met a second time, home); one that warns it off, left by any way at once (QuantityCaution.away).
     const away = QuantityCaution.away(s, [...beyond], at), back = QuantityCaution.back(s, ids, 'region__s1_ud');
     if (away === 'home' || away === 'back') { return away === 'back' ? back : undefined; }
-    // A pile of two finds or more taken up in one act, where the page offers it (OR-1870: never what lies in a lair),
-    // and never where the company is leaving. (Its command is the same in every room: tried in this one, by where.)
-    const pile = away === 'leave' ? undefined : ids.find(id => id.startsWith('take_pile(') && !at.tried.has(`${this.here(s)}:${id}`));
-    if (pile) { at.tried.add(`${this.here(s)}:${pile}`); for (const f of this.pile(s)) { this.found.add(f); } return pile; }
-    const loot = away === 'leave' ? undefined : this.loot(Journey.of(s).choices(), at.tried, act => this.kindOf(s, act), act => this.guarded(s, act));
-    if (loot) { this.found.add(this.itemOf(loot)); return loot; }
-    // A lock that somebody has a hand for is tried, once, by a company that could take what it breathes out (OR-13003).
-    const lock = away === 'leave' || !QuantityCare.whole(s) ? undefined : this.lock(ids, at.tried);
-    if (lock) { return lock; }
+    // What lies about taken up, and never where the company is leaving; and a lock that somebody has a hand for tried,
+    // once, by a company that could take what it breathes out (OR-13003).
+    const taken = away === 'leave' ? undefined
+      : this.gather(s, ids, at.tried) ?? (QuantityCare.whole(s) ? this.lock(ids, at.tried) : undefined);
+    if (taken) { return taken; }
     // A way the page says is grave (it could be lost, what lies in wait there) is gone round, not into.
     // So is a way into a room whose dwellers the page reckons, by the sound of them, could end a life if drawn out.
     const dread = QuantityCaution.dreaded(s, ids);
@@ -332,6 +330,15 @@ export class QuantityExpeditions {
   // talirawe's thief, on the second outing, stood before two of them, listened at each, and went on (OR-13003).
   static lock(ids: readonly string[], tried: Set<string>): string | undefined {
     return ids.find(id => /_(casket|order)_pick(\(|$)/.test(id) && !tried.has(id));
+  }
+  // A pile of two finds or more taken up in one act, where the page offers it (OR-1870: never what lies in a lair; its
+  // command is the same in every room: tried in this one, by where), else a thing at a time.
+  private static gather(s: PlaySession, ids: readonly string[], tried: Set<string>): string | undefined {
+    const pile = ids.find(id => id.startsWith('take_pile(') && !tried.has(`${this.here(s)}:${id}`));
+    if (pile) { tried.add(`${this.here(s)}:${pile}`); for (const f of this.pile(s)) { this.found.add(f); } return pile; }
+    const loot = this.loot(Journey.of(s).choices(), tried, act => this.kindOf(s, act), act => this.guarded(s, act));
+    if (loot) { this.found.add(this.itemOf(loot)); }
+    return loot;
   }
   // What a pile taken up here holds: each thing the rules call loose here (data/rules/belongings.kyr).
   private static pile(s: PlaySession): string[] {

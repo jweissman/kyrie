@@ -15,6 +15,7 @@ describe('the spec files that start a whole world', () => {
   it('are read by what they call: a helper that starts none is not a start', () => {
     const w = new WorldStarters();
     expect(w.starts('test/small/tiny-costs.test.ts')).toBe(false);
+    expect(w.starts('test/small/expedition-hands.test.ts')).toBe(false);
     expect(w.starts('test/alone-told.test.ts')).toBe(true);
     expect(w.starts('test/one-menu-census.test.ts')).toBe(true);
   });
