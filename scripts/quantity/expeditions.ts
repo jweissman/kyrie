@@ -275,7 +275,9 @@ export class QuantityExpeditions {
     at.avoided.push(...ids.filter(id => grave.has(id) && id.startsWith('go(') && !at.avoided.includes(id)));
     const ways = ids.filter(id => id.startsWith('go(') && !grave.has(id))
       .map(id => ({ id, to: /,([^,)]+)\)$/.exec(id)?.[1] ?? '' }))
-      .filter(w => QuantityPlaces.place(c, w.to) === at.place && w.to !== 'region__s1_ud' && this.depth(s, w.to) <= at.most
+      // On from the stair's foot, never back into the crypt it was come down by (DR-510: gone in and out of the vault
+      // again, s0's company had found nothing to do on its second trip, and on every one after).
+      .filter(w => w.to.startsWith('region__s1_ud_') && QuantityPlaces.place(c, w.to) === at.place && this.depth(s, w.to) <= at.most
         && !at.shunned.has(w.to));
     // Listened for first where a way can be listened at (the halls' sounds): one that tells of what lies in wait is
     // gone round by the grave branch above, once heard.

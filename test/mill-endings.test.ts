@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { MillAlone } from '../support/mill-alone';
-import { MillEnds } from '../support/mill-ends';
-import { Wounded } from '../support/wounded';
+import { MillAlone } from './support/mill-alone';
+import { MillEnds } from './support/mill-ends';
+import { Wounded } from './support/wounded';
 
 // How the mill at the ford ends (DR-390, OR-11019): sold, turned, read to, penned, fought, slipped out of or thrown
 // back into; each asks for something learned or won below, each is paid by what it resolved, and each leaves the

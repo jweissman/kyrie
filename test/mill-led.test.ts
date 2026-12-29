@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { KnownWays } from '../../src/presentation/known-ways';
-import { MillAlone } from '../support/mill-alone';
-import { Wounded } from '../support/wounded';
+import { KnownWays } from '../src/presentation/known-ways';
+import { MillAlone } from './support/mill-alone';
+import { Wounded } from './support/wounded';
 
 // Where the mill's page leads, played on the mill alone (MillAlone): the gold on the act that serves the aim, plain
 // where that act could be lost, and no plan made by a way that Morrow shuts.
