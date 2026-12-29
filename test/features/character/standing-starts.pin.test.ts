@@ -68,7 +68,7 @@ describe('Character › Two lives of one country', () => {
   afterAll(() => { thief = mage = undefined as unknown as MadeLife; });
   it('at the inn: somebody who worked the barges with the one is only glad of the other, and the lock is the thief\'s to see', async () => {
     for (const life of [thief, mage]) { await life.to('taproom'); }
-    expect(await thief.talks('traveller')).toBe('You and Thea worked the same barges, years back. ‘My ring is down the well.’');
+    expect(await thief.talks('traveller')).toBe('Four years ago, Thea worked the same barges as you. ‘My ring is down the well.’');
     expect(await mage.talks('traveller')).toBe('‘A new face,’ says Thea, and is plainly glad of one.');
     expect([thief.offers('tie_help'), mage.offers('tie_help')])
       .toEqual([[expect.stringMatching(/^Fetch Thea's ring · .+ · one try$/)], []]);
@@ -101,7 +101,7 @@ describe('Character › Two lives of one country', () => {
     // Known a turn later, once the letter is given: with whatever is said next, an answer to her question of the one
     // she thinks well of already, or a question of his own.
     const next = [await thief.does('_priest_matter'), await mage.does('_answer_true')];
-    expect(next.map(x => x.includes('keeps a library you were once allowed to use'))).toEqual([false, true]);
+    expect(next.map(x => x.includes('let you use a library that few were let into'))).toEqual([false, true]);
     expect([stranger, known].map(x => x.includes('So the Prior sent you'))).toEqual([true, true]);
   }, 120000);
   it('in the first of the deep: the robbers\' captain is given the sign by the one, and fears the other', async () => {

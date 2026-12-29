@@ -44,11 +44,12 @@ describe('the reference game\'s settlement', () => {
     // Nor whoever is come on by exploring the wild beside it (RegionExplore, OR-8560).
     const own = people.filter(p => !new RegExp(`^${t}_(wood_|wx_|ud|s\\d+_way)`).test(p));
     // The Company's hand, away below until the first return, as its old hand is (the second expedition: TownReturn;
-    // OR-5443); the delver overdue; whoever is under the church; and the twelve for hire (VillageFolk), whose hours
-    // test/small/village holds. The owner's town encounters, the card table and the surveyor are the town's (DR-510).
+    // OR-5443); the delver overdue; whoever is under the church; the smith's straw man, nowhere until he is set up; and
+    // the twelve for hire (VillageFolk), whose hours test/small/village holds. The owner's town encounters, the card
+    // table and the surveyor are the town's (DR-510).
     expect(own.filter(p => !p.startsWith(`${t}_hire_`)).sort()).toEqual([`${t}_cohand`, `${t}_crypt_foe`,
-      `${t}_innkeeper`, `${t}_merchant`, `${t}_overdue`, `${t}_priest`, `${t}_smith`, `${t}_traveller`,
-      `${t}_veteran`]);
+      `${t}_innkeeper`, `${t}_merchant`, `${t}_overdue`, `${t}_priest`, `${t}_smith`, `${t}_straw`,
+      `${t}_traveller`, `${t}_veteran`]);
     expect(own.filter(p => p.startsWith(`${t}_hire_`))).toHaveLength(12);
     const places = [...text.matchAll(new RegExp(`^\\s*Place (${t}_\\w+) .* is room within ${t}[ .]`, 'gm'))].map(m => m[1]!);
     expect(places.sort()).toEqual([`${t}_crypt`, `${t}_crypt_bones`, `${t}_crypt_vault`, `${t}_green`,
