@@ -1,5 +1,7 @@
 # r4 spun down: hand-off to the next builder (28 December)
 
+*Kept as history. [handoff-r6.md](handoff-r6.md) takes its place (29 December).*
+
 For whoever picks up M22-beta next. Read [AGENTS.md](../../../../AGENTS.md) first; it overrides anything here.
 doc/architecture/mission-22/beta/closure-r4.md (archived: docs-prune-2026-12-28) is r4's contract against BRIEF §11;
 this page is where the work actually stands, what is

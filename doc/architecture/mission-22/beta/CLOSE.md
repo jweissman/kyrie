@@ -3,7 +3,8 @@
 **Written 28 December 2026** round the loop, on the owner's word ([DR-508](../../../DECISIONS.md)), its readings taken
 again on the 29th, when a life had begun in a village for a day ([DR-510](../../../DECISIONS.md)). Beta is not
 closed on a calendar day. It is closed when the readings below are met, all of one revision of main, or when this page
-says plainly which are not and the owner takes that as enough. The first draft, of 26 December, asked whether a sprint
+says plainly which are not and the owner takes that as enough. r5 was closed that day without it ([its
+retro](retro-2026-12-29.md), DR-588). The first draft, of 26 December, asked whether a sprint
 had ended; this one asks whether a player gets round.
 
 ## The bar
@@ -15,7 +16,7 @@ the life begins. Three ways of reading it, each harder than the one before:
 |---|---|---|---|
 | The page alone, its lit row pressed each time (nightly, `scripts/census/loop.ts`) | Nine lives in ten go down a second time, and none is led nowhere, in the site's four countries and four others | Holds: 16 lives of 16, in 22 presses at the middle (32 the day before, 70 in the town). From home to going down again is six or seven, where it was 13 | OR-13280, OR-13283 |
 | A scripted reader who turns each new place's pages and speaks to everybody met once (the same census) | All eight lives go down a second time within 100 presses, and home costs eight | Holds but for home: 8 of 8, in 62 presses at the middle (73 the day before), the longest 78. But from home to going down again is 31 presses at the middle (21 to 52), and 31 in 100 only turn a page | OR-13281, OR-13283, OR-13284, OR-13285 |
-| A blind player with the page and no help | Three plays in a row go down, come home, use the town and set out again by their own choosing, and pass the [rubric](../../../cold-play/rubric.md) above 60 | Of the first 17: down 11, home 7, a service 3, down again 2. Of the three since the village: down 3, home 3, a service 3, down again 2. None passed: two, five and eight failures of the basics | OR-9867 |
+| A blind player with the page and no help | Three plays in a row go down, come home, use the town and set out again by their own choosing, and pass the [rubric](../../../cold-play/rubric.md) above 60 | Of the first 17: down 11, home 7, a service 3, down again 2. Of those since the village all went down and came home, and failed two to five basics; one more passed at 66, by a player who had seen the builders' rules, and is not counted | OR-9867 |
 
 The opening is held to the owner's five numbers as well, in presses from the first page (DR-510):
 
@@ -70,6 +71,10 @@ What is drawn before a new life is a village and its deepworks now, the town lat
 The site hands a new life a country made ahead, so what a player waits for first is the prepared world, not the drawn
 one. A drawn start under a second is not reached by trimming: the turn's profile is flat (OR-12624), and only work done
 once and kept changes it (OR-7850).
+
+**One act in one place is slower than when r5 opened** (29 December, two builds timed by turns): an hour's waiting takes
+about two fifths more, and a start with the files the site ships about a third more, for a world that holds 70% more.
+The night's walk had changed with the world and did not show it (OR-13589).
 
 A turn is read with every fight it foresees played beforehand. A reader's pause of two seconds a page takes 100 ms off
 the p95 and nothing off the median (450 ms to 349, and 120 to 116, on the owner's machine under load, 29 December):

@@ -1,5 +1,7 @@
 # Beta r5 lead handoff
 
+*Kept as history. [handoff-r6.md](handoff-r6.md) takes its place (29 December).*
+
 **Beta stays open.** Start with [STATUS](../../../STATUS.md), [the seven exit conditions](BRIEF.md#11-exit-conditions) and [the owner's critical path](critical-paths-2026-12-28.md). The reference question is whether a player wants another expedition.
 
 ## What changed for a player

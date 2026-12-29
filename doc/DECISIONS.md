@@ -4141,6 +4141,24 @@ is read, each call to be taken back if it plays badly:
 Source: asks/2026-12-29-names-for-beasts.md. Adds to: DR-009. Capability: III-simulation/temperament.feature. Rows:
 OR-13584.
 
+### DR-588 · r5 is closed by an evaluation, and the next lead starts from one page · 2026-12-29 · active
+
+The owner: "it might be time to close r4 and spin up r5 with a fresh context … Try to get things as stable as you can",
+and of the close, "it would be nice to see if any perf numbers moved in particular but try to evaluate other things;
+`scripts/support health` really hasn't been very revelatory for me lately". (The revision is r5 by our count.)
+
+- **No new stream is begun for the close.** What is built is landed or named; main is made as steady as it can be.
+- **One evaluation, one hand-over.** The retro says what moved and what did not, in numbers; one page says where to
+  start, and the hand-overs before it say at their head that it takes their place.
+- **Health opens with what moved** over the last twelve nights, better and worse, and only then says how the gates stand
+  (`scripts/support health`; every night beside the others, `scripts/support trend`).
+- **A speed is claimed only of the same act in the same world,** in two builds timed by turns. The nightly's walk changes
+  as the world does, and had hidden an act grown slower.
+- **Beta itself is not closed by this.** Its readings are [CLOSE.md](architecture/mission-22/beta/CLOSE.md)'s.
+
+Source: asks/2026-12-29-close-the-revision.md. Adds to: DR-286, DR-580. Capability: VI-platform/incremental.feature. Rows:
+OR-13586, OR-13587, OR-13588, OR-13589.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

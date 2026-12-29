@@ -8,7 +8,7 @@ pages are made when asked for and are not in the repository: the exit conditions
 (`bun scripts/planning-instruments.ts exit --write`) and what the documentation holds (`bun scripts/doc-inventory.ts
 --write`).
 
-**Last reconciled: 26 December 2026.** Its dates stood at the 28th until the calendar was read against the clock; a date
+**Last reconciled: 29 December 2026,** at the close of r5. Its dates stood at the 28th until the calendar was read against the clock; a date
 from 4 December on, here and under this page, is read with [architecture/calendar.md](architecture/calendar.md).
 The news of the work: [NEWS.md](NEWS.md).
 
@@ -55,19 +55,22 @@ The exit conditions are told at four levels (implemented, structurally proved, c
 
 ## The mission
 
-**M22-beta is being closed out** ([its brief](architecture/mission-22/beta/BRIEF.md); its fifth revision,
-[r5](architecture/mission-22/beta/r5.md)), in [the sprint that ends on 30
-December](architecture/mission-22/beta/sprint-2026-12-28-beta.md). It serves one thing: a five-expedition life on the
-reference town, made fun. After it comes [gamma](architecture/mission-22/gamma/COMMISSION.md), creative expansion
-through the machinery beta leaves.
+**M22-beta is not met, and its fifth revision is closed** ([its brief](architecture/mission-22/beta/BRIEF.md);
+[r5's retro](architecture/mission-22/beta/retro-2026-12-29.md); [the hand-over to
+r6](architecture/mission-22/beta/handoff-r6.md)). It serves one thing: to enter a world, find a dungeon, come home, use
+the town and set out again for something of one's own choosing, and to want to (DR-508). Of the seven things the owner
+asked it to establish, one holds, two mostly and four do not ([the
+review](design/2026-12-29-what-beta-was-for.md), DR-580). After it comes
+[gamma](architecture/mission-22/gamma/COMMISSION.md), creative expansion through the machinery beta leaves.
 
 | | Where it stands |
 |---|---|
 | What stopped an author (r5's seven gaps) | closed: a story, a generated chain and a new kind of place can be added in Kyr alone |
-| Trust | proved in structure: the clients agree, a command is whole or undone, and the nightly's walks and censuses look for a mark that breaks its promise. Not yet shown in play: the three blind runs of the village (28 and 29 December) failed, on people said to be what they were not, on rows that did not do as they said, and on one thing done and not told; the first two's rows are closed and live, the third's being mended |
-| The first fifteen minutes with no P0, and no P1 that blocks | the gate reads none known; blind runs still meet new ones. Lives led by the page still walk back over their own ground, and six callings' first hours have been read as a listener hears them, the rest not. The iPad's hang is closed for now, on the owner's word |
-| Responsive play | a press is acknowledged in time; an ordinary act settles a little over its budget at a phone's size; a world made ahead opens at once; one drawn on the spot is far off its budget |
-| Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet. The village's three runs failed on eight basics, two and five, with a wish to go on of 8, 8 and 9 in 10, the last the highest yet. All three went down and came home, and two went down again. People's words sent them out again more than the gold did; what is hardest is still finding what to do, 6, 7 and 6 in 10 |
+| Trust | proved in structure: the clients agree, a command is whole or undone, and the nightly's walks and censuses look for a mark that breaks its promise. Not yet shown in play: half of the faults blind players meet are one, that the page or a person says something the world does not hold. How many such sentences the village has is counted now, and falls |
+| The first fifteen minutes with no P0, and no P1 that blocks | none is known; blind runs still meet new faults of the basics, fewer each time. The iPad's hang is closed for now, on the owner's word |
+| Responsive play | a press is acknowledged in time; a world made ahead opens at once; one drawn on the spot is far off its budget, and so are a turn and a leg of a journey. The engine grew quicker for its size and the world larger, so that one act in one place takes longer than it did |
+| Played quality, by blind runs | open: three in a row above 60 of 100 are asked for. One has passed, by a player who knew the builders' rules, so it does not count. Every player since the village goes down and comes home, and most would go on; what is hardest is still finding what to do |
+| A world that does things by itself | begun: sound carries from room to room, and an old acquaintance's story is a kept act. Nobody yet needs anything, and no season is lived before you come |
 
 **Three directions lead the work** (the owner, 28 December; [DECISIONS.md](DECISIONS.md)):
 - **ten times the fights, and harder** (DR-397), read each night from led lives;
@@ -86,10 +89,11 @@ scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledg
 | Generation | every choice keyed; four typed chains, three written as data alone; a house gains a room in play; a place is written by its ways alone | most older templates are still filled by TypeScript; each kind of site has its own chooser |
 | Installation | campaigns isolated by construction | a module's shadowing still rewrites text before it is parsed; adventures are installed whole |
 | The runtime | runs a society with no fight, no fantasy and no client | the fight is still orchestrated inside the campaign |
+| The simulation | people keep hours, bodies, purses and opinions; a band moves, hears and is heard; who knew you before did | nothing spreads but sound; the past is written, not lived; a shop's shelf is a list |
 | The command | one transaction, one result, typed consequences | an offered row does not yet carry its act's identity to the receipt |
 | The projection | one for every client; gold and colours held to their promises by nightly censuses | some meaning is still read from words, none of it deciding anything; a few files import the campaign |
 | Speed | acts, charts and rows are incremental, each against a cold oracle | none of the headless targets is met on the nightly's runner; a new life drawn on the spot takes seconds |
-| The clients | decide nothing of the game | an older tablet can hang; the page still groups some rows by itself |
+| The clients | decide nothing of the game | the page still groups some rows by itself |
 | Persistence | saves, replay and digests exact | no compatibility between versions is promised; saves carry compiled declarations |
 | The instruments | the page's promises, a life's meetings and the world's numbers read nightly; any spec's walk can be watched for what no act should do | too many specs hold a transcript, so that content moves several of them |
 
@@ -119,10 +123,13 @@ defects in [the buglist](architecture/bugs.md), and closed rows in the record. R
 - **The game is not yet fun** in the owner's play: the verdict is the owner's, recorded in
   [owner-verdicts.jsonl](architecture/owner-verdicts.jsonl).
 - **No human has accepted a build**, and no exit condition is human accepted.
-- **A led life still meets too little:** few fights, few kinds of foe, and much ground crossed twice.
+- **A led life still meets too little,** and met less of it at the close of r5 than at its start: errands and walking are
+  most of its moves, fights are few and easy, and the world grew faster than what is reached of it.
+- **The page still says more than the world holds** of some people and things.
 - **Most spells answer nothing outside a fight.**
 - **The performance targets are unmet** but for a press's acknowledgement, an ordinary act at a desk's size and a
   prepared world's first frame.
+- **No scheduled nightly has been green** since this revision began.
 
 ## Where to try it
 
