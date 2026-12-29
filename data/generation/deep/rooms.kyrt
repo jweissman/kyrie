@@ -271,7 +271,7 @@
 --- barricade
   Thing {id} {!label} at {room} {
     State standing {!seen}.
-    State down "{called} lies in splinters, and the way across is clear.".
+    State down "{called} lies in splinters, and the room is open from wall to wall.".
     Change pull "Pull {the} down" from standing to down.
   }
 --- ward
