@@ -32,7 +32,10 @@ SIZED = {'earl': 1.35, 'elaine': 1.25, 'gentleman': 1.45, 'homilist': 1.3, 'iseu
     'general': 1.06, 'quartermaster': 1.05, 'antigone': .88, 'alazon': 1.05, 'follower': 1.12, 'ismene': 1.05,
     'archer': 1.05, 'armorer': .94, 'menelaus': .97, 'achilles': .9, 'atropos': 1.2, 'clio': 1.24, 'eunomia': 1.14,
     'megaera': 1.12, 'melpomene': 1.1, 'thalia': 1.07, 'beauty': .92, 'storyteller': .95, 'scout': 1.04,
-    'priam': 1.03, 'courage': .97, 'drummer': 1.03}
+    'priam': 1.03, 'courage': .97, 'drummer': 1.03, 'helena': .8, 'mime': .74, 'olivia': .68, 'troubadour': .92,
+    'sappho': .9, 'hermia': .92, 'minstrel': .92, 'comedienne': .93, 'juliet': .95, 'balladeer': .95, 'lancer': 2.9,
+    'dancer': 1.1, 'eiron': 1.08, 'lady-macbeth': 1.06, 'imogen': 1.06, 'isabella': 1.1, 'viola': 1.06, 'hero': 1.08,
+    'jester': 1.1, 'portia': 1.05, 'ophelia': 1.05, 'sentry': 1.05, 'halberdier': 1.05, 'bianca': 1.05}
 
 def record(name):
     with open(os.path.join(ROOT, 'data/paintings', name)) as f: return json.load(f)
@@ -43,8 +46,12 @@ def figure(who, seen):
     solid = np.array(big)[..., 3] > 140; tall, wide = solid.shape
     face = seen[f'sitting-{who}']['face'] / 100 * tall
     crown = np.where(solid.sum(1) > wide * .03)[0][0]
-    # The head's middle across: the weight of what stands about the face, from the brow to the chin.
+    # The head's middle across: the weight of what stands about the face, from the brow to the chin, and of nothing that
+    # stands apart from it there, a pike's shaft or a dancer's lifted arm.
     head = solid[int((crown + face) / 2):int(face + (face - crown) * .45)].mean(0)
+    clear = np.flatnonzero(head < .05); most = np.convolve(head, np.ones(wide // 8), 'same').argmax()
+    if head[most] >= .05:
+        head[:max(clear[clear < most], default=0)] = 0; head[min(clear[clear > most], default=wide):] = 0
     across = (head * np.arange(wide)).sum() / head.sum()
     # Of one size by the head, and never so small that the foot of the picture is left bare.
     size = max(CROWN / (face - crown) * SIZED.get(who, 1), (TALL - FACE) / (tall - face))
