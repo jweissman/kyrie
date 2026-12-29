@@ -2052,7 +2052,7 @@ Source: asks/2026-12-23-crossing-and-stolen-writing.md. Adds to: DR-368, DR-352.
 Two reviews the owner passed on "if it helps our sequencing". They keep DR-384's order, and say what fell out of it: what comes after a receipt. The lead's calls, which can be taken back. First, beta's evidence: each led life of the adventure census says at which step it failed (a lead found, chosen, its way in come to, the adventure entered), and the next work on wayfinding is the first step that fails, no other. Then the crossing carries, beside the offer and its receipt, a first case each of three rows that stood with none: OR-2055 (one way not offered is told apart as withheld by a rule, unknown to the player, passed over by the page, or stale when sent), OR-2056 (the civic vote with one optional instrument left out has no control of it, no computation and no dependency), and OR-2052 (the same commands cold and warm, inspected and not, in the background and before the page, come to the same offers, receipts, digest and next draw; and work begun for one game never publishes into the next). OR-2052's is taken first, with the start's work in the background, since that work grows now. The second crossing is also read by its author: a row's source opened, a condition changed, the walk replayed to that point (OR-8136's smallest case). The stolen writing's later readers read committed history alone, and its one event away from the company is the keeper moving the writing once (OR-9823, OR-2333's first case). The memory lane (OR-9665) answers for OR-2050's map of what is kept and until when. Not taken up: rights, chronicles (OR-2332, OR-2354) and one transition model for Effect and Change (OR-1205, OR-1331, OR-9878) until a story or the custody slice asks for them. The trade: the crossing is a longer slice, and nothing of it starts before the sprint's exit rows have landed.
 Source: asks/2026-12-24-receipts-and-subtraction.md. Adds to: DR-384, DR-368. Capability: VI-platform/layers.feature, VI-platform/testing.feature, VI-platform/incremental.feature. Rows: OR-2050, OR-2052, OR-2055, OR-2056, OR-8125, OR-8136, OR-8471, OR-8750, OR-9823.
 
-### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-23 · active
+### DR-386 · A foe's heavy blow is the house's own rule, and a fight easily won is told in a line · 2026-12-23 · active, in part (DR-564)
 
 "Fights are dull." The lead's calls, which can be taken back. **The heavy blow** is a rule of our own beside the SRD, whose nearest are total defense and the concentration a blow breaks. A foe draws back as a round opens and the blow lands as the next opens, so that each of the company has one turn between; one of a band at a time, in turn. A guard by the one it is aimed at turns it whole and leaves the striker open until the round ends; an act that takes a quarter of the striker's strength, or costs it its turn, breaks it; left alone, it lands whole. A guard is ready again in two turns, where it had been four. Each kind has its blow by data. Of the kinds built to the SRD's own numbers the barrow's ghoul, the king's mummy and the long centipede have none; the dead of the mound and the fire beetle keep theirs, since the first hours meet them. Rats and bats have none. The answers and their odds stand on their rows among the four, on that turn alone. It had been drawn as a guard that takes half: measured so, the choice changed little, since at first level any plain hit takes a quarter.
 **An easily won fight that comes at you** is fought through from its first moment and told in a line where you stand, its costs said and the world's state written, as one you begin already was; it is handed back if it turns.
@@ -3791,7 +3791,7 @@ one". The lead's calls, each of which can be taken back:
 
 Source: asks/2026-12-28-dancing-and-prestige.md. Capability: I-play/callings.feature. Rows: OR-13401 to OR-13403.
 
-### DR-539 · The first fight of a life has its own page, however easily it is won, and so has one with whoever bars the aim's way · 2026-12-29 · active
+### DR-539 · The first fight of a life has its own page, however easily it is won, and so has one with whoever bars the aim's way · 2026-12-29 · active, in part (DR-564)
 
 The lead's call, on the second blind play of the village, and one that can be taken back. The cat of the bone-house, "the
 best-introduced creature I have met in a while", fell to one press and one sentence, because a fight reckoned easily won
@@ -4018,6 +4018,29 @@ Source: asks/2026-12-29-who-you-are-opens-words.md. Supersedes, while it stands:
   lines; one village; no state the page cannot say.
 
 Source: asks/2026-12-29-what-beta-was-for.md. Adds to: DR-508, DR-045. Capability: III-simulation/truth-and-knowledge.feature.
+
+### DR-564 · Two of the four are read from the world, a day's food is a way past a beast, and the first fight of a life must have them too · 2026-12-29 · active
+
+How DR-547's four are read, and what follows where fewer than two stand. The lead's builder's calls, each of which can be
+taken back.
+
+- **Nobody writes them.** Cost is the reckoning's: anything over "no match for you". Wanted: it holds a way, or lies where
+  something is to be carried off, or stands before the aim followed. Others: more than one. A way: it can be spoken with,
+  fed, or met by one of the company's callings, it shrinks from something, or it shrugs off some harm.
+- **With fewer than two, a slight or a fair fight is told in a line,** the first of a life and one that bars the aim
+  among them (DR-539 had shown both whatever was in them). One that turns is handed back to the player, as before. One
+  that could go against the company is always theirs, whatever stands.
+- **A beast may be thrown a day's food,** which is sure, costs a ration, and wins nothing: it is there still, and whoever
+  wanted it gone says so. The page leads with it only where the fight could go against the company, and else sets it
+  under the blow.
+- **The crypt's foes are no stronger.** A thief alone must beat each more often than not (DR-510), and every stronger or
+  second foe tried either broke that or was still no match for a warrior.
+
+Trade-off: a warrior's first fight is still one she wins in a round, behind which there is something wanted and beside
+which there are two other ways; what it costs her is open (OR-13506).
+
+Source: asks/2026-12-29-playtest.md. Adds to: DR-547. Supersedes in part: DR-539, DR-386. Capability:
+I-play/fights.feature. Rows: OR-13505, OR-13506, OR-13520.
 
 ## Done
 
