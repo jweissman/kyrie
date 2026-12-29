@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { PlaceAsked } from '../../src/frame/place-question';
 import { TimeRow } from '../../src/frame/time-row';
+import { ThingsRow } from '../../src/frame/things-row';
 import { WaysRow } from '../../src/frame/ways-row';
 import { Tiny } from '../support/tiny';
 
@@ -108,7 +109,56 @@ describe('the ways of a place of more rows than two pages hold', () => {
     for (const [ways, things] of [[4, 0], [2, 6]] as const) {
       const pages = new Pages(await start(green(ways, things)));
       expect(pages.rows.flat()).not.toContain('More ways…');
-      expect(pages.all.length).toBe(things ? 3 : 2);
+      expect(pages.all.length).toBe(2);
     }
+  });
+});
+// OR-13261: a room of a laden company's site was read as six and nine pages, one turned for every three things in it.
+describe('what there is to do at a place of more rows than two pages hold', () => {
+  // A thing of so many acts, each a row of its own while there is room.
+  const desk = (at: string, acts: number) => `Thing desk "a desk" at ${at} { State shut "A desk.". State done "A desk.".
+    ${['Dust', 'Wax', 'Tip', 'Oil'].slice(0, acts).map((x, i) => `Change c${i} "${x} the desk" from shut to done.`)
+    .join('\n')} }`;
+  const placed = (ways: number, things: number, more = '') =>
+    green(ways, things).replace('Company party', `${more}\n  Company party`);
+  const acts = (pages: Pages) => pages.asked({}).others!.concat(pages.all[0]!.rows
+    .map(r => ({ id: r.id, label: r.label, command: r.command! }))).map(r => r.label);
+  const asked = (pages: Pages, asking: string) => [0, 1, 2, 3].flatMap(page => pages.asked({ page, asking }).rows);
+  const behind = (pages: Pages) => asked(pages, ThingsRow.id)
+    .filter((r, i, all) => !r.command!.startsWith('focus:') && all.findIndex(x => x.id === r.id) === i).map(r => r.label);
+  it('is behind one row that names it, as little as does, each act there at a press and on no page beside', async () => {
+    const pages = new Pages(await start(placed(2, 6))), rows = pages.all.flatMap(p => p.rows);
+    expect(pages.all.map(p => p.rows.length + p.controls.length <= 4)).toEqual([true, true]);
+    const more = rows.find(r => r.id === ThingsRow.id)!, things = behind(pages);
+    expect(pages.asked({ asking: ThingsRow.id }).says).toBe('What do you do here?');
+    expect(more.note!.toLowerCase().split(', ')).toEqual(things.map(l => l.toLowerCase()));
+    expect(pages.rows.at(-1)!.slice(-2)).toEqual(['Wait…', 'Back']);
+    expect(rows.map(r => r.label).filter(l => things.includes(l))).toEqual([]);
+    expect([...things, ...rows.map(r => r.label)].filter(l => l.startsWith('Pry')).sort())
+      .toEqual(['barrel', 'basket', 'chest', 'coffer', 'crate', 'trunk'].map(x => `Pry the ${x} open`));
+  });
+  // The acts of one thing stand each on the page where they fit (OR-11130); where they do not, its look asks for them.
+  it('stands act by act where two pages hold it, a thing of several acts behind its one look before anything else', async () => {
+    const small = new Pages(await start(placed(2, 0, desk('green', 3))));
+    expect(small.rows.flat().filter(l => l.endsWith('the desk'))).toHaveLength(3);
+    const large = new Pages(await start(placed(3, 1, desk('green', 4)))), [look] = large.all.flatMap(p => p.rows)
+      .filter(r => r.id === 't__desk#look');
+    expect([large.all.length, look?.command]).toEqual([2, 'focus:ask:t__desk#look']);
+    expect(large.rows.flat()).not.toContain('More to do here…');
+    expect(large.asked({ asking: look!.id }).rows.map(r => r.label))
+      .toEqual(['Dust the desk', 'Wax the desk', 'More…', 'Back']);
+  });
+  // The ways a page of its own had been turned to for, asked for with it; and no fold behind a fold.
+  it('is gathered beside the ways where neither would do alone, and what is behind either is done at a press', async () => {
+    const pages = new Pages(await start(placed(7, 5, desk('green', 4))));
+    const ids = pages.all.flatMap(p => p.rows).map(r => r.id);
+    expect(pages.all.length).toBe(2);
+    expect([WaysRow.id, ThingsRow.id].map(id => ids.filter(x => x === id).length)).toEqual([1, 1]);
+    const all = [WaysRow.id, ThingsRow.id].flatMap(id => asked(pages, id));
+    expect(all.filter(r => r.command!.startsWith('focus:ask:')).map(r => r.label)).toEqual([]);
+    const looks = ids.filter(id => id.endsWith('#look')).flatMap(id => asked(pages, id));
+    const seen = new Set([...pages.rows.flat(), ...all.map(r => r.label), ...looks.map(r => r.label)]);
+    expect(lanes.slice(0, 7).map(l => `To ${l}`).filter(l => !seen.has(l))).toEqual([]);
+    expect(acts(pages).filter(l => /^(Pry|To )|desk$/.test(l) && !seen.has(l))).toEqual([]);
   });
 });
