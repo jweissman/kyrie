@@ -40,6 +40,11 @@ describe('the row the Spectrum lights as a screen comes', () => {
     const html = renderToStaticMarkup(createElement(ZxScreen.View, { parts }));
     expect(html.match(/will not serve you/g)).toHaveLength(1);
     expect(/class="zx-row lit[^"]*"[^>]*data-row="([^"]+)"/.exec(html)?.[1]).toBe(TradeQuestion.back.id);
+    // The page that asks whether to buy or sell is a screen apart from the side come to, each lit anew.
+    const { list, ...ask } = frame.question!.talk!;
+    expect(list).toBeDefined();
+    const asking = { ...app, state: { frame: { ...frame, question: { ...frame.question, talk: ask } }, open: [] } };
+    expect(ZxTrade.parts(asking as unknown as ReaderApp).id).not.toBe(parts.id);
     expect(ZxRows.lights([row('mail', { shut: 'dear' }), row('oil', { spent: true })], 0)).toBe(1);
     expect(ZxRows.lights([row('mail', { shut: 'dear' })], 0)).toBe(0);
     expect(ZxRows.lights([row('mail', { shut: 'dear' })], -1)).toBe(-1);
