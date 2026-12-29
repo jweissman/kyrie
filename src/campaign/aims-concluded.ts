@@ -1,5 +1,5 @@
-import { type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing, Delta,
-  KyrObjectives, QueryIndex } from 'kyr-lang';
+import { type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing,
+  ComputedRelations, Delta, KyrObjectives, QueryIndex } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { ActBrought } from './act-brought';
 import type { ActConsequence } from '../record/act-consequence';
@@ -130,13 +130,20 @@ export class AimsConcluded {
     return new Set(this.leaves(p).filter(l => before.test(l.leaf) !== after.test(l.leaf))
       .flatMap(l => [this.said(l.leaf), `!${this.said(l.leaf)}`]));
   }
+  // One that compares what the rest of its condition has bound, its names still open (within(?p, ?s) of `peril(?s) and
+  // at(c, ?p) and within(?p, ?s)`), is no fact by itself, and is asked of nothing: a barrow gone into with an aim held
+  // for as long as nothing meant the company harm had stopped the game (OR-13259).
+  private static compares(p: Predicate): boolean {
+    return p.kind === 'call' && ComputedRelations.has(p.name) && p.args.some(a => a.startsWith('?'));
+  }
   // What the end of an aim turns on.
   private static waits(o: Objective, module: Module): ReadonlySet<string> {
     return new Set(this.leaves(this.opened(KyrObjectives.ending(o), module)).map(l => `${l.denied ? '!' : ''}${this.said(l.leaf)}`));
   }
   private static leaves(p: Predicate, denied = false): Leaf[] {
     if (p.kind === 'and' || p.kind === 'or') { return [...this.leaves(p.left, denied), ...this.leaves(p.right, denied)]; }
-    return p.kind === 'not' ? this.leaves(p.value, !denied) : p.kind === 'boolean' ? [] : [{ leaf: p, denied }];
+    return p.kind === 'not' ? this.leaves(p.value, !denied)
+      : p.kind === 'boolean' || this.compares(p) ? [] : [{ leaf: p, denied }];
   }
   // A name left open is any ("?f" and "?what" the same).
   private static said(p: Predicate): string {
