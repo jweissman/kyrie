@@ -15,7 +15,7 @@
     "packages/kyr-lang/test/ending-settles.test.ts": 6,
     "packages/kyr-lang/test/exclusive-one.test.ts": 12,
     "packages/kyr-lang/test/fact-join.test.ts": 65,
-    "packages/kyr-lang/test/fact-lineage.test.ts": 137,
+    "packages/kyr-lang/test/fact-lineage.test.ts": 85,
     "packages/kyr-lang/test/failure-told-company.test.ts": 14,
     "packages/kyr-lang/test/forked-map.test.ts": 117,
     "packages/kyr-lang/test/front-matter.test.ts": 11,
@@ -937,7 +937,7 @@
     "test/small/no-rest-in-reach.test.ts": 310,
     "test/small/no-wound-no-bleeding.test.ts": 295,
     "test/small/noticed-by-a-calling.test.ts": 1596,
-    "test/small/npc-told.test.ts": 377,
+    "test/small/npc-told.test.ts": 181,
     "test/small/offer-four.test.ts": 413,
     "test/small/offer-page.test.ts": 28,
     "test/small/offer-reasoned.test.ts": 105,
@@ -1557,6 +1557,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 105,
-    "test/small/said-held.test.ts": 19
+    "test/small/said-held.test.ts": 19,
+    "test/small/asked-of-less.test.ts": 39
   }
 }

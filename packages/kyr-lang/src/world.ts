@@ -27,13 +27,12 @@ export class World<D extends WorldDefinition = Module> {
   // A globally unique stamp per write to each relation or measure name, so views derived from some names can tell
   // whether those names changed between two worlds.
   private stamps = new Stamps();
-  // Which line of worlds this one is of: a world built from state starts one, and the worlds forked from it are of
-  // it; only between worlds of one line do stamps say what changed.
+  // The line of worlds it is of: a world built from state starts one, and those forked from it are of it; only between
+  // worlds of one line do stamps say what changed.
   private static lines = 0; private lineage = ++World.lines;
   // The world's content as two order-free sums of each fact's and measure's hash, kept as they are written, so that
   // telling two worlds apart (a planner's visited states) never sorts every fact (see key).
-  private sums: [number, number] = [0, 0];
-  private memoSnapshot?: WorldState;
+  private sums: [number, number] = [0, 0]; private memoSnapshot?: WorldState;
   // Who and what came into this line of worlds as itself, in the order they came (introduce), apart from what an
   // installation declares (withModule).
   private came: readonly Entity[] = [];
@@ -156,7 +155,8 @@ export class World<D extends WorldDefinition = Module> {
     World.signatures.set(module, built); return built;
   }
   private bind(call: Call, bindings: Record<string, string>): Call {
-    return { ...call, args: call.args.map(arg => World.value(arg, bindings)) };
+    const args = call.args.map(arg => World.value(arg, bindings));
+    return args.every((arg, i) => arg === call.args[i]) ? call : { ...call, args };
   }
   // What a name stands for. Within a query's body a parameter stands for the body's own variable for it, which may
   // since have been bound: asking a query of it then asks of what it was bound to, not of it as if it were open (a

@@ -45,12 +45,16 @@ export class Owed {
   // The schemas that could pay: Topics, with someone to speak them, and an act said to someone of its own that names
   // the thing it is paid for (a bounty, by the band; OR-13479). Only those grounded (OR-5412: the telling had
   // grounded every act the company could take, to read a few), through the line the whole is (Campaign.offeredOf).
-  private static readonly speaking = new WeakMap<Module, ReadonlySet<string>>();
-  private static spoken(module: Module): ReadonlySet<string> {
-    let kept = this.speaking.get(module);
+  private static spoken(module: Module): ReadonlySet<string> { return this.said(module).spoken; }
+  // And what each aim promises: both what the module says, which nothing in play changes, read of its acts once.
+  private static readonly sayings = new WeakMap<Module, { spoken: ReadonlySet<string>;
+    promised: WeakMap<Objective, { who: string; coin: number }[]> }>();
+  private static said(module: Module) {
+    let kept = this.sayings.get(module);
     if (!kept) {
-      kept = new Set(module.actions.filter(a => a.speaker && (a.topic || this.names(a))).map(a => a.id));
-      this.speaking.set(module, kept);
+      kept = { spoken: new Set(module.actions.filter(a => a.speaker && (a.topic || this.names(a))).map(a => a.id)),
+        promised: new WeakMap() };
+      this.sayings.set(module, kept);
     }
     return kept;
   }
@@ -83,14 +87,21 @@ export class Owed {
   // What the company knows that it is owed: of the aims it holds, each that ends as somebody is told that a thing is
   // done, and pays for it; who pays, and how much coin.
   static debts(module: Module, held: readonly Objective[]): { who: string; coin: number }[] {
+    const kept = this.said(module).promised;
     return held.flatMap(o => {
-      const wants = new Set([...this.denied(o.when), ...o.until?.kind === 'call' ? [this.key(o.until)] : []]);
-      const pays = module.actions.find(a => !!a.speaker && wants.size > 0 && this.spoken(module).has(a.id)
-        && a.success.some(c => c.kind === 'assert' && wants.has(this.key(c.call))) && this.done(a.requires));
-      const coin = (pays?.success ?? []).reduce((n, c) => n + (c.kind === 'increase' && c.value.kind === 'number'
-        && c.call.name === 'quantity' && c.call.args[0] === 'actor' && c.call.args[1] === 'gold' ? c.value.value : 0), 0);
-      return coin > 0 ? [{ who: pays!.speaker!, coin }] : [];
+      const had = kept.get(o) ?? this.promise(module, o);
+      kept.set(o, had);
+      return had;
     });
+  }
+  // What one aim promises, which debts keeps (OR-13572: read of all the acts at every page of a town, for every aim).
+  private static promise(module: Module, o: Objective): { who: string; coin: number }[] {
+    const wants = new Set([...this.denied(o.when), ...o.until?.kind === 'call' ? [this.key(o.until)] : []]);
+    const pays = module.actions.find(a => !!a.speaker && wants.size > 0 && this.spoken(module).has(a.id)
+      && a.success.some(c => c.kind === 'assert' && wants.has(this.key(c.call))) && this.done(a.requires));
+    const coin = (pays?.success ?? []).reduce((n, c) => n + (c.kind === 'increase' && c.value.kind === 'number'
+      && c.call.name === 'quantity' && c.call.args[0] === 'actor' && c.call.args[1] === 'gold' ? c.value.value : 0), 0);
+    return coin > 0 ? [{ who: pays!.speaker!, coin }] : [];
   }
   // What an aim waits to have so, where its author names no other end: the calls its condition denies.
   private static denied(p: Predicate): string[] {

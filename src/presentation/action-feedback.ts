@@ -6,7 +6,7 @@ import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
 import type { CampaignView } from '../campaign-view'; import { ToldWitness, type CampaignEvent } from '../record';
-import { PlayerView, type PlayerSnapshot } from './player-view';
+import { PlayerView, type PlayerSnapshot } from './player-view'; import { Chronicle } from './chronicle';
 import { CombatPresenter } from './combat-presenter';
 import { Fought } from './fought'; import { LightWaning } from './light-waning'; import { Presence } from './presence';
 import { Outmatched } from './outmatched';
@@ -477,8 +477,8 @@ export class ActionFeedbackView {
     return { resources, attempt: this.attempt(campaign, event, before),
       result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),
-      immediate: [...combat, ...waning.map(text => ({ text })), ...PlayerView.chronicle(campaign).filter(e => e.kind === 'npc'
-        && e.at > before.elapsed && e.at <= event.elapsed).map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
+      immediate: [...combat, ...waning.map(text => ({ text })), ...Chronicle.witnessed(campaign, before, event)
+        .map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
       ...this.ran(event, names, waning), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
