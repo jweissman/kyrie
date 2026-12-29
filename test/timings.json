@@ -3174,6 +3174,7 @@
     "test/village-yard.test.ts": 4000,
     "data/adventures/smoor/specs": 32530,
     "data/adventures/kettlewarm/specs": 85850,
-    "test/said-held.test.ts": 1500
+    "test/said-held.test.ts": 1500,
+    "test/mine-wronged.test.ts": 8500
   }
 }

@@ -459,9 +459,8 @@ Feature: Narration
       its sluice and the Wardens' warning are simulated already, and nobody above ground is told to care. The valley's
       water seen to be wrong in the first minutes, asked for by somebody once the crypt is quiet, named by the aim, its
       price said at the last gate, and known at the well; then the other kinds of deep place, each by lines of its own
-      file. The waterworks is done (OR-13507), and the barrow (OR-13509). A wrong for each of the others, seen on
-      the green as plainly as a dry well: the Delvers' mine, a crack goes across the green and is wider each morning, over a gallery that something is still
-      digging; the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
+      file. The waterworks is done (OR-13507), the barrow (OR-13509) and the mine (OR-13546). A wrong for
+      each of the others, seen on the green as plainly as a dry well: the Stone-Singers' halls, the church bell is rung and makes no sound, and no dog barks; the mint, every
       coin in the village has gone smooth on both sides, and the trader weighs them. Each errand is to go
       by the greatest sight of its place, as the key's goes by the ledge over the hall
     Status: open (29 Dec): the waterworks' tales are told again (cold/tales/2026-12-29-dry-well.md), and the
@@ -533,6 +532,26 @@ Feature: Narration
       where the deep place has none (works.made), signs named for no one village's trouble, a thing that is laid down and
       leaves the company, what the one left behind tells (told), what brought to the seal keeps those behind it in (held),
       and what the thing does to whoever has it (changed)
+    When: M22-beta, Game
+
+  @OR-13546 @P2 @requirement
+  Scenario: The dead of the mine under a village are a man short, and the crack over them is wider each morning
+    Wanted: The five steps for the Delvers' mine by the door the waterworks and the barrow have (OR-13507, OR-13509), all
+      in its own file, with a sign of the dead's own that is told of on the way down, opens the last gate, and is heard at
+      home | the owner, 29 December (asks/2026-12-29-the-tale-told-after.md, DR-545)
+    Spec: test/mine-wronged.test.ts
+    In: the wrong under the village, by the mine
+    Test: is seen on the green, and is in the world by an empty hook
+    Test: comes home to the crack right, and is told so once
+    Test: comes home to the crack ill, and is told so once
+    Test: comes home to the crack healed, and is told so once
+    Test: comes home without the token to the digging still going on, and is told so once
+    Test: says beforehand what taking a token off again would cost, and it costs that
+    Test: has the one left behind say how the dead rap, and what to look for under the wall
+    Test: has the wall taken down from below by that rapping, for whoever has the token and for nobody else
+    Test: has somebody at home hear it from whoever had the token, once
+    Status: closed (29 Dec, mine-wrong-1229): a party took one dead miner's token off its hook, and the rest are a man
+      short, digging up under the green for another. It wanted no code: a wrong's fields, as the barrow left them, held it
     When: M22-beta, Game
 
   @OR-13494 @P3 @requirement

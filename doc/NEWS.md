@@ -688,6 +688,11 @@ unchanged: would a player willingly make a fifth expedition?
   Pimpernel and Rushlight, not "Pixie 1" and "Pixie 2", and are introduced as the fight opens; a wolf or a raven that
   comes at your call has a name for its kind (OR-13584, DR-587).
 
+- **A village over the Delvers' mine has a crack across its green,** and it is wider every morning. Somebody took one dead
+  miner's token off its hook, so the rest are a man short, and they are digging up for another. The delver left behind
+  says how they rap for him; the same three and two on the wall has it taken down from below. The healer hears it from you
+  at home, for you have been tapping on her sill (OR-13546).
+
 ## Next to land
 
 - **The loop, for whoever looks about:** coming home on one page, the town's page with what you have begun first, and a
