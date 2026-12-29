@@ -5,6 +5,8 @@ import type { ProcessSource } from './process-view';
 
 // by: who has asked it, where the hour is theirs.
 export interface Asking { here: boolean; left?: number; by?: string }
+// A story by its installation, where it is staged, and whom its core is of.
+interface Core { story: string; place?: string; of: readonly string[] }
 
 // What somebody who goes with the company has put to it (a favour: OR-11135): a story whose core is theirs ("what
 // {asker} asks; of asker"). Each of its ends is an answer, waited for as the answer to a question just put is.
@@ -28,6 +30,15 @@ export class ProcessAsks {
   // Who has asked something of the company so far, of those who go with it, answered or not: known from their story as
   // it comes in, on the leg it is asked on, where the rules write that it was asked (askedFavour) only at the next.
   static askers(at: ProcessSource): readonly string[] { return [...this.asked(at).values()]; }
+  // The story by which somebody still waits on an answer, of those offered, and where they asked it, if the company is
+  // there no longer (away): none, once they are answered.
+  static unanswered(at: ProcessSource, who: string, offered: readonly Operator[]):
+    { story: string; away?: string } | undefined {
+    const asked = this.asked(at), { world, module, playerActor: company } = at;
+    const core = this.cores(module).find(c => asked.get(c.story) === who
+      && offered.some(a => a.identity?.installation === c.story && this.answers(at, a)));
+    return core && { story: core.story, ...core.place && core.place !== world.one('at', company!) ? { away: core.place } : {} };
+  }
   // The stories, each by its installation, whose core is of one who goes with the company, and who that is.
   private static asked(at: ProcessSource): ReadonlyMap<string, string> {
     return ProcessMemo.once(at, 'asks', () => {
@@ -38,7 +49,7 @@ export class ProcessAsks {
       }));
     });
   }
-  private static cores(module: Module): readonly { story: string; place?: string; of: readonly string[] }[] {
+  private static cores(module: Module): readonly Core[] {
     return ProcessMemo.of(module, 'cores', () => (module.semantic ?? []).flatMap(r => {
       if (r.input.kind !== 'situation' || !r.names?.installation) { return []; }
       const { spec } = r.input, { installation: story, entities } = r.names;
