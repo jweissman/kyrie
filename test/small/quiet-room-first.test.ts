@@ -59,7 +59,7 @@ describe('the rooms of a site still to be seen', () => {
     await t.play('To the wardens\' hall');
     expect(golds(t)).toEqual(['Into the lower cistern']);
   });
-  // The gold went to a dead end, the reading-room's row beside it saying "the way deeper" (impatient-presser-v3-12, P30).
+  // The gold went to a dead end, a room's row beside it saying "the way deeper" (impatient-presser-v3-12, P30).
   it('are led to by the way the makers\' signs show, before a nearer one', async () => {
     const t = await start(site('Initially Assert leadsDeeper(colonnade, hall).'));
     expect([golds(t), looks(t)]).toEqual([['To the wardens\' hall'], [false]]);
