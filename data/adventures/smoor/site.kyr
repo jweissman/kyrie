@@ -1,0 +1,29 @@
+Module smoor "The Common Fire" {
+  Description "Smoor, under its crag, on the one day of the year when every fire in it is out, and a child has not come up the Flue with the town's ember.".
+  Place country "the Smoor country" is region within imbar.
+  Place smoor "Smoor" is settlement within country.
+  Place flue "the Flue" is site within country.
+  Place road "the road into Smoor" is room within smoor outdoors.
+  Place square "the square" is room within smoor outdoors.
+  Place hall "the Hearthwarden's hall" is room within smoor indoors.
+  Place cottage "Master Mossop's kitchen" is room within smoor indoors.
+  Place inn "the taproom of the Damper" is room within smoor indoors.
+  Place bakehouse "the bakehouse" is room within smoor indoors.
+  Place almshouse "the Almshouse day-room" is room within smoor indoors.
+  Place stack "the Stack" is room within flue underground.
+  Place below "the Flue below" is level within flue.
+  Place gullet "the Craw" is room within below underground.
+  Place seam "the Hob" is room within below underground.
+  Passage crag_street "the Crag Street" is road between road and square taking 5 minutes.
+  Passage hall_door "the Hall door" is door between square and hall taking 5 minutes.
+  Passage cottage_door "Master Mossop's door" is door between square and cottage taking 5 minutes.
+  Passage inn_door "the Damper's door" is door between square and inn taking 5 minutes.
+  Passage bake_door "the bakehouse door" is door between square and bakehouse taking 5 minutes.
+  Passage alms_door "the Almshouse door" is door between square and almshouse taking 5 minutes.
+  Passage hall_hearth "the Common Hearth" is shaft between hall and stack taking 15 minutes opening when hearthLeave(party) "The Common Hearth is the Hearthwarden's, and she stands in front of it.".
+  Passage inn_hearth "the taproom chimney" is shaft between inn and stack taking 15 minutes hidden until branches_known.
+  Passage bake_hearth "the back of the bakehouse oven" is shaft between bakehouse and stack taking 15 minutes hidden until branches_known.
+  Passage alms_hearth "the Almshouse range" is shaft between almshouse and stack taking 15 minutes hidden until branches_known.
+  Passage long_drop "the Long Drop" is shaft between stack and gullet taking 30 minutes needing rope.
+  Passage the_fall "the fall of soot and stone" is crawl between gullet and seam taking 20 minutes opening when state(fall, open) "Soot and fallen stone fill the Craw from floor to roof.".
+}

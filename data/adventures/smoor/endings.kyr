@@ -1,0 +1,102 @@
+Module smoor "The Common Fire" {
+  Query lit() means litPot(party) or litStruck(party) or litBrazier(party).
+  Query fatesDone() means fatedCressy(party) and fatedMossop(party) and fatedTegan(party) and fatedPim(party).
+  Relation fatedCressy(group). Relation fatedMossop(group). Relation fatedTegan(group). Relation fatedPim(group).
+
+  Rule bell_tolls when bellOn() and not lit() once says "The bell in the Hall tower strikes six over a town with nothing to light. The square goes quiet, and then someone laughs, badly, and somebody else tells him to stop." {
+  }
+  Observe hob_glowing at seam as sign when state(ember, glowing) and not emberFed(party) "Pim holds the pot in her lap with her coat round it. The scuttle is empty. The lace of her left boot is missing, and she has not mentioned it.".
+  Observe hob_fed at seam as sign when state(ember, glowing) and emberFed(party) "The ember is steady now. Pim sits with her hands in her lap, which is the first time she has let go of the pot.".
+  Observe hob_cold at seam as sign when state(ember, cold) "Pim has the pot against her chest with both arms round it, as though it were still warm. She is looking at the wall.".
+  Observe hob_struck at seam as sign when state(ember, struck) "Pim watches the new coal without blinking. She has not touched it since you lit it.".
+
+  Action bring_pim "Take Pim and the pot up by the Long Drop" at seam with pim {
+    Requires state(fall, open) and holding(actor, rope) and not pimUp(party).
+    Time 60 minutes.
+    On success { Give sm_pot to actor. Assert pimUp(actor). Assert at(pim, bakehouse). Assert at(actor, bakehouse). }
+    Result "Pim ties the loop of the sweep's line round the pot and then round herself, and goes up the Drop in front of you without a word. At the top she steps out of the oven, into the bakehouse, into Tegan.".
+  }
+
+  Action give_pot_alive "Put the ember-pot in the Hearthwarden's hands" at hall with ysolde {
+    Requires holding(actor, sm_pot) and state(ember, glowing).
+    Time 10 minutes.
+    On success { Spend sm_pot from actor. Assert litPot(actor). }
+    Result "Ysolde Venables lifts the lid and looks at the ember for a long time. 'It is the same,' she says. She sets it in the cradle on the stool, and lays the first taper in it, and the Common Hearth is lit.".
+  }
+  Action give_pot_struck "Put the ember-pot in the Hearthwarden's hands" at hall with ysolde {
+    Requires holding(actor, sm_pot) and state(ember, struck).
+    Time 10 minutes.
+    On success { Spend sm_pot from actor. Assert litStruck(actor). }
+    Result "Ysolde Venables lifts the lid. She looks into the pot, and at your face, and at the pot.".
+  }
+  Action give_pot_dead "Open the ember-pot before the Hearthwarden" once at hall with ysolde {
+    Requires holding(actor, sm_pot) and state(ember, cold).
+    Time 10 minutes.
+    On success { Assert pimTold(actor). }
+    Result "She looks at the grey ash for a good while. 'Then it is out,' she says, evenly. 'I had thought it might be.' She puts the lid back. 'I will not light a town from nothing. Bring me something that is a fire.'".
+  }
+  Action give_brazier "Set the old men's brazier before the Hearthwarden" at hall with ysolde {
+    Requires holding(actor, sm_brazier) and pimUp(party) and wardenYields(party).
+    Time 10 minutes.
+    On success { Spend sm_brazier from actor. Assert litBrazier(actor). }
+    Result "Thirty old people file into the Hall behind Jonty Bodkin. Ysolde Venables does not look at them. She takes a taper from the box, and holds it a moment above the pan, and her hand is steady.".
+  }
+  Action defy_brazier "Light a taper at the brazier yourself, and walk it to the Hearth" at hall before ysolde {
+    Requires holding(actor, sm_brazier) and pimUp(party) and not wardenYields(party).
+    Time 10 minutes.
+    On success { Spend sm_brazier from actor. Assert litBrazier(actor). Assert defied(actor). }
+    Result "Ysolde Venables says your name, and then, because she has not been told it, the word stop. You do not. The taper catches. You hold it to the Common Hearth, which is cold and has been cold for thirty years in that exact place, and the tinder takes.".
+  }
+
+  Rule fate_cressy when lit() and not fatedCressy(party) and cressyShamed(party) says "Lazarus Cressy stood in the Hall at the bell and said what he had dug and for whom, in the voice of a man reading a bill. He was not struck. Ysolde Venables took his licence, and his boots, which were black, and gave him a pair of Tegan's husband's, and sent him out of Smoor by the Gaunt road. The Craw is shut to diggers now. Nobody will say what the sweeps are paid in its place." {
+    Assert fatedCressy(party).
+  }
+  Rule fate_cressy_hushed when lit() and not fatedCressy(party) and cressyHushed(party) says "Lazarus Cressy left Smoor on the morning carrier with his bags and no ink. Nobody asked where. He wrote once, from Gaunt, and signed the letter with a crooked line, and enclosed forty crowns for the sweeps' guild without a word of what they were for." {
+    Assert fatedCressy(party).
+  }
+  Rule fate_cressy_paid when lit() and not fatedCressy(party) and cressyPaid(party) says "Lazarus Cressy was seen at the Damper the next night, buying a round for the first time in his life, and was not thanked. The Craw has been dug twice since, by other men, by lantern, and the sweeps have found it each time and said nothing. It is not a story that is finished." {
+    Assert fatedCressy(party).
+  }
+  Rule fate_cressy_none when lit() and not fatedCressy(party) says "Lazarus Cressy sat in the Damper until the bell and went out by the back, with the soot still on his boots. Nobody has asked him anything. He does not seem to find it a relief." {
+    Assert fatedCressy(party).
+  }
+  Rule fate_mossop when lit() and fatedCressy(party) and not fatedMossop(party) and mossopShamed(party) says "Ambrose Mossop was carried to the Hall on a door, in his quilt, by four sweeps. He said it himself, once, all of it, without a cough, and the Hall heard him in a silence you could have swept. Then the Warden asked him whether the Flue was clean, and he said yes, and she said that would do." {
+    Assert fatedMossop(party).
+  }
+  Rule fate_mossop_quiet when lit() and fatedCressy(party) and not fatedMossop(party) says "Ambrose Mossop did not go to the Hall. He lay in his bed and whistled down the pipe, three times, until a small voice knocked back, and then he slept for fourteen hours. What he took for his chest, and what he took it for, is not a thing Pim has asked." {
+    Assert fatedMossop(party).
+  }
+  Rule fate_tegan_first when lit() and fatedMossop(party) and not fatedTegan(party) and bakeFirst(party) says "The Warden lit the Crag Street first, and the Almshouse, and then, to a murmur, she walked herself to the bakehouse with her own taper before the Hall. Tegan Pottinger said later that she never asked for it, which is true, and that it was not required, which is also true. The oven was up by eight. The Almshouse table had bread at ten." {
+    Assert fatedTegan(party).
+  }
+  Rule fate_tegan_plain when lit() and fatedMossop(party) and not fatedTegan(party) says "The bakehouse was lit fourth, in the order of the streets, and the oven was up by nine. The Almshouse table had bread at eleven, and Tegan Pottinger said it was worth waiting for, and was not asked." {
+    Assert fatedTegan(party).
+  }
+  Rule fate_pim_pot when litPot(party) and fatedTegan(party) and not fatedPim(party) says "Pim Skerry slept through the second bell on the flour-bin, with a bun in her fist, and woke at dawn to find a boot-lace on her chest that someone had tied in a bow. The Master has told her she is to have the boots resoled, and Smoor has heard it." {
+    Assert fatedPim(party).
+  }
+  Rule fate_pim_struck_told when litStruck(party) and not pimHushed(party) and fatedTegan(party) and not fatedPim(party) says "Pim Skerry told the Hall what the pot had held, in a voice that carried to the back. She did not cry until Ysolde Venables had finished answering, and then she cried as if someone had given her permission." {
+    Assert fatedPim(party).
+  }
+  Rule fate_pim_struck_hush when litStruck(party) and pimHushed(party) and fatedTegan(party) and not fatedPim(party) says "Pim Skerry has not said the word out. She sits in the Hob on Sweeping Day, in the warm, and when the pot is on her knees she says to it, not quite aloud, that it is a good coal, and it burns." {
+    Assert fatedPim(party).
+  }
+  Rule fate_pim_brazier when litBrazier(party) and fatedTegan(party) and not fatedPim(party) says "Pim Skerry was asked, afterwards, whether the fire was the same one. She said it was a fire, and that she would take another bun." {
+    Assert fatedPim(party).
+  }
+
+  Ending e_pot "The Ember Comes Up" when litPot(party) and fatesDone()
+    "The Common Hearth is lit, and the taper goes out into the Crag Street and along it, house to house, until by seven there is smoke over Smoor and the crag has begun to breathe. It is the same ember. Pim Skerry says it is the same ember, to anyone who asks, in a voice that dares them to ask again. In the Hob, under the quiet of the Stack, the warm place goes on being warm and does not say what it thinks.".
+  Ending e_struck_told "A Coal Struck in the Dark" when litStruck(party) and not pimHushed(party) and fatesDone()
+    "The Warden lit the Hearth from it, and said so, to the Hall, in the same breath as the lighting. 'It is a new fire. It is lit from a child's breath, and from willow, and from a baker's tinderbox. I will light the town from it, and so will whoever keeps this Hearth after me. If you find it worse, say so now.' Nobody did. At the third house of the Crag Street somebody began to sing, off-key, and the street joined in.".
+  Ending e_struck_hush "The Fire That Was Never Out" when litStruck(party) and pimHushed(party) and fatesDone()
+    "Ysolde Venables lit the town and said nothing. At the door of the Almshouse, as Dorcas Grice took the taper, she said, to nobody, that it was a good ember for a day of that kind, and was a long time looking at the girl. The Warden knows. She will not ever say. It is one of the things a Warden may not know.".
+  Ending e_brazier "The Almshouse Coal" when litBrazier(party) and not defied(party) and fatesDone()
+    "Smoor was lit from the old men's pan, carried up the Crag Street by thirty people in coats, with Jonty Bodkin at the head of it calling the cards. The Warden lit the first taper and gave it to Dorcas Grice. The brazier is in the Hall now, under the stool, and nobody has fined it. The Common Hearth is kept from it, and the ember, when the sweeps next carry it down, is carried in the old men's pan, to be banked in the Hob. It is not a thing that is written down.".
+  Ending e_defied "Smoor Lights Itself" when litBrazier(party) and defied(party) and fatesDone()
+    "Ysolde Venables did not stop you. At the Hearth she stood aside, and the taper caught, and the town went through the Hall with its tapers in a long quiet line and not one of them looked at her. She lit the last house of the street herself, at dusk, in silence. She has not forgiven you. She has not turned the brazier out of the Almshouse. She is a Warden who now knows what the cold will do to a rule, and that is not nothing.".
+  Ending e_cold "A Cold Night" when coldOn() and pimUp(party) and not lit()
+    "The bell at six went unrung. At eight the Warden still stood at the Hearth, and nobody had a fire to give her, and Dorcas Grice carried her old people out of the Almshouse into the bakehouse, which was cold, and then into the Hall, which was colder. Tegan Pottinger baked nothing. Smoor was lit at midnight by a boy with a tinderbox, in the wrong order, and there were three dead of the cold by morning, and one was Jonty Bodkin. Pim Skerry has not carried a pot since.".
+  Ending e_late "The Hall Goes Down" when lateOn() and not pimUp(party)
+    "At seven the Warden sent the Hall down the Long Drop with picks, and the Craw came in as Mossop had said it would. They dug until midnight. Pim Skerry was found at one in the morning with the pot cold in her lap and one boot-lace left, alive and furious, saying nothing about the Master. Smoor was lit from the Almshouse's pan, by a Dorcas Grice who walked up the Crag Street with it, and the Warden let her. The soot at the Craw will not be dug again, and nobody feels clean.".
+}

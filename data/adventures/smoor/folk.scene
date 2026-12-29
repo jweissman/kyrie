@@ -1,0 +1,287 @@
+---
+id: smoor
+title: The Common Fire
+---
+// ── Ambrose Mossop, Master Sweep ────────────────────────────────────────────────────────────────────────────────
+PERSON mossop: Ambrose Mossop, at cottage
+Role "the Master Sweep of Smoor". Ancestry halfling. Pronouns he. Manner stoic. Peaceable.
+*A halfling lies in a box-bed with the quilt to his chin and a brush across it like a sword on a knight. He has not slept. His eyes go to the pipe every time he starts a sentence.*
+MOSSOP. You are not the Warden. She would have knocked. Sit; I am not catching.
+AGAIN:
+MOSSOP (he says). Well?
+FAREWELL:
+MOSSOP. Close the door. It lets the cold in. It lets everything in.
+---
+SCENE mossop-talk with mossop
+> [id mossop_day] [once] Ask how Sweeping Day goes
+MOSSOP. Fires out at dawn. The girl takes the pot down to the Hob, where the crag is warm, and banks the ember there. She sweeps the Stack while it sleeps. At the bell she carries it up the Hearth to the Warden, and the Warden lights the town. Fifty-one winters I carried it.
+*He looks at his hands on the brush.*
+MOSSOP. This one my chest said no.
+(learn sweeping_known)
+> [id mossop_pipe] [once] Ask about the pipe
+*His eyes go to it again. He tries a joke first, and does not have one.*
+MOSSOP. It goes to the Hob. I whistle, and the Hob knocks. That is how the Master talks to the sweep below, and how the sweep says she is well. She went down at four. At six I whistled, and she knocked three.
+MOSSOP. Three is shut. The way is shut, or stop. She has not said another thing since.
+(learn pim_down) (learn fall_known)
+> [id mossop_name] [once] [when knows(party, pim_down)] Ask who the girl is
+MOSSOP. Pim Skerry. Eleven. Her mother was my sweep and went into the Flue one winter and did not come out of it, and I took the child at five because she would not be taken by anybody else. She has never once been late. That is not a compliment. It is what I am afraid of.
+> [id mossop_why] [once] [when knows(party, pim_down)] Ask why he has told nobody
+MOSSOP. The Warden would send the Hall down the Drop with picks. The roof of the Craw is soot on a promise. A crowd with picks would bring it all down on the child.
+*He does not say the other reason.*
+> [id mossop_whistle] [once] [when knows(party, pim_down)] Ask him to whistle down the pipe
+*He puts the whistle to his lips and blows a long note, and then a short one. You wait. A long way down, as small as a mouse in a wall, a knock. Then three knocks. Then, because she is eleven, one more, hurried.*
+*Mossop shuts his eyes.*
+MOSSOP. One is yes. That is her. She is alive.
+(time 1) (learn pim_alive)
+> [id mossop_cant] [once] [when knows(party, pim_alive)] Ask what the knocks can say
+MOSSOP. One yes. Two no. Three shut, or stop. Four hurt. Five is fire. It is not a rich language. It has been enough.
+> [id mossop_hurt] [once] [when knows(party, pim_alive)] Have him ask whether she is hurt
+*Two knocks. No. And then, slowly, as if she had thought it over, four.*
+MOSSOP (hoarse). No, and a little. She has her mother's honesty and her mother's pride, and the two fight.
+(time 1) (learn pim_hurt)
+> [id mossop_ember] [once] [when knows(party, pim_alive)] Have him ask whether the ember lives
+*One knock. Then a scrape and a clatter, and five knocks together, and something like a lid rattling on a pot.*
+MOSSOP. It lives. She is feeding it. I gave her a scuttle of charcoal at four, and it will last until two. After two she has only what she carries.
+*He turns the brush over on the quilt.*
+MOSSOP. A sweep carries very little.
+(time 1) (learn fuel_known)
+> [id mossop_men] [once] [when knows(party, pim_alive)] Have him ask whether anybody was with her when it fell
+*A long silence. Then one knock, and a rush of them, uneven, like somebody who has been waiting to be asked. Mossop does not need to say what they mean.*
+MOSSOP. Men were there. Digging.
+*His face does not change. It is his hands that go still.*
+(time 1) (learn diggers_known)
+> [id mossop_bribe] [once] [when knows(party, diggers_known)] Ask who would dig in the Craw
+MOSSOP. Nobody.
+*Then he looks at the pipe, and at you, and he is a halfling of eighty-one with a chest that is not going to mend.*
+MOSSOP. A man at the Damper. Cressy. He buys lampblack: the oldest soot in the Flue is at the Craw, two hundred years of it, and it is the best ink-black in the March. I let him dig. He paid for a chest-doctor from Gaunt, who came, and was no use. I did not think he would dig the Craw. I did not think he would dig under the sweep.
+MOSSOP. Say what you like of me. I will say it as well, if she comes up.
+*He says a little more, quieter, about how the roof wants holding: from the right wall, slantwise, three poles, and dig from the left. He learned it digging a man out, forty years ago.*
+(time 3) (learn soot_known) (learn bribe_known) (learn props_known)
+> [id mossop_go] [once] [when knows(party, pim_alive)] Tell him you will go down
+*Mossop sits up, which costs him. From under the bed he drags a coil of rope and a lantern with a sweep's black glass.*
+MOSSOP. Not by the Hearth. The Warden stands in front of it, and she is not a woman who is told. Every hearth in Smoor is a door to the Flue. The bakehouse oven has a loose back, and Tegan leaves a bun on the step for the sweeps. The Almshouse range goes down too. So does the Damper's chimney. They all meet in the Stack, and the Stack ends in the Drop, and under the Drop is the Craw, and beyond it is the Hob.
+MOSSOP. Take her this. It is only a rope.
+*It is not only a rope. It is a sweep's line, with a knot every arm's length and a loop at the end that a small hand tied.*
+(time 2) (learn branches_known) (+1 rope) (+1 lantern)
+---
+// ── Ysolde Venables, the Hearthwarden ───────────────────────────────────────────────────────────────────────────
+PERSON ysolde: Ysolde Venables, at hall
+Role "the Hearthwarden of Smoor". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A tall woman in a grey cloak stands with her back to the Common Hearth, watching a sand-glass. She watches it as another woman might watch a door.*
+YSOLDE VENABLES. If you want the Hearth, it is lit at six. If you want something else, you are standing in front of it.
+AGAIN:
+YSOLDE. Well?
+FAREWELL:
+YSOLDE. The bell is at six. It has always been at six.
+---
+SCENE ysolde-talk with ysolde
+> [id ysolde_fire] [once] Ask about the Common Fire
+YSOLDE. One fire in Smoor is the Common Fire. Every other is lit from it, by taper, house by house, by the order of the streets. It has been carried down to the Hob on Sweeping Day and carried up again for as long as the crag has had a hearth.
+YSOLDE. I light it. That is all I do. I would not say it is a small thing.
+(learn sweeping_known)
+> [id ysolde_mossop] [once] Ask why the Master Sweep is not at the Hall
+YSOLDE. Mossop is ill. He sent a child to carry the ember. I do not say that it should not be done. I say it was not done in my time or my mother's, and I would have said so if I had been asked.
+> [id ysolde_hearth] [once only] [unless hearthLeave(party)] Ask to go down by the Common Hearth
+YSOLDE. The Hearth is not a door.
+*She says it as though she has said it before to someone, and it was a child.*
+> [id ysolde_truth] [once] [when knows(party, pim_down)] [unless hearthLeave(party)] Tell her the girl is shut in the Hob
+*She does not move for a long moment. The sand in the glass runs on.*
+YSOLDE. Since when?
+*You tell her what the pipe said.*
+YSOLDE. Since six. And he lay in that bed and told no one. And you tell me now, with ten hours of sand in the glass.
+*She turns the glass over. It is the first thing she has done in your sight.*
+YSOLDE. Go. Go down the Hearth, and do not let anybody say I was in your way. If you are not up with the girl and the pot by seven, I send the Hall down the Drop with picks. And God help the roof.
+(time 1) (hearthLeave) (learn deadline_known)
+> [id ysolde_09] [once] [when knows(party, cold09_known)] Ask about the winter of 'nine
+*The sand runs. She does not look at it.*
+YSOLDE. The Flue went cold on the third of January. A rockfall, at the Hob, and the fire went out under it, and nobody could get to the ember, and there was no Common Fire. Eleven days. I was a girl in this hall, and my husband was in the Almshouse with his father, and the Almshouse had nothing to burn.
+YSOLDE. I light the Hearth at six because it is at six that the cold gets into the old. I do not do it for the Hearth.
+> [id ysolde_brazier] [once] [when knows(party, brazier_known) and knows(party, cold09_known)] Tell her about the old men's brazier
+*She is silent for the length of a breath.*
+YSOLDE. Do you think I cannot count the charcoal that goes in at the back of the Almshouse? Fifteen winters. I have not smelled it once. A Warden may not know what the Warden may not know.
+YSOLDE. If a brazier were brought to this Hearth in front of the town, by the hands that kept it, I would light from it. I would not do it as a favour to somebody who had hidden it from me. I would do it for the cold.
+(time 1) (wardenYields)
+> [id ysolde_cressy] [once] [when knows(party, soot_known) and pimUp(party)] Tell her whose men were digging in the Craw
+*Ysolde Venables listens to all of it, without moving, and at the end she sends a boy to the Damper with a word, and no more.*
+YSOLDE. Then he will say it where I can see him.
+(time 1) (cressyShamed)
+---
+// ── Lazarus Cressy, the soot-factor ─────────────────────────────────────────────────────────────────────────────
+PERSON cressy: Lazarus Cressy, at inn
+Role "a soot-factor from Gaunt". Ancestry human. Pronouns he. Manner compassionate. Peaceable.
+*A neat man in a black coat sits by the cold hearth with a pen and no paper. His boots are black to the ankle, and the black has gone into the creases of his hands.*
+LAZARUS CRESSY. Good morning. Dreadful day for it. Nothing alight, nothing to drink that is not cold: I find it clarifies the mind.
+AGAIN:
+CRESSY (he says, a little quickly). Yes?
+FAREWELL:
+CRESSY. Do mind the step.
+---
+SCENE cressy-talk with cressy
+> [id cressy_trade] [once] Ask what a soot-factor buys
+CRESSY. Lampblack. It is what you make ink of, and the paint on a nobleman's carriage, and the black of a Star-Reader's eyepiece. Smoor's is the best in the March, for the Flue is two hundred years deep in it and has been lit every winter without a pause. I buy the upper soot from the sweeps by the sack. Honestly. At a fair rate.
+CRESSY. I do not say that is all of it.
+(learn soot_known)
+> [id cressy_gullet] [once only] [when knows(party, diggers_known) and not knows(party, bribe_known) and not knows(party, props_known)] Ask him what he knows of the Craw
+*He puts the pen down, and picks it up, and puts it down.*
+CRESSY. Nobody digs in the Craw. It is not permitted. It is a place for sweeps.
+*He looks at the cold hearth as though it might be of use.*
+(check persuasion fair) (time 3) (learn props_known)
+OTHERWISE:
+CRESSY. I am a factor in lampblack, madam, sir. I know of the Craw only by the smell of my boots.
+> [id cressy_leverage] [once] [when knows(party, bribe_known)] Tell him Mossop has told you what was dug
+*Cressy takes off his hat. There is nothing under it; he does not seem to know what to do with his hands.*
+CRESSY. We took six sacks off the left wall at four, by lantern. Wick was in front. The girl was not due up till six, I thought, I thought she was in the Stack at her brushes. Then something went in the roof. It was like a loaf being broken. Wick said, Cressy, the sweep. And I said, we cannot be seen.
+*He says it as if he is hearing it for the first time.*
+CRESSY. I have not slept. I thought if she were dead it would be known by now. I thought if she were not, it would be known. I sat in this room and thought it would be known.
+CRESSY. You hold a roof from the right wall, slantwise, three poles at least, and you dig from the left. Do it the other way and it will bring the Crag down. I should have said at six.
+(time 3) (learn props_known)
+> [id cressy_pay] [once] [when knows(party, props_known) and pimUp(party)] [unless cressyHushed] Take his forty crowns to say nothing
+CRESSY. It is not a bribe. It is a gratuity. For discretion.
+*He counts it into your palm, and he cannot look at it.*
+(+40 gold) (cressyPaid)
+> [id cressy_hush] [once] [when pimUp(party)] [unless cressyPaid] Tell him you will keep it from the Warden
+CRESSY. I do not deserve it. I will have it, I suppose.
+*He begins to cry, quietly, like a man who has been told he is not to be hanged.*
+(cressyHushed)
+> [id cressy_say] [once] [when pimUp(party)] [unless cressyPaid] [unless cressyShamed] Tell him he will say it in the Hall, to the Warden's face
+*He is silent a good while.*
+CRESSY. I think that is correct. I think I knew it was.
+(check persuasion fair) (cressyShamed)
+OTHERWISE:
+CRESSY. I could not. I could not. I could go to the sea and sell eels, and nobody would know I had ever been anything.
+---
+// ── Tegan Pottinger, the baker ──────────────────────────────────────────────────────────────────────────────────
+PERSON tegan: Tegan Pottinger, at bakehouse
+Role "the baker". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman kneads a dough she has no oven to bake, because it is that or sit down. Her arms are white to the shoulder.*
+TEGAN POTTINGER. If you are the Warden's, I am not at home. If you are a customer, I have nothing. If you have come to ask me what I will do with forty loaves of dough at six: so would I.
+AGAIN:
+TEGAN. Mind the flour.
+FAREWELL:
+TEGAN. It will rise whether or not it is wanted. That is dough.
+---
+SCENE tegan-talk with tegan
+> [id tegan_dough] [once] Ask about the dough
+TEGAN. It was set at three, for an oven that would be lit at six, which comes up at eight, so I knead it again at five and it is proved by seven and flat by nine. I have done this thirty years. Bread will be on the Almshouse table at ten at night, if I am a very fast woman.
+TEGAN. The Warden lights the Hearth in the order of the streets. The Crag Street first, and the Almshouse, and the Hall. The bakehouse is on the fourth. I do not ask for the first. I ask for the oven, and that is not a thing she hears.
+> [id tegan_pim] [once] Ask about the girl sweep
+TEGAN. Pim Skerry. She comes at four in the dark on Sweeping Day and I give her a hot bun, the last hot thing in Smoor that morning, off the banked oven. She sat on the step and ate it in four bites. She asked if a coal could be sad.
+*Tegan looks at the dough.*
+TEGAN. I said, no, they are coal. She said that is what everybody says.
+> [id tegan_oven] [once] [unless knows(party, branches_known)] Ask about the back of her oven
+*Tegan looks at the oven, and at you, and at the door.*
+TEGAN. Eighty years that oven has drawn through the Flue. There is a flue-mouth at the back that a sweep goes down, a small one, and a not-small one with a shoulder to it. I leave the plate loose for them. It is not a thing the Warden cares to have said. It is not a door. It is a flue.
+(learn branches_known)
+> [id tegan_poles] [once] [when knows(party, props_known)] Ask for her ash poles
+*She goes to the wood-stack without a word and drags out six poles, each as long as she is, cut slantwise at one end.*
+TEGAN. They are for the oven-door frame. Take them. I will say you were a customer.
+TEGAN. When the Warden lights the town, you will say the bakehouse was the first in your mind.
+(+1 sm_poles) (bakeFirst) (time 1)
+> [id tegan_tinder] [once] [when knows(party, fuel_known)] Ask if she has anything that would strike a light
+*Tegan stops kneading, and the room is very quiet.*
+TEGAN. I do not. Oh, I do. There is a thing under the flour-bin that is not allowed on Sweeping Day. If that is lit, I never saw it.
+(+1 sm_tinder)
+> [id tegan_after] [once] [when pimUp(party)] Ask Tegan to look at Pim
+*Tegan does not ask a question. She sits Pim on the flour-bin and cuts her a heel of the proving dough, raw, and a slice of yesterday's hard loaf, and a mug of cold milk, and stands over her until she has eaten it all.*
+TEGAN. Two buns. Both last-hot. Every Sweeping, until you are too old to need them.
+(+2 rations)
+---
+// ── Dorcas Grice and Jonty Bodkin, at the Almshouse ─────────────────────────────────────────────────────────────
+PERSON dorcas: Dorcas Grice, at almshouse
+Role "the matron of the Almshouse". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A woman with her sleeves rolled stands at the end of the card table with a ladle, as if it were a standard. She has a way of looking at the table that counts it.*
+DORCAS GRICE. You will find us in good order. We have been fed, wrapped, and set to cards at nine. They have been cold since the frost of 'nine, and they have been playing since the frost of this year, and nobody has complained, which is a thing I find frightening in the old.
+AGAIN:
+DORCAS (she says). Mind the table.
+FAREWELL:
+DORCAS. Do not let the draught in.
+---
+PERSON jonty: Jonty Bodkin, at almshouse
+Role "an old man at cards". Ancestry gnome. Pronouns he. Manner jovial. Peaceable.
+*A gnome of eighty-two sits with his feet under the cloth and a hand of cards held against his chest as though somebody might be looking.*
+JONTY BODKIN. Seven of spades. I never. Do you play?
+AGAIN:
+JONTY (he says, to his cards). Not now. It is a hard hand.
+FAREWELL:
+JONTY. Come back and lose to me.
+---
+SCENE dorcas-talk with dorcas
+> [id dorcas_cold] [once] Ask how the Almshouse is keeping warm
+DORCAS. Quilts. Cards. Spite.
+*She does not blink.*
+DORCAS. It is warmer in here than in the square. You will have noticed. Draw your own conclusion, and keep it in your coat.
+> [id dorcas_pim] [once] [when knows(party, fuel_known)] Tell Dorcas a girl in the Hob is out of fuel for the ember
+*Dorcas looks, for the first time, at the old man with his feet under the cloth.*
+DORCAS. Jonty.
+*Jonty does not look up. He lays a card down, and picks it up again.*
+JONTY. It is cold in the Flue, then.
+DORCAS. It is a child, Jonty.
+*He lifts the tablecloth with one finger. Under the table, on three iron legs, a shallow pan of charcoal glows, and thirty pairs of old feet are turned towards it.*
+(time 1) (learn brazier_known)
+> [id dorcas_09] [once] [when knows(party, brazier_known)] Ask why they keep a fire the Warden has forbidden
+DORCAS. In the winter of 'nine the Flue went cold for eleven days. I had fifty in this room. I buried fourteen. We kept the next frost a fire in a boot-scraper tin, under a table, with the door shut, and nobody told. Then somebody made it a brazier. It has not gone out since.
+DORCAS. The Warden's husband was one of the fourteen. She does not say so. She does not say a great many things.
+(time 1) (learn cold09_known)
+---
+SCENE jonty-talk with jonty
+> [id jonty_cards] [once] Ask how the game goes
+JONTY. I am losing, which is how I know it is a good game. Dorcas says I cheat. I say if it is cheating when I win, it is skill when I lose.
+> [id jonty_charcoal] [once] [when knows(party, brazier_known)] Ask him for charcoal for the ember
+*He looks at Dorcas, and she says nothing, which he takes as the answer it is. He leans down, scoops a sack of charcoal from a bin you had not seen, and gives it to you with both hands.*
+JONTY. If the Warden asks, you had it of the Flue. She will not ask. She does not ask a thing she can not un-know.
+JONTY. Tell the girl it is willow. It burns slow and it does not spit.
+(+1 sm_charcoal) (jontyTrusts) (time 1)
+> [id jonty_brazier] [once] [when jontyTrusts(party) and knows(party, cold09_known)] Ask him to lend the brazier to the Hall
+*Jonty puts his cards face-down on the cloth, which he has not done all morning.*
+JONTY. It goes where we go. The whole table. Dorcas, get the barrow.
+*It takes a quarter of an hour to get thirty old people into their coats, which they are already wearing. Then a pan of fire the size of a cartwheel is carried out under the bare sky of Smoor between two old men with a ring each, and the whole square stops chewing.*
+(time 3) (+1 sm_brazier)
+---
+// ── Pim Skerry, in the Hob ─────────────────────────────────────────────────────────────────────────────────────
+PERSON pim: Pim Skerry, at seam
+Role "the Master Sweep's apprentice". Ancestry halfling. Pronouns she. Manner grim. Peaceable.
+*A girl of eleven sits on an upturned scuttle with a clay pot between her knees and her coat held shut with one hand. She is black from her cap to her one unlaced boot.*
+PIM. Master says never leave the pot. So I have not.
+AGAIN:
+PIM (she says, to the pot). Yes?
+FAREWELL:
+PIM. I will wait.
+---
+SCENE pim-talk with pim
+> [id pim_who] [once] Say who sent you
+PIM. The Master? Is he well?
+*You say he sent a rope and was not well. She nods, as if it is the answer she wanted, and wipes her face on her sleeve, which does not clean it.*
+PIM. He gave me a scuttle at four. It was more than enough. It is a very good scuttle.
+> [id pim_burn] [once] Ask what she has been burning
+PIM. The scuttle first. Then the kindling. Then my apron. Then my mitts, because they were wool. And the bun-paper. I held the stockings back, because they are mine, and I will not be taken up without stockings.
+*She considers.*
+PIM. And a boot-lace. One. I am saving the other.
+(learn pim_burning)
+> [id pim_men] [once] Ask what happened at the Craw
+PIM. Spades, from about four. It was men. I had the pot, and I was coming up the Stack by the right, and somebody said Mossop's girl, in a whisper. Then there was a noise like somebody dropping a loaf.
+PIM. I banged the pipe. They did not come back. They ran, I think. They ran.
+*She turns the lid of the pot.*
+PIM. I know the cough of one. I will not say. It is not the sort of thing you say to a person if you do not know what they will do.
+> [id pim_master] [once] Ask whether the Master took the soot-man's money
+*She does not look up.*
+PIM. For his chest. He said it was Sweeping Day payment, and I was not to say. He wheezes at night. It is a doctor, and you cannot weigh that against soot.
+PIM. Is he angry?
+> [id pim_comfort] [once] [when knows(party, bribe_known)] Tell her he will say it himself
+PIM. That is good. That is better than me saying it. He would not forgive me.
+*She puts her hand flat on the lid.*
+(time 1) (mossopShamed)
+> [id pim_come] [once] Tell her to come up
+PIM. With the pot.
+*You say that the pot is the point.*
+PIM. Then you are the first person today who has said it right.
+> [id pim_hush] [once] [when state(ember, struck) and not pimHushed(party)] Tell her a fire kept by honest hands is the fire
+*She is silent a long while. It is cold in the Hob now, and she has the pot against her chest.*
+PIM. It is not the same fire. I know it is not. It was Mother's, and the Master's, and the one before the Master. It was lit from the Hob by someone I never saw, and I had it for six hours, and I let it go.
+*She breathes on it. It brightens, a little, as if listening.*
+PIM. I will not say it is the same.
+*She looks at the coal.*
+PIM. I will not say it is different, if nobody asks.
+(check persuasion fair) (pimHushed) (time 1)
+OTHERWISE:
+PIM. No. I do not lie. I told the Warden once that I did not, and she looked at me.
+---
