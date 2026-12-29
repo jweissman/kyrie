@@ -29,8 +29,8 @@ export class RowStakes {
     const way = c.moves || ChoiceList.journey(c.command);
     const spends = c.spends ?? (way && c.minutes && c.minutes >= 60 ? c.minutes : 0);
     const fight = way ? undefined : c.marks?.find(m => m.kind === 'fight')?.brief;
-    return c.costs || c.final || c.looks || spends || fight ? { ...c.costs ? { costs: c.costs } : {},
-      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.looks ? { looks: c.looks } : {},
-      ...fight ? { fight } : {} } : undefined;
+    return c.costs || c.final || c.looks || c.follows || spends || fight ? { ...c.costs ? { costs: c.costs } : {},
+      ...c.final ? { final: c.final } : {}, ...spends ? { spends } : {}, ...c.follows ? { follows: c.follows } : {},
+      ...c.looks ? { looks: c.looks } : {}, ...fight ? { fight } : {} } : undefined;
   }
 }

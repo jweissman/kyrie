@@ -1534,6 +1534,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 5,
-    "test/small/way-out.test.ts": 108
+    "test/small/way-out.test.ts": 108,
+    "test/small/said-before-pressed.test.ts": 398
   }
 }

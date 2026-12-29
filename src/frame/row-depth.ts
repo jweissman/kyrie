@@ -22,10 +22,10 @@ import { MarkAsked, type Asked } from './mark-asked';
 //   night: "We should use subtitles to unpack what the action item is, not to mostly repeat its text"): what its cut
 //   phrases say ("Down the cut to Porthalen · likely · one try" under "Pole Ianto's fuel boat"; "Wenna goes first").
 // - stake: what the press takes from the purse, the hours of a long way or of a try that may fail, that there is one
-//   try, its odds, and how a fight it begins would go, where the intent drops them: from the act's own fields
-//   (Choice.costs, Choice.spends, Choice.final, Choice.looks, its fight's mark), the one that weighs most first, drawn
-//   on the row by every client, lit or not (OR-11567: "Sit down across from Morwen" had taken a coin, said only in
-//   the line under the rows, and only of the row lit).
+//   try, its odds, a load that would slow the company, and how a fight it begins would go, where the intent drops
+//   them: from the act's own fields (Choice.costs, Choice.spends, Choice.final, Choice.looks, Choice.follows, its
+//   fight's mark), the one that weighs most first, drawn on the row by every client, lit or not (OR-11567: "Sit down
+//   across from Morwen" had taken a coin, said only in the line under the rows, and only of the row lit).
 // - more: whether a second look at it says anything (what it says beyond its intent, or a why), and how a hand that
 //   cannot hover reaches it (OR-2270; the owner, 28 November: a tap reads, a long press commits): 'press', the row's
 //   own press, where the engine says the row is held (Press, OR-1975: a press reads it and a hold takes it); 'beside',
@@ -37,7 +37,7 @@ export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; stake?: string; why?: Why[]; more?: More;
   asked?: Asked[] }
 // What a row stakes, as its act says it.
-export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'looks' | 'disabled'> & { fight?: string };
+export type Staked = Pick<Choice, 'costs' | 'final' | 'spends' | 'follows' | 'looks' | 'disabled'> & { fight?: string };
 // What of a depth a second look is said from.
 type Colour = Pick<Why, 'aspect' | 'said'> & Partial<Pick<Why, 'means'>>;
 interface Weighed { title: string; says: string; why: readonly Colour[] }
@@ -74,7 +74,8 @@ export class RowDepth {
   // In the order a title says them ("Heave · unlikely · one try"). One that cannot be done says why instead.
   private static stakes(intent: string, c: Staked): string[] {
     const said = c.disabled ? [] : [c.costs && !ChoicePrice.says(intent, c.costs) ? `${c.costs} coin` : '',
-      c.spends ? ChoiceList.minutes(c.spends) : '', c.looks ?? '', c.final ? 'one try' : '', c.fight ?? ''];
+      c.spends ? ChoiceList.minutes(c.spends) : '', ...c.follows?.split(' · ') ?? [], c.looks ?? '',
+      c.final ? 'one try' : '', c.fight ?? ''];
     return said.filter(s => s && !intent.includes(s));
   }
   // What of it the words drawn leave out: a title drawn whole says its coin, its one try and its odds, never a way's

@@ -176,6 +176,8 @@ export class PlayerView {
       if (ChoiceWording.closes(world, campaign.module, row.action)) { row.choice.final = true; }
       const spends = ChoiceWording.spends(world, row.action, fee > 0);
       if (spends) { row.choice.spends = spends; }
+      const follows = ChoiceWording.follows(campaign, row.action);
+      if (follows) { row.choice.follows = follows; }
       const odds = ChoiceWording.odds(campaign, row.action);
       if (odds) { row.choice.looks = odds; }
       const hand = odds && ChoiceWording.hand(campaign, row.action);

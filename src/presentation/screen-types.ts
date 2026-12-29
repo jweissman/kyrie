@@ -73,6 +73,8 @@ export interface Act {
   costs?: number;
   // The minutes a press spends, half an hour or more (ChoiceWording.spends).
   spends?: number;
+  // What follows from it that its words leave out (ChoiceWording.follows).
+  follows?: string;
   // How its try looks to whoever would make it (ChoiceWording.odds).
   looks?: string;
   // Who of the company would make it, by their id, where it is not the one who plays (ChoiceWording.hand).
