@@ -1126,3 +1126,17 @@ Feature: Testing instruments
       loop's own counts are not: of five lives read so (kite's cleric draws 4 such pages, bakoru's thief 5, nuvabefu's 1,
       two of the villages none) each came to every milestone at the same press with the fault as without
     When: M22-beta, Instruments
+
+  @OR-13447 @P2 @requirement
+  Scenario: The loop's census counts as owed what is due for a thing done, and names what it leaves out
+    Wanted: The loop read red (unmet 9, kept 4) for two led lives that went down again with something "owed": a
+      hiring-man's four coin in advance, offered to whoever will dig for him from the second day. And two lives that
+      look about were counted as owed what they had asked for and been given in the same room | loop run 52474710015,
+      29 December
+    Spec: test/town-needs.test.ts
+    In: what a company come home is owed
+    Test: is not a digger's four coin in advance, a job on offer, which is named beside
+    Status: closed (29 Dec, loop-join-3): TownNeeds counts what is due by the page's rule (Owed.due), reads the room after
+      every act of looking about, and names in the table whatever pays and is left out, so that a debt taken for an
+      offer is seen there. Its cases are written by hand: the hounds and the wager are owed, the digger's advance is not
+    When: M22-beta, Instruments
