@@ -1,5 +1,5 @@
 import { Nearby } from './nearby';
-import { LineIndex, EntityIndex, ObservationText, ModuleWriter, type Module, type World, KyrObservations, Delta,
+import { LineIndex, EntityIndex, ObservationText, ModuleWriter, type Module, type World, Delta,
   type Changed, type Entity, type WorldDelta, type Observation, type WorldRule } from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick, type Happening, type TickHost } from './campaign-tick';
@@ -118,7 +118,7 @@ export class Perceptions {
     // heard or felt there is perceived, and teaches (The House That Grows' 14: told, and its lesson not learned).
     const dark = module.queries.some(q => q.name === 'benighted') && after.test(ModuleWriter.call('benighted', player));
     return [...happenings,
-      ...KyrObservations.read(after, player, dark, Nearby).map(o => ({ ...o, kind: 'observation' as const })),
+      ...Nearby.seen(after, player, dark).map(o => ({ ...o, kind: 'observation' as const })),
       ...after.related('knows', player).filter(r =>
          !before.test(ModuleWriter.call('knows', player, r.args[1]!))).map(r => ({
         id: r.args[1]!, text: ObservationText.render(EntityIndex.of(module.entities).byId.get(r.args[1]!)!.name, after),

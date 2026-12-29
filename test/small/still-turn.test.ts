@@ -1,7 +1,8 @@
 import { afterEach, beforeAll, describe, expect, it, mock, spyOn } from 'bun:test';
-import type { Operator } from 'kyr-lang';
+import { KyrObservations, type Operator } from 'kyr-lang';
 import { Operators } from '../../src/campaign/operators';
 import { PresenceGate } from '../../src/campaign/presence-gate';
+import { AimAdvances } from '../../src/presentation/aim-advances';
 import { Tiny } from '../support/tiny';
 
 // A turn in which nothing is changed but the hour works little out again (the golden walk's fifty-two such turns took
@@ -55,5 +56,10 @@ describe('a turn in which nothing is changed but the hour', () => {
       await wait();
     } finally { Object.assign(module, { rules: was.rules, observations: was.observations }); }
     expect([rules.at.reads < was.rules.length / 2, lines.at.reads]).toEqual([true, 0]);
+  });
+  it('reads what is seen there no more, and works out once what would further the aim', async () => {
+    const seen = spyOn(KyrObservations, 'read'), further = spyOn(AimAdvances, 'of');
+    await wait();
+    expect([seen.mock.calls.length, further.mock.calls.filter(([, rows]) => rows.length).length]).toEqual([0, 1]);
   });
 });
