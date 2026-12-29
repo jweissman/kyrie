@@ -94,7 +94,6 @@ export class TurnAttribution {
     this.wrap(Undertakings, 'held', 'aims');
     this.wrap(Digest, 'of', 'digest');
     this.wrap(OpenCommand.prototype, 'receipt', 'receipt');
-    this.wrap(c, 'told', 'tell');
     this.wrap(PlayerFrame, 'of', 'frame');
     this.wrap(PlayerView, 'choices', 'rows');
     this.wrap(PlayerView, 'observe', 'observe');

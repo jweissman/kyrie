@@ -1,4 +1,4 @@
-import { EntityIndex } from 'kyr-lang';
+import { type Call, EntityIndex } from 'kyr-lang';
 import type { Acquainted, Dealing, Ware } from '../process';
 import { AimAside } from './aim-aside';
 import { AimLeading } from './aim-lead';
@@ -13,6 +13,7 @@ import { LightSought } from './light-sought';
 import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
+import { SiteScale } from './site-scale';
 import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
@@ -59,7 +60,16 @@ export class Acquaintance implements Acquainted {
   private under(place: string): boolean { return this.places.get(place)?.space?.shelter === 'underground'; }
   way(to: string): { by?: string; journey: boolean } {
     const by = to === this.here ? undefined : WayPast.first(this.campaign, this.here, id => id === to);
-    return { ...by ? { by } : {}, journey: Itineraries.destinations(this.campaign).some(d => d.id === to) };
+    return { ...by ? { by } : {}, journey: this.setOutFor(to) };
+  }
+  // Whether it is somewhere to set out for, planning only it and whatever could stand in its place (a door of its name,
+  // or one it is behind): each step of the gold toward somebody asks it of one place, and had planned the country's.
+  private setOutFor(to: string): boolean {
+    return Itineraries.destinations(this.campaign, { only: this.standsFor.bind(this, to) }).some(d => d.id === to);
+  }
+  private standsFor(to: string, id: string, ways: readonly Call[] = []): boolean {
+    return id === to || this.places.get(id)?.name === this.places.get(to)?.name
+      || SiteScale.behind(this.campaign.module.entities, id, ways) === to;
   }
   nearest(places: ReadonlySet<string>): string | undefined {
     return KnownWays.way(this.campaign, this.here, id => places.has(id), { able: true })?.legs.at(-1)?.to;

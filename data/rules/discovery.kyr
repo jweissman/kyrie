@@ -145,9 +145,9 @@ Module discovery_rules "Reliable discovery and trusted reports" {
     // one says itself what is in the way, on being searched.
     // The place last, where what its name says of where it lies can trail it ("the Black Rhyne, behind the pens"): put
     // before "with care", it read as a name pasted into the sentence (cold play 4, CL-47's 7).
-    Result "With care, a little at a time, you search {site}. You find nothing but what you can already see." when
+    Result "You search {site}. You find nothing but what you can already see." when
       not answers(site, rummaging) and not searchedAnywhere().
-    Result "With care, a little at a time, you search {site}.".
+    Result "You search {site}.".
   }
   Action destroy_source(actor: group, witness: source, site: place) "Destroy {witness}" {
     Result "You destroy {witness}.".

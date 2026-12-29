@@ -58,6 +58,11 @@ describe('the screen\'s economy', () => {
     expect(ScreenEconomy.senses('Odo takes a ring of green bronze from the oak’s roots.')).toEqual(['sight']);
     expect(ScreenEconomy.senses('A bell rings far off.')).toEqual(['sound']);
   });
+  it('reads by which sense a presence, a snore, a breath and a load reach the company', () => {
+    expect(['The rats are here.', 'The snoring stops.', 'The breathing in the robbers’ camp is quick and high.',
+      'What you carry drags at you: you will go at half your pace.', 'Stay, and in a few minutes it will be on you.']
+      .map(s => ScreenEconomy.senses(s))).toEqual([['sight'], ['sound'], ['sound'], ['touch'], []]);
+  });
   // The first hours' census had counted eleven sentences said aloud as reaching nobody: a speech's first alone was
   // heard.
   it('hears a speech to its end, and what is told after it by its own words', () => {

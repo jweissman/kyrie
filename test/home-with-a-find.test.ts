@@ -69,6 +69,19 @@ describe('a company home with a find worth coin', () => {
       and at(mabel, shop) { Retract at(mabel, shop). Assert at(mabel, den). }`)).session);
     expect(gone.broken).toEqual(["To Mabel's shop, to sell the aquamarine: drawn payoff, brought none"]);
   });
+  // And from under the town, a leg short of the shop, by coming nearer it (OR-13522).
+  it('keeps what the way up from under the town promises, the buyer a street further on', async () => {
+    const under = async (...facts: string[]) => {
+      const t = await home('down', ...facts);
+      await t.play('^Down to the mine');
+      expect(t.where()).toBe('t__mine');
+      return t;
+    };
+    const t = await under(), up = t.glance.acts.find(a => /^Up to the green/.test(a.label));
+    expect([up?.aspects[0], up?.note]).toEqual(['payoff', '125 coin']);
+    const read = await RunnerFidelity.of(t.glance, async () => (await under()).session);
+    expect([read.drawn.includes('payoff'), read.broken]).toEqual([true, []]);
+  });
   // A reader told to take the bell to Aiden hunted four presses for "To Aiden's house", which had become "To sell the
   // cantor's token" (careful-reader-v3-13, P116 to P121; OR-12757).
   it('keeps the place\'s name where the row is too narrow for both, and says the sale beside it', () => {

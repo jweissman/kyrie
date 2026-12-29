@@ -10,6 +10,7 @@ import { KnownWays } from '../presentation/known-ways';
 import { Presses, type Pressed } from '../presentation/presses';
 import type { Aspect, Glance } from '../presentation/glance-types';
 import { Knowing } from '../presentation/knowing';
+import { Laden } from '../presentation/laden';
 import { PlayerView } from '../presentation/player-view';
 
 // Whether each facet a glance draws is kept by what its act does (promise fidelity: the owner, 15 November). The act
@@ -23,9 +24,9 @@ export interface Fidelity { drawn: Aspect[]; broken: string[]; traces: string[];
 export interface Judged { verdict: 'kept' | 'chance' | 'broken'; came: string[]; changes: string[] }
 // An act done in a copy of the world: what came of it, whether it was a check that failed or put someone at a
 // risk, whether it brought the company nearer the unseen, to someone who might join, or to someone who would buy what
-// it carries; and its changes, for a trace.
+// it carries, or nearer to them; and its changes, for a trace.
 interface Done { came: ReadonlySet<ActAnswer>; failed: boolean; risked: boolean; nearer: boolean; met: boolean;
-  buys: boolean; changes: string[] }
+  buys: boolean; sooner: boolean; changes: string[] }
 export class RunnerFidelity {
   // The aspects that promise something, each with what keeps it, as the setting's Atlas declares them.
   static get keeps(): Readonly<Record<Aspect, readonly string[]>> {
@@ -70,17 +71,24 @@ export class RunnerFidelity {
   // stand, to be asked (it had been judged by a joining that only asking does: the weir's errand, walked back to the
   // gate-yard where Gesk sits, OR-247), a way to where a sale is to be had by whoever buys being there ("To Holgar's
   // salt-house, to sell the garnet in the spoil", seventy-seven times in a night judged by the coin of a sale not yet
-  // made: OR-12458).
+  // made: OR-12458), or nearer to them: a company in a cellar with a stone to sell is led up through the store over it
+  // to the green where it is bought (OR-13522).
   private static kept(p: Pressed, did: Done, keeps: readonly string[]): boolean {
     return keeps.some(k => did.came.has(k as ActAnswer)) || (p.reach === 'toward'
       && ((p.aspect === 'companionship' && did.met) || (p.aspect === 'exploration' && did.nearer)
-        || (p.aspect === 'payoff' && did.buys)));
+        || (p.aspect === 'payoff' && (did.buys || did.sooner))));
   }
   // How many legs, by the ways known and open to the company, to the nearest place it has not been.
   private static unseen(session: PlaySession): number {
     const c = session.campaign, actor = c.playerActor ?? 'party', here = Knowing.here(c) ?? '';
     const been = VisitedPlaces.of(c, actor);
     return KnownWays.way(c, here, id => !been.has(id), { able: true })?.legs.length ?? Infinity;
+  }
+  // How many legs so to the nearest shop where something it carries is bought.
+  private static shop(session: PlaySession): number {
+    const c = session.campaign, shops = new Set(Laden.worth(c).map(s => s.at));
+    return shops.size ? KnownWays.way(c, Knowing.here(c) ?? '', id => shops.has(id), { able: true })?.legs.length ?? Infinity
+      : Infinity;
   }
   // The act done, and, where it opens onto others, the one within it that the facet is for (unless it was said at the
   // press already: a word a talk is titled by is, OR-2324). Every event the press brought is read (OR-8304: the
@@ -89,7 +97,8 @@ export class RunnerFidelity {
   private static async done(session: PlaySession, p: Pressed): Promise<Done> {
     const c = session.campaign, log = c.history, from = log.length, on = (p.legs ?? 1) > 1, leaf = p.leaf ?? p.command;
     const op = this.op(session, leaf), at = this.at(session, p, { leaf, op });
-    const before = on ? this.unseen(session) : 0;
+    const before = on ? this.unseen(session) : 0, toSell = p.reach === 'toward' && p.aspect === 'payoff';
+    const shop = toSell ? this.shop(session) : 0;
     await session.command({ key: p.command, quiet: true, unsealed: true });
     if (leaf !== p.command && !this.said(log.slice(from), leaf)) {
       await session.command({ key: leaf, quiet: true, unsealed: true });
@@ -97,6 +106,7 @@ export class RunnerFidelity {
     const events = log.slice(from), present = Knowing.of(c).present;
     return { came: ActAnswers.of(events, at), risked: op?.resolve?.name === 'expose', failed: op?.resolve?.name === 'check'
       && events.some(e => e.result === 'failure'), nearer: on && this.unseen(session) < before,
+      sooner: toSell && this.shop(session) < shop,
       met: [...Companions.possible(c)].some(w => present.has(w)),
       buys: Knowing.sales(c).some(s => present.has(s.buyer)), changes: events.flatMap(e => e.changes ?? []) };
   }

@@ -45,10 +45,13 @@ export class HandsSought {
   // again for Caradoc, who had been in the taproom the first time (OR-13448).
   static more(c: AimCase): Answer | undefined {
     const { campaign, here } = c, { byId } = EntityIndex.of(campaign.module.entities);
-    const hand = Outmatched.hand(campaign), within = SiteOutsides.siteOf(byId, here);
+    // A site gone into and left first, which is soon known: who would come is a search of all the company knows.
+    const within = SiteOutsides.siteOf(byId, here), sites = [...AimAside.sites(campaign, c.lead.next)]
+      .filter(site => site !== within && SiteRest.goneInto({ campaign }, site));
+    const hand = sites.length ? Outmatched.hand(campaign) : undefined;
     if (!hand || !this.athand(byId, here, hand.at)) { return undefined; }
-    for (const site of AimAside.sites(campaign, c.lead.next)) {
-      const left = site !== within ? SiteRest.wanting({ campaign }, here, site) : undefined;
+    for (const site of sites) {
+      const left = SiteRest.wanting({ campaign }, here, site);
       if (left) { return AimMeanwhile.hands(c, c.at, { said: AimAside.past(campaign, site, left.over) }); }
     }
     return undefined;
