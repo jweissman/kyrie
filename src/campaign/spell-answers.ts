@@ -23,7 +23,7 @@ interface Company { world: World; creatures: Pick<CreatureStore, 'peek'>; catalo
 interface Asking { world: World; actor: string; operators: Operators; bodies: Bodies }
 interface After { world: World; company: readonly Creature[] }
 // on: whom a healing is for, whose hurt the act it answers must mend.
-interface Answer { cast: Cast; spent: number; on?: readonly string[] }
+interface Answer { cast: Cast; spent: number; minimum: number; on?: readonly string[] }
 
 // The acts here that ask for a skill nobody of the company has, and that a spell one of them has ready answers
 // (OR-11101, OR-11100; DR-395): one rule, no line a spell and no author's edit at the place. What a spell answers is
@@ -125,11 +125,12 @@ export class SpellAnswers {
           WorldReads.all();
           const body = bodies.creatureStore.peek(index.byId.get(caster)?.creatureId ?? caster);
           const spent = Spellcasting.needsSlot(ability) ? (Spellcasting.slotFor(body.state, ability) ?? 0) + 1 : 0;
-          out.set(cast.skill, [...out.get(cast.skill) ?? [], { cast, spent, ...on }]);
+          const minimum = ability.effects[0]?.targetHitDice?.min ?? 0;
+          out.set(cast.skill, [...out.get(cast.skill) ?? [], { cast, spent, minimum, ...on }]);
         }
       }
     }
-    for (const list of out.values()) { list.sort((a, b) => a.spent - b.spent); }
+    for (const list of out.values()) { list.sort((a, b) => a.spent - b.spent || a.minimum - b.minimum); }
     return out;
   }
   // The skills a spell known would answer here, whether or not it can be cast now (SkillReading's word of one not

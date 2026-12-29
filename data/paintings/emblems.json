@@ -645,7 +645,7 @@
           "polymorphed",
           "extra_preparation", "recalled_spell", "wall_walker", "levitating", "quick_stride",
           "leaping", "mist_body", "underwater_breath", "all_tongues",
-          "spider_form",
+          "mouse_form", "shark_form", "constrictor_form", "spider_form",
           "wolf_form",
           "eagle_form",
           "small_animal",

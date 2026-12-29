@@ -722,6 +722,9 @@
       "begins": "{target} takes the shape of a bear.",
       "ends": "{target} sheds the bear’s shape."
     },
+    "mouse_form": {"form": {"breed": "house_mouse"}, "name": "Mouse Form", "description": "A whisker tests the gap beneath the door. A mouse can slip through.", "lifetime": "persistent", "modifiers": {}, "grants": ["through_cracks"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a mouse.", "ends": "{target} sheds the mouse’s shape."},
+    "shark_form": {"form": {"breed": "reef_shark"}, "name": "Shark Form", "description": "Water passes over your gills. You can breathe beneath the surface.", "lifetime": "persistent", "modifiers": {}, "grants": ["breathe_underwater"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a shark.", "ends": "{target} sheds the shark’s shape."},
+    "constrictor_form": {"form": {"breed": "constricting_snake"}, "name": "Constrictor Form", "description": "Your coils anchor you to a branch. A bite can catch a foe in a hold.", "lifetime": "persistent", "modifiers": {}, "grants": ["climbing"], "source": {"kyr": true, "fidelity": "adapted", "srd35": "spell:polymorph", "conversion": "srd35-westernesse-v1", "notes": "Borrow physical scores and natural attacks. Keep training, hit points and learned abilities."}, "begins": "{target} takes the shape of a constrictor.", "ends": "{target} sheds the constrictor’s shape."},
     "spider_form": {
       "form": {"breed": "medium_spider"},
       "name": "Spider Form",
@@ -793,7 +796,8 @@
       "form": {"movement": "flight"},
       "name": "Dragon Form",
       "description": "A dragon’s hide turns blows and fire. Wings carry you aloft.",
-      "lifetime": "encounter",
+      "lifetime": "persistent",
+      "grants": ["wayfinding"],
       "modifiers": {"hide": 8, "attributes": {"strength": 12, "constitution": 4}, "resistances": {"fire": 1}, "bonusMeleeDamage": "1d8"},
       "source": {"orsino": "arcaneSpell:shapechange", "fidelity": "adapted", "notes": "A dragon’s hide turns blows and fire. Wings carry you aloft."}
     },

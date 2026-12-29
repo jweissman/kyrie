@@ -15,7 +15,10 @@ const lesser = ['restoration', 'greater_dispel_magic', 'greater_heroism', 'invis
 const evocations = ['magic_missile', 'lightning_bolt', 'scorching_ray', 'ice_storm'];
 const bodies: Readonly<Record<string, [string, number, string]>> = {
   spider: ['Spider', 2, 'climbing'], wolf: ['Wolf', 2, 'woodcraft'], eagle: ['Eagle', 1, 'flight and wayfinding'],
+  mouse: ['Mouse', 1, 'slipping through cracks'], shark: ['Shark', 3, 'underwater breathing'],
+  constrictor: ['Constrictor', 3, 'climbing and a grasping bite'],
 };
+const summit = ['shapechange', 'shapechange_divine'];
 const energies = ['acid', 'cold', 'electric', 'sonic'];
 const protection = ['protection_from_fire', 'protection_from_energy_arcane'];
 const energySpells = ['resist_fire', 'resist_fire_arcane', 'resist_energy_mass', ...protection];
@@ -27,6 +30,7 @@ const variants: Readonly<Record<string, string[]>> = {
   dimension_hop: ['rear'], dimension_step: ['rear'],
   align_weapon: ['evil', 'lawful', 'chaotic'],
   polymorph: Object.keys(bodies),
+  ...Object.fromEntries(summit.map(id => [id, ['bear', ...Object.keys(bodies)]])),
   shadow_evocation: evocations,
   greater_shadow_evocation: [...evocations, 'fireball', 'chain_lightning', 'delayed_blast_fireball'],
   shadow_conjuration: ['acid_splash'], greater_shadow_conjuration: ['acid_splash', 'summon_monster_iii'],
@@ -41,7 +45,7 @@ const forms = Object.fromEntries(Object.entries(variants).flatMap(([id, options]
   [id + '__' + option, { id, option }] as const)));
 
 export class SpellModes {
-  private static readonly fieldModes = ['polymorph', 'align_weapon', ...energySpells];
+  private static readonly fieldModes = ['polymorph', ...summit, 'align_weapon', ...energySpells];
   static field(all: readonly ArenaAbility[]): readonly ArenaAbility[] {
     const index = AbilityIndex.of(all);
     if (index.field) { return index.field; }
@@ -51,13 +55,18 @@ export class SpellModes {
     return list;
   }
   static bodies(id: string) {
-    if (id !== 'polymorph') { return; }
+    if (id !== 'polymorph' && !summit.includes(id)) { return; }
     const options = ['Bear (3 HD, brawn)', ...Object.values(bodies).map(([name, hd, gift]) =>
       `${name} (${hd} HD, ${gift})`)];
+    if (summit.includes(id)) {
+      return 'Choose a body for ten minutes per caster level. Dragon (flight and fire immunity) · '
+        + options.join(' · ') + '.';
+    }
     return 'Choose a form for yourself or a living ally for one minute per caster level. '
       + 'The form cannot exceed your caster level or the subject’s Hit Dice. ' + options.join(' · ') + '.';
   }
   static label(a: Pick<ArenaAbility, 'id' | 'name'>) {
+    if (summit.includes(a.id)) { return a.name + ' · Dragon'; }
     if (energySpells.includes(a.id)) { return a.name + ' · Fire'; }
     if (a.id === 'dimension_hop' || a.id === 'dimension_step') { return a.name + ' · Press'; }
     if (a.id === 'align_weapon') { return a.name + ' · Good'; }
@@ -85,7 +94,7 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && !['align_weapon', ...energySpells, 'dimension_hop', 'dimension_step'].includes(form.id)
+    return form && !['align_weapon', ...summit, ...energySpells, 'dimension_hop', 'dimension_step'].includes(form.id)
       && form.option !== 'area' && form.option !== 'split'
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
@@ -162,13 +171,15 @@ export class SpellModes {
         description: 'Check each magical area in a rank and up to one spell on each other creature there, strongest first.',
         effects: [{ ...effect, target: 'enemies' }] };
     }
-    const body = bodies[mode.option];
+    const body = mode.option === 'bear' ? ['Bear', 3, 'brawn'] as const : bodies[mode.option];
     if (body) {
-      const [name, min, gift] = body;
+      const [name, min, gift] = body, status = mode.option === 'bear' ? 'polymorphed' : mode.option + '_form';
+      const self = summit.includes(mode.id);
       return { ...base, id, name: base.name + ' · ' + name,
-        description: `Give yourself or a living companion (${min} HD minimum) ${name.toLowerCase()} form. Gain ${gift} for one minute per caster level.`,
+        description: self ? 'Take ' + name.toLowerCase() + ' form for ten minutes per caster level. Gain ' + gift + '.'
+          : `Give yourself or a living companion (${min} HD minimum) ${name.toLowerCase()} form. Gain ${gift} for one minute per caster level.`,
         effects: base.effects.map(e => e.kind === 'apply'
-          ? { ...e, status: mode.option + '_form', targetHitDice: { min } } : e) };
+          ? { ...e, status, ...(self ? {} : { targetHitDice: { min } }) } : e) };
     }
     const call = calls[mode.option];
     if (call) {

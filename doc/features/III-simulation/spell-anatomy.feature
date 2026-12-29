@@ -156,7 +156,7 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
   Scenario: A choice of bodies for the recipient
     Spec: test/arcane-corrections.test.ts
     In: the body under a spell
-    Test: names the four forms in combat and offers a first-level friend only the eagle
+    Test: names seven forms and offers a first-level friend the mouse and eagle
 
   Scenario: A spider can leave a rope for the return climb
     Spec: test/field-magic.test.ts
@@ -193,17 +193,36 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     In: supplement spells
     Test: ties the electric orb rider to a hit, metal armour and a failed save
 
+  Scenario: The mouse can leave a door open
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: slips under a door as a mouse and leaves the bolt open when the form ends
+
+  Scenario: The shark breathes beneath the water
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: takes shark form on the road at either spell duration and breathes underwater until expiry
+
+  Scenario: The bite carries the creature’s special attack
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: borrows a wolf trip, a constrictor hold and spider venom only on landed bites
+
+  Scenario: Shapechange includes the earlier forms
+    Spec: test/metamorphosis.test.ts
+    In: Metamorphosis
+    Test: offers seven animal shapes and the dragon at the summit of both books
+
   @OR-9878 @P2 @requirement
   Scenario: A creature in another form
     Wanted: Polymorph (arcane 5), Heteraeos (divine 6, which casts Polymorph Other) and Shapechange (arcane 9) replace a
       creature's statistics, blows and hit points with a form's (Orsino's effectiveStats, effectiveWeapon,
       recalculateHp); Kyr's conditions only add to them. Wanted: a form as a condition that stands in for the body's
       statistics while it lasts, the three brought over by it | spells-1224 (spells-orsino.md)
-    Note: Fourth-level Polymorph now lends a bear, wolf, spider or eagle body in a fight or on the road.
-      Each form borrows natural attacks. A failed hostile save replaces the form. Dragon flight ends with
-      the form. Armour, gear passives, special attacks, health rules and changing shape during Shapechange
-      remain open.
-    Status: open (24 Dec)
+    Note: Seven animals lend their bodies in combat and on the road. Shapechange also offers a dragon.
+      A bite can trip, hold or poison. Armour, worn effects, health rules and changing forms during
+      Shapechange remain open.
+    Status: open (29 Dec)
     When: M22-gamma, Game
 
   @OR-9879 @P2 @requirement

@@ -14,10 +14,10 @@ export class FormAttacks {
       return;
     }
     // The first kind of blow is primary, including repeats. Keep the subject's own training.
-    // Fixed attack bonuses, poison and other riders belong to the source creature.
+    // Borrow the consequences of a hit, including a wound's delayed dose. Keep the subject's attack bonus.
     const book = catalog ?? ItemCatalog.canon, primary = form.attacks[0];
     const routine = form.attacks.map(id => ({
-      ...book.body(id, { damage: form.damage }), ...id !== primary ? { secondary: true as const } : {},
+      ...book.body(id, form), ...id !== primary ? { secondary: true as const } : {},
     }));
     f.stowed ??= f.equipment;
     f.equipment = { ...f.stowed, weapon: routine[0]!, routine, bodied: undefined };

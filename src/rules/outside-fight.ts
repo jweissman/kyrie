@@ -63,6 +63,8 @@ export class OutsideFight {
       if (e.save) { return false; }
       if (e.kind === 'remove' && e.dispel && e.target === 'creature') { return true; }
       if (e.target === 'self' && e.kind === 'apply') {
+        const status = Conditions.of(e.status);
+        if (status?.form && status.lifetime === 'persistent') { return true; }
         return ['extra_preparation', 'recalled_spell', 'quick_stride', 'veiled_face', 'thrown_voice'].includes(e.status);
       }
       if (e.target !== 'ally' && !(e.target === 'creature' && ability.spell?.willingAllies)) { return false; }

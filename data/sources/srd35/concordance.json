@@ -429,6 +429,7 @@
   "lizard/monitor": {"srd": "lizard-monitor"},
   "pony/mule": {"srd": "mule"},
   "pony/donkey": {"srd": "donkey"},
+  "pike/reef_shark": {"srd": "shark-medium", "notes": "Bite and aquatic body. Blindsense and keen scent omitted."},
   "dolphin/porpoise": {"srd": "porpoise"},
   "monkey/forest_monkey": {
    "srd": "monkey"

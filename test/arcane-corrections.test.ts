@@ -419,13 +419,14 @@ describe('the body under a spell', () => {
     expect(events.flatMap(e => e.type === 'attack' && e.actor === mage.id ? [e.weapon] : []))
       .toEqual(['claws', 'claws', 'bite']);
   });
-  it('names the four forms in combat and offers a first-level friend only the eagle', () => {
+  it('names seven forms and offers a first-level friend the mouse and eagle', () => {
     const mage = adept(['polymorph']), friend = { ...adept([], 1), id: 'friend', dexterity: 1 };
     const fight = new Battle({ id: 'forms', combatants: [mage, friend, foe()], abilities: Content.abilities }, 'forms');
     const choices = CombatModel.build(fight).abilities.filter(a => a.id.startsWith('polymorph'));
-    expect(choices.map(a => a.name).sort()).toEqual(['Polymorph · Bear', 'Polymorph · Eagle',
+    expect(choices.map(a => a.name).sort()).toEqual(['Polymorph · Bear', 'Polymorph · Constrictor',
+      'Polymorph · Eagle', 'Polymorph · Mouse', 'Polymorph · Shark',
       'Polymorph · Spider', 'Polymorph · Wolf']);
-    expect(choices.filter(a => a.targets.some(t => t.id === 'friend')).map(a => a.id)).toEqual(['polymorph__eagle']);
+    expect(choices.filter(a => a.targets.some(t => t.id === 'friend')).map(a => a.id)).toEqual(['polymorph__eagle', 'polymorph__mouse']);
     const bear = lookup('polymorph').effects[0]!;
     expect(Targeting.eligible(bear, mage, mage, 2)).toBe(false);
     expect(Targeting.eligible(bear, mage, mage, 3)).toBe(true);
@@ -447,7 +448,7 @@ describe('the body under a spell', () => {
     expect(friend.statuses.map(s => s.id)).toEqual(['wolf_form']);
     expect(friend.equipment.weapon.id).toBe('bite');
     expect(friend.equipment.routine).toHaveLength(1);
-    expect(friend.equipment.weapon.onHit).toBeUndefined();
+    expect(friend.equipment.weapon.onHit).toMatchObject([{ status: 'prone', contest: { skill: 'trip' } }]);
     expect(mage.slots![3]).toBe(0);
   });
   it('borrows a black bear’s physical scores for self or ally and keeps wounds on return', () => {
