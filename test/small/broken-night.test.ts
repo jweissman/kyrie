@@ -33,18 +33,19 @@ it('a night in a bed, broken into, is told as a rest broken, and one that is not
     'You eat a hot supper and sleep long under a roof.']);
 });
 
-// Four nights of a hundred and twenty turns were each "You eat a hot supper and sleep long under a roof." (the repetition
-// census, 28 December), whether it was one's own wounds that had brought the company home, a companion's, or none.
+// Four nights of a hundred and twenty turns were each "You eat a hot supper and sleep long under a roof." (the
+// repetition census, 28 December), whether it was one's own wounds that had brought the company home, a companion's,
+// or none.
 it('a night is told by whose wounds it mends', async () => {
-  const slept = async (...hurt: number[]) => {
-    const t = await HomeTown.come(1);
-    await t.play('^To the long house');
+  const t = await HomeTown.come(1), told: (string | undefined)[] = [];
+  await t.play('^To the long house');
+  for (const hurt of [[0], [0, 1], [1], []]) {
     for (const who of hurt) { HomeTown.hurt(t, 0.3, who); }
     await t.play('^Take a bed by the fire');
-    return t.campaign.history.findLast(e => e.action.includes('take_lodging'))!.response;
-  };
+    told.push(t.campaign.history.findLast(e => e.action.includes('take_lodging'))!.response);
+  }
   const own = 'Your wounds are washed and bound before you eat. You sleep long under a roof.';
-  expect([await slept(0), await slept(0, 1), await slept(1), await slept()]).toEqual([own, own,
+  expect(told).toEqual([own, own,
     "The company's wounds are washed and bound before anyone eats. You sleep long under a roof.",
     'You eat a hot supper and sleep long under a roof.']);
 });
