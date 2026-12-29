@@ -60,8 +60,8 @@ export class StandingTown {
   }
   static labels(t: Tiny): string[] { return t.journey.choices().map(c => c.label); }
   static told(t: Tiny): string { return t.journey.taken.at(-1)?.told ?? ''; }
-  // Asked what the matter is, and what the shrine is short of: where every other act of the path begins.
+  // Asked what the matter is, and where the shrine's bell went: where every other act of the path begins.
   static async asked(t: Tiny): Promise<void> {
-    await t.play('?^Talk to Samwise', '^Ask Samwise how things are', '^Ask Samwise what the shrine is short of');
+    await t.play('?^Talk to Samwise', '^Ask Samwise how things are', '^Ask Samwise about the shrine.s missing bell');
   }
 }

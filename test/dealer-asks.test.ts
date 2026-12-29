@@ -26,7 +26,7 @@ const down = async (t: Tiny, ...there: string[]) => {
 describe('a keeper who asks what the company means to do', () => {
   const told = async (more: string) => {
     const t = await S.start(S.nature('inventor', 'rational'), l => `${l}\n${more}`);
-    await t.play('?^Talk to Samwise', '^Ask Samwise how things are', '^Ask Samwise what the shrine is short of');
+    await t.play('?^Talk to Samwise', '^Ask Samwise how things are', '^Ask Samwise about the shrine.s missing bell');
     await t.perform('t__oak_answer_true');
     return t.leaf.exchange!.lines.map(l => l.text).filter(l => l.startsWith('You tell Samwise'));
   };

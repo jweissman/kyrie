@@ -45,18 +45,22 @@ describe('the path to companionship with the first town', () => {
     const t = await S.start(teacher);
     await t.play('?^Talk to Samwise', '^Ask Samwise how things are');
     expect(S.labels(t).some(l => /what troubles you/.test(l))).toBe(false);
-    await t.play('^Ask Samwise what the shrine is short of');
+    await t.play('^Ask Samwise about the shrine.s missing bell');
     expect(S.told(t)).toMatch(/'You have not sat down since you came in,' says Samwise\. 'What is it\?'/);
     expect(S.labels(t)).toEqual(expect.arrayContaining(['Tell Samwise what troubles you', 'Say you would rather not say']));
   });
   it('says what the shrine lacks only once she has been asked what the matter is, it having been seen', async () => {
     const t = await S.start(provider);
     await t.play('?^Talk to Samwise');
-    expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
+    expect(S.labels(t).some(l => /missing bell/.test(l))).toBe(false);
     await t.play('^Ask Samwise how things are');
-    expect(S.labels(t)).toContain('Ask Samwise what the shrine is short of');
-    await t.play('^Ask Samwise what the shrine is short of');
-    expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
+    // Its wants are in the Book by then, from the dripping thatch: the row's words ask for its news, the bell's going
+    // (careful-reader-v3-16, P112, 29 December: a blue row for a list already given).
+    const known = () => ['shrine_lacks', 'bell_lost'].map(f => S.holds(t, 'knows', 'party', `t__oak_${f}`));
+    expect(S.labels(t)).toContain('Ask Samwise about the shrine\'s missing bell');
+    expect(known()).toEqual([true, false]);
+    await t.play('^Ask Samwise about the shrine.s missing bell');
+    expect(known()).toEqual([true, true]);
     expect(S.standing(t)).toBe(1);
   });
   it('carries the coin of a gift whole to the shrine\'s purse, and of a repair to its fabric', async () => {
@@ -183,7 +187,7 @@ describe('what the shrine is short of, asked once the bell hangs again', () => {
     await t.play('To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green', 'To the shrine of Lugh');
     await t.play('?^Talk to Samwise', '^Give Samwise the bell from under the stones');
     await t.play('?^Talk to Samwise', '^Ask Samwise how things are');
-    expect(S.labels(t).some(l => /short of/.test(l))).toBe(false);
+    expect(S.labels(t).some(l => /missing bell/.test(l))).toBe(false);
     expect(S.labels(t)).toContain('Give Samwise 5 coin for the shrine');
   });
 });
