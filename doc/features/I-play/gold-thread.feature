@@ -1481,3 +1481,15 @@ Feature: Aims and the gold thread
     Test: is never looked for in the company's purse, whatever pays it by the hour
     Status: closed (28 December, suite-mends-1228): the first page of a life in debt comes in 0.2 s, where it stood twelve; what its aim waits for is looked for in nothing the company's purse holds, however many days ahead, and is asked last, where a night's level is to be taken.
     When: the page of an aim is led
+
+  @OR-13417 @P2 @defect
+  Scenario: Whoever keeps a house in a town is known to be found at it
+    Wanted: Deep in the barrow, with word of a sister to ask of Finnan, the page said "Nobody has told you where Finnan
+      is", in a village whose green has the row "To Finnan's house" | s0's commoner led, step 153, 28 December
+    Spec: test/a-keeper-out.test.ts
+    In: somebody an aim is toward, not where the company has seen them
+    Test: is looked for at the house they keep, by its sign, never met
+    Status: closed (28 Dec, few-topics-1228): whoever lets a bed or sells wares under a roof is looked for there once
+      the company knows a way to the door, met or not; anybody else it has seen to be gone was last seen somewhere, and that
+      is said
+    When: M22-beta, Game
