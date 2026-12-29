@@ -63,6 +63,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Twenty more wizard spells** (DR-593). Seal a door, raise a wall across a route,
+  carve a way through stone or open a private crossing. Guide a Flaming Sphere back to the
+  same foe. Wizards can learn 305 of 377 source titles. Clerics gain Wall of Stone and
+  Stone Shape, and Travel teaches Phase Door.
 - **A prayer at its own level** (DR-592). Air teaches Wind Wall at level two. Every
   cleric can learn it at three. The handbook names the domains for a borrowed prayer.
   Wizards can study Arcane Mark. A fire ward absorbs only the fire in Flame Strike.

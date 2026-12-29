@@ -64,6 +64,7 @@ export class EffectSummary {
     if (Targeting.positive(ability.effects)) { return ability.description ?? ability.name; }
     if (Targeting.wounds(ability.effects)) {
       const [harm, cure] = ability.effects, mass = harm!.target === 'enemies';
+      if (cure?.target === 'enemy') { return ability.description ?? 'Harm a living foe or frighten an undead foe'; }
       if (harm?.kind === 'enervate') { return ability.description ?? 'Drain levels or fortify an undead ally'; }
       const hurt = render({ ...harm!, targetTrait: undefined, touch: undefined },
         mass ? 'living enemies' : 'a living enemy on a melee touch');

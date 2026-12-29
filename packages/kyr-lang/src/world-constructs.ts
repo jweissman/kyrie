@@ -103,6 +103,7 @@ export class WorldConstructs {
     if (!this.wayKinds.includes(kind)) { throw new Error(`Unknown passage kind ${kind} for ${p.id}`); }
     this.entity(module, `way_${kind}`, 'waykind', kind);
     this.assert(module, 'passageKind', p.id, `way_${kind}`);
+    if (['door', 'gate'].includes(kind)) { this.assert(module, 'doorway', p.id); }
     if (['road', 'bridge', 'ford'].includes(kind)) { this.assert(module, 'roadway', p.id); }
     module.initial.push({ kind: 'set', call: { kind: 'call', name: 'travelTime', args: [p.id] },
       value: { kind: 'number', value: p.ticks ?? 1 } });

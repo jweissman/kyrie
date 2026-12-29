@@ -4329,6 +4329,11 @@ Source: asks/2026-12-29-spellbooks.md.
 Check spell availability through creation and advancement, and compare spell previews to the rules in battle.
 Source: asks/2026-12-29-srd-review.md. Adds to DR-570.
 
+### DR-593 · Bring the wizard book to eighty percent · 2026-12-29 · active
+
+Add fifteen to twenty wizard titles. Count availability at source level and stricter mechanical
+matches separately. Adds to DR-592. Source: asks/2026-12-29-wizard-eighty.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

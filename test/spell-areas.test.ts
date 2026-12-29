@@ -139,10 +139,10 @@ describe('spells that stay in a battle zone', () => {
     expect(b.record.filter(e => e.type === 'end')).toHaveLength(1);
     expect(b.record.at(-1)?.type).toBe('end');
   });
-  it('rejects ambiguous clocks, resistance, and effects that would cast again', () => {
+  it('rejects ambiguous clocks, shared saves, and effects that would cast again', () => {
     const fog = lookup('acid_fog');
     for (const change of [{ area: 'line' }, { spell: { ...fog.spell, zoneDuration: 0 } },
-      { spell: { ...fog.spell, resistance: true } }, { effects: [{ kind: 'cast', ability: 'acid_fog', target: 'enemy' }] }]) {
+      { resist: { kind: 'will' } }, { effects: [{ kind: 'cast', ability: 'acid_fog', target: 'enemy' }] }]) {
       expect(() => SpellAreas.validate({ ...fog, ...change } as ArenaAbility)).toThrow('lingering burst');
     }
   });
@@ -325,4 +325,63 @@ it('burns a web once and keeps unrelated entanglements in the other rank', () =>
   const before = victim.hp;
   strike('fire');
   expect(victim.hp).toBe(before - 1);
+});
+
+describe('magic of sound, force and flame', () => {
+  it('rolls spell resistance once across repeated heat and burns the exposed foe each round', () => {
+    const safe = foe('safe');
+    safe.statuses.push({ id: 'resistant_to_spells', amount: 80, remaining: 6 });
+    const b = fight('wall_of_fire', [foe(), safe, bow()]);
+    advance(b);
+    expect(hits(b)).toEqual(['foe', 'foe']);
+    expect(b.record.filter(e => e.type === 'resist')).toHaveLength(1);
+  });
+  it('clears the selected fog alone and knocks down the exposed foe', () => {
+    const victim = foe(), back = bow();
+    const { context, cast } = trial(adept(['fog_cloud', 'gust_of_wind']), [victim, back]);
+    const areas = context.areas = new SpellAreas();
+    cast('fog_cloud', back.id);
+    cast('fog_cloud', victim.id);
+    cast('gust_of_wind', victim.id);
+    expect(areas.read()).toHaveLength(1);
+    expect(victim.statuses.map(s => s.id)).toEqual(['prone']);
+    expect(back.statuses.map(s => s.id)).toContain('fogged');
+  });
+  it('grapples with level plus eight and crushes the held target', () => {
+    const b = fight('black_tentacles', [foe(), bow()]);
+    expect(b.record.find(e => e.type === 'check' && e.skill === 'grapple')).toMatchObject({ modifier: 25 });
+    advance(b);
+    expect(hits(b)).toContain('foe');
+  });
+  it('frightens undead with Chill Touch instead of draining them', () => {
+    const b = fight('chill_touch', [{ ...foe(), traits: ['undead'] }]);
+    expect(hits(b)).toEqual([]);
+    expect(b.state.combatants.find(f => f.id === 'foe')!.statuses.map(s => s.id)).toContain('fear');
+  });
+  it('sustains against the same target for one slot', () => {
+    for (const id of ['flaming_sphere', 'chill_touch', 'telekinesis']) {
+      const mage = adept([id]), victim = foe();
+      mage.strength = 90;
+      const { context, cast } = trial(mage, [victim]);
+      cast(id, victim.id);
+      context.turn++;
+      cast(id, victim.id);
+      expect(mage.slots![lookup(id).spell!.level - 1], id).toBe(1);
+      if (id === 'telekinesis') {
+        expect(context.events.filter(e => e.type === 'check' && e.modifier === 23)).toHaveLength(2);
+        expect(victim.statuses.map(s => s.id)).toContain('prone');
+      } else { expect(context.events.filter(e => e.type === 'damage'), id).toHaveLength(2); }
+    }
+  });
+  it('distracts and binds a foe and disguises only the company', () => {
+    const mage = adept(['ghost_sound', 'animate_rope', 'ventriloquism', 'veil']), friend = ally(), victim = foe();
+    const { cast } = trial(mage, [victim, friend]);
+    cast('ghost_sound', victim.id);
+    cast('animate_rope', victim.id);
+    cast('ventriloquism');
+    cast('veil', friend.id);
+    expect(victim.statuses.map(s => s.id)).toEqual(['distracted', 'entangled']);
+    expect(mage.statuses.map(s => s.id)).toEqual(['thrown_voice', 'veiled_face']);
+    expect(friend.statuses.map(s => s.id)).toEqual(['veiled_face']);
+  });
 });

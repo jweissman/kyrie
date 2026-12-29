@@ -167,7 +167,8 @@ export class Spellcasting {
     const remaining = (prior?.remaining ?? turns) - 1;
     if (remaining > 0) {
       actor.channel = { spell: ability.id, level: ability.spell!.level,
-        targets: ability.effects.some(e => e.during) ? [] : [...prior?.targets ?? [], target], remaining };
+        targets: ability.spell?.repeatTarget || ability.effects.some(e => e.during)
+          ? [] : [...prior?.targets ?? [], target], remaining };
     }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !this.weapon.includes(ability.id)) {

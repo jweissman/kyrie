@@ -122,8 +122,15 @@ export class StrikeMagic {
     context: EffectContext, resisted?: boolean) {
     if (effect.save && resisted) { return false; }
     const { contest } = effect, caster = context.actor;
-    return !contest || !!caster?.hp && Targeting.eligible(effect, foe, caster)
-      && StrikeMagic.contest({ caster, foe, context }, contest.modifier, contest.skill, 'strength');
+    if (!contest) { return true; }
+    if (!caster?.hp || !Targeting.eligible(effect, foe, caster)) { return false; }
+    let bonus = contest.modifier;
+    if (context.spellProfile?.contestLevel) {
+      const values = Effecting.given.context(caster, context.castingLevel);
+      bonus += values.castingLevel ?? caster.level;
+      if (contest.skill === 'trip') { bonus += Fighting.statMod(values.castingScore ?? 10); }
+    }
+    return StrikeMagic.contest({ caster, foe, context }, bonus, contest.skill, 'strength');
   }
   // Natural weapons and spell hands can both start a hold. Trip resists with the better physical score.
   static contest({ caster, foe, context }: Omit<Attempt, 'bonus'>, modifier: number,

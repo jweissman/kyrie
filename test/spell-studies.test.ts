@@ -219,7 +219,7 @@ describe('specialist studies', () => {
         covered++;
       }
     }
-    expect(covered).toBeGreaterThanOrEqual(84);
+    expect(covered).toBeGreaterThanOrEqual(85);
   });
   it('teaches three playable source spells per rank in every school and domain', () => {
     const seen = new Set<string>();

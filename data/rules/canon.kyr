@@ -26,6 +26,139 @@ Module world_canon "What every world holds before any adventure is in it, and wh
   }
   Query travelWard(a: ability) means not distinct(a, dimensional_lock) or not distinct(a, dimensional_lock_divine).
   Query lockedAgainstTravel(p: place) means placedSpell(p, ?m, ?a) and travelWard(?a).
+  // A partition belongs to the route, so both approaches see the same wall.
+  Relation partition(passage, member, ability).
+  Measure barrierUntil(passage) private.
+  Measure openingUntil(passage) private.
+  Query stoneWall(a: ability) means not distinct(a, wall_of_stone) or not distinct(a, wall_of_stone_divine).
+  Query shortSeal(a: ability) means not distinct(a, hold_portal) or not distinct(a, wall_of_ice).
+  Query barrierSpell(a: ability, w: passage) means stoneWall(a) or not distinct(a, wall_of_iron)
+    or not distinct(a, wall_of_force) or not distinct(a, wall_of_ice)
+    or (doorway(w) and (not distinct(a, hold_portal) or not distinct(a, arcane_lock))).
+  Query besideWay(c: group, w: passage) means at(c, ?p) and connects(w, ?p, ?d) and visibleTo(w, c).
+  Action seal_way(actor: group, caster: member, technique: ability, way: passage) "Have {caster} cast {technique} across {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and barrierSpell(technique, way)
+      and not sealedWay(way) and not throughWay(way).
+    Resolve petition(technique, caster).
+    On success {
+      Assert sealedWay(way). Assert partition(way, caster, technique).
+      If not distinct(technique, arcane_lock), Assert sealKey(actor, way).
+      Set barrierUntil(way) to 0.
+      If not distinct(technique, wall_of_force) or shortSeal(technique), Set barrierUntil(way) to watch(clock) + 1.
+      If shortSeal(technique) and levelOf(caster) > 10, Set barrierUntil(way) to watch(clock) + 2.
+    }
+    Result "{caster} seals {way}.".
+  }
+  Rule barrier_melts when sealedWay(?w) and barrierUntil(?w) > 0 and watch(clock) >= barrierUntil(?w) {
+    Retract sealedWay(?w).
+  }
+  Rule barrier_gone when partition(?w, ?m, ?a) and not sealedWay(?w) {
+    Retract partition(?w, ?m, ?a). Set barrierUntil(?w) to 0.
+  }
+  Rule key_gone when sealKey(?c, ?w) and not sealedWay(?w) { Retract sealKey(?c, ?w). }
+  Action dismiss_barrier(actor: group, caster: member, technique: ability, way: passage) "Have {caster} dismiss {technique} at {way}" {
+    Time 1 minute.
+    Requires able(actor) and partition(way, caster, technique) and memberOf(caster, actor) and awake(caster)
+      and besideWay(actor, way) and (not distinct(technique, hold_portal) or not distinct(technique, wall_of_force)).
+    On success { Retract sealedWay(way). }
+    Result "{way} is free of the spell.".
+  }
+  Action unseal_lock(actor: group, caster: member, technique: ability, way: passage, site: place) "Have {caster} dispel the arcane lock on {way} with {technique}" {
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and partition(way, caster, arcane_lock) and memberOf(caster, actor)
+      and awake(caster) and besideWay(actor, way) and canCast(caster, technique) and dispelsSpell(technique).
+    Resolve invoke(technique, caster, site).
+    On success { Retract sealedWay(way). }
+    Result "The arcane lock falls away.".
+  }
+  Action breach_wall(actor: group, way: passage, technique: ability) "Break through {technique} at {way}" {
+    Time 1 hour.
+    Requires able(actor) and partition(way, ?m, technique) and besideWay(actor, way)
+      and stoneWall(technique).
+    On success { Retract sealedWay(way). }
+    Result "The last slab falls.".
+  }
+  Action break_ice(actor: group, way: passage) "Break the ice at {way}" {
+    Time 1 minute.
+    Requires able(actor) and partition(way, ?m, wall_of_ice) and besideWay(actor, way).
+    On success { Retract sealedWay(way). }
+    Result "The ice shatters.".
+  }
+  Action cut_iron(actor: group, way: passage) "Cut through the iron wall at {way}" {
+    Time 2 hours.
+    Requires able(actor) and partition(way, ?m, wall_of_iron) and besideWay(actor, way).
+    On success { Retract sealedWay(way). }
+    Result "A sheet of iron falls away.".
+  }
+  Action shape_stone(actor: group, caster: member, technique: ability, way: passage) "Have {caster} open {way} with {technique}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and (not distinct(technique, stone_shape) or not distinct(technique, stone_shape_divine))
+      and partition(way, ?m, ?a) and stoneWall(?a) and besideWay(actor, way).
+    Resolve petition(technique, caster).
+    On success { Retract sealedWay(way). }
+    Result "An arch opens in the stone.".
+  }
+  Query solidWay(w: passage) means (blockedWay(w) and not sealedWay(w)) or (partition(w, ?m, ?a) and stoneWall(?a)).
+  Action open_tunnel(actor: group, caster: member, way: passage) "Have {caster} cast Passwall at {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, passwall)
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and solidWay(way) and not throughWay(way).
+    Resolve petition(passwall, caster).
+    On success { Assert throughWay(way). Set openingUntil(way) to watch(clock) + levelOf(caster) * 6. }
+    Result "A tunnel opens through the barrier.".
+  }
+  Rule tunnel_closes when throughWay(?w) and watch(clock) >= openingUntil(?w) {
+    Retract throughWay(?w). Set openingUntil(?w) to 0.
+  }
+  Measure phasePower(group, passage) private.
+  Relation phasedWay(group, passage).
+  Action open_phase(actor: group, caster: member, technique: ability, way: passage) "Have {caster} cast {technique} at {way}" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, technique)
+      and (not distinct(technique, phase_door) or not distinct(technique, phase_door_travel))
+      and at(actor, ?s) and connects(way, ?s, ?d) and visibleTo(way, actor) and solidWay(way)
+      and not throughWay(way) and not phasedWay(actor, way).
+    Resolve petition(technique, caster).
+    On success { Assert phasedWay(actor, way). Set phasePower(actor, way) to levelOf(caster). }
+    Result "A private door opens at {way}.".
+  }
+  Action use_phase(actor: group, way: passage, origin: place, destination: place) "Take the phase door through {way} to {destination}" {
+    Requires able(actor) and phasedWay(actor, way) and phasePower(actor, way) >= 2 and at(actor, origin)
+      and connects(way, origin, destination) and solidWay(way) and not throughWay(way) and safeRoute(way, actor)
+      and equippedInto(actor, way, destination) and mobile(actor).
+    Time travelTime(way).
+    On success {
+      Assert at(actor, destination). Assert tookWay(actor, way). If needs(way, climbing), Assert climbed(actor, way).
+      Set phasePower(actor, way) to phasePower(actor, way) - 2.
+    }
+    Result "The company passes through the wall.".
+  }
+  Rule phase_spent when phasedWay(?c, ?w) and phasePower(?c, ?w) < 2 {
+    Retract phasedWay(?c, ?w). Set phasePower(?c, ?w) to 0.
+  }
+  Relation trackingPerson(group, group). Measure trailUntil(group, group) private.
+  Relation creatureBearing(group, group, passage).
+  Action sense_person(actor: group, caster: member, person: group) "Have {caster} find the direction of {person} with Locate Creature" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and canCast(caster, locate_creature)
+      and acquainted(person, actor) and distinct(actor, person) and not dead(person) and not trackingPerson(actor, person).
+    Resolve petition(locate_creature, caster).
+    On success { Assert trackingPerson(actor, person). Set trailUntil(actor, person) to watch(clock) + levelOf(caster). }
+    Result "{caster} listens for a familiar footfall.".
+  }
+  Query inDirection(c: group, g: group, w: passage) means trackingPerson(c, g) and at(c, ?s) and at(g, ?d)
+    and connects(w, ?s, ?d) and visibleTo(w, c) and not dead(g) and not maskedSite(?d).
+  Rule direction_found heard at ?s when trackingPerson(?c, ?g) and at(?c, ?s) and connects(?w, ?s, ?d)
+    and inDirection(?c, ?g, ?w) and not creatureBearing(?c, ?g, ?w) says "You sense {?g} along {?w}." {
+    Assert creatureBearing(?c, ?g, ?w).
+  }
+  Rule direction_lost when creatureBearing(?c, ?g, ?w) and not inDirection(?c, ?g, ?w) { Retract creatureBearing(?c, ?g, ?w). }
+  Rule trail_ends when trackingPerson(?c, ?g) and watch(clock) >= trailUntil(?c, ?g) {
+    Retract trackingPerson(?c, ?g). Set trailUntil(?c, ?g) to 0.
+  }
   Action ward_travel(actor: group, caster: member, placedMagic: ability, site: place) "Have {caster} cast {placedMagic} on {site}" {
     Time 1 minute.
     Description "Block magical journeys to and from this place for one day per level.".

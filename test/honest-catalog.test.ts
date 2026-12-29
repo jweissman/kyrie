@@ -68,6 +68,10 @@ describe('the ratchet', () => {
     // Each has a field act in the shared rules, including loose_at for object spells (field-magic.test.ts).
     expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
       .toEqual(['create_poison', 'detect_thoughts_divine', 'dimensional_lock', 'dimensional_lock_divine',
+        'hold_portal', 'arcane_lock', 'wall_of_ice', 'wall_of_force',
+        'wall_of_stone', 'wall_of_iron', 'passwall', 'stone_shape',
+        'phase_door', 'locate_creature', 'stone_shape_divine', 'wall_of_stone_divine',
+        'phase_door_travel',
         'empathy', 'goodberry', 'greater_teleport',
         'arcane_eye', 'arcane_mark', 'clairaudience_clairvoyance', 'detect_magic', 'detect_magic_divine',
         'detect_scrying', 'erase', 'false_vision', 'read_magic', 'read_magic_divine', 'augury_divine',

@@ -4,6 +4,15 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spells and rites with targets, needs, costs, durations and consequences
 
+  Scenario: A private phase door spends a charge when the company crosses
+    Spec: test/passage-spells.test.ts
+    Test: spends a phase door crossing in the wizard and Travel books
+
+  Scenario: A moving sphere can strike the same foe on successive rounds
+    Spec: test/spell-areas.test.ts
+    In: magic of sound, force and flame
+    Test: sustains against the same target for one slot
+
   Scenario: A caster can actually learn each spell counted in the migration
     Spec: test/spell-lists.test.ts
     In: the same spell on different lists

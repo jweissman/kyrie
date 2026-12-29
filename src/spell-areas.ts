@@ -16,7 +16,7 @@ interface Trigger extends Pick<EffectContext, 'resisting' | 'spellCastId' | 'sto
   origin: Fighter; inside: Set<string>; left: number;
 }
 interface ActiveArea {
-  entry?: Trigger; ethereal: boolean; identity: string;
+  entry?: Trigger; pulse?: Trigger; ethereal: boolean; identity: string;
   ability: ArenaAbility; zone: Zone; caster: string; turn: number; remaining: number; values: Record<string, number>;
 }
 
@@ -41,7 +41,7 @@ export class SpellAreas {
       return;
     }
     if (d === undefined) { return; }
-    if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell?.sustain || a.spell?.resistance || a.resist
+    if (!d || Lasting.problem(d) || a.area !== 'burst' || a.spell?.sustain || a.resist
       || !a.effects.length || !a.effects.every(e => this.repeatable(e))) {
       throw new Error('A lingering burst needs a duration and direct area effects with individual saves');
     }
@@ -63,13 +63,18 @@ export class SpellAreas {
     if (ability.spell?.zoneDuration) { this.place(ability, caster, context); return; }
     if (!this.any) { return; }
     const effect = ability.effects.find(e => e.kind === 'remove' && e.dispel);
-    if (effect?.kind !== 'remove' || !effect.dispel) { return; }
-    const cap = effect.dispel === 'all' ? 'all' : effect.dispel === 'greater' ? 20 : 10;
+    const gust = ability.id === 'gust_of_wind';
+    const dispel = effect?.kind === 'remove' && effect.dispel;
+    if (!gust && !dispel) { return; }
+    const cap = dispel === 'all' ? 'all' : dispel === 'greater' ? 20 : 10;
     const at = context.fighters.find(f => f.id === context.aim?.at);
     if (!at) { return; }
     const zone = Positions.zone(at, context.fighters), plane = Targeting.ethereal(caster);
     const ended = this.active.filter(a => {
       if (a.zone !== zone || a.ethereal !== plane) { return false; }
+      if (gust) {
+        return a.ability.effects.some(e => e.kind === 'apply' && ['fogged', 'thick_fog', 'in_sleet'].includes(e.status));
+      }
       if (cap === 'all') { return true; }
       if (['prismatic_wall', 'prismatic_sphere', 'prismatic_sphere_divine'].includes(a.ability.id)) { return false; }
       return Dispel.check({ identity: a.identity, caster: a.caster, level: a.values.castingLevel! }, context, cap);
@@ -122,7 +127,9 @@ export class SpellAreas {
     aim.caught = this.occupants(zone, caster.id, context.fighters, Targeting.ethereal(caster));
     const entry = ability.spell?.onEntry ? this.trigger(ability, caster, aim.caught, context) : undefined;
     if (remaining > 0 && (!entry || entry.left > 0)) {
-      this.active.push({ ability, identity: context.spellCastId!, caster: caster.id, turn: context.turn,
+      const pulse = !entry && (ability.spell?.resistance || ability.spell?.contestLevel)
+        ? this.trigger(ability, caster, aim.caught, context) : undefined;
+      this.active.push({ ability, pulse, identity: context.spellCastId!, caster: caster.id, turn: context.turn,
         zone, remaining, values,
         ethereal: Targeting.ethereal(caster), ...entry && { entry } });
     }
@@ -172,18 +179,19 @@ export class SpellAreas {
   // A new round is neither another cast nor another action. Roll the original DC against present defences.
   // An area has its own stream for each occupant, independent of initiative and of the other occupants.
   advance(context: EffectContext, round: number, draws: BattleDraws, apply: typeof AbilityUse.effectOn) {
-    for (const { ability, zone, caster, turn, values, entry, ethereal } of this.active) {
+    for (const { ability, zone, caster, turn, values, entry, pulse, ethereal } of this.active) {
+      const source = entry ?? pulse;
       const present = this.occupants(zone, caster, context.fighters, ethereal);
       const occupants = entry ? this.arrivals(entry, present, ability.effects[0]!) : present;
       const tick = { ...context, spell: true, spellProfile: ability.spell, values, castingLevel: values.castingLevel!,
-        ...entry && { actor: entry.origin, hooking: true, storedSpell: entry.storedSpell,
-          resisting: entry.resisting, spellCastId: entry.spellCastId },
+        ...source && { actor: source.origin, hooking: true, storedSpell: source.storedSpell,
+          resisting: source.resisting, spellCastId: source.spellCastId },
         source: { id: ability.id, kind: 'ability' as const } };
       for (const f of occupants) {
         const key = `${round}:area:${turn}:${draws.of(caster)}:${ability.id}:${draws.of(f.id)}`;
         const expressions = context.expressions!.keyed(key);
         for (const e of ability.effects) {
-          if (!f.hp || SpellTurning.ward(ability, entry?.origin, f) || !Targeting.eligible(e, f)) { continue; }
+          if (!f.hp || SpellTurning.ward(ability, source?.origin, f) || !Targeting.eligible(e, f)) { continue; }
           // Continuous cover does not lift and descend again at every round boundary.
           const held = e.kind === 'apply' && (!e.save || e.duration !== 1)
             && f.statuses.some(s => s.id === e.status);

@@ -86,7 +86,8 @@ export interface ArenaAbility {
   // Allies willingly accept a beneficial spell. Other creatures can still save and use spell resistance.
   spell?: { tradition: 'arcane' | 'divine'; level: number; descriptors?: string[]; instantaneous?: true;
     concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
-    school?: string; domain?: string; subschool?: string; sustain?: number | Amount;
+    school?: string; domain?: string; subschool?: string; repeatTarget?: true; contestLevel?: true;
+    sustain?: number | Amount;
     willingAllies?: true; resistance?: boolean; ignition?: Amount;
     onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
   level?: number;

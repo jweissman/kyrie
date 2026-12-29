@@ -40,7 +40,8 @@ describe('every catalog ability as an effect sentence', () => {
     // Eight powers beyond the first discipline.
     // Fifteen more wizard spells for combat and exploration.
     // Eleven cleric list gaps, thirteen new prayers and the arcane Break Enchantment.
-    expect(census.total).toBe(1099);
+    // Twenty wizard spells, two shared prayers and a Travel lesson.
+    expect(census.total).toBe(1122);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {
