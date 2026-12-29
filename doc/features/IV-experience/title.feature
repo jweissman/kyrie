@@ -643,3 +643,15 @@ Feature: The title and Play
     Spec: test/features/interface/identity-stabs.pin.test.ts
     In: Interface › The studio's stab, a seal and then a cover
     Test: sets the cover as an issue: its number, its name, the wizard in the clear of his rays, and what the game is
+
+  @OR-13383 @P3 @requirement
+  Scenario: A company stands across the title, their gazes going round whoever looks
+    Wanted: "Try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
+      with their gazes going in a circle around the viewer". Acceptance: the owner's five (Andromache, the General, the
+      Green Knight, Courage, Atalanta) and three or four other sequences in the lookbook at 1280, 820 and 390, looked at;
+      one put on the title only if the name and New Game are still what is seen first (DR-484) and the first frame is no
+      later | the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: the company's own drawing, as a fight and the fire have it; each sitter's gaze (left, at the viewer, right)
+      written beside what they show
+    Status: open (28 Dec)
+    When: M22-beta, Game

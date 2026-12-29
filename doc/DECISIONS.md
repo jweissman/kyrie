@@ -3607,6 +3607,30 @@ Calls that can be taken back: a second door and not a class handed to the first,
 visible in the source and countable; the engine's choice kept as a button of its own, since it is the row's, in
 both its looks. No look changed in this: every page draws the markup it drew.
 
+### DR-537 · A hero is painted as somebody who could be one, of their standing; the company is tried across the title · 2026-12-28 · active
+
+The owner: "try the party/character spread (ie as in combat, the aside, backstage etc) on the homepage ... left-to-right
+with their gazes going in a circle around the viewer", and "specially marking certain ones to serve as different social
+statuses/standings (we picked one for a protagonist that wasn't really appropriate for a hero and it would be nice to
+prevent that at least -- ideally we'd start picking appropriate portraits for each of the classes)". The lead's calls,
+each of which can be taken back:
+
+- **Two marks on a sitter, written down by looking.** Whether they could be the hero of a life, and what standing they
+  are of: low, middling or high. A player character is painted only as one who could be a hero, of their calling first
+  and of the standing they were born to where one is left. Whoever is hired or met is chosen as before (DR-487).
+- **Every calling has heroes of its own,** a man and a woman at the least and more where the sittings allow. A calling
+  short of one is said, as a plate the owner may paint next, and never filled by somebody unfit.
+- **The spread is tried in the lookbook first.** The owner's five and three or four other sequences, chosen by where each
+  sitter looks, at a desk, a tablet and a phone. The title is the game's name and the ways in (DR-484): the company
+  may stand under or behind them only if the name and New Game are still what is seen first, and it is drawn by what
+  draws the company in a fight and at the fire, never by a second drawing.
+
+Trade-off: a company across the title is more to paint before the first press, where the first frame is already slow
+(4.5 s against 1). It is to be measured, and may not hold the name or New Game back.
+
+Source: asks/2026-12-28-the-company-on-the-title.md. Adds to: DR-379, DR-487. Tries against: DR-484. Capability:
+IV-experience/paintings.feature, IV-experience/title.feature. Rows: OR-13381, OR-13382, OR-13383.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

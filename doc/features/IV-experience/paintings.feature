@@ -595,3 +595,27 @@ Feature: Paintings and portraits
     Wanted: Missing plates: bone flute, bronze mirror, cloak, betony; new kinds show an empty square | E95, E72 (betony), M19-145
     Status: open · progress (19 Nov, re-checked): a cloak plate and mirror plates now exist (web/reader/paintings/gear/cloak.webp, gear/mirror.webp, valuables/hand_mirror.webp). Remains: no plate for a bone flute or betony by name; the owner's art to add
     When: later, aesthetic
+
+  @OR-13381 @P2 @requirement
+  Scenario: The seventy sittings of 28 December are adapted
+    Wanted: Every new sitting in the owner's checkout (the people of the plays, the muses, the graces, the furies, the
+      fates and the hours, and some twenty of the soldier's trades) checked in byte for byte, looked at, cut from its
+      field, described by what it shows, and bound to whoever it could be | the owner, 28 December
+      (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: scripts/sitters-cut.py, by the sitter; a ground that is not true black (courage) cut at a level of its own; each
+      cut-out looked at whole over light and dark; data/paintings/likeness.json and company.json say who each could be
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-13382 @P2 @requirement
+  Scenario: A player character is painted only as somebody who could be a hero, of their standing
+    Wanted: "Specially marking certain ones to serve as different social statuses/standings (we picked one for a
+      protagonist that wasn't really appropriate for a hero ...) ideally we'd start picking appropriate portraits for
+      each of the classes". Acceptance: each sitter says whether they could be the hero of a life and what standing they
+      are of; over every calling, sex and birth creation offers, the likeness given is a hero's of that calling, and of
+      that standing where one is left; every calling has a man and a woman, and the callings short of one are listed |
+      the owner, 28 December (asks/2026-12-28-the-company-on-the-title.md, DR-537)
+    How: two marks in data/paintings/company.json, read by CompanySitters for whoever is played and nobody else; the
+      choice of another face at creation (OR-12619) offers heroes first
+    Status: open (28 Dec)
+    When: M22-beta, Game
