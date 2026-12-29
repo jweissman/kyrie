@@ -4314,6 +4314,11 @@ and the book on the same tables. Source: asks/2026-12-29-class-paths.md. Adds to
 Work across the catalogs where one rule opens several paths through play. Keep conversion
 and evidence visible in the census. Source: asks/2026-12-29-broad-alignment.md.
 
+### DR-569 · Revisit the wizard spellbook · 2026-12-29 · active
+
+Track every wizard title through availability, measured resolution and proof in play.
+Source: asks/2026-12-29-wizard-closeout.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

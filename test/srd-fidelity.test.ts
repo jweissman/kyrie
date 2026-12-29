@@ -44,8 +44,8 @@ it('tracks every mapped version that still needs a correction, conversion or pro
   const entries = SrdManifest.entries(), rows = SpellFidelity.rows();
   expect(entries).toHaveLength(605);
   const strictTitles = entries.filter(e => e.grade === 'E3' && !e.differences?.length && !e.converted?.length);
-  expect(strictTitles.length).toBeGreaterThanOrEqual(221);
-  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(197);
+  expect(strictTitles.length).toBeGreaterThanOrEqual(237);
+  expect(strictTitles.filter(e => !e.pendingVariants?.length).length).toBeGreaterThanOrEqual(213);
   for (const e of entries.filter(e => e.mapped)) {
     const versions = rows.filter(r => r.srd === e.id);
     const strict = versions.filter(r => r.grades.identity === 'proved'
@@ -71,8 +71,8 @@ describe('the SRD fidelity census', () => {
     expect(report.total).toBe(81);
     expect(Object.values(report.counts).reduce((sum, count) => sum + count, 0)).toBe(report.total);
     expect(report.entries.find(entry => entry.id === 'sound-burst')).toMatchObject({ grade: 'E3' });
-    expect(report.entries.find(entry => entry.id === 'scorching-ray')).toMatchObject({ grade: 'E1',
-      variants: [{ id: 'scorching_ray', executable: true, differences: [{ field: 'target' }] }] });
+    expect(report.entries.find(entry => entry.id === 'scorching-ray')).toMatchObject({ grade: 'E3',
+      variants: [{ id: 'scorching_ray', executable: true, differences: [] }] });
     expect(report.entries.find(entry => entry.id === 'wall-of-force')?.missing).toContain('effect.create');
     expect(() => SrdSchool.report('not-a-school')).toThrow('Unknown or empty SRD school');
   });
@@ -132,7 +132,7 @@ describe('the SRD fidelity census', () => {
       .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
     expect(records.find(r => r.id === 'color-spray'))
       .toMatchObject({ grade: 'E3', mapped: 'color_spray', missing: [] });
-    expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E1', mapped: 'scorching_ray' });
+    expect(records.find(r => r.id === 'scorching-ray')).toMatchObject({ grade: 'E3', mapped: 'scorching_ray' });
     expect(records.find(r => r.id === 'sound-burst')).toMatchObject({ grade: 'E3', mapped: 'sound_burst' });
     expect(records.find(r => r.id === 'dispel-magic-greater')?.missing).toEqual([]);
     expect(records.find(r => r.id === 'antimagic-field')?.missing).toContain('effect.suppress');
@@ -158,8 +158,8 @@ describe('the SRD fidelity census', () => {
     const entries = SrdManifest.entries(), work = SrdManifest.work(entries);
     const byLevel = SrdManifest.wizard();
     expect(byLevel.map(r => r.total)).toEqual([19, 42, 50, 45, 41, 43, 43, 35, 35, 24]);
-    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(269);
-    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(180);
+    expect(byLevel.flatMap(r => r.mapped).length).toBeGreaterThanOrEqual(284);
+    expect(byLevel.flatMap(r => r.strict).length).toBeGreaterThanOrEqual(196);
     for (const row of byLevel) {
       expect([...row.strict, ...row.review].sort()).toEqual([...row.mapped].sort());
     }

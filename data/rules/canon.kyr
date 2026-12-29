@@ -117,6 +117,15 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     On success { Assert inscribed(site, caster). }
     Result "{caster} traces a rune on the surface. The last stroke disappears.".
   }
+  Action erase_rune(actor: group, caster: member, site: place, writer: member) "Erase the glowing rune of {writer} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster) and at(actor, site)
+      and canCast(caster, erase) and inscribed(site, writer) and litRune(actor, site, writer)
+      and readSignature(caster, writer) and distinct(caster, writer).
+    Resolve petition(erase, caster).
+    On success { Retract inscribed(site, writer). }
+    Result "The strokes fade to bare stone.".
+  }
   Action dismiss_mark(actor: group, caster: member, site: place) "Have {caster} dismiss the mark at {site}" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster) and inscribed(site, caster).
@@ -180,6 +189,88 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     and (not placedSpell(?s, ?m, ?a) or not surveying(?c, ?s, greater_arcane_sight)) {
     Retract identifiedAura(?c, ?s, ?m, ?a).
   }
+  // A sensor charts a place without bringing the company there. Only the eye can go on.
+  Relation sensor(member, ability, place).
+  Measure sensorUntil(member, ability) private.
+  Query remoteSight(a: ability) means not distinct(a, arcane_eye) or not distinct(a, clairaudience_clairvoyance).
+  Query sensorPath(g: group, s: place, d: place, a: ability) means connects(?w, s, d)
+    and visibleTo(?w, g) and not closed(d) and samePlane(s, d)
+    and (not distinct(a, clairaudience_clairvoyance) or not barredFor(?w, g)).
+  // Check the route only after finding a caster and a connected destination.
+  Query blocksSensor(g: group, s: place, d: place, a: ability) means not sensorPath(g, s, d, a).
+  Action look_beyond(actor: group, caster: member, technique: ability, site: place, destination: place) "View {destination} with {technique} ({caster})" {
+    Time 10 minutes.
+    Requires able(actor) and at(actor, site) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, technique) and remoteSight(technique) and not sensor(caster, technique, ?here)
+      and connects(?route, site, destination) and not blocksSensor(actor, site, destination, technique).
+    Resolve petition(technique, caster).
+    On success {
+      Assert sensor(caster, technique, destination). Assert charted(actor, destination).
+      Set sensorUntil(caster, technique) to watch(clock) + 2.
+    }
+    Result "{destination} comes into view.".
+  }
+  Action guide_eye(actor: group, caster: member, origin: place, destination: place) "Guide the eye from {origin} to {destination} ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and sensor(caster, arcane_eye, origin) and sensorPath(actor, origin, destination, arcane_eye).
+    On success {
+      Retract sensor(caster, arcane_eye, origin). Assert sensor(caster, arcane_eye, destination).
+      Assert charted(actor, destination).
+    }
+    Result "The eye drifts into {destination}.".
+  }
+  Rule sensor_fades when sensor(?m, ?a, ?s) and watch(clock) >= sensorUntil(?m, ?a) {
+    Retract sensor(?m, ?a, ?s). Set sensorUntil(?m, ?a) to 0.
+  }
+  Relation glimpsedBy(member, group, place) private.
+  Query maskedSite(s: place) means placedSpell(s, ?caster, false_vision) or placedSpell(s, ?caster, screen)
+    or placedSpell(s, ?caster, mages_private_sanctum).
+  Rule sensor_sighting heard at ?here when sensor(?m, ?a, ?s) and memberOf(?m, ?c) and at(?c, ?here)
+    and at(?g, ?s) and distinct(?c, ?g) and not maskedSite(?s) and not glimpsedBy(?m, ?g, ?s)
+    says "{?m} spots {?g} at {?s}." {
+    Assert glimpsedBy(?m, ?g, ?s).
+  }
+  Rule sensor_lost when glimpsedBy(?m, ?g, ?s) and (not sensor(?m, ?a, ?s) or not at(?g, ?s) or maskedSite(?s)) {
+    Retract glimpsedBy(?m, ?g, ?s).
+  }
+  Action mask_site(actor: group, caster: member, site: place) "Hide everyone at {site} with False Vision ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and at(actor, site) and awake(caster)
+      and canCast(caster, false_vision) and not maskedSite(site).
+    Resolve petition(false_vision, caster).
+    On success {
+      Assert placedSpell(site, caster, false_vision).
+      Set spellUntil(site, caster, false_vision) to watch(clock) + levelOf(caster) * 6.
+    }
+    Result "A watcher now sees an empty place.".
+  }
+  Relation watchingSensors(member).
+  Measure watchSensorsUntil(member) private.
+  Action detect_sensors(actor: group, caster: member) "Watch for scrying with Detect Scrying ({caster})" {
+    Time 1 minute.
+    Requires able(actor) and memberOf(caster, actor) and awake(caster)
+      and canCast(caster, detect_scrying) and not watchingSensors(caster).
+    Resolve petition(detect_scrying, caster).
+    On success {
+      Assert watchingSensors(caster). Set watchSensorsUntil(caster) to watch(clock) + 144.
+    }
+    Result "{caster} keeps watch for magical eyes.".
+  }
+  Relation noticedSensor(member, place) private.
+  Query sensorHere(s: place) means sensor(?m, ?a, s) or (scrying(?c, ?g) and at(?g, s)).
+  Rule watcher_alert heard at ?s when watchingSensors(?m) and memberOf(?m, ?g) and at(?g, ?s)
+    and sensorHere(?s) and not noticedSensor(?m, ?s) says "{?m} senses a magical eye here." {
+    Assert noticedSensor(?m, ?s).
+  }
+  Query watcherAt(m: member, s: place) means memberOf(m, ?g) and at(?g, s).
+  Rule watcher_clear when noticedSensor(?m, ?s) and (not watchingSensors(?m) or not sensorHere(?s)
+    or not watcherAt(?m, ?s)) {
+    Retract noticedSensor(?m, ?s).
+  }
+  Rule watcher_ends when watchingSensors(?m) and watch(clock) >= watchSensorsUntil(?m) {
+    Retract watchingSensors(?m). Set watchSensorsUntil(?m) to 0.
+  }
   Query eyeSpell(a: ability) means not distinct(a, prying_eyes) or not distinct(a, greater_prying_eyes).
   Query eyeRoute(c: group, s: place, w: passage, d: place, a: ability) means connects(w, s, d)
     and not barredFor(w, c) and not closed(d) and not chart(c, d)
@@ -201,7 +292,7 @@ Module world_canon "What every world holds before any adventure is in it, and wh
     Assert charted(?c, ?d).
   }
   Query privacySpell(a: ability) means not distinct(a, screen) or not distinct(a, mages_private_sanctum).
-  Query screened(g: group) means at(g, ?p) and placedSpell(?p, ?m, ?a) and privacySpell(?a).
+  Query screened(g: group) means at(g, ?p) and maskedSite(?p).
   Action hide_from_scrying(actor: group, caster: member, technique: ability, site: place) "Shield {site} with {technique} ({caster})" {
     Time 10 minutes.
     Description "Prevent remote viewers from watching anyone here for one day.".

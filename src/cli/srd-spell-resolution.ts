@@ -1,3 +1,4 @@
+import { SpellModes } from '../rules/spell-modes';
 import { SummonChoices } from '../rules/summon-choices';
 import { Amounts } from '../rules/amounts';
 import { CanonRuntime } from '../canon/canon-runtime';
@@ -57,9 +58,16 @@ export class SpellResolution {
       const many = SummonChoices.hasGroup(id, a.spell?.level ?? 0);
       return { ours: many ? 'several' : 'one', theirs: this.shape(s) };
     }
+    if (first?.kind === 'summon' && first.amount?.kind === 'literal' && first.amount.value === 1
+      && !first.from && a.effects?.length === 1) { return { ours: 'one', theirs: this.shape(s) }; }
+    if (first?.kind === 'damage' && first.count && first.target === 'enemy'
+      && SpellModes.choices([id]).includes(id + '__split')) {
+      return { ours: 'several', theirs: this.shape(s) };
+    }
     // A world journey targets the caster to pay the slot, then carries the company (FieldUse.shift).
     if (first?.kind === 'travel') { return { ours: 'several', theirs: this.shape(s) }; }
-    const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' : t === 'random enemies' || first?.group ? 'several'
+    const ours = area ?? (first?.chain ? 'chain' : t === 'self' ? 'self' :
+      t === 'random enemies' || first?.group || first?.rolledHitDice ? 'several'
       : ['enemies', 'allies', 'party', 'all'].includes(t) ? 'all' : t ? 'one' : '');
     return { ours, theirs: this.shape(s) };
   }

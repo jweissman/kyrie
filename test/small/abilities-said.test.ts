@@ -38,7 +38,8 @@ describe('every catalog ability as an effect sentence', () => {
     // Three cantrips and two orisons for magical inscriptions.
     // Eleven orbs and five ninth-level supplement spells.
     // Eight powers beyond the first discipline.
-    expect(census.total).toBe(1046);
+    // Fifteen more wizard spells for combat and exploration.
+    expect(census.total).toBe(1061);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

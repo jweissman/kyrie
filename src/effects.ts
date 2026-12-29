@@ -63,9 +63,7 @@ export class Effects {
   static scores(fighter: Fighter): Record<Attribute, number> {
     return ActorValues.scores(fighter, Effects.modifiers(fighter).attributes);
   }
-  static combatant(fighter: Fighter): Combatant {
-    return StrikeMagic.combatant(fighter);
-  }
+  static combatant(fighter: Fighter): Combatant { return StrikeMagic.combatant(fighter); }
   static saveModifier(fighter: Fighter, kind?: string): number {
     return SavingThrows.saveModifier(fighter, kind);
   }
@@ -184,6 +182,7 @@ export class Effects {
       Dispel.breakOnDamage(target, context);
       if (target.channel) { Effects.concentrate(target, applied, context); }
     }
+    if (type === 'fire' && rolled > 0) { context.areas?.ignite(target, context); }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
     if (!target.hp) { ShakingOff.release(target, context); }
     if (back > 0) { Effects.damage(actor!, { amount: back, type }, { ...context, actor: target, reflected: true }); }

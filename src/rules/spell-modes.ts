@@ -17,6 +17,7 @@ const bodies: Readonly<Record<string, [string, number, string]>> = {
   spider: ['Spider', 2, 'climbing'], wolf: ['Wolf', 2, 'woodcraft'], eagle: ['Eagle', 1, 'flight and wayfinding'],
 };
 const variants: Readonly<Record<string, string[]>> = {
+  magic_missile: ['split'], scorching_ray: ['split'],
   dispel_magic: ['area'], dispel_magic_divine: ['area'],
   greater_dispel_magic: ['area'], greater_dispel_magic_divine: ['area'],
   align_weapon: ['evil', 'lawful', 'chaotic'],
@@ -77,7 +78,7 @@ export class SpellModes {
   }
   static copied(id: string) {
     const form = forms[id];
-    return form && form.id !== 'align_weapon' && form.option !== 'area'
+    return form && form.id !== 'align_weapon' && form.option !== 'area' && form.option !== 'split'
       && !bodies[form.option] && !calls[form.option] ? form.option : undefined;
   }
   static base(id: string) { return forms[id]?.id ?? SummonChoices.base(id); }
@@ -109,6 +110,13 @@ export class SpellModes {
       ...summoning ? {} : { resist: { kind: 'will', difficulty } },
       effects: copy.effects.map(e => e.save ? { ...e, save: { ...e.save, difficulty } } : e) };
   }
+  private static split(base: ArenaAbility, id: string): ArenaAbility | undefined {
+    const shot = base.effects[0];
+    if (shot?.kind !== 'damage' || !shot.count || shot.target !== 'enemy') { return; }
+    return { ...base, id, name: base.name + ' · Split',
+      description: 'Alternate shots between the chosen foe and the first other visible foe.',
+      effects: [{ ...shot, splitVolley: true }] };
+  }
   static find(all: readonly ArenaAbility[], id: string): ArenaAbility | undefined {
     const original = SummonChoices.base(id);
     if (original) { return SummonChoices.find(all, id, original); }
@@ -116,6 +124,7 @@ export class SpellModes {
     if (!mode || !Object.hasOwn(forms, id)) { return; }
     const base = AbilityIndex.find(all, mode.id);
     if (!base?.spell) { return; }
+    if (mode.option === 'split') { return this.split(base, id); }
     if (mode.id === 'align_weapon') {
       const name = mode.option.charAt(0).toUpperCase() + mode.option.slice(1);
       return { ...base, id, name: base.name + ' · ' + name,

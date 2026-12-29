@@ -157,7 +157,7 @@ export interface Ability {
     concentrate?: true; shadow?: 20 | 60 | 80; centered?: true; bargain?: true;
     school?: string; domain?: string; subschool?: string;
     willingAllies?: true; resistance?: boolean;
-    sustain?: number | Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
+    sustain?: number | Amount; ignition?: Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
     like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;

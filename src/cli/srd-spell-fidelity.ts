@@ -53,6 +53,10 @@ export class SpellFidelity {
       ability = { ...ability, effects: CanonRuntime.ability(id, ability).effects };
     }
     const s = this.spells[key]!, level = this.listed(s, ability.spell!.tradition), r = SpellResolution;
+    // The flash is in front of one creature. The immediate globe bursts in a ten-foot radius.
+    // Both subjects are explicit in the body of the spell, beyond the Effect header.
+    const aim = s.name === 'Flare' ? { ...s, targets: 'One creature' }
+      : s.name === 'Freezing Sphere' ? { ...s, targets: '10-foot-radius burst' } : s;
     const difficulty = r.dc(ability, s, level ?? ability.spell!.level);
     const fields = { level: this.level(ability, s), school: this.same(ability.spell!.school ?? '', s.school),
       dice: this.dice(ability, s), type: this.type(ability, s), save: this.save(ability, s),
@@ -60,8 +64,9 @@ export class SpellFidelity {
         ? { verdict: 'differs' as const, ours: difficulty.ours, theirs: this.missingList(ability.spell!.tradition) }
         : this.measured(difficulty), attack: this.measured(r.attack(ability, s)),
       resist: this.resist(ability, s),
-      target: this.measured(r.target(id, ability, s)), duration: this.same(this.lasts(ability), this.theirs(s)) };
+      target: this.measured(r.target(id, ability, aim)), duration: this.same(this.lasts(ability), this.theirs(s)) };
     // These source headers defer to tables or combine an impact with a second damage roll.
+    if (s.name === 'True Strike') { fields.duration = this.nextAttack(ability); }
     if (s.name === 'Meteor Swarm') { this.meteors(ability, fields); }
     if (s.name === 'Power Word Stun' || s.name === 'Power Word Blind') {
       fields.duration = this.words(ability, s.name);
@@ -71,6 +76,13 @@ export class SpellFidelity {
       if (f?.verdict === 'differs') { fields[field as keyof typeof fields] = { verdict: 'converted', ours: rule, theirs: f.theirs }; }
     }
     return { id, srd: key, ...fields, grades: this.graded(id, ability, fields) };
+  }
+  // True Strike runs through the end of the next round or the first attack roll, whichever comes first.
+  private static nextAttack(a: Ability) {
+    const e = a.effects?.[0], clock = this.lasts(a);
+    const consumed = e?.kind === 'apply' && Conditions.of(e.status)?.hooks?.onAttackResolved?.some(h =>
+      h.kind === 'remove' && h.target === 'self' && h.status === e.status);
+    return this.same(consumed ? 'next attack or ' + clock : clock, 'next attack or 2/2/2/2 rounds');
   }
   // SRD 3.5, Power Word Blind and Power Word Stun. Compare all ranges including the last eligible HP.
   private static words(a: Ability, name: string) {
@@ -128,6 +140,9 @@ export class SpellFidelity {
   private static harm(a: Ability): Effect | undefined {
     const direct = a.effects?.find(e => ['damage', 'drain'].includes(e.kind)) ?? a.effects?.find(e => e.kind === 'heal');
     if (direct) { return direct; }
+    if (a.spell?.ignition && a.spell.onEntry && a.spell.zoneDuration) {
+      return { kind: 'damage', target: 'enemies', damageType: 'fire', amount: a.spell.ignition };
+    }
     // A reactive strike is measured per successful hit, like a ray. Its trigger needs separate play evidence.
     for (const e of a.effects ?? []) {
       if (e.kind !== 'apply') { continue; }
@@ -212,6 +227,10 @@ export class SpellFidelity {
   static readonly plain = ['fortitude', 'reflex', 'will', 'magic'];
   // A harmless spell can encounter spell resistance when aimed at an unwilling creature.
   private static resist(a: Ability, s: SrdSpell): Field {
+    if (/^yes or no; see text/i.test(s.sr)) {
+      const conditional = a.spell?.willingAllies && a.spell.resistance && a.effects?.some(e => e.target === 'creature');
+      return this.same(conditional ? 'unwilling' : '', 'unwilling');
+    }
     const optional = /^yes\s*\(harmless(?:, object)?\)/i.test(s.sr.trim()) && (a.effects?.some(e => e.target === 'creature')
       || Targeting.positive(a.effects ?? []));
     const theirs = optional || /^yes\s*(;|$)/i.test(s.sr.trim()) ? 'yes' : '';

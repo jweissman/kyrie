@@ -11,9 +11,9 @@ combination of saves, targeting and duration. Treat coverage of the Revised 3.5 
 | --- | --- | --- |
 | Creatures | 170 of 445 paired. 136 pass both structure and resolution. 44 of those have a focused identity proof. | 275 unpaired. A hydra’s bite and fast healing pass while severing and regrowing heads remain open. |
 | Opponents | The kept opening and den samples contain 29 paired source records. Three pass resolution on a sampled form. One of those has an identity proof. | Every member passes structure and resolution in 3 of 88 opening groups. The den sample has 17 passes in 541 groups. These are earlier samples. |
-| Summons | 100 source records have a form in a direct spell pool or named choice. 82 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
-| Spells | 346 of 605 mapped. 246 pass resolution with a focused test, including 245 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
-| Spellbooks | 269 of 377 wizard titles and 135 of 231 cleric titles are available at source level. | A shared title can count for both books. |
+| Summons | 101 source records have a form in a direct spell pool or named choice. 83 pass resolution on a callable form, including 22 with a proof. | Pools overlap sightings. Habitat governs the local draw. Named choices bypass the draw. The flooded hall warden is a separate seeded route. |
+| Spells | 361 of 605 mapped. 261 pass resolution with a focused test, including 260 that also match list level and school. | Augury and Raise Dead pass resolution without an identity grade. Barkskin, Entangle and Hold Animal use local lists. Charm turns the target against its side. Fear uses combat penalties. A proof documents the implemented behavior. |
+| Spellbooks | 284 of 377 wizard titles and 135 of 231 cleric titles are available at source level. | A shared title can count for both books. |
 | Items | 45 rows cite 33 distinct source references across the item files. | No complete source inventory. A citation alone proves neither acquisition nor use. |
 | Feats and conditions | 35 of 110 feats have mappings. Of 38 conditions, two are faithful and ten adapted. | Feats lack a resolution grade. Twelve conditions diverge and fourteen are absent. |
 
@@ -107,9 +107,9 @@ The five ninth-level entries use the levels in the supplied list. Each has a pla
   named demons. Summons leave at the end of battle.
 
 
-Of 377 wizard titles, 180 have a strict match on the wizard list. A further 89 are available
-with a measured difference, conversion or proof still open. The other 108 are absent at the
-source level. Even at ninth level, with all 24 present, 13 pass the stricter check.
+Of 377 wizard titles, 196 have a strict match on the wizard list. A further 88 are available
+with a measured difference, conversion or proof still open. The other 93 are absent at the
+source level. Even at ninth level, with all 24 present, 14 pass the stricter check.
 For clerics, 87 of the 135 available titles meet that check.
 
 Run `bun scripts/srd-manifest.ts` for both tables. One title counts once even when several books
@@ -119,10 +119,35 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
 
 The manifest lists converted fields and every mapped version still needing a correction, conversion
 review or proof. Its strict count requires a matching school, list level, resolution without conversions
-and a named identity test on the same version. Of 605 titles, 221 meet that bar on a version,
-197 on every mapped version. Of the 245 proved structural and resolution passes, 24 still use
+and a named identity test on the same version. Of 605 titles, 237 meet that bar on a version,
+213 on every mapped version. Of the 260 proved structural and resolution passes, 23 still use
 a conversion. These counts leave material costs and rules outside the ten fields unassessed.
 
+### Wizard work remaining (DR-569)
+
+Of the 88 wizard titles under review, 64 have a targeting difference or conversion and 48 a
+duration difference or conversion. The sets overlap. Measure the subjects and clocks of field
+actions from their rules. An empty combat effect list cannot establish either. Among 93 missing
+titles, the manifest assigns 13 first to objects, eight to shelters, seven to messages and seven
+to triggers. Follow a portable object from acquisition through enchantment and transfer first.
+
+* **See a place without visiting it.** Arcane Eye and Clairaudience/Clairvoyance chart one
+  adjacent place. The mobile sensor follows visible open routes. Both last a watch after the
+  ritual. Detect Scrying notices a sensor here. False Vision masks occupants. Range in feet,
+  listening, a chosen false scene and a check to identify the viewer are still open.
+* **Change a fight.** Fire burns the whole rank of a Web and deals 2d4 to those it held.
+  Grease repeats a Reflex save with a combat penalty for falling. Sleet Storm hides a rank
+  and Wind Wall stops missiles. Check footing, walls between ranks and wind next. Blight
+  needs a plant body. Its test supplies one. Hypnotism uses living Hit Dice and a separate
+  duration roll. Disguise Self and Seeming grant stealth without a chosen identity. Mount
+  and Phantom Steed use the light horse in combat. Riding and travel still need a mount.
+* **Divide a volley.** One slot buys the usual missiles or rays. Split alternates them
+  between the chosen foe and the first other visible foe. Arbitrary allocations remain open.
+  Flare affects one subject and the direct Freezing Sphere bursts. The latter still lacks the
+  delayed globe. True Strike ends on the next attack or at the end of the next round.
+* **Keep a permanent change.** Soul Bind, Temporal Stasis, Baleful Polymorph, Permanent
+  Image and Trap the Soul use the removal clock. A condition needs a continuing subject.
+  A discarded encounter body still has no independent prison, gem or place in the world.
 * **Prepare and recall.** Mnemonic Enhancer prepares three temporary levels for a day.
   Kyr spends them on the next eligible spells. Its retain option, components and casting delay
   remain open. Mage’s Lucubration records actual casts while known, excludes item and innate
@@ -134,7 +159,7 @@ a conversion. These counts leave material costs and rules outside the ten fields
   Retreat improves escape odds. Tongues permits parley with a thinking foe across a language
   barrier. Test these at authored obstacles. Flight speed, currents, changing armour and
   the weight of lifted objects remain open.
-* **Read a signature.** Arcane Mark persists on a site until its writer dismisses it.
+* **Read a signature.** Arcane Mark persists until dismissal or Erase by another reader.
   Detect Magic reveals the writing and Read Magic keeps the reader’s recognition of the
   signature. These three remain under target and duration review. A survey covers a site
   for the current watch. Loose objects, pages and graded aura strength are still open.
@@ -174,8 +199,8 @@ a conversion. These counts leave material costs and rules outside the ten fields
   a successful save. Antipathy leaves discomfort on a successful save against flight.
   Entangle still needs reduced movement on success and repeated checks.
 * **Repair the common cases first.** Of 98 mapped failures, 5 differ only on save and
-  difficulty, 18 only on target, 8 only on duration and 21 only on target and duration.
-  Eight of those twenty-one are Symbols. Each battle mark has a trigger and its own clock.
+  difficulty, 16 only on target, 4 only on duration and 25 only on target and duration.
+  Eight of those twenty-five are Symbols. Each battle mark has a trigger and its own clock.
   Area dispelling checks the mark separately from spells on each occupant. Disjunction ends
   the mark outright. A lasting injury can survive either. The next proof is a world inscription
   with a dormant state, a chosen trigger and a clock that survives leaving the site and reloading.
@@ -186,9 +211,9 @@ a conversion. These counts leave material costs and rules outside the ten fields
   a fascinated creature frees only that creature. Rainbow Pattern still stays in one rank.
   For Scintillating Pattern, time the display independently of each victim’s rolled recovery.
   Freezing unconsciousness, stunning or confusion would extend the wrong effect.
-* **Review the 81 unmapped titles with no flagged dependency.** Read the source text for each.
-  Start with transmutation (26), evocation (17) and enchantment (13). Reject a close name when
-  the effect is wrong. For the rest of the 259, use the manifest's primary tasks. Object custody
+* **Review the 78 unmapped titles with no flagged dependency.** Read the source text for each.
+  Start with transmutation (26), evocation (17) and enchantment (12). Reject a close name when
+  the effect is wrong. For the rest of the 244, use the manifest's primary tasks. Object custody
   and equipment come first, followed by area delivery and summons.
 * **Prove one subschool end to end.** Blink is the Gatekeeper's course. Of eleven source
   teleportations, four pass with proofs. Check Dimension Door's destination, Plane Shift's
@@ -284,7 +309,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    Refresh the encounter sample in CI and compare the exact forms and whole groups. Keep player
    observation of the warning and choice separate from automated success.
 2. **Repair mapped spells before adding more tests alone.** OR-13227. Of 98 titles failing
-   resolution, 94 differ on save, difficulty, target or duration. Of 38 differing on a save
+   resolution, 94 differ on save, difficulty, target or duration. Of 39 differing on a save
    or its difficulty, 3 are marked harmless in the source.
 
    Team stands in for willingness. Allies accept the spell and lower resistance for that cast.
@@ -298,7 +323,7 @@ usefulness checks. Three or more files name 234 integrated things, 11 integrated
    touch attacks, recalculating hit points with Constitution and targeting objects separately.
    Keep object spells on the custody path below.
 3. **Prove recall next.** OR-13228. A loose item now keeps charges, material and the unspent duration
-   of a weapon spell across a reload. The first dependency of 22 object and 12 equipment spells
+   of a weapon spell across a reload. The first dependency of 21 object and 12 equipment spells
    has a test in field-magic and small/state-kinds. Next test an attempted recall while another
    creature holds the item, then a successful one from a container. Verify a unique owner and
    the disappearance of the old location. Use the same custody rule to empty an expiring room.

@@ -63,6 +63,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   per unwilling creature. Mass Endurance counts a resisting creature against its limit. The four alignment auras
   protect the caster’s rank (DR-552).
 
+- **Fifteen more wizard spells** (DR-569). Guide an Arcane Eye along open passages,
+  erase a rune after reading its signature, or set fire to a Web to free the creatures
+  caught in it at a cost. Magic Missile and Scorching Ray can divide fire between two foes.
 - **Choose the ally you call** (DR-568). Wizards and clerics can name a creature at every
   tier of Summon Monster or draw a group from a lower list. A pair of landed claws lets
   a dire ape or girallon rend its foe. Abyssal Army opens with dretches. A foe that resists

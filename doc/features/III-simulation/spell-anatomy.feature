@@ -296,3 +296,18 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/spell-lists.test.ts
     In: partial saves
     Test: leaves discomfort in place of flight on resisting Antipathy
+
+  Scenario: Split missiles and rays share the original slot
+    Spec: test/magic-missile.test.ts
+    In: dividing a volley
+    Test: alternates the same shots between two visible foes for one slot
+
+  Scenario: A spell can scout a place without taking the company there
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: scouts without a visit and moves only a mobile eye, alerting a watcher on its return
+
+  Scenario: A reader can remove another wizard’s signature
+    Spec: test/high-field-magic.test.ts
+    In: scouting and magical writing
+    Test: erases a revealed and recognised rune without forgetting its writer

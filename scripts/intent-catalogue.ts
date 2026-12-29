@@ -21,7 +21,8 @@ export class IntentCatalogue {
   // are one capability: see `distinct`.
   static readonly table: Record<Family, string[]> = {
     perception: ['look_closely', 'look_down', 'examine', 'listen', 'read_item', 'appraise', 'appraise_beyond', 'look_over', 'ask_worth'],
-    discovery: ['read_inscription', 'survey_magic', 'send_eyes', 'scry_briefly', 'scry_person', 'locate_person', 'search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
+    discovery: ['detect_sensors', 'look_beyond', 'guide_eye',
+      'read_inscription', 'survey_magic', 'send_eyes', 'scry_briefly', 'scry_person', 'locate_person', 'search', 'explore', 'prod', 'pry', 'experiment', 'guild_survey', 'guild_no_lead'],
     movement: ['teleport', 'cross_circle', 'break_refuge', 'shadow_walk', 'project_astral', 'end_projection',
       'go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift', 'plane_shift_divine', 'greater_teleport',
       'greater_teleport_travel', 'planar_gate', 'planar_gate_divine', 'word_of_recall', 'wish_journey', 'miracle_journey'],
@@ -35,7 +36,7 @@ export class IntentCatalogue {
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'wish_clear', 'miracle_clear', 'limited_wish_clear', 'bury_companion', 'raise_quality', 'change_thing'],
     practice: ['heroes_feast_meal', 'wish_meal', 'miracle_meal', 'limited_wish_meal',
       'learn_skill', 'learn_spell', 'learn_reward', 'train_member', 'take_feat', 'take_perk', 'prepare_spell',
-      'draw_circle', 'bind_refuge', 'hide_from_scrying',
+      'draw_circle', 'bind_refuge', 'hide_from_scrying', 'mask_site', 'erase_rune',
       'gather', 'make_remedy', 'make_plain', 'make_venom', 'make_goodberry', 'name_sanctuary', 'work_keep', 'field_spell', 'bind_wounds', 'learn_card', 'learn_wick',
       'sign_site', 'dismiss_mark', 'ward_travel', 'dispel_own', 'slot_card', 'unslot_card', 'find_food', 'cast_line', 'work_trade', 'see_to_hurts', 'teach_companion', 'learn_from', 'show_quiet'],
     relationships: ['recruit', 'send_off', 'part_ways', 'pet', 'lead', 'hold_here', 'call_on', 'send_for', 'send_back'],

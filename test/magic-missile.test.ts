@@ -113,3 +113,30 @@ describe('Magic Missile', () => {
     expect(SpellLines.of(missile)).toBe('1d4+1 force to one foe, once at the first level, five times by the ninth');
   });
 });
+
+describe('dividing a volley', () => {
+  it('alternates the same shots between two visible foes for one slot', () => {
+    for (const [id, tier, shots] of [['magic_missile', 1, 5], ['scorching_ray', 2, 3]] as const) {
+      const caster = { ...mage(11), dexterity: 90, abilities: [id], maxSlots: [1, 1], slots: [1, 1],
+        prepared: [[id], [id]], ready: [[id], [id]] };
+      const hidden = foe('hidden', 200);
+      hidden.statuses.push({ id: 'greater_invisible', remaining: 5 });
+      const b = new Battle({ id, combatants: [caster, hidden, foe('first', 200), foe('chosen', 200)],
+        abilities: Content.abilities }, 'split', 200);
+      const split = b.legalCommands().find(x => x.ability === id + '__split' && x.target === 'chosen');
+      expect(split).toBeDefined();
+      const events = b.step(split!);
+      const targets = events.flatMap(e => e.type === (tier === 1 ? 'damage' : 'attack') ? [e.target] : []);
+      expect(targets).toEqual(['chosen', 'first', 'chosen', 'first', 'chosen'].slice(0, shots));
+      expect(b.state.combatants.find(f => f.id === 'mage')!.slots![tier - 1]).toBe(0);
+    }
+  });
+  it('omits the split when there is only one missile or one enemy', () => {
+    for (const level of [1, 9]) {
+      const foes = level === 1 ? [foe('a', 100), foe('b', 100)] : [foe('a', 100)];
+      const b = new Battle({ id: 'alone', combatants: [{ ...mage(level), dexterity: 90 }, ...foes],
+        abilities: Content.abilities }, 'split');
+      expect(b.legalCommands().some(c => c.ability.endsWith('__split'))).toBeFalse();
+    }
+  });
+});

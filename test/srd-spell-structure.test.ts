@@ -89,3 +89,13 @@ describe('spell save difficulty', () => {
     expect(SpellResolution.dc(a, SpellFidelity.spells.sleep!, 1)).toEqual({ ours: '14/24', theirs: '14/14' });
   });
 });
+
+it('checks the source subject and the shorter of the two True Strike limits', () => {
+  expect(SpellFidelity.row('flare', 'flare').target).toMatchObject({ verdict: 'exact', ours: 'one' });
+  expect(SpellFidelity.row('freezing_sphere', 'freezing-sphere').target)
+    .toMatchObject({ verdict: 'exact', ours: 'burst' });
+  const strike = Canon.abilities.true_strike!;
+  expect(SpellFidelity.row('true_strike', 'true-strike').duration.verdict).toBe('exact');
+  const plain = { ...strike, effects: [{ kind: 'apply', target: 'self', duration: 2, status: 'dazzled' }] } as Ability;
+  expect(SpellFidelity.row('true_strike', 'true-strike', plain).duration.verdict).toBe('differs');
+});
