@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { existsSync } from 'node:fs';
+import seen from '../../data/paintings/seen.json';
+import { CompanySitters } from '../../src/paintings/company-sitters';
 import { Likeness } from '../../src/paintings/likeness';
 import { LikenessWords } from '../../src/paintings/likeness-words';
 import { Sitters, type Sought } from '../../src/paintings/sitters';
@@ -15,13 +17,26 @@ const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
   it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
-    expect(ids.length).toBe(108);
+    expect(ids.length).toBe(177);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
       expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-[\w-]+ (?:man|woman) (?:child|young|adult|old)$/);
       expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
-      for (const at of [id, `large/${id}`, `cut/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
+      for (const at of [id, `large/${id}`, `cut/${id}`]) {
+        expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true);
+      }
     }
+  });
+  // A company is laid out by where each looks (DR-537), and stands on one ground with its heads of one size: whoever
+  // was painted from further off is of none until they are painted again.
+  it('says where every sitter looks, and keeps whoever was painted from further off out of a company', () => {
+    const looks = { left: 0, viewer: 0, right: 0 };
+    for (const id of Object.keys(CompanySitters.stands)) { looks[Likeness.sittings[id]!.gaze]++; }
+    for (const id of ids) { expect(['left', 'viewer', 'right'], id).toContain(Likeness.sittings[id]!.gaze); }
+    expect(Math.min(...Object.values(looks))).toBeGreaterThan(11);
+    const far = Object.entries(seen.paintings).filter(([, s]) => 'near' in s).map(([id]) => id);
+    expect(far.length).toBe(18);
+    expect(far.filter(id => CompanySitters.stands[id])).toEqual([]);
   });
   it('is of their calling and their sex, for every calling the sitters sit for', () => {
     for (const calling of callings) {

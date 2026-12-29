@@ -702,11 +702,20 @@ origins, not adventures.
 An author's own choice goes under `places` in `scenery.json`. Indoors and underground places are painted from within. A
 person's portrait is chosen by calling (`Role`), not by name: portraits show callings. A child's Role says the years
 ("a girl of nine"), or a grown sitter is painted. Commission a painting only for a calling the corpus lacks. The
-owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they
-fit: record what a new one shows and the callings it sits for in `data/paintings/seen.json` (and a child's years, the
-fewest and the most: a child sits only for somebody whose words say a number between them), cut it out with
-`python3 scripts/sitters-cut.py`, look at the copy over light and dark, and count what goes against people's words with
-`bun scripts/likeness-census.ts`. `bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.
+owner's sitters (`assets/sittings`) are chosen before the old masters for whoever they fit. A new one is brought in so:
+
+1. Record in `data/paintings/seen.json` what it shows, how far down the face is, the callings it sits for, where it
+   looks (`gaze`: left, viewer or right, as whoever looks at the picture sees it), and a child's years, the fewest and
+   the most (a child sits only for somebody whose words say a number between them). One painted from further off than
+   the rest has `near`, the part of the picture that brings it to their distance.
+2. `bun scripts/bg-import.ts`, then `bun scripts/paintings.ts assets/portraits`.
+3. Cut it out with `python3 scripts/sitters-cut.py` and look at the copy whole, over light and dark. One on a lit ground
+   wants a matte in `assets/mattes`: the script's header says how those were made.
+4. Where it could be of a company, write its callings in `data/paintings/company.json` and make its figure with
+   `python3 scripts/sitters-figures.py`, which sets every head level and of one size.
+5. Count what goes against people's words with `bun scripts/likeness-census.ts`.
+
+`bin/kyrie suggest paintings [--terrain t]` lists painted places no place uses yet.
 The images live in `assets/` (not in sparse worktrees); [the registry](../paintings/registry.md) is generated.
 
 **The books' opening plates.** A picture in `assets/illustrations` opens one chapter of the encyclopedia: name it in

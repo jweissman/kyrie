@@ -598,13 +598,24 @@ Feature: Paintings and portraits
 
   @OR-13381 @P2 @requirement
   Scenario: The seventy sittings of 28 December are adapted
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: says where every sitter looks, and keeps whoever was painted from further off out of a company
     Wanted: Every new sitting in the owner's checkout (the people of the plays, the muses, the graces, the furies, the
       fates and the hours, and some twenty of the soldier's trades) checked in byte for byte, looked at, cut from its
       field, described by what it shows, and bound to whoever it could be | the owner, 28 December
       (asks/2026-12-28-the-company-on-the-title.md, DR-537)
     How: scripts/sitters-cut.py, by the sitter; a ground that is not true black (courage) cut at a level of its own; each
       cut-out looked at whole over light and dark; data/paintings/likeness.json and company.json say who each could be
-    Status: open (28 Dec)
+    Status: closed (28 Dec, sittings-1228): 69 pictures and two painted again (Cassandra; Hector, whose first picture is
+      kept as Alazon), 177 sitters in all, each with what it shows, its callings and where it looks. 38 stand on true
+      black and are cut as before; 33 stand on a lit ground, where no level parts a black gown from the wall, and are cut
+      by a matte read once from the painting and kept (assets/mattes). 50 of the new ones stand for a company, their heads
+      level and of one size with the rest, Courage's too; a side the painting's own edge cuts through is let go softly.
+      18 are whole figures painted from further off (Agamemnon, Aglaea, Ajax, Alecto, Calliope, Clotho, Dike, Diomedes,
+      Erato, Euphrosyne, Euterpe, Hector, Lachesis, Polyhymnia, Telemachus, Terpsichore, Tisiphone, Urania): each is
+      shown alone by the part of its picture that brings it near, and is of no company until painted again. Left out of
+      a company besides: Eirene, with her child, and the Thespian, seen from behind with an arm raised
     When: M22-beta, Game
 
   @OR-13382 @P2 @requirement

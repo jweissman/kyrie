@@ -1240,49 +1240,85 @@
   "singer",
   "singing-contest",
   "siren",
+  "sitting-achilles",
   "sitting-advocate",
+  "sitting-agamemnon",
+  "sitting-aglaea",
+  "sitting-ajax",
+  "sitting-alazon",
+  "sitting-alecto",
   "sitting-almsman",
+  "sitting-andromache",
+  "sitting-antigone",
   "sitting-apollo",
   "sitting-apothecary",
+  "sitting-archer",
   "sitting-ariadne",
+  "sitting-armorer",
   "sitting-artemis",
   "sitting-arthur",
   "sitting-artist",
   "sitting-atalanta",
   "sitting-athena",
+  "sitting-atropos",
   "sitting-beatrice",
+  "sitting-beauty",
   "sitting-bradamante",
+  "sitting-calliope",
+  "sitting-captain",
   "sitting-cassandra",
+  "sitting-cavalryman",
   "sitting-charity",
   "sitting-chastity",
   "sitting-child",
   "sitting-circe",
+  "sitting-clio",
+  "sitting-clotho",
+  "sitting-clytemnestra",
   "sitting-contemplative",
+  "sitting-courage",
+  "sitting-courier",
   "sitting-courtier",
+  "sitting-crossbowwoman",
   "sitting-daedalus",
   "sitting-demeter",
+  "sitting-dike",
+  "sitting-diomedes",
   "sitting-dionysus",
   "sitting-drover",
+  "sitting-drummer",
   "sitting-duke",
   "sitting-earl",
+  "sitting-eirene",
   "sitting-elaine",
   "sitting-elder",
+  "sitting-electra",
   "sitting-elegist",
+  "sitting-engineer",
+  "sitting-erato",
+  "sitting-eunomia",
+  "sitting-euphrosyne",
+  "sitting-euterpe",
   "sitting-explorer",
   "sitting-factor",
   "sitting-faith",
+  "sitting-follower",
   "sitting-fortitude",
   "sitting-galahad",
   "sitting-gawain",
+  "sitting-general",
   "sitting-gentleman",
   "sitting-girl",
   "sitting-governess",
   "sitting-grace",
   "sitting-green-knight",
+  "sitting-guard",
   "sitting-guinevere",
   "sitting-hades",
   "sitting-healer",
   "sitting-hector",
+  "sitting-hecuba",
+  "sitting-helen",
   "sitting-hephaestus",
   "sitting-herald",
   "sitting-herbwife",
@@ -1292,16 +1328,25 @@
   "sitting-humility",
   "sitting-innocence",
   "sitting-iseult",
+  "sitting-ismene",
   "sitting-justice",
   "sitting-king",
+  "sitting-knight",
+  "sitting-lachesis",
   "sitting-lady-in-waiting",
   "sitting-lady-of-the-lake",
   "sitting-lady",
   "sitting-lancelot",
   "sitting-listener",
+  "sitting-love",
   "sitting-lover",
   "sitting-lyrist",
+  "sitting-megaera",
   "sitting-melancholy",
+  "sitting-melpomene",
+  "sitting-menelaus",
+  "sitting-mentor",
+  "sitting-mercenary",
   "sitting-merchant",
   "sitting-mercy",
   "sitting-merlin",
@@ -1309,42 +1354,66 @@
   "sitting-morgan",
   "sitting-music",
   "sitting-narcissus",
+  "sitting-nestor",
+  "sitting-nobility",
   "sitting-nobleman",
   "sitting-noblewoman",
   "sitting-odysseus",
+  "sitting-orestes",
   "sitting-orpheus",
+  "sitting-paris",
   "sitting-partner",
   "sitting-patience",
+  "sitting-patroclus",
   "sitting-penelope",
   "sitting-percival",
   "sitting-persephone",
   "sitting-persuader",
   "sitting-physician",
+  "sitting-pikeman",
   "sitting-plaintiff",
+  "sitting-polyhymnia",
   "sitting-poverty",
+  "sitting-priam",
   "sitting-prince",
   "sitting-princess",
   "sitting-professor",
   "sitting-prospero",
   "sitting-prudence",
   "sitting-psyche",
+  "sitting-quartermaster",
   "sitting-reader",
   "sitting-rhetorician",
   "sitting-rogue",
   "sitting-satirist",
   "sitting-scholar",
+  "sitting-scout",
   "sitting-scullion",
   "sitting-skeptic",
   "sitting-smith",
   "sitting-soldier",
+  "sitting-spy",
+  "sitting-squire",
+  "sitting-storyteller",
+  "sitting-surgeon",
+  "sitting-swordswoman",
   "sitting-tailor",
+  "sitting-telemachus",
   "sitting-temperance",
+  "sitting-terpsichore",
+  "sitting-thaleia",
+  "sitting-thalia",
+  "sitting-thespian",
   "sitting-thinker",
   "sitting-time",
   "sitting-tinker",
+  "sitting-tisiphone",
   "sitting-trader",
   "sitting-tristan",
+  "sitting-truth",
   "sitting-uncle",
+  "sitting-urania",
+  "sitting-warrior",
   "sitting-wisdom",
   "sitting-woman",
   "sitting-youth",
@@ -1880,49 +1949,85 @@
   "sibyl",
   "silversmith",
   "singer",
+  "sitting-achilles",
   "sitting-advocate",
+  "sitting-agamemnon",
+  "sitting-aglaea",
+  "sitting-ajax",
+  "sitting-alazon",
+  "sitting-alecto",
   "sitting-almsman",
+  "sitting-andromache",
+  "sitting-antigone",
   "sitting-apollo",
   "sitting-apothecary",
+  "sitting-archer",
   "sitting-ariadne",
+  "sitting-armorer",
   "sitting-artemis",
   "sitting-arthur",
   "sitting-artist",
   "sitting-atalanta",
   "sitting-athena",
+  "sitting-atropos",
   "sitting-beatrice",
+  "sitting-beauty",
   "sitting-bradamante",
+  "sitting-calliope",
+  "sitting-captain",
   "sitting-cassandra",
+  "sitting-cavalryman",
   "sitting-charity",
   "sitting-chastity",
   "sitting-child",
   "sitting-circe",
+  "sitting-clio",
+  "sitting-clotho",
+  "sitting-clytemnestra",
   "sitting-contemplative",
+  "sitting-courage",
+  "sitting-courier",
   "sitting-courtier",
+  "sitting-crossbowwoman",
   "sitting-daedalus",
   "sitting-demeter",
+  "sitting-dike",
+  "sitting-diomedes",
   "sitting-dionysus",
   "sitting-drover",
+  "sitting-drummer",
   "sitting-duke",
   "sitting-earl",
+  "sitting-eirene",
   "sitting-elaine",
   "sitting-elder",
+  "sitting-electra",
   "sitting-elegist",
+  "sitting-engineer",
+  "sitting-erato",
+  "sitting-eunomia",
+  "sitting-euphrosyne",
+  "sitting-euterpe",
   "sitting-explorer",
   "sitting-factor",
   "sitting-faith",
+  "sitting-follower",
   "sitting-fortitude",
   "sitting-galahad",
   "sitting-gawain",
+  "sitting-general",
   "sitting-gentleman",
   "sitting-girl",
   "sitting-governess",
   "sitting-grace",
   "sitting-green-knight",
+  "sitting-guard",
   "sitting-guinevere",
   "sitting-hades",
   "sitting-healer",
   "sitting-hector",
+  "sitting-hecuba",
+  "sitting-helen",
   "sitting-hephaestus",
   "sitting-herald",
   "sitting-herbwife",
@@ -1932,16 +2037,25 @@
   "sitting-humility",
   "sitting-innocence",
   "sitting-iseult",
+  "sitting-ismene",
   "sitting-justice",
   "sitting-king",
+  "sitting-knight",
+  "sitting-lachesis",
   "sitting-lady-in-waiting",
   "sitting-lady-of-the-lake",
   "sitting-lady",
   "sitting-lancelot",
   "sitting-listener",
+  "sitting-love",
   "sitting-lover",
   "sitting-lyrist",
+  "sitting-megaera",
   "sitting-melancholy",
+  "sitting-melpomene",
+  "sitting-menelaus",
+  "sitting-mentor",
+  "sitting-mercenary",
   "sitting-merchant",
   "sitting-mercy",
   "sitting-merlin",
@@ -1949,42 +2063,66 @@
   "sitting-morgan",
   "sitting-music",
   "sitting-narcissus",
+  "sitting-nestor",
+  "sitting-nobility",
   "sitting-nobleman",
   "sitting-noblewoman",
   "sitting-odysseus",
+  "sitting-orestes",
   "sitting-orpheus",
+  "sitting-paris",
   "sitting-partner",
   "sitting-patience",
+  "sitting-patroclus",
   "sitting-penelope",
   "sitting-percival",
   "sitting-persephone",
   "sitting-persuader",
   "sitting-physician",
+  "sitting-pikeman",
   "sitting-plaintiff",
+  "sitting-polyhymnia",
   "sitting-poverty",
+  "sitting-priam",
   "sitting-prince",
   "sitting-princess",
   "sitting-professor",
   "sitting-prospero",
   "sitting-prudence",
   "sitting-psyche",
+  "sitting-quartermaster",
   "sitting-reader",
   "sitting-rhetorician",
   "sitting-rogue",
   "sitting-satirist",
   "sitting-scholar",
+  "sitting-scout",
   "sitting-scullion",
   "sitting-skeptic",
   "sitting-smith",
   "sitting-soldier",
+  "sitting-spy",
+  "sitting-squire",
+  "sitting-storyteller",
+  "sitting-surgeon",
+  "sitting-swordswoman",
   "sitting-tailor",
+  "sitting-telemachus",
   "sitting-temperance",
+  "sitting-terpsichore",
+  "sitting-thaleia",
+  "sitting-thalia",
+  "sitting-thespian",
   "sitting-thinker",
   "sitting-time",
   "sitting-tinker",
+  "sitting-tisiphone",
   "sitting-trader",
   "sitting-tristan",
+  "sitting-truth",
   "sitting-uncle",
+  "sitting-urania",
+  "sitting-warrior",
   "sitting-wisdom",
   "sitting-woman",
   "sitting-youth",
@@ -2611,49 +2749,85 @@
   "sibyl": "woman|young|high|early|20",
   "silversmith": "man|adult|middling|early|15",
   "singer": "woman|young|player|modern|15",
+  "sitting-achilles": "man|young|martial|early|28",
   "sitting-advocate": "man|adult|learned|early|25",
+  "sitting-agamemnon": "man|adult|high|early|30",
+  "sitting-aglaea": "woman|young|high|early|31",
+  "sitting-ajax": "man|adult|martial|early|30",
+  "sitting-alazon": "man|adult|martial|early|33",
+  "sitting-alecto": "woman|adult|labouring|early|31",
   "sitting-almsman": "man|old|labouring|early|29",
+  "sitting-andromache": "woman|adult|middling|early|42",
+  "sitting-antigone": "woman|young|religious|early|34",
   "sitting-apollo": "man|young|high|early|34",
   "sitting-apothecary": "woman|adult|middling|early|30",
+  "sitting-archer": "man|young|martial|early|39",
   "sitting-ariadne": "woman|young|middling|early|36",
+  "sitting-armorer": "woman|adult|labouring|early|31",
   "sitting-artemis": "woman|young|labouring|early|29",
   "sitting-arthur": "man|old|high|early|32",
   "sitting-artist": "woman|young|artist|early|29",
   "sitting-atalanta": "woman|young|labouring|early|30",
   "sitting-athena": "woman|adult|learned|early|29",
+  "sitting-atropos": "woman|old|religious|early|36",
   "sitting-beatrice": "woman|young|middling|early|33",
+  "sitting-beauty": "woman|young|high|early|24",
   "sitting-bradamante": "woman|young|martial|early|32",
-  "sitting-cassandra": "woman|adult|middling|early|29",
+  "sitting-calliope": "woman|adult|artist|early|29",
+  "sitting-captain": "man|adult|martial|early|44",
+  "sitting-cassandra": "woman|adult|middling|early|38",
+  "sitting-cavalryman": "man|adult|martial|early|34",
   "sitting-charity": "woman|adult|middling|early|24",
   "sitting-chastity": "woman|adult|religious|early|26",
   "sitting-child": "woman|child|labouring|early|37|5-9",
   "sitting-circe": "woman|adult|high|early|36",
+  "sitting-clio": "woman|old|learned|early|34",
+  "sitting-clotho": "woman|young|labouring|early|29",
+  "sitting-clytemnestra": "woman|adult|high|early|41",
   "sitting-contemplative": "man|adult|learned|early|34",
+  "sitting-courage": "woman|young|martial|early|10",
+  "sitting-courier": "man|young|middling|early|41",
   "sitting-courtier": "woman|adult|high|early|31",
+  "sitting-crossbowwoman": "woman|adult|martial|early|42",
   "sitting-daedalus": "man|old|middling|early|30",
   "sitting-demeter": "woman|adult|labouring|early|31",
+  "sitting-dike": "woman|young|learned|early|30",
+  "sitting-diomedes": "man|adult|martial|early|30",
   "sitting-dionysus": "man|adult|middling|early|30",
   "sitting-drover": "man|adult|labouring|early|27",
+  "sitting-drummer": "woman|young|player|early|37",
   "sitting-duke": "man|adult|high|early|30",
   "sitting-earl": "man|adult|high|early|37",
+  "sitting-eirene": "woman|young|middling|early|38",
   "sitting-elaine": "woman|young|middling|early|34",
   "sitting-elder": "man|old|middling|early|28",
+  "sitting-electra": "woman|young|middling|early|42",
   "sitting-elegist": "woman|adult|labouring|early|38",
+  "sitting-engineer": "man|adult|learned|early|47",
+  "sitting-erato": "woman|young|artist|early|31",
+  "sitting-eunomia": "woman|old|learned|early|39",
+  "sitting-euphrosyne": "woman|young|player|early|29",
+  "sitting-euterpe": "woman|young|player|early|30",
   "sitting-explorer": "man|old|middling|early|31",
   "sitting-factor": "woman|young|middling|early|29",
   "sitting-faith": "woman|young|learned|early|24",
+  "sitting-follower": "woman|adult|labouring|early|40",
   "sitting-fortitude": "woman|adult|labouring|early|22",
   "sitting-galahad": "man|young|martial|early|28",
   "sitting-gawain": "man|young|martial|early|34",
+  "sitting-general": "woman|old|martial|early|32",
   "sitting-gentleman": "man|young|high|early|31",
   "sitting-girl": "woman|young|middling|early|29",
   "sitting-governess": "woman|adult|middling|early|27",
   "sitting-grace": "woman|young|middling|early|25",
   "sitting-green-knight": "man|adult|high|early|28",
+  "sitting-guard": "man|adult|martial|early|40",
   "sitting-guinevere": "woman|adult|high|early|30",
   "sitting-hades": "man|old|learned|early|32",
   "sitting-healer": "woman|old|middling|early|36",
-  "sitting-hector": "man|adult|martial|early|32",
+  "sitting-hector": "man|adult|martial|early|28",
+  "sitting-hecuba": "woman|old|high|early|35",
+  "sitting-helen": "woman|young|high|early|29",
   "sitting-hephaestus": "man|adult|labouring|early|28",
   "sitting-herald": "man|young|middling|early|29",
   "sitting-herbwife": "woman|old|middling|early|31",
@@ -2663,16 +2837,25 @@
   "sitting-humility": "woman|adult|labouring|early|28",
   "sitting-innocence": "woman|child|middling|early|29|10-13",
   "sitting-iseult": "woman|young|high|early|35",
+  "sitting-ismene": "woman|young|middling|early|42",
   "sitting-justice": "woman|adult|learned|early|24",
   "sitting-king": "man|old|high|early|32",
+  "sitting-knight": "woman|adult|martial|early|35",
+  "sitting-lachesis": "woman|adult|labouring|early|24",
   "sitting-lady-in-waiting": "woman|adult|high|early|30",
   "sitting-lady-of-the-lake": "woman|adult|high|early|31",
   "sitting-lady": "woman|adult|middling|early|29",
   "sitting-lancelot": "man|adult|martial|early|35",
   "sitting-listener": "woman|young|middling|early|30",
+  "sitting-love": "man|adult|religious|early|20",
   "sitting-lover": "woman|young|middling|early|30",
   "sitting-lyrist": "man|old|player|early|32",
+  "sitting-megaera": "woman|young|labouring|early|35",
   "sitting-melancholy": "man|young|learned|early|33",
+  "sitting-melpomene": "woman|old|artist|early|42",
+  "sitting-menelaus": "man|adult|high|early|30",
+  "sitting-mentor": "man|adult|learned|early|34",
+  "sitting-mercenary": "man|adult|martial|early|41",
   "sitting-merchant": "man|adult|middling|early|31",
   "sitting-mercy": "man|adult|labouring|early|27",
   "sitting-merlin": "man|old|learned|early|34",
@@ -2680,42 +2863,66 @@
   "sitting-morgan": "woman|adult|learned|early|32",
   "sitting-music": "woman|young|player|early|30",
   "sitting-narcissus": "man|young|middling|early|38",
+  "sitting-nestor": "man|old|learned|early|34",
+  "sitting-nobility": "man|adult|high|early|17",
   "sitting-nobleman": "man|young|high|early|23",
   "sitting-noblewoman": "woman|adult|high|early|30",
   "sitting-odysseus": "man|adult|middling|early|30",
+  "sitting-orestes": "man|young|middling|early|41",
   "sitting-orpheus": "man|young|middling|early|37",
+  "sitting-paris": "man|young|high|early|30",
   "sitting-partner": "man|adult|middling|early|33",
   "sitting-patience": "woman|old|middling|early|28",
+  "sitting-patroclus": "man|young|middling|early|36",
   "sitting-penelope": "woman|adult|middling|early|38",
   "sitting-percival": "man|young|labouring|early|29",
   "sitting-persephone": "woman|young|middling|early|29",
   "sitting-persuader": "woman|old|high|early|29",
   "sitting-physician": "man|adult|learned|early|31",
+  "sitting-pikeman": "man|young|martial|early|45",
   "sitting-plaintiff": "man|old|middling|early|30",
+  "sitting-polyhymnia": "woman|old|religious|early|31",
   "sitting-poverty": "man|old|labouring|early|26",
+  "sitting-priam": "man|old|high|early|38",
   "sitting-prince": "man|young|high|early|34",
   "sitting-princess": "woman|young|high|early|31",
   "sitting-professor": "man|old|learned|early|33",
   "sitting-prospero": "man|old|learned|early|35",
   "sitting-prudence": "man|adult|middling|early|26",
   "sitting-psyche": "woman|young|middling|early|35",
+  "sitting-quartermaster": "woman|adult|middling|early|40",
   "sitting-reader": "man|young|middling|early|37",
   "sitting-rhetorician": "man|young|learned|early|32",
   "sitting-rogue": "woman|young|middling|early|32",
   "sitting-satirist": "man|adult|labouring|early|32",
   "sitting-scholar": "man|old|learned|early|31",
+  "sitting-scout": "woman|young|martial|early|45",
   "sitting-scullion": "woman|young|labouring|early|27",
   "sitting-skeptic": "woman|adult|middling|early|29",
   "sitting-smith": "man|adult|labouring|early|26",
   "sitting-soldier": "man|adult|martial|early|29",
+  "sitting-spy": "woman|adult|middling|early|43",
+  "sitting-squire": "man|young|martial|early|34",
+  "sitting-storyteller": "woman|young|player|early|28",
+  "sitting-surgeon": "man|adult|learned|early|37",
+  "sitting-swordswoman": "woman|adult|martial|early|43",
   "sitting-tailor": "man|old|middling|early|29",
+  "sitting-telemachus": "man|young|middling|early|31",
   "sitting-temperance": "man|adult|learned|early|27",
+  "sitting-terpsichore": "woman|young|player|early|31",
+  "sitting-thaleia": "woman|adult|player|early|32",
+  "sitting-thalia": "woman|young|labouring|early|31",
+  "sitting-thespian": "man|young|player|early|16",
   "sitting-thinker": "man|old|learned|early|32",
   "sitting-time": "woman|old|labouring|early|30",
   "sitting-tinker": "man|old|labouring|early|41",
+  "sitting-tisiphone": "woman|old|high|early|30",
   "sitting-trader": "man|young|middling|early|30",
   "sitting-tristan": "man|young|middling|early|32",
+  "sitting-truth": "woman|adult|learned|early|20",
   "sitting-uncle": "man|adult|middling|early|31",
+  "sitting-urania": "woman|young|learned|early|30",
+  "sitting-warrior": "man|adult|martial|early|40",
   "sitting-wisdom": "man|old|learned|early|28",
   "sitting-woman": "woman|adult|labouring|early|36",
   "sitting-youth": "man|young|middling|early|33",
@@ -2775,437 +2982,890 @@
   "yahweh": "woman|young||late|10"
  },
  "sittings": {
+  "sitting-achilles": {
+   "callings": "champion warrior fighter gladiator athlete captain commander knight hero crusader swordsman swashbuckler duellist deserter mercenary sellsword soldier lieutenant avenger wrestler",
+   "shows": "proud young man with tawny hair in a bronze breastplate and a red cloak, seated, a bronze helmet in his hand, looking up to the right",
+   "gaze": "right"
+  },
   "sitting-advocate": {
    "callings": "advocate lawyer attorney notary jurist judge magistrate clerk secretary bailiff steward treasurer registrar assessor auctioneer emissary envoy diplomat ambassador legate minister politician statesman official governor toll-reeve alnager accountant reckoner teller agent tax-collector writing-master writer poet playwright orator",
-   "shows": "tall balding man with a reddish beard in a broad white collar and a black silk cloak, standing, his gloves in his hand, looking out"
+   "shows": "tall balding man with a reddish beard in a broad white collar and a black silk cloak, standing, his gloves in his hand, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-agamemnon": {
+   "callings": "commander overlord lord regent governor marshal general castellan burgrave duke warden captain admiral chief sovereign monarch king",
+   "shows": "dark-bearded man in a gold circlet, a bronze breastplate and a purple cloak, standing, a tall staff in his hand, looking off to the left",
+   "gaze": "left"
+  },
+  "sitting-aglaea": {
+   "callings": "bride maiden muse model betrothed lady noblewoman heiress heir dancer sweetheart daughter actress enchantress courtesan",
+   "shows": "dark-haired young woman in white satin and a gold mantle, standing, looking back over her shoulder to the left",
+   "gaze": "left"
+  },
+  "sitting-ajax": {
+   "callings": "warrior champion fighter gladiator wrestler guard guardsman defender door-ward veteran sergeant bully soldier man-at-arms gatekeeper warden mercenary spearman",
+   "shows": "big dark-bearded man in a bronze breastplate over a red tunic and a grey cloak, seated, his arm on a tall shield, looking off to the left",
+   "gaze": "left"
+  },
+  "sitting-alazon": {
+   "callings": "soldier guard guardsman sergeant corporal commander champion knight marshal lieutenant officer mercenary sellsword warrior fighter defender gladiator man-at-arms master-at-arms halberdier warden watchman door-ward gatekeeper lookout veteran captain swashbuckler duellist gambler adventurer",
+   "shows": "dark-skinned man with black curls and a black beard in a steel breastplate and shoulder armour edged in gold over dark red and olive breeches, seated, a hand on his knee, looking down to the right",
+   "gaze": "right"
+  },
+  "sitting-alecto": {
+   "callings": "avenger outcast exile beggar vagabond vagrant agitator brigand bandit robber outlaw witch wretch fugitive refugee highwaywoman",
+   "shows": "wild-haired woman in a torn brown dress and a red mantle, standing, her fists closed, looking back to the right",
+   "gaze": "right"
   },
   "sitting-almsman": {
    "callings": "almsman beggar pauper mendicant vagabond drifter outcast exile refugee wretch nobody prisoner sexton gravedigger hermit collier charcoal-burner ragpicker digger salvager scavenger fisher fisherman eel-catcher boatman peat-cutter witness bystander drunkard penitent pilgrim soldier veteran man",
-   "shows": "old man with a short grey beard in a dark cap and a patched brown coat and cloak, seated, his hands on his knees, looking out"
+   "shows": "old man with a short grey beard in a dark cap and a patched brown coat and cloak, seated, his hands on his knees, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-andromache": {
+   "callings": "widow mother wife matron mourner petitioner sister exile refugee lady gentlewoman companion nurse housekeeper weaver seamstress almoneress lay-sister woman",
+   "shows": "dark-haired woman in a pale veil, an ochre bodice and an olive cloak, seated, her hands together, looking down to the left",
+   "gaze": "left"
+  },
+  "sitting-antigone": {
+   "callings": "novice sister acolyte pilgrim penitent votary convert mourner daughter niece maiden claimant petitioner defender deaconess lay-sister nun postulant",
+   "shows": "young dark-haired woman in a grey-blue cloak over a pale gown, seated, a hand at her breast, looking up to the left",
+   "gaze": "left"
   },
   "sitting-apollo": {
    "callings": "poet laureate singer musician harper lutenist actor player tragedian dancer performer entertainer archer champion athlete wrestler runner oracle augur seer model priest acolyte celebrant votary artist sculptor",
-   "shows": "young man with red-gold curls and a wreath of laurel, in a white shirt, an ochre mantle pinned at the shoulder and a red skirt of cloth, seated, looking off to the right"
+   "shows": "young man with red-gold curls and a wreath of laurel, in a white shirt, an ochre mantle pinned at the shoulder and a red skirt of cloth, seated, looking off to the right",
+   "gaze": "right"
   },
   "sitting-apothecary": {
    "callings": "apothecary herbalist herb-wife herbwife midwife nurse healer chandler alchemist chemist pharmacist physician surgeon doctor medic keeper hospitaller beekeeper bee-wife honey-woman salter candle-maker candlemaker housekeeper convalescent dyer brewer alewife widow warden",
-   "shows": "dark-haired woman in a brown cap and gown with a white collar, wrapped in an olive green cloak, seated, her hands crossed in her lap, looking out"
+   "shows": "dark-haired woman in a brown cap and gown with a white collar, wrapped in an olive green cloak, seated, her hands crossed in her lap, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-archer": {
+   "callings": "archer hunter huntsman ranger tracker trapper forester gamekeeper poacher lookout scout pathfinder guide woodsman soldier guard outlaw",
+   "shows": "young dark-skinned man with black curls in a green tunic and a leather strap, seated, a longbow in one hand and an arrow in the other, looking off to the left",
+   "gaze": "left"
   },
   "sitting-ariadne": {
    "callings": "spinner weaver dyer knitter embroiderer lacemaker needleworker seamstress mercer wool-merchant wool-woman silk-gatherer guide pathfinder delver mapmaker cartographer navigator daughter sister bride betrothed sweetheart princess abandoned lover priestess",
-   "shows": "young woman with dark hair in a gold ribbon, in a grey-green gown with a broad ochre sash and white sleeves, standing, a ball of red wool in her hand and its thread in the other, looking down at it"
+   "shows": "young woman with dark hair in a gold ribbon, in a grey-green gown with a broad ochre sash and white sleeves, standing, a ball of red wool in her hand and its thread in the other, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-armorer": {
+   "callings": "armourer smith blacksmith farrier ironmonger locksmith coppersmith smelter founder harness-maker cooper artificer mechanic knife-grinder wheelwright foreman stonecutter silversmith artisan",
+   "shows": "sturdy woman with greying hair in a blue work shirt and a leather apron, seated, a hammer in her hand and a steel shoulder on her knee, looking out",
+   "gaze": "viewer"
   },
   "sitting-artemis": {
    "callings": "huntress hunter trapper gamekeeper ranger forester woodcutter falconer houndsman tracker scout guide pathfinder honey-hunter shepherd goatherd herdsman cowherd horse-keeper groom rider hedger gatherer reed-cutter peat-cutter turf-cutter walker wayfarer wanderer runner apprentice chain-man arborist birdkeeper carrier",
-   "shows": "freckled young woman with dark red braided hair in a green band, a grey-green jacket edged in green, a belt and a rust skirt, standing, looking off to the right"
+   "shows": "freckled young woman with dark red braided hair in a green band, a grey-green jacket edged in green, a belt and a rust skirt, standing, looking off to the right",
+   "gaze": "right"
   },
   "sitting-arthur": {
    "callings": "king monarch sovereign emperor overlord high-king",
-   "shows": "old man with grey hair and a white beard in a gold crown over a dark red velvet cap, a fur-collared dark red robe edged in gold and a gold chain, standing, his hands crossed, looking off to the left"
+   "shows": "old man with grey hair and a white beard in a gold crown over a dark red velvet cap, a fur-collared dark red robe edged in gold and a gold chain, standing, his hands crossed, looking off to the left",
+   "gaze": "left"
   },
   "sitting-artist": {
    "callings": "artist painter limner portraitist miniaturist muralist illuminator illustrator engraver draughtswoman actress player performer dancer singer entertainer poet storyteller fortune-teller sibyl seer jeweller embroiderer florist prompter minstrel musician bard weaver potter charm-seller courtesan sylph lady",
-   "shows": "young woman with dark red hair in a white headcloth and a pearl earring, an ochre bodice and a blue shawl, seated, her chin up, looking out"
+   "shows": "young woman with dark red hair in a white headcloth and a pearl earring, an ochre bodice and a blue shawl, seated, her chin up, looking out",
+   "gaze": "viewer"
   },
   "sitting-atalanta": {
    "callings": "archer hunter huntress ranger scout guard soldier sellsword mercenary forester gamekeeper woodcutter trapper adventurer explorer courier runner champion athlete lookout warden watchman bounds-keeper brigand raider poacher outlaw",
-   "shows": "young woman with dark curls and a long braid in an ochre band, a green tunic with red sleeves, a belt and an ochre skirt, standing, an unstrung bow in her hand, looking off to the right"
+   "shows": "young woman with dark curls and a long braid in an ochre band, a green tunic with red sleeves, a belt and an ochre skirt, standing, an unstrung bow in her hand, looking off to the right",
+   "gaze": "right"
   },
   "sitting-athena": {
    "callings": "captain commander marshal officer lieutenant pilot navigator harbour-master shipowner strategist chancellor counsellor councillor advisor governor mayor magistrate mathematician astronomer architect engineer surveyor prior-surveyor cartographer mapmaker philosopher scholar historian professor teacher examiner bailiff steward castellan warden founder master",
-   "shows": "dark-haired woman going grey, in a dark blue cap edged in white, a blue velvet jacket with brass buttons and a brown skirt, seated, her wrists crossed, looking off to the right"
+   "shows": "dark-haired woman going grey, in a dark blue cap edged in white, a blue velvet jacket with brass buttons and a brown skirt, seated, her wrists crossed, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-atropos": {
+   "callings": "spinner seamstress needlewoman crone wise-woman seer sibyl oracle layer-out grave-keeper undertaker witch tailor weaver soothsayer dressmaker mender grandmother",
+   "shows": "old white-haired woman in a brown veil, a black gown and a dark red cloak, seated, a thread in one hand and shears in the other, looking down to the left",
+   "gaze": "left"
   },
   "sitting-beatrice": {
    "callings": "bride betrothed wife novice nun postulant deaconess lay-sister acolyte votary almoner pilgrim penitent saint contemplative theologian cantor singer chorister lady gentlewoman noblewoman niece daughter sister muse guide mourner princess",
-   "shows": "young woman with dark hair under a long white veil, in a red bodice and skirt with olive sleeves, standing, one hand over the other, looking up"
+   "shows": "young woman with dark hair under a long white veil, in a red bodice and skirt with olive sleeves, standing, one hand over the other, looking up",
+   "gaze": "right"
+  },
+  "sitting-beauty": {
+   "callings": "lady noblewoman maiden bride betrothed sweetheart lover heiress heir countess viscountess gentlewoman florist flower-seller courtesan muse model perfumer debtor daughter",
+   "shows": "young woman with loosely tied brown hair in a dark red velvet gown, a rose in her hand, looking down at it",
+   "gaze": "right"
   },
   "sitting-bradamante": {
    "callings": "soldier knight guard guardsman guardswoman sellsword mercenary captain sergeant corporal lieutenant champion duellist paladin templar crusader cavalier lancer warrior fighter defender squire man-at-arms master-at-arms halberdier watchman ensign avenger fencing-master",
-   "shows": "young woman with dark hair in a white headcloth and a gold band, a dark red gown with steel armour at the shoulder, the arm and the hip, standing, her face side on, looking to the left"
+   "shows": "young woman with dark hair in a white headcloth and a gold band, a dark red gown with steel armour at the shoulder, the arm and the hip, standing, her face side on, looking to the left",
+   "gaze": "left"
+  },
+  "sitting-calliope": {
+   "callings": "poet orator storyteller speaker laureate songwriter playwright rhetorician chronicler prima-donna tragedian writer author teacher philosopher prophetess",
+   "shows": "greying woman in a wine-red mantle over a grey gown, seated, an open book on her knee and an arm held out, looking up to the left",
+   "gaze": "left"
+  },
+  "sitting-captain": {
+   "callings": "captain commander officer lieutenant marshal castellan admiral ensign master-at-arms drill-master sergeant harbour-master constable sheriff negotiator caravaner veteran guildmaster",
+   "shows": "dark-skinned man with a greying beard in a steel gorget, a red coat and a grey cloak, seated, a gloved hand held out, smiling",
+   "gaze": "viewer"
   },
   "sitting-cassandra": {
    "callings": "seer sibyl oracle prophetess prophet soothsayer fortune-teller diviner augur medium mystic dreamer oneiromancer priestess visionary tragedian actress actor player poet singer mourner witness petitioner claimant exile refugee conspirator convalescent storyteller widow",
-   "shows": "woman with loose dark curls in a plum cap wound with gauze, a grey gown and dark red velvet sleeves, seated, a hand raised, troubled, looking off to the right"
+   "shows": "woman with long loose dark curls in a cream gown and a teal cloak, seated, a hand raised, troubled, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-cavalryman": {
+   "callings": "cavalier rider lancer knight horse-dealer horse-keeper courier messenger officer lieutenant captain soldier groom gallant swordsman crusader adventurer",
+   "shows": "brown-haired man with a short beard in a steel breastplate, a pale scarf and a dark blue cloak, seated, reins in his hand, looking off to the left",
+   "gaze": "left"
   },
   "sitting-charity": {
    "callings": "innkeeper landlady hostess tavernkeeper alehouse-keeper alewife publican cook baker butcher tripe-dresser fishmonger miller dairywoman housekeeper almoner almoneress hospitaller nurse midwife goodwife mother aunt neighbour neighbor matron shopkeeper grocer fruit-seller chandler brewer proprietress honey-woman",
-   "shows": "plump smiling woman with greying hair in a white cap banded in red, a white collar, a red-brown jacket and an olive skirt, standing, an open hand held out"
+   "shows": "plump smiling woman with greying hair in a white cap banded in red, a white collar, a red-brown jacket and an olive skirt, standing, an open hand held out",
+   "gaze": "right"
   },
   "sitting-chastity": {
    "callings": "nun sister prioress abbess lay-sister novice almoner votary chaplain curate priest priestess deacon deaconess vicar cantor pilgrim penitent anchoress teacher schoolmistress copyist scribe illuminator",
-   "shows": "dark-haired woman in a white headcloth and a white collar, a blue-grey bodice and a grey skirt, standing, her hands crossed before her, looking down"
+   "shows": "dark-haired woman in a white headcloth and a white collar, a blue-grey bodice and a grey skirt, standing, her hands crossed before her, looking down",
+   "gaze": "right"
   },
   "sitting-child": {
    "callings": "child girl lass daughter sister niece granddaughter ward orphan foundling goose-girl gooseherd urchin pupil gleaner scullion runner twin",
-   "shows": "small girl with red-brown curls and freckles in a white kerchief, a brown bodice and patched blue sleeves, seated, a loop of ribbon in her hands, looking up"
+   "shows": "small girl with red-brown curls and freckles in a white kerchief, a brown bodice and patched blue sleeves, seated, a loop of ribbon in her hands, looking up",
+   "gaze": "right"
   },
   "sitting-circe": {
    "callings": "enchantress sorceress witch wizard magus diviner oracle sibyl soothsayer alchemist apothecary poisoner herbalist herb-wife healer physician vintner cupbearer hostess innkeeper lady noblewoman countess courtesan mistress priestess queen spell-merchant charm-seller",
-   "shows": "dark-haired woman with a gold earring, in a dark blue gown with rose sleeves, seated, a shallow brass cup in her hand, looking down past it"
+   "shows": "dark-haired woman with a gold earring, in a dark blue gown with rose sleeves, seated, a shallow brass cup in her hand, looking down past it",
+   "gaze": "right"
+  },
+  "sitting-clio": {
+   "callings": "historian chronicler annalist archivist scribe copyist librarian antiquary antiquarian writer author scholar registrar clerk secretary notary encyclopedist translator letter-writer",
+   "shows": "old brown-skinned woman with short grey hair in a russet gown and an olive shawl, seated, writing on a scroll, looking down at it",
+   "gaze": "left"
+  },
+  "sitting-clotho": {
+   "callings": "spinner weaver knitter maid daughter maiden dyer wool-woman servant goose-girl villager lacemaker silk-gatherer apprentice needleworker embroiderer",
+   "shows": "dark-haired young woman in a pale shift and a rust shawl, seated barefoot, spinning, looking up at the thread",
+   "gaze": "right"
+  },
+  "sitting-clytemnestra": {
+   "callings": "queen regent duchess countess margravine baroness dowager sovereign lady chatelaine empress consort overlord matriarch conspirator poisoner patroness widow",
+   "shows": "woman with red hair in a gold fillet, a cream gown and a purple cloak edged in gold, seated, her hands in her lap, looking out hard",
+   "gaze": "viewer"
   },
   "sitting-contemplative": {
    "callings": "contemplative philosopher scholar scribe clerk notary lawyer physician astronomer mathematician teacher schoolmaster tutor librarian archivist chronicler historian poet playwright theologian student investigator inquirer examiner surveyor architect mapmaker cartographer engineer steward bookkeeper book-keeper alchemist translator secretary man",
-   "shows": "balding dark-bearded man in a grey doublet with plum sleeves, standing, a hand at his chin, looking down as he thinks"
+   "shows": "balding dark-bearded man in a grey doublet with plum sleeves, standing, a hand at his chin, looking down as he thinks",
+   "gaze": "right"
+  },
+  "sitting-courage": {
+   "callings": "adventurer swashbuckler fighter duellist swordsman mercenary sellsword rider scout explorer champion caravaner guard guardswoman highwaywoman pirate outlaw defender",
+   "shows": "young woman with auburn hair in a laced brown leather jerkin and rolled linen sleeves, standing, a hand on the sword at her hip, looking up to the right",
+   "gaze": "right"
+  },
+  "sitting-courier": {
+   "callings": "courier messenger runner letter-carrier envoy emissary go-between footman page carrier smuggler spy informant fixer cutpurse thief student traveller traveler",
+   "shows": "young man with dark curls in a rust-red hooded cape, seated, a satchel on his shoulder and a sealed letter in his hand, looking warily to the left",
+   "gaze": "left"
   },
   "sitting-courtier": {
    "callings": "courtier lady noblewoman noble aristocrat countess duchess baroness marquise dowager castellan chatelaine ambassador ambassadress envoy diplomat governor governess chancellor regent patron patroness benefactress heiress councillor magnate treasurer spymaster proprietress margravine",
-   "shows": "brown-haired woman in a black velvet cap and gown braided in gold, a red and gold front, a white ruff and pearls, standing, half smiling, looking off to the right"
+   "shows": "brown-haired woman in a black velvet cap and gown braided in gold, a red and gold front, a white ruff and pearls, standing, half smiling, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-crossbowwoman": {
+   "callings": "archer guard guardswoman watchman lookout huntress hunter gamekeeper trapper soldier veteran mercenary sellsword sergeant caravaner gatekeeper raider defender",
+   "shows": "greying woman in a grey headcloth, an ochre quilted coat and a green cloak, seated, a crossbow across her lap, looking down to the right",
+   "gaze": "right"
   },
   "sitting-daedalus": {
    "callings": "architect engineer inventor builder craftsman artificer artisan carpenter joiner boatwright shipwright wheelwright millwright cooper mason stonemason stave-master master draughtsman surveyor mechanic clockmaker instrument-maker pinwright wardrobe-master mathematician foreman sculptor harbour-master delver digger toymaker keeper man",
-   "shows": "balding old man with white curls and a short white beard, in a brown coat and a dark waistcoat, standing, his hands crossed before him, looking off to the right"
+   "shows": "balding old man with white curls and a short white beard, in a brown coat and a dark waistcoat, standing, his hands crossed before him, looking off to the right",
+   "gaze": "right"
   },
   "sitting-demeter": {
    "callings": "farmer mother widow wife goodwife woman cowherd shepherd herdsman goatherd drover harvester gleaner thresher ploughman peasant laborer labourer orchardist gardener beekeeper bee-wife honey-woman miller baker salter salt-boiler dairywoman reeve ebb-reeve foreman cook hedger thatcher",
-   "shows": "dark-haired woman going grey, in a white headcloth and collar, a plum jacket and a brown skirt, seated, her hands on her knees, looking down heavily"
+   "shows": "dark-haired woman going grey, in a white headcloth and collar, a plum jacket and a brown skirt, seated, her hands on her knees, looking down heavily",
+   "gaze": "right"
+  },
+  "sitting-dike": {
+   "callings": "judge magistrate jurist lawyer assessor examiner advocate money-changer tally-clerk tally-hand alnager inspector juror appraiser investigator inquisitor",
+   "shows": "dark-haired young woman in a black gown and a brown sash, standing, a pair of scales in her hand, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-diomedes": {
+   "callings": "warrior champion soldier commander fighter captain guard man-at-arms raider crusader swordsman gladiator officer lieutenant sergeant avenger spearman",
+   "shows": "dark-bearded man in a coat of bronze scales, a red tunic and a grey cloak, standing, a helmet in his hand and a sword at his side, looking down to the left",
+   "gaze": "left"
   },
   "sitting-dionysus": {
    "callings": "vintner innkeeper landlord host publican tavernkeeper alehouse-keeper brewer cellarer butler cook proprietor manager showman bandmaster gamemaster actor-manager actor player tragedian entertainer singer musician poet gambler libertine reveller dealer animal-dealer chalk-seller salesman",
-   "shows": "flushed smiling man with dark curls and a short beard in a plum cap, a dark red velvet jacket and an olive waistcoat, seated, a hand at his coat, looking off to the left"
+   "shows": "flushed smiling man with dark curls and a short beard in a plum cap, a dark red velvet jacket and an olive waistcoat, seated, a hand at his coat, looking off to the left",
+   "gaze": "viewer"
   },
   "sitting-drover": {
    "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide footpad poacher brigand",
-   "shows": "lean weathered man with a grey-brown beard in a broad brown hat, an olive coat and a brown cloak over one shoulder, standing, looking off to the right"
+   "shows": "lean weathered man with a grey-brown beard in a broad brown hat, an olive coat and a brown cloak over one shoulder, standing, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-drummer": {
+   "callings": "drummer player entertainer performer musician bandmaster busker juggler tumbler acrobat trumpeter fifer town-crier crier reveller comedian apprentice ensign",
+   "shows": "smiling young brown-skinned woman with short curls in a red coat, seated, a drum in her lap and the sticks in her hand, looking up to the right",
+   "gaze": "right"
   },
   "sitting-duke": {
    "callings": "duke count viscount lord baron marquis nobleman noble prince regent governor castellan ambassador envoy chancellor treasurer marshal admiral commander captain knight courtier aristocrat patron collector landowner magnate banker shipowner alderman mayor",
-   "shows": "man with swept auburn hair and a pointed beard greying at the chin, in a white collar, a black velvet doublet with red sleeves and gold braid and a gold chain, standing, his gloves in his hand, looking off to the right"
+   "shows": "man with swept auburn hair and a pointed beard greying at the chin, in a white collar, a black velvet doublet with red sleeves and gold braid and a gold chain, standing, his gloves in his hand, looking off to the right",
+   "gaze": "right"
   },
   "sitting-earl": {
    "callings": "earl lord baron count duke prince nobleman knight castellan governor magnate patron heir claimant landowner squire gentleman courtier chancellor ambassador envoy marshal regent warden burgrave alderman mayor guildmaster merchant banker owner master widower brother",
-   "shows": "bearded man in a plum velvet cap, a white ruff and a black brocade doublet, seated, looking down past his hands"
+   "shows": "bearded man in a plum velvet cap, a white ruff and a black brocade doublet, seated, looking down past his hands",
+   "gaze": "right"
+  },
+  "sitting-eirene": {
+   "callings": "mother nurse wife goodwife midwife nourisher matron villager sister aunt",
+   "shows": "young woman in a pale veil and a rose gown, seated, a sleeping child in her arms and an olive branch in her hand, looking down at the child",
+   "gaze": "left"
   },
   "sitting-elaine": {
    "callings": "letter-writer reader maiden niece sister betrothed bride sweetheart lover companion confidante correspondent secretary clerk copyist scribe student ward embroiderer lacemaker poet mourner convalescent gentlewoman bookseller post-mistress messenger",
-   "shows": "young woman with red-brown hair in a white cap, a rose gown with rust sleeves and a blue brooch, seated, a folded letter in her hand, looking down at it sadly"
+   "shows": "young woman with red-brown hair in a white cap, a rose gown with rust sleeves and a blue brooch, seated, a folded letter in her hand, looking down at it sadly",
+   "gaze": "right"
   },
   "sitting-elder": {
    "callings": "elder reeve farmer miller alderman speaks sexton deacon beadle keeper steward priest prior abbot friar monk innkeeper villager grandfather father man weaver beekeeper cobbler vintner orchardist brewer carpenter stonemason mason guest-master",
-   "shows": "old bald man with a short white beard in a dark red gown and a grey cloak over one shoulder, standing, looking off to the right"
+   "shows": "old bald man with a short white beard in a dark red gown and a grey cloak over one shoulder, standing, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-electra": {
+   "callings": "avenger daughter sister mourner orphan claimant conspirator agitator exile ward niece foundling complainant servant maid witness runner",
+   "shows": "young woman with loose dark red hair in a dull purple cloak over a grey gown, seated, a cloth held tight in her hands, looking out hard",
+   "gaze": "viewer"
   },
   "sitting-elegist": {
    "callings": "elegist mourner keener widow storyteller singer poet chronicler layer-out sexton gravedigger wise-woman midwife nurse healer herb-wife herbwife aunt mother grandmother goodwife neighbour neighbor woman witness ferrywoman ferry-keeper keeper pilgrim beekeeper farmer weaver laundress salter",
-   "shows": "brown-skinned woman with dark curls under a blue headcloth, in a plum bodice mended at the shoulder and a grey-green skirt, seated in a chair, a hand on her stick, looking down to the right"
+   "shows": "brown-skinned woman with dark curls under a blue headcloth, in a plum bodice mended at the shoulder and a grey-green skirt, seated in a chair, a hand on her stick, looking down to the right",
+   "gaze": "right"
+  },
+  "sitting-engineer": {
+   "callings": "engineer architect surveyor prior-surveyor mapmaker cartographer builder mason millwright mechanic inventor artificer clockmaker shipwright mathematician instrument-maker geologist foreman draughtsman",
+   "shows": "greying man with a short beard in a blue work coat and a leather apron, seated, dividers in his hand and a plan on his knee, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-erato": {
+   "callings": "lyrist harper singer poet minstrel musician songwriter lover muse troubadour balladeer lutenist",
+   "shows": "dark-haired young woman in a pale gown and a plum mantle, seated, a lyre on her knee, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-eunomia": {
+   "callings": "archivist registrar clerk book-keeper bookkeeper secretary magistrate steward councillor alderwoman accountant treasurer librarian lawyer teacher administrator schoolmistress abbess",
+   "shows": "old brown-skinned woman with grey hair gathered up in a grey gown and an ochre mantle, seated, setting papers in order, looking down at them",
+   "gaze": "right"
+  },
+  "sitting-euphrosyne": {
+   "callings": "entertainer hostess reveller barmaid innkeeper alewife landlady tavern-maid comedian companion gossip matchmaker cook player storyteller",
+   "shows": "laughing young brown-skinned woman with dark curls in a rust gown with rolled sleeves, seated, a hand held out, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-euterpe": {
+   "callings": "piper fifer musician player minstrel shepherd goatherd performer busker instrument-maker apprentice",
+   "shows": "young woman with red hair in a green gown and a russet sash, standing, playing a pipe, looking down along it",
+   "gaze": "right"
   },
   "sitting-explorer": {
    "callings": "explorer traveller traveler wanderer cartographer mapmaker surveyor navigator pilot guide pathfinder antiquary antiquarian archaeologist geologist naturalist astronomer adventurer pilgrim caravaner delver captain shipowner harpooner whaler sailor boatwright shipwright prospector miner collector hunter furrier",
-   "shows": "old man with a grey beard in a dark cap and a loose red-brown coat, a pale scarf at his neck, seated, looking away to the right"
+   "shows": "old man with a grey beard in a dark cap and a loose red-brown coat, a pale scarf at his neck, seated, looking away to the right",
+   "gaze": "right"
   },
   "sitting-factor": {
    "callings": "factor merchant trader dealer broker agent shopkeeper clothier draper weaver seamstress needleworker salter chandler bookkeeper book-keeper accountant reckoner tally-hand jeweller jeweler glassblower silk-gatherer candle-maker candlemaker vintner banker appraiser money-changer innkeeper messenger carter surveyor",
-   "shows": "young dark-skinned woman in an embroidered blue cap, a red bodice buttoned to the neck and blue sleeves, standing, her hands crossed, looking off to the right"
+   "shows": "young dark-skinned woman in an embroidered blue cap, a red bodice buttoned to the neck and blue sleeves, standing, her hands crossed, looking off to the right",
+   "gaze": "right"
   },
   "sitting-faith": {
    "callings": "scholar student pupil acolyte novice postulant curate chaplain priest priestess deacon preacher lector cantor chorister theologian astronomer mathematician translator scribe clerk copyist archivist librarian apprentice pilgrim votary convert researcher physician",
-   "shows": "young brown-skinned woman with black curls in a dark blue velvet cap edged in white, a white collar, a dark blue gown and a rose skirt, seated, a hand at her collar, looking up"
+   "shows": "young brown-skinned woman with black curls in a dark blue velvet cap edged in white, a white collar, a dark blue gown and a rose skirt, seated, a hand at her collar, looking up",
+   "gaze": "right"
+  },
+  "sitting-follower": {
+   "callings": "seamstress laundress washerwoman needlewoman mender cook goodwife wife mother nurse servant quilter knitter housewife neighbour neighbor pedlar peddler cleaner villager",
+   "shows": "smiling brown-skinned woman in a grey headcloth, a patched shawl and an apron, seated, sewing, looking aside to the right",
+   "gaze": "right"
   },
   "sitting-fortitude": {
    "callings": "foreman smith blacksmith armourer bell-founder founder carpenter joiner cooper wheelwright boatwright shipwright mason stonemason stonecutter quarrier miner butcher tripe-dresser carter carrier wagoner drover animal-dealer bailiff gatekeeper jailer warden web-warden mate bosun boatwoman ferrywoman publican builder strongwoman mistress master",
-   "shows": "sturdy dark-haired woman, grey at the temple, in an olive headcloth, a dark red velvet jacket edged in ochre and an ochre skirt, standing, her fist on the jacket's edge, looking out hard"
+   "shows": "sturdy dark-haired woman, grey at the temple, in an olive headcloth, a dark red velvet jacket edged in ochre and an ochre skirt, standing, her fist on the jacket's edge, looking out hard",
+   "gaze": "viewer"
   },
   "sitting-galahad": {
    "callings": "knight templar paladin crusader hospitaller squire champion cavalier",
-   "shows": "clean-shaven young man with dark hair in a white surcoat with a red cross over mail, red and grey sleeves and a belt, standing, a hand at his breast, looking up"
+   "shows": "clean-shaven young man with dark hair in a white surcoat with a red cross over mail, red and grey sleeves and a belt, standing, a hand at his breast, looking up",
+   "gaze": "right"
   },
   "sitting-gawain": {
    "callings": "knight paladin templar crusader champion cavalier",
-   "shows": "young man with brown curls in mail, a mail collar and a green surcoat with a gold star of five points, seated, his hands crossed, looking down"
+   "shows": "young man with brown curls in mail, a mail collar and a green surcoat with a gold star of five points, seated, his hands crossed, looking down",
+   "gaze": "right"
+  },
+  "sitting-general": {
+   "callings": "general commander marshal strategist admiral castellan regent governor captain officer veteran magistrate mayor chancellor counsellor warden matriarch sheriff",
+   "shows": "old brown-skinned woman with grey braids gathered up in a steel gorget, a dark blue coat and a wine-red cloak, seated, a tied book in her hand, looking out hard",
+   "gaze": "viewer"
   },
   "sitting-gentleman": {
    "callings": "gentleman courtier squire aristocrat baronet heir lord noble knight gambler cardsharp swashbuckler duellist fencing-master dancing-master libertine viscount spy courier actor player tragedian actor-manager proprietor troubadour con-artist charm-seller naturalist manager",
-   "shows": "young man with brown curls and a moustache in a tall black hat, a white collar and a slashed black doublet, standing side on, a smile at the corner of his eye"
+   "shows": "young man with brown curls and a moustache in a tall black hat, a white collar and a slashed black doublet, standing side on, a smile at the corner of his eye",
+   "gaze": "viewer"
   },
   "sitting-girl": {
    "callings": "girl lass maid maiden daughter sister niece granddaughter apprentice ring-girl goose-girl gooseherd milkmaid dairymaid weaver spinner florist picker gleaner servant acolyte pupil student ward prompter runner gardener fruit-seller seamstress messenger farmer shepherd fiddler woman",
-   "shows": "young woman with dark curls and a blue ribbon, in a blue-grey bodice and skirt with ochre sleeves, standing side on, a fold of her skirt in her hand, looking out"
+   "shows": "young woman with dark curls and a blue ribbon, in a blue-grey bodice and skirt with ochre sleeves, standing side on, a fold of her skirt in her hand, looking out",
+   "gaze": "viewer"
   },
   "sitting-governess": {
    "callings": "governess teacher schoolmistress tutor housekeeper chaperone matron nurse companion steward chatelaine warden librarian clerk bookkeeper book-keeper abbess prioress nun sister superintendent mistress keeper reeve bailiff official officer envoy messenger courier captain widow aunt lady woman",
-   "shows": "dark-haired woman with her hair up, in a green gown with a red front, standing, one hand over the other, looking off to the right"
+   "shows": "dark-haired woman with her hair up, in a green gown with a red front, standing, one hand over the other, looking off to the right",
+   "gaze": "right"
   },
   "sitting-grace": {
    "callings": "maid housemaid chambermaid servant barmaid tavern-maid hostess innkeeper milliner dressmaker seamstress florist flower-seller confectioner glover shopkeeper dancer singer performer cupbearer daughter sister wife sweetheart neighbour neighbor girl dairymaid milkmaid apprentice sylph",
-   "shows": "smiling young woman with light brown hair braided about a dark blue ribbon, a rose bodice, white sleeves and a grey-green skirt, standing, looking aside"
+   "shows": "smiling young woman with light brown hair braided about a dark blue ribbon, a rose bodice, white sleeves and a grey-green skirt, standing, looking aside",
+   "gaze": "viewer"
   },
   "sitting-green-knight": {
    "callings": "lord baron earl count landowner landlord squire gentleman nobleman knight castellan governor burgrave mayor alderman magistrate guildmaster gamemaster huntsman host patron marshal king-of-arms ambassador baronet",
-   "shows": "burly man with greying curls and a grey beard in a green velvet cap with a badge and a green velvet robe worked in gold, belted, standing, a hand at his breast, smiling, looking out"
+   "shows": "burly man with greying curls and a grey beard in a green velvet cap with a badge and a green velvet robe worked in gold, belted, standing, a hand at his breast, smiling, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-guard": {
+   "callings": "guard guardsman watchman gatekeeper door-ward jailer sergeant soldier warden bailiff-man constable halberdier levyman veteran defender beadle porter man-at-arms",
+   "shows": "broad man with a red beard in a steel helmet, an ochre quilted coat and a green cloak, seated, a round shield on his arm, looking off to the right",
+   "gaze": "right"
   },
   "sitting-guinevere": {
    "callings": "queen empress consort regent archduchess duchess countess monarch sovereign margravine",
-   "shows": "red-brown-haired woman in a white veil under a gold circlet, a blue-green gown worked in gold with dark red sleeves and a pearl at her throat, standing, turning the ring on her finger, looking off to the right"
+   "shows": "red-brown-haired woman in a white veil under a gold circlet, a blue-green gown worked in gold with dark red sleeves and a pearl at her throat, standing, turning the ring on her finger, looking off to the right",
+   "gaze": "right"
   },
   "sitting-hades": {
    "callings": "judge magistrate physician surgeon undertaker necromancer alchemist notary lawyer banker moneylender pawnbroker miser actor-manager proprietor marshal harbour-master chancellor inquisitor examiner astrologer philosopher playwright tragedian clockmaker antiquary creditor widower steward keeper",
-   "shows": "old man with long grey hair and a short grey beard in a black cap, a black doublet and a dark plum gown, seated, looking out wearily"
+   "shows": "old man with long grey hair and a short grey beard in a black cap, a black doublet and a dark plum gown, seated, looking out wearily",
+   "gaze": "viewer"
   },
   "sitting-healer": {
    "callings": "healer grandmother midwife herb-wife herbwife nurse crone witch weaver spinner seer fortune-teller sibyl oracle soothsayer augur medium storyteller goodwife gammer woman mother widow farmer priestess keeper pauper boatwoman herbalist beekeeper walker pilgrim",
-   "shows": "old grey-haired woman in a white headcloth and a plum gown, a brown shawl over one shoulder, seated, looking down to the right"
+   "shows": "old grey-haired woman in a white headcloth and a plum gown, a brown shawl over one shoulder, seated, looking down to the right",
+   "gaze": "right"
   },
   "sitting-hector": {
    "callings": "soldier guard guardsman sergeant corporal commander champion knight marshal lieutenant officer mercenary sellsword warrior fighter defender gladiator man-at-arms master-at-arms halberdier warden watchman door-ward gatekeeper lookout veteran",
-   "shows": "dark-skinned man with black curls and a black beard in a steel breastplate and shoulder armour edged in gold over dark red and olive breeches, seated, a hand on his knee, looking down to the right"
+   "shows": "dark-bearded man in a coat of bronze scales, a grey tunic and an olive cloak, standing, seen from behind, a spear in one hand and a round shield in the other, looking back over his shoulder",
+   "gaze": "viewer"
+  },
+  "sitting-hecuba": {
+   "callings": "dowager matriarch queen widow grandmother mourner great-grandmother exile lady noblewoman seer abbess anchoress matron keener prophetess prioress",
+   "shows": "old grey-haired woman in a pale veil and a dark blue cloak edged in wine, seated, a hand at her breast, looking off to the left",
+   "gaze": "left"
+  },
+  "sitting-helen": {
+   "callings": "lady noblewoman consort princess duchess countess marquise bride betrothed heiress courtesan enchantress gentlewoman queen wife lover viscountess lady-in-waiting",
+   "shows": "auburn-haired young woman in a pale veil, a rose gown and a wine-red cloak, seated, a hand at her cloak, looking out coolly",
+   "gaze": "viewer"
   },
   "sitting-hephaestus": {
    "callings": "smith blacksmith armourer founder bell-founder foundryman locksmith coppersmith farrier ironmonger craftsman artificer engineer mechanic cooper wheelwright shipwright boatwright stave-master pinwright foreman master guildmaster miner quarrier builder glassblower potter tanner",
-   "shows": "burly man with grizzled curls and a grey beard in a brown cap, a dark coat with a rust leather collar and the sleeves turned back, belted, standing, a hand on his hip, looking out"
+   "shows": "burly man with grizzled curls and a grey beard in a brown cap, a dark coat with a rust leather collar and the sleeves turned back, belted, standing, a hand on his hip, looking out",
+   "gaze": "viewer"
   },
   "sitting-herald": {
    "callings": "herald messenger crier town-crier courier envoy emissary runner rider page squire footman steward sergeant ensign standard-bearer standard player tumbler juggler acrobat trumpeter fifer drummer minstrel performer entertainer bill-poster hiring-man soldier sellsword adventurer trader",
-   "shows": "young dark-skinned man with short curls in a white collar, a red doublet and blue sleeves, belted, standing, his hand at his belt, looking out"
+   "shows": "young dark-skinned man with short curls in a white collar, a red doublet and blue sleeves, belted, standing, his hand at his belt, looking out",
+   "gaze": "viewer"
   },
   "sitting-herbwife": {
    "callings": "herb-wife herbwife herbalist housekeeper goodwife innkeeper landlady hostess alewife brewer baker cook matron mistress dame steward proprietress mother grandmother midwife nurse shopkeeper chandler clothier weaver woman governess teacher reeve farmer miller salter",
-   "shows": "old grey-haired woman in a starched white cap and a black gown with a flowered purple front, seated upright, her hands on her knees, half smiling"
+   "shows": "old grey-haired woman in a starched white cap and a black gown with a flowered purple front, seated upright, her hands on her knees, half smiling",
+   "gaze": "viewer"
   },
   "sitting-hermes": {
    "callings": "messenger courier carrier herald crier letter-carrier forerider envoy traveller traveler guide interpreter broker agent factor merchant trader pedlar peddler salesman auctioneer hiring-man bill-poster canvasman groom rider thief smuggler spy scout salvager mate digger man",
-   "shows": "clean-shaven man with dark curls in a blue-grey doublet with ochre cuffs, belted, and brown breeches, standing, a thumb at his belt, looking off to the right"
+   "shows": "clean-shaven man with dark curls in a blue-grey doublet with ochre cuffs, belted, and brown breeches, standing, a thumb at his belt, looking off to the right",
+   "gaze": "right"
   },
   "sitting-homilist": {
    "callings": "homilist preacher acolyte novice postulant deaconess lay-sister reader seamstress ribbon-maker milliner lacemaker embroiderer dressmaker weaver spinner haberdasher bride betrothed sweetheart daughter sister wife maid mourner ward girl maiden student gleaner dyer",
-   "shows": "young woman in a grey-green headcloth and a slate bodice with plum sleeves, seated, a blue ribbon in her hands, looking down at it"
+   "shows": "young woman in a grey-green headcloth and a slate bodice with plum sleeves, seated, a blue ribbon in her hands, looking down at it",
+   "gaze": "right"
   },
   "sitting-hope": {
    "callings": "traveller traveler pilgrim wayfarer wanderer settler carrier pedlar peddler farmer milkmaid baker cook brewer spinner weaver dyer laundress washerwoman gardener fruit-seller fisher fishwife boatwoman sailor net-maker cowherd gleaner picker walker maid wife convert dreamer woman daughter",
-   "shows": "young woman with dark curls in a white headcloth and a red ribbon, an ochre bodice, blue sleeves and a red skirt, standing, a hand lifted, looking up with a faint smile"
+   "shows": "young woman with dark curls in a white headcloth and a red ribbon, an ochre bodice, blue sleeves and a red skirt, standing, a hand lifted, looking up with a faint smile",
+   "gaze": "right"
   },
   "sitting-humility": {
    "callings": "servant laundress washerwoman housekeeper cook cleaner caretaker porter nurse midwife seamstress mender potter basket-maker candle-maker candlemaker chandler gardener gravedigger sexton lay-sister almswoman pilgrim fisher gatherer herb-wife herbwife charcoal-burner collier woodcutter weaver woman goodwife wife widow",
-   "shows": "brown-skinned woman with dark curls in a grey-white cap banded in blue, a broad white collar, a plum bodice with dark brown sleeves and a brown skirt, standing, her fingers in her open palm, looking down"
+   "shows": "brown-skinned woman with dark curls in a grey-white cap banded in blue, a broad white collar, a plum bodice with dark brown sleeves and a brown skirt, standing, her fingers in her open palm, looking down",
+   "gaze": "right"
   },
   "sitting-innocence": {
    "callings": "child girl lass maiden daughter sister niece granddaughter ward orphan foundling pupil student apprentice goose-girl gooseherd shepherd runner scullion acolyte twin",
-   "shows": "girl of about twelve with brown bobbed hair in a white band and freckles, a dark blue bodice with a square white collar, ochre cuffs and an ochre skirt, standing, her hands clasped, looking aside"
+   "shows": "girl of about twelve with brown bobbed hair in a white band and freckles, a dark blue bodice with a square white collar, ochre cuffs and an ochre skirt, standing, her hands clasped, looking aside",
+   "gaze": "left"
   },
   "sitting-iseult": {
    "callings": "princess lady noblewoman noble heiress gentlewoman betrothed bride lover countess viscountess baroness aristocrat",
-   "shows": "young woman with red-gold hair in a white veil and a gold band set with pearls, a gold-brown brocade bodice, blue sleeves and a cream gown, seated, a hand at her cuff, looking down, troubled"
+   "shows": "young woman with red-gold hair in a white veil and a gold band set with pearls, a gold-brown brocade bodice, blue sleeves and a cream gown, seated, a hand at her cuff, looking down, troubled",
+   "gaze": "right"
+  },
+  "sitting-ismene": {
+   "callings": "sister daughter mourner novice companion maid lay-sister niece ward seamstress maiden convalescent penitent pilgrim nurse servant refugee",
+   "shows": "young brown-haired woman in a cream veil, an ochre gown and an olive cloak, seated, her hands crossed on her knee, looking down sadly to the left",
+   "gaze": "left"
   },
   "sitting-justice": {
    "callings": "judge magistrate jurist lawyer advocate notary attorney clerk assessor examiner inspector official officer collector tax-collector tally-hand tally-clerk registrar secretary alderman alderwoman councillor mayor reeve ebb-reeve bailiff constable sheriff warden web-warden surveyor bookkeeper book-keeper accountant treasurer steward banker",
-   "shows": "stern brown-skinned woman with black curls in a black cap edged in white, a white collar and a dark green gown braided in gold with amber sleeves, standing, a hand on her arm, looking out"
+   "shows": "stern brown-skinned woman with black curls in a black cap edged in white, a white collar and a dark green gown braided in gold with amber sleeves, standing, a hand on her arm, looking out",
+   "gaze": "viewer"
   },
   "sitting-king": {
    "callings": "king monarch sovereign emperor overlord",
-   "shows": "grey-bearded man in a gold crown, a red mantle collared in ermine and a dark brown doublet, seated, his hands on his knees, looking off to the right"
+   "shows": "grey-bearded man in a gold crown, a red mantle collared in ermine and a dark brown doublet, seated, his hands on his knees, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-knight": {
+   "callings": "knight paladin champion crusader templar commander captain officer defender warrior castellan warden marshal baroness master-at-arms guardswoman lieutenant",
+   "shows": "woman with dark red hair in plate armour and a dark blue cloak, seated, her hand on the helmet at her knee, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-lachesis": {
+   "callings": "spinner weaver surveyor chain-man draper clothier ropemaker lacemaker seamstress alnager wool-woman dressmaker seer",
+   "shows": "grey-haired woman in a blue-grey gown and mantle, standing, a thread drawn out between her hands, looking along it to the right",
+   "gaze": "right"
   },
   "sitting-lady-in-waiting": {
    "callings": "lady-in-waiting courtier gentlewoman lady noblewoman companion chaperone chatelaine castellan baroness confidante singer soprano prima-donna actress tragedian performer actor-manager impresario proprietress",
-   "shows": "red-brown-haired woman in a gauze cap and a lace collar, a rose-red gown braided in gold with dark blue sleeves and a gold medallion, standing, white gloves in her hand, half smiling, looking off to the right"
+   "shows": "red-brown-haired woman in a gauze cap and a lace collar, a rose-red gown braided in gold with dark blue sleeves and a gold medallion, standing, white gloves in her hand, half smiling, looking off to the right",
+   "gaze": "right"
   },
   "sitting-lady-of-the-lake": {
    "callings": "enchantress sorceress sorcerer wizard mage magus witch wise-woman conjurer illusionist druid spell-merchant diviner augur oracle dowager lady patroness foundress collector",
-   "shows": "dark-haired woman streaked with grey, in a blue velvet cap with a pearl and a fall of gauze, a slate gown with wide sleeves and a green sash, standing, one hand raised and the other at her hip, looking out coolly"
+   "shows": "dark-haired woman streaked with grey, in a blue velvet cap with a pearl and a fall of gauze, a slate gown with wide sleeves and a green sash, standing, one hand raised and the other at her hip, looking out coolly",
+   "gaze": "viewer"
   },
   "sitting-lady": {
    "callings": "lady landlady innkeeper hostess clothier merchant shopkeeper dealer jeweller jeweler vintner baker brewer alewife cook tavernkeeper alehouse-keeper singer minstrel lutenist actress dancer storyteller goodwife wife sister courtesan fruit-seller salter chandler miller warden",
-   "shows": "smiling dark-haired woman with braided hair and pearl earrings in an ochre bodice, rose sleeves and a plum skirt, standing, looking off to the left"
+   "shows": "smiling dark-haired woman with braided hair and pearl earrings in an ochre bodice, rose sleeves and a plum skirt, standing, looking off to the left",
+   "gaze": "left"
   },
   "sitting-lancelot": {
    "callings": "knight soldier champion duellist fencing-master cavalier commander lieutenant officer guard guardsman mercenary sellsword sergeant corporal marshal master-at-arms man-at-arms deserter swordsman",
-   "shows": "dark-haired man with a short dark beard in a steel breastplate and shoulder armour over dark blue edged in red, seated, his fingers at his temple, looking down"
+   "shows": "dark-haired man with a short dark beard in a steel breastplate and shoulder armour over dark blue edged in red, seated, his fingers at his temple, looking down",
+   "gaze": "left"
   },
   "sitting-listener": {
    "callings": "listener confidante companion novice acolyte postulant lay-sister nurse almoner wife bride sister daughter niece maid housemaid chambermaid seamstress embroiderer lacemaker spinner weaver dyer glover baker chandler shopkeeper innkeeper servant scribe letter-writer pilgrim ward pupil student neighbour neighbor woman maiden goodwife",
-   "shows": "young woman in a white headcloth, a blue bodice and ochre sleeves, seated, a hand at her collar, looking off to the left as if someone were speaking"
+   "shows": "young woman in a white headcloth, a blue bodice and ochre sleeves, seated, a hand at her collar, looking off to the left as if someone were speaking",
+   "gaze": "left"
+  },
+  "sitting-love": {
+   "callings": "friar monk priest almoner hermit penitent chaplain confessor missionary preacher hospitaller ascetic pilgrim father widower mystic contemplative patriarch",
+   "shows": "man with grey hair and a grey beard in a red cloak, a hand laid on his breast, looking down to the left",
+   "gaze": "left"
   },
   "sitting-lover": {
    "callings": "lover sweetheart betrothed bride wife singer poet perfumer dressmaker milliner embroiderer glover confectioner baker shopkeeper bookseller hostess barmaid innkeeper silk-gatherer florist gardener daughter sister neighbour neighbor storyteller artist painter glassblower woman",
-   "shows": "young woman with brown curls in a white cap banded in coral, a lilac-grey bodice, dark red sleeves and an ochre skirt, seated, a hand at her collarbone, smiling softly, looking off to the right"
+   "shows": "young woman with brown curls in a white cap banded in coral, a lilac-grey bodice, dark red sleeves and an ochre skirt, seated, a hand at her collarbone, smiling softly, looking off to the right",
+   "gaze": "right"
   },
   "sitting-lyrist": {
    "callings": "lyrist musician bandmaster harper bard minstrel singer composer songwriter poet laureate troubadour balladeer ballad-singer storyteller performer entertainer player actor actor-manager tragedian",
-   "shows": "old man with grey curls and a grey beard in a red cap, a dark blue coat with an ochre collar and worked cuffs and a dark red robe, seated, a small lyre on his knee, looking down at it"
+   "shows": "old man with grey curls and a grey beard in a red cap, a dark blue coat with an ochre collar and worked cuffs and a dark red robe, seated, a small lyre on his knee, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-megaera": {
+   "callings": "outcast fugitive thief beggar prisoner conspirator vagrant spy cutpurse witch poisoner runaway refugee wretch exile orphan",
+   "shows": "wild-haired dark young woman in an olive gown, seated, drawn in on herself, looking warily to the left",
+   "gaze": "left"
   },
   "sitting-melancholy": {
    "callings": "student poet scholar clerk copyist scribe secretary writer author playwright philosopher notary tutor teller tally-clerk accountant bookkeeper book-keeper reader nephew brother son lover suitor contemplative translator astronomer mathematician curate acolyte apprentice exile convalescent undertaker",
-   "shows": "young man with red-brown hair and a thin moustache in a white collar and a dark blue coat cuffed in plum, seated, his chin on his hand, looking aside"
+   "shows": "young man with red-brown hair and a thin moustache in a white collar and a dark blue coat cuffed in plum, seated, his chin on his hand, looking aside",
+   "gaze": "left"
+  },
+  "sitting-melpomene": {
+   "callings": "tragedian mourner keener actress widow medium crone wardrobe-mistress prophetess layer-out grandmother visionary soothsayer",
+   "shows": "old white-haired woman in a black veil, a black gown and a dark red mantle, seated, a mask in her hand, looking down to the left",
+   "gaze": "left"
+  },
+  "sitting-menelaus": {
+   "callings": "lord commander baron regent governor captain warrior champion knight warden castellan marshal baronet overlord husband landowner earl",
+   "shows": "man with red hair and a red beard in a bronze breastplate and a red cloak banded in gold, seated, his hands crossed on his knee, looking out hard",
+   "gaze": "viewer"
+  },
+  "sitting-mentor": {
+   "callings": "teacher tutor philosopher counsellor advisor sage master schoolmaster orator speaker elder priest monk judge mystic guide rhetorician debater",
+   "shows": "man with a grey beard in a grey tunic and an ochre mantle, seated, a hand held out as he speaks, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-mercenary": {
+   "callings": "mercenary sellsword veteran deserter guard soldier raider brigand bandit gambler caravaner bully cutthroat ruffian fighter corporal fixer debtor",
+   "shows": "weathered man with a short greying beard in studded leather plates and a dark cloak, seated, a coin in his hand, looking sidelong",
+   "gaze": "viewer"
   },
   "sitting-merchant": {
    "callings": "merchant dealer trader broker shopkeeper shipowner vintner clothier banker factor financier auctioneer chandler salter jeweller jeweler bookseller fishmonger ironmonger furrier miller reeve warden treasurer steward alderman mayor castellan governor patron proprietor foreman principal bailiff magistrate",
-   "shows": "broad man with dark hair and a greying beard in a white collar and a dark blue gown, a brown cloak about him, seated, a ring on his finger, looking out"
+   "shows": "broad man with dark hair and a greying beard in a white collar and a dark blue gown, a brown cloak about him, seated, a ring on his finger, looking out",
+   "gaze": "viewer"
   },
   "sitting-mercy": {
    "callings": "healer barber almoner hospitaller innkeeper ferryman ferry-keeper porter carrier carter wagoner baker cook farmer shepherd fishmonger eel-catcher fisherman fisher boatman salvager hedger gardener orchardist cobbler hiring-man groom caretaker sexton neighbour neighbor father man",
-   "shows": "brown-skinned man with grizzled curls and a short grey beard in a dark cap, a rust jerkin with brass buttons and plum sleeves, standing, an open hand held out, looking off to the right"
+   "shows": "brown-skinned man with grizzled curls and a short grey beard in a dark cap, a rust jerkin with brass buttons and plum sleeves, standing, an open hand held out, looking off to the right",
+   "gaze": "right"
   },
   "sitting-merlin": {
    "callings": "wizard magus mage sorcerer enchanter conjurer illusionist druid sage seer diviner prophet astrologer mystic hermit storyteller teller chronicler historian philosopher counsellor advisor teacher schoolmaster naturalist alchemist reader grandfather showman clown jester entertainer actor-manager",
-   "shows": "old man with long white hair and a white beard in a plum cap banded in gold, an ochre-brown mantle and a plum gown, seated, a hand raised as he talks, smiling"
+   "shows": "old man with long white hair and a white beard in a plum cap banded in gold, an ochre-brown mantle and a plum gown, seated, a hand raised as he talks, smiling",
+   "gaze": "viewer"
   },
   "sitting-miscreant": {
    "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper footpad brigand highwayman cutthroat ruffian raider bully lookout",
-   "shows": "young man with dark curls and a thin moustache, grinning, in an olive green jerkin with blue sleeves and a belt, standing, a thumb at his belt"
+   "shows": "young man with dark curls and a thin moustache, grinning, in an olive green jerkin with blue sleeves and a belt, standing, a thumb at his belt",
+   "gaze": "viewer"
   },
   "sitting-morgan": {
    "callings": "witch sorceress necromancer alchemist apothecary physician surgeon scholar librarian historian archivist antiquary bookseller astrologer astronomer theologian philosopher professor chronicler writer author playwright poisoner collector dowager abbess bibliophile translator reader examiner seer",
-   "shows": "dark-haired woman streaked with grey, in a plum headcloth with a long gauze veil and a black velvet gown edged in gold with violet sleeves, seated, a hand on a closed book, half smiling, looking off to the right"
+   "shows": "dark-haired woman streaked with grey, in a plum headcloth with a long gauze veil and a black velvet gown edged in gold with violet sleeves, seated, a hand on a closed book, half smiling, looking off to the right",
+   "gaze": "right"
   },
   "sitting-music": {
    "callings": "musician lutenist minstrel bard troubadour songwriter composer balladeer ballad-singer entertainer performer player busker singer",
-   "shows": "young woman with brown braids and ringlets in a black ribbon, a dark green velvet gown edged in gold with violet sleeves, seated, playing a lute, looking down at its strings"
+   "shows": "young woman with brown braids and ringlets in a black ribbon, a dark green velvet gown edged in gold with violet sleeves, seated, playing a lute, looking down at its strings",
+   "gaze": "right"
   },
   "sitting-narcissus": {
    "callings": "model actor player dancer suitor lover sweetheart barber perfumer mirror-maker glassmaker glassblower goldsmith jeweller jeweler aristocrat dandy libertine heir gambler page diviner convalescent artist painter sculptor poet",
-   "shows": "young man with dark curls in a white shirt with a gold hem, a grey-green cloak and a red-brown skirt of cloth, seated, a round brass mirror in his hand, looking down into it"
+   "shows": "young man with dark curls in a white shirt with a gold hem, a grey-green cloak and a red-brown skirt of cloth, seated, a round brass mirror in his hand, looking down into it",
+   "gaze": "right"
+  },
+  "sitting-nestor": {
+   "callings": "elder patriarch sage counsellor councillor grandfather advisor druid hermit philosopher storyteller magus prophet seer pilgrim keeper wizard veteran",
+   "shows": "old man with a long white beard in a dark blue cloak over an ochre tunic, seated, his hands on his staff, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-nobility": {
+   "callings": "lord nobleman noble aristocrat count baron marquis viscount earl gentleman magnate banker financier patron benefactor statesman councillor landowner minister castellan",
+   "shows": "dark-skinned man with a short greying beard in dark blue velvet and a gold chain, seated, a hand on his knee, looking down to the left",
+   "gaze": "left"
   },
   "sitting-nobleman": {
    "callings": "nobleman noble lord viscount heir squire gentleman courtier aristocrat marquis count baron cavalier bridegroom suitor dandy prince baronet",
-   "shows": "young man with fair wavy hair in a cream and gold satin doublet edged in blue and ochre breeches, standing, a hand at his breast, looking up"
+   "shows": "young man with fair wavy hair in a cream and gold satin doublet edged in blue and ochre breeches, standing, a hand at his breast, looking up",
+   "gaze": "right"
   },
   "sitting-noblewoman": {
    "callings": "noblewoman lady noble aristocrat courtier countess duchess archduchess marquesa condesa dowager castellan heiress patron benefactor foundress ambassadress governor madame prima-donna collector enchantress sorceress",
-   "shows": "dark-haired woman with pearls at her ears and throat in a low red gown and a blue mantle, seated, her hands crossed, looking out coolly"
+   "shows": "dark-haired woman with pearls at her ears and throat in a low red gown and a blue mantle, seated, her hands crossed, looking out coolly",
+   "gaze": "viewer"
   },
   "sitting-odysseus": {
    "callings": "sailor mariner navigator pilot mate bosun steersman helmsman shipowner harbour-master boatman ferryman fisherman fisher harpooner whaler salvager wrecker smuggler castaway traveller traveler wanderer explorer adventurer merchant trader guide exile storyteller caravaner widower husband",
-   "shows": "weathered man with grey hair and a grey beard in a brown woollen cap, a dark blue coat edged in red and ochre and a signet ring, standing, his hands crossed, looking off to the right"
+   "shows": "weathered man with grey hair and a grey beard in a brown woollen cap, a dark blue coat edged in red and ochre and a signet ring, standing, his hands crossed, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-orestes": {
+   "callings": "exile fugitive outcast refugee wanderer avenger prisoner deserter penitent pilgrim runaway son brother conspirator witness convalescent thief vagabond",
+   "shows": "young man with red-brown curls and a short beard in a cream tunic and a dark blue cloak, seated, his arms held close, looking back to the right",
+   "gaze": "right"
   },
   "sitting-orpheus": {
    "callings": "harper musician minstrel bard singer lutenist troubadour poet fiddler piper entertainer performer player instrument-maker luthier storyteller mourner widower wanderer pilgrim cantor chorister songwriter",
-   "shows": "young man with dark curls and a short beard, in a grey-blue tunic with rust sleeves, seated, a small harp in his hands, looking down at it"
+   "shows": "young man with dark curls and a short beard, in a grey-blue tunic with rust sleeves, seated, a small harp in his hands, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-paris": {
+   "callings": "gallant lover archer hunter suitor falconer dandy shepherd huntsman courtier adventurer sweetheart gambler herdsman bard libertine",
+   "shows": "smiling young man with dark curls in a teal cloak and a pale tunic, seated, a bow in his hand, looking aside to the left",
+   "gaze": "left"
   },
   "sitting-partner": {
    "callings": "partner husband widower father brother shopkeeper goldsmith silversmith jeweller jeweler ring-maker pawnbroker moneylender money-changer banker merchant vintner innkeeper host landlord dyer draper mercer glover chandler brewer baker bookkeeper book-keeper factor broker agent steward burgher householder debtor creditor neighbour neighbor man goodman",
-   "shows": "balding bearded man in a dark red doublet, seated, looking down at the ring he turns on his finger"
+   "shows": "balding bearded man in a dark red doublet, seated, looking down at the ring he turns on his finger",
+   "gaze": "right"
   },
   "sitting-patience": {
    "callings": "grandmother mother widow aunt nurse midwife warden keeper caretaker prompter reader boatwoman hand weaver spinner seamstress mender quilter wardrobe-mistress herb-wife herbwife healer goodwife woman housekeeper governess teacher schoolmistress farmer shopkeeper book-keeper beekeeper surveyor laundress neighbour",
-   "shows": "old grey-haired woman in a grey-green headcloth and a white collar, a dark blue bodice and skirt and grey sleeves cuffed in rust, seated, her hands folded, looking down"
+   "shows": "old grey-haired woman in a grey-green headcloth and a white collar, a dark blue bodice and skirt and grey sleeves cuffed in rust, seated, her hands folded, looking down",
+   "gaze": "right"
+  },
+  "sitting-patroclus": {
+   "callings": "companion medic healer surgeon physician brother squire nurse soldier acolyte deacon partner barber hospitaller",
+   "shows": "young man with thick red-brown curls and a short beard in a linen tunic and a wine-red cloak, seated, a bandage in his hands, looking down to the right",
+   "gaze": "right"
   },
   "sitting-penelope": {
    "callings": "weaver seamstress needlewoman needleworker embroiderer dressmaker mender tailor clothier draper lacemaker spinner sail-maker sailmaker net-maker ropemaker quilter housewife goodwife wife mother widow innkeeper hostess housekeeper mistress steward neighbour neighbor woman",
-   "shows": "dark-haired woman in a white headcloth, a dark red bodice and skirt and olive sleeves, seated, drawing a thread from the cloth on her knee, looking down at it"
+   "shows": "dark-haired woman in a white headcloth, a dark red bodice and skirt and olive sleeves, seated, drawing a thread from the cloth on her knee, looking down at it",
+   "gaze": "right"
   },
   "sitting-percival": {
    "callings": "squire page lad boy son nephew brother youth apprentice farmer shepherd herdsman hunter archer guard soldier forester ranger gamekeeper woodcutter hedger digger chain-man footman groom porter runner pilgrim adventurer traveller traveler",
-   "shows": "young man with fair-brown curls in an ochre cap, a belted olive tunic and a steel guard on one forearm, standing, a hand at his breast, his lips parted, looking up"
+   "shows": "young man with fair-brown curls in an ochre cap, a belted olive tunic and a steel guard on one forearm, standing, a hand at his breast, his lips parted, looking up",
+   "gaze": "right"
   },
   "sitting-persephone": {
    "callings": "gardener florist fruit-seller orchardist nurserywoman vintner dyer herbalist apothecary seamstress embroiderer priestess medium companion housekeeper steward tutor governess tally-hand clerk book-keeper bookkeeper messenger daughter wife maid actress grave-keeper undertaker furrier",
-   "shows": "young woman with dark red-brown hair in a plum band, a plum bodice with embroidered cuffs and a rust skirt, standing, faintly smiling, looking off to the right"
+   "shows": "young woman with dark red-brown hair in a plum band, a plum bodice with embroidered cuffs and a rust skirt, standing, faintly smiling, looking off to the right",
+   "gaze": "right"
   },
   "sitting-persuader": {
    "callings": "persuader dowager matriarch matron abbess prioress mother grandmother aunt widow advocate pleader envoy ambassador emissary diplomat negotiator go-between matchmaker counsellor councillor alderman alderwoman speaker elder patron patroness benefactress guildmistress merchant noblewoman lady mistress landlady governess teacher magistrate judge",
-   "shows": "old grey-haired woman in a black cap and a black gown with a gold brocade front, seated, a hand held out, looking up as she makes her case"
+   "shows": "old grey-haired woman in a black cap and a black gown with a gold brocade front, seated, a hand held out, looking up as she makes her case",
+   "gaze": "right"
   },
   "sitting-physician": {
    "callings": "physician doctor surgeon medic apothecary barber alchemist chemist healer pharmacist herbalist alienist psychologist psychoanalyst scientist scholar scribe copyist schoolmaster teacher luthier engraver printer astronomer mathematician philosopher necromancer mystic preacher priest chaplain curate missionary inquisitor esotericist scrivener",
-   "shows": "grave man with long brown hair and a small moustache and beard in a white collar and a dark olive cloak, seated, his hands crossed in his lap, looking out"
+   "shows": "grave man with long brown hair and a small moustache and beard in a white collar and a dark olive cloak, seated, his hands crossed in his lap, looking out",
+   "gaze": "viewer"
+  },
+  "sitting-pikeman": {
+   "callings": "spearman halberdier levyman soldier guard watchman gatekeeper sentry corporal lookout guardsman recruit farmer deserter lad man-at-arms",
+   "shows": "ruddy young man in a steel hat, an ochre quilted coat and a brown cloak, seated, a pike in his hand, looking off to the right",
+   "gaze": "right"
   },
   "sitting-plaintiff": {
    "callings": "plaintiff petitioner witness claimant complainant pilgrim traveller traveler wayfarer farmer drover grazier shepherd herdsman carter elder patriarch grandfather father freeholder tenant miller fisherman ferryman boatman hermit prophet preacher beggar veteran juror ploughman man",
-   "shows": "old man with a long grey beard in a broad brown hat and a dark coat, standing, a hand on his breast, looking up as he swears to it"
+   "shows": "old man with a long grey beard in a broad brown hat and a dark coat, standing, a hand on his breast, looking up as he swears to it",
+   "gaze": "right"
+  },
+  "sitting-polyhymnia": {
+   "callings": "contemplative nun abbess prioress anchoress mystic priestess philosopher sister sage deaconess mourner ascetic",
+   "shows": "old white-haired woman in a grey veil and mantle, standing, a hand at her chin, looking down to the left",
+   "gaze": "left"
   },
   "sitting-poverty": {
    "callings": "beggar pauper almsman vagabond vagrant drifter hermit labourer laborer hedger digger sexton gravedigger ragpicker rag-man tinker mender cobbler pedlar peddler woodcutter charcoal-burner peat-cutter reed-cutter watchman debtor miser exile herdsman fisherman canvasman teller man",
-   "shows": "thin balding old man with grey curls and a short grey beard, in a worn grey-brown coat gone at the elbows and a rust waistcoat, seated, his hands on his knees, looking off to the right"
+   "shows": "thin balding old man with grey curls and a short grey beard, in a worn grey-brown coat gone at the elbows and a rust waistcoat, seated, his hands on his knees, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-priam": {
+   "callings": "patriarch lord petitioner monarch sovereign elder king regent father exile nobleman counsellor grandfather high-king duke",
+   "shows": "old man with a white beard in a gold fillet, a dark red robe and an ochre mantle, seated, a hand held out and a staff in the other, looking up to the right",
+   "gaze": "right"
   },
   "sitting-prince": {
    "callings": "prince heir lord noble nobleman aristocrat courtier knight squire gentleman envoy ambassador emissary diplomat captain cavalier duellist swashbuckler fencing-master adventurer shipowner officer ensign suitor bridegroom count marquis",
-   "shows": "young brown-skinned man with black curls in a plumed black hat, a blue doublet panelled in gold and a gold chain, standing, a hand at his belt, looking off to the right"
+   "shows": "young brown-skinned man with black curls in a plumed black hat, a blue doublet panelled in gold and a gold chain, standing, a hand at his belt, looking off to the right",
+   "gaze": "right"
   },
   "sitting-princess": {
    "callings": "princess heiress noblewoman lady noble infanta aristocrat countess duchess archduchess viscountess gentlewoman",
-   "shows": "young brown-skinned woman with black braided hair wound with pearls and a gold ribbon, a pearl necklace and a blue and gold brocade gown, seated, her hands folded, looking off to the right"
+   "shows": "young brown-skinned woman with black braided hair wound with pearls and a gold ribbon, a pearl necklace and a blue and gold brocade gown, seated, her hands folded, looking off to the right",
+   "gaze": "right"
   },
   "sitting-professor": {
    "callings": "professor teacher schoolmaster tutor naturalist botanist zoologist geologist scholarch academician toymaker brewer vintner innkeeper bookseller beekeeper gardener orchardist nurseryman miller cook chocolatier chef storyteller baker grandfather father guest-master inventor engineer mathematician",
-   "shows": "stout old man with a full white beard in a red velvet cap and a dark green gown with ochre cuffs, seated, his hands on his knees, smiling kindly"
+   "shows": "stout old man with a full white beard in a red velvet cap and a dark green gown with ochre cuffs, seated, his hands on his knees, smiling kindly",
+   "gaze": "viewer"
   },
   "sitting-prospero": {
    "callings": "magus wizard sorcerer mage conjurer enchanter astrologer alchemist hermeticist esotericist kabbalist necromancer scholar sage bookseller librarian bibliophile archivist antiquary philosopher theologian magister professor tutor exile duke abbot chancellor advisor counsellor",
-   "shows": "old man with a long white beard in a dark cap, a plum mantle lined in rust and a dark gown, seated, a hand on a closed book, looking off to the right"
+   "shows": "old man with a long white beard in a dark cap, a plum mantle lined in rust and a dark gown, seated, a hand on a closed book, looking off to the right",
+   "gaze": "right"
   },
   "sitting-prudence": {
    "callings": "merchant banker broker factor agent steward lawyer notary clerk accountant bookkeeper book-keeper treasurer bailiff reeve collector tax-collector tally-clerk moneylender money-changer inspector examiner surveyor bookseller printer spy informant conspirator proprietor dealer councillor alderman horse-dealer",
-   "shows": "wary man with dark curls, a thin moustache and a small beard in a broad black hat, a white collar and a dark green coat edged in ochre, seated, a hand at his cuff, looking off to the right"
+   "shows": "wary man with dark curls, a thin moustache and a small beard in a broad black hat, a white collar and a dark green coat edged in ochre, seated, a hand at his cuff, looking off to the right",
+   "gaze": "right"
   },
   "sitting-psyche": {
    "callings": "naturalist gardener florist beekeeper silk-gatherer moth-keeper dreamer oneiromancer medium mystic fortune-teller seer dancer actress model bride betrothed sweetheart wife lover daughter sister novice apprentice maid maiden woman",
-   "shows": "young woman with dark curls pinned up, in a white blouse, a grey bodice and a rose shawl and skirt, standing, a small white moth on her raised finger, looking at it"
+   "shows": "young woman with dark curls pinned up, in a white blouse, a grey bodice and a rose shawl and skirt, standing, a small white moth on her raised finger, looking at it",
+   "gaze": "right"
+  },
+  "sitting-quartermaster": {
+   "callings": "steward factor book-keeper bookkeeper merchant shopkeeper accountant treasurer trader agent clerk chandler innkeeper caravaner wool-merchant grocer broker teller manager reckoner guildmistress",
+   "shows": "smiling dark-skinned woman with greying braids gathered up in an ochre bodice and an olive shawl, seated, writing in a ledger, looking aside to the left",
+   "gaze": "left"
   },
   "sitting-reader": {
    "callings": "reader messenger courier letter-carrier runner page student scholar clerk scribe copyist secretary poet lutenist minstrel player actor singer suitor lover bridegroom apprentice printer bookseller bookbinder herald journeyman factor broker gambler squire nephew cousin brother son lad",
-   "shows": "smiling young man in a mustard cap, a green doublet and red sleeves, seated, a folded letter in his hand"
+   "shows": "smiling young man in a mustard cap, a green doublet and red sleeves, seated, a folded letter in his hand",
+   "gaze": "right"
   },
   "sitting-rhetorician": {
    "callings": "rhetorician orator advocate lawyer pleader speaker debater preacher teacher tutor philosopher student scholar diplomat envoy negotiator agent organiser organizer agitator pamphleteer playwright actor storyteller herald auctioneer salesman merchant trader broker clerk notary interpreter",
-   "shows": "young man with a small moustache in a rust doublet with green sleeves, seated, a hand raised as he makes a point, looking off to the right"
+   "shows": "young man with a small moustache in a rust doublet with green sleeves, seated, a hand raised as he makes a point, looking off to the right",
+   "gaze": "right"
   },
   "sitting-rogue": {
    "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot footpad brigand highwaywoman cutthroat raider lookout",
-   "shows": "young woman with dark curls in a broad green hat, a rust red doublet with slashed blue sleeves and a dark skirt, standing, her hand at her waist, half smiling"
+   "shows": "young woman with dark curls in a broad green hat, a rust red doublet with slashed blue sleeves and a dark skirt, standing, her hand at her waist, half smiling",
+   "gaze": "viewer"
   },
   "sitting-satirist": {
    "callings": "satirist jester fool clown comedian balladeer ballad-singer pamphleteer playwright storyteller fixer informant gossip busker beggar vagabond vagrant tinker pedlar peddler rag-man ragman ferryman boatman carter hedger poacher cobbler labourer laborer sailor fisherman prompter showman puppeteer",
-   "shows": "weathered man with a short grizzled beard in a red cap and a patched drab tunic with blue sleeves, standing, a hand at his coat, looking up with half a smile"
+   "shows": "weathered man with a short grizzled beard in a red cap and a patched drab tunic with blue sleeves, standing, a hand at his coat, looking up with half a smile",
+   "gaze": "right"
   },
   "sitting-scholar": {
    "callings": "scholar sage historian archivist librarian scribe copyist antiquary antiquarian philosopher reader annalist translator linguist philologist theologian rhetorician logician lector researcher judge magistrate priest bishop abbot prior chancellor advisor encyclopedist bibliophile mathematician writer scrivener deacon",
-   "shows": "balding old man with a short white beard in a white collar and a dark red gown and cloak, seated, one hand on his knee, looking into the distance"
+   "shows": "balding old man with a short white beard in a white collar and a dark red gown and cloak, seated, one hand on his knee, looking into the distance",
+   "gaze": "right"
+  },
+  "sitting-scout": {
+   "callings": "scout guide pathfinder tracker ranger explorer lookout huntress hunter forester runner messenger wanderer traveller traveler cartographer prospector mapmaker poacher",
+   "shows": "freckled young woman with untidy brown hair in an olive hooded cloak, seated, a map in her hand and a satchel at her side, looking off to the right",
+   "gaze": "right"
   },
   "sitting-scullion": {
    "callings": "scullion kitchenmaid cook servant maid laundress baker dairymaid milkmaid goose-girl cowherd farmer fisher eel-catcher peasant harvester gleaner gatherer picker reed-cutter net-maker charcoal-burner collier waterbearer nourisher butcher potter tripe-dresser brewer alewife weaver carpenter smelter smith miller peat-cutter salt-boiler thatcher",
-   "shows": "sturdy young woman in a white headcloth, a laced brown bodice with the sleeves rolled and a patched blue apron, standing, looking out"
+   "shows": "sturdy young woman in a white headcloth, a laced brown bodice with the sleeves rolled and a patched blue apron, standing, looking out",
+   "gaze": "viewer"
   },
   "sitting-skeptic": {
    "callings": "skeptic widow dowager housekeeper steward governess judge magistrate matron warden castellan bookkeeper book-keeper teacher reeve ebb-reeve bailiff collector accountant proprietress mistress alnager auctioneer mother jailer official prompter seamstress clerk assessor surveyor captain",
-   "shows": "stern greying woman in a black hood, a white ruff and a black gown with a red brocade front, seated upright, her brow raised, looking down at whoever looks"
+   "shows": "stern greying woman in a black hood, a white ruff and a black gown with a red brocade front, seated upright, her brow raised, looking down at whoever looks",
+   "gaze": "viewer"
   },
   "sitting-smith": {
    "callings": "smith blacksmith farrier armourer ironmonger locksmith coppersmith smelter founder cooper tanner butcher carpenter wheelwright woodwright woodworker boatwright shipwright miner mason stonemason quarrier salt-boiler baker brewer miller thatcher foreman builder laborer labourer",
-   "shows": "burly man with a brown beard in a linen shirt with the sleeves rolled and a long leather apron, standing, a hand at his hip, looking out"
+   "shows": "burly man with a brown beard in a linen shirt with the sleeves rolled and a long leather apron, standing, a hand at his hip, looking out",
+   "gaze": "viewer"
   },
   "sitting-soldier": {
    "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master brigand raider levyman lancer lookout bailiff-man bully",
-   "shows": "dark-haired man with a moustache in a buff leather jerkin with red sleeves and a red sash, a dark blue cloak, seated, one arm on his knee, looking out hard"
+   "shows": "dark-haired man with a moustache in a buff leather jerkin with red sleeves and a red sash, a dark blue cloak, seated, one arm on his knee, looking out hard",
+   "gaze": "viewer"
+  },
+  "sitting-spy": {
+   "callings": "spy spymaster informant agent thief smuggler investigator go-between fixer conspirator inquirer cutpurse burglar emissary pickpocket courier fence deserter",
+   "shows": "dark-haired woman in a dark hooded cloak and a green shirt, seated, a folded paper in her hand, looking warily to the right",
+   "gaze": "right"
+  },
+  "sitting-squire": {
+   "callings": "squire page groom apprentice ensign lad knight son armourer servant youth cavalier recruit student brother nephew cupbearer",
+   "shows": "young man with brown hair in a blue quilted jacket and a red cloak, seated, polishing a steel gauntlet, looking up to the right",
+   "gaze": "right"
+  },
+  "sitting-storyteller": {
+   "callings": "storyteller balladeer singer actress player poet entertainer minstrel innkeeper hostess orator songwriter speaker performer troubadour chronicler companion governess",
+   "shows": "dark-haired young woman in a plum coif, a violet gown and dark red velvet sleeves, seated, a hand held out as she speaks, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-surgeon": {
+   "callings": "surgeon physician doctor medic healer barber apothecary pharmacist hospitaller veteran butcher tailor chemist cook",
+   "shows": "man with dark curls and a short beard in a wine-red coat and a linen apron, seated, a bandage in one hand and a leather case in the other, looking off to the left",
+   "gaze": "left"
+  },
+  "sitting-swordswoman": {
+   "callings": "swordsman fencing-master master-at-arms duellist guardswoman champion warrior veteran monk captain drill-master mercenary sellsword knight ascetic officer",
+   "shows": "woman with greying black hair in a teal coat and a leather collar, seated, wiping the hilt of a sword in its sheath, looking down to the right",
+   "gaze": "right"
   },
   "sitting-tailor": {
    "callings": "tailor clothier draper weaver cobbler shoemaker hatter furrier saddler glover craftsman artisan carpenter luthier toymaker tinker candle-maker candlemaker locksmith bookbinder wardrobe-master net-maker stonemason jeweller jeweler printer barber engraver thatcher potter porter caretaker gardener fiddler minstrel",
-   "shows": "lean old man with a grey beard in a soft brown cap, a yellow-brown jerkin with blue-grey sleeves, standing, drawing down a cuff, looking off to the right"
+   "shows": "lean old man with a grey beard in a soft brown cap, a yellow-brown jerkin with blue-grey sleeves, standing, drawing down a cuff, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-telemachus": {
+   "callings": "wanderer traveller traveler wayfarer pilgrim son explorer heir shepherd messenger student guide vagabond exile claimant",
+   "shows": "dark-haired young man in a pale tunic and a blue-grey cloak, standing, a staff in his hand and a bag at his side, looking off to the right",
+   "gaze": "right"
   },
   "sitting-temperance": {
    "callings": "physician surgeon apothecary barber teacher schoolmaster tutor chaplain curate deacon parson vicar priest prior scholar librarian archivist clerk copyist scribe bookbinder mathematician astronomer steward clockmaker instrument-maker tailor weaver secretary reader",
-   "shows": "man with greying hair and a moustache in a dark blue cap, a white collar and a blue-grey coat, seated, his hands in his lap, looking down to the left"
+   "shows": "man with greying hair and a moustache in a dark blue cap, a white collar and a blue-grey coat, seated, his hands in his lap, looking down to the left",
+   "gaze": "left"
+  },
+  "sitting-terpsichore": {
+   "callings": "dancer acrobat performer tumbler entertainer dancing-master actress reveller ring-girl player",
+   "shows": "smiling young woman with dark curls in a pale blue gown and an ochre sash, dancing, looking back over her shoulder",
+   "gaze": "right"
+  },
+  "sitting-thaleia": {
+   "callings": "comedian actress player jester puppeteer clown entertainer wardrobe-mistress fool showman performer barmaid gossip playwright",
+   "shows": "smiling dark-haired woman in a red headcloth, an ochre gown and a red mantle, seated, her cheek on her hand and a mask on her knee, looking off to the left",
+   "gaze": "left"
+  },
+  "sitting-thalia": {
+   "callings": "gardener flower-seller florist gatherer herbalist nurserywoman milkmaid dairymaid shepherd goose-girl orchardist picker maiden sweetheart druid villager",
+   "shows": "smiling young woman with red hair in a green gown and an ochre sash, kneeling, a sprig of white flowers in her hand, looking down to the left",
+   "gaze": "left"
+  },
+  "sitting-thespian": {
+   "callings": "actor tragedian player actor-manager performer orator impresario athlete poet playwright showman laureate dreamer",
+   "shows": "young man with brown curls in a gold mantle, seen from behind, holding up a wreath of laurel, looking up at it",
+   "gaze": "right"
   },
   "sitting-thinker": {
    "callings": "thinker philosopher hermit sage astrologer mystic monk theologian ascetic oneiromancer diviner prophet seer oracle augur soothsayer druid priest penitent pilgrim magus wizard necromancer kabbalist esotericist hermeticist metaphysician preacher mendicant homilist reader keeper convert",
-   "shows": "gaunt old man with a long grey beard in a dark cap, a dark plum gown and a brown mantle, standing, his arms crossed, his eyes lowered"
+   "shows": "gaunt old man with a long grey beard in a dark cap, a dark plum gown and a brown mantle, standing, his arms crossed, his eyes lowered",
+   "gaze": "right"
   },
   "sitting-time": {
    "callings": "grandmother great-grandmother crone sibyl seer oracle soothsayer fortune-teller augur medium keeper warden midwife nurse woman mother widow wise-woman storyteller spinner keener layer-out gammer pauper beggar almswoman pilgrim hermit healer witch lamp-keeper reader boatwoman hand",
-   "shows": "old white-haired woman in a white headcloth, a blue-grey shawl and a dark brown gown, seated, her hands crossed in her lap, looking down with a faint smile"
+   "shows": "old white-haired woman in a white headcloth, a blue-grey shawl and a dark brown gown, seated, her hands crossed in her lap, looking down with a faint smile",
+   "gaze": "right"
   },
   "sitting-tinker": {
    "callings": "tinker mender peddler pedlar rag-man ragman cobbler tailor clockmaker locksmith toymaker knife-grinder glover saddler harness-maker basket-maker net-maker carpenter joiner turner potter chandler bookbinder instrument-maker caretaker sexton gravedigger watchman porter widower grandfather uncle hermit",
-   "shows": "old grey-bearded man in a black skullcap, a dark jerkin and brown sleeves, seated, folding a scrap of cloth in his hands, looking down at it"
+   "shows": "old grey-bearded man in a black skullcap, a dark jerkin and brown sleeves, seated, folding a scrap of cloth in his hands, looking down at it",
+   "gaze": "right"
+  },
+  "sitting-tisiphone": {
+   "callings": "judge inquisitor avenger jailer prophetess matriarch magistrate overlord witch schoolmistress sibyl regent",
+   "shows": "stern grey-haired woman in a dark violet mantle, standing, one arm stretched out to point, a cord in her hand, looking out",
+   "gaze": "viewer"
   },
   "sitting-trader": {
    "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler lookout wrecker",
-   "shows": "young dark-skinned man in a blue-grey cap, an ochre jerkin buttoned to the neck, blue sleeves and red breeches, standing, one hand holding the other wrist, frowning a little"
+   "shows": "young dark-skinned man in a blue-grey cap, an ochre jerkin buttoned to the neck, blue sleeves and red breeches, standing, one hand holding the other wrist, frowning a little",
+   "gaze": "viewer"
   },
   "sitting-tristan": {
    "callings": "courier envoy herald crier adventurer traveller traveler sailor mariner mate boatman lover suitor sweetheart bridegroom poet troubadour singer actor player tragedian tumbler gallant swashbuckler gambler huntsman hunter falconer brother nephew son apprentice brewer dyer",
-   "shows": "young man with red-brown curls and a short reddish beard in a dark blue cap with a badge, a dark blue coat slashed in red and an ochre jerkin, seated, the end of his belt in his hand, looking off to the right"
+   "shows": "young man with red-brown curls and a short reddish beard in a dark blue cap with a badge, a dark blue coat slashed in red and an ochre jerkin, seated, the end of his belt in his hand, looking off to the right",
+   "gaze": "right"
+  },
+  "sitting-truth": {
+   "callings": "philosopher seer oracle witness investigator scholar mirror-maker teacher judge prophetess inquirer diviner historian mystic mage priestess medium",
+   "shows": "brown-haired woman in a brown cloak over a pale gown, seated, a round mirror in her hand, looking out",
+   "gaze": "viewer"
   },
   "sitting-uncle": {
    "callings": "uncle innkeeper landlord host publican alehouse-keeper tavernkeeper cook chef baker brewer vintner proprietor manager alderman mayor reeve guest-master bandmaster gamemaster fool jester clown comedian butler steward auctioneer chocolatier merchant miller fishmonger dealer master",
-   "shows": "stout laughing man with a grey moustache in a great white ruff and black doublet and breeches, seated, his hands on his knees"
+   "shows": "stout laughing man with a grey moustache in a great white ruff and black doublet and breeches, seated, his hands on his knees",
+   "gaze": "viewer"
+  },
+  "sitting-urania": {
+   "callings": "astronomer astrologer mathematician navigator geologist student scholar mapmaker philosopher",
+   "shows": "dark-haired young woman in a blue gown and a grey sash, standing, one arm held up, looking up to the right",
+   "gaze": "right"
+  },
+  "sitting-warrior": {
+   "callings": "warrior veteran soldier mercenary sellsword fighter deserter guard raider caravaner brigand levyman guardsman sergeant adventurer wayfarer widower",
+   "shows": "dark-bearded man in a leather jerkin over mail and a patched grey cloak, seated, a steel hat in his lap, looking up to the right",
+   "gaze": "right"
   },
   "sitting-wisdom": {
    "callings": "sage scholar philosopher judge magistrate librarian archivist historian teacher professor elder councillor counsellor advisor chancellor treasurer banker notary theologian abbot prior bishop priest mathematician astronomer physician bookseller reader reeve marshal",
-   "shows": "balding old man with a white beard in a dark brown velvet cap and a brown velvet gown with a black collar, seated, his hands crossed, looking out"
+   "shows": "balding old man with a white beard in a dark brown velvet cap and a brown velvet gown with a black collar, seated, his hands crossed, looking out",
+   "gaze": "viewer"
   },
   "sitting-woman": {
    "callings": "woman mother wife widow aunt goodwife farmer fisher weaver spinner shepherd pedlar peddler tinker carter carrier herb-wife gatherer charcoal-burner collier ferry-keeper beekeeper honey-woman foreman pilgrim wanderer traveller traveler hedger eel-catcher keeper gardener bounds-keeper storyteller fortune-teller hermit woodcutter reed-cutter miner net-maker salter walker speaks",
-   "shows": "lean greying woman with loose curls in a dark red cap, a brown gown and an olive green shawl, seated, her hands on her knees, looking off to the right, half smiling"
+   "shows": "lean greying woman with loose curls in a dark red cap, a brown gown and an olive green shawl, seated, her hands on her knees, looking off to the right, half smiling",
+   "gaze": "right"
   },
   "sitting-youth": {
    "callings": "youth lad son brother nephew apprentice acolyte novice clerk page student pupil servant groom copyist scribe reader messenger footman porter printer farmer shepherd deacon curate digger researcher convert fiddler scholar man",
-   "shows": "serious young man with dark curls in a plain dark grey coat buttoned to the neck and a white collar, standing, his hands folded, looking out"
+   "shows": "serious young man with dark curls in a plain dark grey coat buttoned to the neck and a white collar, standing, his hands folded, looking out",
+   "gaze": "viewer"
   }
  },
  "stations": {
@@ -3656,49 +4316,85 @@
   "silversmith": "middling",
   "singer": "player",
   "singing-contest": "player",
+  "sitting-achilles": "martial",
   "sitting-advocate": "learned",
+  "sitting-agamemnon": "high",
+  "sitting-aglaea": "high",
+  "sitting-ajax": "martial",
+  "sitting-alazon": "martial",
+  "sitting-alecto": "labouring",
   "sitting-almsman": "labouring",
+  "sitting-andromache": "middling",
+  "sitting-antigone": "religious",
   "sitting-apollo": "high",
   "sitting-apothecary": "middling",
+  "sitting-archer": "martial",
   "sitting-ariadne": "middling",
+  "sitting-armorer": "labouring",
   "sitting-artemis": "labouring",
   "sitting-arthur": "high",
   "sitting-artist": "artist",
   "sitting-atalanta": "labouring",
   "sitting-athena": "learned",
+  "sitting-atropos": "religious",
   "sitting-beatrice": "middling",
+  "sitting-beauty": "high",
   "sitting-bradamante": "martial",
+  "sitting-calliope": "artist",
+  "sitting-captain": "martial",
   "sitting-cassandra": "middling",
+  "sitting-cavalryman": "martial",
   "sitting-charity": "middling",
   "sitting-chastity": "religious",
   "sitting-child": "labouring",
   "sitting-circe": "high",
+  "sitting-clio": "learned",
+  "sitting-clotho": "labouring",
+  "sitting-clytemnestra": "high",
   "sitting-contemplative": "learned",
+  "sitting-courage": "martial",
+  "sitting-courier": "middling",
   "sitting-courtier": "high",
+  "sitting-crossbowwoman": "martial",
   "sitting-daedalus": "middling",
   "sitting-demeter": "labouring",
+  "sitting-dike": "learned",
+  "sitting-diomedes": "martial",
   "sitting-dionysus": "middling",
   "sitting-drover": "labouring",
+  "sitting-drummer": "player",
   "sitting-duke": "high",
   "sitting-earl": "high",
+  "sitting-eirene": "middling",
   "sitting-elaine": "middling",
   "sitting-elder": "middling",
+  "sitting-electra": "middling",
   "sitting-elegist": "labouring",
+  "sitting-engineer": "learned",
+  "sitting-erato": "artist",
+  "sitting-eunomia": "learned",
+  "sitting-euphrosyne": "player",
+  "sitting-euterpe": "player",
   "sitting-explorer": "middling",
   "sitting-factor": "middling",
   "sitting-faith": "learned",
+  "sitting-follower": "labouring",
   "sitting-fortitude": "labouring",
   "sitting-galahad": "martial",
   "sitting-gawain": "martial",
+  "sitting-general": "martial",
   "sitting-gentleman": "high",
   "sitting-girl": "middling",
   "sitting-governess": "middling",
   "sitting-grace": "middling",
   "sitting-green-knight": "high",
+  "sitting-guard": "martial",
   "sitting-guinevere": "high",
   "sitting-hades": "learned",
   "sitting-healer": "middling",
   "sitting-hector": "martial",
+  "sitting-hecuba": "high",
+  "sitting-helen": "high",
   "sitting-hephaestus": "labouring",
   "sitting-herald": "middling",
   "sitting-herbwife": "middling",
@@ -3708,16 +4404,25 @@
   "sitting-humility": "labouring",
   "sitting-innocence": "middling",
   "sitting-iseult": "high",
+  "sitting-ismene": "middling",
   "sitting-justice": "learned",
   "sitting-king": "high",
+  "sitting-knight": "martial",
+  "sitting-lachesis": "labouring",
   "sitting-lady-in-waiting": "high",
   "sitting-lady-of-the-lake": "high",
   "sitting-lady": "middling",
   "sitting-lancelot": "martial",
   "sitting-listener": "middling",
+  "sitting-love": "religious",
   "sitting-lover": "middling",
   "sitting-lyrist": "player",
+  "sitting-megaera": "labouring",
   "sitting-melancholy": "learned",
+  "sitting-melpomene": "artist",
+  "sitting-menelaus": "high",
+  "sitting-mentor": "learned",
+  "sitting-mercenary": "martial",
   "sitting-merchant": "middling",
   "sitting-mercy": "labouring",
   "sitting-merlin": "learned",
@@ -3725,42 +4430,66 @@
   "sitting-morgan": "learned",
   "sitting-music": "player",
   "sitting-narcissus": "middling",
+  "sitting-nestor": "learned",
+  "sitting-nobility": "high",
   "sitting-nobleman": "high",
   "sitting-noblewoman": "high",
   "sitting-odysseus": "middling",
+  "sitting-orestes": "middling",
   "sitting-orpheus": "middling",
+  "sitting-paris": "high",
   "sitting-partner": "middling",
   "sitting-patience": "middling",
+  "sitting-patroclus": "middling",
   "sitting-penelope": "middling",
   "sitting-percival": "labouring",
   "sitting-persephone": "middling",
   "sitting-persuader": "high",
   "sitting-physician": "learned",
+  "sitting-pikeman": "martial",
   "sitting-plaintiff": "middling",
+  "sitting-polyhymnia": "religious",
   "sitting-poverty": "labouring",
+  "sitting-priam": "high",
   "sitting-prince": "high",
   "sitting-princess": "high",
   "sitting-professor": "learned",
   "sitting-prospero": "learned",
   "sitting-prudence": "middling",
   "sitting-psyche": "middling",
+  "sitting-quartermaster": "middling",
   "sitting-reader": "middling",
   "sitting-rhetorician": "learned",
   "sitting-rogue": "middling",
   "sitting-satirist": "labouring",
   "sitting-scholar": "learned",
+  "sitting-scout": "martial",
   "sitting-scullion": "labouring",
   "sitting-skeptic": "middling",
   "sitting-smith": "labouring",
   "sitting-soldier": "martial",
+  "sitting-spy": "middling",
+  "sitting-squire": "martial",
+  "sitting-storyteller": "player",
+  "sitting-surgeon": "learned",
+  "sitting-swordswoman": "martial",
   "sitting-tailor": "middling",
+  "sitting-telemachus": "middling",
   "sitting-temperance": "learned",
+  "sitting-terpsichore": "player",
+  "sitting-thaleia": "player",
+  "sitting-thalia": "labouring",
+  "sitting-thespian": "player",
   "sitting-thinker": "learned",
   "sitting-time": "labouring",
   "sitting-tinker": "labouring",
+  "sitting-tisiphone": "high",
   "sitting-trader": "middling",
   "sitting-tristan": "middling",
+  "sitting-truth": "learned",
   "sitting-uncle": "middling",
+  "sitting-urania": "learned",
+  "sitting-warrior": "martial",
   "sitting-wisdom": "learned",
   "sitting-woman": "labouring",
   "sitting-youth": "middling",

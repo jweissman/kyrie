@@ -27,6 +27,9 @@ export interface Seen {
   form: 'portrait' | 'group' | 'scene' | 'landscape' | 'interior' | 'object' | 'animal'; shows: string;
   era: 'early' | 'late' | 'modern'; sex?: 'man' | 'woman' | 'mixed'; age?: 'child' | 'young' | 'adult' | 'old';
   station?: 'labouring' | 'middling' | 'high' | 'religious' | 'martial' | 'learned' | 'artist' | 'player';
+  // Of a sitter alone: where they look, and, of one painted from further off than the rest, the part of the picture
+  // that is shown, by its left and top edge and its share of the whole, in hundredths (scripts/sitters-cut.py).
+  gaze?: 'left' | 'viewer' | 'right'; near?: [number, number, number];
   face?: number; callings?: string; people?: string; years?: [number, number]; light?: string; season?: 'spring' | 'summer' | 'autumn' | 'winter'; weather?: string;
 }
 
