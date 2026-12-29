@@ -16,12 +16,12 @@ describe('a deep band, from the rooms beside it', () => {
   });
   it('tells a savage band by its sound, to anyone, and adds no sign to it', () => {
     const lines = told('savage');
-    expect(lines.filter(l => l.includes('Observe b_heard_')).length).toBe(2);
+    expect(lines.filter(l => l.includes('gives(b, snd_breathing)')).length).toBe(1);
     expect(lines.some(l => l.includes('_seen_'))).toBe(false);
   });
-  it('tells what is heard as a sound, in the dark too, and what is seen as a sign, by a light alone', () => {
-    expect(told('savage').filter(l => l.includes('Observe b_heard_')).every(l => l.includes(' as sound when'))).toBe(true);
+  it('tells an ambush by signs alone, by a light, and by no sound', () => {
     const ambush = told('ambush');
+    expect(ambush.filter(l => l.includes('gives('))).toEqual([]);
     expect(ambush.filter(l => l.includes('_heard_')).every(l => l.includes(' as sign noticed by woodcraft'))).toBe(true);
     expect(ambush.filter(l => l.includes('_seen_')).some(l => l.includes(' as sound'))).toBe(false);
   });

@@ -32,12 +32,11 @@ ${lines.join('\n')}
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 
 describe('a band that falls on whoever comes in, foreboded', () => {
+  // Its sound is the rules' to tell, wherever it comes (gives; OR-13580); its spoor is written at each way to it.
   it('is told by two signs of its kind at every way to it, the way in from outside among them', () => {
+    expect(lines.join(' ')).toContain('Initially Assert gives(dead, snd_cold_breath).');
     for (const place of ['stair', 'passage']) {
-      const signs = at(place);
-      expect(signs.length).toBe(2);
-      expect(signs.some(l => / as sound /.test(l) && /never breathes in/.test(l))).toBe(true);
-      expect(signs.some(l => /feet that drag/.test(l))).toBe(true);
+      expect(at(place).map(l => /feet that drag/.test(l))).toEqual([true]);
     }
   });
   // Every such line says by what sense it is had (OR-11702: a spoor's had said none, and a beast's rank air was lost
@@ -45,7 +44,7 @@ describe('a band that falls on whoever comes in, foreboded', () => {
   it('says of every sign by what sense it is had, a beast\'s smell told in the dark and its bones by a light', async () => {
     const beast = DeepSounds.lines(layout, { id: 'dead', room: 'court', temperament: 'savage', kind: 'beast' });
     for (const l of [...lines, ...beast].filter(x => /^ {2}Observe /.test(x))) {
-      expect(l).toMatch(/ (?:as sound|by (?:sight|smell)) when /);
+      expect(l).toMatch(/ by sight when /);
     }
     const kyr = world.replace(lines.join('\n'), beast.join('\n')).replace('Species zombie', 'Species wolf');
     const looked = async (lit: boolean) => {

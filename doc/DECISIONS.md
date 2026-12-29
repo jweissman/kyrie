@@ -4076,11 +4076,16 @@ Source: asks/2026-12-29-playtest.md. Adds to: DR-546, DR-547. Capability: I-play
 
 - **An author says three things:** how far an element goes in ways (`goesFar`), who or what gives it off (`gives`), and what
   it does where it comes, by an ordinary rule or line. The engine says how strong it is at a place (`strongAt`): one
-  weaker for each way, two for a shut one, none past a way of over ten minutes.
+  weaker for each way, two for a shut one, none past a way of over half an hour.
 - **Nothing is kept where it has come,** so a door shut or a beast gone is so in the next reading, a save holds only who
   gives it off, and a world where nothing is loose does no work for it.
-- **No grammar was added.** Sound and smoke come first; what fills a place and stays there (water) is a store and not a
-  strength, and is not this.
+- **No grammar was added for it.** Sound comes first, in the crypt and in the deep; smoke, thunder, light and an alarm are
+  rows of their own. What fills a place and stays there (water) is a store and not a strength, and is not this.
+- **A line may stand `beside ?w`,** a way its condition finds, as it may `at ?p`: one line for whoever makes a sound, at
+  whichever way it is heard by, where one had been written for each band at each door of its room.
+- **A shut way keeps sound in.** Nearly a quarter of the ways to a band of the deep are shut until somebody opens them,
+  and nothing is heard through those now: it is heard as the way is opened, before anybody goes in (the foreboding of
+  OR-1854 is kept).
 
 Trade-off: whatever reads it asks who gives it off first, so a rule cannot ask of a place "is anything here" without
 naming an element or a giver. The lead's builder's call, and can be taken back.

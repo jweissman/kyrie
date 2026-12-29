@@ -1874,10 +1874,11 @@ Rule kiln_lit when tried(kiln, burning) and not gives(kiln, smoke) { Assert give
 Observe loft_smoky at loft when strongAt(kiln, smoke, loft) >= 1 "There is smoke in here.".
 ```
 
-A way that is shut (`barred`) counts two, so a door shut on it is felt at once; nothing goes by a way of over ten
-minutes. `givesFrom(kiln, smoke)` is the watch from which it goes beyond its own room, one way a watch, and
+A way that is shut (`barred`) counts two, so a door shut on it is felt at once; nothing goes by a way of over half
+an hour. `givesFrom(kiln, smoke)` is the watch from which it goes beyond its own room, one way a watch, and
 `givesUntil(kiln, smoke)` the watch at which it is spent. Begin a rule by asking who gives it off (`gives(?x, smoke)`):
-such a rule sleeps while nobody does. No module writes `strongAt`.
+such a rule sleeps while nobody does. What is given off in the next rooms is told a line for each way, by a line beside a
+way its condition finds: `Observe hum_beside beside ?w as sound when comesBeside(?w, ?q, hum) "From {?q} comes a hum.".` No module writes `strongAt`.
 
 ### The order things happen in
 

@@ -636,6 +636,29 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     }
     Result "You pay {lord}, and are let be.".
   }
+  // What is given off in a next room comes to the company by the way between, while it is strong enough to reach it
+  // (gives, strongAt: passages.kyr; OR-13580). Whoever makes a sound or smells makes it where they now are, while they
+  // are able: a band that has moved is heard from where it went, and one behind a shut door is not heard.
+  Query comesFrom(q: place, p: place, e: element) means gives(?x, e) and at(?x, q) and able(?x) and strongAt(?x, e, p) >= 1.
+  Query comesBeside(w: passage, q: place, e: element) means company(?c) and at(?c, ?p) and connects(w, ?p, q)
+    and comesFrom(q, ?p, e).
+  // The sounds a band makes, each with its line: one line for every band that makes it, however many ways lead there.
+  // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it.
+  Entity snd_breathing: element "breathing". Entity snd_cold_breath: element "a breath that is never drawn in".
+  Entity snd_weather: element "air that moves like weather". Entity snd_wet: element "a slow, wet sound".
+  Entity snd_grinding: element "stone grinding on stone". Entity snd_moving: element "something moving".
+  Entity snd_large: element "a large body moving". Entity snd_whetstone: element "a whetstone on steel".
+  Observe heard_breathing beside ?w as sound when comesBeside(?w, ?q, snd_breathing) "You hear breathing in {?q}. It stops when you stop.".
+  Observe heard_cold_breath beside ?w as sound when comesBeside(?w, ?q, snd_cold_breath) "Cold air comes out of {?q}. Something in there breathes out and never breathes in.".
+  Observe heard_weather beside ?w as sound when comesBeside(?w, ?q, snd_weather) "In {?q} the air moves like weather, and stops when you stop.".
+  Observe heard_wet beside ?w as sound when comesBeside(?w, ?q, snd_wet) "You hear a slow, wet sound in {?q}. It stops when you stop.".
+  Observe heard_grinding beside ?w as sound when comesBeside(?w, ?q, snd_grinding) "From {?q} comes stone grinding on stone, once.".
+  Observe heard_moving beside ?w as sound when comesBeside(?w, ?q, snd_moving) "Something is moving in {?q}. It stops when you stop.".
+  Observe heard_large beside ?w as sound when comesBeside(?w, ?q, snd_large) "From {?q} comes the sound of a large body moving, in no hurry.".
+  Observe heard_whetstone beside ?w as sound when comesBeside(?w, ?q, snd_whetstone) "From {?q} comes the slow scrape of a whetstone on steel.".
+  // What it smells of there, light or no light (OR-11702).
+  Entity rank_smell: element "the rank smell of a lair".
+  Observe smelt_rank beside ?w by smell when comesBeside(?w, ?q, rank_smell) "The air on the way to {?q} has the rank smell of a lair.".
   // What can be heard from the next room can be drawn out of it, and met where the company waits for it, ready: the
   // first blow is the company's (see Environment). The follow-up review met a banshee as a fight the moment its room
   // was entered, with no say in how. A place says which of its dwellers will come (drawable). Only by a way the company

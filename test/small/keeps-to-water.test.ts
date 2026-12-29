@@ -12,7 +12,7 @@ describe('what lives in the water', () => {
     expect(DeepSounds.of('eel')).toEqual({ kind: 'beast', water: true });
     expect(written('eel')).toContain('Initially Assert keepsWater(band).');
     expect(written('eel')).not.toContain('drawable(band)');
-    expect(written('eel')).toContain('Observe band_heard_hall_door');
+    expect(written('eel')).toContain('Initially Assert gives(band, snd_breathing).');
     expect(written('rat')).toContain('Initially Assert drawable(band).');
     expect(written('rat')).not.toContain('keepsWater');
   });
