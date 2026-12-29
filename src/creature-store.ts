@@ -34,11 +34,15 @@ export class CreatureStore {
   // command undone and done otherwise), and never a value of play (no history, transcript or digest holds one).
   private static written = 0;
   private stamps = new Map<string, number>();
+  // The last version it gave: two stores of one line with the same have had nothing written since the
+  // one was copied (OR-13575).
+  private last = 0;
   versionOf(id: string): number { return this.stamps.get(id) ?? 0; }
   // The creatures whose version is other than in an earlier store of the same campaign (its checkpoint's copy:
   // with), in the order they were first written: their versions compared, no record read.
   moved(since: CreatureStore): string[] {
     const out: string[] = [];
+    if (since.last === this.last) { return out; }
     for (const [id, v] of this.stamps) { if (since.stamps.get(id) !== v) { out.push(id); } }
     return out;
   }
@@ -47,7 +51,7 @@ export class CreatureStore {
   // changed it in place, unseen by its version and the command's delta, throws where it does so (OR-10220).
   private write(creature: Creature) {
     const kept = CreatureStore.guarded ? Frozen.deep(creature) : creature;
-    this.records.set(kept.id, kept); this.stamps.set(kept.id, ++CreatureStore.written);
+    this.records.set(kept.id, kept); this.stamps.set(kept.id, this.last = ++CreatureStore.written);
   }
   // Guarded under the specs (NODE_ENV test, as PlayCensus is strict there), or where a run says so; in play, a lent
   // record is lent as it lies, uncopied and unfrozen (a freeze is a walk of every field of every record written).
@@ -83,7 +87,7 @@ export class CreatureStore {
     const next = new CreatureStore(catalog);
     // What they hold carried over where it is known, not gathered again from every record (OR-1363).
     next.records = new Map(this.records); next.items = this.items?.copy();
-    next.stamps = new Map(this.stamps);
+    next.stamps = new Map(this.stamps); next.last = this.last;
     if (this.loose.size) { next.loose = this.loose.copy(catalog); }
     for (const creature of added) { next.insert(creature); }
     if (order) {

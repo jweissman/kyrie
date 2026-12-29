@@ -2045,3 +2045,34 @@ Feature: Incremental computation
     Test: has the height of its bar told to those who stand by it, and never to the page
     Sources: OR-13486; firstway4-1229, 29 Dec. The first three ways at 390 styled 334, 414 and 483 elements to be drawn,
       and with this and the row's focus let go, 219, 206 and 226
+
+  Scenario: What a command wrote is told from the entries that differ, the world's lists not gone through
+    Spec: packages/kyr-lang/test/fact-lineage.test.ts
+    In: a world read off its lists' lines
+    Test: tells the changes that make one world another, in the order the whole lists give them
+    Test: tells them of one thing moved without going through where every other is
+    Sources: OR-13570; turn-time-1229, 29 Dec
+
+  Scenario: An act tells what others were seen to do from what it added to the log
+    Spec: test/small/npc-told.test.ts
+    In: what others are seen to do
+    Test: is told in the words of the act: the raiding party closes to attack, not "Fall on You"
+    Sources: OR-13571; turn-time-1229, 29 Dec
+
+  Scenario: What an aim promises, and who names a thing, are read once of all the acts there are
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: reads what an aim promises, and who names a thing, once of all the acts there are
+    Sources: OR-13572, OR-13573; turn-time-1229, 29 Dec
+
+  Scenario: No aim is tried for a question that changes nothing
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: tries no aim for a question that changes nothing, and for another only as far as the aim it gives
+    Sources: OR-13574; turn-time-1229, 29 Dec
+
+  Scenario: Creatures not written to since a copy was taken are not gone through to say so
+    Spec: test/small/asked-of-less.test.ts
+    In: what an act and its page ask
+    Test: goes through no creature written to when none was since the copy was taken
+    Sources: OR-13575; turn-time-1229, 29 Dec

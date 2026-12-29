@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Change, type Objective, type Predicate, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { type Change, type Objective, type Predicate, EntityIndex, ModuleWriter, ObservationText } from 'kyr-lang';
 import { ActIndex } from './act-index';
 import { AskedAbout } from './asked-about';
 import { Outcome } from './outcome';
@@ -8,9 +8,6 @@ import { PlayerFrame, type FrameRows } from './player-frame';
 import { Undertakings } from './undertakings';
 import { Knowing } from './knowing';
 import type { Promoted } from './glance-types';
-
-// The world, and the aims not held in it.
-type Idle = { w: World; aims: Objective[] };
 
 // What the company has come to say or to settle with someone, by what saying it does, never by its words: what bears
 // on an aim it holds (the rats' report to Bask, the debt paid to Tuck), asking someone to come along (willing), and
@@ -69,9 +66,7 @@ export class TalkWeight {
   }
   // Those of the questions open to the company whose asking would give it an aim it does not hold.
   private static aiming(campaign: CampaignView, rows: FrameRows) {
-    if (!rows.length) { return rows; }
-    const idle = this.idle(campaign);
-    return rows.filter(r => this.begun(idle, r.action.success ?? []));
+    return rows.filter(r => this.begun(campaign, r.action.success ?? []));
   }
   // The questions raised by what the company learned as it came where it stands (CompanyRecall.met), each by its row
   // and by whom it is put to: open to it now, resting on what it was told there, and by its asking giving it an aim.
@@ -86,27 +81,25 @@ export class TalkWeight {
       return !!asked?.speaker && AskedAbout.facts(asked).some(f => learned.includes(f));
     })).flatMap(r => [r.choice.id, r.action.speaker!]);
   }
-  private static idle(campaign: CampaignView): Idle {
-    const w = campaign.world;
-    return { w, aims: (campaign.module.objectives ?? []).filter(o => !w.test(o.when)) };
-  }
   // The aim asking it would make. By what it does, not what it tells: taking on work (the merchant's job given), never
   // hearing of a place, which a rumour's aim arises from (the old kingdom's hook, asked of the same merchant).
-  private static begun({ w, aims }: Idle, success: Change[]): Objective | undefined {
+  // The aims it already holds are told from it only among those that it would then hold: to pick out first every aim it
+  // does not had tried the condition of each there is, some two hundred, at every page (OR-13574).
+  private static begun({ world: w, module }: CampaignView, success: Change[]): Objective | undefined {
     const changes = success.filter(c => (c.kind === 'assert' || c.kind === 'retract')
       && !Outcome.learnt.has(c.call.name));
     if (!changes.length) { return undefined; }
     const after = w.apply(changes);
-    return aims.find(o => after.test(o.when));
+    return after === w ? undefined : module.objectives?.find(o => after.test(o.when) && !w.test(o.when));
   }
   // A talk led for the question a lead sent the company to ask (Affordances, OR-199) is held for the aim that asking
   // would make, and says so, as one held for an aim already taken up does (Undertakings.heldFor).
   static heldFor(campaign: CampaignView, acts: Promoted[]): Promoted[] {
     if (!acts.some(a => a.why === 'held' && !a.aim && a.for)) { return acts; }
-    const rows = PlayerFrame.of(campaign).spoken, idle = this.idle(campaign);
+    const rows = PlayerFrame.of(campaign).spoken;
     return acts.map(a => {
       const row = a.why === 'held' && !a.aim ? rows.find(r => r.choice.id === a.for) : undefined;
-      const aim = row && this.begun(idle, row.action.success ?? [])?.id;
+      const aim = row && this.begun(campaign, row.action.success ?? [])?.id;
       return aim ? { ...a, aim } : a;
     });
   }
