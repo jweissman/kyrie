@@ -48,6 +48,23 @@ damage and fatigue. A sleeping recipient at a distance and the next day's lost r
   Sound, test the same cast in a quiet room, through a door and under Silence. For Dreams, connect
   the sleeper to the next rest. Greater Wish is a local ninth-level summit outside the 605.
 
+### Read a character back from paper
+
+The first printed spider had Dexterity 17, a check bonus of +1 from the original 13, and climbing attributed
+to gear. The field check and carrying capacity now read the same physical body as combat. The character sheet
+credits Spider Form for climbing. Keep comparing the record with an action a player can take.
+
+1. **Equipment and attacks.** The spider still has its dagger. Suspend the grip and the weapon's bonuses
+   together. Print the natural attack and the gear kept but unusable. Check the attack preview against a roll
+   and restore the same dagger on expiry.
+2. **Durations and sources.** The record can say a form has 134 rounds left or two watches remaining.
+   Field time rounds up when the first watch passes. Preserve the unspent fraction when moving between
+   clocks. Show each change of score with its source, bonus type and suppressed alternatives.
+3. **Scouting and movement.** Distinguish a spider's climb from a trained climber's equipment and an
+   eagle's view from ordinary wayfinding. Print movement modes and prove them at an obstacle.
+4. **Spellbooks.** Rows carry the prepared names and per-spell DC. Include the caster level and actual
+   duration at that level beside the scaling rule. Multiple callings will need separate sources of slots.
+
 ### One transformation through the five shared rules (OR-9878)
 
 1. **Choose the recipient.** Fourth-level Polymorph accepts the caster or a living ally.

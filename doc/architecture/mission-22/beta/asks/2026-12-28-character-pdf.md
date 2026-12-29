@@ -1,0 +1,1 @@
+Another thought would be optimizing the character sheet pdf generation -- making sure it's faithful, complete, comprehensive, and possibly gives some inspiration back to the engine in terms of what to work on next

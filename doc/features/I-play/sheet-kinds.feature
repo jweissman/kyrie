@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Skills as competence, abilities as interventions, perks as exceptional openings
 
+  Scenario: The printable character record follows the same character through a change of shape
+    Spec: test/play-service.test.ts
+    In: the common play service
+    Test: prints a live sheet with one rule per action, extra field spells and the actual resources
+
   Scenario: the sheet census holds its counts: differences the rules make that the sheet hides, and rows nothing reads
     Spec: test/small/sheet-census.test.ts
     In: the sheet census
